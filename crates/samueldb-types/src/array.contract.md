@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D29964F1030ECCDAC596"
 title: "Rust contract: crates/samueldb-types/src/array.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 148
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/array.rs"
@@ -15,16 +15,20 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D29964F1030ECCDAC596-813FFB0E44","REQ-D29964F1030ECCDAC596-6D2BA34116","REQ-D29964F1030ECCDAC596-R148-01","REQ-D29964F1030ECCDAC596-R148-02"]
-test_ids: ["TEST-D29964F1030ECCDAC596-A2E94225D0","TEST-D29964F1030ECCDAC596-054E306228","TEST-D29964F1030ECCDAC596-988B5DEC8E","TEST-D29964F1030ECCDAC596-R148-01","TEST-D29964F1030ECCDAC596-R148-02"]
+requirement_ids: ["REQ-D29964F1030ECCDAC596-813FFB0E44","REQ-D29964F1030ECCDAC596-6D2BA34116","REQ-D29964F1030ECCDAC596-R148-01","REQ-D29964F1030ECCDAC596-R148-02","REQ-D29964F1030ECCDAC596-R193-01","REQ-D29964F1030ECCDAC596-R195-01","REQ-D29964F1030ECCDAC596-R196-01","REQ-D29964F1030ECCDAC596-R196-02"]
+test_ids: ["TEST-D29964F1030ECCDAC596-A2E94225D0","TEST-D29964F1030ECCDAC596-054E306228","TEST-D29964F1030ECCDAC596-988B5DEC8E","TEST-D29964F1030ECCDAC596-R148-01","TEST-D29964F1030ECCDAC596-R148-02","TEST-D29964F1030ECCDAC596-R193-01","TEST-D29964F1030ECCDAC596-R195-01","TEST-D29964F1030ECCDAC596-R196-01","TEST-D29964F1030ECCDAC596-R196-02"]
 referenced_requirement_ids: ["F08","F43","F68","P099"]
 prior_document_sha256: "29e717cb3809be332f8cee80eb1fc8729b114cf74fa51482c4501a723fd353fb"
 source_revision: "Rev145"
-coverage_status: "R148 scoped semantic clarification; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "fd7a5fe386f477a5e33eb6d057eca7408fd1b5492fedcb1330a44d976dc4d7b7"
-paired_requirement_tests: [{"requirement":"REQ-D29964F1030ECCDAC596-R148-01","test":"TEST-D29964F1030ECCDAC596-R148-01","status":"NotRun"},{"requirement":"REQ-D29964F1030ECCDAC596-R148-02","test":"TEST-D29964F1030ECCDAC596-R148-02","status":"NotRun"}]
+prior_msds_document_sha256: "780fc73008c99dcf6f852904afca7e78febeb117d2ab5a96b766fc36deca431e"
+paired_requirement_tests: [{"requirement":"REQ-D29964F1030ECCDAC596-R148-01","test":"TEST-D29964F1030ECCDAC596-R148-01","status":"NotRun"},{"requirement":"REQ-D29964F1030ECCDAC596-R148-02","test":"TEST-D29964F1030ECCDAC596-R148-02","status":"NotRun"},{"requirement":"REQ-D29964F1030ECCDAC596-R193-01","test":"TEST-D29964F1030ECCDAC596-R193-01","status":"NotRun"},{"requirement":"REQ-D29964F1030ECCDAC596-R195-01","test":"TEST-D29964F1030ECCDAC596-R195-01","status":"NotRun"},{"requirement":"REQ-D29964F1030ECCDAC596-R196-01","test":"TEST-D29964F1030ECCDAC596-R196-01","status":"NotRun"},{"requirement":"REQ-D29964F1030ECCDAC596-R196-02","test":"TEST-D29964F1030ECCDAC596-R196-02","status":"NotRun"}]
+r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Approve exact list/array versus tensor shape policy, descriptor and codec registry; zero/rank profile still qualified separately."}
+r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
+r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun."}
+approved_design_scopes: ["COLLECTION-LOCAL1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-types/src/array.rs
@@ -213,3 +217,85 @@ General array/list and tensor are optional, not enabled by G1-V full-row Sequenc
 **Open before D4:** Qualified shape/extent representation, checked traversal implementation and separate wider codec/profile proof remain open.
 
 **Revision history:** R148 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+For fixed shape, validate extents and element descriptor first, scan for any zero extent once all metadata is validated; if any, logical product is zero without multiplying potentially huge nonzero factors. Otherwise compute product with checked arithmetic (rank policy independently selected), compare declared item count before child allocation. A zero extent implies zero logical slots; no fabricated elements. If shape not required, independently admitted list semantics use exact ordered count and each typed element. Validate and charge each child; publish array only after complete count/shape and all ownership transfers. Neither a finite host usize nor grant is a semantic dimension cap.
+
+Controlling design references: [types.md](../../../docs/implementation/crates/types.md) · [05-numeric-algorithms.md](../../../docs/implementation/05-numeric-algorithms.md) · [87-g1v-resources-errors-and-cv1.md](../../../docs/implementation/87-g1v-resources-errors-and-cv1.md).
+
+**REQ-D29964F1030ECCDAC596-R193-01.** Array construction MUST reject count/shape mismatch before publication and preserve ordinal identity independently of storage layout.
+
+**TEST-D29964F1030ECCDAC596-R193-01 (NotRun; verifies REQ-D29964F1030ECCDAC596-R193-01).** Qualified shape [2,3] requires six elements; five or seven refuses. For [2,0,3] with qualified zero-extent support, no elements allowed; shape metadata distinguishes it from [0,6]. A final-child type mismatch retires all private staging. Under a separately qualified zero-extent shape descriptor, checked shape [2^40,2^40,0] with zero elements does not require intermediate product 2^80 or allocation; charge metadata independently.
+
+**Design handoff disposition:** Substantive design amendment; scoped D4 pending.
+
+**Remaining qualification gate:** Approve exact list/array versus tensor shape policy, descriptor and codec registry; zero/rank profile still qualified separately..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+COLLECTION-LOCAL1 common private scalar descriptor/admission and custody is defined in Types owner contract. Array/List carrier = ordered complete Vec<Value> with descriptor and private shape variant List or Array(Vec<BigInt> extents). For qualified fixed array shape, all extents exact nonnegative; rank≥1 in this local cell; zero allowed, detect after validating all metadata before product. Otherwise compute exact BigInt product under checked limb grant and compare with supplied exact input count before host slot conversion/reserve. List uses exact input count, no shape claim. Row-major ordinal order flat, bounds index i≥0 and i<count under checked native conversion; no tensor reshape/transpose/broadcast, no implicit scalar. Constructors accept one borrowed admitted complete slice and own distinct copies only on full success; immutable indexed read returns borrowed validated Value tied to carrier lifetime. For explicit copied read charge separately. No semantic cap; finite source extent and measured vector/child capacity bound only. Charge shape metadata and each child plus peak staging.
+
+Use existing native x86_64-unknown-linux-gnu and edition2021, default-off g1-v Types baseline 9 roles (lib, optional, record, scalar, type_descriptor, type_id, type_version, validation, value) plus only declared optional leaves. Types→Core, Numeric, Registry, Error; Core→Error, Resource, Registry; Registry→Error, Resource; Numeric→Resource, Error; Resource→Error; Error→none. All dependencies existing g1-v defaults off, including Numeric's exact 13 roles, Core 11, Registry 7 (discovery excluded), Resource 8 (priority excluded), Error 7. No direct Types→Resource edge: original resource-owned capabilities via Core narrow re-export. No dev/build/proc-macro/external edges, new source, actual manifest change or target. Private same-leaf unit fixtures, no public Value enum extension. Candidate selectors mutually exclusive and off by default. Actual graph/runtime NotRun.
+
+The local typed operation uses the currently admitted RequestGrant and existing G1vError/resource owners. Validate controlling scope/profile and current clock/stop/grant in the documented native priority before inspecting admitted payload; return only the disposition reached on charged observations. Proved malformed domain uses InvalidValue; unsupported selected operation/profile Unsupported; exact scalar nontermination/inexact as existing; a missed inspection or allocation/work hold is ResourceExhausted, never a guessed semantic result. Native checked counters and fallible Vec/limb backing use exact measured capacity with original RetainedTicket and ChargedBuffer; every independently retained copy has its own held charge. Keep all intermediates and outputs private; peak accounting includes simultaneous live backing, checked before each acquisition. Dispose scratch before refund and retain unresolved custody if disposal unconfirmed. Hold no effectful locks across compute or cleanup; final local transfer rechecks admission and stop, transfers one complete owned result, with no partial publication or inference of database commit. Do not use native float, hidden allocation, infallible allocating Clone, unchecked code, fixed mathematical limits, or provider callbacks. No persistent/external format selected.
+
+Controlling design references: [types.md](../../../docs/implementation/crates/types.md) · [lib.contract.md](lib.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [value.contract.md](value.contract.md) · [scalar.contract.md](scalar.contract.md) · [reservation.contract.md](../../samueldb-resource/src/reservation.contract.md) · [composite.contract.md](composite.contract.md) · [map.contract.md](map.contract.md).
+
+**REQ-D29964F1030ECCDAC596-R195-01.** Private array/list MUST preserve metadata and exact ordinal identity, validate zero/nonzero shape product and copy all children before retaining collection.
+
+**TEST-D29964F1030ECCDAC596-R195-01 (NotRun; verifies REQ-D29964F1030ECCDAC596-R195-01).** CL01: [2,3] six Int values indexed 0..5; five values invalid. [2^40,2^40,0] no slots and retained shape witness, metadata charged. Failure on last child returns no array. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate scoped as specified; owner approval pending.
+
+**Remaining gate:** Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-types/src/array.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): COLLECTION-LOCAL1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [types.md](../../../docs/implementation/crates/types.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-D29964F1030ECCDAC596-R196-01.** Preserve exact approved role crates/samueldb-types/src/array.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-D29964F1030ECCDAC596-R196-01 (NotRun; verifies REQ-D29964F1030ECCDAC596-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-types/src/array.contract.md membership and scope COLLECTION-LOCAL1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Own Doc1 homogeneous Seq child list and ordinal accessor. Count derived from complete measured backing after construction, compare arbitrary nonnegative exact index to length before checked usize access, no string-to-index conversion. Every child exact declared descriptor.
+
+DOC1-TYPED proposed default-off Types selector doc1-typed, implies existing g1-v in Types and selects exactly baseline 9 (lib,optional,record,scalar,type_descriptor,type_id,type_version,validation,value) plus array,map,composite. All other optional Types siblings excluded; no collection-local1 co-selection. Existing direct normal Types→Core,Numeric,Registry,Error; Core→Error,Resource,Registry; Registry→Error,Resource; Numeric→Resource,Error; Resource→Error; Error→none; dependency selectors g1-v defaults off, existing native x86_64-unknown-linux-gnu edition2021. 12 Types + 46 inherited dependency roles =58 exact source roles. Scope exposes only descriptor-qualified DocDescriptor, DocValue and immutable borrowed DocDescView/DocView (semantic names), distinct from baseline closed Value; Model can select exact doc1-typed dependency and own path operations, cannot activate generic public Value, CV1, persistence, schema DDL or provider. No actual source/build/manifest, no runtime test.
+
+Exact grant uses original RequestGrant/RetainedTicket/ChargedBuffer via Core narrow reexport, not direct Types→Resource. Construct under admitted owner scope/profile and descriptor edition. Check current authority/stop/grant before charged inspection; no semantic verdict on uninspected payload. Backing is native checked fallible measured Vec capacity, each independently retained key/leaf/child record charged; preserve charge through complete output transfer. Owned copy requires fresh admission, not allocating Clone. Atomic local construction and transfer; no public partial DocValue, no recursive destructor or unbounded native stack. Dispose private failed arena/child backing before refund; retain unresolved cleanup custody. Scope has arbitrary logical depth/count within actual granted work/host limits, no hardcoded semantic maxima. Serialization N/A local borrowed typed document: public nested codec, storage and external descriptor registry held.
+
+Carrier: DocDescriptor separate immutable arena of descriptor nodes (each has nullable bool, kind Scalar with existing exact scalar descriptor | Object, declared ordered list of distinct checked Text member keys, each child descriptor index and optional flag | Seq with one homogeneous child descriptor index). Object names exact raw UTF8 bytes, canonical member order ascending byte comparison, no name normalization. Descriptor node IDs internal native indices, all child indices < parent index in admitted complete postorder input, root last and every node reachable, no cycles/dangling references; sharing same descriptor subtree allowed because immutable; validate every node and required scalar role using existing owner. Scope/version identity exact, no global ID/format assignment.
+
+DocValue immutable arena separate from descriptor, root last, flat node array with child indices < parent index and exact descriptor node attachment. Value nodes Null (only if descriptor nullable), Scalar(existing immutable exact G1-V Value variant except Null), Object (ordered unique exact Text member key + child index from declared member, no undeclared field), Sequence (ordered child indices of same declared homogeneous child descriptor). Missing is absence of a declared optional member, not node; required member absent invalid. No sharing of actual value nodes within tree; each nonroot index has exactly one incoming parent occurrence, every node reachable, no dangling/cycle. This is tree value semantics with flat arena; descriptor may reuse child descriptors, value children own independent charged copies. Validate complete spans in postorder, recording parent occurrence counts under checked allocated scratch; descriptor-linked type match, scalar validation, optional/required/null checks, declared membership and child type complete before transfer. Objects sort keys by raw UTF8 with charged stable insertion, reject duplicates; sequence retains exact ordinal, not shape conversion. Use flat charged Vec<Node>, Object and Sequence children in their own charged backing; scalar bytes/numeric buffers retain own existing ticket. Drop traverses flat ownership, no recursive value destructor. No source structure mutation.
+
+Accessors: DocDescView.kind/nullable, member_decl(&CheckedText)→Option<MemberDecl {optional,bool child:DocDescView}> only for Object, and seq_child→DocDescView only for Seq; invalid kind typed refusal, undeclared name None but Model treats unknown descriptor per profile, not observed Missing. DocView.state→Null|Scalar(&Value)|Object|Seq; descriptor() exact DocDescView, member(&CheckedText)→Result<Missing|Present(DocView)> only declared exact member on present Object, Missing only when declared optional absent; seq_len returns exact nonnegative count from measured arena using checked u64 on target and exposes no internal index; seq_index(&BigInt canonical nonnegative) compares exact against length before native conversion, returns Missing when >=length else borrowed Present(DocView). Null data never returned as Missing here, wrong container refuses, required absence constructor invalid. Accessors are checked borrowed non-authorizing views, tied to original carrier lifetime. Model ensures prefix/object authorization before any allowlisted accessor, owns Null/Missing descent semantics, typed Member/Index steps and public result release. Scope proof, not key/name string, grants access. Complete clone_owned(&DocValue,admitted grant) creates new independent payload and arena by charged postorder scan preserving witness/attachment/shape, no uncharged copies. Complete constructor also accepts newly assembled private tree input with explicit matching existing descriptor, so a separately authorized Model replacement stage can use it; this does not itself design patch/update effects or permit a write.
+
+Controlling design references: [types.md](../../../docs/implementation/crates/types.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [value.contract.md](value.contract.md) · [map.contract.md](map.contract.md) · [composite.contract.md](composite.contract.md) · [type_descriptor.contract.md](type_descriptor.contract.md) · [137-sdl-d1-path-state-and-bounds.md](../../../docs/implementation/137-sdl-d1-path-state-and-bounds.md).
+
+**REQ-D29964F1030ECCDAC596-R196-02.** Document Sequence MUST preserve exact ordinal and homogeneous child descriptor, distinguish out-of-range Missing from wrong type or prohibited caller scope.
+
+**TEST-D29964F1030ECCDAC596-R196-02 (NotRun; verifies REQ-D29964F1030ECCDAC596-R196-02).** DTA01 Seq(Integer)[1,2] index0 returns 1; index2 and 2^128 Missing after exact bound compare; negative invalid, Text index not accepted; foreign descriptor child invalid. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate private exact fixture scope; owner approval pending.
+
+**Remaining gate:** Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C91067412FBA15D6C70D"
 title: "Rust contract: examples/relational/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "examples/relational/src/main.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C91067412FBA15D6C70D-813FFB0E44","REQ-C91067412FBA15D6C70D-6D2BA34116","REQ-C91067412FBA15D6C70D-R154-01","REQ-C91067412FBA15D6C70D-R154-02"]
-test_ids: ["TEST-C91067412FBA15D6C70D-A2E94225D0","TEST-C91067412FBA15D6C70D-FEAEA5B23F","TEST-C91067412FBA15D6C70D-3C46EDE415","TEST-C91067412FBA15D6C70D-R154-01","TEST-C91067412FBA15D6C70D-R154-02"]
+requirement_ids: ["REQ-C91067412FBA15D6C70D-813FFB0E44","REQ-C91067412FBA15D6C70D-6D2BA34116","REQ-C91067412FBA15D6C70D-R154-01","REQ-C91067412FBA15D6C70D-R154-02","REQ-C91067412FBA15D6C70D-R193-01","REQ-C91067412FBA15D6C70D-R195-01","REQ-C91067412FBA15D6C70D-R196-01"]
+test_ids: ["TEST-C91067412FBA15D6C70D-A2E94225D0","TEST-C91067412FBA15D6C70D-FEAEA5B23F","TEST-C91067412FBA15D6C70D-3C46EDE415","TEST-C91067412FBA15D6C70D-R154-01","TEST-C91067412FBA15D6C70D-R154-02","TEST-C91067412FBA15D6C70D-R193-01","TEST-C91067412FBA15D6C70D-R195-01","TEST-C91067412FBA15D6C70D-R196-01"]
 referenced_requirement_ids: ["F14","F15","F17"]
 prior_document_sha256: "84b11d1de0de792598876d243d79945b54f20cf7502cf76e31ab7e73f93e18d9"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "bfa8fd8c09ce98e4c9ba39c6b2b611eaea2d6e31d390b9cc8f4190d7c36e985a"
+prior_msds_document_sha256: "32854b2cd49f60232a87b0367d26c3e43c7d7f6632b65ea180b200ccb2bd71c0"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-C91067412FBA15D6C70D-813FFB0E44","REQ-C91067412FBA15D6C70D-6D2BA34116"],"dependency":["TEST-C91067412FBA15D6C70D-3C46EDE415"],"verification":["TEST-C91067412FBA15D6C70D-3C46EDE415"]}}
-paired_requirement_tests: [{"requirement":"REQ-C91067412FBA15D6C70D-R154-01","test":"TEST-C91067412FBA15D6C70D-R154-01","status":"NotRun"},{"requirement":"REQ-C91067412FBA15D6C70D-R154-02","test":"TEST-C91067412FBA15D6C70D-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C91067412FBA15D6C70D-R154-01","test":"TEST-C91067412FBA15D6C70D-R154-01","status":"NotRun"},{"requirement":"REQ-C91067412FBA15D6C70D-R154-02","test":"TEST-C91067412FBA15D6C70D-R154-02","status":"NotRun"},{"requirement":"REQ-C91067412FBA15D6C70D-R193-01","test":"TEST-C91067412FBA15D6C70D-R193-01","status":"NotRun"},{"requirement":"REQ-C91067412FBA15D6C70D-R195-01","test":"TEST-C91067412FBA15D6C70D-R195-01","status":"NotRun"},{"requirement":"REQ-C91067412FBA15D6C70D-R196-01","test":"TEST-C91067412FBA15D6C70D-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified exact mutation and uniqueness enforcement; ordered example composition and any foreign-key scope separately qualified."}
+r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Insert-only duplicate-PK, foreign-key and multi-model mutation capabilities remain unapproved"}
+approved_design_scopes: ["EXAMPLE-RELATIONAL-G1V: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: examples/relational/src/main.rs
@@ -233,3 +236,54 @@ Small typed synthetic demonstration; optional constraints require separate profi
 **Open before D4:** Actual exact value/snapshot observer and control remain unexecuted.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Separate admitted typed relation fixtures from constraints and ordered-query scope; do not imply generic SQL support. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. The synthetic example is not evidence of a production guarantee.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [F14.md](../../../docs/implementation/features/F14.md) · [F15.md](../../../docs/implementation/features/F15.md) · [F17.md](../../../docs/implementation/features/F17.md) · [52-safe-rust-and-contract-governance.md](../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [424-r093-complete-cross-module-handoff.md](../../../docs/implementation/424-r093-complete-cross-module-handoff.md) · [isolation.contract.md](../../../tests/integration/isolation.contract.md).
+
+**REQ-C91067412FBA15D6C70D-R193-01.** A duplicate primary-key mutation MUST not produce a second row or silently replace existing values.
+
+**TEST-C91067412FBA15D6C70D-R193-01 (NotRun; verifies REQ-C91067412FBA15D6C70D-R193-01).** Insert (key 7,value 12), then attempt duplicate key 7/value 99 under no-upsert operation. Independent ordered scan returns one (7,12); verify constraint disposition through owner receipt. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified exact mutation and uniqueness enforcement; ordered example composition and any foreign-key scope separately qualified..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Use public Core factory with selected reusable Transaction-owned EnginePort and storage-memory provider, just as approved embedded host. Open fresh volatile fixture, create one Relation items with exact Integer PK, nonnullable Integer value; perform explicit typed full-row Put and pinned read. This is a sample of first-profile single relation and PK, not insert-only duplicate-key semantics, foreign-key, join, arbitrary SQL or generic update semantics. Proposed exact package samueldb-example-relational, existing binary name relational, path src/main.rs in examples/relational/Cargo.toml, native x86_64-unknown-linux-gnu, edition2021, workspace resolver2, feature g1-v defaults off forwarded precisely to each selected owner. Normal direct edges core, registry, resource, error, transaction, storage-memory, types, numeric, model, schema, security; no dev, build, external or macro edges, no auto-discovery or new source path. All transitive roles inherit the already approved G1-V owner graph, no workspace feature union or testkit runtime reachability. A new example package is a distinct selected build cell, not a dependency of the existing embedded runtime.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [BUILD.md](../../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [88-g1v-acceptance-and-release-order.md](../../../docs/implementation/88-g1v-acceptance-and-release-order.md) · [85-g1v-embedded-api-and-snapshots.md](../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [database.contract.md](../../../crates/samueldb-core/src/database.contract.md) · [transaction.contract.md](../../../crates/samueldb-transaction/src/transaction.contract.md).
+
+**REQ-C91067412FBA15D6C70D-R195-01.** Example MUST distinguish malformed row failure from owner commit and preserve original immutable reader cut.
+
+**TEST-C91067412FBA15D6C70D-R195-01 (NotRun; verifies REQ-C91067412FBA15D6C70D-R195-01).** NotRun: create relation at F1/E1; stage (7,12), commit F2/E1. On fresh writer issue full-row Put requesting key7 but row PK8/value99; reject key-cell mismatch and abort unchanged F2/E1. Old genesis read cannot bind relation, fresh admitted reader returns exactly [(7,12)]. Compare independent map and frontier; no SQL parser, provider or implicit upsert called.
+
+**Design handoff disposition:** Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun.
+
+**Remaining gate:** Insert-only duplicate-PK, foreign-key and multi-model mutation capabilities remain unapproved.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion examples/relational/src/main.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): EXAMPLE-RELATIONAL-G1V. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-C91067412FBA15D6C70D-R196-01.** Preserve exact approved role examples/relational/src/main.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-C91067412FBA15D6C70D-R196-01 (NotRun; verifies REQ-C91067412FBA15D6C70D-R196-01).** RV196-APPROVAL: compare exact examples/relational/src/main.contract.md membership and scope EXAMPLE-RELATIONAL-G1V with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

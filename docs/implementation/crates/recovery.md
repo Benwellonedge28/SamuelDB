@@ -3,8 +3,8 @@ document_id: "SDB-DOC-324CBB8B95CC80807A07"
 title: "Implementation contract: samueldb-recovery"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 151
+revision: 3
+package_revision: 197
 status: "draft"
 implementation_status: "not-assessed"
 component: "recovery"
@@ -15,16 +15,17 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["checkpoint","wal","transaction","storage-api","catalog","core","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-324CBB8B95CC80807A07-R151-01","REQ-324CBB8B95CC80807A07-R151-02"]
-test_ids: ["TEST-324CBB8B95CC80807A07-EFF5EF978D","TEST-324CBB8B95CC80807A07-R151-01","TEST-324CBB8B95CC80807A07-R151-02"]
+requirement_ids: ["REQ-324CBB8B95CC80807A07-R151-01","REQ-324CBB8B95CC80807A07-R151-02","REQ-324CBB8B95CC80807A07-R197-01"]
+test_ids: ["TEST-324CBB8B95CC80807A07-EFF5EF978D","TEST-324CBB8B95CC80807A07-R151-01","TEST-324CBB8B95CC80807A07-R151-02","TEST-324CBB8B95CC80807A07-R197-01"]
 referenced_requirement_ids: ["F11","F19"]
 prior_document_sha256: "b264642563545a2ce2f288bf7c4fe67f82e1d4a4fa28f5f639bfe57b6be686d7"
 source_revision: "Rev145"
-coverage_status: "R151 scoped semantic clarification; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "30182114eb989c2ee61d1ff13eb5391a59a971807fa72fafd4c25b52fc17aa37"
-paired_requirement_tests: [{"requirement":"REQ-324CBB8B95CC80807A07-R151-01","test":"TEST-324CBB8B95CC80807A07-R151-01","status":"NotRun"},{"requirement":"REQ-324CBB8B95CC80807A07-R151-02","test":"TEST-324CBB8B95CC80807A07-R151-02","status":"NotRun"}]
+prior_msds_document_sha256: "b05b659c5ff9889793cdda1278050a003b861d904a712e50461c7ea74c6af736"
+paired_requirement_tests: [{"requirement":"REQ-324CBB8B95CC80807A07-R151-01","test":"TEST-324CBB8B95CC80807A07-R151-01","status":"NotRun"},{"requirement":"REQ-324CBB8B95CC80807A07-R151-02","test":"TEST-324CBB8B95CC80807A07-R151-02","status":"NotRun"},{"requirement":"REQ-324CBB8B95CC80807A07-R197-01","test":"TEST-324CBB8B95CC80807A07-R197-01","status":"NotRun"}]
+r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"Owner approval exact provider-independent P011 structural parser/match and private test scope. Real P1R1 cipher, detached authenticated root/current freshness provider, key custody, live open and restore remain held; actual source/runtime NotRun."}
 ---
 
 # Implementation contract: samueldb-recovery
@@ -147,3 +148,22 @@ Design-only D1/D1C candidate; G1-V volatile fresh-open not restart recovery. Opt
 **Open before D4:** Provider re-established barrier, durable recovery/sync/file namespace, independent crash fault matrix and reviewed activation remain NotRun; no D4 certification.
 
 **Revision history:** R151 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and paths retained.
+
+
+## Revision 197 — Candidate design closure
+
+owner scope REC-BOOT-STRUCT1. REC-BOOT-STRUCT1: proposed default-off rec-boot-struct1 recovery selector, exactly existing lib.rs and protected_authority.rs plus inherited Error seven roles (lib,error,error_category,error_code,error_context,diagnostic,result), one normal Recovery→Error only; Error→none. No dev/build/native/external/proc-macro/host provider, Resource edge, actual manifest or other recovery selector. Native x86_64-unknown-linux-gnu Rust1.97.1/edition2021/resolver2 proposed same reference basis; existing REC-EVIDENCE-V1 unchanged.
+
+Private structural P011 v1.0 parser accepts independently admitted complete immutable envelope span and caller-preheld checked inspection-work allowance, no authority supplied by bytes. Caller scope/profile/completeness/current stop already admitted; local inspect only authorized span, charge actual read/check before each referenced byte; unobserved/resource stop returns actual scoped refusal, never malformed verdict for uninspected content. Require ≥16 bytes completed span before header inspection, exact ASCII SDBBOOT1, decode major/minor little-endian and metadata u32; prove 16+extent equals actual span using checked conversion/add. If registered envelope extent valid but unsupported version, Unsupported without interpreting fields. For exact 1.0 require metadata length125 and file length141. Walk six fields strictly ordered IDs1..6, each header 8 bytes id LE16, flags LE16 exactly1, value length LE32; checked remaining extent before each bounded read, fixed widths [4,16,8,1,32,16]. ID1 exact P1R1; ID2 nonzero StoreID; ID3 generation u64 LE; ID4 one byte equal generation mod2 (0/1); ID5 exact opaque 32-byte claimed digest, not recomputed as proof; ID6 nonzero 16-byte proof-context ID. End precisely141, no trailing. Return structural borrowed BootMetadataView including original exact slice and six typed field views (generation/slot inline); no allocation/normalized reserialization or actual digest/crypto. Verified complete malformed domain returns InvalidValue; unsupported version Unsupported; exhausted inspection/cancel actual reached disposition. Generation value not current authority; zero not automatically invalid because original registry does not specify nonzero generation; parity required. No root/slot lookup, API accepts no path or key, no future minor registry or fallback. Independent scope check BootMatches(view, expected StoreID,generation,slot,digest,proof context) compares field claims with separately admitted expected exact fixture values, returns typed structural match/mismatch only, never evidence of signature/freshness/open or semantic authority. Current expected record deliberately comes from fixture author, not parsed data. No new Error codes/format assignment. Immutable original backing caller-owned, borrow lifetime only; no protected plaintext or provider effects.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [204-p011-protected-bootstrap-byte-registry.md](../204-p011-protected-bootstrap-byte-registry.md) · [protected_authority.contract.md](../../../crates/samueldb-recovery/src/protected_authority.contract.md) · [Cargo.toml.contract.md](../../../crates/samueldb-recovery/Cargo.toml.contract.md) · [52-safe-rust-and-contract-governance.md](../52-safe-rust-and-contract-governance.md).
+
+**REQ-324CBB8B95CC80807A07-R197-01.** owner MUST preserve exact positive structural P011 parser/match without authenticated root or live capability.
+
+**TEST-324CBB8B95CC80807A07-R197-01 (NotRun; verifies REQ-324CBB8B95CC80807A07-R197-01).** PB-O01 structural success and expected tuple match remain distinct from authentication and freshness; zero live opens. Rust NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner approval pending; runtime NotRun.
+
+**Remaining gate:** Owner approval exact provider-independent P011 structural parser/match and private test scope. Real P1R1 cipher, detached authenticated root/current freshness provider, key custody, live open and restore remain held; actual source/runtime NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

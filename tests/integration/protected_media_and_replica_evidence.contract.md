@@ -3,8 +3,8 @@ document_id: "SDB-DOC-CD3286F65B9A58CE948A"
 title: "Contract: tests/integration/protected_media_and_replica_evidence.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/protected_media_and_replica_evidence.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-CD3286F65B9A58CE948A-R154-01","REQ-CD3286F65B9A58CE948A-R154-02"]
-test_ids: ["TEST-CD3286F65B9A58CE948A-440AC05233","TEST-CD3286F65B9A58CE948A-C0A1699B44","TEST-CD3286F65B9A58CE948A-E92D4DB7BD","TEST-CD3286F65B9A58CE948A-R154-01","TEST-CD3286F65B9A58CE948A-R154-02"]
+requirement_ids: ["REQ-CD3286F65B9A58CE948A-R154-01","REQ-CD3286F65B9A58CE948A-R154-02","REQ-CD3286F65B9A58CE948A-R193-01","REQ-CD3286F65B9A58CE948A-R197-01","REQ-CD3286F65B9A58CE948A-R198-01"]
+test_ids: ["TEST-CD3286F65B9A58CE948A-440AC05233","TEST-CD3286F65B9A58CE948A-C0A1699B44","TEST-CD3286F65B9A58CE948A-E92D4DB7BD","TEST-CD3286F65B9A58CE948A-R154-01","TEST-CD3286F65B9A58CE948A-R154-02","TEST-CD3286F65B9A58CE948A-R193-01","TEST-CD3286F65B9A58CE948A-R197-01","TEST-CD3286F65B9A58CE948A-R198-01"]
 referenced_requirement_ids: ["P015","P017","P018"]
 prior_document_sha256: "aac6b37db40f4c1f194c915e026f8308e09a1c373e7b5764ad16f724a9113f42"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "f2198cbadb656f2513b8b1700c5d4ccc672ac01735ad17d52654d1875f28a074"
+prior_msds_document_sha256: "68926dc56ba8534b381436c6d1a9a6c5db3766b5e33917ee04afb8a3df7edcbe"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-CD3286F65B9A58CE948A-E92D4DB7BD"],"verification":["TEST-CD3286F65B9A58CE948A-E92D4DB7BD"]}}
-paired_requirement_tests: [{"requirement":"REQ-CD3286F65B9A58CE948A-R154-01","test":"TEST-CD3286F65B9A58CE948A-R154-01","status":"NotRun"},{"requirement":"REQ-CD3286F65B9A58CE948A-R154-02","test":"TEST-CD3286F65B9A58CE948A-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-CD3286F65B9A58CE948A-R154-01","test":"TEST-CD3286F65B9A58CE948A-R154-01","status":"NotRun"},{"requirement":"REQ-CD3286F65B9A58CE948A-R154-02","test":"TEST-CD3286F65B9A58CE948A-R154-02","status":"NotRun"},{"requirement":"REQ-CD3286F65B9A58CE948A-R193-01","test":"TEST-CD3286F65B9A58CE948A-R193-01","status":"NotRun"},{"requirement":"REQ-CD3286F65B9A58CE948A-R197-01","test":"TEST-CD3286F65B9A58CE948A-R197-01","status":"NotRun"},{"requirement":"REQ-CD3286F65B9A58CE948A-R198-01","test":"TEST-CD3286F65B9A58CE948A-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P015 media retention, P017 replica repair and P018 protected backup."}
+r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"Owner approval exact verification-only attachment to approved BKP-CUT-V1. Actual protected restore, physical replica repair, media extraction, cryptographic digest/tag/key custody and real reader adoption remain unqualified. Rust NotRun."}
+approved_design_scopes: ["VERIFY-PROTECTED-MEDIA-CUSTODY: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/protected_media_and_replica_evidence.rs
@@ -201,3 +204,56 @@ P015/P017/P018 each preserve separate qualification; no real keys or replica wri
 **Open before D4:** Live replica repair, key custody and archive recovery evidence remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Scope payload reference, replica frontier and backup verification independently; no valid digest alone proves authorization. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [252-p015-media-payload-retention.md](../../docs/implementation/252-p015-media-payload-retention.md) · [253-p017-replica-repair-evidence.md](../../docs/implementation/253-p017-replica-repair-evidence.md) · [254-p018-portable-protected-backup.md](../../docs/implementation/254-p018-portable-protected-backup.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [421-r090-paired-interface-boundary-review.md](../../docs/implementation/421-r090-paired-interface-boundary-review.md) · [governance_authority.contract.md](governance_authority.contract.md) · [427-r096-negative-controls-and-acceptance.md](../../docs/implementation/427-r096-negative-controls-and-acceptance.md) · [430-r099-end-to-end-schedules-round-two.md](../../docs/implementation/430-r099-end-to-end-schedules-round-two.md).
+
+**REQ-CD3286F65B9A58CE948A-R193-01.** A replica repair or protected restore MUST not substitute an unrelated media revision or expand readable scope.
+
+**TEST-CD3286F65B9A58CE948A-R193-01 (NotRun; verifies REQ-CD3286F65B9A58CE948A-R193-01).** Asset A@v1 and A@v2 have distinct byte identities; hold v1 pin, simulate missing required v2 object, offer v1 digest match to a different descriptor. No v2 repair/publish success; compare exact retained identities and authorization evidence. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P015 media retention, P017 replica repair and P018 protected backup..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+One private cfg(test)-only child of crates/samueldb-backup/src/protected_cut.rs under exact default-off bkp-cut-v1 selected native library/unit invocation, relative path ../../../tests/integration/protected_media_and_replica_evidence.rs resolves to original tests/integration/protected_media_and_replica_evidence.rs. Preserve inline fixtures. No separate Cargo target, dependency or source relocation; no ordinary module or public reexport; verify future compiler unit graph and exact private path. Only same selected semantic role allowed, not feature-union; actual compile and Rust test NotRun.
+
+Positive approved protected_cut pure custody evidence planning on isolated synthetic media revision fixture. Independently expected origin asset A, revision R1, source cut C1, object ID O1 at exact original header/ciphertext-declared digest D1 and original wrapper W1; distinct R2/O2 has same opaque digest D1 (fixture metadata only, no hash claim). Complete source inventory from independent expected manifest: one exact authorized R1/O1 entry and original operation Q confirmed, source/cut matching. Expected destination isolated archive D, destination epoch3, wrapper ID WD1 bound to original O1/C1, complete verification evidence from separate synthetic cold-target authority. Call actual approved BKP-CUT-V1 protected_cut pure compare; returns positive complete custody-evidence Match for exact source/destination and member inventory, not real recoverability. Substitute R2/O2 with same supplied digest D1, keep source expected R1: mismatch/no plan. Alter destination wrapper scope/epoch or omit required cold-target proof while source wrapper still available: no match. Replace confirmed source Q with unresolved: no complete proposal. Supply independent complete two-revision fixture with both exact expected objects/wrappers to demonstrate positive coverage of N=2 and distinguish N−1 omission; result preserves source hold evidence and no actual old wrapper retirement or adoption operation. Do not run processor, actual media read, replica repair, decrypt, network or writer; parent pure library has no such edge. Independent observation verifies exact revision/identity/cut/target wrapper coverage, not raw digest or self-produced expected result. No key/credential/plaintext in fixture.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [protected_cut.contract.md](../../crates/samueldb-backup/src/protected_cut.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-backup/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-backup/src/lib.contract.md) · [252-p015-media-payload-retention.md](../../docs/implementation/252-p015-media-payload-retention.md) · [253-p017-replica-repair-evidence.md](../../docs/implementation/253-p017-replica-repair-evidence.md) · [254-p018-portable-protected-backup.md](../../docs/implementation/254-p018-portable-protected-backup.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md).
+
+**REQ-CD3286F65B9A58CE948A-R197-01.** Verification MUST exercise actual approved protected-cut custody matcher for exact synthetic media revisions and original destination evidence, not infer repair from equal digest.
+
+**TEST-CD3286F65B9A58CE948A-R197-01 (NotRun; verifies REQ-CD3286F65B9A58CE948A-R197-01).** PC01 exact R1/O1 with cold WD1 positive Match; PC02 same-digest R2/O2 mismatch; PC03 foreign/missing cold proof or unresolved Q; PC04 complete N=2 positive vs missing last wrapper. Actual Rust NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner approval pending; runtime NotRun.
+
+**Remaining gate:** Owner approval exact verification-only attachment to approved BKP-CUT-V1. Actual protected restore, physical replica repair, media extraction, cryptographic digest/tag/key custody and real reader adoption remain unqualified. Rust NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion tests/integration/protected_media_and_replica_evidence.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): VERIFY-PROTECTED-MEDIA-CUSTODY. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-CD3286F65B9A58CE948A-R198-01.** Preserve exact approved role tests/integration/protected_media_and_replica_evidence.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-CD3286F65B9A58CE948A-R198-01 (NotRun; verifies REQ-CD3286F65B9A58CE948A-R198-01).** RV198-APPROVAL: compare exact tests/integration/protected_media_and_replica_evidence.contract.md membership and scope VERIFY-PROTECTED-MEDIA-CUSTODY with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-7ED55178AD1D55501476"
 title: "Contract: tests/integration/repartitioning_maintenance_and_signals.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/repartitioning_maintenance_and_signals.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-7ED55178AD1D55501476-R154-01","REQ-7ED55178AD1D55501476-R154-02"]
-test_ids: ["TEST-7ED55178AD1D55501476-440AC05233","TEST-7ED55178AD1D55501476-C0A1699B44","TEST-7ED55178AD1D55501476-E92D4DB7BD","TEST-7ED55178AD1D55501476-R154-01","TEST-7ED55178AD1D55501476-R154-02"]
+requirement_ids: ["REQ-7ED55178AD1D55501476-R154-01","REQ-7ED55178AD1D55501476-R154-02","REQ-7ED55178AD1D55501476-R193-01","REQ-7ED55178AD1D55501476-R196-01","REQ-7ED55178AD1D55501476-R197-01"]
+test_ids: ["TEST-7ED55178AD1D55501476-440AC05233","TEST-7ED55178AD1D55501476-C0A1699B44","TEST-7ED55178AD1D55501476-E92D4DB7BD","TEST-7ED55178AD1D55501476-R154-01","TEST-7ED55178AD1D55501476-R154-02","TEST-7ED55178AD1D55501476-R193-01","TEST-7ED55178AD1D55501476-R196-01","TEST-7ED55178AD1D55501476-R197-01"]
 referenced_requirement_ids: ["P075","P076","P077"]
 prior_document_sha256: "ed15febbc7b8d581e2577f67b13896fa5ce0263e234556243e47accdc7028133"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "6ccf47188e4fcb22446dfd4b1e1d52fac0684b002a835245a6f187a180c67545"
+prior_msds_document_sha256: "0f52f8645d4af7a6dae344d6e9812731c1eea3aebd625f83c07b997b6d792655"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-7ED55178AD1D55501476-E92D4DB7BD"],"verification":["TEST-7ED55178AD1D55501476-E92D4DB7BD"]}}
-paired_requirement_tests: [{"requirement":"REQ-7ED55178AD1D55501476-R154-01","test":"TEST-7ED55178AD1D55501476-R154-01","status":"NotRun"},{"requirement":"REQ-7ED55178AD1D55501476-R154-02","test":"TEST-7ED55178AD1D55501476-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-7ED55178AD1D55501476-R154-01","test":"TEST-7ED55178AD1D55501476-R154-01","status":"NotRun"},{"requirement":"REQ-7ED55178AD1D55501476-R154-02","test":"TEST-7ED55178AD1D55501476-R154-02","status":"NotRun"},{"requirement":"REQ-7ED55178AD1D55501476-R193-01","test":"TEST-7ED55178AD1D55501476-R193-01","status":"NotRun"},{"requirement":"REQ-7ED55178AD1D55501476-R196-01","test":"TEST-7ED55178AD1D55501476-R196-01","status":"NotRun"},{"requirement":"REQ-7ED55178AD1D55501476-R197-01","test":"TEST-7ED55178AD1D55501476-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P075–P077 qualified placement/repartition, signals and maintenance controllers."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"actual repartitioning/placement/maintenance held."}
+approved_design_scopes: ["VERIFY-REPARTITIONING_MAINTENANCE_AND_SIGNALS: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/repartitioning_maintenance_and_signals.rs
@@ -201,3 +204,54 @@ Later distributed maintenance. Existing profile and authority gates remain contr
 **Open before D4:** Execute the specific paired fixtures under the named profile and retain independently verified owner/source evidence. Existing runtime acceptance and qualification remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Keep advisory signal, approved plan and actual data-placement state independent. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [242-p075-adaptive-repartitioning.md](../../docs/implementation/242-p075-adaptive-repartitioning.md) · [243-p076-anomaly-classification.md](../../docs/implementation/243-p076-anomaly-classification.md) · [244-p077-maintenance-controller.md](../../docs/implementation/244-p077-maintenance-controller.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [423-r092-paired-admission-and-retirement-review.md](../../docs/implementation/423-r092-paired-admission-and-retirement-review.md) · [replica_failure.contract.md](../fault/replica_failure.contract.md) · [428-r097-complete-acceptance-inventory.md](../../docs/implementation/428-r097-complete-acceptance-inventory.md) · [432-r101-end-to-end-schedules-round-four.md](../../docs/implementation/432-r101-end-to-end-schedules-round-four.md).
+
+**REQ-7ED55178AD1D55501476-R193-01.** An anomaly classification MUST NOT itself activate repartition, and maintenance must not cross generation fence.
+
+**TEST-7ED55178AD1D55501476-R193-01 (NotRun; verifies REQ-7ED55178AD1D55501476-R193-01).** Synthetic shard S g=1, signal elevated load, compute proposed split. Change to g=2 before execution and compare zero cutover effects and unchanged g=2; classified signal retained as advisory old observation. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P075–P077 qualified placement/repartition, signals and maintenance controllers..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+ADVISORY-LOCAL1 synthetic complete split coverage and maintenance capacity proposals, no action. New independently proposed verification-only attachment: existing source tests/integration/repartitioning_maintenance_and_signals.rs as one private child module of crates/samueldb-adaptive/src/lib.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector adaptive-local1 (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/integration/repartitioning_maintenance_and_signals.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-adaptive/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-adaptive/src/lib.contract.md).
+
+**REQ-7ED55178AD1D55501476-R196-01.** Complete nonoverlapping coverage and independent capacity MUST permit only candidate metadata, never route or maintenance effect.
+
+**TEST-7ED55178AD1D55501476-R196-01 (NotRun; verifies REQ-7ED55178AD1D55501476-R196-01).** NotRun: AL11 old [0,10), new [0,4),[4,10) qualifies complete proof; [0,4),[5,10) gap or [0,5),[4,10) overlap refuses. AL14 requests7+6 available10 not jointly eligible; available13 only proposed set. Independent interval union and exact capacity sum. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** actual repartitioning/placement/maintenance held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/repartitioning_maintenance_and_signals.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-REPARTITIONING_MAINTENANCE_AND_SIGNALS. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-7ED55178AD1D55501476-R197-01.** Preserve exact approved role tests/integration/repartitioning_maintenance_and_signals.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-7ED55178AD1D55501476-R197-01 (NotRun; verifies REQ-7ED55178AD1D55501476-R197-01).** RV197-APPROVAL: compare exact tests/integration/repartitioning_maintenance_and_signals.contract.md membership and scope VERIFY-REPARTITIONING_MAINTENANCE_AND_SIGNALS with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

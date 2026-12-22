@@ -3,8 +3,8 @@ document_id: "SDB-DOC-922C37F97A227EE85ECA"
 title: "Rust contract: crates/samueldb-migration/src/portable_archive.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 173
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-migration/src/portable_archive.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/migration.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-922C37F97A227EE85ECA-813FFB0E44","REQ-922C37F97A227EE85ECA-6D2BA34116","REQ-922C37F97A227EE85ECA-R152-01","REQ-922C37F97A227EE85ECA-R152-02","REQ-922C37F97A227EE85ECA-R173-01"]
-test_ids: ["TEST-922C37F97A227EE85ECA-A2E94225D0","TEST-922C37F97A227EE85ECA-FEAEA5B23F","TEST-922C37F97A227EE85ECA-66BC268FF8","TEST-922C37F97A227EE85ECA-R152-01","TEST-922C37F97A227EE85ECA-R152-02","TEST-922C37F97A227EE85ECA-R173-01"]
+requirement_ids: ["REQ-922C37F97A227EE85ECA-813FFB0E44","REQ-922C37F97A227EE85ECA-6D2BA34116","REQ-922C37F97A227EE85ECA-R152-01","REQ-922C37F97A227EE85ECA-R152-02","REQ-922C37F97A227EE85ECA-R173-01","REQ-922C37F97A227EE85ECA-R193-01","REQ-922C37F97A227EE85ECA-R196-01","REQ-922C37F97A227EE85ECA-R197-01"]
+test_ids: ["TEST-922C37F97A227EE85ECA-A2E94225D0","TEST-922C37F97A227EE85ECA-FEAEA5B23F","TEST-922C37F97A227EE85ECA-66BC268FF8","TEST-922C37F97A227EE85ECA-R152-01","TEST-922C37F97A227EE85ECA-R152-02","TEST-922C37F97A227EE85ECA-R173-01","TEST-922C37F97A227EE85ECA-R193-01","TEST-922C37F97A227EE85ECA-R196-01","TEST-922C37F97A227EE85ECA-R197-01"]
 referenced_requirement_ids: ["F61","F64"]
 prior_document_sha256: "8dafb4813d7d2aa2adbcc04c77b24ba3efca69abee17b984767aa13a354363dc"
 source_revision: "Rev145"
-coverage_status: "R173 AP1 structural verification and closed-scope evidence; exact wire/build registry held"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "e569dd4ca701cdd656d4325f0203ea245ecab251eca097a87083e966f36b0bf4"
+prior_msds_document_sha256: "c981d908c77c67a7b803117356d20fec5a4e6644fc8d10d9bfc77b79e87fe04a"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-922C37F97A227EE85ECA-813FFB0E44","REQ-922C37F97A227EE85ECA-6D2BA34116"],"dependency":["TEST-922C37F97A227EE85ECA-66BC268FF8"],"verification":["TEST-922C37F97A227EE85ECA-66BC268FF8"]}}
-paired_requirement_tests: [{"requirement":"REQ-922C37F97A227EE85ECA-R152-01","test":"TEST-922C37F97A227EE85ECA-R152-01","status":"NotRun"},{"requirement":"REQ-922C37F97A227EE85ECA-R152-02","test":"TEST-922C37F97A227EE85ECA-R152-02","status":"NotRun"},{"requirement":"REQ-922C37F97A227EE85ECA-R173-01","test":"TEST-922C37F97A227EE85ECA-R173-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-922C37F97A227EE85ECA-R152-01","test":"TEST-922C37F97A227EE85ECA-R152-01","status":"NotRun"},{"requirement":"REQ-922C37F97A227EE85ECA-R152-02","test":"TEST-922C37F97A227EE85ECA-R152-02","status":"NotRun"},{"requirement":"REQ-922C37F97A227EE85ECA-R173-01","test":"TEST-922C37F97A227EE85ECA-R173-01","status":"NotRun"},{"requirement":"REQ-922C37F97A227EE85ECA-R193-01","test":"TEST-922C37F97A227EE85ECA-R193-01","status":"NotRun"},{"requirement":"REQ-922C37F97A227EE85ECA-R196-01","test":"TEST-922C37F97A227EE85ECA-R196-01","status":"NotRun"},{"requirement":"REQ-922C37F97A227EE85ECA-R197-01","test":"TEST-922C37F97A227EE85ECA-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact qualified source/target mapping registry, selected migration mode and fenced publication/recovery profile still require closure. Public AP1 exact registered literal/member schemas, container, logical root and authority coverage remain unresolved. Private U1-F is not this crate activation."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure independent movement-plan scope approval pending. Actual AP1 typed import, destination publication, writer fence/reverse operational history held."}
+approved_design_scopes: ["MIG-MOVEPLAN-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-migration/src/portable_archive.rs
@@ -225,3 +228,54 @@ Controlling design references: [25-independent-archive-reader.md](../../../docs/
 **TEST-922C37F97A227EE85ECA-R173-01 (NotRun; verifies REQ-922C37F97A227EE85ECA-R173-01).** NotRun: A closed archive lists verified member bytes with an unsupported semantic codec. Retain structural result, no typed rows, import mapping, write handle or provenance qualification.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Distinguish byte capture, admitted structural inventory and typed logical transfer proposal. A structural AP1 report is inert; exact source scope and full owner-validated source type/row/receipt mappings are independent prerequisites for logical comparison or import. Unavailable codec is not an empty member. B1/H1 read-only inspection does not grant the authority to build a writable source or target.
+
+Controlling design references: [migration.md](../../../docs/implementation/crates/migration.md) · [25-independent-archive-reader.md](../../../docs/implementation/25-independent-archive-reader.md) · [27-portability-conformance-and-vectors.md](../../../docs/implementation/27-portability-conformance-and-vectors.md) · [11-backup-migration-ops.md](../../../docs/implementation/11-backup-migration-ops.md) · [validator.contract.md](validator.contract.md).
+
+**REQ-922C37F97A227EE85ECA-R193-01.** Portable archive transfer MUST preserve unsupported or unexamined semantics as unavailable, not complete or empty, and MUST NOT authorize import from byte-only proof.
+
+**TEST-922C37F97A227EE85ECA-R193-01 (NotRun; verifies REQ-922C37F97A227EE85ECA-R193-01).** Feed a fully verified private U1 synthetic opaque member, then ask for logical row import. Report unavailable logical mapping and zero target writer dispatch. Give a qualified public byte extent without typed registry: same non-import outcome without assuming corruption.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Exact qualified source/target mapping registry, selected migration mode and fenced publication/recovery profile still require closure. Public AP1 exact registered literal/member schemas, container, logical root and authority coverage remain unresolved. Private U1-F is not this crate activation..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Positive pure movement inventory plan over independently admitted structural archive evidence from exact approved profile, source/cut/schema/scope and expected role descriptors; caller supplies immutable original ordered role, digest and length inventory plus independently authorized destination scope and exact supported format role. This module never verifies hashes or trusts archive-supplied assertions, and no direct archive-format edge allowed by ceiling. Compare complete expected source inventory and projected structural evidence for exact matching identity/role/length/digest, one-to-one ordered rows, simultaneous EOF; build private destination transfer inventory of the exact original descriptor identities and proposed authorized mapped scope (distinct origin). No decoded data, typed schema or import/restore; typed unavailable explicit. Caller supplies preheld fixed vector capacity, no allocation; finite work metered, incomplete input no complete plan. Structural evidence produces positive inert transfer proposal only, not public typed equivalence, backup/persistent authority or real transfer. If profile unapproved or structural-only role unsupported, refuse before proposal.
+
+Controlling design references: [migration.md](../../../docs/implementation/crates/migration.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [25-independent-archive-reader.md](../../../docs/implementation/25-independent-archive-reader.md) · [lib.contract.md](../../samueldb-archive-format/src/lib.contract.md) · [lib.contract.md](lib.contract.md).
+
+**REQ-922C37F97A227EE85ECA-R196-01.** Portable movement planner MUST positively match complete externally admitted inert structural inventory to independently authorized transfer proposal, without granting typed import or rehashing/substituting source.
+
+**TEST-922C37F97A227EE85ECA-R196-01 (NotRun; verifies REQ-922C37F97A227EE85ECA-R196-01).** MM-02: expected two companion role digests/lengths same complete source context and admitted destination → exact two-entry private transfer proposal; changed digest/role or source scope incomplete/mismatch. No target effects. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure independent movement-plan scope approval pending. Actual AP1 typed import, destination publication, writer fence/reverse operational history held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-migration/src/portable_archive.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): MIG-MOVEPLAN-V1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [migration.md](../../../docs/implementation/crates/migration.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-922C37F97A227EE85ECA-R197-01.** Preserve exact approved role crates/samueldb-migration/src/portable_archive.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-922C37F97A227EE85ECA-R197-01 (NotRun; verifies REQ-922C37F97A227EE85ECA-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-migration/src/portable_archive.contract.md membership and scope MIG-MOVEPLAN-V1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

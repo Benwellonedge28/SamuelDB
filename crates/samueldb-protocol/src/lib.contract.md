@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D015C2839249A9909A55"
 title: "Rust contract: crates/samueldb-protocol/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-protocol/src/lib.rs"
@@ -15,17 +15,22 @@ parent_contract: "docs/implementation/crates/protocol.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D015C2839249A9909A55-813FFB0E44","REQ-D015C2839249A9909A55-6D2BA34116","REQ-D015C2839249A9909A55-R154-01","REQ-D015C2839249A9909A55-R154-02"]
-test_ids: ["TEST-D015C2839249A9909A55-A2E94225D0","TEST-D015C2839249A9909A55-E3641F06A0","TEST-D015C2839249A9909A55-3C46EDE415","TEST-D015C2839249A9909A55-R154-01","TEST-D015C2839249A9909A55-R154-02"]
+requirement_ids: ["REQ-D015C2839249A9909A55-813FFB0E44","REQ-D015C2839249A9909A55-6D2BA34116","REQ-D015C2839249A9909A55-R154-01","REQ-D015C2839249A9909A55-R154-02","REQ-D015C2839249A9909A55-R193-01","REQ-D015C2839249A9909A55-R194-01","REQ-D015C2839249A9909A55-R195-01","REQ-D015C2839249A9909A55-R195-02","REQ-D015C2839249A9909A55-R196-01"]
+test_ids: ["TEST-D015C2839249A9909A55-A2E94225D0","TEST-D015C2839249A9909A55-E3641F06A0","TEST-D015C2839249A9909A55-3C46EDE415","TEST-D015C2839249A9909A55-R154-01","TEST-D015C2839249A9909A55-R154-02","TEST-D015C2839249A9909A55-R193-01","TEST-D015C2839249A9909A55-R194-01","TEST-D015C2839249A9909A55-R195-01","TEST-D015C2839249A9909A55-R195-02","TEST-D015C2839249A9909A55-R196-01"]
 referenced_requirement_ids: ["F24","F25","F54"]
 prior_document_sha256: "13aafa4a5119f173be3612492004669a3ece56208fa0950d3db4eb3d26d45cda"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "e949534e2b4ae7b1a5bb110b66ec16828c55e003453295c10ab9bc60e0117e7d"
+prior_msds_document_sha256: "b0b0057d7f93692d8adbdac88ba8439fc9de9696b5190f41d0fdcf1107cedd47"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-D015C2839249A9909A55-813FFB0E44","REQ-D015C2839249A9909A55-6D2BA34116"],"dependency":["TEST-D015C2839249A9909A55-3C46EDE415"],"verification":["TEST-D015C2839249A9909A55-3C46EDE415"]}}
-paired_requirement_tests: [{"requirement":"REQ-D015C2839249A9909A55-R154-01","test":"TEST-D015C2839249A9909A55-R154-01","status":"NotRun"},{"requirement":"REQ-D015C2839249A9909A55-R154-02","test":"TEST-D015C2839249A9909A55-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D015C2839249A9909A55-R154-01","test":"TEST-D015C2839249A9909A55-R154-01","status":"NotRun"},{"requirement":"REQ-D015C2839249A9909A55-R154-02","test":"TEST-D015C2839249A9909A55-R154-02","status":"NotRun"},{"requirement":"REQ-D015C2839249A9909A55-R193-01","test":"TEST-D015C2839249A9909A55-R193-01","status":"NotRun"},{"requirement":"REQ-D015C2839249A9909A55-R194-01","test":"TEST-D015C2839249A9909A55-R194-01","status":"NotRun"},{"requirement":"REQ-D015C2839249A9909A55-R195-01","test":"TEST-D015C2839249A9909A55-R195-01","status":"NotRun"},{"requirement":"REQ-D015C2839249A9909A55-R195-02","test":"TEST-D015C2839249A9909A55-R195-02","status":"NotRun"},{"requirement":"REQ-D015C2839249A9909A55-R196-01","test":"TEST-D015C2839249A9909A55-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact public visibility, approved W1 module selection and protected adapter qualification remain open."}
+r194_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit","remaining_gate":"Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun"}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["W1-INERT0: D4 scoped; runtime NotRun"]
+r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 ---
 
 # Rust contract: crates/samueldb-protocol/src/lib.rs
@@ -222,3 +227,92 @@ Only the existing protocol owner scope and actually qualified profile; no extra 
 **Open before D4:** Implementation, activated feature graph and conformance evidence remain unverified; do not infer D4 from these documentary acceptance criteria.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Expose inert frame/envelope validation separately from live session-bound message admission; private parser state never represents authorization. Qualified profile supplied explicitly; no hidden TLS downgrade or cross-version fallback if adapter unavailable.
+
+Readiness: targeted design refinement only. Exact public visibility, approved W1 module selection and protected adapter qualification remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [10-wire-sdk-and-studio.md](../../../docs/implementation/10-wire-sdk-and-studio.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [186-w1-bounded-typed-frames.md](../../../docs/implementation/186-w1-bounded-typed-frames.md).
+
+**REQ-D015C2839249A9909A55-R193-01.** Protocol façade MUST make successful codec/frame inspection insufficient to create an authenticated dispatch token.
+
+**TEST-D015C2839249A9909A55-R193-01 (NotRun; verifies REQ-D015C2839249A9909A55-R193-01).** Decode complete valid W1 Hello/Request fixtures outside session; inspection returns only inert representation, dispatch inaccessible or refuses absent current session.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact public visibility, approved W1 module selection and protected adapter qualification remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+W1-INERT0 facet exposes only InspectExactFrame and ChooseFixtureBundle (abstract Rust-only signature labels) with borrowed original input, explicit synthetic context, live exclusive Resource RequestGrant and native inert typed outcome. The raw frame view lifetime cannot outlive the original immutable slice; selected bundle view cannot outlive frozen registry. No authority-bearing result constructor, no typed Hello/Chosen conversion, no session/admission/codec/handshake entry, no data-provider callback or implicit second phase. Inputs are already admitted synthetic fixture memory; this façade creates no grant or backing, and respects Resource-owned checked work consumption. Feature off keeps these entry points absent; selected default-off cell has no broad-service exports or stubs.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [framing.contract.md](framing.contract.md) · [message.contract.md](message.contract.md) · [negotiation.contract.md](negotiation.contract.md) · [version.contract.md](version.contract.md) · [error.contract.md](error.contract.md) · [admission.contract.md](../../samueldb-resource/src/admission.contract.md) · [reservation.contract.md](../../samueldb-resource/src/reservation.contract.md).
+
+**REQ-D015C2839249A9909A55-R194-01.** The fixture façade MUST expose borrowed structural values and inert selection only, preserving original backing lifetime and excluding authority-bearing or dispatch methods.
+
+**TEST-D015C2839249A9909A55-R194-01 (NotRun; verifies REQ-D015C2839249A9909A55-R194-01).** WI-07: inspect attempted calls to authentication/Request routing and direct W1 codec under selected cell: unavailable; returned FrameView cannot outlive immutable original bytes. Actual Rust visibility/lifetime checks NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit.
+
+**Remaining gate:** Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion crates/samueldb-protocol/src/lib.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): W1-INERT0. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md).
+
+**REQ-D015C2839249A9909A55-R195-01.** Preserve the approved role boundary for W1-INERT0; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-D015C2839249A9909A55-R195-01 (NotRun; verifies REQ-D015C2839249A9909A55-R195-01).** RV195-APPROVAL-lib.contract.md: verify this exact role against Rev194 scope membership W1-INERT0; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Expose only fixture handshake transition on this separate selector; no W1-INERT0 automatic feature union or live credentials/authorization.
+
+Scoped only to W1-HSSTEP0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [185-w1-authenticated-session-binding.md](../../../docs/implementation/185-w1-authenticated-session-binding.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md).
+
+**REQ-D015C2839249A9909A55-R195-02.** Handshake fixture facade MUST not yield actual session or grant.
+
+**TEST-D015C2839249A9909A55-R195-02 (NotRun; verifies REQ-D015C2839249A9909A55-R195-02).** HS0-01 valid fixture auth yields SessionBoundCandidate only.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Expose InspectTypedHello and EncodeTypedHello only under separate w1-hello-codec0-reference; original borrowed frame view and exact owner typed metadata, no live negotiation or session/token, no W1-INERT0/handshake union.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md) · [20-format-and-wire-registries.md](../../../docs/implementation/20-format-and-wire-registries.md) · [codec.contract.md](codec.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md).
+
+**REQ-D015C2839249A9909A55-R196-01.** Typed Hello facade MUST not expose generic W1 decode/session authority.
+
+**TEST-D015C2839249A9909A55-R196-01 (NotRun; verifies REQ-D015C2839249A9909A55-R196-01).** HC0-05 successful typed Hello cannot issue Chosen or open connection.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation.
+
+**Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

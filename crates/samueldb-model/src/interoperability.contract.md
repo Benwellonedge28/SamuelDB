@@ -3,8 +3,8 @@ document_id: "SDB-DOC-827E8B04E7DE42246649"
 title: "Rust contract: crates/samueldb-model/src/interoperability.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/interoperability.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-827E8B04E7DE42246649-C6867AC191","REQ-827E8B04E7DE42246649-7DB322AFFE","REQ-827E8B04E7DE42246649-R153-01","REQ-827E8B04E7DE42246649-R153-02","REQ-827E8B04E7DE42246649-R165-01"]
-test_ids: ["TEST-827E8B04E7DE42246649-1190F25CA0","TEST-827E8B04E7DE42246649-E2DCB101A1","TEST-827E8B04E7DE42246649-C887F60636","TEST-827E8B04E7DE42246649-R153-01","TEST-827E8B04E7DE42246649-R153-02","TEST-827E8B04E7DE42246649-R165-01"]
+requirement_ids: ["REQ-827E8B04E7DE42246649-C6867AC191","REQ-827E8B04E7DE42246649-7DB322AFFE","REQ-827E8B04E7DE42246649-R153-01","REQ-827E8B04E7DE42246649-R153-02","REQ-827E8B04E7DE42246649-R165-01","REQ-827E8B04E7DE42246649-R193-01","REQ-827E8B04E7DE42246649-R196-01","REQ-827E8B04E7DE42246649-R197-01"]
+test_ids: ["TEST-827E8B04E7DE42246649-1190F25CA0","TEST-827E8B04E7DE42246649-E2DCB101A1","TEST-827E8B04E7DE42246649-C887F60636","TEST-827E8B04E7DE42246649-R153-01","TEST-827E8B04E7DE42246649-R153-02","TEST-827E8B04E7DE42246649-R165-01","TEST-827E8B04E7DE42246649-R193-01","TEST-827E8B04E7DE42246649-R196-01","TEST-827E8B04E7DE42246649-R197-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P096","P097","P099"]
 prior_document_sha256: "6ad81082103b24a261facae576442829d2afd08594836ed94dfe5bcd65a259b7"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "88f3453b20f1001b030e0f57ee1993f0142342d91c4d64bea9edecfe7fe3c09f"
+prior_msds_document_sha256: "e91e227e1a68eaf136d8da2e27908e028836554d9f1adebdcfef9261999e83c4"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-827E8B04E7DE42246649-C6867AC191","REQ-827E8B04E7DE42246649-7DB322AFFE"],"dependency":["TEST-827E8B04E7DE42246649-C887F60636"],"verification":["TEST-827E8B04E7DE42246649-C887F60636"]}}
-paired_requirement_tests: [{"requirement":"REQ-827E8B04E7DE42246649-R153-01","test":"TEST-827E8B04E7DE42246649-R153-01","status":"NotRun"},{"requirement":"REQ-827E8B04E7DE42246649-R153-02","test":"TEST-827E8B04E7DE42246649-R153-02","status":"NotRun"},{"requirement":"REQ-827E8B04E7DE42246649-R165-01","test":"TEST-827E8B04E7DE42246649-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-827E8B04E7DE42246649-R153-01","test":"TEST-827E8B04E7DE42246649-R153-01","status":"NotRun"},{"requirement":"REQ-827E8B04E7DE42246649-R153-02","test":"TEST-827E8B04E7DE42246649-R153-02","status":"NotRun"},{"requirement":"REQ-827E8B04E7DE42246649-R165-01","test":"TEST-827E8B04E7DE42246649-R165-01","status":"NotRun"},{"requirement":"REQ-827E8B04E7DE42246649-R193-01","test":"TEST-827E8B04E7DE42246649-R193-01","status":"NotRun"},{"requirement":"REQ-827E8B04E7DE42246649-R196-01","test":"TEST-827E8B04E7DE42246649-R196-01","status":"NotRun"},{"requirement":"REQ-827E8B04E7DE42246649-R197-01","test":"TEST-827E8B04E7DE42246649-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Qualified cross-model conversion and joint transaction profile"}
+r196_review: {"disposition":"Positive narrow typed synthetic scope candidate; no live authority","remaining_gate":"Owner approval of exact MODEL-QDATA1-histogram-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded."}
+approved_design_scopes: ["MODEL-QDATA1-histogram-pure: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-model/src/interoperability.rs
@@ -258,3 +261,54 @@ Controlling design references: [120-sdl-g1-property-graph-profile.md](../../../d
 **TEST-827E8B04E7DE42246649-R165-01 (NotRun; verifies REQ-827E8B04E7DE42246649-R165-01).** NotRun: Projection converts typed doc into permitted flattened output that omits a key; inverse lacks lossless null/missing qualification and refuses without creating values.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Map shared typed representation by stable model/field identity and version, not display value. Cross-model stage carries all dependencies to shared transaction; unsupported conversion creates no staged write. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../docs/implementation/crates/model.md) · [304-p097-hdl-immutable-waveform-index.md](../../../docs/implementation/304-p097-hdl-immutable-waveform-index.md) · [303-p096-quantum-data-descriptors.md](../../../docs/implementation/303-p096-quantum-data-descriptors.md) · [F15.md](../../../docs/implementation/features/F15.md) · [F16.md](../../../docs/implementation/features/F16.md).
+
+**REQ-827E8B04E7DE42246649-R193-01.** Map shared typed representation by stable model/field identity and version, not display value; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-827E8B04E7DE42246649-R193-01 (NotRun; verifies REQ-827E8B04E7DE42246649-R193-01).** Row reference points to graph node with same display name as replacement but different ID; no identity substitute; abort leaves both original states.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Qualified cross-model conversion and joint transaction profile.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Validate exact QDATA1 typed inert measured-bit histogram fixture, strict binary key width/byte order, distinct logical wire IDs, exact positive counts and total sum, preserve revision/provenance without device or generic conversion semantics. Positive synthetic fully supplied immutable fixture validation or proposal only. Exact typed descriptor and checked resource grant, no actual authorization, provider, source read, transaction, digest authentication, simulator, actuator or public effect. Validate all required fixture input and preserve exact owner typed scalar/context and stable identities; immutable source, fallible bounded output/scratch charged through existing Core-mediated original Resource custody; refusal on malformed, incompatible, omitted required evidence or work failure. Actual source/build/runtime NotRun.
+
+Controlling design references: [model.md](../../../docs/implementation/crates/model.md) · [303-p096-quantum-data-descriptors.md](../../../docs/implementation/303-p096-quantum-data-descriptors.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md).
+
+**REQ-827E8B04E7DE42246649-R196-01.** The interoperability role MUST implement its exact positive fixture contract while excluding live authority.
+
+**TEST-827E8B04E7DE42246649-R196-01 (NotRun; verifies REQ-827E8B04E7DE42246649-R196-01).** 01:2,10:1 on [a,b] validates total3; same bins total4 refuses. Changing wire order changes descriptor and correspondence, not silent remapping. Actual verification NotRun.
+
+**Design handoff disposition:** Positive narrow typed synthetic scope candidate; no live authority.
+
+**Remaining gate:** Owner approval of exact MODEL-QDATA1-histogram-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-model/src/interoperability.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): MODEL-QDATA1-histogram-pure. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-827E8B04E7DE42246649-R197-01.** Preserve exact approved role crates/samueldb-model/src/interoperability.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-827E8B04E7DE42246649-R197-01 (NotRun; verifies REQ-827E8B04E7DE42246649-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-model/src/interoperability.contract.md membership and scope MODEL-QDATA1-histogram-pure with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

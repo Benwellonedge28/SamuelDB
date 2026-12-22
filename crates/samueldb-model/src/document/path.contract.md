@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B8B695C9B8126A8107E8"
 title: "Rust contract: crates/samueldb-model/src/document/path.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 8
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/document/path.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B8B695C9B8126A8107E8-9E73E878F3","REQ-B8B695C9B8126A8107E8-53D0C7ED15","REQ-B8B695C9B8126A8107E8-R153-01","REQ-B8B695C9B8126A8107E8-R153-02","REQ-B8B695C9B8126A8107E8-R165-01"]
-test_ids: ["TEST-B8B695C9B8126A8107E8-2B1D6194EB","TEST-B8B695C9B8126A8107E8-1407B53B47","TEST-B8B695C9B8126A8107E8-97D40E00E0","TEST-B8B695C9B8126A8107E8-R153-01","TEST-B8B695C9B8126A8107E8-R153-02","TEST-B8B695C9B8126A8107E8-R165-01"]
+requirement_ids: ["REQ-B8B695C9B8126A8107E8-9E73E878F3","REQ-B8B695C9B8126A8107E8-53D0C7ED15","REQ-B8B695C9B8126A8107E8-R153-01","REQ-B8B695C9B8126A8107E8-R153-02","REQ-B8B695C9B8126A8107E8-R165-01","REQ-B8B695C9B8126A8107E8-R193-01","REQ-B8B695C9B8126A8107E8-R195-01","REQ-B8B695C9B8126A8107E8-R196-01","REQ-B8B695C9B8126A8107E8-R197-01"]
+test_ids: ["TEST-B8B695C9B8126A8107E8-2B1D6194EB","TEST-B8B695C9B8126A8107E8-1407B53B47","TEST-B8B695C9B8126A8107E8-97D40E00E0","TEST-B8B695C9B8126A8107E8-R153-01","TEST-B8B695C9B8126A8107E8-R153-02","TEST-B8B695C9B8126A8107E8-R165-01","TEST-B8B695C9B8126A8107E8-R193-01","TEST-B8B695C9B8126A8107E8-R195-01","TEST-B8B695C9B8126A8107E8-R196-01","TEST-B8B695C9B8126A8107E8-R197-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39"]
 prior_document_sha256: "bd0119150caf66f6555bf33a5a282d0d873806297783187048b27f608807a365"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "ba0a86619aa58229957349fcc87e0a0180412eda3c07e8a8976b4234bae9d386"
+prior_msds_document_sha256: "bbb53b0dfc105fe1667820861087213d530f04316ffcf661443ef51761e07600"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-B8B695C9B8126A8107E8-9E73E878F3","REQ-B8B695C9B8126A8107E8-53D0C7ED15"],"dependency":["TEST-B8B695C9B8126A8107E8-97D40E00E0"],"verification":["TEST-B8B695C9B8126A8107E8-97D40E00E0"]}}
-paired_requirement_tests: [{"requirement":"REQ-B8B695C9B8126A8107E8-R153-01","test":"TEST-B8B695C9B8126A8107E8-R153-01","status":"NotRun"},{"requirement":"REQ-B8B695C9B8126A8107E8-R153-02","test":"TEST-B8B695C9B8126A8107E8-R153-02","status":"NotRun"},{"requirement":"REQ-B8B695C9B8126A8107E8-R165-01","test":"TEST-B8B695C9B8126A8107E8-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B8B695C9B8126A8107E8-R153-01","test":"TEST-B8B695C9B8126A8107E8-R153-01","status":"NotRun"},{"requirement":"REQ-B8B695C9B8126A8107E8-R153-02","test":"TEST-B8B695C9B8126A8107E8-R153-02","status":"NotRun"},{"requirement":"REQ-B8B695C9B8126A8107E8-R165-01","test":"TEST-B8B695C9B8126A8107E8-R165-01","status":"NotRun"},{"requirement":"REQ-B8B695C9B8126A8107E8-R193-01","test":"TEST-B8B695C9B8126A8107E8-R193-01","status":"NotRun"},{"requirement":"REQ-B8B695C9B8126A8107E8-R195-01","test":"TEST-B8B695C9B8126A8107E8-R195-01","status":"NotRun"},{"requirement":"REQ-B8B695C9B8126A8107E8-R196-01","test":"TEST-B8B695C9B8126A8107E8-R196-01","status":"NotRun"},{"requirement":"REQ-B8B695C9B8126A8107E8-R197-01","test":"TEST-B8B695C9B8126A8107E8-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"SDL-D1 path presence and descriptor/authorization semantics"}
+r195_review: {"disposition":"Proposed design and positive fixture; held below scoped D4 because nested Types representation is not qualified.","remaining_gate":"Nested Document descriptor and actual recursive map/array/composite value carrier not qualified under G1-V Types. Explicit separate Types→Model owner interface, type graph and borrowed/owned nested shape coverage needed before DOC1-path can close."}
+r196_review: {"disposition":"Positive narrow typed fixture design, no actual implementation or live provider/authority","remaining_gate":"Explicit approval of exact MODEL-DOC1-path-pure typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified."}
+approved_design_scopes: ["MODEL-DOC1-path-pure: D4 scoped; runtime NotRun","QUERY-DOC1-path-fixture: D4 scoped; runtime NotRun","MODEL-DOC1-set-proposal: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-model/src/document/path.rs
@@ -244,3 +248,76 @@ Controlling design references: [136-sdl-d1-document-and-hierarchy-profile.md](..
 **TEST-B8B695C9B8126A8107E8-R165-01 (NotRun; verifies REQ-B8B695C9B8126A8107E8-R165-01).** NotRun: Member '0' on a map returns present NULL; Index 0 on that same map refuses wrong container; absent sibling returns Missing, without creating containers.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Walk only authorized descriptor-qualified steps. Track whether an intermediate container is legitimately absent or null, or present and malformed. A qualified descendant behind an absent/nullable parent yields Missing according to SDL-D1 even when that child is required on a present object; a required child missing from a present object is integrity failure. Out-of-range legal array index yields Missing. Explicit terminal Null remains distinct. Test requested sibling paths independently and preserve the same pinned descriptor and source.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [140-sdl-document-kv-fixtures-and-paths.md](../../../../docs/implementation/140-sdl-document-kv-fixtures-and-paths.md) · [F15.md](../../../../docs/implementation/features/F15.md) · [F16.md](../../../../docs/implementation/features/F16.md) · [F38.md](../../../../docs/implementation/features/F38.md).
+
+**REQ-B8B695C9B8126A8107E8-R193-01.** The resolver MUST distinguish legitimately unreachable descendants from invalid present containers with required children; denied traversal MUST NOT report either Missing or Null.
+
+**TEST-B8B695C9B8126A8107E8-R193-01 (NotRun; verifies REQ-B8B695C9B8126A8107E8-R193-01).** For a qualified object member n nullable with required child k, n=Null gives Null for n and Missing for n.k; n={} gives integrity refusal for n.k; n=[...] wrong shape gives refusal. A denied n reports no prefix state. Repeat with an out-of-range legal array slot and compare all typed result tags without reading another snapshot.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** SDL-D1 path presence and descriptor/authorization semantics.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Traverse validated descriptor then actual typed tree. Exact boxed path steps and explicit Missing/Null/Present are distinct; valid absent optional ancestor or out-of-range legal array slot yields Missing, required child missing from present object errors. Compare indices before host conversion. The exact selected pure family scope, grant and no-provider constraints remain in the controlling governing document and manifest. No database runtime or source authority follows.
+
+Qualification hold: G1-V Types source graph excludes array/composite/map. This role cannot create duplicate recursive Value or directly use the private collection-local1 cell as authority. Hold positive nested path profile until the exact Types-owned descriptor/value interface and approved source/dependency graph are reconciled.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [137-sdl-d1-path-state-and-bounds.md](../../../../docs/implementation/137-sdl-d1-path-state-and-bounds.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [document.contract.md](document.contract.md) · [mod.contract.md](mod.contract.md).
+
+**REQ-B8B695C9B8126A8107E8-R195-01.** This role MUST preserve the stated positive exact typed helper semantics and owner boundary, returning no partial semantic result or unqualified provider claim.
+
+**TEST-B8B695C9B8126A8107E8-R195-01 (NotRun; verifies REQ-B8B695C9B8126A8107E8-R195-01).** n=Null then paths n and n.k produce typed Null and Missing respectively; n={} required k errors; object Member("0") differs Index(0), [] Index(0) Missing. Actual verification NotRun.
+
+**Design handoff disposition:** Proposed design and positive fixture; held below scoped D4 because nested Types representation is not qualified..
+
+**Remaining gate:** Nested Document descriptor and actual recursive map/array/composite value carrier not qualified under G1-V Types. Explicit separate Types→Model owner interface, type graph and borrowed/owned nested shape coverage needed before DOC1-path can close..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+MODEL-DOC1-path-pure: Bind full typed Member/Index route using DocDescView and fixture prefix-use permission before actual DocView read; legitimate ancestor absence produces typed Missing, direct Null is explicit Null. Compare exact BigInt array index through owner checked accessor, never host truncate.
+This positive reference cell accepts an explicitly constructed finite synthetic immutable typed fixture, already selected eligible fields/objects/coordinates in that fixed fixture scope. It is not a mock EnginePort or fabricated live database proof. Input is an owned/bounded private fixture and its typed descriptor plus exact immutable identity basis, predeclared allowed field-use/operation and finite work/retention grant. Only fixtures whose complete input extent is present in the supplied object can qualify; no arbitrary provider callback, cursor, network, storage, database pin, real authorization token or inferred data coverage. Synthetic fixture permission descriptor is checked before evaluation and output; no public live result, ledger/receipt or current policy claim. Preserve exact typed Value/Presence/comparator roles under original Types/model ownership; borrow immutable input, stage private output and account fallible scratch, comparison limb work, owned result copies and measured logical retained capacity before admission. Check counts/products before host conversion, no semantic precision/size cap. Cancel or inconsistent fixture/failed grant returns error with no partial artifact; dispose scratch independently, immutable input unchanged. On complete result transfer to fixture caller via existing fallible owned return path only, not Core database result release. Live engine selection, actual provider verification/final fence and runtime remain separate. No new source path/manifest or test execution.
+
+For DOC1 only select existing Types edge with separate doc1-typed feature (Types 12 selected source roles including array/map/composite, plus exact 46 inherited roles in coordinated DOC1-TYPED scope). Consume original immutable flat arena views; no baseline Value expansion or CV1, duplicate tree representation or new dependency. Model path uses same approved carrier and resource-owner custody; query fixture selects matching Model and Types branch.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [137-sdl-d1-path-state-and-bounds.md](../../../../docs/implementation/137-sdl-d1-path-state-and-bounds.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [document.contract.md](document.contract.md) · [mod.contract.md](mod.contract.md) · [types.md](../../../../docs/implementation/crates/types.md) · [Cargo.toml.contract.md](../../../samueldb-types/Cargo.toml.contract.md) · [lib.contract.md](../../../samueldb-types/src/lib.contract.md) · [value.contract.md](../../../samueldb-types/src/value.contract.md) · [type_descriptor.contract.md](../../../samueldb-types/src/type_descriptor.contract.md) · [map.contract.md](../../../samueldb-types/src/map.contract.md) · [array.contract.md](../../../samueldb-types/src/array.contract.md) · [composite.contract.md](../../../samueldb-types/src/composite.contract.md).
+
+**REQ-B8B695C9B8126A8107E8-R196-01.** This document/path role MUST implement its stated exact positive fixture semantics, preserve exact typed source context and return no unqualified or partial result.
+
+**TEST-B8B695C9B8126A8107E8-R196-01 (NotRun; verifies REQ-B8B695C9B8126A8107E8-R196-01).** For n=Null direct n gives Null and n.k Missing; typed Index equal length Missing; Member("0") on sequence invalid. Denied prefix yields refusal without child access. Actual implementation acceptance NotRun.
+
+**Design handoff disposition:** Positive narrow typed fixture design, no actual implementation or live provider/authority.
+
+**Remaining gate:** Explicit approval of exact MODEL-DOC1-path-pure typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-model/src/document/path.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): MODEL-DOC1-path-pure; QUERY-DOC1-path-fixture; MODEL-DOC1-set-proposal. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-B8B695C9B8126A8107E8-R197-01.** Preserve exact approved role crates/samueldb-model/src/document/path.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-B8B695C9B8126A8107E8-R197-01 (NotRun; verifies REQ-B8B695C9B8126A8107E8-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-model/src/document/path.contract.md membership and scope MODEL-DOC1-path-pure; QUERY-DOC1-path-fixture; MODEL-DOC1-set-proposal with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

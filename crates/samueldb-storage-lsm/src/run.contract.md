@@ -3,8 +3,8 @@ document_id: "SDB-DOC-524F252695DF1130CB18"
 title: "Rust contract: crates/samueldb-storage-lsm/src/run.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-lsm/src/run.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/storage-lsm.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-524F252695DF1130CB18-813FFB0E44","REQ-524F252695DF1130CB18-6D2BA34116","REQ-524F252695DF1130CB18-R153-01","REQ-524F252695DF1130CB18-R153-02"]
-test_ids: ["TEST-524F252695DF1130CB18-A2E94225D0","TEST-524F252695DF1130CB18-1559B87472","TEST-524F252695DF1130CB18-462CB555EF","TEST-524F252695DF1130CB18-R153-01","TEST-524F252695DF1130CB18-R153-02"]
+requirement_ids: ["REQ-524F252695DF1130CB18-813FFB0E44","REQ-524F252695DF1130CB18-6D2BA34116","REQ-524F252695DF1130CB18-R153-01","REQ-524F252695DF1130CB18-R153-02","REQ-524F252695DF1130CB18-R193-01","REQ-524F252695DF1130CB18-R195-01","REQ-524F252695DF1130CB18-R196-01"]
+test_ids: ["TEST-524F252695DF1130CB18-A2E94225D0","TEST-524F252695DF1130CB18-1559B87472","TEST-524F252695DF1130CB18-462CB555EF","TEST-524F252695DF1130CB18-R153-01","TEST-524F252695DF1130CB18-R153-02","TEST-524F252695DF1130CB18-R193-01","TEST-524F252695DF1130CB18-R195-01","TEST-524F252695DF1130CB18-R196-01"]
 referenced_requirement_ids: ["F48","P099"]
 prior_document_sha256: "03b20ffa6bd117587c8b5a1fea67b3d612662bcd53232ab075f3b1f749e42ab6"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "f81a4d8a9e55a32f16f9aa15f4b770ff69cc59af9e729a3ef013de342fb40f2a"
+prior_msds_document_sha256: "acb2eb0b9a1c802a098a37432a977bc7da08ac374511453e1c41346181ed0ddc"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-524F252695DF1130CB18-813FFB0E44","REQ-524F252695DF1130CB18-6D2BA34116"],"dependency":["TEST-524F252695DF1130CB18-462CB555EF"],"verification":["TEST-524F252695DF1130CB18-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-524F252695DF1130CB18-R153-01","test":"TEST-524F252695DF1130CB18-R153-01","status":"NotRun"},{"requirement":"REQ-524F252695DF1130CB18-R153-02","test":"TEST-524F252695DF1130CB18-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-524F252695DF1130CB18-R153-01","test":"TEST-524F252695DF1130CB18-R153-01","status":"NotRun"},{"requirement":"REQ-524F252695DF1130CB18-R153-02","test":"TEST-524F252695DF1130CB18-R153-02","status":"NotRun"},{"requirement":"REQ-524F252695DF1130CB18-R193-01","test":"TEST-524F252695DF1130CB18-R193-01","status":"NotRun"},{"requirement":"REQ-524F252695DF1130CB18-R195-01","test":"TEST-524F252695DF1130CB18-R195-01","status":"NotRun"},{"requirement":"REQ-524F252695DF1130CB18-R196-01","test":"TEST-524F252695DF1130CB18-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Separate LSM provider profile needs exact run/manifest/codec/overlap and retention proof plus selected authority; no baseline storage change."}
+r195_review: {"disposition":"Scoped pure reference design candidate; no durable/provider authority","remaining_gate":"Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed."}
+approved_design_scopes: ["LSM-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-storage-lsm/src/run.rs
@@ -228,3 +231,55 @@ Qualified existing storage profile only; physical readiness or publication is no
 **Open before D4:** Exact source interfaces, dependency activation, codec/format qualification, and runtime evidence remain unimplemented or unverified; this does not activate the profile.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Run seal binds exact admitted sorted input, block order, expected identities and comparator. Check continuous covered extent and terminal source evidence; preserve deterministic authoritative version ordering among equal keys. If a block duplicates a version with divergent content, refuse without a usable run view. A checksum-valid block from an unrelated generation cannot repair missing coverage.
+
+Controlling design references: [storage-lsm.md](../../../docs/implementation/crates/storage-lsm.md) · [14-storage-provider-qualification.md](../../../docs/implementation/14-storage-provider-qualification.md) · [manifest.contract.md](manifest.contract.md) · [memtable.contract.md](memtable.contract.md).
+
+**REQ-524F252695DF1130CB18-R193-01.** Run seal MUST establish complete original block coverage and authoritative version ordering before exposing a selectable run reference.
+
+**TEST-524F252695DF1130CB18-R193-01 (NotRun; verifies REQ-524F252695DF1130CB18-R193-01).** Expected blocks 0,1,2; supply 0 and 2 plus valid block1 from other run identity. No seal despite total byte count. Separate fixture has same authoritative K version with conflicting values across adjacent blocks: no selectable run.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Separate LSM provider profile needs exact run/manifest/codec/overlap and retention proof plus selected authority; no baseline storage change..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### LSM-V1 exact private sorted-run frame
+Frame [ASCII LSV1 four octets][four reserved zero][generation:u64 BE nonzero][ordinal:u64 BE][record_count:u64 BE] = 32 header octets. Records 32 bytes: key:u64 BE, version:u64 BE nonzero, kind:u8 (0 Delete/1 Put), seven zero reserved, payload:u64 BE (Delete exactly zero, Put any u64). Exact total 32+32count checked products/sums against admitted original slice and actual host index; no trailing, padding outside reserved or hidden checksum. Strict order key ascending/version descending, no duplicate identity within sealed run (same-value duplicates handled only before encoding); empty run allowed. Immutable synthetic frame source original identity/generation/ordinal independently bound, no public persistence or integrity promise. Encode in preheld measured byte backing, validate exact same frame and expected identity before seal. Caller cannot substitute frame from another generation despite identical rows. Lookup cursor scans only original verified records; typed errors distinct from key absence. Resource checked actual visited work and fixed scalar metadata.
+
+Controlling design references: [storage-lsm.md](../../../docs/implementation/crates/storage-lsm.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [14-storage-provider-qualification.md](../../../docs/implementation/14-storage-provider-qualification.md) · [memtable.contract.md](memtable.contract.md) · [manifest.contract.md](manifest.contract.md).
+
+**REQ-524F252695DF1130CB18-R195-01.** LSM-V1 run MUST seal and decode complete original fixed-frame identity and ordered unique records with canonical tombstone representation.
+
+**TEST-524F252695DF1130CB18-R195-01 (NotRun; verifies REQ-524F252695DF1130CB18-R195-01).** LS-02: record key1,v3 Delete = BE(1),BE(3),00 + 7 zero + BE(0); count1 frame64 bytes. Set nonzero tombstone payload, duplicate identity, v=0, reserved nonzero or trailing byte → Invalid; same frame wrong admitted generation refuses. NotRun.
+
+**Design handoff disposition:** Scoped pure reference design candidate; no durable/provider authority.
+
+**Remaining gate:** Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-storage-lsm/src/run.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): LSM-V1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [storage-lsm.md](../../../docs/implementation/crates/storage-lsm.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-524F252695DF1130CB18-R196-01.** Preserve exact approved role crates/samueldb-storage-lsm/src/run.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-524F252695DF1130CB18-R196-01 (NotRun; verifies REQ-524F252695DF1130CB18-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-storage-lsm/src/run.contract.md membership and scope LSM-V1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

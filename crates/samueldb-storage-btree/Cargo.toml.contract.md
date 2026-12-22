@@ -3,8 +3,8 @@ document_id: "SDB-DOC-16209BC4BFEEF1B8919F"
 title: "Build contract: crates/samueldb-storage-btree/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 4
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-btree/Cargo.toml"
@@ -15,17 +15,18 @@ parent_contract: "docs/implementation/crates/storage-btree.md"
 parent_basis: "owner crate"
 dependencies: ["storage-api","encoding","platform","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-16209BC4BFEEF1B8919F-074848E0F6","REQ-16209BC4BFEEF1B8919F-2649C12C29","REQ-16209BC4BFEEF1B8919F-39988937F7","REQ-16209BC4BFEEF1B8919F-BBFC16FDE3","REQ-16209BC4BFEEF1B8919F-8BDBFFB283","REQ-16209BC4BFEEF1B8919F-5831A23246","REQ-16209BC4BFEEF1B8919F-FA19F47C71","REQ-16209BC4BFEEF1B8919F-R153-01","REQ-16209BC4BFEEF1B8919F-R153-02"]
-test_ids: ["TEST-16209BC4BFEEF1B8919F-9A8163E88B","TEST-16209BC4BFEEF1B8919F-R153-01","TEST-16209BC4BFEEF1B8919F-R153-02"]
+requirement_ids: ["REQ-16209BC4BFEEF1B8919F-074848E0F6","REQ-16209BC4BFEEF1B8919F-2649C12C29","REQ-16209BC4BFEEF1B8919F-39988937F7","REQ-16209BC4BFEEF1B8919F-BBFC16FDE3","REQ-16209BC4BFEEF1B8919F-8BDBFFB283","REQ-16209BC4BFEEF1B8919F-5831A23246","REQ-16209BC4BFEEF1B8919F-FA19F47C71","REQ-16209BC4BFEEF1B8919F-R153-01","REQ-16209BC4BFEEF1B8919F-R153-02","REQ-16209BC4BFEEF1B8919F-R195-01"]
+test_ids: ["TEST-16209BC4BFEEF1B8919F-9A8163E88B","TEST-16209BC4BFEEF1B8919F-R153-01","TEST-16209BC4BFEEF1B8919F-R153-02","TEST-16209BC4BFEEF1B8919F-R195-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "c70ec281aacb94da178163cf597cebb139bedc471ff9c5d1ab0d3b99ae86ca73"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "77d13789b3fe694be087bce95ba54b959ec5be848d0763dfdcd0430117e19f59"
+prior_msds_document_sha256: "b871b21621bcb34124e72697446307b93d225a11158473cf671f6a865d5fce04"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-16209BC4BFEEF1B8919F-074848E0F6","REQ-16209BC4BFEEF1B8919F-2649C12C29"],"requirements":["REQ-16209BC4BFEEF1B8919F-39988937F7","REQ-16209BC4BFEEF1B8919F-BBFC16FDE3"],"dependency":["REQ-16209BC4BFEEF1B8919F-074848E0F6","REQ-16209BC4BFEEF1B8919F-2649C12C29"],"failure":["REQ-16209BC4BFEEF1B8919F-5831A23246","REQ-16209BC4BFEEF1B8919F-FA19F47C71"],"verification":["TEST-16209BC4BFEEF1B8919F-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-16209BC4BFEEF1B8919F-R153-01","test":"TEST-16209BC4BFEEF1B8919F-R153-01","status":"NotRun"},{"requirement":"REQ-16209BC4BFEEF1B8919F-R153-02","test":"TEST-16209BC4BFEEF1B8919F-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-16209BC4BFEEF1B8919F-R153-01","test":"TEST-16209BC4BFEEF1B8919F-R153-01","status":"NotRun"},{"requirement":"REQ-16209BC4BFEEF1B8919F-R153-02","test":"TEST-16209BC4BFEEF1B8919F-R153-02","status":"NotRun"},{"requirement":"REQ-16209BC4BFEEF1B8919F-R195-01","test":"TEST-16209BC4BFEEF1B8919F-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Scoped build design reference; no actual graph","remaining_gate":"Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed."}
 ---
 
 # Ownership
@@ -183,3 +184,21 @@ Qualified existing storage profile only; physical readiness or publication is no
 **Open before D4:** Exact source interfaces, dependency activation, codec/format qualification, and runtime evidence remain unimplemented or unverified; this does not activate the profile.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+### Proposed isolated bt-v1 reference target
+Select existing lib.rs and exactly lib.rs, tree.rs, node.rs, page.rs, cursor.rs, engine.rs; explicit default-off bt-v1 selector. Only direct normal first-party edges to Resource and Error (within existing ceiling; use admitted fixed logical memory/work and typed failure), both existing scoped support surfaces from prior selected design. Resource→Error and Error→none. No external package, Storage API/provider, Encoding, Platform, Types, Core, query, WAL, dev/build/proc-macro, native or integration-test target needed for this pure synthetic diagnostic reference. Existing wider ceilings remain available only after separate approval; do not modify dependencies to reach an owner bypass. Use private in-crate tests through same true reference code. Ordinary absent selector does not activate any provider. Safe Rust only; inherited checked allocations/arithmetics. Proposed baseline native x86_64-unknown-linux-gnu Rust 1.97.1/edition2021/resolver2, overflow checks on, defaults disabled; actual graph and toolchain selection qualified separately. No Cargo manifest created or runtime/provider activation. Private candidate frame layouts (where defined) are only reference fixtures, never a registered production format or fallback. Measure logical backing via actual admitted capacities and fixed records, not RSS or claimed universal OOM recovery.
+
+Controlling design references: [storage-btree.md](../../docs/implementation/crates/storage-btree.md) · [14-storage-provider-qualification.md](../../docs/implementation/14-storage-provider-qualification.md) · [lib.contract.md](src/lib.contract.md) · [tree.contract.md](src/tree.contract.md) · [node.contract.md](src/node.contract.md) · [page.contract.md](src/page.contract.md) · [cursor.contract.md](src/cursor.contract.md) · [engine.contract.md](src/engine.contract.md).
+
+**REQ-16209BC4BFEEF1B8919F-R195-01.** The bt-v1 candidate pure cell MUST select exactly 6 named source roles and only Resource/Error direct normal edges without enabling general provider authority.
+
+**TEST-16209BC4BFEEF1B8919F-R195-01 (NotRun; verifies REQ-16209BC4BFEEF1B8919F-R195-01).** Resolve future bt-v1 graph with one extra Encoding/Storage API edge and refuse this scope; actual matching graph still requires independent build and private oracle tests for storage-btree. NotRun.
+
+**Design handoff disposition:** Scoped build design reference; no actual graph.
+
+**Remaining gate:** Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

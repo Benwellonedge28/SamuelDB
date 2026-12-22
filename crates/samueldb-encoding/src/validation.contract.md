@@ -3,8 +3,8 @@ document_id: "SDB-DOC-7590E1C637533C73814B"
 title: "Rust contract: crates/samueldb-encoding/src/validation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 9
-package_revision: 163
+revision: 10
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/validation.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-7590E1C637533C73814B-813FFB0E44","REQ-7590E1C637533C73814B-6D2BA34116","REQ-7590E1C637533C73814B-R148-01","REQ-7590E1C637533C73814B-R148-02","REQ-7590E1C637533C73814B-R158-01","REQ-7590E1C637533C73814B-R159-01","REQ-7590E1C637533C73814B-R160-01","REQ-7590E1C637533C73814B-R161-01","REQ-7590E1C637533C73814B-R162-01","REQ-7590E1C637533C73814B-R163-01"]
-test_ids: ["TEST-7590E1C637533C73814B-A2E94225D0","TEST-7590E1C637533C73814B-4F0E64211D","TEST-7590E1C637533C73814B-3C46EDE415","TEST-7590E1C637533C73814B-R148-01","TEST-7590E1C637533C73814B-R148-02","TEST-7590E1C637533C73814B-R158-01","TEST-7590E1C637533C73814B-R159-01","TEST-7590E1C637533C73814B-R160-01","TEST-7590E1C637533C73814B-R161-01","TEST-7590E1C637533C73814B-R162-01","TEST-7590E1C637533C73814B-R163-01"]
+requirement_ids: ["REQ-7590E1C637533C73814B-813FFB0E44","REQ-7590E1C637533C73814B-6D2BA34116","REQ-7590E1C637533C73814B-R148-01","REQ-7590E1C637533C73814B-R148-02","REQ-7590E1C637533C73814B-R158-01","REQ-7590E1C637533C73814B-R159-01","REQ-7590E1C637533C73814B-R160-01","REQ-7590E1C637533C73814B-R161-01","REQ-7590E1C637533C73814B-R162-01","REQ-7590E1C637533C73814B-R163-01","REQ-7590E1C637533C73814B-R196-01"]
+test_ids: ["TEST-7590E1C637533C73814B-A2E94225D0","TEST-7590E1C637533C73814B-4F0E64211D","TEST-7590E1C637533C73814B-3C46EDE415","TEST-7590E1C637533C73814B-R148-01","TEST-7590E1C637533C73814B-R148-02","TEST-7590E1C637533C73814B-R158-01","TEST-7590E1C637533C73814B-R159-01","TEST-7590E1C637533C73814B-R160-01","TEST-7590E1C637533C73814B-R161-01","TEST-7590E1C637533C73814B-R162-01","TEST-7590E1C637533C73814B-R163-01","TEST-7590E1C637533C73814B-R196-01"]
 referenced_requirement_ids: ["ERR-ORDER","F08","F09","F61","F64"]
 prior_document_sha256: "dc52e20b49e497d7c36e265f5f2c45530b9293808c11f15b16c1981477fc423d"
 source_revision: "Rev145"
-coverage_status: "R163 protected security/authority candidate reconciliation; exact composition and provider gate pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "b3fb56e853b6d479f9cff60c940400da3b4658cc3f799f0ab882d75a8e7c2be2"
-paired_requirement_tests: [{"requirement":"REQ-7590E1C637533C73814B-R148-01","test":"TEST-7590E1C637533C73814B-R148-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R148-02","test":"TEST-7590E1C637533C73814B-R148-02","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R158-01","test":"TEST-7590E1C637533C73814B-R158-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R159-01","test":"TEST-7590E1C637533C73814B-R159-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R160-01","test":"TEST-7590E1C637533C73814B-R160-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R161-01","test":"TEST-7590E1C637533C73814B-R161-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R162-01","test":"TEST-7590E1C637533C73814B-R162-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R163-01","test":"TEST-7590E1C637533C73814B-R163-01","status":"NotRun"}]
+prior_msds_document_sha256: "c57f062c1311c7e93b7e7bd01aa29e59d68af8a589716214f464bb583e79d2ad"
+paired_requirement_tests: [{"requirement":"REQ-7590E1C637533C73814B-R148-01","test":"TEST-7590E1C637533C73814B-R148-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R148-02","test":"TEST-7590E1C637533C73814B-R148-02","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R158-01","test":"TEST-7590E1C637533C73814B-R158-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R159-01","test":"TEST-7590E1C637533C73814B-R159-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R160-01","test":"TEST-7590E1C637533C73814B-R160-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R161-01","test":"TEST-7590E1C637533C73814B-R161-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R162-01","test":"TEST-7590E1C637533C73814B-R162-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R163-01","test":"TEST-7590E1C637533C73814B-R163-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R196-01","test":"TEST-7590E1C637533C73814B-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 ---
 
 # Rust contract: crates/samueldb-encoding/src/validation.rs
@@ -300,3 +301,20 @@ Controlling design references: [65-wal-payload-and-chain-encoding.md](../../../d
 **TEST-7590E1C637533C73814B-R163-01 (NotRun; verifies REQ-7590E1C637533C73814B-R163-01).** NotRun: Use entirely coherent structural bytes and checksums with mismatched historical writer identity. No qualified protected or allocation result and no mutation.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+Implement bounded structural work proof in cv1-hello-map0-reference: verify original byte extent, complete frame/children, strict UTF8 and raw-key ordering, exact canonical sign/magnitude metadata UInt, homogeneous shallow sequences. Precharge all inspected/compared bytes and frame visits before native UTF8/slice comparisons; second scans charge again. No ungranted prefix inference, allocate no proportional buffer; output checked view tied to exactly same immutable memory. Validate descriptor order/shape and checked destination capacity entirely before encode fill. Distinguish InvalidValue vs Unsupported profile and ResourceExhausted; Protocol owns field-specific required/optional/version/feature semantics.
+
+Controlling design references: [encoding.md](../../../docs/implementation/crates/encoding.md) · [22-canonical-value-profile-draft.md](../../../docs/design/22-canonical-value-profile-draft.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md) · [decoder.contract.md](decoder.contract.md) · [encoder.contract.md](encoder.contract.md) · [composite_encoding.contract.md](composite_encoding.contract.md) · [validation.contract.md](validation.contract.md) · [canonical.contract.md](canonical.contract.md) · [numeric_encoding.contract.md](numeric_encoding.contract.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md) · [20-format-and-wire-registries.md](../../../docs/implementation/20-format-and-wire-registries.md).
+
+**REQ-7590E1C637533C73814B-R196-01.** Metadata validation MUST charge every structural read/comparison and require exact original extent before exposing any validated view.
+
+**TEST-7590E1C637533C73814B-R196-01 (NotRun; verifies REQ-7590E1C637533C73814B-R196-01).** HC0-03/04: damaged late child with granted complete scan InvalidValue; stopped before child ResourceExhausted; no partial validated map.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation.
+
+**Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

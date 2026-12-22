@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2006354824B341FE13F3"
 title: "Rust contract: crates/samueldb-config/src/validation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-config/src/validation.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/config.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2006354824B341FE13F3-813FFB0E44","REQ-2006354824B341FE13F3-6D2BA34116","REQ-2006354824B341FE13F3-R153-01","REQ-2006354824B341FE13F3-R153-02"]
-test_ids: ["TEST-2006354824B341FE13F3-A2E94225D0","TEST-2006354824B341FE13F3-FEAEA5B23F","TEST-2006354824B341FE13F3-765BC025D7","TEST-2006354824B341FE13F3-R153-01","TEST-2006354824B341FE13F3-R153-02"]
+requirement_ids: ["REQ-2006354824B341FE13F3-813FFB0E44","REQ-2006354824B341FE13F3-6D2BA34116","REQ-2006354824B341FE13F3-R153-01","REQ-2006354824B341FE13F3-R153-02","REQ-2006354824B341FE13F3-R193-01","REQ-2006354824B341FE13F3-R194-01","REQ-2006354824B341FE13F3-R195-01","REQ-2006354824B341FE13F3-R195-02"]
+test_ids: ["TEST-2006354824B341FE13F3-A2E94225D0","TEST-2006354824B341FE13F3-FEAEA5B23F","TEST-2006354824B341FE13F3-765BC025D7","TEST-2006354824B341FE13F3-R153-01","TEST-2006354824B341FE13F3-R153-02","TEST-2006354824B341FE13F3-R193-01","TEST-2006354824B341FE13F3-R194-01","TEST-2006354824B341FE13F3-R195-01","TEST-2006354824B341FE13F3-R195-02"]
 referenced_requirement_ids: ["F02"]
 prior_document_sha256: "7419269ff44f3a2142c2b874407b4ba577eb9bfcf2f3647c7095353af47a799b"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "1bf2b718e4201ac54c24f048050cbb2a5b0706c97ca30c07d7d6170ebecef895"
+prior_msds_document_sha256: "405d946dea17b760aa385ad271c1a16ecd58ff96f7432ab4f45b6e978134a3d8"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-2006354824B341FE13F3-813FFB0E44","REQ-2006354824B341FE13F3-6D2BA34116"],"dependency":["TEST-2006354824B341FE13F3-765BC025D7"],"verification":["TEST-2006354824B341FE13F3-765BC025D7"]}}
-paired_requirement_tests: [{"requirement":"REQ-2006354824B341FE13F3-R153-01","test":"TEST-2006354824B341FE13F3-R153-01","status":"NotRun"},{"requirement":"REQ-2006354824B341FE13F3-R153-02","test":"TEST-2006354824B341FE13F3-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2006354824B341FE13F3-R153-01","test":"TEST-2006354824B341FE13F3-R153-01","status":"NotRun"},{"requirement":"REQ-2006354824B341FE13F3-R153-02","test":"TEST-2006354824B341FE13F3-R153-02","status":"NotRun"},{"requirement":"REQ-2006354824B341FE13F3-R193-01","test":"TEST-2006354824B341FE13F3-R193-01","status":"NotRun"},{"requirement":"REQ-2006354824B341FE13F3-R194-01","test":"TEST-2006354824B341FE13F3-R194-01","status":"NotRun"},{"requirement":"REQ-2006354824B341FE13F3-R195-01","test":"TEST-2006354824B341FE13F3-R195-01","status":"NotRun"},{"requirement":"REQ-2006354824B341FE13F3-R195-02","test":"TEST-2006354824B341FE13F3-R195-02","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact candidate fingerprint encoding and complete schema/constraint registry."}
+r194_review: {"disposition":"CFG0-BUDGET-INSPECT D4 design candidate, owner approval pending; NotRun","remaining_gate":"Owner approval of CFG0-BUDGET-INSPECT design-only scope; actual source/build/runtime evidence NotRun."}
+r195_review: {"disposition":"CFG1-FIXTURE-TRANSITION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+approved_design_scopes: ["CFG0-BUDGET-INSPECT: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-config/src/validation.rs
@@ -222,3 +226,73 @@ Validation cannot publish configuration, activate profile or establish platform 
 **Open before D4:** Candidate identity representation and safe diagnostics need implementation evidence.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Perform validation over the full normalized candidate and selected dependency/profile registry; issue a proof only after each mandatory field constraint and cross-field relationship succeeds. Preserve first relevant failure category without exposing secret-valued operands; proof identifies exact candidate and authority snapshots rather than a mutable reference.
+
+Controlling design references: [config.md](../../../docs/implementation/crates/config.md) · [config.contract.md](config.contract.md) · [reload.contract.md](reload.contract.md).
+
+**REQ-2006354824B341FE13F3-R193-01.** No partially validated candidate or proof under a changed registry may enter reload admission.
+
+**TEST-2006354824B341FE13F3-R193-01 (NotRun; verifies REQ-2006354824B341FE13F3-R193-01).** Candidate has valid storage settings but unresolved dependent policy profile; no proof. After registry rotation, a cached proof for same values is refused as mismatched basis.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact candidate fingerprint encoding and complete schema/constraint registry..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+### CFG0 typed layer shape and checked order
+
+Normalize each borrowed layer independently into two fixed optional slots; entries are (FieldSelector, u64), Unsupported marker with no payload. len>2 impossible registry shape (LayerShape), no entry visits. Length 0–2: unsupported or duplicate flags recorded during one bounded pass; UnsupportedField precedes DuplicateField after each layer. Process layers deployment/session/operation. No string aliases or malformed numeric interpretation; outside typed API. Require both host cap Options present after all shapes and before value comparisons. Defaults basis validation precedes layers. Pass canonical complete maps/caps only to config, which owns scalar composition/relationship checks. Preserve data-before-operation widening and check active<=data after each layer. No reusable proof or serialization: bounded local inspection outcome, not transferable authority. Local refusal categories in Doc367 are not global diagnostic codes. No partial facts. Fixed slots, <=6 entry visits, safe iteration/comparison, no allocation or usize conversion of byte counts. Unknown, unsupported, absent prerequisites refuse even if Projection Neither.
+
+Controlling design references: [config.md](../../../docs/implementation/crates/config.md) · [367-r054-config-and-readiness-contract.md](../../../docs/implementation/367-r054-config-and-readiness-contract.md) · [config.contract.md](config.contract.md) · [defaults.contract.md](defaults.contract.md).
+
+**REQ-2006354824B341FE13F3-R194-01.** Validation MUST refuse malformed shape, unsupported/duplicate fields and absent host caps in that order before numeric composition and never admit partial maps.
+
+**TEST-2006354824B341FE13F3-R194-01 (NotRun; verifies REQ-2006354824B341FE13F3-R194-01).** CFG0-V01 (proposed): overlength deployment with unsupported marker ⇒ LayerShape without entry visits; <=2 with unsupported ⇒ UnsupportedField; repeated data even same value ⇒ DuplicateField; absent cap valid shapes ⇒ MissingHostCap; reversed distinct entries produce same result. Neither still validates. u64::MAX requested value refuses if beyond seed without wrap.
+
+**Design handoff disposition:** CFG0-BUDGET-INSPECT D4 design candidate, owner approval pending; NotRun.
+
+**Remaining gate:** Owner approval of CFG0-BUDGET-INSPECT design-only scope; actual source/build/runtime evidence NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion crates/samueldb-config/src/validation.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): CFG0-BUDGET-INSPECT. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [config.md](../../../docs/implementation/crates/config.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [config.contract.md](config.contract.md).
+
+**REQ-2006354824B341FE13F3-R195-01.** Preserve the approved role boundary for CFG0-BUDGET-INSPECT; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-2006354824B341FE13F3-R195-01 (NotRun; verifies REQ-2006354824B341FE13F3-R195-01).** RV195-APPROVAL-validation.contract.md: verify this exact role against Rev194 scope membership CFG0-BUDGET-INSPECT; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+CFG1 decoder rejects malformed syntax, shape and duplicate fields before typed normalization; existing CFG0 checks typed layer maps, host presence and scalar constraints independently, never bypassed by valid text. Fixture plan accepts complete typed Both report only.
+
+Controlling design references: [config.md](../../../docs/implementation/crates/config.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [loader.contract.md](loader.contract.md) · [reload.contract.md](reload.contract.md).
+
+**REQ-2006354824B341FE13F3-R195-02.** Valid text decoding MUST NOT replace CFG0 full validation or issue a plan under incomplete host evidence.
+
+**TEST-2006354824B341FE13F3-R195-02 (NotRun; verifies REQ-2006354824B341FE13F3-R195-02).** Canonical data line valid but host cap missing ⇒ MissingHostCap, no fixture plan; duplicate parser fields rejected prior to composition; valid shape and compatible cap produce report.
+
+**Design handoff disposition:** CFG1-FIXTURE-TRANSITION scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

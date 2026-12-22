@@ -3,8 +3,8 @@ document_id: "SDB-DOC-36E0F427512E81A63BF9"
 title: "Implementation contract: samueldb-distributed"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 4
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "distributed"
@@ -15,17 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["cluster","replication","transaction","security","core","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-36E0F427512E81A63BF9-R154-01","REQ-36E0F427512E81A63BF9-R154-02"]
-test_ids: ["TEST-36E0F427512E81A63BF9-EFF5EF978D","TEST-36E0F427512E81A63BF9-R154-01","TEST-36E0F427512E81A63BF9-R154-02"]
+requirement_ids: ["REQ-36E0F427512E81A63BF9-R154-01","REQ-36E0F427512E81A63BF9-R154-02","REQ-36E0F427512E81A63BF9-R195-01"]
+test_ids: ["TEST-36E0F427512E81A63BF9-EFF5EF978D","TEST-36E0F427512E81A63BF9-R154-01","TEST-36E0F427512E81A63BF9-R154-02","TEST-36E0F427512E81A63BF9-R195-01"]
 referenced_requirement_ids: ["F31","F32","F33"]
 prior_document_sha256: "de6c10c1d27112401619ef63f15f66f548de12cea9f5aa57ed934f79c829cc04"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "e977c74331f8bc01e52b5ff992fdc5407168cb72e92813c411a89a653b4ab565"
+prior_msds_document_sha256: "677d5b4d8bf0a85aece99f57cb9a73b0cdad871758a43337c753cccb551562ab"
 coverage_review: {"role":"crate-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["TEST-36E0F427512E81A63BF9-EFF5EF978D"],"dependency":["TEST-36E0F427512E81A63BF9-EFF5EF978D"],"failure":["TEST-36E0F427512E81A63BF9-EFF5EF978D"],"verification":["TEST-36E0F427512E81A63BF9-EFF5EF978D"]}}
-paired_requirement_tests: [{"requirement":"REQ-36E0F427512E81A63BF9-R154-01","test":"TEST-36E0F427512E81A63BF9-R154-01","status":"NotRun"},{"requirement":"REQ-36E0F427512E81A63BF9-R154-02","test":"TEST-36E0F427512E81A63BF9-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-36E0F427512E81A63BF9-R154-01","test":"TEST-36E0F427512E81A63BF9-R154-01","status":"NotRun"},{"requirement":"REQ-36E0F427512E81A63BF9-R154-02","test":"TEST-36E0F427512E81A63BF9-R154-02","status":"NotRun"},{"requirement":"REQ-36E0F427512E81A63BF9-R195-01","test":"TEST-36E0F427512E81A63BF9-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun. Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 ---
 
 # Implementation contract: samueldb-distributed
@@ -173,3 +174,22 @@ Only the named separately qualified candidate profile and current authorization 
 **Open before D4:** Concrete source interface, approved activation, and independent runtime evidence remain to be established. No maturity claim.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+DT1-LEDGER0 proposed independently gated Inert DT1 coordinator decision/application evidence and exact range-route closure model. The proposed selector dt1-ledger0-reference is default off; exact selected distributed roles: lib.rs, consensus.rs, coordinator.rs, partition.rs, routing.rs, shard.rs, transaction.rs, recovery.rs. Normal direct edges distributed→Resource and distributed→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 23 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun. The owner-level interface/algorithm and complete fixtures are in the designated anchor. Real capability remains unsupported until separately qualified; no architectural authority or version change.
+
+DIST-CUT0 proposed independently gated Fixture exact range reshaping phase and coherent query coverage classification. The proposed selector dist-cut0-reference is default off; exact selected distributed roles: lib.rs, rebalance.rs, query.rs. Normal direct edges distributed→Resource and distributed→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 18 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun. The owner-level interface/algorithm and complete fixtures are in the designated anchor. Real capability remains unsupported until separately qualified; no architectural authority or version change.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [192-distributed-durable-decision-fencing.md](../192-distributed-durable-decision-fencing.md) · [Cargo.toml.contract.md](../../../crates/samueldb-distributed/Cargo.toml.contract.md) · [193-distributed-participant-outcome-recovery.md](../193-distributed-participant-outcome-recovery.md) · [382-r057-cross-shard-transaction-contract.md](../382-r057-cross-shard-transaction-contract.md) · [275-p028-shard-split-merge.md](../275-p028-shard-split-merge.md) · [42-elastic-sharding-and-distributed-query.md](../42-elastic-sharding-and-distributed-query.md).
+
+**REQ-36E0F427512E81A63BF9-R195-01.** DT1-LEDGER0 design MUST keep this exact selected local scope separate from broader distributed runtime. Additionally: DIST-CUT0 design MUST keep this exact selected local scope separate from broader distributed runtime.
+
+**TEST-36E0F427512E81A63BF9-R195-01 (NotRun; verifies REQ-36E0F427512E81A63BF9-R195-01).** DT1-LEDGER0: try to treat candidate fixture result as actual authority; prohibited. Check exact role and dependency closure, no provider or runtime activation. Additionally: DIST-CUT0: try to treat candidate fixture result as actual authority; prohibited. Check exact role and dependency closure, no provider or runtime activation.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun. Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

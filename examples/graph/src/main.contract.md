@@ -3,8 +3,8 @@ document_id: "SDB-DOC-66A23EB41EC8ABC3BD80"
 title: "Rust contract: examples/graph/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "examples/graph/src/main.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-66A23EB41EC8ABC3BD80-813FFB0E44","REQ-66A23EB41EC8ABC3BD80-6D2BA34116","REQ-66A23EB41EC8ABC3BD80-R154-01","REQ-66A23EB41EC8ABC3BD80-R154-02"]
-test_ids: ["TEST-66A23EB41EC8ABC3BD80-A2E94225D0","TEST-66A23EB41EC8ABC3BD80-E3641F06A0","TEST-66A23EB41EC8ABC3BD80-765BC025D7","TEST-66A23EB41EC8ABC3BD80-R154-01","TEST-66A23EB41EC8ABC3BD80-R154-02"]
+requirement_ids: ["REQ-66A23EB41EC8ABC3BD80-813FFB0E44","REQ-66A23EB41EC8ABC3BD80-6D2BA34116","REQ-66A23EB41EC8ABC3BD80-R154-01","REQ-66A23EB41EC8ABC3BD80-R154-02","REQ-66A23EB41EC8ABC3BD80-R193-01","REQ-66A23EB41EC8ABC3BD80-R196-01","REQ-66A23EB41EC8ABC3BD80-R197-01"]
+test_ids: ["TEST-66A23EB41EC8ABC3BD80-A2E94225D0","TEST-66A23EB41EC8ABC3BD80-E3641F06A0","TEST-66A23EB41EC8ABC3BD80-765BC025D7","TEST-66A23EB41EC8ABC3BD80-R154-01","TEST-66A23EB41EC8ABC3BD80-R154-02","TEST-66A23EB41EC8ABC3BD80-R193-01","TEST-66A23EB41EC8ABC3BD80-R196-01","TEST-66A23EB41EC8ABC3BD80-R197-01"]
 referenced_requirement_ids: ["F39","F73"]
 prior_document_sha256: "2d4438d68e3089e4874ca4ee901ae92dd5f4aed2f7d8c5d3670aab5d602c1280"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "45500d4211b2dc3742ff561b07cdac87b2a156c09296849c63ecf67461764db7"
+prior_msds_document_sha256: "fb42ff4dddd0680a4eefa9cf619feb914ec683c7a552bc12c6404c9e3960d696"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-66A23EB41EC8ABC3BD80-813FFB0E44","REQ-66A23EB41EC8ABC3BD80-6D2BA34116"],"dependency":["TEST-66A23EB41EC8ABC3BD80-765BC025D7"],"verification":["TEST-66A23EB41EC8ABC3BD80-765BC025D7"]}}
-paired_requirement_tests: [{"requirement":"REQ-66A23EB41EC8ABC3BD80-R154-01","test":"TEST-66A23EB41EC8ABC3BD80-R154-01","status":"NotRun"},{"requirement":"REQ-66A23EB41EC8ABC3BD80-R154-02","test":"TEST-66A23EB41EC8ABC3BD80-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-66A23EB41EC8ABC3BD80-R154-01","test":"TEST-66A23EB41EC8ABC3BD80-R154-01","status":"NotRun"},{"requirement":"REQ-66A23EB41EC8ABC3BD80-R154-02","test":"TEST-66A23EB41EC8ABC3BD80-R154-02","status":"NotRun"},{"requirement":"REQ-66A23EB41EC8ABC3BD80-R193-01","test":"TEST-66A23EB41EC8ABC3BD80-R193-01","status":"NotRun"},{"requirement":"REQ-66A23EB41EC8ABC3BD80-R196-01","test":"TEST-66A23EB41EC8ABC3BD80-R196-01","status":"NotRun"},{"requirement":"REQ-66A23EB41EC8ABC3BD80-R197-01","test":"TEST-66A23EB41EC8ABC3BD80-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified graph reachability profile, including explicit start-node inclusion and endpoint visibility rules."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"Actual graph storage/query, endpoint authorization, and reachable-set mode remain held."}
+approved_design_scopes: ["EXAMPLE-GRAPH-PURE: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: examples/graph/src/main.rs
@@ -222,3 +225,54 @@ Public synthetic graph, not storage mutation, live topology or implicit graph ac
 **Open before D4:** Exact graph oracle and explicit selected profile evidence remain unexecuted.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+All reachability evidence belongs to one read cut, endpoint authorization and explicit path mode; the sample cannot define topology rules. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. The synthetic example is not evidence of a production guarantee.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [F39.md](../../../docs/implementation/features/F39.md) · [F73.md](../../../docs/implementation/features/F73.md) · [52-safe-rust-and-contract-governance.md](../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [421-r090-paired-interface-boundary-review.md](../../../docs/implementation/421-r090-paired-interface-boundary-review.md) · [document_graph_authority.contract.md](../../../tests/integration/document_graph_authority.contract.md) · [428-r097-complete-acceptance-inventory.md](../../../docs/implementation/428-r097-complete-acceptance-inventory.md).
+
+**REQ-66A23EB41EC8ABC3BD80-R193-01.** A reported reachability set MUST deduplicate endpoints without exposing an unauthorized node or edge.
+
+**TEST-66A23EB41EC8ABC3BD80-R193-01 (NotRun; verifies REQ-66A23EB41EC8ABC3BD80-R193-01).** Synthetic cycle A→B→A and B→C; allowed A/B, denied C. In the qualified endpoint-set mode compare set against independent adjacency traversal restricted to authorized endpoints: A at depth 0 and B at depth 1 in the declared minimum-depth endpoint-set mode. Assert no C label/count/path leakage. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified graph reachability profile, including explicit start-node inclusion and endpoint visibility rules..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Use approved public Model synthetic graph path façade with fully supplied immutable exact directed graph and admitted resource grant, no live catalog or graph store. Provide fixture diamond and parallel edges using Model-owned opaque typed identities; compare literal paths before rendering only synthetic result. No general reachability-set semantics or graph policy claim in this branch. New explicit isolated synthetic example package samueldb-example-graph, existing binary graph at src/main.rs only. Native x86_64-unknown-linux-gnu edition2021 resolver2, default-off example selector model-graph1-path-pure; exact normal edges model/model-graph1-path-pure, resource/g1-v, error/g1-v; existing approved Model selected library closure only, all other owner edges inherit existing g1-v defaults-off, no dev/build/external/new targets or product reverse reachability. No real provider initialization, only public exact selected fixture façade. Build actual selected graph and exact inputs separately after approval.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [BUILD.md](../../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../crates/samueldb-model/Cargo.toml.contract.md) · [lib.contract.md](../../../crates/samueldb-model/src/lib.contract.md) · [traversal.contract.md](../../../crates/samueldb-model/src/graph/traversal.contract.md).
+
+**REQ-66A23EB41EC8ABC3BD80-R196-01.** Complete graph path demonstration MUST preserve distinct path edge occurrences under exact accepted depth and no fallback to reachability approximation.
+
+**TEST-66A23EB41EC8ABC3BD80-R196-01 (NotRun; verifies REQ-66A23EB41EC8ABC3BD80-R196-01).** NotRun: A→B→D, A→C→D and parallel B→D; required depth[2,2], oracle [e1,e3],[e1,e5],[e2,e4]. Invalid incidence [e1,e4] rejected; scope work stop after first match yields no partial list. Independently compare expected path order and custody, zero live provider calls.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** Actual graph storage/query, endpoint authorization, and reachable-set mode remain held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion examples/graph/src/main.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): EXAMPLE-GRAPH-PURE. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-66A23EB41EC8ABC3BD80-R197-01.** Preserve exact approved role examples/graph/src/main.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-66A23EB41EC8ABC3BD80-R197-01 (NotRun; verifies REQ-66A23EB41EC8ABC3BD80-R197-01).** RV197-APPROVAL: compare exact examples/graph/src/main.contract.md membership and scope EXAMPLE-GRAPH-PURE with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

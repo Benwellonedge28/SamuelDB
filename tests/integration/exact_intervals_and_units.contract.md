@@ -3,8 +3,8 @@ document_id: "SDB-DOC-6F824860B1E6CA78A539"
 title: "Contract: tests/integration/exact_intervals_and_units.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/exact_intervals_and_units.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-6F824860B1E6CA78A539-R154-01","REQ-6F824860B1E6CA78A539-R154-02"]
-test_ids: ["TEST-6F824860B1E6CA78A539-C0E03918EF","TEST-6F824860B1E6CA78A539-F00A41343C","TEST-6F824860B1E6CA78A539-F80537C58C","TEST-6F824860B1E6CA78A539-R154-01","TEST-6F824860B1E6CA78A539-R154-02"]
+requirement_ids: ["REQ-6F824860B1E6CA78A539-R154-01","REQ-6F824860B1E6CA78A539-R154-02","REQ-6F824860B1E6CA78A539-R193-01","REQ-6F824860B1E6CA78A539-R196-01","REQ-6F824860B1E6CA78A539-R197-01"]
+test_ids: ["TEST-6F824860B1E6CA78A539-C0E03918EF","TEST-6F824860B1E6CA78A539-F00A41343C","TEST-6F824860B1E6CA78A539-F80537C58C","TEST-6F824860B1E6CA78A539-R154-01","TEST-6F824860B1E6CA78A539-R154-02","TEST-6F824860B1E6CA78A539-R193-01","TEST-6F824860B1E6CA78A539-R196-01","TEST-6F824860B1E6CA78A539-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "db39bfa629b8d944b174e9d7cbca8e8da4a04aa2c6be0049f5d64d60296cf284"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "752d5e6ed57a9be7eac84ae3a6f39f46ea6469385eb336ac7005151fbb0f4cf3"
+prior_msds_document_sha256: "6bb863e112aad6a061f5c4d71e2fe2fc5354eb77e3fa17bef24ad8bff2439c98"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-6F824860B1E6CA78A539-F80537C58C"],"verification":["TEST-6F824860B1E6CA78A539-F80537C58C"]}}
-paired_requirement_tests: [{"requirement":"REQ-6F824860B1E6CA78A539-R154-01","test":"TEST-6F824860B1E6CA78A539-R154-01","status":"NotRun"},{"requirement":"REQ-6F824860B1E6CA78A539-R154-02","test":"TEST-6F824860B1E6CA78A539-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-6F824860B1E6CA78A539-R154-01","test":"TEST-6F824860B1E6CA78A539-R154-01","status":"NotRun"},{"requirement":"REQ-6F824860B1E6CA78A539-R154-02","test":"TEST-6F824860B1E6CA78A539-R154-02","status":"NotRun"},{"requirement":"REQ-6F824860B1E6CA78A539-R193-01","test":"TEST-6F824860B1E6CA78A539-R193-01","status":"NotRun"},{"requirement":"REQ-6F824860B1E6CA78A539-R196-01","test":"TEST-6F824860B1E6CA78A539-R196-01","status":"NotRun"},{"requirement":"REQ-6F824860B1E6CA78A539-R197-01","test":"TEST-6F824860B1E6CA78A539-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Exact interval and approved affine unit profile; unit registry and conversion semantics separate."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"external public unit/interval codecs held."}
+approved_design_scopes: ["VERIFY-EXACT_INTERVALS_AND_UNITS: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/exact_intervals_and_units.rs
@@ -216,3 +219,54 @@ Proposed arithmetic golden cases do not prove runtime qualification.
 **Open before D4:** Actual exact descriptors, limb budget and oracle independent execution remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use rational endpoint comparisons and affine conversions from independent ratio arithmetic, never binary approximation as oracle. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [190-exact-rational-intervals.md](../../docs/implementation/190-exact-rational-intervals.md) · [191-exact-measurement-unit-profiles.md](../../docs/implementation/191-exact-measurement-unit-profiles.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [421-r090-paired-interface-boundary-review.md](../../docs/implementation/421-r090-paired-interface-boundary-review.md) · [numeric_extended_profiles.contract.md](numeric_extended_profiles.contract.md) · [426-r095-implementation-acceptance-evidence-round-two.md](../../docs/implementation/426-r095-implementation-acceptance-evidence-round-two.md) · [432-r101-end-to-end-schedules-round-four.md](../../docs/implementation/432-r101-end-to-end-schedules-round-four.md) · [encoding_decode.contract.md](../../fuzz/fuzz_targets/encoding_decode.contract.md).
+
+**REQ-6F824860B1E6CA78A539-R193-01.** Point conversion MUST NOT be reused for displacement, and open endpoint exclusion MUST remain exact.
+
+**TEST-6F824860B1E6CA78A539-R193-01 (NotRun; verifies REQ-6F824860B1E6CA78A539-R193-01).** For finite interval (1/3,2/3], membership at 1/3 false, 1/2 true, 2/3 true. In qualified affine temperature units conversion point 0 Celsius→273.15 K, displacement 1 Celsius degree→1 K degree; compare exact fractions, dimensions and descriptor revision. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Exact interval and approved affine unit profile; unit registry and conversion semantics separate..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+UNIT-MEAS-LOCAL1 exact positive affine measurement and interval envelope private test. New independently proposed verification-only attachment: existing source tests/integration/exact_intervals_and_units.rs as one private child module of crates/samueldb-numeric/src/measurement_context.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector numeric-unit-meas-local1 (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/integration/exact_intervals_and_units.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-numeric/Cargo.toml.contract.md) · [measurement_context.contract.md](../../crates/samueldb-numeric/src/measurement_context.contract.md).
+
+**REQ-6F824860B1E6CA78A539-R196-01.** Exact point conversion MUST preserve affine role and complete uncertainty envelope; no rounded substitute or partial pair.
+
+**TEST-6F824860B1E6CA78A539-R196-01 (NotRun; verifies REQ-6F824860B1E6CA78A539-R196-01).** NotRun: U02 x=4,[3,5), conversion x→3x+2 yields point14 and interval[11,17), radius1→3. Point x=4 outside absolute (4,6] invalid. Cancel before upper-endpoint transfer => no envelope. Independent exact endpoint arithmetic. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** external public unit/interval codecs held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/exact_intervals_and_units.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-EXACT_INTERVALS_AND_UNITS. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-6F824860B1E6CA78A539-R197-01.** Preserve exact approved role tests/integration/exact_intervals_and_units.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-6F824860B1E6CA78A539-R197-01 (NotRun; verifies REQ-6F824860B1E6CA78A539-R197-01).** RV197-APPROVAL: compare exact tests/integration/exact_intervals_and_units.contract.md membership and scope VERIFY-EXACT_INTERVALS_AND_UNITS with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

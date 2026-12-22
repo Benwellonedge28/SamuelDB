@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F8B9A899A0D1EEE428B5"
 title: "Rust contract: crates/samueldb-encoding/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 162
+revision: 8
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/lib.rs"
@@ -15,16 +15,18 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F8B9A899A0D1EEE428B5-813FFB0E44","REQ-F8B9A899A0D1EEE428B5-6D2BA34116","REQ-F8B9A899A0D1EEE428B5-R148-01","REQ-F8B9A899A0D1EEE428B5-R148-02","REQ-F8B9A899A0D1EEE428B5-R157-01","REQ-F8B9A899A0D1EEE428B5-R158-01","REQ-F8B9A899A0D1EEE428B5-R162-01"]
-test_ids: ["TEST-F8B9A899A0D1EEE428B5-A2E94225D0","TEST-F8B9A899A0D1EEE428B5-E3641F06A0","TEST-F8B9A899A0D1EEE428B5-765BC025D7","TEST-F8B9A899A0D1EEE428B5-R148-01","TEST-F8B9A899A0D1EEE428B5-R148-02","TEST-F8B9A899A0D1EEE428B5-R157-01","TEST-F8B9A899A0D1EEE428B5-R158-01","TEST-F8B9A899A0D1EEE428B5-R162-01"]
+requirement_ids: ["REQ-F8B9A899A0D1EEE428B5-813FFB0E44","REQ-F8B9A899A0D1EEE428B5-6D2BA34116","REQ-F8B9A899A0D1EEE428B5-R148-01","REQ-F8B9A899A0D1EEE428B5-R148-02","REQ-F8B9A899A0D1EEE428B5-R157-01","REQ-F8B9A899A0D1EEE428B5-R158-01","REQ-F8B9A899A0D1EEE428B5-R162-01","REQ-F8B9A899A0D1EEE428B5-R196-01","REQ-F8B9A899A0D1EEE428B5-R196-02","REQ-F8B9A899A0D1EEE428B5-R196-03","REQ-F8B9A899A0D1EEE428B5-R197-01"]
+test_ids: ["TEST-F8B9A899A0D1EEE428B5-A2E94225D0","TEST-F8B9A899A0D1EEE428B5-E3641F06A0","TEST-F8B9A899A0D1EEE428B5-765BC025D7","TEST-F8B9A899A0D1EEE428B5-R148-01","TEST-F8B9A899A0D1EEE428B5-R148-02","TEST-F8B9A899A0D1EEE428B5-R157-01","TEST-F8B9A899A0D1EEE428B5-R158-01","TEST-F8B9A899A0D1EEE428B5-R162-01","TEST-F8B9A899A0D1EEE428B5-R196-01","TEST-F8B9A899A0D1EEE428B5-R196-02","TEST-F8B9A899A0D1EEE428B5-R196-03","TEST-F8B9A899A0D1EEE428B5-R197-01"]
 referenced_requirement_ids: ["F08","F09","F61","F64"]
 prior_document_sha256: "683e49a1c6810daedbd338420ec06f94724c7ec30a2f7a52e7c5bb5aa11c9d23"
 source_revision: "Rev145"
-coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped D4 disposition recorded separately"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "2f6d52df7029944e96af52e5756fc9410207ebdd55071d7f9b15634460132b83"
-paired_requirement_tests: [{"requirement":"REQ-F8B9A899A0D1EEE428B5-R148-01","test":"TEST-F8B9A899A0D1EEE428B5-R148-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R148-02","test":"TEST-F8B9A899A0D1EEE428B5-R148-02","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R157-01","test":"TEST-F8B9A899A0D1EEE428B5-R157-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R158-01","test":"TEST-F8B9A899A0D1EEE428B5-R158-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R162-01","test":"TEST-F8B9A899A0D1EEE428B5-R162-01","status":"NotRun"}]
+prior_msds_document_sha256: "b96b46eb5cd6d11c67f405f48e544fa97e872a87f9998d8ef6999b4b45d32d81"
+paired_requirement_tests: [{"requirement":"REQ-F8B9A899A0D1EEE428B5-R148-01","test":"TEST-F8B9A899A0D1EEE428B5-R148-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R148-02","test":"TEST-F8B9A899A0D1EEE428B5-R148-02","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R157-01","test":"TEST-F8B9A899A0D1EEE428B5-R157-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R158-01","test":"TEST-F8B9A899A0D1EEE428B5-R158-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R162-01","test":"TEST-F8B9A899A0D1EEE428B5-R162-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R196-01","test":"TEST-F8B9A899A0D1EEE428B5-R196-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R196-02","test":"TEST-F8B9A899A0D1EEE428B5-R196-02","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R196-03","test":"TEST-F8B9A899A0D1EEE428B5-R196-03","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R197-01","test":"TEST-F8B9A899A0D1EEE428B5-R197-01","status":"NotRun"}]
+r196_review: {"disposition":"D4 candidate scoped private exact field mapping; owner approval pending","remaining_gate":"Owner approval precise local mapping design; actual graph/runtime NotRun."}
+r197_review: {"disposition":"Scoped positive P1R1-FRAME0 structural design candidate; approval pending, actual provider/runtime NotRun","remaining_gate":"P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed."}
 ---
 
 # Rust contract: crates/samueldb-encoding/src/lib.rs
@@ -265,3 +267,72 @@ Controlling design references: [checksum.contract.md](checksum.contract.md) · [
 **TEST-F8B9A899A0D1EEE428B5-R162-01 (NotRun; verifies REQ-F8B9A899A0D1EEE428B5-R162-01).** NotRun: stream two checked B1 member ranges in exact order via forwarded role, independently compare digest; pass H1 purpose for B1 member or arbitrary domain, refuse. Import standard mode3 branch and prove no archive role activation.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+Encoding cv1-hello-map0-reference (default off) has exactly seven selected source roles lib, canonical, decoder, encoder, composite_encoding, numeric_encoding, validation over inherited resource/g1-v and error/g1-v defaults off. All other Encoding paths, checksum, interchange, broad g1-v row/scalar feature, Types, Numeric, Platform and all external/dev/build dependencies are excluded; metadata unsigned Integer conversion remains Encoding CV1 byte validation plus Protocol-bound type range, not general numeric semantics.
+Expose bounded immutable MetadataMapView and checked borrowed frame/sequence/Text/UInt structural iterator plus exact private scratch writer under explicit selector only; borrowed view borrows original immutable source, not paid grant; reinspection charged per pass. No unchecked cursor constructors, no broad map/row or other owner authority. Protocol may not inspect bytes through private helpers or duplicate decoding.
+
+Controlling design references: [encoding.md](../../../docs/implementation/crates/encoding.md) · [22-canonical-value-profile-draft.md](../../../docs/design/22-canonical-value-profile-draft.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md) · [decoder.contract.md](decoder.contract.md) · [encoder.contract.md](encoder.contract.md) · [composite_encoding.contract.md](composite_encoding.contract.md) · [validation.contract.md](validation.contract.md) · [canonical.contract.md](canonical.contract.md) · [numeric_encoding.contract.md](numeric_encoding.contract.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md) · [20-format-and-wire-registries.md](../../../docs/implementation/20-format-and-wire-registries.md).
+
+**REQ-F8B9A899A0D1EEE428B5-R196-01.** Encoding helper facade MUST return only structural checked metadata views/writes and preserve original caller-owned backing lifetime.
+
+**TEST-F8B9A899A0D1EEE428B5-R196-01 (NotRun; verifies REQ-F8B9A899A0D1EEE428B5-R196-01).** HC0-01/05 positive structural map; generic row/scalar branches remain unchanged, no broad owner imports.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation.
+
+**Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Expose the proposed ap1-s1-digest exact normal subcell only through opaque bounded raw stored-byte SHA-256 context and Error/Resource disposition. One context bound to exact original span and independently admitted SHA extent; one finish after confirmed complete authorized observation, return exactly 32 octets; no reusable raw provider state or D1C domain preimage, public archive import/trust or CV1 decoder. Existing Encoding scopes and independent U1-F unaffected. This is not a combined activation or cryptographic authentication.
+
+Controlling design references: [encoding.md](../../../docs/implementation/crates/encoding.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [checksum.contract.md](checksum.contract.md) · [member.contract.md](../../samueldb-archive-format/src/ap1/member.contract.md).
+
+**REQ-F8B9A899A0D1EEE428B5-R196-02.** Encoding ap1-s1-digest facade MUST preserve exact context/domain and selected subcell without exposing mutable provider or unqualified roles.
+
+**TEST-F8B9A899A0D1EEE428B5-R196-02 (NotRun; verifies REQ-F8B9A899A0D1EEE428B5-R196-02).** AS-DG2: raw stored bytes and D1C prefixed preimage produce separate designated outcomes; invoking raw digest through unselected or mixed feature branch refuses. NotRun.
+
+**Design handoff disposition:** Separate AP1-S1 digest subcell proposal; no combined selector.
+
+**Remaining gate:** Scope proposal approval needed for AP1-S1 companion-only unsigned structural registry and separately proposed Encoding stored-byte digest adapter. No public wire deployment/typed root/signature/trust/restore/live provider qualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Independent CV1-MAP-LOCAL1 facade scope. CV1-MAP-LOCAL1 default-off proposed cv1-map-local1 selector, Encoding g1-v baseline ten canonical,compatibility,composite_encoding,decoder,encoder,format_version,lib,numeric_encoding,type_encoding,validation plus interchange only; checksum/W1 selectors excluded. Exact normal Encoding→Types,Numeric,Resource,Platform,Error; Platform→Error,Resource; inherited existing G1-V Types9,Numeric13,Core11,Registry7,Resource8,Error7,Platform6; Encoding11+61 inherited=72 exact roles. Existing native x86_64-unknown-linux-gnu edition2021 lib, all dependencies g1-v defaults off, no new edge/dev/build/proc-macro/external target. Positive private exact logical field mapping, original and target each admitted existing CV1 scalar carrier same edition, no generic format or external destination/import/companion. Independently admitted source/target complete field inventories with exact stable FieldID, scalar descriptor/edition, nullable/optional, comparator, required metadata including presentation scale and original ordinal. Plan validates complete duplicate-free bijection of fields with exact semantic type/metadata support, scope and descriptor identities, explicit target projection order maps same stable IDs and retains original ordinals. No inferred mapping by display or value equality. Input separately enumerated each source FieldID exactly once with private Absent or Present(canonical complete CV1 scalar frame)—Absent allowed only optional, stays explicit absence metadata (not serialized Null); Null frame only nullable. Decode complete canonical scalar frame via existing strict decoder, verify exact type and metadata, re-encode using owner encoder and compare original exact bytes under same declared canonical type; type/identity and required metadata separately verified, not just byte or numeric agreement. Stage full target-ordered typed transfer list with field IDs, original ordinal, exact byte frame and presence; if any mapping, metadata, extent or exact scalar type unavailable refuse entire stage. Optional unknown companion/lossy formats not admitted; no target row/DDL or public envelope format. Original RequestGrant, measured charged scratch/output, complete enumeration and current scope/stop recheck before whole private output; never connector/writer, original input unchanged. Actual graph/source/runtime NotRun.
+
+Controlling design references: [encoding.md](../../../docs/implementation/crates/encoding.md) · [interchange.contract.md](interchange.contract.md) · [22-lossless-interchange.md](../../../docs/implementation/22-lossless-interchange.md).
+
+**REQ-F8B9A899A0D1EEE428B5-R196-03.** Encoding facade MUST preserve exact private mapping scope independent of W1/AP1 and no live destination authority.
+
+**TEST-F8B9A899A0D1EEE428B5-R196-03 (NotRun; verifies REQ-F8B9A899A0D1EEE428B5-R196-03).** CML01 private exact map stage succeeds; public external import/companion mode and writer not activated. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate scoped private exact field mapping; owner approval pending.
+
+**Remaining gate:** Owner approval precise local mapping design; actual graph/runtime NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+Expose proposed p1r1-frame-digest0 subcell only as opaque fixed raw original100 header SHA and exact original structural F1 CRC32C preparation. Separate typed CRC u32 and digest [32] outcomes. No provider key/nonce, AEAD, protected payload, type decode or alternate mode; no context cloning or domain prefix from other scopes. Scope bounded caller is native checksum under p1r1-frame0 only, actual compiler target/proof NotRun.
+
+Controlling design references: [encoding.md](../../../docs/implementation/crates/encoding.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [checksum.contract.md](checksum.contract.md) · [checksum.contract.md](../../samueldb-storage-native/src/checksum.contract.md) · [168-p1r1-protected-object-format.md](../../../docs/implementation/168-p1r1-protected-object-format.md).
+
+**REQ-F8B9A899A0D1EEE428B5-R197-01.** Encoding facade MUST restrict P1R1-FRAME0 to exact bounded structural checksum and raw original header role, no authentication or combined selector.
+
+**TEST-F8B9A899A0D1EEE428B5-R197-01 (NotRun; verifies REQ-F8B9A899A0D1EEE428B5-R197-01).** PF-197-EL: positive 100-byte header SHA and frame/header CRC known answers separate; attempting raw digest via other live provider role not equivalent. NotRun.
+
+**Design handoff disposition:** Scoped positive P1R1-FRAME0 structural design candidate; approval pending, actual provider/runtime NotRun.
+
+**Remaining gate:** P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

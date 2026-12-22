@@ -3,8 +3,8 @@ document_id: "SDB-DOC-43A20C15CD93F7A065F9"
 title: "Contract: crates/samueldb-security/src/policy_admin.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-security/src/policy_admin.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-43A20C15CD93F7A065F9-R153-01","REQ-43A20C15CD93F7A065F9-R153-02"]
-test_ids: ["TEST-43A20C15CD93F7A065F9-F7A86C685F","TEST-43A20C15CD93F7A065F9-5396811B67","TEST-43A20C15CD93F7A065F9-0DE88809FB","TEST-43A20C15CD93F7A065F9-R153-01","TEST-43A20C15CD93F7A065F9-R153-02"]
+requirement_ids: ["REQ-43A20C15CD93F7A065F9-R153-01","REQ-43A20C15CD93F7A065F9-R153-02","REQ-43A20C15CD93F7A065F9-R193-01","REQ-43A20C15CD93F7A065F9-R196-01","REQ-43A20C15CD93F7A065F9-R197-01"]
+test_ids: ["TEST-43A20C15CD93F7A065F9-F7A86C685F","TEST-43A20C15CD93F7A065F9-5396811B67","TEST-43A20C15CD93F7A065F9-0DE88809FB","TEST-43A20C15CD93F7A065F9-R153-01","TEST-43A20C15CD93F7A065F9-R153-02","TEST-43A20C15CD93F7A065F9-R193-01","TEST-43A20C15CD93F7A065F9-R196-01","TEST-43A20C15CD93F7A065F9-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "5212774097fbd8e52e16b0ccbaec4657900fedaffae00d045699a945f107383b"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "e4f814043246a1d0a9cd5aa80af2a97a23e9d19e35945b4fdd22ecff7ef40bc0"
+prior_msds_document_sha256: "ef4e0e31a83f8c1a9d8937c735eae5a258274dca27fb8927a5f793f8e9d1d108"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-43A20C15CD93F7A065F9-0DE88809FB"],"verification":["TEST-43A20C15CD93F7A065F9-0DE88809FB"]}}
-paired_requirement_tests: [{"requirement":"REQ-43A20C15CD93F7A065F9-R153-01","test":"TEST-43A20C15CD93F7A065F9-R153-01","status":"NotRun"},{"requirement":"REQ-43A20C15CD93F7A065F9-R153-02","test":"TEST-43A20C15CD93F7A065F9-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-43A20C15CD93F7A065F9-R153-01","test":"TEST-43A20C15CD93F7A065F9-R153-01","status":"NotRun"},{"requirement":"REQ-43A20C15CD93F7A065F9-R153-02","test":"TEST-43A20C15CD93F7A065F9-R153-02","status":"NotRun"},{"requirement":"REQ-43A20C15CD93F7A065F9-R193-01","test":"TEST-43A20C15CD93F7A065F9-R193-01","status":"NotRun"},{"requirement":"REQ-43A20C15CD93F7A065F9-R196-01","test":"TEST-43A20C15CD93F7A065F9-R196-01","status":"NotRun"},{"requirement":"REQ-43A20C15CD93F7A065F9-R197-01","test":"TEST-43A20C15CD93F7A065F9-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact policy change encoding, approval/CAS and outcome-resolution interface."}
+r196_review: {"disposition":"SEC1-LOCAL-CUSTODY scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
+approved_design_scopes: ["SEC1-LOCAL-CUSTODY: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-security/src/policy_admin.rs
@@ -204,3 +207,54 @@ Administration does not own transaction CAS implementation or bypass current pol
 **Open before D4:** Canonical change encoding and durable loss-of-response resolution remain pending.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Represent candidate policy change and predecessor as immutable approved identities, then consult owner CAS under current predecessor authorization; the candidate's own grants cannot justify its activation. If publication response is lost, resolve original change identity before creating another generation or accepting candidate permissions.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [user.contract.md](../../samueldb-cli/src/commands/user.contract.md) · [policy_fence.contract.md](policy_fence.contract.md).
+
+**REQ-43A20C15CD93F7A065F9-R193-01.** Activation outcome and candidate contents remain independent until predecessor-fenced publication proof.
+
+**TEST-43A20C15CD93F7A065F9-R193-01 (NotRun; verifies REQ-43A20C15CD93F7A065F9-R193-01).** Candidate C grants its sponsor new rights, approved by predecessor actor. CAS reply lost. Sponsor cannot use C's grant until authoritative current generation proves C, nor retry with C2.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact policy change encoding, approval/CAS and outcome-resolution interface..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Own exact predecessor policy proposal compare current record tenant/revision/digest to expected, validate same predecessor-bound independent positive approval fact (candidate authority not used), check proposed revision=checked prior+1. Return immutable next-record plan only, exact prior/current binding; canonical digest supplied by owner, no actual hashing/CAS/publication. Refuse stale/unknown/mismatch without effect.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [policy_fence.contract.md](policy_fence.contract.md) · [privacy.contract.md](privacy.contract.md) · [share_grant.contract.md](share_grant.contract.md) · [retention.contract.md](retention.contract.md) · [audit.contract.md](audit.contract.md) · [lib.contract.md](lib.contract.md) · [174-auth1-live-revocation-and-publication.md](../../../docs/implementation/174-auth1-live-revocation-and-publication.md) · [172-auth1-permission-and-policy-decision.md](../../../docs/implementation/172-auth1-permission-and-policy-decision.md) · [309-governance-publication-fence-reconciliation.md](../../../docs/implementation/309-governance-publication-fence-reconciliation.md) · [286-p048-signed-audit-records.md](../../../docs/implementation/286-p048-signed-audit-records.md).
+
+**REQ-43A20C15CD93F7A065F9-R196-01.** SEC1 admin MUST bind proposal to actual predecessor approval and exact generation successor, not candidate self-authorization.
+
+**TEST-43A20C15CD93F7A065F9-R196-01 (NotRun; verifies REQ-43A20C15CD93F7A065F9-R196-01).** SEC1-A: current tenantA rev3 digestA, prior approval rev3 and proposed rev4 digestB → plan; changed current rev4 or approval only rev4 refuses; max rev refuses, no runtime policy change.
+
+**Design handoff disposition:** SEC1-LOCAL-CUSTODY scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-security/src/policy_admin.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): SEC1-LOCAL-CUSTODY. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-43A20C15CD93F7A065F9-R197-01.** Preserve exact approved role crates/samueldb-security/src/policy_admin.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-43A20C15CD93F7A065F9-R197-01 (NotRun; verifies REQ-43A20C15CD93F7A065F9-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-security/src/policy_admin.contract.md membership and scope SEC1-LOCAL-CUSTODY with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

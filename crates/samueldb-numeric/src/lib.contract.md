@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EDBD56E9BE88499CE136"
 title: "Rust contract: crates/samueldb-numeric/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 160
+revision: 7
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/lib.rs"
@@ -15,16 +15,18 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-EDBD56E9BE88499CE136-813FFB0E44","REQ-EDBD56E9BE88499CE136-6D2BA34116","REQ-EDBD56E9BE88499CE136-R148-01","REQ-EDBD56E9BE88499CE136-R148-02"]
-test_ids: ["TEST-EDBD56E9BE88499CE136-A2E94225D0","TEST-EDBD56E9BE88499CE136-DCB9B47944","TEST-EDBD56E9BE88499CE136-73CFC5ACB1","TEST-EDBD56E9BE88499CE136-R148-01","TEST-EDBD56E9BE88499CE136-R148-02"]
+requirement_ids: ["REQ-EDBD56E9BE88499CE136-813FFB0E44","REQ-EDBD56E9BE88499CE136-6D2BA34116","REQ-EDBD56E9BE88499CE136-R148-01","REQ-EDBD56E9BE88499CE136-R148-02","REQ-EDBD56E9BE88499CE136-R194-01","REQ-EDBD56E9BE88499CE136-R195-01"]
+test_ids: ["TEST-EDBD56E9BE88499CE136-A2E94225D0","TEST-EDBD56E9BE88499CE136-DCB9B47944","TEST-EDBD56E9BE88499CE136-73CFC5ACB1","TEST-EDBD56E9BE88499CE136-R148-01","TEST-EDBD56E9BE88499CE136-R148-02","TEST-EDBD56E9BE88499CE136-R194-01","TEST-EDBD56E9BE88499CE136-R195-01"]
 referenced_requirement_ids: ["F05","F06","F07","F44","P003","P004","P006","P099"]
 prior_document_sha256: "766403303a5b67dcb1d3d09a807af9f0ee2ac7ca37a27c653ef5fe73c6c4b2ab"
 source_revision: "Rev145"
-coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "cc98e7a3852277b80776cb5d333c2a32f7edf4ec62ebb1e30d63f1624bee97a9"
-paired_requirement_tests: [{"requirement":"REQ-EDBD56E9BE88499CE136-R148-01","test":"TEST-EDBD56E9BE88499CE136-R148-01","status":"NotRun"},{"requirement":"REQ-EDBD56E9BE88499CE136-R148-02","test":"TEST-EDBD56E9BE88499CE136-R148-02","status":"NotRun"}]
+prior_msds_document_sha256: "2970ed9120289ffe3e2ea5a5e68e38dfe1ff75ad2b440d3082c026dc78b79e11"
+paired_requirement_tests: [{"requirement":"REQ-EDBD56E9BE88499CE136-R148-01","test":"TEST-EDBD56E9BE88499CE136-R148-01","status":"NotRun"},{"requirement":"REQ-EDBD56E9BE88499CE136-R148-02","test":"TEST-EDBD56E9BE88499CE136-R148-02","status":"NotRun"},{"requirement":"REQ-EDBD56E9BE88499CE136-R194-01","test":"TEST-EDBD56E9BE88499CE136-R194-01","status":"NotRun"},{"requirement":"REQ-EDBD56E9BE88499CE136-R195-01","test":"TEST-EDBD56E9BE88499CE136-R195-01","status":"NotRun"}]
+r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
+r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
 ---
 
 # Rust contract: crates/samueldb-numeric/src/lib.rs
@@ -243,3 +245,43 @@ The exact scoped mode3 library source module set (relative to src, all existing 
 Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [arithmetic.contract.md](arithmetic.contract.md) · [bigdecimal.contract.md](bigdecimal.contract.md) · [bigint.contract.md](bigint.contract.md) · [bigrational.contract.md](bigrational.contract.md) · [comparison.contract.md](comparison.contract.md) · [conversion.contract.md](conversion.contract.md) · [digit_count.contract.md](digit_count.contract.md) · [formatting.contract.md](formatting.contract.md) · [limb.contract.md](limb.contract.md) · [parsing.contract.md](parsing.contract.md) · [precision.contract.md](precision.contract.md) · [sign.contract.md](sign.contract.md).
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 194 — Scoped design closure
+
+Three mutually exclusive, separately proposed native mathematical cells: RND-Q1 (private quotient decision), CRAT-LOCAL1 (Numeric-local exact complex rational), IRAT-LOCAL1 (Numeric-local finite rational intervals). No public extension of Types, Query, SDL, SQL, CV1, AP1, persistent storage or default G1-V. Reuse existing private canonical BigInt/BigRational and resource/error-owned types; no foreign FFI, no new file, dependency, provider, code string or wire tag. Owner approval is required for each candidate. Build/runtime NotRun.
+
+Exact selected library cell: inherit existing Rev158 G1-V numeric src roles arithmetic.rs, bigdecimal.rs, bigint.rs, bigrational.rs, comparison.rs, conversion.rs, digit_count.rs, formatting.rs, lib.rs, limb.rs, parsing.rs, precision.rs, sign.rs; append exactly ONE existing leaf (rounding.rs for RND-Q1, complex.rs for CRAT-LOCAL1, interval.rs for IRAT-LOCAL1). Total 14 numeric source roles each. All other optional source files excluded, including other two proposed leaves; ordinary G1-V remains at 13 with all three excluded. Candidate selector names in design only: numeric-rnd-q1, numeric-crat-local1, numeric-irat-local1; each defaults off, implies g1-v in the Numeric target only, rejects joint selection. Numeric direct edges are exactly resource and error, each using existing g1-v, defaults off; no dev/build/proc-macro/external dependency, new target or graph. Reuse existing x86_64-unknown-linux-gnu library target and edition2021; tests in private cfg(test) leaf, no added source path or test target. Actual source and graph not created or observed. Inherited dependency closure: Resource g1-v selects accounting.rs, admission.rs, backpressure.rs (synchronous complete-page admission only), budget.rs, estimate.rs, lib.rs, reservation.rs, usage.rs; excludes priority.rs. Error g1-v selects diagnostic.rs, error.rs, error_category.rs, error_code.rs, error_context.rs, lib.rs, result.rs. Exact normal workspace edges Numeric→Resource, Numeric→Error, Resource→Error; Error→none. Thus 14+8+7=29 existing source roles in each isolated cell (28 inherited, one distinct new Numeric leaf). No host/build/dev/proc-macro/external additions.
+
+No new public re-exports. In each selected private cell, expose the named mathematical helper only within Numeric and same-leaf private unit fixtures. Operation admission precedes payload inspection; a private helper consumes the same admitted grant and existing native error result. Do not reexport another leaf or accept candidate selector flags from an ordinary database profile. An arithmetic refusal cannot dispatch to any optional leaf unless its operation was originally admitted; baseline remains unchanged.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [rounding.contract.md](rounding.contract.md) · [complex.contract.md](complex.contract.md) · [interval.contract.md](interval.contract.md) · [lib.contract.md](../../samueldb-resource/src/lib.contract.md) · [lib.contract.md](../../samueldb-error/src/lib.contract.md) · [Cargo.toml.contract.md](../../samueldb-resource/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../samueldb-error/Cargo.toml.contract.md).
+
+**REQ-EDBD56E9BE88499CE136-R194-01.** Numeric facade MUST preserve exact 13-role G1-V contract and keep each selected candidate private, with independent dispatch admission.
+
+**TEST-EDBD56E9BE88499CE136-R194-01 (NotRun; verifies REQ-EDBD56E9BE88499CE136-R194-01).** Compile-surface future fixture attempts public import of ComplexPair and IntervalValue under default G1-V and under candidate library cells: unavailable as public surface. In private CRAT-LOCAL1 fixture valid addition succeeds while a rounding or interval call remains unselected. No provider activation.
+
+**Design handoff disposition:** D4 candidate within exact named Numeric-local scope; owner approval pending.
+
+**Remaining gate:** Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Candidate selector matrix: numeric-bf-local1→bigfloat,rounding; numeric-dag-ad-local1→symbolic,expression; numeric-unit-meas-local1→units,measurement_context,interval. Use existing x86_64-unknown-linux-gnu, edition2021, default-off g1-v Numeric baseline 13 source roles (arithmetic, bigdecimal, bigint, bigrational, comparison, conversion, digit_count, formatting, lib, limb, parsing, precision, sign) plus only listed existing optional leaves for this candidate, all other optional siblings cfg-excluded. Numeric→Resource, Numeric→Error; Resource→Error; Error→none, all existing g1-v dependency profiles defaults disabled; no build/dev/proc-macro/external edges or new targets. Resource 8 roles accounting, admission, backpressure (synchronous complete-page only), budget, estimate, lib, reservation, usage; Error 7 diagnostic, error, error_category, error_code, error_context, lib, result. Actual graph and runtime NotRun. Candidate selector defaults off and is mutually exclusive with other optional Numeric cells; selecting a shared leaf privately inside this candidate does not enable a prior approved selector or broaden another cell. Private fixture and kernel exposure only; public G1-V surface unchanged. Source/manifest not created.
+
+Facade owner: candidate calls are available only to typed private fixture/kernel handoff; on unselected mode no dispatch. No public reexports of local types or constructors. Verify baseline callable surface separately from selected source count.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [bigfloat.contract.md](bigfloat.contract.md) · [symbolic.contract.md](symbolic.contract.md) · [expression.contract.md](expression.contract.md) · [units.contract.md](units.contract.md) · [measurement_context.contract.md](measurement_context.contract.md).
+
+**REQ-EDBD56E9BE88499CE136-R195-01.** New selector MUST be separately admitted, only selected modules compiled, and default/public surface remains unchanged.
+
+**TEST-EDBD56E9BE88499CE136-R195-01 (NotRun; verifies REQ-EDBD56E9BE88499CE136-R195-01).** BF-LOCAL1 privately returns rounded 13/8→3/2; ordinary G1-V public import of LocalBF and default rounded conversion remain unavailable. DAG-AD-LOCAL1 cannot invoke measurement leaf, UNIT-MEAS-LOCAL1 cannot invoke symbolic leaf; no public carrier reexport/provider action. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate scoped as specified; owner approval pending.
+
+**Remaining gate:** Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

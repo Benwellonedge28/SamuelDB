@@ -3,8 +3,8 @@ document_id: "SDB-DOC-9A735B0B01812402AE8F"
 title: "Contract: crates/samueldb-ingestion/src/media_stage.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-ingestion/src/media_stage.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/ingestion.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-9A735B0B01812402AE8F-R154-01","REQ-9A735B0B01812402AE8F-R154-02"]
-test_ids: ["TEST-9A735B0B01812402AE8F-521A5466F5","TEST-9A735B0B01812402AE8F-0B89319A95","TEST-9A735B0B01812402AE8F-R154-01","TEST-9A735B0B01812402AE8F-R154-02"]
+requirement_ids: ["REQ-9A735B0B01812402AE8F-R154-01","REQ-9A735B0B01812402AE8F-R154-02","REQ-9A735B0B01812402AE8F-R193-01","REQ-9A735B0B01812402AE8F-R196-01","REQ-9A735B0B01812402AE8F-R197-01"]
+test_ids: ["TEST-9A735B0B01812402AE8F-521A5466F5","TEST-9A735B0B01812402AE8F-0B89319A95","TEST-9A735B0B01812402AE8F-R154-01","TEST-9A735B0B01812402AE8F-R154-02","TEST-9A735B0B01812402AE8F-R193-01","TEST-9A735B0B01812402AE8F-R196-01","TEST-9A735B0B01812402AE8F-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "0cf222c15b96c766ac2b4743ec821828f122f11f1530719d4df8e02eccd05dc3"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "ff319e3c0399b03828c2308e8aa0a697e35344730090057b93697508b8cfbf57"
+prior_msds_document_sha256: "9b223bf2150fbaf2581e7fb7829ff9b9e6046cb1f613b17c4fc32473c33ba864"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-9A735B0B01812402AE8F-0B89319A95"],"verification":["TEST-9A735B0B01812402AE8F-0B89319A95"]}}
-paired_requirement_tests: [{"requirement":"REQ-9A735B0B01812402AE8F-R154-01","test":"TEST-9A735B0B01812402AE8F-R154-01","status":"NotRun"},{"requirement":"REQ-9A735B0B01812402AE8F-R154-02","test":"TEST-9A735B0B01812402AE8F-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-9A735B0B01812402AE8F-R154-01","test":"TEST-9A735B0B01812402AE8F-R154-01","status":"NotRun"},{"requirement":"REQ-9A735B0B01812402AE8F-R154-02","test":"TEST-9A735B0B01812402AE8F-R154-02","status":"NotRun"},{"requirement":"REQ-9A735B0B01812402AE8F-R193-01","test":"TEST-9A735B0B01812402AE8F-R193-01","status":"NotRun"},{"requirement":"REQ-9A735B0B01812402AE8F-R196-01","test":"TEST-9A735B0B01812402AE8F-R196-01","status":"NotRun"},{"requirement":"REQ-9A735B0B01812402AE8F-R197-01","test":"TEST-9A735B0B01812402AE8F-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact source/part provider and admitted custody/storage media layout, processor separation and transaction profile remain held."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure synthetic ingestion/stage/workflow fixture scope approval pending; live adapters, actual Schema/Transaction/processor, media trust, persistent receipts/CAS and authorized imports held."}
+approved_design_scopes: ["INGEST-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-ingestion/src/media_stage.rs
@@ -203,3 +206,54 @@ Stage is opaque source evidence only, not execution or active derivative authori
 **Open before D4:** Qualified scratch custody, whole-byte oracle and publication integration remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Maintain private verified part inventory tied to exact original staged-source extent; part ordering and checked total extent are not inferred from uploaded length or part count. On completion, compare whole-byte coverage and original source scope before any proposal to transaction authority. Staging success gives no processor execution, type trust, or document mutation authority.
+
+Controlling design references: [ingestion.md](../../../docs/implementation/crates/ingestion.md) · [154-multimodal-ingestion-and-range-integrity.md](../../../docs/implementation/154-multimodal-ingestion-and-range-integrity.md) · [source.contract.md](source.contract.md) · [media_extract_job.contract.md](media_extract_job.contract.md).
+
+**REQ-9A735B0B01812402AE8F-R193-01.** Media staging MUST reject missing, overlapping or differently scoped required parts before emitting a complete revision proposal.
+
+**TEST-9A735B0B01812402AE8F-R193-01 (NotRun; verifies REQ-9A735B0B01812402AE8F-R193-01).** Stage declared three parts at adjacent intervals. Supply two authentic parts and duplicate the first at the third part label with identical size. No complete revision proposal; private charges retained until cleanup of actual staged parts. Do not parse or execute bytes.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Exact source/part provider and admitted custody/storage media layout, processor separation and transaction profile remain held..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Opaque-media-v1 original sealed byte capture, independently expected total u64 length L and ordered finite proposed part descriptors (start,length, borrowed exact source-local span), no external digests/codec inference. Require positive-length parts if L>0, next start=current end, length≤L−start; verify each part exact original slice identity and bytes. End exactly L and complete expected descriptor EOF; empty L requires zero parts. A duplicate/overlap/gap/foreign span invalid/refused, never pad or splice. Prehold measured output L bytes and fixed descriptors if copy needed; selected first reference returns one independent owned exact reconstructed byte buffer, copying complete original parts in order, no interpretation/execution. Input and output overlap held; grant/cancel before completion releases/disposes private new backing only. No hashing/signing authority, typed media decode, extraction engine or persistent staging.
+
+Controlling design references: [ingestion.md](../../../docs/implementation/crates/ingestion.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [154-multimodal-ingestion-and-range-integrity.md](../../../docs/implementation/154-multimodal-ingestion-and-range-integrity.md) · [source.contract.md](source.contract.md).
+
+**REQ-9A735B0B01812402AE8F-R196-01.** Opaque staging MUST positively reconstruct complete exact original source bytes at checked contiguous part boundaries without executing or assigning trust.
+
+**TEST-9A735B0B01812402AE8F-R196-01 (NotRun; verifies REQ-9A735B0B01812402AE8F-R196-01).** IN-07: original bytes 01 02 03 04 05, parts [0,2),[2,5) yields exact five bytes; overlap [1,4), missing last or equal-length foreign source refuse. Empty L=0 yields empty candidate. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure synthetic ingestion/stage/workflow fixture scope approval pending; live adapters, actual Schema/Transaction/processor, media trust, persistent receipts/CAS and authorized imports held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-ingestion/src/media_stage.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): INGEST-V1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [ingestion.md](../../../docs/implementation/crates/ingestion.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-9A735B0B01812402AE8F-R197-01.** Preserve exact approved role crates/samueldb-ingestion/src/media_stage.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-9A735B0B01812402AE8F-R197-01 (NotRun; verifies REQ-9A735B0B01812402AE8F-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-ingestion/src/media_stage.contract.md membership and scope INGEST-V1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

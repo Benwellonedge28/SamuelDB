@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3D343E75BB300AA946F5"
 title: "Contract: crates/samueldb-query/src/execution/graph_match.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/execution/graph_match.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3D343E75BB300AA946F5-R153-01","REQ-3D343E75BB300AA946F5-R153-02"]
-test_ids: ["TEST-3D343E75BB300AA946F5-C94C908085","TEST-3D343E75BB300AA946F5-BE83E8BDF5","TEST-3D343E75BB300AA946F5-R153-01","TEST-3D343E75BB300AA946F5-R153-02"]
+requirement_ids: ["REQ-3D343E75BB300AA946F5-R153-01","REQ-3D343E75BB300AA946F5-R153-02","REQ-3D343E75BB300AA946F5-R193-01","REQ-3D343E75BB300AA946F5-R196-01","REQ-3D343E75BB300AA946F5-R197-01"]
+test_ids: ["TEST-3D343E75BB300AA946F5-C94C908085","TEST-3D343E75BB300AA946F5-BE83E8BDF5","TEST-3D343E75BB300AA946F5-R153-01","TEST-3D343E75BB300AA946F5-R153-02","TEST-3D343E75BB300AA946F5-R193-01","TEST-3D343E75BB300AA946F5-R196-01","TEST-3D343E75BB300AA946F5-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "a09c64de860ec3c8c43d5e744e87e0ad8bc374122d1ad131e330d7ddd66d7047"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c8d8656746820e575a65567e0ad50e9c460c99a8f08df3f5e7532b630a29142d"
+prior_msds_document_sha256: "e36361d3b7c544597dc6c3ba26024ecc87dcf770327d71830170b2e1a72b75b8"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-3D343E75BB300AA946F5-BE83E8BDF5"],"verification":["TEST-3D343E75BB300AA946F5-BE83E8BDF5"]}}
-paired_requirement_tests: [{"requirement":"REQ-3D343E75BB300AA946F5-R153-01","test":"TEST-3D343E75BB300AA946F5-R153-01","status":"NotRun"},{"requirement":"REQ-3D343E75BB300AA946F5-R153-02","test":"TEST-3D343E75BB300AA946F5-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3D343E75BB300AA946F5-R153-01","test":"TEST-3D343E75BB300AA946F5-R153-01","status":"NotRun"},{"requirement":"REQ-3D343E75BB300AA946F5-R153-02","test":"TEST-3D343E75BB300AA946F5-R153-02","status":"NotRun"},{"requirement":"REQ-3D343E75BB300AA946F5-R193-01","test":"TEST-3D343E75BB300AA946F5-R193-01","status":"NotRun"},{"requirement":"REQ-3D343E75BB300AA946F5-R196-01","test":"TEST-3D343E75BB300AA946F5-R196-01","status":"NotRun"},{"requirement":"REQ-3D343E75BB300AA946F5-R197-01","test":"TEST-3D343E75BB300AA946F5-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"G1 coherent graph view and exact edge/endpoint authorization"}
+r196_review: {"disposition":"Positive narrow typed fixture design, no actual implementation or live provider/authority","remaining_gate":"Explicit approval of exact QUERY-G1-edge-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified."}
+approved_design_scopes: ["QUERY-G1-edge-fixture: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-query/src/execution/graph_match.rs
@@ -219,3 +222,55 @@ Qualified one-hop matching, not recursive reachability or owner topology mutatio
 **Open before D4:** Exact graph provider and independent edge bag oracle remain unexecuted.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Evaluate each directed edge with exact endpoint version evidence in same view; preserve parallel edge identities and multiplicity. Hidden endpoints are not represented by synthetic null rows. Buffer qualified projections privately. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [120-sdl-g1-property-graph-profile.md](../../../../docs/implementation/120-sdl-g1-property-graph-profile.md) · [52-safe-rust-and-contract-governance.md](../../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [421-r090-paired-interface-boundary-review.md](../../../../docs/implementation/421-r090-paired-interface-boundary-review.md).
+
+**REQ-3D343E75BB300AA946F5-R193-01.** Evaluate each directed edge with exact endpoint version evidence in same view; preserve parallel edge identities and multiplicity; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-3D343E75BB300AA946F5-R193-01 (NotRun; verifies REQ-3D343E75BB300AA946F5-R193-01).** Two parallel A→B edges produce two matches; edge to inaccessible C emits no synthetic row; corrupt required endpoint triggers failure.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** G1 coherent graph view and exact edge/endpoint authorization.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+QUERY-G1-edge-fixture: Verify admitted exact complete synthetic edge/endpoint extent and selected one-edge role bindings; visit typed EdgeID order and evaluate exact field equality then apply cap. Return duplicate-preserving ordered projection with explicit presence tags.
+This positive reference cell accepts an explicitly constructed finite synthetic immutable typed fixture, already selected eligible fields/objects/coordinates in that fixed fixture scope. It is not a mock EnginePort or fabricated live database proof. Input is an owned/bounded private fixture and its typed descriptor plus exact immutable identity basis, predeclared allowed field-use/operation and finite work/retention grant. Only fixtures whose complete input extent is present in the supplied object can qualify; no arbitrary provider callback, cursor, network, storage, database pin, real authorization token or inferred data coverage. Synthetic fixture permission descriptor is checked before evaluation and output; no public live result, ledger/receipt or current policy claim. Preserve exact typed Value/Presence/comparator roles under original Types/model ownership; borrow immutable input, stage private output and account fallible scratch, comparison limb work, owned result copies and measured logical retained capacity before admission. Check counts/products before host conversion, no semantic precision/size cap. Cancel or inconsistent fixture/failed grant returns error with no partial artifact; dispose scratch independently, immutable input unchanged. On complete result transfer to fixture caller via existing fallible owned return path only, not Core database result release. Live engine selection, actual provider verification/final fence and runtime remain separate. No new source path/manifest or test execution.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [122-sdl-g1-reference-execution-and-interop.md](../../../../docs/implementation/122-sdl-g1-reference-execution-and-interop.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [mod.contract.md](../language/graph/mod.contract.md) · [121-sdl-g1-identity-and-policy.md](../../../../docs/implementation/121-sdl-g1-identity-and-policy.md).
+
+**REQ-3D343E75BB300AA946F5-R196-01.** This execution/graph_match role MUST implement its stated exact positive fixture semantics, preserve exact typed source context and return no unqualified or partial result.
+
+**TEST-3D343E75BB300AA946F5-R196-01 (NotRun; verifies REQ-3D343E75BB300AA946F5-R196-01).** Independent e01/e02 A→B produce two equal projected rows, cap1 returns e01 occurrence; no null placeholder for a malformed endpoint. Actual implementation acceptance NotRun.
+
+**Design handoff disposition:** Positive narrow typed fixture design, no actual implementation or live provider/authority.
+
+**Remaining gate:** Explicit approval of exact QUERY-G1-edge-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-query/src/execution/graph_match.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): QUERY-G1-edge-fixture. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-3D343E75BB300AA946F5-R197-01.** Preserve exact approved role crates/samueldb-query/src/execution/graph_match.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-3D343E75BB300AA946F5-R197-01 (NotRun; verifies REQ-3D343E75BB300AA946F5-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-query/src/execution/graph_match.contract.md membership and scope QUERY-G1-edge-fixture with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

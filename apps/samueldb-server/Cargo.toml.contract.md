@@ -3,8 +3,8 @@ document_id: "SDB-DOC-45C8C9BBA24FA3433837"
 title: "Build contract: apps/samueldb-server/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 4
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "apps/samueldb-server/Cargo.toml"
@@ -15,17 +15,18 @@ parent_contract: "Cargo.toml.contract.md"
 parent_basis: "workspace activation"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-45C8C9BBA24FA3433837-074848E0F6","REQ-45C8C9BBA24FA3433837-DEB313FDFD","REQ-45C8C9BBA24FA3433837-5D5D127903","REQ-45C8C9BBA24FA3433837-115803FCBB","REQ-45C8C9BBA24FA3433837-BF4BC8F06B","REQ-45C8C9BBA24FA3433837-8105E7E390","REQ-45C8C9BBA24FA3433837-6B83857F5C","REQ-45C8C9BBA24FA3433837-R154-01","REQ-45C8C9BBA24FA3433837-R154-02"]
-test_ids: ["TEST-45C8C9BBA24FA3433837-DFAA566E25","TEST-45C8C9BBA24FA3433837-R154-01","TEST-45C8C9BBA24FA3433837-R154-02"]
+requirement_ids: ["REQ-45C8C9BBA24FA3433837-074848E0F6","REQ-45C8C9BBA24FA3433837-DEB313FDFD","REQ-45C8C9BBA24FA3433837-5D5D127903","REQ-45C8C9BBA24FA3433837-115803FCBB","REQ-45C8C9BBA24FA3433837-BF4BC8F06B","REQ-45C8C9BBA24FA3433837-8105E7E390","REQ-45C8C9BBA24FA3433837-6B83857F5C","REQ-45C8C9BBA24FA3433837-R154-01","REQ-45C8C9BBA24FA3433837-R154-02","REQ-45C8C9BBA24FA3433837-R196-01"]
+test_ids: ["TEST-45C8C9BBA24FA3433837-DFAA566E25","TEST-45C8C9BBA24FA3433837-R154-01","TEST-45C8C9BBA24FA3433837-R154-02","TEST-45C8C9BBA24FA3433837-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "0f92d30017c32f8736ec6bdbdda26c289c841046886b8a45c02dad9d70f06978"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "f5170f228dd35130df3a9bba6815f3ebd0f031852fd9dd8027ea77a1c15e836a"
+prior_msds_document_sha256: "335ae3df1b79580e025cb5caca2c863b573d135d29730968cf06257947be1f20"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-45C8C9BBA24FA3433837-074848E0F6","REQ-45C8C9BBA24FA3433837-DEB313FDFD"],"requirements":["REQ-45C8C9BBA24FA3433837-5D5D127903","REQ-45C8C9BBA24FA3433837-115803FCBB"],"dependency":["REQ-45C8C9BBA24FA3433837-074848E0F6","REQ-45C8C9BBA24FA3433837-DEB313FDFD"],"failure":["REQ-45C8C9BBA24FA3433837-8105E7E390","REQ-45C8C9BBA24FA3433837-6B83857F5C"],"verification":["TEST-45C8C9BBA24FA3433837-DFAA566E25"]}}
-paired_requirement_tests: [{"requirement":"REQ-45C8C9BBA24FA3433837-R154-01","test":"TEST-45C8C9BBA24FA3433837-R154-01","status":"NotRun"},{"requirement":"REQ-45C8C9BBA24FA3433837-R154-02","test":"TEST-45C8C9BBA24FA3433837-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-45C8C9BBA24FA3433837-R154-01","test":"TEST-45C8C9BBA24FA3433837-R154-01","status":"NotRun"},{"requirement":"REQ-45C8C9BBA24FA3433837-R154-02","test":"TEST-45C8C9BBA24FA3433837-R154-02","status":"NotRun"},{"requirement":"REQ-45C8C9BBA24FA3433837-R196-01","test":"TEST-45C8C9BBA24FA3433837-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun."}
 ---
 
 # Ownership
@@ -179,3 +180,21 @@ Design-only future Cargo boundary; concrete direct-edge list is not approved by 
 **Open before D4:** Exact target/package unit, direct-edge allowlist, feature names, lock and actual build evidence remain open; no arbitrary activation inferred.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 196 — Candidate design closure
+
+SERVER-LOCAL1 is a separate proposed default-off actual local service composition on existing apps/samueldb-server/src/main.rs binary target samueldb-server, package proposed samueldb-server-app (distinct from owner library samueldb-server). Explicit compile selector server-local1-reference only; no automatic feature union with server-life0-reference, W1-HELLO-CODEC0, W1-INERT0, W1-HSSTEP0, TLS, G2/ID1, Q0 or protected runtime. App direct normal edges exactly server (server-local1-reference), core, registry, resource, error, transaction, storage-memory, types, numeric, model, schema, security (each g1-v defaults off), identical approved host-owner factory basis as existing embedded example plus explicit Server edge. Core/registry/resource/error serve vetted admission/scope/budget, transaction/storage-memory provide actual injected owner adapter/provider, types/numeric/model/schema provide actual exact declaration/key/value/read carriers, security provides approved synthetic local principal/policy. App has no direct encoding, platform, WAL, protocol, query or other storage edge. Server library selects exactly lib.rs, server.rs, admission.rs, request.rs, shutdown.rs, only Core/g1-v and Error/g1-v direct normal edges within existing owner ceiling. Core supplies existing Resource RequestGrant identity via Core re-export; no new Resource edge or duplicate authority. Included Server branch statically receives already admitted core generic DatabaseHandle, delegates read End and close, does not import concrete types, transaction, security, storage or listener. All inherited sixteen G1-V native owner packages use exactly Rev156 graph + Rev157 selected source roles (135 normal library roles, excluding 9 verification-only testkit); no direct dev/external/build/proc-macro dependencies; normal/test private same-source tests only. Native x86_64-unknown-linux-gnu, Rust/Cargo1.97.1 proposed, edition2021/resolver2; exact source closure 135+5+1=141 roles. No embedded example, no executable transport, no paths, no actual build. Existing host and prior selector preserved, no active manifest/lock/runtime.
+No unqualified binary target or implicit startup under default features; exact normal invocation --local-reference is not a publicly exposed production service. Source/main.rs only plus selected owner closure.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [368-r054-first-server-handoff.md](../../docs/implementation/368-r054-first-server-handoff.md) · [main.contract.md](src/main.contract.md) · [server.md](../../docs/implementation/crates/server.md) · [Cargo.toml.contract.md](../../crates/samueldb-server/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-server/src/lib.contract.md) · [server.contract.md](../../crates/samueldb-server/src/server.contract.md) · [admission.contract.md](../../crates/samueldb-server/src/admission.contract.md) · [request.contract.md](../../crates/samueldb-server/src/request.contract.md) · [shutdown.contract.md](../../crates/samueldb-server/src/shutdown.contract.md).
+
+**REQ-45C8C9BBA24FA3433837-R196-01.** Standalone app manifest MUST select this exact native local composition binary and explicit owner graph only, not combine it with any network/server-model/default selector.
+
+**TEST-45C8C9BBA24FA3433837-R196-01 (NotRun; verifies REQ-45C8C9BBA24FA3433837-R196-01).** SL1-05: selector selects exactly 141 planned role paths, no testkit/Protocol/listener/external/build edges; wrong args refuse before factory. NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation.
+
+**Remaining gate:** Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

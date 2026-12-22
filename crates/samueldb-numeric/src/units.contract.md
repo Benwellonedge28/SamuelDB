@@ -3,8 +3,8 @@ document_id: "SDB-DOC-33A84ED21AEE3CAE62DC"
 title: "Rust contract: crates/samueldb-numeric/src/units.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 148
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/units.rs"
@@ -15,16 +15,20 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-33A84ED21AEE3CAE62DC-C6867AC191","REQ-33A84ED21AEE3CAE62DC-7DB322AFFE","REQ-33A84ED21AEE3CAE62DC-R148-01","REQ-33A84ED21AEE3CAE62DC-R148-02"]
-test_ids: ["TEST-33A84ED21AEE3CAE62DC-1190F25CA0","TEST-33A84ED21AEE3CAE62DC-9F652EF53E","TEST-33A84ED21AEE3CAE62DC-C62C5C0C20","TEST-33A84ED21AEE3CAE62DC-R148-01","TEST-33A84ED21AEE3CAE62DC-R148-02"]
+requirement_ids: ["REQ-33A84ED21AEE3CAE62DC-C6867AC191","REQ-33A84ED21AEE3CAE62DC-7DB322AFFE","REQ-33A84ED21AEE3CAE62DC-R148-01","REQ-33A84ED21AEE3CAE62DC-R148-02","REQ-33A84ED21AEE3CAE62DC-R193-01","REQ-33A84ED21AEE3CAE62DC-R195-01","REQ-33A84ED21AEE3CAE62DC-R196-01","REQ-33A84ED21AEE3CAE62DC-R196-02"]
+test_ids: ["TEST-33A84ED21AEE3CAE62DC-1190F25CA0","TEST-33A84ED21AEE3CAE62DC-9F652EF53E","TEST-33A84ED21AEE3CAE62DC-C62C5C0C20","TEST-33A84ED21AEE3CAE62DC-R148-01","TEST-33A84ED21AEE3CAE62DC-R148-02","TEST-33A84ED21AEE3CAE62DC-R193-01","TEST-33A84ED21AEE3CAE62DC-R195-01","TEST-33A84ED21AEE3CAE62DC-R196-01","TEST-33A84ED21AEE3CAE62DC-R196-02"]
 referenced_requirement_ids: ["F45","F68","P007","P099"]
 prior_document_sha256: "50d3523d24183e6b32bdea7343ffa834999be73320164e8c5798aa2ec9b9821d"
 source_revision: "Rev145"
-coverage_status: "R148 scoped semantic clarification; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "5335b0b96ec9bac3b448f6d4848f757bb5814eb5a224ca058ed0625c119f8baf"
-paired_requirement_tests: [{"requirement":"REQ-33A84ED21AEE3CAE62DC-R148-01","test":"TEST-33A84ED21AEE3CAE62DC-R148-01","status":"NotRun"},{"requirement":"REQ-33A84ED21AEE3CAE62DC-R148-02","test":"TEST-33A84ED21AEE3CAE62DC-R148-02","status":"NotRun"}]
+prior_msds_document_sha256: "933f9a903ba95511bfd1984af8f875281dd145dfc7f2ae7ac57e33128c779590"
+paired_requirement_tests: [{"requirement":"REQ-33A84ED21AEE3CAE62DC-R148-01","test":"TEST-33A84ED21AEE3CAE62DC-R148-01","status":"NotRun"},{"requirement":"REQ-33A84ED21AEE3CAE62DC-R148-02","test":"TEST-33A84ED21AEE3CAE62DC-R148-02","status":"NotRun"},{"requirement":"REQ-33A84ED21AEE3CAE62DC-R193-01","test":"TEST-33A84ED21AEE3CAE62DC-R193-01","status":"NotRun"},{"requirement":"REQ-33A84ED21AEE3CAE62DC-R195-01","test":"TEST-33A84ED21AEE3CAE62DC-R195-01","status":"NotRun"},{"requirement":"REQ-33A84ED21AEE3CAE62DC-R196-01","test":"TEST-33A84ED21AEE3CAE62DC-R196-01","status":"NotRun"},{"requirement":"REQ-33A84ED21AEE3CAE62DC-R196-02","test":"TEST-33A84ED21AEE3CAE62DC-R196-02","status":"NotRun"}]
+r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Select descriptor/operation matrix and exact role/edition registry, plus scope-specific representation."}
+r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
+r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
+approved_design_scopes: ["UNIT-MEAS-LOCAL1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-numeric/src/units.rs
@@ -223,3 +227,77 @@ Not G1-V. Catalog/model own immutable descriptors/migrations; numeric consumes s
 **Open before D4:** Qualified descriptor version binding, reference-basis and affine operation matrix and exact transform oracle remain open; non-linear/market/calendar transforms excluded.
 
 **Revision history:** R148 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+For compatible source and target descriptors with positive scale factors and same base reference, point conversion is (s_source*x+offset_source−offset_target)/s_target; displacement is s_source*x/s_target. Perform exact rational operations with checked work, reject a zero/unknown or disallowed coefficient before division; no implicit dimension/reference match by display name. Original descriptor lineage remains part of returned evidence.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [191-exact-measurement-unit-profiles.md](../../../docs/implementation/191-exact-measurement-unit-profiles.md) · [05-numeric-algorithms.md](../../../docs/implementation/05-numeric-algorithms.md) · [308-numeric-error-and-scale-reconciliation.md](../../../docs/implementation/308-numeric-error-and-scale-reconciliation.md).
+
+**REQ-33A84ED21AEE3CAE62DC-R193-01.** Unit conversion MUST use both descriptor versions and suppress offsets for differences/radii.
+
+**TEST-33A84ED21AEE3CAE62DC-R193-01 (NotRun; verifies REQ-33A84ED21AEE3CAE62DC-R193-01).** Source s=3,o=2, target s=2,o=5; source point 4 maps to 9/2, displacement 4 maps to 6. Equal labels but distinct base reference refuse. A zero target scale refuses before computation.
+
+**Design handoff disposition:** Substantive design amendment; scoped D4 pending.
+
+**Remaining qualification gate:** Select descriptor/operation matrix and exact role/edition registry, plus scope-specific representation..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+**UNIT-MEAS-LOCAL1** selector numeric-unit-meas-local1 selects units.rs, measurement_context.rs and interval.rs privately. Caller provides a currently admitted immutable local synthetic rule/descriptor bundle, not a self-authorizing catalog lookup. Exact owned descriptor witness: scope/reference/dimension-basis identities as approved caller IDs + revision; ordered exponent vector matching fixed supplied basis, exact signed BigInt dimension exponents; unique UnitID+version and role Linear/Point; scale canonical Rational>0; offset canonical Rational (must be zero for Linear). Descriptor identity includes complete witness; same ID/different field or edition cannot alias. For matching reference/dimension/basis, Convert(value:&Rat,src:&Descriptor,dst:&Descriptor,role:Point|Displacement,grant)→owned Rational + original descriptor identities, explicit Point only if matching point class (base=sx+o), Displacement uses base=sx ignoring offset; Linear treated only as displacement/linear quantity. Point inverse=(s_src*x+o_src−o_dst)/s_dst; displacement inverse=s_src*x/s_dst. Convert first admits descriptors and roles, checks nonzero scale, exact dimensions/reference and basis; reject unsupported nonlinear/negative scale/unregistered witness. No assumed supplier lookup. Point−Point gives displacement in explicitly admitted linear result unit with same dimension/reference; transform both points to base then subtract and divide by target scale. Point+Displacement yields Point in explicitly selected compatible point descriptor: base point + exact displacement then inverse point conversion. Reject Point+Point and affine multiplication. Convert exact positive scales only. Local linear Mul/Div deliberately excluded pending result-unit registry; no automatic dimensional algebra or public unit equality. All arithmetic exact Rational, using charged sign-inverted copy for subtraction; no implicit unit strings or display normalization; preserve original lineage metadata and result descriptor identity. No public descriptor/codec registration.
+
+No uncertainty envelope is constructed here; the measurement owner calls this exact conversion for each field and transfers only its complete envelope.
+
+Use existing x86_64-unknown-linux-gnu, edition2021, default-off g1-v Numeric baseline 13 source roles (arithmetic, bigdecimal, bigint, bigrational, comparison, conversion, digit_count, formatting, lib, limb, parsing, precision, sign) plus only listed existing optional leaves for this candidate, all other optional siblings cfg-excluded. Numeric→Resource, Numeric→Error; Resource→Error; Error→none, all existing g1-v dependency profiles defaults disabled; no build/dev/proc-macro/external edges or new targets. Resource 8 roles accounting, admission, backpressure (synchronous complete-page only), budget, estimate, lib, reservation, usage; Error 7 diagnostic, error, error_category, error_code, error_context, lib, result. Actual graph and runtime NotRun. Candidate selector defaults off and is mutually exclusive with other optional Numeric cells; selecting a shared leaf privately inside this candidate does not enable a prior approved selector or broaden another cell.
+
+The local typed operation uses the currently admitted RequestGrant and existing G1vError/resource owners. Validate controlling scope/profile and current clock/stop/grant in the documented native priority before inspecting admitted payload; return only the disposition reached on charged observations. Proved malformed domain uses InvalidValue; unsupported selected operation/profile Unsupported; exact scalar nontermination/inexact as existing; a missed inspection or allocation/work hold is ResourceExhausted, never a guessed semantic result. Native checked counters and fallible Vec/limb backing use exact measured capacity with original RetainedTicket and ChargedBuffer; every independently retained copy has its own held charge. Keep all intermediates and outputs private; peak accounting includes simultaneous live backing, checked before each acquisition. Dispose scratch before refund and retain unresolved custody if disposal unconfirmed. Hold no effectful locks across compute or cleanup; final local transfer rechecks admission and stop, transfers one complete owned result, with no partial publication or inference of database commit. Do not use native float, hidden allocation, infallible allocating Clone, unchecked code, fixed mathematical limits, or provider callbacks. No persistent/external format selected.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [lib.contract.md](lib.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [05-numeric-algorithms.md](../../../docs/implementation/05-numeric-algorithms.md) · [86-g1v-exact-numeric-kernels.md](../../../docs/implementation/86-g1v-exact-numeric-kernels.md) · [reservation.contract.md](../../samueldb-resource/src/reservation.contract.md) · [191-exact-measurement-unit-profiles.md](../../../docs/implementation/191-exact-measurement-unit-profiles.md) · [measurement_context.contract.md](measurement_context.contract.md) · [interval.contract.md](interval.contract.md).
+
+**REQ-33A84ED21AEE3CAE62DC-R195-01.** Local positive-affine unit operation MUST validate exact descriptor/reference/role and use exact Rational conversion; preserve source/result witness without implicit unit algebra.
+
+**TEST-33A84ED21AEE3CAE62DC-R195-01 (NotRun; verifies REQ-33A84ED21AEE3CAE62DC-R195-01).** U01: source s=3,o=2 point4→base14, dst s=2,o=5 point9/2; displacement4→6 target. Two points 7 and2 with src scale3 give base displacement15; add displacement to point under selected output role. Mismatched reference and Point+Point refuse. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate scoped as specified; owner approval pending.
+
+**Remaining gate:** Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-numeric/src/units.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): UNIT-MEAS-LOCAL1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-33A84ED21AEE3CAE62DC-R196-01.** Preserve exact approved role crates/samueldb-numeric/src/units.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-33A84ED21AEE3CAE62DC-R196-01 (NotRun; verifies REQ-33A84ED21AEE3CAE62DC-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-numeric/src/units.contract.md membership and scope UNIT-MEAS-LOCAL1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New private unit fixture source attachment proposal, existing approved library/application semantic profiles remain unchanged. Only selected exact feature plus cfg(test) may attach the named existing repository path as a private child of this existing leaf; actual path-resolution must be independently observed during future authorized compilation. Existing inline fixtures preserved; no ordinary module or public re-export; no separate Cargo integration target, dependency or source relocation. numeric-unit-meas-local1 -> tests/integration/exact_units_and_comparison.rs (relative ../../../tests/integration/exact_units_and_comparison.rs).
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [exact_units_and_comparison.contract.md](../../../tests/integration/exact_units_and_comparison.contract.md).
+
+**REQ-33A84ED21AEE3CAE62DC-R196-02.** crates/samueldb-numeric/src/units.contract.md test graph MUST include only the explicitly named private verification child for its selected exact profile, not ordinary build or additional source role.
+
+**TEST-33A84ED21AEE3CAE62DC-R196-02 (NotRun; verifies REQ-33A84ED21AEE3CAE62DC-R196-02).** NotRun: separately inspect this leaf source graph under normal and selected unit compilation; exact private paths tests/integration/exact_units_and_comparison.contract.md appear only in matching approved test selector; an accidental normal path or duplicate target is a failed graph admission.
+
+**Design handoff disposition:** New verification-only source attachment proposal; separate approval pending.
+
+**Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

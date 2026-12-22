@@ -3,8 +3,8 @@ document_id: "SDB-DOC-DA915A4D8845CE95F8E2"
 title: "Rust contract: tests/compatibility/extension_versions.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/compatibility/extension_versions.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-DA915A4D8845CE95F8E2-813FFB0E44","REQ-DA915A4D8845CE95F8E2-6D2BA34116","REQ-DA915A4D8845CE95F8E2-R154-01","REQ-DA915A4D8845CE95F8E2-R154-02"]
-test_ids: ["TEST-DA915A4D8845CE95F8E2-A2E94225D0","TEST-DA915A4D8845CE95F8E2-045C4D0ACB","TEST-DA915A4D8845CE95F8E2-65BCA1FC25","TEST-DA915A4D8845CE95F8E2-R154-01","TEST-DA915A4D8845CE95F8E2-R154-02"]
+requirement_ids: ["REQ-DA915A4D8845CE95F8E2-813FFB0E44","REQ-DA915A4D8845CE95F8E2-6D2BA34116","REQ-DA915A4D8845CE95F8E2-R154-01","REQ-DA915A4D8845CE95F8E2-R154-02","REQ-DA915A4D8845CE95F8E2-R193-01","REQ-DA915A4D8845CE95F8E2-R196-01","REQ-DA915A4D8845CE95F8E2-R197-01"]
+test_ids: ["TEST-DA915A4D8845CE95F8E2-A2E94225D0","TEST-DA915A4D8845CE95F8E2-045C4D0ACB","TEST-DA915A4D8845CE95F8E2-65BCA1FC25","TEST-DA915A4D8845CE95F8E2-R154-01","TEST-DA915A4D8845CE95F8E2-R154-02","TEST-DA915A4D8845CE95F8E2-R193-01","TEST-DA915A4D8845CE95F8E2-R196-01","TEST-DA915A4D8845CE95F8E2-R197-01"]
 referenced_requirement_ids: ["F53","F63","P099"]
 prior_document_sha256: "bad6988c279932ffcd099e6346c54b250f239208ae327e3e05863d1579f08382"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "227388bda506382726f9107a3d7c3f54b873b40aa6a4d6e290db2b9dd8679640"
+prior_msds_document_sha256: "90cabd0f6c51fc52299204a2dc1716f460ed866bc45d56def00491a944878f3f"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-DA915A4D8845CE95F8E2-813FFB0E44","REQ-DA915A4D8845CE95F8E2-6D2BA34116"],"dependency":["TEST-DA915A4D8845CE95F8E2-65BCA1FC25"],"verification":["TEST-DA915A4D8845CE95F8E2-65BCA1FC25"]}}
-paired_requirement_tests: [{"requirement":"REQ-DA915A4D8845CE95F8E2-R154-01","test":"TEST-DA915A4D8845CE95F8E2-R154-01","status":"NotRun"},{"requirement":"REQ-DA915A4D8845CE95F8E2-R154-02","test":"TEST-DA915A4D8845CE95F8E2-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DA915A4D8845CE95F8E2-R154-01","test":"TEST-DA915A4D8845CE95F8E2-R154-01","status":"NotRun"},{"requirement":"REQ-DA915A4D8845CE95F8E2-R154-02","test":"TEST-DA915A4D8845CE95F8E2-R154-02","status":"NotRun"},{"requirement":"REQ-DA915A4D8845CE95F8E2-R193-01","test":"TEST-DA915A4D8845CE95F8E2-R193-01","status":"NotRun"},{"requirement":"REQ-DA915A4D8845CE95F8E2-R196-01","test":"TEST-DA915A4D8845CE95F8E2-R196-01","status":"NotRun"},{"requirement":"REQ-DA915A4D8845CE95F8E2-R197-01","test":"TEST-DA915A4D8845CE95F8E2-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified artifact registry, extension host/provider and generation leases."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"broader artifact version activation remains unapproved."}
+approved_design_scopes: ["VERIFY-EXTENSION_VERSIONS: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: tests/compatibility/extension_versions.rs
@@ -228,3 +231,54 @@ Compatibility test compares version/capability evidence rather than claiming exe
 **Open before D4:** Actual activation unit, pinned read behavior and provider certification remain untested.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Freeze old artifact digest, registry generation and acquired lease independently of extension output. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [F53.md](../../docs/implementation/features/F53.md) · [F63.md](../../docs/implementation/features/F63.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [420-r089-paired-interface-consistency-review.md](../../docs/implementation/420-r089-paired-interface-consistency-review.md).
+
+**REQ-DA915A4D8845CE95F8E2-R193-01.** A replacement activation MUST leave an existing old-generation invocation bound to its pinned generation until release.
+
+**TEST-DA915A4D8845CE95F8E2-R193-01 (NotRun; verifies REQ-DA915A4D8845CE95F8E2-R193-01).** Pin revision 1 digest A; submit revision 2 digest B with unqualified capability. Assert registry remains A, old invocation records A, zero B calls. In qualified accepted replacement branch new invocations must identify B without rebinding existing lease. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified artifact registry, extension host/provider and generation leases..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+EXT0 descriptor compatibility, not old/new artifact activation or pinned runtime query. New independently proposed verification-only attachment: existing source tests/compatibility/extension_versions.rs as one private child module of crates/samueldb-extension-api/src/compatibility.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector ext0-bool-desc (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/compatibility/extension_versions.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-extension-api/Cargo.toml.contract.md) · [compatibility.contract.md](../../crates/samueldb-extension-api/src/compatibility.contract.md).
+
+**REQ-DA915A4D8845CE95F8E2-R196-01.** Equal descriptor scope with two valid distinct Boolean programs MUST be SameScope, not program identity or activated version.
+
+**TEST-DA915A4D8845CE95F8E2-R196-01 (NotRun; verifies REQ-DA915A4D8845CE95F8E2-R196-01).** NotRun: Supply same version/interface/argument count and one-node graph Const(true) then Const(false); compare SameScope and two independent expected values; change argument count -> incompatible, nonempty effects -> unsupported. No actual registry activation. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** broader artifact version activation remains unapproved..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/compatibility/extension_versions.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-EXTENSION_VERSIONS. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-DA915A4D8845CE95F8E2-R197-01.** Preserve exact approved role tests/compatibility/extension_versions.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-DA915A4D8845CE95F8E2-R197-01 (NotRun; verifies REQ-DA915A4D8845CE95F8E2-R197-01).** RV197-APPROVAL: compare exact tests/compatibility/extension_versions.contract.md membership and scope VERIFY-EXTENSION_VERSIONS with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

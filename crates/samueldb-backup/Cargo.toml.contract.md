@@ -3,8 +3,8 @@ document_id: "SDB-DOC-FD5AE0EE334129353763"
 title: "Build contract: crates/samueldb-backup/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 162
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-backup/Cargo.toml"
@@ -15,17 +15,19 @@ parent_contract: "docs/implementation/crates/backup.md"
 parent_basis: "owner crate"
 dependencies: ["storage-api","checkpoint","wal","recovery","security","core","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-FD5AE0EE334129353763-074848E0F6","REQ-FD5AE0EE334129353763-2649C12C29","REQ-FD5AE0EE334129353763-39988937F7","REQ-FD5AE0EE334129353763-BBFC16FDE3","REQ-FD5AE0EE334129353763-8BDBFFB283","REQ-FD5AE0EE334129353763-5831A23246","REQ-FD5AE0EE334129353763-FA19F47C71","REQ-FD5AE0EE334129353763-R154-01","REQ-FD5AE0EE334129353763-R154-02","REQ-FD5AE0EE334129353763-R162-01"]
-test_ids: ["TEST-FD5AE0EE334129353763-9A8163E88B","TEST-FD5AE0EE334129353763-R154-01","TEST-FD5AE0EE334129353763-R154-02","TEST-FD5AE0EE334129353763-R162-01"]
+requirement_ids: ["REQ-FD5AE0EE334129353763-074848E0F6","REQ-FD5AE0EE334129353763-2649C12C29","REQ-FD5AE0EE334129353763-39988937F7","REQ-FD5AE0EE334129353763-BBFC16FDE3","REQ-FD5AE0EE334129353763-8BDBFFB283","REQ-FD5AE0EE334129353763-5831A23246","REQ-FD5AE0EE334129353763-FA19F47C71","REQ-FD5AE0EE334129353763-R154-01","REQ-FD5AE0EE334129353763-R154-02","REQ-FD5AE0EE334129353763-R162-01","REQ-FD5AE0EE334129353763-R196-01","REQ-FD5AE0EE334129353763-R197-01"]
+test_ids: ["TEST-FD5AE0EE334129353763-9A8163E88B","TEST-FD5AE0EE334129353763-R154-01","TEST-FD5AE0EE334129353763-R154-02","TEST-FD5AE0EE334129353763-R162-01","TEST-FD5AE0EE334129353763-R196-01","TEST-FD5AE0EE334129353763-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "fc4aab9a4717eaac44afebce2c63fb63108f06badcdc9527ad61954f097ac853"
 source_revision: "Rev145"
-coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped D4 disposition recorded separately"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "8e1729db5bc759de8d33c4b062e3f6a836b8cdef3bb60764b60156502ecfa43f"
+prior_msds_document_sha256: "99edf1709bec61c00c0fae3bdb429443b4396b88d223909d1cf928eb80f333d3"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-FD5AE0EE334129353763-074848E0F6","REQ-FD5AE0EE334129353763-2649C12C29"],"requirements":["REQ-FD5AE0EE334129353763-39988937F7","REQ-FD5AE0EE334129353763-BBFC16FDE3"],"dependency":["REQ-FD5AE0EE334129353763-074848E0F6","REQ-FD5AE0EE334129353763-2649C12C29"],"failure":["REQ-FD5AE0EE334129353763-5831A23246","REQ-FD5AE0EE334129353763-FA19F47C71"],"verification":["TEST-FD5AE0EE334129353763-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-FD5AE0EE334129353763-R154-01","test":"TEST-FD5AE0EE334129353763-R154-01","status":"NotRun"},{"requirement":"REQ-FD5AE0EE334129353763-R154-02","test":"TEST-FD5AE0EE334129353763-R154-02","status":"NotRun"},{"requirement":"REQ-FD5AE0EE334129353763-R162-01","test":"TEST-FD5AE0EE334129353763-R162-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-FD5AE0EE334129353763-R154-01","test":"TEST-FD5AE0EE334129353763-R154-01","status":"NotRun"},{"requirement":"REQ-FD5AE0EE334129353763-R154-02","test":"TEST-FD5AE0EE334129353763-R154-02","status":"NotRun"},{"requirement":"REQ-FD5AE0EE334129353763-R162-01","test":"TEST-FD5AE0EE334129353763-R162-01","status":"NotRun"},{"requirement":"REQ-FD5AE0EE334129353763-R196-01","test":"TEST-FD5AE0EE334129353763-R196-01","status":"NotRun"},{"requirement":"REQ-FD5AE0EE334129353763-R197-01","test":"TEST-FD5AE0EE334129353763-R197-01","status":"NotRun"}]
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure admitted cut-plan fixture requires exact scope approval; real distributed coordinator, authenticated protected key custody, cold restore, archive layout and actual recoverability held."}
+r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"Owner approval exact verification-only attachment to approved BKP-CUT-V1. Actual protected restore, physical replica repair, media extraction, cryptographic digest/tag/key custody and real reader adoption remain unqualified. Rust NotRun."}
 ---
 
 # Ownership
@@ -196,3 +198,38 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **TEST-FD5AE0EE334129353763-R162-01 (NotRun; verifies REQ-FD5AE0EE334129353763-R162-01).** Proposed NotRun: add a direct backup→encoding, then archive-format edge; reject both despite format or digest convenience.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+### Proposed isolated bkp-cut-v1
+Select only existing lib.rs, distributed_cut.rs, incremental.rs, protected_cut.rs rooted at lib.rs; explicit default-off bkp-cut-v1; direct normal edges Resource and Error, within existing allowlist, no other package/dev/build/native/proc-macro or target. Resource→Error if selected; Error→none. Existing qualified baseline scopes untouched. No unreviewed opaque authority transfer; independent owner context and safe fallible measured allocation/checks controlling. Native proposed x86_64-unknown-linux-gnu/Rust1.97.1/edition2021/resolver2 baseline, overflow checks, no actual source/build or manifest. Synthetic proof bundles supplied by independent fixture authority; no actual coordinator, cryptography, provider or WAL access.
+
+Controlling design references: [backup.md](../../docs/implementation/crates/backup.md) · [lib.contract.md](src/lib.contract.md) · [distributed_cut.contract.md](src/distributed_cut.contract.md) · [incremental.contract.md](src/incremental.contract.md) · [protected_cut.contract.md](src/protected_cut.contract.md).
+
+**REQ-FD5AE0EE334129353763-R196-01.** bkp-cut-v1 MUST select exact named roles and explicitly reviewed normal graph only; broader operational profiles remain separately held.
+
+**TEST-FD5AE0EE334129353763-R196-01 (NotRun; verifies REQ-FD5AE0EE334129353763-R196-01).** bkp-cut-v1 graph control: add an unselected owner/runtime edge to actual target; reject selected tuple even if synthetic result matches. Actual graph and tests NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure admitted cut-plan fixture requires exact scope approval; real distributed coordinator, authenticated protected key custody, cold restore, archive layout and actual recoverability held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+One private cfg(test)-only child of crates/samueldb-backup/src/protected_cut.rs under exact default-off bkp-cut-v1 selected native library/unit invocation, relative path ../../../tests/integration/protected_media_and_replica_evidence.rs resolves to original tests/integration/protected_media_and_replica_evidence.rs. Preserve inline fixtures. No separate Cargo target, dependency or source relocation; no ordinary module or public reexport; verify future compiler unit graph and exact private path. Only same selected semantic role allowed, not feature-union; actual compile and Rust test NotRun. Manifest-level graph admission: 19 inherited selected source roles (Backup4+Resource8+Error7), normal Backup→Resource/Error and Resource→Error only, no extra integration target or provider edge. Preserve all normal builds and reject any implicit feature union.
+
+Controlling design references: [backup.md](../../docs/implementation/crates/backup.md) · [protected_media_and_replica_evidence.contract.md](../../tests/integration/protected_media_and_replica_evidence.contract.md) · [protected_cut.contract.md](src/protected_cut.contract.md).
+
+**REQ-FD5AE0EE334129353763-R197-01.** BKP-CUT-V1 manifest MUST preserve its exact selected normal role/edge set, adding only its named private test path with matching cfg.
+
+**TEST-FD5AE0EE334129353763-R197-01 (NotRun; verifies REQ-FD5AE0EE334129353763-R197-01).** PC-GRAPH01: verify actual selected unit path and cfg against 19 inherited selected source roles (Backup4+Resource8+Error7), normal Backup→Resource/Error and Resource→Error only, no extra integration target or provider edge. Normal library omits this child; graph observation NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner approval pending; runtime NotRun.
+
+**Remaining gate:** Owner approval exact verification-only attachment to approved BKP-CUT-V1. Actual protected restore, physical replica repair, media extraction, cryptographic digest/tag/key custody and real reader adoption remain unqualified. Rust NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

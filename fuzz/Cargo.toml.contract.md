@@ -3,8 +3,8 @@ document_id: "SDB-DOC-545BDFD8601F56A167EC"
 title: "Build contract: fuzz/Cargo.toml"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 166
+revision: 5
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "fuzz/Cargo.toml"
@@ -15,17 +15,18 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: ["core","platform","resource","storage-memory","types","numeric","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-545BDFD8601F56A167EC-074848E0F6","REQ-545BDFD8601F56A167EC-DEB313FDFD","REQ-545BDFD8601F56A167EC-5D5D127903","REQ-545BDFD8601F56A167EC-115803FCBB","REQ-545BDFD8601F56A167EC-BF4BC8F06B","REQ-545BDFD8601F56A167EC-8105E7E390","REQ-545BDFD8601F56A167EC-6B83857F5C","REQ-545BDFD8601F56A167EC-R154-01","REQ-545BDFD8601F56A167EC-R154-02","REQ-545BDFD8601F56A167EC-R166-01"]
-test_ids: ["TEST-545BDFD8601F56A167EC-DFAA566E25","TEST-545BDFD8601F56A167EC-R154-01","TEST-545BDFD8601F56A167EC-R154-02","TEST-545BDFD8601F56A167EC-R166-01"]
+requirement_ids: ["REQ-545BDFD8601F56A167EC-074848E0F6","REQ-545BDFD8601F56A167EC-DEB313FDFD","REQ-545BDFD8601F56A167EC-5D5D127903","REQ-545BDFD8601F56A167EC-115803FCBB","REQ-545BDFD8601F56A167EC-BF4BC8F06B","REQ-545BDFD8601F56A167EC-8105E7E390","REQ-545BDFD8601F56A167EC-6B83857F5C","REQ-545BDFD8601F56A167EC-R154-01","REQ-545BDFD8601F56A167EC-R154-02","REQ-545BDFD8601F56A167EC-R166-01","REQ-545BDFD8601F56A167EC-R195-01"]
+test_ids: ["TEST-545BDFD8601F56A167EC-DFAA566E25","TEST-545BDFD8601F56A167EC-R154-01","TEST-545BDFD8601F56A167EC-R154-02","TEST-545BDFD8601F56A167EC-R166-01","TEST-545BDFD8601F56A167EC-R195-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "abc09a7b176de1abd75b002c4e3aaac8b079ed7d619f3f815f6929976355b3bd"
 source_revision: "Rev145"
-coverage_status: "R166 architecture and owner evidence reconciliation; scoped dispositions in register"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "6cafecf95ce8b31df479de5eee09731af3c91f69746eff32bc0cd6e0ed64ca4c"
+prior_msds_document_sha256: "187444cd40b9ded5af631e1f136b2920d0a246be0190975ba47622ea2384d81c"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-545BDFD8601F56A167EC-074848E0F6","REQ-545BDFD8601F56A167EC-DEB313FDFD"],"requirements":["REQ-545BDFD8601F56A167EC-5D5D127903","REQ-545BDFD8601F56A167EC-115803FCBB"],"dependency":["REQ-545BDFD8601F56A167EC-074848E0F6","REQ-545BDFD8601F56A167EC-DEB313FDFD"],"failure":["REQ-545BDFD8601F56A167EC-8105E7E390","REQ-545BDFD8601F56A167EC-6B83857F5C"],"verification":["TEST-545BDFD8601F56A167EC-DFAA566E25"]}}
-paired_requirement_tests: [{"requirement":"REQ-545BDFD8601F56A167EC-R154-01","test":"TEST-545BDFD8601F56A167EC-R154-01","status":"NotRun"},{"requirement":"REQ-545BDFD8601F56A167EC-R154-02","test":"TEST-545BDFD8601F56A167EC-R154-02","status":"NotRun"},{"requirement":"REQ-545BDFD8601F56A167EC-R166-01","test":"TEST-545BDFD8601F56A167EC-R166-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-545BDFD8601F56A167EC-R154-01","test":"TEST-545BDFD8601F56A167EC-R154-01","status":"NotRun"},{"requirement":"REQ-545BDFD8601F56A167EC-R154-02","test":"TEST-545BDFD8601F56A167EC-R154-02","status":"NotRun"},{"requirement":"REQ-545BDFD8601F56A167EC-R166-01","test":"TEST-545BDFD8601F56A167EC-R166-01","status":"NotRun"},{"requirement":"REQ-545BDFD8601F56A167EC-R195-01","test":"TEST-545BDFD8601F56A167EC-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"New target and optional-edge matrix require explicit approval; schema_parse and wal_replay remain excluded until pure parser/reader boundary qualified"}
 ---
 
 # Ownership
@@ -194,3 +195,20 @@ Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.m
 **TEST-545BDFD8601F56A167EC-R166-01 (NotRun; verifies REQ-545BDFD8601F56A167EC-R166-01).** Proposed NotRun: attach an abstract parser robustness result to physical provider acceptance and add a fuzz target to native runtime closure; reject both substitutions.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 195 — Candidate design closure
+
+Propose existing fuzz/Cargo.toml as package samueldb-reference-fuzz, a strictly verification-only nonruntime package with no library/binary, no auto-discovery, native x86_64-unknown-linux-gnu edition2021 resolver2. Explicit standard safe test-harness targets at fuzz_targets/{stem}.rs; each has only its matching required feature and no external fuzz engine, proc macro, build script or native shim. This is a bounded deterministic generated-corpus campaign, not coverage-guided fuzzing. EXACT package features are mutually exclusive, defaults empty. Use feature-selected optional NORMAL dependency edges in this verification-only package, not a runtime crate or Cargo optional dev-dependency fiction; dev/build edges zero. Root product graph remains untouched and no normal product path reaches this package. This specifically proposes a previously undeclared verification-only graph for owner approval; it does not imply earlier blanket dev-dependency authorization. Owner closure inherits exact previously approved selected owner features; no extra owner edges. Reject combined features even if Cargo could unify them. Per-target: numeric_parse (fuzz-g1v-numeric): only numeric, resource, error with g1-v; encoding_decode (fuzz-g1v-cv1): only encoding, types, numeric, resource, error with g1-v; query_parse (fuzz-sdl0): only sdl, language-api, resource, error with sdl0-q0 on SDL, neutral-sdl0-q0 on language-api; g1-v on Resource/Error; protocol_decode (fuzz-w1-inert): only protocol, resource, error with w1-inert-reference on Protocol; existing g1-v Resource/Error. No protocol/session or F1/WAL selection in CV1 branch, no execution or provider paths in SDL0 branch. Each target owns a finite seed table and checked loop (each prefix, one inserted trailing byte, designated noncanonical alternate, single-bit flips of each bounded extent, deduplicate via ordered source index; do not keep unbounded corpus). Charge generated buffer, source bytes and actual independent oracle work; if budget stops, record exact incomplete case and no pass. Keep minimized fixture identity and outcome without user data.
+
+Controlling design references: [testkit.md](../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [BUILD.md](../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../docs/implementation/327-r048-workspace-activation-and-authority.md) · [187-w1-independent-qualification.md](../docs/implementation/187-w1-independent-qualification.md) · [87-g1v-resources-errors-and-cv1.md](../docs/implementation/87-g1v-resources-errors-and-cv1.md) · [Cargo.toml.contract.md](../crates/languages/samueldb-sdl/Cargo.toml.contract.md).
+
+**REQ-545BDFD8601F56A167EC-R195-01.** The new verification-only manifest MUST declare four isolated deterministic target selections with exact direct optional edges, forbidding combined selector defaults or any runtime linkage.
+
+**TEST-545BDFD8601F56A167EC-R195-01 (NotRun; verifies REQ-545BDFD8601F56A167EC-R195-01).** NotRun: independently compare each target graph against its matrix, select two feature flags and reject, then add unaudited external fuzz engine or unrelated WAL edge and reject. Positive complete finite seed run requires all named controls and measured resources. No build run.
+
+**Design handoff disposition:** Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun.
+
+**Remaining gate:** New target and optional-edge matrix require explicit approval; schema_parse and wal_replay remain excluded until pure parser/reader boundary qualified.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

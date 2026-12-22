@@ -3,8 +3,8 @@ document_id: "SDB-DOC-168D30E553B0A74F9AA8"
 title: "Rust contract: tests/security/tenant_isolation.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 165
+revision: 8
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "tests/security/tenant_isolation.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-168D30E553B0A74F9AA8-813FFB0E44","REQ-168D30E553B0A74F9AA8-6D2BA34116","REQ-168D30E553B0A74F9AA8-R153-01","REQ-168D30E553B0A74F9AA8-R153-02","REQ-168D30E553B0A74F9AA8-R163-01","REQ-168D30E553B0A74F9AA8-R165-01"]
-test_ids: ["TEST-168D30E553B0A74F9AA8-A2E94225D0","TEST-168D30E553B0A74F9AA8-8B424E012D","TEST-168D30E553B0A74F9AA8-462CB555EF","TEST-168D30E553B0A74F9AA8-R153-01","TEST-168D30E553B0A74F9AA8-R153-02","TEST-168D30E553B0A74F9AA8-R163-01","TEST-168D30E553B0A74F9AA8-R165-01"]
+requirement_ids: ["REQ-168D30E553B0A74F9AA8-813FFB0E44","REQ-168D30E553B0A74F9AA8-6D2BA34116","REQ-168D30E553B0A74F9AA8-R153-01","REQ-168D30E553B0A74F9AA8-R153-02","REQ-168D30E553B0A74F9AA8-R163-01","REQ-168D30E553B0A74F9AA8-R165-01","REQ-168D30E553B0A74F9AA8-R193-01","REQ-168D30E553B0A74F9AA8-R195-01","REQ-168D30E553B0A74F9AA8-R196-01"]
+test_ids: ["TEST-168D30E553B0A74F9AA8-A2E94225D0","TEST-168D30E553B0A74F9AA8-8B424E012D","TEST-168D30E553B0A74F9AA8-462CB555EF","TEST-168D30E553B0A74F9AA8-R153-01","TEST-168D30E553B0A74F9AA8-R153-02","TEST-168D30E553B0A74F9AA8-R163-01","TEST-168D30E553B0A74F9AA8-R165-01","TEST-168D30E553B0A74F9AA8-R193-01","TEST-168D30E553B0A74F9AA8-R195-01","TEST-168D30E553B0A74F9AA8-R196-01"]
 referenced_requirement_ids: ["F21","F23","F28","P099"]
 prior_document_sha256: "67ea615838ce53380f5b82cfe4940a4a4c4871608e617e373cb0a3c5c1bda6ae"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "f749df17fc5396e00c37427634a3779d8092055e966471fdba3f6e36088ccd29"
+prior_msds_document_sha256: "e318f31385db08da99b176941350665e1a6a2da38dad99e78d189a43ef7da55a"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-168D30E553B0A74F9AA8-813FFB0E44","REQ-168D30E553B0A74F9AA8-6D2BA34116"],"dependency":["TEST-168D30E553B0A74F9AA8-462CB555EF"],"verification":["TEST-168D30E553B0A74F9AA8-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-168D30E553B0A74F9AA8-R153-01","test":"TEST-168D30E553B0A74F9AA8-R153-01","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R153-02","test":"TEST-168D30E553B0A74F9AA8-R153-02","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R163-01","test":"TEST-168D30E553B0A74F9AA8-R163-01","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R165-01","test":"TEST-168D30E553B0A74F9AA8-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-168D30E553B0A74F9AA8-R153-01","test":"TEST-168D30E553B0A74F9AA8-R153-01","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R153-02","test":"TEST-168D30E553B0A74F9AA8-R153-02","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R163-01","test":"TEST-168D30E553B0A74F9AA8-R163-01","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R165-01","test":"TEST-168D30E553B0A74F9AA8-R165-01","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R193-01","test":"TEST-168D30E553B0A74F9AA8-R193-01","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R195-01","test":"TEST-168D30E553B0A74F9AA8-R195-01","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R196-01","test":"TEST-168D30E553B0A74F9AA8-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified selected tenant isolation across owner-specific surfaces, no shared-scope fallback."}
+r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Production tenant service, cache/shared backup and remote scope equivalence"}
+approved_design_scopes: ["VERIFY-EMBEDDED-g1-v: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: tests/security/tenant_isolation.rs
@@ -254,3 +257,54 @@ Controlling design references: [409-r067-restore-governance-barrier.md](../../do
 **TEST-168D30E553B0A74F9AA8-R165-01 (NotRun; verifies REQ-168D30E553B0A74F9AA8-R165-01).** Verify an archive under tenant A and attempt to present the result via same-named tenant B. B receives no rows, counts, member identifiers or later-scoped evidence.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Record authorized tenant scope and nondisclosure policy separately from data fixture; compare forbidden metadata as well as values. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [F21.md](../../docs/implementation/features/F21.md) · [F23.md](../../docs/implementation/features/F23.md) · [F28.md](../../docs/implementation/features/F28.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [419-r088-complete-file-implementation-handoff.md](../../docs/implementation/419-r088-complete-file-implementation-handoff.md) · [420-r089-paired-interface-consistency-review.md](../../docs/implementation/420-r089-paired-interface-consistency-review.md).
+
+**REQ-168D30E553B0A74F9AA8-R193-01.** Matching raw identifiers MUST NOT create shared cache/read/backup permission between tenants.
+
+**TEST-168D30E553B0A74F9AA8-R193-01 (NotRun; verifies REQ-168D30E553B0A74F9AA8-R193-01).** A/B each have raw key 7 but values 12/99, A principal reads A only. Request B via cache/cursor/backup paths under A; compare denial and absence of B count, label, bytes, existence evidence across all paths. Check no B writer or retained handle. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified selected tenant isolation across owner-specific surfaces, no shared-scope fallback..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Only two independent synthetic local instance/principal scopes, not actual tenancy service or shared cache. Match live instance/incarnation and configured permissions. Positive qualified same-scope access and denied foreign read with same display/name/key; old raw handle must not alias new instance. New explicit verification target proposal in existing samueldb-example-embedded manifest: target tenant_isolation, exact relative path ../../tests/security/tenant_isolation.rs, existing selector g1-v defaults off; use only exact corresponding host normal and test graph from current root/host records (dev testkit and encoding, zero build, no extra owner edges), explicit selected test name; unrelated automatic discovery and mixed profiles excluded. Test invokes public owner and separately frozen oracle; no private-state access. Root/host manifest amendment for this exact target must be explicitly approved.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-testkit/Cargo.toml.contract.md) · [88-g1v-acceptance-and-release-order.md](../../docs/implementation/88-g1v-acceptance-and-release-order.md) · [85-g1v-embedded-api-and-snapshots.md](../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [database.contract.md](../../crates/samueldb-core/src/database.contract.md).
+
+**REQ-168D30E553B0A74F9AA8-R195-01.** Same-shaped handle or display name MUST not convey another local instance scope or establish cross-scope data access.
+
+**TEST-168D30E553B0A74F9AA8-R195-01 (NotRun; verifies REQ-168D30E553B0A74F9AA8-R195-01).** NotRun: A and B independently open displayed items with PK7 values12 and99. Read A with A grant =>12, read B normally under B=>99; present A original token to B and B read under A actor => no result or B metadata. Close A and reopen distinct incarnation; old token refused. Independent instance ID, exact values and observed open/dispatch/custody traces.
+
+**Design handoff disposition:** Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun.
+
+**Remaining gate:** Production tenant service, cache/shared backup and remote scope equivalence.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion tests/security/tenant_isolation.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): VERIFY-EMBEDDED-g1-v. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-168D30E553B0A74F9AA8-R196-01.** Preserve exact approved role tests/security/tenant_isolation.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-168D30E553B0A74F9AA8-R196-01 (NotRun; verifies REQ-168D30E553B0A74F9AA8-R196-01).** RV196-APPROVAL: compare exact tests/security/tenant_isolation.contract.md membership and scope VERIFY-EMBEDDED-g1-v with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

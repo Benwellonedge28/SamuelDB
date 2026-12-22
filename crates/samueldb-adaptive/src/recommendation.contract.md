@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E81FE290E1DCA5B518C7"
 title: "Rust contract: crates/samueldb-adaptive/src/recommendation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-adaptive/src/recommendation.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/adaptive.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E81FE290E1DCA5B518C7-813FFB0E44","REQ-E81FE290E1DCA5B518C7-6D2BA34116","REQ-E81FE290E1DCA5B518C7-R154-01","REQ-E81FE290E1DCA5B518C7-R154-02","REQ-E81FE290E1DCA5B518C7-R165-01"]
-test_ids: ["TEST-E81FE290E1DCA5B518C7-A2E94225D0","TEST-E81FE290E1DCA5B518C7-1559B87472","TEST-E81FE290E1DCA5B518C7-A565AFE1CA","TEST-E81FE290E1DCA5B518C7-R154-01","TEST-E81FE290E1DCA5B518C7-R154-02","TEST-E81FE290E1DCA5B518C7-R165-01"]
+requirement_ids: ["REQ-E81FE290E1DCA5B518C7-813FFB0E44","REQ-E81FE290E1DCA5B518C7-6D2BA34116","REQ-E81FE290E1DCA5B518C7-R154-01","REQ-E81FE290E1DCA5B518C7-R154-02","REQ-E81FE290E1DCA5B518C7-R165-01","REQ-E81FE290E1DCA5B518C7-R193-01","REQ-E81FE290E1DCA5B518C7-R195-01","REQ-E81FE290E1DCA5B518C7-R196-01"]
+test_ids: ["TEST-E81FE290E1DCA5B518C7-A2E94225D0","TEST-E81FE290E1DCA5B518C7-1559B87472","TEST-E81FE290E1DCA5B518C7-A565AFE1CA","TEST-E81FE290E1DCA5B518C7-R154-01","TEST-E81FE290E1DCA5B518C7-R154-02","TEST-E81FE290E1DCA5B518C7-R165-01","TEST-E81FE290E1DCA5B518C7-R193-01","TEST-E81FE290E1DCA5B518C7-R195-01","TEST-E81FE290E1DCA5B518C7-R196-01"]
 referenced_requirement_ids: ["F52","F74","P099"]
 prior_document_sha256: "b01f78c1fab4451d9a629b8df128b1228e719c92cb3529e0a47526187b3aa5ce"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c41006a610531cdec51147222e7432474ceeb7132ce75282660223c0501d3e60"
+prior_msds_document_sha256: "8602167c95d5a432951518fc79cecc8f1d13071e65c79d0131d0ad9768ab0bfc"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-E81FE290E1DCA5B518C7-813FFB0E44","REQ-E81FE290E1DCA5B518C7-6D2BA34116"],"dependency":["TEST-E81FE290E1DCA5B518C7-A565AFE1CA"],"verification":["TEST-E81FE290E1DCA5B518C7-A565AFE1CA"]}}
-paired_requirement_tests: [{"requirement":"REQ-E81FE290E1DCA5B518C7-R154-01","test":"TEST-E81FE290E1DCA5B518C7-R154-01","status":"NotRun"},{"requirement":"REQ-E81FE290E1DCA5B518C7-R154-02","test":"TEST-E81FE290E1DCA5B518C7-R154-02","status":"NotRun"},{"requirement":"REQ-E81FE290E1DCA5B518C7-R165-01","test":"TEST-E81FE290E1DCA5B518C7-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E81FE290E1DCA5B518C7-R154-01","test":"TEST-E81FE290E1DCA5B518C7-R154-01","status":"NotRun"},{"requirement":"REQ-E81FE290E1DCA5B518C7-R154-02","test":"TEST-E81FE290E1DCA5B518C7-R154-02","status":"NotRun"},{"requirement":"REQ-E81FE290E1DCA5B518C7-R165-01","test":"TEST-E81FE290E1DCA5B518C7-R165-01","status":"NotRun"},{"requirement":"REQ-E81FE290E1DCA5B518C7-R193-01","test":"TEST-E81FE290E1DCA5B518C7-R193-01","status":"NotRun"},{"requirement":"REQ-E81FE290E1DCA5B518C7-R195-01","test":"TEST-E81FE290E1DCA5B518C7-R195-01","status":"NotRun"},{"requirement":"REQ-E81FE290E1DCA5B518C7-R196-01","test":"TEST-E81FE290E1DCA5B518C7-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Need stable recommendation/decision record representation and exact authorized release role."}
+r195_review: {"disposition":"D4 candidate bounded read-only advisory-local scope; owner approval pending","remaining_gate":"Owner approval of ADVISORY-LOCAL1 exact local synthetic scope. Actual providers, durable telemetry, auth and action/rollback execution require independent owner qualifications; actual graph and Rust acceptance NotRun."}
+approved_design_scopes: ["ADVISORY-LOCAL1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-adaptive/src/recommendation.rs
@@ -241,3 +244,58 @@ Controlling design references: [observation.contract.md](observation.contract.md
 **TEST-E81FE290E1DCA5B518C7-R165-01 (NotRun; verifies REQ-E81FE290E1DCA5B518C7-R165-01).** NotRun: An index marked favorable uses sample from pre-change declared comparator and does not match current generation. Return stale advisory with no index build/open, provider callback or plan publication.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+An advisory result carries the exact observation seal, metric units, owner generation, proposed action, prerequisites and estimated deltas distinct from current measured values. Compute drafts privately; emit one non-authorizing proposal only after comparison succeeds. If measurements change, retain old evidence as stale; do not mutate the original proposal into an apparently current one.
+
+Controlling design references: [adaptive.md](../../../docs/implementation/crates/adaptive.md) · [400-r059-adaptive-policy-contract.md](../../../docs/implementation/400-r059-adaptive-policy-contract.md) · [326-r048-adaptive-contract.md](../../../docs/implementation/326-r048-adaptive-contract.md) · [401-r059-adaptive-implementation-handoff.md](../../../docs/implementation/401-r059-adaptive-implementation-handoff.md).
+
+**REQ-E81FE290E1DCA5B518C7-R193-01.** The proposal MUST include an evidence-bound no-change comparison and retain its original evaluation cut across delivery retries.
+
+**TEST-E81FE290E1DCA5B518C7-R193-01 (NotRun; verifies REQ-E81FE290E1DCA5B518C7-R193-01).** A proposal from cut C reports estimated memory delta −12; new cut D measures +3 actual usage. A retry of C must return C-labelled estimate or scoped stale refusal, never present −12 as D measurement. No dispatch.
+
+**Design handoff disposition:** Substantive design amendment; scoped D4 pending.
+
+**Remaining qualification gate:** Need stable recommendation/decision record representation and exact authorized release role..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Form(kind,baselineWitness,candidateWitness,comparison,evidencePrerequisites,grant)→Advisory or InsufficientEvidence. Both exact matched scope/horizon/units/generations and current authorization must be present. Immutable owned result contains exact fixture recommendation ID, kind, original sealed evidence identity, current expected owner generation, measured baseline/candidate metrics, estimated delta separately, named validation prerequisite and explicit no-change alternative. Result may carry an ineligible reason or qualified favorable alternative; never grant effect. No replacement of previous cut on retry, stale if generation changed. Copy all necessary evidence/typed counts under one parent; no sensitive raw samples.
+
+**ADVISORY-LOCAL1** — first bounded read-only synthetic cohort advisory, proposed default-off selector adaptive-local1. Inputs are complete immutable synthetic evidence fixtures supplied through admitted local caller, not live telemetry, query, storage, governance, registry or authorization provider jobs. Exact scope witness = (fixture source identity, tenant/purpose, metric and unit identities, profile, catalog/policy/topology/meter epochs, window/owner generation); use full identity equality, not display names. Fixture proof is non-authorizing and never substitutes for actual live owner authority. All decision inputs include original current RequestGrant, admitted purpose/current policy snapshot and immutable expected evidence set. Authority/scope/profile/current grant and stop before private inspection, no authority lookup by identifier. Input IDs fixed 16-byte opaque fixture coordinates, generation/window ordinals checked u64 in this synthetic source (exhaustion refuses, no wrap or production identity assignment). Observed count/byte/time metric values u64 only in this local typed meter representation, no imposed business or logical data size cap; source can refuse if actual measurement exceeds representation. Aggregate counts and metric sums checked u128; for this x86_64 target finite input extent is native usize, convert to u64 after proof; product of two u64 fits u128. Signed differences use i128 when both u64; aggregate signed differences only when checked. For exact ratios use (u64 numerator,u64 positive denominator), compare cross products in u128; if terms require larger representation in this cell, return ResourceExhausted or unqualified measurement, never float/truncate. No Numeric edge. Intermediate work/allocations separately charged before use; immutable borrowed inputs, explicit fallible owned copies measured backing with original RetainedTicket and ChargedBuffer; no infallible allocating Clone. Deterministic serial order by predeclared ordinal or exact fixture identity comparison. Retire partial state and settle tickets before refund; final whole advisory result rechecks granted scope/stop, no hidden callback/effect. Private output disposition classes: incomplete evidence (not false), scoped denied/unsupported via existing G1vError semantics, qualified recommendation/measurement/eligibility, never activation. Public registry, persistence, durable episodes, signed receipt, actual trial execution or rollback outside. No external wire format or private data disclosure. Synthetic fixture only.
+
+Exact selected software graph: existing Adaptive lib.rs + all 14 listed existing source roles anomaly, cache_advisor, compression_advisor, controllers, index_advisor, intelligence, observation, partition_advisor, policy, prediction, recommendation, rollback, storage_advisor, workload. Adaptive direct normal edges Resource and Error (both g1-v defaults off); Resource→Error; Error→none. No other allowed ceiling edge selected, dev/build/proc-macro/external none. Existing native x86_64-unknown-linux-gnu edition2021 lib target, private same-module unit fixtures, no new source path or actual manifest. Resource g1-v roles accounting, admission, backpressure (synchronous complete-page only), budget, estimate, lib, reservation, usage; Error g1-v roles diagnostic, error, error_category, error_code, error_context, lib, result; 15+8+7=30 exact roles. No live adapter, owner-action dispatch or consumer needed by this local design.
+
+Controlling design references: [adaptive.md](../../../docs/implementation/crates/adaptive.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [326-r048-adaptive-contract.md](../../../docs/implementation/326-r048-adaptive-contract.md) · [401-r059-adaptive-implementation-handoff.md](../../../docs/implementation/401-r059-adaptive-implementation-handoff.md) · [reservation.contract.md](../../samueldb-resource/src/reservation.contract.md) · [error_code.contract.md](../../samueldb-error/src/error_code.contract.md) · [policy.contract.md](policy.contract.md) · [workload.contract.md](workload.contract.md).
+
+**REQ-E81FE290E1DCA5B518C7-R195-01.** Recommendation MUST keep measurement and estimate lineage separate and bind exact generation and validation basis before qualified favorable advice.
+
+**TEST-E81FE290E1DCA5B518C7-R195-01 (NotRun; verifies REQ-E81FE290E1DCA5B518C7-R195-01).** AL06 measured current100 vs projected candidate80 => estimated savings20, actual remains100. Later generation changes to actual110; original advice stale, does not relabel20 under new cut. Invalid units refuses comparison. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate bounded read-only advisory-local scope; owner approval pending.
+
+**Remaining gate:** Owner approval of ADVISORY-LOCAL1 exact local synthetic scope. Actual providers, durable telemetry, auth and action/rollback execution require independent owner qualifications; actual graph and Rust acceptance NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-adaptive/src/recommendation.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): ADVISORY-LOCAL1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [adaptive.md](../../../docs/implementation/crates/adaptive.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-E81FE290E1DCA5B518C7-R196-01.** Preserve exact approved role crates/samueldb-adaptive/src/recommendation.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-E81FE290E1DCA5B518C7-R196-01 (NotRun; verifies REQ-E81FE290E1DCA5B518C7-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-adaptive/src/recommendation.contract.md membership and scope ADVISORY-LOCAL1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B66F6172965E5987A90A"
 title: "Rust contract: crates/samueldb-mvcc/src/vacuum.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 150
+revision: 5
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-mvcc/src/vacuum.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/mvcc.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B66F6172965E5987A90A-813FFB0E44","REQ-B66F6172965E5987A90A-6D2BA34116","REQ-B66F6172965E5987A90A-R150-01","REQ-B66F6172965E5987A90A-R150-02"]
-test_ids: ["TEST-B66F6172965E5987A90A-A2E94225D0","TEST-B66F6172965E5987A90A-E3C1872F0A","TEST-B66F6172965E5987A90A-3557EC113F","TEST-B66F6172965E5987A90A-R150-01","TEST-B66F6172965E5987A90A-R150-02"]
+requirement_ids: ["REQ-B66F6172965E5987A90A-813FFB0E44","REQ-B66F6172965E5987A90A-6D2BA34116","REQ-B66F6172965E5987A90A-R150-01","REQ-B66F6172965E5987A90A-R150-02","REQ-B66F6172965E5987A90A-R193-01","REQ-B66F6172965E5987A90A-R196-01","REQ-B66F6172965E5987A90A-R197-01"]
+test_ids: ["TEST-B66F6172965E5987A90A-A2E94225D0","TEST-B66F6172965E5987A90A-E3C1872F0A","TEST-B66F6172965E5987A90A-3557EC113F","TEST-B66F6172965E5987A90A-R150-01","TEST-B66F6172965E5987A90A-R150-02","TEST-B66F6172965E5987A90A-R193-01","TEST-B66F6172965E5987A90A-R196-01","TEST-B66F6172965E5987A90A-R197-01"]
 referenced_requirement_ids: ["F12","F13","F65","P099"]
 prior_document_sha256: "8d572632080efa75731c529ac02a51b51fe3bcd4b072840a1ca4f0eaa97d1f1d"
 source_revision: "Rev145"
-coverage_status: "R150 scoped semantic clarification; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "b03e166c70156fdd1baa0ccf694c143f11a2f164dbd19869dda2c059db21da11"
-paired_requirement_tests: [{"requirement":"REQ-B66F6172965E5987A90A-R150-01","test":"TEST-B66F6172965E5987A90A-R150-01","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R150-02","test":"TEST-B66F6172965E5987A90A-R150-02","status":"NotRun"}]
+prior_msds_document_sha256: "0b77e8bd51282b4f2bbdcbd0f802fa5fd33a399ffe67f8e926697f23c566f55c"
+paired_requirement_tests: [{"requirement":"REQ-B66F6172965E5987A90A-R150-01","test":"TEST-B66F6172965E5987A90A-R150-01","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R150-02","test":"TEST-B66F6172965E5987A90A-R150-02","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R193-01","test":"TEST-B66F6172965E5987A90A-R193-01","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R196-01","test":"TEST-B66F6172965E5987A90A-R196-01","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R197-01","test":"TEST-B66F6172965E5987A90A-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact conditional reclamation/removal interface, retained horizon evidence and protected-resource publication composition not yet selected."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure branch-base and retention plan approval pending; actual branch isolated authority, native conditional removal, physical erasure and distributed/tenant handling remain separate."}
+approved_design_scopes: ["MVCC-PLAN-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-mvcc/src/vacuum.rs
@@ -210,3 +213,54 @@ G1-V reference only releases local drained roots; optional persistent compaction
 **Open before D4:** Need qualified conditional removal interface, complete proof and independent accounting/resolve tests for stale label, lost result and compaction pre/post publication. Runtime NotRun.
 
 **Revision history:** R150 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+For each candidate version, gather its exact key/version identity and all authority-supplied retained horizons/pins. Determine eligibility only, keep predecessor-visible row or tombstone as needed at the lowest retained horizon and preserve every surviving historical view. On pin generation change pause and rederive before conditional removal; uncertainty holds charge and no erase evidence is implied.
+
+Controlling design references: [mvcc.md](../../../docs/implementation/crates/mvcc.md) · [314-r047-storage-recovery-authority.md](../../../docs/implementation/314-r047-storage-recovery-authority.md) · [branch_base.contract.md](branch_base.contract.md) · [free_space.contract.md](../../samueldb-storage-native/src/free_space.contract.md).
+
+**REQ-B66F6172965E5987A90A-R193-01.** Vacuum MUST preserve equivalence at all retained horizons and revalidate candidate identity plus surviving pin set immediately before conditional reclamation.
+
+**TEST-B66F6172965E5987A90A-R193-01 (NotRun; verifies REQ-B66F6172965E5987A90A-R193-01).** Versions v1 value at 1, v2 tombstone at 5, v3 value at 9; retain reads at 3 and 7. Keep v1 and tombstone even though current v3 exists. Introduce another read pin before qualified reclaim attempt and expect stale-plan refusal and original retained resource charges.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Exact conditional reclamation/removal interface, retained horizon evidence and protected-resource publication composition not yet selected..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Pure visibility plan input complete immutable sorted records (key u64 asc,version u64>0 desc, Put(u64) or Tombstone), no duplicate version; independent all-reader/history/backup retain lower floor F minimal admitted horizon, complete pin generation and overlap proof. Preserve every record version≥F, plus newest preceding version<F per key if any, including tombstone; omit only older records beyond that frontier. Unknown pin/overlap refuses. For F=0 retain all; exact point visibility at H≥F preserved by latest version≤H, including deletion. Count kept/omitted identities first, prehold measured output vectors; second same-input pass fills ordered keep/eligible-only omission plan with exact version identities and original pin generation. No actual removal, refund, erasure or visibility publication. Before using proposed plan caller must revalidate original complete retention proof; stale generation invalidates plan. Linear checked visits/constant key state, charged buffers, grant failure no partial plan.
+
+Controlling design references: [mvcc.md](../../../docs/implementation/crates/mvcc.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [234-p014-compaction-retention-proof.md](../../../docs/implementation/234-p014-compaction-retention-proof.md) · [branch_base.contract.md](branch_base.contract.md).
+
+**REQ-B66F6172965E5987A90A-R196-01.** Vacuum MUST positively derive exact conservative keep/omit candidate preserving every retained-horizon winner/tombstone under complete original scope and pin proof, no actual removal.
+
+**TEST-B66F6172965E5987A90A-R196-01 (NotRun; verifies REQ-B66F6172965E5987A90A-R196-01).** MV-03: K v10=55,v8=tombstone,v4=9,v2=3,F5 retain10,8,4, omit2; H5→9,H8→absent,H10→55. Pin generation change invalidates omission proposal. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure branch-base and retention plan approval pending; actual branch isolated authority, native conditional removal, physical erasure and distributed/tenant handling remain separate..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-mvcc/src/vacuum.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): MVCC-PLAN-V1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [mvcc.md](../../../docs/implementation/crates/mvcc.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-B66F6172965E5987A90A-R197-01.** Preserve exact approved role crates/samueldb-mvcc/src/vacuum.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-B66F6172965E5987A90A-R197-01 (NotRun; verifies REQ-B66F6172965E5987A90A-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-mvcc/src/vacuum.contract.md membership and scope MVCC-PLAN-V1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

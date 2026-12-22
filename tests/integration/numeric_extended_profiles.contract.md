@@ -3,8 +3,8 @@ document_id: "SDB-DOC-422AB9BD980A58441169"
 title: "Contract: tests/integration/numeric_extended_profiles.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 148
+revision: 5
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/numeric_extended_profiles.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-422AB9BD980A58441169-R148-01","REQ-422AB9BD980A58441169-R148-02"]
-test_ids: ["TEST-422AB9BD980A58441169-440AC05233","TEST-422AB9BD980A58441169-760654B77B","TEST-422AB9BD980A58441169-02A73CB9E1","TEST-422AB9BD980A58441169-R148-01","TEST-422AB9BD980A58441169-R148-02"]
+requirement_ids: ["REQ-422AB9BD980A58441169-R148-01","REQ-422AB9BD980A58441169-R148-02","REQ-422AB9BD980A58441169-R193-01","REQ-422AB9BD980A58441169-R196-01","REQ-422AB9BD980A58441169-R197-01"]
+test_ids: ["TEST-422AB9BD980A58441169-440AC05233","TEST-422AB9BD980A58441169-760654B77B","TEST-422AB9BD980A58441169-02A73CB9E1","TEST-422AB9BD980A58441169-R148-01","TEST-422AB9BD980A58441169-R148-02","TEST-422AB9BD980A58441169-R193-01","TEST-422AB9BD980A58441169-R196-01","TEST-422AB9BD980A58441169-R197-01"]
 referenced_requirement_ids: ["P001","P002","P003","P004","P099"]
 prior_document_sha256: "8816e9d6518786e06fbf661ac05be8048db5cc809d71c5896bc5fe335f312904"
 source_revision: "Rev145"
-coverage_status: "R148 scoped semantic clarification; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "2d11bc6fbdf0ba8e02b0b3add2052a188be25dcd6a362c254c568e6107c43df1"
-paired_requirement_tests: [{"requirement":"REQ-422AB9BD980A58441169-R148-01","test":"TEST-422AB9BD980A58441169-R148-01","status":"NotRun"},{"requirement":"REQ-422AB9BD980A58441169-R148-02","test":"TEST-422AB9BD980A58441169-R148-02","status":"NotRun"}]
+prior_msds_document_sha256: "8f6f2dbb3645e1d5d545519aaae00fe7423f633e0986d67c4cbac7488e1f079d"
+paired_requirement_tests: [{"requirement":"REQ-422AB9BD980A58441169-R148-01","test":"TEST-422AB9BD980A58441169-R148-01","status":"NotRun"},{"requirement":"REQ-422AB9BD980A58441169-R148-02","test":"TEST-422AB9BD980A58441169-R148-02","status":"NotRun"},{"requirement":"REQ-422AB9BD980A58441169-R193-01","test":"TEST-422AB9BD980A58441169-R193-01","status":"NotRun"},{"requirement":"REQ-422AB9BD980A58441169-R196-01","test":"TEST-422AB9BD980A58441169-R196-01","status":"NotRun"},{"requirement":"REQ-422AB9BD980A58441169-R197-01","test":"TEST-422AB9BD980A58441169-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P001/P002/P004 individually qualified canonical types, codecs and arithmetic."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"public type/codec and unbounded/disjoint interval sets held."}
+approved_design_scopes: ["VERIFY-NUMERIC_EXTENDED_PROFILES: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/numeric_extended_profiles.rs
@@ -200,3 +203,54 @@ This harness cannot grant storage, query, extension or conversion authority; ind
 **Open before D4:** Open: qualified exact finite-float context and every extended carrier profile, provider/host parity, tests of resource cleanup and optional profile rejection.
 
 **Revision history:** R148 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Independent endpoint arithmetic and complex rational component products determine fixture oracle. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [211-p001-unbounded-intervals.md](../../docs/implementation/211-p001-unbounded-intervals.md) · [212-p002-disjoint-interval-sets.md](../../docs/implementation/212-p002-disjoint-interval-sets.md) · [213-p004-exact-complex-rationals.md](../../docs/implementation/213-p004-exact-complex-rationals.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md) · [418-r087-portability-operations-implementation-handoff.md](../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [421-r090-paired-interface-boundary-review.md](../../docs/implementation/421-r090-paired-interface-boundary-review.md).
+
+**REQ-422AB9BD980A58441169-R193-01.** Unbounded interval infinities MUST never be members; disjoint set gap must not disappear through representation change.
+
+**TEST-422AB9BD980A58441169-R193-01 (NotRun; verifies REQ-422AB9BD980A58441169-R193-01).** For (-∞,0] union [2,+∞), contains -1/0/2, excludes 1 and infinity. Multiply exact complex 1+i by 1-i -> 2+0i; compare exact rational components only under P004. Invalid closed infinity refused. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P001/P002/P004 individually qualified canonical types, codecs and arithmetic..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+CRAT-LOCAL1 private exact complex rational operations; unbounded/disjoint interval extensions remain held. New independently proposed verification-only attachment: existing source tests/integration/numeric_extended_profiles.rs as one private child module of crates/samueldb-numeric/src/complex.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector numeric-crat-local1 (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/integration/numeric_extended_profiles.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-numeric/Cargo.toml.contract.md) · [complex.contract.md](../../crates/samueldb-numeric/src/complex.contract.md).
+
+**REQ-422AB9BD980A58441169-R196-01.** Exact complex multiplication MUST use exact rational components without public type conversion, no partial result if either component refusal.
+
+**TEST-422AB9BD980A58441169-R196-01 (NotRun; verifies REQ-422AB9BD980A58441169-R196-01).** NotRun: Independent arithmetic (1+i)(1−i)=2+0i, exact pair 2/1,0/1; multiply fractions (1/2+i/3)(2/3−i/5) gives real2/5, imag11/90; check separately exact rational arithmetic and divide-by-zero refusal. No public complex reexport or codec. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** public type/codec and unbounded/disjoint interval sets held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/numeric_extended_profiles.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-NUMERIC_EXTENDED_PROFILES. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-422AB9BD980A58441169-R197-01.** Preserve exact approved role tests/integration/numeric_extended_profiles.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-422AB9BD980A58441169-R197-01 (NotRun; verifies REQ-422AB9BD980A58441169-R197-01).** RV197-APPROVAL: compare exact tests/integration/numeric_extended_profiles.contract.md membership and scope VERIFY-NUMERIC_EXTENDED_PROFILES with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

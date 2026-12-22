@@ -3,8 +3,8 @@ document_id: "SDB-DOC-6DF41A6F09A21FAC81E4"
 title: "Contract: tests/integration/multimodal_qualification.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/multimodal_qualification.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-6DF41A6F09A21FAC81E4-R154-01","REQ-6DF41A6F09A21FAC81E4-R154-02"]
-test_ids: ["TEST-6DF41A6F09A21FAC81E4-440AC05233","TEST-6DF41A6F09A21FAC81E4-A171155531","TEST-6DF41A6F09A21FAC81E4-3F958F8C0E","TEST-6DF41A6F09A21FAC81E4-R154-01","TEST-6DF41A6F09A21FAC81E4-R154-02"]
+requirement_ids: ["REQ-6DF41A6F09A21FAC81E4-R154-01","REQ-6DF41A6F09A21FAC81E4-R154-02","REQ-6DF41A6F09A21FAC81E4-R193-01","REQ-6DF41A6F09A21FAC81E4-R196-01","REQ-6DF41A6F09A21FAC81E4-R197-01"]
+test_ids: ["TEST-6DF41A6F09A21FAC81E4-440AC05233","TEST-6DF41A6F09A21FAC81E4-A171155531","TEST-6DF41A6F09A21FAC81E4-3F958F8C0E","TEST-6DF41A6F09A21FAC81E4-R154-01","TEST-6DF41A6F09A21FAC81E4-R154-02","TEST-6DF41A6F09A21FAC81E4-R193-01","TEST-6DF41A6F09A21FAC81E4-R196-01","TEST-6DF41A6F09A21FAC81E4-R197-01"]
 referenced_requirement_ids: ["P092","P093","P094"]
 prior_document_sha256: "5d7a3d3dc51accdc281bbbf5595ef12c826a1220ffc8b81d7161c3e933b5b1cb"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "d61be6113b622a17bbe72b3cde94311872d1bb88f1a9d9691708e6b526142539"
+prior_msds_document_sha256: "fc42936ff2f70e957c28e5c58023c2ec3fea1cc3076c4044a10b565163801472"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-6DF41A6F09A21FAC81E4-3F958F8C0E"],"verification":["TEST-6DF41A6F09A21FAC81E4-3F958F8C0E"]}}
-paired_requirement_tests: [{"requirement":"REQ-6DF41A6F09A21FAC81E4-R154-01","test":"TEST-6DF41A6F09A21FAC81E4-R154-01","status":"NotRun"},{"requirement":"REQ-6DF41A6F09A21FAC81E4-R154-02","test":"TEST-6DF41A6F09A21FAC81E4-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-6DF41A6F09A21FAC81E4-R154-01","test":"TEST-6DF41A6F09A21FAC81E4-R154-01","status":"NotRun"},{"requirement":"REQ-6DF41A6F09A21FAC81E4-R154-02","test":"TEST-6DF41A6F09A21FAC81E4-R154-02","status":"NotRun"},{"requirement":"REQ-6DF41A6F09A21FAC81E4-R193-01","test":"TEST-6DF41A6F09A21FAC81E4-R193-01","status":"NotRun"},{"requirement":"REQ-6DF41A6F09A21FAC81E4-R196-01","test":"TEST-6DF41A6F09A21FAC81E4-R196-01","status":"NotRun"},{"requirement":"REQ-6DF41A6F09A21FAC81E4-R197-01","test":"TEST-6DF41A6F09A21FAC81E4-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P092–P094 profile codecs, approximate retrieval and authorized review."}
+r196_review: {"disposition":"Positive narrow candidate with joint pending Rev196 owner scope and private test-source approval; runtime NotRun","remaining_gate":"Actual P092–P094 transcript codecs, approximate crossmodal retrieval and authorized review publication remain held."}
+approved_design_scopes: ["VERIFY-MULTIMODAL_QUALIFICATION: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/multimodal_qualification.rs
@@ -205,3 +208,54 @@ P092–P094 evidence and read/extractor qualification must be recorded separatel
 **Open before D4:** Actual transcript transport, approximate retrieval and multimodal review tests remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Separate exact transcript interchange from approximate retrieval and review lineage. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [299-p092-exact-transcript-interchange.md](../../docs/implementation/299-p092-exact-transcript-interchange.md) · [300-p093-approximate-crossmodal-retrieval.md](../../docs/implementation/300-p093-approximate-crossmodal-retrieval.md) · [301-p094-multimodal-review.md](../../docs/implementation/301-p094-multimodal-review.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [422-r091-paired-failure-and-release-review.md](../../docs/implementation/422-r091-paired-failure-and-release-review.md) · [multimodal_assets.contract.md](multimodal_assets.contract.md) · [427-r096-negative-controls-and-acceptance.md](../../docs/implementation/427-r096-negative-controls-and-acceptance.md) · [432-r101-end-to-end-schedules-round-four.md](../../docs/implementation/432-r101-end-to-end-schedules-round-four.md).
+
+**REQ-6DF41A6F09A21FAC81E4-R193-01.** An approximate result MUST not label itself exact or overwrite an immutable observed transcript.
+
+**TEST-6DF41A6F09A21FAC81E4-R193-01 (NotRun; verifies REQ-6DF41A6F09A21FAC81E4-R193-01).** Frozen transcript source text abc with observed span [0,3); review proposes correction abd under new lineage. Exact output preserves original abc and new review relation when authorized. Approx retrieval result explicitly labeled, cannot replace original as exact. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P092–P094 profile codecs, approximate retrieval and authorized review..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Exact inert immutable review candidate transition on supplied matching source and derived result. Propose one private cfg(test) child attachment of tests/integration/multimodal_qualification.rs (relative ../../../../tests/integration/multimodal_qualification.rs) to crates/samueldb-model/src/media/review.rs only under exact named model-media-lineage1-fixture unit selector. Same Rev196 owner proposal MODEL-MEDIA-LINEAGE1-fixture and this test attachment require JOINT explicit approval; no previously approved public runtime role or graph broadened. Preserve prior owner inline fixtures. No separate Cargo target, edges, new path, public exposure, or ordinary module inclusion; reject duplicate same-path target.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [review.contract.md](../../crates/samueldb-model/src/media/review.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-model/Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-6DF41A6F09A21FAC81E4-R196-01.** Review proposal MUST preserve exact revision and prior state; no accepted-view mutation or actual authorization triggered.
+
+**TEST-6DF41A6F09A21FAC81E4-R196-01 (NotRun; verifies REQ-6DF41A6F09A21FAC81E4-R196-01).** NotRun: Proposed R1 to Accepted yields valid review candidate; retarget R2 invalid; Accepted R1 to Retracted yields valid proposal but no accepted-view state change. Independent exact prior state/revision/result relation.
+
+**Design handoff disposition:** Positive narrow candidate with joint pending Rev196 owner scope and private test-source approval; runtime NotRun.
+
+**Remaining gate:** Actual P092–P094 transcript codecs, approximate crossmodal retrieval and authorized review publication remain held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/multimodal_qualification.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-MULTIMODAL_QUALIFICATION. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-6DF41A6F09A21FAC81E4-R197-01.** Preserve exact approved role tests/integration/multimodal_qualification.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-6DF41A6F09A21FAC81E4-R197-01 (NotRun; verifies REQ-6DF41A6F09A21FAC81E4-R197-01).** RV197-APPROVAL: compare exact tests/integration/multimodal_qualification.contract.md membership and scope VERIFY-MULTIMODAL_QUALIFICATION with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

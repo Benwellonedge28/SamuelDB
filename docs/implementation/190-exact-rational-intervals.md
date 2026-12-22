@@ -3,8 +3,8 @@ document_id: "SDB-DOC-7D73E1A3A007C28EB1CC"
 title: "N-INTERVAL1: exact finite rational intervals"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 194
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/190-exact-rational-intervals"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: []
+requirement_ids: ["REQ-7D73E1A3A007C28EB1CC-R194-01"]
+test_ids: ["TEST-7D73E1A3A007C28EB1CC-R194-01"]
 referenced_requirement_ids: ["F44"]
 prior_document_sha256: "e6efcc5c4fa9231007e575270cadf78a880ea64fa49c8132264458a95c092c3e"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "183612170f4f2a06f7a28efbe45674151411360660a5931ecdc22b801af2f78e"
+prior_msds_document_sha256: "57aa51302da8eff62857874d75f98490d4ab81c56f2e4be9146b4c4b06b0cbd9"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
+paired_requirement_tests: [{"requirement":"REQ-7D73E1A3A007C28EB1CC-R194-01","test":"TEST-7D73E1A3A007C28EB1CC-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 ---
 
 # N-INTERVAL1: exact finite rational intervals
@@ -96,3 +98,22 @@ Open evidence-location review: interface, requirements, dependency, failure, ver
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 194 — Scoped design closure
+
+Three mutually exclusive, separately proposed native mathematical cells: RND-Q1 (private quotient decision), CRAT-LOCAL1 (Numeric-local exact complex rational), IRAT-LOCAL1 (Numeric-local finite rational intervals). No public extension of Types, Query, SDL, SQL, CV1, AP1, persistent storage or default G1-V. Reuse existing private canonical BigInt/BigRational and resource/error-owned types; no foreign FFI, no new file, dependency, provider, code string or wire tag. Owner approval is required for each candidate. Build/runtime NotRun.
+
+The selected IRAT-LOCAL1 cell is strictly local finite Rational arithmetic; signatures and algorithms are in the interval leaf. It preserves existing finite profile requirements, including disjoint union disposition, explicit Hull, exact topology, multiplication included-zero witness and invalid nonempty divisor before Empty propagation. The local DisjointResult is an internal typed union disposition, not new shared error wire code. Empty divisor follows existing Empty propagation; excluded-zero finite divisor with nonempty numerator returns scoped Unsupported and remains distinct from contained-zero domain refusal. Wider N-INTERVAL1 type registration and encoding, P001 unbounded selection, split interval and outward rounding all remain unqualified and are not part of this scoped D4 candidate.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [numeric.md](crates/numeric.md) · [interval.contract.md](../../crates/samueldb-numeric/src/interval.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-numeric/Cargo.toml.contract.md).
+
+**REQ-7D73E1A3A007C28EB1CC-R194-01.** Local finite interval conformance MUST not imply registered N-INTERVAL1 wire support or unbounded/split arithmetic qualification.
+
+**TEST-7D73E1A3A007C28EB1CC-R194-01 (NotRun; verifies REQ-7D73E1A3A007C28EB1CC-R194-01).** Observe IR01–06 solely through private exact types; attempt public import/encoding of interval result without registered descriptor refuses. No public version or wire ID assigned.
+
+**Design handoff disposition:** D4 candidate within exact named Numeric-local scope; owner approval pending.
+
+**Remaining gate:** Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

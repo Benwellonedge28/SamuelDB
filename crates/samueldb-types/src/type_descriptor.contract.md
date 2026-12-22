@@ -3,8 +3,8 @@ document_id: "SDB-DOC-4D35ADA55A7AA5FF2866"
 title: "Rust contract: crates/samueldb-types/src/type_descriptor.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 158
+revision: 4
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/type_descriptor.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-4D35ADA55A7AA5FF2866-813FFB0E44","REQ-4D35ADA55A7AA5FF2866-6D2BA34116","REQ-4D35ADA55A7AA5FF2866-R148-01","REQ-4D35ADA55A7AA5FF2866-R148-02","REQ-4D35ADA55A7AA5FF2866-R158-01"]
-test_ids: ["TEST-4D35ADA55A7AA5FF2866-A2E94225D0","TEST-4D35ADA55A7AA5FF2866-1559B87472","TEST-4D35ADA55A7AA5FF2866-FCECD3959D","TEST-4D35ADA55A7AA5FF2866-R148-01","TEST-4D35ADA55A7AA5FF2866-R148-02","TEST-4D35ADA55A7AA5FF2866-R158-01"]
+requirement_ids: ["REQ-4D35ADA55A7AA5FF2866-813FFB0E44","REQ-4D35ADA55A7AA5FF2866-6D2BA34116","REQ-4D35ADA55A7AA5FF2866-R148-01","REQ-4D35ADA55A7AA5FF2866-R148-02","REQ-4D35ADA55A7AA5FF2866-R158-01","REQ-4D35ADA55A7AA5FF2866-R196-01"]
+test_ids: ["TEST-4D35ADA55A7AA5FF2866-A2E94225D0","TEST-4D35ADA55A7AA5FF2866-1559B87472","TEST-4D35ADA55A7AA5FF2866-FCECD3959D","TEST-4D35ADA55A7AA5FF2866-R148-01","TEST-4D35ADA55A7AA5FF2866-R148-02","TEST-4D35ADA55A7AA5FF2866-R158-01","TEST-4D35ADA55A7AA5FF2866-R196-01"]
 referenced_requirement_ids: ["F08","F43","F68","P003","P099"]
 prior_document_sha256: "2b344940d904cad0207800c271dd30cea6b3adea988554025e5e10c3d1b23b9b"
 source_revision: "Rev145"
-coverage_status: "R158 G1-V scoped semantic reconciliation; D4 disposition separately recorded"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "5d01cd1d77605cfc2779337de4cee7c732956de994f042e44bc1ced72bd95abe"
-paired_requirement_tests: [{"requirement":"REQ-4D35ADA55A7AA5FF2866-R148-01","test":"TEST-4D35ADA55A7AA5FF2866-R148-01","status":"NotRun"},{"requirement":"REQ-4D35ADA55A7AA5FF2866-R148-02","test":"TEST-4D35ADA55A7AA5FF2866-R148-02","status":"NotRun"},{"requirement":"REQ-4D35ADA55A7AA5FF2866-R158-01","test":"TEST-4D35ADA55A7AA5FF2866-R158-01","status":"NotRun"}]
+prior_msds_document_sha256: "bedd3fa3c41a58ad181ea846142153752cea93cf0cc7db7049d5c7c0ec5b8553"
+paired_requirement_tests: [{"requirement":"REQ-4D35ADA55A7AA5FF2866-R148-01","test":"TEST-4D35ADA55A7AA5FF2866-R148-01","status":"NotRun"},{"requirement":"REQ-4D35ADA55A7AA5FF2866-R148-02","test":"TEST-4D35ADA55A7AA5FF2866-R148-02","status":"NotRun"},{"requirement":"REQ-4D35ADA55A7AA5FF2866-R158-01","test":"TEST-4D35ADA55A7AA5FF2866-R158-01","status":"NotRun"},{"requirement":"REQ-4D35ADA55A7AA5FF2866-R196-01","test":"TEST-4D35ADA55A7AA5FF2866-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun."}
 ---
 
 # Rust contract: crates/samueldb-types/src/type_descriptor.rs
@@ -229,3 +230,30 @@ Controlling design references: [73-d1c-rows-keys-and-reads.md](../../../docs/imp
 **TEST-4D35ADA55A7AA5FF2866-R158-01 (NotRun; verifies REQ-4D35ADA55A7AA5FF2866-R158-01).** NotRun: code 1,4,5 admit exact key comparators; 2,3,6 and Null as key refuse. Unknown code and matching display name but unqualified edition refuse. Decimal code 2 is not CV1 tag and cannot inherit Integer comparator.
 
 This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 196 — Candidate design closure
+
+DocDescriptor is separate from existing exact scalar descriptor role; every document scalar node reuses checked scalar descriptor and own nullable flag. Child IDs checked postorder, scope/version exact. Borrowed descriptor access provides declared member/optional/child independent of current value presence.
+
+DOC1-TYPED proposed default-off Types selector doc1-typed, implies existing g1-v in Types and selects exactly baseline 9 (lib,optional,record,scalar,type_descriptor,type_id,type_version,validation,value) plus array,map,composite. All other optional Types siblings excluded; no collection-local1 co-selection. Existing direct normal Types→Core,Numeric,Registry,Error; Core→Error,Resource,Registry; Registry→Error,Resource; Numeric→Resource,Error; Resource→Error; Error→none; dependency selectors g1-v defaults off, existing native x86_64-unknown-linux-gnu edition2021. 12 Types + 46 inherited dependency roles =58 exact source roles. Scope exposes only descriptor-qualified DocDescriptor, DocValue and immutable borrowed DocDescView/DocView (semantic names), distinct from baseline closed Value; Model can select exact doc1-typed dependency and own path operations, cannot activate generic public Value, CV1, persistence, schema DDL or provider. No actual source/build/manifest, no runtime test.
+
+Exact grant uses original RequestGrant/RetainedTicket/ChargedBuffer via Core narrow reexport, not direct Types→Resource. Construct under admitted owner scope/profile and descriptor edition. Check current authority/stop/grant before charged inspection; no semantic verdict on uninspected payload. Backing is native checked fallible measured Vec capacity, each independently retained key/leaf/child record charged; preserve charge through complete output transfer. Owned copy requires fresh admission, not allocating Clone. Atomic local construction and transfer; no public partial DocValue, no recursive destructor or unbounded native stack. Dispose private failed arena/child backing before refund; retain unresolved cleanup custody. Scope has arbitrary logical depth/count within actual granted work/host limits, no hardcoded semantic maxima. Serialization N/A local borrowed typed document: public nested codec, storage and external descriptor registry held.
+
+Carrier: DocDescriptor separate immutable arena of descriptor nodes (each has nullable bool, kind Scalar with existing exact scalar descriptor | Object, declared ordered list of distinct checked Text member keys, each child descriptor index and optional flag | Seq with one homogeneous child descriptor index). Object names exact raw UTF8 bytes, canonical member order ascending byte comparison, no name normalization. Descriptor node IDs internal native indices, all child indices < parent index in admitted complete postorder input, root last and every node reachable, no cycles/dangling references; sharing same descriptor subtree allowed because immutable; validate every node and required scalar role using existing owner. Scope/version identity exact, no global ID/format assignment.
+
+DocValue immutable arena separate from descriptor, root last, flat node array with child indices < parent index and exact descriptor node attachment. Value nodes Null (only if descriptor nullable), Scalar(existing immutable exact G1-V Value variant except Null), Object (ordered unique exact Text member key + child index from declared member, no undeclared field), Sequence (ordered child indices of same declared homogeneous child descriptor). Missing is absence of a declared optional member, not node; required member absent invalid. No sharing of actual value nodes within tree; each nonroot index has exactly one incoming parent occurrence, every node reachable, no dangling/cycle. This is tree value semantics with flat arena; descriptor may reuse child descriptors, value children own independent charged copies. Validate complete spans in postorder, recording parent occurrence counts under checked allocated scratch; descriptor-linked type match, scalar validation, optional/required/null checks, declared membership and child type complete before transfer. Objects sort keys by raw UTF8 with charged stable insertion, reject duplicates; sequence retains exact ordinal, not shape conversion. Use flat charged Vec<Node>, Object and Sequence children in their own charged backing; scalar bytes/numeric buffers retain own existing ticket. Drop traverses flat ownership, no recursive value destructor. No source structure mutation.
+
+Accessors: DocDescView.kind/nullable, member_decl(&CheckedText)→Option<MemberDecl {optional,bool child:DocDescView}> only for Object, and seq_child→DocDescView only for Seq; invalid kind typed refusal, undeclared name None but Model treats unknown descriptor per profile, not observed Missing. DocView.state→Null|Scalar(&Value)|Object|Seq; descriptor() exact DocDescView, member(&CheckedText)→Result<Missing|Present(DocView)> only declared exact member on present Object, Missing only when declared optional absent; seq_len returns exact nonnegative count from measured arena using checked u64 on target and exposes no internal index; seq_index(&BigInt canonical nonnegative) compares exact against length before native conversion, returns Missing when >=length else borrowed Present(DocView). Null data never returned as Missing here, wrong container refuses, required absence constructor invalid. Accessors are checked borrowed non-authorizing views, tied to original carrier lifetime. Model ensures prefix/object authorization before any allowlisted accessor, owns Null/Missing descent semantics, typed Member/Index steps and public result release. Scope proof, not key/name string, grants access. Complete clone_owned(&DocValue,admitted grant) creates new independent payload and arena by charged postorder scan preserving witness/attachment/shape, no uncharged copies. Complete constructor also accepts newly assembled private tree input with explicit matching existing descriptor, so a separately authorized Model replacement stage can use it; this does not itself design patch/update effects or permit a write.
+
+Controlling design references: [types.md](../../../docs/implementation/crates/types.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [value.contract.md](value.contract.md) · [array.contract.md](array.contract.md) · [map.contract.md](map.contract.md) · [composite.contract.md](composite.contract.md) · [137-sdl-d1-path-state-and-bounds.md](../../../docs/implementation/137-sdl-d1-path-state-and-bounds.md).
+
+**REQ-4D35ADA55A7AA5FF2866-R196-01.** Descriptor construction MUST reject duplicate declared Text names, malformed child relation, unavailable scalar role and incompatible edition without publishing partial descriptor.
+
+**TEST-4D35ADA55A7AA5FF2866-R196-01 (NotRun; verifies REQ-4D35ADA55A7AA5FF2866-R196-01).** DTD01 declare raw names C3 A9 and 65 CC81 as distinct, exact duplicates invalid; child index self/backedge invalid; scoped descriptor of another version cannot create value. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate private exact fixture scope; owner approval pending.
+
+**Remaining gate:** Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

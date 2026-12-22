@@ -3,8 +3,8 @@ document_id: "SDB-DOC-4302FD7D93538A397CDE"
 title: "Rust contract: crates/samueldb-observability/src/redaction.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-observability/src/redaction.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/observability.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-4302FD7D93538A397CDE-813FFB0E44","REQ-4302FD7D93538A397CDE-6D2BA34116","REQ-4302FD7D93538A397CDE-R152-01","REQ-4302FD7D93538A397CDE-R152-02"]
-test_ids: ["TEST-4302FD7D93538A397CDE-A2E94225D0","TEST-4302FD7D93538A397CDE-53324E2052","TEST-4302FD7D93538A397CDE-28E4535CA7","TEST-4302FD7D93538A397CDE-R152-01","TEST-4302FD7D93538A397CDE-R152-02"]
+requirement_ids: ["REQ-4302FD7D93538A397CDE-813FFB0E44","REQ-4302FD7D93538A397CDE-6D2BA34116","REQ-4302FD7D93538A397CDE-R152-01","REQ-4302FD7D93538A397CDE-R152-02","REQ-4302FD7D93538A397CDE-R193-01","REQ-4302FD7D93538A397CDE-R195-01","REQ-4302FD7D93538A397CDE-R196-01"]
+test_ids: ["TEST-4302FD7D93538A397CDE-A2E94225D0","TEST-4302FD7D93538A397CDE-53324E2052","TEST-4302FD7D93538A397CDE-28E4535CA7","TEST-4302FD7D93538A397CDE-R152-01","TEST-4302FD7D93538A397CDE-R152-02","TEST-4302FD7D93538A397CDE-R193-01","TEST-4302FD7D93538A397CDE-R195-01","TEST-4302FD7D93538A397CDE-R196-01"]
 referenced_requirement_ids: ["F26","F52","F74"]
 prior_document_sha256: "b131d26c4a64dc054d9b94850077c8e45c90bcd4477ef2bd86402a398fdf0c6e"
 source_revision: "Rev145"
-coverage_status: "R152 source-backed review + scoped substantive refinement; D4 pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c1f500f14f563fdd4ff7e73021bbbbea8c7d2ae2dad404ed22fd8fcedadc22b6"
+prior_msds_document_sha256: "630839c0e7bdb353bbbef4b6d9848a2023329c12e9227db52335e719ac9bec16"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-4302FD7D93538A397CDE-813FFB0E44","REQ-4302FD7D93538A397CDE-6D2BA34116"],"dependency":["TEST-4302FD7D93538A397CDE-28E4535CA7"],"verification":["TEST-4302FD7D93538A397CDE-28E4535CA7"]}}
-paired_requirement_tests: [{"requirement":"REQ-4302FD7D93538A397CDE-R152-01","test":"TEST-4302FD7D93538A397CDE-R152-01","status":"NotRun"},{"requirement":"REQ-4302FD7D93538A397CDE-R152-02","test":"TEST-4302FD7D93538A397CDE-R152-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-4302FD7D93538A397CDE-R152-01","test":"TEST-4302FD7D93538A397CDE-R152-01","status":"NotRun"},{"requirement":"REQ-4302FD7D93538A397CDE-R152-02","test":"TEST-4302FD7D93538A397CDE-R152-02","status":"NotRun"},{"requirement":"REQ-4302FD7D93538A397CDE-R193-01","test":"TEST-4302FD7D93538A397CDE-R193-01","status":"NotRun"},{"requirement":"REQ-4302FD7D93538A397CDE-R195-01","test":"TEST-4302FD7D93538A397CDE-R195-01","status":"NotRun"},{"requirement":"REQ-4302FD7D93538A397CDE-R196-01","test":"TEST-4302FD7D93538A397CDE-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact sink-specific allowlists, publication barrier and timing/error evidence needed."}
+r195_review: {"disposition":"OBS0-SCALAR scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+approved_design_scopes: ["OBS0-SCALAR: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-observability/src/redaction.rs
@@ -227,3 +230,56 @@ Related controlling paths: [policy_fence.contract.md](../../samueldb-security/sr
 **Open before D4:** Exact sink-specific allowlists, projection transport representation and end-to-end timing/error side-channel validation remain unverified; no private telemetry release is authorized by the document.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Project sensitive inputs before constructing public record, label identities or cardinality summary. Retain only allowed projected data pending export; at final dispatch check recipient/scope generation, suppress stale projection and avoid fallback formatting original source.
+
+Controlling design references: [observability.md](../../../docs/implementation/crates/observability.md) · [metrics.contract.md](metrics.contract.md) · [tracing.contract.md](tracing.contract.md).
+
+**REQ-4302FD7D93538A397CDE-R193-01.** Revoked queued telemetry cannot reach sink or contribute public suppressed counts.
+
+**TEST-4302FD7D93538A397CDE-R193-01 (NotRun; verifies REQ-4302FD7D93538A397CDE-R193-01).** Queue allowed event for A, revoke A before delivery, then request aggregate: no event or count from revoked queue is exposed, and cleanup frees its original ticket.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact sink-specific allowlists, publication barrier and timing/error evidence needed..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### OBS0-SCALAR selected local contract
+
+Own fixed projection enum None|Summary and eligible-field test. Projection checked before any copying/summary: ineligible events excluded before counting; no private payload fields exist in request type, no identifiers enter output. None yields no data even if accepted validation; selected zero is Some([0,0,0]) not absent. This is synthetic-only and no operational recipient authorization.
+
+Controlling design references: [observability.md](../../../docs/implementation/crates/observability.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [298-p070-observability-redaction-and-counters.md](../../../docs/implementation/298-p070-observability-redaction-and-counters.md) · [310-client-stream-and-telemetry-reconciliation.md](../../../docs/implementation/310-client-stream-and-telemetry-reconciliation.md) · [metrics.contract.md](metrics.contract.md) · [diagnostics.contract.md](diagnostics.contract.md) · [health.contract.md](health.contract.md) · [logging.contract.md](logging.contract.md) · [tracing.contract.md](tracing.contract.md) · [lib.contract.md](lib.contract.md).
+
+**REQ-4302FD7D93538A397CDE-R195-01.** Projection MUST preserve omission distinct from zero and make suppressed events unobservable.
+
+**TEST-4302FD7D93538A397CDE-R195-01 (NotRun; verifies REQ-4302FD7D93538A397CDE-R195-01).** Compare fixture with zero eligible events and fixture with 100 extra excluded events under adequate work allowance; projected accepted counts identical, no suppressed-ID labels. None returns no fields.
+
+**Design handoff disposition:** OBS0-SCALAR scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-observability/src/redaction.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): OBS0-SCALAR. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [observability.md](../../../docs/implementation/crates/observability.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-4302FD7D93538A397CDE-R196-01.** Preserve exact approved role crates/samueldb-observability/src/redaction.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-4302FD7D93538A397CDE-R196-01 (NotRun; verifies REQ-4302FD7D93538A397CDE-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-observability/src/redaction.contract.md membership and scope OBS0-SCALAR with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

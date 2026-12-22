@@ -3,8 +3,8 @@ document_id: "SDB-DOC-680300A1F458C2955364"
 title: "Rust contract: apps/samueldb-server/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "apps/samueldb-server/src/main.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/server.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-680300A1F458C2955364-813FFB0E44","REQ-680300A1F458C2955364-6D2BA34116","REQ-680300A1F458C2955364-R154-01","REQ-680300A1F458C2955364-R154-02"]
-test_ids: ["TEST-680300A1F458C2955364-A2E94225D0","TEST-680300A1F458C2955364-8B424E012D","TEST-680300A1F458C2955364-462CB555EF","TEST-680300A1F458C2955364-R154-01","TEST-680300A1F458C2955364-R154-02"]
+requirement_ids: ["REQ-680300A1F458C2955364-813FFB0E44","REQ-680300A1F458C2955364-6D2BA34116","REQ-680300A1F458C2955364-R154-01","REQ-680300A1F458C2955364-R154-02","REQ-680300A1F458C2955364-R193-01","REQ-680300A1F458C2955364-R196-01","REQ-680300A1F458C2955364-R197-01"]
+test_ids: ["TEST-680300A1F458C2955364-A2E94225D0","TEST-680300A1F458C2955364-8B424E012D","TEST-680300A1F458C2955364-462CB555EF","TEST-680300A1F458C2955364-R154-01","TEST-680300A1F458C2955364-R154-02","TEST-680300A1F458C2955364-R193-01","TEST-680300A1F458C2955364-R196-01","TEST-680300A1F458C2955364-R197-01"]
 referenced_requirement_ids: ["F01","F24","F26","P099"]
 prior_document_sha256: "3b2c838e27cac7125703c15066290fbf7939d62f4efa22b3f24ce6656206acca"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "d1ba796c8b36a75ecde4c5c801318b47dce3e7621ed52473fa895f9d84caa167"
+prior_msds_document_sha256: "81a2ee70f4f834fc40b9abee6cbed432e3cbdb5e6a0360a2f2f44f1e25efd535"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-680300A1F458C2955364-813FFB0E44","REQ-680300A1F458C2955364-6D2BA34116"],"dependency":["TEST-680300A1F458C2955364-462CB555EF"],"verification":["TEST-680300A1F458C2955364-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-680300A1F458C2955364-R154-01","test":"TEST-680300A1F458C2955364-R154-01","status":"NotRun"},{"requirement":"REQ-680300A1F458C2955364-R154-02","test":"TEST-680300A1F458C2955364-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-680300A1F458C2955364-R154-01","test":"TEST-680300A1F458C2955364-R154-01","status":"NotRun"},{"requirement":"REQ-680300A1F458C2955364-R154-02","test":"TEST-680300A1F458C2955364-R154-02","status":"NotRun"},{"requirement":"REQ-680300A1F458C2955364-R193-01","test":"TEST-680300A1F458C2955364-R193-01","status":"NotRun"},{"requirement":"REQ-680300A1F458C2955364-R196-01","test":"TEST-680300A1F458C2955364-R196-01","status":"NotRun"},{"requirement":"REQ-680300A1F458C2955364-R197-01","test":"TEST-680300A1F458C2955364-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact qualified startup provider/endpoint bundle and cleanup completion contract remain to be selected."}
+r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun."}
+approved_design_scopes: ["SERVER-LOCAL1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: apps/samueldb-server/src/main.rs
@@ -228,3 +231,56 @@ Server app composition, no direct storage/WAL access or independent transport po
 **Open before D4:** Actual generation fencing, startup resource cleanup and readiness publication evidence remain unexecuted.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Separate startup lease inventory from ready-generation publication. Track recovery completion, each bound but unpublished endpoint, and release disposition independently; if any mandatory endpoint fails after recovery, retain recovered state without marking service ready. Return startup failure only after closing privately bound handles or retaining unresolved cleanup custody.
+
+Readiness: targeted design refinement only. Exact qualified startup provider/endpoint bundle and cleanup completion contract remain to be selected. No activation or implementation conformance is claimed.
+
+Controlling design references: [server.md](../../../docs/implementation/crates/server.md) · [10-wire-sdk-and-studio.md](../../../docs/implementation/10-wire-sdk-and-studio.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md).
+
+**REQ-680300A1F458C2955364-R193-01.** A startup generation MUST not publish any endpoint before all mandatory recovery and transport evidence is current and its acquired handles are accounted for.
+
+**TEST-680300A1F458C2955364-R193-01 (NotRun; verifies REQ-680300A1F458C2955364-R193-01).** Recover generation 8; bind E1, fail mandatory E2, and inject failure closing E1. No ready publication, no alternate endpoint, cleanup custody retained; subsequent generation 9 cannot reuse E1 without fresh qualification.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact qualified startup provider/endpoint bundle and cleanup completion contract remain to be selected..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Under separately selected SERVER-LOCAL1 only, actual local reference binary invocation --local-reference constructs real qualified G1-V host adapter/provider, actual synthetic scoped grants, and fresh private owner instance. Use public owner APIs to create KV service_fixture(Integer→Integer) under separate Write commit frontier1 then actual Put(7,9007199254740993) commit frontier2. End writer and retain current owner scope; hand admitted opaque handle to Server StartLocal with current owner-issued readiness read grant; actual Core BeginRead/End must succeed, no raw self-asserted Ready flag. Execute actual typed Get ExactName(service_fixture),Integer7 via server local read, compare returned actual canonical Integer to independent reference; separate fresh read key8 must be authorized NotFound, never denied→missing. Both reads End under Core, app releases result custody then shutdown via Server requires actual closed owner observation. Positive app report generated only after actual reads and confirmed cleanup; no constant fixture substitution, no testkit, no hidden transport, no data-root/env/credentials, no WAL/mode fallback. A failure before successful startup or after uncertain owner cleanup never emits completed label; expose native safe scoped error/needs recovery, no fake abort. Host adapter/provider stays alive until server retires database handle. No network/profile authority, real bytes/transactions only in volatile memory. Exact app argv/graph and SL1 vectors in approved candidate handoff.
+
+Controlling design references: [server.md](../../../docs/implementation/crates/server.md) · [368-r054-first-server-handoff.md](../../../docs/implementation/368-r054-first-server-handoff.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [database.contract.md](../../../crates/samueldb-core/src/database.contract.md) · [transaction.contract.md](../../../crates/samueldb-transaction/src/transaction.contract.md) · [model.contract.md](../../../crates/samueldb-model/src/model.contract.md) · [engine.contract.md](../../../crates/samueldb-storage-memory/src/engine.contract.md) · [85-g1v-embedded-api-and-snapshots.md](../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [lib.contract.md](../../../crates/samueldb-server/src/lib.contract.md) · [server.contract.md](../../../crates/samueldb-server/src/server.contract.md) · [admission.contract.md](../../../crates/samueldb-server/src/admission.contract.md) · [request.contract.md](../../../crates/samueldb-server/src/request.contract.md) · [shutdown.contract.md](../../../crates/samueldb-server/src/shutdown.contract.md).
+
+**REQ-680300A1F458C2955364-R196-01.** Server main MUST run genuine owner-backed local composition and scoped Get through server lifecycle gate, not instantiate dummy provider or assert expected output without actual owner evidence.
+
+**TEST-680300A1F458C2955364-R196-01 (NotRun; verifies REQ-680300A1F458C2955364-R196-01).** SL1-01 actual two owner commits, Get7 exact returned integer, Get8 authorized NotFound and two End operations + Close; SL1-02–05 failure/graph/refusal. All actual tests NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation.
+
+**Remaining gate:** Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion apps/samueldb-server/src/main.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): SERVER-LOCAL1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [server.md](../../../docs/implementation/crates/server.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-680300A1F458C2955364-R197-01.** Preserve exact approved role apps/samueldb-server/src/main.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-680300A1F458C2955364-R197-01 (NotRun; verifies REQ-680300A1F458C2955364-R197-01).** RV197-APPROVAL: compare exact apps/samueldb-server/src/main.contract.md membership and scope SERVER-LOCAL1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

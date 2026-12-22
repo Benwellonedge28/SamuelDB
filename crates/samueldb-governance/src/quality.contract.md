@@ -3,8 +3,8 @@ document_id: "SDB-DOC-AE7B53BD8792FFFA7B5F"
 title: "Rust contract: crates/samueldb-governance/src/quality.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-governance/src/quality.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/governance.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-AE7B53BD8792FFFA7B5F-813FFB0E44","REQ-AE7B53BD8792FFFA7B5F-6D2BA34116","REQ-AE7B53BD8792FFFA7B5F-R153-01","REQ-AE7B53BD8792FFFA7B5F-R153-02"]
-test_ids: ["TEST-AE7B53BD8792FFFA7B5F-A2E94225D0","TEST-AE7B53BD8792FFFA7B5F-E56B962EE5","TEST-AE7B53BD8792FFFA7B5F-5A1D7819C5","TEST-AE7B53BD8792FFFA7B5F-R153-01","TEST-AE7B53BD8792FFFA7B5F-R153-02"]
+requirement_ids: ["REQ-AE7B53BD8792FFFA7B5F-813FFB0E44","REQ-AE7B53BD8792FFFA7B5F-6D2BA34116","REQ-AE7B53BD8792FFFA7B5F-R153-01","REQ-AE7B53BD8792FFFA7B5F-R153-02","REQ-AE7B53BD8792FFFA7B5F-R193-01","REQ-AE7B53BD8792FFFA7B5F-R195-01","REQ-AE7B53BD8792FFFA7B5F-R196-01"]
+test_ids: ["TEST-AE7B53BD8792FFFA7B5F-A2E94225D0","TEST-AE7B53BD8792FFFA7B5F-E56B962EE5","TEST-AE7B53BD8792FFFA7B5F-5A1D7819C5","TEST-AE7B53BD8792FFFA7B5F-R153-01","TEST-AE7B53BD8792FFFA7B5F-R153-02","TEST-AE7B53BD8792FFFA7B5F-R193-01","TEST-AE7B53BD8792FFFA7B5F-R195-01","TEST-AE7B53BD8792FFFA7B5F-R196-01"]
 referenced_requirement_ids: ["F28","F51","F70","F71"]
 prior_document_sha256: "bc55a4fbdac2eaa2a00da5d5487e7f3f59e3d1a41f224936a9f25e931b15806b"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "a98e18a450af90f6b624cfb7568cbdc3228915e5c5ba949aa65d6ef6bc0ba6d2"
+prior_msds_document_sha256: "d3267fe9f5741fc983955fcb187ae4f2e7b35e6344fd649e67ca4363ab1a470c"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-AE7B53BD8792FFFA7B5F-813FFB0E44","REQ-AE7B53BD8792FFFA7B5F-6D2BA34116"],"dependency":["TEST-AE7B53BD8792FFFA7B5F-5A1D7819C5"],"verification":["TEST-AE7B53BD8792FFFA7B5F-5A1D7819C5"]}}
-paired_requirement_tests: [{"requirement":"REQ-AE7B53BD8792FFFA7B5F-R153-01","test":"TEST-AE7B53BD8792FFFA7B5F-R153-01","status":"NotRun"},{"requirement":"REQ-AE7B53BD8792FFFA7B5F-R153-02","test":"TEST-AE7B53BD8792FFFA7B5F-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-AE7B53BD8792FFFA7B5F-R153-01","test":"TEST-AE7B53BD8792FFFA7B5F-R153-01","status":"NotRun"},{"requirement":"REQ-AE7B53BD8792FFFA7B5F-R153-02","test":"TEST-AE7B53BD8792FFFA7B5F-R153-02","status":"NotRun"},{"requirement":"REQ-AE7B53BD8792FFFA7B5F-R193-01","test":"TEST-AE7B53BD8792FFFA7B5F-R193-01","status":"NotRun"},{"requirement":"REQ-AE7B53BD8792FFFA7B5F-R195-01","test":"TEST-AE7B53BD8792FFFA7B5F-R195-01","status":"NotRun"},{"requirement":"REQ-AE7B53BD8792FFFA7B5F-R196-01","test":"TEST-AE7B53BD8792FFFA7B5F-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact evidence ledger and independent fixture/oracle protocol; no tests executed."}
+r195_review: {"disposition":"GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+approved_design_scopes: ["GOV0-EVIDENCE: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-governance/src/quality.rs
@@ -226,3 +229,56 @@ This module compares evidence rather than approving release or running implement
 **Open before D4:** Exact oracle and representative fixture execution remain NotRun.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use an evidence tuple including exact fixture identity, admitted profile, independent oracle revision, recorded terminal disposition and observation completeness. An absent observer yields blocked evidence rather than a pass/fail guess; observed forbidden behavior remains failure even if collection later interrupts.
+
+Controlling design references: [governance.md](../../../docs/implementation/crates/governance.md) · [provenance.contract.md](provenance.contract.md) · [evidence_scope.contract.md](evidence_scope.contract.md).
+
+**REQ-AE7B53BD8792FFFA7B5F-R193-01.** Quality acceptance must preserve an observed negative control independently of observer completion.
+
+**TEST-AE7B53BD8792FFFA7B5F-R193-01 (NotRun; verifies REQ-AE7B53BD8792FFFA7B5F-R193-01).** Oracle records prohibited output, then collector fails. Retain observed violation and mark remaining observations interrupted; no conformance pass. Separate run with no observer is blocked.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact evidence ledger and independent fixture/oracle protocol; no tests executed..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### GOV0-EVIDENCE selected local contract
+
+Own evidence reducer for exact basis, fixture and oracle revisions and observed state. Input ObservedViolation bool, CollectorState Complete|Interrupted|Unavailable, ExactTupleMatch bool, AllRequiredPass bool. Mismatch⇒ BasisMismatch; observed violation ⇒ Fail even collector interrupted; unavailable ⇒ Blocked; interruption ⇒ Interrupted; complete and all required pass ⇒ Pass; otherwise Incomplete. Pass denotes only supplied synthetic evidence consistency, not actual runtime conformance.
+
+Controlling design references: [governance.md](../../../docs/implementation/crates/governance.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [15-adaptive-governance-and-integrity.md](../../../docs/implementation/15-adaptive-governance-and-integrity.md) · [284-p046-retention-and-hold.md](../../../docs/implementation/284-p046-retention-and-hold.md) · [276-p029-geo-placement-enforcement.md](../../../docs/implementation/276-p029-geo-placement-enforcement.md) · [309-governance-publication-fence-reconciliation.md](../../../docs/implementation/309-governance-publication-fence-reconciliation.md) · [classification.contract.md](classification.contract.md) · [evidence_scope.contract.md](evidence_scope.contract.md) · [lineage.contract.md](lineage.contract.md) · [provenance.contract.md](provenance.contract.md) · [residency.contract.md](residency.contract.md) · [retention.contract.md](retention.contract.md) · [lib.contract.md](lib.contract.md).
+
+**REQ-AE7B53BD8792FFFA7B5F-R195-01.** Interrupted collection MUST not erase observed failure or invent pass.
+
+**TEST-AE7B53BD8792FFFA7B5F-R195-01 (NotRun; verifies REQ-AE7B53BD8792FFFA7B5F-R195-01).** Tuple matches, violation true and Interrupted ⇒ Fail; no observer ⇒ Blocked; complete all required true ⇒ Pass; complete lacking control ⇒ Incomplete.
+
+**Design handoff disposition:** GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-governance/src/quality.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): GOV0-EVIDENCE. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [governance.md](../../../docs/implementation/crates/governance.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-AE7B53BD8792FFFA7B5F-R196-01.** Preserve exact approved role crates/samueldb-governance/src/quality.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-AE7B53BD8792FFFA7B5F-R196-01 (NotRun; verifies REQ-AE7B53BD8792FFFA7B5F-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-governance/src/quality.contract.md membership and scope GOV0-EVIDENCE with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

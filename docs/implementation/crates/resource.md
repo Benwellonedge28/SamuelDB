@@ -3,8 +3,8 @@ document_id: "SDB-DOC-60475CECE104FFAFFCB1"
 title: "Implementation contract: samueldb-resource"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 147
+revision: 3
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "resource"
@@ -15,16 +15,17 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-60475CECE104FFAFFCB1-R147-01","REQ-60475CECE104FFAFFCB1-R147-02"]
-test_ids: ["TEST-60475CECE104FFAFFCB1-EFF5EF978D","TEST-60475CECE104FFAFFCB1-R147-01","TEST-60475CECE104FFAFFCB1-R147-02"]
+requirement_ids: ["REQ-60475CECE104FFAFFCB1-R147-01","REQ-60475CECE104FFAFFCB1-R147-02","REQ-60475CECE104FFAFFCB1-R195-01"]
+test_ids: ["TEST-60475CECE104FFAFFCB1-EFF5EF978D","TEST-60475CECE104FFAFFCB1-R147-01","TEST-60475CECE104FFAFFCB1-R147-02","TEST-60475CECE104FFAFFCB1-R195-01"]
 referenced_requirement_ids: ["F02"]
 prior_document_sha256: "a5da4f50ba14a6e5d281a79da9e09ed2150eb436fd6722669e6b5734a4e0d2c3"
 source_revision: "Rev145"
-coverage_status: "R147 scoped semantic clarification; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "56a409b2cc7d955e24216c159c32a5c4edbe358dfb352c81421d03e058bc429b"
-paired_requirement_tests: [{"requirement":"REQ-60475CECE104FFAFFCB1-R147-01","test":"TEST-60475CECE104FFAFFCB1-R147-01","status":"NotRun"},{"requirement":"REQ-60475CECE104FFAFFCB1-R147-02","test":"TEST-60475CECE104FFAFFCB1-R147-02","status":"NotRun"}]
+prior_msds_document_sha256: "30569e59b38ef85ced2be4d16f3bdb76b3e87e6e9bb5f0e6df0a4fc2c4d9b064"
+paired_requirement_tests: [{"requirement":"REQ-60475CECE104FFAFFCB1-R147-01","test":"TEST-60475CECE104FFAFFCB1-R147-01","status":"NotRun"},{"requirement":"REQ-60475CECE104FFAFFCB1-R147-02","test":"TEST-60475CECE104FFAFFCB1-R147-02","status":"NotRun"},{"requirement":"REQ-60475CECE104FFAFFCB1-R195-01","test":"TEST-60475CECE104FFAFFCB1-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"RES0-RANK scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 ---
 
 # Implementation contract: samueldb-resource
@@ -154,3 +155,25 @@ No protocol or physical allocator ownership is added; underlying qualified adapt
 **Open before D4:** Concrete Rust types, performance and runtime proof remain open; D4 review of precise implementation surfaces and profile-specific edges remains required.
 
 **Revision history:** R147 adds two scoped mandatory clauses and their corresponding proposed acceptance cases, preserving existing IDs, earlier content and all paths.
+
+
+## Revision 195 — Candidate design closure
+
+### RES0-RANK — supplied-policy non-reserving queue inspection
+
+Resource priority owner already separates eligibility/ranking from actual grant reservation; select standalone immutable queue-rank advisor under caller-supplied synthetic policy only. Policy {epoch:u64, scope:u64, requested_lane: Ordinary|Recovery|Security}. Candidate {scope:u64, epoch:u64,lane, supplied_rank:u32, sequence:u64,id:u64, eligible:bool, cancelled:bool}. Rank is exact *policy-supplied* scalar not caller privilege, fixture-local labels. No default lane policy or starvation SLA. Admitted ranking invocation inspects one explicitly requested lane only (never borrows capacity from another lane); candidate eligible if same scope/epoch/lane and eligible && !cancelled. Precharge n+n(n-1)/2 checked visits from explicit u64 work allowance before reads; usize length conversion checked. Check duplicate sequence or identity among eligible candidates only; reject duplicate (no ambiguous tie). Then select highest supplied_rank, tie earliest sequence; stable independent input order. Return Some(selected id/sequence/rank) or None if no eligible; no admission grant, reservation, debit, queue mutation, fairness score or transfer. Count first compatible candidate comparisons by fixed bounded scalar tracking and private checks; no sorting/heap. Request attempt must be current and rechecked by actual owner before reservation; not this synthetic selector. Ordinary flood cannot steal Recovery/Security lane selection. No actual scheduler, clock, authority minting, wire, persistence or external callbacks. Byte shape and work bounded by explicit admission, no queue count semantic cap.
+
+
+ Proposed isolated default-off res0-rank feature. Exact selected existing source roles: priority.rs, lib.rs. Exact dependency graph: zero normal/dev/build dependencies. No extra targets, new paths, external packages, codegen or implicit default/all-features union. Existing native x86_64-unknown-linux-gnu host/target, edition2021 resolver2 and proposed Rust/Cargo 1.97.1 basis; actual toolchain/source/manifest/lock/unit graph/P-SAFE and same-source tests NotRun. This documents a candidate scope only; no existing scope or build activation changed.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../../crates/samueldb-resource/Cargo.toml.contract.md) · [01-profiles-and-defaults.md](../01-profiles-and-defaults.md) · [priority.contract.md](../../../crates/samueldb-resource/src/priority.contract.md) · [lib.contract.md](../../../crates/samueldb-resource/src/lib.contract.md).
+
+**REQ-60475CECE104FFAFFCB1-R195-01.** Exact RES0-RANK selected boundary MUST preserve its typed result authority and scope-defined validation, ordering and refusals without importing live capability.
+
+**TEST-60475CECE104FFAFFCB1-R195-01 (NotRun; verifies REQ-60475CECE104FFAFFCB1-R195-01).** RANK-OWNER: ordinary flood ignored by recovery selector, equal policy rank resolves earliest unique sequence; duplicate eligible sequence rejects, no reservation. NotRun.
+
+**Design handoff disposition:** RES0-RANK scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

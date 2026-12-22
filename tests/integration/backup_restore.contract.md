@@ -3,8 +3,8 @@ document_id: "SDB-DOC-DB7C4A7514DE29868B93"
 title: "Rust contract: tests/integration/backup_restore.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 162
+revision: 7
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/backup_restore.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-DB7C4A7514DE29868B93-C6867AC191","REQ-DB7C4A7514DE29868B93-7DB322AFFE","REQ-DB7C4A7514DE29868B93-R154-01","REQ-DB7C4A7514DE29868B93-R154-02","REQ-DB7C4A7514DE29868B93-R162-01"]
-test_ids: ["TEST-DB7C4A7514DE29868B93-1190F25CA0","TEST-DB7C4A7514DE29868B93-50092DDE3D","TEST-DB7C4A7514DE29868B93-A8A25295C7","TEST-DB7C4A7514DE29868B93-R154-01","TEST-DB7C4A7514DE29868B93-R154-02","TEST-DB7C4A7514DE29868B93-R162-01"]
+requirement_ids: ["REQ-DB7C4A7514DE29868B93-C6867AC191","REQ-DB7C4A7514DE29868B93-7DB322AFFE","REQ-DB7C4A7514DE29868B93-R154-01","REQ-DB7C4A7514DE29868B93-R154-02","REQ-DB7C4A7514DE29868B93-R162-01","REQ-DB7C4A7514DE29868B93-R193-01","REQ-DB7C4A7514DE29868B93-R194-01","REQ-DB7C4A7514DE29868B93-R195-01"]
+test_ids: ["TEST-DB7C4A7514DE29868B93-1190F25CA0","TEST-DB7C4A7514DE29868B93-50092DDE3D","TEST-DB7C4A7514DE29868B93-A8A25295C7","TEST-DB7C4A7514DE29868B93-R154-01","TEST-DB7C4A7514DE29868B93-R154-02","TEST-DB7C4A7514DE29868B93-R162-01","TEST-DB7C4A7514DE29868B93-R193-01","TEST-DB7C4A7514DE29868B93-R194-01","TEST-DB7C4A7514DE29868B93-R195-01"]
 referenced_requirement_ids: ["F19","F58","F75","P099"]
 prior_document_sha256: "55ef813b795801a3fc1c7efc54059ee392eaa3704b68434d784ddc743aa6bc5f"
 source_revision: "Rev145"
-coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped D4 disposition recorded separately"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "6f32b59208bcae613e28bade6d52cda258da67966188aec539f87283a123a34e"
+prior_msds_document_sha256: "c41017c985c0265260092bebfa9a9c7bb68b40d17f493c6f29eef2cb09ebb4ee"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-DB7C4A7514DE29868B93-C6867AC191","REQ-DB7C4A7514DE29868B93-7DB322AFFE"],"dependency":["TEST-DB7C4A7514DE29868B93-A8A25295C7"],"verification":["TEST-DB7C4A7514DE29868B93-A8A25295C7"]}}
-paired_requirement_tests: [{"requirement":"REQ-DB7C4A7514DE29868B93-R154-01","test":"TEST-DB7C4A7514DE29868B93-R154-01","status":"NotRun"},{"requirement":"REQ-DB7C4A7514DE29868B93-R154-02","test":"TEST-DB7C4A7514DE29868B93-R154-02","status":"NotRun"},{"requirement":"REQ-DB7C4A7514DE29868B93-R162-01","test":"TEST-DB7C4A7514DE29868B93-R162-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DB7C4A7514DE29868B93-R154-01","test":"TEST-DB7C4A7514DE29868B93-R154-01","status":"NotRun"},{"requirement":"REQ-DB7C4A7514DE29868B93-R154-02","test":"TEST-DB7C4A7514DE29868B93-R154-02","status":"NotRun"},{"requirement":"REQ-DB7C4A7514DE29868B93-R162-01","test":"TEST-DB7C4A7514DE29868B93-R162-01","status":"NotRun"},{"requirement":"REQ-DB7C4A7514DE29868B93-R193-01","test":"TEST-DB7C4A7514DE29868B93-R193-01","status":"NotRun"},{"requirement":"REQ-DB7C4A7514DE29868B93-R194-01","test":"TEST-DB7C4A7514DE29868B93-R194-01","status":"NotRun"},{"requirement":"REQ-DB7C4A7514DE29868B93-R195-01","test":"TEST-DB7C4A7514DE29868B93-R195-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified B1/H1 or other selected exact backup/restore profile, not mixed formats."}
+r194_review: {"disposition":"D4 scoped documentary handoff for inherited archive-id1 B1/H1 read-only verification only; runtime NotRun","remaining_gate":"Broader roles remain outside this scoped D4: Typed AP1, signatures, protected backup and writable destination adoption. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute."}
+approved_design_scopes: ["archive-id1 B1/H1 read-only verification: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: tests/integration/backup_restore.rs
@@ -267,3 +270,54 @@ Controlling design references: [77-d1c-b1-archive-byte-format.md](../../docs/imp
 **TEST-DB7C4A7514DE29868B93-R162-01 (NotRun; verifies REQ-DB7C4A7514DE29868B93-R162-01).** NotRun: Base F0/E0/H1; reserve ...02 then commit Create; reserve ...03 then abort. Select second reservation: F/E unchanged from preceding commit, H=3, last included record is reservation, abort not exposed. Corrupt sealed suffix: no target publication.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Compare requested cut, observed archive coverage, and target identity separately; restore cannot inherit source writer authority. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [96-d1c-h1-fixtures-and-qualification.md](../../docs/implementation/96-d1c-h1-fixtures-and-qualification.md) · [80-d1c-b1-vectors-and-release-gates.md](../../docs/implementation/80-d1c-b1-vectors-and-release-gates.md) · [F19.md](../../docs/implementation/features/F19.md) · [F58.md](../../docs/implementation/features/F58.md) · [F75.md](../../docs/implementation/features/F75.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md).
+
+**REQ-DB7C4A7514DE29868B93-R193-01.** A missing requested object/key MUST prevent restoration success despite a structurally intact archive.
+
+**TEST-DB7C4A7514DE29868B93-R193-01 (NotRun; verifies REQ-DB7C4A7514DE29868B93-R193-01).** Synthetic source root r7 includes A=2 and B=3. Omit B from required coverage and attempt recovery into new target; no target root promotion. Complete branch independently compares requested cut and exact rows then obtains fresh target writer evidence; source root unchanged. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified B1/H1 or other selected exact backup/restore profile, not mixed formats..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+Use one declared archive host integration source for B1-ID1/H1-ID1, d1c-id1 plus archive-id1 selectors only, no ordinary embedded target duplicates. Existing read-only coverage and cut selection is distinct from eventual adoption/restoration writer. Rev193 fresh-writer scenario remains unqualified, not part of selected case. Existing package target is samueldb-example-backup-restore, explicit integration name backup_restore, manifest-relative ../../tests/integration/backup_restore.rs. No new member, target or direct edge is introduced: reuse the exact per-feature graph in the root and host manifest, the existing verification-only dev dependencies testkit and encoding, zero build edges, no default/all-features. In this target only the named case branch is selected under its corresponding already approved profile; unrelated optional cases remain excluded or explicitly Unsupported as their controlling contracts require. Public owner API is the exercised entry; never private owner state mutation. Capture expected and observed evidence separately, record actual source/lock/target/config/feature hashes and exact graph before any future run. Missing observation is incomplete, not pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../examples/backup_restore/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-testkit/Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [96-d1c-h1-fixtures-and-qualification.md](../../docs/implementation/96-d1c-h1-fixtures-and-qualification.md) · [80-d1c-b1-vectors-and-release-gates.md](../../docs/implementation/80-d1c-b1-vectors-and-release-gates.md) · [backup.md](../../docs/implementation/crates/backup.md).
+
+**REQ-DB7C4A7514DE29868B93-R194-01.** The archive read-only test MUST establish exact selected cut and reserve-only coverage without deriving source or destination write authority.
+
+**TEST-DB7C4A7514DE29868B93-R194-01 (NotRun; verifies REQ-DB7C4A7514DE29868B93-R194-01).** NotRun: F0,E0,H1; reserve ID2, commit Create, reserve ID3, then abort. Select second reservation; F/E from preceding commit, H3, last included reservation record, later abort absent. Independent inventory includes ID3 even when no new rows. Omit allocation entry or corrupt required sealed suffix: no target publication. Inspect isolated read-only target only if coverage and verified root match; source unchanged and zero writer adoption.
+
+**Design handoff disposition:** D4 scoped documentary handoff for inherited archive-id1 B1/H1 read-only verification only; runtime NotRun.
+
+**Remaining gate:** Broader roles remain outside this scoped D4: Typed AP1, signatures, protected backup and writable destination adoption. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion tests/integration/backup_restore.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): archive-id1 B1/H1 read-only verification. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-DB7C4A7514DE29868B93-R195-01.** Preserve the approved role boundary for archive-id1 B1/H1 read-only verification; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-DB7C4A7514DE29868B93-R195-01 (NotRun; verifies REQ-DB7C4A7514DE29868B93-R195-01).** RV195-APPROVAL-backup_restore.contract.md: verify this exact role against Rev194 scope membership archive-id1 B1/H1 read-only verification; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

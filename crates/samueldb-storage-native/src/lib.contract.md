@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A04BFFB13C740138EE7C"
 title: "Rust contract: crates/samueldb-storage-native/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 162
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/lib.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A04BFFB13C740138EE7C-813FFB0E44","REQ-A04BFFB13C740138EE7C-6D2BA34116","REQ-A04BFFB13C740138EE7C-R151-01","REQ-A04BFFB13C740138EE7C-R151-02"]
-test_ids: ["TEST-A04BFFB13C740138EE7C-A2E94225D0","TEST-A04BFFB13C740138EE7C-1559B87472","TEST-A04BFFB13C740138EE7C-988B5DEC8E","TEST-A04BFFB13C740138EE7C-R151-01","TEST-A04BFFB13C740138EE7C-R151-02"]
+requirement_ids: ["REQ-A04BFFB13C740138EE7C-813FFB0E44","REQ-A04BFFB13C740138EE7C-6D2BA34116","REQ-A04BFFB13C740138EE7C-R151-01","REQ-A04BFFB13C740138EE7C-R151-02","REQ-A04BFFB13C740138EE7C-R195-01","REQ-A04BFFB13C740138EE7C-R196-01","REQ-A04BFFB13C740138EE7C-R197-01"]
+test_ids: ["TEST-A04BFFB13C740138EE7C-A2E94225D0","TEST-A04BFFB13C740138EE7C-1559B87472","TEST-A04BFFB13C740138EE7C-988B5DEC8E","TEST-A04BFFB13C740138EE7C-R151-01","TEST-A04BFFB13C740138EE7C-R151-02","TEST-A04BFFB13C740138EE7C-R195-01","TEST-A04BFFB13C740138EE7C-R196-01","TEST-A04BFFB13C740138EE7C-R197-01"]
 referenced_requirement_ids: ["F09","F10","F22","P099"]
 prior_document_sha256: "0db3911eb77b492a32e0a4cd6b4482d9c64a626e3415b57eec025a322abfeabb"
 source_revision: "Rev145"
-coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped D4 disposition recorded separately"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "2e1b0d6ed108f3745ebba3e9a98b55546109fdde35bf339600adcb5ce6e9c88f"
-paired_requirement_tests: [{"requirement":"REQ-A04BFFB13C740138EE7C-R151-01","test":"TEST-A04BFFB13C740138EE7C-R151-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R151-02","test":"TEST-A04BFFB13C740138EE7C-R151-02","status":"NotRun"}]
+prior_msds_document_sha256: "14a332181ca72f43963ec715845574e823f93270781639637b0bae108ad5062f"
+paired_requirement_tests: [{"requirement":"REQ-A04BFFB13C740138EE7C-R151-01","test":"TEST-A04BFFB13C740138EE7C-R151-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R151-02","test":"TEST-A04BFFB13C740138EE7C-R151-02","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R195-01","test":"TEST-A04BFFB13C740138EE7C-R195-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R196-01","test":"TEST-A04BFFB13C740138EE7C-R196-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R197-01","test":"TEST-A04BFFB13C740138EE7C-R197-01","status":"NotRun"}]
+r195_review: {"disposition":"Scoped pure interface candidate; previous approved scope unchanged","remaining_gate":"Pure synthetic extent/identity inventory candidate pending owner review; no host removal, real native page/format, file allocator, durable ID issuance or storage activation."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure opaque native page view fixture pending scope approval; actual native page registry/checksum/host/provider/protected frame format remained held, prior native extent/D1C unchanged."}
+r197_review: {"disposition":"Scoped positive P1R1-FRAME0 structural design candidate; approval pending, actual provider/runtime NotRun","remaining_gate":"P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed."}
 ---
 
 # Rust contract: crates/samueldb-storage-native/src/lib.rs
@@ -226,3 +229,55 @@ Archive-id1 selects the same eight native source modules and excludes page/page_
 Controlling design references: [file.contract.md](file.contract.md) · [io.contract.md](io.contract.md) · [lib.contract.md](../../samueldb-storage-api/src/lib.contract.md) · [archive.contract.md](../../samueldb-backup/src/archive.contract.md).
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 195 — Candidate design closure
+
+### Native-extent-v1 private isolated facade
+Expose opaque admitted synthetic physical medium inventory and pure locator/retirement/allocation candidate calculation only under separate default-off native-extent-v1; actual native storage/format/page/host authority excluded. Keep exact D1C-ID1/archive-id1 selectors and prior source graphs unchanged. Candidate returns a validated immutable interval ledger; it cannot be turned into actual root/physical I/O/reclaim or durable identity. Selected source set lib/page_id/free_space only; Resource/Error edge, no host effect. Positive private exact source-locator and reusable range model, no generalized native page codec. Same-source tests separately NotRun.
+
+Controlling design references: [storage-native.md](../../../docs/implementation/crates/storage-native.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [page_id.contract.md](page_id.contract.md) · [free_space.contract.md](free_space.contract.md).
+
+**REQ-A04BFFB13C740138EE7C-R195-01.** Native facade MUST expose positive scoped pure interval proposal independently of all existing real/provider profiles without unchecked locator/credit construction.
+
+**TEST-A04BFFB13C740138EE7C-R195-01 (NotRun; verifies REQ-A04BFFB13C740138EE7C-R195-01).** NE-02: selected pure fixture resolves exact locator and returns candidate allocation, cannot supply it as host page handle. Import/default selects no provider; previous D1C behavior unchanged. NotRun.
+
+**Design handoff disposition:** Scoped pure interface candidate; previous approved scope unchanged.
+
+**Remaining gate:** Pure synthetic extent/identity inventory candidate pending owner review; no host removal, real native page/format, file allocator, durable ID issuance or storage activation..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Separate default-off native-page-v1 only lib/page.rs plus Resource/Error. Positive pure fixture page encode/complete decode and independent expected opaque bytes comparison under exact source context. No real page lookup/allocated extent/provider, F1/BT/columnar/LSM frame assignment, protected decrypt or store write; native-extent-v1 and D1C/archive-id1 exact prior graphs unchanged. No combined feature union. Actual native format/crypto qualification separate.
+
+Controlling design references: [storage-native.md](../../../docs/implementation/crates/storage-native.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [03-native-storage-protocol.md](../../../docs/implementation/03-native-storage-protocol.md).
+
+**REQ-A04BFFB13C740138EE7C-R196-01.** Native page facade MUST expose exact positive private opaque fixture view without physical provider or protected-mode fallback.
+
+**TEST-A04BFFB13C740138EE7C-R196-01 (NotRun; verifies REQ-A04BFFB13C740138EE7C-R196-01).** NP-01: explicitly selected synthetic page gives opaque checked payload; no API to install root or access host; default inert. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure opaque native page view fixture pending scope approval; actual native page registry/checksum/host/provider/protected frame format remained held, prior native extent/D1C unchanged..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+Separate proposed default-off p1r1-frame0 source selector selects only existing lib.rs, checksum.rs, protected_frame.rs, using Encoding p1r1-frame-digest0, Resource/Error only as direct normal edges. Expose positive private synthetic framing metadata preparation with exact scope/extent and original CRC/header digest/AAD/nonce, no ciphertext view outside private operation, plaintext/key/provider/schema/writer/durable capability. Existing P1R1 operational protected-frame authentication remains unavailable without separately qualified Security provider and context; do not issue actual operational verified-frame type from structural fixture. No combined selector with native-page-v1, native-extent-v1, D1C-ID1/archive-id1 or future protected live profile; prior approved exact graphs unchanged. Same-source private tests only, no actual runtime or code.
+
+Controlling design references: [storage-native.md](../../../docs/implementation/crates/storage-native.md) · [protected_frame.contract.md](protected_frame.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [checksum.contract.md](checksum.contract.md) · [168-p1r1-protected-object-format.md](../../../docs/implementation/168-p1r1-protected-object-format.md).
+
+**REQ-A04BFFB13C740138EE7C-R197-01.** Storage-native facade MUST preserve isolated positive P1R1-FRAME0 framing role without granting authentic protected payload or enabling old profiles.
+
+**TEST-A04BFFB13C740138EE7C-R197-01 (NotRun; verifies REQ-A04BFFB13C740138EE7C-R197-01).** PF-197-LIB: explicitly selected private structurally valid fixture returns StructuralFrameMetadata; attempt convert to operational/authenticated frame or plaintext unavailable. Default inert; D1C exact role/graph unchanged. NotRun.
+
+**Design handoff disposition:** Scoped positive P1R1-FRAME0 structural design candidate; approval pending, actual provider/runtime NotRun.
+
+**Remaining gate:** P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

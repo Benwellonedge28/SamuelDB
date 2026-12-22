@@ -3,8 +3,8 @@ document_id: "SDB-DOC-04A166B9876C1B3636DA"
 title: "Rust contract: fuzz/fuzz_targets/schema_parse.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 149
+revision: 5
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "fuzz/fuzz_targets/schema_parse.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-04A166B9876C1B3636DA-813FFB0E44","REQ-04A166B9876C1B3636DA-6D2BA34116","REQ-04A166B9876C1B3636DA-R149-01","REQ-04A166B9876C1B3636DA-R149-02"]
-test_ids: ["TEST-04A166B9876C1B3636DA-A2E94225D0","TEST-04A166B9876C1B3636DA-054E306228","TEST-04A166B9876C1B3636DA-65BCA1FC25","TEST-04A166B9876C1B3636DA-R149-01","TEST-04A166B9876C1B3636DA-R149-02"]
+requirement_ids: ["REQ-04A166B9876C1B3636DA-813FFB0E44","REQ-04A166B9876C1B3636DA-6D2BA34116","REQ-04A166B9876C1B3636DA-R149-01","REQ-04A166B9876C1B3636DA-R149-02","REQ-04A166B9876C1B3636DA-R193-01","REQ-04A166B9876C1B3636DA-R197-01","REQ-04A166B9876C1B3636DA-R198-01"]
+test_ids: ["TEST-04A166B9876C1B3636DA-A2E94225D0","TEST-04A166B9876C1B3636DA-054E306228","TEST-04A166B9876C1B3636DA-65BCA1FC25","TEST-04A166B9876C1B3636DA-R149-01","TEST-04A166B9876C1B3636DA-R149-02","TEST-04A166B9876C1B3636DA-R193-01","TEST-04A166B9876C1B3636DA-R197-01","TEST-04A166B9876C1B3636DA-R198-01"]
 referenced_requirement_ids: ["F02","F14","P099"]
 prior_document_sha256: "0afd776cc0b0e7a2fea2c1be20b7c27c2769960eb004389384a208e876f793d6"
 source_revision: "Rev145"
-coverage_status: "R149 scoped semantic clarification; D4 review pending"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "973f635aafd4c8104d1db0afa4c1c68480ec049bfc7e6945d6c665a17160153c"
-paired_requirement_tests: [{"requirement":"REQ-04A166B9876C1B3636DA-R149-01","test":"TEST-04A166B9876C1B3636DA-R149-01","status":"NotRun"},{"requirement":"REQ-04A166B9876C1B3636DA-R149-02","test":"TEST-04A166B9876C1B3636DA-R149-02","status":"NotRun"}]
+prior_msds_document_sha256: "278af7277de085c1f34c5f5f77824ac3436a5324b326ba9957e51c8f838e554c"
+paired_requirement_tests: [{"requirement":"REQ-04A166B9876C1B3636DA-R149-01","test":"TEST-04A166B9876C1B3636DA-R149-01","status":"NotRun"},{"requirement":"REQ-04A166B9876C1B3636DA-R149-02","test":"TEST-04A166B9876C1B3636DA-R149-02","status":"NotRun"},{"requirement":"REQ-04A166B9876C1B3636DA-R193-01","test":"TEST-04A166B9876C1B3636DA-R193-01","status":"NotRun"},{"requirement":"REQ-04A166B9876C1B3636DA-R197-01","test":"TEST-04A166B9876C1B3636DA-R197-01","status":"NotRun"},{"requirement":"REQ-04A166B9876C1B3636DA-R198-01","test":"TEST-04A166B9876C1B3636DA-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Exact schema descriptor codec and isolated parser harness."}
+r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Generic raw schema grammar parser, schema DDL and SCHEMA-DRAFT1 migration authority remain distinct; typed descriptor validation beyond selected codec belongs to owner."}
+approved_design_scopes: ["FUZZ-SCHEMA-ID1-FRAME: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: fuzz/fuzz_targets/schema_parse.rs
@@ -206,3 +209,54 @@ No production schema, provider, protected data or remote calls. Test fixture use
 **Open before D4:** Need reviewed fuzz/runtime closure and deterministic seeded/minimized corpus with scope/budget and owner visibility instrumentation. NotRun.
 
 **Revision history:** R149 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use independently authored schema descriptors and compare accepted identities without reusing schema validation as oracle. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [F02.md](../../docs/implementation/features/F02.md) · [F14.md](../../docs/implementation/features/F14.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [418-r087-portability-operations-implementation-handoff.md](../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [421-r090-paired-interface-boundary-review.md](../../docs/implementation/421-r090-paired-interface-boundary-review.md) · [schema_versions.contract.md](../../tests/compatibility/schema_versions.contract.md).
+
+**REQ-04A166B9876C1B3636DA-R193-01.** Duplicate field IDs MUST not become two distinct fields or overwrite the first declaration.
+
+**TEST-04A166B9876C1B3636DA-R193-01 (NotRun; verifies REQ-04A166B9876C1B3636DA-R193-01).** Clone a valid descriptor and duplicate its field identity with a different name/type. Record independent list cardinality and ID collisions; malformed descriptor must not become catalog revision, including after depth/size budget refusal. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Exact schema descriptor codec and isolated parser harness..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+Use actual selected mode3 Encoding descriptor codec documented in lib and Doc71; bounded defensive synthetic byte framing of one registered logical create descriptor (not arbitrary user schema/JSON parser or Catalog authority). Independent fixture is original literal ID1-B bytes from Doc67: 106 octets, SHA-256 cc3654f1fa02fda633fed99a74dc764cf9fba421d59f6515262fd30316affbfc, complete Sequence with declared items name and ordered fields id and price, primary FieldID ...01, known Integer/Decimal codes and nullable bits. Owner codec output is inert exact decoded representation subject to caller admitted descriptor context, not creation or recovery admission. Reuse existing mode3 structural/descriptor decode role (no private bypass of bootstrap evidence). For detached fixture branch require exact framed structural result only, no fabricated trusted owner context. Generate deterministic finite mutation corpus: original, every strict prefix length 0..105, appended 00, nonminimal length outer 08 e8 00 (same declared 104 length), and known invalid original type tag 0xff; all malformed mutated frame outcomes must be evaluated only once inspected completely as appropriate. No whole-descriptor arbitrary grammar, no provider, no successful structural-only stale scope extension. New private verification source proposal: exact fuzz/fuzz_targets/schema_parse.rs relative ../../../fuzz/fuzz_targets/schema_parse.rs to crates/samueldb-encoding/src/decoder.rs as one private cfg(test)-only child under existing native d1c-id1 selected owner unit target. No standalone Cargo integration/fuzz target, dependency, production module, public export, changed previous ordinary graph or relocation. Preserve existing owner inline tests; exact independent future compiler path, owner role/feature closure, and P-SAFE unit graph must be confirmed; duplicate target or ordinary inclusion refuses. Keep previously approved fuzz package matrix unchanged: this is an Encoding-owner private unit child, not another Cargo fuzz feature.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-encoding/Cargo.toml.contract.md) · [decoder.contract.md](../../crates/samueldb-encoding/src/decoder.contract.md) · [67-g2-durable-golden-vectors.md](../../docs/implementation/67-g2-durable-golden-vectors.md) · [71-d1c-catalog-records.md](../../docs/implementation/71-d1c-catalog-records.md) · [lib.contract.md](../../crates/samueldb-encoding/src/lib.contract.md).
+
+**REQ-04A166B9876C1B3636DA-R197-01.** An admitted exact descriptor frame MUST produce original complete bounded field sequence or reject; a malformed/truncated frame cannot yield partial descriptor or authority.
+
+**TEST-04A166B9876C1B3636DA-R197-01 (NotRun; verifies REQ-04A166B9876C1B3636DA-R197-01).** NotRun: exact ID1-B literal from Doc67 and expected fields [id Integer nonnull, price Decimal nullable], ordinal order and exact full consumption, verify independently frozen length/hash. Strict prefixes and appended octet refuse; redundant LEB128 08 e8 00 invalid, same prefix denied before completion yields ResourceExhausted, not malformed conclusion. Never allocate or publish partial schema; no Catalog create, epoch or writer. For byte mutations lacking independently decidable semantics, require no panic, no prefix and no leaked backing rather than falsely establish validity.
+
+**Design handoff disposition:** Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun.
+
+**Remaining gate:** Generic raw schema grammar parser, schema DDL and SCHEMA-DRAFT1 migration authority remain distinct; typed descriptor validation beyond selected codec belongs to owner..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion fuzz/fuzz_targets/schema_parse.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): FUZZ-SCHEMA-ID1-FRAME. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-04A166B9876C1B3636DA-R198-01.** Preserve exact approved role fuzz/fuzz_targets/schema_parse.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-04A166B9876C1B3636DA-R198-01 (NotRun; verifies REQ-04A166B9876C1B3636DA-R198-01).** RV198-APPROVAL: compare exact fuzz/fuzz_targets/schema_parse.contract.md membership and scope FUZZ-SCHEMA-ID1-FRAME with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

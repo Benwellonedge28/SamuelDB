@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2765BD6A03842E28F15C"
 title: "Rust contract: apps/samueldb-admin/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "apps/samueldb-admin/src/main.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/cli.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2765BD6A03842E28F15C-813FFB0E44","REQ-2765BD6A03842E28F15C-6D2BA34116","REQ-2765BD6A03842E28F15C-R154-01","REQ-2765BD6A03842E28F15C-R154-02","REQ-2765BD6A03842E28F15C-R165-01"]
-test_ids: ["TEST-2765BD6A03842E28F15C-A2E94225D0","TEST-2765BD6A03842E28F15C-8B424E012D","TEST-2765BD6A03842E28F15C-462CB555EF","TEST-2765BD6A03842E28F15C-R154-01","TEST-2765BD6A03842E28F15C-R154-02","TEST-2765BD6A03842E28F15C-R165-01"]
+requirement_ids: ["REQ-2765BD6A03842E28F15C-813FFB0E44","REQ-2765BD6A03842E28F15C-6D2BA34116","REQ-2765BD6A03842E28F15C-R154-01","REQ-2765BD6A03842E28F15C-R154-02","REQ-2765BD6A03842E28F15C-R165-01","REQ-2765BD6A03842E28F15C-R193-01","REQ-2765BD6A03842E28F15C-R196-01","REQ-2765BD6A03842E28F15C-R197-01"]
+test_ids: ["TEST-2765BD6A03842E28F15C-A2E94225D0","TEST-2765BD6A03842E28F15C-8B424E012D","TEST-2765BD6A03842E28F15C-462CB555EF","TEST-2765BD6A03842E28F15C-R154-01","TEST-2765BD6A03842E28F15C-R154-02","TEST-2765BD6A03842E28F15C-R165-01","TEST-2765BD6A03842E28F15C-R193-01","TEST-2765BD6A03842E28F15C-R196-01","TEST-2765BD6A03842E28F15C-R197-01"]
 referenced_requirement_ids: ["F26","F58","P099"]
 prior_document_sha256: "23d5b14873356784d177a54299265b4f9b83e5a7a063857ff87e4891f9d1dd03"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "3e8ad687ede7d42a03fa9592ee1c8f84b930fd2bcc367dbb17a79384550403cb"
+prior_msds_document_sha256: "b3c6e7483bf2f85d8893a0ef6566d29654a12edfeb82119f4f5069d9c3fdc3d8"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-2765BD6A03842E28F15C-813FFB0E44","REQ-2765BD6A03842E28F15C-6D2BA34116"],"dependency":["TEST-2765BD6A03842E28F15C-462CB555EF"],"verification":["TEST-2765BD6A03842E28F15C-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-2765BD6A03842E28F15C-R154-01","test":"TEST-2765BD6A03842E28F15C-R154-01","status":"NotRun"},{"requirement":"REQ-2765BD6A03842E28F15C-R154-02","test":"TEST-2765BD6A03842E28F15C-R154-02","status":"NotRun"},{"requirement":"REQ-2765BD6A03842E28F15C-R165-01","test":"TEST-2765BD6A03842E28F15C-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2765BD6A03842E28F15C-R154-01","test":"TEST-2765BD6A03842E28F15C-R154-01","status":"NotRun"},{"requirement":"REQ-2765BD6A03842E28F15C-R154-02","test":"TEST-2765BD6A03842E28F15C-R154-02","status":"NotRun"},{"requirement":"REQ-2765BD6A03842E28F15C-R165-01","test":"TEST-2765BD6A03842E28F15C-R165-01","status":"NotRun"},{"requirement":"REQ-2765BD6A03842E28F15C-R193-01","test":"TEST-2765BD6A03842E28F15C-R193-01","status":"NotRun"},{"requirement":"REQ-2765BD6A03842E28F15C-R196-01","test":"TEST-2765BD6A03842E28F15C-R196-01","status":"NotRun"},{"requirement":"REQ-2765BD6A03842E28F15C-R197-01","test":"TEST-2765BD6A03842E28F15C-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact command descriptor and owner-receipt adapter types, command selection and CLI profile closure."}
+r196_review: {"disposition":"ADM0-WORKFLOW-PLAN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
+approved_design_scopes: ["ADM0-WORKFLOW-PLAN: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: apps/samueldb-admin/src/main.rs
@@ -241,3 +244,54 @@ Controlling design references: [77-d1c-b1-archive-byte-format.md](../../../docs/
 **TEST-2765BD6A03842E28F15C-R165-01 (NotRun; verifies REQ-2765BD6A03842E28F15C-R165-01).** Proposed NotRun: synthetic qualified read-only inspection plus an approval label arrives; admin reports inspection but no promotion available.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use one immutable invocation descriptor after resolving the authenticated target and command mode. Route only its sealed normalized command to the owner, then make a separately bounded presentation record. If rendering fails, the invocation may drop its local lease but must keep any owner-confirmed outcome available to its original authorized resolution path.
+
+Controlling design references: [cli.md](../../../docs/implementation/crates/cli.md) · [mod.contract.md](../../../crates/samueldb-cli/src/commands/mod.contract.md) · [status.contract.md](../../../crates/samueldb-cli/src/commands/status.contract.md) · [output.contract.md](../../../crates/samueldb-cli/src/output.contract.md).
+
+**REQ-2765BD6A03842E28F15C-R193-01.** Dispatch must consume one descriptor for the admitted target; presentation failure must not create another dispatch.
+
+**TEST-2765BD6A03842E28F15C-R193-01 (NotRun; verifies REQ-2765BD6A03842E28F15C-R193-01).** Given an Apply to A with an owner-confirmed receipt and a failing result sink, verify one dispatch, no rollback request and no automatic command rerun; resolving A's original operation returns its owner status.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact command descriptor and owner-receipt adapter types, command selection and CLI profile closure..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Own exact ADM0 native preview grammar, host argv/sink admission, non-authority label and local output code. Ten tokens excluding executable: preview; job, step, expected_cursor, observed_cursor, expected_lease, observed_lease, original_operation, observed_operation; effect. Validation and checked decimal per manifest, no raw echo. Invoke workflow_runner once and render fixed outcome only with UNVERIFIED_INPUT marker. Valid planning refusal is a delivered preview (0), malformed args 2, sink failure7. No target/provider or durable job owner.
+
+Controlling design references: [cli.md](../../../docs/implementation/crates/cli.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [workflow_runner.contract.md](workflow_runner.contract.md) · [197-scope-preserving-cli-rest.md](../../../docs/implementation/197-scope-preserving-cli-rest.md) · [retry.contract.md](../../../crates/samueldb-transaction/src/retry.contract.md).
+
+**REQ-2765BD6A03842E28F15C-R196-01.** ADM0 main MUST render only an explicit unverified preview, distinguish syntax/delivery failures, never invoke actual workflow effect.
+
+**TEST-2765BD6A03842E28F15C-R196-01 (NotRun; verifies REQ-2765BD6A03842E28F15C-R196-01).** ADM0-MAIN: preview 1 4 4 4 8 8 9 9 committed ⇒ workflow-preview-v1|UNVERIFIED_INPUT|advance-proposal + LF; unknown effect token code2; failing flush7, no owner dispatch.
+
+**Design handoff disposition:** ADM0-WORKFLOW-PLAN scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion apps/samueldb-admin/src/main.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): ADM0-WORKFLOW-PLAN. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [cli.md](../../../docs/implementation/crates/cli.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-2765BD6A03842E28F15C-R197-01.** Preserve exact approved role apps/samueldb-admin/src/main.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-2765BD6A03842E28F15C-R197-01 (NotRun; verifies REQ-2765BD6A03842E28F15C-R197-01).** RV197-APPROVAL: compare exact apps/samueldb-admin/src/main.contract.md membership and scope ADM0-WORKFLOW-PLAN with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

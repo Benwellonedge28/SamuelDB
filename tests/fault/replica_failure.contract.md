@@ -3,8 +3,8 @@ document_id: "SDB-DOC-31CB1D9DCB3AF8E62146"
 title: "Rust contract: tests/fault/replica_failure.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/fault/replica_failure.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-31CB1D9DCB3AF8E62146-813FFB0E44","REQ-31CB1D9DCB3AF8E62146-6D2BA34116","REQ-31CB1D9DCB3AF8E62146-R154-01","REQ-31CB1D9DCB3AF8E62146-R154-02"]
-test_ids: ["TEST-31CB1D9DCB3AF8E62146-A2E94225D0","TEST-31CB1D9DCB3AF8E62146-5C3208C2F6","TEST-31CB1D9DCB3AF8E62146-28E4535CA7","TEST-31CB1D9DCB3AF8E62146-R154-01","TEST-31CB1D9DCB3AF8E62146-R154-02"]
+requirement_ids: ["REQ-31CB1D9DCB3AF8E62146-813FFB0E44","REQ-31CB1D9DCB3AF8E62146-6D2BA34116","REQ-31CB1D9DCB3AF8E62146-R154-01","REQ-31CB1D9DCB3AF8E62146-R154-02","REQ-31CB1D9DCB3AF8E62146-R193-01","REQ-31CB1D9DCB3AF8E62146-R196-01","REQ-31CB1D9DCB3AF8E62146-R197-01"]
+test_ids: ["TEST-31CB1D9DCB3AF8E62146-A2E94225D0","TEST-31CB1D9DCB3AF8E62146-5C3208C2F6","TEST-31CB1D9DCB3AF8E62146-28E4535CA7","TEST-31CB1D9DCB3AF8E62146-R154-01","TEST-31CB1D9DCB3AF8E62146-R154-02","TEST-31CB1D9DCB3AF8E62146-R193-01","TEST-31CB1D9DCB3AF8E62146-R196-01","TEST-31CB1D9DCB3AF8E62146-R197-01"]
 referenced_requirement_ids: ["F29","F30","F75"]
 prior_document_sha256: "73e88db46e182fc7db206cef8fd591b7a45253b94fcf8ac66c51a3085bbd8dfd"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "93262d0b5eec6964629ae83218b767e104806b98717acdff29b74942c7f33d9b"
+prior_msds_document_sha256: "ef183c3146f570d27bd3139d198992011dbcfdb838a0912e8e78e2f8f46e987b"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-31CB1D9DCB3AF8E62146-813FFB0E44","REQ-31CB1D9DCB3AF8E62146-6D2BA34116"],"dependency":["TEST-31CB1D9DCB3AF8E62146-28E4535CA7"],"verification":["TEST-31CB1D9DCB3AF8E62146-28E4535CA7"]}}
-paired_requirement_tests: [{"requirement":"REQ-31CB1D9DCB3AF8E62146-R154-01","test":"TEST-31CB1D9DCB3AF8E62146-R154-01","status":"NotRun"},{"requirement":"REQ-31CB1D9DCB3AF8E62146-R154-02","test":"TEST-31CB1D9DCB3AF8E62146-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-31CB1D9DCB3AF8E62146-R154-01","test":"TEST-31CB1D9DCB3AF8E62146-R154-01","status":"NotRun"},{"requirement":"REQ-31CB1D9DCB3AF8E62146-R154-02","test":"TEST-31CB1D9DCB3AF8E62146-R154-02","status":"NotRun"},{"requirement":"REQ-31CB1D9DCB3AF8E62146-R193-01","test":"TEST-31CB1D9DCB3AF8E62146-R193-01","status":"NotRun"},{"requirement":"REQ-31CB1D9DCB3AF8E62146-R196-01","test":"TEST-31CB1D9DCB3AF8E62146-R196-01","status":"NotRun"},{"requirement":"REQ-31CB1D9DCB3AF8E62146-R197-01","test":"TEST-31CB1D9DCB3AF8E62146-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified replica transport, trusted scoped frontier and repair owner."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"real damage detection and repair provider held."}
+approved_design_scopes: ["VERIFY-REPLICA_FAILURE: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: tests/fault/replica_failure.rs
@@ -226,3 +229,54 @@ Scoped synthetic testkit fixture only; no production state or profile qualificat
 **Open before D4:** Concrete source interface, approved activation, and independent runtime evidence remain to be established. No maturity claim.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Model expected content/root and applied frontier from independently sealed replication evidence rather than repaired copy. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [F29.md](../../docs/implementation/features/F29.md) · [F30.md](../../docs/implementation/features/F30.md) · [F75.md](../../docs/implementation/features/F75.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [423-r092-paired-admission-and-retirement-review.md](../../docs/implementation/423-r092-paired-admission-and-retirement-review.md) · [repartitioning_maintenance_and_signals.contract.md](../integration/repartitioning_maintenance_and_signals.contract.md).
+
+**REQ-31CB1D9DCB3AF8E62146-R193-01.** Repair MUST not select a contradictory or out-of-scope source merely because it is readable.
+
+**TEST-31CB1D9DCB3AF8E62146-R193-01 (NotRun; verifies REQ-31CB1D9DCB3AF8E62146-R193-01).** Corrupt replica a's object in synthetic fixture, supply matching healthy b with required root evidence and stale c under a different frontier; compare recovered bytes only to independent expected object, c alone yields refusal. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified replica transport, trusted scoped frontier and repair owner..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+REPL-MODEL0 fixed scalar repair proof comparison, no actual replica repair. New independently proposed verification-only attachment: existing source tests/fault/replica_failure.rs as one private child module of crates/samueldb-replication/src/lib.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector repl-model0-reference (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/fault/replica_failure.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-replication/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-replication/src/lib.contract.md) · [376-r056-follower-depth-contract.md](../../docs/implementation/376-r056-follower-depth-contract.md).
+
+**REQ-31CB1D9DCB3AF8E62146-R196-01.** Exact attempt and expected evidence generation MUST finish only synthetic CatchUpVerified; stale attempt or changed evidence stays held.
+
+**TEST-31CB1D9DCB3AF8E62146-R196-01 (NotRun; verifies REQ-31CB1D9DCB3AF8E62146-R196-01).** NotRun: RM-03 same incarnation/cut40 roots A/B mismatch, cut41 not comparable, same logical A different physical envelope matches; RM-05 expected attempt7/E, completion attempt6 or E+1 held, exact attempt7/E complete candidate CatchUpVerified not voter. Compare identity table and no repair write. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** real damage detection and repair provider held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/fault/replica_failure.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-REPLICA_FAILURE. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-31CB1D9DCB3AF8E62146-R197-01.** Preserve exact approved role tests/fault/replica_failure.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-31CB1D9DCB3AF8E62146-R197-01 (NotRun; verifies REQ-31CB1D9DCB3AF8E62146-R197-01).** RV197-APPROVAL: compare exact tests/fault/replica_failure.contract.md membership and scope VERIFY-REPLICA_FAILURE with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

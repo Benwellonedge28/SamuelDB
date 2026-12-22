@@ -3,8 +3,8 @@ document_id: "SDB-DOC-42C88C72F748FAF93247"
 title: "Rust contract: crates/samueldb-migration/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-migration/src/lib.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/migration.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-42C88C72F748FAF93247-813FFB0E44","REQ-42C88C72F748FAF93247-6D2BA34116","REQ-42C88C72F748FAF93247-R154-01","REQ-42C88C72F748FAF93247-R154-02"]
-test_ids: ["TEST-42C88C72F748FAF93247-A2E94225D0","TEST-42C88C72F748FAF93247-55116AEEF9","TEST-42C88C72F748FAF93247-66BC268FF8","TEST-42C88C72F748FAF93247-R154-01","TEST-42C88C72F748FAF93247-R154-02"]
+requirement_ids: ["REQ-42C88C72F748FAF93247-813FFB0E44","REQ-42C88C72F748FAF93247-6D2BA34116","REQ-42C88C72F748FAF93247-R154-01","REQ-42C88C72F748FAF93247-R154-02","REQ-42C88C72F748FAF93247-R193-01","REQ-42C88C72F748FAF93247-R195-01","REQ-42C88C72F748FAF93247-R196-01","REQ-42C88C72F748FAF93247-R196-02"]
+test_ids: ["TEST-42C88C72F748FAF93247-A2E94225D0","TEST-42C88C72F748FAF93247-55116AEEF9","TEST-42C88C72F748FAF93247-66BC268FF8","TEST-42C88C72F748FAF93247-R154-01","TEST-42C88C72F748FAF93247-R154-02","TEST-42C88C72F748FAF93247-R193-01","TEST-42C88C72F748FAF93247-R195-01","TEST-42C88C72F748FAF93247-R196-01","TEST-42C88C72F748FAF93247-R196-02"]
 referenced_requirement_ids: ["F27","F58","F61","F64"]
 prior_document_sha256: "f08baf32076b2255da1423d88d27176b7dfdcb08c075e1afeaa1d3804ae48cc2"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "372e180e667a0457fa66a63d28f549327c7cf053b302f64cf000b13fc058e6ce"
+prior_msds_document_sha256: "1646acac701b09f77fbda4c37cb59c2eed3e4016674212dbebebe2fde6d71335"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-42C88C72F748FAF93247-813FFB0E44","REQ-42C88C72F748FAF93247-6D2BA34116"],"dependency":["TEST-42C88C72F748FAF93247-66BC268FF8"],"verification":["TEST-42C88C72F748FAF93247-66BC268FF8"]}}
-paired_requirement_tests: [{"requirement":"REQ-42C88C72F748FAF93247-R154-01","test":"TEST-42C88C72F748FAF93247-R154-01","status":"NotRun"},{"requirement":"REQ-42C88C72F748FAF93247-R154-02","test":"TEST-42C88C72F748FAF93247-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-42C88C72F748FAF93247-R154-01","test":"TEST-42C88C72F748FAF93247-R154-01","status":"NotRun"},{"requirement":"REQ-42C88C72F748FAF93247-R154-02","test":"TEST-42C88C72F748FAF93247-R154-02","status":"NotRun"},{"requirement":"REQ-42C88C72F748FAF93247-R193-01","test":"TEST-42C88C72F748FAF93247-R193-01","status":"NotRun"},{"requirement":"REQ-42C88C72F748FAF93247-R195-01","test":"TEST-42C88C72F748FAF93247-R195-01","status":"NotRun"},{"requirement":"REQ-42C88C72F748FAF93247-R196-01","test":"TEST-42C88C72F748FAF93247-R196-01","status":"NotRun"},{"requirement":"REQ-42C88C72F748FAF93247-R196-02","test":"TEST-42C88C72F748FAF93247-R196-02","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact qualified source/target mapping registry, selected migration mode and fenced publication/recovery profile still require closure."}
+r195_review: {"disposition":"Scoped positive pure mapping/merge design candidate; no writer","remaining_gate":"Exact pure synthetic mapping/merge design candidate pending scope approval; no actual import, target mutation, branch publication, rollback, archive or operational provider."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure independent movement-plan scope approval pending. Actual AP1 typed import, destination publication, writer fence/reverse operational history held."}
+approved_design_scopes: ["MIG-PLAN-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-migration/src/lib.rs
@@ -222,3 +226,71 @@ Migration facade is independent from storage and auth authorities.
 **Open before D4:** Rust export and qualified profile checks remain pending.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Facade separates preview, validation, execution and rollback request families. A role permitted to enumerate formats or map a preview cannot construct executable migration authority. The facade must not open native/provider roots on enumeration, and unsupported format selection is an explicit non-admission rather than implicit “best effort” conversion.
+
+Controlling design references: [migration.md](../../../docs/implementation/crates/migration.md) · [11-backup-migration-ops.md](../../../docs/implementation/11-backup-migration-ops.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [compatibility.contract.md](compatibility.contract.md).
+
+**REQ-42C88C72F748FAF93247-R193-01.** Migration facade MUST NOT convert preview or read-only archive capability into a write or rollback permission.
+
+**TEST-42C88C72F748FAF93247-R193-01 (NotRun; verifies REQ-42C88C72F748FAF93247-R193-01).** Obtain a qualified preview token and try to call Apply or Rollback using only that token; no target writer acquisition or stage mutation. Enumerate supported profiles and assert no provider open performed.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Exact qualified source/target mapping registry, selected migration mode and fenced publication/recovery profile still require closure..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Default-off eight selected roles and Error direct normal edge only; expose verified private plan/transform/validate and separate three-way merge decision. No unverified constructor, actual archive import/restore, writer, rollback, durable job or branch publisher. Computational limits are caller-supplied preheld buffer cardinality and finite checked work, no duplicate global Resource authority. Positive exact synthetic mapped fixture and branch proposal, no public serialization or data-model type claim. All actual graph/build/runtime NotRun.
+
+Controlling design references: [migration.md](../../../docs/implementation/crates/migration.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [11-backup-migration-ops.md](../../../docs/implementation/11-backup-migration-ops.md) · [migration.contract.md](migration.contract.md) · [branch_merge.contract.md](branch_merge.contract.md).
+
+**REQ-42C88C72F748FAF93247-R195-01.** Facade MUST expose complete positive scoped private mapping and merge proposals while preserving actual effect authority outside cell.
+
+**TEST-42C88C72F748FAF93247-R195-01 (NotRun; verifies REQ-42C88C72F748FAF93247-R195-01).** MP-09: selected fixture gives MP-05/08, no API turning Verified into writable target or branch root; default namespace no provider. NotRun.
+
+**Design handoff disposition:** Scoped positive pure mapping/merge design candidate; no writer.
+
+**Remaining gate:** Exact pure synthetic mapping/merge design candidate pending scope approval; no actual import, target mutation, branch publication, rollback, archive or operational provider..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-migration/src/lib.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): MIG-PLAN-V1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [migration.md](../../../docs/implementation/crates/migration.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-42C88C72F748FAF93247-R196-01.** Preserve exact approved role crates/samueldb-migration/src/lib.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-42C88C72F748FAF93247-R196-01 (NotRun; verifies REQ-42C88C72F748FAF93247-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-migration/src/lib.contract.md membership and scope MIG-PLAN-V1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Separate proposed mig-moveplan-v1 selects lib/portable_archive/rollback only and Error, independent of approved mig-plan-v1. Positive pure exact inventory movement proposal and reversible synthetic post-cut row plan, no actual target mutation, writer, AP1 codec or provider; caller owns original measured inputs and moved preheld output buffers, finite work. No actual operational authorization, public combined feature activation or actual rollback. Exact narrow candidate does not weaken previously approved mapping/merge.
+
+Controlling design references: [migration.md](../../../docs/implementation/crates/migration.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [11-backup-migration-ops.md](../../../docs/implementation/11-backup-migration-ops.md).
+
+**REQ-42C88C72F748FAF93247-R196-02.** MIG-MOVEPLAN facade MUST keep complete private proposals distinct from real migration and prior isolated mig-plan-v1.
+
+**TEST-42C88C72F748FAF93247-R196-02 (NotRun; verifies REQ-42C88C72F748FAF93247-R196-02).** MM-01: exact selected movement/reverse fixture positive private report; no writer, default inactive and no combined previous graph activation. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure independent movement-plan scope approval pending. Actual AP1 typed import, destination publication, writer fence/reverse operational history held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

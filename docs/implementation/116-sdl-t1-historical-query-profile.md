@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3295D690B0A3B259A98E"
 title: "SDL-T1: exact historical reads"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/116-sdl-t1-historical-query-profile"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: []
+requirement_ids: ["REQ-3295D690B0A3B259A98E-R195-01"]
+test_ids: ["TEST-3295D690B0A3B259A98E-R195-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "06309427ba9856f4c97ab35c57af77edd727d25ffda0e8ed4f9057a60b14b70f"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "5e320a294735ce65adb1c8e995cc2d07b41eab0cc96c970a9eaf45eb3db64fd4"
+prior_msds_document_sha256: "cab47dcc43ce6b684186f21bf284b1799e83dab06e905b01c083cf7b9a95f816"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
+paired_requirement_tests: [{"requirement":"REQ-3295D690B0A3B259A98E-R195-01","test":"TEST-3295D690B0A3B259A98E-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
 ---
 
 # SDL-T1: exact historical reads
@@ -109,3 +111,31 @@ Open evidence-location review: interface, requirements, dependency, failure, ver
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+SDL-T1-syntax: Standalone positive inert library subcell, not a database capability. Consume explicit edition 0.1 + chosen named syntax-profile selector and one exact UTF-8 source under admitted parse/source/output/work budget. Use existing one SDL lexer/parser; accept ASCII whitespace, case folding of keywords/bare identifiers and exact doubled delimiter quoted tokens per Doc106; parameter names case-sensitive. Validate grammar and EOF, hold candidate privately until complete; no fallback to another grammar or partial prefix. Use typed discriminated syntax records, original byte spans and lexical parameter occurrences; lower to one neutral unbound request under existing language-api owner; no model values/host typed arguments bound by syntax, no descriptor, provider, policy, receipt, cursor or result authority. AST/neutral output preserves lexical kind, explicit optionality and source provenance. Separate source/token/AST/output backing and charged caller scope; checked/fallible storage, no partial output when resource/cancel/refusal; no semantic count limit. Actual selected syntax-only crate graph, source code and fixtures remain NotRun.
+
+Controlling grammar production (existing edition, no new syntax):
+
+historical_read = FROM ident AS OF target [WHERE bool_expr]
+                  SELECT field {"," field} [ORDER BY ident [ASC]]
+                  [LIMIT unsigned] [";"] EOF
+target = BASE | COMMIT positive_canonical_unsigned | TERMINAL param
+
+Retain BASE, positive canonical COMMIT position and TERMINAL named cursor reference as disjoint tags. Preserve projection, scalar predicate, optional explicit order and cap as syntax only. COMMIT 0, timestamp clause, raw offset, unqualified latest or write forbidden. No cursor verification or history lookup.
+
+Exact default-off selector sdl-t1-syntax: SDL library lib.rs and only lib.rs, ast/mod.rs, ast/statement.rs, lexer/mod.rs, lexer/scanner.rs, parser/mod.rs, parser/expression.rs, parser/statement.rs, lowering.rs, parser/temporal.rs; language-api library only diagnostics.rs, frontend.rs, lib.rs, request.rs, surface/mod.rs, surface/expression.rs, surface/temporal.rs. SDL normal edges only language-api (same selected neutral variant), resource,error; neutral language-api normal error only. Same prior native library target; no Query/Core/Model/Transaction, external/dev/build edge or additional target. Shared expression/statement roles do not authorize other profiles; model-specific parser selected exactly once.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [106-sdl0-grammar-and-type-rules.md](106-sdl0-grammar-and-type-rules.md) · [105-sdl-foundation-and-workspace.md](105-sdl-foundation-and-workspace.md) · [107-sdl-universal-ir-and-authority.md](107-sdl-universal-ir-and-authority.md) · [Cargo.toml.contract.md](../../crates/languages/samueldb-sdl/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/languages/samueldb-language-api/Cargo.toml.contract.md) · [temporal.contract.md](../../crates/languages/samueldb-sdl/src/parser/temporal.contract.md) · [temporal.contract.md](../../crates/languages/samueldb-language-api/src/surface/temporal.contract.md).
+
+**REQ-3295D690B0A3B259A98E-R195-01.** Selected syntax-only cell MUST parse and lower the exact admitted grammar with preserved tags/spans, no execution authority and exact closed library roles.
+
+**TEST-3295D690B0A3B259A98E-R195-01 (NotRun; verifies REQ-3295D690B0A3B259A98E-R195-01).** Governing profile-level acceptance: Positive parse FROM items AS OF TERMINAL $cut SELECT id; verify the complete neutral discriminant, ordered fields/roles/tagged atoms and full EOF provenance. Independent example FROM items AS OF COMMIT 2 SELECT id; negative FROM items AS OF COMMIT 0 SELECT id; append another statement to positive and require no neutral result or effect. Same positive with insufficient final neutral-buffer grant yields refusal and no partial output. NotRun. Verify complete family contract (positive artifact, negative controls, selected dependency roles and no broader owner effect) independently of individual leaf assertions.
+
+**Design handoff disposition:** Narrow positive design candidate pending explicit scope approval; no runtime activation.
+
+**Remaining gate:** Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

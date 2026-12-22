@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C5522ABFBCA20529D63F"
 title: "Rust contract: tests/compatibility/storage_formats.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "tests/compatibility/storage_formats.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C5522ABFBCA20529D63F-813FFB0E44","REQ-C5522ABFBCA20529D63F-6D2BA34116","REQ-C5522ABFBCA20529D63F-R151-01","REQ-C5522ABFBCA20529D63F-R151-02","REQ-C5522ABFBCA20529D63F-R159-01","REQ-C5522ABFBCA20529D63F-R165-01"]
-test_ids: ["TEST-C5522ABFBCA20529D63F-A2E94225D0","TEST-C5522ABFBCA20529D63F-A7E75369AE","TEST-C5522ABFBCA20529D63F-C887F60636","TEST-C5522ABFBCA20529D63F-R151-01","TEST-C5522ABFBCA20529D63F-R151-02","TEST-C5522ABFBCA20529D63F-R159-01","TEST-C5522ABFBCA20529D63F-R165-01"]
+requirement_ids: ["REQ-C5522ABFBCA20529D63F-813FFB0E44","REQ-C5522ABFBCA20529D63F-6D2BA34116","REQ-C5522ABFBCA20529D63F-R151-01","REQ-C5522ABFBCA20529D63F-R151-02","REQ-C5522ABFBCA20529D63F-R159-01","REQ-C5522ABFBCA20529D63F-R165-01","REQ-C5522ABFBCA20529D63F-R193-01","REQ-C5522ABFBCA20529D63F-R195-01","REQ-C5522ABFBCA20529D63F-R196-01"]
+test_ids: ["TEST-C5522ABFBCA20529D63F-A2E94225D0","TEST-C5522ABFBCA20529D63F-A7E75369AE","TEST-C5522ABFBCA20529D63F-C887F60636","TEST-C5522ABFBCA20529D63F-R151-01","TEST-C5522ABFBCA20529D63F-R151-02","TEST-C5522ABFBCA20529D63F-R159-01","TEST-C5522ABFBCA20529D63F-R165-01","TEST-C5522ABFBCA20529D63F-R193-01","TEST-C5522ABFBCA20529D63F-R195-01","TEST-C5522ABFBCA20529D63F-R196-01"]
 referenced_requirement_ids: ["F08","F09","F56","P099"]
 prior_document_sha256: "8bf2b2f03ed3de12a11caff4701c76a8fde46e08fadb196e44cd163685dd99c6"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "2dc2b1898563cb218dbe05d42f55c9d256dd702f3f42b68e83fac7710b53e848"
-paired_requirement_tests: [{"requirement":"REQ-C5522ABFBCA20529D63F-R151-01","test":"TEST-C5522ABFBCA20529D63F-R151-01","status":"NotRun"},{"requirement":"REQ-C5522ABFBCA20529D63F-R151-02","test":"TEST-C5522ABFBCA20529D63F-R151-02","status":"NotRun"},{"requirement":"REQ-C5522ABFBCA20529D63F-R159-01","test":"TEST-C5522ABFBCA20529D63F-R159-01","status":"NotRun"},{"requirement":"REQ-C5522ABFBCA20529D63F-R165-01","test":"TEST-C5522ABFBCA20529D63F-R165-01","status":"NotRun"}]
+prior_msds_document_sha256: "6cbd95e70db374bd1dbde3b9f911fd7ef4e8d2eb448325e98d7861e864de373e"
+paired_requirement_tests: [{"requirement":"REQ-C5522ABFBCA20529D63F-R151-01","test":"TEST-C5522ABFBCA20529D63F-R151-01","status":"NotRun"},{"requirement":"REQ-C5522ABFBCA20529D63F-R151-02","test":"TEST-C5522ABFBCA20529D63F-R151-02","status":"NotRun"},{"requirement":"REQ-C5522ABFBCA20529D63F-R159-01","test":"TEST-C5522ABFBCA20529D63F-R159-01","status":"NotRun"},{"requirement":"REQ-C5522ABFBCA20529D63F-R165-01","test":"TEST-C5522ABFBCA20529D63F-R165-01","status":"NotRun"},{"requirement":"REQ-C5522ABFBCA20529D63F-R193-01","test":"TEST-C5522ABFBCA20529D63F-R193-01","status":"NotRun"},{"requirement":"REQ-C5522ABFBCA20529D63F-R195-01","test":"TEST-C5522ABFBCA20529D63F-R195-01","status":"NotRun"},{"requirement":"REQ-C5522ABFBCA20529D63F-R196-01","test":"TEST-C5522ABFBCA20529D63F-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Exact storage-format byte registry and qualified read/open provider."}
+r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"public mode1/2 writer, general format migration and AP1/protected formats"}
+approved_design_scopes: ["VERIFY-EMBEDDED-d1c-id1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: tests/compatibility/storage_formats.rs
@@ -238,3 +241,54 @@ Controlling design references: [77-d1c-b1-archive-byte-format.md](../../docs/imp
 **TEST-C5522ABFBCA20529D63F-R165-01 (NotRun; verifies REQ-C5522ABFBCA20529D63F-R165-01).** Proposed NotRun: abstract golden mode2 B1 version1.0 vs mode3 B1-ID1 v1.1 with equal row totals; verify separate accepted scope and explicit mismatch classification, no writable target.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Compare bytes against frozen owner-declared version fixtures, never just roundtrip with the same writer. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [F08.md](../../docs/implementation/features/F08.md) · [F09.md](../../docs/implementation/features/F09.md) · [F56.md](../../docs/implementation/features/F56.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md) · [416-r085-first-implementation-handoff.md](../../docs/implementation/416-r085-first-implementation-handoff.md) · [423-r092-paired-admission-and-retirement-review.md](../../docs/implementation/423-r092-paired-admission-and-retirement-review.md).
+
+**REQ-C5522ABFBCA20529D63F-R193-01.** Unknown required format semantics MUST prevent opening as an equivalent known format.
+
+**TEST-C5522ABFBCA20529D63F-R193-01 (NotRun; verifies REQ-C5522ABFBCA20529D63F-R193-01).** Use one known read-only frame and matching exact bytes; supply corresponding fixture with unsupported required selector. Assert no writer acquisition and no root replacement even when independently checked prefix equals known bytes. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Exact storage-format byte registry and qualified read/open provider..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Only first mode3 Store.meta admission and exact identity corridor, not general multi-format migration. Original mode2 preassigned byte fixture remains separate. Use valid mode3 known bootstrap and independent metadata offsets/cut witness from owning exact revision; validate fresh native provider as separate evidence. New explicit verification target proposal in existing samueldb-example-embedded manifest: target storage_formats, exact relative path ../../tests/compatibility/storage_formats.rs, existing selector d1c-id1 defaults off; use only exact corresponding host normal and test graph from current root/host records (dev testkit and encoding, zero build, no extra owner edges), explicit selected test name; unrelated automatic discovery and mixed profiles excluded. Test invokes public owner and separately frozen oracle; no private-state access. Root/host manifest amendment for this exact target must be explicitly approved.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-testkit/Cargo.toml.contract.md) · [91-d1c-crash-evidence-matrix.md](../../docs/implementation/91-d1c-crash-evidence-matrix.md) · [70-d1c-typed-embedded-profile.md](../../docs/implementation/70-d1c-typed-embedded-profile.md) · [74-d1c-semantic-vectors.md](../../docs/implementation/74-d1c-semantic-vectors.md).
+
+**REQ-C5522ABFBCA20529D63F-R195-01.** Mode3 fixture MUST open only with selected matching scoped mode3 evidence; mode1/2 or foreign store bootstrap cannot be relabeled compatible or rewritten.
+
+**TEST-C5522ABFBCA20529D63F-R195-01 (NotRun; verifies REQ-C5522ABFBCA20529D63F-R195-01).** NotRun: valid mode3 fresh StoreID A H1/F0/E0, verify exact matching metadata identity and empty root; substitute mode2 fixture V1 from Doc74 and assert refusal with source bytes unchanged. Independent observer determines header/mode, root identity and zero writer on failure. Matching raw readable bytes without required scope cannot suffice.
+
+**Design handoff disposition:** Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun.
+
+**Remaining gate:** public mode1/2 writer, general format migration and AP1/protected formats.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion tests/compatibility/storage_formats.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): VERIFY-EMBEDDED-d1c-id1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-C5522ABFBCA20529D63F-R196-01.** Preserve exact approved role tests/compatibility/storage_formats.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-C5522ABFBCA20529D63F-R196-01 (NotRun; verifies REQ-C5522ABFBCA20529D63F-R196-01).** RV196-APPROVAL: compare exact tests/compatibility/storage_formats.contract.md membership and scope VERIFY-EMBEDDED-d1c-id1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

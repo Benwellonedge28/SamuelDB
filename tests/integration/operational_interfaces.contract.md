@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EDB5D49837C4442C68B4"
 title: "Contract: tests/integration/operational_interfaces.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/operational_interfaces.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-EDB5D49837C4442C68B4-R154-01","REQ-EDB5D49837C4442C68B4-R154-02"]
-test_ids: ["TEST-EDB5D49837C4442C68B4-440AC05233","TEST-EDB5D49837C4442C68B4-88F5CC3D8B","TEST-EDB5D49837C4442C68B4-99608A2A07","TEST-EDB5D49837C4442C68B4-R154-01","TEST-EDB5D49837C4442C68B4-R154-02"]
+requirement_ids: ["REQ-EDB5D49837C4442C68B4-R154-01","REQ-EDB5D49837C4442C68B4-R154-02","REQ-EDB5D49837C4442C68B4-R193-01","REQ-EDB5D49837C4442C68B4-R196-01","REQ-EDB5D49837C4442C68B4-R197-01"]
+test_ids: ["TEST-EDB5D49837C4442C68B4-440AC05233","TEST-EDB5D49837C4442C68B4-88F5CC3D8B","TEST-EDB5D49837C4442C68B4-99608A2A07","TEST-EDB5D49837C4442C68B4-R154-01","TEST-EDB5D49837C4442C68B4-R154-02","TEST-EDB5D49837C4442C68B4-R193-01","TEST-EDB5D49837C4442C68B4-R196-01","TEST-EDB5D49837C4442C68B4-R197-01"]
 referenced_requirement_ids: ["P067","P068","P069","P070","P099"]
 prior_document_sha256: "4d7917a8c97ca3ab5e0c6e0d6021ce3a8665a76c187fdded6c27537a7a827498"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "76c31df8ada58926bf37110bae72142320d3a7334a73709d701c81c426f3574b"
+prior_msds_document_sha256: "f763183144b79813af887c83c16fb7a5d1fb5dd45af161d0915d6880536caefb"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-EDB5D49837C4442C68B4-99608A2A07"],"verification":["TEST-EDB5D49837C4442C68B4-99608A2A07"]}}
-paired_requirement_tests: [{"requirement":"REQ-EDB5D49837C4442C68B4-R154-01","test":"TEST-EDB5D49837C4442C68B4-R154-01","status":"NotRun"},{"requirement":"REQ-EDB5D49837C4442C68B4-R154-02","test":"TEST-EDB5D49837C4442C68B4-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-EDB5D49837C4442C68B4-R154-01","test":"TEST-EDB5D49837C4442C68B4-R154-01","status":"NotRun"},{"requirement":"REQ-EDB5D49837C4442C68B4-R154-02","test":"TEST-EDB5D49837C4442C68B4-R154-02","status":"NotRun"},{"requirement":"REQ-EDB5D49837C4442C68B4-R193-01","test":"TEST-EDB5D49837C4442C68B4-R193-01","status":"NotRun"},{"requirement":"REQ-EDB5D49837C4442C68B4-R196-01","test":"TEST-EDB5D49837C4442C68B4-R196-01","status":"NotRun"},{"requirement":"REQ-EDB5D49837C4442C68B4-R197-01","test":"TEST-EDB5D49837C4442C68B4-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P067–P070 exact operational channels, terminal schema and scoped observability."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"actual CLI/REST terminal protocol, hosted diagnostics held."}
+approved_design_scopes: ["VERIFY-OPERATIONAL_INTERFACES: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/operational_interfaces.rs
@@ -207,3 +210,54 @@ Offline command integration fixtures; formatting/HTTP not durable effect authori
 **Open before D4:** Actual attempt/dispatch/receipt correlation and independent current scope remain unexecuted.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Distinguish stdout framing, REST stream terminal, health and internal redaction from business authority. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [295-p067-cli-machine-output.md](../../docs/implementation/295-p067-cli-machine-output.md) · [296-p068-rest-stream-terminal.md](../../docs/implementation/296-p068-rest-stream-terminal.md) · [297-p069-admin-health-surface.md](../../docs/implementation/297-p069-admin-health-surface.md) · [298-p070-observability-redaction-and-counters.md](../../docs/implementation/298-p070-observability-redaction-and-counters.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md).
+
+**REQ-EDB5D49837C4442C68B4-R193-01.** A successful transport response or health result MUST not stand in for a durable owner receipt or terminal stream completeness.
+
+**TEST-EDB5D49837C4442C68B4-R193-01 (NotRun; verifies REQ-EDB5D49837C4442C68B4-R193-01).** Emit two stream items then interrupt before terminal; no Complete status. Separately render owner UnknownOutcome in machine-output fixture and confirm program does not print success; redacted diagnostic omits private field, health stays independently scoped. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P067–P070 exact operational channels, terminal schema and scoped observability..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+OBS0-SCALAR typed fixture diagnostics and health/redaction evidence only. New independently proposed verification-only attachment: existing source tests/integration/operational_interfaces.rs as one private child module of crates/samueldb-observability/src/lib.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector obs0-scalar (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/integration/operational_interfaces.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-observability/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-observability/src/lib.contract.md) · [health.contract.md](../../crates/samueldb-observability/src/health.contract.md).
+
+**REQ-EDB5D49837C4442C68B4-R196-01.** Delivery failure and owner committed state MUST not be collapsed, health observation must not become writer permission.
+
+**TEST-EDB5D49837C4442C68B4-R196-01 (NotRun; verifies REQ-EDB5D49837C4442C68B4-R196-01).** NotRun: Valid Terminal Committed + Failed delivery retains both; latency None distinct Some(0). Expected G2 actual G1 all true Stale; matching G2 with unresolved recovery Unknown => Unresolved, all true ObservedReady only. Independent state tuple, no live collector/service or receipt fabrication. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** actual CLI/REST terminal protocol, hosted diagnostics held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/operational_interfaces.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-OPERATIONAL_INTERFACES. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-EDB5D49837C4442C68B4-R197-01.** Preserve exact approved role tests/integration/operational_interfaces.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-EDB5D49837C4442C68B4-R197-01 (NotRun; verifies REQ-EDB5D49837C4442C68B4-R197-01).** RV197-APPROVAL: compare exact tests/integration/operational_interfaces.contract.md membership and scope VERIFY-OPERATIONAL_INTERFACES with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

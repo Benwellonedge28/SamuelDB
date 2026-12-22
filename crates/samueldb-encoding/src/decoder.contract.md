@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8359099BF0DB3E9A2016"
 title: "Rust contract: crates/samueldb-encoding/src/decoder.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 10
-package_revision: 163
+revision: 12
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/decoder.rs"
@@ -15,16 +15,18 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8359099BF0DB3E9A2016-813FFB0E44","REQ-8359099BF0DB3E9A2016-6D2BA34116","REQ-8359099BF0DB3E9A2016-R148-01","REQ-8359099BF0DB3E9A2016-R148-02","REQ-8359099BF0DB3E9A2016-R155-01","REQ-8359099BF0DB3E9A2016-R156-01","REQ-8359099BF0DB3E9A2016-R157-01","REQ-8359099BF0DB3E9A2016-R159-01","REQ-8359099BF0DB3E9A2016-R160-01","REQ-8359099BF0DB3E9A2016-R161-01","REQ-8359099BF0DB3E9A2016-R162-01","REQ-8359099BF0DB3E9A2016-R163-01"]
-test_ids: ["TEST-8359099BF0DB3E9A2016-A2E94225D0","TEST-8359099BF0DB3E9A2016-53324E2052","TEST-8359099BF0DB3E9A2016-F6E841C861","TEST-8359099BF0DB3E9A2016-R148-01","TEST-8359099BF0DB3E9A2016-R148-02","TEST-8359099BF0DB3E9A2016-R155-01","TEST-8359099BF0DB3E9A2016-R156-01","TEST-8359099BF0DB3E9A2016-R157-01","TEST-8359099BF0DB3E9A2016-R159-01","TEST-8359099BF0DB3E9A2016-R160-01","TEST-8359099BF0DB3E9A2016-R161-01","TEST-8359099BF0DB3E9A2016-R162-01","TEST-8359099BF0DB3E9A2016-R163-01"]
+requirement_ids: ["REQ-8359099BF0DB3E9A2016-813FFB0E44","REQ-8359099BF0DB3E9A2016-6D2BA34116","REQ-8359099BF0DB3E9A2016-R148-01","REQ-8359099BF0DB3E9A2016-R148-02","REQ-8359099BF0DB3E9A2016-R155-01","REQ-8359099BF0DB3E9A2016-R156-01","REQ-8359099BF0DB3E9A2016-R157-01","REQ-8359099BF0DB3E9A2016-R159-01","REQ-8359099BF0DB3E9A2016-R160-01","REQ-8359099BF0DB3E9A2016-R161-01","REQ-8359099BF0DB3E9A2016-R162-01","REQ-8359099BF0DB3E9A2016-R163-01","REQ-8359099BF0DB3E9A2016-R196-01","REQ-8359099BF0DB3E9A2016-R197-01"]
+test_ids: ["TEST-8359099BF0DB3E9A2016-A2E94225D0","TEST-8359099BF0DB3E9A2016-53324E2052","TEST-8359099BF0DB3E9A2016-F6E841C861","TEST-8359099BF0DB3E9A2016-R148-01","TEST-8359099BF0DB3E9A2016-R148-02","TEST-8359099BF0DB3E9A2016-R155-01","TEST-8359099BF0DB3E9A2016-R156-01","TEST-8359099BF0DB3E9A2016-R157-01","TEST-8359099BF0DB3E9A2016-R159-01","TEST-8359099BF0DB3E9A2016-R160-01","TEST-8359099BF0DB3E9A2016-R161-01","TEST-8359099BF0DB3E9A2016-R162-01","TEST-8359099BF0DB3E9A2016-R163-01","TEST-8359099BF0DB3E9A2016-R196-01","TEST-8359099BF0DB3E9A2016-R197-01"]
 referenced_requirement_ids: ["F08","F09","F61","F64"]
 prior_document_sha256: "2acadad846e018f339a64a85d69440f5bac1830c805595e4e4bdacd0603c7672"
 source_revision: "Rev145"
-coverage_status: "R163 protected security/authority candidate reconciliation; exact composition and provider gate pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "01688f6fa081bbde5bc54a2872481f7bdaf9ff482e914eb8843385676c0a564c"
-paired_requirement_tests: [{"requirement":"REQ-8359099BF0DB3E9A2016-R148-01","test":"TEST-8359099BF0DB3E9A2016-R148-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R148-02","test":"TEST-8359099BF0DB3E9A2016-R148-02","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R155-01","test":"TEST-8359099BF0DB3E9A2016-R155-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R156-01","test":"TEST-8359099BF0DB3E9A2016-R156-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R157-01","test":"TEST-8359099BF0DB3E9A2016-R157-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R159-01","test":"TEST-8359099BF0DB3E9A2016-R159-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R160-01","test":"TEST-8359099BF0DB3E9A2016-R160-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R161-01","test":"TEST-8359099BF0DB3E9A2016-R161-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R162-01","test":"TEST-8359099BF0DB3E9A2016-R162-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R163-01","test":"TEST-8359099BF0DB3E9A2016-R163-01","status":"NotRun"}]
+prior_msds_document_sha256: "35a704bcb8bb07f6676a8642f466fcea75237b8e9abf579e5ed85068e7c56645"
+paired_requirement_tests: [{"requirement":"REQ-8359099BF0DB3E9A2016-R148-01","test":"TEST-8359099BF0DB3E9A2016-R148-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R148-02","test":"TEST-8359099BF0DB3E9A2016-R148-02","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R155-01","test":"TEST-8359099BF0DB3E9A2016-R155-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R156-01","test":"TEST-8359099BF0DB3E9A2016-R156-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R157-01","test":"TEST-8359099BF0DB3E9A2016-R157-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R159-01","test":"TEST-8359099BF0DB3E9A2016-R159-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R160-01","test":"TEST-8359099BF0DB3E9A2016-R160-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R161-01","test":"TEST-8359099BF0DB3E9A2016-R161-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R162-01","test":"TEST-8359099BF0DB3E9A2016-R162-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R163-01","test":"TEST-8359099BF0DB3E9A2016-R163-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R196-01","test":"TEST-8359099BF0DB3E9A2016-R196-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R197-01","test":"TEST-8359099BF0DB3E9A2016-R197-01","status":"NotRun"}]
+r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
+r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Generic raw schema grammar parser, schema DDL and SCHEMA-DRAFT1 migration authority remain distinct; typed descriptor validation beyond selected codec belongs to owner."}
 ---
 
 # Rust contract: crates/samueldb-encoding/src/decoder.rs
@@ -331,3 +333,37 @@ Controlling design references: [168-p1r1-protected-object-format.md](../../../do
 **TEST-8359099BF0DB3E9A2016-R163-01 (NotRun; verifies REQ-8359099BF0DB3E9A2016-R163-01).** NotRun: Supply malformed nested bytes without qualified protected extent; no byte inspection or semantic failure falsely reported. Once legitimate protection scope exists, malformed nested input remains an error within that profile.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+Selected metadata helper reuses canonical primitive span reader for tag, shortest ULEB128 and enclosing extent; charged inspection before each byte, prove exact complete top-level map and all child extents, use strict UTF8 visitor and bounded nonnegative Integer visitor. Return structural original-byte borrow only after full traversal. Check declared length against containing remaining extent without unchecked addition; accumulate bounded value with overflow flag while observing remaining charged prefix until stop/nonminimal/EOF; refuse bad shape on reached proof, grant denial before proof ResourceExhausted. No private decoded scalar or field result escapes prefix. Subsequent MapView/sequence iterators require new charged reads and may only visit previously checked original immutable spans. Existing G1-V scalar rejects tag09 unchanged.
+
+Controlling design references: [encoding.md](../../../docs/implementation/crates/encoding.md) · [22-canonical-value-profile-draft.md](../../../docs/design/22-canonical-value-profile-draft.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md) · [decoder.contract.md](decoder.contract.md) · [encoder.contract.md](encoder.contract.md) · [composite_encoding.contract.md](composite_encoding.contract.md) · [validation.contract.md](validation.contract.md) · [canonical.contract.md](canonical.contract.md) · [numeric_encoding.contract.md](numeric_encoding.contract.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md) · [20-format-and-wire-registries.md](../../../docs/implementation/20-format-and-wire-registries.md).
+
+**REQ-8359099BF0DB3E9A2016-R196-01.** Borrowed metadata decoder MUST prove exact complete child consumption and canonical lengths before returning structural map view.
+
+**TEST-8359099BF0DB3E9A2016-R196-01 (NotRun; verifies REQ-8359099BF0DB3E9A2016-R196-01).** HC0-03/04: truncate after length continuation, nonminimal length, malformed last child and grant stop before failing child, each appropriate reached disposition and no partial structural view.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation.
+
+**Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+New private verification source proposal: exact fuzz/fuzz_targets/schema_parse.rs relative ../../../fuzz/fuzz_targets/schema_parse.rs to crates/samueldb-encoding/src/decoder.rs as one private cfg(test)-only child under existing native d1c-id1 selected owner unit target. No standalone Cargo integration/fuzz target, dependency, production module, public export, changed previous ordinary graph or relocation. Preserve existing owner inline tests; exact independent future compiler path, owner role/feature closure, and P-SAFE unit graph must be confirmed; duplicate target or ordinary inclusion refuses. Keep previously approved fuzz package matrix unchanged: this is an Encoding-owner private unit child, not another Cargo fuzz feature.
+
+Controlling design references: [encoding.md](../../../docs/implementation/crates/encoding.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [BUILD.md](../../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [schema_parse.contract.md](../../../fuzz/fuzz_targets/schema_parse.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md).
+
+**REQ-8359099BF0DB3E9A2016-R197-01.** crates/samueldb-encoding/src/decoder.contract.md MUST admit exactly one new private child only under d1c-id1 cfg(test) for the stated named scope.
+
+**TEST-8359099BF0DB3E9A2016-R197-01 (NotRun; verifies REQ-8359099BF0DB3E9A2016-R197-01).** NotRun: inspect crates/samueldb-encoding/src/decoder.contract.md normal/selected test source units, verify fuzz/fuzz_targets/schema_parse.rs only as one private child. Reject duplicate external fuzz/fuzz_targets/schema_parse.rs target or ordinary inclusion.
+
+**Design handoff disposition:** Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun.
+
+**Remaining gate:** Generic raw schema grammar parser, schema DDL and SCHEMA-DRAFT1 migration authority remain distinct; typed descriptor validation beyond selected codec belongs to owner..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

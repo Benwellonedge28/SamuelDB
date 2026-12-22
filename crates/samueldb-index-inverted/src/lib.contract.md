@@ -3,8 +3,8 @@ document_id: "SDB-DOC-555072D1DC05EC931E9C"
 title: "Rust contract: crates/samueldb-index-inverted/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-index-inverted/src/lib.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/index-inverted.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-555072D1DC05EC931E9C-813FFB0E44","REQ-555072D1DC05EC931E9C-6D2BA34116","REQ-555072D1DC05EC931E9C-R153-01","REQ-555072D1DC05EC931E9C-R153-02"]
-test_ids: ["TEST-555072D1DC05EC931E9C-A2E94225D0","TEST-555072D1DC05EC931E9C-054E306228","TEST-555072D1DC05EC931E9C-65BCA1FC25","TEST-555072D1DC05EC931E9C-R153-01","TEST-555072D1DC05EC931E9C-R153-02"]
+requirement_ids: ["REQ-555072D1DC05EC931E9C-813FFB0E44","REQ-555072D1DC05EC931E9C-6D2BA34116","REQ-555072D1DC05EC931E9C-R153-01","REQ-555072D1DC05EC931E9C-R153-02","REQ-555072D1DC05EC931E9C-R193-01","REQ-555072D1DC05EC931E9C-R196-01","REQ-555072D1DC05EC931E9C-R197-01"]
+test_ids: ["TEST-555072D1DC05EC931E9C-A2E94225D0","TEST-555072D1DC05EC931E9C-054E306228","TEST-555072D1DC05EC931E9C-65BCA1FC25","TEST-555072D1DC05EC931E9C-R153-01","TEST-555072D1DC05EC931E9C-R153-02","TEST-555072D1DC05EC931E9C-R193-01","TEST-555072D1DC05EC931E9C-R196-01","TEST-555072D1DC05EC931E9C-R197-01"]
 referenced_requirement_ids: ["F46","P099"]
 prior_document_sha256: "efb0b9484c25d43bfa568722f249058fb275d0d72e443ce15653f923ce072f5c"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "b766231e6208e3d4e8d4e6337843ad4ab81260106922a4bb14cb1e27ac735f3b"
+prior_msds_document_sha256: "ddaa814c7be4cbbbcf120b982c5bda337fbc4b7cfe7c3cc7aea12d2ec582ddca"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-555072D1DC05EC931E9C-813FFB0E44","REQ-555072D1DC05EC931E9C-6D2BA34116"],"dependency":["TEST-555072D1DC05EC931E9C-65BCA1FC25"],"verification":["TEST-555072D1DC05EC931E9C-65BCA1FC25"]}}
-paired_requirement_tests: [{"requirement":"REQ-555072D1DC05EC931E9C-R153-01","test":"TEST-555072D1DC05EC931E9C-R153-01","status":"NotRun"},{"requirement":"REQ-555072D1DC05EC931E9C-R153-02","test":"TEST-555072D1DC05EC931E9C-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-555072D1DC05EC931E9C-R153-01","test":"TEST-555072D1DC05EC931E9C-R153-01","status":"NotRun"},{"requirement":"REQ-555072D1DC05EC931E9C-R153-02","test":"TEST-555072D1DC05EC931E9C-R153-02","status":"NotRun"},{"requirement":"REQ-555072D1DC05EC931E9C-R193-01","test":"TEST-555072D1DC05EC931E9C-R193-01","status":"NotRun"},{"requirement":"REQ-555072D1DC05EC931E9C-R196-01","test":"TEST-555072D1DC05EC931E9C-R196-01","status":"NotRun"},{"requirement":"REQ-555072D1DC05EC931E9C-R197-01","test":"TEST-555072D1DC05EC931E9C-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Approve tokenizer/analyzer registry, posting format, positions and visibility policy before activation."}
+r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
+approved_design_scopes: ["IX-INVERTED-F1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-index-inverted/src/lib.rs
@@ -228,3 +231,60 @@ Qualified existing candidate profile only; candidate evidence is not authoritati
 **Open before D4:** Exact source interfaces, dependency activation, codec/format qualification, and runtime evidence remain unimplemented or unverified; this does not activate the profile.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+The candidate producer consumes a qualified analyzer/version, indexed field identity, term-position semantics and original coverage cut. Preserve repeated occurrences when positional semantics require them, with stable row identity; analyzer changes demand separate build coverage. Existence or term frequency is not publicly exposed by candidate generation; query owner refines authorized candidates.
+
+Controlling design references: [index-inverted.md](../../../docs/implementation/crates/index-inverted.md) · [322-r048-query-index-contract.md](../../../docs/implementation/322-r048-query-index-contract.md) · [413-r070-online-index-deltas-and-reader-handoff.md](../../../docs/implementation/413-r070-online-index-deltas-and-reader-handoff.md) · [07-query-runtime-and-indexes.md](../../../docs/implementation/07-query-runtime-and-indexes.md).
+
+**REQ-555072D1DC05EC931E9C-R193-01.** Inverted candidate evidence MUST bind analyzer edition and occurrence/position semantics without substituting a different normalization.
+
+**TEST-555072D1DC05EC931E9C-R193-01 (NotRun; verifies REQ-555072D1DC05EC931E9C-R193-01).** Under identity tokenizer, doc D contains tokens [a,b,a] at positions 0,1,2. Positional feature must retain both a occurrences; an analyzer revision merging a with A cannot reuse prior postings as if same. No unauthorized document count.
+
+**Design handoff disposition:** Substantive design amendment; scoped D4 pending.
+
+**Remaining qualification gate:** Approve tokenizer/analyzer registry, posting format, positions and visibility policy before activation..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Immutable exact token postings: valid UTF8 Text split solely at ASCII whitespace bytes 09,0A,0B,0C,0D,20, no empty tokens, normalization, folding or stemming. ASCII delimiter never splits multibyte UTF8. Token ordinal zero-based checked native extent then physical u64, no semantic cap. Build sorted tuple (checked Text token,row ID,ordinal), exact raw byte comparison then row ID then position via charged stable insertion. Preserve repeated terms. Single exact term predicate nonempty Text with no delimiter; seek closed equal-key postings, all matched authorized row IDs/positions in order. No language guessing, phrase semantics, term counts outside admitted fixture or persistent postings.
+
+IX-*-F1 synthetic immutable candidate profiles: actual typed candidate index construction/retrieval on complete admitted in-memory original fixture source; no live provider, persistence, transaction maintenance, catalog activation, public query release or policy implementation. Each family independently selected. Scope=(source identity,tenant,relation,catalog/descriptor epoch,policy scope,original cut,generation), each identity exact owner-supplied fixture witness. Row identity nonzero private 16-byte identity separate from logical key. Expected complete row ID inventory separately supplied before family stage, exact comparison of independently supplied identities against complete observed records; reject duplicates/missing/additions after charged original enumeration, never infer empty from incomplete. Private IndexStage retains exact descriptor/generation and origin source borrow tied to lifetime; no new live lease. Current fixture policy/scope checked at admission and final candidate transfer; no live authority claim. Candidate result = complete private ordered list of row IDs, optionally positions/scores as named family plus exact origin/descriptor/cut witness. Candidate completeness only relative to declared fixture predicate; not public result, public row truth or actual database coverage. No fallback, automatic provider installation or cursor migration.
+
+Use existing RequestGrant, immutable borrowed inputs and measured retained tickets/charged backing. Exact same-domain Types comparators when admitted; Rational math only through a selected permitted Numeric edge. Checked extent/work, fallible measured capacity, no unchecked code or infallible allocating Clone. Validate scope/selector/cut/generation/descriptor and current stop before payload. Invalid semantic evidence only after charged complete observation; unsupported operation distinct from incomplete/corrupt proof; uninspected data gives only actual scoped refusal. Stage all private row IDs/keys/scores/positions separately charged; final whole result after origin proof and current grant; no partial prefix. Dispose each backing before refund, retain unresolved custody on uncertain cleanup. Stable exact comparisons, no fixed logical limit or host float. No live provider/cutover qualification.
+
+Graph: existing x86_64-unknown-linux-gnu edition2021 lib targets, default-off independent family selector ix-btree-f1/ix-hash-f1/ix-inverted-f1/ix-spatial-f1/ix-vector-f1 selects index-api local-fixture selector and existing g1-v default-off dependencies. Index API exact seven roles index,index_descriptor,index_error,index_key,index_provider,index_scan,lib; API→Types,Core,Resource,Error. Family one existing lib.rs; family→API,Types,Resource,Error; additional Encoding for B-tree/Hash and Numeric for Spatial/Vector only. Inherited closure Types→Core,Numeric,Registry,Error; Core→Error,Resource,Registry; Registry→Error,Resource; Numeric→Resource,Error; Resource→Error; Error→none. If Encoding selected Encoding→Types,Numeric,Resource,Platform,Error; Platform→Error,Resource. Existing G1-V roles Types9, Numeric13, Core11, Registry7, Resource8, Error7; B-tree/Hash add Encoding10,Platform6. API+family+55 dependencies=63, B-tree/Hash add16=79. No other role, source, dependency, proc-macro/dev/build/external edge or target. Private fixtures inside existing lib; no actual manifest or source, no build or runtime evidence.
+
+Controlling design references: [index-inverted.md](../../../docs/implementation/crates/index-inverted.md) · [index-api.md](../../../docs/implementation/crates/index-api.md) · [07-query-runtime-and-indexes.md](../../../docs/implementation/07-query-runtime-and-indexes.md) · [322-r048-query-index-contract.md](../../../docs/implementation/322-r048-query-index-contract.md) · [413-r070-online-index-deltas-and-reader-handoff.md](../../../docs/implementation/413-r070-online-index-deltas-and-reader-handoff.md) · [type_descriptor.contract.md](../../samueldb-types/src/type_descriptor.contract.md) · [reservation.contract.md](../../samueldb-resource/src/reservation.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [index.contract.md](../../samueldb-index-api/src/index.contract.md).
+
+**REQ-555072D1DC05EC931E9C-R196-01.** IX-INVERTED-F1 MUST build and retrieve actual complete original-fixture candidates under its named exact algorithm, no live effect.
+
+**TEST-555072D1DC05EC931E9C-R196-01 (NotRun; verifies REQ-555072D1DC05EC931E9C-R196-01).** II01 Text a b a yields a positions0,2, b1; uppercase A distinct; foreign analyzer refused. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate private exact fixture scope; owner approval pending.
+
+**Remaining gate:** Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-index-inverted/src/lib.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): IX-INVERTED-F1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [index-inverted.md](../../../docs/implementation/crates/index-inverted.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-555072D1DC05EC931E9C-R197-01.** Preserve exact approved role crates/samueldb-index-inverted/src/lib.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-555072D1DC05EC931E9C-R197-01 (NotRun; verifies REQ-555072D1DC05EC931E9C-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-index-inverted/src/lib.contract.md membership and scope IX-INVERTED-F1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

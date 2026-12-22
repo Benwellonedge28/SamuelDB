@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E956C6EA98A4FF049751"
 title: "Implementation contract: samueldb-config"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 5
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "config"
@@ -15,17 +15,19 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["core","resource","registry","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-E956C6EA98A4FF049751-R153-01","REQ-E956C6EA98A4FF049751-R153-02"]
-test_ids: ["TEST-E956C6EA98A4FF049751-EFF5EF978D","TEST-E956C6EA98A4FF049751-R153-01","TEST-E956C6EA98A4FF049751-R153-02"]
+requirement_ids: ["REQ-E956C6EA98A4FF049751-R153-01","REQ-E956C6EA98A4FF049751-R153-02","REQ-E956C6EA98A4FF049751-R194-01","REQ-E956C6EA98A4FF049751-R195-01"]
+test_ids: ["TEST-E956C6EA98A4FF049751-EFF5EF978D","TEST-E956C6EA98A4FF049751-R153-01","TEST-E956C6EA98A4FF049751-R153-02","TEST-E956C6EA98A4FF049751-R194-01","TEST-E956C6EA98A4FF049751-R195-01"]
 referenced_requirement_ids: ["F02"]
 prior_document_sha256: "41e498f8a4f166123c4ab1998279d7f9b56b76a6940f71c6c0ae8e7717be3a3d"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "3118fc121f7b150b1730ad6a4cd40ce64dcaf21dd60d966c47f9597da955f596"
+prior_msds_document_sha256: "c46056596e953e347a001373da48dd4e738b20f9077f308c1f938b34b6e1bf0a"
 coverage_review: {"role":"crate-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["TEST-E956C6EA98A4FF049751-EFF5EF978D"],"dependency":["TEST-E956C6EA98A4FF049751-EFF5EF978D"],"failure":["TEST-E956C6EA98A4FF049751-EFF5EF978D"],"verification":["TEST-E956C6EA98A4FF049751-EFF5EF978D"]}}
-paired_requirement_tests: [{"requirement":"REQ-E956C6EA98A4FF049751-R153-01","test":"TEST-E956C6EA98A4FF049751-R153-01","status":"NotRun"},{"requirement":"REQ-E956C6EA98A4FF049751-R153-02","test":"TEST-E956C6EA98A4FF049751-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E956C6EA98A4FF049751-R153-01","test":"TEST-E956C6EA98A4FF049751-R153-01","status":"NotRun"},{"requirement":"REQ-E956C6EA98A4FF049751-R153-02","test":"TEST-E956C6EA98A4FF049751-R153-02","status":"NotRun"},{"requirement":"REQ-E956C6EA98A4FF049751-R194-01","test":"TEST-E956C6EA98A4FF049751-R194-01","status":"NotRun"},{"requirement":"REQ-E956C6EA98A4FF049751-R195-01","test":"TEST-E956C6EA98A4FF049751-R195-01","status":"NotRun"}]
+r194_review: {"disposition":"CFG0-BUDGET-INSPECT D4 design candidate, owner approval pending; NotRun","remaining_gate":"Owner approval of CFG0-BUDGET-INSPECT design-only scope; actual source/build/runtime evidence NotRun."}
+r195_review: {"disposition":"CFG1-FIXTURE-TRANSITION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 ---
 
 # Implementation contract: samueldb-config
@@ -170,3 +172,46 @@ Config owns effective policy inputs, not registry/provider selection, migration,
 **Open before D4:** Concrete schema, CAS mechanism and admitted profile defaults remain implementation evidence requirements.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 194 — Scoped design closure
+
+### Inert default-off CFG0-BUDGET-INSPECT candidate
+
+Config implements its structured builder budget provenance as standalone scalar-only fixture using four existing source roles lib/config/defaults/validation. Exact fields, resolver order and report fixed in Doc367 scoped amendment and source contracts. Owns candidate inspection only, not runtime load/reload, authoritative effective snapshot or host measurement. Borrowed synthetic fixture only; immutable scalar report or local refusal only. No private runtime implementation or dependency used to manufacture proof. Core/resource/registry/error remain broader owner relationships and dependency ceiling, not selected dependencies here. Actual cross-package error authority remains Error owner. Resource alone admits actual budgets; these values cannot instantiate grant. Projection cannot bypass validation. No file, persistent identity, provider, protected release, networking, generation or EffectiveProfile. Any operational inspection needs distinct authority, approved scope and selected graph. Exact role closure in manifest amendment; acceptance across four roles covers defaults, precedence, validation and façade isolation. Loader/reload remain held because excluded.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [01-profiles-and-defaults.md](../01-profiles-and-defaults.md) · [367-r054-config-and-readiness-contract.md](../367-r054-config-and-readiness-contract.md) · [Cargo.toml.contract.md](../../../crates/samueldb-config/Cargo.toml.contract.md) · [config.contract.md](../../../crates/samueldb-config/src/config.contract.md) · [defaults.contract.md](../../../crates/samueldb-config/src/defaults.contract.md) · [validation.contract.md](../../../crates/samueldb-config/src/validation.contract.md) · [lib.contract.md](../../../crates/samueldb-config/src/lib.contract.md).
+
+**REQ-E956C6EA98A4FF049751-R194-01.** Owner MUST keep inert budget facts and runtime snapshots or permits disjoint, including type construction and dependency closure.
+
+**TEST-E956C6EA98A4FF049751-R194-01 (NotRun; verifies REQ-E956C6EA98A4FF049751-R194-01).** CFG0-OWN01 (proposed): inspect Both then attempt to use report as live EffectiveProfile, ConfigEpoch or grant; no constructor/conversion or owner call reachable. Loader/reload absent. Neither still rejects invalid cap. Broader scopes unselected.
+
+**Design handoff disposition:** CFG0-BUDGET-INSPECT D4 design candidate, owner approval pending; NotRun.
+
+**Remaining gate:** Owner approval of CFG0-BUDGET-INSPECT design-only scope; actual source/build/runtime evidence NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### CFG1-FIXTURE-TRANSITION — bounded typed load and volatile fixture reload
+
+This separate selection extends approved CFG0-BUDGET-INSPECT for a synthetic complete borrowed configuration document and one local fixture state transition. Does not implement real host path/read, file containment, runtime ConfigEpoch, EffectiveProfile, policy authority or provider activation. Exact local text subset of typed TOML: zero, one or two lines; each nonempty line exactly "data-memory-bytes = " or "active-operation-memory-bytes = " followed by canonical ASCII u64 decimal and LF (no CR, comments, whitespace/leading zero except "0", signed/decimal/fractional/string, alias or other key). Empty complete input inherits defaults. Input FixtureSource {bytes:&[u8], terminal:Complete|Interrupted|ReadError} synthetic immutable source state, explicit u64 byte allowance; terminal not real EOF proof. Reject noncomplete before parse; checked extent conversion and precharge full byte count; reject input > 2 lines as registry shape, any duplicate key separately rejected, unknown key/invalid literal ⇒ InvalidSyntax or UnsupportedField, checked multiply/add overflow ⇒ RangeOverflow. Single sequential byte scan, fixed prefix tests, no allocations; fixed local slots and 2-entry override buffer. Canonical decimal length >20 ⇒ RangeOverflow; checked multiply/add catches 20-digit value > u64::MAX; invalid digit/leading zero ⇒ InvalidSyntax first within its line. A complete line is parsed and validated in input order; duplicate recognized key rejected before interpreting its value when preceding valid line already owned that slot. No accepting a partial override map on any failure. Parser doesn't construct live snapshot. Valid typed deployment overrides handed to existing CFG0 with independently supplied typed host/session/operation values, Both projection. Broader loader formats and real filesystem provider held.
+
+FixtureState is local non-Clone authority holder containing generation:u64 and previous complete fixed report values, selected basis restricted CFG0BudgetR1. Initial state from explicit valid synthetic CFG0 inspection and chosen fixture generation. It is not actual ConfigEpoch, cannot enter runtime profile or grant. Copy previous report only as inert historical data. Plan(exact borrowed current generation and fixed previous report, privately examined immutable source bytes and other typed layers) -> Plan containing exact predecessor state identity by generation AND previous scalar report, new complete report; no effects. Candidate plan is owned non-copy/non-clone, private fields; no serialization, caller cannot forge it. Apply(&mut FixtureState, moved Plan) compares exact predecessor generation and report, increments generation via checked_add(1), then replaces fixed report and returns copied report/generation. On mismatch or overflow, no mutation; cleanup just scalars. Host exclusivity through &mut local state and no callbacks; no concurrent CAS, durable record, external delivery or ambiguous effect. Two equal-valued plans from same state compete sequentially; first wins increments generation once, second rejects stale. To avoid alias across separate fixture-state instances with equal values, Plan privately borrows an opaque fixture-instance lifetime marker (unique local bound token by provenance, not scalar contents) from constructor and apply operates on that same borrowed fixture instance. Use an existing local stack-owned nonzero-sized Marker fixture object (one private u8 field), private state constructor takes &'a mut Marker and consumes that exclusive borrow into a shared &'a Marker retained by non-clone State. The private Plan copies this same &'a Marker, not a reference to the mutable State (so &mut State remains available for Apply). Two concurrently live State instances cannot be constructed from same Marker because constructor needs exclusive borrow; no constructor accepts shared marker, and State does not expose it. Compare retained shared references via safe core::ptr::eq (not numeric addresses, serialized identities, or real persistent IDs). Distinct nonzero-sized simultaneously borrowed markers remain distinguishable; address reuse after all borrows end cannot reauthorize an old still-live Plan. No external callback, shared mutable object or heap allocation. No actual live snapshot generation could be forged by these values. All synchronous local; actual owner-mediated reload published via current authority still a separate held profile. No code or provider.
+
+
+ Proposed isolated default-off cfg1-fixture-transition feature. Exact selected existing source roles: loader.rs, reload.rs, lib.rs, config.rs, defaults.rs, validation.rs. Exact dependency graph: zero normal/dev/build dependencies. No extra targets, new paths, external packages, codegen or implicit default/all-features union. Existing native x86_64-unknown-linux-gnu host/target, edition2021 resolver2 and proposed Rust/Cargo 1.97.1 basis; actual toolchain/source/manifest/lock/unit graph/P-SAFE and same-source tests NotRun. This documents a candidate scope only; no existing scope or build activation changed. This selected feature includes the already approved cfg0-budget-inspect feature and its four exact roles, plus loader/reload only; original CFG0-alone graph and its scope remain unchanged.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../../crates/samueldb-config/Cargo.toml.contract.md) · [01-profiles-and-defaults.md](../01-profiles-and-defaults.md) · [367-r054-config-and-readiness-contract.md](../367-r054-config-and-readiness-contract.md) · [loader.contract.md](../../../crates/samueldb-config/src/loader.contract.md) · [reload.contract.md](../../../crates/samueldb-config/src/reload.contract.md) · [lib.contract.md](../../../crates/samueldb-config/src/lib.contract.md) · [config.contract.md](../../../crates/samueldb-config/src/config.contract.md) · [defaults.contract.md](../../../crates/samueldb-config/src/defaults.contract.md) · [validation.contract.md](../../../crates/samueldb-config/src/validation.contract.md).
+
+**REQ-E956C6EA98A4FF049751-R195-01.** Exact CFG1-FIXTURE-TRANSITION selected boundary MUST preserve its typed result authority and scope-defined validation, ordering and refusals without importing live capability.
+
+**TEST-E956C6EA98A4FF049751-R195-01 (NotRun; verifies REQ-E956C6EA98A4FF049751-R195-01).** CFG1-OWNER: complete zero-pair text parse to exact zero report, stage plan against gen7, apply once to8, reject second equal predecessor plan; foreign marker rejects. CFG0-only unchanged. NotRun.
+
+**Design handoff disposition:** CFG1-FIXTURE-TRANSITION scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

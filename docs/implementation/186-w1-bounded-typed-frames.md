@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D5952BB33E13D4A9B5EF"
 title: "W1: Bounded typed frames and stream lifecycle"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 194
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/186-w1-bounded-typed-frames"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: ["TEST-D5952BB33E13D4A9B5EF-1E71C31223"]
+requirement_ids: ["REQ-D5952BB33E13D4A9B5EF-R194-01"]
+test_ids: ["TEST-D5952BB33E13D4A9B5EF-1E71C31223","TEST-D5952BB33E13D4A9B5EF-R194-01"]
 referenced_requirement_ids: ["F17","F24","F25"]
 prior_document_sha256: "566496ad21b45f793f0c5ebac09d83805fa7290803109fb31fb3e0757c9ae23b"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "086c67ded266390198d1a8147b71e24851d64d1a6fb619cb42e0fdea7de0705a"
+prior_msds_document_sha256: "99a41ce0acd81dd2c236f571f3da42326184e604efef371636ce12b489a334f9"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"verification":["TEST-D5952BB33E13D4A9B5EF-1E71C31223"]}}
+paired_requirement_tests: [{"requirement":"REQ-D5952BB33E13D4A9B5EF-R194-01","test":"TEST-D5952BB33E13D4A9B5EF-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit","remaining_gate":"Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun"}
 ---
 
 # W1: Bounded typed frames and stream lifecycle
@@ -114,3 +116,20 @@ Open evidence-location review: interface, requirements, dependency, failure. A m
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 194 — Scoped design closure
+
+An independent exact-boundary structural inspection cell W1-INERT0 is proposed for immutable in-process synthetic byte slices only. It reuses 20-byte W1 header structure, zero flags, raw endian fields and the unambiguous Hello/Chosen kind numbers; checks full outer extent and returns a raw borrow without reading embedded values. Full ordered stream fragmentation, canonical CV1 payload parsing, credit transfer, mutation and session operations are outside this cell. The independent qualification contract defines exact work/extent precedence and golden bytes, not a new W1 wire profile or real transport claim.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [187-w1-independent-qualification.md](187-w1-independent-qualification.md) · [framing.contract.md](../../crates/samueldb-protocol/src/framing.contract.md) · [message.contract.md](../../crates/samueldb-protocol/src/message.contract.md).
+
+**REQ-D5952BB33E13D4A9B5EF-R194-01.** The exact-extent structural cell MUST not grant typed payload/fragmentation/credit qualification from successful raw framing inspection.
+
+**TEST-D5952BB33E13D4A9B5EF-R194-01 (NotRun; verifies REQ-D5952BB33E13D4A9B5EF-R194-01).** WI-01–03,06: raw payload abc and empty Chosen-shaped payload may pass structural check only, concatenated frames refused; no claimed CV1, network or StreamData conformance.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit.
+
+**Remaining gate:** Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

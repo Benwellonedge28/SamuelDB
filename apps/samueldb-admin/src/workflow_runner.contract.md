@@ -3,8 +3,8 @@ document_id: "SDB-DOC-949424BBB8A094127BAA"
 title: "Rust contract: apps/samueldb-admin/src/workflow_runner.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "apps/samueldb-admin/src/workflow_runner.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/cli.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-949424BBB8A094127BAA-813FFB0E44","REQ-949424BBB8A094127BAA-6D2BA34116","REQ-949424BBB8A094127BAA-R154-01","REQ-949424BBB8A094127BAA-R154-02"]
-test_ids: ["TEST-949424BBB8A094127BAA-A2E94225D0","TEST-949424BBB8A094127BAA-054E306228","TEST-949424BBB8A094127BAA-988B5DEC8E","TEST-949424BBB8A094127BAA-R154-01","TEST-949424BBB8A094127BAA-R154-02"]
+requirement_ids: ["REQ-949424BBB8A094127BAA-813FFB0E44","REQ-949424BBB8A094127BAA-6D2BA34116","REQ-949424BBB8A094127BAA-R154-01","REQ-949424BBB8A094127BAA-R154-02","REQ-949424BBB8A094127BAA-R193-01","REQ-949424BBB8A094127BAA-R196-01","REQ-949424BBB8A094127BAA-R197-01"]
+test_ids: ["TEST-949424BBB8A094127BAA-A2E94225D0","TEST-949424BBB8A094127BAA-054E306228","TEST-949424BBB8A094127BAA-988B5DEC8E","TEST-949424BBB8A094127BAA-R154-01","TEST-949424BBB8A094127BAA-R154-02","TEST-949424BBB8A094127BAA-R193-01","TEST-949424BBB8A094127BAA-R196-01","TEST-949424BBB8A094127BAA-R197-01"]
 referenced_requirement_ids: ["F67","P099"]
 prior_document_sha256: "07add9e5d2a13dc69625759a08ca27d3992aa16f63bbce5e2a9ab3b0ff0f3fe6"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "466ed7ce716e96eb9a8abf04a8bd591e1987388563d659a9c469de305a66088a"
+prior_msds_document_sha256: "f178264ee906a67fa38f1f6d4f6d1b2d01f739832bade68e34570151b68eef5f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-949424BBB8A094127BAA-813FFB0E44","REQ-949424BBB8A094127BAA-6D2BA34116"],"dependency":["TEST-949424BBB8A094127BAA-988B5DEC8E"],"verification":["TEST-949424BBB8A094127BAA-988B5DEC8E"]}}
-paired_requirement_tests: [{"requirement":"REQ-949424BBB8A094127BAA-R154-01","test":"TEST-949424BBB8A094127BAA-R154-01","status":"NotRun"},{"requirement":"REQ-949424BBB8A094127BAA-R154-02","test":"TEST-949424BBB8A094127BAA-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-949424BBB8A094127BAA-R154-01","test":"TEST-949424BBB8A094127BAA-R154-01","status":"NotRun"},{"requirement":"REQ-949424BBB8A094127BAA-R154-02","test":"TEST-949424BBB8A094127BAA-R154-02","status":"NotRun"},{"requirement":"REQ-949424BBB8A094127BAA-R193-01","test":"TEST-949424BBB8A094127BAA-R193-01","status":"NotRun"},{"requirement":"REQ-949424BBB8A094127BAA-R196-01","test":"TEST-949424BBB8A094127BAA-R196-01","status":"NotRun"},{"requirement":"REQ-949424BBB8A094127BAA-R197-01","test":"TEST-949424BBB8A094127BAA-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Durable job step encoding, workflow cursor publication protocol and owner fencing adapter remain undefined."}
+r196_review: {"disposition":"ADM0-WORKFLOW-PLAN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
+approved_design_scopes: ["ADM0-WORKFLOW-PLAN: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: apps/samueldb-admin/src/workflow_runner.rs
@@ -228,3 +231,54 @@ Workflow orchestration only; owner decides business effect and its receipt, no a
 **Open before D4:** Actual job persistence, outbox fencing and receipt correlation remain unexecuted.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Represent job progress as an owner-scoped step identity, expected predecessor cursor and lease epoch, not a mutable worker counter. A completed receipt can satisfy only the pending step whose approved effect identity it names; cursor advance is a separate fenced owner operation. A lost cursor update is resolved against its original update identity before the next step.
+
+Controlling design references: [cli.md](../../../docs/implementation/crates/cli.md) · [main.contract.md](main.contract.md) · [schema.contract.md](../../../crates/samueldb-cli/src/commands/schema.contract.md).
+
+**REQ-949424BBB8A094127BAA-R193-01.** A receipt for one step cannot consume any other cursor position, even under a current successor lease.
+
+**TEST-949424BBB8A094127BAA-R193-01 (NotRun; verifies REQ-949424BBB8A094127BAA-R193-01).** Step 4 receipt is confirmed; persist attempt to advance 4→5 loses reply. Restore with cursor 5 and the same receipt and check no new step-4 effect or second cursor advance; old lease also refuses.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Durable job step encoding, workflow cursor publication protocol and owner fencing adapter remain undefined..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Own fixed scalar workflow projection transition in ADM0: validate nonzero identity fields, step equals expected cursor, observed cursor and lease exact expected, original/observed op exact. Then NotSubmitted→ProposedDispatch; Pending/Unknown→ResolveOriginal; Committed→AdvanceProposal with checked successor; Aborted→KnownAborted. All proposals inert and owner must separately bind real authenticated state/receipt/CAS. No fallback, no receipt minting, no durable clock/lease. Fixed work, pure result.
+
+Controlling design references: [cli.md](../../../docs/implementation/crates/cli.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [main.contract.md](main.contract.md) · [197-scope-preserving-cli-rest.md](../../../docs/implementation/197-scope-preserving-cli-rest.md) · [retry.contract.md](../../../crates/samueldb-transaction/src/retry.contract.md).
+
+**REQ-949424BBB8A094127BAA-R196-01.** ADM0 runner MUST resolve uncertainty by original operation and never propose next cursor for stale lease or uncommitted/unknown effect.
+
+**TEST-949424BBB8A094127BAA-R196-01 (NotRun; verifies REQ-949424BBB8A094127BAA-R196-01).** ADM0-RUN: cursor4/step4 lease8 originalK9 committed ⇒ proposed5 with K9; Pending and Unknown ⇒ resolve K9; observed lease7 refuses; step=u64::MAX committed ⇒ overflow refusal, no advance.
+
+**Design handoff disposition:** ADM0-WORKFLOW-PLAN scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion apps/samueldb-admin/src/workflow_runner.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): ADM0-WORKFLOW-PLAN. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [cli.md](../../../docs/implementation/crates/cli.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-949424BBB8A094127BAA-R197-01.** Preserve exact approved role apps/samueldb-admin/src/workflow_runner.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-949424BBB8A094127BAA-R197-01 (NotRun; verifies REQ-949424BBB8A094127BAA-R197-01).** RV197-APPROVAL: compare exact apps/samueldb-admin/src/workflow_runner.contract.md membership and scope ADM0-WORKFLOW-PLAN with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

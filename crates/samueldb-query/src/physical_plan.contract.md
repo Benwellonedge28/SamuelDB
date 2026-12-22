@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F4A287E7343F356EB3D1"
 title: "Rust contract: crates/samueldb-query/src/physical_plan.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 192
+revision: 8
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/physical_plan.rs"
@@ -15,18 +15,19 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F4A287E7343F356EB3D1-813FFB0E44","REQ-F4A287E7343F356EB3D1-6D2BA34116","REQ-F4A287E7343F356EB3D1-R153-01","REQ-F4A287E7343F356EB3D1-R153-02","REQ-F4A287E7343F356EB3D1-R164-01","REQ-F4A287E7343F356EB3D1-R186-01","REQ-F4A287E7343F356EB3D1-R188-01","REQ-F4A287E7343F356EB3D1-R192-01"]
-test_ids: ["TEST-F4A287E7343F356EB3D1-A2E94225D0","TEST-F4A287E7343F356EB3D1-82B97136A0","TEST-F4A287E7343F356EB3D1-F61641013B","TEST-F4A287E7343F356EB3D1-R153-01","TEST-F4A287E7343F356EB3D1-R153-02","TEST-F4A287E7343F356EB3D1-R164-01","TEST-F4A287E7343F356EB3D1-R186-01","TEST-F4A287E7343F356EB3D1-R188-01","TEST-F4A287E7343F356EB3D1-R192-01"]
+requirement_ids: ["REQ-F4A287E7343F356EB3D1-813FFB0E44","REQ-F4A287E7343F356EB3D1-6D2BA34116","REQ-F4A287E7343F356EB3D1-R153-01","REQ-F4A287E7343F356EB3D1-R153-02","REQ-F4A287E7343F356EB3D1-R164-01","REQ-F4A287E7343F356EB3D1-R186-01","REQ-F4A287E7343F356EB3D1-R188-01","REQ-F4A287E7343F356EB3D1-R192-01","REQ-F4A287E7343F356EB3D1-R194-01"]
+test_ids: ["TEST-F4A287E7343F356EB3D1-A2E94225D0","TEST-F4A287E7343F356EB3D1-82B97136A0","TEST-F4A287E7343F356EB3D1-F61641013B","TEST-F4A287E7343F356EB3D1-R153-01","TEST-F4A287E7343F356EB3D1-R153-02","TEST-F4A287E7343F356EB3D1-R164-01","TEST-F4A287E7343F356EB3D1-R186-01","TEST-F4A287E7343F356EB3D1-R188-01","TEST-F4A287E7343F356EB3D1-R192-01","TEST-F4A287E7343F356EB3D1-R194-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
 prior_document_sha256: "5663006c1b0fb152aee432ffe83403be3b514cffb0a4d572c727d73b48b27868"
 source_revision: "Rev145"
-coverage_status: "Q0-ORDER1 approved design scope; no activation"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "346a4e92bfa76774939041b390415211af2b63081477925eff3c2fb5d253a191"
+prior_msds_document_sha256: "90ea5a2e38a87dc61c3cc06be696b936a7f0fad4b6dc1c0cff95349fec03a6ae"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-F4A287E7343F356EB3D1-813FFB0E44","REQ-F4A287E7343F356EB3D1-6D2BA34116"],"dependency":["TEST-F4A287E7343F356EB3D1-F61641013B"],"verification":["TEST-F4A287E7343F356EB3D1-F61641013B"]}}
-paired_requirement_tests: [{"requirement":"REQ-F4A287E7343F356EB3D1-R153-01","test":"TEST-F4A287E7343F356EB3D1-R153-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R153-02","test":"TEST-F4A287E7343F356EB3D1-R153-02","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R164-01","test":"TEST-F4A287E7343F356EB3D1-R164-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R186-01","test":"TEST-F4A287E7343F356EB3D1-R186-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R188-01","test":"TEST-F4A287E7343F356EB3D1-R188-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R192-01","test":"TEST-F4A287E7343F356EB3D1-R192-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F4A287E7343F356EB3D1-R153-01","test":"TEST-F4A287E7343F356EB3D1-R153-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R153-02","test":"TEST-F4A287E7343F356EB3D1-R153-02","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R164-01","test":"TEST-F4A287E7343F356EB3D1-R164-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R186-01","test":"TEST-F4A287E7343F356EB3D1-R186-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R188-01","test":"TEST-F4A287E7343F356EB3D1-R188-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R192-01","test":"TEST-F4A287E7343F356EB3D1-R192-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R194-01","test":"TEST-F4A287E7343F356EB3D1-R194-01","status":"NotRun"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
+r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 ---
 
 # Rust contract: crates/samueldb-query/src/physical_plan.rs
@@ -277,3 +278,20 @@ Controlling design references: [361-r053-query-implementation-handoff.md](../../
 **REQ-F4A287E7343F356EB3D1-R192-01.** The selected source role MUST preserve its approved Q0-ORDER1 scope without changing independent baseline behavior.
 
 **TEST-F4A287E7343F356EB3D1-R192-01 (NotRun; verifies REQ-F4A287E7343F356EB3D1-R192-01).** O-56: review selected source role against Doc361 and manifest; wider behavior or a hidden unapproved path fails scoped qualification, even when expected ordered rows agree.
+
+
+## Revision 194 — Scoped design closure
+
+K1 does not choose physical alternative; qualified native point path only, no optimization/index/provider fallback.
+
+Controlling design references: [query.md](../../../docs/implementation/crates/query.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [361-r053-query-implementation-handoff.md](../../../docs/implementation/361-r053-query-implementation-handoff.md) · [validation.contract.md](validation.contract.md) · [database.contract.md](../../samueldb-core/src/database.contract.md) · [transaction.contract.md](../../samueldb-transaction/src/transaction.contract.md) · [model.contract.md](../../samueldb-model/src/model.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md).
+
+**REQ-F4A287E7343F356EB3D1-R194-01.** The selected K1 role MUST enforce the stated boundary without authorizing wider execution or duplicate owner release.
+
+**TEST-F4A287E7343F356EB3D1-R194-01 (NotRun; verifies REQ-F4A287E7343F356EB3D1-R194-01).** Only range provider available cannot qualify K1.
+
+**Design handoff disposition:** SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure.
+
+**Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E392D3EF90BE4902D636"
 title: "Implementation contract: samueldb-platform"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 4
+package_revision: 196
 status: "draft"
 implementation_status: "not-assessed"
 component: "platform"
@@ -15,17 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["error","resource"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-E392D3EF90BE4902D636-R153-01","REQ-E392D3EF90BE4902D636-R153-02"]
-test_ids: ["TEST-E392D3EF90BE4902D636-EFF5EF978D","TEST-E392D3EF90BE4902D636-R153-01","TEST-E392D3EF90BE4902D636-R153-02"]
+requirement_ids: ["REQ-E392D3EF90BE4902D636-R153-01","REQ-E392D3EF90BE4902D636-R153-02","REQ-E392D3EF90BE4902D636-R196-01"]
+test_ids: ["TEST-E392D3EF90BE4902D636-EFF5EF978D","TEST-E392D3EF90BE4902D636-R153-01","TEST-E392D3EF90BE4902D636-R153-02","TEST-E392D3EF90BE4902D636-R196-01"]
 referenced_requirement_ids: ["F03","F09","F20","F50"]
 prior_document_sha256: "ca21e24b0b8de11209aa21605b217e77a5b9dac47615023e571daade447564e0"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "65b20cb18accc6bab6ee0345a818fd7a7f53cd8794f29d95285ea2decb42d626"
+prior_msds_document_sha256: "e743f95072c526cf037b85f361e21e808b103efef856270547a53463de0a169f"
 coverage_review: {"role":"crate-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["TEST-E392D3EF90BE4902D636-EFF5EF978D"],"dependency":["TEST-E392D3EF90BE4902D636-EFF5EF978D"],"failure":["TEST-E392D3EF90BE4902D636-EFF5EF978D"],"verification":["TEST-E392D3EF90BE4902D636-EFF5EF978D"]}}
-paired_requirement_tests: [{"requirement":"REQ-E392D3EF90BE4902D636-R153-01","test":"TEST-E392D3EF90BE4902D636-R153-01","status":"NotRun"},{"requirement":"REQ-E392D3EF90BE4902D636-R153-02","test":"TEST-E392D3EF90BE4902D636-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E392D3EF90BE4902D636-R153-01","test":"TEST-E392D3EF90BE4902D636-R153-01","status":"NotRun"},{"requirement":"REQ-E392D3EF90BE4902D636-R153-02","test":"TEST-E392D3EF90BE4902D636-R153-02","status":"NotRun"},{"requirement":"REQ-E392D3EF90BE4902D636-R196-01","test":"TEST-E392D3EF90BE4902D636-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"PLAT0-QUALIFIED-METADATA scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
 # Implementation contract: samueldb-platform
@@ -173,3 +174,29 @@ Platform is reusable primitive authority; core/composition negotiate lifecycle a
 **Open before D4:** Host-specific containment, sync, parity and resource safety evidence awaits implementation.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 196 — Candidate design closure
+
+### PLAT0-QUALIFIED-METADATA — parity selector/result comparison and bounded volatile channel accounting
+
+This cell defines reusable private platform metadata/credit mechanisms without creating a device driver, hardware/native kernel, actual network channel or wire protocol. Producer supplies typed qualified context facts; no external provider calls, no current trust or capabilities minted. Context fixed {operator:u64, operator_revision:u64, domain:u64, numeric_context:u64, target:[u8;32], provider_build:[u8;32], device_revision:u64, driver_revision:u64, capability:[u8;32]} exact tuple, opaque fingerprints supplied externally, not computed; IDs nonzero. Kernel selection candidate lists borrowed ordered PathFact{kind:Reference|Accelerated, context, qualified:Option<bool>, current:bool}. Requested kind explicit; actual reference context may differ in provider/device and has its own requested full tuple; no fallback selected by this function. Precharge n inspections; compare identity exactly to requested context, qualified=true/current true, kind exact. Zero matches Unqualified; more than one match Ambiguous; exactly one => candidate selected index (not executable handle). No unsupported kind/coercion. Actual device enabled separately.
+
+Parity observation: expected reference and device context independently supplied and matched to two observed results. Both must correspond to same exact operator/revision/domain/numeric context (device/provider tuple separately expected). OutputFacts = KnownSuccess(borrowed canonical bytes) | KnownFailure{class:u64,code:u64,typed_args:&[u64]} | Unavailable; canonicality and verified origin external prerequisite, bytes are not interpreted by Platform. Compare outcome discriminant, then full byte length/contents or all failure code/class/args, not driver messages. Precharge comparison extent from explicit u64 allowance with checked usize conversion, no allocation or partial output. Refuse unknown/mismatched context before examining results; exact equality => ParityObserved only; mismatch => QuarantineProposal for exact device context. Baseline choice distinct and optional: if request explicitly Optional, already computed independent reference result qualified and current release evidence matches exact context, mismatch may yield BaselineCandidate only; otherwise no result candidate. Cancellation true precedence before parity. No device execution, new fallback call, arithmetic approximation, public release or actual quarantine authority.
+
+Channel bookkeeping: standalone typed credit/receipt metadata state, not actual wire/transport. ChannelBasis {peer:u128,scope:u128,incarnation:u128,generation:u64}, nonzero IDs. Private non-clone state bound to exact basis, configured credit limit u64, used=0, and caller-owned fixed slice of Slot = Unused | Outstanding{operation:u128, charged:u64} | Resolved{operation:u128, charged:u64, terminal:Delivered|NotDelivered}; all initialized Unused. Resolved identities remain tombstones until this immutable channel generation is retired; never reuse a slot/operation inside the same generation, since a late ack could otherwise release a new debit. SendAdmission(basis,operation,charge>0): compare exact basis, open state, nonzero op, reject duplicate ID in any Outstanding or Resolved slot, find Unused slot, compare charge<=limit-used (checked), then commit scalar debit and insert exact record in one &mut state transition. Slot count is actual caller-supplied resource capacity, not protocol semantic cap. When Unused slots exhausted, new admission refuses; no tombstone eviction or operation ID reuse. Caller may separately retire a fully resolved generation through owner authority and establish a new independently admitted distinct basis; no reset within generation. Acknowledgement/close metadata: Ack(basis,operation,observed_terminal:Delivered|NotDelivered|Unknown): exact current open basis and outstanding ID; unknown retains debit/record; known delivery releases only original charge once with invariant used>=charge, replaces slot with matching Resolved tombstone; duplicate/unknown ID refuses, not credit again. Ack says transport only, no remote durable outcome. Close transitions open→closed with outstanding records retained (no release inferred by socket close); ResolveClosed accepts exact closed basis and known disposition per outstanding operation and reconciles charge once; new basis/new state distinct, original still holds uncertain credit until resolution/cleanup authority. Close idempotent local status, no automatic reconnect/retry or charge transfer. Whole private state exclusive &mut, no lock/callback, status outputs opaque metadata, no payload/frame bytes. Work bound explicit scan allowance >= slot_count per operation (checked conversion), bounded by supplied storage and checked sums, no heap/IO/scheduling. Resource/transport owners remain needed for live channel/receipts; no encoding assigned or public Error codes. Each selected module uses exact local typed outcomes; broad network/accelerator/processor profiles remain held.
+
+
+Separate explicit default-off plat0-qualified-metadata design-only cell. Select exactly existing source positions processor.rs, accelerator.rs, network.rs, lib.rs. Zero added normal/dev/build package dependency edges, external deps, macro/build scripts or foreign linkage; only safe core/std scalar/borrowed-memory operations within this cell, same-source tests. Native x86_64-unknown-linux-gnu, edition2021 resolver2, proposed Rust/Cargo 1.97.1 baseline of previous selected cells. No implicit all-features union, no actual manifest/lock/build or activation.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../../crates/samueldb-platform/Cargo.toml.contract.md) · [processor.contract.md](../../../crates/samueldb-platform/src/processor.contract.md) · [accelerator.contract.md](../../../crates/samueldb-platform/src/accelerator.contract.md) · [network.contract.md](../../../crates/samueldb-platform/src/network.contract.md) · [lib.contract.md](../../../crates/samueldb-platform/src/lib.contract.md) · [268-p010-precision-hardware-parity.md](../268-p010-precision-hardware-parity.md) · [196-sdk-opaque-operation-and-reconnect.md](../196-sdk-opaque-operation-and-reconnect.md).
+
+**REQ-E392D3EF90BE4902D636-R196-01.** PLAT0-QUALIFIED-METADATA owner MUST preserve exact private owner-input/output semantics and scope specified here; no effect authority inferred.
+
+**TEST-E392D3EF90BE4902D636-R196-01 (NotRun; verifies REQ-E392D3EF90BE4902D636-R196-01).** PLAT0-OWNER: context-qualified path selected, parity mismatch produces quarantine proposal, unknown/close retains debit until exact known original resolves; no actual device/network work.
+
+**Design handoff disposition:** PLAT0-QUALIFIED-METADATA scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C130B088A16523C5D222"
 title: "Rust contract: crates/samueldb-model/src/temporal_relationship.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/temporal_relationship.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C130B088A16523C5D222-9E73E878F3","REQ-C130B088A16523C5D222-53D0C7ED15","REQ-C130B088A16523C5D222-R153-01","REQ-C130B088A16523C5D222-R153-02","REQ-C130B088A16523C5D222-R165-01"]
-test_ids: ["TEST-C130B088A16523C5D222-2B1D6194EB","TEST-C130B088A16523C5D222-DCB9B47944","TEST-C130B088A16523C5D222-374CE85C3B","TEST-C130B088A16523C5D222-R153-01","TEST-C130B088A16523C5D222-R153-02","TEST-C130B088A16523C5D222-R165-01"]
+requirement_ids: ["REQ-C130B088A16523C5D222-9E73E878F3","REQ-C130B088A16523C5D222-53D0C7ED15","REQ-C130B088A16523C5D222-R153-01","REQ-C130B088A16523C5D222-R153-02","REQ-C130B088A16523C5D222-R165-01","REQ-C130B088A16523C5D222-R193-01","REQ-C130B088A16523C5D222-R195-01","REQ-C130B088A16523C5D222-R196-01"]
+test_ids: ["TEST-C130B088A16523C5D222-2B1D6194EB","TEST-C130B088A16523C5D222-DCB9B47944","TEST-C130B088A16523C5D222-374CE85C3B","TEST-C130B088A16523C5D222-R153-01","TEST-C130B088A16523C5D222-R153-02","TEST-C130B088A16523C5D222-R165-01","TEST-C130B088A16523C5D222-R193-01","TEST-C130B088A16523C5D222-R195-01","TEST-C130B088A16523C5D222-R196-01"]
 referenced_requirement_ids: ["F73","P036","P099"]
 prior_document_sha256: "b91d88064dea2d9134fded162218db34623ae3a90d07e1e1e53baae4da549178"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "f4e3e0dda8694f4a0b524c1318bef98c56cb60da882916f312419ac6205c0415"
+prior_msds_document_sha256: "94f974e3ff56e33c8cdf23fafda304571ca4cf9075295348fe9ef5a3c6795c5c"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-C130B088A16523C5D222-9E73E878F3","REQ-C130B088A16523C5D222-53D0C7ED15"],"dependency":["TEST-C130B088A16523C5D222-374CE85C3B"],"verification":["TEST-C130B088A16523C5D222-374CE85C3B"]}}
-paired_requirement_tests: [{"requirement":"REQ-C130B088A16523C5D222-R153-01","test":"TEST-C130B088A16523C5D222-R153-01","status":"NotRun"},{"requirement":"REQ-C130B088A16523C5D222-R153-02","test":"TEST-C130B088A16523C5D222-R153-02","status":"NotRun"},{"requirement":"REQ-C130B088A16523C5D222-R165-01","test":"TEST-C130B088A16523C5D222-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C130B088A16523C5D222-R153-01","test":"TEST-C130B088A16523C5D222-R153-01","status":"NotRun"},{"requirement":"REQ-C130B088A16523C5D222-R153-02","test":"TEST-C130B088A16523C5D222-R153-02","status":"NotRun"},{"requirement":"REQ-C130B088A16523C5D222-R165-01","test":"TEST-C130B088A16523C5D222-R165-01","status":"NotRun"},{"requirement":"REQ-C130B088A16523C5D222-R193-01","test":"TEST-C130B088A16523C5D222-R193-01","status":"NotRun"},{"requirement":"REQ-C130B088A16523C5D222-R195-01","test":"TEST-C130B088A16523C5D222-R195-01","status":"NotRun"},{"requirement":"REQ-C130B088A16523C5D222-R196-01","test":"TEST-C130B088A16523C5D222-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Versioned interval and historical transaction evidence qualification"}
+r195_review: {"disposition":"Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification","remaining_gate":"Explicit approval of exact MODEL-TEMP1-overlap-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
+approved_design_scopes: ["MODEL-TEMP1-overlap-pure: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-model/src/temporal_relationship.rs
@@ -253,3 +256,54 @@ Controlling design references: [118-sdl-bitemporal-and-clock-boundary.md](../../
 **TEST-C130B088A16523C5D222-R165-01 (NotRun; verifies REQ-C130B088A16523C5D222-R165-01).** NotRun: Correction moves valid interval [2,5) to [3,5) at recorded 20; lookup recorded 19 still sees [2,5), and unavailable recorded 19 refuses rather than uses 20.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Retain effective interval and recorded evidence independently. Adjacent half-open intervals meet but do not overlap; backdated replacement stages new recorded version rather than rewriting earlier history. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../docs/implementation/crates/model.md) · [236-p036-bitemporal-mutations.md](../../../docs/implementation/236-p036-bitemporal-mutations.md) · [49-audit-work-packages.md](../../../docs/implementation/49-audit-work-packages.md) · [F73.md](../../../docs/implementation/features/F73.md) · [RUST-CONTRACT-INDEX.md](../../../docs/implementation/RUST-CONTRACT-INDEX.md).
+
+**REQ-C130B088A16523C5D222-R193-01.** Retain effective interval and recorded evidence independently; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-C130B088A16523C5D222-R193-01 (NotRun; verifies REQ-C130B088A16523C5D222-R193-01).** [1,3) and [3,5) yield no overlap; a correction recorded later remains absent from prior snapshot.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Versioned interval and historical transaction evidence qualification.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Compute exact max-start/min-end for supplied edge and both endpoint versions and requested interval after matching identity and fixture recorded-cut/axis. Only strict lo<hi yields overlap; no historical source reads, no proof of continuous write constraint. Pure finite typed fixture operation, no actual authenticated database/view, catalog discovery, storage, provider, clock access, source mutation, transaction, durable receipt or output authority. Caller supplies a fully owned immutable fixture, explicit compatible descriptor/provenance and bounded work/retention grant; any scope evidence herein identifies only fixture origin, never authenticates live data. Check exact typed identities and checked host indexing; all backing/scratch allocations fallible and charged under original Resource custody via Core; no new allocator or direct dependency. Work exhaustion or malformed input discards private result; no partial output or guessed absence. Keep immutable source intact. No serialized ABI/physical layout. Actual implementation and runtime acceptance NotRun.
+
+Controlling design references: [model.md](../../../docs/implementation/crates/model.md) · [31-temporal-and-measurement-contexts.md](../../../docs/implementation/31-temporal-and-measurement-contexts.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md).
+
+**REQ-C130B088A16523C5D222-R195-01.** This temporal_relationship role MUST perform its exact fixture computation and retain the stated owner boundary, not infer authorization or completeness from unrelated evidence.
+
+**TEST-C130B088A16523C5D222-R195-01 (NotRun; verifies REQ-C130B088A16523C5D222-R195-01).** At one fixture cut edge[1,8), left[2,6), right[4,9), request[0,10) returns [4,6); right start=6 gives Disjoint; missing version or different recorded cut refuses. Actual acceptance NotRun.
+
+**Design handoff disposition:** Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification.
+
+**Remaining gate:** Explicit approval of exact MODEL-TEMP1-overlap-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-model/src/temporal_relationship.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): MODEL-TEMP1-overlap-pure. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-C130B088A16523C5D222-R196-01.** Preserve exact approved role crates/samueldb-model/src/temporal_relationship.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-C130B088A16523C5D222-R196-01 (NotRun; verifies REQ-C130B088A16523C5D222-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-model/src/temporal_relationship.contract.md membership and scope MODEL-TEMP1-overlap-pure with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

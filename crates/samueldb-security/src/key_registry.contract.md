@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8ACFD4FDAEB894FC2B7A"
 title: "Contract: crates/samueldb-security/src/key_registry.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 163
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-security/src/key_registry.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8ACFD4FDAEB894FC2B7A-R153-01","REQ-8ACFD4FDAEB894FC2B7A-R153-02","REQ-8ACFD4FDAEB894FC2B7A-R163-01"]
-test_ids: ["TEST-8ACFD4FDAEB894FC2B7A-44ED96C780","TEST-8ACFD4FDAEB894FC2B7A-9CEBE5D1FC","TEST-8ACFD4FDAEB894FC2B7A-R153-01","TEST-8ACFD4FDAEB894FC2B7A-R153-02","TEST-8ACFD4FDAEB894FC2B7A-R163-01"]
+requirement_ids: ["REQ-8ACFD4FDAEB894FC2B7A-R153-01","REQ-8ACFD4FDAEB894FC2B7A-R153-02","REQ-8ACFD4FDAEB894FC2B7A-R163-01","REQ-8ACFD4FDAEB894FC2B7A-R193-01","REQ-8ACFD4FDAEB894FC2B7A-R196-01","REQ-8ACFD4FDAEB894FC2B7A-R197-01"]
+test_ids: ["TEST-8ACFD4FDAEB894FC2B7A-44ED96C780","TEST-8ACFD4FDAEB894FC2B7A-9CEBE5D1FC","TEST-8ACFD4FDAEB894FC2B7A-R153-01","TEST-8ACFD4FDAEB894FC2B7A-R153-02","TEST-8ACFD4FDAEB894FC2B7A-R163-01","TEST-8ACFD4FDAEB894FC2B7A-R193-01","TEST-8ACFD4FDAEB894FC2B7A-R196-01","TEST-8ACFD4FDAEB894FC2B7A-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "232c525b2651148a658fb239fbb153d0de1877ae42e0a525e1d8f05d1e8a4ec4"
 source_revision: "Rev145"
-coverage_status: "R163 protected security/authority candidate reconciliation; exact composition and provider gate pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "9d2aeb8bdfcb429af12c48432d8b38eb5e3cb1cba7d73378f601d058aa0b0a2a"
+prior_msds_document_sha256: "3b3ab559654a8d42f4fd99dbccfbbc86654fb86170398e0e2da069f525771b21"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-8ACFD4FDAEB894FC2B7A-9CEBE5D1FC"],"verification":["TEST-8ACFD4FDAEB894FC2B7A-9CEBE5D1FC"]}}
-paired_requirement_tests: [{"requirement":"REQ-8ACFD4FDAEB894FC2B7A-R153-01","test":"TEST-8ACFD4FDAEB894FC2B7A-R153-01","status":"NotRun"},{"requirement":"REQ-8ACFD4FDAEB894FC2B7A-R153-02","test":"TEST-8ACFD4FDAEB894FC2B7A-R153-02","status":"NotRun"},{"requirement":"REQ-8ACFD4FDAEB894FC2B7A-R163-01","test":"TEST-8ACFD4FDAEB894FC2B7A-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8ACFD4FDAEB894FC2B7A-R153-01","test":"TEST-8ACFD4FDAEB894FC2B7A-R153-01","status":"NotRun"},{"requirement":"REQ-8ACFD4FDAEB894FC2B7A-R153-02","test":"TEST-8ACFD4FDAEB894FC2B7A-R153-02","status":"NotRun"},{"requirement":"REQ-8ACFD4FDAEB894FC2B7A-R163-01","test":"TEST-8ACFD4FDAEB894FC2B7A-R163-01","status":"NotRun"},{"requirement":"REQ-8ACFD4FDAEB894FC2B7A-R193-01","test":"TEST-8ACFD4FDAEB894FC2B7A-R193-01","status":"NotRun"},{"requirement":"REQ-8ACFD4FDAEB894FC2B7A-R196-01","test":"TEST-8ACFD4FDAEB894FC2B7A-R196-01","status":"NotRun"},{"requirement":"REQ-8ACFD4FDAEB894FC2B7A-R197-01","test":"TEST-8ACFD4FDAEB894FC2B7A-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact key registry inventory and dependency/retirement fence protocol."}
+r196_review: {"disposition":"KEY0-METADATA scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
+approved_design_scopes: ["KEY0-METADATA: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-security/src/key_registry.rs
@@ -230,3 +233,54 @@ Controlling design references: [169-p1r1-key-registry-and-rotation.md](../../../
 **TEST-8ACFD4FDAEB894FC2B7A-R163-01 (NotRun; verifies REQ-8ACFD4FDAEB894FC2B7A-R163-01).** NotRun: Check closure at generation 7 while a synthetic restore lease wins and advances the closure-visible state; the stale retirement loses. In the opposite order, the attempted late lease fails without custody access.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Track immutable version identity separately from alias and lifecycle state. Eligibility for retirement requires consistent dependency evidence and matching authoritative generation; unresolved pending leases block retirement without fabricating closure. Administrative alias updates do not change dependency bindings for existing protected records.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [key_management.contract.md](key_management.contract.md) · [retention.contract.md](../../samueldb-governance/src/retention.contract.md).
+
+**REQ-8ACFD4FDAEB894FC2B7A-R193-01.** Previously admitted old-generation dependency cannot be re-bound by alias rename.
+
+**TEST-8ACFD4FDAEB894FC2B7A-R193-01 (NotRun; verifies REQ-8ACFD4FDAEB894FC2B7A-R193-01).** Alias moves A→B; archive still depends on A and restore lease observation unresolved. A retirement refuses and B remains independent; no destructive operation inferred from current alias.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact key registry inventory and dependency/retirement fence protocol..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Own KEY0 immutable key registry transition proposals. Atomic two-record activation proposal matches tenant/domain/expected gen/epoch, exact distinct ActiveWrite predecessor and Pending successor and current independent qualification/approval; checked successor gen/epoch, both states change together, no actual commit. Retirement proposal from exact ReadOnly only with all seven proof classes CompleteZero (unknown or present blocks), checked authority generation; no destruction/unwrap/provider access. No actual writer/lease authority.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md) · [key_management.contract.md](key_management.contract.md) · [169-p1r1-key-registry-and-rotation.md](../../../docs/implementation/169-p1r1-key-registry-and-rotation.md) · [354-r052-protected-custody-evidence.md](../../../docs/implementation/354-r052-protected-custody-evidence.md) · [170-p1r1-authority-backup-and-restore.md](../../../docs/implementation/170-p1r1-authority-backup-and-restore.md).
+
+**REQ-8ACFD4FDAEB894FC2B7A-R196-01.** KEY0 key registry MUST produce only coupled generation/epoch rotation proposal or exact closed-dependency retirement proposal without destructive or actual activation effect.
+
+**TEST-8ACFD4FDAEB894FC2B7A-R196-01 (NotRun; verifies REQ-8ACFD4FDAEB894FC2B7A-R196-01).** KEY0-R: gen7 epoch4 predecessor ActiveWrite A/successor Pending B qualified+approved ⇒ proposed A ReadOnly,B ActiveWrite gen8 epoch5; same key/foreign domain stale; ReadOnly retirement with Unknown archive refuses, complete zero all seven yields Retired plan only; overflow refuses.
+
+**Design handoff disposition:** KEY0-METADATA scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-security/src/key_registry.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): KEY0-METADATA. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-8ACFD4FDAEB894FC2B7A-R197-01.** Preserve exact approved role crates/samueldb-security/src/key_registry.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-8ACFD4FDAEB894FC2B7A-R197-01 (NotRun; verifies REQ-8ACFD4FDAEB894FC2B7A-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-security/src/key_registry.contract.md membership and scope KEY0-METADATA with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

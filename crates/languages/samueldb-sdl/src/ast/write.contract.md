@@ -3,8 +3,8 @@ document_id: "SDB-DOC-22C35EB30E78154914C7"
 title: "Contract: crates/languages/samueldb-sdl/src/ast/write.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-sdl/src/ast/write.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-22C35EB30E78154914C7-R153-01","REQ-22C35EB30E78154914C7-R153-02"]
-test_ids: ["TEST-22C35EB30E78154914C7-F7A86C685F","TEST-22C35EB30E78154914C7-BED7DE933A","TEST-22C35EB30E78154914C7-0DE88809FB","TEST-22C35EB30E78154914C7-R153-01","TEST-22C35EB30E78154914C7-R153-02"]
+requirement_ids: ["REQ-22C35EB30E78154914C7-R153-01","REQ-22C35EB30E78154914C7-R153-02","REQ-22C35EB30E78154914C7-R193-01","REQ-22C35EB30E78154914C7-R195-01","REQ-22C35EB30E78154914C7-R196-01"]
+test_ids: ["TEST-22C35EB30E78154914C7-F7A86C685F","TEST-22C35EB30E78154914C7-BED7DE933A","TEST-22C35EB30E78154914C7-0DE88809FB","TEST-22C35EB30E78154914C7-R153-01","TEST-22C35EB30E78154914C7-R153-02","TEST-22C35EB30E78154914C7-R193-01","TEST-22C35EB30E78154914C7-R195-01","TEST-22C35EB30E78154914C7-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "d4e73049bfd680d0ebeb1323dc4c978e21f758cd1a18ce7ba797c4f416af025c"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "3f500d40c6f570852beee97d8626385fea2d6cb2e024b8ee5af86657962579b9"
+prior_msds_document_sha256: "bd6b050a8d397c4419150acce8b2bd165fd2537e4b605afd26303a527549c117"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-22C35EB30E78154914C7-0DE88809FB"],"verification":["TEST-22C35EB30E78154914C7-0DE88809FB"]}}
-paired_requirement_tests: [{"requirement":"REQ-22C35EB30E78154914C7-R153-01","test":"TEST-22C35EB30E78154914C7-R153-01","status":"NotRun"},{"requirement":"REQ-22C35EB30E78154914C7-R153-02","test":"TEST-22C35EB30E78154914C7-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-22C35EB30E78154914C7-R153-01","test":"TEST-22C35EB30E78154914C7-R153-01","status":"NotRun"},{"requirement":"REQ-22C35EB30E78154914C7-R153-02","test":"TEST-22C35EB30E78154914C7-R153-02","status":"NotRun"},{"requirement":"REQ-22C35EB30E78154914C7-R193-01","test":"TEST-22C35EB30E78154914C7-R193-01","status":"NotRun"},{"requirement":"REQ-22C35EB30E78154914C7-R195-01","test":"TEST-22C35EB30E78154914C7-R195-01","status":"NotRun"},{"requirement":"REQ-22C35EB30E78154914C7-R196-01","test":"TEST-22C35EB30E78154914C7-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"W1 grammar qualification and bound write semantics"}
+r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
+approved_design_scopes: ["SDL-W1-syntax: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/languages/samueldb-sdl/src/ast/write.rs
@@ -204,3 +207,54 @@ Restricted to the existing sdl owner contract and its selected admitted profile;
 **Open before D4:** Actual Safe Rust implementation, qualified build and execution evidence remain unavailable; no new public type or ABI is selected.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Preserve occurrence-specific source spans for each guard and assignment, including repeated textual target names. AST copies use fallible storage before appending ordered operation entries. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [112-sdl-w1-write-grammar-and-catalog.md](../../../../../docs/implementation/112-sdl-w1-write-grammar-and-catalog.md) · [52-safe-rust-and-contract-governance.md](../../../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../../../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [422-r091-paired-failure-and-release-review.md](../../../../../docs/implementation/422-r091-paired-failure-and-release-review.md).
+
+**REQ-22C35EB30E78154914C7-R193-01.** Preserve occurrence-specific source spans for each guard and assignment, including repeated textual target names; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-22C35EB30E78154914C7-R193-01 (NotRun; verifies REQ-22C35EB30E78154914C7-R193-01).** Two assignments on different lines preserve their distinct spans; malformed closing block exposes no valid partial AST to execution.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** W1 grammar qualification and bound write semantics.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+W1-syntax: write AST has private separate CreateCollection and TransactionBlock variants. Create stores ordered field declarations including lexical type and explicit nullability/key annotation. Block owns all mutation nodes in lexical order, each with original target/point/guard/assignment spans; no bound key, writer handle or effect identity. Capture complete block delimiters before releasing AST.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [112-sdl-w1-write-grammar-and-catalog.md](../../../../../docs/implementation/112-sdl-w1-write-grammar-and-catalog.md) · [106-sdl0-grammar-and-type-rules.md](../../../../../docs/implementation/106-sdl0-grammar-and-type-rules.md) · [105-sdl-foundation-and-workspace.md](../../../../../docs/implementation/105-sdl-foundation-and-workspace.md) · [107-sdl-universal-ir-and-authority.md](../../../../../docs/implementation/107-sdl-universal-ir-and-authority.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../samueldb-language-api/Cargo.toml.contract.md) · [write.contract.md](../parser/write.contract.md) · [write.contract.md](../../../samueldb-language-api/src/surface/write.contract.md).
+
+**REQ-22C35EB30E78154914C7-R195-01.** This role MUST produce only the complete profile-specific syntax/neutral artifact, preserving all explicit fields and independent refusal cases.
+
+**TEST-22C35EB30E78154914C7-R195-01 (NotRun; verifies REQ-22C35EB30E78154914C7-R195-01).** Parse TRANSACTION { DELETE FROM items WHERE id = INT "1"; } to one block with one Delete node and exact tagged key/point spans. Missing closing brace exposes no complete AST. Record node ownership and source extent; no transaction dispatch.
+
+**Design handoff disposition:** Narrow positive design candidate pending explicit scope approval; no runtime activation.
+
+**Remaining gate:** Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/languages/samueldb-sdl/src/ast/write.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): SDL-W1-syntax. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [343-r050-file-contract-readiness-gate.md](../../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-22C35EB30E78154914C7-R196-01.** Preserve exact approved role crates/languages/samueldb-sdl/src/ast/write.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-22C35EB30E78154914C7-R196-01 (NotRun; verifies REQ-22C35EB30E78154914C7-R196-01).** RV196-APPROVAL: compare exact crates/languages/samueldb-sdl/src/ast/write.contract.md membership and scope SDL-W1-syntax with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

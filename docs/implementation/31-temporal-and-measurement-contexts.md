@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D1EF48E99B3FC9055AF6"
 title: "Versioned temporal, calendar and measurement contexts"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/31-temporal-and-measurement-contexts"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: []
+requirement_ids: ["REQ-D1EF48E99B3FC9055AF6-R195-01"]
+test_ids: ["TEST-D1EF48E99B3FC9055AF6-R195-01"]
 referenced_requirement_ids: ["F68"]
 prior_document_sha256: "5b49bb4f52f1a5d35cef991dc70d949c24fa1d4663ace9419f3fe09bc4c2145a"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "9d9866161b993a237452f4f1aaa3547d23b3b12a2e72d5c97ff1e47f88e63ac5"
+prior_msds_document_sha256: "8615bb008ba7f08a7230a42b789ca06b0b5ead946ae7062ad693040d89903d87"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
+paired_requirement_tests: [{"requirement":"REQ-D1EF48E99B3FC9055AF6-R195-01","test":"TEST-D1EF48E99B3FC9055AF6-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification","remaining_gate":"Explicit approval of exact MODEL-TEMP1-overlap-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
 ---
 
 # Versioned temporal, calendar and measurement contexts
@@ -101,3 +103,24 @@ Open evidence-location review: interface, requirements, dependency, failure, ver
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+Pure finite typed fixture operation, no actual authenticated database/view, catalog discovery, storage, provider, clock access, source mutation, transaction, durable receipt or output authority. Caller supplies a fully owned immutable fixture, explicit compatible descriptor/provenance and bounded work/retention grant; any scope evidence herein identifies only fixture origin, never authenticates live data. Check exact typed identities and checked host indexing; all backing/scratch allocations fallible and charged under original Resource custody via Core; no new allocator or direct dependency. Work exhaustion or malformed input discards private result; no partial output or guessed absence. Keep immutable source intact. No serialized ABI/physical layout. Actual implementation and runtime acceptance NotRun.
+
+Pure versioned half-open interval intersection on fully supplied, exact Integer tick endpoints in the same explicitly declared axis context/version. Three already supplied inert version descriptors (edge and source/target endpoint) and one requested interval, all tagged with matching supplied fixture recorded-cut identity. Require endpoint identity matches edge linkage, each interval start<end (nonempty), exact same axis, and complete supplied interval facts; no actual history lookup, owner receipt, timezone or calendar semantics. Intersection lo=max(all starts), hi=min(all ends), output version-bound Overlap [lo,hi) iff lo<hi else known Disjoint for these supplied intervals only. No global historical coverage result from disjoint sample. Re-check all input context before arithmetic, preserve effective and recorded dimensions distinctly. Positive proof does not authorize mutation/continuous endpoint coverage or infer presence of absent versions. If any source version absent/uncertain or recorded basis mismatch, explicitly refuse (not Disjoint).
+
+Existing G1-V native Model thirteen library roles and 73 exact transitive dependency roles from approved SDL-K1-local retained. Add only the selected Model source positions temporal_relationship.rs under separate default-off model-temp1-overlap-pure selector. Model normal edges types/schema/catalog/core/error unchanged; original G1-V dependency profiles only, no new package, target, dev/build edge, direct numeric, Query/Transaction/provider/storage. No other optional model branch activated. Exact role list in scope register; actual resolved build NotRun.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../crates/samueldb-model/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-model/src/lib.contract.md) · [temporal_relationship.contract.md](../../crates/samueldb-model/src/temporal_relationship.contract.md).
+
+**REQ-D1EF48E99B3FC9055AF6-R195-01.** The MODEL-TEMP1-overlap-pure scope MUST implement the exact positive fixture algorithm, preserve typed context and expose no unqualified database or mutation result.
+
+**TEST-D1EF48E99B3FC9055AF6-R195-01 (NotRun; verifies REQ-D1EF48E99B3FC9055AF6-R195-01).** Edge [1,8), left [2,6), right [4,9), query [0,10) -> [4,6) under exact same fixture cut. Replace left by [2,4): Disjoint, not point interval. Different recorded basis or unknown endpoint -> refusal, not Disjoint. Governing acceptance compares complete typed artifact and all authority/resource negatives; actual tests NotRun.
+
+**Design handoff disposition:** Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification.
+
+**Remaining gate:** Explicit approval of exact MODEL-TEMP1-overlap-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

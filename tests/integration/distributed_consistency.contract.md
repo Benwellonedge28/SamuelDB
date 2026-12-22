@@ -3,8 +3,8 @@ document_id: "SDB-DOC-270549099392CEDA42F6"
 title: "Rust contract: tests/integration/distributed_consistency.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/distributed_consistency.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-270549099392CEDA42F6-813FFB0E44","REQ-270549099392CEDA42F6-6D2BA34116","REQ-270549099392CEDA42F6-R154-01","REQ-270549099392CEDA42F6-R154-02"]
-test_ids: ["TEST-270549099392CEDA42F6-A2E94225D0","TEST-270549099392CEDA42F6-A7E75369AE","TEST-270549099392CEDA42F6-D1764D4AC7","TEST-270549099392CEDA42F6-R154-01","TEST-270549099392CEDA42F6-R154-02"]
+requirement_ids: ["REQ-270549099392CEDA42F6-813FFB0E44","REQ-270549099392CEDA42F6-6D2BA34116","REQ-270549099392CEDA42F6-R154-01","REQ-270549099392CEDA42F6-R154-02","REQ-270549099392CEDA42F6-R193-01","REQ-270549099392CEDA42F6-R196-01","REQ-270549099392CEDA42F6-R197-01"]
+test_ids: ["TEST-270549099392CEDA42F6-A2E94225D0","TEST-270549099392CEDA42F6-A7E75369AE","TEST-270549099392CEDA42F6-D1764D4AC7","TEST-270549099392CEDA42F6-R154-01","TEST-270549099392CEDA42F6-R154-02","TEST-270549099392CEDA42F6-R193-01","TEST-270549099392CEDA42F6-R196-01","TEST-270549099392CEDA42F6-R197-01"]
 referenced_requirement_ids: ["F29","F31","F33","F77","P099"]
 prior_document_sha256: "043eab2e1d389ac30a434107d438c24ef4fb4fde5812bd0475c1719c10336685"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "451c33b254996bc6ea3eff9050fcf8171b511adc5917d806eae4af7cdcb8f1e3"
+prior_msds_document_sha256: "219bddc94c54ff12e958bc5b27e02d86b8a595e5b3e738af4a8321480fc498b8"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-270549099392CEDA42F6-813FFB0E44","REQ-270549099392CEDA42F6-6D2BA34116"],"dependency":["TEST-270549099392CEDA42F6-D1764D4AC7"],"verification":["TEST-270549099392CEDA42F6-D1764D4AC7"]}}
-paired_requirement_tests: [{"requirement":"REQ-270549099392CEDA42F6-R154-01","test":"TEST-270549099392CEDA42F6-R154-01","status":"NotRun"},{"requirement":"REQ-270549099392CEDA42F6-R154-02","test":"TEST-270549099392CEDA42F6-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-270549099392CEDA42F6-R154-01","test":"TEST-270549099392CEDA42F6-R154-01","status":"NotRun"},{"requirement":"REQ-270549099392CEDA42F6-R154-02","test":"TEST-270549099392CEDA42F6-R154-02","status":"NotRun"},{"requirement":"REQ-270549099392CEDA42F6-R193-01","test":"TEST-270549099392CEDA42F6-R193-01","status":"NotRun"},{"requirement":"REQ-270549099392CEDA42F6-R196-01","test":"TEST-270549099392CEDA42F6-R196-01","status":"NotRun"},{"requirement":"REQ-270549099392CEDA42F6-R197-01","test":"TEST-270549099392CEDA42F6-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified distributed read profile, cross-group frontier and membership proof."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"full distributed consistency/Strong read held."}
+approved_design_scopes: ["VERIFY-DISTRIBUTED_CONSISTENCY: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: tests/integration/distributed_consistency.rs
@@ -234,3 +237,54 @@ Scoped synthetic testkit fixture only; no production state or profile qualificat
 **Open before D4:** Concrete source interface, approved activation, and independent runtime evidence remain to be established. No maturity claim.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Independent cut oracle holds a vector of group position and membership generation. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [F29.md](../../docs/implementation/features/F29.md) · [F31.md](../../docs/implementation/features/F31.md) · [F33.md](../../docs/implementation/features/F33.md) · [F77.md](../../docs/implementation/features/F77.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md).
+
+**REQ-270549099392CEDA42F6-R193-01.** An incomparable multi-group frontier MUST not be silently advertised as one Strong/current scalar snapshot.
+
+**TEST-270549099392CEDA42F6-R193-01 (NotRun; verifies REQ-270549099392CEDA42F6-R193-01).** Given cut A=(g1:5,g2:1) and B=(g1:4,g2:2), neither dominates; query requiring common verified frontier cannot use max positions assembled from unrelated cuts. Minority Strong refuses; authorized stale output labeled with actual cut. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified distributed read profile, cross-group frontier and membership proof..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+DIST-CUT0 complete per-source coverage and pinned query-cut candidate. New independently proposed verification-only attachment: existing source tests/integration/distributed_consistency.rs as one private child module of crates/samueldb-distributed/src/lib.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector dist-cut0-reference (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/integration/distributed_consistency.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-distributed/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-distributed/src/lib.contract.md) · [275-p028-shard-split-merge.md](../../docs/implementation/275-p028-shard-split-merge.md).
+
+**REQ-270549099392CEDA42F6-R196-01.** Exact all-source vector MUST qualify only complete fixture candidate; partial source or unrelated cut cannot yield complete result.
+
+**TEST-270549099392CEDA42F6-R196-01 (NotRun; verifies REQ-270549099392CEDA42F6-R196-01).** NotRun: DC0-02 A expected40/B60, evidence A40/B59 cannot Fenced/Published; exact A40/B60 plus independent fixture markers gives candidate phase only. DC0-03 use complete matching source cut and terminal/drain markers to complete candidate, missing source cannot. Independent vector and phase oracle, no result rows/read authority. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** full distributed consistency/Strong read held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/distributed_consistency.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-DISTRIBUTED_CONSISTENCY. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-270549099392CEDA42F6-R197-01.** Preserve exact approved role tests/integration/distributed_consistency.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-270549099392CEDA42F6-R197-01 (NotRun; verifies REQ-270549099392CEDA42F6-R197-01).** RV197-APPROVAL: compare exact tests/integration/distributed_consistency.contract.md membership and scope VERIFY-DISTRIBUTED_CONSISTENCY with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-5F01142BE13027A3A4EB"
 title: "Rust contract: crates/samueldb-model/src/scientific/provenance.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/scientific/provenance.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-5F01142BE13027A3A4EB-9E73E878F3","REQ-5F01142BE13027A3A4EB-53D0C7ED15","REQ-5F01142BE13027A3A4EB-R153-01","REQ-5F01142BE13027A3A4EB-R153-02"]
-test_ids: ["TEST-5F01142BE13027A3A4EB-2B1D6194EB","TEST-5F01142BE13027A3A4EB-8E3B0DDDFA","TEST-5F01142BE13027A3A4EB-BBE9BE9E04","TEST-5F01142BE13027A3A4EB-R153-01","TEST-5F01142BE13027A3A4EB-R153-02"]
+requirement_ids: ["REQ-5F01142BE13027A3A4EB-9E73E878F3","REQ-5F01142BE13027A3A4EB-53D0C7ED15","REQ-5F01142BE13027A3A4EB-R153-01","REQ-5F01142BE13027A3A4EB-R153-02","REQ-5F01142BE13027A3A4EB-R193-01","REQ-5F01142BE13027A3A4EB-R196-01","REQ-5F01142BE13027A3A4EB-R197-01"]
+test_ids: ["TEST-5F01142BE13027A3A4EB-2B1D6194EB","TEST-5F01142BE13027A3A4EB-8E3B0DDDFA","TEST-5F01142BE13027A3A4EB-BBE9BE9E04","TEST-5F01142BE13027A3A4EB-R153-01","TEST-5F01142BE13027A3A4EB-R153-02","TEST-5F01142BE13027A3A4EB-R193-01","TEST-5F01142BE13027A3A4EB-R196-01","TEST-5F01142BE13027A3A4EB-R197-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P099"]
 prior_document_sha256: "c6f69d562f7124a89fc4fe242a1d0378e316741a8ad5f24e0a3f80861d343e2d"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c9fb69d328b23a27c8af0d8eed1e5eaf102c4413f9ef055a2bb3848cf9dfb200"
+prior_msds_document_sha256: "5d5353858e5244b34d8144508a41386b12e80e7137e42f5b2cfaac0ec82fa4a7"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-5F01142BE13027A3A4EB-9E73E878F3","REQ-5F01142BE13027A3A4EB-53D0C7ED15"],"dependency":["TEST-5F01142BE13027A3A4EB-BBE9BE9E04"],"verification":["TEST-5F01142BE13027A3A4EB-BBE9BE9E04"]}}
-paired_requirement_tests: [{"requirement":"REQ-5F01142BE13027A3A4EB-R153-01","test":"TEST-5F01142BE13027A3A4EB-R153-01","status":"NotRun"},{"requirement":"REQ-5F01142BE13027A3A4EB-R153-02","test":"TEST-5F01142BE13027A3A4EB-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-5F01142BE13027A3A4EB-R153-01","test":"TEST-5F01142BE13027A3A4EB-R153-01","status":"NotRun"},{"requirement":"REQ-5F01142BE13027A3A4EB-R153-02","test":"TEST-5F01142BE13027A3A4EB-R153-02","status":"NotRun"},{"requirement":"REQ-5F01142BE13027A3A4EB-R193-01","test":"TEST-5F01142BE13027A3A4EB-R193-01","status":"NotRun"},{"requirement":"REQ-5F01142BE13027A3A4EB-R196-01","test":"TEST-5F01142BE13027A3A4EB-R196-01","status":"NotRun"},{"requirement":"REQ-5F01142BE13027A3A4EB-R197-01","test":"TEST-5F01142BE13027A3A4EB-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Provenance source registry, owner receipt and disclosure policy"}
+r196_review: {"disposition":"Positive narrow typed synthetic scope candidate; no live authority","remaining_gate":"Owner approval of exact MODEL-SCI1-observation-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded."}
+approved_design_scopes: ["MODEL-SCI1-observation-pure: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-model/src/scientific/provenance.rs
@@ -250,3 +253,54 @@ Later SCI-OBS1. Existing capability and owner gates remain controlling.
 **Open before D4:** Exact paired acceptance, qualified caller/profile evidence and source conformance remain unverified. Implementation must establish scoped source lineage, role and owner receipt evidence under the existing owner contract; fixtures remain NotRun.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Record exact source version, scope and authorized operation receipt as independent provenance fields; absence of source evidence is not a synthetic digest. Expose only permitted subset. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [152-sdl-tensor1-fixtures-and-paths.md](../../../../docs/implementation/152-sdl-tensor1-fixtures-and-paths.md) · [F15.md](../../../../docs/implementation/features/F15.md) · [F16.md](../../../../docs/implementation/features/F16.md) · [F38.md](../../../../docs/implementation/features/F38.md).
+
+**REQ-5F01142BE13027A3A4EB-R193-01.** Record exact source version, scope and authorized operation receipt as independent provenance fields; absence of source evidence is not a synthetic digest; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-5F01142BE13027A3A4EB-R193-01 (NotRun; verifies REQ-5F01142BE13027A3A4EB-R193-01).** Same source label and digest from another tenant cannot satisfy scoped provenance lookup or reveal its existence.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Provenance source registry, owner receipt and disclosure policy.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Validate explicitly supplied inert source ID/epoch, sequence, role and source artifact metadata association to exact candidate observation, preserve measured/simulated/derived distinct even if numeric bytes equal. No receipt or digest proof. Positive synthetic fully supplied immutable fixture validation or proposal only. Exact typed descriptor and checked resource grant, no actual authorization, provider, source read, transaction, digest authentication, simulator, actuator or public effect. Validate all required fixture input and preserve exact owner typed scalar/context and stable identities; immutable source, fallible bounded output/scratch charged through existing Core-mediated original Resource custody; refusal on malformed, incompatible, omitted required evidence or work failure. Actual source/build/runtime NotRun.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [302-p095-scientific-observations.md](../../../../docs/implementation/302-p095-scientific-observations.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [lib.contract.md](../lib.contract.md) · [dataset.contract.md](dataset.contract.md) · [measurement.contract.md](measurement.contract.md) · [mod.contract.md](mod.contract.md) · [311-distributed-and-science-evidence-reconciliation.md](../../../../docs/implementation/311-distributed-and-science-evidence-reconciliation.md).
+
+**REQ-5F01142BE13027A3A4EB-R196-01.** The scientific/provenance role MUST implement its exact positive fixture contract while excluding live authority.
+
+**TEST-5F01142BE13027A3A4EB-R196-01 (NotRun; verifies REQ-5F01142BE13027A3A4EB-R196-01).** Equal measured/simulated 3/2 candidates keep separate roles; mismatched source identity/epoch refuses, digest alone authenticates neither. Actual verification NotRun.
+
+**Design handoff disposition:** Positive narrow typed synthetic scope candidate; no live authority.
+
+**Remaining gate:** Owner approval of exact MODEL-SCI1-observation-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-model/src/scientific/provenance.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): MODEL-SCI1-observation-pure. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-5F01142BE13027A3A4EB-R197-01.** Preserve exact approved role crates/samueldb-model/src/scientific/provenance.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-5F01142BE13027A3A4EB-R197-01 (NotRun; verifies REQ-5F01142BE13027A3A4EB-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-model/src/scientific/provenance.contract.md membership and scope MODEL-SCI1-observation-pure with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

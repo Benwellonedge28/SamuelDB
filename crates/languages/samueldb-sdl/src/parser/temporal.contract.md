@@ -3,8 +3,8 @@ document_id: "SDB-DOC-DC1930577E7CFADB8DC5"
 title: "Contract: crates/languages/samueldb-sdl/src/parser/temporal.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-sdl/src/parser/temporal.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-DC1930577E7CFADB8DC5-R153-01","REQ-DC1930577E7CFADB8DC5-R153-02"]
-test_ids: ["TEST-DC1930577E7CFADB8DC5-F7A86C685F","TEST-DC1930577E7CFADB8DC5-1F73B83A05","TEST-DC1930577E7CFADB8DC5-9CE2CBE0A0","TEST-DC1930577E7CFADB8DC5-R153-01","TEST-DC1930577E7CFADB8DC5-R153-02"]
+requirement_ids: ["REQ-DC1930577E7CFADB8DC5-R153-01","REQ-DC1930577E7CFADB8DC5-R153-02","REQ-DC1930577E7CFADB8DC5-R193-01","REQ-DC1930577E7CFADB8DC5-R195-01","REQ-DC1930577E7CFADB8DC5-R196-01"]
+test_ids: ["TEST-DC1930577E7CFADB8DC5-F7A86C685F","TEST-DC1930577E7CFADB8DC5-1F73B83A05","TEST-DC1930577E7CFADB8DC5-9CE2CBE0A0","TEST-DC1930577E7CFADB8DC5-R153-01","TEST-DC1930577E7CFADB8DC5-R153-02","TEST-DC1930577E7CFADB8DC5-R193-01","TEST-DC1930577E7CFADB8DC5-R195-01","TEST-DC1930577E7CFADB8DC5-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "e846649f290ca0e2e38d24f2fd828cb1222beb7b19fa2ba1d711d260b3f85bc6"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "734797896063f0a88401f5007619221a91fccbaa2f130cd0e94c5892a7481ffd"
+prior_msds_document_sha256: "aad0246cc1791b45209a5a822949c1260d6c22e74209669357bfeaf673df2fe4"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-DC1930577E7CFADB8DC5-9CE2CBE0A0"],"verification":["TEST-DC1930577E7CFADB8DC5-9CE2CBE0A0"]}}
-paired_requirement_tests: [{"requirement":"REQ-DC1930577E7CFADB8DC5-R153-01","test":"TEST-DC1930577E7CFADB8DC5-R153-01","status":"NotRun"},{"requirement":"REQ-DC1930577E7CFADB8DC5-R153-02","test":"TEST-DC1930577E7CFADB8DC5-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DC1930577E7CFADB8DC5-R153-01","test":"TEST-DC1930577E7CFADB8DC5-R153-01","status":"NotRun"},{"requirement":"REQ-DC1930577E7CFADB8DC5-R153-02","test":"TEST-DC1930577E7CFADB8DC5-R153-02","status":"NotRun"},{"requirement":"REQ-DC1930577E7CFADB8DC5-R193-01","test":"TEST-DC1930577E7CFADB8DC5-R193-01","status":"NotRun"},{"requirement":"REQ-DC1930577E7CFADB8DC5-R195-01","test":"TEST-DC1930577E7CFADB8DC5-R195-01","status":"NotRun"},{"requirement":"REQ-DC1930577E7CFADB8DC5-R196-01","test":"TEST-DC1930577E7CFADB8DC5-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"T1 sealed history binding and selected parser"}
+r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
+approved_design_scopes: ["SDL-T1-syntax: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/languages/samueldb-sdl/src/parser/temporal.rs
@@ -219,3 +222,56 @@ Restricted to the existing sdl owner contract and its selected admitted profile;
 **Open before D4:** Actual Safe Rust implementation, qualified build and execution evidence remain unavailable; no new public type or ABI is selected.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Parse BASE, COMMIT and TERMINAL alternatives without sharing integer and cursor-slot syntax. No live SELECT fallback after malformed AS OF suffix. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [116-sdl-t1-historical-query-profile.md](../../../../../docs/implementation/116-sdl-t1-historical-query-profile.md) · [52-safe-rust-and-contract-governance.md](../../../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../../../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [421-r090-paired-interface-boundary-review.md](../../../../../docs/implementation/421-r090-paired-interface-boundary-review.md).
+
+**REQ-DC1930577E7CFADB8DC5-R193-01.** Parse BASE, COMMIT and TERMINAL alternatives without sharing integer and cursor-slot syntax; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-DC1930577E7CFADB8DC5-R193-01 (NotRun; verifies REQ-DC1930577E7CFADB8DC5-R193-01).** A valid SELECT prefix with incomplete AS OF TERMINAL is rejected before current or historical read.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** T1 sealed history binding and selected parser.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+SDL-T1-syntax: Standalone positive inert library subcell, not a database capability. Consume explicit edition 0.1 + chosen named syntax-profile selector and one exact UTF-8 source under admitted parse/source/output/work budget. Use existing one SDL lexer/parser; accept ASCII whitespace, case folding of keywords/bare identifiers and exact doubled delimiter quoted tokens per Doc106; parameter names case-sensitive. Validate grammar and EOF, hold candidate privately until complete; no fallback to another grammar or partial prefix. Use typed discriminated syntax records, original byte spans and lexical parameter occurrences; lower to one neutral unbound request under existing language-api owner; no model values/host typed arguments bound by syntax, no descriptor, provider, policy, receipt, cursor or result authority. AST/neutral output preserves lexical kind, explicit optionality and source provenance. Separate source/token/AST/output backing and charged caller scope; checked/fallible storage, no partial output when resource/cancel/refusal; no semantic count limit. Actual selected syntax-only crate graph, source code and fixtures remain NotRun. Retain BASE, positive canonical COMMIT position and TERMINAL named cursor reference as disjoint tags. Preserve projection, scalar predicate, optional explicit order and cap as syntax only. COMMIT 0, timestamp clause, raw offset, unqualified latest or write forbidden. No cursor verification or history lookup. Role-specific: Own selected grammar parse and EOF sealing; lower through existing shared role.
+
+Specific parser observation: return only this profile’s sealed syntax candidate after the terminal token/EOF. Verify each grammar-specific atom and original UTF-8 byte span before lowering; no typed binding performed here.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [116-sdl-t1-historical-query-profile.md](../../../../../docs/implementation/116-sdl-t1-historical-query-profile.md) · [106-sdl0-grammar-and-type-rules.md](../../../../../docs/implementation/106-sdl0-grammar-and-type-rules.md) · [105-sdl-foundation-and-workspace.md](../../../../../docs/implementation/105-sdl-foundation-and-workspace.md) · [107-sdl-universal-ir-and-authority.md](../../../../../docs/implementation/107-sdl-universal-ir-and-authority.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../samueldb-language-api/Cargo.toml.contract.md) · [temporal.contract.md](../../../samueldb-language-api/src/surface/temporal.contract.md).
+
+**REQ-DC1930577E7CFADB8DC5-R195-01.** This role MUST produce only the complete profile-specific syntax/neutral artifact, preserving all explicit fields and independent refusal cases.
+
+**TEST-DC1930577E7CFADB8DC5-R195-01 (NotRun; verifies REQ-DC1930577E7CFADB8DC5-R195-01).** Parser temporal: Positive parse FROM items AS OF TERMINAL $cut SELECT id; verify the complete neutral discriminant, ordered fields/roles/tagged atoms and full EOF provenance. Independent example FROM items AS OF COMMIT 2 SELECT id; negative FROM items AS OF COMMIT 0 SELECT id; append another statement to positive and require no neutral result or effect. Same positive with insufficient final neutral-buffer grant yields refusal and no partial output. NotRun. Capture exactly one selected parser dispatch, original token extent/spans and complete syntax node discriminant on the positive case; illegal suffix produces zero sealed nodes.
+
+**Design handoff disposition:** Narrow positive design candidate pending explicit scope approval; no runtime activation.
+
+**Remaining gate:** Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/languages/samueldb-sdl/src/parser/temporal.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): SDL-T1-syntax. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [343-r050-file-contract-readiness-gate.md](../../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-DC1930577E7CFADB8DC5-R196-01.** Preserve exact approved role crates/languages/samueldb-sdl/src/parser/temporal.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-DC1930577E7CFADB8DC5-R196-01 (NotRun; verifies REQ-DC1930577E7CFADB8DC5-R196-01).** RV196-APPROVAL: compare exact crates/languages/samueldb-sdl/src/parser/temporal.contract.md membership and scope SDL-T1-syntax with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C9EB756AA1F028C597D4"
 title: "Rust contract: crates/samueldb-numeric/src/bigrational.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 172
+revision: 6
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/bigrational.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C9EB756AA1F028C597D4-813FFB0E44","REQ-C9EB756AA1F028C597D4-6D2BA34116","REQ-C9EB756AA1F028C597D4-R148-01","REQ-C9EB756AA1F028C597D4-R148-02","REQ-C9EB756AA1F028C597D4-R158-01","REQ-C9EB756AA1F028C597D4-R171-01","REQ-C9EB756AA1F028C597D4-R172-01"]
-test_ids: ["TEST-C9EB756AA1F028C597D4-A2E94225D0","TEST-C9EB756AA1F028C597D4-8DBAC4B228","TEST-C9EB756AA1F028C597D4-36E14C9B42","TEST-C9EB756AA1F028C597D4-R148-01","TEST-C9EB756AA1F028C597D4-R148-02","TEST-C9EB756AA1F028C597D4-R158-01","TEST-C9EB756AA1F028C597D4-R171-01","TEST-C9EB756AA1F028C597D4-R172-01"]
+requirement_ids: ["REQ-C9EB756AA1F028C597D4-813FFB0E44","REQ-C9EB756AA1F028C597D4-6D2BA34116","REQ-C9EB756AA1F028C597D4-R148-01","REQ-C9EB756AA1F028C597D4-R148-02","REQ-C9EB756AA1F028C597D4-R158-01","REQ-C9EB756AA1F028C597D4-R171-01","REQ-C9EB756AA1F028C597D4-R172-01","REQ-C9EB756AA1F028C597D4-R194-01"]
+test_ids: ["TEST-C9EB756AA1F028C597D4-A2E94225D0","TEST-C9EB756AA1F028C597D4-8DBAC4B228","TEST-C9EB756AA1F028C597D4-36E14C9B42","TEST-C9EB756AA1F028C597D4-R148-01","TEST-C9EB756AA1F028C597D4-R148-02","TEST-C9EB756AA1F028C597D4-R158-01","TEST-C9EB756AA1F028C597D4-R171-01","TEST-C9EB756AA1F028C597D4-R172-01","TEST-C9EB756AA1F028C597D4-R194-01"]
 referenced_requirement_ids: ["F07","P004","P099"]
 prior_document_sha256: "9cbaca3e0cac8bca613c0a7fde978fa40e1e170482984e8dae1a30e50e698156"
 source_revision: "Rev145"
-coverage_status: "R172 GROUP0 typed Integer grouped design; actual runtime NotRun"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "00e7a456808e549f0a4c25ef35b28202df5d02c7c2e757cb62be211a9ef0bc21"
-paired_requirement_tests: [{"requirement":"REQ-C9EB756AA1F028C597D4-R148-01","test":"TEST-C9EB756AA1F028C597D4-R148-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R148-02","test":"TEST-C9EB756AA1F028C597D4-R148-02","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R158-01","test":"TEST-C9EB756AA1F028C597D4-R158-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R171-01","test":"TEST-C9EB756AA1F028C597D4-R171-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R172-01","test":"TEST-C9EB756AA1F028C597D4-R172-01","status":"NotRun"}]
+prior_msds_document_sha256: "69a09d1edb56e0c828f4a124e410cbec9ffecb5360b8fa05ca1c0535218af58e"
+paired_requirement_tests: [{"requirement":"REQ-C9EB756AA1F028C597D4-R148-01","test":"TEST-C9EB756AA1F028C597D4-R148-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R148-02","test":"TEST-C9EB756AA1F028C597D4-R148-02","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R158-01","test":"TEST-C9EB756AA1F028C597D4-R158-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R171-01","test":"TEST-C9EB756AA1F028C597D4-R171-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R172-01","test":"TEST-C9EB756AA1F028C597D4-R172-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R194-01","test":"TEST-C9EB756AA1F028C597D4-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 ---
 
 # Rust contract: crates/samueldb-numeric/src/bigrational.rs
@@ -292,3 +293,22 @@ Controlling design references: [86-g1v-exact-numeric-kernels.md](../../../docs/i
 **TEST-C9EB756AA1F028C597D4-R172-01 (NotRun; verifies REQ-C9EB756AA1F028C597D4-R172-01).** NotRun: With synthetic canonical fractions 1/101,1/103,−1/101,−1/103, refuse an intentionally denied denominator product/reduction budget at the second prefix although full sum is zero. Under adequate grant obtain canonical present 0/1. Neither case activates Rational SUM in GROUP0.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 194 — Scoped design closure
+
+Three mutually exclusive, separately proposed native mathematical cells: RND-Q1 (private quotient decision), CRAT-LOCAL1 (Numeric-local exact complex rational), IRAT-LOCAL1 (Numeric-local finite rational intervals). No public extension of Types, Query, SDL, SQL, CV1, AP1, persistent storage or default G1-V. Reuse existing private canonical BigInt/BigRational and resource/error-owned types; no foreign FFI, no new file, dependency, provider, code string or wire tag. Owner approval is required for each candidate. Build/runtime NotRun.
+
+Candidate leaf borrows this same private canonical Rational owner. Its sign/zero inspection checks canonical numerator; negative copy reverses nonzero numerator sign with new charge and independently copied positive denominator. Normalized 0/1 copy never substitutes integer zero and cannot discard denominator storage accounting. No stage shares borrowed storage as independently owned output. Existing exact Rational addition/multiply/divide, normalization and comparison remain sole numerical authority; CRAT-LOCAL1 and IRAT-LOCAL1 do not duplicate a rational codec or publicly expose new constructors. Temporary reciprocal and negated copies use the same granted work/retained custody; no mutation of source.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [arithmetic.contract.md](arithmetic.contract.md) · [complex.contract.md](complex.contract.md) · [interval.contract.md](interval.contract.md) · [reservation.contract.md](../../samueldb-resource/src/reservation.contract.md).
+
+**REQ-C9EB756AA1F028C597D4-R194-01.** Candidate-owned Rational copies MUST be independently charged canonical values; zero, negate and reciprocal use existing exact semantics.
+
+**TEST-C9EB756AA1F028C597D4-R194-01 (NotRun; verifies REQ-C9EB756AA1F028C597D4-R194-01).** Borrow Rat(−3/4), need negate +3/4 as owned copy, deny output denominator hold after numerator work. No copied Rational or composite result transfer, source remains −3/4 with original ticket. Rat zero copy is 0/1, no negative zero.
+
+**Design handoff disposition:** D4 candidate within exact named Numeric-local scope; owner approval pending.
+
+**Remaining gate:** Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

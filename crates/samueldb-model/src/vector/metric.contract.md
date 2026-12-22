@@ -3,8 +3,8 @@ document_id: "SDB-DOC-FA1781BFED72608CA3EA"
 title: "Rust contract: crates/samueldb-model/src/vector/metric.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/vector/metric.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-FA1781BFED72608CA3EA-9E73E878F3","REQ-FA1781BFED72608CA3EA-53D0C7ED15","REQ-FA1781BFED72608CA3EA-R153-01","REQ-FA1781BFED72608CA3EA-R153-02"]
-test_ids: ["TEST-FA1781BFED72608CA3EA-2B1D6194EB","TEST-FA1781BFED72608CA3EA-0D13250ACB","TEST-FA1781BFED72608CA3EA-2097E7EB35","TEST-FA1781BFED72608CA3EA-R153-01","TEST-FA1781BFED72608CA3EA-R153-02"]
+requirement_ids: ["REQ-FA1781BFED72608CA3EA-9E73E878F3","REQ-FA1781BFED72608CA3EA-53D0C7ED15","REQ-FA1781BFED72608CA3EA-R153-01","REQ-FA1781BFED72608CA3EA-R153-02","REQ-FA1781BFED72608CA3EA-R193-01","REQ-FA1781BFED72608CA3EA-R195-01","REQ-FA1781BFED72608CA3EA-R196-01"]
+test_ids: ["TEST-FA1781BFED72608CA3EA-2B1D6194EB","TEST-FA1781BFED72608CA3EA-0D13250ACB","TEST-FA1781BFED72608CA3EA-2097E7EB35","TEST-FA1781BFED72608CA3EA-R153-01","TEST-FA1781BFED72608CA3EA-R153-02","TEST-FA1781BFED72608CA3EA-R193-01","TEST-FA1781BFED72608CA3EA-R195-01","TEST-FA1781BFED72608CA3EA-R196-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P099"]
 prior_document_sha256: "4e9a6f29a56db086644416982ee51ba10cfe9867330bdd3cfc8fae44344500fb"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "2986be71f275429ea90bdd34fd3a6c7822c26bbaf90a947d9e8ff65518e26049"
+prior_msds_document_sha256: "4cf8e0af71be9edf288d86577fdb1cfd090d3ea9ece526a2a6be0d9be50de381"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-FA1781BFED72608CA3EA-9E73E878F3","REQ-FA1781BFED72608CA3EA-53D0C7ED15"],"dependency":["TEST-FA1781BFED72608CA3EA-2097E7EB35"],"verification":["TEST-FA1781BFED72608CA3EA-2097E7EB35"]}}
-paired_requirement_tests: [{"requirement":"REQ-FA1781BFED72608CA3EA-R153-01","test":"TEST-FA1781BFED72608CA3EA-R153-01","status":"NotRun"},{"requirement":"REQ-FA1781BFED72608CA3EA-R153-02","test":"TEST-FA1781BFED72608CA3EA-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-FA1781BFED72608CA3EA-R153-01","test":"TEST-FA1781BFED72608CA3EA-R153-01","status":"NotRun"},{"requirement":"REQ-FA1781BFED72608CA3EA-R153-02","test":"TEST-FA1781BFED72608CA3EA-R153-02","status":"NotRun"},{"requirement":"REQ-FA1781BFED72608CA3EA-R193-01","test":"TEST-FA1781BFED72608CA3EA-R193-01","status":"NotRun"},{"requirement":"REQ-FA1781BFED72608CA3EA-R195-01","test":"TEST-FA1781BFED72608CA3EA-R195-01","status":"NotRun"},{"requirement":"REQ-FA1781BFED72608CA3EA-R196-01","test":"TEST-FA1781BFED72608CA3EA-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"V1 exact numeric comparator, domain and budget qualification"}
+r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature."}
+approved_design_scopes: ["MODEL-VEC1-l2-pure: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-model/src/vector/metric.rs
@@ -246,3 +249,54 @@ Later SDL-V1 exact, cosine separately qualified. Existing capability and owner g
 **Open before D4:** Exact paired acceptance, qualified caller/profile evidence and source conformance remain unverified. Implementation must establish admitted space, vectors and arithmetic context under the existing owner contract; fixtures remain NotRun.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use exact component-domain operations for squared L2, with no sqrt or float coercion. Check type/space before arithmetic; comparator/refusal remains typed. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [135-sdl-v1-fixtures-and-paths.md](../../../../docs/implementation/135-sdl-v1-fixtures-and-paths.md) · [F15.md](../../../../docs/implementation/features/F15.md) · [F16.md](../../../../docs/implementation/features/F16.md) · [F38.md](../../../../docs/implementation/features/F38.md).
+
+**REQ-FA1781BFED72608CA3EA-R193-01.** Use exact component-domain operations for squared L2, with no sqrt or float coercion; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-FA1781BFED72608CA3EA-R193-01 (NotRun; verifies REQ-FA1781BFED72608CA3EA-R193-01).** Squared distance between [9007199254740993] and [9007199254740992] is exactly 1, not 0; invalid space refuses.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** V1 exact numeric comparator, domain and budget qualification.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Compute exact Integer squared L2 over matching qualified pair, using borrowed owner exact arithmetic (difference, square, add in declared coordinate order). No root, rank fusion or candidate-universe claim. The exact selected pure family scope, grant and no-provider constraints remain in the controlling governing document and manifest. No database runtime or source authority follows.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [133-sdl-v1-reference-scoring-and-ranking.md](../../../../docs/implementation/133-sdl-v1-reference-scoring-and-ranking.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [embedding_space.contract.md](../embedding_space.contract.md) · [embedding.contract.md](embedding.contract.md) · [mod.contract.md](mod.contract.md) · [vector.contract.md](vector.contract.md).
+
+**REQ-FA1781BFED72608CA3EA-R195-01.** This role MUST preserve the stated positive exact typed helper semantics and owner boundary, returning no partial semantic result or unqualified provider claim.
+
+**TEST-FA1781BFED72608CA3EA-R195-01 (NotRun; verifies REQ-FA1781BFED72608CA3EA-R195-01).** Pair [9007199254740993,-1] vs [9007199254740992,3] yields exactly 17; grant exhaustion after first term never emits 1 as complete score. Actual verification NotRun.
+
+**Design handoff disposition:** Narrow positive design candidate pending explicit scope approval; no runtime activation.
+
+**Remaining gate:** Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-model/src/vector/metric.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): MODEL-VEC1-l2-pure. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-FA1781BFED72608CA3EA-R196-01.** Preserve exact approved role crates/samueldb-model/src/vector/metric.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-FA1781BFED72608CA3EA-R196-01 (NotRun; verifies REQ-FA1781BFED72608CA3EA-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-model/src/vector/metric.contract.md membership and scope MODEL-VEC1-l2-pure with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

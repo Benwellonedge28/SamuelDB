@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3D2B3633482A2AD8E71F"
 title: "Rust contract: crates/samueldb-storage-native/src/page_id.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 151
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/page_id.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3D2B3633482A2AD8E71F-813FFB0E44","REQ-3D2B3633482A2AD8E71F-6D2BA34116","REQ-3D2B3633482A2AD8E71F-R151-01","REQ-3D2B3633482A2AD8E71F-R151-02"]
-test_ids: ["TEST-3D2B3633482A2AD8E71F-A2E94225D0","TEST-3D2B3633482A2AD8E71F-E3641F06A0","TEST-3D2B3633482A2AD8E71F-765BC025D7","TEST-3D2B3633482A2AD8E71F-R151-01","TEST-3D2B3633482A2AD8E71F-R151-02"]
+requirement_ids: ["REQ-3D2B3633482A2AD8E71F-813FFB0E44","REQ-3D2B3633482A2AD8E71F-6D2BA34116","REQ-3D2B3633482A2AD8E71F-R151-01","REQ-3D2B3633482A2AD8E71F-R151-02","REQ-3D2B3633482A2AD8E71F-R193-01","REQ-3D2B3633482A2AD8E71F-R195-01","REQ-3D2B3633482A2AD8E71F-R196-01"]
+test_ids: ["TEST-3D2B3633482A2AD8E71F-A2E94225D0","TEST-3D2B3633482A2AD8E71F-E3641F06A0","TEST-3D2B3633482A2AD8E71F-765BC025D7","TEST-3D2B3633482A2AD8E71F-R151-01","TEST-3D2B3633482A2AD8E71F-R151-02","TEST-3D2B3633482A2AD8E71F-R193-01","TEST-3D2B3633482A2AD8E71F-R195-01","TEST-3D2B3633482A2AD8E71F-R196-01"]
 referenced_requirement_ids: ["F09","F10","F22"]
 prior_document_sha256: "26ed600fc45f6de1f8e984126657acd1747c896278d27c66fcc5a4ead2f3e2a5"
 source_revision: "Rev145"
-coverage_status: "R151 scoped semantic clarification; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "a3fef5ae775f19abf9d39ecf0d3453d5c8ad1c9fb048e3552e01b6a2833fbe32"
-paired_requirement_tests: [{"requirement":"REQ-3D2B3633482A2AD8E71F-R151-01","test":"TEST-3D2B3633482A2AD8E71F-R151-01","status":"NotRun"},{"requirement":"REQ-3D2B3633482A2AD8E71F-R151-02","test":"TEST-3D2B3633482A2AD8E71F-R151-02","status":"NotRun"}]
+prior_msds_document_sha256: "81c833a742bdf37ff250f33fabc9ca2acfac3bfa9a11f695a46dcfc6c7b9d334"
+paired_requirement_tests: [{"requirement":"REQ-3D2B3633482A2AD8E71F-R151-01","test":"TEST-3D2B3633482A2AD8E71F-R151-01","status":"NotRun"},{"requirement":"REQ-3D2B3633482A2AD8E71F-R151-02","test":"TEST-3D2B3633482A2AD8E71F-R151-02","status":"NotRun"},{"requirement":"REQ-3D2B3633482A2AD8E71F-R193-01","test":"TEST-3D2B3633482A2AD8E71F-R193-01","status":"NotRun"},{"requirement":"REQ-3D2B3633482A2AD8E71F-R195-01","test":"TEST-3D2B3633482A2AD8E71F-R195-01","status":"NotRun"},{"requirement":"REQ-3D2B3633482A2AD8E71F-R196-01","test":"TEST-3D2B3633482A2AD8E71F-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact selected page locator identity layout and provider authority/generation lifecycle still held."}
+r195_review: {"disposition":"Scoped pure locator candidate","remaining_gate":"Pure synthetic extent/identity inventory candidate pending owner review; no host removal, real native page/format, file allocator, durable ID issuance or storage activation."}
+approved_design_scopes: ["NATIVE-EXTENT-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-storage-native/src/page_id.rs
@@ -200,3 +203,55 @@ Physical identifier mapping only; no logical object/tenant identity ownership, n
 **Open before D4:** Exact admitted identifier/locator layout and observed generation/fence validation require implementation and qualified provider test.
 
 **Revision history:** R151 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and paths retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Treat a page locator as scoped physical reference, not logical object identity. Before deriving a handle match expected store incarnation, selected manifest membership, role and original occupant identity; no arithmetic on raw offsets may grant access. An old borrower can drain its own exact original pin after retirement but cannot resolve successor occupant by matching path or extent.
+
+Controlling design references: [storage-native.md](../../../docs/implementation/crates/storage-native.md) · [03-native-storage-protocol.md](../../../docs/implementation/03-native-storage-protocol.md) · [free_space.contract.md](free_space.contract.md) · [page.contract.md](page.contract.md).
+
+**REQ-3D2B3633482A2AD8E71F-R193-01.** Page identity lookup MUST fail stale occupant references following reused physical span, with no lookup or release delegated to successor occupant.
+
+**TEST-3D2B3633482A2AD8E71F-R193-01 (NotRun; verifies REQ-3D2B3633482A2AD8E71F-R193-01).** Page A at offset 32 generation G retires and B uses the same offset under generation G+1. Lookup A through current manifest refuses; an old admitted A borrower drains only its own pin. No new B read or release using A identity.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Exact selected page locator identity layout and provider authority/generation lifecycle still held..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### Private physical locator identity model
+Only exact synthetic medium identity [16 octets] nonzero, original independent fixture generation u64>0, occupant ID [16 octets] nonzero (external nonreuse admission, no issuance here), start u64,length u64>0 checked length≤medium_size−start, role Page fixture discriminant. Identity is entire tuple and exact selected inventory, not offset, filename, matching byte length, address, checksums or logical catalog ID. Admission queries one original closed interval ledger from free_space: bounded lookup by occupant ID, compare full tuple and Active state. Positive yields opaque borrowed exact locator with original retained inventory, not host physical page read/write. Old locator after confirmed retirement or successor occupant at same span cannot resolve active; original borrower may still release own original pin only under exact generation/occupant. Unknown/incomplete source/occupation scope does not prove missing or successor alias. No public/native serialization assignment; fixed synthetic input fields, equality raw octets and exact u64 only. Debit checked actual lookup work before observing rows and preserve holder identity.
+
+Controlling design references: [storage-native.md](../../../docs/implementation/crates/storage-native.md) · [free_space.contract.md](free_space.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [03-native-storage-protocol.md](../../../docs/implementation/03-native-storage-protocol.md).
+
+**REQ-3D2B3633482A2AD8E71F-R195-01.** Private locator resolution MUST positively bind exact active original occupant and medium generation and reject stale/reused spans without granting successor authority.
+
+**TEST-3D2B3633482A2AD8E71F-R195-01 (NotRun; verifies REQ-3D2B3633482A2AD8E71F-R195-01).** NE-03: mediumA,g1,occupantX span[8,16) active positive; same offset successor Y in g2, old X rejected. ScopeB with identical X/span also refuses. Unknown inventory no inferred absence. NotRun.
+
+**Design handoff disposition:** Scoped pure locator candidate.
+
+**Remaining gate:** Pure synthetic extent/identity inventory candidate pending owner review; no host removal, real native page/format, file allocator, durable ID issuance or storage activation..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-storage-native/src/page_id.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): NATIVE-EXTENT-V1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [storage-native.md](../../../docs/implementation/crates/storage-native.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-3D2B3633482A2AD8E71F-R196-01.** Preserve exact approved role crates/samueldb-storage-native/src/page_id.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-3D2B3633482A2AD8E71F-R196-01 (NotRun; verifies REQ-3D2B3633482A2AD8E71F-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-storage-native/src/page_id.contract.md membership and scope NATIVE-EXTENT-V1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

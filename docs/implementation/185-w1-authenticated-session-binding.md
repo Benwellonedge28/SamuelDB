@@ -3,8 +3,8 @@ document_id: "SDB-DOC-CD5AF8E8A9202108F8E6"
 title: "W1: Authenticated session binding"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 166
+revision: 4
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/185-w1-authenticated-session-binding"
@@ -15,17 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-CD5AF8E8A9202108F8E6-R166-01"]
-test_ids: ["TEST-CD5AF8E8A9202108F8E6-05E98553FE","TEST-CD5AF8E8A9202108F8E6-R166-01"]
+requirement_ids: ["REQ-CD5AF8E8A9202108F8E6-R166-01","REQ-CD5AF8E8A9202108F8E6-R195-01"]
+test_ids: ["TEST-CD5AF8E8A9202108F8E6-05E98553FE","TEST-CD5AF8E8A9202108F8E6-R166-01","TEST-CD5AF8E8A9202108F8E6-R195-01"]
 referenced_requirement_ids: ["F21","F23","F24"]
 prior_document_sha256: "acd565977582f0f50cd77bbdc75ceeb976311386f636db743e19713d46964d96"
 source_revision: "Rev145"
-coverage_status: "R166 architecture and owner evidence reconciliation; scoped dispositions in register"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "29ba01f3ae216a8fd6296987f277dd344a160948841143cf8eff2e0e4b4426bd"
+prior_msds_document_sha256: "80d6a101b0cc0839e3727f648808b3125e6a01e24f1340362fb8ccc9d4eee366"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"verification":["TEST-CD5AF8E8A9202108F8E6-05E98553FE"]}}
-paired_requirement_tests: [{"requirement":"REQ-CD5AF8E8A9202108F8E6-R166-01","test":"TEST-CD5AF8E8A9202108F8E6-R166-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-CD5AF8E8A9202108F8E6-R166-01","test":"TEST-CD5AF8E8A9202108F8E6-R166-01","status":"NotRun"},{"requirement":"REQ-CD5AF8E8A9202108F8E6-R195-01","test":"TEST-CD5AF8E8A9202108F8E6-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 ---
 
 # W1: Authenticated session binding
@@ -131,3 +132,29 @@ Controlling design references: [184-w1-capability-negotiation.md](184-w1-capabil
 **TEST-CD5AF8E8A9202108F8E6-R166-01 (NotRun; verifies REQ-CD5AF8E8A9202108F8E6-R166-01).** NotRun: Lose connection before terminal response and reconnect under new epoch; old cursor cannot send or reveal events; exact same-scope Resolve may return only proved original disposition.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 195 — Candidate design closure
+
+### Proposed W1-HSSTEP0: Pure connection-local W1 handshake state transition model from typed synthetic events
+One fixed immutable fixture handshake state: AwaitHello, NegotiatedUnauthenticated, SessionBoundCandidate, Closing, Closed. Context connection generation u64, transport binding D32, selected bundle/transcript D32 optional, credential evaluation nonce u64, expected tenant/principal IDs [16], policy epoch; no actual codec, identity or session grant. Event HelloAccepted includes exact current generation/binding and validated synthetic negotiation transcript marker; only AwaitHello→NegotiatedUnauthenticated; repeated Hello fails, no changing tuple. Authenticate event under negotiated live context records exactly one fixture nonce; result must bind same connection generation, binding, frozen transcript, nonce, approved principal/tenant/policy and positive synthetic verifier marker; mismatch/refused -> Closing with zero candidate session. Valid -> SessionBoundCandidate (typed scalar not authority). Pre-bound Request event refuses without dispatch; even after bound candidate it yields only EligibleObservation (no operation). Cancel/Close chooses Closing, complete close marker exact generation -> Closed; old verifier result cannot reopen either. Duplicate late AuthResult with nonce retired refused; new process requires fresh context separate. Authentication result marker is test input, not cryptographic proof, credential, authority token or actual identity API. No allocation, byte parsing, transport, TLS, socket or clock; fixed scalar Resource-metered transition with no side effects. Design cell selects only lib and handshake; does not select W1-INERT0 or codec automatically, supplied synthetic transcript remains inert.
+
+### Selected roles and dependency closure
+The proposed selector w1-hsstep0-reference is default off; exact selected protocol roles: lib.rs, handshake.rs. Normal direct edges protocol→Resource and protocol→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 17 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun.
+
+### Independent fixture acceptance
+HS0-01 A AwaitHello exact accepted Hello→Negotiated; preauth Request refused; valid matching Auth fixture->SessionBoundCandidate; no actual dispatch. HS0-02 same tuple on B transport differs; result from A refused, no session. HS0-03 duplicate Hello after negotiation or foreign nonce -> Closing; Close then late result never reopens. HS0-04 exact Closing completion marker current generation→Closed; foreign generation ignored. Unknown verifier result not success.
+
+No authority is transferred by this model. A positive fixture output is a deterministic expected observation or candidate transition; actual owner permission, custody, publication or proof must be independently acquired in the broader profile, not constructed from supplied booleans or hashes. Applicability limited to this selected fixture graph. Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [protocol.md](crates/protocol.md) · [Cargo.toml.contract.md](../../crates/samueldb-protocol/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-protocol/src/lib.contract.md) · [handshake.contract.md](../../crates/samueldb-protocol/src/handshake.contract.md) · [184-w1-capability-negotiation.md](184-w1-capability-negotiation.md) · [187-w1-independent-qualification.md](187-w1-independent-qualification.md) · [admission.contract.md](../../crates/samueldb-resource/src/admission.contract.md) · [reservation.contract.md](../../crates/samueldb-resource/src/reservation.contract.md) · [error_code.contract.md](../../crates/samueldb-error/src/error_code.contract.md).
+
+**REQ-CD5AF8E8A9202108F8E6-R195-01.** W1-HSSTEP0 MUST implement precisely the selected bounded reference algorithm and preserve the separation from actual live authorities.
+
+**TEST-CD5AF8E8A9202108F8E6-R195-01 (NotRun; verifies REQ-CD5AF8E8A9202108F8E6-R195-01).** W1-HSSTEP0: all independent fixture vectors defined above must match expected outputs and negative controls, with no forbidden owner/provider invocation.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

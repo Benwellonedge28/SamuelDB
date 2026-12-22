@@ -3,8 +3,8 @@ document_id: "SDB-DOC-653374C1DF396B8256A7"
 title: "Implementation contract: samueldb-stream"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 4
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "stream"
@@ -15,17 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["protocol","core","resource","security","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-653374C1DF396B8256A7-R154-01","REQ-653374C1DF396B8256A7-R154-02"]
-test_ids: ["TEST-653374C1DF396B8256A7-EFF5EF978D","TEST-653374C1DF396B8256A7-R154-01","TEST-653374C1DF396B8256A7-R154-02"]
+requirement_ids: ["REQ-653374C1DF396B8256A7-R154-01","REQ-653374C1DF396B8256A7-R154-02","REQ-653374C1DF396B8256A7-R195-01"]
+test_ids: ["TEST-653374C1DF396B8256A7-EFF5EF978D","TEST-653374C1DF396B8256A7-R154-01","TEST-653374C1DF396B8256A7-R154-02","TEST-653374C1DF396B8256A7-R195-01"]
 referenced_requirement_ids: ["F24","F34","F40"]
 prior_document_sha256: "aa881645e771a18e0aec491b42c4ab6bdf747448c11002642a466d3363ee7f04"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "e24d2f4e705bc93e5c1c484c479ec26bc2f1733406bbbc62839b290959488873"
+prior_msds_document_sha256: "e880e3e0a390a9a1844d109211addc4923d167e60ddf20ef4df1102741a63440"
 coverage_review: {"role":"crate-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["TEST-653374C1DF396B8256A7-EFF5EF978D"],"dependency":["TEST-653374C1DF396B8256A7-EFF5EF978D"],"failure":["TEST-653374C1DF396B8256A7-EFF5EF978D"],"verification":["TEST-653374C1DF396B8256A7-EFF5EF978D"]}}
-paired_requirement_tests: [{"requirement":"REQ-653374C1DF396B8256A7-R154-01","test":"TEST-653374C1DF396B8256A7-R154-01","status":"NotRun"},{"requirement":"REQ-653374C1DF396B8256A7-R154-02","test":"TEST-653374C1DF396B8256A7-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-653374C1DF396B8256A7-R154-01","test":"TEST-653374C1DF396B8256A7-R154-01","status":"NotRun"},{"requirement":"REQ-653374C1DF396B8256A7-R154-02","test":"TEST-653374C1DF396B8256A7-R154-02","status":"NotRun"},{"requirement":"REQ-653374C1DF396B8256A7-R195-01","test":"TEST-653374C1DF396B8256A7-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 ---
 
 # Implementation contract: samueldb-stream
@@ -170,3 +171,20 @@ Stream reusable transport, not CDC source projection or WAL, commit or external-
 **Open before D4:** Actual protocol builds, flow control and cancellation traces remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+STREAM1-STEP0 proposed independently gated Process-local single-outstanding-batch stream credit, delivery, acknowledgement and lifecycle reference transitions. The proposed selector stream1-step0-reference is default off; exact selected stream roles: lib.rs, stream.rs, publisher.rs, delivery.rs, subscriber.rs, checkpoint.rs, restart_resume.rs. Normal direct edges stream→Resource and stream→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 22 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun. The owner-level interface/algorithm and complete fixtures are in the designated anchor. Real capability remains unsupported until separately qualified; no architectural authority or version change.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [126-sdl-stream1-credit-resume-and-gaps.md](../126-sdl-stream1-credit-resume-and-gaps.md) · [Cargo.toml.contract.md](../../../crates/samueldb-stream/Cargo.toml.contract.md) · [124-sdl-stream1-profile.md](../124-sdl-stream1-profile.md) · [125-sdl-stream1-change-semantics.md](../125-sdl-stream1-change-semantics.md) · [128-sdl-stream2-restart-resume.md](../128-sdl-stream2-restart-resume.md).
+
+**REQ-653374C1DF396B8256A7-R195-01.** STREAM1-STEP0 design MUST keep this exact selected local scope separate from broader stream runtime.
+
+**TEST-653374C1DF396B8256A7-R195-01 (NotRun; verifies REQ-653374C1DF396B8256A7-R195-01).** STREAM1-STEP0: try to treat candidate fixture result as actual authority; prohibited. Check exact role and dependency closure, no provider or runtime activation.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

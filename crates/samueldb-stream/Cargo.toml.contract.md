@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1674410B0BEB7D494FD8"
 title: "Build contract: crates/samueldb-stream/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-stream/Cargo.toml"
@@ -15,17 +15,19 @@ parent_contract: "docs/implementation/crates/stream.md"
 parent_basis: "owner crate"
 dependencies: ["protocol","core","resource","security","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-1674410B0BEB7D494FD8-074848E0F6","REQ-1674410B0BEB7D494FD8-2649C12C29","REQ-1674410B0BEB7D494FD8-39988937F7","REQ-1674410B0BEB7D494FD8-BBFC16FDE3","REQ-1674410B0BEB7D494FD8-8BDBFFB283","REQ-1674410B0BEB7D494FD8-5831A23246","REQ-1674410B0BEB7D494FD8-FA19F47C71","REQ-1674410B0BEB7D494FD8-R154-01","REQ-1674410B0BEB7D494FD8-R154-02"]
-test_ids: ["TEST-1674410B0BEB7D494FD8-9A8163E88B","TEST-1674410B0BEB7D494FD8-R154-01","TEST-1674410B0BEB7D494FD8-R154-02"]
+requirement_ids: ["REQ-1674410B0BEB7D494FD8-074848E0F6","REQ-1674410B0BEB7D494FD8-2649C12C29","REQ-1674410B0BEB7D494FD8-39988937F7","REQ-1674410B0BEB7D494FD8-BBFC16FDE3","REQ-1674410B0BEB7D494FD8-8BDBFFB283","REQ-1674410B0BEB7D494FD8-5831A23246","REQ-1674410B0BEB7D494FD8-FA19F47C71","REQ-1674410B0BEB7D494FD8-R154-01","REQ-1674410B0BEB7D494FD8-R154-02","REQ-1674410B0BEB7D494FD8-R195-01","REQ-1674410B0BEB7D494FD8-R196-01"]
+test_ids: ["TEST-1674410B0BEB7D494FD8-9A8163E88B","TEST-1674410B0BEB7D494FD8-R154-01","TEST-1674410B0BEB7D494FD8-R154-02","TEST-1674410B0BEB7D494FD8-R195-01","TEST-1674410B0BEB7D494FD8-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "0bf5fe4af05318b855d4804477df44dcde6aaee72726128dfe5c9474982234a5"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c605442147f29ac0fff62bdbfa278e7908f54692d17cd264133c1986d917a97c"
+prior_msds_document_sha256: "5700e847a050c692594c9d1a07615144e8e3c92354f28a30c28342373d74eb71"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-1674410B0BEB7D494FD8-074848E0F6","REQ-1674410B0BEB7D494FD8-2649C12C29"],"requirements":["REQ-1674410B0BEB7D494FD8-39988937F7","REQ-1674410B0BEB7D494FD8-BBFC16FDE3"],"dependency":["REQ-1674410B0BEB7D494FD8-074848E0F6","REQ-1674410B0BEB7D494FD8-2649C12C29"],"failure":["REQ-1674410B0BEB7D494FD8-5831A23246","REQ-1674410B0BEB7D494FD8-FA19F47C71"],"verification":["TEST-1674410B0BEB7D494FD8-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-1674410B0BEB7D494FD8-R154-01","test":"TEST-1674410B0BEB7D494FD8-R154-01","status":"NotRun"},{"requirement":"REQ-1674410B0BEB7D494FD8-R154-02","test":"TEST-1674410B0BEB7D494FD8-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1674410B0BEB7D494FD8-R154-01","test":"TEST-1674410B0BEB7D494FD8-R154-01","status":"NotRun"},{"requirement":"REQ-1674410B0BEB7D494FD8-R154-02","test":"TEST-1674410B0BEB7D494FD8-R154-02","status":"NotRun"},{"requirement":"REQ-1674410B0BEB7D494FD8-R195-01","test":"TEST-1674410B0BEB7D494FD8-R195-01","status":"NotRun"},{"requirement":"REQ-1674410B0BEB7D494FD8-R196-01","test":"TEST-1674410B0BEB7D494FD8-R196-01","status":"NotRun"}]
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+r196_review: {"disposition":"New verification-only unit composition proposal; separate approval pending","remaining_gate":"Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun."}
 ---
 
 # Ownership
@@ -183,3 +185,37 @@ Build and graph evidence only; no runtime profile qualification or source activa
 **Open before D4:** Actual lock, toolchain, external version and target/feature qualification remain pending.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+STREAM1-STEP0 proposed package activation design only: The proposed selector stream1-step0-reference is default off; exact selected stream roles: lib.rs, stream.rs, publisher.rs, delivery.rs, subscriber.rs, checkpoint.rs, restart_resume.rs. Normal direct edges stream→Resource and stream→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 22 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun. The existing allowed edges remain a ceiling, not implicit activation. Inline tests in existing selected files only; no active Cargo manifest or lock/source change. Do not combine this selector with broader profiles by default.
+
+Controlling design references: [stream.md](../../docs/implementation/crates/stream.md) · [126-sdl-stream1-credit-resume-and-gaps.md](../../docs/implementation/126-sdl-stream1-credit-resume-and-gaps.md) · [lib.contract.md](src/lib.contract.md) · [stream.contract.md](src/stream.contract.md) · [publisher.contract.md](src/publisher.contract.md) · [delivery.contract.md](src/delivery.contract.md) · [subscriber.contract.md](src/subscriber.contract.md) · [checkpoint.contract.md](src/checkpoint.contract.md) · [restart_resume.contract.md](src/restart_resume.contract.md).
+
+**REQ-1674410B0BEB7D494FD8-R195-01.** STREAM1-STEP0 selector MUST be default-off with exact planned source/edge closure only.
+
+**TEST-1674410B0BEB7D494FD8-R195-01 (NotRun; verifies REQ-1674410B0BEB7D494FD8-R195-01).** STREAM1-STEP0: test selecting any excluded module/edge or broader public capability in this selected cell; must fail design closure. Actual cargo checks NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New independent private unit source inclusion records, no new Cargo target or dependency; exact owner graph for each previously approved selected semantic feature as in this manifest is preserved in ordinary builds. Each explicit selected unit profile adds only named existing private child test source and retains original inline test fixtures. stream1-step0-reference: tests/integration/idempotency_and_delivery_receipts.rs from crates/samueldb-stream/src/lib.rs; stream1-step0-reference: tests/integration/subscription_restart.rs from crates/samueldb-stream/src/restart_resume.rs. Never select unrelated features, duplicate same path as separate integration target, or create public export. Actual source/compiler path/cfg role inventory remains separate.
+
+Controlling design references: [stream.md](../../docs/implementation/crates/stream.md) · [lib.contract.md](src/lib.contract.md) · [restart_resume.contract.md](src/restart_resume.contract.md) · [idempotency_and_delivery_receipts.contract.md](../../tests/integration/idempotency_and_delivery_receipts.contract.md) · [subscription_restart.contract.md](../../tests/integration/subscription_restart.contract.md).
+
+**REQ-1674410B0BEB7D494FD8-R196-01.** crates/samueldb-stream/Cargo.toml.contract.md MUST compare exact selected owner unit graph plus the named private child paths, with no normal reachability or new target/edge.
+
+**TEST-1674410B0BEB7D494FD8-R196-01 (NotRun; verifies REQ-1674410B0BEB7D494FD8-R196-01).** NotRun: select crates/samueldb-stream's original ordinary graph for each named selector in the above attachment register; unit-only source(s) tests/integration/idempotency_and_delivery_receipts.rs, tests/integration/subscription_restart.rs appear only as child module(s) of crates/samueldb-stream/src/lib.rs, crates/samueldb-stream/src/restart_resume.rs. Add tests/integration/idempotency_and_delivery_receipts.rs as a separate external integration target in that same selector and reject duplicate inclusion before running the fixture.
+
+**Design handoff disposition:** New verification-only unit composition proposal; separate approval pending.
+
+**Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

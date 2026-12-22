@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B3812DDFFFA60B9DDF4E"
 title: "Rust contract: crates/samueldb-types/src/temporal_context.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 148
+revision: 5
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/temporal_context.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B3812DDFFFA60B9DDF4E-813FFB0E44","REQ-B3812DDFFFA60B9DDF4E-6D2BA34116","REQ-B3812DDFFFA60B9DDF4E-R148-01","REQ-B3812DDFFFA60B9DDF4E-R148-02"]
-test_ids: ["TEST-B3812DDFFFA60B9DDF4E-A2E94225D0","TEST-B3812DDFFFA60B9DDF4E-E3C1872F0A","TEST-B3812DDFFFA60B9DDF4E-D7459C4D65","TEST-B3812DDFFFA60B9DDF4E-R148-01","TEST-B3812DDFFFA60B9DDF4E-R148-02"]
+requirement_ids: ["REQ-B3812DDFFFA60B9DDF4E-813FFB0E44","REQ-B3812DDFFFA60B9DDF4E-6D2BA34116","REQ-B3812DDFFFA60B9DDF4E-R148-01","REQ-B3812DDFFFA60B9DDF4E-R148-02","REQ-B3812DDFFFA60B9DDF4E-R193-01","REQ-B3812DDFFFA60B9DDF4E-R196-01","REQ-B3812DDFFFA60B9DDF4E-R197-01"]
+test_ids: ["TEST-B3812DDFFFA60B9DDF4E-A2E94225D0","TEST-B3812DDFFFA60B9DDF4E-E3C1872F0A","TEST-B3812DDFFFA60B9DDF4E-D7459C4D65","TEST-B3812DDFFFA60B9DDF4E-R148-01","TEST-B3812DDFFFA60B9DDF4E-R148-02","TEST-B3812DDFFFA60B9DDF4E-R193-01","TEST-B3812DDFFFA60B9DDF4E-R196-01","TEST-B3812DDFFFA60B9DDF4E-R197-01"]
 referenced_requirement_ids: ["F68","P099"]
 prior_document_sha256: "0cf179096813d4d31a16c51dbe7f8b76cc27b3f85feee750d8d82b7597c2209a"
 source_revision: "Rev145"
-coverage_status: "R148 scoped semantic clarification; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "eabe2f423fed66a7b7bc30c359e7c344c0c9db3137af3408ba86442db95a2f42"
-paired_requirement_tests: [{"requirement":"REQ-B3812DDFFFA60B9DDF4E-R148-01","test":"TEST-B3812DDFFFA60B9DDF4E-R148-01","status":"NotRun"},{"requirement":"REQ-B3812DDFFFA60B9DDF4E-R148-02","test":"TEST-B3812DDFFFA60B9DDF4E-R148-02","status":"NotRun"}]
+prior_msds_document_sha256: "439d6da8297a26c9c390c9f870ed154a32db265d7e37fb803542443ebe227d9c"
+paired_requirement_tests: [{"requirement":"REQ-B3812DDFFFA60B9DDF4E-R148-01","test":"TEST-B3812DDFFFA60B9DDF4E-R148-01","status":"NotRun"},{"requirement":"REQ-B3812DDFFFA60B9DDF4E-R148-02","test":"TEST-B3812DDFFFA60B9DDF4E-R148-02","status":"NotRun"},{"requirement":"REQ-B3812DDFFFA60B9DDF4E-R193-01","test":"TEST-B3812DDFFFA60B9DDF4E-R193-01","status":"NotRun"},{"requirement":"REQ-B3812DDFFFA60B9DDF4E-R196-01","test":"TEST-B3812DDFFFA60B9DDF4E-R196-01","status":"NotRun"},{"requirement":"REQ-B3812DDFFFA60B9DDF4E-R197-01","test":"TEST-B3812DDFFFA60B9DDF4E-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Approve exact calendar/zone rule identities, fold/gap selection policy, coordinate representation and temporal codec."}
+r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
+approved_design_scopes: ["TIME-RESOLVE1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-types/src/temporal_context.rs
@@ -225,3 +228,56 @@ Temporal context feature F68/G6 independently gated; G1-V first scalar slice doe
 **Open before D4:** Pinned rule identity, qualified calendar conversions and precise temporal codec/oracles across supported profiles require review and runtime evidence.
 
 **Revision history:** R148 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Consume a pinned rule/version, local coordinate, explicit resolution policy and coordinate kind. For a local time whose offset candidates yield multiple instants, preserve ambiguity until a separately qualified choice selects one; a gap with zero candidates must not silently adjust. Instant and calendar-relative arithmetic are distinct and depend on explicit resolution/edition; do not consult current clock/zone implicitly. Preserve chosen offset and original context in provenance.
+
+Controlling design references: [types.md](../../../docs/implementation/crates/types.md) · [31-temporal-and-measurement-contexts.md](../../../docs/implementation/31-temporal-and-measurement-contexts.md) · [118-sdl-bitemporal-and-clock-boundary.md](../../../docs/implementation/118-sdl-bitemporal-and-clock-boundary.md) · [87-g1v-resources-errors-and-cv1.md](../../../docs/implementation/87-g1v-resources-errors-and-cv1.md).
+
+**REQ-B3812DDFFFA60B9DDF4E-R193-01.** Temporal admission MUST distinguish zero, one and multiple valid local-to-instant mappings and never silently pick a fold branch.
+
+**TEST-B3812DDFFFA60B9DDF4E-R193-01 (NotRun; verifies REQ-B3812DDFFFA60B9DDF4E-R193-01).** Synthetic local 01:30 with two valid offsets +02:00 and +01:00 yields preceding-day 23:30Z or 00:30Z respectively; no choice gives ambiguity. A gap with zero offsets gives refusal. With explicit qualified choice, preserve selected offset/edition on replay.
+
+**Design handoff disposition:** Substantive design amendment; scoped D4 pending.
+
+**Remaining qualification gate:** Approve exact calendar/zone rule identities, fold/gap selection policy, coordinate representation and temporal codec..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+TIME-RESOLVE1 proposes selector types-time-resolve1. Private exact local epoch-coordinate resolver over provided immutable qualified synthetic offset rule table. L exact signed BigInt seconds and named synthetic chronology/epoch/precision, exact rule edition/zone. Rows [uStart,uEnd) exact BigInt UTC, start<end, contiguous sorted complete expected rule rows, offset exact signed seconds. Independently supplied min/max offset bound for this complete fixture source, validate every row within. Query possible inclusive UTC envelope [L−max,L−min]; require wholly within original verified interval, right endpoint strictly before exclusive final upper. Missing coverage returns private IncompleteRules, not gap. For every complete row solve U=L−offset by existing exact Integer operations; candidate iff start≤U<end, collect and sort distinct exact U. No candidate after complete proof → Gap/no adjustment; one resolves, supplied mismatch invalid; more than one Ambiguous unless explicit chosen exact U from candidates. No cap at two; actual table/grant only. Return complete owned original L/U/offset/precision, rule/zone/chronology edition and selected candidate evidence. No ambient clock/zone, civil parser, leap second, recurrence, actual tzdb import or public Instant codec. Exact replay only original edition, no relabel.
+
+Independent default-off Types local cell selects g1-v baseline nine roles lib,optional,record,scalar,type_descriptor,type_id,type_version,validation,value plus exact named one leaf. No DOC1-TYPED or collection-local1 selector co-selection, no public Value variant. Types→Core,Numeric,Registry,Error; Core→Error,Resource,Registry; Registry→Error,Resource; Numeric→Resource,Error; Resource→Error; Error→none; inherited 46 roles, Types10=56 exact source roles. Native existing x86_64-unknown-linux-gnu edition2021 lib, no dev/build/proc-macro/external/target additions. Independently admitted immutable local synthetic fixture source/registration via Core/Registry; no live registry or public format. Existing original Resource grant via Core reexport, checked measured fallible backing and charged owned copy; scope/profile/stop/current grant before inspection, final complete local transfer recheck. Keep source unchanged, cleanup before refund, unresolved custody retained. No unsafe or mathematical cap; runtime and actual graph NotRun.
+
+Controlling design references: [types.md](../../../docs/implementation/crates/types.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md) · [type_descriptor.contract.md](type_descriptor.contract.md) · [31-temporal-and-measurement-contexts.md](../../../docs/implementation/31-temporal-and-measurement-contexts.md).
+
+**REQ-B3812DDFFFA60B9DDF4E-R196-01.** TIME-RESOLVE1 MUST distinguish complete gap, multiple candidate ambiguity and incomplete origin coverage using exact coordinate math.
+
+**TEST-B3812DDFFFA60B9DDF4E-R196-01 (NotRun; verifies REQ-B3812DDFFFA60B9DDF4E-R196-01).** TT01 rows [0,7200) offset3600,[7200,14400) offset0, L8000→4400 or8000. No choice Ambiguous, choose8000 offset0. Reversed offsets 0/3600 give L8000 Gap. L1000 possible outside coverage→IncompleteRules. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate private exact fixture scope; owner approval pending.
+
+**Remaining gate:** Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-types/src/temporal_context.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): TIME-RESOLVE1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [types.md](../../../docs/implementation/crates/types.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-B3812DDFFFA60B9DDF4E-R197-01.** Preserve exact approved role crates/samueldb-types/src/temporal_context.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-B3812DDFFFA60B9DDF4E-R197-01 (NotRun; verifies REQ-B3812DDFFFA60B9DDF4E-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-types/src/temporal_context.contract.md membership and scope TIME-RESOLVE1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-9D2E9E70BDF59D0E14D6"
 title: "Rust contract: crates/samueldb-cli/src/commands/diagnostics.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-cli/src/commands/diagnostics.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/cli.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-9D2E9E70BDF59D0E14D6-813FFB0E44","REQ-9D2E9E70BDF59D0E14D6-6D2BA34116","REQ-9D2E9E70BDF59D0E14D6-R154-01","REQ-9D2E9E70BDF59D0E14D6-R154-02"]
-test_ids: ["TEST-9D2E9E70BDF59D0E14D6-A2E94225D0","TEST-9D2E9E70BDF59D0E14D6-1559B87472","TEST-9D2E9E70BDF59D0E14D6-462CB555EF","TEST-9D2E9E70BDF59D0E14D6-R154-01","TEST-9D2E9E70BDF59D0E14D6-R154-02"]
+requirement_ids: ["REQ-9D2E9E70BDF59D0E14D6-813FFB0E44","REQ-9D2E9E70BDF59D0E14D6-6D2BA34116","REQ-9D2E9E70BDF59D0E14D6-R154-01","REQ-9D2E9E70BDF59D0E14D6-R154-02","REQ-9D2E9E70BDF59D0E14D6-R193-01","REQ-9D2E9E70BDF59D0E14D6-R195-01","REQ-9D2E9E70BDF59D0E14D6-R196-01","REQ-9D2E9E70BDF59D0E14D6-R196-02"]
+test_ids: ["TEST-9D2E9E70BDF59D0E14D6-A2E94225D0","TEST-9D2E9E70BDF59D0E14D6-1559B87472","TEST-9D2E9E70BDF59D0E14D6-462CB555EF","TEST-9D2E9E70BDF59D0E14D6-R154-01","TEST-9D2E9E70BDF59D0E14D6-R154-02","TEST-9D2E9E70BDF59D0E14D6-R193-01","TEST-9D2E9E70BDF59D0E14D6-R195-01","TEST-9D2E9E70BDF59D0E14D6-R196-01","TEST-9D2E9E70BDF59D0E14D6-R196-02"]
 referenced_requirement_ids: ["F20","F26","F55","F58","P099"]
 prior_document_sha256: "9e41be797f6094f241f78b295d987c70eff11141fdcd300e918d1b525e07af83"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "9bf028e6e73c0651f6349eb8b8e9210bbb66f85b3c39157b790e1e273202ea48"
+prior_msds_document_sha256: "c4ad545dd40f7e198fc84b7d4f1b86647831724941470a89349ec4da7e9999e5"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-9D2E9E70BDF59D0E14D6-813FFB0E44","REQ-9D2E9E70BDF59D0E14D6-6D2BA34116"],"dependency":["TEST-9D2E9E70BDF59D0E14D6-462CB555EF"],"verification":["TEST-9D2E9E70BDF59D0E14D6-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R154-01","test":"TEST-9D2E9E70BDF59D0E14D6-R154-01","status":"NotRun"},{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R154-02","test":"TEST-9D2E9E70BDF59D0E14D6-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R154-01","test":"TEST-9D2E9E70BDF59D0E14D6-R154-01","status":"NotRun"},{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R154-02","test":"TEST-9D2E9E70BDF59D0E14D6-R154-02","status":"NotRun"},{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R193-01","test":"TEST-9D2E9E70BDF59D0E14D6-R193-01","status":"NotRun"},{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R195-01","test":"TEST-9D2E9E70BDF59D0E14D6-R195-01","status":"NotRun"},{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R196-01","test":"TEST-9D2E9E70BDF59D0E14D6-R196-01","status":"NotRun"},{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R196-02","test":"TEST-9D2E9E70BDF59D0E14D6-R196-02","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact CLI diagnostic schema and audience/cardinality policy."}
+r195_review: {"disposition":"CLI0-CATALOG scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+r196_review: {"disposition":"CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
+approved_design_scopes: ["CLI0-CATALOG: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-cli/src/commands/diagnostics.rs
@@ -228,3 +232,73 @@ Only the existing cli owner scope and actually qualified profile; no extra capab
 **Open before D4:** Implementation, activated feature graph and conformance evidence remain unverified; do not infer D4 from these documentary acceptance criteria.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Project diagnostics first into the authorized field set and then allocate its output representation. Count only admitted fields in display summaries; inaccessible field count, spelling and values must not enter a generic truncation diagnostic or fallback serializer.
+
+Controlling design references: [cli.md](../../../../docs/implementation/crates/cli.md) · [diagnostics.contract.md](../../../samueldb-observability/src/diagnostics.contract.md) · [redaction.contract.md](../../../samueldb-observability/src/redaction.contract.md).
+
+**REQ-9D2E9E70BDF59D0E14D6-R193-01.** A diagnostic size limit must be calculated on the authorized projection, not hidden source structure.
+
+**TEST-9D2E9E70BDF59D0E14D6-R193-01 (NotRun; verifies REQ-9D2E9E70BDF59D0E14D6-R193-01).** Two source diagnostics have equal permitted fields but 0 versus 63 hidden fields; projected counts and truncation state are equal, and a sink refusal exposes neither hidden count.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact CLI diagnostic schema and audience/cardinality policy..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### CLI0-CATALOG selected local contract
+
+Own static discriminator diagnostics, exact ordered mode enum list [Inspect], capability category ScopedDiagnostics, executable=false. For successful catalog parse of diagnostics describe return that descriptor; no external inputs beyond the already parsed group. No raw diagnostics or counts, only static group shape. Fixed static view, no dynamic descriptors, owner call or effect grammar.
+
+Controlling design references: [cli.md](../../../../docs/implementation/crates/cli.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [197-scope-preserving-cli-rest.md](../../../../docs/implementation/197-scope-preserving-cli-rest.md) · [295-p067-cli-machine-output.md](../../../../docs/implementation/295-p067-cli-machine-output.md) · [backup.contract.md](backup.contract.md) · [cluster.contract.md](cluster.contract.md) · [database.contract.md](database.contract.md) · [query.contract.md](query.contract.md) · [restore.contract.md](restore.contract.md) · [schema.contract.md](schema.contract.md) · [status.contract.md](status.contract.md) · [user.contract.md](user.contract.md) · [mod.contract.md](mod.contract.md) · [lib.contract.md](../lib.contract.md) · [output.contract.md](../output.contract.md).
+
+**REQ-9D2E9E70BDF59D0E14D6-R195-01.** The diagnostics static shape MUST match its exact named modes and category, while remaining inert and never acting as owner authorization.
+
+**TEST-9D2E9E70BDF59D0E14D6-R195-01 (NotRun; verifies REQ-9D2E9E70BDF59D0E14D6-R195-01).** Fixture diagnostics describe returns [Inspect] and ScopedDiagnostics; executable=false; diagnostics apply (or inspect) returns UnsupportedVerb at parser and never enters this leaf or owner dispatch.
+
+**Design handoff disposition:** CLI0-CATALOG scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-cli/src/commands/diagnostics.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): CLI0-CATALOG. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [cli.md](../../../../docs/implementation/crates/cli.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-9D2E9E70BDF59D0E14D6-R196-01.** Preserve exact approved role crates/samueldb-cli/src/commands/diagnostics.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-9D2E9E70BDF59D0E14D6-R196-01 (NotRun; verifies REQ-9D2E9E70BDF59D0E14D6-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-cli/src/commands/diagnostics.contract.md membership and scope CLI0-CATALOG with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+CLI1 presents the existing diagnostics group descriptor without changing its modes or capability category. Static descriptor must carry executable=false regardless of OS invocation. It is not an owner request, current target, stage or activation.
+
+Controlling design references: [cli.md](../../../../docs/implementation/crates/cli.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [lib.contract.md](../lib.contract.md) · [mod.contract.md](mod.contract.md) · [backup.contract.md](backup.contract.md) · [cluster.contract.md](cluster.contract.md) · [database.contract.md](database.contract.md) · [query.contract.md](query.contract.md) · [restore.contract.md](restore.contract.md) · [schema.contract.md](schema.contract.md) · [status.contract.md](status.contract.md) · [user.contract.md](user.contract.md) · [output.contract.md](../output.contract.md) · [main.contract.md](../main.contract.md) · [295-p067-cli-machine-output.md](../../../../docs/implementation/295-p067-cli-machine-output.md) · [197-scope-preserving-cli-rest.md](../../../../docs/implementation/197-scope-preserving-cli-rest.md).
+
+**REQ-9D2E9E70BDF59D0E14D6-R196-02.** CLI1 inherited commands/diagnostics role MUST preserve its CLI0 catalog-only authority and exact output boundary.
+
+**TEST-9D2E9E70BDF59D0E14D6-R196-02 (NotRun; verifies REQ-9D2E9E70BDF59D0E14D6-R196-02).** CLI1-INHERIT-commands-diagnostics: compare this exact role result against original CLI0 descriptor/parse behavior; native caller cannot widen it or turn metadata into a dispatch; unchanged selected library alone remains valid.
+
+**Design handoff disposition:** CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

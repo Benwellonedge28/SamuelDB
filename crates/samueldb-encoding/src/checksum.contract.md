@@ -3,8 +3,8 @@ document_id: "SDB-DOC-5B44FECCE02303534CEE"
 title: "Rust contract: crates/samueldb-encoding/src/checksum.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 9
-package_revision: 179
+revision: 11
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/checksum.rs"
@@ -15,16 +15,18 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-5B44FECCE02303534CEE-813FFB0E44","REQ-5B44FECCE02303534CEE-6D2BA34116","REQ-5B44FECCE02303534CEE-R148-01","REQ-5B44FECCE02303534CEE-R148-02","REQ-5B44FECCE02303534CEE-R159-01","REQ-5B44FECCE02303534CEE-R160-01","REQ-5B44FECCE02303534CEE-R160-02","REQ-5B44FECCE02303534CEE-R161-01","REQ-5B44FECCE02303534CEE-R161-02","REQ-5B44FECCE02303534CEE-R162-01","REQ-5B44FECCE02303534CEE-R177-01","REQ-5B44FECCE02303534CEE-R178-01","REQ-5B44FECCE02303534CEE-R179-01"]
-test_ids: ["TEST-5B44FECCE02303534CEE-A2E94225D0","TEST-5B44FECCE02303534CEE-FEAEA5B23F","TEST-5B44FECCE02303534CEE-765BC025D7","TEST-5B44FECCE02303534CEE-R148-01","TEST-5B44FECCE02303534CEE-R148-02","TEST-5B44FECCE02303534CEE-R159-01","TEST-5B44FECCE02303534CEE-R160-01","TEST-5B44FECCE02303534CEE-R160-02","TEST-5B44FECCE02303534CEE-R161-01","TEST-5B44FECCE02303534CEE-R161-02","TEST-5B44FECCE02303534CEE-R162-01","TEST-5B44FECCE02303534CEE-R177-01","TEST-5B44FECCE02303534CEE-R178-01","TEST-5B44FECCE02303534CEE-R179-01"]
+requirement_ids: ["REQ-5B44FECCE02303534CEE-813FFB0E44","REQ-5B44FECCE02303534CEE-6D2BA34116","REQ-5B44FECCE02303534CEE-R148-01","REQ-5B44FECCE02303534CEE-R148-02","REQ-5B44FECCE02303534CEE-R159-01","REQ-5B44FECCE02303534CEE-R160-01","REQ-5B44FECCE02303534CEE-R160-02","REQ-5B44FECCE02303534CEE-R161-01","REQ-5B44FECCE02303534CEE-R161-02","REQ-5B44FECCE02303534CEE-R162-01","REQ-5B44FECCE02303534CEE-R177-01","REQ-5B44FECCE02303534CEE-R178-01","REQ-5B44FECCE02303534CEE-R179-01","REQ-5B44FECCE02303534CEE-R196-01","REQ-5B44FECCE02303534CEE-R197-01"]
+test_ids: ["TEST-5B44FECCE02303534CEE-A2E94225D0","TEST-5B44FECCE02303534CEE-FEAEA5B23F","TEST-5B44FECCE02303534CEE-765BC025D7","TEST-5B44FECCE02303534CEE-R148-01","TEST-5B44FECCE02303534CEE-R148-02","TEST-5B44FECCE02303534CEE-R159-01","TEST-5B44FECCE02303534CEE-R160-01","TEST-5B44FECCE02303534CEE-R160-02","TEST-5B44FECCE02303534CEE-R161-01","TEST-5B44FECCE02303534CEE-R161-02","TEST-5B44FECCE02303534CEE-R162-01","TEST-5B44FECCE02303534CEE-R177-01","TEST-5B44FECCE02303534CEE-R178-01","TEST-5B44FECCE02303534CEE-R179-01","TEST-5B44FECCE02303534CEE-R196-01","TEST-5B44FECCE02303534CEE-R197-01"]
 referenced_requirement_ids: ["F08","F09","F61","F64"]
 prior_document_sha256: "5fe26df1d014cb744432104b8a9590fb89626adc8db3a64704a9d07a25ea1ba7"
 source_revision: "Rev145"
-coverage_status: "U1-F digest provider design selected only; no activation"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "24f677a240eefbfdb112c15d73c1f8b8b727bd08b57b89aaa7318b8f1a40afa7"
-paired_requirement_tests: [{"requirement":"REQ-5B44FECCE02303534CEE-R148-01","test":"TEST-5B44FECCE02303534CEE-R148-01","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R148-02","test":"TEST-5B44FECCE02303534CEE-R148-02","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R159-01","test":"TEST-5B44FECCE02303534CEE-R159-01","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R160-01","test":"TEST-5B44FECCE02303534CEE-R160-01","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R160-02","test":"TEST-5B44FECCE02303534CEE-R160-02","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R161-01","test":"TEST-5B44FECCE02303534CEE-R161-01","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R161-02","test":"TEST-5B44FECCE02303534CEE-R161-02","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R162-01","test":"TEST-5B44FECCE02303534CEE-R162-01","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R177-01","test":"TEST-5B44FECCE02303534CEE-R177-01","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R178-01","test":"TEST-5B44FECCE02303534CEE-R178-01","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R179-01","test":"TEST-5B44FECCE02303534CEE-R179-01","status":"NotRun"}]
+prior_msds_document_sha256: "a1a5ab3006594d3c1c9c294e1385540f274002f4385a866561dde41bc79fd738"
+paired_requirement_tests: [{"requirement":"REQ-5B44FECCE02303534CEE-R148-01","test":"TEST-5B44FECCE02303534CEE-R148-01","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R148-02","test":"TEST-5B44FECCE02303534CEE-R148-02","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R159-01","test":"TEST-5B44FECCE02303534CEE-R159-01","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R160-01","test":"TEST-5B44FECCE02303534CEE-R160-01","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R160-02","test":"TEST-5B44FECCE02303534CEE-R160-02","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R161-01","test":"TEST-5B44FECCE02303534CEE-R161-01","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R161-02","test":"TEST-5B44FECCE02303534CEE-R161-02","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R162-01","test":"TEST-5B44FECCE02303534CEE-R162-01","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R177-01","test":"TEST-5B44FECCE02303534CEE-R177-01","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R178-01","test":"TEST-5B44FECCE02303534CEE-R178-01","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R179-01","test":"TEST-5B44FECCE02303534CEE-R179-01","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R196-01","test":"TEST-5B44FECCE02303534CEE-R196-01","status":"NotRun"},{"requirement":"REQ-5B44FECCE02303534CEE-R197-01","test":"TEST-5B44FECCE02303534CEE-R197-01","status":"NotRun"}]
+r196_review: {"disposition":"Separate AP1-S1 digest subcell proposal; no combined selector","remaining_gate":"Scope proposal approval needed for AP1-S1 companion-only unsigned structural registry and separately proposed Encoding stored-byte digest adapter. No public wire deployment/typed root/signature/trust/restore/live provider qualified."}
+r197_review: {"disposition":"Scoped positive P1R1-FRAME0 structural design candidate; approval pending, actual provider/runtime NotRun","remaining_gate":"P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed."}
 ---
 
 # Rust contract: crates/samueldb-encoding/src/checksum.rs
@@ -313,3 +315,38 @@ Controlling design references: [Cargo.toml.contract.md](../../../apps/samueldb-a
 **REQ-5B44FECCE02303534CEE-R179-01.** Encoding MUST preserve distinct native and fixture design edges and MUST NOT apply its native digest input rules to the U1-F stored-byte role.
 
 **TEST-5B44FECCE02303534CEE-R179-01 (NotRun; verifies REQ-5B44FECCE02303534CEE-R179-01).** Present the same registry SHA-256 under a proposed verifier-to-Encoding edge. Refuse substitution: the fixture design permits its own direct narrow role, not the production dependency.
+
+
+## Revision 196 — Candidate design closure
+
+### AP1-S1 distinct stored-byte SHA-256 wrapper
+Exact separately proposed approved-source artifact compute-sha256 0.0.4, no extra features. Context owns fixed pre-admitted measured private provider state, independent allowed exact source extent u64 and consumed count 0. Each externally authorized immutable original consecutive nonempty byte/span update first checks current permit, remaining declared extent subtraction and total <=2^61−1; checked grant work for every actual update and byte before provider call, no wrapping provider counter reachable. No domain, prefix, re-encoding or CV1 decode here (member verifies frames separately). Finish consumes context once only after consumed equals admitted extent AND independently confirmed same-original EOF and final work permit; compare exact 32-byte result at caller. No prefix snapshots, reset/reuse/state escape, alternate provider or signed/auth claim. Denied/incomplete observation yields scoped unavailable/Indeterminate to archive owner, not wrong digest. Actual stack/allocator and selected compiled closure separate, no physical memory guarantee. Prior D1C-ID1 and U1-F byte domains/graphs unchanged.
+
+Controlling design references: [encoding.md](../../../docs/implementation/crates/encoding.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [member.contract.md](../../samueldb-archive-format/src/ap1/member.contract.md) · [25-independent-archive-reader.md](../../../docs/implementation/25-independent-archive-reader.md).
+
+**REQ-5B44FECCE02303534CEE-R196-01.** AP1-S1 digest wrapper MUST produce one raw stored-byte SHA-256 result only for complete same-original qualified span, checked extent and grant with no transferred scope authority.
+
+**TEST-5B44FECCE02303534CEE-R196-01 (NotRun; verifies REQ-5B44FECCE02303534CEE-R196-01).** AS-DG3: original bytes0703616263 expected b45d5063c11f1c7e73f45309b1e75d3195eea5d07ea2b4536f012a040eb719f6; deny final update/finish, no prefix result; wrong domain or repeated finish refused. NotRun.
+
+**Design handoff disposition:** Separate AP1-S1 digest subcell proposal; no combined selector.
+
+**Remaining gate:** Scope proposal approval needed for AP1-S1 companion-only unsigned structural registry and separately proposed Encoding stored-byte digest adapter. No public wire deployment/typed root/signature/trust/restore/live provider qualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+P1R1-FRAME0 existing reflected Castagnoli CRC32C over bounded original header [0,56), zero4, [60,100) and frame prefix16 plus stored ciphertext/tag (not trailer). Existing polynomial/init/final XOR, compare u32 LE; no CRC auth. Exact raw SHA-256 of original immutable 100-byte stored header including actual CRC, no domain/separator or zeroed field. Distinct candidate subcell uses pinned established compute-sha256 0.0.4 with private pre-admitted state and checked exact length, per input work admitted, one completion after same-input original closure. One 100-byte header only, no prefix digest, unqualified callback, real cipher or P1R1 protected payload. Preserve D1C/AP1/U1-F domains and prior exact graphs. Actual Rust selected implementation and standards vector parity NotRun.
+
+Controlling design references: [encoding.md](../../../docs/implementation/crates/encoding.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [checksum.contract.md](../../samueldb-storage-native/src/checksum.contract.md) · [protected_frame.contract.md](../../samueldb-storage-native/src/protected_frame.contract.md) · [168-p1r1-protected-object-format.md](../../../docs/implementation/168-p1r1-protected-object-format.md) · [23-durable-file-envelope-draft.md](../../../docs/design/23-durable-file-envelope-draft.md).
+
+**REQ-5B44FECCE02303534CEE-R197-01.** P1R1-FRAME0 checksum role MUST produce exact bounded structural CRC over prescribed spans and raw actual header100 SHA with separate original-input closure, no auth interpretation.
+
+**TEST-5B44FECCE02303534CEE-R197-01 (NotRun; verifies REQ-5B44FECCE02303534CEE-R197-01).** PF-197-EC: independent fixture header CRC 0x33425bc9 and actual stored header SHA 0e42166767e309a35d8e5232bb81be05fbbc94e79f1e9e70520b1dd1a17e3cd1, frame CRC 0x6a6d2aee; flip trailer or hash header with CRC zeroed must mismatch; CRC32C standard 123456789 0xe3069283 remains anchor. NotRun.
+
+**Design handoff disposition:** Scoped positive P1R1-FRAME0 structural design candidate; approval pending, actual provider/runtime NotRun.
+
+**Remaining gate:** P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

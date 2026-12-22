@@ -3,8 +3,8 @@ document_id: "SDB-DOC-731FBF3305206BD6BE77"
 title: "Portability conformance and archive verification vectors"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 14
-package_revision: 185
+revision: 15
+package_revision: 194
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/27-portability-conformance-and-vectors"
@@ -15,17 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-731FBF3305206BD6BE77-R167-01","REQ-731FBF3305206BD6BE77-R173-01","REQ-731FBF3305206BD6BE77-R174-01","REQ-731FBF3305206BD6BE77-R175-01","REQ-731FBF3305206BD6BE77-R176-01","REQ-731FBF3305206BD6BE77-R177-01","REQ-731FBF3305206BD6BE77-R178-01","REQ-731FBF3305206BD6BE77-R179-01","REQ-731FBF3305206BD6BE77-R181-01","REQ-731FBF3305206BD6BE77-R183-01","REQ-731FBF3305206BD6BE77-R184-01","REQ-731FBF3305206BD6BE77-R185-01"]
-test_ids: ["TEST-731FBF3305206BD6BE77-R167-01","TEST-731FBF3305206BD6BE77-R173-01","TEST-731FBF3305206BD6BE77-R174-01","TEST-731FBF3305206BD6BE77-R175-01","TEST-731FBF3305206BD6BE77-R176-01","TEST-731FBF3305206BD6BE77-R177-01","TEST-731FBF3305206BD6BE77-R178-01","TEST-731FBF3305206BD6BE77-R179-01","TEST-731FBF3305206BD6BE77-R181-01","TEST-731FBF3305206BD6BE77-R183-01","TEST-731FBF3305206BD6BE77-R184-01","TEST-731FBF3305206BD6BE77-R185-01"]
+requirement_ids: ["REQ-731FBF3305206BD6BE77-R167-01","REQ-731FBF3305206BD6BE77-R173-01","REQ-731FBF3305206BD6BE77-R174-01","REQ-731FBF3305206BD6BE77-R175-01","REQ-731FBF3305206BD6BE77-R176-01","REQ-731FBF3305206BD6BE77-R177-01","REQ-731FBF3305206BD6BE77-R178-01","REQ-731FBF3305206BD6BE77-R179-01","REQ-731FBF3305206BD6BE77-R181-01","REQ-731FBF3305206BD6BE77-R183-01","REQ-731FBF3305206BD6BE77-R184-01","REQ-731FBF3305206BD6BE77-R185-01","REQ-731FBF3305206BD6BE77-R194-01"]
+test_ids: ["TEST-731FBF3305206BD6BE77-R167-01","TEST-731FBF3305206BD6BE77-R173-01","TEST-731FBF3305206BD6BE77-R174-01","TEST-731FBF3305206BD6BE77-R175-01","TEST-731FBF3305206BD6BE77-R176-01","TEST-731FBF3305206BD6BE77-R177-01","TEST-731FBF3305206BD6BE77-R178-01","TEST-731FBF3305206BD6BE77-R179-01","TEST-731FBF3305206BD6BE77-R181-01","TEST-731FBF3305206BD6BE77-R183-01","TEST-731FBF3305206BD6BE77-R184-01","TEST-731FBF3305206BD6BE77-R185-01","TEST-731FBF3305206BD6BE77-R194-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "b5c5f95d83e1a2283d75dd0267be8b54a45957681e3da7ac2e1fd234847b78f3"
 source_revision: "Rev145"
-coverage_status: "U1-F implementation handoff design; no activation"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c2bf9a71ea5018d457b1d7c7ec4f1af383b62aa74c47b5b5b189fb4f642171d8"
+prior_msds_document_sha256: "4b7792598e0b30cdc1b03be4955cc88031e6028f2007d7707859f4ad1f89682a"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
-paired_requirement_tests: [{"requirement":"REQ-731FBF3305206BD6BE77-R167-01","test":"TEST-731FBF3305206BD6BE77-R167-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R173-01","test":"TEST-731FBF3305206BD6BE77-R173-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R174-01","test":"TEST-731FBF3305206BD6BE77-R174-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R175-01","test":"TEST-731FBF3305206BD6BE77-R175-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R176-01","test":"TEST-731FBF3305206BD6BE77-R176-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R177-01","test":"TEST-731FBF3305206BD6BE77-R177-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R178-01","test":"TEST-731FBF3305206BD6BE77-R178-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R179-01","test":"TEST-731FBF3305206BD6BE77-R179-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R181-01","test":"TEST-731FBF3305206BD6BE77-R181-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R183-01","test":"TEST-731FBF3305206BD6BE77-R183-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R184-01","test":"TEST-731FBF3305206BD6BE77-R184-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R185-01","test":"TEST-731FBF3305206BD6BE77-R185-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-731FBF3305206BD6BE77-R167-01","test":"TEST-731FBF3305206BD6BE77-R167-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R173-01","test":"TEST-731FBF3305206BD6BE77-R173-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R174-01","test":"TEST-731FBF3305206BD6BE77-R174-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R175-01","test":"TEST-731FBF3305206BD6BE77-R175-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R176-01","test":"TEST-731FBF3305206BD6BE77-R176-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R177-01","test":"TEST-731FBF3305206BD6BE77-R177-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R178-01","test":"TEST-731FBF3305206BD6BE77-R178-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R179-01","test":"TEST-731FBF3305206BD6BE77-R179-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R181-01","test":"TEST-731FBF3305206BD6BE77-R181-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R183-01","test":"TEST-731FBF3305206BD6BE77-R183-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R184-01","test":"TEST-731FBF3305206BD6BE77-R184-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R185-01","test":"TEST-731FBF3305206BD6BE77-R185-01","status":"NotRun"},{"requirement":"REQ-731FBF3305206BD6BE77-R194-01","test":"TEST-731FBF3305206BD6BE77-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"U1-F narrow design candidate — approval pending; no runtime qualification","remaining_gate":"Exact private U1-F design candidate; full owner scope approval pending (Rev179 approved only digest edge). Actual source/build/host/acceptance qualification separately NotRun."}
 ---
 
 # Portability conformance and archive verification vectors
@@ -376,3 +377,36 @@ Controlling design references: [Cargo.toml.contract.md](../../apps/samueldb-arch
 **REQ-731FBF3305206BD6BE77-R185-01.** The U1-F acceptance inventory MUST separate actual same-tuple implementation evidence from design vectors, negative ordinary-entry checks and future host cases.
 
 **TEST-731FBF3305206BD6BE77-R185-01 (NotRun; verifies REQ-731FBF3305206BD6BE77-R185-01).** EJ-04: merge two P cases with identical bytes and different expectations or grants; the remaining evidence cannot qualify the omitted case.
+
+
+## Revision 194 — Scoped design closure
+
+### R194 review controls (independent design facts, all NotRun)
+| Case | Independently expected observation |
+|---|---|
+| U-194-01 | Original fixture name sizes 12+72 plus payload 432+5 =521 visible bytes; metadata/expected-role vector actual capacity and fixed records remain additional obligations. |
+| U-194-02 | Name length 72 with actual capacity 80 counts 80; held only 72 cannot adopt 80. Dispose excess before refund original 72. S/R refusal zero reader visits. |
+| U-194-03 | Complete selected shape Invalid beats framed unsupported capability; foreign edition Unsupported after outer framing without nested observation. |
+| U-194-04 | exact empty roles and singleton closed manifest means N−1=0, no hash contexts; extra unique slot invalid. |
+| U-194-05 | R174 object 07 03 61 62 63, five one-byte updates then one finalize; deny fifth update/finalize, no prefix result. |
+| U-194-06 | denied R → no reader dispatch, original ownership settles exactly once. |
+| U-194-07 | drain all source/expectation/S then select, late cancel and sink failure leave Selected, one sink, R held until disposed. |
+| U-194-08 | Invalid private candidate then cancel before selection, no Invalid publication or sink; unresolved cleanup held. |
+| U-194-09 | ordinary no args and fixture-looking path both bounded refusal, independent no-external-effect monitoring. |
+| U-194-10 | full design approval without source/build, actual evidence NotRun. |
+| U-194-11 | same bytes through foreign real host/public AP1 not U1-F. |
+| U-194-12 | N=3, pair order (0,1),(0,2),(1,2); deny before (0,2) leaves Indeterminate, duplicate found at (0,2) after closed enumeration yields Invalid, no lookup map. |
+| U-194-13 | extent end=64,cursor=64,length=1 fails checked subtraction bound; u64 max shortest LEB128 ten octets, final payload 1 no continuation; redundant last zero/overflow invalid; Integer zero only sign 00. |
+All earlier F/P/T/QA/EJ controls remain; new controls demand actual inspected capacities separate from visible length, fixed S/R, observed work and source/terminal/delivery schedule with exact selected tuple. Expected facts cannot originate from implementation output. Logical work not CPU or physical memory; no actual build/verifier run during design.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [25-independent-archive-reader.md](25-independent-archive-reader.md) · [reader.contract.md](../../apps/samueldb-archive-verify/src/reader.contract.md) · [main.contract.md](../../apps/samueldb-archive-verify/src/main.contract.md) · [Cargo.toml.contract.md](../../apps/samueldb-archive-verify/Cargo.toml.contract.md) · [manifest.contract.md](../../crates/samueldb-archive-format/src/ap1/manifest.contract.md) · [member.contract.md](../../crates/samueldb-archive-format/src/ap1/member.contract.md) · [coverage.contract.md](../../crates/samueldb-archive-format/src/ap1/verify/coverage.contract.md).
+
+**REQ-731FBF3305206BD6BE77-R194-01.** Acceptance MUST independently bind exact fixture bytes, measured logical backing, bounded phase/charge schedule and distinct terminal/delivery observations to actual future selected scope; expected facts are not runtime evidence.
+
+**TEST-731FBF3305206BD6BE77-R194-01 (NotRun; verifies REQ-731FBF3305206BD6BE77-R194-01).** U-194-12/13 independent pair and bound arithmetic checked documentarily; future exact selected-reader evidence still NotRun and no pass claimed.
+
+**Design handoff disposition:** U1-F narrow design candidate — approval pending; no runtime qualification.
+
+**Remaining gate:** Exact private U1-F design candidate; full owner scope approval pending (Rev179 approved only digest edge). Actual source/build/host/acceptance qualification separately NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

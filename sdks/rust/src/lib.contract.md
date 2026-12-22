@@ -3,8 +3,8 @@ document_id: "SDB-DOC-130547DA7006A5691924"
 title: "Rust contract: sdks/rust/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "sdks/rust/src/lib.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/client.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-130547DA7006A5691924-813FFB0E44","REQ-130547DA7006A5691924-6D2BA34116","REQ-130547DA7006A5691924-R154-01","REQ-130547DA7006A5691924-R154-02","REQ-130547DA7006A5691924-R165-01"]
-test_ids: ["TEST-130547DA7006A5691924-A2E94225D0","TEST-130547DA7006A5691924-C5E10E3BB0","TEST-130547DA7006A5691924-D1764D4AC7","TEST-130547DA7006A5691924-R154-01","TEST-130547DA7006A5691924-R154-02","TEST-130547DA7006A5691924-R165-01"]
+requirement_ids: ["REQ-130547DA7006A5691924-813FFB0E44","REQ-130547DA7006A5691924-6D2BA34116","REQ-130547DA7006A5691924-R154-01","REQ-130547DA7006A5691924-R154-02","REQ-130547DA7006A5691924-R165-01","REQ-130547DA7006A5691924-R193-01","REQ-130547DA7006A5691924-R197-01","REQ-130547DA7006A5691924-R198-01"]
+test_ids: ["TEST-130547DA7006A5691924-A2E94225D0","TEST-130547DA7006A5691924-C5E10E3BB0","TEST-130547DA7006A5691924-D1764D4AC7","TEST-130547DA7006A5691924-R154-01","TEST-130547DA7006A5691924-R154-02","TEST-130547DA7006A5691924-R165-01","TEST-130547DA7006A5691924-R193-01","TEST-130547DA7006A5691924-R197-01","TEST-130547DA7006A5691924-R198-01"]
 referenced_requirement_ids: ["F25","F54","F81","P099"]
 prior_document_sha256: "3e6a68288d6cfffe0f9e90c4a9e9185b476055972d23e129522d388c4cdf4728"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "f2463f6ca13b8cb22c2bf863e42d929a1ec176d968a1ee38b89b212d6cba84a6"
+prior_msds_document_sha256: "e8926c2d8b29311f24b35a9fa4069c04800d3aa996380f4d124e6299256e6747"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-130547DA7006A5691924-813FFB0E44","REQ-130547DA7006A5691924-6D2BA34116"],"dependency":["TEST-130547DA7006A5691924-D1764D4AC7"],"verification":["TEST-130547DA7006A5691924-D1764D4AC7"]}}
-paired_requirement_tests: [{"requirement":"REQ-130547DA7006A5691924-R154-01","test":"TEST-130547DA7006A5691924-R154-01","status":"NotRun"},{"requirement":"REQ-130547DA7006A5691924-R154-02","test":"TEST-130547DA7006A5691924-R154-02","status":"NotRun"},{"requirement":"REQ-130547DA7006A5691924-R165-01","test":"TEST-130547DA7006A5691924-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-130547DA7006A5691924-R154-01","test":"TEST-130547DA7006A5691924-R154-01","status":"NotRun"},{"requirement":"REQ-130547DA7006A5691924-R154-02","test":"TEST-130547DA7006A5691924-R154-02","status":"NotRun"},{"requirement":"REQ-130547DA7006A5691924-R165-01","test":"TEST-130547DA7006A5691924-R165-01","status":"NotRun"},{"requirement":"REQ-130547DA7006A5691924-R193-01","test":"TEST-130547DA7006A5691924-R193-01","status":"NotRun"},{"requirement":"REQ-130547DA7006A5691924-R197-01","test":"TEST-130547DA7006A5691924-R197-01","status":"NotRun"},{"requirement":"REQ-130547DA7006A5691924-R198-01","test":"TEST-130547DA7006A5691924-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified W1/client typed SDK lifecycle and actual process/transport boundaries."}
+r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of exact native local Rust SDK public wrapper and separately selected same-owner compatibility verification target; no remote/W1/durable/cross-language SDK claim."}
+approved_design_scopes: ["RSDK-LOCAL1: D4 scoped; runtime NotRun","RSDK-LOCAL1-VERIFY: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: sdks/rust/src/lib.rs
@@ -258,3 +261,55 @@ Controlling design references: [196-sdk-opaque-operation-and-reconnect.md](../..
 **TEST-130547DA7006A5691924-R165-01 (NotRun; verifies REQ-130547DA7006A5691924-R165-01).** Proposed NotRun: project synthetic CommittedVolatile, unknown mode3 original outcome and verified read-only archive result; distinct types/statuses, no durable receipt or writer readiness inferred.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+The wrapper owns transport-facing typed state and retained result custody; it delegates underlying truth and authority. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [client.md](../../../docs/implementation/crates/client.md) · [F25.md](../../../docs/implementation/features/F25.md) · [F54.md](../../../docs/implementation/features/F54.md) · [F81.md](../../../docs/implementation/features/F81.md) · [52-safe-rust-and-contract-governance.md](../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../../docs/implementation/414-r083-master-clause-contract-audit.md) · [415-r084-master-authority-and-boundary-audit.md](../../../docs/implementation/415-r084-master-authority-and-boundary-audit.md).
+
+**REQ-130547DA7006A5691924-R193-01.** Disconnect/cancel MUST NOT convert an unresolved owner operation into a new automatic request or erase exact value distinctions.
+
+**TEST-130547DA7006A5691924-R193-01 (NotRun; verifies REQ-130547DA7006A5691924-R193-01).** Receive Integer 9007199254740993 as owned exact data; cancel a subsequent stream before result publication. Compare original exact digits and independent grant release evidence. Simulate lost operation reply and require original identity on Resolve, not a retry with new ID. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified W1/client typed SDK lifecycle and actual process/transport boundaries..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+RSDK-LOCAL1 delegates actual public owner APIs using generic P:Core EnginePort, with private sdk LocalDb/LocalRead/LocalWrite wrappers owning actual opaque Core handle/token wrappers under original borrow lifetimes. No concrete type/provider/registry duplication, raw token, new public authority or transport. Open or WrapLocal only via original qualified Core admission/moved existing ready handle. BeginRead/BeginWrite, exact associated ReadRequest/ReadResult and mutating WriteRequest/WriteResult, Commit/Abort/End, logically consuming Close fence and cleanup-only continuation all forward same native owner types/grants unchanged. Commit wrapper consumes its local write ownership, no replay method. Drop uses original bounded no-panic owner cleanup fallback. No value conversion or secondary errors; caller borrows current handle, result custody original. See exact signatures and independent positive actual SDK/native comparison in P061 handoff. Reject unavailable profile before factory/owner; no W1/durable fallback.
+New independent proposed package name samueldb-sdk-rust, library target samueldb_sdk_rust existing sdks/rust/src/lib.rs, local-only selector rsdk-local1 default off; direct normal edges only samueldb-core/g1-v and samueldb-error/g1-v defaults off. Core transitive Resource and Registry, Registry→Resource/Error, Resource→Error, Error→none. No direct concrete provider/transaction/storage/Model/Types or Client/Protocol packages in SDK normal closure. Exact selected normal SDK facet roles: 11 Core+7 Registry+8 Resource+7 Error=33 plus SDK lib=34. Actual host must independently select public concrete G1-V owner adapter. x86_64-unknown-linux-gnu host/target, edition2021, resolver2, Rust/Cargo1.97.1 proposed; default features disabled, no external/dev/build/proc-macro dependency unless exactly stated, no actual build.
+
+Controlling design references: [client.md](../../../docs/implementation/crates/client.md) · [289-p061-rust-sdk-lifecycle.md](../../../docs/implementation/289-p061-rust-sdk-lifecycle.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [database.contract.md](../../../crates/samueldb-core/src/database.contract.md) · [lib.contract.md](../../../crates/samueldb-core/src/lib.contract.md) · [85-g1v-embedded-api-and-snapshots.md](../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [model.contract.md](../../../crates/samueldb-model/src/model.contract.md) · [transaction.contract.md](../../../crates/samueldb-transaction/src/transaction.contract.md).
+
+**REQ-130547DA7006A5691924-R197-01.** SDK local facet MUST preserve owner exact associated type, grant, transaction receipt and handle lifetime through real public Core delegation.
+
+**TEST-130547DA7006A5691924-R197-01 (NotRun; verifies REQ-130547DA7006A5691924-R197-01).** SK-01 actual SDK Get returns Integer 9007199254740993 as original owner value; no alternate representation; SK-02 explicit Close/foreign scope/Busy semantics match Core; actual tests NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; no wider readiness; NotRun.
+
+**Remaining gate:** Owner approval of exact native local Rust SDK public wrapper and separately selected same-owner compatibility verification target; no remote/W1/durable/cross-language SDK claim..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion sdks/rust/src/lib.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): RSDK-LOCAL1; RSDK-LOCAL1-VERIFY. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [client.md](../../../docs/implementation/crates/client.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-130547DA7006A5691924-R198-01.** Preserve exact approved role sdks/rust/src/lib.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-130547DA7006A5691924-R198-01 (NotRun; verifies REQ-130547DA7006A5691924-R198-01).** RV198-APPROVAL: compare exact sdks/rust/src/lib.contract.md membership and scope RSDK-LOCAL1; RSDK-LOCAL1-VERIFY with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

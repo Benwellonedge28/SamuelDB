@@ -3,8 +3,8 @@ document_id: "SDB-DOC-65998ABDD3A0A5436E74"
 title: "Rust contract: crates/samueldb-transaction/src/job_receipts.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 150
+revision: 5
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-transaction/src/job_receipts.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-65998ABDD3A0A5436E74-813FFB0E44","REQ-65998ABDD3A0A5436E74-6D2BA34116","REQ-65998ABDD3A0A5436E74-R150-01","REQ-65998ABDD3A0A5436E74-R150-02"]
-test_ids: ["TEST-65998ABDD3A0A5436E74-A2E94225D0","TEST-65998ABDD3A0A5436E74-9F652EF53E","TEST-65998ABDD3A0A5436E74-B5AB666FA2","TEST-65998ABDD3A0A5436E74-R150-01","TEST-65998ABDD3A0A5436E74-R150-02"]
+requirement_ids: ["REQ-65998ABDD3A0A5436E74-813FFB0E44","REQ-65998ABDD3A0A5436E74-6D2BA34116","REQ-65998ABDD3A0A5436E74-R150-01","REQ-65998ABDD3A0A5436E74-R150-02","REQ-65998ABDD3A0A5436E74-R193-01","REQ-65998ABDD3A0A5436E74-R196-01","REQ-65998ABDD3A0A5436E74-R197-01"]
+test_ids: ["TEST-65998ABDD3A0A5436E74-A2E94225D0","TEST-65998ABDD3A0A5436E74-9F652EF53E","TEST-65998ABDD3A0A5436E74-B5AB666FA2","TEST-65998ABDD3A0A5436E74-R150-01","TEST-65998ABDD3A0A5436E74-R150-02","TEST-65998ABDD3A0A5436E74-R193-01","TEST-65998ABDD3A0A5436E74-R196-01","TEST-65998ABDD3A0A5436E74-R197-01"]
 referenced_requirement_ids: ["F67","P099"]
 prior_document_sha256: "8e6d7b1f295958f2824f4ae3248963bb8bfe40c4229a708fb6a66bb842515189"
 source_revision: "Rev145"
-coverage_status: "R150 scoped semantic clarification; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "55b2a0f2d3dae22c60252ac1aedff216adb86271a38bf78c341d130763440645"
-paired_requirement_tests: [{"requirement":"REQ-65998ABDD3A0A5436E74-R150-01","test":"TEST-65998ABDD3A0A5436E74-R150-01","status":"NotRun"},{"requirement":"REQ-65998ABDD3A0A5436E74-R150-02","test":"TEST-65998ABDD3A0A5436E74-R150-02","status":"NotRun"}]
+prior_msds_document_sha256: "f51a65a892afd35e610b30287e903b2d38fe85883d13ea2c1fabb6a71f1f74ee"
+paired_requirement_tests: [{"requirement":"REQ-65998ABDD3A0A5436E74-R150-01","test":"TEST-65998ABDD3A0A5436E74-R150-01","status":"NotRun"},{"requirement":"REQ-65998ABDD3A0A5436E74-R150-02","test":"TEST-65998ABDD3A0A5436E74-R150-02","status":"NotRun"},{"requirement":"REQ-65998ABDD3A0A5436E74-R193-01","test":"TEST-65998ABDD3A0A5436E74-R193-01","status":"NotRun"},{"requirement":"REQ-65998ABDD3A0A5436E74-R196-01","test":"TEST-65998ABDD3A0A5436E74-R196-01","status":"NotRun"},{"requirement":"REQ-65998ABDD3A0A5436E74-R197-01","test":"TEST-65998ABDD3A0A5436E74-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact persistent job inventory/receipt authority and import-mode profile composition still held."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure transaction decision-plan fixture pending scope approval. Real lock authority, durable receipts, root transaction/owner lease arbitration and actual resource release stay held."}
+approved_design_scopes: ["TX-PLAN-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-transaction/src/job_receipts.rs
@@ -214,3 +217,56 @@ Import/job receipt pipeline separately qualified; G1-V and initial D1C do not en
 **Open before D4:** Exact inventory evidence, optional import receipt replay and hole/retirement tests need qualification; all runtime NotRun.
 
 **Revision history:** R150 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Define progress as size of the maximal contiguous prefix of the admitted expected unit inventory for which independently resolved original receipts match job identity, source epoch, coordinate and payload mapping. Maintain out-of-order matching receipts privately; duplicate same receipt is inert and any conflicting authoritative fact halts progress. Advance prefix only from owner evidence, not worker order.
+
+For finite inventoried contiguous coordinates use a private checked prefix length p initialized to 0, not the coordinate value. While p < actual admitted inventory length and receipt at inventory[p] is resolved and matches all bindings, advance via checked successor; otherwise stop. Zero inventory, where independently admitted by owner, is complete by inventory closure not implicit receipt. A conflict at an already credited coordinate invalidates completion eligibility for the affected job; it does not decrement and replay committed mutations.
+
+Controlling design references: [transaction.md](../../../docs/implementation/crates/transaction.md) · [13-sync-cdc-and-ingestion.md](../../../docs/implementation/13-sync-cdc-and-ingestion.md) · [bulk.contract.md](../../samueldb-ingestion/src/bulk.contract.md) · [import.contract.md](../../samueldb-ingestion/src/import.contract.md).
+
+**REQ-65998ABDD3A0A5436E74-R193-01.** Job receipt progress MUST advance monotonically only by newly resolved contiguous exact unit receipts and MUST NOT count duplicate receipt delivery as a new unit. Prefix calculation MUST use admitted inventory positions and checked progression, not arithmetic on opaque coordinate values.
+
+**TEST-65998ABDD3A0A5436E74-R193-01 (NotRun; verifies REQ-65998ABDD3A0A5436E74-R193-01).** Expected units 1,2,3,4; arrive receipts 3,1,4,3 duplicate, then 2. Prefix evolves 0,1,1,1,4; confirm four units exactly once. If second receipt arrives from another job generation, prefix stays 1 and no completion. Inventory uses opaque ordered labels U,Q,Z (not numeric), receipts Q,Z then U: p is 0,0,3, no sorting labels or creating U+1.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Exact persistent job inventory/receipt authority and import-mode profile composition still held..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Admit exact immutable job identity/generation, expected ordered finite unique unit identities and exact coordinate/digest/extent tuples independently supplied; scoped synthetic owner receipt observations contain original operation ID, exact job/unit identity and terminal receipt status Confirmed/Unknown/Refused. No inference from worker label/count. For each observed receipt, match exact required identity by bounded lookup, reject foreign tuple; duplicate identical receipt inert, conflicting authoritative receipt for same unit blocks overall completion (retain prior owner fact, no effect retry). Prehold measured one state slot per expected unit, record confirmed positive only from independently supplied owner evidence. Compute checked p=0 while p<N and slot[p] Confirmed exact: p++; stop at first hole/unknown/refused. Positive progress p and completion iff p=N and original inventory/receipt observation closure; zero units closed inventory complete. Late out-of-order exact receipt fills hole in freshly reconciled same-identity fixture, no new dispatch or durable owner record. No arithmetic on opaque coordinates. Resource/cancel/work denial never advances unobserved.
+
+Controlling design references: [transaction.md](../../../docs/implementation/crates/transaction.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [13-sync-cdc-and-ingestion.md](../../../docs/implementation/13-sync-cdc-and-ingestion.md).
+
+**REQ-65998ABDD3A0A5436E74-R196-01.** Job receipt plan MUST positively calculate exact contiguous confirmed prefix under fully bound independent owner observations without duplicate credit or inferred durable effects.
+
+**TEST-65998ABDD3A0A5436E74-R196-01 (NotRun; verifies REQ-65998ABDD3A0A5436E74-R196-01).** TP-03: expected A,B,C,D, receipts C,A,D,C duplicate,B → prefix 0,1,1,1,4; B from wrong generation no completion. Conflicting terminal proof blocks complete even if earlier p credited. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure transaction decision-plan fixture pending scope approval. Real lock authority, durable receipts, root transaction/owner lease arbitration and actual resource release stay held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-transaction/src/job_receipts.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): TX-PLAN-V1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [transaction.md](../../../docs/implementation/crates/transaction.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-65998ABDD3A0A5436E74-R197-01.** Preserve exact approved role crates/samueldb-transaction/src/job_receipts.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-65998ABDD3A0A5436E74-R197-01 (NotRun; verifies REQ-65998ABDD3A0A5436E74-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-transaction/src/job_receipts.contract.md membership and scope TX-PLAN-V1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

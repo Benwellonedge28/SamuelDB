@@ -3,8 +3,8 @@ document_id: "SDB-DOC-518C3ABE7706A62CABEC"
 title: "Build contract: crates/samueldb-storage-native/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 162
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/Cargo.toml"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: ["storage-api","encoding","platform","security","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-518C3ABE7706A62CABEC-074848E0F6","REQ-518C3ABE7706A62CABEC-2649C12C29","REQ-518C3ABE7706A62CABEC-39988937F7","REQ-518C3ABE7706A62CABEC-BBFC16FDE3","REQ-518C3ABE7706A62CABEC-8BDBFFB283","REQ-518C3ABE7706A62CABEC-5831A23246","REQ-518C3ABE7706A62CABEC-FA19F47C71","REQ-518C3ABE7706A62CABEC-R151-01","REQ-518C3ABE7706A62CABEC-R151-02","REQ-518C3ABE7706A62CABEC-R160-01","REQ-518C3ABE7706A62CABEC-R162-01"]
-test_ids: ["TEST-518C3ABE7706A62CABEC-9A8163E88B","TEST-518C3ABE7706A62CABEC-R151-01","TEST-518C3ABE7706A62CABEC-R151-02","TEST-518C3ABE7706A62CABEC-R160-01","TEST-518C3ABE7706A62CABEC-R162-01"]
+requirement_ids: ["REQ-518C3ABE7706A62CABEC-074848E0F6","REQ-518C3ABE7706A62CABEC-2649C12C29","REQ-518C3ABE7706A62CABEC-39988937F7","REQ-518C3ABE7706A62CABEC-BBFC16FDE3","REQ-518C3ABE7706A62CABEC-8BDBFFB283","REQ-518C3ABE7706A62CABEC-5831A23246","REQ-518C3ABE7706A62CABEC-FA19F47C71","REQ-518C3ABE7706A62CABEC-R151-01","REQ-518C3ABE7706A62CABEC-R151-02","REQ-518C3ABE7706A62CABEC-R160-01","REQ-518C3ABE7706A62CABEC-R162-01","REQ-518C3ABE7706A62CABEC-R195-01","REQ-518C3ABE7706A62CABEC-R196-01","REQ-518C3ABE7706A62CABEC-R197-01","REQ-518C3ABE7706A62CABEC-R197-02"]
+test_ids: ["TEST-518C3ABE7706A62CABEC-9A8163E88B","TEST-518C3ABE7706A62CABEC-R151-01","TEST-518C3ABE7706A62CABEC-R151-02","TEST-518C3ABE7706A62CABEC-R160-01","TEST-518C3ABE7706A62CABEC-R162-01","TEST-518C3ABE7706A62CABEC-R195-01","TEST-518C3ABE7706A62CABEC-R196-01","TEST-518C3ABE7706A62CABEC-R197-01","TEST-518C3ABE7706A62CABEC-R197-02"]
 referenced_requirement_ids: []
 prior_document_sha256: "eba816dc905b0ae2f5abec84b3de2b5c543faba86535919cf14e8ecbcf13cb31"
 source_revision: "Rev145"
-coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped D4 disposition recorded separately"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "081829c37f7022b8493a72fdd6dc63ce0b0375822001153e847164a75290f840"
-paired_requirement_tests: [{"requirement":"REQ-518C3ABE7706A62CABEC-R151-01","test":"TEST-518C3ABE7706A62CABEC-R151-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R151-02","test":"TEST-518C3ABE7706A62CABEC-R151-02","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R160-01","test":"TEST-518C3ABE7706A62CABEC-R160-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R162-01","test":"TEST-518C3ABE7706A62CABEC-R162-01","status":"NotRun"}]
+prior_msds_document_sha256: "266195ba512376bb4f7147b6d0025d1c68c4056e60e3e3f823f25e8fe57ff337"
+paired_requirement_tests: [{"requirement":"REQ-518C3ABE7706A62CABEC-R151-01","test":"TEST-518C3ABE7706A62CABEC-R151-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R151-02","test":"TEST-518C3ABE7706A62CABEC-R151-02","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R160-01","test":"TEST-518C3ABE7706A62CABEC-R160-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R162-01","test":"TEST-518C3ABE7706A62CABEC-R162-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R195-01","test":"TEST-518C3ABE7706A62CABEC-R195-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R196-01","test":"TEST-518C3ABE7706A62CABEC-R196-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R197-01","test":"TEST-518C3ABE7706A62CABEC-R197-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R197-02","test":"TEST-518C3ABE7706A62CABEC-R197-02","status":"NotRun"}]
+r195_review: {"disposition":"Scoped pure graph proposal","remaining_gate":"Pure synthetic extent/identity inventory candidate pending owner review; no host removal, real native page/format, file allocator, durable ID issuance or storage activation."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure opaque native page view fixture pending scope approval; actual native page registry/checksum/host/provider/protected frame format remained held, prior native extent/D1C unchanged."}
+r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"JOINT owner approval of P1R1-FRAME0 isolated structural owner scope and this exact private test attachment. Actual protected AEAD/tag authentication, key custody, freshness/root, manifest barrier, protected writer/repair and real provider selection remain held. Rust NotRun."}
 ---
 
 # Ownership
@@ -185,3 +188,73 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **TEST-518C3ABE7706A62CABEC-R162-01 (NotRun; verifies REQ-518C3ABE7706A62CABEC-R162-01).** Proposed NotRun: Provide destination publication observation lacking parent barrier; do not return confirmed publication. Add an unselected archive-format or migration dependency and reject altered graph.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 195 — Candidate design closure
+
+Proposed isolated default-off native-extent-v1 only lib.rs, page_id.rs and free_space.rs; Resource/Error direct normal, Resource→Error, Error→none; no actual Storage API/Encoding/Platform or Security/provider/deletion edge, WAL, new source or manifest changes. Preserve D1C-ID1/archive-id1 and all other profiles. Existing proposed native baseline x86_64-unknown-linux-gnu Rust1.97.1/edition2021/resolver2, overflow checks on; Safe Rust code and exact compiled graph separately NotRun. This is private synthetic interval/locator model only; does not authorize actual page read/write or actual occupancy removal. No actual file format/wire ID assignment.
+
+Controlling design references: [storage-native.md](../../docs/implementation/crates/storage-native.md) · [lib.contract.md](src/lib.contract.md) · [page_id.contract.md](src/page_id.contract.md) · [free_space.contract.md](src/free_space.contract.md).
+
+**REQ-518C3ABE7706A62CABEC-R195-01.** Native-extent-v1 MUST select only three named roles and Resource/Error normal edges without broad native/provider activation.
+
+**TEST-518C3ABE7706A62CABEC-R195-01 (NotRun; verifies REQ-518C3ABE7706A62CABEC-R195-01).** NE-01: qualifying plan includes unexpected native file/Platform edge; reject pure target notwithstanding correct interval result. Existing D1C graph unchanged. NotRun.
+
+**Design handoff disposition:** Scoped pure graph proposal.
+
+**Remaining gate:** Pure synthetic extent/identity inventory candidate pending owner review; no host removal, real native page/format, file allocator, durable ID issuance or storage activation..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+### Proposed isolated native-page-v1
+Select only existing lib.rs, page.rs rooted at lib.rs; explicit default-off native-page-v1; direct normal edges Resource and Error, within existing allowlist, no other package/dev/build/native/proc-macro or target. Resource→Error if selected; Error→none. Existing qualified baseline scopes untouched. No unreviewed opaque authority transfer; independent owner context and safe fallible measured allocation/checks controlling. Native proposed x86_64-unknown-linux-gnu/Rust1.97.1/edition2021/resolver2 baseline, overflow checks, no actual source/build or manifest. This is a separate private fixture frame proposal, not F1/native persisted wire registry. Preserve native-extent-v1/D1C/archive-id1 selectors.
+
+Controlling design references: [storage-native.md](../../docs/implementation/crates/storage-native.md) · [lib.contract.md](src/lib.contract.md) · [page.contract.md](src/page.contract.md).
+
+**REQ-518C3ABE7706A62CABEC-R196-01.** native-page-v1 MUST select exact named roles and explicitly reviewed normal graph only; broader operational profiles remain separately held.
+
+**TEST-518C3ABE7706A62CABEC-R196-01 (NotRun; verifies REQ-518C3ABE7706A62CABEC-R196-01).** native-page-v1 graph control: add an unselected owner/runtime edge to actual target; reject selected tuple even if synthetic result matches. Actual graph and tests NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure opaque native page view fixture pending scope approval; actual native page registry/checksum/host/provider/protected frame format remained held, prior native extent/D1C unchanged..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+### Proposed independent p1r1-frame0 structural fixture graph
+Select only existing library root src/lib.rs, src/checksum.rs, src/protected_frame.rs under explicit default-off p1r1-frame0, direct normal edges to Encoding exclusively p1r1-frame-digest0, Resource and Error; within prior storage-native ceiling. Encoding subcell only lib.rs/checksum.rs with direct Resource/Error and exact compute-sha256 =0.0.4 defaults disabled/no extras, Resource→Error and Error→none. No Security actual provider edge (no authenticated payload), Storage API, Platform, IO/files, actual key, AES/ChaCha provider package, native/external build, dev/proc-macro or new source/target. Exact approved artifact pin reused as proposed isolated raw header SHA domain only; D1C/U1-F/AP1-S1 approvals/graphs not transferred; no combined feature union. Native proposed x86_64-unknown-linux-gnu/Rust1.97.1 first-party edition2021/resolver2 baseline and overflow checks on, actual exact source/lock/target/feature/host closure/P-SAFE/fixture tests independent NotRun. No Cargo changes, dependency install, protected production activation or P1R1 live provider. Actual Security→provider complete safe closure remains held; positive framing metadata only.
+
+Controlling design references: [storage-native.md](../../docs/implementation/crates/storage-native.md) · [lib.contract.md](src/lib.contract.md) · [checksum.contract.md](src/checksum.contract.md) · [protected_frame.contract.md](src/protected_frame.contract.md) · [Cargo.toml.contract.md](../samueldb-encoding/Cargo.toml.contract.md) · [168-p1r1-protected-object-format.md](../../docs/implementation/168-p1r1-protected-object-format.md).
+
+**REQ-518C3ABE7706A62CABEC-R197-01.** The proposed p1r1-frame0 graph MUST select exactly isolated native and Encoding roles and normal edges with no live provider or broader profile, preserving all earlier approved selectors.
+
+**TEST-518C3ABE7706A62CABEC-R197-01 (NotRun; verifies REQ-518C3ABE7706A62CABEC-R197-01).** PF-197-GRAPH: actual future graph containing Security/IO/AEAD or unexpected W1/D1C/AP1-S1 selector fails exact structural scope despite identical output. No actual graph/build/test evidence. NotRun.
+
+**Design handoff disposition:** Scoped positive P1R1-FRAME0 structural design candidate; approval pending, actual provider/runtime NotRun.
+
+**Remaining gate:** P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+One private cfg(test)-only child of crates/samueldb-storage-native/src/protected_frame.rs under exact default-off p1r1-frame0 selected native library/unit invocation, relative path ../../../tests/fault/protected_storage.rs resolves to original tests/fault/protected_storage.rs. Preserve inline fixtures. No separate Cargo target, dependency or source relocation; no ordinary module or public reexport; verify future compiler unit graph and exact private path. Only same selected semantic role allowed, not feature-union; actual compile and Rust test NotRun. Manifest-level graph admission: 20 scoped selected original roles, exact Native→Encoding/Resource/Error and Encoding CRC/hash-only subcell normal graph; no AEAD, key or provider edge, no extra test target. Preserve all normal builds and reject any implicit feature union.
+
+Controlling design references: [storage-native.md](../../docs/implementation/crates/storage-native.md) · [protected_storage.contract.md](../../tests/fault/protected_storage.contract.md) · [protected_frame.contract.md](src/protected_frame.contract.md).
+
+**REQ-518C3ABE7706A62CABEC-R197-02.** P1R1-FRAME0 manifest MUST preserve its exact selected normal role/edge set, adding only its named private test path with matching cfg.
+
+**TEST-518C3ABE7706A62CABEC-R197-02 (NotRun; verifies REQ-518C3ABE7706A62CABEC-R197-02).** PF-GRAPH01: verify actual selected unit path and cfg against 20 scoped selected original roles, exact Native→Encoding/Resource/Error and Encoding CRC/hash-only subcell normal graph; no AEAD, key or provider edge, no extra test target. Normal library omits this child; graph observation NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner approval pending; runtime NotRun.
+
+**Remaining gate:** JOINT owner approval of P1R1-FRAME0 isolated structural owner scope and this exact private test attachment. Actual protected AEAD/tag authentication, key custody, freshness/root, manifest barrier, protected writer/repair and real provider selection remain held. Rust NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

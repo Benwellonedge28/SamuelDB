@@ -3,8 +3,8 @@ document_id: "SDB-DOC-DC99DD93A7428B97AC65"
 title: "Rust contract: crates/samueldb-cli/src/commands/status.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-cli/src/commands/status.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/cli.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-DC99DD93A7428B97AC65-813FFB0E44","REQ-DC99DD93A7428B97AC65-6D2BA34116","REQ-DC99DD93A7428B97AC65-R154-01","REQ-DC99DD93A7428B97AC65-R154-02","REQ-DC99DD93A7428B97AC65-R165-01"]
-test_ids: ["TEST-DC99DD93A7428B97AC65-A2E94225D0","TEST-DC99DD93A7428B97AC65-A7E75369AE","TEST-DC99DD93A7428B97AC65-C887F60636","TEST-DC99DD93A7428B97AC65-R154-01","TEST-DC99DD93A7428B97AC65-R154-02","TEST-DC99DD93A7428B97AC65-R165-01"]
+requirement_ids: ["REQ-DC99DD93A7428B97AC65-813FFB0E44","REQ-DC99DD93A7428B97AC65-6D2BA34116","REQ-DC99DD93A7428B97AC65-R154-01","REQ-DC99DD93A7428B97AC65-R154-02","REQ-DC99DD93A7428B97AC65-R165-01","REQ-DC99DD93A7428B97AC65-R193-01","REQ-DC99DD93A7428B97AC65-R195-01","REQ-DC99DD93A7428B97AC65-R196-01","REQ-DC99DD93A7428B97AC65-R196-02"]
+test_ids: ["TEST-DC99DD93A7428B97AC65-A2E94225D0","TEST-DC99DD93A7428B97AC65-A7E75369AE","TEST-DC99DD93A7428B97AC65-C887F60636","TEST-DC99DD93A7428B97AC65-R154-01","TEST-DC99DD93A7428B97AC65-R154-02","TEST-DC99DD93A7428B97AC65-R165-01","TEST-DC99DD93A7428B97AC65-R193-01","TEST-DC99DD93A7428B97AC65-R195-01","TEST-DC99DD93A7428B97AC65-R196-01","TEST-DC99DD93A7428B97AC65-R196-02"]
 referenced_requirement_ids: ["F20","F26","F55","F58","P099"]
 prior_document_sha256: "e8f2d44c06fbf2057fde94adafb4ea6359fa49650e92fa6dd4fdd69c3f9a42e3"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "834b3cb5c92b991f2e74f7d5950b82456c143224896c3dafb23e074810993d26"
+prior_msds_document_sha256: "df4a3e761dbfacd159f949c42f8a27ad499a593d54cc735c8cc25cd414a66ac6"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-DC99DD93A7428B97AC65-813FFB0E44","REQ-DC99DD93A7428B97AC65-6D2BA34116"],"dependency":["TEST-DC99DD93A7428B97AC65-C887F60636"],"verification":["TEST-DC99DD93A7428B97AC65-C887F60636"]}}
-paired_requirement_tests: [{"requirement":"REQ-DC99DD93A7428B97AC65-R154-01","test":"TEST-DC99DD93A7428B97AC65-R154-01","status":"NotRun"},{"requirement":"REQ-DC99DD93A7428B97AC65-R154-02","test":"TEST-DC99DD93A7428B97AC65-R154-02","status":"NotRun"},{"requirement":"REQ-DC99DD93A7428B97AC65-R165-01","test":"TEST-DC99DD93A7428B97AC65-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DC99DD93A7428B97AC65-R154-01","test":"TEST-DC99DD93A7428B97AC65-R154-01","status":"NotRun"},{"requirement":"REQ-DC99DD93A7428B97AC65-R154-02","test":"TEST-DC99DD93A7428B97AC65-R154-02","status":"NotRun"},{"requirement":"REQ-DC99DD93A7428B97AC65-R165-01","test":"TEST-DC99DD93A7428B97AC65-R165-01","status":"NotRun"},{"requirement":"REQ-DC99DD93A7428B97AC65-R193-01","test":"TEST-DC99DD93A7428B97AC65-R193-01","status":"NotRun"},{"requirement":"REQ-DC99DD93A7428B97AC65-R195-01","test":"TEST-DC99DD93A7428B97AC65-R195-01","status":"NotRun"},{"requirement":"REQ-DC99DD93A7428B97AC65-R196-01","test":"TEST-DC99DD93A7428B97AC65-R196-01","status":"NotRun"},{"requirement":"REQ-DC99DD93A7428B97AC65-R196-02","test":"TEST-DC99DD93A7428B97AC65-R196-02","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact status projection schemas and authorized observation interfaces."}
+r195_review: {"disposition":"CLI0-CATALOG scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+r196_review: {"disposition":"CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
+approved_design_scopes: ["CLI0-CATALOG: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-cli/src/commands/status.rs
@@ -258,3 +262,73 @@ Controlling design references: [75-d1c-implementation-gates.md](../../../../docs
 **TEST-DC99DD93A7428B97AC65-R165-01 (NotRun; verifies REQ-DC99DD93A7428B97AC65-R165-01).** Proposed NotRun: aggregate inert status records for blocked durable build, qualified read-only inspection and unknown original outcome; each keeps distinct status and no generic Ready.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Status consumes separately scoped observations from each owner. Distinguish evidence absence, stale observation and observed owner state; no missing field is interpreted as false or zero. Receipt lookup is explicitly authorized to the target and operation, independently of the displayed readiness.
+
+Controlling design references: [cli.md](../../../../docs/implementation/crates/cli.md) · [backup.contract.md](backup.contract.md) · [restore.contract.md](restore.contract.md).
+
+**REQ-DC99DD93A7428B97AC65-R193-01.** Status must preserve each observation's scope and validity rather than aggregate into one success bit.
+
+**TEST-DC99DD93A7428B97AC65-R193-01 (NotRun; verifies REQ-DC99DD93A7428B97AC65-R193-01).** Archived cut is verified read-only; receipt lookup denied and live readiness evidence absent. Output remains historical inspection with receipt details suppressed and no Ready assertion.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact status projection schemas and authorized observation interfaces..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### CLI0-CATALOG selected local contract
+
+Own static discriminator status, exact ordered mode enum list [Inspect, Resolve], capability category ScopedStatus, executable=false. For successful catalog parse of status describe return that descriptor; no external inputs beyond the already parsed group. No current owner readiness, operation identity or receipt state exposed. Fixed static view, no dynamic descriptors, owner call or effect grammar.
+
+Controlling design references: [cli.md](../../../../docs/implementation/crates/cli.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [197-scope-preserving-cli-rest.md](../../../../docs/implementation/197-scope-preserving-cli-rest.md) · [295-p067-cli-machine-output.md](../../../../docs/implementation/295-p067-cli-machine-output.md) · [backup.contract.md](backup.contract.md) · [cluster.contract.md](cluster.contract.md) · [database.contract.md](database.contract.md) · [diagnostics.contract.md](diagnostics.contract.md) · [query.contract.md](query.contract.md) · [restore.contract.md](restore.contract.md) · [schema.contract.md](schema.contract.md) · [user.contract.md](user.contract.md) · [mod.contract.md](mod.contract.md) · [lib.contract.md](../lib.contract.md) · [output.contract.md](../output.contract.md).
+
+**REQ-DC99DD93A7428B97AC65-R195-01.** The status static shape MUST match its exact named modes and category, while remaining inert and never acting as owner authorization.
+
+**TEST-DC99DD93A7428B97AC65-R195-01 (NotRun; verifies REQ-DC99DD93A7428B97AC65-R195-01).** Fixture status describe returns [Inspect, Resolve] and ScopedStatus; executable=false; status apply (or inspect) returns UnsupportedVerb at parser and never enters this leaf or owner dispatch.
+
+**Design handoff disposition:** CLI0-CATALOG scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-cli/src/commands/status.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): CLI0-CATALOG. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [cli.md](../../../../docs/implementation/crates/cli.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-DC99DD93A7428B97AC65-R196-01.** Preserve exact approved role crates/samueldb-cli/src/commands/status.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-DC99DD93A7428B97AC65-R196-01 (NotRun; verifies REQ-DC99DD93A7428B97AC65-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-cli/src/commands/status.contract.md membership and scope CLI0-CATALOG with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+CLI1 presents the existing status group descriptor without changing its modes or capability category. Static descriptor must carry executable=false regardless of OS invocation. It is not an owner request, current target, stage or activation.
+
+Controlling design references: [cli.md](../../../../docs/implementation/crates/cli.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [lib.contract.md](../lib.contract.md) · [mod.contract.md](mod.contract.md) · [backup.contract.md](backup.contract.md) · [cluster.contract.md](cluster.contract.md) · [database.contract.md](database.contract.md) · [diagnostics.contract.md](diagnostics.contract.md) · [query.contract.md](query.contract.md) · [restore.contract.md](restore.contract.md) · [schema.contract.md](schema.contract.md) · [user.contract.md](user.contract.md) · [output.contract.md](../output.contract.md) · [main.contract.md](../main.contract.md) · [295-p067-cli-machine-output.md](../../../../docs/implementation/295-p067-cli-machine-output.md) · [197-scope-preserving-cli-rest.md](../../../../docs/implementation/197-scope-preserving-cli-rest.md).
+
+**REQ-DC99DD93A7428B97AC65-R196-02.** CLI1 inherited commands/status role MUST preserve its CLI0 catalog-only authority and exact output boundary.
+
+**TEST-DC99DD93A7428B97AC65-R196-02 (NotRun; verifies REQ-DC99DD93A7428B97AC65-R196-02).** CLI1-INHERIT-commands-status: compare this exact role result against original CLI0 descriptor/parse behavior; native caller cannot widen it or turn metadata into a dispatch; unchanged selected library alone remains valid.
+
+**Design handoff disposition:** CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

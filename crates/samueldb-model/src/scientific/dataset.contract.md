@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3D6CDE3AAB20AB68C980"
 title: "Rust contract: crates/samueldb-model/src/scientific/dataset.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/scientific/dataset.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3D6CDE3AAB20AB68C980-9E73E878F3","REQ-3D6CDE3AAB20AB68C980-53D0C7ED15","REQ-3D6CDE3AAB20AB68C980-R153-01","REQ-3D6CDE3AAB20AB68C980-R153-02"]
-test_ids: ["TEST-3D6CDE3AAB20AB68C980-2B1D6194EB","TEST-3D6CDE3AAB20AB68C980-DC9504B2F7","TEST-3D6CDE3AAB20AB68C980-A6A0BF138A","TEST-3D6CDE3AAB20AB68C980-R153-01","TEST-3D6CDE3AAB20AB68C980-R153-02"]
+requirement_ids: ["REQ-3D6CDE3AAB20AB68C980-9E73E878F3","REQ-3D6CDE3AAB20AB68C980-53D0C7ED15","REQ-3D6CDE3AAB20AB68C980-R153-01","REQ-3D6CDE3AAB20AB68C980-R153-02","REQ-3D6CDE3AAB20AB68C980-R193-01","REQ-3D6CDE3AAB20AB68C980-R196-01","REQ-3D6CDE3AAB20AB68C980-R196-02","REQ-3D6CDE3AAB20AB68C980-R197-01"]
+test_ids: ["TEST-3D6CDE3AAB20AB68C980-2B1D6194EB","TEST-3D6CDE3AAB20AB68C980-DC9504B2F7","TEST-3D6CDE3AAB20AB68C980-A6A0BF138A","TEST-3D6CDE3AAB20AB68C980-R153-01","TEST-3D6CDE3AAB20AB68C980-R153-02","TEST-3D6CDE3AAB20AB68C980-R193-01","TEST-3D6CDE3AAB20AB68C980-R196-01","TEST-3D6CDE3AAB20AB68C980-R196-02","TEST-3D6CDE3AAB20AB68C980-R197-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P095","P099"]
 prior_document_sha256: "589378899af8c09100854ca66b88b9d915c312b85680e0a48f7bf1c0efdbf313"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "ac7f3d439e580786fa449a7baec5502ceac16e37e44719b744098fabd74acdfc"
+prior_msds_document_sha256: "cccef922aae2b0f28c22b3c6aeee1a9830107c0f9e767999f921bc7ff8b8ebe8"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-3D6CDE3AAB20AB68C980-9E73E878F3","REQ-3D6CDE3AAB20AB68C980-53D0C7ED15"],"dependency":["TEST-3D6CDE3AAB20AB68C980-A6A0BF138A"],"verification":["TEST-3D6CDE3AAB20AB68C980-A6A0BF138A"]}}
-paired_requirement_tests: [{"requirement":"REQ-3D6CDE3AAB20AB68C980-R153-01","test":"TEST-3D6CDE3AAB20AB68C980-R153-01","status":"NotRun"},{"requirement":"REQ-3D6CDE3AAB20AB68C980-R153-02","test":"TEST-3D6CDE3AAB20AB68C980-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3D6CDE3AAB20AB68C980-R153-01","test":"TEST-3D6CDE3AAB20AB68C980-R153-01","status":"NotRun"},{"requirement":"REQ-3D6CDE3AAB20AB68C980-R153-02","test":"TEST-3D6CDE3AAB20AB68C980-R153-02","status":"NotRun"},{"requirement":"REQ-3D6CDE3AAB20AB68C980-R193-01","test":"TEST-3D6CDE3AAB20AB68C980-R193-01","status":"NotRun"},{"requirement":"REQ-3D6CDE3AAB20AB68C980-R196-01","test":"TEST-3D6CDE3AAB20AB68C980-R196-01","status":"NotRun"},{"requirement":"REQ-3D6CDE3AAB20AB68C980-R196-02","test":"TEST-3D6CDE3AAB20AB68C980-R196-02","status":"NotRun"},{"requirement":"REQ-3D6CDE3AAB20AB68C980-R197-01","test":"TEST-3D6CDE3AAB20AB68C980-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Fixture generator algorithm/version and independent oracle registry"}
+r196_review: {"disposition":"New joint verification-only inclusion proposal","remaining_gate":"Actual source graph and runtime evidence NotRun."}
+approved_design_scopes: ["MODEL-SCI1-observation-pure: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-model/src/scientific/dataset.rs
@@ -244,3 +247,71 @@ Later SCI-OBS1 and declared synthetic fixtures. Existing capability and owner ga
 **Open before D4:** Exact paired acceptance, qualified caller/profile evidence and source conformance remain unverified. Implementation must establish authorized typed dataset, scoped synthetic fixture and manifest under the existing owner contract; fixtures remain NotRun.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Separate fixture seed, version and exact schema from generated values. Canonical output digest identifies only generated synthetic bytes, not real-world statistical validity. Budget checked before each generated extent. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [302-p095-scientific-observations.md](../../../../docs/implementation/302-p095-scientific-observations.md) · [F15.md](../../../../docs/implementation/features/F15.md) · [F16.md](../../../../docs/implementation/features/F16.md) · [F38.md](../../../../docs/implementation/features/F38.md).
+
+**REQ-3D6CDE3AAB20AB68C980-R193-01.** Separate fixture seed, version and exact schema from generated values; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-3D6CDE3AAB20AB68C980-R193-01 (NotRun; verifies REQ-3D6CDE3AAB20AB68C980-R193-01).** Identical seed with different declared fixture version is not same provenance; insufficient grant yields no valid partial fixture digest.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Fixture generator algorithm/version and independent oracle registry.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Validate complete supplied logical observation sequence against immutable dataset descriptor/version, exact key identity/order/uniqueness, count and each quantity+provenance validation. Assemble charged candidate only; fixture generation/digest proof not selected. Positive synthetic fully supplied immutable fixture validation or proposal only. Exact typed descriptor and checked resource grant, no actual authorization, provider, source read, transaction, digest authentication, simulator, actuator or public effect. Validate all required fixture input and preserve exact owner typed scalar/context and stable identities; immutable source, fallible bounded output/scratch charged through existing Core-mediated original Resource custody; refusal on malformed, incompatible, omitted required evidence or work failure. Actual source/build/runtime NotRun.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [302-p095-scientific-observations.md](../../../../docs/implementation/302-p095-scientific-observations.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [lib.contract.md](../lib.contract.md) · [measurement.contract.md](measurement.contract.md) · [provenance.contract.md](provenance.contract.md) · [mod.contract.md](mod.contract.md) · [311-distributed-and-science-evidence-reconciliation.md](../../../../docs/implementation/311-distributed-and-science-evidence-reconciliation.md).
+
+**REQ-3D6CDE3AAB20AB68C980-R196-01.** The scientific/dataset role MUST implement its exact positive fixture contract while excluding live authority.
+
+**TEST-3D6CDE3AAB20AB68C980-R196-01 (NotRun; verifies REQ-3D6CDE3AAB20AB68C980-R196-01).** Two distinct source keys ordered under one matching descriptor produce two observations; duplicate key, missing required calibration or declared count mismatch refuses entire candidate. Actual verification NotRun.
+
+**Design handoff disposition:** Positive narrow typed synthetic scope candidate; no live authority.
+
+**Remaining gate:** Owner approval of exact MODEL-SCI1-observation-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Joint proposal with underlying Rev196 candidate MODEL-SCI1-observation-pure: one private cfg(test)-only child tests/integration/scientific_descriptors.rs (relative ../../../../tests/integration/scientific_descriptors.rs) from crates/samueldb-model/src/scientific/dataset.rs only in exact isolated model-sci1-observation-pure native unit selector. Preserve earlier inline tests and ordinary graph; exact underlying owner source and normal dependency role set jointly approved first. No additional package, dev/build edge, separate Cargo integration target or public export; verify actual source resolution independently, no duplicated path inclusion.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [scientific_descriptors.contract.md](../../../../tests/integration/scientific_descriptors.contract.md).
+
+**REQ-3D6CDE3AAB20AB68C980-R196-02.** crates/samueldb-model/src/scientific/dataset.contract.md MUST isolate the exact proposed tests/integration/scientific_descriptors.rs source attachment to selected test graph only.
+
+**TEST-3D6CDE3AAB20AB68C980-R196-02 (NotRun; verifies REQ-3D6CDE3AAB20AB68C980-R196-02).** NotRun: in model-sci1-observation-pure, compare crates/samueldb-model/src/scientific/dataset.contract.md ordinary and unit source inventories, allow only named private test child and reject duplicate separate tests/integration/scientific_descriptors.rs integration target.
+
+**Design handoff disposition:** New joint verification-only inclusion proposal.
+
+**Remaining gate:** Actual source graph and runtime evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-model/src/scientific/dataset.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): MODEL-SCI1-observation-pure. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-3D6CDE3AAB20AB68C980-R197-01.** Preserve exact approved role crates/samueldb-model/src/scientific/dataset.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-3D6CDE3AAB20AB68C980-R197-01 (NotRun; verifies REQ-3D6CDE3AAB20AB68C980-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-model/src/scientific/dataset.contract.md membership and scope MODEL-SCI1-observation-pure with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-9CE790458DFB0354B4DB"
 title: "Implementation contract: samueldb-schema"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 149
+revision: 3
+package_revision: 196
 status: "draft"
 implementation_status: "not-assessed"
 component: "schema"
@@ -15,16 +15,17 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["types","core","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-9CE790458DFB0354B4DB-R149-01","REQ-9CE790458DFB0354B4DB-R149-02"]
-test_ids: ["TEST-9CE790458DFB0354B4DB-EFF5EF978D","TEST-9CE790458DFB0354B4DB-R149-01","TEST-9CE790458DFB0354B4DB-R149-02"]
+requirement_ids: ["REQ-9CE790458DFB0354B4DB-R149-01","REQ-9CE790458DFB0354B4DB-R149-02","REQ-9CE790458DFB0354B4DB-R196-01"]
+test_ids: ["TEST-9CE790458DFB0354B4DB-EFF5EF978D","TEST-9CE790458DFB0354B4DB-R149-01","TEST-9CE790458DFB0354B4DB-R149-02","TEST-9CE790458DFB0354B4DB-R196-01"]
 referenced_requirement_ids: ["F14","F15","F36"]
 prior_document_sha256: "b27603dd1f3ef2f250dc286cee1bf4da039e688e4436798fd898859ef3fc04d9"
 source_revision: "Rev145"
-coverage_status: "R149 scoped semantic clarification; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "4eac7464c99a1ede990f04e63deab45449753091129a076adb0beb77b6f20886"
-paired_requirement_tests: [{"requirement":"REQ-9CE790458DFB0354B4DB-R149-01","test":"TEST-9CE790458DFB0354B4DB-R149-01","status":"NotRun"},{"requirement":"REQ-9CE790458DFB0354B4DB-R149-02","test":"TEST-9CE790458DFB0354B4DB-R149-02","status":"NotRun"}]
+prior_msds_document_sha256: "de0a9f3419d6d4052ae4ced463d1716a96c8e308c839274e6df49f713960aa9d"
+paired_requirement_tests: [{"requirement":"REQ-9CE790458DFB0354B4DB-R149-01","test":"TEST-9CE790458DFB0354B4DB-R149-01","status":"NotRun"},{"requirement":"REQ-9CE790458DFB0354B4DB-R149-02","test":"TEST-9CE790458DFB0354B4DB-R149-02","status":"NotRun"},{"requirement":"REQ-9CE790458DFB0354B4DB-R196-01","test":"TEST-9CE790458DFB0354B4DB-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
 ---
 
 # Implementation contract: samueldb-schema
@@ -150,3 +151,20 @@ No direct dependency on catalog/transaction/model/storage/encoding/migration imp
 **Open before D4:** Concrete interface/feature table, exact active manifest closure, actual independent owner execution evidence, migration and optional predicate/comparator conformance require qualification; D4 remains open.
 
 **Revision history:** R149 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 196 — Candidate design closure
+
+SCHEMA-DRAFT1 selects local pure descriptor compatibility and concrete field mapping proposal, never cutover. SCHEMA-DRAFT1 default-off proposed selector schema-draft1, existing schema g1-v baseline eight roles compatibility,constraint,field,lib,schema,schema_id,schema_version,validation plus exactly evolution,migration. Schema→Types,Core,Error, all existing g1-v defaults off; inherited base55 exact roles and Types→Core,Numeric,Registry,Error; Core→Error,Resource,Registry; Registry→Error,Resource; Numeric→Resource,Error; Resource→Error; Error→none. 65 exact source roles; native existing x86_64-unknown-linux-gnu edition2021 lib, no dev/build/proc-macro/external edge or Catalog import. Private draft operations only, no DDL/cutover/backend. Input immutable admitted old/new relation descriptor, expected catalog epoch, independent complete fixture dependency/consumer list with per-consumer versioned requirements. FieldIDs owner-supplied exact identities, no allocation or by-name equality. Scope/profile/stop/grant before inspection, original resource through Core narrow reexport; copies checked measured and charged, complete result once, partial failure cleanup before refund. Validate full field list duplicate IDs/names and exact current typed descriptor. Local class supports same relation, unchanged primary key/constraint/comparator, identical existing field type/nullability/default. New field only nullable/no default, old relational rows use explicit read-Null, not document Missing. Same-ID rename needs matching name-bound consumer alias to same ID and type, stable-ID consumers preserve ordered declared projection. Exact existing normalized names pinned; no new normalization. Closed dependency roster required; unknown not no dependencies. Complete draft stores old/new identity and epoch, field IDs/ordinals, required consumers, no-change alternative, proof obligations. Aggregate strongest class Identity/MetadataRename/RelationalNullableReadDefault/RequiresSeparateTransition. No effect authorization, implicit cast, actual backfill or new rule registry.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../../crates/samueldb-schema/Cargo.toml.contract.md) · [evolution.contract.md](../../../crates/samueldb-schema/src/evolution.contract.md) · [migration.contract.md](../../../crates/samueldb-schema/src/migration.contract.md).
+
+**REQ-9CE790458DFB0354B4DB-R196-01.** Schema owner MUST keep admitted local planning distinct from DDL and destination activation.
+
+**TEST-9CE790458DFB0354B4DB-R196-01 (NotRun; verifies REQ-9CE790458DFB0354B4DB-R196-01).** SG01 positive identity, rename and nullable read-default, no writer; incompatible dependency proof blocks draft. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate private exact fixture scope; owner approval pending.
+
+**Remaining gate:** Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

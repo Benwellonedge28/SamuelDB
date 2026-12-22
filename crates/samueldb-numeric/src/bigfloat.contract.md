@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D635E4D174769373BAE0"
 title: "Rust contract: crates/samueldb-numeric/src/bigfloat.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 148
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/bigfloat.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D635E4D174769373BAE0-9E73E878F3","REQ-D635E4D174769373BAE0-53D0C7ED15","REQ-D635E4D174769373BAE0-R148-01","REQ-D635E4D174769373BAE0-R148-02"]
-test_ids: ["TEST-D635E4D174769373BAE0-2B1D6194EB","TEST-D635E4D174769373BAE0-74354F9D29","TEST-D635E4D174769373BAE0-C887F60636","TEST-D635E4D174769373BAE0-R148-01","TEST-D635E4D174769373BAE0-R148-02"]
+requirement_ids: ["REQ-D635E4D174769373BAE0-9E73E878F3","REQ-D635E4D174769373BAE0-53D0C7ED15","REQ-D635E4D174769373BAE0-R148-01","REQ-D635E4D174769373BAE0-R148-02","REQ-D635E4D174769373BAE0-R193-01","REQ-D635E4D174769373BAE0-R195-01","REQ-D635E4D174769373BAE0-R196-01"]
+test_ids: ["TEST-D635E4D174769373BAE0-2B1D6194EB","TEST-D635E4D174769373BAE0-74354F9D29","TEST-D635E4D174769373BAE0-C887F60636","TEST-D635E4D174769373BAE0-R148-01","TEST-D635E4D174769373BAE0-R148-02","TEST-D635E4D174769373BAE0-R193-01","TEST-D635E4D174769373BAE0-R195-01","TEST-D635E4D174769373BAE0-R196-01"]
 referenced_requirement_ids: ["F44","P003","P099"]
 prior_document_sha256: "c7fbf99108fccf90d1d885095300e37a71d6c67880c5b7d6ef6e85d4605c5487"
 source_revision: "Rev145"
-coverage_status: "R148 scoped semantic clarification; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "20fe00064b5e8f6f8e6f3e1c05a7b514dfaf5193ea0adae690e12fd06b26b3dd"
-paired_requirement_tests: [{"requirement":"REQ-D635E4D174769373BAE0-R148-01","test":"TEST-D635E4D174769373BAE0-R148-01","status":"NotRun"},{"requirement":"REQ-D635E4D174769373BAE0-R148-02","test":"TEST-D635E4D174769373BAE0-R148-02","status":"NotRun"}]
+prior_msds_document_sha256: "4c8ece1fa91723ba24c2860307d74417d04e38d8e5d435f1a588ce9405856ae3"
+paired_requirement_tests: [{"requirement":"REQ-D635E4D174769373BAE0-R148-01","test":"TEST-D635E4D174769373BAE0-R148-01","status":"NotRun"},{"requirement":"REQ-D635E4D174769373BAE0-R148-02","test":"TEST-D635E4D174769373BAE0-R148-02","status":"NotRun"},{"requirement":"REQ-D635E4D174769373BAE0-R193-01","test":"TEST-D635E4D174769373BAE0-R193-01","status":"NotRun"},{"requirement":"REQ-D635E4D174769373BAE0-R195-01","test":"TEST-D635E4D174769373BAE0-R195-01","status":"NotRun"},{"requirement":"REQ-D635E4D174769373BAE0-R196-01","test":"TEST-D635E4D174769373BAE0-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Approve finite P003 range status and optional profile/codec/resource qualification before D4."}
+r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
+approved_design_scopes: ["BF-LOCAL1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-numeric/src/bigfloat.rs
@@ -219,3 +222,62 @@ Not part of G1-V; codec/types define registered representation and profile bindi
 **Open before D4:** P003 candidate profile needs independent exact reference vectors, exponent-range status decision and capability qualification; broader BigFloat semantics remain open.
 
 **Revision history:** R148 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+For finite P003 and nonzero exact rational x, compute e=floor(log2(abs(x))) using integer bit lengths plus exact comparison correction. Derive quantum q=e−(p−1) with checked signed arithmetic. Divide |x| by 2^q into integer quotient and remainder, perform the named rounding once, restore sign and normalize by factoring trailing binary zeros. If the increment yields magnitude 2^p, normalization changes top exponent and that final bound is checked again. Reserve shifted-limb, comparison and result capacity before arithmetic; no giant scale materialization beyond the grant. Zero canonicalizes separately. This is a candidate algorithm for admitted P003, not a new default rounding or special-value regime.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [230-p003-rounded-binary-float.md](../../../docs/implementation/230-p003-rounded-binary-float.md) · [05-numeric-algorithms.md](../../../docs/implementation/05-numeric-algorithms.md) · [308-numeric-error-and-scale-reconciliation.md](../../../docs/implementation/308-numeric-error-and-scale-reconciliation.md).
+
+**REQ-D635E4D174769373BAE0-R193-01.** Finite rounding MUST use the quantum selected from the exact input before any carry and recheck normalized exponent afterwards.
+
+**TEST-D635E4D174769373BAE0-R193-01 (NotRun; verifies REQ-D635E4D174769373BAE0-R193-01).** With p=3 and HalfEven, −13/8 rounds to −3/2, −15/8 rounds to −2, if the latter final exponent admitted. With max top exponent 0, the −15/8 result refuses and publishes no value/flags. Inexact statuses differ from exact −7/4.
+
+**Design handoff disposition:** Substantive design amendment; scoped D4 pending.
+
+**Remaining qualification gate:** Approve finite P003 range status and optional profile/codec/resource qualification before D4..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+**BF-LOCAL1**: candidate selector numeric-bf-local1 selects exactly bigfloat.rs and rounding.rs as private optional leaves. The local immutable type is Zero or Finite(sign: Positive|Negative, significand: positive odd BigInt, exponent: BigInt), together with immutable context p (positive exact BigInt, p≥2), min/max top exponent BigInts (min≤max), one of the five existing RoundModes. No NaN, infinities, negative zero, subnormal, implicit float conversion or registered P003 wire encoding. Validate finite state (m positive odd, bitlength≤p, top exponent e+bits(m)-1 within context); Zero has no sign/exponent. Conversion signature RoundRational(&BigRational,&Context,&mut RequestGrant)→Result<(LocalBF,LocalStatus),G1vError>, LocalStatus=(inexact:bool,rounded:bool). Status only here; for exact result both false, for nonzero remainder both true; no underflow/overflow flag published on error. Operations Add/Sub/Mul/Div borrow same-context LocalBF values, convert exactly to Rationals by dyadic integer powers of 2 with charged exponent/shift capacity, perform named exact arithmetic once, then RoundRational once. Reject divisor Zero as InvalidValue/division_by_zero before dyadic expansion. No separately rounded intermediates. Return exact bounded-context refusal as InvalidValue for proved nonzero x below minimum normal, or final top exponent above maximum; no guessed new numeric stable code/reason. This status/refusal choice is explicitly proposed for this local cell and not public P003.
+
+Reference algorithm for rounding nonzero x=n/d: let n=|numerator|, d>0, calculate e0=bits(n)-bits(d) as exact signed BigInt. If e0≥0 compare n to d<<e0, else compare n<<(-e0) to d, with checked shift capacity; e=e0−1 if shifted comparison proves smaller ratio, else e=e0. e below min refuses before rounding. e above max also refuses: for e>max, lattice at top e and p≥2 has q≥2^(p−1), so retained lower result still top e; no boundary escape. Quantum t=e−(p−1); scaled positive divided ratio n/(d·2^t) for t≥0, else (n·2^(−t))/d. Verify shifts against allocated grant, use exact DivRem. Private RND-Q1 decision on q,r,denominator with original sign and mode, increment q iff requested, then factor trailing binary zeros out of q, adjust exponent by that count (checked exact BigInt). q cannot become zero for finite normal nonzero input. Carry to q=2^p normalizes to m=1, new top exponent e+1. Verify normalized m/precision/top exponent before transferring whole value/status. Exact zero separately returns Zero/status(false,false). Sign inversion for sub and dyadic negative uses exact canonical sign copy. Time proportional to charged limb operations of comparison, shifts, division and normalization, not p native-width cap. Native index conversion only after checked reservation. No external wire/codec/type selector implied.
+
+BF01: p=3, bounds [−5,5], HalfEven: 13/8→3/2 m=3,e=−1 both flags true, 15/8→2 m=1,e=1 both true, 7/4→7/4 m=7,e=−2 both false. Negative ties symmetric for HalfEven, signed directed modes distinct. With max top 0, 15/8 refuses after carry; min top −2, 1/8 refuses before rounding. Exact 3/2+1/4→7/4. Multiplication 3/2·3/2=9/4 tie→2 under p=3 HalfEven (nearest lattice spacing 1/2, even retained q=4); division Zero invalid. Work refusal mid exact dyadic expansion or after rounding before final transfer returns neither result nor status.
+
+Use existing x86_64-unknown-linux-gnu, edition2021, default-off g1-v Numeric baseline 13 source roles (arithmetic, bigdecimal, bigint, bigrational, comparison, conversion, digit_count, formatting, lib, limb, parsing, precision, sign) plus only listed existing optional leaves for this candidate, all other optional siblings cfg-excluded. Numeric→Resource, Numeric→Error; Resource→Error; Error→none, all existing g1-v dependency profiles defaults disabled; no build/dev/proc-macro/external edges or new targets. Resource 8 roles accounting, admission, backpressure (synchronous complete-page only), budget, estimate, lib, reservation, usage; Error 7 diagnostic, error, error_category, error_code, error_context, lib, result. Actual graph and runtime NotRun. Candidate selector defaults off and is mutually exclusive with other optional Numeric cells; selecting a shared leaf privately inside this candidate does not enable a prior approved selector or broaden another cell.
+
+The local typed operation uses the currently admitted RequestGrant and existing G1vError/resource owners. Validate controlling scope/profile and current clock/stop/grant in the documented native priority before inspecting admitted payload; return only the disposition reached on charged observations. Proved malformed domain uses InvalidValue; unsupported selected operation/profile Unsupported; exact scalar nontermination/inexact as existing; a missed inspection or allocation/work hold is ResourceExhausted, never a guessed semantic result. Native checked counters and fallible Vec/limb backing use exact measured capacity with original RetainedTicket and ChargedBuffer; every independently retained copy has its own held charge. Keep all intermediates and outputs private; peak accounting includes simultaneous live backing, checked before each acquisition. Dispose scratch before refund and retain unresolved custody if disposal unconfirmed. Hold no effectful locks across compute or cleanup; final local transfer rechecks admission and stop, transfers one complete owned result, with no partial publication or inference of database commit. Do not use native float, hidden allocation, infallible allocating Clone, unchecked code, fixed mathematical limits, or provider callbacks. No persistent/external format selected.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [lib.contract.md](lib.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [05-numeric-algorithms.md](../../../docs/implementation/05-numeric-algorithms.md) · [86-g1v-exact-numeric-kernels.md](../../../docs/implementation/86-g1v-exact-numeric-kernels.md) · [reservation.contract.md](../../samueldb-resource/src/reservation.contract.md) · [230-p003-rounded-binary-float.md](../../../docs/implementation/230-p003-rounded-binary-float.md) · [rounding.contract.md](rounding.contract.md).
+
+**REQ-D635E4D174769373BAE0-R195-01.** BF-LOCAL1 MUST implement finite exact-rational arithmetic and one rounding, enforcing local finite context and atomic value/status.
+
+**TEST-D635E4D174769373BAE0-R195-01 (NotRun; verifies REQ-D635E4D174769373BAE0-R195-01).** BF01: independent rational lattice oracle verifies ties, signs, exact operation, pre-min/postcarry refusal, divide-zero and stopped work; no partial private status; Rust NotRun.
+
+**Design handoff disposition:** D4 candidate scoped as specified; owner approval pending.
+
+**Remaining gate:** Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-numeric/src/bigfloat.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): BF-LOCAL1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-D635E4D174769373BAE0-R196-01.** Preserve exact approved role crates/samueldb-numeric/src/bigfloat.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-D635E4D174769373BAE0-R196-01 (NotRun; verifies REQ-D635E4D174769373BAE0-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-numeric/src/bigfloat.contract.md membership and scope BF-LOCAL1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

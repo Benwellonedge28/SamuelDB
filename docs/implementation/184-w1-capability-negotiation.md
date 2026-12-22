@@ -3,8 +3,8 @@ document_id: "SDB-DOC-66588D5C88FD0D7DA465"
 title: "W1: Transport-neutral capability negotiation"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 194
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/184-w1-capability-negotiation"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: ["TEST-66588D5C88FD0D7DA465-1E71C31223"]
+requirement_ids: ["REQ-66588D5C88FD0D7DA465-R194-01"]
+test_ids: ["TEST-66588D5C88FD0D7DA465-1E71C31223","TEST-66588D5C88FD0D7DA465-R194-01"]
 referenced_requirement_ids: ["F21","F23","F24","F25"]
 prior_document_sha256: "2b2f471f215809332197cdeeeef5757a40885e66244eb7531243d94a6c242491"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "d01d46e31d85976346ecf26a913bb4dfa7e004ba3c0362578bb08b4cdec031a8"
+prior_msds_document_sha256: "011434e8210ff8bcaab68a1fd2793a75eae8867f35667b3a895904a1c49cc599"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"verification":["TEST-66588D5C88FD0D7DA465-1E71C31223"]}}
+paired_requirement_tests: [{"requirement":"REQ-66588D5C88FD0D7DA465-R194-01","test":"TEST-66588D5C88FD0D7DA465-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit","remaining_gate":"Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun"}
 ---
 
 # W1: Transport-neutral capability negotiation
@@ -114,3 +116,20 @@ Open evidence-location review: interface, requirements, dependency, failure. A m
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 194 — Scoped design closure
+
+The independently proposed W1-INERT0 typed fixture selection proves only the existing whole-bundle compatibility rule using immutable synthetic inputs, one row per ordered test version and opaque test feature keys. No on-wire Hello/Chosen registry interpretation, real capability availability, profile declaration or authentication result. The selection result is a borrowed candidate row with effective payload cap; no negotiated session. Registry and granted scan/validation details and independent golden examples are in the W1 qualification contract. Full W1 session/transport/typed registry concerns remain held.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [187-w1-independent-qualification.md](187-w1-independent-qualification.md) · [negotiation.contract.md](../../crates/samueldb-protocol/src/negotiation.contract.md) · [version.contract.md](../../crates/samueldb-protocol/src/version.contract.md).
+
+**REQ-66588D5C88FD0D7DA465-R194-01.** Inert selection MUST not be used as a substitute for actual approved transport/profile capability registry or connection-local negotiation receipt.
+
+**TEST-66588D5C88FD0D7DA465-R194-01 (NotRun; verifies REQ-66588D5C88FD0D7DA465-R194-01).** WI-04,07: expected whole fixture row does not produce Chosen bytes, auth token or ready connection; actual W1 negotiation remains unqualified.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit.
+
+**Remaining gate:** Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

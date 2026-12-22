@@ -3,8 +3,8 @@ document_id: "SDB-DOC-5956028EDFFBC51FBD57"
 title: "Implementation contract: samueldb-governance"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-assessed"
 component: "governance"
@@ -15,17 +15,19 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["core","types","security","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-5956028EDFFBC51FBD57-R153-01","REQ-5956028EDFFBC51FBD57-R153-02"]
-test_ids: ["TEST-5956028EDFFBC51FBD57-EFF5EF978D","TEST-5956028EDFFBC51FBD57-R153-01","TEST-5956028EDFFBC51FBD57-R153-02"]
+requirement_ids: ["REQ-5956028EDFFBC51FBD57-R153-01","REQ-5956028EDFFBC51FBD57-R153-02","REQ-5956028EDFFBC51FBD57-R195-01","REQ-5956028EDFFBC51FBD57-R196-01"]
+test_ids: ["TEST-5956028EDFFBC51FBD57-EFF5EF978D","TEST-5956028EDFFBC51FBD57-R153-01","TEST-5956028EDFFBC51FBD57-R153-02","TEST-5956028EDFFBC51FBD57-R195-01","TEST-5956028EDFFBC51FBD57-R196-01"]
 referenced_requirement_ids: ["F21","F23","F28","F32","F37","F49","F51"]
 prior_document_sha256: "df97745e70dd8a914acbce3800d1de22acba2a384f363aa64f68e0640dc33435"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "f7ff8dcfc7a95eb9ca411d60068274ea7873d729c2907c46aeb9f19f2d462113"
+prior_msds_document_sha256: "b96defb9381f30c991e73a5396f8db514666cc64fedd5c5e01b67dba40e812ed"
 coverage_review: {"role":"crate-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["TEST-5956028EDFFBC51FBD57-EFF5EF978D"],"dependency":["TEST-5956028EDFFBC51FBD57-EFF5EF978D"],"failure":["TEST-5956028EDFFBC51FBD57-EFF5EF978D"],"verification":["TEST-5956028EDFFBC51FBD57-EFF5EF978D"]}}
-paired_requirement_tests: [{"requirement":"REQ-5956028EDFFBC51FBD57-R153-01","test":"TEST-5956028EDFFBC51FBD57-R153-01","status":"NotRun"},{"requirement":"REQ-5956028EDFFBC51FBD57-R153-02","test":"TEST-5956028EDFFBC51FBD57-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-5956028EDFFBC51FBD57-R153-01","test":"TEST-5956028EDFFBC51FBD57-R153-01","status":"NotRun"},{"requirement":"REQ-5956028EDFFBC51FBD57-R153-02","test":"TEST-5956028EDFFBC51FBD57-R153-02","status":"NotRun"},{"requirement":"REQ-5956028EDFFBC51FBD57-R195-01","test":"TEST-5956028EDFFBC51FBD57-R195-01","status":"NotRun"},{"requirement":"REQ-5956028EDFFBC51FBD57-R196-01","test":"TEST-5956028EDFFBC51FBD57-R196-01","status":"NotRun"}]
+r195_review: {"disposition":"GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+r196_review: {"disposition":"GOV1-RELEASE-RESOLVE scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
 # Implementation contract: samueldb-governance
@@ -171,3 +173,47 @@ Evaluation derives decision evidence; security performs enforcement and physical
 **Open before D4:** Applicable retention and residency policy definitions, authoritative source/hold coverage, physical disposal interfaces and actual runtime evidence remain unverified.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+### GOV0-EVIDENCE — typed deterministic private evidence reducer
+
+Scope: private reducer over caller-supplied already-owned synthetic scalar evidence, not public disclosure or enforcement. No real tenant input or public permissions. Input Basis {scope:u64, cut:u64, revision:u64} exact equality; these fixture-local labels not database identity encodings. Every fact has basis; return BasisMismatch on disagreement rather than infer missing facts. Typed Known<T> = Present(T)|Unknown, never treat missing as zero or false. Producer supplies immutable borrowed evidence and explicit work allowance u64; consumer gets fixed scalar local decisions or bounded typed refusals; no real Security or Transaction capability. All loops precharge required extent using checked usize→u64 conversion; if insufficient, refuse before processing. No allocation, only scalar arrays and borrowed slices; no unchecked arithmetic, sorting or ambient clock. Caller owns input memory, no copying, no callback or runtime mutation. Request selects exactly one of algorithms below and has one shared work allowance counting input records, whose required length checked before visits; single traversal except lineage pair checks and explicit shape validation; no wall time. For lineage count and each pair use checked arithmetic, excess work refuses before scan. Unknown facts preserve uncertainty, explicit adverse facts cannot be erased by a missing favorable witness. No held copy claims as deletion or actual authorization, no wire/persistence/public codec or side effects. Disposition local evidence categories not new cross-package Error codes.
+
+
+ Proposed isolated default-off gov0-evidence feature. Exact selected existing source roles: classification.rs, evidence_scope.rs, lineage.rs, provenance.rs, quality.rs, residency.rs, retention.rs, lib.rs. Exact dependency graph: zero normal/dev/build dependencies. No extra targets, new paths, external packages, codegen or implicit default/all-features union. Existing native x86_64-unknown-linux-gnu host/target, edition2021 resolver2 and proposed Rust/Cargo 1.97.1 basis; actual toolchain/source/manifest/lock/unit graph/P-SAFE and same-source tests NotRun. This documents a candidate scope only; no existing scope or build activation changed.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../../crates/samueldb-governance/Cargo.toml.contract.md) · [15-adaptive-governance-and-integrity.md](../15-adaptive-governance-and-integrity.md) · [284-p046-retention-and-hold.md](../284-p046-retention-and-hold.md) · [276-p029-geo-placement-enforcement.md](../276-p029-geo-placement-enforcement.md) · [309-governance-publication-fence-reconciliation.md](../309-governance-publication-fence-reconciliation.md) · [classification.contract.md](../../../crates/samueldb-governance/src/classification.contract.md) · [evidence_scope.contract.md](../../../crates/samueldb-governance/src/evidence_scope.contract.md) · [lineage.contract.md](../../../crates/samueldb-governance/src/lineage.contract.md) · [provenance.contract.md](../../../crates/samueldb-governance/src/provenance.contract.md) · [quality.contract.md](../../../crates/samueldb-governance/src/quality.contract.md) · [residency.contract.md](../../../crates/samueldb-governance/src/residency.contract.md) · [retention.contract.md](../../../crates/samueldb-governance/src/retention.contract.md) · [lib.contract.md](../../../crates/samueldb-governance/src/lib.contract.md).
+
+**REQ-5956028EDFFBC51FBD57-R195-01.** Exact GOV0-EVIDENCE selected boundary MUST preserve its typed result authority and scope-defined validation, ordering and refusals without importing live capability.
+
+**TEST-5956028EDFFBC51FBD57-R195-01 (NotRun; verifies REQ-5956028EDFFBC51FBD57-R195-01).** EVIDENCE-OWNER: exact basis with restrictive classification+unknown yields incomplete; prohibited route dominates unknown and all-removed retained graph with unknown hold stays unresolved; none creates placement/erase authority. NotRun.
+
+**Design handoff disposition:** GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+### GOV1-RELEASE-RESOLVE — private bounded release intent/receipt reconciliation
+
+DP0 owner in Doc34 explicitly requires qualified mechanism, composition policy, independent budget authority, original release identity and known publication resolution. This candidate implements only the independently reusable private original-intent reducer; no budget arithmetic or spend admission, sampler, clipping, group discovery, approximate output or privacy claim. Intent exact tuple {operation:u128, domain:u128, audience:u128, template:u128, data_epoch:u64, mechanism:u64, parameter_digest:[u8;32], template_digest:[u8;32], group_digest:[u8;32], budget_domain:u128}; IDs nonzero; opaque digests are supplied by independently qualified owner, not calculated or proven by reducer and not public information. Lookup = Missing|Unavailable|Pending{intent,reservation_ref:u128}|Committed{intent,reservation_ref,spend_ref:u128,result_ref:u128,terminal_ref:u128}|Aborted{intent,terminal_ref}; all receipt refs nonzero. Current ScopeFact = Missing|Observed{domain,audience,data_epoch,template,mechanism,policy_generation:u64,eligible:bool}; expected current policy generation explicit; exact comparison of required scope, and separate complete current evidence of budget authority profile from producer. Lookup must resolve original same operation and whole intent before proposing new reserve; same ID changed any fields (including budget/domain/scope digests) => Conflict. Unavailable => Unresolved, never assume absence; Pending exact => ResolveOriginal with reservation retained; known Committed/Aborted exact => historical disposition, only return private opaque reference under separate current scope fact, never re-sample/spend; known committed includes exact spend+result+terminal references, no actual result bytes. Missing plus current eligible exact scope and independently observed qualified mechanism+composition/budget fact => CandidateReserve(original intent) proposal only, actual Resource/privacy authority reserves atomically. No default epsilon/delta, budget units or DP mechanism chosen; failure to qualify mechanism cannot produce release or reserve proposal. Known negative scope or mismatched policy ⇒ Denied; missing scope/budget basis ⇒ Unresolved. Compare intent fields before current release qualification, but outward denial is bounded with no template/group/result identifiers; authorized private owner path only. No durable mutations, secret data, math, IO, heap, real audience disclosure or external Error codes. Scalar fixed inputs/outputs, current authoritative evidence and real release publication separately qualified. Distinguish historical known accounting from eligibility for exposing result. Positive resolution is useful without sampling or budget math; actual DP0 remains held.
+
+
+Separate explicit default-off gov1-release-resolve design-only cell. Select exactly existing source positions private_releases.rs, lib.rs. Zero added normal/dev/build package dependency edges, external deps, macro/build scripts or foreign linkage; only safe core/std scalar/borrowed-memory operations within this cell, same-source tests. Native x86_64-unknown-linux-gnu, edition2021 resolver2, proposed Rust/Cargo 1.97.1 baseline of previous selected cells. No implicit all-features union, no actual manifest/lock/build or activation.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../../crates/samueldb-governance/Cargo.toml.contract.md) · [private_releases.contract.md](../../../crates/samueldb-governance/src/private_releases.contract.md) · [lib.contract.md](../../../crates/samueldb-governance/src/lib.contract.md) · [34-privacy-preserving-aggregates.md](../34-privacy-preserving-aggregates.md) · [15-adaptive-governance-and-integrity.md](../15-adaptive-governance-and-integrity.md).
+
+**REQ-5956028EDFFBC51FBD57-R196-01.** GOV1-RELEASE-RESOLVE owner MUST preserve exact private owner-input/output semantics and scope specified here; no effect authority inferred.
+
+**TEST-5956028EDFFBC51FBD57-R196-01 (NotRun; verifies REQ-5956028EDFFBC51FBD57-R196-01).** GOV1-OWNER: lost response plus exact pending retains reservation, matching committed returns only original reference, group change conflicts, genuinely missing qualified candidate proposes only original reservation; no noise sampled.
+
+**Design handoff disposition:** GOV1-RELEASE-RESOLVE scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

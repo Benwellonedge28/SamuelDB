@@ -3,8 +3,8 @@ document_id: "SDB-DOC-003FF73F6F083160300F"
 title: "Contract: tests/integration/transaction_boundaries.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 160
+revision: 6
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/transaction_boundaries.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-003FF73F6F083160300F-R150-01","REQ-003FF73F6F083160300F-R150-02","REQ-003FF73F6F083160300F-R160-01"]
-test_ids: ["TEST-003FF73F6F083160300F-440AC05233","TEST-003FF73F6F083160300F-CCFBFB2E27","TEST-003FF73F6F083160300F-22E2D81215","TEST-003FF73F6F083160300F-R150-01","TEST-003FF73F6F083160300F-R150-02","TEST-003FF73F6F083160300F-R160-01"]
+requirement_ids: ["REQ-003FF73F6F083160300F-R150-01","REQ-003FF73F6F083160300F-R150-02","REQ-003FF73F6F083160300F-R160-01","REQ-003FF73F6F083160300F-R193-01","REQ-003FF73F6F083160300F-R194-01","REQ-003FF73F6F083160300F-R195-01"]
+test_ids: ["TEST-003FF73F6F083160300F-440AC05233","TEST-003FF73F6F083160300F-CCFBFB2E27","TEST-003FF73F6F083160300F-22E2D81215","TEST-003FF73F6F083160300F-R150-01","TEST-003FF73F6F083160300F-R150-02","TEST-003FF73F6F083160300F-R160-01","TEST-003FF73F6F083160300F-R193-01","TEST-003FF73F6F083160300F-R194-01","TEST-003FF73F6F083160300F-R195-01"]
 referenced_requirement_ids: ["P024","P025","P031","P099"]
 prior_document_sha256: "692599b8e2cf7af8d14d2d169d36730427bead07a21bb4a3201ade82ec17b3ad"
 source_revision: "Rev145"
-coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "fdb10f8c5f3ec20ba31073cb9c9fe29aa356b50eb605a85f19a131d1a1667c43"
-paired_requirement_tests: [{"requirement":"REQ-003FF73F6F083160300F-R150-01","test":"TEST-003FF73F6F083160300F-R150-01","status":"NotRun"},{"requirement":"REQ-003FF73F6F083160300F-R150-02","test":"TEST-003FF73F6F083160300F-R150-02","status":"NotRun"},{"requirement":"REQ-003FF73F6F083160300F-R160-01","test":"TEST-003FF73F6F083160300F-R160-01","status":"NotRun"}]
+prior_msds_document_sha256: "4fad130e5881d1a1110d5053df3c09bd34070e2a73edd93b39e168e2b049e88d"
+paired_requirement_tests: [{"requirement":"REQ-003FF73F6F083160300F-R150-01","test":"TEST-003FF73F6F083160300F-R150-01","status":"NotRun"},{"requirement":"REQ-003FF73F6F083160300F-R150-02","test":"TEST-003FF73F6F083160300F-R150-02","status":"NotRun"},{"requirement":"REQ-003FF73F6F083160300F-R160-01","test":"TEST-003FF73F6F083160300F-R160-01","status":"NotRun"},{"requirement":"REQ-003FF73F6F083160300F-R193-01","test":"TEST-003FF73F6F083160300F-R193-01","status":"NotRun"},{"requirement":"REQ-003FF73F6F083160300F-R194-01","test":"TEST-003FF73F6F083160300F-R194-01","status":"NotRun"},{"requirement":"REQ-003FF73F6F083160300F-R195-01","test":"TEST-003FF73F6F083160300F-R195-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P024/P025/P031 savepoint, deadlock and conditional-batch profiles."}
+r194_review: {"disposition":"D4 scoped documentary handoff for inherited D1C-ID1 allocation and original-resolution verification only; runtime NotRun","remaining_gate":"Broader roles remain outside this scoped D4: P024/P025/P031 broader transaction semantics and unrelated profile combinations. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute."}
+approved_design_scopes: ["D1C-ID1 allocation and original-resolution verification: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/transaction_boundaries.rs
@@ -212,3 +215,54 @@ Controlling design references: [67-g2-durable-golden-vectors.md](../../docs/impl
 **TEST-003FF73F6F083160300F-R160-01 (NotRun; verifies REQ-003FF73F6F083160300F-R160-01).** NotRun: before submission fail validation, no ID issue. After reserve-only recover matching request unknown; changed digest conflicts and foreign key denied. New explicit distinct operation alone can propose ID3.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Separate savepoint custody, victim selection and conditional batch semantics; verify each owner decision. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [271-p024-savepoint-resource-release.md](../../docs/implementation/271-p024-savepoint-resource-release.md) · [272-p025-deadlock-victim-decisions.md](../../docs/implementation/272-p025-deadlock-victim-decisions.md) · [278-p031-kv-conditional-batch.md](../../docs/implementation/278-p031-kv-conditional-batch.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md) · [416-r085-first-implementation-handoff.md](../../docs/implementation/416-r085-first-implementation-handoff.md).
+
+**REQ-003FF73F6F083160300F-R193-01.** Rollback to savepoint MUST release only that savepoint's owned resources, and false condition MUST not partly apply batch.
+
+**TEST-003FF73F6F083160300F-R193-01 (NotRun; verifies REQ-003FF73F6F083160300F-R193-01).** Parent retains resource A, child acquires B then rollback; A still live and B disposed once. Conditional batch two conditions, second false: zero writes. Deadlock victim control compare selected deterministic decision only when scope specifies exact rule. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P024/P025/P031 savepoint, deadlock and conditional-batch profiles..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+Select only mode3 d1c-id1 target using root R161 exact graph and encoding owner digest. This branch is durable identity allocation and original request resolution only, not the older broad savepoint/deadlock/conditional-batch contract. Admission, ID issue, original receipt and external delivery are different observations. Existing package target is samueldb-example-embedded, explicit integration name transaction_boundaries, manifest-relative ../../tests/integration/transaction_boundaries.rs. No new member, target or direct edge is introduced: reuse the exact per-feature graph in the root and host manifest, the existing verification-only dev dependencies testkit and encoding, zero build edges, no default/all-features. In this target only the named case branch is selected under its corresponding already approved profile; unrelated optional cases remain excluded or explicitly Unsupported as their controlling contracts require. Public owner API is the exercised entry; never private owner state mutation. Capture expected and observed evidence separately, record actual source/lock/target/config/feature hashes and exact graph before any future run. Missing observation is incomplete, not pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-testkit/Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [75-d1c-implementation-gates.md](../../docs/implementation/75-d1c-implementation-gates.md) · [355-r052-durable-implementation-handoff.md](../../docs/implementation/355-r052-durable-implementation-handoff.md) · [transaction.contract.md](../../crates/samueldb-transaction/src/transaction.contract.md) · [catalog.contract.md](../../crates/samueldb-catalog/src/catalog.contract.md).
+
+**REQ-003FF73F6F083160300F-R194-01.** One exact admitted operation identity MUST be bound to its original reservation and resolution, with no ID issue before admission and no reservation reuse.
+
+**TEST-003FF73F6F083160300F-R194-01 (NotRun; verifies REQ-003FF73F6F083160300F-R194-01).** NotRun: validation refusal before submission leaves H1, F0, E0, no ID issued. Reserve original K with ID2 then interrupt and recover H2/F0/E0, unknown original terminal; matching Resolve K remains that exact original, changed digest conflicts, foreign key denies. Only a separate authorized new operation can propose ID3. Independent ledger entries, original request identity and absence of duplicate effects form oracle.
+
+**Design handoff disposition:** D4 scoped documentary handoff for inherited D1C-ID1 allocation and original-resolution verification only; runtime NotRun.
+
+**Remaining gate:** Broader roles remain outside this scoped D4: P024/P025/P031 broader transaction semantics and unrelated profile combinations. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion tests/integration/transaction_boundaries.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): D1C-ID1 allocation and original-resolution verification. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-003FF73F6F083160300F-R195-01.** Preserve the approved role boundary for D1C-ID1 allocation and original-resolution verification; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-003FF73F6F083160300F-R195-01 (NotRun; verifies REQ-003FF73F6F083160300F-R195-01).** RV195-APPROVAL-transaction_boundaries.contract.md: verify this exact role against Rev194 scope membership D1C-ID1 allocation and original-resolution verification; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

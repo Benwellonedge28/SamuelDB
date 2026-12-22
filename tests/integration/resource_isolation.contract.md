@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3B65660F5513822EBDB6"
 title: "Contract: tests/integration/resource_isolation.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 12
-package_revision: 190
+revision: 15
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/resource_isolation.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3B65660F5513822EBDB6-R150-01","REQ-3B65660F5513822EBDB6-R150-02","REQ-3B65660F5513822EBDB6-R158-01","REQ-3B65660F5513822EBDB6-R160-01","REQ-3B65660F5513822EBDB6-R164-01","REQ-3B65660F5513822EBDB6-R167-01","REQ-3B65660F5513822EBDB6-R168-01","REQ-3B65660F5513822EBDB6-R170-01","REQ-3B65660F5513822EBDB6-R171-01","REQ-3B65660F5513822EBDB6-R172-01","REQ-3B65660F5513822EBDB6-R187-01","REQ-3B65660F5513822EBDB6-R190-01"]
-test_ids: ["TEST-3B65660F5513822EBDB6-440AC05233","TEST-3B65660F5513822EBDB6-E296A0FEDD","TEST-3B65660F5513822EBDB6-FB3ACCBF33","TEST-3B65660F5513822EBDB6-R150-01","TEST-3B65660F5513822EBDB6-R150-02","TEST-3B65660F5513822EBDB6-R158-01","TEST-3B65660F5513822EBDB6-R160-01","TEST-3B65660F5513822EBDB6-R164-01","TEST-3B65660F5513822EBDB6-R167-01","TEST-3B65660F5513822EBDB6-R168-01","TEST-3B65660F5513822EBDB6-R170-01","TEST-3B65660F5513822EBDB6-R171-01","TEST-3B65660F5513822EBDB6-R172-01","TEST-3B65660F5513822EBDB6-R187-01","TEST-3B65660F5513822EBDB6-R190-01"]
+requirement_ids: ["REQ-3B65660F5513822EBDB6-R150-01","REQ-3B65660F5513822EBDB6-R150-02","REQ-3B65660F5513822EBDB6-R158-01","REQ-3B65660F5513822EBDB6-R160-01","REQ-3B65660F5513822EBDB6-R164-01","REQ-3B65660F5513822EBDB6-R167-01","REQ-3B65660F5513822EBDB6-R168-01","REQ-3B65660F5513822EBDB6-R170-01","REQ-3B65660F5513822EBDB6-R171-01","REQ-3B65660F5513822EBDB6-R172-01","REQ-3B65660F5513822EBDB6-R187-01","REQ-3B65660F5513822EBDB6-R190-01","REQ-3B65660F5513822EBDB6-R193-01","REQ-3B65660F5513822EBDB6-R194-01","REQ-3B65660F5513822EBDB6-R195-01"]
+test_ids: ["TEST-3B65660F5513822EBDB6-440AC05233","TEST-3B65660F5513822EBDB6-E296A0FEDD","TEST-3B65660F5513822EBDB6-FB3ACCBF33","TEST-3B65660F5513822EBDB6-R150-01","TEST-3B65660F5513822EBDB6-R150-02","TEST-3B65660F5513822EBDB6-R158-01","TEST-3B65660F5513822EBDB6-R160-01","TEST-3B65660F5513822EBDB6-R164-01","TEST-3B65660F5513822EBDB6-R167-01","TEST-3B65660F5513822EBDB6-R168-01","TEST-3B65660F5513822EBDB6-R170-01","TEST-3B65660F5513822EBDB6-R171-01","TEST-3B65660F5513822EBDB6-R172-01","TEST-3B65660F5513822EBDB6-R187-01","TEST-3B65660F5513822EBDB6-R190-01","TEST-3B65660F5513822EBDB6-R193-01","TEST-3B65660F5513822EBDB6-R194-01","TEST-3B65660F5513822EBDB6-R195-01"]
 referenced_requirement_ids: ["P049","P050","P099"]
 prior_document_sha256: "d3797c32f6650577d45abe55e29aea0aec0e0387e87f68b11adc7c65b84e699e"
 source_revision: "Rev145"
-coverage_status: "Q0-ORDER1 proposal; baseline unchanged"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "f43cf18ad568795a9e9bc467b34a5022b5354c68a6397eb7b4901ab3998eaebd"
-paired_requirement_tests: [{"requirement":"REQ-3B65660F5513822EBDB6-R150-01","test":"TEST-3B65660F5513822EBDB6-R150-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R150-02","test":"TEST-3B65660F5513822EBDB6-R150-02","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R158-01","test":"TEST-3B65660F5513822EBDB6-R158-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R160-01","test":"TEST-3B65660F5513822EBDB6-R160-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R164-01","test":"TEST-3B65660F5513822EBDB6-R164-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R167-01","test":"TEST-3B65660F5513822EBDB6-R167-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R168-01","test":"TEST-3B65660F5513822EBDB6-R168-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R170-01","test":"TEST-3B65660F5513822EBDB6-R170-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R171-01","test":"TEST-3B65660F5513822EBDB6-R171-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R172-01","test":"TEST-3B65660F5513822EBDB6-R172-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R187-01","test":"TEST-3B65660F5513822EBDB6-R187-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R190-01","test":"TEST-3B65660F5513822EBDB6-R190-01","status":"NotRun"}]
+prior_msds_document_sha256: "4fe467bb749755eec3c279c5bcfcf2a13311ac3f2d3eaff53a5e6e90eabf0a60"
+paired_requirement_tests: [{"requirement":"REQ-3B65660F5513822EBDB6-R150-01","test":"TEST-3B65660F5513822EBDB6-R150-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R150-02","test":"TEST-3B65660F5513822EBDB6-R150-02","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R158-01","test":"TEST-3B65660F5513822EBDB6-R158-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R160-01","test":"TEST-3B65660F5513822EBDB6-R160-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R164-01","test":"TEST-3B65660F5513822EBDB6-R164-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R167-01","test":"TEST-3B65660F5513822EBDB6-R167-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R168-01","test":"TEST-3B65660F5513822EBDB6-R168-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R170-01","test":"TEST-3B65660F5513822EBDB6-R170-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R171-01","test":"TEST-3B65660F5513822EBDB6-R171-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R172-01","test":"TEST-3B65660F5513822EBDB6-R172-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R187-01","test":"TEST-3B65660F5513822EBDB6-R187-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R190-01","test":"TEST-3B65660F5513822EBDB6-R190-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R193-01","test":"TEST-3B65660F5513822EBDB6-R193-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R194-01","test":"TEST-3B65660F5513822EBDB6-R194-01","status":"NotRun"},{"requirement":"REQ-3B65660F5513822EBDB6-R195-01","test":"TEST-3B65660F5513822EBDB6-R195-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P049/P050 qualified isolated extension host and tenant resource accounting."}
+r194_review: {"disposition":"D4 scoped documentary handoff for inherited G1-V retained-state verification only; runtime NotRun","remaining_gate":"Broader roles remain outside this scoped D4: Broader tenant abuse, extension isolation, physical allocator/RSS and other distinct selected branches. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute."}
+approved_design_scopes: ["G1-V retained-state verification: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/resource_isolation.rs
@@ -337,3 +340,54 @@ Controlling design references: [361-r053-query-implementation-handoff.md](../../
 **REQ-3B65660F5513822EBDB6-R190-01.** Acceptance MUST distinguish documentary or synthetic capacity-refusal controls from actual selected allocator measurements and cleanup.
 
 **TEST-3B65660F5513822EBDB6-R190-01 (NotRun; verifies REQ-3B65660F5513822EBDB6-R190-01).** O-39–O-48: measure exact observations per case; a deeply copied child and excessive second permutation buffer must not be credited from a mere expected trace.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use separately reserved tenant and extension budgets, track actual custody independently of terminal status. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [287-p049-untrusted-extension-isolation.md](../../docs/implementation/287-p049-untrusted-extension-isolation.md) · [288-p050-tenant-resource-abuse-controls.md](../../docs/implementation/288-p050-tenant-resource-abuse-controls.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md) · [416-r085-first-implementation-handoff.md](../../docs/implementation/416-r085-first-implementation-handoff.md) · [420-r089-paired-interface-consistency-review.md](../../docs/implementation/420-r089-paired-interface-consistency-review.md) · [tenant_isolation.contract.md](../security/tenant_isolation.contract.md).
+
+**REQ-3B65660F5513822EBDB6-R193-01.** Tenant A MUST NOT consume tenant B grant or keep execution/result custody after cancellation cleanup.
+
+**TEST-3B65660F5513822EBDB6-R193-01 (NotRun; verifies REQ-3B65660F5513822EBDB6-R193-01).** Two synthetic scopes grant A 2 work units and B 4; A exhausts 2 and attempts 3rd, refusal without B budget change. Cancel isolated extension request after private allocation, compare exact refund on confirmed disposal, no result. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P049/P050 qualified isolated extension host and tenant resource accounting..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+Only LV7/R158 measured logical resource test under g1-v is credited here. Preserve separate Q0/AGG0/GROUP0/Q0-ORDER1 test amendments; not an unrestricted tenant/extension isolation or provider/RSS certification. Record held entitlement, measured retained custody and actual disposal independently, with no charge extrapolation from requested capacity. Existing package target is samueldb-example-embedded, explicit integration name resource_isolation, manifest-relative ../../tests/integration/resource_isolation.rs. No new member, target or direct edge is introduced: reuse the exact per-feature graph in the root and host manifest, the existing verification-only dev dependencies testkit and encoding, zero build edges, no default/all-features. In this target only the named case branch is selected under its corresponding already approved profile; unrelated optional cases remain excluded or explicitly Unsupported as their controlling contracts require. Public owner API is the exercised entry; never private owner state mutation. Capture expected and observed evidence separately, record actual source/lock/target/config/feature hashes and exact graph before any future run. Missing observation is incomplete, not pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-testkit/Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [88-g1v-acceptance-and-release-order.md](../../docs/implementation/88-g1v-acceptance-and-release-order.md) · [87-g1v-resources-errors-and-cv1.md](../../docs/implementation/87-g1v-resources-errors-and-cv1.md) · [admission.contract.md](../../crates/samueldb-resource/src/admission.contract.md) · [accounting.contract.md](../../crates/samueldb-resource/src/accounting.contract.md).
+
+**REQ-3B65660F5513822EBDB6-R194-01.** The measured logical resource fixture MUST account for privately overallocated backing and retained pinned roots until the last proven owner relinquishes custody.
+
+**TEST-3B65660F5513822EBDB6-R194-01 (NotRun; verifies REQ-3B65660F5513822EBDB6-R194-01).** NotRun: grant measured successor entitlement 4; observe actual capacity greater than 4, require disposal of unadmitted backing before original entitlement refund once, frontier unchanged. Hold read child on root A during B publication; ending parent cannot refund A until actual last child release. Independent charge ledger and root identity before/after, exact one disposal/refund. Negative missing observer gives incomplete, not pass.
+
+**Design handoff disposition:** D4 scoped documentary handoff for inherited G1-V retained-state verification only; runtime NotRun.
+
+**Remaining gate:** Broader roles remain outside this scoped D4: Broader tenant abuse, extension isolation, physical allocator/RSS and other distinct selected branches. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion tests/integration/resource_isolation.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): G1-V retained-state verification. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-3B65660F5513822EBDB6-R195-01.** Preserve the approved role boundary for G1-V retained-state verification; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-3B65660F5513822EBDB6-R195-01 (NotRun; verifies REQ-3B65660F5513822EBDB6-R195-01).** RV195-APPROVAL-resource_isolation.contract.md: verify this exact role against Rev194 scope membership G1-V retained-state verification; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EEFD9C1C19152DD97C1E"
 title: "Contract: tests/fault/offline_reconnect_disposition.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/fault/offline_reconnect_disposition.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-EEFD9C1C19152DD97C1E-R154-01","REQ-EEFD9C1C19152DD97C1E-R154-02"]
-test_ids: ["TEST-EEFD9C1C19152DD97C1E-C0E03918EF","TEST-EEFD9C1C19152DD97C1E-4491FC883B","TEST-EEFD9C1C19152DD97C1E-0D1D022C59","TEST-EEFD9C1C19152DD97C1E-R154-01","TEST-EEFD9C1C19152DD97C1E-R154-02"]
+requirement_ids: ["REQ-EEFD9C1C19152DD97C1E-R154-01","REQ-EEFD9C1C19152DD97C1E-R154-02","REQ-EEFD9C1C19152DD97C1E-R193-01","REQ-EEFD9C1C19152DD97C1E-R196-01","REQ-EEFD9C1C19152DD97C1E-R197-01"]
+test_ids: ["TEST-EEFD9C1C19152DD97C1E-C0E03918EF","TEST-EEFD9C1C19152DD97C1E-4491FC883B","TEST-EEFD9C1C19152DD97C1E-0D1D022C59","TEST-EEFD9C1C19152DD97C1E-R154-01","TEST-EEFD9C1C19152DD97C1E-R154-02","TEST-EEFD9C1C19152DD97C1E-R193-01","TEST-EEFD9C1C19152DD97C1E-R196-01","TEST-EEFD9C1C19152DD97C1E-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "92730ba720208a01403425a2aec092a31394cdcce7bec6ee5706364f5db82d02"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "fb6b416b96db4ec641f83156f823c356cdcd6a5f6be349e302e30de47858bf8c"
+prior_msds_document_sha256: "0f4ba2ae298ae336d5d0c0afcd4500b472263af2e6dbc13ca712c7d53d631358"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-EEFD9C1C19152DD97C1E-0D1D022C59"],"verification":["TEST-EEFD9C1C19152DD97C1E-0D1D022C59"]}}
-paired_requirement_tests: [{"requirement":"REQ-EEFD9C1C19152DD97C1E-R154-01","test":"TEST-EEFD9C1C19152DD97C1E-R154-01","status":"NotRun"},{"requirement":"REQ-EEFD9C1C19152DD97C1E-R154-02","test":"TEST-EEFD9C1C19152DD97C1E-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-EEFD9C1C19152DD97C1E-R154-01","test":"TEST-EEFD9C1C19152DD97C1E-R154-01","status":"NotRun"},{"requirement":"REQ-EEFD9C1C19152DD97C1E-R154-02","test":"TEST-EEFD9C1C19152DD97C1E-R154-02","status":"NotRun"},{"requirement":"REQ-EEFD9C1C19152DD97C1E-R193-01","test":"TEST-EEFD9C1C19152DD97C1E-R193-01","status":"NotRun"},{"requirement":"REQ-EEFD9C1C19152DD97C1E-R196-01","test":"TEST-EEFD9C1C19152DD97C1E-R196-01","status":"NotRun"},{"requirement":"REQ-EEFD9C1C19152DD97C1E-R197-01","test":"TEST-EEFD9C1C19152DD97C1E-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified bounded reconnect protocol, sealed origin identity and destination receipt authority."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"live destination auth/receipt provider unqualified."}
+approved_design_scopes: ["VERIFY-OFFLINE_RECONNECT_DISPOSITION: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/fault/offline_reconnect_disposition.rs
@@ -205,3 +208,54 @@ Scoped synthetic testkit fixture only; no production state or profile qualificat
 **Open before D4:** Concrete source interface, approved activation, and independent runtime evidence remain to be established. No maturity claim.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use provisional origin history distinct from destination receipts; preserve immutable prefix and part identity. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [200-offline-provisional-batches.md](../../docs/implementation/200-offline-provisional-batches.md) · [201-offline-bounded-reconnect.md](../../docs/implementation/201-offline-bounded-reconnect.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [420-r089-paired-interface-consistency-review.md](../../docs/implementation/420-r089-paired-interface-consistency-review.md) · [outbox_interchange_and_federation.contract.md](../integration/outbox_interchange_and_federation.contract.md) · [426-r095-implementation-acceptance-evidence-round-two.md](../../docs/implementation/426-r095-implementation-acceptance-evidence-round-two.md) · [429-r098-end-to-end-implementation-schedules.md](../../docs/implementation/429-r098-end-to-end-implementation-schedules.md) · [offline_grant_expiry.contract.md](offline_grant_expiry.contract.md).
+
+**REQ-EEFD9C1C19152DD97C1E-R193-01.** A reconnect retry MUST resolve the original destination operation without creating a duplicate effect.
+
+**TEST-EEFD9C1C19152DD97C1E-R193-01 (NotRun; verifies REQ-EEFD9C1C19152DD97C1E-R193-01).** Freeze two provisional records o1/o2; accept first destination operation, lose response; reconnect with same origin prefix and original identity, compare one destination receipt and effect. Present altered second-record origin hash and require refusal before new dispatch. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified bounded reconnect protocol, sealed origin identity and destination receipt authority..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+OFF1-SETTLE0 candidate reconnect settlement only, no upload or owner commit. New independently proposed verification-only attachment: existing source tests/fault/offline_reconnect_disposition.rs as one private child module of crates/samueldb-sync/src/lib.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector off1-settle0-reference (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/fault/offline_reconnect_disposition.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-sync/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-sync/src/lib.contract.md) · [390-r058-offline-settlement-contract.md](../../docs/implementation/390-r058-offline-settlement-contract.md).
+
+**REQ-EEFD9C1C19152DD97C1E-R196-01.** Exact original group/decision and checkpoint MUST settle whole fixture membership once; missing reply or partial evidence may not remove overlay.
+
+**TEST-EEFD9C1C19152DD97C1E-R196-01 (NotRun; verifies REQ-EEFD9C1C19152DD97C1E-R196-01).** NotRun: OF0-01 group G seq8,9 checkpoint7; staged→Submitted then lost reply→Unknown unchanged overlay, A-only partial no settlement. Exact complete Accepted with expected checkpoint produces candidate removal and checkpoint9; repeat Existing. Wrong same group body conflicts, independently compare cardinality and checkpoint. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** live destination auth/receipt provider unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/fault/offline_reconnect_disposition.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-OFFLINE_RECONNECT_DISPOSITION. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-EEFD9C1C19152DD97C1E-R197-01.** Preserve exact approved role tests/fault/offline_reconnect_disposition.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-EEFD9C1C19152DD97C1E-R197-01 (NotRun; verifies REQ-EEFD9C1C19152DD97C1E-R197-01).** RV197-APPROVAL: compare exact tests/fault/offline_reconnect_disposition.contract.md membership and scope VERIFY-OFFLINE_RECONNECT_DISPOSITION with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

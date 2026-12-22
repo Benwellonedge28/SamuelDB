@@ -3,8 +3,8 @@ document_id: "SDB-DOC-AB2517DCB83CFCC1D4CA"
 title: "Implementation contract: samueldb-server"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-assessed"
 component: "server"
@@ -15,17 +15,19 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["core","config","protocol","query","transaction","recovery","security","platform","observability","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-AB2517DCB83CFCC1D4CA-R154-01","REQ-AB2517DCB83CFCC1D4CA-R154-02"]
-test_ids: ["TEST-AB2517DCB83CFCC1D4CA-D6BBFF85DF","TEST-AB2517DCB83CFCC1D4CA-R154-01","TEST-AB2517DCB83CFCC1D4CA-R154-02"]
+requirement_ids: ["REQ-AB2517DCB83CFCC1D4CA-R154-01","REQ-AB2517DCB83CFCC1D4CA-R154-02","REQ-AB2517DCB83CFCC1D4CA-R195-01","REQ-AB2517DCB83CFCC1D4CA-R196-01"]
+test_ids: ["TEST-AB2517DCB83CFCC1D4CA-D6BBFF85DF","TEST-AB2517DCB83CFCC1D4CA-R154-01","TEST-AB2517DCB83CFCC1D4CA-R154-02","TEST-AB2517DCB83CFCC1D4CA-R195-01","TEST-AB2517DCB83CFCC1D4CA-R196-01"]
 referenced_requirement_ids: ["F21","F24","F25","F26","F55"]
 prior_document_sha256: "2d62c917c3788528788cc90d5370bd370a6b696869e3ce902b6e723a93a25296"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "5762500300705e16ee02bdcb63594ac691c92ef2c6eeed5f0924e4b4906ee4e7"
+prior_msds_document_sha256: "1fef4dce99ad79e4af97cbe0109bc7f21ca2298d1c2669942dc4617a32449b5d"
 coverage_review: {"role":"crate-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["TEST-AB2517DCB83CFCC1D4CA-D6BBFF85DF"],"dependency":["TEST-AB2517DCB83CFCC1D4CA-D6BBFF85DF"],"failure":["TEST-AB2517DCB83CFCC1D4CA-D6BBFF85DF"],"verification":["TEST-AB2517DCB83CFCC1D4CA-D6BBFF85DF"]}}
-paired_requirement_tests: [{"requirement":"REQ-AB2517DCB83CFCC1D4CA-R154-01","test":"TEST-AB2517DCB83CFCC1D4CA-R154-01","status":"NotRun"},{"requirement":"REQ-AB2517DCB83CFCC1D4CA-R154-02","test":"TEST-AB2517DCB83CFCC1D4CA-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-AB2517DCB83CFCC1D4CA-R154-01","test":"TEST-AB2517DCB83CFCC1D4CA-R154-01","status":"NotRun"},{"requirement":"REQ-AB2517DCB83CFCC1D4CA-R154-02","test":"TEST-AB2517DCB83CFCC1D4CA-R154-02","status":"NotRun"},{"requirement":"REQ-AB2517DCB83CFCC1D4CA-R195-01","test":"TEST-AB2517DCB83CFCC1D4CA-R195-01","status":"NotRun"},{"requirement":"REQ-AB2517DCB83CFCC1D4CA-R196-01","test":"TEST-AB2517DCB83CFCC1D4CA-R196-01","status":"NotRun"}]
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun."}
 ---
 
 # Implementation contract: samueldb-server
@@ -175,3 +177,38 @@ Only the existing server owner scope and actually qualified profile; no extra ca
 **Open before D4:** Implementation, activated feature graph and conformance evidence remain unverified; do not infer D4 from these documentary acceptance criteria.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+SERVER-LIFE0 proposed independently gated Pure two-required-endpoint startup, session-generation, one-exchange and drain lifecycle reference. The proposed selector server-life0-reference is default off; exact selected server roles: lib.rs, server.rs, listener.rs, connection.rs, session.rs, session_manager.rs, admission.rs, request.rs, shutdown.rs. Zero direct normal/dev/build/external/proc-macro dependencies or executable targets; no new source role. Use native x86_64-unknown-linux-gnu, edition2021 resolver2, proposed Rust/Cargo1.97.1. The cell is a fixed-size scalar transition/reference model accepting a by-value fixture record and one event (or two fixed-size comparison records), no heap, variable-length sequence, clock, I/O, callback, synchronization, credential, actual grant or owner/provider. Constant work per invocation; caller owns test iteration and bounds. Domain-local fixture statuses are not public error codes and never replace Error owner in real deployment. Actual selected normal/test unit graph and P-SAFE/runtime evidence remain NotRun. The owner-level interface/algorithm and complete fixtures are in the designated anchor. Real capability remains unsupported until separately qualified; no architectural authority or version change.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [363-r054-connection-lifecycle-contract.md](../363-r054-connection-lifecycle-contract.md) · [Cargo.toml.contract.md](../../../crates/samueldb-server/Cargo.toml.contract.md) · [184-w1-capability-negotiation.md](../184-w1-capability-negotiation.md) · [185-w1-authenticated-session-binding.md](../185-w1-authenticated-session-binding.md).
+
+**REQ-AB2517DCB83CFCC1D4CA-R195-01.** SERVER-LIFE0 design MUST keep this exact selected local scope separate from broader server runtime.
+
+**TEST-AB2517DCB83CFCC1D4CA-R195-01 (NotRun; verifies REQ-AB2517DCB83CFCC1D4CA-R195-01).** SERVER-LIFE0: try to treat candidate fixture result as actual authority; prohibited. Check exact role and dependency closure, no provider or runtime activation.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+SERVER-LOCAL1 is a separate proposed default-off actual local service composition on existing apps/samueldb-server/src/main.rs binary target samueldb-server, package proposed samueldb-server-app (distinct from owner library samueldb-server). Explicit compile selector server-local1-reference only; no automatic feature union with server-life0-reference, W1-HELLO-CODEC0, W1-INERT0, W1-HSSTEP0, TLS, G2/ID1, Q0 or protected runtime. App direct normal edges exactly server (server-local1-reference), core, registry, resource, error, transaction, storage-memory, types, numeric, model, schema, security (each g1-v defaults off), identical approved host-owner factory basis as existing embedded example plus explicit Server edge. Core/registry/resource/error serve vetted admission/scope/budget, transaction/storage-memory provide actual injected owner adapter/provider, types/numeric/model/schema provide actual exact declaration/key/value/read carriers, security provides approved synthetic local principal/policy. App has no direct encoding, platform, WAL, protocol, query or other storage edge. Server library selects exactly lib.rs, server.rs, admission.rs, request.rs, shutdown.rs, only Core/g1-v and Error/g1-v direct normal edges within existing owner ceiling. Core supplies existing Resource RequestGrant identity via Core re-export; no new Resource edge or duplicate authority. Included Server branch statically receives already admitted core generic DatabaseHandle, delegates read End and close, does not import concrete types, transaction, security, storage or listener. All inherited sixteen G1-V native owner packages use exactly Rev156 graph + Rev157 selected source roles (135 normal library roles, excluding 9 verification-only testkit); no direct dev/external/build/proc-macro dependencies; normal/test private same-source tests only. Native x86_64-unknown-linux-gnu, Rust/Cargo1.97.1 proposed, edition2021/resolver2; exact source closure 135+5+1=141 roles. No embedded example, no executable transport, no paths, no actual build. Existing host and prior selector preserved, no active manifest/lock/runtime.
+Server owns actual local service-specific synchronous admission/ready/drain gate over moved qualified opaque Core database handle; no endpoint fake, no resource or transaction reimplementation. First local selected service narrower than real standalone W1 service; previous server-life0-reference remains fixture-only separated.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [368-r054-first-server-handoff.md](../368-r054-first-server-handoff.md) · [main.contract.md](../../../apps/samueldb-server/src/main.contract.md) · [Cargo.toml.contract.md](../../../crates/samueldb-server/Cargo.toml.contract.md) · [database.contract.md](../../../crates/samueldb-core/src/database.contract.md) · [lib.contract.md](../../../crates/samueldb-core/src/lib.contract.md).
+
+**REQ-AB2517DCB83CFCC1D4CA-R196-01.** Server owner MUST keep genuine local service composition separate from prior pure fixture, network listener and deployment paths.
+
+**TEST-AB2517DCB83CFCC1D4CA-R196-01 (NotRun; verifies REQ-AB2517DCB83CFCC1D4CA-R196-01).** SL1-01 actual owner handle required before ReadyLocal; no boolean fixture substitute or socket startup.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation.
+
+**Remaining gate:** Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

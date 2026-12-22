@@ -3,8 +3,8 @@ document_id: "SDB-DOC-AC9E32BBA38FA9330189"
 title: "Build contract: crates/samueldb-extension-api/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-extension-api/Cargo.toml"
@@ -15,17 +15,19 @@ parent_contract: "docs/implementation/crates/extension-api.md"
 parent_basis: "owner crate"
 dependencies: ["registry","types","core","security","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-AC9E32BBA38FA9330189-074848E0F6","REQ-AC9E32BBA38FA9330189-2649C12C29","REQ-AC9E32BBA38FA9330189-39988937F7","REQ-AC9E32BBA38FA9330189-BBFC16FDE3","REQ-AC9E32BBA38FA9330189-8BDBFFB283","REQ-AC9E32BBA38FA9330189-5831A23246","REQ-AC9E32BBA38FA9330189-FA19F47C71","REQ-AC9E32BBA38FA9330189-R153-01","REQ-AC9E32BBA38FA9330189-R153-02"]
-test_ids: ["TEST-AC9E32BBA38FA9330189-9A8163E88B","TEST-AC9E32BBA38FA9330189-R153-01","TEST-AC9E32BBA38FA9330189-R153-02"]
+requirement_ids: ["REQ-AC9E32BBA38FA9330189-074848E0F6","REQ-AC9E32BBA38FA9330189-2649C12C29","REQ-AC9E32BBA38FA9330189-39988937F7","REQ-AC9E32BBA38FA9330189-BBFC16FDE3","REQ-AC9E32BBA38FA9330189-8BDBFFB283","REQ-AC9E32BBA38FA9330189-5831A23246","REQ-AC9E32BBA38FA9330189-FA19F47C71","REQ-AC9E32BBA38FA9330189-R153-01","REQ-AC9E32BBA38FA9330189-R153-02","REQ-AC9E32BBA38FA9330189-R195-01","REQ-AC9E32BBA38FA9330189-R196-01","REQ-AC9E32BBA38FA9330189-R196-02"]
+test_ids: ["TEST-AC9E32BBA38FA9330189-9A8163E88B","TEST-AC9E32BBA38FA9330189-R153-01","TEST-AC9E32BBA38FA9330189-R153-02","TEST-AC9E32BBA38FA9330189-R195-01","TEST-AC9E32BBA38FA9330189-R196-01","TEST-AC9E32BBA38FA9330189-R196-02"]
 referenced_requirement_ids: []
 prior_document_sha256: "99a2bb2a7bb45bb986a154cf619afd223b7eed4da77f1bd4107e4b16f57fabe1"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "268a061fa12a426921c32b0dff4b7374236fa33e2d970470f3a470cd0642d504"
+prior_msds_document_sha256: "79fca34add35f7fdc5fc682967a60110438bb362451f75559f4d73d7e0eb3e58"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-AC9E32BBA38FA9330189-074848E0F6","REQ-AC9E32BBA38FA9330189-2649C12C29"],"requirements":["REQ-AC9E32BBA38FA9330189-39988937F7","REQ-AC9E32BBA38FA9330189-BBFC16FDE3"],"dependency":["REQ-AC9E32BBA38FA9330189-074848E0F6","REQ-AC9E32BBA38FA9330189-2649C12C29"],"failure":["REQ-AC9E32BBA38FA9330189-5831A23246","REQ-AC9E32BBA38FA9330189-FA19F47C71"],"verification":["TEST-AC9E32BBA38FA9330189-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-AC9E32BBA38FA9330189-R153-01","test":"TEST-AC9E32BBA38FA9330189-R153-01","status":"NotRun"},{"requirement":"REQ-AC9E32BBA38FA9330189-R153-02","test":"TEST-AC9E32BBA38FA9330189-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-AC9E32BBA38FA9330189-R153-01","test":"TEST-AC9E32BBA38FA9330189-R153-01","status":"NotRun"},{"requirement":"REQ-AC9E32BBA38FA9330189-R153-02","test":"TEST-AC9E32BBA38FA9330189-R153-02","status":"NotRun"},{"requirement":"REQ-AC9E32BBA38FA9330189-R195-01","test":"TEST-AC9E32BBA38FA9330189-R195-01","status":"NotRun"},{"requirement":"REQ-AC9E32BBA38FA9330189-R196-01","test":"TEST-AC9E32BBA38FA9330189-R196-01","status":"NotRun"},{"requirement":"REQ-AC9E32BBA38FA9330189-R196-02","test":"TEST-AC9E32BBA38FA9330189-R196-02","status":"NotRun"}]
+r195_review: {"disposition":"EXT0-BOOL-DESC scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+r196_review: {"disposition":"New verification-only unit composition proposal; separate approval pending","remaining_gate":"Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun."}
 ---
 
 # Ownership
@@ -183,3 +185,54 @@ The dependency ceiling is not a requirement to import every allowed crate. The m
 **Open before D4:** Actual Cargo units, external dependency review and Safe Rust closure remain unverified.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+Proposed isolated default-off ext0-bool-desc feature. Exact selected existing source roles: manifest.rs, version.rs, compatibility.rs, capability.rs, pure_validation.rs, pure_eval.rs, portable_function.rs, extension.rs, lib.rs. Exact dependency graph: zero normal/dev/build dependencies. No extra targets, new paths, external packages, codegen or implicit default/all-features union. Existing native x86_64-unknown-linux-gnu host/target, edition2021 resolver2 and proposed Rust/Cargo 1.97.1 basis; actual toolchain/source/manifest/lock/unit graph/P-SAFE and same-source tests NotRun. This documents a candidate scope only; no existing scope or build activation changed.
+
+Controlling design references: [extension-api.md](../../docs/implementation/crates/extension-api.md) · [180-pure-extension-interpreter-profile.md](../../docs/implementation/180-pure-extension-interpreter-profile.md) · [181-pure-extension-budgets-and-determinism.md](../../docs/implementation/181-pure-extension-budgets-and-determinism.md) · [182-pure-extension-registration-and-revocation.md](../../docs/implementation/182-pure-extension-registration-and-revocation.md) · [183-pure-extension-evidence-and-boundaries.md](../../docs/implementation/183-pure-extension-evidence-and-boundaries.md) · [manifest.contract.md](src/manifest.contract.md) · [version.contract.md](src/version.contract.md) · [compatibility.contract.md](src/compatibility.contract.md) · [capability.contract.md](src/capability.contract.md) · [pure_validation.contract.md](src/pure_validation.contract.md) · [pure_eval.contract.md](src/pure_eval.contract.md) · [portable_function.contract.md](src/portable_function.contract.md) · [extension.contract.md](src/extension.contract.md) · [lib.contract.md](src/lib.contract.md).
+
+**REQ-AC9E32BBA38FA9330189-R195-01.** Exact EXT0-BOOL-DESC build candidate MUST select its listed source positions and declared graph independently, not implicitly import existing default or runtime roles.
+
+**TEST-AC9E32BBA38FA9330189-R195-01 (NotRun; verifies REQ-AC9E32BBA38FA9330189-R195-01).** BOOL-DESC-GRAPH: exact nine roles; inject lifecycle or permission module or host/registry dependency and fail independent selected graph; no external interpreter. NotRun.
+
+**Design handoff disposition:** EXT0-BOOL-DESC scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Separate explicit default-off ext1-metadata-plan design-only cell. Select exactly existing source positions lifecycle.rs, permission.rs, lib.rs. Zero added normal/dev/build package dependency edges, external deps, macro/build scripts or foreign linkage; only safe core/std scalar/borrowed-memory operations within this cell, same-source tests. Native x86_64-unknown-linux-gnu, edition2021 resolver2, proposed Rust/Cargo 1.97.1 baseline of previous selected cells. No implicit all-features union, no actual manifest/lock/build or activation.
+
+Controlling design references: [extension-api.md](../../docs/implementation/crates/extension-api.md) · [lifecycle.contract.md](src/lifecycle.contract.md) · [permission.contract.md](src/permission.contract.md) · [lib.contract.md](src/lib.contract.md) · [182-pure-extension-registration-and-revocation.md](../../docs/implementation/182-pure-extension-registration-and-revocation.md) · [180-pure-extension-interpreter-profile.md](../../docs/implementation/180-pure-extension-interpreter-profile.md).
+
+**REQ-AC9E32BBA38FA9330189-R196-01.** EXT1-METADATA-PLAN build candidate MUST select only named existing positions and zero unreviewed package edges.
+
+**TEST-AC9E32BBA38FA9330189-R196-01 (NotRun; verifies REQ-AC9E32BBA38FA9330189-R196-01).** EXT1-GRAPH: exact lib/lifecycle/permission; injecting manifest host or registry/runtime edge fails this independent graph.
+
+**Design handoff disposition:** EXT1-METADATA-PLAN scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New independent private unit source inclusion records, no new Cargo target or dependency; exact owner graph for each previously approved selected semantic feature as in this manifest is preserved in ordinary builds. Each explicit selected unit profile adds only named existing private child test source and retains original inline test fixtures. ext0-bool-desc: tests/compatibility/extension_versions.rs from crates/samueldb-extension-api/src/compatibility.rs; ext0-bool-desc: tests/integration/policy_extension_profiles.rs from crates/samueldb-extension-api/src/lib.rs; ext0-bool-desc: tests/integration/portable_functions.rs from crates/samueldb-extension-api/src/portable_function.rs; ext0-bool-desc: tests/security/defensive_assurance.rs from crates/samueldb-extension-api/src/manifest.rs. Never select unrelated features, duplicate same path as separate integration target, or create public export. Actual source/compiler path/cfg role inventory remains separate.
+
+Controlling design references: [extension-api.md](../../docs/implementation/crates/extension-api.md) · [compatibility.contract.md](src/compatibility.contract.md) · [lib.contract.md](src/lib.contract.md) · [portable_function.contract.md](src/portable_function.contract.md) · [manifest.contract.md](src/manifest.contract.md) · [extension_versions.contract.md](../../tests/compatibility/extension_versions.contract.md) · [policy_extension_profiles.contract.md](../../tests/integration/policy_extension_profiles.contract.md) · [portable_functions.contract.md](../../tests/integration/portable_functions.contract.md) · [defensive_assurance.contract.md](../../tests/security/defensive_assurance.contract.md).
+
+**REQ-AC9E32BBA38FA9330189-R196-02.** crates/samueldb-extension-api/Cargo.toml.contract.md MUST compare exact selected owner unit graph plus the named private child paths, with no normal reachability or new target/edge.
+
+**TEST-AC9E32BBA38FA9330189-R196-02 (NotRun; verifies REQ-AC9E32BBA38FA9330189-R196-02).** NotRun: select crates/samueldb-extension-api's original ordinary graph for each named selector in the above attachment register; unit-only source(s) tests/compatibility/extension_versions.rs, tests/integration/policy_extension_profiles.rs, tests/integration/portable_functions.rs, tests/security/defensive_assurance.rs appear only as child module(s) of crates/samueldb-extension-api/src/compatibility.rs, crates/samueldb-extension-api/src/lib.rs, crates/samueldb-extension-api/src/portable_function.rs, crates/samueldb-extension-api/src/manifest.rs. Add tests/compatibility/extension_versions.rs as a separate external integration target in that same selector and reject duplicate inclusion before running the fixture.
+
+**Design handoff disposition:** New verification-only unit composition proposal; separate approval pending.
+
+**Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

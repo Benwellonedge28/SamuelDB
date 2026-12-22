@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8D79E65214DEFF3602D0"
 title: "Independent AP1 verifier build contract"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 10
-package_revision: 185
+revision: 12
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "apps/samueldb-archive-verify/Cargo.toml"
@@ -15,13 +15,15 @@ parent_contract: "Cargo.toml.contract.md"
 parent_basis: "workspace activation"
 dependencies: []
 dependency_status: "No approved edge or build activation"
-requirement_ids: ["REQ-8D79E65214DEFF3602D0-R174-01","REQ-8D79E65214DEFF3602D0-R174-02","REQ-8D79E65214DEFF3602D0-R174-03","REQ-8D79E65214DEFF3602D0-R174-04","REQ-8D79E65214DEFF3602D0-R175-01","REQ-8D79E65214DEFF3602D0-R176-01","REQ-8D79E65214DEFF3602D0-R177-01","REQ-8D79E65214DEFF3602D0-R178-01","REQ-8D79E65214DEFF3602D0-R179-01","REQ-8D79E65214DEFF3602D0-R180-01","REQ-8D79E65214DEFF3602D0-R181-01","REQ-8D79E65214DEFF3602D0-R182-01","REQ-8D79E65214DEFF3602D0-R185-01"]
-test_ids: ["TEST-8D79E65214DEFF3602D0-R174-01","TEST-8D79E65214DEFF3602D0-R174-02","TEST-8D79E65214DEFF3602D0-R174-03","TEST-8D79E65214DEFF3602D0-R174-04","TEST-8D79E65214DEFF3602D0-R175-01","TEST-8D79E65214DEFF3602D0-R176-01","TEST-8D79E65214DEFF3602D0-R177-01","TEST-8D79E65214DEFF3602D0-R178-01","TEST-8D79E65214DEFF3602D0-R179-01","TEST-8D79E65214DEFF3602D0-R180-01","TEST-8D79E65214DEFF3602D0-R181-01","TEST-8D79E65214DEFF3602D0-R182-01","TEST-8D79E65214DEFF3602D0-R185-01"]
-paired_requirement_tests: [{"requirement":"REQ-8D79E65214DEFF3602D0-R174-01","test":"TEST-8D79E65214DEFF3602D0-R174-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R174-02","test":"TEST-8D79E65214DEFF3602D0-R174-02","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R174-03","test":"TEST-8D79E65214DEFF3602D0-R174-03","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R174-04","test":"TEST-8D79E65214DEFF3602D0-R174-04","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R175-01","test":"TEST-8D79E65214DEFF3602D0-R175-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R176-01","test":"TEST-8D79E65214DEFF3602D0-R176-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R177-01","test":"TEST-8D79E65214DEFF3602D0-R177-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R178-01","test":"TEST-8D79E65214DEFF3602D0-R178-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R179-01","test":"TEST-8D79E65214DEFF3602D0-R179-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R180-01","test":"TEST-8D79E65214DEFF3602D0-R180-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R181-01","test":"TEST-8D79E65214DEFF3602D0-R181-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R182-01","test":"TEST-8D79E65214DEFF3602D0-R182-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R185-01","test":"TEST-8D79E65214DEFF3602D0-R185-01","status":"NotRun"}]
+requirement_ids: ["REQ-8D79E65214DEFF3602D0-R174-01","REQ-8D79E65214DEFF3602D0-R174-02","REQ-8D79E65214DEFF3602D0-R174-03","REQ-8D79E65214DEFF3602D0-R174-04","REQ-8D79E65214DEFF3602D0-R175-01","REQ-8D79E65214DEFF3602D0-R176-01","REQ-8D79E65214DEFF3602D0-R177-01","REQ-8D79E65214DEFF3602D0-R178-01","REQ-8D79E65214DEFF3602D0-R179-01","REQ-8D79E65214DEFF3602D0-R180-01","REQ-8D79E65214DEFF3602D0-R181-01","REQ-8D79E65214DEFF3602D0-R182-01","REQ-8D79E65214DEFF3602D0-R185-01","REQ-8D79E65214DEFF3602D0-R194-01","REQ-8D79E65214DEFF3602D0-R196-01"]
+test_ids: ["TEST-8D79E65214DEFF3602D0-R174-01","TEST-8D79E65214DEFF3602D0-R174-02","TEST-8D79E65214DEFF3602D0-R174-03","TEST-8D79E65214DEFF3602D0-R174-04","TEST-8D79E65214DEFF3602D0-R175-01","TEST-8D79E65214DEFF3602D0-R176-01","TEST-8D79E65214DEFF3602D0-R177-01","TEST-8D79E65214DEFF3602D0-R178-01","TEST-8D79E65214DEFF3602D0-R179-01","TEST-8D79E65214DEFF3602D0-R180-01","TEST-8D79E65214DEFF3602D0-R181-01","TEST-8D79E65214DEFF3602D0-R182-01","TEST-8D79E65214DEFF3602D0-R185-01","TEST-8D79E65214DEFF3602D0-R194-01","TEST-8D79E65214DEFF3602D0-R196-01"]
+paired_requirement_tests: [{"requirement":"REQ-8D79E65214DEFF3602D0-R174-01","test":"TEST-8D79E65214DEFF3602D0-R174-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R174-02","test":"TEST-8D79E65214DEFF3602D0-R174-02","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R174-03","test":"TEST-8D79E65214DEFF3602D0-R174-03","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R174-04","test":"TEST-8D79E65214DEFF3602D0-R174-04","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R175-01","test":"TEST-8D79E65214DEFF3602D0-R175-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R176-01","test":"TEST-8D79E65214DEFF3602D0-R176-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R177-01","test":"TEST-8D79E65214DEFF3602D0-R177-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R178-01","test":"TEST-8D79E65214DEFF3602D0-R178-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R179-01","test":"TEST-8D79E65214DEFF3602D0-R179-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R180-01","test":"TEST-8D79E65214DEFF3602D0-R180-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R181-01","test":"TEST-8D79E65214DEFF3602D0-R181-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R182-01","test":"TEST-8D79E65214DEFF3602D0-R182-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R185-01","test":"TEST-8D79E65214DEFF3602D0-R185-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R194-01","test":"TEST-8D79E65214DEFF3602D0-R194-01","status":"NotRun"},{"requirement":"REQ-8D79E65214DEFF3602D0-R196-01","test":"TEST-8D79E65214DEFF3602D0-R196-01","status":"NotRun"}]
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "4e0aecfe89099cc0148cf7fa0fd084b2db507bf4cf7cc4ef58966ab0c9822d28"
-coverage_status: "U1-F implementation handoff design; no activation"
+prior_msds_document_sha256: "baed45cfa307757d525fd2797f3d3bcb447807591e2b3c6df73c04fa44b5bb1a"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
+r194_review: {"disposition":"U1-F narrow design candidate — approval pending; no runtime qualification","remaining_gate":"Exact private U1-F design candidate; full owner scope approval pending (Rev179 approved only digest edge). Actual source/build/host/acceptance qualification separately NotRun."}
+r196_review: {"disposition":"New verification-only unit composition proposal; separate approval pending","remaining_gate":"Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun."}
 ---
 
 # Independent AP1 verifier build contract
@@ -332,3 +334,40 @@ Controlling design references: [25-independent-archive-reader.md](../../docs/imp
 **REQ-8D79E65214DEFF3602D0-R185-01.** The U1-F handoff MUST keep the 17 planned Rust source roles and the two prospective evidence configurations separate from documentary or out-of-scope dependencies.
 
 **TEST-8D79E65214DEFF3602D0-R185-01 (NotRun; verifies REQ-8D79E65214DEFF3602D0-R185-01).** EJ-01: a test-only dependency on an archive design owner or fixture helper cannot qualify even if the source count and fixture verdict match.
+
+
+## Revision 194 — Scoped design closure
+
+### Exact scope review handoff (no active graph)
+Retain the Rev180/182/185 17 roles: app src/main.rs and src/reader.rs; Error src/{lib,error,error_category,error_code,error_context,diagnostic,result}.rs; Resource src/{lib,estimate,budget,admission,backpressure,reservation,accounting,usage}.rs. Unchanged default-off proposed u1-f boundaries. No extra sources or manifests, archive-format/Encoding/Testkit/Core dependency, dev/build/proc-macro/native package additions. Four normal edges app→Resource, Error, compute-sha256 =0.0.4 (defaults off/no features; exact Rev179 approval), Resource→Error; Error and digest have no package edges. Archive specification is documentary only. Normal binary refusal-only and private same-source unit tests exercise sealed in-memory fixture. Proposed Rev180 pinned host/target x86_64-unknown-linux-gnu, exact Rust/Cargo 1.97.1 archive pins/baseline CPU, first-party edition2021 resolver2, explicit overflow checks, no optimization/LTO/release selected, exact inherited isolation. No activation or installation.
+R194 reader closes logical retained-capacity/scratch/result formula and constant-record, bounded re-scan algorithm. Actual source/lock/compile units/size_of and capacity observations/trusted host fixed stack/allocator evidence must be gathered only when separately authorized; no claim physical RSS or all OOM recoverability.
+Owner approval candidate: approve exact private synthetic unsigned U1-F structural design Rev174–185 and Rev193–194 only, including existing proposed isolated target topology, no public AP1/U1-H live source, typed or signed semantics, code, Cargo changes, install, build, runtime. If approved and crosswalk shows no gaps, two app Rust paths newly scoped D4; fifteen Error/Resource roles already credited elsewhere, not counted twice. Rev181 A review record identifies full scope approval separately from Rev179 digest-only approval; actual FQ2/FQ3 QA/EJ controls NotRun. If implementation requires new path, dependency, scratch strategy or provider, hold affected qualification; return to owner. No runtime, license or physical environment qualification claim.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [reader.contract.md](src/reader.contract.md) · [main.contract.md](src/main.contract.md) · [25-independent-archive-reader.md](../../docs/implementation/25-independent-archive-reader.md) · [27-portability-conformance-and-vectors.md](../../docs/implementation/27-portability-conformance-and-vectors.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-8D79E65214DEFF3602D0-R194-01.** The U1-F scope MUST preserve exact 17 planned source roles and four direct package edges, fixed measured logical envelope, ordinary/private separation and independent actual execution gates.
+
+**TEST-8D79E65214DEFF3602D0-R194-01 (NotRun; verifies REQ-8D79E65214DEFF3602D0-R194-01).** U-194-10: owner approves private design with no source/build authority; only scoped design credit after approval. Actual units/host/acceptance NotRun, and unexpected source/dependency/backing blocks execution without widening.
+
+**Design handoff disposition:** U1-F narrow design candidate — approval pending; no runtime qualification.
+
+**Remaining gate:** Exact private U1-F design candidate; full owner scope approval pending (Rev179 approved only digest edge). Actual source/build/host/acceptance qualification separately NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New independent private unit source inclusion records, no new Cargo target or dependency; exact owner graph for each previously approved selected semantic feature as in this manifest is preserved in ordinary builds. Each explicit selected unit profile adds only named existing private child test source and retains original inline test fixtures. u1-f: tests/integration/archive_format_parity.rs from apps/samueldb-archive-verify/src/reader.rs. Never select unrelated features, duplicate same path as separate integration target, or create public export. Actual source/compiler path/cfg role inventory remains separate.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [reader.contract.md](src/reader.contract.md) · [archive_format_parity.contract.md](../../tests/integration/archive_format_parity.contract.md).
+
+**REQ-8D79E65214DEFF3602D0-R196-01.** apps/samueldb-archive-verify/Cargo.toml.contract.md MUST compare exact selected owner unit graph plus the named private child paths, with no normal reachability or new target/edge.
+
+**TEST-8D79E65214DEFF3602D0-R196-01 (NotRun; verifies REQ-8D79E65214DEFF3602D0-R196-01).** NotRun: select apps/samueldb-archive-verify's original ordinary graph for each named selector in the above attachment register; unit-only source(s) tests/integration/archive_format_parity.rs appear only as child module(s) of apps/samueldb-archive-verify/src/reader.rs. Add tests/integration/archive_format_parity.rs as a separate external integration target in that same selector and reject duplicate inclusion before running the fixture.
+
+**Design handoff disposition:** New verification-only unit composition proposal; separate approval pending.
+
+**Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

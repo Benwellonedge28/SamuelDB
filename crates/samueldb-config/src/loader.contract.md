@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8AC07EEF422619F54C1F"
 title: "Rust contract: crates/samueldb-config/src/loader.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-config/src/loader.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/config.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8AC07EEF422619F54C1F-813FFB0E44","REQ-8AC07EEF422619F54C1F-6D2BA34116","REQ-8AC07EEF422619F54C1F-R153-01","REQ-8AC07EEF422619F54C1F-R153-02"]
-test_ids: ["TEST-8AC07EEF422619F54C1F-A2E94225D0","TEST-8AC07EEF422619F54C1F-4F0E64211D","TEST-8AC07EEF422619F54C1F-765BC025D7","TEST-8AC07EEF422619F54C1F-R153-01","TEST-8AC07EEF422619F54C1F-R153-02"]
+requirement_ids: ["REQ-8AC07EEF422619F54C1F-813FFB0E44","REQ-8AC07EEF422619F54C1F-6D2BA34116","REQ-8AC07EEF422619F54C1F-R153-01","REQ-8AC07EEF422619F54C1F-R153-02","REQ-8AC07EEF422619F54C1F-R193-01","REQ-8AC07EEF422619F54C1F-R195-01","REQ-8AC07EEF422619F54C1F-R196-01"]
+test_ids: ["TEST-8AC07EEF422619F54C1F-A2E94225D0","TEST-8AC07EEF422619F54C1F-4F0E64211D","TEST-8AC07EEF422619F54C1F-765BC025D7","TEST-8AC07EEF422619F54C1F-R153-01","TEST-8AC07EEF422619F54C1F-R153-02","TEST-8AC07EEF422619F54C1F-R193-01","TEST-8AC07EEF422619F54C1F-R195-01","TEST-8AC07EEF422619F54C1F-R196-01"]
 referenced_requirement_ids: ["F02"]
 prior_document_sha256: "d0c130022940f10592739c42b7f8b889b0d639bc930ee750b5e13847a56d88a7"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "6e268fc7b2a9b46180a0d827880f113f16d017edbfc89ed0e72b6e83aeae9a1d"
+prior_msds_document_sha256: "80b2279867c12c46cd140ad9d86acb6c2b2e2a7c2570e151926d378dbc70d9c4"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-8AC07EEF422619F54C1F-813FFB0E44","REQ-8AC07EEF422619F54C1F-6D2BA34116"],"dependency":["TEST-8AC07EEF422619F54C1F-765BC025D7"],"verification":["TEST-8AC07EEF422619F54C1F-765BC025D7"]}}
-paired_requirement_tests: [{"requirement":"REQ-8AC07EEF422619F54C1F-R153-01","test":"TEST-8AC07EEF422619F54C1F-R153-01","status":"NotRun"},{"requirement":"REQ-8AC07EEF422619F54C1F-R153-02","test":"TEST-8AC07EEF422619F54C1F-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8AC07EEF422619F54C1F-R153-01","test":"TEST-8AC07EEF422619F54C1F-R153-01","status":"NotRun"},{"requirement":"REQ-8AC07EEF422619F54C1F-R153-02","test":"TEST-8AC07EEF422619F54C1F-R153-02","status":"NotRun"},{"requirement":"REQ-8AC07EEF422619F54C1F-R193-01","test":"TEST-8AC07EEF422619F54C1F-R193-01","status":"NotRun"},{"requirement":"REQ-8AC07EEF422619F54C1F-R195-01","test":"TEST-8AC07EEF422619F54C1F-R195-01","status":"NotRun"},{"requirement":"REQ-8AC07EEF422619F54C1F-R196-01","test":"TEST-8AC07EEF422619F54C1F-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Qualified read capability, input encoding, containment and byte-budget representation."}
+r195_review: {"disposition":"CFG1-FIXTURE-TRANSITION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+approved_design_scopes: ["CFG1-FIXTURE-TRANSITION: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-config/src/loader.rs
@@ -222,3 +225,58 @@ Loading is read-only input acquisition, not validation, publication or broader f
 **Open before D4:** Actual qualified read capability interface and containment evidence remain pending.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Admit the input capability and read budget before beginning a candidate read. Advance read state only by observed bytes; a partial input is never treated as an empty valid document. Keep accepted input private until complete EOF, then hand the exact admitted bytes to validation; cancellation releases staged read resources.
+
+Controlling design references: [config.md](../../../docs/implementation/crates/config.md) · [config.contract.md](config.contract.md) · [validation.contract.md](validation.contract.md).
+
+**REQ-8AC07EEF422619F54C1F-R193-01.** Only an admitted complete input may produce a candidate for validation.
+
+**TEST-8AC07EEF422619F54C1F-R193-01 (NotRun; verifies REQ-8AC07EEF422619F54C1F-R193-01).** Read prefix of valid configuration, then receive I/O failure before EOF; validation callback count zero; compare actual empty complete input, which reaches candidate parsing under its own semantics.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Qualified read capability, input encoding, containment and byte-budget representation..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### CFG1-FIXTURE-TRANSITION selected local contract
+
+Own exact bounded synthetic text decoder described in Doc config: complete borrowed bytes must prefit supplied byte budget, zero-to-two canonical LF lines selecting two known keys; strict decimal u64 digits only and checked multiply/add, no sign/leading zeros except zero. Scan bytes once after extent admission, normalize into fixed optional slots; reject unknown, duplicate, >2 lines, malformed and overflow without any override output; distinguish complete empty valid from interrupted empty. Terminal state fixture label, never actual EOF/security proof. Output fixed deployment override map only to existing CFG0.
+
+Controlling design references: [config.md](../../../docs/implementation/crates/config.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [01-profiles-and-defaults.md](../../../docs/implementation/01-profiles-and-defaults.md) · [367-r054-config-and-readiness-contract.md](../../../docs/implementation/367-r054-config-and-readiness-contract.md) · [reload.contract.md](reload.contract.md) · [lib.contract.md](lib.contract.md) · [config.contract.md](config.contract.md) · [defaults.contract.md](defaults.contract.md) · [validation.contract.md](validation.contract.md).
+
+**REQ-8AC07EEF422619F54C1F-R195-01.** Decoder MUST preserve exact explicit u64 and distinguish complete empty versus interrupted source.
+
+**TEST-8AC07EEF422619F54C1F-R195-01 (NotRun; verifies REQ-8AC07EEF422619F54C1F-R195-01).** Complete "data-memory-bytes = 0
+active-operation-memory-bytes = 0
+" parses both Some(0); empty complete both None; empty interrupted refuses; 18446744073709551616 overflow; duplicate key and invalid "00" rejected, one-short byte allowance refuses before read.
+
+**Design handoff disposition:** CFG1-FIXTURE-TRANSITION scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-config/src/loader.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): CFG1-FIXTURE-TRANSITION. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [config.md](../../../docs/implementation/crates/config.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-8AC07EEF422619F54C1F-R196-01.** Preserve exact approved role crates/samueldb-config/src/loader.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-8AC07EEF422619F54C1F-R196-01 (NotRun; verifies REQ-8AC07EEF422619F54C1F-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-config/src/loader.contract.md membership and scope CFG1-FIXTURE-TRANSITION with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

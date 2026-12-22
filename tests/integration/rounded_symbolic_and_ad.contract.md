@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8B0B57B49BE21B7439E7"
 title: "Contract: tests/integration/rounded_symbolic_and_ad.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/rounded_symbolic_and_ad.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8B0B57B49BE21B7439E7-R154-01","REQ-8B0B57B49BE21B7439E7-R154-02"]
-test_ids: ["TEST-8B0B57B49BE21B7439E7-440AC05233","TEST-8B0B57B49BE21B7439E7-88F5CC3D8B","TEST-8B0B57B49BE21B7439E7-EE18F1FF61","TEST-8B0B57B49BE21B7439E7-R154-01","TEST-8B0B57B49BE21B7439E7-R154-02"]
+requirement_ids: ["REQ-8B0B57B49BE21B7439E7-R154-01","REQ-8B0B57B49BE21B7439E7-R154-02","REQ-8B0B57B49BE21B7439E7-R193-01","REQ-8B0B57B49BE21B7439E7-R196-01","REQ-8B0B57B49BE21B7439E7-R197-01"]
+test_ids: ["TEST-8B0B57B49BE21B7439E7-440AC05233","TEST-8B0B57B49BE21B7439E7-88F5CC3D8B","TEST-8B0B57B49BE21B7439E7-EE18F1FF61","TEST-8B0B57B49BE21B7439E7-R154-01","TEST-8B0B57B49BE21B7439E7-R154-02","TEST-8B0B57B49BE21B7439E7-R193-01","TEST-8B0B57B49BE21B7439E7-R196-01","TEST-8B0B57B49BE21B7439E7-R197-01"]
 referenced_requirement_ids: ["P003","P005","P006","P099"]
 prior_document_sha256: "cf9a275abbfe6061f6caa275b77aeb09c8cb092727eec72cf07eaf9563a7f400"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "5906ff94e5c2918b2e5afcdcb9e894db4ee84ccd3fa2c3687e80b6b62efa8927"
+prior_msds_document_sha256: "93c72dbf961cdaf1968617a44f1668217879a935ba21c89e16518c32012cd4aa"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-8B0B57B49BE21B7439E7-EE18F1FF61"],"verification":["TEST-8B0B57B49BE21B7439E7-EE18F1FF61"]}}
-paired_requirement_tests: [{"requirement":"REQ-8B0B57B49BE21B7439E7-R154-01","test":"TEST-8B0B57B49BE21B7439E7-R154-01","status":"NotRun"},{"requirement":"REQ-8B0B57B49BE21B7439E7-R154-02","test":"TEST-8B0B57B49BE21B7439E7-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8B0B57B49BE21B7439E7-R154-01","test":"TEST-8B0B57B49BE21B7439E7-R154-01","status":"NotRun"},{"requirement":"REQ-8B0B57B49BE21B7439E7-R154-02","test":"TEST-8B0B57B49BE21B7439E7-R154-02","status":"NotRun"},{"requirement":"REQ-8B0B57B49BE21B7439E7-R193-01","test":"TEST-8B0B57B49BE21B7439E7-R193-01","status":"NotRun"},{"requirement":"REQ-8B0B57B49BE21B7439E7-R196-01","test":"TEST-8B0B57B49BE21B7439E7-R196-01","status":"NotRun"},{"requirement":"REQ-8B0B57B49BE21B7439E7-R197-01","test":"TEST-8B0B57B49BE21B7439E7-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P003/P005/P006 qualified precision/rounding, symbolic canonicalization and forward AD."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"broader public rounded/symbolic carriers and independent BF selector not implied."}
+approved_design_scopes: ["VERIFY-ROUNDED_SYMBOLIC_AND_AD: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/rounded_symbolic_and_ad.rs
@@ -218,3 +221,54 @@ Golden numeric oracles are independent references, not actual runtime proof.
 **Open before D4:** Exact AD, symbolic canonicalization and arithmetic provider qualification remain unverified.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use independent exact arithmetic and separately pinned rounding profile; symbolic and AD results require explicit supported expression semantics. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [230-p003-rounded-binary-float.md](../../docs/implementation/230-p003-rounded-binary-float.md) · [231-p005-symbolic-canonicalization.md](../../docs/implementation/231-p005-symbolic-canonicalization.md) · [232-p006-exact-forward-ad.md](../../docs/implementation/232-p006-exact-forward-ad.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [424-r093-complete-cross-module-handoff.md](../../docs/implementation/424-r093-complete-cross-module-handoff.md) · [property.contract.md](../../crates/samueldb-testkit/src/property.contract.md).
+
+**REQ-8B0B57B49BE21B7439E7-R193-01.** Rounded result MUST respect selected precision and tie rule, not ambient machine rounding; unsupported symbolic/AD operation cannot silently approximate.
+
+**TEST-8B0B57B49BE21B7439E7-R193-01 (NotRun; verifies REQ-8B0B57B49BE21B7439E7-R193-01).** If selected policy is nearest-even, exact rational 5/4 at binary precision 2 ties to 1; separately canonicalize x+x under admitted symbolic rules (equivalence 2x, representation owner-defined), differentiate x*x at x=3 -> 6. Compare independent exact arithmetic and descriptors. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P003/P005/P006 qualified precision/rounding, symbolic canonicalization and forward AD..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+DAG-AD-LOCAL1 exact private canonical graph and forward AD only. New independently proposed verification-only attachment: existing source tests/integration/rounded_symbolic_and_ad.rs as one private child module of crates/samueldb-numeric/src/expression.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector numeric-dag-ad-local1 (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/integration/rounded_symbolic_and_ad.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-numeric/Cargo.toml.contract.md) · [expression.contract.md](../../crates/samueldb-numeric/src/expression.contract.md).
+
+**REQ-8B0B57B49BE21B7439E7-R196-01.** Dual value and derivative MUST be returned wholly as an exact rational pair, preserve repeated edge contribution.
+
+**TEST-8B0B57B49BE21B7439E7-R196-01 (NotRun; verifies REQ-8B0B57B49BE21B7439E7-R196-01).** NotRun: AD01 x*x at1/3 gives (1/9,2/3); 1/x at2 gives (1/2,-1/4); x*y+x at3,2 wrt x gives (9,3). x=0 reciprocal fails. Deny second component hold and no pair. Independent symbolic differentiation and rational arithmetic. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** broader public rounded/symbolic carriers and independent BF selector not implied..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/rounded_symbolic_and_ad.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-ROUNDED_SYMBOLIC_AND_AD. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-8B0B57B49BE21B7439E7-R197-01.** Preserve exact approved role tests/integration/rounded_symbolic_and_ad.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-8B0B57B49BE21B7439E7-R197-01 (NotRun; verifies REQ-8B0B57B49BE21B7439E7-R197-01).** RV197-APPROVAL: compare exact tests/integration/rounded_symbolic_and_ad.contract.md membership and scope VERIFY-ROUNDED_SYMBOLIC_AND_AD with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

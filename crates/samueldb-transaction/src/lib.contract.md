@@ -3,8 +3,8 @@ document_id: "SDB-DOC-089B5A02FD931DE60462"
 title: "Rust contract: crates/samueldb-transaction/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 160
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-transaction/src/lib.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-089B5A02FD931DE60462-813FFB0E44","REQ-089B5A02FD931DE60462-6D2BA34116","REQ-089B5A02FD931DE60462-R150-01","REQ-089B5A02FD931DE60462-R150-02","REQ-089B5A02FD931DE60462-R156-01","REQ-089B5A02FD931DE60462-R159-01"]
-test_ids: ["TEST-089B5A02FD931DE60462-A2E94225D0","TEST-089B5A02FD931DE60462-9FC8F8A341","TEST-089B5A02FD931DE60462-A565AFE1CA","TEST-089B5A02FD931DE60462-R150-01","TEST-089B5A02FD931DE60462-R150-02","TEST-089B5A02FD931DE60462-R156-01","TEST-089B5A02FD931DE60462-R159-01"]
+requirement_ids: ["REQ-089B5A02FD931DE60462-813FFB0E44","REQ-089B5A02FD931DE60462-6D2BA34116","REQ-089B5A02FD931DE60462-R150-01","REQ-089B5A02FD931DE60462-R150-02","REQ-089B5A02FD931DE60462-R156-01","REQ-089B5A02FD931DE60462-R159-01","REQ-089B5A02FD931DE60462-R196-01"]
+test_ids: ["TEST-089B5A02FD931DE60462-A2E94225D0","TEST-089B5A02FD931DE60462-9FC8F8A341","TEST-089B5A02FD931DE60462-A565AFE1CA","TEST-089B5A02FD931DE60462-R150-01","TEST-089B5A02FD931DE60462-R150-02","TEST-089B5A02FD931DE60462-R156-01","TEST-089B5A02FD931DE60462-R159-01","TEST-089B5A02FD931DE60462-R196-01"]
 referenced_requirement_ids: ["F04","F11","F13","F67","P099"]
 prior_document_sha256: "3e5d5c8813ada59c7c266efc30c9792db7c41540dc153b51b1ed0ab4f3cf41a8"
 source_revision: "Rev145"
-coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "8e4976343a637326e9f54df35f5942fa7963c9ae0d03800fc3cd2d5a1d307138"
-paired_requirement_tests: [{"requirement":"REQ-089B5A02FD931DE60462-R150-01","test":"TEST-089B5A02FD931DE60462-R150-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R150-02","test":"TEST-089B5A02FD931DE60462-R150-02","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R156-01","test":"TEST-089B5A02FD931DE60462-R156-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R159-01","test":"TEST-089B5A02FD931DE60462-R159-01","status":"NotRun"}]
+prior_msds_document_sha256: "f4524b9e222ee6b60eb98910cf6532a3b308ee6c0050ed485c490f49185cdcee"
+paired_requirement_tests: [{"requirement":"REQ-089B5A02FD931DE60462-R150-01","test":"TEST-089B5A02FD931DE60462-R150-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R150-02","test":"TEST-089B5A02FD931DE60462-R150-02","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R156-01","test":"TEST-089B5A02FD931DE60462-R156-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R159-01","test":"TEST-089B5A02FD931DE60462-R159-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R196-01","test":"TEST-089B5A02FD931DE60462-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure transaction decision-plan fixture pending scope approval. Real lock authority, durable receipts, root transaction/owner lease arbitration and actual resource release stay held."}
 ---
 
 # Rust contract: crates/samueldb-transaction/src/lib.rs
@@ -256,3 +257,20 @@ The exact scoped mode3 library source module set (relative to src, all existing 
 Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [closed_scope.contract.md](closed_scope.contract.md) · [commit.contract.md](commit.contract.md) · [durability.contract.md](durability.contract.md) · [isolation.contract.md](isolation.contract.md) · [manager.contract.md](manager.contract.md) · [retry.contract.md](retry.contract.md) · [rollback.contract.md](rollback.contract.md) · [state.contract.md](state.contract.md) · [transaction.contract.md](transaction.contract.md) · [transaction_id.contract.md](transaction_id.contract.md).
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+Separate default-off tx-plan-v1 selected lib/deadlock/job_receipts/savepoint and Resource/Error; positive pure complete decision-plan helpers on synthetic immutable original identities and bounded state. No actual lock manager, root commit/abort, durable receipt, storage write, global grant or persistent job. Preserve existing G1-V/D1C and optional selected profiles unchanged; no graph union. Result proposals are inert to actual owner authority.
+
+Controlling design references: [transaction.md](../../../docs/implementation/crates/transaction.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [315-r047-transaction-recovery-contract.md](../../../docs/implementation/315-r047-transaction-recovery-contract.md).
+
+**REQ-089B5A02FD931DE60462-R196-01.** Transaction pure proposal facade MUST not convert positive finite computation into actual abort/commit/release authorization.
+
+**TEST-089B5A02FD931DE60462-R196-01 (NotRun; verifies REQ-089B5A02FD931DE60462-R196-01).** TP-01: selected positive graph/receipt/marker fixtures return proposal data; no API to effect actual owner/publication. Default inert. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure transaction decision-plan fixture pending scope approval. Real lock authority, durable receipts, root transaction/owner lease arbitration and actual resource release stay held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

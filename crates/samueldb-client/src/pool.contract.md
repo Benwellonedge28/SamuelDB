@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F12E29F7C503CBB1C107"
 title: "Rust contract: crates/samueldb-client/src/pool.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-client/src/pool.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/client.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F12E29F7C503CBB1C107-813FFB0E44","REQ-F12E29F7C503CBB1C107-6D2BA34116","REQ-F12E29F7C503CBB1C107-R152-01","REQ-F12E29F7C503CBB1C107-R152-02"]
-test_ids: ["TEST-F12E29F7C503CBB1C107-A2E94225D0","TEST-F12E29F7C503CBB1C107-FEAEA5B23F","TEST-F12E29F7C503CBB1C107-765BC025D7","TEST-F12E29F7C503CBB1C107-R152-01","TEST-F12E29F7C503CBB1C107-R152-02"]
+requirement_ids: ["REQ-F12E29F7C503CBB1C107-813FFB0E44","REQ-F12E29F7C503CBB1C107-6D2BA34116","REQ-F12E29F7C503CBB1C107-R152-01","REQ-F12E29F7C503CBB1C107-R152-02","REQ-F12E29F7C503CBB1C107-R193-01","REQ-F12E29F7C503CBB1C107-R195-01","REQ-F12E29F7C503CBB1C107-R196-01"]
+test_ids: ["TEST-F12E29F7C503CBB1C107-A2E94225D0","TEST-F12E29F7C503CBB1C107-FEAEA5B23F","TEST-F12E29F7C503CBB1C107-765BC025D7","TEST-F12E29F7C503CBB1C107-R152-01","TEST-F12E29F7C503CBB1C107-R152-02","TEST-F12E29F7C503CBB1C107-R193-01","TEST-F12E29F7C503CBB1C107-R195-01","TEST-F12E29F7C503CBB1C107-R196-01"]
 referenced_requirement_ids: ["F24","F25","F54"]
 prior_document_sha256: "0cf099c648528edd23b8f23cf629d341c8698d159737b45ec83c3a8a740f0a61"
 source_revision: "Rev145"
-coverage_status: "R152 source-backed review + scoped substantive refinement; D4 pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "83177b65b8ba84309c8e9ceff879a87cdaf37900649d11a616c517e20c58e9a7"
+prior_msds_document_sha256: "e25b09e80cfac3617bdb23e42207d5fde81c596c8830c63808fd87ab29c4f264"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-F12E29F7C503CBB1C107-813FFB0E44","REQ-F12E29F7C503CBB1C107-6D2BA34116"],"dependency":["TEST-F12E29F7C503CBB1C107-765BC025D7"],"verification":["TEST-F12E29F7C503CBB1C107-765BC025D7"]}}
-paired_requirement_tests: [{"requirement":"REQ-F12E29F7C503CBB1C107-R152-01","test":"TEST-F12E29F7C503CBB1C107-R152-01","status":"NotRun"},{"requirement":"REQ-F12E29F7C503CBB1C107-R152-02","test":"TEST-F12E29F7C503CBB1C107-R152-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F12E29F7C503CBB1C107-R152-01","test":"TEST-F12E29F7C503CBB1C107-R152-01","status":"NotRun"},{"requirement":"REQ-F12E29F7C503CBB1C107-R152-02","test":"TEST-F12E29F7C503CBB1C107-R152-02","status":"NotRun"},{"requirement":"REQ-F12E29F7C503CBB1C107-R193-01","test":"TEST-F12E29F7C503CBB1C107-R193-01","status":"NotRun"},{"requirement":"REQ-F12E29F7C503CBB1C107-R195-01","test":"TEST-F12E29F7C503CBB1C107-R195-01","status":"NotRun"},{"requirement":"REQ-F12E29F7C503CBB1C107-R196-01","test":"TEST-F12E29F7C503CBB1C107-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Actual lease implementation, bounded pool policy, transport-drain evidence and authority context types remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["CLIENT-EXCHANGE0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-client/src/pool.rs
@@ -212,3 +215,58 @@ Related controlling paths: [client.md](../../../docs/implementation/crates/clien
 **Open before D4:** Pool scheduling, budget values and concrete drain timeout policy remain implementation qualification decisions.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Pool records are assigned to exact endpoint, security context, negotiated tuple and live connection generation. Checkout removes eligible idle record from reusable set before lease publication; return transitions only a positively drained current-generation record to idle. Unknown correlation, stale policy or failed cancellation leaves it quarantined/closed with cleanup tracked separately.
+
+Readiness: targeted design refinement only. Actual lease implementation, bounded pool policy, transport-drain evidence and authority context types remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [client.md](../../../docs/implementation/crates/client.md) · [10-wire-sdk-and-studio.md](../../../docs/implementation/10-wire-sdk-and-studio.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [411-r069-sdk-recovery-journal.md](../../../docs/implementation/411-r069-sdk-recovery-journal.md).
+
+**REQ-F12E29F7C503CBB1C107-R193-01.** A connection MUST not reenter idle inventory while an unresolved prior exchange may still arrive or its old policy binding is stale.
+
+**TEST-F12E29F7C503CBB1C107-R193-01 (NotRun; verifies REQ-F12E29F7C503CBB1C107-R193-01).** Return lease A while its canceled request lacks terminal/drain evidence; concurrently checkout same endpoint for B. B never receives A; late A frame cannot resolve B.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Actual lease implementation, bounded pool policy, transport-drain evidence and authority context types remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Idle→CheckedOut only from same tuple and clean state; pending/unknown drain quarantines; exact current drain and no pending permits reuse; old callback cannot free new lease.
+
+Scoped only to CLIENT-EXCHANGE0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [client.md](../../../docs/implementation/crates/client.md) · [353-r052-durable-client-compatibility.md](../../../docs/implementation/353-r052-durable-client-compatibility.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [310-client-stream-and-telemetry-reconciliation.md](../../../docs/implementation/310-client-stream-and-telemetry-reconciliation.md) · [378-r056-replica-read-contract.md](../../../docs/implementation/378-r056-replica-read-contract.md) · [411-r069-sdk-recovery-journal.md](../../../docs/implementation/411-r069-sdk-recovery-journal.md).
+
+**REQ-F12E29F7C503CBB1C107-R195-01.** Pool reference MUST prevent reuse of an incompletely drained old correlation.
+
+**TEST-F12E29F7C503CBB1C107-R195-01 (NotRun; verifies REQ-F12E29F7C503CBB1C107-R195-01).** CE0-03 pending returns Quarantined, correct drain only otherwise held.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-client/src/pool.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): CLIENT-EXCHANGE0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [client.md](../../../docs/implementation/crates/client.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-F12E29F7C503CBB1C107-R196-01.** Preserve exact approved role crates/samueldb-client/src/pool.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-F12E29F7C503CBB1C107-R196-01 (NotRun; verifies REQ-F12E29F7C503CBB1C107-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-client/src/pool.contract.md membership and scope CLIENT-EXCHANGE0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

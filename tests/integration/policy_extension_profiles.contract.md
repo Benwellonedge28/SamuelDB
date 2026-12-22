@@ -3,8 +3,8 @@ document_id: "SDB-DOC-0BC8CCB4B54C3E1232AB"
 title: "Contract: tests/integration/policy_extension_profiles.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/policy_extension_profiles.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-0BC8CCB4B54C3E1232AB-R154-01","REQ-0BC8CCB4B54C3E1232AB-R154-02"]
-test_ids: ["TEST-0BC8CCB4B54C3E1232AB-F7A86C685F","TEST-0BC8CCB4B54C3E1232AB-60D661E9E1","TEST-0BC8CCB4B54C3E1232AB-6E05B205D0","TEST-0BC8CCB4B54C3E1232AB-R154-01","TEST-0BC8CCB4B54C3E1232AB-R154-02"]
+requirement_ids: ["REQ-0BC8CCB4B54C3E1232AB-R154-01","REQ-0BC8CCB4B54C3E1232AB-R154-02","REQ-0BC8CCB4B54C3E1232AB-R193-01","REQ-0BC8CCB4B54C3E1232AB-R196-01","REQ-0BC8CCB4B54C3E1232AB-R197-01"]
+test_ids: ["TEST-0BC8CCB4B54C3E1232AB-F7A86C685F","TEST-0BC8CCB4B54C3E1232AB-60D661E9E1","TEST-0BC8CCB4B54C3E1232AB-6E05B205D0","TEST-0BC8CCB4B54C3E1232AB-R154-01","TEST-0BC8CCB4B54C3E1232AB-R154-02","TEST-0BC8CCB4B54C3E1232AB-R193-01","TEST-0BC8CCB4B54C3E1232AB-R196-01","TEST-0BC8CCB4B54C3E1232AB-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "5a2b8b8b7d61df7b6c0e7eaae032c95a97258f3e1477deebd2e7e200684d361d"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "b1c8ab6b8729a358461b8c40c5bfced42243229edd25e782c0d00009ca82855a"
+prior_msds_document_sha256: "490882a54ca210be48c81741d1f3e27c5e17d1601ab9e2a98c17121a46bda7f2"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-0BC8CCB4B54C3E1232AB-6E05B205D0"],"verification":["TEST-0BC8CCB4B54C3E1232AB-6E05B205D0"]}}
-paired_requirement_tests: [{"requirement":"REQ-0BC8CCB4B54C3E1232AB-R154-01","test":"TEST-0BC8CCB4B54C3E1232AB-R154-01","status":"NotRun"},{"requirement":"REQ-0BC8CCB4B54C3E1232AB-R154-02","test":"TEST-0BC8CCB4B54C3E1232AB-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-0BC8CCB4B54C3E1232AB-R154-01","test":"TEST-0BC8CCB4B54C3E1232AB-R154-01","status":"NotRun"},{"requirement":"REQ-0BC8CCB4B54C3E1232AB-R154-02","test":"TEST-0BC8CCB4B54C3E1232AB-R154-02","status":"NotRun"},{"requirement":"REQ-0BC8CCB4B54C3E1232AB-R193-01","test":"TEST-0BC8CCB4B54C3E1232AB-R193-01","status":"NotRun"},{"requirement":"REQ-0BC8CCB4B54C3E1232AB-R196-01","test":"TEST-0BC8CCB4B54C3E1232AB-R196-01","status":"NotRun"},{"requirement":"REQ-0BC8CCB4B54C3E1232AB-R197-01","test":"TEST-0BC8CCB4B54C3E1232AB-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"AUTH1, policy lowering and extension profile qualification; inert fixture only."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"genuine SDL→AUTH1 lowering and policy invocation held."}
+approved_design_scopes: ["VERIFY-POLICY_EXTENSION_PROFILES: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/policy_extension_profiles.rs
@@ -208,3 +211,54 @@ Optional profile matrix is not blanket authorization. Registration, invocation a
 **Open before D4:** Actual policy and extension activation, revocation synchronization and profile qualification remain unexecuted.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Distinguish SDL lowering semantics from owning AUTH1 evaluation, extension qualification and actual callability. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [189-parallel-profile-qualification-matrix.md](../../docs/implementation/189-parallel-profile-qualification-matrix.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [423-r092-paired-admission-and-retirement-review.md](../../docs/implementation/423-r092-paired-admission-and-retirement-review.md) · [authorization.contract.md](../security/authorization.contract.md) · [427-r096-negative-controls-and-acceptance.md](../../docs/implementation/427-r096-negative-controls-and-acceptance.md) · [431-r100-end-to-end-schedules-round-three.md](../../docs/implementation/431-r100-end-to-end-schedules-round-three.md) · [extension_versions.contract.md](../compatibility/extension_versions.contract.md).
+
+**REQ-0BC8CCB4B54C3E1232AB-R193-01.** No policy artifact MUST self-grant authority or override the current owner revocation.
+
+**TEST-0BC8CCB4B54C3E1232AB-R193-01 (NotRun; verifies REQ-0BC8CCB4B54C3E1232AB-R193-01).** Inert artifact proposes allow principal A for resource R; owner denies same tuple, policy remains Deny and no extension invocation. Separate equivalent SDL and direct typed policy evaluate same authorized decision only when exact lineage bound. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** AUTH1, policy lowering and extension profile qualification; inert fixture only..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+EXT0-BOOL-DESC inert typed pure Boolean evaluator only; no AUTH1 policy equivalence or policy publication. New independently proposed verification-only attachment: existing source tests/integration/policy_extension_profiles.rs as one private child module of crates/samueldb-extension-api/src/lib.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector ext0-bool-desc (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/integration/policy_extension_profiles.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-extension-api/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-extension-api/src/lib.contract.md) · [extension.contract.md](../../crates/samueldb-extension-api/src/extension.contract.md).
+
+**REQ-0BC8CCB4B54C3E1232AB-R196-01.** Valid effect-free graph evaluation MUST return exact Boolean fact without authorizing its own invocation or policy action.
+
+**TEST-0BC8CCB4B54C3E1232AB-R196-01 (NotRun; verifies REQ-0BC8CCB4B54C3E1232AB-R196-01).** NotRun: Admitted descriptor single Const(false) with fuel1 yields false; same valid shape Const(true) yields true in separate fixture, descriptor nonempty effect is refused before eval. Independent constants/effect count; no policy grant or callable extension registration. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** genuine SDL→AUTH1 lowering and policy invocation held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/policy_extension_profiles.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-POLICY_EXTENSION_PROFILES. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-0BC8CCB4B54C3E1232AB-R197-01.** Preserve exact approved role tests/integration/policy_extension_profiles.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-0BC8CCB4B54C3E1232AB-R197-01 (NotRun; verifies REQ-0BC8CCB4B54C3E1232AB-R197-01).** RV197-APPROVAL: compare exact tests/integration/policy_extension_profiles.contract.md membership and scope VERIFY-POLICY_EXTENSION_PROFILES with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

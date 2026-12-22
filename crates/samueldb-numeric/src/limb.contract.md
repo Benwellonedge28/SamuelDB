@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A05F6BAE4B102BB5A9AE"
 title: "Rust contract: crates/samueldb-numeric/src/limb.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 158
+revision: 4
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/limb.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A05F6BAE4B102BB5A9AE-813FFB0E44","REQ-A05F6BAE4B102BB5A9AE-6D2BA34116","REQ-A05F6BAE4B102BB5A9AE-R148-01","REQ-A05F6BAE4B102BB5A9AE-R148-02","REQ-A05F6BAE4B102BB5A9AE-R158-01"]
-test_ids: ["TEST-A05F6BAE4B102BB5A9AE-A2E94225D0","TEST-A05F6BAE4B102BB5A9AE-8B424E012D","TEST-A05F6BAE4B102BB5A9AE-FCECD3959D","TEST-A05F6BAE4B102BB5A9AE-R148-01","TEST-A05F6BAE4B102BB5A9AE-R148-02","TEST-A05F6BAE4B102BB5A9AE-R158-01"]
+requirement_ids: ["REQ-A05F6BAE4B102BB5A9AE-813FFB0E44","REQ-A05F6BAE4B102BB5A9AE-6D2BA34116","REQ-A05F6BAE4B102BB5A9AE-R148-01","REQ-A05F6BAE4B102BB5A9AE-R148-02","REQ-A05F6BAE4B102BB5A9AE-R158-01","REQ-A05F6BAE4B102BB5A9AE-R194-01"]
+test_ids: ["TEST-A05F6BAE4B102BB5A9AE-A2E94225D0","TEST-A05F6BAE4B102BB5A9AE-8B424E012D","TEST-A05F6BAE4B102BB5A9AE-FCECD3959D","TEST-A05F6BAE4B102BB5A9AE-R148-01","TEST-A05F6BAE4B102BB5A9AE-R148-02","TEST-A05F6BAE4B102BB5A9AE-R158-01","TEST-A05F6BAE4B102BB5A9AE-R194-01"]
 referenced_requirement_ids: ["F05","P099"]
 prior_document_sha256: "0ab99b5eeecb7fa79bff48e94f4782bc8cd776a0d29e8f9d35415ad1f96573d4"
 source_revision: "Rev145"
-coverage_status: "R158 G1-V scoped semantic reconciliation; D4 disposition separately recorded"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "951c71e29b70a1737716327a055752dfbd3078caeacdf6ad42fdd3e1b8cad8bd"
-paired_requirement_tests: [{"requirement":"REQ-A05F6BAE4B102BB5A9AE-R148-01","test":"TEST-A05F6BAE4B102BB5A9AE-R148-01","status":"NotRun"},{"requirement":"REQ-A05F6BAE4B102BB5A9AE-R148-02","test":"TEST-A05F6BAE4B102BB5A9AE-R148-02","status":"NotRun"},{"requirement":"REQ-A05F6BAE4B102BB5A9AE-R158-01","test":"TEST-A05F6BAE4B102BB5A9AE-R158-01","status":"NotRun"}]
+prior_msds_document_sha256: "26c714aed17b934a67a14ae9b825974f2862965e8b18f3ab4d0bc58d0aebde0b"
+paired_requirement_tests: [{"requirement":"REQ-A05F6BAE4B102BB5A9AE-R148-01","test":"TEST-A05F6BAE4B102BB5A9AE-R148-01","status":"NotRun"},{"requirement":"REQ-A05F6BAE4B102BB5A9AE-R148-02","test":"TEST-A05F6BAE4B102BB5A9AE-R148-02","status":"NotRun"},{"requirement":"REQ-A05F6BAE4B102BB5A9AE-R158-01","test":"TEST-A05F6BAE4B102BB5A9AE-R158-01","status":"NotRun"},{"requirement":"REQ-A05F6BAE4B102BB5A9AE-R194-01","test":"TEST-A05F6BAE4B102BB5A9AE-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 ---
 
 # Rust contract: crates/samueldb-numeric/src/limb.rs
@@ -237,3 +238,22 @@ Controlling design references: [bigint.contract.md](bigint.contract.md) · [arit
 **TEST-A05F6BAE4B102BB5A9AE-R158-01 (NotRun; verifies REQ-A05F6BAE4B102BB5A9AE-R158-01).** NotRun: multiply [FFFFFFFF,FFFFFFFF] by [FFFFFFFF,FFFFFFFF]; expected little-endian [1,0,FFFFFFFE,FFFFFFFF]. Subtract [0,1]−[1] gives [FFFFFFFF]; reverse ordered-only helper refuses. Force budget stop before last carry and assert no partial magnitude.
 
 This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 194 — Scoped design closure
+
+Three mutually exclusive, separately proposed native mathematical cells: RND-Q1 (private quotient decision), CRAT-LOCAL1 (Numeric-local exact complex rational), IRAT-LOCAL1 (Numeric-local finite rational intervals). No public extension of Types, Query, SDL, SQL, CV1, AP1, persistent storage or default G1-V. Reuse existing private canonical BigInt/BigRational and resource/error-owned types; no foreign FFI, no new file, dependency, provider, code string or wire tag. Owner approval is required for each candidate. Build/runtime NotRun.
+
+RND-Q1 midpoint work uses existing canonical normalized base-2^32 limb subtraction; d>r already proved under comparison grant. Reserve conservative d limb capacity, compare actual retained capacity against owner hold before writes and trim high zero limbs after subtraction. The private scratch persists only until midpoint comparison completes, then disposed before ticket refund; if unconfirmed cleanup, keep custody. Parity inspection charges one low-limb read when q nonempty; no per-digit capacity increase, no fixed host-width mathematical maximum.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [bigint.contract.md](bigint.contract.md) · [rounding.contract.md](rounding.contract.md) · [reservation.contract.md](../../samueldb-resource/src/reservation.contract.md).
+
+**REQ-A05F6BAE4B102BB5A9AE-R194-01.** The midpoint scratch span MUST be independently measured and retain backing charge until dispose, with no doubled-r buffer needed.
+
+**TEST-A05F6BAE4B102BB5A9AE-R194-01 (NotRun; verifies REQ-A05F6BAE4B102BB5A9AE-R194-01).** With d=2^32+1 and r=2^32, scratch d−r=1 from two allocated slots; normalized length one cannot refund backing slot before actual disposal. Force capacity observed above held maximum: dispose private excess, refund original hold once, no decision.
+
+**Design handoff disposition:** D4 candidate within exact named Numeric-local scope; owner approval pending.
+
+**Remaining gate:** Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

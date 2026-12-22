@@ -3,8 +3,8 @@ document_id: "SDB-DOC-442E0CA997E0A18A352F"
 title: "P058: SDL-FMT1 canonical layout"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/258-p058-canonical-sdl-formatter"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: []
+requirement_ids: ["REQ-442E0CA997E0A18A352F-R195-01"]
+test_ids: ["TEST-442E0CA997E0A18A352F-R195-01"]
 referenced_requirement_ids: ["F83","P058"]
 prior_document_sha256: "8d9137432645965393a3079c77c5a451c896655a97d73a256c85d12db58c5c6e"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "f9e3a12f44daf7887339db22f4f6140284674b6d2437598ff2fa2ace6360d465"
+prior_msds_document_sha256: "90f69b9c6d6cfa8932607bde36245c3c9b282a98c397bf57ceb9e49908879ad5"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
+paired_requirement_tests: [{"requirement":"REQ-442E0CA997E0A18A352F-R195-01","test":"TEST-442E0CA997E0A18A352F-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
 ---
 
 # P058: SDL-FMT1 canonical layout
@@ -94,3 +96,20 @@ Open evidence-location review: interface, requirements, dependency, failure, ver
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+SDL-FMT1-Q0-syntax: A positive, scoped formatter over the already specified SDL-Q0 single-read grammar only. Select existing SDL lib + original nine source roles and formatter.rs; neutral lib original six roles; no extra dependency or target. Parse complete source once before formatting. For this no-comments/no-script grammar, place exactly one U+0020 between consecutive lexical tokens except a comma or terminal semicolon attaches to preceding token; opening parenthesis followed without space and closing parenthesis attached to preceding token; preserve every token exact original bytes including quoted literals/backticks and punctuation, and add one terminal LF. Preserve whether terminal semicolon was present. No comments, other profile, grammar recovery or source mutation. For deterministic span mapping record each token original and formatted UTF-8 byte half-open spans, in lexical order; synthetic whitespace has no original span. Check output capacity before writing each token/space; stage complete output, reparse under same Q0 grammar, compare ordered token kinds/exact token bytes and AST semantic structure excluding source positions, then return complete output and map only after budget/cancel check. If lexical token boundaries change, fail rather than add posthoc semantics. Byte-idempotence by deterministic rule; formatter never opens a database or executes AST.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [formatter.contract.md](../../crates/languages/samueldb-sdl/src/formatter.contract.md) · [106-sdl0-grammar-and-type-rules.md](106-sdl0-grammar-and-type-rules.md) · [105-sdl-foundation-and-workspace.md](105-sdl-foundation-and-workspace.md) · [107-sdl-universal-ir-and-authority.md](107-sdl-universal-ir-and-authority.md).
+
+**REQ-442E0CA997E0A18A352F-R195-01.** Formatter MUST preserve every lexical token, exact grammar and complete mapped output, with deterministic idempotent layout and no effects.
+
+**TEST-442E0CA997E0A18A352F-R195-01 (NotRun; verifies REQ-442E0CA997E0A18A352F-R195-01).** Governing profile-level acceptance: Independent fixture FROM   items SELECT id , label ; followed by CRLF formats FROM items SELECT id, label; followed by one LF; second format byte-identical; exact literal DEC "12.30" and quoted identifier preserve bytes and map. Malformed/comment input no output. Reparse original and formatted complete AST under same edition; no provider. NotRun. Verify complete family contract (positive artifact, negative controls, selected dependency roles and no broader owner effect) independently of individual leaf assertions.
+
+**Design handoff disposition:** Narrow positive design candidate pending explicit scope approval; no runtime activation.
+
+**Remaining gate:** Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

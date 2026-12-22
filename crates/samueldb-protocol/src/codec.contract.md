@@ -3,8 +3,8 @@ document_id: "SDB-DOC-124B099F7A4F6C13225A"
 title: "Rust contract: crates/samueldb-protocol/src/codec.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-protocol/src/codec.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/protocol.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-124B099F7A4F6C13225A-813FFB0E44","REQ-124B099F7A4F6C13225A-6D2BA34116","REQ-124B099F7A4F6C13225A-R154-01","REQ-124B099F7A4F6C13225A-R154-02"]
-test_ids: ["TEST-124B099F7A4F6C13225A-A2E94225D0","TEST-124B099F7A4F6C13225A-4F0E64211D","TEST-124B099F7A4F6C13225A-8FD252933C","TEST-124B099F7A4F6C13225A-R154-01","TEST-124B099F7A4F6C13225A-R154-02"]
+requirement_ids: ["REQ-124B099F7A4F6C13225A-813FFB0E44","REQ-124B099F7A4F6C13225A-6D2BA34116","REQ-124B099F7A4F6C13225A-R154-01","REQ-124B099F7A4F6C13225A-R154-02","REQ-124B099F7A4F6C13225A-R193-01","REQ-124B099F7A4F6C13225A-R196-01","REQ-124B099F7A4F6C13225A-R197-01"]
+test_ids: ["TEST-124B099F7A4F6C13225A-A2E94225D0","TEST-124B099F7A4F6C13225A-4F0E64211D","TEST-124B099F7A4F6C13225A-8FD252933C","TEST-124B099F7A4F6C13225A-R154-01","TEST-124B099F7A4F6C13225A-R154-02","TEST-124B099F7A4F6C13225A-R193-01","TEST-124B099F7A4F6C13225A-R196-01","TEST-124B099F7A4F6C13225A-R197-01"]
 referenced_requirement_ids: ["F24","F25","F54"]
 prior_document_sha256: "d1c62d75ea2b5653959e2a3b9807974ef3e01fa7c062c39709daf60002263200"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "cd8a4b523745c210dd90b1bf7fe9f499492d9ffcf10bb69a632ba0ceb8a73ab8"
+prior_msds_document_sha256: "a55d342e9b9530f962033453dff88e3932554e15efd98a1a34c3ae819b09d903"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-124B099F7A4F6C13225A-813FFB0E44","REQ-124B099F7A4F6C13225A-6D2BA34116"],"dependency":["TEST-124B099F7A4F6C13225A-8FD252933C"],"verification":["TEST-124B099F7A4F6C13225A-8FD252933C"]}}
-paired_requirement_tests: [{"requirement":"REQ-124B099F7A4F6C13225A-R154-01","test":"TEST-124B099F7A4F6C13225A-R154-01","status":"NotRun"},{"requirement":"REQ-124B099F7A4F6C13225A-R154-02","test":"TEST-124B099F7A4F6C13225A-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-124B099F7A4F6C13225A-R154-01","test":"TEST-124B099F7A4F6C13225A-R154-01","status":"NotRun"},{"requirement":"REQ-124B099F7A4F6C13225A-R154-02","test":"TEST-124B099F7A4F6C13225A-R154-02","status":"NotRun"},{"requirement":"REQ-124B099F7A4F6C13225A-R193-01","test":"TEST-124B099F7A4F6C13225A-R193-01","status":"NotRun"},{"requirement":"REQ-124B099F7A4F6C13225A-R196-01","test":"TEST-124B099F7A4F6C13225A-R196-01","status":"NotRun"},{"requirement":"REQ-124B099F7A4F6C13225A-R197-01","test":"TEST-124B099F7A4F6C13225A-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact W1 per-kind field registry and qualified encoder/decoder closure remain open."}
+r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
+approved_design_scopes: ["W1-HELLO-CODEC0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-protocol/src/codec.rs
@@ -233,3 +236,56 @@ Only the existing protocol owner scope and actually qualified profile; no extra 
 **Open before D4:** Implementation, activated feature graph and conformance evidence remain unverified; do not infer D4 from these documentary acceptance criteria.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Consume bounded exact frame payload under selected edition and message schema; decoder must reject trailing bytes, duplicated map keys and unsupported required fields before returning inert envelope. CV1 numeric exactness belongs to encoding owner; no fallback double or parser reparse. Decoder owns temporary arena and releases on any rejection.
+
+Readiness: targeted design refinement only. Exact W1 per-kind field registry and qualified encoder/decoder closure remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [10-wire-sdk-and-studio.md](../../../docs/implementation/10-wire-sdk-and-studio.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [186-w1-bounded-typed-frames.md](../../../docs/implementation/186-w1-bounded-typed-frames.md).
+
+**REQ-124B099F7A4F6C13225A-R193-01.** Wire codec MUST not dispatch successfully decoded prefix when exact envelope has remaining bytes or invalid field representation.
+
+**TEST-124B099F7A4F6C13225A-R193-01 (NotRun; verifies REQ-124B099F7A4F6C13225A-R193-01).** Use exact CV1 integer 9007199254740993 in registered request shape then append one trailing octet and separately duplicate a required map key; both refuse without route selection, valid original retains exact integer.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact W1 per-kind field registry and qualified encoder/decoder closure remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+W1-HELLO-CODEC0 consumes complete structural Hello frame admitted by protocol framing and passes exact CV1 body to Encoding cv1-hello-map0-reference helper. Consume immutable checked MapView only, map exact literal key set to fixed 6-entry private slot set, track required-mask, interpret version sequence pair via owner metadata Integer reader and checked schema widths, max_frame u32, feature list Text sequence views and optional name. Validate typed schema and required/disjoint ordered features after full structural verification; no partial offer returned; no raw CV1 parser in this module. Read/inspect work and second passes use shared Resource grant. Encoder marshals already valid typed inert offer to ordered literal key/value descriptors, exact sizing and complete grant, private caller buffer only; reuse Encoding map/primitive/sequence writer, header through framing. Return exact complete header+payload extent after fill. No variable-length allocation or protocol authentication/negotiation, no response generation. Output original borrowed values and typed metadata but no capability token. Exact candidate field schema, stage precedence and HC0 vectors in independent qualification anchor.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [20-format-and-wire-registries.md](../../../docs/implementation/20-format-and-wire-registries.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md) · [22-canonical-value-profile-draft.md](../../../docs/design/22-canonical-value-profile-draft.md) · [composite_encoding.contract.md](../../samueldb-encoding/src/composite_encoding.contract.md) · [decoder.contract.md](../../samueldb-encoding/src/decoder.contract.md) · [encoder.contract.md](../../samueldb-encoding/src/encoder.contract.md) · [lib.contract.md](lib.contract.md) · [codec.contract.md](codec.contract.md) · [framing.contract.md](framing.contract.md) · [message.contract.md](message.contract.md) · [error.contract.md](error.contract.md).
+
+**REQ-124B099F7A4F6C13225A-R196-01.** Codec MUST preserve exact inert typed Hello and canonical bytes without reimplementing CV1 primitive parsing, accepting unknown fields, or returning partial payload.
+
+**TEST-124B099F7A4F6C13225A-R196-01 (NotRun; verifies REQ-124B099F7A4F6C13225A-R196-01).** HC0-01/03/04: roundtrip exact fixture including required/optional list and range; missing/duplicate/out-of-range and work exhaustion refused, invalid encode leaves caller canary unchanged.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation.
+
+**Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-protocol/src/codec.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): W1-HELLO-CODEC0. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-124B099F7A4F6C13225A-R197-01.** Preserve exact approved role crates/samueldb-protocol/src/codec.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-124B099F7A4F6C13225A-R197-01 (NotRun; verifies REQ-124B099F7A4F6C13225A-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-protocol/src/codec.contract.md membership and scope W1-HELLO-CODEC0 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8DABCEE9C49419F98DD3"
 title: "Contract: tests/integration/typed_language_effects.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/typed_language_effects.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8DABCEE9C49419F98DD3-R154-01","REQ-8DABCEE9C49419F98DD3-R154-02"]
-test_ids: ["TEST-8DABCEE9C49419F98DD3-440AC05233","TEST-8DABCEE9C49419F98DD3-C1C70FE99F","TEST-8DABCEE9C49419F98DD3-EE18F1FF61","TEST-8DABCEE9C49419F98DD3-R154-01","TEST-8DABCEE9C49419F98DD3-R154-02"]
+requirement_ids: ["REQ-8DABCEE9C49419F98DD3-R154-01","REQ-8DABCEE9C49419F98DD3-R154-02","REQ-8DABCEE9C49419F98DD3-R193-01","REQ-8DABCEE9C49419F98DD3-R197-01","REQ-8DABCEE9C49419F98DD3-R198-01"]
+test_ids: ["TEST-8DABCEE9C49419F98DD3-440AC05233","TEST-8DABCEE9C49419F98DD3-C1C70FE99F","TEST-8DABCEE9C49419F98DD3-EE18F1FF61","TEST-8DABCEE9C49419F98DD3-R154-01","TEST-8DABCEE9C49419F98DD3-R154-02","TEST-8DABCEE9C49419F98DD3-R193-01","TEST-8DABCEE9C49419F98DD3-R197-01","TEST-8DABCEE9C49419F98DD3-R198-01"]
 referenced_requirement_ids: ["P051","P053","P054","P099"]
 prior_document_sha256: "dfea756c06309fc54629e618b9e8abc73adf3f9c2af50ac2e2cfc601b706f057"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "d81632f2cca3d50b77151895278a7b84e5da32bc22b3a08797be21085d28c1b8"
+prior_msds_document_sha256: "c99aed8ff14491188e14b17fe7f0fa6ad607013b0ae5172626d1dd12825dac9b"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-8DABCEE9C49419F98DD3-EE18F1FF61"],"verification":["TEST-8DABCEE9C49419F98DD3-EE18F1FF61"]}}
-paired_requirement_tests: [{"requirement":"REQ-8DABCEE9C49419F98DD3-R154-01","test":"TEST-8DABCEE9C49419F98DD3-R154-01","status":"NotRun"},{"requirement":"REQ-8DABCEE9C49419F98DD3-R154-02","test":"TEST-8DABCEE9C49419F98DD3-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8DABCEE9C49419F98DD3-R154-01","test":"TEST-8DABCEE9C49419F98DD3-R154-01","status":"NotRun"},{"requirement":"REQ-8DABCEE9C49419F98DD3-R154-02","test":"TEST-8DABCEE9C49419F98DD3-R154-02","status":"NotRun"},{"requirement":"REQ-8DABCEE9C49419F98DD3-R193-01","test":"TEST-8DABCEE9C49419F98DD3-R193-01","status":"NotRun"},{"requirement":"REQ-8DABCEE9C49419F98DD3-R197-01","test":"TEST-8DABCEE9C49419F98DD3-R197-01","status":"NotRun"},{"requirement":"REQ-8DABCEE9C49419F98DD3-R198-01","test":"TEST-8DABCEE9C49419F98DD3-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P051/P053/P054 independently qualified lowering, DML and grouping profiles."}
+r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Actual SDL conditional KV, SQL DML constraints/grouping language profile, transactions and policy effect authority remain held."}
+approved_design_scopes: ["VERIFY-SDL-W1-NEUTRAL-EFFECT-SYNTAX: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/typed_language_effects.rs
@@ -207,3 +210,54 @@ Each P051/P053/P054 profile independently gated; parser result is not executable
 **Open before D4:** Actual lowering/effect admission and exact grouping evidence remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Each frontend profile must yield the same authorized owner outcome only within its qualified subset; no implied equivalence beyond it. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [220-p051-sdl-conditional-kv.md](../../docs/implementation/220-p051-sdl-conditional-kv.md) · [221-p053-restricted-sql-constraints-dml.md](../../docs/implementation/221-p053-restricted-sql-constraints-dml.md) · [222-p054-exact-sql-grouping.md](../../docs/implementation/222-p054-exact-sql-grouping.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md) · [418-r087-portability-operations-implementation-handoff.md](../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [422-r091-paired-failure-and-release-review.md](../../docs/implementation/422-r091-paired-failure-and-release-review.md) · [sdl_bounded_procedure.contract.md](sdl_bounded_procedure.contract.md) · [428-r097-complete-acceptance-inventory.md](../../docs/implementation/428-r097-complete-acceptance-inventory.md).
+
+**REQ-8DABCEE9C49419F98DD3-R193-01.** Invalid conditional KV operation or SQL constraint rejection MUST not be turned into unconditional mutation by lowering.
+
+**TEST-8DABCEE9C49419F98DD3-R193-01 (NotRun; verifies REQ-8DABCEE9C49419F98DD3-R193-01).** Synthetic key k missing vs key j present Null; qualified condition ExpectMissing accepts k only. SQL restricted duplicate PK rejection leaves original row. Exact grouping fixture integers [1,1,2] count by key yields {1:2,2:1} under approved group scope, no wider SQL claim. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P051/P053/P054 independently qualified lowering, DML and grouping profiles..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+Existing approved SDL-W1 exact inert syntax shape and neutral lowering fixture only. Under the selected grammar, one explicit TRANSACTION block containing point DELETE, and independently one CREATE COLLECTION declaration. Preserve full token provenance, order and typed lexical tagged atom; neutral discriminator and typed names are inert syntax, not bound FieldIDs, mutation command admission, transaction, schema publication or authorization. Do not select SQL/SDL procedure or write effect owner. Existing contracts explicitly admit these syntax variants and their full EOF. Negative trailing second statement or malformed block never produces completed prefix. New private verification source proposal: exact tests/integration/typed_language_effects.rs relative ../../../../../tests/integration/typed_language_effects.rs to crates/languages/samueldb-sdl/src/lowering/write.rs as one private cfg(test)-only child under existing native sdl-w1-syntax selected owner unit target. No standalone Cargo integration/fuzz target, dependency, production module, public export, changed previous ordinary graph or relocation. Preserve existing owner inline tests; exact independent future compiler path, owner role/feature closure, and P-SAFE unit graph must be confirmed; duplicate target or ordinary inclusion refuses.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/languages/samueldb-sdl/Cargo.toml.contract.md) · [write.contract.md](../../crates/languages/samueldb-sdl/src/lowering/write.contract.md) · [112-sdl-w1-write-grammar-and-catalog.md](../../docs/implementation/112-sdl-w1-write-grammar-and-catalog.md) · [write.contract.md](../../crates/languages/samueldb-sdl/src/parser/write.contract.md) · [write.contract.md](../../crates/languages/samueldb-language-api/src/surface/write.contract.md).
+
+**REQ-8DABCEE9C49419F98DD3-R197-01.** SDL-W1 syntax-only lowering MUST preserve complete declared operation shape and original typed atoms without pretending a mutation was admitted or performed.
+
+**TEST-8DABCEE9C49419F98DD3-R197-01 (NotRun; verifies REQ-8DABCEE9C49419F98DD3-R197-01).** NotRun: exact source TRANSACTION { DELETE FROM items WHERE id = INT "1"; };, neutral transaction with one Delete, object items, point id, tagged exact literal INT text 1, no guard, full EOF/source span. Separate CREATE COLLECTION items AS RELATION { id INTEGER PRIMARY KEY, label TEXT NOT NULL }; yields inert declaration preserving order and nonnull flags. Append another statement or remove closing brace, no neutral result. Verify separate counter zero host/authority/ledger calls and no typed FieldID assignment.
+
+**Design handoff disposition:** Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun.
+
+**Remaining gate:** Actual SDL conditional KV, SQL DML constraints/grouping language profile, transactions and policy effect authority remain held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion tests/integration/typed_language_effects.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): VERIFY-SDL-W1-NEUTRAL-EFFECT-SYNTAX. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-8DABCEE9C49419F98DD3-R198-01.** Preserve exact approved role tests/integration/typed_language_effects.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-8DABCEE9C49419F98DD3-R198-01 (NotRun; verifies REQ-8DABCEE9C49419F98DD3-R198-01).** RV198-APPROVAL: compare exact tests/integration/typed_language_effects.contract.md membership and scope VERIFY-SDL-W1-NEUTRAL-EFFECT-SYNTAX with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

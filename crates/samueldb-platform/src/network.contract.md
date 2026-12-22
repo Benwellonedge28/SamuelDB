@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B394531B194CC602679E"
 title: "Rust contract: crates/samueldb-platform/src/network.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-platform/src/network.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/platform.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B394531B194CC602679E-813FFB0E44","REQ-B394531B194CC602679E-6D2BA34116","REQ-B394531B194CC602679E-R153-01","REQ-B394531B194CC602679E-R153-02"]
-test_ids: ["TEST-B394531B194CC602679E-A2E94225D0","TEST-B394531B194CC602679E-9FC8F8A341","TEST-B394531B194CC602679E-462CB555EF","TEST-B394531B194CC602679E-R153-01","TEST-B394531B194CC602679E-R153-02"]
+requirement_ids: ["REQ-B394531B194CC602679E-813FFB0E44","REQ-B394531B194CC602679E-6D2BA34116","REQ-B394531B194CC602679E-R153-01","REQ-B394531B194CC602679E-R153-02","REQ-B394531B194CC602679E-R193-01","REQ-B394531B194CC602679E-R196-01","REQ-B394531B194CC602679E-R197-01"]
+test_ids: ["TEST-B394531B194CC602679E-A2E94225D0","TEST-B394531B194CC602679E-9FC8F8A341","TEST-B394531B194CC602679E-462CB555EF","TEST-B394531B194CC602679E-R153-01","TEST-B394531B194CC602679E-R153-02","TEST-B394531B194CC602679E-R193-01","TEST-B394531B194CC602679E-R196-01","TEST-B394531B194CC602679E-R197-01"]
 referenced_requirement_ids: ["F03","F20","F50","F79","P099"]
 prior_document_sha256: "079449fe40449954f5bb291a094673dd1b2b16b94ef4cdd09c3c208681a7f8d8"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "eb1e5fb7a4af824654d741e9de12853dbb9ab64bd7e5e053dfb52c084fc9c0dc"
+prior_msds_document_sha256: "e3d16fab09c7b54c16d0dc1c0e7a7194115b08731e0a9acade9a8562d06c3701"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-B394531B194CC602679E-813FFB0E44","REQ-B394531B194CC602679E-6D2BA34116"],"dependency":["TEST-B394531B194CC602679E-462CB555EF"],"verification":["TEST-B394531B194CC602679E-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-B394531B194CC602679E-R153-01","test":"TEST-B394531B194CC602679E-R153-01","status":"NotRun"},{"requirement":"REQ-B394531B194CC602679E-R153-02","test":"TEST-B394531B194CC602679E-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B394531B194CC602679E-R153-01","test":"TEST-B394531B194CC602679E-R153-01","status":"NotRun"},{"requirement":"REQ-B394531B194CC602679E-R153-02","test":"TEST-B394531B194CC602679E-R153-02","status":"NotRun"},{"requirement":"REQ-B394531B194CC602679E-R193-01","test":"TEST-B394531B194CC602679E-R193-01","status":"NotRun"},{"requirement":"REQ-B394531B194CC602679E-R196-01","test":"TEST-B394531B194CC602679E-R196-01","status":"NotRun"},{"requirement":"REQ-B394531B194CC602679E-R197-01","test":"TEST-B394531B194CC602679E-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact framing/credit state, qualified channel identity and safe provider."}
+r196_review: {"disposition":"PLAT0-QUALIFIED-METADATA scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
+approved_design_scopes: ["PLAT0-QUALIFIED-METADATA: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-platform/src/network.rs
@@ -228,3 +231,54 @@ Transport receipt is not logical transaction outcome or new retry authorization.
 **Open before D4:** Exact channel framing/credit lifetimes and runtime evidence remain pending.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Treat channel identity and generation as immutable admission basis for each bounded receive/send operation; caller owns reconnect policy and operation resolution. A channel close after handoff is delivery ambiguity, not proof of remote decision. Retire old channel credits before issuing unrelated operations under replacement.
+
+Controlling design references: [platform.md](../../../docs/implementation/crates/platform.md) · [discovery.contract.md](../../samueldb-registry/src/discovery.contract.md) · [permission.contract.md](../../samueldb-extension-api/src/permission.contract.md).
+
+**REQ-B394531B194CC602679E-R193-01.** New channel generation cannot claim old operation outcome or accept stale frame custody.
+
+**TEST-B394531B194CC602679E-R193-01 (NotRun; verifies REQ-B394531B194CC602679E-R193-01).** Frame on channel G sends operation K then reply is lost. Reconnect to G+1; stale response/credit from G cannot be consumed as a new operation response; K remains unresolved.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact framing/credit state, qualified channel identity and safe provider..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Own private channel credit state exact basis, used limit and caller-owned fixed outstanding slots. Send admission exact open basis/nonzero op/positive debit, no duplicate (including Resolved tombstone)/unused-slot failure, credit checked before insertion; ack exact original known delivery restores charged amount once and writes Resolved tombstone, Unknown retains. Close freezes admissions but retains outstanding credit; closed resolve exact known original only. Distinct basis never consumes stale records. No wire, socket, actual transport receipt or business outcome; local owner credit accounting only, safe exclusive state. Keep all resolved operation identities as generation-scoped tombstones in the caller-owned bounded slot collection; no same-generation reuse or eviction. Exhausted unused slots refuse. Distinct re-admitted generation uses separate state.
+
+Controlling design references: [platform.md](../../../docs/implementation/crates/platform.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [processor.contract.md](processor.contract.md) · [accelerator.contract.md](accelerator.contract.md) · [lib.contract.md](lib.contract.md) · [268-p010-precision-hardware-parity.md](../../../docs/implementation/268-p010-precision-hardware-parity.md) · [196-sdk-opaque-operation-and-reconnect.md](../../../docs/implementation/196-sdk-opaque-operation-and-reconnect.md).
+
+**REQ-B394531B194CC602679E-R196-01.** Channel credit MUST release exactly once against original known disposition; closure or unknown delivery alone cannot refund.
+
+**TEST-B394531B194CC602679E-R196-01 (NotRun; verifies REQ-B394531B194CC602679E-R196-01).** PLAT0-N: limit10, send K charge6 => used6; duplicate K refused; send L charge5 exhausted; K Unknown retains6. Close; different generation ack refused; exact closed K Delivered releases6 => used0; duplicate closed resolve refuses. Reattempt K after known resolution refuses duplicate tombstoned ID; late K acknowledgement cannot release any newer debit.
+
+**Design handoff disposition:** PLAT0-QUALIFIED-METADATA scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-platform/src/network.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): PLAT0-QUALIFIED-METADATA. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [platform.md](../../../docs/implementation/crates/platform.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-B394531B194CC602679E-R197-01.** Preserve exact approved role crates/samueldb-platform/src/network.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-B394531B194CC602679E-R197-01 (NotRun; verifies REQ-B394531B194CC602679E-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-platform/src/network.contract.md membership and scope PLAT0-QUALIFIED-METADATA with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

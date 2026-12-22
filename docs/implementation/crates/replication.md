@@ -3,8 +3,8 @@ document_id: "SDB-DOC-20F1636311416F2EC0ED"
 title: "Implementation contract: samueldb-replication"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 4
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "replication"
@@ -15,17 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["cluster","wal","transaction","storage-api","platform","protocol","core","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-20F1636311416F2EC0ED-R154-01","REQ-20F1636311416F2EC0ED-R154-02"]
-test_ids: ["TEST-20F1636311416F2EC0ED-EFF5EF978D","TEST-20F1636311416F2EC0ED-R154-01","TEST-20F1636311416F2EC0ED-R154-02"]
+requirement_ids: ["REQ-20F1636311416F2EC0ED-R154-01","REQ-20F1636311416F2EC0ED-R154-02","REQ-20F1636311416F2EC0ED-R195-01"]
+test_ids: ["TEST-20F1636311416F2EC0ED-EFF5EF978D","TEST-20F1636311416F2EC0ED-R154-01","TEST-20F1636311416F2EC0ED-R154-02","TEST-20F1636311416F2EC0ED-R195-01"]
 referenced_requirement_ids: ["F29","F30","F31"]
 prior_document_sha256: "39949c1053692a6c7471ffd5ff941c239557891c0eaf9a1c614118a859d9d81d"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "7446d2055e4083a966ecf5768e1bcf76d2be8c24b4c893c48bc7a71d64292843"
+prior_msds_document_sha256: "4fa4ac45084c747011208725e1a6eddbf263fad98eaaf73fc756bb78884b37b8"
 coverage_review: {"role":"crate-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["TEST-20F1636311416F2EC0ED-EFF5EF978D"],"dependency":["TEST-20F1636311416F2EC0ED-EFF5EF978D"],"failure":["TEST-20F1636311416F2EC0ED-EFF5EF978D"],"verification":["TEST-20F1636311416F2EC0ED-EFF5EF978D"]}}
-paired_requirement_tests: [{"requirement":"REQ-20F1636311416F2EC0ED-R154-01","test":"TEST-20F1636311416F2EC0ED-R154-01","status":"NotRun"},{"requirement":"REQ-20F1636311416F2EC0ED-R154-02","test":"TEST-20F1636311416F2EC0ED-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-20F1636311416F2EC0ED-R154-01","test":"TEST-20F1636311416F2EC0ED-R154-01","status":"NotRun"},{"requirement":"REQ-20F1636311416F2EC0ED-R154-02","test":"TEST-20F1636311416F2EC0ED-R154-02","status":"NotRun"},{"requirement":"REQ-20F1636311416F2EC0ED-R195-01","test":"TEST-20F1636311416F2EC0ED-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 ---
 
 # Implementation contract: samueldb-replication
@@ -171,3 +172,20 @@ Only the named separately qualified candidate profile and current authorization 
 **Open before D4:** Concrete source interface, approved activation, and independent runtime evidence remain to be established. No maturity claim.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+REPL-MODEL0 proposed independently gated Pure fixed-size append-evidence, applied-cursor, replication comparison and rejoin transition model. The proposed selector repl-model0-reference is default off; exact selected replication roles: lib.rs, acknowledgement.rs, stream.rs, apply.rs, lag.rs, verification.rs, repair.rs, replica.rs. Zero direct normal/dev/build/external/proc-macro dependencies or executable targets; no new source role. Use native x86_64-unknown-linux-gnu, edition2021 resolver2, proposed Rust/Cargo1.97.1. The cell is a fixed-size scalar transition/reference model accepting a by-value fixture record and one event (or two fixed-size comparison records), no heap, variable-length sequence, clock, I/O, callback, synchronization, credential, actual grant or owner/provider. Constant work per invocation; caller owns test iteration and bounds. Domain-local fixture statuses are not public error codes and never replace Error owner in real deployment. Actual selected normal/test unit graph and P-SAFE/runtime evidence remain NotRun. The owner-level interface/algorithm and complete fixtures are in the designated anchor. Real capability remains unsupported until separately qualified; no architectural authority or version change.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [376-r056-follower-depth-contract.md](../376-r056-follower-depth-contract.md) · [Cargo.toml.contract.md](../../../crates/samueldb-replication/Cargo.toml.contract.md) · [12-replication-and-placement.md](../12-replication-and-placement.md) · [379-r056-replicated-authority-contract.md](../379-r056-replicated-authority-contract.md) · [253-p017-replica-repair-evidence.md](../253-p017-replica-repair-evidence.md).
+
+**REQ-20F1636311416F2EC0ED-R195-01.** REPL-MODEL0 design MUST keep this exact selected local scope separate from broader replication runtime.
+
+**TEST-20F1636311416F2EC0ED-R195-01 (NotRun; verifies REQ-20F1636311416F2EC0ED-R195-01).** REPL-MODEL0: try to treat candidate fixture result as actual authority; prohibited. Check exact role and dependency closure, no provider or runtime activation.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

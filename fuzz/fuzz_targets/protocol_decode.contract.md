@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D1E177684D7014516510"
 title: "Rust contract: fuzz/fuzz_targets/protocol_decode.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "fuzz/fuzz_targets/protocol_decode.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D1E177684D7014516510-813FFB0E44","REQ-D1E177684D7014516510-6D2BA34116","REQ-D1E177684D7014516510-R154-01","REQ-D1E177684D7014516510-R154-02"]
-test_ids: ["TEST-D1E177684D7014516510-A2E94225D0","TEST-D1E177684D7014516510-054E306228","TEST-D1E177684D7014516510-65BCA1FC25","TEST-D1E177684D7014516510-R154-01","TEST-D1E177684D7014516510-R154-02"]
+requirement_ids: ["REQ-D1E177684D7014516510-813FFB0E44","REQ-D1E177684D7014516510-6D2BA34116","REQ-D1E177684D7014516510-R154-01","REQ-D1E177684D7014516510-R154-02","REQ-D1E177684D7014516510-R193-01","REQ-D1E177684D7014516510-R195-01","REQ-D1E177684D7014516510-R196-01"]
+test_ids: ["TEST-D1E177684D7014516510-A2E94225D0","TEST-D1E177684D7014516510-054E306228","TEST-D1E177684D7014516510-65BCA1FC25","TEST-D1E177684D7014516510-R154-01","TEST-D1E177684D7014516510-R154-02","TEST-D1E177684D7014516510-R193-01","TEST-D1E177684D7014516510-R195-01","TEST-D1E177684D7014516510-R196-01"]
 referenced_requirement_ids: ["F02","F24","P099"]
 prior_document_sha256: "cfe9d27499e3c3f1c32ac3f92d3a9a6cbe223c40039df59f0de2205fb9286097"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "fbc47f92711fa65c52f6d6fb796ec6cd2b7b08f9d19a2f7f77e655ce0b18d6ac"
+prior_msds_document_sha256: "e28a71edee2822ff490dcd3db0ae5ee2744258c94aad318e226ef6a470db22a1"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-D1E177684D7014516510-813FFB0E44","REQ-D1E177684D7014516510-6D2BA34116"],"dependency":["TEST-D1E177684D7014516510-65BCA1FC25"],"verification":["TEST-D1E177684D7014516510-65BCA1FC25"]}}
-paired_requirement_tests: [{"requirement":"REQ-D1E177684D7014516510-R154-01","test":"TEST-D1E177684D7014516510-R154-01","status":"NotRun"},{"requirement":"REQ-D1E177684D7014516510-R154-02","test":"TEST-D1E177684D7014516510-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D1E177684D7014516510-R154-01","test":"TEST-D1E177684D7014516510-R154-01","status":"NotRun"},{"requirement":"REQ-D1E177684D7014516510-R154-02","test":"TEST-D1E177684D7014516510-R154-02","status":"NotRun"},{"requirement":"REQ-D1E177684D7014516510-R193-01","test":"TEST-D1E177684D7014516510-R193-01","status":"NotRun"},{"requirement":"REQ-D1E177684D7014516510-R195-01","test":"TEST-D1E177684D7014516510-R195-01","status":"NotRun"},{"requirement":"REQ-D1E177684D7014516510-R196-01","test":"TEST-D1E177684D7014516510-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Exact W1 registry, frame negotiation and scoped fuzz target host."}
+r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"actual W1 codec/negotiation/session and transport remain excluded"}
+approved_design_scopes: ["FUZZ-PROTOCOL_DECODE: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: fuzz/fuzz_targets/protocol_decode.rs
@@ -228,3 +231,54 @@ Isolated codec-only fuzz harness; no live listener, session construction, real c
 **Open before D4:** Actual seed replay, independent consumed-byte counter and clean decoder boundary remain unexecuted.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Exercise only the frozen declared W1 frame schema in each run; parser must not negotiate or dispatch from untrusted bytes in the harness. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [F02.md](../../docs/implementation/features/F02.md) · [F24.md](../../docs/implementation/features/F24.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [418-r087-portability-operations-implementation-handoff.md](../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [420-r089-paired-interface-consistency-review.md](../../docs/implementation/420-r089-paired-interface-consistency-review.md) · [w1_scoped_sessions.contract.md](../../tests/compatibility/w1_scoped_sessions.contract.md).
+
+**REQ-D1E177684D7014516510-R193-01.** Incomplete declared frame extent MUST not dispatch an operation.
+
+**TEST-D1E177684D7014516510-R193-01 (NotRun; verifies REQ-D1E177684D7014516510-R193-01).** Start with a complete admitted fixture of owner-declared length L; feed first L-1 bytes then EOF, and separately fragmented complete L bytes. Compare exact extent and item count from frozen vector; first produces zero dispatch, second exactly one decoded frame; malformed is not empty successful response. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Exact W1 registry, frame negotiation and scoped fuzz target host..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+W1-INERT0 public InspectExactFrame only over immutable synthetic exact extent, not payload decoding. Validate fixed header and extent/selected cap using independent hand-coded expected arithmetic, no live socket or session. Corpus uses frozen WI-01 and 02, named selector/flags/length/correlation mutations and complete vs truncated controls. Exact proposed isolated standard test target protocol_decode at fuzz_targets/protocol_decode.rs in samueldb-reference-fuzz; feature fuzz-w1-inert only, normal optional edges protocol, resource, error with w1-inert-reference on Protocol; existing g1-v Resource/Error; zero dev/build/external and no product reachability. Use bounded synthetic deterministic seed/mutation corpus, actual owner public entry and independent oracle. No full-mode execution or live data. Source, defined seed iteration order, budget and selected graph immutable in one evidence run.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [187-w1-independent-qualification.md](../../docs/implementation/187-w1-independent-qualification.md) · [lib.contract.md](../../crates/samueldb-protocol/src/lib.contract.md) · [framing.contract.md](../../crates/samueldb-protocol/src/framing.contract.md).
+
+**REQ-D1E177684D7014516510-R195-01.** Structural extent harness MUST distinguish malformed shape, unsupported version/kind and cap/work refusal by documented precedence; never infer typed payload or session.
+
+**TEST-D1E177684D7014516510-R195-01 (NotRun; verifies REQ-D1E177684D7014516510-R195-01).** NotRun: WI-01 hex 5344423101010000000000030102030405060708616263 yields kind 01 length3 correlation 0x0102030405060708 and borrowed abc with 21 work; all strict prefixes and appended 00 invalid, cap2 ResourceExhausted. Unknown major after valid magic Unsupported even invalid flags; bad magic invalid; exact Chosen-shaped empty allowed structural only. u32 max advertised size compares widened 4294967315 on tiny extent without big allocation. Compare exact header and grant counters; zero payload decode/session calls.
+
+**Design handoff disposition:** Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun.
+
+**Remaining gate:** actual W1 codec/negotiation/session and transport remain excluded.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion fuzz/fuzz_targets/protocol_decode.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): FUZZ-PROTOCOL_DECODE. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-D1E177684D7014516510-R196-01.** Preserve exact approved role fuzz/fuzz_targets/protocol_decode.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-D1E177684D7014516510-R196-01 (NotRun; verifies REQ-D1E177684D7014516510-R196-01).** RV196-APPROVAL: compare exact fuzz/fuzz_targets/protocol_decode.contract.md membership and scope FUZZ-PROTOCOL_DECODE with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

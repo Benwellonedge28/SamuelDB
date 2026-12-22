@@ -3,8 +3,8 @@ document_id: "SDB-DOC-CD5A0AB73F8EC03C4BBE"
 title: "Rust contract: crates/samueldb-transaction/src/state.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 170
+revision: 9
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-transaction/src/state.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-CD5A0AB73F8EC03C4BBE-813FFB0E44","REQ-CD5A0AB73F8EC03C4BBE-6D2BA34116","REQ-CD5A0AB73F8EC03C4BBE-R150-01","REQ-CD5A0AB73F8EC03C4BBE-R150-02","REQ-CD5A0AB73F8EC03C4BBE-R158-01","REQ-CD5A0AB73F8EC03C4BBE-R159-01","REQ-CD5A0AB73F8EC03C4BBE-R160-01","REQ-CD5A0AB73F8EC03C4BBE-R163-01","REQ-CD5A0AB73F8EC03C4BBE-R167-01","REQ-CD5A0AB73F8EC03C4BBE-R170-01"]
-test_ids: ["TEST-CD5A0AB73F8EC03C4BBE-A2E94225D0","TEST-CD5A0AB73F8EC03C4BBE-7D0995E982","TEST-CD5A0AB73F8EC03C4BBE-R150-01","TEST-CD5A0AB73F8EC03C4BBE-R150-02","TEST-CD5A0AB73F8EC03C4BBE-R158-01","TEST-CD5A0AB73F8EC03C4BBE-R159-01","TEST-CD5A0AB73F8EC03C4BBE-R160-01","TEST-CD5A0AB73F8EC03C4BBE-R163-01","TEST-CD5A0AB73F8EC03C4BBE-R167-01","TEST-CD5A0AB73F8EC03C4BBE-R170-01"]
+requirement_ids: ["REQ-CD5A0AB73F8EC03C4BBE-813FFB0E44","REQ-CD5A0AB73F8EC03C4BBE-6D2BA34116","REQ-CD5A0AB73F8EC03C4BBE-R150-01","REQ-CD5A0AB73F8EC03C4BBE-R150-02","REQ-CD5A0AB73F8EC03C4BBE-R158-01","REQ-CD5A0AB73F8EC03C4BBE-R159-01","REQ-CD5A0AB73F8EC03C4BBE-R160-01","REQ-CD5A0AB73F8EC03C4BBE-R163-01","REQ-CD5A0AB73F8EC03C4BBE-R167-01","REQ-CD5A0AB73F8EC03C4BBE-R170-01","REQ-CD5A0AB73F8EC03C4BBE-R194-01"]
+test_ids: ["TEST-CD5A0AB73F8EC03C4BBE-A2E94225D0","TEST-CD5A0AB73F8EC03C4BBE-7D0995E982","TEST-CD5A0AB73F8EC03C4BBE-R150-01","TEST-CD5A0AB73F8EC03C4BBE-R150-02","TEST-CD5A0AB73F8EC03C4BBE-R158-01","TEST-CD5A0AB73F8EC03C4BBE-R159-01","TEST-CD5A0AB73F8EC03C4BBE-R160-01","TEST-CD5A0AB73F8EC03C4BBE-R163-01","TEST-CD5A0AB73F8EC03C4BBE-R167-01","TEST-CD5A0AB73F8EC03C4BBE-R170-01","TEST-CD5A0AB73F8EC03C4BBE-R194-01"]
 referenced_requirement_ids: ["F04","F06","F11","F13","F67"]
 prior_document_sha256: "653b0e699568c7def700e141ab756cda8deee51028951ace23dc34a646b908d0"
 source_revision: "Rev145"
-coverage_status: "R170 SQL-J1 local scoped design handoff; actual runtime NotRun"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "e3661c489483cd046b68b4eb73a64201bf1df08c656b39a15421df03a5649b4c"
-paired_requirement_tests: [{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R150-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R150-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R150-02","test":"TEST-CD5A0AB73F8EC03C4BBE-R150-02","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R158-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R158-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R159-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R159-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R160-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R160-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R163-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R163-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R167-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R167-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R170-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R170-01","status":"NotRun"}]
+prior_msds_document_sha256: "f2746e8ca6b4d7a27fd32a52d88cdf114f99624d24f5748fc105cf946a9869ff"
+paired_requirement_tests: [{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R150-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R150-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R150-02","test":"TEST-CD5A0AB73F8EC03C4BBE-R150-02","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R158-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R158-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R159-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R159-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R160-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R160-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R163-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R163-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R167-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R167-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R170-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R170-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R194-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"SDL-K1 local scoped design candidate; existing G1-V paths remain unchanged","remaining_gate":"Owner approval of complete separate SDL-K1-local design scope; actual implementation, resolved build graph and runtime remain NotRun."}
 ---
 
 # Rust contract: crates/samueldb-transaction/src/state.rs
@@ -287,3 +288,20 @@ Controlling design references: [101-sqlj1-dialect-and-binding.md](../../../docs/
 **TEST-CD5A0AB73F8EC03C4BBE-R170-01 (NotRun; verifies REQ-CD5A0AB73F8EC03C4BBE-R170-01).** NotRun: Open two right children for outer ordinal 1 (refuse), close first before EOF (no completion), then deliver delayed EOF/drain for prior ordinal under new child or duplicate completion (refuse). Clean empty-left control has equality accepted=completed=0, verified left EOF/drain and no right child.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 194 — Scoped design closure
+
+The point branch of the generic read-extension attempt is disjoint from Scan and Join states. State table uses exact original attempt token and no reopen: Prepared owns unconsumed open right and reserved output; Opening consumes it and registers a point child; Resolved owns one authenticated private result candidate; Draining retains the child until release confirmed; Drained carries both exact PointResolved and PointChildDrained; TransferPrepared hands only the charged candidate to Core once; Transferred terminal consumes the escrow right. Failure or cancellation before transfer marks ClosedForWork, retains unresolved child/charge obligations in CleanupOnly, and cannot transition back to Opening or Drained success. Confirmed cleanup releases private obligations exactly once. Dropped attempt or unknown cleanup cannot free the caller’s still-live borrowed Read or transfer a result. No state or diagnostic label implies a provider mutation, durable decision or public result.
+
+Controlling design references: [transaction.md](../../../docs/implementation/crates/transaction.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [transaction.contract.md](transaction.contract.md) · [manager.contract.md](manager.contract.md) · [database.contract.md](../../samueldb-core/src/database.contract.md).
+
+**REQ-CD5A0AB73F8EC03C4BBE-R194-01.** The point attempt state machine MUST consume open and transfer rights once, distinguish point proof from scan exhaustion and retain unresolved cleanup custody.
+
+**TEST-CD5A0AB73F8EC03C4BBE-R194-01 (NotRun; verifies REQ-CD5A0AB73F8EC03C4BBE-R194-01).** K1-S1: after a point child opens, inject observation failure and uncertain disposal. Attempt stays CleanupOnly with child obligation, cannot reopen or transfer. Independently use actual NotFound result, drain on same child and compare one valid transfer; a Drained token from another child or attempt refuses.
+
+**Design handoff disposition:** SDL-K1 local scoped design candidate; existing G1-V paths remain unchanged.
+
+**Remaining gate:** Owner approval of complete separate SDL-K1-local design scope; actual implementation, resolved build graph and runtime remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

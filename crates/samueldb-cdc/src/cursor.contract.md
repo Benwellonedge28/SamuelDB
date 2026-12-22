@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3CD14033DDB83BCB7B1C"
 title: "Rust contract: crates/samueldb-cdc/src/cursor.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-cdc/src/cursor.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/cdc.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3CD14033DDB83BCB7B1C-813FFB0E44","REQ-3CD14033DDB83BCB7B1C-6D2BA34116","REQ-3CD14033DDB83BCB7B1C-R154-01","REQ-3CD14033DDB83BCB7B1C-R154-02","REQ-3CD14033DDB83BCB7B1C-R165-01"]
-test_ids: ["TEST-3CD14033DDB83BCB7B1C-A2E94225D0","TEST-3CD14033DDB83BCB7B1C-53324E2052","TEST-3CD14033DDB83BCB7B1C-5A1D7819C5","TEST-3CD14033DDB83BCB7B1C-R154-01","TEST-3CD14033DDB83BCB7B1C-R154-02","TEST-3CD14033DDB83BCB7B1C-R165-01"]
+requirement_ids: ["REQ-3CD14033DDB83BCB7B1C-813FFB0E44","REQ-3CD14033DDB83BCB7B1C-6D2BA34116","REQ-3CD14033DDB83BCB7B1C-R154-01","REQ-3CD14033DDB83BCB7B1C-R154-02","REQ-3CD14033DDB83BCB7B1C-R165-01","REQ-3CD14033DDB83BCB7B1C-R193-01","REQ-3CD14033DDB83BCB7B1C-R195-01","REQ-3CD14033DDB83BCB7B1C-R196-01"]
+test_ids: ["TEST-3CD14033DDB83BCB7B1C-A2E94225D0","TEST-3CD14033DDB83BCB7B1C-53324E2052","TEST-3CD14033DDB83BCB7B1C-5A1D7819C5","TEST-3CD14033DDB83BCB7B1C-R154-01","TEST-3CD14033DDB83BCB7B1C-R154-02","TEST-3CD14033DDB83BCB7B1C-R165-01","TEST-3CD14033DDB83BCB7B1C-R193-01","TEST-3CD14033DDB83BCB7B1C-R195-01","TEST-3CD14033DDB83BCB7B1C-R196-01"]
 referenced_requirement_ids: ["F07","F34"]
 prior_document_sha256: "fa2e8be6aab1351ee49e234aa6c6a0220ec71ed4a1c4493c145232bf83a88496"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "04bf8e70f4e9802bc0c97019e0077e2f9d7346939b6097afd5998925562e6b13"
+prior_msds_document_sha256: "b69d3d45074035e5864dc01c99641dcc0d71f92720879fdf632b6ba86c455ce7"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-3CD14033DDB83BCB7B1C-813FFB0E44","REQ-3CD14033DDB83BCB7B1C-6D2BA34116"],"dependency":["TEST-3CD14033DDB83BCB7B1C-5A1D7819C5"],"verification":["TEST-3CD14033DDB83BCB7B1C-5A1D7819C5"]}}
-paired_requirement_tests: [{"requirement":"REQ-3CD14033DDB83BCB7B1C-R154-01","test":"TEST-3CD14033DDB83BCB7B1C-R154-01","status":"NotRun"},{"requirement":"REQ-3CD14033DDB83BCB7B1C-R154-02","test":"TEST-3CD14033DDB83BCB7B1C-R154-02","status":"NotRun"},{"requirement":"REQ-3CD14033DDB83BCB7B1C-R165-01","test":"TEST-3CD14033DDB83BCB7B1C-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3CD14033DDB83BCB7B1C-R154-01","test":"TEST-3CD14033DDB83BCB7B1C-R154-01","status":"NotRun"},{"requirement":"REQ-3CD14033DDB83BCB7B1C-R154-02","test":"TEST-3CD14033DDB83BCB7B1C-R154-02","status":"NotRun"},{"requirement":"REQ-3CD14033DDB83BCB7B1C-R165-01","test":"TEST-3CD14033DDB83BCB7B1C-R165-01","status":"NotRun"},{"requirement":"REQ-3CD14033DDB83BCB7B1C-R193-01","test":"TEST-3CD14033DDB83BCB7B1C-R193-01","status":"NotRun"},{"requirement":"REQ-3CD14033DDB83BCB7B1C-R195-01","test":"TEST-3CD14033DDB83BCB7B1C-R195-01","status":"NotRun"},{"requirement":"REQ-3CD14033DDB83BCB7B1C-R196-01","test":"TEST-3CD14033DDB83BCB7B1C-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Precise abstract cursor port and profile-specific authenticated receipt representation remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["CDC-FRONTIER0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-cdc/src/cursor.rs
@@ -239,3 +242,58 @@ Controlling design references: [change_feed.contract.md](change_feed.contract.md
 **TEST-3CD14033DDB83BCB7B1C-R165-01 (NotRun; verifies REQ-3CD14033DDB83BCB7B1C-R165-01).** NotRun: Deliver eligible A, withhold eligible B, then deliver eligible C at a higher internal position. ACK C must not advance past B; a hidden tenant record between A and B must not appear in the response or diagnostics.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Keep private eligible-prefix scan state separate from delivered stable BatchID and public durable checkpoint. Repeated delivery of the same fully authorized batch can replace ephemeral lease receipt, but a stale receipt does not become a new cursor grant; current receipt must prove exact batch plus unchanged eligible prefix. Do not encode hidden scan positions in public denial.
+
+Readiness: targeted design refinement only. Precise abstract cursor port and profile-specific authenticated receipt representation remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [cdc.md](../../../docs/implementation/crates/cdc.md) · [13-sync-cdc-and-ingestion.md](../../../docs/implementation/13-sync-cdc-and-ingestion.md) · [391-r058-subscription-depth-contract.md](../../../docs/implementation/391-r058-subscription-depth-contract.md) · [128-sdl-stream2-restart-resume.md](../../../docs/implementation/128-sdl-stream2-restart-resume.md).
+
+**REQ-3CD14033DDB83BCB7B1C-R193-01.** Cursor acknowledgment MUST require the current lease receipt bound to the outstanding stable batch and verified eligible prefix.
+
+**TEST-3CD14033DDB83BCB7B1C-R193-01 (NotRun; verifies REQ-3CD14033DDB83BCB7B1C-R193-01).** Resume same stable batch B with lease L2 after L1 ended; submit valid old L1 receipt and then L2 receipt. Only L2 may reach the checkpoint owner; no skipped extent or leaked positions.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Precise abstract cursor port and profile-specific authenticated receipt representation remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Advance private covered scan separately from public ACK; exact whole batch current receipt and independently continuous span needed, old lease/gap no advance.
+
+Scoped only to CDC-FRONTIER0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [cdc.md](../../../docs/implementation/crates/cdc.md) · [125-sdl-stream1-change-semantics.md](../../../docs/implementation/125-sdl-stream1-change-semantics.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [128-sdl-stream2-restart-resume.md](../../../docs/implementation/128-sdl-stream2-restart-resume.md) · [129-c1-checkpoint-format-and-publication.md](../../../docs/implementation/129-c1-checkpoint-format-and-publication.md) · [130-stream2-retention-and-recovery.md](../../../docs/implementation/130-stream2-retention-and-recovery.md) · [391-r058-subscription-depth-contract.md](../../../docs/implementation/391-r058-subscription-depth-contract.md).
+
+**REQ-3CD14033DDB83BCB7B1C-R195-01.** Cursor fixture MUST not publish progress from filtered-only scan or uncovered positions.
+
+**TEST-3CD14033DDB83BCB7B1C-R195-01 (NotRun; verifies REQ-3CD14033DDB83BCB7B1C-R195-01).** CF0-03 private42 and visible43 leave ACK40 until matching current receipt+coverage.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-cdc/src/cursor.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): CDC-FRONTIER0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [cdc.md](../../../docs/implementation/crates/cdc.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-3CD14033DDB83BCB7B1C-R196-01.** Preserve exact approved role crates/samueldb-cdc/src/cursor.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-3CD14033DDB83BCB7B1C-R196-01 (NotRun; verifies REQ-3CD14033DDB83BCB7B1C-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-cdc/src/cursor.contract.md membership and scope CDC-FRONTIER0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

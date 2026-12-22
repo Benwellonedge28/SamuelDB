@@ -3,8 +3,8 @@ document_id: "SDB-DOC-78AC9C00EB126E2ECF33"
 title: "Contract: tests/integration/distributed_faults.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/distributed_faults.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-78AC9C00EB126E2ECF33-R154-01","REQ-78AC9C00EB126E2ECF33-R154-02"]
-test_ids: ["TEST-78AC9C00EB126E2ECF33-440AC05233","TEST-78AC9C00EB126E2ECF33-CA0B7888D9","TEST-78AC9C00EB126E2ECF33-9F9797D6C9","TEST-78AC9C00EB126E2ECF33-R154-01","TEST-78AC9C00EB126E2ECF33-R154-02"]
+requirement_ids: ["REQ-78AC9C00EB126E2ECF33-R154-01","REQ-78AC9C00EB126E2ECF33-R154-02","REQ-78AC9C00EB126E2ECF33-R193-01","REQ-78AC9C00EB126E2ECF33-R196-01","REQ-78AC9C00EB126E2ECF33-R197-01"]
+test_ids: ["TEST-78AC9C00EB126E2ECF33-440AC05233","TEST-78AC9C00EB126E2ECF33-CA0B7888D9","TEST-78AC9C00EB126E2ECF33-9F9797D6C9","TEST-78AC9C00EB126E2ECF33-R154-01","TEST-78AC9C00EB126E2ECF33-R154-02","TEST-78AC9C00EB126E2ECF33-R193-01","TEST-78AC9C00EB126E2ECF33-R196-01","TEST-78AC9C00EB126E2ECF33-R197-01"]
 referenced_requirement_ids: ["P026","P027","P028","P029","P030","P099"]
 prior_document_sha256: "bf40ed893e3519938235dcad75f0bc9a3b82d14a727d354f852a86361ea0ab58"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "a2eeb5952343a96d95f00962a13b147b1d35cf04c3f6bcabafca511365a40092"
+prior_msds_document_sha256: "ffbfce22a21cf6dbcf08e18919d4430c0bba195700cda8ba1d524f83182b0385"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-78AC9C00EB126E2ECF33-9F9797D6C9"],"verification":["TEST-78AC9C00EB126E2ECF33-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-78AC9C00EB126E2ECF33-R154-01","test":"TEST-78AC9C00EB126E2ECF33-R154-01","status":"NotRun"},{"requirement":"REQ-78AC9C00EB126E2ECF33-R154-02","test":"TEST-78AC9C00EB126E2ECF33-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-78AC9C00EB126E2ECF33-R154-01","test":"TEST-78AC9C00EB126E2ECF33-R154-01","status":"NotRun"},{"requirement":"REQ-78AC9C00EB126E2ECF33-R154-02","test":"TEST-78AC9C00EB126E2ECF33-R154-02","status":"NotRun"},{"requirement":"REQ-78AC9C00EB126E2ECF33-R193-01","test":"TEST-78AC9C00EB126E2ECF33-R193-01","status":"NotRun"},{"requirement":"REQ-78AC9C00EB126E2ECF33-R196-01","test":"TEST-78AC9C00EB126E2ECF33-R196-01","status":"NotRun"},{"requirement":"REQ-78AC9C00EB126E2ECF33-R197-01","test":"TEST-78AC9C00EB126E2ECF33-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Separate distributed read, election, split/merge, placement and partial partition profiles."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"real distributed placement/elections/fault injection held."}
+approved_design_scopes: ["VERIFY-DISTRIBUTED_FAULTS: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/distributed_faults.rs
@@ -207,3 +210,54 @@ Scoped synthetic testkit fixture only; no production state or profile qualificat
 **Open before D4:** Concrete source interface, approved activation, and independent runtime evidence remain to be established. No maturity claim.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Drive each P026–P030 declared scenario with explicit membership/placement and delivered-event schedule, never convert read-only acceptance into write qualification. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [273-p026-distributed-read-only.md](../../docs/implementation/273-p026-distributed-read-only.md) · [274-p027-multi-region-elections.md](../../docs/implementation/274-p027-multi-region-elections.md) · [275-p028-shard-split-merge.md](../../docs/implementation/275-p028-shard-split-merge.md) · [276-p029-geo-placement-enforcement.md](../../docs/implementation/276-p029-geo-placement-enforcement.md) · [277-p030-partial-network-partitions.md](../../docs/implementation/277-p030-partial-network-partitions.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [418-r087-portability-operations-implementation-handoff.md](../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [423-r092-paired-admission-and-retirement-review.md](../../docs/implementation/423-r092-paired-admission-and-retirement-review.md).
+
+**REQ-78AC9C00EB126E2ECF33-R193-01.** A valid routing map MUST NOT conceal a stale fencing generation or evade required placement.
+
+**TEST-78AC9C00EB126E2ECF33-R193-01 (NotRun; verifies REQ-78AC9C00EB126E2ECF33-R193-01).** Synthetic shard S has generation 8 and allowed region A; split at boundary k to generation 9. Old-gen read is refused or explicitly pinned according to owner contract, old-gen write denied, placement in disallowed B rejected even with healthy node. Check no authority movement solely from route success. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Separate distributed read, election, split/merge, placement and partial partition profiles..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+DIST-CUT0 exact split/merge boundary and transition proof candidate. New independently proposed verification-only attachment: existing source tests/integration/distributed_faults.rs as one private child module of crates/samueldb-distributed/src/rebalance.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector dist-cut0-reference (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/integration/distributed_faults.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-distributed/Cargo.toml.contract.md) · [rebalance.contract.md](../../crates/samueldb-distributed/src/rebalance.contract.md) · [275-p028-shard-split-merge.md](../../docs/implementation/275-p028-shard-split-merge.md).
+
+**REQ-78AC9C00EB126E2ECF33-R196-01.** Exact contiguous half-open partitions MUST preserve key routing and reject missing/overlapping coverage.
+
+**TEST-78AC9C00EB126E2ECF33-R196-01 (NotRun; verifies REQ-78AC9C00EB126E2ECF33-R196-01).** NotRun: DC0-01 split [0,100) at50 -> [0,50),[50,100), 49 left/50 right; split at0 invalid. Merge adjacent same-object scope returns [0,100); gap rejects. Verify candidate range via independent endpoints; no network, publication or actual rebalancing. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** real distributed placement/elections/fault injection held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/distributed_faults.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-DISTRIBUTED_FAULTS. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-78AC9C00EB126E2ECF33-R197-01.** Preserve exact approved role tests/integration/distributed_faults.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-78AC9C00EB126E2ECF33-R197-01 (NotRun; verifies REQ-78AC9C00EB126E2ECF33-R197-01).** RV197-APPROVAL: compare exact tests/integration/distributed_faults.contract.md membership and scope VERIFY-DISTRIBUTED_FAULTS with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

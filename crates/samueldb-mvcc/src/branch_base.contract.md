@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D1D4FDFF2AC458B6DB97"
 title: "Rust contract: crates/samueldb-mvcc/src/branch_base.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 150
+revision: 5
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-mvcc/src/branch_base.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/mvcc.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D1D4FDFF2AC458B6DB97-813FFB0E44","REQ-D1D4FDFF2AC458B6DB97-6D2BA34116","REQ-D1D4FDFF2AC458B6DB97-R150-01","REQ-D1D4FDFF2AC458B6DB97-R150-02"]
-test_ids: ["TEST-D1D4FDFF2AC458B6DB97-A2E94225D0","TEST-D1D4FDFF2AC458B6DB97-054E306228","TEST-D1D4FDFF2AC458B6DB97-A565AFE1CA","TEST-D1D4FDFF2AC458B6DB97-R150-01","TEST-D1D4FDFF2AC458B6DB97-R150-02"]
+requirement_ids: ["REQ-D1D4FDFF2AC458B6DB97-813FFB0E44","REQ-D1D4FDFF2AC458B6DB97-6D2BA34116","REQ-D1D4FDFF2AC458B6DB97-R150-01","REQ-D1D4FDFF2AC458B6DB97-R150-02","REQ-D1D4FDFF2AC458B6DB97-R193-01","REQ-D1D4FDFF2AC458B6DB97-R196-01","REQ-D1D4FDFF2AC458B6DB97-R197-01"]
+test_ids: ["TEST-D1D4FDFF2AC458B6DB97-A2E94225D0","TEST-D1D4FDFF2AC458B6DB97-054E306228","TEST-D1D4FDFF2AC458B6DB97-A565AFE1CA","TEST-D1D4FDFF2AC458B6DB97-R150-01","TEST-D1D4FDFF2AC458B6DB97-R150-02","TEST-D1D4FDFF2AC458B6DB97-R193-01","TEST-D1D4FDFF2AC458B6DB97-R196-01","TEST-D1D4FDFF2AC458B6DB97-R197-01"]
 referenced_requirement_ids: ["F65","P099"]
 prior_document_sha256: "519a282b2d6b54e53ec136da5871a0a0450d0a66560d28ba8984c9b231cb1a99"
 source_revision: "Rev145"
-coverage_status: "R150 scoped semantic clarification; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "0b8bfb489fbf6ce8fac2bab658a9c9eb5831e4fd48e97dd78270f4f64fd5292d"
-paired_requirement_tests: [{"requirement":"REQ-D1D4FDFF2AC458B6DB97-R150-01","test":"TEST-D1D4FDFF2AC458B6DB97-R150-01","status":"NotRun"},{"requirement":"REQ-D1D4FDFF2AC458B6DB97-R150-02","test":"TEST-D1D4FDFF2AC458B6DB97-R150-02","status":"NotRun"}]
+prior_msds_document_sha256: "06c9da123bf19bcec53f5dff2a18065d3b9066640b833f4307fbeddf258ec553"
+paired_requirement_tests: [{"requirement":"REQ-D1D4FDFF2AC458B6DB97-R150-01","test":"TEST-D1D4FDFF2AC458B6DB97-R150-01","status":"NotRun"},{"requirement":"REQ-D1D4FDFF2AC458B6DB97-R150-02","test":"TEST-D1D4FDFF2AC458B6DB97-R150-02","status":"NotRun"},{"requirement":"REQ-D1D4FDFF2AC458B6DB97-R193-01","test":"TEST-D1D4FDFF2AC458B6DB97-R193-01","status":"NotRun"},{"requirement":"REQ-D1D4FDFF2AC458B6DB97-R196-01","test":"TEST-D1D4FDFF2AC458B6DB97-R196-01","status":"NotRun"},{"requirement":"REQ-D1D4FDFF2AC458B6DB97-R197-01","test":"TEST-D1D4FDFF2AC458B6DB97-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact isolated branch/writer authority, retained base-sharing versus copy profile, residency and lifecycle semantics unselected."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure branch-base and retention plan approval pending; actual branch isolated authority, native conditional removal, physical erasure and distributed/tenant handling remain separate."}
+approved_design_scopes: ["MVCC-PLAN-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-mvcc/src/branch_base.rs
@@ -206,3 +209,54 @@ Only optional branch profile F65/G6; no baseline G1-V branching, durable branch 
 **Open before D4:** Exact branch owner handoff, permitted base-sharing vs verified copy, encryption/residency qualification, lifecycle/lease and merge fixture evidence remain open; NotRun.
 
 **Revision history:** R150 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Represent a branch base by immutable parent cut identity plus retained pin/copy proof and branch incarnation, separate from the parent head pointer. Retaining a base does not allow writes to the parent. A copy-based branch is eligible only after exact qualified source closure and target copy identity verification; a parent lease loss before closure leaves branch creation incomplete.
+
+Controlling design references: [mvcc.md](../../../docs/implementation/crates/mvcc.md) · [28-branch-snapshots-what-if.md](../../../docs/implementation/28-branch-snapshots-what-if.md) · [branch_merge.contract.md](../../samueldb-migration/src/branch_merge.contract.md) · [vacuum.contract.md](vacuum.contract.md).
+
+**REQ-D1D4FDFF2AC458B6DB97-R193-01.** Branch base MUST NOT use the latest parent head as replacement for the exact pinned base after loss of original lease.
+
+**TEST-D1D4FDFF2AC458B6DB97-R193-01 (NotRun; verifies REQ-D1D4FDFF2AC458B6DB97-R193-01).** Request base cut C1; parent advances to C2 during deferred copy and the C1 lease becomes unavailable. Return unresolved/refused candidate, never branch from C2 without new authorized request. Confirm no parent write or leaked branch-ready token.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Exact isolated branch/writer authority, retained base-sharing versus copy profile, residency and lifecycle semantics unselected..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Admit synthetic nonzero parent scope/branch identities B16, exact independently requested parent generation/cut/catalog epoch, sealed complete sorted finite original u64 stable row IDs and Option<i128> fields (no live DB schema claim), external fixture proof of immutable retained base and authorized isolation. Match exact parent/cut/epoch and independent ordered row inventory; if retained original proof admitted, return private retained-base borrowed handle under exact lifetime; if explicit copy mode, prehold exact measured private rows, two-pass complete copy and independently compare ordered row IDs/value equality against original, then return immutable copied base scoped to separately supplied branch identity. No source generation fallback, branch writer, owner issue, parent write or cross-tenant move. Resource grants/custody and cancellation before output explicit, no partial branch readiness. Empty fully observed base valid. Original proof lifetime persists in shared mode and drains only when handle disposed; copied mode release original after verified copy, separate new backing.
+
+Controlling design references: [mvcc.md](../../../docs/implementation/crates/mvcc.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [28-branch-snapshots-what-if.md](../../../docs/implementation/28-branch-snapshots-what-if.md) · [vacuum.contract.md](vacuum.contract.md).
+
+**REQ-D1D4FDFF2AC458B6DB97-R196-01.** Branch base MUST positively create exact original retained or completely verified copied base fixture under independent branch isolation evidence, not substitute newer parent or confer writer.
+
+**TEST-D1D4FDFF2AC458B6DB97-R196-01 (NotRun; verifies REQ-D1D4FDFF2AC458B6DB97-R196-01).** MV-02: request parent C1/epoch5 rows [1,2], live C2 later unavailable to C1. Shared exact C1 proof yields retained view, copy mode yields separate [1,2] before original drain; wrong epoch/new parent identity refuses. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure branch-base and retention plan approval pending; actual branch isolated authority, native conditional removal, physical erasure and distributed/tenant handling remain separate..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-mvcc/src/branch_base.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): MVCC-PLAN-V1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [mvcc.md](../../../docs/implementation/crates/mvcc.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-D1D4FDFF2AC458B6DB97-R197-01.** Preserve exact approved role crates/samueldb-mvcc/src/branch_base.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-D1D4FDFF2AC458B6DB97-R197-01 (NotRun; verifies REQ-D1D4FDFF2AC458B6DB97-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-mvcc/src/branch_base.contract.md membership and scope MVCC-PLAN-V1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

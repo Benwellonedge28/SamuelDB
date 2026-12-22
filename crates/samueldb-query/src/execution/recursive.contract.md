@@ -3,8 +3,8 @@ document_id: "SDB-DOC-256F0D155CD9D245D04A"
 title: "Rust contract: crates/samueldb-query/src/execution/recursive.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/execution/recursive.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-256F0D155CD9D245D04A-813FFB0E44","REQ-256F0D155CD9D245D04A-6D2BA34116","REQ-256F0D155CD9D245D04A-R153-01","REQ-256F0D155CD9D245D04A-R153-02"]
-test_ids: ["TEST-256F0D155CD9D245D04A-A2E94225D0","TEST-256F0D155CD9D245D04A-1865E8E7DD","TEST-256F0D155CD9D245D04A-26A923AB66","TEST-256F0D155CD9D245D04A-R153-01","TEST-256F0D155CD9D245D04A-R153-02"]
+requirement_ids: ["REQ-256F0D155CD9D245D04A-813FFB0E44","REQ-256F0D155CD9D245D04A-6D2BA34116","REQ-256F0D155CD9D245D04A-R153-01","REQ-256F0D155CD9D245D04A-R153-02","REQ-256F0D155CD9D245D04A-R193-01","REQ-256F0D155CD9D245D04A-R196-01","REQ-256F0D155CD9D245D04A-R197-01"]
+test_ids: ["TEST-256F0D155CD9D245D04A-A2E94225D0","TEST-256F0D155CD9D245D04A-1865E8E7DD","TEST-256F0D155CD9D245D04A-26A923AB66","TEST-256F0D155CD9D245D04A-R153-01","TEST-256F0D155CD9D245D04A-R153-02","TEST-256F0D155CD9D245D04A-R193-01","TEST-256F0D155CD9D245D04A-R196-01","TEST-256F0D155CD9D245D04A-R197-01"]
 referenced_requirement_ids: ["F73","P099"]
 prior_document_sha256: "abab9e9cd758cec05a294f9d3211eee2c4d964a3a4837e195e906386354471ac"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "e2f273b662bf323af088c612517f02ecffd7a99cfe090a37c61b9642c144ded5"
+prior_msds_document_sha256: "a6ddca0ea785902945cca7a4923061b2575a037d43a78dab9db32a2e680fed23"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-256F0D155CD9D245D04A-813FFB0E44","REQ-256F0D155CD9D245D04A-6D2BA34116"],"dependency":["TEST-256F0D155CD9D245D04A-26A923AB66"],"verification":["TEST-256F0D155CD9D245D04A-26A923AB66"]}}
-paired_requirement_tests: [{"requirement":"REQ-256F0D155CD9D245D04A-R153-01","test":"TEST-256F0D155CD9D245D04A-R153-01","status":"NotRun"},{"requirement":"REQ-256F0D155CD9D245D04A-R153-02","test":"TEST-256F0D155CD9D245D04A-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-256F0D155CD9D245D04A-R153-01","test":"TEST-256F0D155CD9D245D04A-R153-01","status":"NotRun"},{"requirement":"REQ-256F0D155CD9D245D04A-R153-02","test":"TEST-256F0D155CD9D245D04A-R153-02","status":"NotRun"},{"requirement":"REQ-256F0D155CD9D245D04A-R193-01","test":"TEST-256F0D155CD9D245D04A-R193-01","status":"NotRun"},{"requirement":"REQ-256F0D155CD9D245D04A-R196-01","test":"TEST-256F0D155CD9D245D04A-R196-01","status":"NotRun"},{"requirement":"REQ-256F0D155CD9D245D04A-R197-01","test":"TEST-256F0D155CD9D245D04A-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"F73 qualified closure semantics, complete adjacency view and resource bound"}
+r196_review: {"disposition":"Positive narrow typed fixture design, no actual implementation or live provider/authority","remaining_gate":"Explicit approval of exact QUERY-REACH1-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified."}
+approved_design_scopes: ["QUERY-REACH1-fixture: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-query/src/execution/recursive.rs
@@ -238,3 +241,55 @@ Qualified recursive closure/depth profile; one-hop multiplicity remains graph_ma
 **Open before D4:** Exact reachability oracle and cycle/resource fixtures remain unexecuted.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Read adjacency only from original coherent cut and authorized nodes/edges; maintain frontier and dedupe by identity per admitted reachability mode. Exhausted grant is explicit failure, not a reduced closure. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [49-audit-work-packages.md](../../../../docs/implementation/49-audit-work-packages.md) · [F73.md](../../../../docs/implementation/features/F73.md) · [RUST-CONTRACT-INDEX.md](../../../../docs/implementation/RUST-CONTRACT-INDEX.md) · [52-safe-rust-and-contract-governance.md](../../../../docs/implementation/52-safe-rust-and-contract-governance.md).
+
+**REQ-256F0D155CD9D245D04A-R193-01.** Read adjacency only from original coherent cut and authorized nodes/edges; maintain frontier and dedupe by identity per admitted reachability mode; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-256F0D155CD9D245D04A-R193-01 (NotRun; verifies REQ-256F0D155CD9D245D04A-R193-01).** Cycle A→B→A terminates under distinct reachability; cancellation after B returns no complete closure.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** F73 qualified closure semantics, complete adjacency view and resource bound.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+QUERY-REACH1-fixture: Consume approved model adjacency fixture, construct FIFO visited/queued exact graph closure under explicit identity/depth policy, compare only fully drained frontier for selected depth. No implicit graph path enumeration or live result.
+This positive reference cell accepts an explicitly constructed finite synthetic immutable typed fixture, already selected eligible fields/objects/coordinates in that fixed fixture scope. It is not a mock EnginePort or fabricated live database proof. Input is an owned/bounded private fixture and its typed descriptor plus exact immutable identity basis, predeclared allowed field-use/operation and finite work/retention grant. Only fixtures whose complete input extent is present in the supplied object can qualify; no arbitrary provider callback, cursor, network, storage, database pin, real authorization token or inferred data coverage. Synthetic fixture permission descriptor is checked before evaluation and output; no public live result, ledger/receipt or current policy claim. Preserve exact typed Value/Presence/comparator roles under original Types/model ownership; borrow immutable input, stage private output and account fallible scratch, comparison limb work, owned result copies and measured logical retained capacity before admission. Check counts/products before host conversion, no semantic precision/size cap. Cancel or inconsistent fixture/failed grant returns error with no partial artifact; dispose scratch independently, immutable input unchanged. On complete result transfer to fixture caller via existing fallible owned return path only, not Core database result release. Live engine selection, actual provider verification/final fence and runtime remain separate. No new source path/manifest or test execution.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [218-p034-exact-multi-hop-paths.md](../../../../docs/implementation/218-p034-exact-multi-hop-paths.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md).
+
+**REQ-256F0D155CD9D245D04A-R196-01.** This execution/recursive role MUST implement its stated exact positive fixture semantics, preserve exact typed source context and return no unqualified or partial result.
+
+**TEST-256F0D155CD9D245D04A-R196-01 (NotRun; verifies REQ-256F0D155CD9D245D04A-R196-01).** Diamond plus cycle reaches D once, never loops through A twice. Check depth1/depth0 distinct output and cancel-before-completion returns no ordinary list. Actual implementation acceptance NotRun.
+
+**Design handoff disposition:** Positive narrow typed fixture design, no actual implementation or live provider/authority.
+
+**Remaining gate:** Explicit approval of exact QUERY-REACH1-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-query/src/execution/recursive.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): QUERY-REACH1-fixture. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-256F0D155CD9D245D04A-R197-01.** Preserve exact approved role crates/samueldb-query/src/execution/recursive.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-256F0D155CD9D245D04A-R197-01 (NotRun; verifies REQ-256F0D155CD9D245D04A-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-query/src/execution/recursive.contract.md membership and scope QUERY-REACH1-fixture with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

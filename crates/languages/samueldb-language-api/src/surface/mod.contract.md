@@ -3,8 +3,8 @@ document_id: "SDB-DOC-47EEA2BA899986FEB2CC"
 title: "Contract: crates/languages/samueldb-language-api/src/surface/mod.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 169
+revision: 6
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-language-api/src/surface/mod.rs"
@@ -15,17 +15,18 @@ parent_contract: "docs/implementation/crates/language-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-47EEA2BA899986FEB2CC-7F3E86DD5E","REQ-47EEA2BA899986FEB2CC-R153-01","REQ-47EEA2BA899986FEB2CC-R153-02","REQ-47EEA2BA899986FEB2CC-R168-01","REQ-47EEA2BA899986FEB2CC-R169-01"]
-test_ids: ["TEST-47EEA2BA899986FEB2CC-822A5B4516","TEST-47EEA2BA899986FEB2CC-E2D51FA9E8","TEST-47EEA2BA899986FEB2CC-9F9797D6C9","TEST-47EEA2BA899986FEB2CC-R153-01","TEST-47EEA2BA899986FEB2CC-R153-02","TEST-47EEA2BA899986FEB2CC-R168-01","TEST-47EEA2BA899986FEB2CC-R169-01"]
+requirement_ids: ["REQ-47EEA2BA899986FEB2CC-7F3E86DD5E","REQ-47EEA2BA899986FEB2CC-R153-01","REQ-47EEA2BA899986FEB2CC-R153-02","REQ-47EEA2BA899986FEB2CC-R168-01","REQ-47EEA2BA899986FEB2CC-R169-01","REQ-47EEA2BA899986FEB2CC-R194-01"]
+test_ids: ["TEST-47EEA2BA899986FEB2CC-822A5B4516","TEST-47EEA2BA899986FEB2CC-E2D51FA9E8","TEST-47EEA2BA899986FEB2CC-9F9797D6C9","TEST-47EEA2BA899986FEB2CC-R153-01","TEST-47EEA2BA899986FEB2CC-R153-02","TEST-47EEA2BA899986FEB2CC-R168-01","TEST-47EEA2BA899986FEB2CC-R169-01","TEST-47EEA2BA899986FEB2CC-R194-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "e9fe42f9c26a4badb37e114e4931bf0250842107f8070bf81b1815ef6b873f21"
 source_revision: "Rev145"
-coverage_status: "R169 SDL-Q0 scoped handoff and independent SQL-J1 boundaries; actual runtime NotRun"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "777390291f9dc1b7866fe4aa6bcbd0f6a7d399ce586fc0fbf2c14ea73be76e58"
+prior_msds_document_sha256: "d160bcb8be6b400ddf8629181f8ec5a71a91e18dbe18e44e7242a27a9ee47323"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-47EEA2BA899986FEB2CC-7F3E86DD5E","TEST-47EEA2BA899986FEB2CC-822A5B4516"],"dependency":["TEST-47EEA2BA899986FEB2CC-9F9797D6C9"],"verification":["TEST-47EEA2BA899986FEB2CC-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-47EEA2BA899986FEB2CC-R153-01","test":"TEST-47EEA2BA899986FEB2CC-R153-01","status":"NotRun"},{"requirement":"REQ-47EEA2BA899986FEB2CC-R153-02","test":"TEST-47EEA2BA899986FEB2CC-R153-02","status":"NotRun"},{"requirement":"REQ-47EEA2BA899986FEB2CC-R168-01","test":"TEST-47EEA2BA899986FEB2CC-R168-01","status":"NotRun"},{"requirement":"REQ-47EEA2BA899986FEB2CC-R169-01","test":"TEST-47EEA2BA899986FEB2CC-R169-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-47EEA2BA899986FEB2CC-R153-01","test":"TEST-47EEA2BA899986FEB2CC-R153-01","status":"NotRun"},{"requirement":"REQ-47EEA2BA899986FEB2CC-R153-02","test":"TEST-47EEA2BA899986FEB2CC-R153-02","status":"NotRun"},{"requirement":"REQ-47EEA2BA899986FEB2CC-R168-01","test":"TEST-47EEA2BA899986FEB2CC-R168-01","status":"NotRun"},{"requirement":"REQ-47EEA2BA899986FEB2CC-R169-01","test":"TEST-47EEA2BA899986FEB2CC-R169-01","status":"NotRun"},{"requirement":"REQ-47EEA2BA899986FEB2CC-R194-01","test":"TEST-47EEA2BA899986FEB2CC-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 ---
 
 # Contract: crates/languages/samueldb-language-api/src/surface/mod.rs
@@ -234,3 +235,20 @@ Controlling design references: [106-sdl0-grammar-and-type-rules.md](../../../../
 **TEST-47EEA2BA899986FEB2CC-R169-01 (NotRun; verifies REQ-47EEA2BA899986FEB2CC-R169-01).** NotRun: FROM items WHERE a = $z SELECT b,a lowers ordered inert projection b,a. Same text with ORDER BY a, LIMIT 1 or trailing statement does not turn into the same local read path. Two lexical names resolving to same actual FieldID refuse in owning Query.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 194 — Scoped design closure
+
+Select only PointKV neutral variant and shared inert syntax; no other request branch converted to point lookup.
+
+Controlling design references: [language-api.md](../../../../../docs/implementation/crates/language-api.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [lookup.contract.md](lookup.contract.md) · [key_lookup.contract.md](../../../samueldb-sdl/src/parser/key_lookup.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md).
+
+**REQ-47EEA2BA899986FEB2CC-R194-01.** The selected K1 role MUST enforce the stated boundary without authorizing wider execution or duplicate owner release.
+
+**TEST-47EEA2BA899986FEB2CC-R194-01 (NotRun; verifies REQ-47EEA2BA899986FEB2CC-R194-01).** DocumentPath injected into K1 branch remains unsupported, cannot become text key.
+
+**Design handoff disposition:** SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure.
+
+**Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

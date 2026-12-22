@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1F0AA16C12CF48F4A0A2"
 title: "Rust contract: crates/samueldb-protocol/src/version.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-protocol/src/version.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/protocol.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1F0AA16C12CF48F4A0A2-813FFB0E44","REQ-1F0AA16C12CF48F4A0A2-6D2BA34116","REQ-1F0AA16C12CF48F4A0A2-R154-01","REQ-1F0AA16C12CF48F4A0A2-R154-02"]
-test_ids: ["TEST-1F0AA16C12CF48F4A0A2-A2E94225D0","TEST-1F0AA16C12CF48F4A0A2-E56B962EE5","TEST-1F0AA16C12CF48F4A0A2-F6E841C861","TEST-1F0AA16C12CF48F4A0A2-R154-01","TEST-1F0AA16C12CF48F4A0A2-R154-02"]
+requirement_ids: ["REQ-1F0AA16C12CF48F4A0A2-813FFB0E44","REQ-1F0AA16C12CF48F4A0A2-6D2BA34116","REQ-1F0AA16C12CF48F4A0A2-R154-01","REQ-1F0AA16C12CF48F4A0A2-R154-02","REQ-1F0AA16C12CF48F4A0A2-R193-01","REQ-1F0AA16C12CF48F4A0A2-R194-01","REQ-1F0AA16C12CF48F4A0A2-R195-01"]
+test_ids: ["TEST-1F0AA16C12CF48F4A0A2-A2E94225D0","TEST-1F0AA16C12CF48F4A0A2-E56B962EE5","TEST-1F0AA16C12CF48F4A0A2-F6E841C861","TEST-1F0AA16C12CF48F4A0A2-R154-01","TEST-1F0AA16C12CF48F4A0A2-R154-02","TEST-1F0AA16C12CF48F4A0A2-R193-01","TEST-1F0AA16C12CF48F4A0A2-R194-01","TEST-1F0AA16C12CF48F4A0A2-R195-01"]
 referenced_requirement_ids: ["F24","F25","F54"]
 prior_document_sha256: "ced095cf4150fb20242173a58211a8153392f833a2ae44f767d506bfe16636ea"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "9cf55352aaed63ba350f3b3996080e1b4bd2d662115ac6e2e6074e9775f8ea2d"
+prior_msds_document_sha256: "f7879598b8e239b0665366ca5cdf34d2240b610101438053e6823f1bf5baf902"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-1F0AA16C12CF48F4A0A2-813FFB0E44","REQ-1F0AA16C12CF48F4A0A2-6D2BA34116"],"dependency":["TEST-1F0AA16C12CF48F4A0A2-F6E841C861"],"verification":["TEST-1F0AA16C12CF48F4A0A2-F6E841C861"]}}
-paired_requirement_tests: [{"requirement":"REQ-1F0AA16C12CF48F4A0A2-R154-01","test":"TEST-1F0AA16C12CF48F4A0A2-R154-01","status":"NotRun"},{"requirement":"REQ-1F0AA16C12CF48F4A0A2-R154-02","test":"TEST-1F0AA16C12CF48F4A0A2-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1F0AA16C12CF48F4A0A2-R154-01","test":"TEST-1F0AA16C12CF48F4A0A2-R154-01","status":"NotRun"},{"requirement":"REQ-1F0AA16C12CF48F4A0A2-R154-02","test":"TEST-1F0AA16C12CF48F4A0A2-R154-02","status":"NotRun"},{"requirement":"REQ-1F0AA16C12CF48F4A0A2-R193-01","test":"TEST-1F0AA16C12CF48F4A0A2-R193-01","status":"NotRun"},{"requirement":"REQ-1F0AA16C12CF48F4A0A2-R194-01","test":"TEST-1F0AA16C12CF48F4A0A2-R194-01","status":"NotRun"},{"requirement":"REQ-1F0AA16C12CF48F4A0A2-R195-01","test":"TEST-1F0AA16C12CF48F4A0A2-R195-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact registered version/codec/feature qualification tuples remain open."}
+r194_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit","remaining_gate":"Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun"}
+approved_design_scopes: ["W1-INERT0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-protocol/src/version.rs
@@ -237,3 +240,56 @@ Only the existing protocol owner scope and actually qualified profile; no extra 
 **Open before D4:** Implementation, activated feature graph and conformance evidence remain unverified; do not infer D4 from these documentary acceptance criteria.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Enumerate supported exact tuples and choose highest registered mutually compatible version under approved first-profile policy; version ordering operates only among complete candidate tuples. Unsupported tuple returns inert refusal, not decoder fallback or implicit required-feature removal.
+
+Readiness: targeted design refinement only. Exact registered version/codec/feature qualification tuples remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [10-wire-sdk-and-studio.md](../../../docs/implementation/10-wire-sdk-and-studio.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [186-w1-bounded-typed-frames.md](../../../docs/implementation/186-w1-bounded-typed-frames.md).
+
+**REQ-1F0AA16C12CF48F4A0A2-R193-01.** Version selection MUST exclude unqualified tuple before ordering and preserve required codec/profile binding.
+
+**TEST-1F0AA16C12CF48F4A0A2-R193-01 (NotRun; verifies REQ-1F0AA16C12CF48F4A0A2-R193-01).** Local qualified v1/A and unqualified v2/B; peer offers both and requires B. Refuse rather than select v2/B or strip requirement; with optional B choose admissible v1/A.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact registered version/codec/feature qualification tuples remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+Native typed fixture order for W1-INERT0 uses Version { major:u8, minor:u32 }, lexicographic major then minor, solely for deterministic synthetic offer input; no asserted minor wire encoding. Both endpoints use inclusive closed intervals, validate lo ≤ hi, and each registry row’s version must strictly increase. Compare only whole candidate rows; never infer availability from interval or construct a codec/version pair. Unique row per version is narrow cell input requirement, not universal registry policy. For sorted ascending eligible rows, choosing final eligible row realizes highest lexicographic row. Work charged per row/adjacent comparison through existing Resource grant before inspection; reject if any remaining input unexamined under grant.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [negotiation.contract.md](negotiation.contract.md) · [error.contract.md](error.contract.md) · [admission.contract.md](../../samueldb-resource/src/admission.contract.md).
+
+**REQ-1F0AA16C12CF48F4A0A2-R194-01.** Fixture version selection MUST reject reversed interval or duplicate/unsorted rows, and compare actual registered whole rows rather than infer intermediate supported versions.
+
+**TEST-1F0AA16C12CF48F4A0A2-R194-01 (NotRun; verifies REQ-1F0AA16C12CF48F4A0A2-R194-01).** WI-04–05: rows v1.0,v1.1,v1.2 select highest eligible v1.1 under specified offered feature constraints; duplicate v1.1 or reversed interval refuses before selection.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit.
+
+**Remaining gate:** Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion crates/samueldb-protocol/src/version.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): W1-INERT0. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md).
+
+**REQ-1F0AA16C12CF48F4A0A2-R195-01.** Preserve the approved role boundary for W1-INERT0; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-1F0AA16C12CF48F4A0A2-R195-01 (NotRun; verifies REQ-1F0AA16C12CF48F4A0A2-R195-01).** RV195-APPROVAL-version.contract.md: verify this exact role against Rev194 scope membership W1-INERT0; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D99CE9943DDEB3AA468B"
 title: "Implementation contract: samueldb-cluster"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 4
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "cluster"
@@ -15,17 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["core","platform","protocol","security","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-D99CE9943DDEB3AA468B-R154-01","REQ-D99CE9943DDEB3AA468B-R154-02"]
-test_ids: ["TEST-D99CE9943DDEB3AA468B-EFF5EF978D","TEST-D99CE9943DDEB3AA468B-R154-01","TEST-D99CE9943DDEB3AA468B-R154-02"]
+requirement_ids: ["REQ-D99CE9943DDEB3AA468B-R154-01","REQ-D99CE9943DDEB3AA468B-R154-02","REQ-D99CE9943DDEB3AA468B-R195-01"]
+test_ids: ["TEST-D99CE9943DDEB3AA468B-EFF5EF978D","TEST-D99CE9943DDEB3AA468B-R154-01","TEST-D99CE9943DDEB3AA468B-R154-02","TEST-D99CE9943DDEB3AA468B-R195-01"]
 referenced_requirement_ids: ["F29","F30","F32"]
 prior_document_sha256: "72da51f1d35648b96a6dabb40609e8a3577395bc58dcb47adb0f2ac4ba49dda8"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "69941cfd12d91d67f1f10855711d7c2d008bc695399bfd7383ad56c5b84e8234"
+prior_msds_document_sha256: "e014f963eafdd868f56d6119e4752b18c1f42ee4b2309d8ff1cb5116ea3f038d"
 coverage_review: {"role":"crate-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["TEST-D99CE9943DDEB3AA468B-EFF5EF978D"],"dependency":["TEST-D99CE9943DDEB3AA468B-EFF5EF978D"],"failure":["TEST-D99CE9943DDEB3AA468B-EFF5EF978D"],"verification":["TEST-D99CE9943DDEB3AA468B-EFF5EF978D"]}}
-paired_requirement_tests: [{"requirement":"REQ-D99CE9943DDEB3AA468B-R154-01","test":"TEST-D99CE9943DDEB3AA468B-R154-01","status":"NotRun"},{"requirement":"REQ-D99CE9943DDEB3AA468B-R154-02","test":"TEST-D99CE9943DDEB3AA468B-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D99CE9943DDEB3AA468B-R154-01","test":"TEST-D99CE9943DDEB3AA468B-R154-01","status":"NotRun"},{"requirement":"REQ-D99CE9943DDEB3AA468B-R154-02","test":"TEST-D99CE9943DDEB3AA468B-R154-02","status":"NotRun"},{"requirement":"REQ-D99CE9943DDEB3AA468B-R195-01","test":"TEST-D99CE9943DDEB3AA468B-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun. Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 ---
 
 # Implementation contract: samueldb-cluster
@@ -172,3 +173,22 @@ Only the named separately qualified candidate profile and current authorization 
 **Open before D4:** Concrete source interface, approved activation, and independent runtime evidence remain to be established. No maturity claim.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+JOINT-COUNT0 proposed independently gated Joint membership vote-set classification and exact topology/identity comparison fixtures. The proposed selector joint-count0-reference is default off; exact selected cluster roles: lib.rs, membership.rs, node.rs, topology.rs. Normal direct edges cluster→Resource and cluster→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 19 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun. The owner-level interface/algorithm and complete fixtures are in the designated anchor. Real capability remains unsupported until separately qualified; no architectural authority or version change.
+
+PLACE-FIX0 proposed independently gated Deterministic eligible-node placement proposal and discovery/health/replacement observations. The proposed selector place-fix0-reference is default off; exact selected cluster roles: lib.rs, discovery.rs, health.rs, placement.rs, rebalancing.rs. Normal direct edges cluster→Resource and cluster→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 20 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun. The owner-level interface/algorithm and complete fixtures are in the designated anchor. Real capability remains unsupported until separately qualified; no architectural authority or version change.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [216-p023-prepared-membership-takeover.md](../216-p023-prepared-membership-takeover.md) · [Cargo.toml.contract.md](../../../crates/samueldb-cluster/Cargo.toml.contract.md) · [12-replication-and-placement.md](../12-replication-and-placement.md) · [376-r056-follower-depth-contract.md](../376-r056-follower-depth-contract.md) · [276-p029-geo-placement-enforcement.md](../276-p029-geo-placement-enforcement.md) · [334-r049-replication-recovery-evidence.md](../334-r049-replication-recovery-evidence.md).
+
+**REQ-D99CE9943DDEB3AA468B-R195-01.** JOINT-COUNT0 design MUST keep this exact selected local scope separate from broader cluster runtime. Additionally: PLACE-FIX0 design MUST keep this exact selected local scope separate from broader cluster runtime.
+
+**TEST-D99CE9943DDEB3AA468B-R195-01 (NotRun; verifies REQ-D99CE9943DDEB3AA468B-R195-01).** JOINT-COUNT0: try to treat candidate fixture result as actual authority; prohibited. Check exact role and dependency closure, no provider or runtime activation. Additionally: PLACE-FIX0: try to treat candidate fixture result as actual authority; prohibited. Check exact role and dependency closure, no provider or runtime activation.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun. Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

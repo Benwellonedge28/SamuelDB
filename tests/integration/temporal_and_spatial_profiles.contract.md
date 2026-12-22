@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B6E59FA40CDFC745E032"
 title: "Contract: tests/integration/temporal_and_spatial_profiles.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/temporal_and_spatial_profiles.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B6E59FA40CDFC745E032-R154-01","REQ-B6E59FA40CDFC745E032-R154-02"]
-test_ids: ["TEST-B6E59FA40CDFC745E032-440AC05233","TEST-B6E59FA40CDFC745E032-DE5F64D119","TEST-B6E59FA40CDFC745E032-EE18F1FF61","TEST-B6E59FA40CDFC745E032-R154-01","TEST-B6E59FA40CDFC745E032-R154-02"]
+requirement_ids: ["REQ-B6E59FA40CDFC745E032-R154-01","REQ-B6E59FA40CDFC745E032-R154-02","REQ-B6E59FA40CDFC745E032-R193-01","REQ-B6E59FA40CDFC745E032-R196-01","REQ-B6E59FA40CDFC745E032-R197-01"]
+test_ids: ["TEST-B6E59FA40CDFC745E032-440AC05233","TEST-B6E59FA40CDFC745E032-DE5F64D119","TEST-B6E59FA40CDFC745E032-EE18F1FF61","TEST-B6E59FA40CDFC745E032-R154-01","TEST-B6E59FA40CDFC745E032-R154-02","TEST-B6E59FA40CDFC745E032-R193-01","TEST-B6E59FA40CDFC745E032-R196-01","TEST-B6E59FA40CDFC745E032-R197-01"]
 referenced_requirement_ids: ["P036","P037","P038","P099"]
 prior_document_sha256: "922fda0d2bc0e6f4958cf30a820712df90c88323c0bb9f98df342a738efda095"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "f23b061c3e435dac410b8b8102b49efcd25b79c9b1e81a5d7ab4c2233d58abb9"
+prior_msds_document_sha256: "655085ca86fb078bbff974d7277c7e51ec04cef920123f461bf3668b8663212e"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-B6E59FA40CDFC745E032-EE18F1FF61"],"verification":["TEST-B6E59FA40CDFC745E032-EE18F1FF61"]}}
-paired_requirement_tests: [{"requirement":"REQ-B6E59FA40CDFC745E032-R154-01","test":"TEST-B6E59FA40CDFC745E032-R154-01","status":"NotRun"},{"requirement":"REQ-B6E59FA40CDFC745E032-R154-02","test":"TEST-B6E59FA40CDFC745E032-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B6E59FA40CDFC745E032-R154-01","test":"TEST-B6E59FA40CDFC745E032-R154-01","status":"NotRun"},{"requirement":"REQ-B6E59FA40CDFC745E032-R154-02","test":"TEST-B6E59FA40CDFC745E032-R154-02","status":"NotRun"},{"requirement":"REQ-B6E59FA40CDFC745E032-R193-01","test":"TEST-B6E59FA40CDFC745E032-R193-01","status":"NotRun"},{"requirement":"REQ-B6E59FA40CDFC745E032-R196-01","test":"TEST-B6E59FA40CDFC745E032-R196-01","status":"NotRun"},{"requirement":"REQ-B6E59FA40CDFC745E032-R197-01","test":"TEST-B6E59FA40CDFC745E032-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P036–P038 bitemporal writes, event-time correction and exact topology."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"bitemporal mutation, event-time correction and wider topology held."}
+approved_design_scopes: ["VERIFY-TEMPORAL_AND_SPATIAL_PROFILES: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/temporal_and_spatial_profiles.rs
@@ -207,3 +210,54 @@ Separate P036–P038 profiles and independent oracle required.
 **Open before D4:** Actual temporal correction, checked topology and interrupted publication remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use independent valid-time and transaction-time axes, exact window calculation and planar coordinates; do not collapse to wall clock. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [236-p036-bitemporal-mutations.md](../../docs/implementation/236-p036-bitemporal-mutations.md) · [237-p037-event-time-window-corrections.md](../../docs/implementation/237-p037-event-time-window-corrections.md) · [238-p038-exact-planar-topology.md](../../docs/implementation/238-p038-exact-planar-topology.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md).
+
+**REQ-B6E59FA40CDFC745E032-R193-01.** A late correction MUST preserve original historical observation and cannot be assigned to wrong window or geometry boundary.
+
+**TEST-B6E59FA40CDFC745E032-R193-01 (NotRun; verifies REQ-B6E59FA40CDFC745E032-R193-01).** Window [10,20) includes event at 10, excludes 20; correction to event at 15 changes qualified window revision only. Separate planar point (0,0) on rectangle boundary, report exact declared boundary classification not rounded interior. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P036–P038 bitemporal writes, event-time correction and exact topology..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+MODEL-SP1-box-pure exact integer planar point/rectangle predicates only. New independently proposed verification-only attachment: existing source tests/integration/temporal_and_spatial_profiles.rs as one private child module of crates/samueldb-model/src/spatial/geometry.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector model-sp1-box-pure (default-off, no combined selectors). Path relative to declaring source directory ../../../../tests/integration/temporal_and_spatial_profiles.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-model/Cargo.toml.contract.md) · [geometry.contract.md](../../crates/samueldb-model/src/spatial/geometry.contract.md).
+
+**REQ-B6E59FA40CDFC745E032-R196-01.** Boundary-touch classification MUST distinguish intersection and containment, preserving source descriptor identity.
+
+**TEST-B6E59FA40CDFC745E032-R196-01 (NotRun; verifies REQ-B6E59FA40CDFC745E032-R196-01).** NotRun: Point (2,2) on [0,0,2,2] intersects; touching rectangle [2,2,3,3] intersects true, contained false. Degenerate rectangle refuses, mismatching axis/version invalid. Independent inequalities, no temporal/geometry provider or live scope. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** bitemporal mutation, event-time correction and wider topology held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/temporal_and_spatial_profiles.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-TEMPORAL_AND_SPATIAL_PROFILES. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-B6E59FA40CDFC745E032-R197-01.** Preserve exact approved role tests/integration/temporal_and_spatial_profiles.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-B6E59FA40CDFC745E032-R197-01 (NotRun; verifies REQ-B6E59FA40CDFC745E032-R197-01).** RV197-APPROVAL: compare exact tests/integration/temporal_and_spatial_profiles.contract.md membership and scope VERIFY-TEMPORAL_AND_SPATIAL_PROFILES with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

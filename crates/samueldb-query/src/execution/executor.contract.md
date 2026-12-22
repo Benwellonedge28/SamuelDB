@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D4BCB38F7E97111A9646"
 title: "Rust contract: crates/samueldb-query/src/execution/executor.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 13
-package_revision: 192
+revision: 14
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/execution/executor.rs"
@@ -15,18 +15,19 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D4BCB38F7E97111A9646-9E73E878F3","REQ-D4BCB38F7E97111A9646-53D0C7ED15","REQ-D4BCB38F7E97111A9646-R153-01","REQ-D4BCB38F7E97111A9646-R153-02","REQ-D4BCB38F7E97111A9646-R164-01","REQ-D4BCB38F7E97111A9646-R165-01","REQ-D4BCB38F7E97111A9646-R166-01","REQ-D4BCB38F7E97111A9646-R167-01","REQ-D4BCB38F7E97111A9646-R170-01","REQ-D4BCB38F7E97111A9646-R171-01","REQ-D4BCB38F7E97111A9646-R172-01","REQ-D4BCB38F7E97111A9646-R186-01","REQ-D4BCB38F7E97111A9646-R188-01","REQ-D4BCB38F7E97111A9646-R192-01"]
-test_ids: ["TEST-D4BCB38F7E97111A9646-2B1D6194EB","TEST-D4BCB38F7E97111A9646-0719D03BE4","TEST-D4BCB38F7E97111A9646-12CF22F625","TEST-D4BCB38F7E97111A9646-R153-01","TEST-D4BCB38F7E97111A9646-R153-02","TEST-D4BCB38F7E97111A9646-R164-01","TEST-D4BCB38F7E97111A9646-R165-01","TEST-D4BCB38F7E97111A9646-R166-01","TEST-D4BCB38F7E97111A9646-R167-01","TEST-D4BCB38F7E97111A9646-R170-01","TEST-D4BCB38F7E97111A9646-R171-01","TEST-D4BCB38F7E97111A9646-R172-01","TEST-D4BCB38F7E97111A9646-R186-01","TEST-D4BCB38F7E97111A9646-R188-01","TEST-D4BCB38F7E97111A9646-R192-01"]
+requirement_ids: ["REQ-D4BCB38F7E97111A9646-9E73E878F3","REQ-D4BCB38F7E97111A9646-53D0C7ED15","REQ-D4BCB38F7E97111A9646-R153-01","REQ-D4BCB38F7E97111A9646-R153-02","REQ-D4BCB38F7E97111A9646-R164-01","REQ-D4BCB38F7E97111A9646-R165-01","REQ-D4BCB38F7E97111A9646-R166-01","REQ-D4BCB38F7E97111A9646-R167-01","REQ-D4BCB38F7E97111A9646-R170-01","REQ-D4BCB38F7E97111A9646-R171-01","REQ-D4BCB38F7E97111A9646-R172-01","REQ-D4BCB38F7E97111A9646-R186-01","REQ-D4BCB38F7E97111A9646-R188-01","REQ-D4BCB38F7E97111A9646-R192-01","REQ-D4BCB38F7E97111A9646-R194-01"]
+test_ids: ["TEST-D4BCB38F7E97111A9646-2B1D6194EB","TEST-D4BCB38F7E97111A9646-0719D03BE4","TEST-D4BCB38F7E97111A9646-12CF22F625","TEST-D4BCB38F7E97111A9646-R153-01","TEST-D4BCB38F7E97111A9646-R153-02","TEST-D4BCB38F7E97111A9646-R164-01","TEST-D4BCB38F7E97111A9646-R165-01","TEST-D4BCB38F7E97111A9646-R166-01","TEST-D4BCB38F7E97111A9646-R167-01","TEST-D4BCB38F7E97111A9646-R170-01","TEST-D4BCB38F7E97111A9646-R171-01","TEST-D4BCB38F7E97111A9646-R172-01","TEST-D4BCB38F7E97111A9646-R186-01","TEST-D4BCB38F7E97111A9646-R188-01","TEST-D4BCB38F7E97111A9646-R192-01","TEST-D4BCB38F7E97111A9646-R194-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
 prior_document_sha256: "7457bc6305eb9ba25167f36114b2dd1ac531aed228e8ef72670fea31f624be30"
 source_revision: "Rev145"
-coverage_status: "Q0-ORDER1 approved design scope; no activation"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "85467e4f111499393c5e918a2565cb49b539d5d4f092af3aa530abd5f9f9075d"
+prior_msds_document_sha256: "7ba3e9c1200a37e8adf5ee6e3f2da7f6f7e2164d291b99504e0f29ff9af48aec"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-D4BCB38F7E97111A9646-9E73E878F3","REQ-D4BCB38F7E97111A9646-53D0C7ED15"],"dependency":["TEST-D4BCB38F7E97111A9646-12CF22F625"],"verification":["TEST-D4BCB38F7E97111A9646-12CF22F625"]}}
-paired_requirement_tests: [{"requirement":"REQ-D4BCB38F7E97111A9646-R153-01","test":"TEST-D4BCB38F7E97111A9646-R153-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R153-02","test":"TEST-D4BCB38F7E97111A9646-R153-02","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R164-01","test":"TEST-D4BCB38F7E97111A9646-R164-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R165-01","test":"TEST-D4BCB38F7E97111A9646-R165-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R166-01","test":"TEST-D4BCB38F7E97111A9646-R166-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R167-01","test":"TEST-D4BCB38F7E97111A9646-R167-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R170-01","test":"TEST-D4BCB38F7E97111A9646-R170-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R171-01","test":"TEST-D4BCB38F7E97111A9646-R171-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R172-01","test":"TEST-D4BCB38F7E97111A9646-R172-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R186-01","test":"TEST-D4BCB38F7E97111A9646-R186-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R188-01","test":"TEST-D4BCB38F7E97111A9646-R188-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R192-01","test":"TEST-D4BCB38F7E97111A9646-R192-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D4BCB38F7E97111A9646-R153-01","test":"TEST-D4BCB38F7E97111A9646-R153-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R153-02","test":"TEST-D4BCB38F7E97111A9646-R153-02","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R164-01","test":"TEST-D4BCB38F7E97111A9646-R164-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R165-01","test":"TEST-D4BCB38F7E97111A9646-R165-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R166-01","test":"TEST-D4BCB38F7E97111A9646-R166-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R167-01","test":"TEST-D4BCB38F7E97111A9646-R167-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R170-01","test":"TEST-D4BCB38F7E97111A9646-R170-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R171-01","test":"TEST-D4BCB38F7E97111A9646-R171-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R172-01","test":"TEST-D4BCB38F7E97111A9646-R172-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R186-01","test":"TEST-D4BCB38F7E97111A9646-R186-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R188-01","test":"TEST-D4BCB38F7E97111A9646-R188-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R192-01","test":"TEST-D4BCB38F7E97111A9646-R192-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R194-01","test":"TEST-D4BCB38F7E97111A9646-R194-01","status":"NotRun"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
+r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 ---
 
 # Rust contract: crates/samueldb-query/src/execution/executor.rs
@@ -388,3 +389,20 @@ Controlling design references: [361-r053-query-implementation-handoff.md](../../
 **REQ-D4BCB38F7E97111A9646-R192-01.** The selected source role MUST preserve its approved Q0-ORDER1 scope without changing independent baseline behavior.
 
 **TEST-D4BCB38F7E97111A9646-R192-01 (NotRun; verifies REQ-D4BCB38F7E97111A9646-R192-01).** O-56: review selected source role against Doc361 and manifest; wider behavior or a hidden unapproved path fails scoped qualification, even when expected ordered rows agree.
+
+
+## Revision 194 — Scoped design closure
+
+Shared Q0-reference module selected but idle in K1: no Query scan executor or query-owned attempt. Native point handler owned by Transaction.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [361-r053-query-implementation-handoff.md](../../../../docs/implementation/361-r053-query-implementation-handoff.md) · [validation.contract.md](../validation.contract.md) · [database.contract.md](../../../samueldb-core/src/database.contract.md) · [transaction.contract.md](../../../samueldb-transaction/src/transaction.contract.md) · [model.contract.md](../../../samueldb-model/src/model.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md).
+
+**REQ-D4BCB38F7E97111A9646-R194-01.** The selected K1 role MUST enforce the stated boundary without authorizing wider execution or duplicate owner release.
+
+**TEST-D4BCB38F7E97111A9646-R194-01 (NotRun; verifies REQ-D4BCB38F7E97111A9646-R194-01).** Valid K1 yields zero Query executor calls, exactly one private native Get.
+
+**Design handoff disposition:** SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure.
+
+**Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

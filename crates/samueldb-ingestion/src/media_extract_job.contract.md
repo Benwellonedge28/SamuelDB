@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C224044112F4526E7734"
 title: "Contract: crates/samueldb-ingestion/src/media_extract_job.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-ingestion/src/media_extract_job.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/ingestion.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C224044112F4526E7734-R154-01","REQ-C224044112F4526E7734-R154-02","REQ-C224044112F4526E7734-R165-01"]
-test_ids: ["TEST-C224044112F4526E7734-8280448FF8","TEST-C224044112F4526E7734-6E05B205D0","TEST-C224044112F4526E7734-R154-01","TEST-C224044112F4526E7734-R154-02","TEST-C224044112F4526E7734-R165-01"]
+requirement_ids: ["REQ-C224044112F4526E7734-R154-01","REQ-C224044112F4526E7734-R154-02","REQ-C224044112F4526E7734-R165-01","REQ-C224044112F4526E7734-R193-01","REQ-C224044112F4526E7734-R196-01","REQ-C224044112F4526E7734-R197-01"]
+test_ids: ["TEST-C224044112F4526E7734-8280448FF8","TEST-C224044112F4526E7734-6E05B205D0","TEST-C224044112F4526E7734-R154-01","TEST-C224044112F4526E7734-R154-02","TEST-C224044112F4526E7734-R165-01","TEST-C224044112F4526E7734-R193-01","TEST-C224044112F4526E7734-R196-01","TEST-C224044112F4526E7734-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "835f14f277902c44e480078d58e8a5e24774d18a297a542fcdb312cf22e8554c"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c6bd85d5b5eaf8d984a13b09051d8595118071b4ba2c17195fc8c72d909a3310"
+prior_msds_document_sha256: "411930d6b5f211cf853051ab8fde3fff0f420639133f17a98510240c4749cbe3"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-C224044112F4526E7734-6E05B205D0"],"verification":["TEST-C224044112F4526E7734-6E05B205D0"]}}
-paired_requirement_tests: [{"requirement":"REQ-C224044112F4526E7734-R154-01","test":"TEST-C224044112F4526E7734-R154-01","status":"NotRun"},{"requirement":"REQ-C224044112F4526E7734-R154-02","test":"TEST-C224044112F4526E7734-R154-02","status":"NotRun"},{"requirement":"REQ-C224044112F4526E7734-R165-01","test":"TEST-C224044112F4526E7734-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C224044112F4526E7734-R154-01","test":"TEST-C224044112F4526E7734-R154-01","status":"NotRun"},{"requirement":"REQ-C224044112F4526E7734-R154-02","test":"TEST-C224044112F4526E7734-R154-02","status":"NotRun"},{"requirement":"REQ-C224044112F4526E7734-R165-01","test":"TEST-C224044112F4526E7734-R165-01","status":"NotRun"},{"requirement":"REQ-C224044112F4526E7734-R193-01","test":"TEST-C224044112F4526E7734-R193-01","status":"NotRun"},{"requirement":"REQ-C224044112F4526E7734-R196-01","test":"TEST-C224044112F4526E7734-R196-01","status":"NotRun"},{"requirement":"REQ-C224044112F4526E7734-R197-01","test":"TEST-C224044112F4526E7734-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Qualified bounded processor profile, exact source revision/job lease persistence and resource/receipt integration remain to design-select."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure synthetic ingestion/stage/workflow fixture scope approval pending; live adapters, actual Schema/Transaction/processor, media trust, persistent receipts/CAS and authorized imports held."}
+approved_design_scopes: ["INGEST-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-ingestion/src/media_extract_job.rs
@@ -220,3 +223,54 @@ Controlling design references: [13-sync-cdc-and-ingestion.md](../../../docs/impl
 **TEST-C224044112F4526E7734-R165-01 (NotRun; verifies REQ-C224044112F4526E7734-R165-01).** NotRun: A worker finishes revision A after current revision switches to B; result remains private or refusably stale, B receives no A effect; worker completion is not published.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use compare-and-swap under the existing exact job lease/fence to advance an extraction attempt from admitted source revision to accepted processor result. The worker result remains proposed until source revision, processor profile and current job identity all match; never bless a late callback by matching job label or artifact filename. Source bytes and processor result remain separate evidence; losing a delivery reply does not reexecute a resolved attempt.
+
+Controlling design references: [ingestion.md](../../../docs/implementation/crates/ingestion.md) · [154-multimodal-ingestion-and-range-integrity.md](../../../docs/implementation/154-multimodal-ingestion-and-range-integrity.md) · [media_stage.contract.md](media_stage.contract.md) · [job_receipts.contract.md](../../samueldb-transaction/src/job_receipts.contract.md).
+
+**REQ-C224044112F4526E7734-R193-01.** Media extraction MUST reject stale worker results before job progress changes and MUST resolve original attempt disposition before any replacement run.
+
+**TEST-C224044112F4526E7734-R193-01 (NotRun; verifies REQ-C224044112F4526E7734-R193-01).** Lease L1 for source rev7 expires, L2 begins same job identity at rev8. Return processor output under L1 with same source-visible label. No adoption or cursor advance from late L1. Resolve L2 independently, with both staging sets accounted by their actual owners.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Qualified bounded processor profile, exact source revision/job lease persistence and resource/receipt integration remain to design-select..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Pure fixture state machine for independently supplied processor result metadata; does not load/run processor. Immutable job tuple B16 job ID, exact source capture ID/generation, independently admitted processor-profile ID B16, attempt lease epoch u64>0, original operation/result ID B16. States Admitted, Working, Completed(exact supplied result ID and scope-bound metadata bytes), Refused/Unknown; transitions Admitted→Working with same lease, Working→Completed only when independently admitted result matches entire tuple/current lease and declared complete opaque result extent. No format/content trust, explicit Unknown retains original identity; exact same resolved result replay inert, conflicting result refuses. Lease replacement is pure proposal from independently supplied later epoch, never restart unresolved original result automatically. Complete old outcome may be reconciled by successor as proof from original exact operation, no new dispatch. Checked comparison of fixed records and actual result extent, private immutable candidate transition only; actual CAS/durable worker/processor and custody external.
+
+Controlling design references: [ingestion.md](../../../docs/implementation/crates/ingestion.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [154-multimodal-ingestion-and-range-integrity.md](../../../docs/implementation/154-multimodal-ingestion-and-range-integrity.md) · [media_stage.contract.md](media_stage.contract.md).
+
+**REQ-C224044112F4526E7734-R196-01.** Media job fixture MUST positively transition only exact matching independently admitted complete result at current lease while stale/conflicting result never advances, no processor dispatch.
+
+**TEST-C224044112F4526E7734-R196-01 (NotRun; verifies REQ-C224044112F4526E7734-R196-01).** IN-08: job/source S epoch4/profile P lease1, matching result R complete→Completed, repeat R inert. Lease2 with stale L1 different result refused; unknown original operation cannot create new dispatch. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure synthetic ingestion/stage/workflow fixture scope approval pending; live adapters, actual Schema/Transaction/processor, media trust, persistent receipts/CAS and authorized imports held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-ingestion/src/media_extract_job.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): INGEST-V1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [ingestion.md](../../../docs/implementation/crates/ingestion.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-C224044112F4526E7734-R197-01.** Preserve exact approved role crates/samueldb-ingestion/src/media_extract_job.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-C224044112F4526E7734-R197-01 (NotRun; verifies REQ-C224044112F4526E7734-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-ingestion/src/media_extract_job.contract.md membership and scope INGEST-V1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

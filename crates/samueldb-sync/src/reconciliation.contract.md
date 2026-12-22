@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A2595361C400A796D2E0"
 title: "Rust contract: crates/samueldb-sync/src/reconciliation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-sync/src/reconciliation.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/sync.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A2595361C400A796D2E0-C6867AC191","REQ-A2595361C400A796D2E0-7DB322AFFE","REQ-A2595361C400A796D2E0-R152-01","REQ-A2595361C400A796D2E0-R152-02"]
-test_ids: ["TEST-A2595361C400A796D2E0-1190F25CA0","TEST-A2595361C400A796D2E0-8DBAC4B228","TEST-A2595361C400A796D2E0-C62C5C0C20","TEST-A2595361C400A796D2E0-R152-01","TEST-A2595361C400A796D2E0-R152-02"]
+requirement_ids: ["REQ-A2595361C400A796D2E0-C6867AC191","REQ-A2595361C400A796D2E0-7DB322AFFE","REQ-A2595361C400A796D2E0-R152-01","REQ-A2595361C400A796D2E0-R152-02","REQ-A2595361C400A796D2E0-R193-01","REQ-A2595361C400A796D2E0-R195-01","REQ-A2595361C400A796D2E0-R196-01"]
+test_ids: ["TEST-A2595361C400A796D2E0-1190F25CA0","TEST-A2595361C400A796D2E0-8DBAC4B228","TEST-A2595361C400A796D2E0-C62C5C0C20","TEST-A2595361C400A796D2E0-R152-01","TEST-A2595361C400A796D2E0-R152-02","TEST-A2595361C400A796D2E0-R193-01","TEST-A2595361C400A796D2E0-R195-01","TEST-A2595361C400A796D2E0-R196-01"]
 referenced_requirement_ids: ["F35","P083"]
 prior_document_sha256: "6acae29ea90e6f65c985fdf6b859f7863909064bcc3f3697bf53c555bc020068"
 source_revision: "Rev145"
-coverage_status: "R152 source-backed review + scoped substantive refinement; D4 pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "e31958ba77e0c1aac4c2f95e7e700dd01a8afbc29430045b954c75fb680d7c9d"
+prior_msds_document_sha256: "e1f605028fdf86df85435a957edcc9efb064f3cef04c1c06fb59db7a13ae91e5"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-A2595361C400A796D2E0-C6867AC191","REQ-A2595361C400A796D2E0-7DB322AFFE"],"dependency":["TEST-A2595361C400A796D2E0-C62C5C0C20"],"verification":["TEST-A2595361C400A796D2E0-C62C5C0C20"]}}
-paired_requirement_tests: [{"requirement":"REQ-A2595361C400A796D2E0-R152-01","test":"TEST-A2595361C400A796D2E0-R152-01","status":"NotRun"},{"requirement":"REQ-A2595361C400A796D2E0-R152-02","test":"TEST-A2595361C400A796D2E0-R152-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A2595361C400A796D2E0-R152-01","test":"TEST-A2595361C400A796D2E0-R152-01","status":"NotRun"},{"requirement":"REQ-A2595361C400A796D2E0-R152-02","test":"TEST-A2595361C400A796D2E0-R152-02","status":"NotRun"},{"requirement":"REQ-A2595361C400A796D2E0-R193-01","test":"TEST-A2595361C400A796D2E0-R193-01","status":"NotRun"},{"requirement":"REQ-A2595361C400A796D2E0-R195-01","test":"TEST-A2595361C400A796D2E0-R195-01","status":"NotRun"},{"requirement":"REQ-A2595361C400A796D2E0-R196-01","test":"TEST-A2595361C400A796D2E0-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact atomic local settlement and authenticated complete group receipt contracts remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["OFF1-SETTLE0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-sync/src/reconciliation.rs
@@ -226,3 +229,58 @@ Related controlling paths: [227-p083-qualified-grow-only-merge.md](../../../docs
 **Open before D4:** Concrete admission/store interfaces and profile qualification evidence still require implementation and verification; no runtime guarantee is claimed.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Verify exact original operation/group identity, authoritative complete outcome and matched local provisional members before local settlement. Apply overlay removal, dedupe and progress atomically; repeat same verified receipt no duplicate removal/advance. Member diagnostic success does not authorize partial group settlement.
+
+Readiness: targeted design refinement only. Exact atomic local settlement and authenticated complete group receipt contracts remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [sync.md](../../../docs/implementation/crates/sync.md) · [13-sync-cdc-and-ingestion.md](../../../docs/implementation/13-sync-cdc-and-ingestion.md) · [390-r058-offline-settlement-contract.md](../../../docs/implementation/390-r058-offline-settlement-contract.md) · [408-r066-offline-schema-cutover.md](../../../docs/implementation/408-r066-offline-schema-cutover.md).
+
+**REQ-A2595361C400A796D2E0-R193-01.** Reconciliation MUST refuse incomplete or scope-mismatched group receipt and preserve original overlay.
+
+**TEST-A2595361C400A796D2E0-R193-01 (NotRun; verifies REQ-A2595361C400A796D2E0-R193-01).** G debit/credit staged, receive debit-only success plus credit conflict; neither clears overlay. Full terminal group later resolves once with member-state transition and checkpoint in one local decision.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact atomic local settlement and authenticated complete group receipt contracts remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Compare complete ordered member/digest list and same group terminal event; exact repeat Existing, conflicting evidence no replacement, accepted candidate requires exact previous contiguous checkpoint.
+
+Scoped only to OFF1-SETTLE0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [sync.md](../../../docs/implementation/crates/sync.md) · [390-r058-offline-settlement-contract.md](../../../docs/implementation/390-r058-offline-settlement-contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [200-offline-provisional-batches.md](../../../docs/implementation/200-offline-provisional-batches.md) · [201-offline-bounded-reconnect.md](../../../docs/implementation/201-offline-bounded-reconnect.md) · [408-r066-offline-schema-cutover.md](../../../docs/implementation/408-r066-offline-schema-cutover.md).
+
+**REQ-A2595361C400A796D2E0-R195-01.** Reconciliation model MUST permit only whole-group settlement, never accepted subset.
+
+**TEST-A2595361C400A796D2E0-R195-01 (NotRun; verifies REQ-A2595361C400A796D2E0-R195-01).** OF0-01 partial A rejected; matching complete G candidate removes all once.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-sync/src/reconciliation.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): OFF1-SETTLE0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [sync.md](../../../docs/implementation/crates/sync.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-A2595361C400A796D2E0-R196-01.** Preserve exact approved role crates/samueldb-sync/src/reconciliation.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-A2595361C400A796D2E0-R196-01 (NotRun; verifies REQ-A2595361C400A796D2E0-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-sync/src/reconciliation.contract.md membership and scope OFF1-SETTLE0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E943956CB73E1254E32C"
 title: "Rust contract: crates/samueldb-encoding/src/numeric_encoding.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 161
+revision: 4
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/numeric_encoding.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E943956CB73E1254E32C-813FFB0E44","REQ-E943956CB73E1254E32C-6D2BA34116","REQ-E943956CB73E1254E32C-R148-01","REQ-E943956CB73E1254E32C-R148-02","REQ-E943956CB73E1254E32C-R161-01"]
-test_ids: ["TEST-E943956CB73E1254E32C-A2E94225D0","TEST-E943956CB73E1254E32C-1865E8E7DD","TEST-E943956CB73E1254E32C-7D0995E982","TEST-E943956CB73E1254E32C-R148-01","TEST-E943956CB73E1254E32C-R148-02","TEST-E943956CB73E1254E32C-R161-01"]
+requirement_ids: ["REQ-E943956CB73E1254E32C-813FFB0E44","REQ-E943956CB73E1254E32C-6D2BA34116","REQ-E943956CB73E1254E32C-R148-01","REQ-E943956CB73E1254E32C-R148-02","REQ-E943956CB73E1254E32C-R161-01","REQ-E943956CB73E1254E32C-R196-01"]
+test_ids: ["TEST-E943956CB73E1254E32C-A2E94225D0","TEST-E943956CB73E1254E32C-1865E8E7DD","TEST-E943956CB73E1254E32C-7D0995E982","TEST-E943956CB73E1254E32C-R148-01","TEST-E943956CB73E1254E32C-R148-02","TEST-E943956CB73E1254E32C-R161-01","TEST-E943956CB73E1254E32C-R196-01"]
 referenced_requirement_ids: ["F08","F09","F61","F64","P099"]
 prior_document_sha256: "08b31d17f371c7fd26aea07945aa5cfa0333ebea914d581df76b072e5bbd72f6"
 source_revision: "Rev145"
-coverage_status: "R161 D1C-ID1 scoped module reconciliation; D4 design disposition separately recorded"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "9428a414d8b737063d1e3b62cc4dde442cb364cdd7355ea66873606fdc4798b9"
-paired_requirement_tests: [{"requirement":"REQ-E943956CB73E1254E32C-R148-01","test":"TEST-E943956CB73E1254E32C-R148-01","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R148-02","test":"TEST-E943956CB73E1254E32C-R148-02","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R161-01","test":"TEST-E943956CB73E1254E32C-R161-01","status":"NotRun"}]
+prior_msds_document_sha256: "a3b34e5bfa79579ba5b52f029c526ea759238675df2263ce9b475f5388eaac55"
+paired_requirement_tests: [{"requirement":"REQ-E943956CB73E1254E32C-R148-01","test":"TEST-E943956CB73E1254E32C-R148-01","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R148-02","test":"TEST-E943956CB73E1254E32C-R148-02","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R161-01","test":"TEST-E943956CB73E1254E32C-R161-01","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R196-01","test":"TEST-E943956CB73E1254E32C-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 ---
 
 # Rust contract: crates/samueldb-encoding/src/numeric_encoding.rs
@@ -241,3 +242,20 @@ Controlling design references: [65-wal-payload-and-chain-encoding.md](../../../d
 **TEST-E943956CB73E1254E32C-R161-01 (NotRun; verifies REQ-E943956CB73E1254E32C-R161-01).** NotRun: Embed original exact Decimal zero bytes in an admitted row, then provide its place only the 16-byte metadata H=1 fragment. First keeps established CV1 value; second is invalid, no numeric zero or inferred legacy profile.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+Only canonical CV1 tag03 nonnegative bounded metadata Integer reader/writer active in this helper: zero sign 00 with no magnitude; sign01 requires minimal big-endian magnitude nonzero first byte, exact magnitude fit u32 via checked multiply-add; negative sign or alternate zero invalid in selected metadata profile. Wider CV1 numeric or arbitrary precision value route not admitted by this helper (no Numeric direct dependency). A valid metadata UInt u32 is further constrained to u8 major by Protocol-owned schema, not Encoding. Encode zero 03 01 00; positive 1024 03 03 01 04 00; no host-float conversion.
+
+Controlling design references: [encoding.md](../../../docs/implementation/crates/encoding.md) · [22-canonical-value-profile-draft.md](../../../docs/design/22-canonical-value-profile-draft.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md) · [decoder.contract.md](decoder.contract.md) · [encoder.contract.md](encoder.contract.md) · [composite_encoding.contract.md](composite_encoding.contract.md) · [validation.contract.md](validation.contract.md) · [canonical.contract.md](canonical.contract.md) · [numeric_encoding.contract.md](numeric_encoding.contract.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md) · [20-format-and-wire-registries.md](../../../docs/implementation/20-format-and-wire-registries.md).
+
+**REQ-E943956CB73E1254E32C-R196-01.** Bounded metadata Integer helper MUST validate canonical nonnegative tag03 without coercion or narrowing overflow.
+
+**TEST-E943956CB73E1254E32C-R196-01 (NotRun; verifies REQ-E943956CB73E1254E32C-R196-01).** HC0-03: 03 02 00 00 and negative sign invalid, 2^32 fails range before Protocol view; 1024 exact tag03 bytes.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation.
+
+**Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

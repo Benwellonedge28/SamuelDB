@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C472BFFAC5C51142F019"
 title: "Contract: tests/fault/online_index_cutover.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "tests/fault/online_index_cutover.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C472BFFAC5C51142F019-R153-01","REQ-C472BFFAC5C51142F019-R153-02"]
-test_ids: ["TEST-C472BFFAC5C51142F019-17CB705FB6","TEST-C472BFFAC5C51142F019-1E280BA628","TEST-C472BFFAC5C51142F019-F5B96A5FE9","TEST-C472BFFAC5C51142F019-R153-01","TEST-C472BFFAC5C51142F019-R153-02"]
+requirement_ids: ["REQ-C472BFFAC5C51142F019-R153-01","REQ-C472BFFAC5C51142F019-R153-02","REQ-C472BFFAC5C51142F019-R193-01","REQ-C472BFFAC5C51142F019-R197-01","REQ-C472BFFAC5C51142F019-R198-01"]
+test_ids: ["TEST-C472BFFAC5C51142F019-17CB705FB6","TEST-C472BFFAC5C51142F019-1E280BA628","TEST-C472BFFAC5C51142F019-F5B96A5FE9","TEST-C472BFFAC5C51142F019-R153-01","TEST-C472BFFAC5C51142F019-R153-02","TEST-C472BFFAC5C51142F019-R193-01","TEST-C472BFFAC5C51142F019-R197-01","TEST-C472BFFAC5C51142F019-R198-01"]
 referenced_requirement_ids: ["P099"]
 prior_document_sha256: "215cb81c8b2a8ee11658eee3094242b98594d2fe1224f2a7a565878819e5f6a0"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "e53b46ba2249f2670684d6f527321776420a4f1adedea4b526f5f697e6e1250c"
+prior_msds_document_sha256: "73d1991785880472926c6a392786f454e6c7e962c377c23bd72ea151711348c0"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-C472BFFAC5C51142F019-F5B96A5FE9"],"verification":["TEST-C472BFFAC5C51142F019-F5B96A5FE9"]}}
-paired_requirement_tests: [{"requirement":"REQ-C472BFFAC5C51142F019-R153-01","test":"TEST-C472BFFAC5C51142F019-R153-01","status":"NotRun"},{"requirement":"REQ-C472BFFAC5C51142F019-R153-02","test":"TEST-C472BFFAC5C51142F019-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C472BFFAC5C51142F019-R153-01","test":"TEST-C472BFFAC5C51142F019-R153-01","status":"NotRun"},{"requirement":"REQ-C472BFFAC5C51142F019-R153-02","test":"TEST-C472BFFAC5C51142F019-R153-02","status":"NotRun"},{"requirement":"REQ-C472BFFAC5C51142F019-R193-01","test":"TEST-C472BFFAC5C51142F019-R193-01","status":"NotRun"},{"requirement":"REQ-C472BFFAC5C51142F019-R197-01","test":"TEST-C472BFFAC5C51142F019-R197-01","status":"NotRun"},{"requirement":"REQ-C472BFFAC5C51142F019-R198-01","test":"TEST-C472BFFAC5C51142F019-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified P071 commit-aligned capture/activation and stable generation pinning."}
+r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"Owner approval exact private test attachment to approved IX-BTREE-F1. Real commit-aligned P071 capture, physical page update/CAS, root authority, generation pins and quarantine remain independently held. Rust NotRun."}
+approved_design_scopes: ["VERIFY-ONLINE-INDEX-FIXTURE-CUTS: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/fault/online_index_cutover.rs
@@ -211,3 +214,56 @@ Index owner produces candidate evidence; catalog/transaction owner controls visi
 **Open before D4:** Actual P071 target profile, independent authoritative scan and delta/reader ownership instrumentation remain NotRun.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use independent base-plus-change history with exact captured index generation and pinned reader identity. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [208-p071-online-index-qualification.md](../../docs/implementation/208-p071-online-index-qualification.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [420-r089-paired-interface-consistency-review.md](../../docs/implementation/420-r089-paired-interface-consistency-review.md) · [serializable_predicate_fences.contract.md](serializable_predicate_fences.contract.md) · [425-r094-implementation-acceptance-cards.md](../../docs/implementation/425-r094-implementation-acceptance-cards.md) · [430-r099-end-to-end-schedules-round-two.md](../../docs/implementation/430-r099-end-to-end-schedules-round-two.md) · [kv_cas_and_pinned_range.contract.md](../integration/kv_cas_and_pinned_range.contract.md).
+
+**REQ-C472BFFAC5C51142F019-R193-01.** A cutover MUST not promote an index missing any committed delta through its declared watermark.
+
+**TEST-C472BFFAC5C51142F019-R193-01 (NotRun; verifies REQ-C472BFFAC5C51142F019-R193-01).** Base key 1→A followed by committed 2→B before watermark. Candidate omits B: deny activation and preserve old generation. Existing reader pin retains old generation; compare candidate coverage against independent map, not lookup of key 1 alone. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified P071 commit-aligned capture/activation and stable generation pinning..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+One private cfg(test)-only child of crates/samueldb-index-btree/src/lib.rs under exact default-off ix-btree-f1 selected native library/unit invocation, relative path ../../../tests/fault/online_index_cutover.rs resolves to original tests/fault/online_index_cutover.rs. Preserve inline fixtures. No separate Cargo target, dependency or source relocation; no ordinary module or public reexport; verify future compiler unit graph and exact private path. Only same selected semantic role allowed, not feature-union; actual compile and Rust test NotRun.
+
+Use two separately admitted complete original fixture snapshots in approved IX-BTREE-F1. Reference oracle is an independent fixed row identity table, not the provider scan or output. W4 source rows R1:key b,version1; R2:key b,version1; R3:key c,version1. W5 committed delta fixture: R1 key b→d/version2; R2 removed; R3 same key c/version2; W6 independently explicit complete no-effect fixture. Original complete expected new inventory W6 R1:d,v2 and R3:c,v2. Test-only ledger reducer checks contiguous expected W5/W6 complete terminal records by exact ordered IDs, applies one final row change per stable row identity (before identity/version/key matches original fixture, after exact intended record), preserves unchanged key but refreshes version in independently expected truth table, explicit no-effect advances coverage; duplicate equal replay no-op, divergent replay invalid; missing W6 cannot supply complete cut. It does not implement actual online delta capture/publication. Invoke approved B-tree immutable bulk build separately over authoritative supplied complete snapshots W4 and W6, not via a hypothetical live cutover. At each, independent expected table yields exact ordered candidate IDs under key interval [b,e): W4=R1,R2,R3, W6=R3,R1; equality b W4=R1,R2, W6 empty; W6 equality c R3. Compare actual candidate list including original cut/generation witness, not provider-derived expected data. An old independently borrowed immutable W4 stage still reads W4; a W6 query bound to W4 stage refuses before result. Missing W6 terminal, missing R3 from actual W6 input, wrong expected generation or interruption before full result rejects completion. Row-version freshness verified in independent fixture truth/coverage, not claimed as IX-BTREE-F1 provider result field. No live pin or owner CAS, no mutation, no actual P071 requirement approval. Positive test demonstrates complete original-fixture order/set parity across two separately supplied cuts and refusal to treat stale stage as new cut.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [lib.contract.md](../../crates/samueldb-index-btree/src/lib.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-index-btree/Cargo.toml.contract.md) · [208-p071-online-index-qualification.md](../../docs/implementation/208-p071-online-index-qualification.md) · [413-r070-online-index-deltas-and-reader-handoff.md](../../docs/implementation/413-r070-online-index-deltas-and-reader-handoff.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md).
+
+**REQ-C472BFFAC5C51142F019-R197-01.** Online-index verification leaf MUST exercise approved actual complete fixture B-tree retrieval at two independent closed cuts and compare against independent exact committed-delta truth, never claim live cutover.
+
+**TEST-C472BFFAC5C51142F019-R197-01 (NotRun; verifies REQ-C472BFFAC5C51142F019-R197-01).** OI01 W4 range and equality vs W6 exact changed results; OI02 no-effect watermark and refreshed version in oracle; OI03 missing/foreign cut or stale stage fails; no claimed catalog CAS. Actual Rust NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner approval pending; runtime NotRun.
+
+**Remaining gate:** Owner approval exact private test attachment to approved IX-BTREE-F1. Real commit-aligned P071 capture, physical page update/CAS, root authority, generation pins and quarantine remain independently held. Rust NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion tests/fault/online_index_cutover.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): VERIFY-ONLINE-INDEX-FIXTURE-CUTS. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-C472BFFAC5C51142F019-R198-01.** Preserve exact approved role tests/fault/online_index_cutover.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-C472BFFAC5C51142F019-R198-01 (NotRun; verifies REQ-C472BFFAC5C51142F019-R198-01).** RV198-APPROVAL: compare exact tests/fault/online_index_cutover.contract.md membership and scope VERIFY-ONLINE-INDEX-FIXTURE-CUTS with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

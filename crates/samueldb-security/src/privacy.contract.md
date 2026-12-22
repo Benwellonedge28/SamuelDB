@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D39758F14D476F7A005E"
 title: "Rust contract: crates/samueldb-security/src/privacy.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 163
+revision: 8
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-security/src/privacy.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D39758F14D476F7A005E-813FFB0E44","REQ-D39758F14D476F7A005E-6D2BA34116","REQ-D39758F14D476F7A005E-R153-01","REQ-D39758F14D476F7A005E-R153-02","REQ-D39758F14D476F7A005E-R162-01","REQ-D39758F14D476F7A005E-R163-01"]
-test_ids: ["TEST-D39758F14D476F7A005E-A2E94225D0","TEST-D39758F14D476F7A005E-E2DCB101A1","TEST-D39758F14D476F7A005E-374CE85C3B","TEST-D39758F14D476F7A005E-R153-01","TEST-D39758F14D476F7A005E-R153-02","TEST-D39758F14D476F7A005E-R162-01","TEST-D39758F14D476F7A005E-R163-01"]
+requirement_ids: ["REQ-D39758F14D476F7A005E-813FFB0E44","REQ-D39758F14D476F7A005E-6D2BA34116","REQ-D39758F14D476F7A005E-R153-01","REQ-D39758F14D476F7A005E-R153-02","REQ-D39758F14D476F7A005E-R162-01","REQ-D39758F14D476F7A005E-R163-01","REQ-D39758F14D476F7A005E-R193-01","REQ-D39758F14D476F7A005E-R196-01","REQ-D39758F14D476F7A005E-R197-01"]
+test_ids: ["TEST-D39758F14D476F7A005E-A2E94225D0","TEST-D39758F14D476F7A005E-E2DCB101A1","TEST-D39758F14D476F7A005E-374CE85C3B","TEST-D39758F14D476F7A005E-R153-01","TEST-D39758F14D476F7A005E-R153-02","TEST-D39758F14D476F7A005E-R162-01","TEST-D39758F14D476F7A005E-R163-01","TEST-D39758F14D476F7A005E-R193-01","TEST-D39758F14D476F7A005E-R196-01","TEST-D39758F14D476F7A005E-R197-01"]
 referenced_requirement_ids: ["F21","F22","F23","F70","P099"]
 prior_document_sha256: "6af2e3edf14d945c3c990d0a7d2f80e52a75575379b79720038dbbf985b4e0f5"
 source_revision: "Rev145"
-coverage_status: "R163 protected security/authority candidate reconciliation; exact composition and provider gate pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "4ddeb289fe0816083c6da66bf274478d099558f7f371cbff769f8d310b8d42e0"
+prior_msds_document_sha256: "e378625b4f8c0c870bc8ad27b71ad0fa37410a8e22a492835b32f2981d820320"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-D39758F14D476F7A005E-813FFB0E44","REQ-D39758F14D476F7A005E-6D2BA34116"],"dependency":["TEST-D39758F14D476F7A005E-374CE85C3B"],"verification":["TEST-D39758F14D476F7A005E-374CE85C3B"]}}
-paired_requirement_tests: [{"requirement":"REQ-D39758F14D476F7A005E-R153-01","test":"TEST-D39758F14D476F7A005E-R153-01","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R153-02","test":"TEST-D39758F14D476F7A005E-R153-02","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R162-01","test":"TEST-D39758F14D476F7A005E-R162-01","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R163-01","test":"TEST-D39758F14D476F7A005E-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D39758F14D476F7A005E-R153-01","test":"TEST-D39758F14D476F7A005E-R153-01","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R153-02","test":"TEST-D39758F14D476F7A005E-R153-02","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R162-01","test":"TEST-D39758F14D476F7A005E-R162-01","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R163-01","test":"TEST-D39758F14D476F7A005E-R163-01","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R193-01","test":"TEST-D39758F14D476F7A005E-R193-01","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R196-01","test":"TEST-D39758F14D476F7A005E-R196-01","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R197-01","test":"TEST-D39758F14D476F7A005E-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact privacy mechanism, derivative policy and release interface."}
+r196_review: {"disposition":"SEC1-LOCAL-CUSTODY scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
+approved_design_scopes: ["SEC1-LOCAL-CUSTODY: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-security/src/privacy.rs
@@ -260,3 +263,54 @@ Controlling design references: [168-p1r1-protected-object-format.md](../../../do
 **TEST-D39758F14D476F7A005E-R163-01 (NotRun; verifies REQ-D39758F14D476F7A005E-R163-01).** NotRun: All archive members validate but one unauthorised projection path asks for a secondary recipient. No partial intermediate, member identity or later receipt leaks to that recipient.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Separate private verification/materialization and public exposure decision: admitted derivative scope includes exact purpose, recipient, source cut and allowed projection. Keep counts, provenance and identifiers for out-of-scope portions private even if digest verified; failure exposes only owner's permitted error projection.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [evidence_scope.contract.md](../../samueldb-governance/src/evidence_scope.contract.md) · [private_releases.contract.md](../../samueldb-governance/src/private_releases.contract.md).
+
+**REQ-D39758F14D476F7A005E-R193-01.** Private full verification must not widen derivative release metadata or authority.
+
+**TEST-D39758F14D476F7A005E-R193-01 (NotRun; verifies REQ-D39758F14D476F7A005E-R193-01).** Verified derivative includes permitted rows and restricted later record. Authorized recipient receives only permitted projection/metadata; substituting recipient or purpose before release refuses with no later-record indication.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact privacy mechanism, derivative policy and release interface..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Own exact derivative eligibility comparison on immutable full source Basis + projection_id and independently observed source and recipient authorization facts. Both must be positive, current and exact. Unknown/missing ⇒ Unresolved; mismatched or false ⇒ Denied with no data/projection payload. CandidateEligible is local private proposal, not actual privacy transformation, anonymous guarantee or release. Explicit negative or mismatch has priority over missing/unknown evidence; otherwise missing/unknown is unresolved. No partial output.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [policy_admin.contract.md](policy_admin.contract.md) · [policy_fence.contract.md](policy_fence.contract.md) · [share_grant.contract.md](share_grant.contract.md) · [retention.contract.md](retention.contract.md) · [audit.contract.md](audit.contract.md) · [lib.contract.md](lib.contract.md) · [174-auth1-live-revocation-and-publication.md](../../../docs/implementation/174-auth1-live-revocation-and-publication.md) · [172-auth1-permission-and-policy-decision.md](../../../docs/implementation/172-auth1-permission-and-policy-decision.md) · [309-governance-publication-fence-reconciliation.md](../../../docs/implementation/309-governance-publication-fence-reconciliation.md) · [286-p048-signed-audit-records.md](../../../docs/implementation/286-p048-signed-audit-records.md).
+
+**REQ-D39758F14D476F7A005E-R196-01.** SEC1 privacy MUST preserve distinct source and recipient rights and require exact projection identity before candidate.
+
+**TEST-D39758F14D476F7A005E-R196-01 (NotRun; verifies REQ-D39758F14D476F7A005E-R196-01).** SEC1-P: exact source positive + recipient unknown ⇒ Unresolved; recipient=B substituted under A record ⇒ Denied; both exact positive and projection matches ⇒ CandidateEligible only, zero data output.
+
+**Design handoff disposition:** SEC1-LOCAL-CUSTODY scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-security/src/privacy.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): SEC1-LOCAL-CUSTODY. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-D39758F14D476F7A005E-R197-01.** Preserve exact approved role crates/samueldb-security/src/privacy.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-D39758F14D476F7A005E-R197-01 (NotRun; verifies REQ-D39758F14D476F7A005E-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-security/src/privacy.contract.md membership and scope SEC1-LOCAL-CUSTODY with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

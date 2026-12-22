@@ -3,8 +3,8 @@ document_id: "SDB-DOC-4D2E4A2B8FEA4485DB19"
 title: "P061 · Rust SDK lifecycle and concurrency (RSDK-LIFE1)"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 197
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/289-p061-rust-sdk-lifecycle"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: ["TEST-4D2E4A2B8FEA4485DB19-EF2CBE70A6"]
+requirement_ids: ["REQ-4D2E4A2B8FEA4485DB19-R197-01"]
+test_ids: ["TEST-4D2E4A2B8FEA4485DB19-EF2CBE70A6","TEST-4D2E4A2B8FEA4485DB19-R197-01"]
 referenced_requirement_ids: ["F25","P061"]
 prior_document_sha256: "6b486f354fcf3f2e79c155c07259b5db549faceaa38b385edcb21665d542b622"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "d2fcab7a5e6f01f025865b070543e69dab10163ac18247d511e598d82500b45a"
+prior_msds_document_sha256: "265972aba33001ab9a98ecb0725d9b1918732d2762c757eda48db4213834bd23"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements","dependency","failure"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["TEST-4D2E4A2B8FEA4485DB19-EF2CBE70A6"],"verification":["TEST-4D2E4A2B8FEA4485DB19-EF2CBE70A6"]}}
+paired_requirement_tests: [{"requirement":"REQ-4D2E4A2B8FEA4485DB19-R197-01","test":"TEST-4D2E4A2B8FEA4485DB19-R197-01","status":"NotRun"}]
+r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of exact native local Rust SDK public wrapper and separately selected same-owner compatibility verification target; no remote/W1/durable/cross-language SDK claim."}
 ---
 
 # P061 · Rust SDK lifecycle and concurrency (RSDK-LIFE1)
@@ -110,3 +112,25 @@ Open evidence-location review: requirements, dependency, failure. A missing inde
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 197 — Candidate design closure
+
+### RSDK-LOCAL1: true local typed Rust SDK wrapper and compatibility verification cell
+The existing SDK may support embedded and negotiated remote clients independently, but this first selected local facet uses only real native G1-V Core public typed handle wrappers. No W1 auth, Session, transport request ID, network, server, pool, implicit storage open, callback, async or durable outcome key available. Positive scope has real owner types and actual lifecycle, not Rust SDK facade with hardcoded responses. Host creates its actual qualified EnginePort adapter over real memory provider using approved G1-V owner composition seam; SDK cannot create a qualified port, provider proof, local identity or permit, and never imports concrete transaction/store implementation. Existing qualified explicit synthetic local profile only.
+Proposed exact Rust responsibility signatures (abstract design labels): LocalDb<'h,P:Core::EnginePort> owns moved opaque Core::DatabaseHandle<'h,P>. OpenLocal(ValidatedOpenContext, QualifiedPort<'h,P>, owned RequestGrant) calls existing explicit Core OpenVolatile, returning LocalDb + owner EffectiveProfile and SnapshotStamp or original G1vError. Alternatively WrapLocal takes moved already owner-admitted DatabaseHandle, no raw identity/permit or caller-set ready flag; wrapper cannot reopen or duplicate instance. Store and pass associated owner types, never clone private token, convert values to float, reshape Decimal/Rational or serialize as JSON. LocalRead<'db,'h,P> borrows LocalDb and owns original Core ReadTxn; LocalWrite owns original Core WriteTxn under mutable ownership. BeginRead(&LocalDb, ReadMode, owned grant) and BeginWrite(&LocalDb, owned grant) invoke Core unchanged, return wrappers with same lifetime/authority. Read(&LocalRead, P::ReadRequest, owned grant) returns exact P::ReadResult; write(&mut LocalWrite, P::WriteRequest, grant) invokes exact owner capability, not second storage or model. No SDK authority beyond Core/EnginePort. End consumes LocalRead and explicitly delegates owner cleanup; Commit consumes LocalWrite, returns P::VolatileCommit or original typed failure, with internal owner obligations maintained on failure; Abort consumes wrapper through exact owner API. No durable receipt or replay entry exists. Public Close(&LocalDb, Deadline) delegates Core fence immediately and retains original handle for cleanup-only continuation on DrainIncomplete; no new open or false success after unresolved cleanup. Drop invokes existing bounded no-panic Core fallback only; no hidden I/O, blocking transport or new allocation. Owned result remains original owner storage/charge and can outlive read only where genuine owner result allows it; caller releases exactly once. No invented wrapper for values, No unsafe code, no raw token extraction/Any/downcast.
+SDK exact normal graph and separate compatibility target defined below. Compatibility verification compares actual native Core vs local wrapper route, not displays or two fabricated results. Host creates two independently admitted private G1-V stores using same transaction-owned adapter type. Each independently creates typed KV (Integer→Integer) in own Write, Put key7=9007199254740993 in separate Write, commits local frontiers 1 and 2. Native route Core Get and SDK route exact same Model-owned typed Get request, actual Found of exact Integer >2^53, independent absent key8 yields NotFound. Independently compare canonical typed value against numeric owner exact integer expected, not string equality. Reuse same scoped owner grants structure but separate real instances; no forwarding opaque ID from A to B. For SDK wrapper mutation commit/error, assert same owner CommittedVolatile frontier and no durable outcome. Verify older wrappers/foreign tokens rejected or unavailable, second writer Busy with first still active, cancellation/denied scope before output observed separately, release original read/write/result and close successfully. Error or cleanup interruption never turns unknown effect into successful retry or fallback. All exact public owner APIs and selected graph tests NotRun.
+New independent proposed package name samueldb-sdk-rust, library target samueldb_sdk_rust existing sdks/rust/src/lib.rs, local-only selector rsdk-local1 default off; direct normal edges only samueldb-core/g1-v and samueldb-error/g1-v defaults off. Core transitive Resource and Registry, Registry→Resource/Error, Resource→Error, Error→none. No direct concrete provider/transaction/storage/Model/Types or Client/Protocol packages in SDK normal closure. Exact selected normal SDK facet roles: 11 Core+7 Registry+8 Resource+7 Error=33 plus SDK lib=34. Actual host must independently select public concrete G1-V owner adapter. x86_64-unknown-linux-gnu host/target, edition2021, resolver2, Rust/Cargo1.97.1 proposed; default features disabled, no external/dev/build/proc-macro dependency unless exactly stated, no actual build.
+Separate explicit sdk_compatibility integration target declared once in sdks/rust/Cargo.toml: ../../tests/integration/sdk_compatibility.rs, required rsdk-local1 and distinct sdk-local-verify selection; normal SDK graph unchanged, exact dev-only host owner edges registry, resource, transaction, storage-memory, types, numeric, model, schema, security all g1-v defaults off (Core/Error already normal). Do not put provider/testkit normal SDK edge; no Testkit dependency needed; dev host reaches same complete 135 G1-V normal companion roles, plus SDK lib, test source =137 selected role paths. No external/build/proc macro or extra test target; no all-features. x86_64-unknown-linux-gnu host/target, edition2021, resolver2, Rust/Cargo1.97.1 proposed; default features disabled, no external/dev/build/proc-macro dependency unless exactly stated, no actual build.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [lib.contract.md](../../sdks/rust/src/lib.contract.md) · [sdk_compatibility.contract.md](../../tests/integration/sdk_compatibility.contract.md) · [Cargo.toml.contract.md](../../sdks/rust/Cargo.toml.contract.md) · [database.contract.md](../../crates/samueldb-core/src/database.contract.md) · [lib.contract.md](../../crates/samueldb-core/src/lib.contract.md) · [model.contract.md](../../crates/samueldb-model/src/model.contract.md) · [transaction.contract.md](../../crates/samueldb-transaction/src/transaction.contract.md) · [85-g1v-embedded-api-and-snapshots.md](85-g1v-embedded-api-and-snapshots.md) · [client.md](crates/client.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md).
+
+**REQ-4D2E4A2B8FEA4485DB19-R197-01.** Native Rust SDK MUST preserve public Core/Transaction owner typed carrier identity, real lifecycle and resource custody without parallel storage, transport or false durable outcomes.
+
+**TEST-4D2E4A2B8FEA4485DB19-R197-01 (NotRun; verifies REQ-4D2E4A2B8FEA4485DB19-R197-01).** SK-01–06 actual native/local SDK typed parity, absence, scope, mutation receipt/Busy, cleanup/close and selected graph; no runtime tests run.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; no wider readiness; NotRun.
+
+**Remaining gate:** Owner approval of exact native local Rust SDK public wrapper and separately selected same-owner compatibility verification target; no remote/W1/durable/cross-language SDK claim..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

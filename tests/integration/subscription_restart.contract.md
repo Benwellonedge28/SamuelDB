@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C603AD8F8CAD0B51CD1F"
 title: "Contract: tests/integration/subscription_restart.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/subscription_restart.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C603AD8F8CAD0B51CD1F-R154-01","REQ-C603AD8F8CAD0B51CD1F-R154-02"]
-test_ids: ["TEST-C603AD8F8CAD0B51CD1F-5396811B67","TEST-C603AD8F8CAD0B51CD1F-0DE88809FB","TEST-C603AD8F8CAD0B51CD1F-R154-01","TEST-C603AD8F8CAD0B51CD1F-R154-02"]
+requirement_ids: ["REQ-C603AD8F8CAD0B51CD1F-R154-01","REQ-C603AD8F8CAD0B51CD1F-R154-02","REQ-C603AD8F8CAD0B51CD1F-R193-01","REQ-C603AD8F8CAD0B51CD1F-R196-01","REQ-C603AD8F8CAD0B51CD1F-R197-01"]
+test_ids: ["TEST-C603AD8F8CAD0B51CD1F-5396811B67","TEST-C603AD8F8CAD0B51CD1F-0DE88809FB","TEST-C603AD8F8CAD0B51CD1F-R154-01","TEST-C603AD8F8CAD0B51CD1F-R154-02","TEST-C603AD8F8CAD0B51CD1F-R193-01","TEST-C603AD8F8CAD0B51CD1F-R196-01","TEST-C603AD8F8CAD0B51CD1F-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "9728be2a92f67b1505ac64a1d59919927f14d880aee9f16e68ffe8fcc5a7adcf"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "397204ad6aecfe617c536a6513e8ddce2b2c52d2b6f875ef63c251b06346f7ad"
+prior_msds_document_sha256: "aa407b80794a351cf02ed5e014c7026a24091a4cdc60a6a91a454f9942dfea7e"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-C603AD8F8CAD0B51CD1F-0DE88809FB"],"verification":["TEST-C603AD8F8CAD0B51CD1F-0DE88809FB"]}}
-paired_requirement_tests: [{"requirement":"REQ-C603AD8F8CAD0B51CD1F-R154-01","test":"TEST-C603AD8F8CAD0B51CD1F-R154-01","status":"NotRun"},{"requirement":"REQ-C603AD8F8CAD0B51CD1F-R154-02","test":"TEST-C603AD8F8CAD0B51CD1F-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C603AD8F8CAD0B51CD1F-R154-01","test":"TEST-C603AD8F8CAD0B51CD1F-R154-01","status":"NotRun"},{"requirement":"REQ-C603AD8F8CAD0B51CD1F-R154-02","test":"TEST-C603AD8F8CAD0B51CD1F-R154-02","status":"NotRun"},{"requirement":"REQ-C603AD8F8CAD0B51CD1F-R193-01","test":"TEST-C603AD8F8CAD0B51CD1F-R193-01","status":"NotRun"},{"requirement":"REQ-C603AD8F8CAD0B51CD1F-R196-01","test":"TEST-C603AD8F8CAD0B51CD1F-R196-01","status":"NotRun"},{"requirement":"REQ-C603AD8F8CAD0B51CD1F-R197-01","test":"TEST-C603AD8F8CAD0B51CD1F-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"SDL-STREAM2 independent source/retention proof, durable checkpoint and authorization."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"actual durable checkpoint/session/restart provider held."}
+approved_design_scopes: ["VERIFY-SUBSCRIPTION_RESTART: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/subscription_restart.rs
@@ -203,3 +206,54 @@ Reference history oracle does not prove runtime subscription or source authority
 **Open before D4:** Actual durable ACK, exclusive leases and history coverage tests remain unexecuted.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use sealed ordered event history and independently stored checkpoint/ack evidence; checkpoint bound to original source incarnation. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [128-sdl-stream2-restart-resume.md](../../docs/implementation/128-sdl-stream2-restart-resume.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [423-r092-paired-admission-and-retirement-review.md](../../docs/implementation/423-r092-paired-admission-and-retirement-review.md) · [operational_interfaces.contract.md](operational_interfaces.contract.md) · [425-r094-implementation-acceptance-cards.md](../../docs/implementation/425-r094-implementation-acceptance-cards.md) · [432-r101-end-to-end-schedules-round-four.md](../../docs/implementation/432-r101-end-to-end-schedules-round-four.md) · [fixtures.contract.md](../../crates/samueldb-testkit/src/fixtures.contract.md) · [transaction_atomicity.contract.md](transaction_atomicity.contract.md).
+
+**REQ-C603AD8F8CAD0B51CD1F-R193-01.** Lost ACK MUST not advance beyond the last proved durable checkpoint or fork source authority.
+
+**TEST-C603AD8F8CAD0B51CD1F-R193-01 (NotRun; verifies REQ-C603AD8F8CAD0B51CD1F-R193-01).** Emit events IDs 1,2,3; checkpoint 1 durable, ACK for 2 lost. Restart original source, replay according to contract permitting duplicates from 2 but no skipped 3, consumer dedup by ID. Changed source incarnation/retained history gap cannot claim complete continuation. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** SDL-STREAM2 independent source/retention proof, durable checkpoint and authorization..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+STREAM1-STEP0 fixed synthetic resume/checkpoint protocol, not durable subscription restart service. New independently proposed verification-only attachment: existing source tests/integration/subscription_restart.rs as one private child module of crates/samueldb-stream/src/restart_resume.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector stream1-step0-reference (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/integration/subscription_restart.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-stream/Cargo.toml.contract.md) · [restart_resume.contract.md](../../crates/samueldb-stream/src/restart_resume.contract.md) · [126-sdl-stream1-credit-resume-and-gaps.md](../../docs/implementation/126-sdl-stream1-credit-resume-and-gaps.md).
+
+**REQ-C603AD8F8CAD0B51CD1F-R196-01.** Matching scope/cut/checkpoint MUST create resume candidate only; stale/foreign/gap cannot claim completeness.
+
+**TEST-C603AD8F8CAD0B51CD1F-R196-01 (NotRun; verifies REQ-C603AD8F8CAD0B51CD1F-R196-01).** NotRun: ST0-04 frontier40, outstanding B(40→41) delivered, lease closes; exact same process/scope reattach with lease+1 and retained coverage gives frontier40 credits0, new receipt same BatchID, old ACK refuses. Changed source/incarnation or missing coverage refuses/gap not NOW. Independent frontier/receipt/credit, no source I/O. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** actual durable checkpoint/session/restart provider held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/subscription_restart.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-SUBSCRIPTION_RESTART. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-C603AD8F8CAD0B51CD1F-R197-01.** Preserve exact approved role tests/integration/subscription_restart.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-C603AD8F8CAD0B51CD1F-R197-01 (NotRun; verifies REQ-C603AD8F8CAD0B51CD1F-R197-01).** RV197-APPROVAL: compare exact tests/integration/subscription_restart.contract.md membership and scope VERIFY-SUBSCRIPTION_RESTART with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

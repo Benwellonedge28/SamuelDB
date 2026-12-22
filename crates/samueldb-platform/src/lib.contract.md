@@ -3,8 +3,8 @@ document_id: "SDB-DOC-327FCE96BFB73EF300DF"
 title: "Rust contract: crates/samueldb-platform/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 160
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-platform/src/lib.rs"
@@ -15,17 +15,18 @@ parent_contract: "docs/implementation/crates/platform.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-327FCE96BFB73EF300DF-813FFB0E44","REQ-327FCE96BFB73EF300DF-6D2BA34116","REQ-327FCE96BFB73EF300DF-R153-01","REQ-327FCE96BFB73EF300DF-R153-02"]
-test_ids: ["TEST-327FCE96BFB73EF300DF-A2E94225D0","TEST-327FCE96BFB73EF300DF-55116AEEF9","TEST-327FCE96BFB73EF300DF-83E15902D6","TEST-327FCE96BFB73EF300DF-R153-01","TEST-327FCE96BFB73EF300DF-R153-02"]
+requirement_ids: ["REQ-327FCE96BFB73EF300DF-813FFB0E44","REQ-327FCE96BFB73EF300DF-6D2BA34116","REQ-327FCE96BFB73EF300DF-R153-01","REQ-327FCE96BFB73EF300DF-R153-02","REQ-327FCE96BFB73EF300DF-R196-01"]
+test_ids: ["TEST-327FCE96BFB73EF300DF-A2E94225D0","TEST-327FCE96BFB73EF300DF-55116AEEF9","TEST-327FCE96BFB73EF300DF-83E15902D6","TEST-327FCE96BFB73EF300DF-R153-01","TEST-327FCE96BFB73EF300DF-R153-02","TEST-327FCE96BFB73EF300DF-R196-01"]
 referenced_requirement_ids: ["F03","F20","F50","F79"]
 prior_document_sha256: "4683b5e2b541d38bcd77724aa53dd0cbf03c2e0576cad31662b124eb5e13a9f8"
 source_revision: "Rev145"
-coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "eb456b5de5d36929c4e53acbad346830c1915ebde382d49d2d414bb6379ca72b"
+prior_msds_document_sha256: "3ea3bbb9f832209e8231ea738448873f2a74d72d5bb487a52ee85a5b7f6c55d8"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-327FCE96BFB73EF300DF-813FFB0E44","REQ-327FCE96BFB73EF300DF-6D2BA34116"],"dependency":["TEST-327FCE96BFB73EF300DF-83E15902D6"],"verification":["TEST-327FCE96BFB73EF300DF-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-327FCE96BFB73EF300DF-R153-01","test":"TEST-327FCE96BFB73EF300DF-R153-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R153-02","test":"TEST-327FCE96BFB73EF300DF-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-327FCE96BFB73EF300DF-R153-01","test":"TEST-327FCE96BFB73EF300DF-R153-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R153-02","test":"TEST-327FCE96BFB73EF300DF-R153-02","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R196-01","test":"TEST-327FCE96BFB73EF300DF-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"PLAT0-QUALIFIED-METADATA scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
 # Rust contract: crates/samueldb-platform/src/lib.rs
@@ -244,3 +245,20 @@ The exact scoped mode3 library source module set (relative to src, all existing 
 Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [capabilities.contract.md](capabilities.contract.md) · [filesystem.contract.md](filesystem.contract.md) · [memory.contract.md](memory.contract.md) · [memory_provider.contract.md](memory_provider.contract.md) · [platform.contract.md](platform.contract.md) · [provider.contract.md](provider.contract.md).
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+PLAT0 root exposes only bounded private context selectors, parity observation/proposal and exclusive local metadata channel state. No capabilities/provider/network handles or actual device calls; platform base and protected paths remain separate.
+
+Controlling design references: [platform.md](../../../docs/implementation/crates/platform.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [processor.contract.md](processor.contract.md) · [accelerator.contract.md](accelerator.contract.md) · [network.contract.md](network.contract.md) · [268-p010-precision-hardware-parity.md](../../../docs/implementation/268-p010-precision-hardware-parity.md) · [196-sdk-opaque-operation-and-reconnect.md](../../../docs/implementation/196-sdk-opaque-operation-and-reconnect.md).
+
+**REQ-327FCE96BFB73EF300DF-R196-01.** PLAT0 façade MUST distinguish inspected qualification/credit from live host primitive binding.
+
+**TEST-327FCE96BFB73EF300DF-R196-01 (NotRun; verifies REQ-327FCE96BFB73EF300DF-R196-01).** PLAT0-LIB: successful parity comparator and credit send do not open actual socket or execute kernel; no conversion to host capabilities.
+
+**Design handoff disposition:** PLAT0-QUALIFIED-METADATA scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

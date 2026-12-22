@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E7807FED853711B74186"
 title: "Contract: crates/samueldb-archive-format/src/error.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 173
+revision: 8
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-archive-format/src/error.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/archive-format.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E7807FED853711B74186-R153-01","REQ-E7807FED853711B74186-R153-02","REQ-E7807FED853711B74186-R167-01","REQ-E7807FED853711B74186-R173-01"]
-test_ids: ["TEST-E7807FED853711B74186-CA0B7888D9","TEST-E7807FED853711B74186-9F9797D6C9","TEST-E7807FED853711B74186-R153-01","TEST-E7807FED853711B74186-R153-02","TEST-E7807FED853711B74186-R167-01","TEST-E7807FED853711B74186-R173-01"]
+requirement_ids: ["REQ-E7807FED853711B74186-R153-01","REQ-E7807FED853711B74186-R153-02","REQ-E7807FED853711B74186-R167-01","REQ-E7807FED853711B74186-R173-01","REQ-E7807FED853711B74186-R193-01","REQ-E7807FED853711B74186-R196-01","REQ-E7807FED853711B74186-R197-01"]
+test_ids: ["TEST-E7807FED853711B74186-CA0B7888D9","TEST-E7807FED853711B74186-9F9797D6C9","TEST-E7807FED853711B74186-R153-01","TEST-E7807FED853711B74186-R153-02","TEST-E7807FED853711B74186-R167-01","TEST-E7807FED853711B74186-R173-01","TEST-E7807FED853711B74186-R193-01","TEST-E7807FED853711B74186-R196-01","TEST-E7807FED853711B74186-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "4bb99a0a55d5c3322cbf11d3f49a2323c2df0f7114f7f3600a7d49f19a598e20"
 source_revision: "Rev145"
-coverage_status: "R173 AP1 structural verification and closed-scope evidence; exact wire/build registry held"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "186397a6c73c7b91c0cf93c5be8ae2f15d3d5299a1c9bbd5424a656337b4b078"
+prior_msds_document_sha256: "f1387ca2fd4c11ab9f36073519d0655a58d0b5d082af7ea4cdd28aeee9aa0df5"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-E7807FED853711B74186-9F9797D6C9"],"verification":["TEST-E7807FED853711B74186-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-E7807FED853711B74186-R153-01","test":"TEST-E7807FED853711B74186-R153-01","status":"NotRun"},{"requirement":"REQ-E7807FED853711B74186-R153-02","test":"TEST-E7807FED853711B74186-R153-02","status":"NotRun"},{"requirement":"REQ-E7807FED853711B74186-R167-01","test":"TEST-E7807FED853711B74186-R167-01","status":"NotRun"},{"requirement":"REQ-E7807FED853711B74186-R173-01","test":"TEST-E7807FED853711B74186-R173-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E7807FED853711B74186-R153-01","test":"TEST-E7807FED853711B74186-R153-01","status":"NotRun"},{"requirement":"REQ-E7807FED853711B74186-R153-02","test":"TEST-E7807FED853711B74186-R153-02","status":"NotRun"},{"requirement":"REQ-E7807FED853711B74186-R167-01","test":"TEST-E7807FED853711B74186-R167-01","status":"NotRun"},{"requirement":"REQ-E7807FED853711B74186-R173-01","test":"TEST-E7807FED853711B74186-R173-01","status":"NotRun"},{"requirement":"REQ-E7807FED853711B74186-R193-01","test":"TEST-E7807FED853711B74186-R193-01","status":"NotRun"},{"requirement":"REQ-E7807FED853711B74186-R196-01","test":"TEST-E7807FED853711B74186-R196-01","status":"NotRun"},{"requirement":"REQ-E7807FED853711B74186-R197-01","test":"TEST-E7807FED853711B74186-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Public AP1 exact registered literal/member schemas, container, logical root and authority coverage remain unresolved. Private U1-F is not this crate activation."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Scope proposal approval needed for AP1-S1 companion-only unsigned structural registry and separately proposed Encoding stored-byte digest adapter. No public wire deployment/typed root/signature/trust/restore/live provider qualified."}
+approved_design_scopes: ["AP1-S1: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-archive-format/src/error.rs
@@ -232,3 +235,54 @@ Controlling design references: [25-independent-archive-reader.md](../../../docs/
 **TEST-E7807FED853711B74186-R173-01 (NotRun; verifies REQ-E7807FED853711B74186-R173-01).** NotRun: Compare unselected registry to truncated independently admitted member and to clean structure with incomplete history or unavailable external trust. Each preserves decisive phase, never completes later checks by default; redact a private locator even with unlimited diagnostic budget.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Error projection is subordinate to the selected verifier authority. Preserve reached phase and settled disposition without raw manifest keys, offsets that disclose unauthorized layout or object content. A caller-visible report sink error is independently represented and cannot cause a structural invalidity. An unadmitted scope must not leak whether a named role exists; use only the authorized failure classification.
+
+Controlling design references: [archive-format.md](../../../docs/implementation/crates/archive-format.md) · [25-independent-archive-reader.md](../../../docs/implementation/25-independent-archive-reader.md) · [27-portability-conformance-and-vectors.md](../../../docs/implementation/27-portability-conformance-and-vectors.md) · [mod.contract.md](ap1/verify/mod.contract.md) · [diagnostic.contract.md](../../samueldb-error/src/diagnostic.contract.md).
+
+**REQ-E7807FED853711B74186-R193-01.** Archive error projection MUST NOT reveal member existence through unauthorized lookup errors, nor overwrite a settled verification fact after report failure.
+
+**TEST-E7807FED853711B74186-R193-01 (NotRun; verifies REQ-E7807FED853711B74186-R193-01).** Supply unadmitted scope for both present and absent synthetic role names and compare allowed diagnostic fields, then settle an independently admitted structural result and fail its report sink. No role-specific disclosure or reclassification to Invalid.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Public AP1 exact registered literal/member schemas, container, logical root and authority coverage remain unresolved. Private U1-F is not this crate activation..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Private structural status partitions: admission/independent context mismatch Refused; established selected framing/namespace/digest mismatch Invalid; recognized but unselected edition/capability Unsupported; missing budget/closure/context observations Indeterminate. Cancellation winner suppresses archive-derived status entirely; delivery failure independently recorded, no reclassification. Redacted fixed stage/status enums and independently authorized correlation handle only; no raw keys/names/ordinals/payload, digest, path, scope identities or trust inferred from input. No public numeric status or Error wire assignment. Reached scope refusal does not reveal member existence. Existing Error authority owns typed failure categories; this leaf projects exact allowed reason after selected composition.
+
+Controlling design references: [archive-format.md](../../../docs/implementation/crates/archive-format.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [25-independent-archive-reader.md](../../../docs/implementation/25-independent-archive-reader.md) · [mod.contract.md](ap1/verify/mod.contract.md) · [diagnostic.contract.md](../../samueldb-error/src/diagnostic.contract.md).
+
+**REQ-E7807FED853711B74186-R196-01.** Archive error projection MUST positively distinguish selected conclusively observed defects from unselected/indeterminate or redacted scope refusal and separate delivery.
+
+**TEST-E7807FED853711B74186-R196-01 (NotRun; verifies REQ-E7807FED853711B74186-R196-01).** AS-06: same unsigned malformed fixture unauthorized vs authorized comparison; unauthorized generic Refused without member existence, authorized reached malformed Invalid; failing report sink preserves settled Invalid. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Scope proposal approval needed for AP1-S1 companion-only unsigned structural registry and separately proposed Encoding stored-byte digest adapter. No public wire deployment/typed root/signature/trust/restore/live provider qualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-archive-format/src/error.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): AP1-S1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [archive-format.md](../../../docs/implementation/crates/archive-format.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-E7807FED853711B74186-R197-01.** Preserve exact approved role crates/samueldb-archive-format/src/error.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-E7807FED853711B74186-R197-01 (NotRun; verifies REQ-E7807FED853711B74186-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-archive-format/src/error.contract.md membership and scope AP1-S1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

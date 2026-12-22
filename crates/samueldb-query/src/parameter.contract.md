@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F25DCB46D9EB6FEBBF98"
 title: "Rust contract: crates/samueldb-query/src/parameter.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 10
-package_revision: 192
+revision: 11
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/parameter.rs"
@@ -15,18 +15,19 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F25DCB46D9EB6FEBBF98-813FFB0E44","REQ-F25DCB46D9EB6FEBBF98-6D2BA34116","REQ-F25DCB46D9EB6FEBBF98-R153-01","REQ-F25DCB46D9EB6FEBBF98-R153-02","REQ-F25DCB46D9EB6FEBBF98-R164-01","REQ-F25DCB46D9EB6FEBBF98-R165-01","REQ-F25DCB46D9EB6FEBBF98-R168-01","REQ-F25DCB46D9EB6FEBBF98-R169-01","REQ-F25DCB46D9EB6FEBBF98-R170-01","REQ-F25DCB46D9EB6FEBBF98-R171-01","REQ-F25DCB46D9EB6FEBBF98-R192-01"]
-test_ids: ["TEST-F25DCB46D9EB6FEBBF98-A2E94225D0","TEST-F25DCB46D9EB6FEBBF98-53324E2052","TEST-F25DCB46D9EB6FEBBF98-F6E841C861","TEST-F25DCB46D9EB6FEBBF98-R153-01","TEST-F25DCB46D9EB6FEBBF98-R153-02","TEST-F25DCB46D9EB6FEBBF98-R164-01","TEST-F25DCB46D9EB6FEBBF98-R165-01","TEST-F25DCB46D9EB6FEBBF98-R168-01","TEST-F25DCB46D9EB6FEBBF98-R169-01","TEST-F25DCB46D9EB6FEBBF98-R170-01","TEST-F25DCB46D9EB6FEBBF98-R171-01","TEST-F25DCB46D9EB6FEBBF98-R192-01"]
+requirement_ids: ["REQ-F25DCB46D9EB6FEBBF98-813FFB0E44","REQ-F25DCB46D9EB6FEBBF98-6D2BA34116","REQ-F25DCB46D9EB6FEBBF98-R153-01","REQ-F25DCB46D9EB6FEBBF98-R153-02","REQ-F25DCB46D9EB6FEBBF98-R164-01","REQ-F25DCB46D9EB6FEBBF98-R165-01","REQ-F25DCB46D9EB6FEBBF98-R168-01","REQ-F25DCB46D9EB6FEBBF98-R169-01","REQ-F25DCB46D9EB6FEBBF98-R170-01","REQ-F25DCB46D9EB6FEBBF98-R171-01","REQ-F25DCB46D9EB6FEBBF98-R192-01","REQ-F25DCB46D9EB6FEBBF98-R194-01"]
+test_ids: ["TEST-F25DCB46D9EB6FEBBF98-A2E94225D0","TEST-F25DCB46D9EB6FEBBF98-53324E2052","TEST-F25DCB46D9EB6FEBBF98-F6E841C861","TEST-F25DCB46D9EB6FEBBF98-R153-01","TEST-F25DCB46D9EB6FEBBF98-R153-02","TEST-F25DCB46D9EB6FEBBF98-R164-01","TEST-F25DCB46D9EB6FEBBF98-R165-01","TEST-F25DCB46D9EB6FEBBF98-R168-01","TEST-F25DCB46D9EB6FEBBF98-R169-01","TEST-F25DCB46D9EB6FEBBF98-R170-01","TEST-F25DCB46D9EB6FEBBF98-R171-01","TEST-F25DCB46D9EB6FEBBF98-R192-01","TEST-F25DCB46D9EB6FEBBF98-R194-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
 prior_document_sha256: "87beec249eef36f59f37aab3b846fefacd028fbf5e9a15fd8fa1d043af136ebc"
 source_revision: "Rev145"
-coverage_status: "Q0-ORDER1 approved design scope; no activation"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "7ddd5bcaea1b994041918c42542be9425d5cdb54107ed122560cef7a1a7f3d09"
+prior_msds_document_sha256: "a9787fa3f4cce0c2a2a4d8bedbf91873b27956aa63dc63c21795105fc6a05405"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-F25DCB46D9EB6FEBBF98-813FFB0E44","REQ-F25DCB46D9EB6FEBBF98-6D2BA34116"],"dependency":["TEST-F25DCB46D9EB6FEBBF98-F6E841C861"],"verification":["TEST-F25DCB46D9EB6FEBBF98-F6E841C861"]}}
-paired_requirement_tests: [{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R153-01","test":"TEST-F25DCB46D9EB6FEBBF98-R153-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R153-02","test":"TEST-F25DCB46D9EB6FEBBF98-R153-02","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R164-01","test":"TEST-F25DCB46D9EB6FEBBF98-R164-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R165-01","test":"TEST-F25DCB46D9EB6FEBBF98-R165-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R168-01","test":"TEST-F25DCB46D9EB6FEBBF98-R168-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R169-01","test":"TEST-F25DCB46D9EB6FEBBF98-R169-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R170-01","test":"TEST-F25DCB46D9EB6FEBBF98-R170-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R171-01","test":"TEST-F25DCB46D9EB6FEBBF98-R171-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R192-01","test":"TEST-F25DCB46D9EB6FEBBF98-R192-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R153-01","test":"TEST-F25DCB46D9EB6FEBBF98-R153-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R153-02","test":"TEST-F25DCB46D9EB6FEBBF98-R153-02","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R164-01","test":"TEST-F25DCB46D9EB6FEBBF98-R164-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R165-01","test":"TEST-F25DCB46D9EB6FEBBF98-R165-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R168-01","test":"TEST-F25DCB46D9EB6FEBBF98-R168-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R169-01","test":"TEST-F25DCB46D9EB6FEBBF98-R169-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R170-01","test":"TEST-F25DCB46D9EB6FEBBF98-R170-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R171-01","test":"TEST-F25DCB46D9EB6FEBBF98-R171-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R192-01","test":"TEST-F25DCB46D9EB6FEBBF98-R192-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R194-01","test":"TEST-F25DCB46D9EB6FEBBF98-R194-01","status":"NotRun"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
+r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 ---
 
 # Rust contract: crates/samueldb-query/src/parameter.rs
@@ -327,3 +328,20 @@ Controlling design references: [361-r053-query-implementation-handoff.md](../../
 **REQ-F25DCB46D9EB6FEBBF98-R192-01.** The selected source role MUST preserve its approved Q0-ORDER1 scope without changing independent baseline behavior.
 
 **TEST-F25DCB46D9EB6FEBBF98-R192-01 (NotRun; verifies REQ-F25DCB46D9EB6FEBBF98-R192-01).** O-56: review selected source role against Doc361 and manifest; wider behavior or a hidden unapproved path fails scoped qualification, even when expected ordered rows agree.
+
+
+## Revision 194 — Scoped design closure
+
+Exactly one case-sensitive slot for parameter, none for literal; preserve dupes until rejection. Match exact declared Integer/Text/Bytes; exact numeric owner normalizes INT, no bytes/text alias.
+
+Controlling design references: [query.md](../../../docs/implementation/crates/query.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [361-r053-query-implementation-handoff.md](../../../docs/implementation/361-r053-query-implementation-handoff.md) · [validation.contract.md](validation.contract.md) · [database.contract.md](../../samueldb-core/src/database.contract.md) · [transaction.contract.md](../../samueldb-transaction/src/transaction.contract.md) · [model.contract.md](../../samueldb-model/src/model.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md).
+
+**REQ-F25DCB46D9EB6FEBBF98-R194-01.** The selected K1 role MUST enforce the stated boundary without authorizing wider execution or duplicate owner release.
+
+**TEST-F25DCB46D9EB6FEBBF98-R194-01 (NotRun; verifies REQ-F25DCB46D9EB6FEBBF98-R194-01).** $K supplied $k, duplicate/extra/missing binding or Text for Integer refuses before dispatch.
+
+**Design handoff disposition:** SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure.
+
+**Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-ABD35F4588104844B567"
 title: "Rust contract: crates/samueldb-distributed/src/routing.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-distributed/src/routing.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/distributed.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-ABD35F4588104844B567-813FFB0E44","REQ-ABD35F4588104844B567-6D2BA34116","REQ-ABD35F4588104844B567-R154-01","REQ-ABD35F4588104844B567-R154-02","REQ-ABD35F4588104844B567-R165-01"]
-test_ids: ["TEST-ABD35F4588104844B567-A2E94225D0","TEST-ABD35F4588104844B567-E3C1872F0A","TEST-ABD35F4588104844B567-D7459C4D65","TEST-ABD35F4588104844B567-R154-01","TEST-ABD35F4588104844B567-R154-02","TEST-ABD35F4588104844B567-R165-01"]
+requirement_ids: ["REQ-ABD35F4588104844B567-813FFB0E44","REQ-ABD35F4588104844B567-6D2BA34116","REQ-ABD35F4588104844B567-R154-01","REQ-ABD35F4588104844B567-R154-02","REQ-ABD35F4588104844B567-R165-01","REQ-ABD35F4588104844B567-R193-01","REQ-ABD35F4588104844B567-R195-01","REQ-ABD35F4588104844B567-R196-01"]
+test_ids: ["TEST-ABD35F4588104844B567-A2E94225D0","TEST-ABD35F4588104844B567-E3C1872F0A","TEST-ABD35F4588104844B567-D7459C4D65","TEST-ABD35F4588104844B567-R154-01","TEST-ABD35F4588104844B567-R154-02","TEST-ABD35F4588104844B567-R165-01","TEST-ABD35F4588104844B567-R193-01","TEST-ABD35F4588104844B567-R195-01","TEST-ABD35F4588104844B567-R196-01"]
 referenced_requirement_ids: ["F31","F32","F33"]
 prior_document_sha256: "53c5f1678d882e811d6cc1f258c78261a45c56d9b516eebab9f2a0442f9504e9"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "1574723e6ad84f28cd6959984fb9031695774db23db67295fffd5db53c9a543a"
+prior_msds_document_sha256: "f39ebb03bf8867831cb293135586d092c40e703d032ff213e1690200166b1433"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-ABD35F4588104844B567-813FFB0E44","REQ-ABD35F4588104844B567-6D2BA34116"],"dependency":["TEST-ABD35F4588104844B567-D7459C4D65"],"verification":["TEST-ABD35F4588104844B567-D7459C4D65"]}}
-paired_requirement_tests: [{"requirement":"REQ-ABD35F4588104844B567-R154-01","test":"TEST-ABD35F4588104844B567-R154-01","status":"NotRun"},{"requirement":"REQ-ABD35F4588104844B567-R154-02","test":"TEST-ABD35F4588104844B567-R154-02","status":"NotRun"},{"requirement":"REQ-ABD35F4588104844B567-R165-01","test":"TEST-ABD35F4588104844B567-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-ABD35F4588104844B567-R154-01","test":"TEST-ABD35F4588104844B567-R154-01","status":"NotRun"},{"requirement":"REQ-ABD35F4588104844B567-R154-02","test":"TEST-ABD35F4588104844B567-R154-02","status":"NotRun"},{"requirement":"REQ-ABD35F4588104844B567-R165-01","test":"TEST-ABD35F4588104844B567-R165-01","status":"NotRun"},{"requirement":"REQ-ABD35F4588104844B567-R193-01","test":"TEST-ABD35F4588104844B567-R193-01","status":"NotRun"},{"requirement":"REQ-ABD35F4588104844B567-R195-01","test":"TEST-ABD35F4588104844B567-R195-01","status":"NotRun"},{"requirement":"REQ-ABD35F4588104844B567-R196-01","test":"TEST-ABD35F4588104844B567-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact map publication and authenticated redirect/successor evidence schema remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["DT1-LEDGER0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-distributed/src/routing.rs
@@ -245,3 +248,58 @@ Controlling design references: [partition.contract.md](partition.contract.md) ·
 **TEST-ABD35F4588104844B567-R165-01 (NotRun; verifies REQ-ABD35F4588104844B567-R165-01).** NotRun: Move a synthetic range from owner A to B after a possible A admission and lose the reply. A retry reaching B must not apply a new request; resolve original scoped identity or report unknown without exposing other ranges.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Route cache is advisory and keyed by map generation and exact range descriptor. New operation requires current authorized routing epoch; existing submitted operation follows its bound logical decision home through authenticated successors. Stale redirect can't mutate the operation home.
+
+Readiness: targeted design refinement only. Exact map publication and authenticated redirect/successor evidence schema remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [distributed.md](../../../docs/implementation/crates/distributed.md) · [12-replication-and-placement.md](../../../docs/implementation/12-replication-and-placement.md) · [382-r057-cross-shard-transaction-contract.md](../../../docs/implementation/382-r057-cross-shard-transaction-contract.md) · [193-distributed-participant-outcome-recovery.md](../../../docs/implementation/193-distributed-participant-outcome-recovery.md).
+
+**REQ-ABD35F4588104844B567-R193-01.** Routing MUST use same logical coordinator for resolution and never turn stale endpoint failure into new Begin elsewhere.
+
+**TEST-ABD35F4588104844B567-R193-01 (NotRun; verifies REQ-ABD35F4588104844B567-R193-01).** Begin under C/E then receive redirect to different coordinator D while transport lost; resolve at authenticated successor of C only, or hold Unknown.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact map publication and authenticated redirect/successor evidence schema remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Separate current route validation for new admission from original logical home for submitted K; a hint never changes immutable identity, foreign/stale successor evidence unresolved.
+
+Scoped only to DT1-LEDGER0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [distributed.md](../../../docs/implementation/crates/distributed.md) · [192-distributed-durable-decision-fencing.md](../../../docs/implementation/192-distributed-durable-decision-fencing.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [193-distributed-participant-outcome-recovery.md](../../../docs/implementation/193-distributed-participant-outcome-recovery.md) · [382-r057-cross-shard-transaction-contract.md](../../../docs/implementation/382-r057-cross-shard-transaction-contract.md) · [275-p028-shard-split-merge.md](../../../docs/implementation/275-p028-shard-split-merge.md).
+
+**REQ-ABD35F4588104844B567-R195-01.** Router model MUST not replace original decision home on stale/foreign redirect.
+
+**TEST-ABD35F4588104844B567-R195-01 (NotRun; verifies REQ-ABD35F4588104844B567-R195-01).** DTM-02/06 stale redirect to D for original C cannot authorize new Begin.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-distributed/src/routing.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): DT1-LEDGER0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [distributed.md](../../../docs/implementation/crates/distributed.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-ABD35F4588104844B567-R196-01.** Preserve exact approved role crates/samueldb-distributed/src/routing.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-ABD35F4588104844B567-R196-01 (NotRun; verifies REQ-ABD35F4588104844B567-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-distributed/src/routing.contract.md membership and scope DT1-LEDGER0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

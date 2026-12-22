@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A49D586600CB938A5FB5"
 title: "Rust contract: crates/samueldb-storage-columnar/src/column.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-columnar/src/column.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/storage-columnar.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A49D586600CB938A5FB5-813FFB0E44","REQ-A49D586600CB938A5FB5-6D2BA34116","REQ-A49D586600CB938A5FB5-R152-01","REQ-A49D586600CB938A5FB5-R152-02"]
-test_ids: ["TEST-A49D586600CB938A5FB5-A2E94225D0","TEST-A49D586600CB938A5FB5-1559B87472","TEST-A49D586600CB938A5FB5-462CB555EF","TEST-A49D586600CB938A5FB5-R152-01","TEST-A49D586600CB938A5FB5-R152-02"]
+requirement_ids: ["REQ-A49D586600CB938A5FB5-813FFB0E44","REQ-A49D586600CB938A5FB5-6D2BA34116","REQ-A49D586600CB938A5FB5-R152-01","REQ-A49D586600CB938A5FB5-R152-02","REQ-A49D586600CB938A5FB5-R193-01","REQ-A49D586600CB938A5FB5-R195-01","REQ-A49D586600CB938A5FB5-R196-01"]
+test_ids: ["TEST-A49D586600CB938A5FB5-A2E94225D0","TEST-A49D586600CB938A5FB5-1559B87472","TEST-A49D586600CB938A5FB5-462CB555EF","TEST-A49D586600CB938A5FB5-R152-01","TEST-A49D586600CB938A5FB5-R152-02","TEST-A49D586600CB938A5FB5-R193-01","TEST-A49D586600CB938A5FB5-R195-01","TEST-A49D586600CB938A5FB5-R196-01"]
 referenced_requirement_ids: ["F47","P099"]
 prior_document_sha256: "1418ac9f63d2347eddccfbd8bb39496c87027d8276dc9d450a6fba363debee26"
 source_revision: "Rev145"
-coverage_status: "R152 source-backed review + scoped substantive refinement; D4 pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "b44fa4943a19d3bb45193e94ad96171ea489918451007e45a7d7f6ac98d84728"
+prior_msds_document_sha256: "948bc1f019b5bfdfe2bb96f4988898b35de416617eb24cc6415b55d1c1917668"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-A49D586600CB938A5FB5-813FFB0E44","REQ-A49D586600CB938A5FB5-6D2BA34116"],"dependency":["TEST-A49D586600CB938A5FB5-462CB555EF"],"verification":["TEST-A49D586600CB938A5FB5-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-A49D586600CB938A5FB5-R152-01","test":"TEST-A49D586600CB938A5FB5-R152-01","status":"NotRun"},{"requirement":"REQ-A49D586600CB938A5FB5-R152-02","test":"TEST-A49D586600CB938A5FB5-R152-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A49D586600CB938A5FB5-R152-01","test":"TEST-A49D586600CB938A5FB5-R152-01","status":"NotRun"},{"requirement":"REQ-A49D586600CB938A5FB5-R152-02","test":"TEST-A49D586600CB938A5FB5-R152-02","status":"NotRun"},{"requirement":"REQ-A49D586600CB938A5FB5-R193-01","test":"TEST-A49D586600CB938A5FB5-R193-01","status":"NotRun"},{"requirement":"REQ-A49D586600CB938A5FB5-R195-01","test":"TEST-A49D586600CB938A5FB5-R195-01","status":"NotRun"},{"requirement":"REQ-A49D586600CB938A5FB5-R196-01","test":"TEST-A49D586600CB938A5FB5-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Separate columnar projection profile needs exact registry/layout/codec and row/field identity/visibility provider contract; no logical write authority."}
+r195_review: {"disposition":"Scoped pure reference design candidate; no durable/provider authority","remaining_gate":"Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed."}
+approved_design_scopes: ["COL-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-storage-columnar/src/column.rs
@@ -218,3 +221,57 @@ Related controlling paths: [storage-columnar.md](../../../docs/implementation/cr
 **Open before D4:** Deterministic projected row identity alignment, exact checked-layout encoding and resource/failure cases remain design-only and NotRun.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Build one field projection using admitted stable field ID and ordered row identities; check exact chunk intervals for gaps, duplicates and wrong schema incarnation before holding a complete projection. A display label or all-null payload does not recreate an old field. A missing required range is Unavailable, not implicit null padding.
+
+Candidate alignment scan uses parallel iterators over independently admitted row identity interval and decoded column row identities. Position k is credited only after both iterators yield present exact matching authenticated row ID; one-sided EOF is incomplete/extra according to closed evidence, comparator refusal holds. No sorting/reordering to repair differing row order, and no implicit padding. At simultaneous verified EOF only does complete coverage become eligible. Increment checked reviewed coordinate count, not a guessed row cardinality.
+
+Controlling design references: [storage-columnar.md](../../../docs/implementation/crates/storage-columnar.md) · [14-storage-provider-qualification.md](../../../docs/implementation/14-storage-provider-qualification.md) · [chunk.contract.md](chunk.contract.md) · [segment.contract.md](segment.contract.md).
+
+**REQ-A49D586600CB938A5FB5-R193-01.** Column assembly MUST preserve exact stable field and row-coordinate coverage and MUST NOT fill a missing required chunk with nulls. Projection MUST establish simultaneous original-row closure with ordered per-position identity equality.
+
+**TEST-A49D586600CB938A5FB5-R193-01 (NotRun; verifies REQ-A49D586600CB938A5FB5-R193-01).** Expected field F#2 rows A,B,C; provide F#1 with same display label and all-null values plus valid C chunk from F#2. No F#2 complete column; even equal row count does not qualify. Admitted ordered rows A,B,C and decoded C,B,A have equal set and count but fail position 0; admitted A,B,C vs decoded A,B followed by unconfirmed EOF is incomplete, not padded.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Separate columnar projection profile needs exact registry/layout/codec and row/field identity/visibility provider contract; no logical write authority..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### COL-V1 column assembly
+One accepted field identity and immutable same-cut expected row-ID vector (u64 strictly increasing), actual original capture and declared field order. Validate chunks in start order using expected position p=0; next start exactly p, count>0, checked p+count ≤ expected N; each stored actual row ID equals expected p+i. End exactly p=N with complete capture; zero N requires zero chunks. Missing/extra/overlap, same label/different field ID, reordered row identity or unknown scalar mode rejects before field view. Input never sorted to repair mismatch. Maintain fixed per-column cursor and complete proof only then offer borrowed row-at-position, no independent truth or null padding. Required fields have unique stable nonzero IDs; original field metadata and row-ID evidence charged separately and retained until all requested projection output prepared. Complexity linear visited bytes/rows, bounded no recursive parser.
+
+Controlling design references: [storage-columnar.md](../../../docs/implementation/crates/storage-columnar.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [14-storage-provider-qualification.md](../../../docs/implementation/14-storage-provider-qualification.md) · [chunk.contract.md](chunk.contract.md) · [segment.contract.md](segment.contract.md).
+
+**REQ-A49D586600CB938A5FB5-R195-01.** COL-V1 column MUST establish exact interval closure and row-identity equality for independently admitted field and cut, with explicit missing/extra failure.
+
+**TEST-A49D586600CB938A5FB5-R195-01 (NotRun; verifies REQ-A49D586600CB938A5FB5-R195-01).** CO-03: expected rows 10,20,30 and chunks [0,2),[2,3) valid; second row IDs 30,20, equal length reordered, missing final chunk, duplicate interval or field id swap reject. Empty rows zero chunks valid. NotRun.
+
+**Design handoff disposition:** Scoped pure reference design candidate; no durable/provider authority.
+
+**Remaining gate:** Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-storage-columnar/src/column.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): COL-V1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [storage-columnar.md](../../../docs/implementation/crates/storage-columnar.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-A49D586600CB938A5FB5-R196-01.** Preserve exact approved role crates/samueldb-storage-columnar/src/column.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-A49D586600CB938A5FB5-R196-01 (NotRun; verifies REQ-A49D586600CB938A5FB5-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-storage-columnar/src/column.contract.md membership and scope COL-V1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

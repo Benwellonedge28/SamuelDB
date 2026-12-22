@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1D1759F8525A188E15BB"
 title: "Rust contract: crates/samueldb-extension-api/src/portable_function.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-extension-api/src/portable_function.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/extension-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1D1759F8525A188E15BB-813FFB0E44","REQ-1D1759F8525A188E15BB-6D2BA34116","REQ-1D1759F8525A188E15BB-R153-01","REQ-1D1759F8525A188E15BB-R153-02","REQ-1D1759F8525A188E15BB-R165-01"]
-test_ids: ["TEST-1D1759F8525A188E15BB-A2E94225D0","TEST-1D1759F8525A188E15BB-4F0E64211D","TEST-1D1759F8525A188E15BB-765BC025D7","TEST-1D1759F8525A188E15BB-R153-01","TEST-1D1759F8525A188E15BB-R153-02","TEST-1D1759F8525A188E15BB-R165-01"]
+requirement_ids: ["REQ-1D1759F8525A188E15BB-813FFB0E44","REQ-1D1759F8525A188E15BB-6D2BA34116","REQ-1D1759F8525A188E15BB-R153-01","REQ-1D1759F8525A188E15BB-R153-02","REQ-1D1759F8525A188E15BB-R165-01","REQ-1D1759F8525A188E15BB-R193-01","REQ-1D1759F8525A188E15BB-R195-01","REQ-1D1759F8525A188E15BB-R196-01","REQ-1D1759F8525A188E15BB-R196-02"]
+test_ids: ["TEST-1D1759F8525A188E15BB-A2E94225D0","TEST-1D1759F8525A188E15BB-4F0E64211D","TEST-1D1759F8525A188E15BB-765BC025D7","TEST-1D1759F8525A188E15BB-R153-01","TEST-1D1759F8525A188E15BB-R153-02","TEST-1D1759F8525A188E15BB-R165-01","TEST-1D1759F8525A188E15BB-R193-01","TEST-1D1759F8525A188E15BB-R195-01","TEST-1D1759F8525A188E15BB-R196-01","TEST-1D1759F8525A188E15BB-R196-02"]
 referenced_requirement_ids: ["F63"]
 prior_document_sha256: "ec974fdac57fe1301112918a42e9720bbd6c910ab72d8eb82560e69676d50cc8"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "b293c568ff1daa487552a452db0fc783223c2cc8d5cf0641ea0ec90033c29e28"
+prior_msds_document_sha256: "4d7756edff283da3b397a71f2959ad35718fb500ea9fe77bcda9ece83e22710f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-1D1759F8525A188E15BB-813FFB0E44","REQ-1D1759F8525A188E15BB-6D2BA34116"],"dependency":["TEST-1D1759F8525A188E15BB-765BC025D7"],"verification":["TEST-1D1759F8525A188E15BB-765BC025D7"]}}
-paired_requirement_tests: [{"requirement":"REQ-1D1759F8525A188E15BB-R153-01","test":"TEST-1D1759F8525A188E15BB-R153-01","status":"NotRun"},{"requirement":"REQ-1D1759F8525A188E15BB-R153-02","test":"TEST-1D1759F8525A188E15BB-R153-02","status":"NotRun"},{"requirement":"REQ-1D1759F8525A188E15BB-R165-01","test":"TEST-1D1759F8525A188E15BB-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1D1759F8525A188E15BB-R153-01","test":"TEST-1D1759F8525A188E15BB-R153-01","status":"NotRun"},{"requirement":"REQ-1D1759F8525A188E15BB-R153-02","test":"TEST-1D1759F8525A188E15BB-R153-02","status":"NotRun"},{"requirement":"REQ-1D1759F8525A188E15BB-R165-01","test":"TEST-1D1759F8525A188E15BB-R165-01","status":"NotRun"},{"requirement":"REQ-1D1759F8525A188E15BB-R193-01","test":"TEST-1D1759F8525A188E15BB-R193-01","status":"NotRun"},{"requirement":"REQ-1D1759F8525A188E15BB-R195-01","test":"TEST-1D1759F8525A188E15BB-R195-01","status":"NotRun"},{"requirement":"REQ-1D1759F8525A188E15BB-R196-01","test":"TEST-1D1759F8525A188E15BB-R196-01","status":"NotRun"},{"requirement":"REQ-1D1759F8525A188E15BB-R196-02","test":"TEST-1D1759F8525A188E15BB-R196-02","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact callable graph representation, durable materialization receipt and qualified extension graph."}
+r195_review: {"disposition":"EXT0-BOOL-DESC scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
+approved_design_scopes: ["EXT0-BOOL-DESC: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-extension-api/src/portable_function.rs
@@ -235,3 +239,73 @@ Controlling design references: [180-pure-extension-interpreter-profile.md](../..
 **TEST-1D1759F8525A188E15BB-R165-01 (NotRun; verifies REQ-1D1759F8525A188E15BB-R165-01).** NotRun: Prepared call binds v1 with an exact rational result; provider hands back v2 rounded decimal with matching display text; refuse without partial output or fallback.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Bind invocation to exact materialized portable definition, admitted typed arguments and numeric/cost context; private success from evaluation is not durable publication. If a materialization outcome is ambiguous, resolve original operation and version before permitting any new invocation that would rely on changed materialization.
+
+Controlling design references: [extension-api.md](../../../docs/implementation/crates/extension-api.md) · [pure_eval.contract.md](pure_eval.contract.md) · [pure_validation.contract.md](pure_validation.contract.md).
+
+**REQ-1D1759F8525A188E15BB-R193-01.** A same-named replacement definition cannot satisfy old invocation or resolve ambiguous materialization.
+
+**TEST-1D1759F8525A188E15BB-R193-01 (NotRun; verifies REQ-1D1759F8525A188E15BB-R193-01).** Function F v2 is staged after uncertain v1 materialization; use of old receipt resolves v1 only, and no implicit F v2 execution or duplicate v1 commit occurs.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact callable graph representation, durable materialization receipt and qualified extension graph..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### EXT0-BOOL-DESC selected local contract
+
+Own local typed Boolean input/output adaptation only, requiring exact validated descriptor graph and admitted argument length; output bool copied after successful metered private result (no materialization, no data owner receipt). Excludes numeric/decimal/record/fold and engine/language bridge. No fallback to alternate definition.
+
+Controlling design references: [extension-api.md](../../../docs/implementation/crates/extension-api.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [180-pure-extension-interpreter-profile.md](../../../docs/implementation/180-pure-extension-interpreter-profile.md) · [181-pure-extension-budgets-and-determinism.md](../../../docs/implementation/181-pure-extension-budgets-and-determinism.md) · [182-pure-extension-registration-and-revocation.md](../../../docs/implementation/182-pure-extension-registration-and-revocation.md) · [183-pure-extension-evidence-and-boundaries.md](../../../docs/implementation/183-pure-extension-evidence-and-boundaries.md) · [manifest.contract.md](manifest.contract.md) · [version.contract.md](version.contract.md) · [compatibility.contract.md](compatibility.contract.md) · [capability.contract.md](capability.contract.md) · [pure_validation.contract.md](pure_validation.contract.md) · [pure_eval.contract.md](pure_eval.contract.md) · [extension.contract.md](extension.contract.md) · [lib.contract.md](lib.contract.md).
+
+**REQ-1D1759F8525A188E15BB-R195-01.** Adapter MUST bind actual validated graph and reject incorrect arity without an alternate function.
+
+**TEST-1D1759F8525A188E15BB-R195-01 (NotRun; verifies REQ-1D1759F8525A188E15BB-R195-01).** Validated graph expects one bool; empty args refuses; correct one arg with valid budget returns scalar bool, not receipt.
+
+**Design handoff disposition:** EXT0-BOOL-DESC scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-extension-api/src/portable_function.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): EXT0-BOOL-DESC. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [extension-api.md](../../../docs/implementation/crates/extension-api.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-1D1759F8525A188E15BB-R196-01.** Preserve exact approved role crates/samueldb-extension-api/src/portable_function.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-1D1759F8525A188E15BB-R196-01 (NotRun; verifies REQ-1D1759F8525A188E15BB-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-extension-api/src/portable_function.contract.md membership and scope EXT0-BOOL-DESC with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New private unit fixture source attachment proposal, existing approved library/application semantic profiles remain unchanged. Only selected exact feature plus cfg(test) may attach the named existing repository path as a private child of this existing leaf; actual path-resolution must be independently observed during future authorized compilation. Existing inline fixtures preserved; no ordinary module or public re-export; no separate Cargo integration target, dependency or source relocation. ext0-bool-desc -> tests/integration/portable_functions.rs (relative ../../../tests/integration/portable_functions.rs).
+
+Controlling design references: [extension-api.md](../../../docs/implementation/crates/extension-api.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [portable_functions.contract.md](../../../tests/integration/portable_functions.contract.md).
+
+**REQ-1D1759F8525A188E15BB-R196-02.** crates/samueldb-extension-api/src/portable_function.contract.md test graph MUST include only the explicitly named private verification child for its selected exact profile, not ordinary build or additional source role.
+
+**TEST-1D1759F8525A188E15BB-R196-02 (NotRun; verifies REQ-1D1759F8525A188E15BB-R196-02).** NotRun: separately inspect this leaf source graph under normal and selected unit compilation; exact private paths tests/integration/portable_functions.contract.md appear only in matching approved test selector; an accidental normal path or duplicate target is a failed graph admission.
+
+**Design handoff disposition:** New verification-only source attachment proposal; separate approval pending.
+
+**Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

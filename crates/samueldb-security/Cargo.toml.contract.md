@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1586EB97B389A8C2712D"
 title: "Build contract: crates/samueldb-security/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 162
+revision: 8
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-security/Cargo.toml"
@@ -15,17 +15,19 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: ["core","types","resource","platform","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-1586EB97B389A8C2712D-074848E0F6","REQ-1586EB97B389A8C2712D-2649C12C29","REQ-1586EB97B389A8C2712D-39988937F7","REQ-1586EB97B389A8C2712D-BBFC16FDE3","REQ-1586EB97B389A8C2712D-8BDBFFB283","REQ-1586EB97B389A8C2712D-5831A23246","REQ-1586EB97B389A8C2712D-FA19F47C71","REQ-1586EB97B389A8C2712D-R153-01","REQ-1586EB97B389A8C2712D-R153-02","REQ-1586EB97B389A8C2712D-R160-01","REQ-1586EB97B389A8C2712D-R162-01"]
-test_ids: ["TEST-1586EB97B389A8C2712D-9A8163E88B","TEST-1586EB97B389A8C2712D-R153-01","TEST-1586EB97B389A8C2712D-R153-02","TEST-1586EB97B389A8C2712D-R160-01","TEST-1586EB97B389A8C2712D-R162-01"]
+requirement_ids: ["REQ-1586EB97B389A8C2712D-074848E0F6","REQ-1586EB97B389A8C2712D-2649C12C29","REQ-1586EB97B389A8C2712D-39988937F7","REQ-1586EB97B389A8C2712D-BBFC16FDE3","REQ-1586EB97B389A8C2712D-8BDBFFB283","REQ-1586EB97B389A8C2712D-5831A23246","REQ-1586EB97B389A8C2712D-FA19F47C71","REQ-1586EB97B389A8C2712D-R153-01","REQ-1586EB97B389A8C2712D-R153-02","REQ-1586EB97B389A8C2712D-R160-01","REQ-1586EB97B389A8C2712D-R162-01","REQ-1586EB97B389A8C2712D-R195-01","REQ-1586EB97B389A8C2712D-R196-01"]
+test_ids: ["TEST-1586EB97B389A8C2712D-9A8163E88B","TEST-1586EB97B389A8C2712D-R153-01","TEST-1586EB97B389A8C2712D-R153-02","TEST-1586EB97B389A8C2712D-R160-01","TEST-1586EB97B389A8C2712D-R162-01","TEST-1586EB97B389A8C2712D-R195-01","TEST-1586EB97B389A8C2712D-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "42b6416b6fec25d5aaa170fdd8511b4d38fa1353c55adcb9ccad6678da63879e"
 source_revision: "Rev145"
-coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped D4 disposition recorded separately"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "16d6681b7f52b419ef9d9a6c3ccd31d26f986ebdef2a5f6ba3bd68a808b67d63"
+prior_msds_document_sha256: "afaed1c941a67d08f93aeed06616dc473ced61e53f863e041f42d23e2dc1311c"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-1586EB97B389A8C2712D-074848E0F6","REQ-1586EB97B389A8C2712D-2649C12C29"],"requirements":["REQ-1586EB97B389A8C2712D-39988937F7","REQ-1586EB97B389A8C2712D-BBFC16FDE3"],"dependency":["REQ-1586EB97B389A8C2712D-074848E0F6","REQ-1586EB97B389A8C2712D-2649C12C29"],"failure":["REQ-1586EB97B389A8C2712D-5831A23246","REQ-1586EB97B389A8C2712D-FA19F47C71"],"verification":["TEST-1586EB97B389A8C2712D-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-1586EB97B389A8C2712D-R153-01","test":"TEST-1586EB97B389A8C2712D-R153-01","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R153-02","test":"TEST-1586EB97B389A8C2712D-R153-02","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R160-01","test":"TEST-1586EB97B389A8C2712D-R160-01","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R162-01","test":"TEST-1586EB97B389A8C2712D-R162-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1586EB97B389A8C2712D-R153-01","test":"TEST-1586EB97B389A8C2712D-R153-01","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R153-02","test":"TEST-1586EB97B389A8C2712D-R153-02","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R160-01","test":"TEST-1586EB97B389A8C2712D-R160-01","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R162-01","test":"TEST-1586EB97B389A8C2712D-R162-01","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R195-01","test":"TEST-1586EB97B389A8C2712D-R195-01","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R196-01","test":"TEST-1586EB97B389A8C2712D-R196-01","status":"NotRun"}]
+r195_review: {"disposition":"SEC0-FACT-PROJECTION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+r196_review: {"disposition":"SEC1-LOCAL-CUSTODY scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
 # Ownership
@@ -220,3 +222,39 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **TEST-1586EB97B389A8C2712D-R162-01 (NotRun; verifies REQ-1586EB97B389A8C2712D-R162-01).** Proposed NotRun: Copy an inert authorized source descriptor into a differently scoped destination record; deny without conveying authority. Add an unselected archive-format or migration dependency and reject altered graph.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 195 — Candidate design closure
+
+Proposed isolated default-off sec0-fact-projection feature. Exact selected existing source roles: policy_expression.rs, classification.rs, masking.rs, lib.rs. Exact dependency graph: zero normal/dev/build dependencies. No extra targets, new paths, external packages, codegen or implicit default/all-features union. Existing native x86_64-unknown-linux-gnu host/target, edition2021 resolver2 and proposed Rust/Cargo 1.97.1 basis; actual toolchain/source/manifest/lock/unit graph/P-SAFE and same-source tests NotRun. This documents a candidate scope only; no existing scope or build activation changed.
+
+Controlling design references: [security.md](../../docs/implementation/crates/security.md) · [172-auth1-permission-and-policy-decision.md](../../docs/implementation/172-auth1-permission-and-policy-decision.md) · [173-auth1-row-field-and-plan-obligations.md](../../docs/implementation/173-auth1-row-field-and-plan-obligations.md) · [09-security-and-crypto-profile.md](../../docs/implementation/09-security-and-crypto-profile.md) · [policy_expression.contract.md](src/policy_expression.contract.md) · [classification.contract.md](src/classification.contract.md) · [masking.contract.md](src/masking.contract.md) · [lib.contract.md](src/lib.contract.md).
+
+**REQ-1586EB97B389A8C2712D-R195-01.** Exact SEC0-FACT-PROJECTION build candidate MUST select its listed source positions and declared graph independently, not implicitly import existing default or runtime roles.
+
+**TEST-1586EB97B389A8C2712D-R195-01 (NotRun; verifies REQ-1586EB97B389A8C2712D-R195-01).** FACT-PROJECTION-GRAPH: exact façade and three leaves; injected actual policy/principal/provider/crypto module or dependency invalidates scope; no G1-V/AUTH1 graph union. NotRun.
+
+**Design handoff disposition:** SEC0-FACT-PROJECTION scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Separate explicit default-off sec1-local-custody design-only cell. Select exactly existing source positions policy_admin.rs, policy_fence.rs, privacy.rs, share_grant.rs, retention.rs, audit.rs, lib.rs. Zero added normal/dev/build package dependency edges, external deps, macro/build scripts or foreign linkage; only safe core/std scalar/borrowed-memory operations within this cell, same-source tests. Native x86_64-unknown-linux-gnu, edition2021 resolver2, proposed Rust/Cargo 1.97.1 baseline of previous selected cells. No implicit all-features union, no actual manifest/lock/build or activation.
+
+KEY0-METADATA is independently selected default-off key0-metadata; exact lib.rs, key_management.rs, key_registry.rs only, zero package edges, no encryption or security SEC1 selected role union. Native x86_64-unknown-linux-gnu, edition2021 resolver2, proposed Rust/Cargo 1.97.1; actual source/graph/Safe Rust/toolchain/manifest/lock and tests NotRun.
+
+Controlling design references: [security.md](../../docs/implementation/crates/security.md) · [policy_admin.contract.md](src/policy_admin.contract.md) · [policy_fence.contract.md](src/policy_fence.contract.md) · [privacy.contract.md](src/privacy.contract.md) · [share_grant.contract.md](src/share_grant.contract.md) · [retention.contract.md](src/retention.contract.md) · [audit.contract.md](src/audit.contract.md) · [lib.contract.md](src/lib.contract.md) · [174-auth1-live-revocation-and-publication.md](../../docs/implementation/174-auth1-live-revocation-and-publication.md) · [172-auth1-permission-and-policy-decision.md](../../docs/implementation/172-auth1-permission-and-policy-decision.md) · [309-governance-publication-fence-reconciliation.md](../../docs/implementation/309-governance-publication-fence-reconciliation.md) · [286-p048-signed-audit-records.md](../../docs/implementation/286-p048-signed-audit-records.md) · [key_management.contract.md](src/key_management.contract.md) · [key_registry.contract.md](src/key_registry.contract.md) · [169-p1r1-key-registry-and-rotation.md](../../docs/implementation/169-p1r1-key-registry-and-rotation.md) · [354-r052-protected-custody-evidence.md](../../docs/implementation/354-r052-protected-custody-evidence.md) · [170-p1r1-authority-backup-and-restore.md](../../docs/implementation/170-p1r1-authority-backup-and-restore.md).
+
+**REQ-1586EB97B389A8C2712D-R196-01.** SEC1-LOCAL-CUSTODY build candidate MUST select only named existing positions and zero unreviewed package edges. Distinct KEY0 must select three exact source roles independently, and never enable encryption or provider.
+
+**TEST-1586EB97B389A8C2712D-R196-01 (NotRun; verifies REQ-1586EB97B389A8C2712D-R196-01).** SEC1-GRAPH: exactly lib plus admin/fence/privacy/share/retention/audit source roles; no encryption/key provider or Security other profile union. KEY0-GRAPH: local key metadata cells do not select SEC1 audit/privacy/fence or actual encryption; any provider/crypto unit or dependency fails qualification.
+
+**Design handoff disposition:** SEC1-LOCAL-CUSTODY scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

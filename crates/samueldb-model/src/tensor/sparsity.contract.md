@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8425E7ADE6B90C151616"
 title: "Rust contract: crates/samueldb-model/src/tensor/sparsity.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/tensor/sparsity.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8425E7ADE6B90C151616-9E73E878F3","REQ-8425E7ADE6B90C151616-53D0C7ED15","REQ-8425E7ADE6B90C151616-R153-01","REQ-8425E7ADE6B90C151616-R153-02","REQ-8425E7ADE6B90C151616-R165-01"]
-test_ids: ["TEST-8425E7ADE6B90C151616-2B1D6194EB","TEST-8425E7ADE6B90C151616-30DEB9A871","TEST-8425E7ADE6B90C151616-85D3849F55","TEST-8425E7ADE6B90C151616-R153-01","TEST-8425E7ADE6B90C151616-R153-02","TEST-8425E7ADE6B90C151616-R165-01"]
+requirement_ids: ["REQ-8425E7ADE6B90C151616-9E73E878F3","REQ-8425E7ADE6B90C151616-53D0C7ED15","REQ-8425E7ADE6B90C151616-R153-01","REQ-8425E7ADE6B90C151616-R153-02","REQ-8425E7ADE6B90C151616-R165-01","REQ-8425E7ADE6B90C151616-R193-01","REQ-8425E7ADE6B90C151616-R195-01","REQ-8425E7ADE6B90C151616-R196-01","REQ-8425E7ADE6B90C151616-R196-02"]
+test_ids: ["TEST-8425E7ADE6B90C151616-2B1D6194EB","TEST-8425E7ADE6B90C151616-30DEB9A871","TEST-8425E7ADE6B90C151616-85D3849F55","TEST-8425E7ADE6B90C151616-R153-01","TEST-8425E7ADE6B90C151616-R153-02","TEST-8425E7ADE6B90C151616-R165-01","TEST-8425E7ADE6B90C151616-R193-01","TEST-8425E7ADE6B90C151616-R195-01","TEST-8425E7ADE6B90C151616-R196-01","TEST-8425E7ADE6B90C151616-R196-02"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P039","P099"]
 prior_document_sha256: "5e68f98a0d9beaeb7c673707624ed477d4da5676e1006e123c43d0eb9e308881"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "2348376f81528478349b9148c75471f1ba425fa3da69e0660ea0c1d6e0bfd457"
+prior_msds_document_sha256: "868205248ffda80d9f115e6e484c3355bf4cfc15dbfff2f075c4406b13985455"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-8425E7ADE6B90C151616-9E73E878F3","REQ-8425E7ADE6B90C151616-53D0C7ED15"],"dependency":["TEST-8425E7ADE6B90C151616-85D3849F55"],"verification":["TEST-8425E7ADE6B90C151616-85D3849F55"]}}
-paired_requirement_tests: [{"requirement":"REQ-8425E7ADE6B90C151616-R153-01","test":"TEST-8425E7ADE6B90C151616-R153-01","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R153-02","test":"TEST-8425E7ADE6B90C151616-R153-02","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R165-01","test":"TEST-8425E7ADE6B90C151616-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8425E7ADE6B90C151616-R153-01","test":"TEST-8425E7ADE6B90C151616-R153-01","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R153-02","test":"TEST-8425E7ADE6B90C151616-R153-02","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R165-01","test":"TEST-8425E7ADE6B90C151616-R165-01","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R193-01","test":"TEST-8425E7ADE6B90C151616-R193-01","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R195-01","test":"TEST-8425E7ADE6B90C151616-R195-01","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R196-01","test":"TEST-8425E7ADE6B90C151616-R196-01","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R196-02","test":"TEST-8425E7ADE6B90C151616-R196-02","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Sparse fill policy and coverage identity exact profile"}
+r195_review: {"disposition":"Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification","remaining_gate":"Explicit approval of exact MODEL-COO1-lookup-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
+r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
+approved_design_scopes: ["MODEL-COO1-lookup-pure: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-model/src/tensor/sparsity.rs
@@ -259,3 +263,71 @@ Controlling design references: [149-sdl-tensor1-slice-profile.md](../../../../do
 **TEST-8425E7ADE6B90C151616-R165-01 (NotRun; verifies REQ-8425E7ADE6B90C151616-R165-01).** NotRun: Under admitted COO profile, duplicate coordinate with values 2 and 7 refuses; exact coordinate with value 0 is explicit, unmatched coordinate returns typed fill only when coverage independently complete.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Only a same-generation closed coordinate-coverage witness authorizes declared fill for an absent sparse entry. Store fill as exact typed value, never presume zero or inherit from older shape. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [255-p039-coo-sparse-tensor.md](../../../../docs/implementation/255-p039-coo-sparse-tensor.md) · [F15.md](../../../../docs/implementation/features/F15.md) · [F16.md](../../../../docs/implementation/features/F16.md) · [F38.md](../../../../docs/implementation/features/F38.md).
+
+**REQ-8425E7ADE6B90C151616-R193-01.** Only a same-generation closed coordinate-coverage witness authorizes declared fill for an absent sparse entry; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-8425E7ADE6B90C151616-R193-01 (NotRun; verifies REQ-8425E7ADE6B90C151616-R193-01).** Missing cell with stale-generation extent coverage remains unresolved; same-generation complete absence uses declared fill only.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Sparse fill policy and coverage identity exact profile.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Validate complete supplied canonical increasing COO list and exclude explicit value equal exact fill. Binary search exact tuple with checked midpoint; absent qualified tuple yields declared fill only after complete validation. Pure finite typed fixture operation, no actual authenticated database/view, catalog discovery, storage, provider, clock access, source mutation, transaction, durable receipt or output authority. Caller supplies a fully owned immutable fixture, explicit compatible descriptor/provenance and bounded work/retention grant; any scope evidence herein identifies only fixture origin, never authenticates live data. Check exact typed identities and checked host indexing; all backing/scratch allocations fallible and charged under original Resource custody via Core; no new allocator or direct dependency. Work exhaustion or malformed input discards private result; no partial output or guessed absence. Keep immutable source intact. No serialized ABI/physical layout. Actual implementation and runtime acceptance NotRun.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [255-p039-coo-sparse-tensor.md](../../../../docs/implementation/255-p039-coo-sparse-tensor.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [lib.contract.md](../lib.contract.md) · [dimension.contract.md](dimension.contract.md) · [shape.contract.md](shape.contract.md) · [tensor.contract.md](tensor.contract.md) · [mod.contract.md](mod.contract.md).
+
+**REQ-8425E7ADE6B90C151616-R195-01.** This tensor/sparsity role MUST perform its exact fixture computation and retain the stated owner boundary, not infer authorization or completeness from unrelated evidence.
+
+**TEST-8425E7ADE6B90C151616-R195-01 (NotRun; verifies REQ-8425E7ADE6B90C151616-R195-01).** [([0,1],9),([1,2],-1)] fill7: [1,0] returns7, [0,1] returns9, duplicates or stored fill7 reject rather than replace. Actual acceptance NotRun.
+
+**Design handoff disposition:** Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification.
+
+**Remaining gate:** Explicit approval of exact MODEL-COO1-lookup-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-model/src/tensor/sparsity.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): MODEL-COO1-lookup-pure. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-8425E7ADE6B90C151616-R196-01.** Preserve exact approved role crates/samueldb-model/src/tensor/sparsity.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-8425E7ADE6B90C151616-R196-01 (NotRun; verifies REQ-8425E7ADE6B90C151616-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-model/src/tensor/sparsity.contract.md membership and scope MODEL-COO1-lookup-pure with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New private unit fixture source attachment proposal, existing approved library/application semantic profiles remain unchanged. Only selected exact feature plus cfg(test) may attach the named existing repository path as a private child of this existing leaf; actual path-resolution must be independently observed during future authorized compilation. Existing inline fixtures preserved; no ordinary module or public re-export; no separate Cargo integration target, dependency or source relocation. model-coo1-lookup-pure -> tests/integration/sparse_views_and_ocr_exports.rs (relative ../../../../tests/integration/sparse_views_and_ocr_exports.rs).
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [sparse_views_and_ocr_exports.contract.md](../../../../tests/integration/sparse_views_and_ocr_exports.contract.md).
+
+**REQ-8425E7ADE6B90C151616-R196-02.** crates/samueldb-model/src/tensor/sparsity.contract.md test graph MUST include only the explicitly named private verification child for its selected exact profile, not ordinary build or additional source role.
+
+**TEST-8425E7ADE6B90C151616-R196-02 (NotRun; verifies REQ-8425E7ADE6B90C151616-R196-02).** NotRun: separately inspect this leaf source graph under normal and selected unit compilation; exact private paths tests/integration/sparse_views_and_ocr_exports.contract.md appear only in matching approved test selector; an accidental normal path or duplicate target is a failed graph admission.
+
+**Design handoff disposition:** New verification-only source attachment proposal; separate approval pending.
+
+**Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

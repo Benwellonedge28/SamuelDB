@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8470F9AC1021BE1E778D"
 title: "Build contract: crates/samueldb-ingestion/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 4
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-ingestion/Cargo.toml"
@@ -15,17 +15,18 @@ parent_contract: "docs/implementation/crates/ingestion.md"
 parent_basis: "owner crate"
 dependencies: ["schema","catalog","model","transaction","security","stream","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-8470F9AC1021BE1E778D-074848E0F6","REQ-8470F9AC1021BE1E778D-2649C12C29","REQ-8470F9AC1021BE1E778D-39988937F7","REQ-8470F9AC1021BE1E778D-BBFC16FDE3","REQ-8470F9AC1021BE1E778D-8BDBFFB283","REQ-8470F9AC1021BE1E778D-5831A23246","REQ-8470F9AC1021BE1E778D-FA19F47C71","REQ-8470F9AC1021BE1E778D-R154-01","REQ-8470F9AC1021BE1E778D-R154-02"]
-test_ids: ["TEST-8470F9AC1021BE1E778D-9A8163E88B","TEST-8470F9AC1021BE1E778D-R154-01","TEST-8470F9AC1021BE1E778D-R154-02"]
+requirement_ids: ["REQ-8470F9AC1021BE1E778D-074848E0F6","REQ-8470F9AC1021BE1E778D-2649C12C29","REQ-8470F9AC1021BE1E778D-39988937F7","REQ-8470F9AC1021BE1E778D-BBFC16FDE3","REQ-8470F9AC1021BE1E778D-8BDBFFB283","REQ-8470F9AC1021BE1E778D-5831A23246","REQ-8470F9AC1021BE1E778D-FA19F47C71","REQ-8470F9AC1021BE1E778D-R154-01","REQ-8470F9AC1021BE1E778D-R154-02","REQ-8470F9AC1021BE1E778D-R196-01"]
+test_ids: ["TEST-8470F9AC1021BE1E778D-9A8163E88B","TEST-8470F9AC1021BE1E778D-R154-01","TEST-8470F9AC1021BE1E778D-R154-02","TEST-8470F9AC1021BE1E778D-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "a4eefaabb1e55075f38ebd49473f2b8f7095b135a57579c98f4169368bfe2100"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "8e4307f1549e5256ebd9b9088fa8f638c0147465871f495def08807aded7b27b"
+prior_msds_document_sha256: "1c0e1298fc74ad35ee2d9dc4c85927b93aa05c51e1718f03e32b24aec66538fc"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-8470F9AC1021BE1E778D-074848E0F6","REQ-8470F9AC1021BE1E778D-2649C12C29"],"requirements":["REQ-8470F9AC1021BE1E778D-39988937F7","REQ-8470F9AC1021BE1E778D-BBFC16FDE3"],"dependency":["REQ-8470F9AC1021BE1E778D-074848E0F6","REQ-8470F9AC1021BE1E778D-2649C12C29"],"failure":["REQ-8470F9AC1021BE1E778D-5831A23246","REQ-8470F9AC1021BE1E778D-FA19F47C71"],"verification":["TEST-8470F9AC1021BE1E778D-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-8470F9AC1021BE1E778D-R154-01","test":"TEST-8470F9AC1021BE1E778D-R154-01","status":"NotRun"},{"requirement":"REQ-8470F9AC1021BE1E778D-R154-02","test":"TEST-8470F9AC1021BE1E778D-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8470F9AC1021BE1E778D-R154-01","test":"TEST-8470F9AC1021BE1E778D-R154-01","status":"NotRun"},{"requirement":"REQ-8470F9AC1021BE1E778D-R154-02","test":"TEST-8470F9AC1021BE1E778D-R154-02","status":"NotRun"},{"requirement":"REQ-8470F9AC1021BE1E778D-R196-01","test":"TEST-8470F9AC1021BE1E778D-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure synthetic ingestion/stage/workflow fixture scope approval pending; live adapters, actual Schema/Transaction/processor, media trust, persistent receipts/CAS and authorized imports held."}
 ---
 
 # Ownership
@@ -183,3 +184,21 @@ Build and graph evidence only; no runtime profile qualification or source activa
 **Open before D4:** Actual lock, toolchain, external version and target/feature qualification remain pending.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 196 — Candidate design closure
+
+### Proposed isolated ingest-v1
+Select only existing lib.rs, source.rs, validation.rs, pipeline.rs, bulk.rs, import.rs, media_stage.rs, media_extract_job.rs rooted at lib.rs; explicit default-off ingest-v1; direct normal edges Resource and Error, within existing allowlist, no other package/dev/build/native/proc-macro or target. Resource→Error if selected; Error→none. Existing qualified baseline scopes untouched. No unreviewed opaque authority transfer; independent owner context and safe fallible measured allocation/checks controlling. Native proposed x86_64-unknown-linux-gnu/Rust1.97.1/edition2021/resolver2 baseline, overflow checks, no actual source/build or manifest. Pure synthetic row/field and media fixture context; no Schema/Catalog/Transaction/Security/Stream edge or actual processor.
+
+Controlling design references: [ingestion.md](../../docs/implementation/crates/ingestion.md) · [lib.contract.md](src/lib.contract.md) · [source.contract.md](src/source.contract.md) · [validation.contract.md](src/validation.contract.md) · [pipeline.contract.md](src/pipeline.contract.md) · [bulk.contract.md](src/bulk.contract.md) · [import.contract.md](src/import.contract.md) · [media_stage.contract.md](src/media_stage.contract.md) · [media_extract_job.contract.md](src/media_extract_job.contract.md).
+
+**REQ-8470F9AC1021BE1E778D-R196-01.** ingest-v1 MUST select exact named roles and explicitly reviewed normal graph only; broader operational profiles remain separately held.
+
+**TEST-8470F9AC1021BE1E778D-R196-01 (NotRun; verifies REQ-8470F9AC1021BE1E778D-R196-01).** ingest-v1 graph control: add an unselected owner/runtime edge to actual target; reject selected tuple even if synthetic result matches. Actual graph and tests NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure synthetic ingestion/stage/workflow fixture scope approval pending; live adapters, actual Schema/Transaction/processor, media trust, persistent receipts/CAS and authorized imports held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

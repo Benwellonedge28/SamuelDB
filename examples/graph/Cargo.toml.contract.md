@@ -3,8 +3,8 @@ document_id: "SDB-DOC-AA6C97725B1DC3F14999"
 title: "Build contract: examples/graph/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 4
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "examples/graph/Cargo.toml"
@@ -15,17 +15,18 @@ parent_contract: "Cargo.toml.contract.md"
 parent_basis: "workspace activation"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-AA6C97725B1DC3F14999-074848E0F6","REQ-AA6C97725B1DC3F14999-DEB313FDFD","REQ-AA6C97725B1DC3F14999-5D5D127903","REQ-AA6C97725B1DC3F14999-115803FCBB","REQ-AA6C97725B1DC3F14999-BF4BC8F06B","REQ-AA6C97725B1DC3F14999-8105E7E390","REQ-AA6C97725B1DC3F14999-6B83857F5C","REQ-AA6C97725B1DC3F14999-R154-01","REQ-AA6C97725B1DC3F14999-R154-02"]
-test_ids: ["TEST-AA6C97725B1DC3F14999-DFAA566E25","TEST-AA6C97725B1DC3F14999-R154-01","TEST-AA6C97725B1DC3F14999-R154-02"]
+requirement_ids: ["REQ-AA6C97725B1DC3F14999-074848E0F6","REQ-AA6C97725B1DC3F14999-DEB313FDFD","REQ-AA6C97725B1DC3F14999-5D5D127903","REQ-AA6C97725B1DC3F14999-115803FCBB","REQ-AA6C97725B1DC3F14999-BF4BC8F06B","REQ-AA6C97725B1DC3F14999-8105E7E390","REQ-AA6C97725B1DC3F14999-6B83857F5C","REQ-AA6C97725B1DC3F14999-R154-01","REQ-AA6C97725B1DC3F14999-R154-02","REQ-AA6C97725B1DC3F14999-R196-01"]
+test_ids: ["TEST-AA6C97725B1DC3F14999-DFAA566E25","TEST-AA6C97725B1DC3F14999-R154-01","TEST-AA6C97725B1DC3F14999-R154-02","TEST-AA6C97725B1DC3F14999-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "282d8c6b396e503720db7a72b40e7a1a506267b149d531474be1af4187ad2159"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "8ffe26bf9ff4e92caf6c3ae5d2c7d1693aa50cafbcafcc69bea1c909f8b33d09"
+prior_msds_document_sha256: "b4e0b2016b426c62a48e3ab6aeec59df20b4a8c760177c10972da33ceeec5906"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-AA6C97725B1DC3F14999-074848E0F6","REQ-AA6C97725B1DC3F14999-DEB313FDFD"],"requirements":["REQ-AA6C97725B1DC3F14999-5D5D127903","REQ-AA6C97725B1DC3F14999-115803FCBB"],"dependency":["REQ-AA6C97725B1DC3F14999-074848E0F6","REQ-AA6C97725B1DC3F14999-DEB313FDFD"],"failure":["REQ-AA6C97725B1DC3F14999-8105E7E390","REQ-AA6C97725B1DC3F14999-6B83857F5C"],"verification":["TEST-AA6C97725B1DC3F14999-DFAA566E25"]}}
-paired_requirement_tests: [{"requirement":"REQ-AA6C97725B1DC3F14999-R154-01","test":"TEST-AA6C97725B1DC3F14999-R154-01","status":"NotRun"},{"requirement":"REQ-AA6C97725B1DC3F14999-R154-02","test":"TEST-AA6C97725B1DC3F14999-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-AA6C97725B1DC3F14999-R154-01","test":"TEST-AA6C97725B1DC3F14999-R154-01","status":"NotRun"},{"requirement":"REQ-AA6C97725B1DC3F14999-R154-02","test":"TEST-AA6C97725B1DC3F14999-R154-02","status":"NotRun"},{"requirement":"REQ-AA6C97725B1DC3F14999-R196-01","test":"TEST-AA6C97725B1DC3F14999-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"Actual graph storage/query, endpoint authorization, and reachable-set mode remain held."}
 ---
 
 # Ownership
@@ -179,3 +180,20 @@ Design-only future Cargo boundary; concrete direct-edge list is not approved by 
 **Open before D4:** Exact target/package unit, direct-edge allowlist, feature names, lock and actual build evidence remain open; no arbitrary activation inferred.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 196 — Candidate design closure
+
+New explicit isolated synthetic example package samueldb-example-graph, existing binary graph at src/main.rs only. Native x86_64-unknown-linux-gnu edition2021 resolver2, default-off example selector model-graph1-path-pure; exact normal edges model/model-graph1-path-pure, resource/g1-v, error/g1-v; existing approved Model selected library closure only, all other owner edges inherit existing g1-v defaults-off, no dev/build/external/new targets or product reverse reachability. No real provider initialization, only public exact selected fixture façade. Build actual selected graph and exact inputs separately after approval.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [main.contract.md](src/main.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-model/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-model/src/lib.contract.md) · [traversal.contract.md](../../crates/samueldb-model/src/graph/traversal.contract.md).
+
+**REQ-AA6C97725B1DC3F14999-R196-01.** graph manifest MUST retain exact normal edge list and isolated source role, no runtime provider selection.
+
+**TEST-AA6C97725B1DC3F14999-R196-01 (NotRun; verifies REQ-AA6C97725B1DC3F14999-R196-01).** NotRun: match exact graph binary, normal edges model/model-graph1-path-pure, resource/g1-v, error/g1-v, approved Model-family role set and no Query/runtime provider; inject a document mutation/provider path and reject altered cell.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** Actual graph storage/query, endpoint authorization, and reachable-set mode remain held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

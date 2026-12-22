@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E62DDD5E7C7C9807F0BB"
 title: "Contract: crates/languages/samueldb-sdl/src/lexer/scanner.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 169
+revision: 8
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-sdl/src/lexer/scanner.rs"
@@ -15,17 +15,19 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E62DDD5E7C7C9807F0BB-7F3E86DD5E","REQ-E62DDD5E7C7C9807F0BB-R153-01","REQ-E62DDD5E7C7C9807F0BB-R153-02","REQ-E62DDD5E7C7C9807F0BB-R165-01","REQ-E62DDD5E7C7C9807F0BB-R168-01","REQ-E62DDD5E7C7C9807F0BB-R169-01"]
-test_ids: ["TEST-E62DDD5E7C7C9807F0BB-822A5B4516","TEST-E62DDD5E7C7C9807F0BB-E2D51FA9E8","TEST-E62DDD5E7C7C9807F0BB-9F9797D6C9","TEST-E62DDD5E7C7C9807F0BB-R153-01","TEST-E62DDD5E7C7C9807F0BB-R153-02","TEST-E62DDD5E7C7C9807F0BB-R165-01","TEST-E62DDD5E7C7C9807F0BB-R168-01","TEST-E62DDD5E7C7C9807F0BB-R169-01"]
+requirement_ids: ["REQ-E62DDD5E7C7C9807F0BB-7F3E86DD5E","REQ-E62DDD5E7C7C9807F0BB-R153-01","REQ-E62DDD5E7C7C9807F0BB-R153-02","REQ-E62DDD5E7C7C9807F0BB-R165-01","REQ-E62DDD5E7C7C9807F0BB-R168-01","REQ-E62DDD5E7C7C9807F0BB-R169-01","REQ-E62DDD5E7C7C9807F0BB-R194-01","REQ-E62DDD5E7C7C9807F0BB-R197-01"]
+test_ids: ["TEST-E62DDD5E7C7C9807F0BB-822A5B4516","TEST-E62DDD5E7C7C9807F0BB-E2D51FA9E8","TEST-E62DDD5E7C7C9807F0BB-9F9797D6C9","TEST-E62DDD5E7C7C9807F0BB-R153-01","TEST-E62DDD5E7C7C9807F0BB-R153-02","TEST-E62DDD5E7C7C9807F0BB-R165-01","TEST-E62DDD5E7C7C9807F0BB-R168-01","TEST-E62DDD5E7C7C9807F0BB-R169-01","TEST-E62DDD5E7C7C9807F0BB-R194-01","TEST-E62DDD5E7C7C9807F0BB-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "5cf5ad0aabb9c4c47b7af75d0b34bde4c8755003ce5515f798a2db0a9d41a876"
 source_revision: "Rev145"
-coverage_status: "R169 SDL-Q0 scoped handoff and independent SQL-J1 boundaries; actual runtime NotRun"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "16e2498bcd681515ab0479f3a4f39d38be4f8fa7d617b8ab380b794643e881eb"
+prior_msds_document_sha256: "3aee34a824e945cbe502893aac5c1e366db9c6aae19affe65bea512e1c4ee672"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-E62DDD5E7C7C9807F0BB-7F3E86DD5E","TEST-E62DDD5E7C7C9807F0BB-822A5B4516"],"dependency":["TEST-E62DDD5E7C7C9807F0BB-9F9797D6C9"],"verification":["TEST-E62DDD5E7C7C9807F0BB-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R153-01","test":"TEST-E62DDD5E7C7C9807F0BB-R153-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R153-02","test":"TEST-E62DDD5E7C7C9807F0BB-R153-02","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R165-01","test":"TEST-E62DDD5E7C7C9807F0BB-R165-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R168-01","test":"TEST-E62DDD5E7C7C9807F0BB-R168-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R169-01","test":"TEST-E62DDD5E7C7C9807F0BB-R169-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R153-01","test":"TEST-E62DDD5E7C7C9807F0BB-R153-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R153-02","test":"TEST-E62DDD5E7C7C9807F0BB-R153-02","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R165-01","test":"TEST-E62DDD5E7C7C9807F0BB-R165-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R168-01","test":"TEST-E62DDD5E7C7C9807F0BB-R168-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R169-01","test":"TEST-E62DDD5E7C7C9807F0BB-R169-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R194-01","test":"TEST-E62DDD5E7C7C9807F0BB-R194-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R197-01","test":"TEST-E62DDD5E7C7C9807F0BB-R197-01","status":"NotRun"}]
+r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only."}
 ---
 
 # Contract: crates/languages/samueldb-sdl/src/lexer/scanner.rs
@@ -258,3 +260,37 @@ Controlling design references: [106-sdl0-grammar-and-type-rules.md](../../../../
 **TEST-E62DDD5E7C7C9807F0BB-R169-01 (NotRun; verifies REQ-E62DDD5E7C7C9807F0BB-R169-01).** NotRun: Lex multibyte quoted text then != and verify exact offset in bytes, not codepoints. Replace with <> or terminate mid-string; no accepted query, no alternate lexer. Repeat with too-short grant, report resource refusal.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 194 — Scoped design closure
+
+Preserve UTF-8 and exact SDL delimiter handling, original byte spans and no interpolation.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [key_lookup.contract.md](../parser/key_lookup.contract.md) · [lookup.contract.md](../../../samueldb-language-api/src/surface/lookup.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md).
+
+**REQ-E62DDD5E7C7C9807F0BB-R194-01.** The selected K1 role MUST enforce the stated boundary without authorizing wider execution or duplicate owner release.
+
+**TEST-E62DDD5E7C7C9807F0BB-R194-01 (NotRun; verifies REQ-E62DDD5E7C7C9807F0BB-R194-01).** Precomposed/decomposed e remain distinct; malformed UTF-8 and unterminated quote refuse.
+
+**Design handoff disposition:** SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure.
+
+**Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+Use only new narrow selector lexical tokens and Doc106 bare rules as specified; preserve byte spans, complete input and checked punctuation. No comments or quoted words in this subset. Scope only sdl-proc0-syntax; see existing P052 grammar and exact manifest candidate. No actual source or graph activation.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [Cargo.toml.contract.md](../../../../../Cargo.toml.contract.md) · [BUILD.md](../../../../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [sdl_bounded_procedure.contract.md](../../../../../tests/integration/sdl_bounded_procedure.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [207-p052-bounded-sdl-pure-procedures.md](../../../../../docs/implementation/207-p052-bounded-sdl-pure-procedures.md).
+
+**REQ-E62DDD5E7C7C9807F0BB-R197-01.** Only selected procedure lexer MUST accept dot, colon and keywords with exact spans under admitted source and refuse unknown punctuation.
+
+**TEST-E62DDD5E7C7C9807F0BB-R197-01 (NotRun; verifies REQ-E62DDD5E7C7C9807F0BB-R197-01).** NotRun: token sequence PROCEDURE main . echo ( x : BOOLEAN ) RETURNS BOOLEAN PURE { RETURN x ; } and EOF, no normalized quoted names or prefix. Invalid source/undergrant no complete stream.
+
+**Design handoff disposition:** Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun.
+
+**Remaining gate:** Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

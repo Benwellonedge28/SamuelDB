@@ -3,8 +3,8 @@ document_id: "SDB-DOC-131A74F939C4741E1C9A"
 title: "Build contract: crates/samueldb-config/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 5
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-config/Cargo.toml"
@@ -15,17 +15,19 @@ parent_contract: "docs/implementation/crates/config.md"
 parent_basis: "owner crate"
 dependencies: ["core","resource","registry","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-131A74F939C4741E1C9A-074848E0F6","REQ-131A74F939C4741E1C9A-2649C12C29","REQ-131A74F939C4741E1C9A-39988937F7","REQ-131A74F939C4741E1C9A-BBFC16FDE3","REQ-131A74F939C4741E1C9A-8BDBFFB283","REQ-131A74F939C4741E1C9A-5831A23246","REQ-131A74F939C4741E1C9A-FA19F47C71","REQ-131A74F939C4741E1C9A-R153-01","REQ-131A74F939C4741E1C9A-R153-02"]
-test_ids: ["TEST-131A74F939C4741E1C9A-9A8163E88B","TEST-131A74F939C4741E1C9A-R153-01","TEST-131A74F939C4741E1C9A-R153-02"]
+requirement_ids: ["REQ-131A74F939C4741E1C9A-074848E0F6","REQ-131A74F939C4741E1C9A-2649C12C29","REQ-131A74F939C4741E1C9A-39988937F7","REQ-131A74F939C4741E1C9A-BBFC16FDE3","REQ-131A74F939C4741E1C9A-8BDBFFB283","REQ-131A74F939C4741E1C9A-5831A23246","REQ-131A74F939C4741E1C9A-FA19F47C71","REQ-131A74F939C4741E1C9A-R153-01","REQ-131A74F939C4741E1C9A-R153-02","REQ-131A74F939C4741E1C9A-R194-01","REQ-131A74F939C4741E1C9A-R195-01"]
+test_ids: ["TEST-131A74F939C4741E1C9A-9A8163E88B","TEST-131A74F939C4741E1C9A-R153-01","TEST-131A74F939C4741E1C9A-R153-02","TEST-131A74F939C4741E1C9A-R194-01","TEST-131A74F939C4741E1C9A-R195-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "67be2197cb33fd44bf3db866a378c9f2cda5dacea132f3d99711d74200c09167"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "bed9dfb3fe56e87807889418a1a05d62319296b8a4ad15e9ac6daec014de5838"
+prior_msds_document_sha256: "e0134cabf5a7be48b13177255881bc5a7f8515a0d69c49eaa8d07fc55a48e3fc"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-131A74F939C4741E1C9A-074848E0F6","REQ-131A74F939C4741E1C9A-2649C12C29"],"requirements":["REQ-131A74F939C4741E1C9A-39988937F7","REQ-131A74F939C4741E1C9A-BBFC16FDE3"],"dependency":["REQ-131A74F939C4741E1C9A-074848E0F6","REQ-131A74F939C4741E1C9A-2649C12C29"],"failure":["REQ-131A74F939C4741E1C9A-5831A23246","REQ-131A74F939C4741E1C9A-FA19F47C71"],"verification":["TEST-131A74F939C4741E1C9A-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-131A74F939C4741E1C9A-R153-01","test":"TEST-131A74F939C4741E1C9A-R153-01","status":"NotRun"},{"requirement":"REQ-131A74F939C4741E1C9A-R153-02","test":"TEST-131A74F939C4741E1C9A-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-131A74F939C4741E1C9A-R153-01","test":"TEST-131A74F939C4741E1C9A-R153-01","status":"NotRun"},{"requirement":"REQ-131A74F939C4741E1C9A-R153-02","test":"TEST-131A74F939C4741E1C9A-R153-02","status":"NotRun"},{"requirement":"REQ-131A74F939C4741E1C9A-R194-01","test":"TEST-131A74F939C4741E1C9A-R194-01","status":"NotRun"},{"requirement":"REQ-131A74F939C4741E1C9A-R195-01","test":"TEST-131A74F939C4741E1C9A-R195-01","status":"NotRun"}]
+r194_review: {"disposition":"CFG0-BUDGET-INSPECT D4 design candidate, owner approval pending; NotRun","remaining_gate":"Owner approval of CFG0-BUDGET-INSPECT design-only scope; actual source/build/runtime evidence NotRun."}
+r195_review: {"disposition":"CFG1-FIXTURE-TRANSITION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 ---
 
 # Ownership
@@ -183,3 +185,39 @@ Build/dependency evidence only; neither compilation nor a manifest design confer
 **Open before D4:** Actual locked graph, external versions, MSRV and enabled target predicates remain to be independently qualified.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 194 — Scoped design closure
+
+### Exact standalone CFG0-BUDGET-INSPECT build cell (candidate)
+
+Proposed narrow selection, not actual TOML. Existing package samueldb-config chooses only library src/lib.rs and modules src/config.rs, src/defaults.rs, src/validation.rs, same-source private unit tests only. No loader.rs/reload.rs, binary, example, integration test source, benchmark, host adapter or new file. Proposed default-off feature cfg0-budget-inspect; no all-features or implicit feature union. Exact direct deps zero normal, dev, build; no proc macro, build script, codegen or external crate. Core/resource/registry/error allowed in other owner-reviewed scopes excluded here; local fixture refusal not replacement Error authority. Safe Rust core operations and same-source test harness only; no I/O/native bridge/unsafe. Native x86_64-unknown-linux-gnu host/target, edition2021 resolver2, proposed Rust/Cargo 1.97.1 as existing native pattern. Actual workspace, unit graph, source/manifest/lock/toolchain fingerprints, test harness and P-SAFE verified before accepting build/runtime evidence. Not inferred from another feature's build. Future activation record/actual manifests/CI unchanged and need separate action. No new package/edge or actual feature metadata.
+
+Controlling design references: [config.md](../../docs/implementation/crates/config.md) · [367-r054-config-and-readiness-contract.md](../../docs/implementation/367-r054-config-and-readiness-contract.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [config.contract.md](src/config.contract.md) · [defaults.contract.md](src/defaults.contract.md) · [validation.contract.md](src/validation.contract.md) · [lib.contract.md](src/lib.contract.md).
+
+**REQ-131A74F939C4741E1C9A-R194-01.** Exact selected library cell MUST contain four roles and zero direct package edges, without loader/reload or broader feature union.
+
+**TEST-131A74F939C4741E1C9A-R194-01 (NotRun; verifies REQ-131A74F939C4741E1C9A-R194-01).** CFG0-B01 (proposed): independently inspect selected normal and same-source test unit graph after implementation. Four source roles selected only; injected loader, dev/build dep or default feature union fails qualification; all-features build cannot substitute.
+
+**Design handoff disposition:** CFG0-BUDGET-INSPECT D4 design candidate, owner approval pending; NotRun.
+
+**Remaining gate:** Owner approval of CFG0-BUDGET-INSPECT design-only scope; actual source/build/runtime evidence NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Proposed isolated default-off cfg1-fixture-transition feature. Exact selected existing source roles: loader.rs, reload.rs, lib.rs, config.rs, defaults.rs, validation.rs. Exact dependency graph: zero normal/dev/build dependencies. No extra targets, new paths, external packages, codegen or implicit default/all-features union. Existing native x86_64-unknown-linux-gnu host/target, edition2021 resolver2 and proposed Rust/Cargo 1.97.1 basis; actual toolchain/source/manifest/lock/unit graph/P-SAFE and same-source tests NotRun. This documents a candidate scope only; no existing scope or build activation changed. This selected feature includes the already approved cfg0-budget-inspect feature and its four exact roles, plus loader/reload only; original CFG0-alone graph and its scope remain unchanged.
+
+Controlling design references: [config.md](../../docs/implementation/crates/config.md) · [01-profiles-and-defaults.md](../../docs/implementation/01-profiles-and-defaults.md) · [367-r054-config-and-readiness-contract.md](../../docs/implementation/367-r054-config-and-readiness-contract.md) · [loader.contract.md](src/loader.contract.md) · [reload.contract.md](src/reload.contract.md) · [lib.contract.md](src/lib.contract.md) · [config.contract.md](src/config.contract.md) · [defaults.contract.md](src/defaults.contract.md) · [validation.contract.md](src/validation.contract.md).
+
+**REQ-131A74F939C4741E1C9A-R195-01.** Exact CFG1-FIXTURE-TRANSITION build candidate MUST select its listed source positions and declared graph independently, not implicitly import existing default or runtime roles.
+
+**TEST-131A74F939C4741E1C9A-R195-01 (NotRun; verifies REQ-131A74F939C4741E1C9A-R195-01).** CFG1-GRAPH: select CFG0 four roles + loader/reload only; injected filesystem/platform edge or other target fails qualification; prior cfg0-only still exactly four. NotRun.
+
+**Design handoff disposition:** CFG1-FIXTURE-TRANSITION scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

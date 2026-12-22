@@ -3,8 +3,8 @@ document_id: "SDB-DOC-141B24990B0956CCF93C"
 title: "Rust contract: crates/samueldb-stream/src/checkpoint.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-stream/src/checkpoint.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/stream.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-141B24990B0956CCF93C-9E73E878F3","REQ-141B24990B0956CCF93C-53D0C7ED15","REQ-141B24990B0956CCF93C-R154-01","REQ-141B24990B0956CCF93C-R154-02"]
-test_ids: ["TEST-141B24990B0956CCF93C-2B1D6194EB","TEST-141B24990B0956CCF93C-6637840178","TEST-141B24990B0956CCF93C-616AA0FBA3","TEST-141B24990B0956CCF93C-R154-01","TEST-141B24990B0956CCF93C-R154-02"]
+requirement_ids: ["REQ-141B24990B0956CCF93C-9E73E878F3","REQ-141B24990B0956CCF93C-53D0C7ED15","REQ-141B24990B0956CCF93C-R154-01","REQ-141B24990B0956CCF93C-R154-02","REQ-141B24990B0956CCF93C-R193-01","REQ-141B24990B0956CCF93C-R195-01","REQ-141B24990B0956CCF93C-R196-01"]
+test_ids: ["TEST-141B24990B0956CCF93C-2B1D6194EB","TEST-141B24990B0956CCF93C-6637840178","TEST-141B24990B0956CCF93C-616AA0FBA3","TEST-141B24990B0956CCF93C-R154-01","TEST-141B24990B0956CCF93C-R154-02","TEST-141B24990B0956CCF93C-R193-01","TEST-141B24990B0956CCF93C-R195-01","TEST-141B24990B0956CCF93C-R196-01"]
 referenced_requirement_ids: ["F24","F34","F40"]
 prior_document_sha256: "1dffbe6583f69fd6ab53a9460c46d35a376c01689482be17c0115ebffb4773c1"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "e3cdeedb8f6c132d3d163e17654347280b8e1b813eac1df1d95b9ba000000bfa"
+prior_msds_document_sha256: "0ff01b3db27d64ef0965207fcac5e9bd1ee97c986a292bc0719c2a57db7d2b96"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-141B24990B0956CCF93C-9E73E878F3","REQ-141B24990B0956CCF93C-53D0C7ED15"],"dependency":["TEST-141B24990B0956CCF93C-616AA0FBA3"],"verification":["TEST-141B24990B0956CCF93C-616AA0FBA3"]}}
-paired_requirement_tests: [{"requirement":"REQ-141B24990B0956CCF93C-R154-01","test":"TEST-141B24990B0956CCF93C-R154-01","status":"NotRun"},{"requirement":"REQ-141B24990B0956CCF93C-R154-02","test":"TEST-141B24990B0956CCF93C-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-141B24990B0956CCF93C-R154-01","test":"TEST-141B24990B0956CCF93C-R154-01","status":"NotRun"},{"requirement":"REQ-141B24990B0956CCF93C-R154-02","test":"TEST-141B24990B0956CCF93C-R154-02","status":"NotRun"},{"requirement":"REQ-141B24990B0956CCF93C-R193-01","test":"TEST-141B24990B0956CCF93C-R193-01","status":"NotRun"},{"requirement":"REQ-141B24990B0956CCF93C-R195-01","test":"TEST-141B24990B0956CCF93C-R195-01","status":"NotRun"},{"requirement":"REQ-141B24990B0956CCF93C-R196-01","test":"TEST-141B24990B0956CCF93C-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact injected owner progress port and STREAM2 active profile remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["STREAM1-STEP0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-stream/src/checkpoint.rs
@@ -224,3 +227,58 @@ Stream transport checkpoint requests use injected owner port; C1 and WAL authori
 **Open before D4:** Actual owner handoff and interrupted publication evidence remain pending.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Translate only current complete delivery receipt to a progress intent for checkpoint owner. STREAM1 volatile resume and STREAM2 C1 durable progress remain distinct; no direct C1 file write from stream. Transport credit, send-completion and progress receipt have separate states.
+
+Readiness: targeted design refinement only. Exact injected owner progress port and STREAM2 active profile remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [stream.md](../../../docs/implementation/crates/stream.md) · [186-w1-bounded-typed-frames.md](../../../docs/implementation/186-w1-bounded-typed-frames.md) · [128-sdl-stream2-restart-resume.md](../../../docs/implementation/128-sdl-stream2-restart-resume.md) · [129-c1-checkpoint-format-and-publication.md](../../../docs/implementation/129-c1-checkpoint-format-and-publication.md).
+
+**REQ-141B24990B0956CCF93C-R193-01.** Stream checkpoint adapter MUST never treat credit replenishment or mere send completion as C1 advancement.
+
+**TEST-141B24990B0956CCF93C-R193-01 (NotRun; verifies REQ-141B24990B0956CCF93C-R193-01).** Deliver batch B, receive extra byte/batch credit and disconnect without exact current receipt; no checkpoint call even if delivery succeeded, later resolution uses checkpoint owner.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact injected owner progress port and STREAM2 active profile remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Project only last accepted full-batch acknowledgement as volatile fixture frontier; repeat ACK idempotent, no C1 file or durable proof.
+
+Scoped only to STREAM1-STEP0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [stream.md](../../../docs/implementation/crates/stream.md) · [126-sdl-stream1-credit-resume-and-gaps.md](../../../docs/implementation/126-sdl-stream1-credit-resume-and-gaps.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [124-sdl-stream1-profile.md](../../../docs/implementation/124-sdl-stream1-profile.md) · [125-sdl-stream1-change-semantics.md](../../../docs/implementation/125-sdl-stream1-change-semantics.md) · [128-sdl-stream2-restart-resume.md](../../../docs/implementation/128-sdl-stream2-restart-resume.md).
+
+**REQ-141B24990B0956CCF93C-R195-01.** Checkpoint view MUST distinguish volatile acknowledged frontier from durable progress.
+
+**TEST-141B24990B0956CCF93C-R195-01 (NotRun; verifies REQ-141B24990B0956CCF93C-R195-01).** ST0-01 frontier changes on exact ACK only; no durable receipt.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-stream/src/checkpoint.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): STREAM1-STEP0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [stream.md](../../../docs/implementation/crates/stream.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-141B24990B0956CCF93C-R196-01.** Preserve exact approved role crates/samueldb-stream/src/checkpoint.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-141B24990B0956CCF93C-R196-01 (NotRun; verifies REQ-141B24990B0956CCF93C-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-stream/src/checkpoint.contract.md membership and scope STREAM1-STEP0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

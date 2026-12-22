@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BF1B4AE721AA7B359656"
 title: "Rust contract: crates/samueldb-governance/src/classification.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-governance/src/classification.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/governance.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-BF1B4AE721AA7B359656-9E73E878F3","REQ-BF1B4AE721AA7B359656-53D0C7ED15","REQ-BF1B4AE721AA7B359656-R153-01","REQ-BF1B4AE721AA7B359656-R153-02"]
-test_ids: ["TEST-BF1B4AE721AA7B359656-2B1D6194EB","TEST-BF1B4AE721AA7B359656-82B97136A0","TEST-BF1B4AE721AA7B359656-D4C24235AF","TEST-BF1B4AE721AA7B359656-R153-01","TEST-BF1B4AE721AA7B359656-R153-02"]
+requirement_ids: ["REQ-BF1B4AE721AA7B359656-9E73E878F3","REQ-BF1B4AE721AA7B359656-53D0C7ED15","REQ-BF1B4AE721AA7B359656-R153-01","REQ-BF1B4AE721AA7B359656-R153-02","REQ-BF1B4AE721AA7B359656-R193-01","REQ-BF1B4AE721AA7B359656-R195-01","REQ-BF1B4AE721AA7B359656-R196-01"]
+test_ids: ["TEST-BF1B4AE721AA7B359656-2B1D6194EB","TEST-BF1B4AE721AA7B359656-82B97136A0","TEST-BF1B4AE721AA7B359656-D4C24235AF","TEST-BF1B4AE721AA7B359656-R153-01","TEST-BF1B4AE721AA7B359656-R153-02","TEST-BF1B4AE721AA7B359656-R193-01","TEST-BF1B4AE721AA7B359656-R195-01","TEST-BF1B4AE721AA7B359656-R196-01"]
 referenced_requirement_ids: ["F28","F51","F70","F71","P043","P099"]
 prior_document_sha256: "29178fced41acabaf546501ee9c8cf78432968a3f153064991c882ae17485ea5"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "950be4c320c2ad1332c24dd0f840b8aa0cd5b29d6ccc5c9645160ba3b07e7066"
+prior_msds_document_sha256: "14e005b00654f1df83bcd7302825b5d9c98777981a2093a57c834393001a92f9"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-BF1B4AE721AA7B359656-9E73E878F3","REQ-BF1B4AE721AA7B359656-53D0C7ED15"],"dependency":["TEST-BF1B4AE721AA7B359656-D4C24235AF"],"verification":["TEST-BF1B4AE721AA7B359656-D4C24235AF"]}}
-paired_requirement_tests: [{"requirement":"REQ-BF1B4AE721AA7B359656-R153-01","test":"TEST-BF1B4AE721AA7B359656-R153-01","status":"NotRun"},{"requirement":"REQ-BF1B4AE721AA7B359656-R153-02","test":"TEST-BF1B4AE721AA7B359656-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-BF1B4AE721AA7B359656-R153-01","test":"TEST-BF1B4AE721AA7B359656-R153-01","status":"NotRun"},{"requirement":"REQ-BF1B4AE721AA7B359656-R153-02","test":"TEST-BF1B4AE721AA7B359656-R153-02","status":"NotRun"},{"requirement":"REQ-BF1B4AE721AA7B359656-R193-01","test":"TEST-BF1B4AE721AA7B359656-R193-01","status":"NotRun"},{"requirement":"REQ-BF1B4AE721AA7B359656-R195-01","test":"TEST-BF1B4AE721AA7B359656-R195-01","status":"NotRun"},{"requirement":"REQ-BF1B4AE721AA7B359656-R196-01","test":"TEST-BF1B4AE721AA7B359656-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact taxonomy and inheritance ordering/authority representation."}
+r195_review: {"disposition":"GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+approved_design_scopes: ["GOV0-EVIDENCE: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-governance/src/classification.rs
@@ -236,3 +239,56 @@ Governance provides classification evidence; security decides disclosure.
 **Open before D4:** Taxonomy and declassification authority remain unverified.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Compute inherited classification against exact taxonomy and admitted source lineage at selected cut, before reducing visible projection. Keep derived obligation through omission of source identifier; any declassification references explicit authorized decision and predecessor taxonomy instead of recomputing from visible text.
+
+Controlling design references: [governance.md](../../../docs/implementation/crates/governance.md) · [classification.contract.md](../../samueldb-security/src/classification.contract.md) · [lineage.contract.md](lineage.contract.md).
+
+**REQ-BF1B4AE721AA7B359656-R193-01.** Projection may remove fields but must not thereby remove required inherited obligations.
+
+**TEST-BF1B4AE721AA7B359656-R193-01 (NotRun; verifies REQ-BF1B4AE721AA7B359656-R193-01).** Two derivatives omit identical source field; one inherits restricted classification, the other does not. Without declassification proof they retain differing obligations, even though visible bytes equal.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact taxonomy and inheritance ordering/authority representation..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### GOV0-EVIDENCE selected local contract
+
+Own finite fixture label lattice Public<Internal<Confidential<Restricted; each label fact has basis, explicit label or Unknown. EffectiveLabel returns maximum observed label and a completeness bit (true only when nonempty and every required inherited fact Present, basis matches). If all unknown, effective label None. Incomplete label is not declassified or accepted; fixture lattice not a new production taxonomy. Explicit projected omission does not change inherited facts. Check basis before using each fact, whole extent; no partial output on mismatch.
+
+Controlling design references: [governance.md](../../../docs/implementation/crates/governance.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [15-adaptive-governance-and-integrity.md](../../../docs/implementation/15-adaptive-governance-and-integrity.md) · [284-p046-retention-and-hold.md](../../../docs/implementation/284-p046-retention-and-hold.md) · [276-p029-geo-placement-enforcement.md](../../../docs/implementation/276-p029-geo-placement-enforcement.md) · [309-governance-publication-fence-reconciliation.md](../../../docs/implementation/309-governance-publication-fence-reconciliation.md) · [evidence_scope.contract.md](evidence_scope.contract.md) · [lineage.contract.md](lineage.contract.md) · [provenance.contract.md](provenance.contract.md) · [quality.contract.md](quality.contract.md) · [residency.contract.md](residency.contract.md) · [retention.contract.md](retention.contract.md) · [lib.contract.md](lib.contract.md).
+
+**REQ-BF1B4AE721AA7B359656-R195-01.** Classification MUST preserve restrictive maximum and incomplete inheritance separately.
+
+**TEST-BF1B4AE721AA7B359656-R195-01 (NotRun; verifies REQ-BF1B4AE721AA7B359656-R195-01).** Direct Public; inherited Restricted and Unknown ⇒ max Restricted, complete=false; permute facts gives same. Empty/all Unknown ⇒ no established label and incomplete; wrong basis refuses.
+
+**Design handoff disposition:** GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-governance/src/classification.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): GOV0-EVIDENCE. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [governance.md](../../../docs/implementation/crates/governance.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-BF1B4AE721AA7B359656-R196-01.** Preserve exact approved role crates/samueldb-governance/src/classification.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-BF1B4AE721AA7B359656-R196-01 (NotRun; verifies REQ-BF1B4AE721AA7B359656-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-governance/src/classification.contract.md membership and scope GOV0-EVIDENCE with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

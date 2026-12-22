@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E2BB134B1A1959EFD596"
 title: "Rust contract: crates/samueldb-storage-columnar/src/encoding.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-columnar/src/encoding.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/storage-columnar.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E2BB134B1A1959EFD596-813FFB0E44","REQ-E2BB134B1A1959EFD596-6D2BA34116","REQ-E2BB134B1A1959EFD596-R153-01","REQ-E2BB134B1A1959EFD596-R153-02"]
-test_ids: ["TEST-E2BB134B1A1959EFD596-A2E94225D0","TEST-E2BB134B1A1959EFD596-74354F9D29","TEST-E2BB134B1A1959EFD596-374CE85C3B","TEST-E2BB134B1A1959EFD596-R153-01","TEST-E2BB134B1A1959EFD596-R153-02"]
+requirement_ids: ["REQ-E2BB134B1A1959EFD596-813FFB0E44","REQ-E2BB134B1A1959EFD596-6D2BA34116","REQ-E2BB134B1A1959EFD596-R153-01","REQ-E2BB134B1A1959EFD596-R153-02","REQ-E2BB134B1A1959EFD596-R193-01","REQ-E2BB134B1A1959EFD596-R195-01","REQ-E2BB134B1A1959EFD596-R196-01"]
+test_ids: ["TEST-E2BB134B1A1959EFD596-A2E94225D0","TEST-E2BB134B1A1959EFD596-74354F9D29","TEST-E2BB134B1A1959EFD596-374CE85C3B","TEST-E2BB134B1A1959EFD596-R153-01","TEST-E2BB134B1A1959EFD596-R153-02","TEST-E2BB134B1A1959EFD596-R193-01","TEST-E2BB134B1A1959EFD596-R195-01","TEST-E2BB134B1A1959EFD596-R196-01"]
 referenced_requirement_ids: ["F47","P099"]
 prior_document_sha256: "234b5f79ab0b64787d8bacef42870b419370913ff9f455bd3d03a47c9a018b3b"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "912927928b3f36a682d838f263912c153c101d0dbcfbf0758dab865f6019f7e2"
+prior_msds_document_sha256: "335c3bdfd0a0c645208b03c5c2b2e0e89fbe887c79210a5be5798626ff4b1cae"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-E2BB134B1A1959EFD596-813FFB0E44","REQ-E2BB134B1A1959EFD596-6D2BA34116"],"dependency":["TEST-E2BB134B1A1959EFD596-374CE85C3B"],"verification":["TEST-E2BB134B1A1959EFD596-374CE85C3B"]}}
-paired_requirement_tests: [{"requirement":"REQ-E2BB134B1A1959EFD596-R153-01","test":"TEST-E2BB134B1A1959EFD596-R153-01","status":"NotRun"},{"requirement":"REQ-E2BB134B1A1959EFD596-R153-02","test":"TEST-E2BB134B1A1959EFD596-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E2BB134B1A1959EFD596-R153-01","test":"TEST-E2BB134B1A1959EFD596-R153-01","status":"NotRun"},{"requirement":"REQ-E2BB134B1A1959EFD596-R153-02","test":"TEST-E2BB134B1A1959EFD596-R153-02","status":"NotRun"},{"requirement":"REQ-E2BB134B1A1959EFD596-R193-01","test":"TEST-E2BB134B1A1959EFD596-R193-01","status":"NotRun"},{"requirement":"REQ-E2BB134B1A1959EFD596-R195-01","test":"TEST-E2BB134B1A1959EFD596-R195-01","status":"NotRun"},{"requirement":"REQ-E2BB134B1A1959EFD596-R196-01","test":"TEST-E2BB134B1A1959EFD596-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Separate columnar projection profile needs exact registry/layout/codec and row/field identity/visibility provider contract; no logical write authority."}
+r195_review: {"disposition":"Scoped pure reference design candidate; no durable/provider authority","remaining_gate":"Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed."}
+approved_design_scopes: ["COL-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-storage-columnar/src/encoding.rs
@@ -234,3 +237,55 @@ Qualified existing storage profile only; physical readiness or publication is no
 **Open before D4:** Exact source interfaces, dependency activation, codec/format qualification, and runtime evidence remain unimplemented or unverified; this does not activate the profile.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use the selected exact typed codec registry, including null/absence representation, declared precision and dictionary scope. Decoded dictionary references must be checked against current immutable dictionary extent before value construction; unsupported precision is explicit refusal rather than machine-float fallback. The leaf does not choose compression by silent value transformation.
+
+Controlling design references: [storage-columnar.md](../../../docs/implementation/crates/storage-columnar.md) · [14-storage-provider-qualification.md](../../../docs/implementation/14-storage-provider-qualification.md) · [chunk.contract.md](chunk.contract.md) · [lib.contract.md](../../samueldb-encoding/src/lib.contract.md).
+
+**REQ-E2BB134B1A1959EFD596-R193-01.** Columnar codec MUST NOT narrow exact values or map invalid dictionary references into an accepted null.
+
+**TEST-E2BB134B1A1959EFD596-R193-01 (NotRun; verifies REQ-E2BB134B1A1959EFD596-R193-01).** Encode then decode exact integer 9007199254740993 under admitted exact Integer mode; equality required. Under unsupported precision refusal. Corrupt dictionary ordinal to one beyond admitted entries; no null, zero or prior value returned.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Separate columnar projection profile needs exact registry/layout/codec and row/field identity/visibility provider contract; no logical write authority..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### COL-V1 exact fixture scalar codec
+Scope explicitly synthetic field type nullable i128 mathematical Integer; no generic numeric conversion, arbitrary-precision or SQL coercion; wider Types/Encoding registry still controlling outside. Each slot uses 16 octets signed i128 two's-complement big-endian for present value, explicit validity bit. Null has validity bit 0 and exactly sixteen zero bytes; zero present = bit1+sixteen zeros. Validity map packed LSB first (row i at byte i//8 bit i%8); bytes V=N//8+(N%8!=0), unused high bits in final byte zero, zero rows no bitmap. Reject unknown codec/type, nonzero bytes for null, nonzero padding, short/trailing extent; no absent-as-null. Decode scalar with exact i128 and no rounding, safe fixed array borrow/copy. No compression/dictionary/Arrow or public wire assignment, no host float. Work account actual field bytes and checks. Codec accepts all i128 values within selected fixture domain; larger arbitrary integers remain unsupported, not narrowed.
+
+Controlling design references: [storage-columnar.md](../../../docs/implementation/crates/storage-columnar.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [14-storage-provider-qualification.md](../../../docs/implementation/14-storage-provider-qualification.md) · [chunk.contract.md](chunk.contract.md) · [column.contract.md](column.contract.md).
+
+**REQ-E2BB134B1A1959EFD596-R195-01.** COL-V1 codec MUST preserve explicit null versus signed i128 zero and exact canonical validity/value bytes.
+
+**TEST-E2BB134B1A1959EFD596-R195-01 (NotRun; verifies REQ-E2BB134B1A1959EFD596-R195-01).** CO-01: values [-1,null,0,9007199254740993] → bitmap 0D; -1 all FF, null/zero all 00 distinguished by bit. Set bit7 or null last byte1 → Invalid. Exact i128 MIN/MAX roundtrip, no float. NotRun.
+
+**Design handoff disposition:** Scoped pure reference design candidate; no durable/provider authority.
+
+**Remaining gate:** Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-storage-columnar/src/encoding.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): COL-V1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [storage-columnar.md](../../../docs/implementation/crates/storage-columnar.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-E2BB134B1A1959EFD596-R196-01.** Preserve exact approved role crates/samueldb-storage-columnar/src/encoding.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-E2BB134B1A1959EFD596-R196-01 (NotRun; verifies REQ-E2BB134B1A1959EFD596-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-storage-columnar/src/encoding.contract.md membership and scope COL-V1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

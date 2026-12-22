@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BB6BEA57ECA192AFB5B4"
 title: "Rust contract: crates/samueldb-cluster/src/rebalancing.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-cluster/src/rebalancing.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/cluster.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-BB6BEA57ECA192AFB5B4-813FFB0E44","REQ-BB6BEA57ECA192AFB5B4-6D2BA34116","REQ-BB6BEA57ECA192AFB5B4-R154-01","REQ-BB6BEA57ECA192AFB5B4-R154-02"]
-test_ids: ["TEST-BB6BEA57ECA192AFB5B4-A2E94225D0","TEST-BB6BEA57ECA192AFB5B4-5C3208C2F6","TEST-BB6BEA57ECA192AFB5B4-5A1D7819C5","TEST-BB6BEA57ECA192AFB5B4-R154-01","TEST-BB6BEA57ECA192AFB5B4-R154-02"]
+requirement_ids: ["REQ-BB6BEA57ECA192AFB5B4-813FFB0E44","REQ-BB6BEA57ECA192AFB5B4-6D2BA34116","REQ-BB6BEA57ECA192AFB5B4-R154-01","REQ-BB6BEA57ECA192AFB5B4-R154-02","REQ-BB6BEA57ECA192AFB5B4-R193-01","REQ-BB6BEA57ECA192AFB5B4-R195-01","REQ-BB6BEA57ECA192AFB5B4-R196-01"]
+test_ids: ["TEST-BB6BEA57ECA192AFB5B4-A2E94225D0","TEST-BB6BEA57ECA192AFB5B4-5C3208C2F6","TEST-BB6BEA57ECA192AFB5B4-5A1D7819C5","TEST-BB6BEA57ECA192AFB5B4-R154-01","TEST-BB6BEA57ECA192AFB5B4-R154-02","TEST-BB6BEA57ECA192AFB5B4-R193-01","TEST-BB6BEA57ECA192AFB5B4-R195-01","TEST-BB6BEA57ECA192AFB5B4-R196-01"]
 referenced_requirement_ids: ["F29","F30","F32"]
 prior_document_sha256: "1f29fc86586fe05dad3b8d40859a23c79efb4a11c0bcd564c61812648637064e"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "cb3efa281a0c2cc70db88a7858f55ee82fe404b54ec10578d8add85448b87135"
+prior_msds_document_sha256: "58235c159e3b92e287ceeecfee1c72a3eafda2f10ca2b8f8ebc2a8cb7ec58a50"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-BB6BEA57ECA192AFB5B4-813FFB0E44","REQ-BB6BEA57ECA192AFB5B4-6D2BA34116"],"dependency":["TEST-BB6BEA57ECA192AFB5B4-5A1D7819C5"],"verification":["TEST-BB6BEA57ECA192AFB5B4-5A1D7819C5"]}}
-paired_requirement_tests: [{"requirement":"REQ-BB6BEA57ECA192AFB5B4-R154-01","test":"TEST-BB6BEA57ECA192AFB5B4-R154-01","status":"NotRun"},{"requirement":"REQ-BB6BEA57ECA192AFB5B4-R154-02","test":"TEST-BB6BEA57ECA192AFB5B4-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-BB6BEA57ECA192AFB5B4-R154-01","test":"TEST-BB6BEA57ECA192AFB5B4-R154-01","status":"NotRun"},{"requirement":"REQ-BB6BEA57ECA192AFB5B4-R154-02","test":"TEST-BB6BEA57ECA192AFB5B4-R154-02","status":"NotRun"},{"requirement":"REQ-BB6BEA57ECA192AFB5B4-R193-01","test":"TEST-BB6BEA57ECA192AFB5B4-R193-01","status":"NotRun"},{"requirement":"REQ-BB6BEA57ECA192AFB5B4-R195-01","test":"TEST-BB6BEA57ECA192AFB5B4-R195-01","status":"NotRun"},{"requirement":"REQ-BB6BEA57ECA192AFB5B4-R196-01","test":"TEST-BB6BEA57ECA192AFB5B4-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact planner costs/layout and distributed movement handoff contract remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["PLACE-FIX0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-cluster/src/rebalancing.rs
@@ -226,3 +229,58 @@ Only the named separately qualified candidate profile and current authorization 
 **Open before D4:** Concrete source interface, approved activation, and independent runtime evidence remain to be established. No maturity claim.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Track requested target, admitted topology generation, planned range/peer and staging status separately from committed movement. On stale topology before execution, mark proposal obsolete; after movement handoff retain original operation and resolve owner rather than auto-retargeting. Resource cleanup cannot dissolve committed move.
+
+Readiness: targeted design refinement only. Exact planner costs/layout and distributed movement handoff contract remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [cluster.md](../../../docs/implementation/crates/cluster.md) · [12-replication-and-placement.md](../../../docs/implementation/12-replication-and-placement.md) · [216-p023-prepared-membership-takeover.md](../../../docs/implementation/216-p023-prepared-membership-takeover.md).
+
+**REQ-BB6BEA57ECA192AFB5B4-R193-01.** Cluster rebalance MUST never retarget a possibly dispatched movement merely because the destination becomes unhealthy.
+
+**TEST-BB6BEA57ECA192AFB5B4-R193-01 (NotRun; verifies REQ-BB6BEA57ECA192AFB5B4-R193-01).** Plan move to D under topology E; handoff, lose response, refresh topology removing D. Hold original move unresolved until distributed owner proof; no automatic D→F move.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact planner costs/layout and distributed movement handoff contract remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Model immutable proposed movement identity and before/after possible-handoff boundary under topology changes; old plan obsolete predispatch, possibly dispatched plan unresolved until exact terminal marker.
+
+Scoped only to PLACE-FIX0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [cluster.md](../../../docs/implementation/crates/cluster.md) · [276-p029-geo-placement-enforcement.md](../../../docs/implementation/276-p029-geo-placement-enforcement.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [12-replication-and-placement.md](../../../docs/implementation/12-replication-and-placement.md) · [334-r049-replication-recovery-evidence.md](../../../docs/implementation/334-r049-replication-recovery-evidence.md).
+
+**REQ-BB6BEA57ECA192AFB5B4-R195-01.** Rebalance planning reference MUST not silently retarget unknown dispatched operation.
+
+**TEST-BB6BEA57ECA192AFB5B4-R195-01 (NotRun; verifies REQ-BB6BEA57ECA192AFB5B4-R195-01).** PF0-03 C removed after handoff keeps original unresolved; no D replacement.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-cluster/src/rebalancing.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): PLACE-FIX0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [cluster.md](../../../docs/implementation/crates/cluster.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-BB6BEA57ECA192AFB5B4-R196-01.** Preserve exact approved role crates/samueldb-cluster/src/rebalancing.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-BB6BEA57ECA192AFB5B4-R196-01 (NotRun; verifies REQ-BB6BEA57ECA192AFB5B4-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-cluster/src/rebalancing.contract.md membership and scope PLACE-FIX0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

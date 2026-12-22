@@ -3,8 +3,8 @@ document_id: "SDB-DOC-87EF42B297BD5DF1A31F"
 title: "Rust contract: crates/samueldb-index-api/src/index_key.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-index-api/src/index_key.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/index-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-87EF42B297BD5DF1A31F-813FFB0E44","REQ-87EF42B297BD5DF1A31F-6D2BA34116","REQ-87EF42B297BD5DF1A31F-R153-01","REQ-87EF42B297BD5DF1A31F-R153-02"]
-test_ids: ["TEST-87EF42B297BD5DF1A31F-A2E94225D0","TEST-87EF42B297BD5DF1A31F-FEAEA5B23F","TEST-87EF42B297BD5DF1A31F-3C46EDE415","TEST-87EF42B297BD5DF1A31F-R153-01","TEST-87EF42B297BD5DF1A31F-R153-02"]
+requirement_ids: ["REQ-87EF42B297BD5DF1A31F-813FFB0E44","REQ-87EF42B297BD5DF1A31F-6D2BA34116","REQ-87EF42B297BD5DF1A31F-R153-01","REQ-87EF42B297BD5DF1A31F-R153-02","REQ-87EF42B297BD5DF1A31F-R193-01","REQ-87EF42B297BD5DF1A31F-R196-01","REQ-87EF42B297BD5DF1A31F-R197-01"]
+test_ids: ["TEST-87EF42B297BD5DF1A31F-A2E94225D0","TEST-87EF42B297BD5DF1A31F-FEAEA5B23F","TEST-87EF42B297BD5DF1A31F-3C46EDE415","TEST-87EF42B297BD5DF1A31F-R153-01","TEST-87EF42B297BD5DF1A31F-R153-02","TEST-87EF42B297BD5DF1A31F-R193-01","TEST-87EF42B297BD5DF1A31F-R196-01","TEST-87EF42B297BD5DF1A31F-R197-01"]
 referenced_requirement_ids: ["F18","F46"]
 prior_document_sha256: "9a20d8671d2c74a0d0abe0fae3f2c9b3458622d468e45899c0cce0b87c238e8a"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "7f195d253aacbdae8e7134393f2489fd30d7146f3487f7102bdea358e5c60a5f"
+prior_msds_document_sha256: "2eb5022e45f3067e188726e60204c7c61181ccc76536a1241607c18e9217b721"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-87EF42B297BD5DF1A31F-813FFB0E44","REQ-87EF42B297BD5DF1A31F-6D2BA34116"],"dependency":["TEST-87EF42B297BD5DF1A31F-3C46EDE415"],"verification":["TEST-87EF42B297BD5DF1A31F-3C46EDE415"]}}
-paired_requirement_tests: [{"requirement":"REQ-87EF42B297BD5DF1A31F-R153-01","test":"TEST-87EF42B297BD5DF1A31F-R153-01","status":"NotRun"},{"requirement":"REQ-87EF42B297BD5DF1A31F-R153-02","test":"TEST-87EF42B297BD5DF1A31F-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-87EF42B297BD5DF1A31F-R153-01","test":"TEST-87EF42B297BD5DF1A31F-R153-01","status":"NotRun"},{"requirement":"REQ-87EF42B297BD5DF1A31F-R153-02","test":"TEST-87EF42B297BD5DF1A31F-R153-02","status":"NotRun"},{"requirement":"REQ-87EF42B297BD5DF1A31F-R193-01","test":"TEST-87EF42B297BD5DF1A31F-R193-01","status":"NotRun"},{"requirement":"REQ-87EF42B297BD5DF1A31F-R196-01","test":"TEST-87EF42B297BD5DF1A31F-R196-01","status":"NotRun"},{"requirement":"REQ-87EF42B297BD5DF1A31F-R197-01","test":"TEST-87EF42B297BD5DF1A31F-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Exact comparator/null/canonical-key codec registry and physically ordered proof remain gated."}
+r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
+approved_design_scopes: ["IX-BTREE-F1: D4 scoped; runtime NotRun","IX-HASH-F1: D4 scoped; runtime NotRun","IX-INVERTED-F1: D4 scoped; runtime NotRun","IX-SPATIAL-F1: D4 scoped; runtime NotRun","IX-VECTOR-F1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-index-api/src/index_key.rs
@@ -241,3 +244,60 @@ Qualified existing candidate profile only; candidate evidence is not authoritati
 **Open before D4:** Exact source interfaces, dependency activation, codec/format qualification, and runtime evidence remain unimplemented or unverified; this does not activate the profile.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Typed key comparison uses declared type/comparator; append row identity as a physical disambiguator only after logical equality is evaluated. For compound keys evaluate declared ordered components lexicographically, with comparator and null policy for every component; missing component never equals explicit Null unless a separately admitted descriptor makes that conversion. Do not infer logical ordering from encoded bytes.
+
+Controlling design references: [index-api.md](../../../docs/implementation/crates/index-api.md) · [322-r048-query-index-contract.md](../../../docs/implementation/322-r048-query-index-contract.md) · [413-r070-online-index-deltas-and-reader-handoff.md](../../../docs/implementation/413-r070-online-index-deltas-and-reader-handoff.md).
+
+**REQ-87EF42B297BD5DF1A31F-R193-01.** Logical key equality MUST exclude the physical row discriminator and use the exact ordered component comparator registry.
+
+**TEST-87EF42B297BD5DF1A31F-R193-01 (NotRun; verifies REQ-87EF42B297BD5DF1A31F-R193-01).** Two rows with keys (Int(256),Text(a)) under the same descriptor but different row IDs are logically equal. A third (Int(255),Text(z)) sorts before both by first numeric component even if its fixture wire bytes sort after 256. Missing component refuses.
+
+**Design handoff disposition:** Substantive design amendment; scoped D4 pending.
+
+**Remaining qualification gate:** Exact comparator/null/canonical-key codec registry and physically ordered proof remain gated..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+PrepareKey(descriptor,borrowed typed input,grant)→validated private key view. Btree/Hash nonnull checked Text exact raw UTF8 comparator; separate row ID disambiguator. Canonical key bytes obtained via existing Encoding Text CV1 frame by those concrete families, not used for logical order; API does not own codec. Inverted exact nonempty Text term without ASCII separator; Spatial/Vector exact Rational coordinates under family descriptor. Reject missing/null/other type. No physical public key format or ordering of foreign types.
+
+IX-*-F1 synthetic immutable candidate profiles: actual typed candidate index construction/retrieval on complete admitted in-memory original fixture source; no live provider, persistence, transaction maintenance, catalog activation, public query release or policy implementation. Each family independently selected. Scope=(source identity,tenant,relation,catalog/descriptor epoch,policy scope,original cut,generation), each identity exact owner-supplied fixture witness. Row identity nonzero private 16-byte identity separate from logical key. Expected complete row ID inventory separately supplied before family stage, exact comparison of independently supplied identities against complete observed records; reject duplicates/missing/additions after charged original enumeration, never infer empty from incomplete. Private IndexStage retains exact descriptor/generation and origin source borrow tied to lifetime; no new live lease. Current fixture policy/scope checked at admission and final candidate transfer; no live authority claim. Candidate result = complete private ordered list of row IDs, optionally positions/scores as named family plus exact origin/descriptor/cut witness. Candidate completeness only relative to declared fixture predicate; not public result, public row truth or actual database coverage. No fallback, automatic provider installation or cursor migration.
+
+Use existing RequestGrant, immutable borrowed inputs and measured retained tickets/charged backing. Exact same-domain Types comparators when admitted; Rational math only through a selected permitted Numeric edge. Checked extent/work, fallible measured capacity, no unchecked code or infallible allocating Clone. Validate scope/selector/cut/generation/descriptor and current stop before payload. Invalid semantic evidence only after charged complete observation; unsupported operation distinct from incomplete/corrupt proof; uninspected data gives only actual scoped refusal. Stage all private row IDs/keys/scores/positions separately charged; final whole result after origin proof and current grant; no partial prefix. Dispose each backing before refund, retain unresolved custody on uncertain cleanup. Stable exact comparisons, no fixed logical limit or host float. No live provider/cutover qualification.
+
+Graph: existing x86_64-unknown-linux-gnu edition2021 lib targets, default-off independent family selector ix-btree-f1/ix-hash-f1/ix-inverted-f1/ix-spatial-f1/ix-vector-f1 selects index-api local-fixture selector and existing g1-v default-off dependencies. Index API exact seven roles index,index_descriptor,index_error,index_key,index_provider,index_scan,lib; API→Types,Core,Resource,Error. Family one existing lib.rs; family→API,Types,Resource,Error; additional Encoding for B-tree/Hash and Numeric for Spatial/Vector only. Inherited closure Types→Core,Numeric,Registry,Error; Core→Error,Resource,Registry; Registry→Error,Resource; Numeric→Resource,Error; Resource→Error; Error→none. If Encoding selected Encoding→Types,Numeric,Resource,Platform,Error; Platform→Error,Resource. Existing G1-V roles Types9, Numeric13, Core11, Registry7, Resource8, Error7; B-tree/Hash add Encoding10,Platform6. API+family+55 dependencies=63, B-tree/Hash add16=79. No other role, source, dependency, proc-macro/dev/build/external edge or target. Private fixtures inside existing lib; no actual manifest or source, no build or runtime evidence.
+
+Controlling design references: [index-api.md](../../../docs/implementation/crates/index-api.md) · [07-query-runtime-and-indexes.md](../../../docs/implementation/07-query-runtime-and-indexes.md) · [322-r048-query-index-contract.md](../../../docs/implementation/322-r048-query-index-contract.md) · [413-r070-online-index-deltas-and-reader-handoff.md](../../../docs/implementation/413-r070-online-index-deltas-and-reader-handoff.md) · [type_descriptor.contract.md](../../samueldb-types/src/type_descriptor.contract.md) · [reservation.contract.md](../../samueldb-resource/src/reservation.contract.md).
+
+**REQ-87EF42B297BD5DF1A31F-R196-01.** Index key preparation MUST preserve exact descriptor and separate row discriminator from logical key equality.
+
+**TEST-87EF42B297BD5DF1A31F-R196-01 (NotRun; verifies REQ-87EF42B297BD5DF1A31F-R196-01).** IXK01 C3 A9 vs 65 CC81 distinct Text; rows same exact Text share equality but separate row IDs. CV1 frame prefix does not determine raw Text ordering. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate private exact fixture scope; owner approval pending.
+
+**Remaining gate:** Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-index-api/src/index_key.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): IX-BTREE-F1; IX-HASH-F1; IX-INVERTED-F1; IX-SPATIAL-F1; IX-VECTOR-F1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [index-api.md](../../../docs/implementation/crates/index-api.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-87EF42B297BD5DF1A31F-R197-01.** Preserve exact approved role crates/samueldb-index-api/src/index_key.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-87EF42B297BD5DF1A31F-R197-01 (NotRun; verifies REQ-87EF42B297BD5DF1A31F-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-index-api/src/index_key.contract.md membership and scope IX-BTREE-F1; IX-HASH-F1; IX-INVERTED-F1; IX-SPATIAL-F1; IX-VECTOR-F1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

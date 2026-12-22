@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2713A3667824DB071B41"
 title: "Contract: crates/samueldb-archive-format/src/ap1/verify/coverage.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 9
-package_revision: 183
+revision: 13
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-archive-format/src/ap1/verify/coverage.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/archive-format.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2713A3667824DB071B41-R152-01","REQ-2713A3667824DB071B41-R152-02","REQ-2713A3667824DB071B41-R165-01","REQ-2713A3667824DB071B41-R167-01","REQ-2713A3667824DB071B41-R173-01","REQ-2713A3667824DB071B41-R174-01","REQ-2713A3667824DB071B41-R175-01","REQ-2713A3667824DB071B41-R176-01","REQ-2713A3667824DB071B41-R183-01"]
-test_ids: ["TEST-2713A3667824DB071B41-1FF35D9FB2","TEST-2713A3667824DB071B41-00C5592024","TEST-2713A3667824DB071B41-R152-01","TEST-2713A3667824DB071B41-R152-02","TEST-2713A3667824DB071B41-R165-01","TEST-2713A3667824DB071B41-R167-01","TEST-2713A3667824DB071B41-R173-01","TEST-2713A3667824DB071B41-R174-01","TEST-2713A3667824DB071B41-R175-01","TEST-2713A3667824DB071B41-R176-01","TEST-2713A3667824DB071B41-R183-01"]
+requirement_ids: ["REQ-2713A3667824DB071B41-R152-01","REQ-2713A3667824DB071B41-R152-02","REQ-2713A3667824DB071B41-R165-01","REQ-2713A3667824DB071B41-R167-01","REQ-2713A3667824DB071B41-R173-01","REQ-2713A3667824DB071B41-R174-01","REQ-2713A3667824DB071B41-R175-01","REQ-2713A3667824DB071B41-R176-01","REQ-2713A3667824DB071B41-R183-01","REQ-2713A3667824DB071B41-R193-01","REQ-2713A3667824DB071B41-R194-01","REQ-2713A3667824DB071B41-R196-01","REQ-2713A3667824DB071B41-R197-01"]
+test_ids: ["TEST-2713A3667824DB071B41-1FF35D9FB2","TEST-2713A3667824DB071B41-00C5592024","TEST-2713A3667824DB071B41-R152-01","TEST-2713A3667824DB071B41-R152-02","TEST-2713A3667824DB071B41-R165-01","TEST-2713A3667824DB071B41-R167-01","TEST-2713A3667824DB071B41-R173-01","TEST-2713A3667824DB071B41-R174-01","TEST-2713A3667824DB071B41-R175-01","TEST-2713A3667824DB071B41-R176-01","TEST-2713A3667824DB071B41-R183-01","TEST-2713A3667824DB071B41-R193-01","TEST-2713A3667824DB071B41-R194-01","TEST-2713A3667824DB071B41-R196-01","TEST-2713A3667824DB071B41-R197-01"]
 referenced_requirement_ids: ["P099"]
 prior_document_sha256: "b25f082ee22196915889a799c9ab200a50c5890759350e5ee9178fd147bbc1b8"
 source_revision: "Rev145"
-coverage_status: "U1-F structural decision order design; no activation"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "4166d8584f7f7488cc32641cd275305a0ca0710c6d3d6a6fd4e95910de9c9cbc"
+prior_msds_document_sha256: "76e89fa17a1ff47a030e9c5ae1d099014d01eebcb8955cf7890795ebba4ff174"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-2713A3667824DB071B41-00C5592024"],"verification":["TEST-2713A3667824DB071B41-00C5592024"]}}
-paired_requirement_tests: [{"requirement":"REQ-2713A3667824DB071B41-R152-01","test":"TEST-2713A3667824DB071B41-R152-01","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R152-02","test":"TEST-2713A3667824DB071B41-R152-02","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R165-01","test":"TEST-2713A3667824DB071B41-R165-01","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R167-01","test":"TEST-2713A3667824DB071B41-R167-01","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R173-01","test":"TEST-2713A3667824DB071B41-R173-01","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R174-01","test":"TEST-2713A3667824DB071B41-R174-01","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R175-01","test":"TEST-2713A3667824DB071B41-R175-01","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R176-01","test":"TEST-2713A3667824DB071B41-R176-01","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R183-01","test":"TEST-2713A3667824DB071B41-R183-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2713A3667824DB071B41-R152-01","test":"TEST-2713A3667824DB071B41-R152-01","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R152-02","test":"TEST-2713A3667824DB071B41-R152-02","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R165-01","test":"TEST-2713A3667824DB071B41-R165-01","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R167-01","test":"TEST-2713A3667824DB071B41-R167-01","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R173-01","test":"TEST-2713A3667824DB071B41-R173-01","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R174-01","test":"TEST-2713A3667824DB071B41-R174-01","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R175-01","test":"TEST-2713A3667824DB071B41-R175-01","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R176-01","test":"TEST-2713A3667824DB071B41-R176-01","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R183-01","test":"TEST-2713A3667824DB071B41-R183-01","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R193-01","test":"TEST-2713A3667824DB071B41-R193-01","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R194-01","test":"TEST-2713A3667824DB071B41-R194-01","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R196-01","test":"TEST-2713A3667824DB071B41-R196-01","status":"NotRun"},{"requirement":"REQ-2713A3667824DB071B41-R197-01","test":"TEST-2713A3667824DB071B41-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Public AP1 exact registered literal/member schemas, container, logical root and authority coverage remain unresolved. Private U1-F is not this crate activation."}
+r194_review: {"disposition":"U1-F narrow design candidate — approval pending; no runtime qualification","remaining_gate":"Public AP1 logical inventory and typed proof remain held; this document reference earns no source credit."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Scope proposal approval needed for AP1-S1 companion-only unsigned structural registry and separately proposed Encoding stored-byte digest adapter. No public wire deployment/typed root/signature/trust/restore/live provider qualified."}
+approved_design_scopes: ["AP1-S1: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-archive-format/src/ap1/verify/coverage.rs
@@ -287,3 +291,72 @@ Controlling design references: [reader.contract.md](../../../../../apps/samueldb
 **REQ-2713A3667824DB071B41-R183-01.** Coverage MUST preserve multiplicity while withholding definitive namespace status until originally admitted enumeration completes.
 
 **TEST-2713A3667824DB071B41-R183-01 (NotRun; verifies REQ-2713A3667824DB071B41-R183-01).** Provide duplicate specimen with exact complete inventory and a separate interrupted inventory. First Invalid, second Indeterminate; neither can silently project a two-member success.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Distinguish declared role membership, observed original namespace closure, and semantic logical coverage. A private U1 opaque member may satisfy a structural descriptor obligation once in its own exact role; it does not satisfy the typed logical record count or origin mapping. If enumeration stops before closure, maintain private observations but publish neither complete coverage nor missing/extra membership findings. A duplicate cannot be used twice in the expected-role set.
+
+Controlling design references: [archive-format.md](../../../../../docs/implementation/crates/archive-format.md) · [25-independent-archive-reader.md](../../../../../docs/implementation/25-independent-archive-reader.md) · [27-portability-conformance-and-vectors.md](../../../../../docs/implementation/27-portability-conformance-and-vectors.md) · [member.contract.md](../member.contract.md).
+
+**REQ-2713A3667824DB071B41-R193-01.** Coverage MUST match each expected role at most once under proved original inventory closure and MUST NOT interpret opaque structural members as typed logical coverage.
+
+**TEST-2713A3667824DB071B41-R193-01 (NotRun; verifies REQ-2713A3667824DB071B41-R193-01).** Expected roles A and B: source reports two observations of the same A member, then enumeration is interrupted before closure. No B-present or B-missing result; neither structural complete nor logical-equal. After positively complete enumeration, expose only admitted namespace defect, not semantic equivalence.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Public AP1 exact registered literal/member schemas, container, logical root and authority coverage remain unresolved. Private U1-F is not this crate activation..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+### Private structural role/namespace proof
+After selected shape and capability admission compare exact independent scope and ordered roles with simultaneous EOF; mismatch well-formed scope/role Refused binding. Closed source unique slots; require one exact manifest slot, exactly one original slot per declared distinct digest name, then N≥1 and checked N−1 equals number of declared descriptors. Complete matching + unique inventory + count establishes bijection with no copied names, missing or extra. Empty exact role set permits exactly one manifest slot, never waives complete framing/closure and digest list validation. Denied enumeration cannot prove namespace defect. Private app reader uses same-source rescans, no public logical coverage/row provenance claim; archive-format not a dependency.
+
+Controlling design references: [archive-format.md](../../../../../docs/implementation/crates/archive-format.md) · [reader.contract.md](../../../../../apps/samueldb-archive-verify/src/reader.contract.md) · [manifest.contract.md](../manifest.contract.md) · [member.contract.md](../member.contract.md) · [25-independent-archive-reader.md](../../../../../docs/implementation/25-independent-archive-reader.md) · [27-portability-conformance-and-vectors.md](../../../../../docs/implementation/27-portability-conformance-and-vectors.md).
+
+**REQ-2713A3667824DB071B41-R194-01.** Private U1-F structural coverage MUST prove exact original namespace bijection and independent roles before object opens, never imply logical coverage or public authority.
+
+**TEST-2713A3667824DB071B41-R194-01 (NotRun; verifies REQ-2713A3667824DB071B41-R194-01).** U-194-04/12: empty matched singleton manifest has no object opens; extra slot invalid after closure; duplicate observed before incomplete enumeration remains Indeterminate. NotRun.
+
+**Design handoff disposition:** U1-F narrow design candidate — approval pending; no runtime qualification.
+
+**Remaining gate:** Public AP1 logical inventory and typed proof remain held; this document reference earns no source credit..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+For AP1-S1 compare independently expected scope/origin/cut/schema and companion role set (strict sorted unique scope/kind/ordinal) to complete selected declarations, simultaneous exact EOF; well-formed mismatch Refused binding. Then prove namespace bijection: complete enumeration one manifest.cv1 and exactly one regular matched name per distinct descriptor; no duplicate names/digests/roles, nonregular or signature entry. Match prefix objects/ + 64 lowercase hex derived nibble by nibble by bounded original slot lookup for each descriptor, no name copies. Require N≥1 and checked N−1 equals descriptor count after every unique lookup; exact namespace coverage. Empty exact role inventory permits singleton manifest; no semantic snapshot/row/receipt/history coverage assertion. Count/byte parity alone insufficient. Verify all required members in descriptor order before StructuralComplete. Grant/cancel stops leave private incomplete facts, no published partial coverage. No caller-updated expected inventory from file.
+
+Controlling design references: [archive-format.md](../../../../../docs/implementation/crates/archive-format.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [25-independent-archive-reader.md](../../../../../docs/implementation/25-independent-archive-reader.md) · [manifest.contract.md](../manifest.contract.md) · [member.contract.md](../member.contract.md).
+
+**REQ-2713A3667824DB071B41-R196-01.** AP1-S1 coverage MUST establish exact independent context/role and closed regular namespace bijection before objects, with positive structural coverage scope only.
+
+**TEST-2713A3667824DB071B41-R196-01 (NotRun; verifies REQ-2713A3667824DB071B41-R196-01).** AS-04: expected companion ordinals [7,9] but source repeats digest for7 under alias or has signature file; no structural complete. Exact two distinct original slots plus manifest gives three unique entries; unknown enumeration/expected role stops. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Scope proposal approval needed for AP1-S1 companion-only unsigned structural registry and separately proposed Encoding stored-byte digest adapter. No public wire deployment/typed root/signature/trust/restore/live provider qualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-archive-format/src/ap1/verify/coverage.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): AP1-S1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [archive-format.md](../../../../../docs/implementation/crates/archive-format.md) · [343-r050-file-contract-readiness-gate.md](../../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-2713A3667824DB071B41-R197-01.** Preserve exact approved role crates/samueldb-archive-format/src/ap1/verify/coverage.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-2713A3667824DB071B41-R197-01 (NotRun; verifies REQ-2713A3667824DB071B41-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-archive-format/src/ap1/verify/coverage.contract.md membership and scope AP1-S1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

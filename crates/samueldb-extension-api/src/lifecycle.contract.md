@@ -3,8 +3,8 @@ document_id: "SDB-DOC-0C8D5FA23BE98B364554"
 title: "Rust contract: crates/samueldb-extension-api/src/lifecycle.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-extension-api/src/lifecycle.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/extension-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-0C8D5FA23BE98B364554-9E73E878F3","REQ-0C8D5FA23BE98B364554-53D0C7ED15","REQ-0C8D5FA23BE98B364554-R153-01","REQ-0C8D5FA23BE98B364554-R153-02","REQ-0C8D5FA23BE98B364554-R165-01"]
-test_ids: ["TEST-0C8D5FA23BE98B364554-2B1D6194EB","TEST-0C8D5FA23BE98B364554-74354F9D29","TEST-0C8D5FA23BE98B364554-73CFC5ACB1","TEST-0C8D5FA23BE98B364554-R153-01","TEST-0C8D5FA23BE98B364554-R153-02","TEST-0C8D5FA23BE98B364554-R165-01"]
+requirement_ids: ["REQ-0C8D5FA23BE98B364554-9E73E878F3","REQ-0C8D5FA23BE98B364554-53D0C7ED15","REQ-0C8D5FA23BE98B364554-R153-01","REQ-0C8D5FA23BE98B364554-R153-02","REQ-0C8D5FA23BE98B364554-R165-01","REQ-0C8D5FA23BE98B364554-R193-01","REQ-0C8D5FA23BE98B364554-R196-01","REQ-0C8D5FA23BE98B364554-R197-01"]
+test_ids: ["TEST-0C8D5FA23BE98B364554-2B1D6194EB","TEST-0C8D5FA23BE98B364554-74354F9D29","TEST-0C8D5FA23BE98B364554-73CFC5ACB1","TEST-0C8D5FA23BE98B364554-R153-01","TEST-0C8D5FA23BE98B364554-R153-02","TEST-0C8D5FA23BE98B364554-R165-01","TEST-0C8D5FA23BE98B364554-R193-01","TEST-0C8D5FA23BE98B364554-R196-01","TEST-0C8D5FA23BE98B364554-R197-01"]
 referenced_requirement_ids: ["F53","F63","P099"]
 prior_document_sha256: "0865e3a5a2aa8f8d1fa3ebeef8721641a58eb9246052f4e70f973c543546b89e"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "7b7dc0bca40426867b5b0eca85af4667fb2ff8479efbe14a943f47ce5da5d321"
+prior_msds_document_sha256: "4a4ebe396c124aecb4fd92dacf124776eb7625f5edf716bf2c6c0806a385e63d"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-0C8D5FA23BE98B364554-9E73E878F3","REQ-0C8D5FA23BE98B364554-53D0C7ED15"],"dependency":["TEST-0C8D5FA23BE98B364554-73CFC5ACB1"],"verification":["TEST-0C8D5FA23BE98B364554-73CFC5ACB1"]}}
-paired_requirement_tests: [{"requirement":"REQ-0C8D5FA23BE98B364554-R153-01","test":"TEST-0C8D5FA23BE98B364554-R153-01","status":"NotRun"},{"requirement":"REQ-0C8D5FA23BE98B364554-R153-02","test":"TEST-0C8D5FA23BE98B364554-R153-02","status":"NotRun"},{"requirement":"REQ-0C8D5FA23BE98B364554-R165-01","test":"TEST-0C8D5FA23BE98B364554-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-0C8D5FA23BE98B364554-R153-01","test":"TEST-0C8D5FA23BE98B364554-R153-01","status":"NotRun"},{"requirement":"REQ-0C8D5FA23BE98B364554-R153-02","test":"TEST-0C8D5FA23BE98B364554-R153-02","status":"NotRun"},{"requirement":"REQ-0C8D5FA23BE98B364554-R165-01","test":"TEST-0C8D5FA23BE98B364554-R165-01","status":"NotRun"},{"requirement":"REQ-0C8D5FA23BE98B364554-R193-01","test":"TEST-0C8D5FA23BE98B364554-R193-01","status":"NotRun"},{"requirement":"REQ-0C8D5FA23BE98B364554-R196-01","test":"TEST-0C8D5FA23BE98B364554-R196-01","status":"NotRun"},{"requirement":"REQ-0C8D5FA23BE98B364554-R197-01","test":"TEST-0C8D5FA23BE98B364554-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact generation CAS, retention dependency enumeration and outcome-resolution protocol."}
+r196_review: {"disposition":"EXT1-METADATA-PLAN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
+approved_design_scopes: ["EXT1-METADATA-PLAN: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-extension-api/src/lifecycle.rs
@@ -247,3 +250,54 @@ Controlling design references: [180-pure-extension-interpreter-profile.md](../..
 **TEST-0C8D5FA23BE98B364554-R165-01 (NotRun; verifies REQ-0C8D5FA23BE98B364554-R165-01).** NotRun: Pin v1 invocation, revoke its grant and stage v2; v1 proof retention is permitted until close, neither v1 result release nor unqualified v2 admission occurs.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use lifecycle transitions with exact artifact identity and expected generation; old pins may remain live for admitted private work while new invocations use only active, currently authorized artifact. Release of already-computed output is a distinct authorization step. Retirement requires closed dependency/pin evidence, not only active pointer movement.
+
+Controlling design references: [extension-api.md](../../../docs/implementation/crates/extension-api.md) · [compatibility.contract.md](compatibility.contract.md) · [extension.contract.md](extension.contract.md).
+
+**REQ-0C8D5FA23BE98B364554-R193-01.** Retirement and activation must distinguish old pinned custody from authority to start or publish.
+
+**TEST-0C8D5FA23BE98B364554-R193-01 (NotRun; verifies REQ-0C8D5FA23BE98B364554-R193-01).** Activate B while A invocation holds a pin, then revoke A's release grant. A cannot emit new output; its pin remains until cleanup, B invocation does not consume A's pin, retirement waits for proven closure.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact generation CAS, retention dependency enumeration and outcome-resolution protocol..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Own fixed EXT1 lifecycle next-state proposal reducer per exact immutable record and predecessor compare. Match namespace/artifact/version/digest/generation/state; validate qualification and current independent authorization appropriate to transition. Retire requires Draining plus both complete zero dependency/pin observations. Return proposed immutable successor gen+1 or typed Stale/UnsupportedTransition/NotQualified/Denied/DependenciesOpen/Exhausted, with exact check order identity, state/transition, evidence, checked generation. No actual registry commit, receipt, artifact load or retirement.
+
+Controlling design references: [extension-api.md](../../../docs/implementation/crates/extension-api.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [permission.contract.md](permission.contract.md) · [lib.contract.md](lib.contract.md) · [182-pure-extension-registration-and-revocation.md](../../../docs/implementation/182-pure-extension-registration-and-revocation.md) · [180-pure-extension-interpreter-profile.md](../../../docs/implementation/180-pure-extension-interpreter-profile.md).
+
+**REQ-0C8D5FA23BE98B364554-R196-01.** EXT1 lifecycle MUST refuse stale or unknown-retention activation/retirement and form only exact generation successor proposals.
+
+**TEST-0C8D5FA23BE98B364554-R196-01 (NotRun; verifies REQ-0C8D5FA23BE98B364554-R196-01).** EXT1-L: Validated generation7 qualified/authorized => proposed Active8; Draining with unknown pin count => DependenciesOpen; same artifact version but changed digest => Stale; max generation otherwise valid => Exhausted.
+
+**Design handoff disposition:** EXT1-METADATA-PLAN scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-extension-api/src/lifecycle.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): EXT1-METADATA-PLAN. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [extension-api.md](../../../docs/implementation/crates/extension-api.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-0C8D5FA23BE98B364554-R197-01.** Preserve exact approved role crates/samueldb-extension-api/src/lifecycle.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-0C8D5FA23BE98B364554-R197-01 (NotRun; verifies REQ-0C8D5FA23BE98B364554-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-extension-api/src/lifecycle.contract.md membership and scope EXT1-METADATA-PLAN with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

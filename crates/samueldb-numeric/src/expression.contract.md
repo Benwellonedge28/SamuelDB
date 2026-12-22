@@ -3,8 +3,8 @@ document_id: "SDB-DOC-30DB340C04A543FF78C1"
 title: "Rust contract: crates/samueldb-numeric/src/expression.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 165
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/expression.rs"
@@ -15,16 +15,20 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-30DB340C04A543FF78C1-9E73E878F3","REQ-30DB340C04A543FF78C1-53D0C7ED15","REQ-30DB340C04A543FF78C1-R148-01","REQ-30DB340C04A543FF78C1-R148-02","REQ-30DB340C04A543FF78C1-R165-01"]
-test_ids: ["TEST-30DB340C04A543FF78C1-2B1D6194EB","TEST-30DB340C04A543FF78C1-A430D5F66D","TEST-30DB340C04A543FF78C1-AB7845C4C1","TEST-30DB340C04A543FF78C1-R148-01","TEST-30DB340C04A543FF78C1-R148-02","TEST-30DB340C04A543FF78C1-R165-01"]
+requirement_ids: ["REQ-30DB340C04A543FF78C1-9E73E878F3","REQ-30DB340C04A543FF78C1-53D0C7ED15","REQ-30DB340C04A543FF78C1-R148-01","REQ-30DB340C04A543FF78C1-R148-02","REQ-30DB340C04A543FF78C1-R165-01","REQ-30DB340C04A543FF78C1-R193-01","REQ-30DB340C04A543FF78C1-R195-01","REQ-30DB340C04A543FF78C1-R196-01","REQ-30DB340C04A543FF78C1-R196-02"]
+test_ids: ["TEST-30DB340C04A543FF78C1-2B1D6194EB","TEST-30DB340C04A543FF78C1-A430D5F66D","TEST-30DB340C04A543FF78C1-AB7845C4C1","TEST-30DB340C04A543FF78C1-R148-01","TEST-30DB340C04A543FF78C1-R148-02","TEST-30DB340C04A543FF78C1-R165-01","TEST-30DB340C04A543FF78C1-R193-01","TEST-30DB340C04A543FF78C1-R195-01","TEST-30DB340C04A543FF78C1-R196-01","TEST-30DB340C04A543FF78C1-R196-02"]
 referenced_requirement_ids: ["F05","F06","F07","F44","P006","P099"]
 prior_document_sha256: "c9c204025134ed067c4b0a231db6fd80ce7d09eadef87d12777573f85671e79f"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "f7dfa15f30d30d5f5f9f3536bbe75a817ec4c19ab8c4398ffe5873f0a81e38d3"
-paired_requirement_tests: [{"requirement":"REQ-30DB340C04A543FF78C1-R148-01","test":"TEST-30DB340C04A543FF78C1-R148-01","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R148-02","test":"TEST-30DB340C04A543FF78C1-R148-02","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R165-01","test":"TEST-30DB340C04A543FF78C1-R165-01","status":"NotRun"}]
+prior_msds_document_sha256: "33c6fc08e6e519a4acba6135387d561ee76abf3c202e536909a7cdb573e09792"
+paired_requirement_tests: [{"requirement":"REQ-30DB340C04A543FF78C1-R148-01","test":"TEST-30DB340C04A543FF78C1-R148-01","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R148-02","test":"TEST-30DB340C04A543FF78C1-R148-02","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R165-01","test":"TEST-30DB340C04A543FF78C1-R165-01","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R193-01","test":"TEST-30DB340C04A543FF78C1-R193-01","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R195-01","test":"TEST-30DB340C04A543FF78C1-R195-01","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R196-01","test":"TEST-30DB340C04A543FF78C1-R196-01","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R196-02","test":"TEST-30DB340C04A543FF78C1-R196-02","status":"NotRun"}]
+r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Select AD opcode/type/profile and exact dispatch/dependency contract independently of scalar execution."}
+r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
+r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
+approved_design_scopes: ["DAG-AD-LOCAL1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-numeric/src/expression.rs
@@ -227,3 +231,77 @@ Controlling design references: [86-g1v-exact-numeric-kernels.md](../../../docs/i
 **TEST-30DB340C04A543FF78C1-R165-01 (NotRun; verifies REQ-30DB340C04A543FF78C1-R165-01).** NotRun: Present an optional derivative descriptor with valid scalar operands but no optional admission; ensure typed unsupported and no partial value/tangent. An admitted scalar comparison stays exact.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Keep component arithmetic dispatch separate from registered symbolic structure. For the separately proposed dual-number AD subset, a derivative evaluation uses immutable value/tangent pairs and the exact operation context: Add sums both components, Multiply gives (a*b,a′*b+a*b′) using exact arithmetic; constants start tangent 0, chosen variable 1. Only a separately admitted dual operation may produce paired output; do not interpret unsupported opcodes or implicit scalar conversion. Stage both until complete.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [231-p005-symbolic-canonicalization.md](../../../docs/implementation/231-p005-symbolic-canonicalization.md) · [05-numeric-algorithms.md](../../../docs/implementation/05-numeric-algorithms.md) · [308-numeric-error-and-scale-reconciliation.md](../../../docs/implementation/308-numeric-error-and-scale-reconciliation.md).
+
+**REQ-30DB340C04A543FF78C1-R193-01.** Optional derivative evaluation MUST preserve repeated-operand contributions and never expose a completed primal without its required tangent.
+
+**TEST-30DB340C04A543FF78C1-R193-01 (NotRun; verifies REQ-30DB340C04A543FF78C1-R193-01).** Under an admitted exact AD context, x*x+x at x=3 returns (12,7). Cancel after primal computed before tangent transfer: no completed pair. Same request in Q0 without dual profile dispatches no derivative operation.
+
+**Design handoff disposition:** Substantive design amendment; scoped D4 pending.
+
+**Remaining qualification gate:** Select AD opcode/type/profile and exact dispatch/dependency contract independently of scalar execution..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+DAG-AD-LOCAL1 derivative leaf accepts the admitted immutable original binary graph and symbol environment defined by symbolic.contract.md, not a normalized serialized graph or new parser. Reuse symbolic validation (whole graph references/arity/cycles/reachability and exact source identity) before evaluation. Exact AD uses original validated graph, not a silently rewritten graph. Same node enum, explicit chosen variable from exact complete symbol environment; reject missing/extra/duplicate binding before arithmetic, and unavailable derivative opcode before node execution. Iterate a deterministic canonical original-root DFS postorder, computing each node once under charged stack/storage; repeated edges preserve contributions. Pair=(owned Rational value,owned Rational tangent); literal tangent0; symbol tangent1 iff exact ID equals admitted differentiation variable, else0. Add/sub componentwise; Multiply=(uv,u'v+uv'); Divide first verify v≠0 then (u/v,(u'v−uv')/v²). Use charged canonical sign-inverted copies for subtraction. DomainError maps existing local InvalidValue/division_by_zero when proved; UnsupportedDerivative maps Unsupported in admitted scope; no new shared codes. Return whole private (source identity and immutable graph witness, rule edition, variable identity, owned pair), no crypto digest claim (external digest/registry left held). Avoid evaluating node twice; release intermediate pair when all outgoing consumer edge occurrences consumed and original root result retained; count edge multiplicity via checked counters; no partial primal or tangent. Zero derivative still exact Rational(0/1).
+
+Private source witness is the caller-admitted fixture identity and validated original graph borrowed for the result witness lifetime; no digest or uncharged owned graph clone. If an owned witness is needed, stage and separately charge complete copy before transfer; this candidate returns the borrowed witness and owned value/tangent.
+
+Use existing x86_64-unknown-linux-gnu, edition2021, default-off g1-v Numeric baseline 13 source roles (arithmetic, bigdecimal, bigint, bigrational, comparison, conversion, digit_count, formatting, lib, limb, parsing, precision, sign) plus only listed existing optional leaves for this candidate, all other optional siblings cfg-excluded. Numeric→Resource, Numeric→Error; Resource→Error; Error→none, all existing g1-v dependency profiles defaults disabled; no build/dev/proc-macro/external edges or new targets. Resource 8 roles accounting, admission, backpressure (synchronous complete-page only), budget, estimate, lib, reservation, usage; Error 7 diagnostic, error, error_category, error_code, error_context, lib, result. Actual graph and runtime NotRun. Candidate selector defaults off and is mutually exclusive with other optional Numeric cells; selecting a shared leaf privately inside this candidate does not enable a prior approved selector or broaden another cell.
+
+The local typed operation uses the currently admitted RequestGrant and existing G1vError/resource owners. Validate controlling scope/profile and current clock/stop/grant in the documented native priority before inspecting admitted payload; return only the disposition reached on charged observations. Proved malformed domain uses InvalidValue; unsupported selected operation/profile Unsupported; exact scalar nontermination/inexact as existing; a missed inspection or allocation/work hold is ResourceExhausted, never a guessed semantic result. Native checked counters and fallible Vec/limb backing use exact measured capacity with original RetainedTicket and ChargedBuffer; every independently retained copy has its own held charge. Keep all intermediates and outputs private; peak accounting includes simultaneous live backing, checked before each acquisition. Dispose scratch before refund and retain unresolved custody if disposal unconfirmed. Hold no effectful locks across compute or cleanup; final local transfer rechecks admission and stop, transfers one complete owned result, with no partial publication or inference of database commit. Do not use native float, hidden allocation, infallible allocating Clone, unchecked code, fixed mathematical limits, or provider callbacks. No persistent/external format selected.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [lib.contract.md](lib.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [05-numeric-algorithms.md](../../../docs/implementation/05-numeric-algorithms.md) · [86-g1v-exact-numeric-kernels.md](../../../docs/implementation/86-g1v-exact-numeric-kernels.md) · [reservation.contract.md](../../samueldb-resource/src/reservation.contract.md) · [231-p005-symbolic-canonicalization.md](../../../docs/implementation/231-p005-symbolic-canonicalization.md) · [232-p006-exact-forward-ad.md](../../../docs/implementation/232-p006-exact-forward-ad.md) · [symbolic.contract.md](symbolic.contract.md).
+
+**REQ-30DB340C04A543FF78C1-R195-01.** Local AD MUST compute each admitted original node once with all repeated edges and exact dual rules, preserve graph/rule identity, then transfer primal and tangent together.
+
+**TEST-30DB340C04A543FF78C1-R195-01 (NotRun; verifies REQ-30DB340C04A543FF78C1-R195-01).** AD01: x*x at x=1/3 gives (1/9,2/3); 1/x at 2 gives (1/2,−1/4); x*y+x with x=3,y=2 wrt x returns (9,3), repeated edges not dropped; v=0 proves domain refusal. Deny second component hold and observe no pair. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate scoped as specified; owner approval pending.
+
+**Remaining gate:** Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-numeric/src/expression.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): DAG-AD-LOCAL1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-30DB340C04A543FF78C1-R196-01.** Preserve exact approved role crates/samueldb-numeric/src/expression.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-30DB340C04A543FF78C1-R196-01 (NotRun; verifies REQ-30DB340C04A543FF78C1-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-numeric/src/expression.contract.md membership and scope DAG-AD-LOCAL1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New private unit fixture source attachment proposal, existing approved library/application semantic profiles remain unchanged. Only selected exact feature plus cfg(test) may attach the named existing repository path as a private child of this existing leaf; actual path-resolution must be independently observed during future authorized compilation. Existing inline fixtures preserved; no ordinary module or public re-export; no separate Cargo integration target, dependency or source relocation. numeric-dag-ad-local1 -> tests/integration/rounded_symbolic_and_ad.rs (relative ../../../tests/integration/rounded_symbolic_and_ad.rs).
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [rounded_symbolic_and_ad.contract.md](../../../tests/integration/rounded_symbolic_and_ad.contract.md).
+
+**REQ-30DB340C04A543FF78C1-R196-02.** crates/samueldb-numeric/src/expression.contract.md test graph MUST include only the explicitly named private verification child for its selected exact profile, not ordinary build or additional source role.
+
+**TEST-30DB340C04A543FF78C1-R196-02 (NotRun; verifies REQ-30DB340C04A543FF78C1-R196-02).** NotRun: separately inspect this leaf source graph under normal and selected unit compilation; exact private paths tests/integration/rounded_symbolic_and_ad.contract.md appear only in matching approved test selector; an accidental normal path or duplicate target is a failed graph admission.
+
+**Design handoff disposition:** New verification-only source attachment proposal; separate approval pending.
+
+**Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

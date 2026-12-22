@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1C6F20C23E0F8A3692A5"
 title: "Rust contract: tests/security/defensive_assurance.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 163
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/security/defensive_assurance.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1C6F20C23E0F8A3692A5-813FFB0E44","REQ-1C6F20C23E0F8A3692A5-6D2BA34116","REQ-1C6F20C23E0F8A3692A5-R154-01","REQ-1C6F20C23E0F8A3692A5-R154-02","REQ-1C6F20C23E0F8A3692A5-R163-01"]
-test_ids: ["TEST-1C6F20C23E0F8A3692A5-A2E94225D0","TEST-1C6F20C23E0F8A3692A5-E2DCB101A1","TEST-1C6F20C23E0F8A3692A5-73CFC5ACB1","TEST-1C6F20C23E0F8A3692A5-R154-01","TEST-1C6F20C23E0F8A3692A5-R154-02","TEST-1C6F20C23E0F8A3692A5-R163-01"]
+requirement_ids: ["REQ-1C6F20C23E0F8A3692A5-813FFB0E44","REQ-1C6F20C23E0F8A3692A5-6D2BA34116","REQ-1C6F20C23E0F8A3692A5-R154-01","REQ-1C6F20C23E0F8A3692A5-R154-02","REQ-1C6F20C23E0F8A3692A5-R163-01","REQ-1C6F20C23E0F8A3692A5-R193-01","REQ-1C6F20C23E0F8A3692A5-R196-01","REQ-1C6F20C23E0F8A3692A5-R197-01"]
+test_ids: ["TEST-1C6F20C23E0F8A3692A5-A2E94225D0","TEST-1C6F20C23E0F8A3692A5-E2DCB101A1","TEST-1C6F20C23E0F8A3692A5-73CFC5ACB1","TEST-1C6F20C23E0F8A3692A5-R154-01","TEST-1C6F20C23E0F8A3692A5-R154-02","TEST-1C6F20C23E0F8A3692A5-R163-01","TEST-1C6F20C23E0F8A3692A5-R193-01","TEST-1C6F20C23E0F8A3692A5-R196-01","TEST-1C6F20C23E0F8A3692A5-R197-01"]
 referenced_requirement_ids: ["F02","F21","F53","F56","F82","P099"]
 prior_document_sha256: "81946bc8563cf34ff6f95af3de4605606cc12d55b0ed504d76fd3d80f589544d"
 source_revision: "Rev145"
-coverage_status: "R163 protected security/authority candidate reconciliation; exact composition and provider gate pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "ee5e7020790f6587268bf4300da037686e65a7ca048603724810dfadccf5a45a"
+prior_msds_document_sha256: "f90effa1a6871adb3e495aa151267ee878ddc13f1d5aec1d1f91c953c97167cf"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-1C6F20C23E0F8A3692A5-813FFB0E44","REQ-1C6F20C23E0F8A3692A5-6D2BA34116"],"dependency":["TEST-1C6F20C23E0F8A3692A5-73CFC5ACB1"],"verification":["TEST-1C6F20C23E0F8A3692A5-73CFC5ACB1"]}}
-paired_requirement_tests: [{"requirement":"REQ-1C6F20C23E0F8A3692A5-R154-01","test":"TEST-1C6F20C23E0F8A3692A5-R154-01","status":"NotRun"},{"requirement":"REQ-1C6F20C23E0F8A3692A5-R154-02","test":"TEST-1C6F20C23E0F8A3692A5-R154-02","status":"NotRun"},{"requirement":"REQ-1C6F20C23E0F8A3692A5-R163-01","test":"TEST-1C6F20C23E0F8A3692A5-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1C6F20C23E0F8A3692A5-R154-01","test":"TEST-1C6F20C23E0F8A3692A5-R154-01","status":"NotRun"},{"requirement":"REQ-1C6F20C23E0F8A3692A5-R154-02","test":"TEST-1C6F20C23E0F8A3692A5-R154-02","status":"NotRun"},{"requirement":"REQ-1C6F20C23E0F8A3692A5-R163-01","test":"TEST-1C6F20C23E0F8A3692A5-R163-01","status":"NotRun"},{"requirement":"REQ-1C6F20C23E0F8A3692A5-R193-01","test":"TEST-1C6F20C23E0F8A3692A5-R193-01","status":"NotRun"},{"requirement":"REQ-1C6F20C23E0F8A3692A5-R196-01","test":"TEST-1C6F20C23E0F8A3692A5-R196-01","status":"NotRun"},{"requirement":"REQ-1C6F20C23E0F8A3692A5-R197-01","test":"TEST-1C6F20C23E0F8A3692A5-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified artifact/dependency attestation and isolated assurance harness."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"cryptographic attestation, actual locked graph and provider assurance remain held."}
+approved_design_scopes: ["VERIFY-DEFENSIVE_ASSURANCE: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: tests/security/defensive_assurance.rs
@@ -247,3 +250,54 @@ Controlling design references: [171-p1r1-conformance-and-paths.md](../../docs/im
 **TEST-1C6F20C23E0F8A3692A5-R163-01 (NotRun; verifies REQ-1C6F20C23E0F8A3692A5-R163-01).** Proposed NotRun: one inert packet has matching structural checksum only, another has authenticated-range label but stale authority; both remain unqualified with different internal reasons.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use inert trust fixtures and declared capability evidence; this is defensive qualification, no production exploitation. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [49-audit-work-packages.md](../../docs/implementation/49-audit-work-packages.md) · [F02.md](../../docs/implementation/features/F02.md) · [F21.md](../../docs/implementation/features/F21.md) · [F53.md](../../docs/implementation/features/F53.md) · [F56.md](../../docs/implementation/features/F56.md) · [F82.md](../../docs/implementation/features/F82.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md).
+
+**REQ-1C6F20C23E0F8A3692A5-R193-01.** Missing required artifact qualification MUST prevent capability invocation, not be patched by local ad-hoc trust.
+
+**TEST-1C6F20C23E0F8A3692A5-R193-01 (NotRun; verifies REQ-1C6F20C23E0F8A3692A5-R193-01).** Supply a synthetic profile requiring verified dependency evidence, omit evidence and observe zero extension/provider calls. Add approved exact evidence as positive control only where selected qualification permits; diagnostic omits private tokens. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified artifact/dependency attestation and isolated assurance harness..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+EXT0-BOOL-DESC defensive inert descriptor and capability-boundary verification, no production host test. New independently proposed verification-only attachment: existing source tests/security/defensive_assurance.rs as one private child module of crates/samueldb-extension-api/src/manifest.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector ext0-bool-desc (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/security/defensive_assurance.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-extension-api/Cargo.toml.contract.md) · [manifest.contract.md](../../crates/samueldb-extension-api/src/manifest.contract.md).
+
+**REQ-1C6F20C23E0F8A3692A5-R196-01.** Complete matching effect-free descriptor MUST pass structural admission only; unsupported effects or count mismatch refuse without execution.
+
+**TEST-1C6F20C23E0F8A3692A5-R196-01 (NotRun; verifies REQ-1C6F20C23E0F8A3692A5-R196-01).** NotRun: Declared node_count1 graph Const(false) structural match positive, node_count4 with actual3 InvalidShape, nonempty effects UnsupportedEffect. Independent exact descriptor and actual node count; no registry installation, external provider or evaluation on invalid descriptor. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** cryptographic attestation, actual locked graph and provider assurance remain held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/security/defensive_assurance.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-DEFENSIVE_ASSURANCE. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-1C6F20C23E0F8A3692A5-R197-01.** Preserve exact approved role tests/security/defensive_assurance.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-1C6F20C23E0F8A3692A5-R197-01 (NotRun; verifies REQ-1C6F20C23E0F8A3692A5-R197-01).** RV197-APPROVAL: compare exact tests/security/defensive_assurance.contract.md membership and scope VERIFY-DEFENSIVE_ASSURANCE with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

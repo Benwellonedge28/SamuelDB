@@ -3,8 +3,8 @@ document_id: "SDB-DOC-434B57B605D5DF34550E"
 title: "Rust contract: crates/samueldb-cluster/src/placement.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-cluster/src/placement.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/cluster.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-434B57B605D5DF34550E-813FFB0E44","REQ-434B57B605D5DF34550E-6D2BA34116","REQ-434B57B605D5DF34550E-R154-01","REQ-434B57B605D5DF34550E-R154-02","REQ-434B57B605D5DF34550E-R165-01"]
-test_ids: ["TEST-434B57B605D5DF34550E-A2E94225D0","TEST-434B57B605D5DF34550E-E3641F06A0","TEST-434B57B605D5DF34550E-765BC025D7","TEST-434B57B605D5DF34550E-R154-01","TEST-434B57B605D5DF34550E-R154-02","TEST-434B57B605D5DF34550E-R165-01"]
+requirement_ids: ["REQ-434B57B605D5DF34550E-813FFB0E44","REQ-434B57B605D5DF34550E-6D2BA34116","REQ-434B57B605D5DF34550E-R154-01","REQ-434B57B605D5DF34550E-R154-02","REQ-434B57B605D5DF34550E-R165-01","REQ-434B57B605D5DF34550E-R193-01","REQ-434B57B605D5DF34550E-R195-01","REQ-434B57B605D5DF34550E-R196-01"]
+test_ids: ["TEST-434B57B605D5DF34550E-A2E94225D0","TEST-434B57B605D5DF34550E-E3641F06A0","TEST-434B57B605D5DF34550E-765BC025D7","TEST-434B57B605D5DF34550E-R154-01","TEST-434B57B605D5DF34550E-R154-02","TEST-434B57B605D5DF34550E-R165-01","TEST-434B57B605D5DF34550E-R193-01","TEST-434B57B605D5DF34550E-R195-01","TEST-434B57B605D5DF34550E-R196-01"]
 referenced_requirement_ids: ["F11","F29","F30","F32"]
 prior_document_sha256: "2a865ce3a3929826e3966e2459762e99b833dfd3ee370d558fb3c664cd7486d3"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "1d2e91b2ba9058e065902277f16497ea3400d45c321bde3f6609cb82d42fb8ec"
+prior_msds_document_sha256: "41632162b2c904a8ee3cceca838e513cdd5309a144d1eaa9a3746ac8485299c2"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-434B57B605D5DF34550E-813FFB0E44","REQ-434B57B605D5DF34550E-6D2BA34116"],"dependency":["TEST-434B57B605D5DF34550E-765BC025D7"],"verification":["TEST-434B57B605D5DF34550E-765BC025D7"]}}
-paired_requirement_tests: [{"requirement":"REQ-434B57B605D5DF34550E-R154-01","test":"TEST-434B57B605D5DF34550E-R154-01","status":"NotRun"},{"requirement":"REQ-434B57B605D5DF34550E-R154-02","test":"TEST-434B57B605D5DF34550E-R154-02","status":"NotRun"},{"requirement":"REQ-434B57B605D5DF34550E-R165-01","test":"TEST-434B57B605D5DF34550E-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-434B57B605D5DF34550E-R154-01","test":"TEST-434B57B605D5DF34550E-R154-01","status":"NotRun"},{"requirement":"REQ-434B57B605D5DF34550E-R154-02","test":"TEST-434B57B605D5DF34550E-R154-02","status":"NotRun"},{"requirement":"REQ-434B57B605D5DF34550E-R165-01","test":"TEST-434B57B605D5DF34550E-R165-01","status":"NotRun"},{"requirement":"REQ-434B57B605D5DF34550E-R193-01","test":"TEST-434B57B605D5DF34550E-R193-01","status":"NotRun"},{"requirement":"REQ-434B57B605D5DF34550E-R195-01","test":"TEST-434B57B605D5DF34550E-R195-01","status":"NotRun"},{"requirement":"REQ-434B57B605D5DF34550E-R196-01","test":"TEST-434B57B605D5DF34550E-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact placement constraint schema, tie-break policy and region qualification owner review remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["PLACE-FIX0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-cluster/src/placement.rs
@@ -235,3 +238,58 @@ Controlling design references: [health.contract.md](health.contract.md) · [memb
 **TEST-434B57B605D5DF34550E-R165-01 (NotRun; verifies REQ-434B57B605D5DF34550E-R165-01).** NotRun: Health reports an available node not admitted by membership; withhold qualified placement recommendation. Same valid target from a prior generation also remains advisory and cannot authorize change.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Placement proposal consumes exact required residency/capability constraints, topology generation and candidate node evidence. Exclude unknown constraints, keep infeasibility explicit, and stabilize choice via policy-approved deterministic tie breaker, not ambient iteration order. Activation depends on independent transition evidence.
+
+Readiness: targeted design refinement only. Exact placement constraint schema, tie-break policy and region qualification owner review remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [cluster.md](../../../docs/implementation/crates/cluster.md) · [12-replication-and-placement.md](../../../docs/implementation/12-replication-and-placement.md) · [216-p023-prepared-membership-takeover.md](../../../docs/implementation/216-p023-prepared-membership-takeover.md).
+
+**REQ-434B57B605D5DF34550E-R193-01.** Placement MUST return infeasible/unknown rather than degrade a mandatory placement requirement to preference.
+
+**TEST-434B57B605D5DF34550E-R193-01 (NotRun; verifies REQ-434B57B605D5DF34550E-R193-01).** Expression requests two eligible nodes in allowed region and only one qualified candidate exists; a seemingly healthier outside node is excluded. No active placement or move is published.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact placement constraint schema, tie-break policy and region qualification owner review remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Compute eligible nodes from exact scope, policy epoch, region/domain/class/key constraints, capability and current health marker; deterministic sorted candidate selection with distinct-domain fixture rule, complete count first.
+
+Scoped only to PLACE-FIX0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [cluster.md](../../../docs/implementation/crates/cluster.md) · [276-p029-geo-placement-enforcement.md](../../../docs/implementation/276-p029-geo-placement-enforcement.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [12-replication-and-placement.md](../../../docs/implementation/12-replication-and-placement.md) · [334-r049-replication-recovery-evidence.md](../../../docs/implementation/334-r049-replication-recovery-evidence.md).
+
+**REQ-434B57B605D5DF34550E-R195-01.** Placement reference MUST not relax required replica or fault-domain policy under infeasibility.
+
+**TEST-434B57B605D5DF34550E-R195-01 (NotRun; verifies REQ-434B57B605D5DF34550E-R195-01).** PF0-01 A,C eligible distinct; C unknown -> infeasible.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-cluster/src/placement.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): PLACE-FIX0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [cluster.md](../../../docs/implementation/crates/cluster.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-434B57B605D5DF34550E-R196-01.** Preserve exact approved role crates/samueldb-cluster/src/placement.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-434B57B605D5DF34550E-R196-01 (NotRun; verifies REQ-434B57B605D5DF34550E-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-cluster/src/placement.contract.md membership and scope PLACE-FIX0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

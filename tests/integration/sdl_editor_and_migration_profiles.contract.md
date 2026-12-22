@@ -3,8 +3,8 @@ document_id: "SDB-DOC-88EAE4D9D34369246C06"
 title: "Contract: tests/integration/sdl_editor_and_migration_profiles.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/sdl_editor_and_migration_profiles.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-88EAE4D9D34369246C06-R154-01","REQ-88EAE4D9D34369246C06-R154-02"]
-test_ids: ["TEST-88EAE4D9D34369246C06-440AC05233","TEST-88EAE4D9D34369246C06-C1C70FE99F","TEST-88EAE4D9D34369246C06-EE18F1FF61","TEST-88EAE4D9D34369246C06-R154-01","TEST-88EAE4D9D34369246C06-R154-02"]
+requirement_ids: ["REQ-88EAE4D9D34369246C06-R154-01","REQ-88EAE4D9D34369246C06-R154-02","REQ-88EAE4D9D34369246C06-R193-01","REQ-88EAE4D9D34369246C06-R196-01","REQ-88EAE4D9D34369246C06-R197-01"]
+test_ids: ["TEST-88EAE4D9D34369246C06-440AC05233","TEST-88EAE4D9D34369246C06-C1C70FE99F","TEST-88EAE4D9D34369246C06-EE18F1FF61","TEST-88EAE4D9D34369246C06-R154-01","TEST-88EAE4D9D34369246C06-R154-02","TEST-88EAE4D9D34369246C06-R193-01","TEST-88EAE4D9D34369246C06-R196-01","TEST-88EAE4D9D34369246C06-R197-01"]
 referenced_requirement_ids: ["P058","P059","P060","P099"]
 prior_document_sha256: "aeeab48c537d7e7cb57f0389b1f0fbf176f0886e78a596760d0b8ca79c5cce3a"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "d07c7294543979c18e54a9f872773ceba8f73a257c9e4ab6dd26a6a4436942cd"
+prior_msds_document_sha256: "e5b9b1453643c8a76eb6e51e8bda253662759a9b667552f494e0a9c2c90ba89c"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-88EAE4D9D34369246C06-EE18F1FF61"],"verification":["TEST-88EAE4D9D34369246C06-EE18F1FF61"]}}
-paired_requirement_tests: [{"requirement":"REQ-88EAE4D9D34369246C06-R154-01","test":"TEST-88EAE4D9D34369246C06-R154-01","status":"NotRun"},{"requirement":"REQ-88EAE4D9D34369246C06-R154-02","test":"TEST-88EAE4D9D34369246C06-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-88EAE4D9D34369246C06-R154-01","test":"TEST-88EAE4D9D34369246C06-R154-01","status":"NotRun"},{"requirement":"REQ-88EAE4D9D34369246C06-R154-02","test":"TEST-88EAE4D9D34369246C06-R154-02","status":"NotRun"},{"requirement":"REQ-88EAE4D9D34369246C06-R193-01","test":"TEST-88EAE4D9D34369246C06-R193-01","status":"NotRun"},{"requirement":"REQ-88EAE4D9D34369246C06-R196-01","test":"TEST-88EAE4D9D34369246C06-R196-01","status":"NotRun"},{"requirement":"REQ-88EAE4D9D34369246C06-R197-01","test":"TEST-88EAE4D9D34369246C06-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P058–P060 qualified formatter, editor host and migration DSL owner."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"language server and migration DSL effect profile held."}
+approved_design_scopes: ["VERIFY-SDL_EDITOR_AND_MIGRATION_PROFILES: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/sdl_editor_and_migration_profiles.rs
@@ -207,3 +210,54 @@ Formatting, read-only language server and migrations are separately governed P05
 **Open before D4:** Actual editor state/formatter and migration owner fences remain unverified.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Keep formatter AST-equivalence, read-only editor diagnostics and migration authorization separate. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [258-p058-canonical-sdl-formatter.md](../../docs/implementation/258-p058-canonical-sdl-formatter.md) · [259-p059-readonly-language-server.md](../../docs/implementation/259-p059-readonly-language-server.md) · [260-p060-sdl-schema-migration-dsl.md](../../docs/implementation/260-p060-sdl-schema-migration-dsl.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [418-r087-portability-operations-implementation-handoff.md](../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [423-r092-paired-admission-and-retirement-review.md](../../docs/implementation/423-r092-paired-admission-and-retirement-review.md) · [query_parse.contract.md](../../fuzz/fuzz_targets/query_parse.contract.md) · [427-r096-negative-controls-and-acceptance.md](../../docs/implementation/427-r096-negative-controls-and-acceptance.md).
+
+**REQ-88EAE4D9D34369246C06-R193-01.** Editor or formatter success MUST NOT imply migration effect approval or change catalog epoch.
+
+**TEST-88EAE4D9D34369246C06-R193-01 (NotRun; verifies REQ-88EAE4D9D34369246C06-R193-01).** Freeze admitted SDL source, format twice and compare canonical exact text plus unchanged AST via independent expected tree. Read-only editor on same revision emits no writes; stale expected epoch migration refuses before dispatch. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P058–P060 qualified formatter, editor host and migration DSL owner..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+SDL-FMT1-Q0 exact positive no-comment SDL0 formatter only. New independently proposed verification-only attachment: existing source tests/integration/sdl_editor_and_migration_profiles.rs as one private child module of crates/languages/samueldb-sdl/src/formatter.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector sdl-fmt1-q0-syntax (default-off, no combined selectors). Path relative to declaring source directory ../../../../tests/integration/sdl_editor_and_migration_profiles.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/languages/samueldb-sdl/Cargo.toml.contract.md) · [formatter.contract.md](../../crates/languages/samueldb-sdl/src/formatter.contract.md).
+
+**REQ-88EAE4D9D34369246C06-R196-01.** Qualified formatter MUST retain exact literal bytes, field order and terminal punctuation, second pass byte-idempotent.
+
+**TEST-88EAE4D9D34369246C06-R196-01 (NotRun; verifies REQ-88EAE4D9D34369246C06-R196-01).** NotRun: Input FROM  items WHERE price=DEC "1.2300" SELECT label,id; expected FROM items WHERE price = DEC "1.2300" SELECT label, id; followed by LF. Preserve literal bytes and projection. Reparse same edition; equal numeric spelling "1.23" is not permissible replacement. No editor/provider/effect calls. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** language server and migration DSL effect profile held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/sdl_editor_and_migration_profiles.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-SDL_EDITOR_AND_MIGRATION_PROFILES. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-88EAE4D9D34369246C06-R197-01.** Preserve exact approved role tests/integration/sdl_editor_and_migration_profiles.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-88EAE4D9D34369246C06-R197-01 (NotRun; verifies REQ-88EAE4D9D34369246C06-R197-01).** RV197-APPROVAL: compare exact tests/integration/sdl_editor_and_migration_profiles.contract.md membership and scope VERIFY-SDL_EDITOR_AND_MIGRATION_PROFILES with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

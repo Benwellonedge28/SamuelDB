@@ -3,8 +3,8 @@ document_id: "SDB-DOC-843D2A9C5E45664DECF3"
 title: "Contract: tests/integration/composition_profiles.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 191
+revision: 8
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/composition_profiles.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/composition.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-843D2A9C5E45664DECF3-R154-01","REQ-843D2A9C5E45664DECF3-R154-02","REQ-843D2A9C5E45664DECF3-R187-01","REQ-843D2A9C5E45664DECF3-R191-01"]
-test_ids: ["TEST-843D2A9C5E45664DECF3-0130EFD6BF","TEST-843D2A9C5E45664DECF3-12F1A6D3B7","TEST-843D2A9C5E45664DECF3-R154-01","TEST-843D2A9C5E45664DECF3-R154-02","TEST-843D2A9C5E45664DECF3-R187-01","TEST-843D2A9C5E45664DECF3-R191-01"]
+requirement_ids: ["REQ-843D2A9C5E45664DECF3-R154-01","REQ-843D2A9C5E45664DECF3-R154-02","REQ-843D2A9C5E45664DECF3-R187-01","REQ-843D2A9C5E45664DECF3-R191-01","REQ-843D2A9C5E45664DECF3-R193-01","REQ-843D2A9C5E45664DECF3-R195-01","REQ-843D2A9C5E45664DECF3-R196-01"]
+test_ids: ["TEST-843D2A9C5E45664DECF3-0130EFD6BF","TEST-843D2A9C5E45664DECF3-12F1A6D3B7","TEST-843D2A9C5E45664DECF3-R154-01","TEST-843D2A9C5E45664DECF3-R154-02","TEST-843D2A9C5E45664DECF3-R187-01","TEST-843D2A9C5E45664DECF3-R191-01","TEST-843D2A9C5E45664DECF3-R193-01","TEST-843D2A9C5E45664DECF3-R195-01","TEST-843D2A9C5E45664DECF3-R196-01"]
 referenced_requirement_ids: ["P099"]
 prior_document_sha256: "61199b1833ed83840855f667a45bc3298c17c196d00380dfe207ded1cc32e12d"
 source_revision: "Rev145"
-coverage_status: "Q0-ORDER1 proposal; baseline unchanged"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "1a50181fcbc00b3025fe4307e11627630087f918a270c99e117656c3ec35cb44"
+prior_msds_document_sha256: "522e3f645f61a10fa424435642253dda9b7ecc40aa93b5cd3d4e0024bb847439"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-843D2A9C5E45664DECF3-12F1A6D3B7"],"verification":["TEST-843D2A9C5E45664DECF3-12F1A6D3B7"]}}
-paired_requirement_tests: [{"requirement":"REQ-843D2A9C5E45664DECF3-R154-01","test":"TEST-843D2A9C5E45664DECF3-R154-01","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R154-02","test":"TEST-843D2A9C5E45664DECF3-R154-02","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R187-01","test":"TEST-843D2A9C5E45664DECF3-R187-01","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R191-01","test":"TEST-843D2A9C5E45664DECF3-R191-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-843D2A9C5E45664DECF3-R154-01","test":"TEST-843D2A9C5E45664DECF3-R154-01","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R154-02","test":"TEST-843D2A9C5E45664DECF3-R154-02","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R187-01","test":"TEST-843D2A9C5E45664DECF3-R187-01","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R191-01","test":"TEST-843D2A9C5E45664DECF3-R191-01","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R193-01","test":"TEST-843D2A9C5E45664DECF3-R193-01","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R195-01","test":"TEST-843D2A9C5E45664DECF3-R195-01","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R196-01","test":"TEST-843D2A9C5E45664DECF3-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Exact target selection and provider qualification; no runtime graphs currently observed."}
+r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Server/durable composition and generic multi-profile graph"}
+approved_design_scopes: ["VERIFY-EMBEDDED-q0-order1: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/composition_profiles.rs
@@ -246,3 +249,54 @@ Controlling design references: [361-r053-query-implementation-handoff.md](../../
 **REQ-843D2A9C5E45664DECF3-R191-01.** The future fixture harness MUST distinguish complete independent case evidence from prior or predicted outputs, preserving exact profile and granted scope.
 
 **TEST-843D2A9C5E45664DECF3-R191-01 (NotRun; verifies REQ-843D2A9C5E45664DECF3-R191-01).** O-50: supply correct sorted labels but omit source drain or resource release evidence; value assertion may be observed but qualification held.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Record selected target graph, effective profile, and session identity before any interface dispatch. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [composition.md](../../docs/implementation/crates/composition.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md).
+
+**REQ-843D2A9C5E45664DECF3-R193-01.** Unavailable durable capability MUST NOT silently substitute volatile composition or enable writer access.
+
+**TEST-843D2A9C5E45664DECF3-R193-01 (NotRun; verifies REQ-843D2A9C5E45664DECF3-R193-01).** Request durable embedded profile with only volatile ports present and compare explicit refusal and zero writes; request separately qualified volatile read and require no server/network provider initialization. Cancel one admitted read and account for all grants. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Exact target selection and provider qualification; no runtime graphs currently observed..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Only previously approved Q0-ORDER1 host cell with sole original volatile Read, existing exact selector and owner graph. Positive ordered result and denied mixed profile request; do not infer independent Composition crate selection merely from filename. Compare accepted rank/permutation using manual stable sorting fixture; current scope and custody independent. New explicit verification target proposal in existing samueldb-example-embedded manifest: target composition_profiles, exact relative path ../../tests/integration/composition_profiles.rs, existing selector q0-order1 defaults off; use only exact corresponding host normal and test graph from current root/host records (dev testkit and encoding, zero build, no extra owner edges), explicit selected test name; unrelated automatic discovery and mixed profiles excluded. Test invokes public owner and separately frozen oracle; no private-state access. Root/host manifest amendment for this exact target must be explicitly approved.
+
+Controlling design references: [composition.md](../../docs/implementation/crates/composition.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-testkit/Cargo.toml.contract.md) · [361-r053-query-implementation-handoff.md](../../docs/implementation/361-r053-query-implementation-handoff.md) · [sort.contract.md](../../crates/samueldb-query/src/execution/sort.contract.md) · [main.contract.md](../../examples/embedded/src/main.contract.md).
+
+**REQ-843D2A9C5E45664DECF3-R195-01.** Ordered host composition MUST preserve one original source/read, never silently downgrade or select another feature/provider, and release result only after complete ordered stage and current gate.
+
+**TEST-843D2A9C5E45664DECF3-R195-01 (NotRun; verifies REQ-843D2A9C5E45664DECF3-R195-01).** NotRun: original PK rows rank/value (9007199254740993,A),(Null,B),(9007199254740992,C),(-1,D),(Null,E),(9007199254740992,F),(0,G), expected D,G,C,F,A,B,E. Same fixed measured grant/scope with denied sorting or cancellation-before-gate => no result. Request durable or grouped selector alongside ordered cell => refusal before provider. Independently observe actual selected graph, original read and measured permutation/order, full EOF/drain and custody transfer.
+
+**Design handoff disposition:** Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun.
+
+**Remaining gate:** Server/durable composition and generic multi-profile graph.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion tests/integration/composition_profiles.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): VERIFY-EMBEDDED-q0-order1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [composition.md](../../docs/implementation/crates/composition.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-843D2A9C5E45664DECF3-R196-01.** Preserve exact approved role tests/integration/composition_profiles.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-843D2A9C5E45664DECF3-R196-01 (NotRun; verifies REQ-843D2A9C5E45664DECF3-R196-01).** RV196-APPROVAL: compare exact tests/integration/composition_profiles.contract.md membership and scope VERIFY-EMBEDDED-q0-order1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

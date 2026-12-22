@@ -3,8 +3,8 @@ document_id: "SDB-DOC-39568B70B0C509450C27"
 title: "Rust contract: crates/samueldb-types/src/extension.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 148
+revision: 5
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/extension.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-39568B70B0C509450C27-813FFB0E44","REQ-39568B70B0C509450C27-6D2BA34116","REQ-39568B70B0C509450C27-R148-01","REQ-39568B70B0C509450C27-R148-02"]
-test_ids: ["TEST-39568B70B0C509450C27-A2E94225D0","TEST-39568B70B0C509450C27-E3C1872F0A","TEST-39568B70B0C509450C27-D7459C4D65","TEST-39568B70B0C509450C27-R148-01","TEST-39568B70B0C509450C27-R148-02"]
+requirement_ids: ["REQ-39568B70B0C509450C27-813FFB0E44","REQ-39568B70B0C509450C27-6D2BA34116","REQ-39568B70B0C509450C27-R148-01","REQ-39568B70B0C509450C27-R148-02","REQ-39568B70B0C509450C27-R193-01","REQ-39568B70B0C509450C27-R196-01","REQ-39568B70B0C509450C27-R197-01"]
+test_ids: ["TEST-39568B70B0C509450C27-A2E94225D0","TEST-39568B70B0C509450C27-E3C1872F0A","TEST-39568B70B0C509450C27-D7459C4D65","TEST-39568B70B0C509450C27-R148-01","TEST-39568B70B0C509450C27-R148-02","TEST-39568B70B0C509450C27-R193-01","TEST-39568B70B0C509450C27-R196-01","TEST-39568B70B0C509450C27-R197-01"]
 referenced_requirement_ids: ["F08","F43","F68","P099"]
 prior_document_sha256: "2ca1f3a9e7a1b3b17fcc69132eee0d07ce87a7ad9b4090ac3224bcd0402e4726"
 source_revision: "Rev145"
-coverage_status: "R148 scoped semantic clarification; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "51bbdefa5414a172c9d1e84662969b3b566de92f7de1e9809dab3a898958cd34"
-paired_requirement_tests: [{"requirement":"REQ-39568B70B0C509450C27-R148-01","test":"TEST-39568B70B0C509450C27-R148-01","status":"NotRun"},{"requirement":"REQ-39568B70B0C509450C27-R148-02","test":"TEST-39568B70B0C509450C27-R148-02","status":"NotRun"}]
+prior_msds_document_sha256: "9762afad6cbc9ab5d79dfb4ce6ea9502dcf3a70543167f98f15d32435fd5e728"
+paired_requirement_tests: [{"requirement":"REQ-39568B70B0C509450C27-R148-01","test":"TEST-39568B70B0C509450C27-R148-01","status":"NotRun"},{"requirement":"REQ-39568B70B0C509450C27-R148-02","test":"TEST-39568B70B0C509450C27-R148-02","status":"NotRun"},{"requirement":"REQ-39568B70B0C509450C27-R193-01","test":"TEST-39568B70B0C509450C27-R193-01","status":"NotRun"},{"requirement":"REQ-39568B70B0C509450C27-R196-01","test":"TEST-39568B70B0C509450C27-R196-01","status":"NotRun"},{"requirement":"REQ-39568B70B0C509450C27-R197-01","test":"TEST-39568B70B0C509450C27-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Approve exact extension/opaque descriptor registry, semantics/version policy and extension-owner admission integration."}
+r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
+approved_design_scopes: ["EXT-OPAQUE1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-types/src/extension.rs
@@ -224,3 +227,56 @@ Optional extension and opaque-carrier profiles do not become G1-V capabilities. 
 **Open before D4:** Exact extension profile activation, opaque format registry, and current revocation/security/runtime conformance remain unqualified.
 
 **Revision history:** R148 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+A logical extension value binds approved descriptor identity/version and exact payload interpretation, separate from the registry-issued live authorization or plugin execution context. On receipt, distinguish qualified semantic value, separately permitted opaque carrier, and unsupported/inadmissible interpretation. Unknown mandatory descriptor fields refuse semantic use; opaque carrier retains source bytes without execution or semantic equality. No direct host callback or signature verification delegated to Types.
+
+Controlling design references: [types.md](../../../docs/implementation/crates/types.md) · [05-numeric-algorithms.md](../../../docs/implementation/05-numeric-algorithms.md) · [87-g1v-resources-errors-and-cv1.md](../../../docs/implementation/87-g1v-resources-errors-and-cv1.md).
+
+**REQ-39568B70B0C509450C27-R193-01.** Types MUST retain extension capability class and descriptor version; opaque preservation cannot be returned as a semantically equal admitted typed value.
+
+**TEST-39568B70B0C509450C27-R193-01 (NotRun; verifies REQ-39568B70B0C509450C27-R193-01).** An opaque carrier with bytes 01 02 under unknown descriptor X can be returned only within separately authorized opaque transfer. Semantic comparison to admitted descriptor Y with identical bytes refuses; later registry approval for X cannot retroactively qualify earlier comparison.
+
+**Design handoff disposition:** Substantive design amendment; scoped D4 pending.
+
+**Remaining qualification gate:** Approve exact extension/opaque descriptor registry, semantics/version policy and extension-owner admission integration..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+EXT-OPAQUE1 proposes selector types-ext-opaque1. Private registered opaque extension carrier. Input complete owner-supplied exact Registry fixture TypeID/edition/profile binding with current scope/tenant/purpose and explicit opaque-carriage permission; admitted payload complete byte span and provenance. Registered type can preserve uninterpreted bytes with semantic provider disabled; unregistered type is not a typed extension (separately admitted Bytes only). Validate registration, scope and current permission before inspection; stage exact complete fallible measured byte copy with original binding/lineage. Output OpaqueCarrier borrowed bytes/binding under same current authorized scope or explicitly charged copy. Byte equality tests transfer parity only, no semantic compare/order/key, execution, provider callback, public Value variant or CV1 opaque tag. R193 unknown descriptor text cannot override registered opaque type prerequisite. Preserve exact bytes as positive operation, not refusal-only; live registry/signature/semantic execution remains separate.
+
+Independent default-off Types local cell selects g1-v baseline nine roles lib,optional,record,scalar,type_descriptor,type_id,type_version,validation,value plus exact named one leaf. No DOC1-TYPED or collection-local1 selector co-selection, no public Value variant. Types→Core,Numeric,Registry,Error; Core→Error,Resource,Registry; Registry→Error,Resource; Numeric→Resource,Error; Resource→Error; Error→none; inherited 46 roles, Types10=56 exact source roles. Native existing x86_64-unknown-linux-gnu edition2021 lib, no dev/build/proc-macro/external/target additions. Independently admitted immutable local synthetic fixture source/registration via Core/Registry; no live registry or public format. Existing original Resource grant via Core reexport, checked measured fallible backing and charged owned copy; scope/profile/stop/current grant before inspection, final complete local transfer recheck. Keep source unchanged, cleanup before refund, unresolved custody retained. No unsafe or mathematical cap; runtime and actual graph NotRun.
+
+Controlling design references: [types.md](../../../docs/implementation/crates/types.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md) · [type_descriptor.contract.md](type_descriptor.contract.md) · [472-r141-universal-data-type-catalog-and-contracts.md](../../../docs/implementation/472-r141-universal-data-type-catalog-and-contracts.md) · [182-pure-extension-registration-and-revocation.md](../../../docs/implementation/182-pure-extension-registration-and-revocation.md).
+
+**REQ-39568B70B0C509450C27-R196-01.** EXT-OPAQUE1 MUST preserve exact registered opaque payload and edition under independently authorized carriage without semantic inference.
+
+**TEST-39568B70B0C509450C27-R196-01 (NotRun; verifies REQ-39568B70B0C509450C27-R196-01).** ET01 registered T/v4 allowed opaque bytes 00 F0 01 transfer unchanged and copy exact under new charge. Unknown type refused as extension, revoke before transfer withholds result; no callback. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate private exact fixture scope; owner approval pending.
+
+**Remaining gate:** Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-types/src/extension.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): EXT-OPAQUE1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [types.md](../../../docs/implementation/crates/types.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-39568B70B0C509450C27-R197-01.** Preserve exact approved role crates/samueldb-types/src/extension.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-39568B70B0C509450C27-R197-01 (NotRun; verifies REQ-39568B70B0C509450C27-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-types/src/extension.contract.md membership and scope EXT-OPAQUE1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

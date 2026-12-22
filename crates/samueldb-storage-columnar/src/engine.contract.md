@@ -3,8 +3,8 @@ document_id: "SDB-DOC-4D215FCEB7886FED03A5"
 title: "Rust contract: crates/samueldb-storage-columnar/src/engine.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-columnar/src/engine.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/storage-columnar.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-4D215FCEB7886FED03A5-813FFB0E44","REQ-4D215FCEB7886FED03A5-6D2BA34116","REQ-4D215FCEB7886FED03A5-R153-01","REQ-4D215FCEB7886FED03A5-R153-02"]
-test_ids: ["TEST-4D215FCEB7886FED03A5-A2E94225D0","TEST-4D215FCEB7886FED03A5-937C5C40E8","TEST-4D215FCEB7886FED03A5-5A1D7819C5","TEST-4D215FCEB7886FED03A5-R153-01","TEST-4D215FCEB7886FED03A5-R153-02"]
+requirement_ids: ["REQ-4D215FCEB7886FED03A5-813FFB0E44","REQ-4D215FCEB7886FED03A5-6D2BA34116","REQ-4D215FCEB7886FED03A5-R153-01","REQ-4D215FCEB7886FED03A5-R153-02","REQ-4D215FCEB7886FED03A5-R193-01","REQ-4D215FCEB7886FED03A5-R195-01","REQ-4D215FCEB7886FED03A5-R196-01"]
+test_ids: ["TEST-4D215FCEB7886FED03A5-A2E94225D0","TEST-4D215FCEB7886FED03A5-937C5C40E8","TEST-4D215FCEB7886FED03A5-5A1D7819C5","TEST-4D215FCEB7886FED03A5-R153-01","TEST-4D215FCEB7886FED03A5-R153-02","TEST-4D215FCEB7886FED03A5-R193-01","TEST-4D215FCEB7886FED03A5-R195-01","TEST-4D215FCEB7886FED03A5-R196-01"]
 referenced_requirement_ids: ["F47"]
 prior_document_sha256: "83bf87b00d30ea231dc09456f11b656a4aa6f83b12421bddc1e21eb43ad1622c"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "108ff50c4c5eeae30818a7dc677c7e52397cc6590f5845ae29b553cdb89d5644"
+prior_msds_document_sha256: "f1003e91b41e6f18a5bd5ca63ba911966d7dd13aaa3331ee20d51b2f9b83b1a7"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-4D215FCEB7886FED03A5-813FFB0E44","REQ-4D215FCEB7886FED03A5-6D2BA34116"],"dependency":["TEST-4D215FCEB7886FED03A5-5A1D7819C5"],"verification":["TEST-4D215FCEB7886FED03A5-5A1D7819C5"]}}
-paired_requirement_tests: [{"requirement":"REQ-4D215FCEB7886FED03A5-R153-01","test":"TEST-4D215FCEB7886FED03A5-R153-01","status":"NotRun"},{"requirement":"REQ-4D215FCEB7886FED03A5-R153-02","test":"TEST-4D215FCEB7886FED03A5-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-4D215FCEB7886FED03A5-R153-01","test":"TEST-4D215FCEB7886FED03A5-R153-01","status":"NotRun"},{"requirement":"REQ-4D215FCEB7886FED03A5-R153-02","test":"TEST-4D215FCEB7886FED03A5-R153-02","status":"NotRun"},{"requirement":"REQ-4D215FCEB7886FED03A5-R193-01","test":"TEST-4D215FCEB7886FED03A5-R193-01","status":"NotRun"},{"requirement":"REQ-4D215FCEB7886FED03A5-R195-01","test":"TEST-4D215FCEB7886FED03A5-R195-01","status":"NotRun"},{"requirement":"REQ-4D215FCEB7886FED03A5-R196-01","test":"TEST-4D215FCEB7886FED03A5-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Separate columnar projection profile needs exact registry/layout/codec and row/field identity/visibility provider contract; no logical write authority."}
+r195_review: {"disposition":"Scoped pure reference design candidate; no durable/provider authority","remaining_gate":"Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed."}
+approved_design_scopes: ["COL-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-storage-columnar/src/engine.rs
@@ -226,3 +229,55 @@ Qualified existing storage profile only; physical readiness or publication is no
 **Open before D4:** Exact source interfaces, dependency activation, codec/format qualification, and runtime evidence remain unimplemented or unverified; this does not activate the profile.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Projection preparation binds exact source cut, requested field IDs, row incidence and authorized scope across all required stripes before exposing cursor. A later generation stripe cannot repair a missing originally required one. If an existing streaming consumer has seen a prefix before failure, preserve prefix observation but classify terminal noncompletion rather than synthesized successful EOF.
+
+Controlling design references: [storage-columnar.md](../../../docs/implementation/crates/storage-columnar.md) · [14-storage-provider-qualification.md](../../../docs/implementation/14-storage-provider-qualification.md) · [segment.contract.md](segment.contract.md) · [lib.contract.md](lib.contract.md).
+
+**REQ-4D215FCEB7886FED03A5-R193-01.** Columnar engine MUST NOT combine stripes from different source cuts or claim complete result after a missing required stripe.
+
+**TEST-4D215FCEB7886FED03A5-R193-01 (NotRun; verifies REQ-4D215FCEB7886FED03A5-R193-01).** At cut C1 admit stripes F,G for rows A,B; after A output, G-B source unavailable and C2 version available. Stop with incomplete terminal result and no C2 graft; release exact scan pins after cleanup.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Separate columnar projection profile needs exact registry/layout/codec and row/field identity/visibility provider contract; no logical write authority..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### COL-V1 read composition
+Take exact retained verified segment and immutable expected generation/row and field proof; selected projection list nonempty, unique subset of original admitted field IDs in requested order. Query returns all rows ascending original row-ID order and one Option<i128> scalar per requested field. Resolve selected columns once under bounded linear lookup; only after full segment proof, prehold checked output capacity N*F fixed scalar records plus row-ID/projection metadata, then copy values in row-major order. Separate actual source and output capacity; no hidden dynamic copies/format; all result backing paid. Check grant before each bounded output row/field visit; denial/cancel or pin loss before terminal move yields no partial vector or Success/EOF. Temporary source pins drain before delivering owned independent result; original segment never updated. No filtering/aggregates/Arrow/SQL/row mutation or data-model schema inference in selected scope. Missing field refuses rather than defaulting null.
+
+Controlling design references: [storage-columnar.md](../../../docs/implementation/crates/storage-columnar.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [14-storage-provider-qualification.md](../../../docs/implementation/14-storage-provider-qualification.md) · [segment.contract.md](segment.contract.md) · [column.contract.md](column.contract.md).
+
+**REQ-4D215FCEB7886FED03A5-R195-01.** COL-V1 composition MUST return exact complete same-cut row-major projection only under verified field/row proof and bounded resource custody.
+
+**TEST-4D215FCEB7886FED03A5-R195-01 (NotRun; verifies REQ-4D215FCEB7886FED03A5-R195-01).** CO-05: source rows 10,20, fields [9,2], field9 values [0,null], field2 values [-1,7]; request [2,9] → rows (−1,0),(7,null). Deny output grant after first prepared row, no returned prefix. Unknown field refuses. NotRun.
+
+**Design handoff disposition:** Scoped pure reference design candidate; no durable/provider authority.
+
+**Remaining gate:** Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-storage-columnar/src/engine.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): COL-V1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [storage-columnar.md](../../../docs/implementation/crates/storage-columnar.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-4D215FCEB7886FED03A5-R196-01.** Preserve exact approved role crates/samueldb-storage-columnar/src/engine.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-4D215FCEB7886FED03A5-R196-01 (NotRun; verifies REQ-4D215FCEB7886FED03A5-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-storage-columnar/src/engine.contract.md membership and scope COL-V1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

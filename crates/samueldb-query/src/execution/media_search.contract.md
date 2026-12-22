@@ -3,8 +3,8 @@ document_id: "SDB-DOC-7ECD47677420A9D6BFB3"
 title: "Contract: crates/samueldb-query/src/execution/media_search.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/execution/media_search.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-7ECD47677420A9D6BFB3-R153-01","REQ-7ECD47677420A9D6BFB3-R153-02"]
-test_ids: ["TEST-7ECD47677420A9D6BFB3-8280448FF8","TEST-7ECD47677420A9D6BFB3-718F0724C7","TEST-7ECD47677420A9D6BFB3-R153-01","TEST-7ECD47677420A9D6BFB3-R153-02"]
+requirement_ids: ["REQ-7ECD47677420A9D6BFB3-R153-01","REQ-7ECD47677420A9D6BFB3-R153-02","REQ-7ECD47677420A9D6BFB3-R193-01","REQ-7ECD47677420A9D6BFB3-R196-01","REQ-7ECD47677420A9D6BFB3-R196-02","REQ-7ECD47677420A9D6BFB3-R197-01"]
+test_ids: ["TEST-7ECD47677420A9D6BFB3-8280448FF8","TEST-7ECD47677420A9D6BFB3-718F0724C7","TEST-7ECD47677420A9D6BFB3-R153-01","TEST-7ECD47677420A9D6BFB3-R153-02","TEST-7ECD47677420A9D6BFB3-R193-01","TEST-7ECD47677420A9D6BFB3-R196-01","TEST-7ECD47677420A9D6BFB3-R196-02","TEST-7ECD47677420A9D6BFB3-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "e8a60f2983a5c6b0dd7ad0751ac1876c89ce5581f455f7b7f92df707c58737ba"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "b85e3a3bbf6fed938be9287a2c4fa0988f31ceeaa0cecb6e36ebb3e8242fda91"
+prior_msds_document_sha256: "bb64f04482645c899b4f4923ce11354f53a17d192a82f276118559a0b3916b43"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-7ECD47677420A9D6BFB3-718F0724C7"],"verification":["TEST-7ECD47677420A9D6BFB3-718F0724C7"]}}
-paired_requirement_tests: [{"requirement":"REQ-7ECD47677420A9D6BFB3-R153-01","test":"TEST-7ECD47677420A9D6BFB3-R153-01","status":"NotRun"},{"requirement":"REQ-7ECD47677420A9D6BFB3-R153-02","test":"TEST-7ECD47677420A9D6BFB3-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-7ECD47677420A9D6BFB3-R153-01","test":"TEST-7ECD47677420A9D6BFB3-R153-01","status":"NotRun"},{"requirement":"REQ-7ECD47677420A9D6BFB3-R153-02","test":"TEST-7ECD47677420A9D6BFB3-R153-02","status":"NotRun"},{"requirement":"REQ-7ECD47677420A9D6BFB3-R193-01","test":"TEST-7ECD47677420A9D6BFB3-R193-01","status":"NotRun"},{"requirement":"REQ-7ECD47677420A9D6BFB3-R196-01","test":"TEST-7ECD47677420A9D6BFB3-R196-01","status":"NotRun"},{"requirement":"REQ-7ECD47677420A9D6BFB3-R196-02","test":"TEST-7ECD47677420A9D6BFB3-R196-02","status":"NotRun"},{"requirement":"REQ-7ECD47677420A9D6BFB3-R197-01","test":"TEST-7ECD47677420A9D6BFB3-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"MEDIAQ1 exact rank/fusion and complete scoped coverage"}
+r196_review: {"disposition":"Joint owner scope and private test attachment proposal","remaining_gate":"Actual source and test graph NotRun."}
+approved_design_scopes: ["QUERY-MEDIAQ1-fusion-fixture: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-query/src/execution/media_search.rs
@@ -207,3 +210,72 @@ Exact scoped search, not model inference or derivative promotion.
 **Open before D4:** Exact fusion and generation/candidate coverage oracle remain unexecuted.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Bind exact lane spaces, selectors, coverage and candidate identity before ranking. Fusion uses only complete qualified lane ranks. Revoked authorization before publication must stop even a completed internal fusion. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [164-sdl-mediaq1-exact-cross-modal-search.md](../../../../docs/implementation/164-sdl-mediaq1-exact-cross-modal-search.md) · [166-mediaq1-policy-publication-and-compatibility.md](../../../../docs/implementation/166-mediaq1-policy-publication-and-compatibility.md) · [52-safe-rust-and-contract-governance.md](../../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../../../docs/implementation/418-r087-portability-operations-implementation-handoff.md).
+
+**REQ-7ECD47677420A9D6BFB3-R193-01.** Bind exact lane spaces, selectors, coverage and candidate identity before ranking; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-7ECD47677420A9D6BFB3-R193-01 (NotRun; verifies REQ-7ECD47677420A9D6BFB3-R193-01).** One lane has missing tail evidence while top results agree; fused result is incomplete; revoked scope stops final output.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** MEDIAQ1 exact rank/fusion and complete scoped coverage.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+QUERY-MEDIAQ1-fusion-fixture: Compute exact positive text matches wholly inside supplied segment boundaries and exact vector scores over complete synthetic eligible pairs; rank each complete lane then sum reciprocal ranks exact before TOP.
+This positive reference cell accepts an explicitly constructed finite synthetic immutable typed fixture, already selected eligible fields/objects/coordinates in that fixed fixture scope. It is not a mock EnginePort or fabricated live database proof. Input is an owned/bounded private fixture and its typed descriptor plus exact immutable identity basis, predeclared allowed field-use/operation and finite work/retention grant. Only fixtures whose complete input extent is present in the supplied object can qualify; no arbitrary provider callback, cursor, network, storage, database pin, real authorization token or inferred data coverage. Synthetic fixture permission descriptor is checked before evaluation and output; no public live result, ledger/receipt or current policy claim. Preserve exact typed Value/Presence/comparator roles under original Types/model ownership; borrow immutable input, stage private output and account fallible scratch, comparison limb work, owned result copies and measured logical retained capacity before admission. Check counts/products before host conversion, no semantic precision/size cap. Cancel or inconsistent fixture/failed grant returns error with no partial artifact; dispose scratch independently, immutable input unchanged. On complete result transfer to fixture caller via existing fallible owned return path only, not Core database result release. Live engine selection, actual provider verification/final fence and runtime remain separate. No new source path/manifest or test execution.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [165-mediaq1-exact-ranking-and-resources.md](../../../../docs/implementation/165-mediaq1-exact-ranking-and-resources.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md).
+
+**REQ-7ECD47677420A9D6BFB3-R196-01.** This execution/media_search role MUST implement its stated exact positive fixture semantics, preserve exact typed source context and return no unqualified or partial result.
+
+**TEST-7ECD47677420A9D6BFB3-R196-01 (NotRun; verifies REQ-7ECD47677420A9D6BFB3-R196-01).** r1/r2 reversed ranks tie exact 1/61+1/62 and canonical pair breaks; segments a,b do not match ab across boundary; no raw score/snippet output or partial fusion. Actual implementation acceptance NotRun.
+
+**Design handoff disposition:** Positive narrow typed fixture design, no actual implementation or live provider/authority.
+
+**Remaining gate:** Explicit approval of exact QUERY-MEDIAQ1-fusion-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Propose one private cfg(test) child attachment of tests/integration/media_search.rs (relative ../../../../tests/integration/media_search.rs) to crates/samueldb-query/src/execution/media_search.rs only under exact named query-mediaq1-fusion-fixture unit selector. Same Rev196 owner proposal QUERY-MEDIAQ1-fusion-fixture and this test attachment require JOINT explicit approval; no previously approved public runtime role or graph broadened. Preserve prior owner inline fixtures. No separate Cargo target, edges, new path, public exposure, or ordinary module inclusion; reject duplicate same-path target.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [media_search.contract.md](../../../../tests/integration/media_search.contract.md).
+
+**REQ-7ECD47677420A9D6BFB3-R196-02.** crates/samueldb-query/src/execution/media_search.contract.md MUST select only exact private tests/integration/media_search.rs source under query-mediaq1-fusion-fixture and never export it.
+
+**TEST-7ECD47677420A9D6BFB3-R196-02 (NotRun; verifies REQ-7ECD47677420A9D6BFB3-R196-02).** NotRun: validate query-mediaq1-fusion-fixture ordinary versus unit source graph; duplicate separate tests/integration/media_search.rs target or ordinary include fails.
+
+**Design handoff disposition:** Joint owner scope and private test attachment proposal.
+
+**Remaining gate:** Actual source and test graph NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-query/src/execution/media_search.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): QUERY-MEDIAQ1-fusion-fixture. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-7ECD47677420A9D6BFB3-R197-01.** Preserve exact approved role crates/samueldb-query/src/execution/media_search.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-7ECD47677420A9D6BFB3-R197-01 (NotRun; verifies REQ-7ECD47677420A9D6BFB3-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-query/src/execution/media_search.contract.md membership and scope QUERY-MEDIAQ1-fusion-fixture with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

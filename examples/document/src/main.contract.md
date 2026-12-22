@@ -3,8 +3,8 @@ document_id: "SDB-DOC-41087AE3AF21B4C32D4A"
 title: "Rust contract: examples/document/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "examples/document/src/main.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-41087AE3AF21B4C32D4A-813FFB0E44","REQ-41087AE3AF21B4C32D4A-6D2BA34116","REQ-41087AE3AF21B4C32D4A-R154-01","REQ-41087AE3AF21B4C32D4A-R154-02"]
-test_ids: ["TEST-41087AE3AF21B4C32D4A-A2E94225D0","TEST-41087AE3AF21B4C32D4A-E3641F06A0","TEST-41087AE3AF21B4C32D4A-765BC025D7","TEST-41087AE3AF21B4C32D4A-R154-01","TEST-41087AE3AF21B4C32D4A-R154-02"]
+requirement_ids: ["REQ-41087AE3AF21B4C32D4A-813FFB0E44","REQ-41087AE3AF21B4C32D4A-6D2BA34116","REQ-41087AE3AF21B4C32D4A-R154-01","REQ-41087AE3AF21B4C32D4A-R154-02","REQ-41087AE3AF21B4C32D4A-R193-01","REQ-41087AE3AF21B4C32D4A-R197-01","REQ-41087AE3AF21B4C32D4A-R198-01"]
+test_ids: ["TEST-41087AE3AF21B4C32D4A-A2E94225D0","TEST-41087AE3AF21B4C32D4A-E3641F06A0","TEST-41087AE3AF21B4C32D4A-765BC025D7","TEST-41087AE3AF21B4C32D4A-R154-01","TEST-41087AE3AF21B4C32D4A-R154-02","TEST-41087AE3AF21B4C32D4A-R193-01","TEST-41087AE3AF21B4C32D4A-R197-01","TEST-41087AE3AF21B4C32D4A-R198-01"]
 referenced_requirement_ids: ["F08","F38","P032"]
 prior_document_sha256: "a57c98a00bcc2519f6f6aef120055dbaf0e2c6d6e0a18576fcc211bee458cca3"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "1f44c99380d771401015066c716e20dbab262ebfbb520bc71a0dc0cd245d8730"
+prior_msds_document_sha256: "82207285c560faa34a68011de8b99bbe9034c3573f9223cce82fc6ab1b5af33d"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-41087AE3AF21B4C32D4A-813FFB0E44","REQ-41087AE3AF21B4C32D4A-6D2BA34116"],"dependency":["TEST-41087AE3AF21B4C32D4A-765BC025D7"],"verification":["TEST-41087AE3AF21B4C32D4A-765BC025D7"]}}
-paired_requirement_tests: [{"requirement":"REQ-41087AE3AF21B4C32D4A-R154-01","test":"TEST-41087AE3AF21B4C32D4A-R154-01","status":"NotRun"},{"requirement":"REQ-41087AE3AF21B4C32D4A-R154-02","test":"TEST-41087AE3AF21B4C32D4A-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-41087AE3AF21B4C32D4A-R154-01","test":"TEST-41087AE3AF21B4C32D4A-R154-01","status":"NotRun"},{"requirement":"REQ-41087AE3AF21B4C32D4A-R154-02","test":"TEST-41087AE3AF21B4C32D4A-R154-02","status":"NotRun"},{"requirement":"REQ-41087AE3AF21B4C32D4A-R193-01","test":"TEST-41087AE3AF21B4C32D4A-R193-01","status":"NotRun"},{"requirement":"REQ-41087AE3AF21B4C32D4A-R197-01","test":"TEST-41087AE3AF21B4C32D4A-R197-01","status":"NotRun"},{"requirement":"REQ-41087AE3AF21B4C32D4A-R198-01","test":"TEST-41087AE3AF21B4C32D4A-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified document descriptor and atomic typed patch authority."}
+r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Actual document storage, query/Model path authority, protected/access policy and atomic patch remain outside example scope."}
+approved_design_scopes: ["EXAMPLE-DOC1-TYPED-CARRIER: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: examples/document/src/main.rs
@@ -222,3 +225,54 @@ Public typed document demonstration; patch requires independently admitted profi
 **Open before D4:** Actual typed revision and atomic mutation observer remain unexecuted.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Point the typed document example at owner operations rather than direct map edits; Missing remains distinct from Null. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. The synthetic example is not evidence of a production guarantee.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [F08.md](../../../docs/implementation/features/F08.md) · [F38.md](../../../docs/implementation/features/F38.md) · [52-safe-rust-and-contract-governance.md](../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [423-r092-paired-admission-and-retirement-review.md](../../../docs/implementation/423-r092-paired-admission-and-retirement-review.md) · [typed_document_patch.contract.md](../../../tests/integration/typed_document_patch.contract.md) · [428-r097-complete-acceptance-inventory.md](../../../docs/implementation/428-r097-complete-acceptance-inventory.md).
+
+**REQ-41087AE3AF21B4C32D4A-R193-01.** An unsuccessful patch MUST leave the original entire visible revision intact.
+
+**TEST-41087AE3AF21B4C32D4A-R193-01 (NotRun; verifies REQ-41087AE3AF21B4C32D4A-R193-01).** Start {a:null,b:7}; inspect missing c separately from a, then stage change b=8 followed by a path precondition guaranteed false. Compare pre/post immutable map and revision from independent read; no partial b=8. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified document descriptor and atomic typed patch authority..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+Use explicitly public DOC1-TYPED checked construction and borrowed DocDescView/DocView accessors only; create synthetic complete postordered immutable descriptor with Object members a(nullable Integer required), b(optional Integer), c(required Sequence Integer), and admitted homogeneous children. Owner owns all tree validation, exact key comparison and access. Independent oracle compares Presence, explicit Null and exact Integer without collapsing missing to zero. No mutation or real storage. Proposed separate existing example package samueldb-example-document, binary document at src/main.rs only; native x86_64-unknown-linux-gnu edition2021 resolver2, default-off isolated doc1-carrier-example selector forwards types/doc1-typed and core/g1-v, numeric/g1-v, registry/g1-v, resource/g1-v, error/g1-v, exactly these six normal direct edges, zero dev/build/external edges and no provider. Types inherits exact approved 12+46 source closure; other edges only already selected dependencies within it. One new example source role over inherited library graph and no runtime reverse path, no Model path/patch, no ordinary Value recursive type. Fixture caller explicitly admits synthetic local resource/scope through existing Core/Registry/Resource interfaces, binds original owner descriptor, never manufactures grant.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [BUILD.md](../../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](../../../crates/samueldb-types/src/lib.contract.md) · [composite.contract.md](../../../crates/samueldb-types/src/composite.contract.md) · [array.contract.md](../../../crates/samueldb-types/src/array.contract.md).
+
+**REQ-41087AE3AF21B4C32D4A-R197-01.** Complete example MUST preserve declared optional absence, explicit Null and exact wide element value as distinct outcomes.
+
+**TEST-41087AE3AF21B4C32D4A-R197-01 (NotRun; verifies REQ-41087AE3AF21B4C32D4A-R197-01).** NotRun: construct value a=Null, b omitted, c=[7,9007199254740993]. Borrow declared a -> Present(Null), b -> Missing, c length2 and index1 exact wide Integer, index2 Missing. Unknown descriptor member is not absence, and dropping required a or adding undeclared field rejects complete construction. Independent literal descriptor tree/values and observed owned-charge disposal; no native/Query/provider effect. Exact selected example graph separately verified.
+
+**Design handoff disposition:** Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun.
+
+**Remaining gate:** Actual document storage, query/Model path authority, protected/access policy and atomic patch remain outside example scope..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion examples/document/src/main.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): EXAMPLE-DOC1-TYPED-CARRIER. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-41087AE3AF21B4C32D4A-R198-01.** Preserve exact approved role examples/document/src/main.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-41087AE3AF21B4C32D4A-R198-01 (NotRun; verifies REQ-41087AE3AF21B4C32D4A-R198-01).** RV198-APPROVAL: compare exact examples/document/src/main.contract.md membership and scope EXAMPLE-DOC1-TYPED-CARRIER with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

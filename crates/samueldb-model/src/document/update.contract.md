@@ -3,8 +3,8 @@ document_id: "SDB-DOC-060C6F9F04254E5AB85A"
 title: "Rust contract: crates/samueldb-model/src/document/update.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 165
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/document/update.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-060C6F9F04254E5AB85A-C6867AC191","REQ-060C6F9F04254E5AB85A-7DB322AFFE","REQ-060C6F9F04254E5AB85A-R152-01","REQ-060C6F9F04254E5AB85A-R152-02","REQ-060C6F9F04254E5AB85A-R165-01"]
-test_ids: ["TEST-060C6F9F04254E5AB85A-1190F25CA0","TEST-060C6F9F04254E5AB85A-CC6A21A591","TEST-060C6F9F04254E5AB85A-E7C1DD2897","TEST-060C6F9F04254E5AB85A-R152-01","TEST-060C6F9F04254E5AB85A-R152-02","TEST-060C6F9F04254E5AB85A-R165-01"]
+requirement_ids: ["REQ-060C6F9F04254E5AB85A-C6867AC191","REQ-060C6F9F04254E5AB85A-7DB322AFFE","REQ-060C6F9F04254E5AB85A-R152-01","REQ-060C6F9F04254E5AB85A-R152-02","REQ-060C6F9F04254E5AB85A-R165-01","REQ-060C6F9F04254E5AB85A-R193-01","REQ-060C6F9F04254E5AB85A-R196-01","REQ-060C6F9F04254E5AB85A-R196-02","REQ-060C6F9F04254E5AB85A-R197-01"]
+test_ids: ["TEST-060C6F9F04254E5AB85A-1190F25CA0","TEST-060C6F9F04254E5AB85A-CC6A21A591","TEST-060C6F9F04254E5AB85A-E7C1DD2897","TEST-060C6F9F04254E5AB85A-R152-01","TEST-060C6F9F04254E5AB85A-R152-02","TEST-060C6F9F04254E5AB85A-R165-01","TEST-060C6F9F04254E5AB85A-R193-01","TEST-060C6F9F04254E5AB85A-R196-01","TEST-060C6F9F04254E5AB85A-R196-02","TEST-060C6F9F04254E5AB85A-R197-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P032","P033","P099"]
 prior_document_sha256: "f9a4fa7377436136f98c4232667b9d3a49a0e8a2d87f406fa3ce7ea53f14ef09"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "71ce9967e969aed19b75b119e4ad3765f7022ac4e89fa038c9277da29e44ee83"
+prior_msds_document_sha256: "f12ff0bd88e46f911ede0a79765d56802b9f240c0b9b61af1dd1bb62a24b72f8"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-060C6F9F04254E5AB85A-C6867AC191","REQ-060C6F9F04254E5AB85A-7DB322AFFE"],"dependency":["TEST-060C6F9F04254E5AB85A-E7C1DD2897"],"verification":["TEST-060C6F9F04254E5AB85A-E7C1DD2897"]}}
-paired_requirement_tests: [{"requirement":"REQ-060C6F9F04254E5AB85A-R152-01","test":"TEST-060C6F9F04254E5AB85A-R152-01","status":"NotRun"},{"requirement":"REQ-060C6F9F04254E5AB85A-R152-02","test":"TEST-060C6F9F04254E5AB85A-R152-02","status":"NotRun"},{"requirement":"REQ-060C6F9F04254E5AB85A-R165-01","test":"TEST-060C6F9F04254E5AB85A-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-060C6F9F04254E5AB85A-R152-01","test":"TEST-060C6F9F04254E5AB85A-R152-01","status":"NotRun"},{"requirement":"REQ-060C6F9F04254E5AB85A-R152-02","test":"TEST-060C6F9F04254E5AB85A-R152-02","status":"NotRun"},{"requirement":"REQ-060C6F9F04254E5AB85A-R165-01","test":"TEST-060C6F9F04254E5AB85A-R165-01","status":"NotRun"},{"requirement":"REQ-060C6F9F04254E5AB85A-R193-01","test":"TEST-060C6F9F04254E5AB85A-R193-01","status":"NotRun"},{"requirement":"REQ-060C6F9F04254E5AB85A-R196-01","test":"TEST-060C6F9F04254E5AB85A-R196-01","status":"NotRun"},{"requirement":"REQ-060C6F9F04254E5AB85A-R196-02","test":"TEST-060C6F9F04254E5AB85A-R196-02","status":"NotRun"},{"requirement":"REQ-060C6F9F04254E5AB85A-R197-01","test":"TEST-060C6F9F04254E5AB85A-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"P032 patch operator registry and whole-document transaction qualification"}
+r196_review: {"disposition":"Joint owner scope and private test attachment proposal","remaining_gate":"Actual source and test graph NotRun."}
+approved_design_scopes: ["MODEL-DOC1-set-proposal: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-model/src/document/update.rs
@@ -247,3 +250,74 @@ Controlling design references: [136-sdl-d1-document-and-hierarchy-profile.md](..
 **TEST-060C6F9F04254E5AB85A-R165-01 (NotRun; verifies REQ-060C6F9F04254E5AB85A-R165-01).** NotRun: Remove key A, set key B to NULL, then traverse a scalar in step three; original A/B unchanged and no patch commit receipt.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Validate patch in original order against a privately staged representation. Failure after staging an earlier valid step discards all private edits; publication checks original version rather than adopting a newer value. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [217-p033-document-schema-evolution.md](../../../../docs/implementation/217-p033-document-schema-evolution.md) · [206-p032-exact-document-patch.md](../../../../docs/implementation/206-p032-exact-document-patch.md) · [F15.md](../../../../docs/implementation/features/F15.md) · [F16.md](../../../../docs/implementation/features/F16.md).
+
+**REQ-060C6F9F04254E5AB85A-R193-01.** Validate patch in original order against a privately staged representation; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-060C6F9F04254E5AB85A-R193-01 (NotRun; verifies REQ-060C6F9F04254E5AB85A-R193-01).** Apply set-null then malformed second step, and separately remove existing value; first case retains original document, second distinguishes absent from null.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** P032 patch operator registry and whole-document transaction qualification.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+MODEL-DOC1-set-proposal: Implement ordered existing scalar Set proposal via original Types DocDescriptor and immutable DocValue borrowed source, validate terminal routes and staged replacements, construct complete new typed tree with owner constructor. No Remove/Insert/growth/root reset or writer authority.
+This positive reference cell accepts an explicitly constructed finite synthetic immutable typed fixture, already selected eligible fields/objects/coordinates in that fixed fixture scope. It is not a mock EnginePort or fabricated live database proof. Input is an owned/bounded private fixture and its typed descriptor plus exact immutable identity basis, predeclared allowed field-use/operation and finite work/retention grant. Only fixtures whose complete input extent is present in the supplied object can qualify; no arbitrary provider callback, cursor, network, storage, database pin, real authorization token or inferred data coverage. Synthetic fixture permission descriptor is checked before evaluation and output; no public live result, ledger/receipt or current policy claim. Preserve exact typed Value/Presence/comparator roles under original Types/model ownership; borrow immutable input, stage private output and account fallible scratch, comparison limb work, owned result copies and measured logical retained capacity before admission. Check counts/products before host conversion, no semantic precision/size cap. Cancel or inconsistent fixture/failed grant returns error with no partial artifact; dispose scratch independently, immutable input unchanged. On complete result transfer to fixture caller via existing fallible owned return path only, not Core database result release. Live engine selection, actual provider verification/final fence and runtime remain separate. No new source path/manifest or test execution.
+
+For DOC1 only select existing Types edge with separate doc1-typed feature (Types 12 selected source roles including array/map/composite, plus exact 46 inherited roles in coordinated DOC1-TYPED scope). Consume original immutable flat arena views; no baseline Value expansion or CV1, duplicate tree representation or new dependency. Model path uses same approved carrier and resource-owner custody; query fixture selects matching Model and Types branch.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [206-p032-exact-document-patch.md](../../../../docs/implementation/206-p032-exact-document-patch.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [document.contract.md](document.contract.md) · [mod.contract.md](mod.contract.md) · [path.contract.md](path.contract.md) · [types.md](../../../../docs/implementation/crates/types.md) · [Cargo.toml.contract.md](../../../samueldb-types/Cargo.toml.contract.md) · [lib.contract.md](../../../samueldb-types/src/lib.contract.md) · [value.contract.md](../../../samueldb-types/src/value.contract.md) · [type_descriptor.contract.md](../../../samueldb-types/src/type_descriptor.contract.md) · [map.contract.md](../../../samueldb-types/src/map.contract.md) · [array.contract.md](../../../samueldb-types/src/array.contract.md) · [composite.contract.md](../../../samueldb-types/src/composite.contract.md) · [137-sdl-d1-path-state-and-bounds.md](../../../../docs/implementation/137-sdl-d1-path-state-and-bounds.md).
+
+**REQ-060C6F9F04254E5AB85A-R196-01.** This document/update role MUST implement its stated exact positive fixture semantics, preserve exact typed source context and return no unqualified or partial result.
+
+**TEST-060C6F9F04254E5AB85A-R196-01 (NotRun; verifies REQ-060C6F9F04254E5AB85A-R196-01).** Two sets of same leaf followed by another leaf produce last values in new immutable tree while original remains unchanged; wrong typed leaf/Null or failed full allocation returns no replacement proposal. Actual implementation acceptance NotRun.
+
+**Design handoff disposition:** Positive narrow typed fixture design, no actual implementation or live provider/authority.
+
+**Remaining gate:** Explicit approval of exact MODEL-DOC1-set-proposal typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Propose one private cfg(test) child attachment of tests/integration/typed_document_patch.rs (relative ../../../../tests/integration/typed_document_patch.rs) to crates/samueldb-model/src/document/update.rs only under exact named model-doc1-set-proposal unit selector. Same Rev196 owner proposal MODEL-DOC1-set-proposal plus DOC1-TYPED and this test attachment require JOINT explicit approval; no previously approved public runtime role or graph broadened. Preserve prior owner inline fixtures. No separate Cargo target, edges, new path, public exposure, or ordinary module inclusion; reject duplicate same-path target.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [typed_document_patch.contract.md](../../../../tests/integration/typed_document_patch.contract.md).
+
+**REQ-060C6F9F04254E5AB85A-R196-02.** crates/samueldb-model/src/document/update.contract.md MUST select only exact private tests/integration/typed_document_patch.rs source under model-doc1-set-proposal and never export it.
+
+**TEST-060C6F9F04254E5AB85A-R196-02 (NotRun; verifies REQ-060C6F9F04254E5AB85A-R196-02).** NotRun: validate model-doc1-set-proposal ordinary versus unit source graph; duplicate separate tests/integration/typed_document_patch.rs target or ordinary include fails.
+
+**Design handoff disposition:** Joint owner scope and private test attachment proposal.
+
+**Remaining gate:** Actual source and test graph NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-model/src/document/update.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): MODEL-DOC1-set-proposal. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-060C6F9F04254E5AB85A-R197-01.** Preserve exact approved role crates/samueldb-model/src/document/update.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-060C6F9F04254E5AB85A-R197-01 (NotRun; verifies REQ-060C6F9F04254E5AB85A-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-model/src/document/update.contract.md membership and scope MODEL-DOC1-set-proposal with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

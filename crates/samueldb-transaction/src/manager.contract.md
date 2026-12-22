@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BA6A2FB6728DBDA7EE97"
 title: "Rust contract: crates/samueldb-transaction/src/manager.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 10
-package_revision: 170
+revision: 11
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-transaction/src/manager.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-BA6A2FB6728DBDA7EE97-813FFB0E44","REQ-BA6A2FB6728DBDA7EE97-6D2BA34116","REQ-BA6A2FB6728DBDA7EE97-R150-01","REQ-BA6A2FB6728DBDA7EE97-R150-02","REQ-BA6A2FB6728DBDA7EE97-R156-01","REQ-BA6A2FB6728DBDA7EE97-R156-02","REQ-BA6A2FB6728DBDA7EE97-R157-01","REQ-BA6A2FB6728DBDA7EE97-R159-01","REQ-BA6A2FB6728DBDA7EE97-R160-01","REQ-BA6A2FB6728DBDA7EE97-R161-01","REQ-BA6A2FB6728DBDA7EE97-R163-01","REQ-BA6A2FB6728DBDA7EE97-R167-01","REQ-BA6A2FB6728DBDA7EE97-R170-01"]
-test_ids: ["TEST-BA6A2FB6728DBDA7EE97-A2E94225D0","TEST-BA6A2FB6728DBDA7EE97-BA52C79176","TEST-BA6A2FB6728DBDA7EE97-F65CC7DFC2","TEST-BA6A2FB6728DBDA7EE97-R150-01","TEST-BA6A2FB6728DBDA7EE97-R150-02","TEST-BA6A2FB6728DBDA7EE97-R156-01","TEST-BA6A2FB6728DBDA7EE97-R156-02","TEST-BA6A2FB6728DBDA7EE97-R157-01","TEST-BA6A2FB6728DBDA7EE97-R159-01","TEST-BA6A2FB6728DBDA7EE97-R160-01","TEST-BA6A2FB6728DBDA7EE97-R161-01","TEST-BA6A2FB6728DBDA7EE97-R163-01","TEST-BA6A2FB6728DBDA7EE97-R167-01","TEST-BA6A2FB6728DBDA7EE97-R170-01"]
+requirement_ids: ["REQ-BA6A2FB6728DBDA7EE97-813FFB0E44","REQ-BA6A2FB6728DBDA7EE97-6D2BA34116","REQ-BA6A2FB6728DBDA7EE97-R150-01","REQ-BA6A2FB6728DBDA7EE97-R150-02","REQ-BA6A2FB6728DBDA7EE97-R156-01","REQ-BA6A2FB6728DBDA7EE97-R156-02","REQ-BA6A2FB6728DBDA7EE97-R157-01","REQ-BA6A2FB6728DBDA7EE97-R159-01","REQ-BA6A2FB6728DBDA7EE97-R160-01","REQ-BA6A2FB6728DBDA7EE97-R161-01","REQ-BA6A2FB6728DBDA7EE97-R163-01","REQ-BA6A2FB6728DBDA7EE97-R167-01","REQ-BA6A2FB6728DBDA7EE97-R170-01","REQ-BA6A2FB6728DBDA7EE97-R194-01"]
+test_ids: ["TEST-BA6A2FB6728DBDA7EE97-A2E94225D0","TEST-BA6A2FB6728DBDA7EE97-BA52C79176","TEST-BA6A2FB6728DBDA7EE97-F65CC7DFC2","TEST-BA6A2FB6728DBDA7EE97-R150-01","TEST-BA6A2FB6728DBDA7EE97-R150-02","TEST-BA6A2FB6728DBDA7EE97-R156-01","TEST-BA6A2FB6728DBDA7EE97-R156-02","TEST-BA6A2FB6728DBDA7EE97-R157-01","TEST-BA6A2FB6728DBDA7EE97-R159-01","TEST-BA6A2FB6728DBDA7EE97-R160-01","TEST-BA6A2FB6728DBDA7EE97-R161-01","TEST-BA6A2FB6728DBDA7EE97-R163-01","TEST-BA6A2FB6728DBDA7EE97-R167-01","TEST-BA6A2FB6728DBDA7EE97-R170-01","TEST-BA6A2FB6728DBDA7EE97-R194-01"]
 referenced_requirement_ids: ["F04","F05","F11","F13","F67","P099"]
 prior_document_sha256: "feccde9cd4c49cb583526a884ce6e0ec64aa9f80fab384f2f1aa608f54ccf56c"
 source_revision: "Rev145"
-coverage_status: "R170 SQL-J1 local scoped design handoff; actual runtime NotRun"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "b5c46a1a4ff6b0e86334d3a354a0782ef565d2e04ada472bb0b836a8175cd47a"
-paired_requirement_tests: [{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R150-01","test":"TEST-BA6A2FB6728DBDA7EE97-R150-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R150-02","test":"TEST-BA6A2FB6728DBDA7EE97-R150-02","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R156-01","test":"TEST-BA6A2FB6728DBDA7EE97-R156-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R156-02","test":"TEST-BA6A2FB6728DBDA7EE97-R156-02","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R157-01","test":"TEST-BA6A2FB6728DBDA7EE97-R157-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R159-01","test":"TEST-BA6A2FB6728DBDA7EE97-R159-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R160-01","test":"TEST-BA6A2FB6728DBDA7EE97-R160-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R161-01","test":"TEST-BA6A2FB6728DBDA7EE97-R161-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R163-01","test":"TEST-BA6A2FB6728DBDA7EE97-R163-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R167-01","test":"TEST-BA6A2FB6728DBDA7EE97-R167-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R170-01","test":"TEST-BA6A2FB6728DBDA7EE97-R170-01","status":"NotRun"}]
+prior_msds_document_sha256: "5587a4f4363c8e881d726a5a3e47b5ad968fadca87576639b03b01bc49c59099"
+paired_requirement_tests: [{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R150-01","test":"TEST-BA6A2FB6728DBDA7EE97-R150-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R150-02","test":"TEST-BA6A2FB6728DBDA7EE97-R150-02","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R156-01","test":"TEST-BA6A2FB6728DBDA7EE97-R156-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R156-02","test":"TEST-BA6A2FB6728DBDA7EE97-R156-02","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R157-01","test":"TEST-BA6A2FB6728DBDA7EE97-R157-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R159-01","test":"TEST-BA6A2FB6728DBDA7EE97-R159-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R160-01","test":"TEST-BA6A2FB6728DBDA7EE97-R160-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R161-01","test":"TEST-BA6A2FB6728DBDA7EE97-R161-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R163-01","test":"TEST-BA6A2FB6728DBDA7EE97-R163-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R167-01","test":"TEST-BA6A2FB6728DBDA7EE97-R167-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R170-01","test":"TEST-BA6A2FB6728DBDA7EE97-R170-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R194-01","test":"TEST-BA6A2FB6728DBDA7EE97-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"SDL-K1 local scoped design candidate; existing G1-V paths remain unchanged","remaining_gate":"Owner approval of complete separate SDL-K1-local design scope; actual implementation, resolved build graph and runtime remain NotRun."}
 ---
 
 # Rust contract: crates/samueldb-transaction/src/manager.rs
@@ -334,3 +335,20 @@ Controlling design references: [101-sqlj1-dialect-and-binding.md](../../../docs/
 **TEST-BA6A2FB6728DBDA7EE97-R170-01 (NotRun; verifies REQ-BA6A2FB6728DBDA7EE97-R170-01).** NotRun: After accepted first outer replay, exhaust grant during second while some earlier matches buffered: no partial output; right and left child tickets drain once, parked output is disposed once, and parent remains active unless independently fenced.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 194 — Scoped design closure
+
+Reserve one point attempt registry entry and one output escrow right before dispatch from the exact existing parent. IDs use the existing checked instance-local allocation discipline, no new persistent identifier. Store attempt kind and original child identity, immutable cut and parent lease with a single bound terminal state transition. A PointResolved token and Drained from different parent, child, cut or incarnation never satisfy closure; equal raw names, ordinal or bytes do not substitute for live owner identity. The registry prevents repeated open and preserves obligations when parent is ending. It cannot publish user data or infer authority from a proof; Core owns the final release. After transfer or failed cleanup, retire only owned registry resources when appropriate, outside the final gate. Existing commit, native read and joined/scan attempt registries remain independent.
+
+Controlling design references: [transaction.md](../../../docs/implementation/crates/transaction.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [transaction.contract.md](transaction.contract.md) · [state.contract.md](state.contract.md) · [database.contract.md](../../samueldb-core/src/database.contract.md).
+
+**REQ-BA6A2FB6728DBDA7EE97-R194-01.** The manager MUST isolate point attempt identity and charge custody and refuse mixed witnesses even when fixture values or raw ordinal agree.
+
+**TEST-BA6A2FB6728DBDA7EE97-R194-01 (NotRun; verifies REQ-BA6A2FB6728DBDA7EE97-R194-01).** K1-M1: prepare two point attempts with same display key and ordinal in distinct instances; combine A result with B drain, or use B permit for A. Refuse both; neither original child or output slot is consumed on mismatched transfer. Dispose each legitimate obligation once.
+
+**Design handoff disposition:** SDL-K1 local scoped design candidate; existing G1-V paths remain unchanged.
+
+**Remaining gate:** Owner approval of complete separate SDL-K1-local design scope; actual implementation, resolved build graph and runtime remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

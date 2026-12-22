@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B95632EB5F3729D9FE13"
 title: "Build contract: crates/samueldb-cdc/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 4
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-cdc/Cargo.toml"
@@ -15,17 +15,18 @@ parent_contract: "docs/implementation/crates/cdc.md"
 parent_basis: "owner crate"
 dependencies: ["transaction","wal","security","stream","core","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-B95632EB5F3729D9FE13-074848E0F6","REQ-B95632EB5F3729D9FE13-2649C12C29","REQ-B95632EB5F3729D9FE13-39988937F7","REQ-B95632EB5F3729D9FE13-BBFC16FDE3","REQ-B95632EB5F3729D9FE13-8BDBFFB283","REQ-B95632EB5F3729D9FE13-5831A23246","REQ-B95632EB5F3729D9FE13-FA19F47C71","REQ-B95632EB5F3729D9FE13-R154-01","REQ-B95632EB5F3729D9FE13-R154-02"]
-test_ids: ["TEST-B95632EB5F3729D9FE13-9A8163E88B","TEST-B95632EB5F3729D9FE13-R154-01","TEST-B95632EB5F3729D9FE13-R154-02"]
+requirement_ids: ["REQ-B95632EB5F3729D9FE13-074848E0F6","REQ-B95632EB5F3729D9FE13-2649C12C29","REQ-B95632EB5F3729D9FE13-39988937F7","REQ-B95632EB5F3729D9FE13-BBFC16FDE3","REQ-B95632EB5F3729D9FE13-8BDBFFB283","REQ-B95632EB5F3729D9FE13-5831A23246","REQ-B95632EB5F3729D9FE13-FA19F47C71","REQ-B95632EB5F3729D9FE13-R154-01","REQ-B95632EB5F3729D9FE13-R154-02","REQ-B95632EB5F3729D9FE13-R195-01"]
+test_ids: ["TEST-B95632EB5F3729D9FE13-9A8163E88B","TEST-B95632EB5F3729D9FE13-R154-01","TEST-B95632EB5F3729D9FE13-R154-02","TEST-B95632EB5F3729D9FE13-R195-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "2e800fdb7a84110c4631cc05279ba505fd34e21ded5b264b8b90e75907a8f5a0"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c9b9bfa18b8b931fb533de0ca1099d5855d4e53dcd6b9e23e4afbccf045ec760"
+prior_msds_document_sha256: "1f3b533984a5e46f455c50cc44f0ee045fa75ddc5f0305c39921701ea596e244"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-B95632EB5F3729D9FE13-074848E0F6","REQ-B95632EB5F3729D9FE13-2649C12C29"],"requirements":["REQ-B95632EB5F3729D9FE13-39988937F7","REQ-B95632EB5F3729D9FE13-BBFC16FDE3"],"dependency":["REQ-B95632EB5F3729D9FE13-074848E0F6","REQ-B95632EB5F3729D9FE13-2649C12C29"],"failure":["REQ-B95632EB5F3729D9FE13-5831A23246","REQ-B95632EB5F3729D9FE13-FA19F47C71"],"verification":["TEST-B95632EB5F3729D9FE13-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-B95632EB5F3729D9FE13-R154-01","test":"TEST-B95632EB5F3729D9FE13-R154-01","status":"NotRun"},{"requirement":"REQ-B95632EB5F3729D9FE13-R154-02","test":"TEST-B95632EB5F3729D9FE13-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B95632EB5F3729D9FE13-R154-01","test":"TEST-B95632EB5F3729D9FE13-R154-01","status":"NotRun"},{"requirement":"REQ-B95632EB5F3729D9FE13-R154-02","test":"TEST-B95632EB5F3729D9FE13-R154-02","status":"NotRun"},{"requirement":"REQ-B95632EB5F3729D9FE13-R195-01","test":"TEST-B95632EB5F3729D9FE13-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun. Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 ---
 
 # Ownership
@@ -183,3 +184,22 @@ Build and graph evidence only; no runtime profile qualification or source activa
 **Open before D4:** Actual lock, toolchain, external version and target/feature qualification remain pending.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+C1-STRUCT0 proposed package activation design only: The proposed selector c1-struct0-reference is default off; exact selected cdc roles: lib.rs, checkpoint_format.rs. Normal direct edges cdc→Resource and cdc→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 17 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun. The existing allowed edges remain a ceiling, not implicit activation. Inline tests in existing selected files only; no active Cargo manifest or lock/source change. Do not combine this selector with broader profiles by default.
+
+CDC-FRONTIER0 proposed package activation design only: The proposed selector cdc-frontier0-reference is default off; exact selected cdc roles: lib.rs, change_record.rs, change_feed.rs, cursor.rs, retention.rs, durable_checkpoint.rs. Normal direct edges cdc→Resource and cdc→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 21 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun. The existing allowed edges remain a ceiling, not implicit activation. Inline tests in existing selected files only; no active Cargo manifest or lock/source change. Do not combine this selector with broader profiles by default.
+
+Controlling design references: [cdc.md](../../docs/implementation/crates/cdc.md) · [129-c1-checkpoint-format-and-publication.md](../../docs/implementation/129-c1-checkpoint-format-and-publication.md) · [lib.contract.md](src/lib.contract.md) · [checkpoint_format.contract.md](src/checkpoint_format.contract.md) · [125-sdl-stream1-change-semantics.md](../../docs/implementation/125-sdl-stream1-change-semantics.md) · [change_record.contract.md](src/change_record.contract.md) · [change_feed.contract.md](src/change_feed.contract.md) · [cursor.contract.md](src/cursor.contract.md) · [retention.contract.md](src/retention.contract.md) · [durable_checkpoint.contract.md](src/durable_checkpoint.contract.md).
+
+**REQ-B95632EB5F3729D9FE13-R195-01.** C1-STRUCT0 selector MUST be default-off with exact planned source/edge closure only. Additionally: CDC-FRONTIER0 selector MUST be default-off with exact planned source/edge closure only.
+
+**TEST-B95632EB5F3729D9FE13-R195-01 (NotRun; verifies REQ-B95632EB5F3729D9FE13-R195-01).** C1-STRUCT0: test selecting any excluded module/edge or broader public capability in this selected cell; must fail design closure. Actual cargo checks NotRun. Additionally: CDC-FRONTIER0: test selecting any excluded module/edge or broader public capability in this selected cell; must fail design closure. Actual cargo checks NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun. Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

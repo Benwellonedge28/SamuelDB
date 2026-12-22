@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B021F52B0B885C5EC9E4"
 title: "Rust contract: crates/samueldb-encoding/src/canonical.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 161
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/canonical.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B021F52B0B885C5EC9E4-813FFB0E44","REQ-B021F52B0B885C5EC9E4-6D2BA34116","REQ-B021F52B0B885C5EC9E4-R148-01","REQ-B021F52B0B885C5EC9E4-R148-02","REQ-B021F52B0B885C5EC9E4-R158-01","REQ-B021F52B0B885C5EC9E4-R161-01"]
-test_ids: ["TEST-B021F52B0B885C5EC9E4-A2E94225D0","TEST-B021F52B0B885C5EC9E4-054E306228","TEST-B021F52B0B885C5EC9E4-FCECD3959D","TEST-B021F52B0B885C5EC9E4-R148-01","TEST-B021F52B0B885C5EC9E4-R148-02","TEST-B021F52B0B885C5EC9E4-R158-01","TEST-B021F52B0B885C5EC9E4-R161-01"]
+requirement_ids: ["REQ-B021F52B0B885C5EC9E4-813FFB0E44","REQ-B021F52B0B885C5EC9E4-6D2BA34116","REQ-B021F52B0B885C5EC9E4-R148-01","REQ-B021F52B0B885C5EC9E4-R148-02","REQ-B021F52B0B885C5EC9E4-R158-01","REQ-B021F52B0B885C5EC9E4-R161-01","REQ-B021F52B0B885C5EC9E4-R196-01"]
+test_ids: ["TEST-B021F52B0B885C5EC9E4-A2E94225D0","TEST-B021F52B0B885C5EC9E4-054E306228","TEST-B021F52B0B885C5EC9E4-FCECD3959D","TEST-B021F52B0B885C5EC9E4-R148-01","TEST-B021F52B0B885C5EC9E4-R148-02","TEST-B021F52B0B885C5EC9E4-R158-01","TEST-B021F52B0B885C5EC9E4-R161-01","TEST-B021F52B0B885C5EC9E4-R196-01"]
 referenced_requirement_ids: ["F08","F09","F61","F64","P099"]
 prior_document_sha256: "8cf046ae7a1d8504ce7f0b03c8cf1e2a6656aa822418999674049ca624d02a24"
 source_revision: "Rev145"
-coverage_status: "R161 D1C-ID1 scoped module reconciliation; D4 design disposition separately recorded"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "fe055e61e82de662a75f8aafe7dd42bb8bd107d4530e8e12e27451e15744bce2"
-paired_requirement_tests: [{"requirement":"REQ-B021F52B0B885C5EC9E4-R148-01","test":"TEST-B021F52B0B885C5EC9E4-R148-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R148-02","test":"TEST-B021F52B0B885C5EC9E4-R148-02","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R158-01","test":"TEST-B021F52B0B885C5EC9E4-R158-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R161-01","test":"TEST-B021F52B0B885C5EC9E4-R161-01","status":"NotRun"}]
+prior_msds_document_sha256: "d745ad338e9af990464e89f383b1e7e36e2d74bbeebbcbd1c42b6ed581bcbc78"
+paired_requirement_tests: [{"requirement":"REQ-B021F52B0B885C5EC9E4-R148-01","test":"TEST-B021F52B0B885C5EC9E4-R148-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R148-02","test":"TEST-B021F52B0B885C5EC9E4-R148-02","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R158-01","test":"TEST-B021F52B0B885C5EC9E4-R158-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R161-01","test":"TEST-B021F52B0B885C5EC9E4-R161-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R196-01","test":"TEST-B021F52B0B885C5EC9E4-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 ---
 
 # Rust contract: crates/samueldb-encoding/src/canonical.rs
@@ -243,3 +244,20 @@ Controlling design references: [63-g2-durable-format-profile.md](../../../docs/i
 **TEST-B021F52B0B885C5EC9E4-R161-01 (NotRun; verifies REQ-B021F52B0B885C5EC9E4-R161-01).** NotRun: Send unknown outer kind with numeric-looking payload; verify no CV1 dispatch. Separately use valid outer candidate frame with invalid nested CV1 value: invalid nested encoding, not Unsupported profile and not a durable record.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+Existing canonical byte helper supplies shortest unsigned LEB128 length reader/writer, strict original span boundaries and raw UTF8 key comparison for selected metadata map profile only, not duplicate CV1 implementation. Length decoding uses stop/minimality and actual enclosing remaining extent; no skipping extended unknown tags. Encoding map writer uses same shortest length procedure. All comparisons checked and metered before read. Existing G1-V admission rules and bytes remain intact.
+
+Controlling design references: [encoding.md](../../../docs/implementation/crates/encoding.md) · [22-canonical-value-profile-draft.md](../../../docs/design/22-canonical-value-profile-draft.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md) · [decoder.contract.md](decoder.contract.md) · [encoder.contract.md](encoder.contract.md) · [composite_encoding.contract.md](composite_encoding.contract.md) · [validation.contract.md](validation.contract.md) · [canonical.contract.md](canonical.contract.md) · [numeric_encoding.contract.md](numeric_encoding.contract.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md) · [20-format-and-wire-registries.md](../../../docs/implementation/20-format-and-wire-registries.md).
+
+**REQ-B021F52B0B885C5EC9E4-R196-01.** Canonical helper MUST preserve CV1 shortest lengths and raw-key ordering in selected borrowed map path.
+
+**TEST-B021F52B0B885C5EC9E4-R196-01 (NotRun; verifies REQ-B021F52B0B885C5EC9E4-R196-01).** HC0-03: key order is raw UTF8 not encoded length; nonminimal 81 00 rejected; exact complete fixture bytes unchanged.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation.
+
+**Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

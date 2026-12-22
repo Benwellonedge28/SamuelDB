@@ -3,8 +3,8 @@ document_id: "SDB-DOC-74AF4292F2586DC13E6D"
 title: "Rust contract: crates/samueldb-storage-native/src/checksum.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 151
+revision: 3
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/checksum.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-74AF4292F2586DC13E6D-813FFB0E44","REQ-74AF4292F2586DC13E6D-6D2BA34116","REQ-74AF4292F2586DC13E6D-R151-01","REQ-74AF4292F2586DC13E6D-R151-02"]
-test_ids: ["TEST-74AF4292F2586DC13E6D-A2E94225D0","TEST-74AF4292F2586DC13E6D-8B424E012D","TEST-74AF4292F2586DC13E6D-FCECD3959D","TEST-74AF4292F2586DC13E6D-R151-01","TEST-74AF4292F2586DC13E6D-R151-02"]
+requirement_ids: ["REQ-74AF4292F2586DC13E6D-813FFB0E44","REQ-74AF4292F2586DC13E6D-6D2BA34116","REQ-74AF4292F2586DC13E6D-R151-01","REQ-74AF4292F2586DC13E6D-R151-02","REQ-74AF4292F2586DC13E6D-R197-01"]
+test_ids: ["TEST-74AF4292F2586DC13E6D-A2E94225D0","TEST-74AF4292F2586DC13E6D-8B424E012D","TEST-74AF4292F2586DC13E6D-FCECD3959D","TEST-74AF4292F2586DC13E6D-R151-01","TEST-74AF4292F2586DC13E6D-R151-02","TEST-74AF4292F2586DC13E6D-R197-01"]
 referenced_requirement_ids: ["F09","F10","F22","P099"]
 prior_document_sha256: "40ee40aa5747e95acd10f86dd2e0a68771f41ae3c5ef14bce0c1058c4b07aa63"
 source_revision: "Rev145"
-coverage_status: "R151 scoped semantic clarification; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "33c3203d49958d9e42c80f66c8bb2e40aaef96a481ba2d9e9893326b727919a3"
-paired_requirement_tests: [{"requirement":"REQ-74AF4292F2586DC13E6D-R151-01","test":"TEST-74AF4292F2586DC13E6D-R151-01","status":"NotRun"},{"requirement":"REQ-74AF4292F2586DC13E6D-R151-02","test":"TEST-74AF4292F2586DC13E6D-R151-02","status":"NotRun"}]
+prior_msds_document_sha256: "89bd27ee096120e9c2b7898bc86261c974419f5c34e1a1309d9f275f74ce6849"
+paired_requirement_tests: [{"requirement":"REQ-74AF4292F2586DC13E6D-R151-01","test":"TEST-74AF4292F2586DC13E6D-R151-01","status":"NotRun"},{"requirement":"REQ-74AF4292F2586DC13E6D-R151-02","test":"TEST-74AF4292F2586DC13E6D-R151-02","status":"NotRun"},{"requirement":"REQ-74AF4292F2586DC13E6D-R197-01","test":"TEST-74AF4292F2586DC13E6D-R197-01","status":"NotRun"}]
+r197_review: {"disposition":"Scoped positive P1R1-FRAME0 structural design candidate; approval pending, actual provider/runtime NotRun","remaining_gate":"P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed."}
 ---
 
 # Rust contract: crates/samueldb-storage-native/src/checksum.rs
@@ -206,3 +207,20 @@ Encoding owns canonical CRC definition; native fold consumes scoped I/O only. Pr
 **Open before D4:** Actual target reference parity, streamed boundary and budget tests remain NotRun.
 
 **Revision history:** R151 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and paths retained.
+
+
+## Revision 197 — Candidate design closure
+
+P1R1-FRAME0 narrow native checksum fold consumes already bounded original immutable exact 100-octet header and isolated scope-bound 16-byte prefix plus stored ciphertext/tag extent; forward precise slices to Encoding p1r1-frame-digest0. Header CRC32C fold [0,56), four explicit zero octets, [60,100); header raw SHA-256 exactly all100 actual header bytes including stored CRC. Frame CRC32C prefix16 plus complete stored ciphertext/tag, no trailer input. Verify stored LE CRC independently. Native layer never implements duplicate SHA or AEAD. Checked extent/byte count first, work grant per fold/update/finalize; one admitted fixed private state per check, no neighbor or prefix digest result, no authority or plaintext. Caller obtains structural metadata only, tag authentication remains separate unavailable. Existing native checksum roles unchanged outside selected pure cell.
+
+Controlling design references: [storage-native.md](../../../docs/implementation/crates/storage-native.md) · [protected_frame.contract.md](protected_frame.contract.md) · [checksum.contract.md](../../samueldb-encoding/src/checksum.contract.md) · [168-p1r1-protected-object-format.md](../../../docs/implementation/168-p1r1-protected-object-format.md) · [23-durable-file-envelope-draft.md](../../../docs/design/23-durable-file-envelope-draft.md).
+
+**REQ-74AF4292F2586DC13E6D-R197-01.** Native checksum scope MUST forward exact independently bounded P1R1 header/frame structural preimages including specified CRC field treatment, not authenticate or select provider.
+
+**TEST-74AF4292F2586DC13E6D-R197-01 (NotRun; verifies REQ-74AF4292F2586DC13E6D-R197-01).** PF-197-NC: Doc168 fixture CRC header 0x33425bc9 over zeroed field, actual-header SHA exact; same header hash with CRC zeroed differs and must not qualify. Frame CRC excludes trailer. NotRun.
+
+**Design handoff disposition:** Scoped positive P1R1-FRAME0 structural design candidate; approval pending, actual provider/runtime NotRun.
+
+**Remaining gate:** P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

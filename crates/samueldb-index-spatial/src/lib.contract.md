@@ -3,8 +3,8 @@ document_id: "SDB-DOC-88DCC4F16034EFFD18B2"
 title: "Rust contract: crates/samueldb-index-spatial/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-index-spatial/src/lib.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/index-spatial.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-88DCC4F16034EFFD18B2-9E73E878F3","REQ-88DCC4F16034EFFD18B2-53D0C7ED15","REQ-88DCC4F16034EFFD18B2-R153-01","REQ-88DCC4F16034EFFD18B2-R153-02"]
-test_ids: ["TEST-88DCC4F16034EFFD18B2-2B1D6194EB","TEST-88DCC4F16034EFFD18B2-82B97136A0","TEST-88DCC4F16034EFFD18B2-AB7845C4C1","TEST-88DCC4F16034EFFD18B2-R153-01","TEST-88DCC4F16034EFFD18B2-R153-02"]
+requirement_ids: ["REQ-88DCC4F16034EFFD18B2-9E73E878F3","REQ-88DCC4F16034EFFD18B2-53D0C7ED15","REQ-88DCC4F16034EFFD18B2-R153-01","REQ-88DCC4F16034EFFD18B2-R153-02","REQ-88DCC4F16034EFFD18B2-R193-01","REQ-88DCC4F16034EFFD18B2-R196-01","REQ-88DCC4F16034EFFD18B2-R197-01"]
+test_ids: ["TEST-88DCC4F16034EFFD18B2-2B1D6194EB","TEST-88DCC4F16034EFFD18B2-82B97136A0","TEST-88DCC4F16034EFFD18B2-AB7845C4C1","TEST-88DCC4F16034EFFD18B2-R153-01","TEST-88DCC4F16034EFFD18B2-R153-02","TEST-88DCC4F16034EFFD18B2-R193-01","TEST-88DCC4F16034EFFD18B2-R196-01","TEST-88DCC4F16034EFFD18B2-R197-01"]
 referenced_requirement_ids: ["F41"]
 prior_document_sha256: "6194e4e10cb53a659165960b8c2bca89b069247436f3212fe5e85177323c8727"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "182001a39f957c364ff4b49b8a6588643656114deecd1c44810dd2713b7e4c83"
+prior_msds_document_sha256: "89e3923b0b71088a42c115d312a2a8542ac3124638c992c781d16c9180fca40d"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-88DCC4F16034EFFD18B2-9E73E878F3","REQ-88DCC4F16034EFFD18B2-53D0C7ED15"],"dependency":["TEST-88DCC4F16034EFFD18B2-AB7845C4C1"],"verification":["TEST-88DCC4F16034EFFD18B2-AB7845C4C1"]}}
-paired_requirement_tests: [{"requirement":"REQ-88DCC4F16034EFFD18B2-R153-01","test":"TEST-88DCC4F16034EFFD18B2-R153-01","status":"NotRun"},{"requirement":"REQ-88DCC4F16034EFFD18B2-R153-02","test":"TEST-88DCC4F16034EFFD18B2-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-88DCC4F16034EFFD18B2-R153-01","test":"TEST-88DCC4F16034EFFD18B2-R153-01","status":"NotRun"},{"requirement":"REQ-88DCC4F16034EFFD18B2-R153-02","test":"TEST-88DCC4F16034EFFD18B2-R153-02","status":"NotRun"},{"requirement":"REQ-88DCC4F16034EFFD18B2-R193-01","test":"TEST-88DCC4F16034EFFD18B2-R193-01","status":"NotRun"},{"requirement":"REQ-88DCC4F16034EFFD18B2-R196-01","test":"TEST-88DCC4F16034EFFD18B2-R196-01","status":"NotRun"},{"requirement":"REQ-88DCC4F16034EFFD18B2-R197-01","test":"TEST-88DCC4F16034EFFD18B2-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Select exact spatial model extent representation, conservative bounds and qualified CRS/axis comparator."}
+r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
+approved_design_scopes: ["IX-SPATIAL-F1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-index-spatial/src/lib.rs
@@ -230,3 +233,60 @@ Qualified existing candidate profile only; candidate evidence is not authoritati
 **Open before D4:** Exact source interfaces, dependency activation, codec/format qualification, and runtime evidence remain unimplemented or unverified; this does not activate the profile.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+For any qualified same-CRS extent filter, retain boundary-touching candidates conservatively; treat index envelope as a superset, never an exact geometry predicate. Bind axis order and CRS revision; unsupported transform/uncertain extent means ineligible. Refiner must use original cut and authorized full geometry.
+
+Controlling design references: [index-spatial.md](../../../docs/implementation/crates/index-spatial.md) · [147-sdl-sp1-index-and-coordinate-evidence.md](../../../docs/implementation/147-sdl-sp1-index-and-coordinate-evidence.md) · [322-r048-query-index-contract.md](../../../docs/implementation/322-r048-query-index-contract.md) · [413-r070-online-index-deltas-and-reader-handoff.md](../../../docs/implementation/413-r070-online-index-deltas-and-reader-handoff.md) · [07-query-runtime-and-indexes.md](../../../docs/implementation/07-query-runtime-and-indexes.md).
+
+**REQ-88DCC4F16034EFFD18B2-R193-01.** Spatial candidate filtering MUST retain possible boundary contacts and reject unqualified axis-order/CRS substitution.
+
+**TEST-88DCC4F16034EFFD18B2-R193-01 (NotRun; verifies REQ-88DCC4F16034EFFD18B2-R193-01).** Fixture axis-aligned candidate box [0,2]×[0,2], query point (2,1): candidate retained for exact predicate refinement. Swapping axis identity while preserving numeric extent is incompatible, not successful lookup.
+
+**Design handoff disposition:** Substantive design amendment; scoped D4 pending.
+
+**Remaining qualification gate:** Select exact spatial model extent representation, conservative bounds and qualified CRS/axis comparator..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Immutable conservative exact two-axis bounding extent table, named synthetic CRS/axis edition. Each row closed box Rational xmin≤xmax,ymin≤ymax; invalid reversed bounds refuse, degenerate valid. Build checked table ordered row ID. Query closed box same descriptor; match if xmin≤qmax and qmin≤xmax and ymin≤qmax and qmin≤ymax by Numeric exact comparison. Scan complete original extent table, retain matching row IDs in stable order; boundary included. Conservative envelope candidate only, no exact geometry predicate proof, reprojection, persisted R-tree or advanced geometry.
+
+IX-*-F1 synthetic immutable candidate profiles: actual typed candidate index construction/retrieval on complete admitted in-memory original fixture source; no live provider, persistence, transaction maintenance, catalog activation, public query release or policy implementation. Each family independently selected. Scope=(source identity,tenant,relation,catalog/descriptor epoch,policy scope,original cut,generation), each identity exact owner-supplied fixture witness. Row identity nonzero private 16-byte identity separate from logical key. Expected complete row ID inventory separately supplied before family stage, exact comparison of independently supplied identities against complete observed records; reject duplicates/missing/additions after charged original enumeration, never infer empty from incomplete. Private IndexStage retains exact descriptor/generation and origin source borrow tied to lifetime; no new live lease. Current fixture policy/scope checked at admission and final candidate transfer; no live authority claim. Candidate result = complete private ordered list of row IDs, optionally positions/scores as named family plus exact origin/descriptor/cut witness. Candidate completeness only relative to declared fixture predicate; not public result, public row truth or actual database coverage. No fallback, automatic provider installation or cursor migration.
+
+Use existing RequestGrant, immutable borrowed inputs and measured retained tickets/charged backing. Exact same-domain Types comparators when admitted; Rational math only through a selected permitted Numeric edge. Checked extent/work, fallible measured capacity, no unchecked code or infallible allocating Clone. Validate scope/selector/cut/generation/descriptor and current stop before payload. Invalid semantic evidence only after charged complete observation; unsupported operation distinct from incomplete/corrupt proof; uninspected data gives only actual scoped refusal. Stage all private row IDs/keys/scores/positions separately charged; final whole result after origin proof and current grant; no partial prefix. Dispose each backing before refund, retain unresolved custody on uncertain cleanup. Stable exact comparisons, no fixed logical limit or host float. No live provider/cutover qualification.
+
+Graph: existing x86_64-unknown-linux-gnu edition2021 lib targets, default-off independent family selector ix-btree-f1/ix-hash-f1/ix-inverted-f1/ix-spatial-f1/ix-vector-f1 selects index-api local-fixture selector and existing g1-v default-off dependencies. Index API exact seven roles index,index_descriptor,index_error,index_key,index_provider,index_scan,lib; API→Types,Core,Resource,Error. Family one existing lib.rs; family→API,Types,Resource,Error; additional Encoding for B-tree/Hash and Numeric for Spatial/Vector only. Inherited closure Types→Core,Numeric,Registry,Error; Core→Error,Resource,Registry; Registry→Error,Resource; Numeric→Resource,Error; Resource→Error; Error→none. If Encoding selected Encoding→Types,Numeric,Resource,Platform,Error; Platform→Error,Resource. Existing G1-V roles Types9, Numeric13, Core11, Registry7, Resource8, Error7; B-tree/Hash add Encoding10,Platform6. API+family+55 dependencies=63, B-tree/Hash add16=79. No other role, source, dependency, proc-macro/dev/build/external edge or target. Private fixtures inside existing lib; no actual manifest or source, no build or runtime evidence.
+
+Controlling design references: [index-spatial.md](../../../docs/implementation/crates/index-spatial.md) · [index-api.md](../../../docs/implementation/crates/index-api.md) · [07-query-runtime-and-indexes.md](../../../docs/implementation/07-query-runtime-and-indexes.md) · [322-r048-query-index-contract.md](../../../docs/implementation/322-r048-query-index-contract.md) · [413-r070-online-index-deltas-and-reader-handoff.md](../../../docs/implementation/413-r070-online-index-deltas-and-reader-handoff.md) · [type_descriptor.contract.md](../../samueldb-types/src/type_descriptor.contract.md) · [reservation.contract.md](../../samueldb-resource/src/reservation.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [index.contract.md](../../samueldb-index-api/src/index.contract.md).
+
+**REQ-88DCC4F16034EFFD18B2-R196-01.** IX-SPATIAL-F1 MUST build and retrieve actual complete original-fixture candidates under its named exact algorithm, no live effect.
+
+**TEST-88DCC4F16034EFFD18B2-R196-01 (NotRun; verifies REQ-88DCC4F16034EFFD18B2-R196-01).** IS01 box [0,2]×[0,2] candidate for point (2,1); disjoint x>2 excluded; wrong CRS refuses, degenerate row valid. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate private exact fixture scope; owner approval pending.
+
+**Remaining gate:** Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-index-spatial/src/lib.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): IX-SPATIAL-F1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [index-spatial.md](../../../docs/implementation/crates/index-spatial.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-88DCC4F16034EFFD18B2-R197-01.** Preserve exact approved role crates/samueldb-index-spatial/src/lib.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-88DCC4F16034EFFD18B2-R197-01 (NotRun; verifies REQ-88DCC4F16034EFFD18B2-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-index-spatial/src/lib.contract.md membership and scope IX-SPATIAL-F1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

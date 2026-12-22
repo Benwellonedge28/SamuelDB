@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D86782BECD282FEE96A3"
 title: "P096 · Quantum experiment data descriptors (QDATA1)"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 196
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/303-p096-quantum-data-descriptors"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: ["TEST-D86782BECD282FEE96A3-F2FAF05352"]
+requirement_ids: ["REQ-D86782BECD282FEE96A3-R196-01"]
+test_ids: ["TEST-D86782BECD282FEE96A3-F2FAF05352","TEST-D86782BECD282FEE96A3-R196-01"]
 referenced_requirement_ids: ["F43","F57","P096"]
 prior_document_sha256: "7a98f401e69df4df2d59ce05955b49e48fda2fc0e13254589dff7e81798af70c"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "ef09a0ca5bce2f06512e31089b84e081e462c91e7c81e785a439d241641c572b"
+prior_msds_document_sha256: "7a6ab65fbc8530d2802fd637b7b09f9b8142a26b59ef289aeb4ddd2fcffd9b88"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements","dependency","failure"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["TEST-D86782BECD282FEE96A3-F2FAF05352"],"verification":["TEST-D86782BECD282FEE96A3-F2FAF05352"]}}
+paired_requirement_tests: [{"requirement":"REQ-D86782BECD282FEE96A3-R196-01","test":"TEST-D86782BECD282FEE96A3-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"Positive narrow typed synthetic scope candidate; no live authority","remaining_gate":"Owner approval of exact MODEL-QDATA1-histogram-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded."}
 ---
 
 # P096 · Quantum experiment data descriptors (QDATA1)
@@ -106,3 +108,24 @@ Open evidence-location review: requirements, dependency, failure. A missing inde
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 196 — Candidate design closure
+
+Positive synthetic fully supplied immutable fixture validation or proposal only. Exact typed descriptor and checked resource grant, no actual authorization, provider, source read, transaction, digest authentication, simulator, actuator or public effect. Validate all required fixture input and preserve exact owner typed scalar/context and stable identities; immutable source, fallible bounded output/scratch charged through existing Core-mediated original Resource custody; refusal on malformed, incompatible, omitted required evidence or work failure. Actual source/build/runtime NotRun.
+
+Positive inert bit-string histogram validation under exact supplied immutable experiment descriptor with ordered unique logical fixture wire IDs, exact recorded revision/source-provenance reference and nonnegative arbitrary-precision Integer stated shot count. Each complete bin key is ASCII 0 or 1 byte sequence exactly width=wire count (first byte corresponds to first declared wire), positive exact Integer count. Initial narrow width positive and admitted; no generic quantum execution or opaque unsupported data conversion. Ordered bins strict raw ASCII byte lexicographic, reject duplicates or unordered noncanonical input rather than repair. Sum all counts with original exact owner Integer arithmetic under paid limb/work budget and compare exact sum to stated total; zero shots permits empty bin set. Keep exact descriptor wire order and supplied provenance identity, do not assign outcome to reordered wires; return immutable checked histogram candidate not physical measurement proof or apparatus information. No hash authenticity, circuit synthesis, device/simulator/control, artifact load or commit. No BLOB/wire representation changes.
+
+Select separate default-off model-qdata1-histogram-pure Model library branch. Exact unchanged native Model G1-V 13+73 transitive source roles; add only interoperability.rs. Normal direct edges still types/schema/catalog/core/error; no direct numeric, new provider, transaction, external/build/dev or new target. Exact selected owner role inventory registered separately; actual build NotRun.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../crates/samueldb-model/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-model/src/lib.contract.md) · [interoperability.contract.md](../../crates/samueldb-model/src/interoperability.contract.md).
+
+**REQ-D86782BECD282FEE96A3-R196-01.** The MODEL-QDATA1-histogram-pure helper MUST implement exact positive fixture behavior and preserve source identity, provenance and effect boundaries.
+
+**TEST-D86782BECD282FEE96A3-R196-01 (NotRun; verifies REQ-D86782BECD282FEE96A3-R196-01).** Wires [a,b], bins 01:2,10:1 total3 yield a0,b1 twice and a1,b0 once. Total4, key width1, duplicate01, invalid ASCII or duplicate wire reject. Empty bins total0 valid. Governing profile compares complete immutable artifact and all negative controls. NotRun.
+
+**Design handoff disposition:** Positive narrow typed synthetic scope candidate; no live authority.
+
+**Remaining gate:** Owner approval of exact MODEL-QDATA1-histogram-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

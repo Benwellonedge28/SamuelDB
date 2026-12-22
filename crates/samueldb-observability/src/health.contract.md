@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A598A5204F9F13A7005C"
 title: "Rust contract: crates/samueldb-observability/src/health.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-observability/src/health.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/observability.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A598A5204F9F13A7005C-9E73E878F3","REQ-A598A5204F9F13A7005C-53D0C7ED15","REQ-A598A5204F9F13A7005C-R154-01","REQ-A598A5204F9F13A7005C-R154-02","REQ-A598A5204F9F13A7005C-R165-01"]
-test_ids: ["TEST-A598A5204F9F13A7005C-2B1D6194EB","TEST-A598A5204F9F13A7005C-34388968DE","TEST-A598A5204F9F13A7005C-D4C24235AF","TEST-A598A5204F9F13A7005C-R154-01","TEST-A598A5204F9F13A7005C-R154-02","TEST-A598A5204F9F13A7005C-R165-01"]
+requirement_ids: ["REQ-A598A5204F9F13A7005C-9E73E878F3","REQ-A598A5204F9F13A7005C-53D0C7ED15","REQ-A598A5204F9F13A7005C-R154-01","REQ-A598A5204F9F13A7005C-R154-02","REQ-A598A5204F9F13A7005C-R165-01","REQ-A598A5204F9F13A7005C-R193-01","REQ-A598A5204F9F13A7005C-R195-01","REQ-A598A5204F9F13A7005C-R196-01"]
+test_ids: ["TEST-A598A5204F9F13A7005C-2B1D6194EB","TEST-A598A5204F9F13A7005C-34388968DE","TEST-A598A5204F9F13A7005C-D4C24235AF","TEST-A598A5204F9F13A7005C-R154-01","TEST-A598A5204F9F13A7005C-R154-02","TEST-A598A5204F9F13A7005C-R165-01","TEST-A598A5204F9F13A7005C-R193-01","TEST-A598A5204F9F13A7005C-R195-01","TEST-A598A5204F9F13A7005C-R196-01"]
 referenced_requirement_ids: ["F26","F52","F74","P069","P099"]
 prior_document_sha256: "b00bb9c9f57856d78144d24f4700bfe42e621e26e6fa5da3c7adbfe034500134"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "8e30320ca946652e246ff504d5b21d1ac5f9bec000050a54175d82ad1d9070d1"
+prior_msds_document_sha256: "3cd82909353158e54a7dbdb5211838bd8f2379f29136a4faf06186488e2029ef"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-A598A5204F9F13A7005C-9E73E878F3","REQ-A598A5204F9F13A7005C-53D0C7ED15"],"dependency":["TEST-A598A5204F9F13A7005C-D4C24235AF"],"verification":["TEST-A598A5204F9F13A7005C-D4C24235AF"]}}
-paired_requirement_tests: [{"requirement":"REQ-A598A5204F9F13A7005C-R154-01","test":"TEST-A598A5204F9F13A7005C-R154-01","status":"NotRun"},{"requirement":"REQ-A598A5204F9F13A7005C-R154-02","test":"TEST-A598A5204F9F13A7005C-R154-02","status":"NotRun"},{"requirement":"REQ-A598A5204F9F13A7005C-R165-01","test":"TEST-A598A5204F9F13A7005C-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A598A5204F9F13A7005C-R154-01","test":"TEST-A598A5204F9F13A7005C-R154-01","status":"NotRun"},{"requirement":"REQ-A598A5204F9F13A7005C-R154-02","test":"TEST-A598A5204F9F13A7005C-R154-02","status":"NotRun"},{"requirement":"REQ-A598A5204F9F13A7005C-R165-01","test":"TEST-A598A5204F9F13A7005C-R165-01","status":"NotRun"},{"requirement":"REQ-A598A5204F9F13A7005C-R193-01","test":"TEST-A598A5204F9F13A7005C-R193-01","status":"NotRun"},{"requirement":"REQ-A598A5204F9F13A7005C-R195-01","test":"TEST-A598A5204F9F13A7005C-R195-01","status":"NotRun"},{"requirement":"REQ-A598A5204F9F13A7005C-R196-01","test":"TEST-A598A5204F9F13A7005C-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact readiness and health signal schema, owner freshness interface."}
+r195_review: {"disposition":"OBS0-SCALAR scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+approved_design_scopes: ["OBS0-SCALAR: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-observability/src/health.rs
@@ -243,3 +246,56 @@ Controlling design references: [75-d1c-implementation-gates.md](../../../docs/im
 **TEST-A598A5204F9F13A7005C-R165-01 (NotRun; verifies REQ-A598A5204F9F13A7005C-R165-01).** Proposed NotRun: structurally complete archive with no independent allocation proof and healthy liveness; report no writable Ready.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Record current readiness evidence on exact target/configuration, recovery and authorization generations. Liveness may remain true while owner readiness becomes stale or read-only. Do not synthesize Ready by averaging health signals or substituting another target's prior probe.
+
+Controlling design references: [observability.md](../../../docs/implementation/crates/observability.md) · [config.contract.md](../../samueldb-config/src/config.contract.md) · [reload.contract.md](../../samueldb-config/src/reload.contract.md).
+
+**REQ-A598A5204F9F13A7005C-R193-01.** Current readiness must require matching generation, not cached healthy result.
+
+**TEST-A598A5204F9F13A7005C-R193-01 (NotRun; verifies REQ-A598A5204F9F13A7005C-R193-01).** A is live and Ready at G; reload advances configuration while recovery qualification absent. Probe reports live/ready unresolved for new G; writer not admitted.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact readiness and health signal schema, owner freshness interface..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### OBS0-SCALAR selected local contract
+
+Own health observation reducer on expected generation and observed generation plus independently supplied liveness Known<bool>, recovery, policy and readiness Known<bool>. Exact generation mismatch⇒ Stale; current explicit false recovery/policy/ready⇒ NotReady; unknown any required fact⇒ Unresolved; all true incl liveness ⇒ ObservedReady; liveness false⇒ NotReady. This is only synthetic observed state, not actual owner publication.
+
+Controlling design references: [observability.md](../../../docs/implementation/crates/observability.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [298-p070-observability-redaction-and-counters.md](../../../docs/implementation/298-p070-observability-redaction-and-counters.md) · [310-client-stream-and-telemetry-reconciliation.md](../../../docs/implementation/310-client-stream-and-telemetry-reconciliation.md) · [metrics.contract.md](metrics.contract.md) · [redaction.contract.md](redaction.contract.md) · [diagnostics.contract.md](diagnostics.contract.md) · [logging.contract.md](logging.contract.md) · [tracing.contract.md](tracing.contract.md) · [lib.contract.md](lib.contract.md).
+
+**REQ-A598A5204F9F13A7005C-R195-01.** Liveness MUST NOT substitute for independent current recovery/policy/readiness.
+
+**TEST-A598A5204F9F13A7005C-R195-01 (NotRun; verifies REQ-A598A5204F9F13A7005C-R195-01).** Expected G2 observed G1 all true ⇒ Stale; G2 live true recovery Unknown⇒Unresolved; G2 all true⇒ObservedReady not writer grant.
+
+**Design handoff disposition:** OBS0-SCALAR scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-observability/src/health.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): OBS0-SCALAR. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [observability.md](../../../docs/implementation/crates/observability.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-A598A5204F9F13A7005C-R196-01.** Preserve exact approved role crates/samueldb-observability/src/health.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-A598A5204F9F13A7005C-R196-01 (NotRun; verifies REQ-A598A5204F9F13A7005C-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-observability/src/health.contract.md membership and scope OBS0-SCALAR with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

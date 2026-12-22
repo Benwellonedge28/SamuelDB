@@ -3,8 +3,8 @@ document_id: "SDB-DOC-9157C4B8783313DDD548"
 title: "Rust contract: examples/distributed/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "examples/distributed/src/main.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-9157C4B8783313DDD548-813FFB0E44","REQ-9157C4B8783313DDD548-6D2BA34116","REQ-9157C4B8783313DDD548-R154-01","REQ-9157C4B8783313DDD548-R154-02"]
-test_ids: ["TEST-9157C4B8783313DDD548-A2E94225D0","TEST-9157C4B8783313DDD548-BD8C88C062","TEST-9157C4B8783313DDD548-83E15902D6","TEST-9157C4B8783313DDD548-R154-01","TEST-9157C4B8783313DDD548-R154-02"]
+requirement_ids: ["REQ-9157C4B8783313DDD548-813FFB0E44","REQ-9157C4B8783313DDD548-6D2BA34116","REQ-9157C4B8783313DDD548-R154-01","REQ-9157C4B8783313DDD548-R154-02","REQ-9157C4B8783313DDD548-R193-01","REQ-9157C4B8783313DDD548-R197-01","REQ-9157C4B8783313DDD548-R198-01"]
+test_ids: ["TEST-9157C4B8783313DDD548-A2E94225D0","TEST-9157C4B8783313DDD548-BD8C88C062","TEST-9157C4B8783313DDD548-83E15902D6","TEST-9157C4B8783313DDD548-R154-01","TEST-9157C4B8783313DDD548-R154-02","TEST-9157C4B8783313DDD548-R193-01","TEST-9157C4B8783313DDD548-R197-01","TEST-9157C4B8783313DDD548-R198-01"]
 referenced_requirement_ids: ["F29","F30","F31","F77"]
 prior_document_sha256: "08a8af2e14bf26a8f4b905f6a33c55a2ea931361af24d863acb501ca47ce8a4b"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "d036913106568ce421161f94c492b85b722ec41676eb9e602c2ecdff989d6118"
+prior_msds_document_sha256: "18fd7099d3bdf9dc18c328a6a1e83ca701706408e5e626d484271aa7d8e58fab"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-9157C4B8783313DDD548-813FFB0E44","REQ-9157C4B8783313DDD548-6D2BA34116"],"dependency":["TEST-9157C4B8783313DDD548-83E15902D6"],"verification":["TEST-9157C4B8783313DDD548-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-9157C4B8783313DDD548-R154-01","test":"TEST-9157C4B8783313DDD548-R154-01","status":"NotRun"},{"requirement":"REQ-9157C4B8783313DDD548-R154-02","test":"TEST-9157C4B8783313DDD548-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-9157C4B8783313DDD548-R154-01","test":"TEST-9157C4B8783313DDD548-R154-01","status":"NotRun"},{"requirement":"REQ-9157C4B8783313DDD548-R154-02","test":"TEST-9157C4B8783313DDD548-R154-02","status":"NotRun"},{"requirement":"REQ-9157C4B8783313DDD548-R193-01","test":"TEST-9157C4B8783313DDD548-R193-01","status":"NotRun"},{"requirement":"REQ-9157C4B8783313DDD548-R197-01","test":"TEST-9157C4B8783313DDD548-R197-01","status":"NotRun"},{"requirement":"REQ-9157C4B8783313DDD548-R198-01","test":"TEST-9157C4B8783313DDD548-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified membership, quorum, and distributed read profile plus isolated multi-node harness."}
+r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of new isolated example target and explicit one approved DT1-LEDGER0 direct edge only. True distributed consensus, storage durability and strong-read authorization remain outside."}
+approved_design_scopes: ["DIST-DEMO-DT1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: examples/distributed/src/main.rs
@@ -222,3 +225,58 @@ Fictional isolated simulation; ownership and durable distributed decisions remai
 **Open before D4:** Exact shard apply/read oracle and observed profile qualification remain unexecuted.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Maintain an explicit scenario ledger of leader generation, participating members, and applied frontier; simulated outcomes are labeled synthetic. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. The synthetic example is not evidence of a production guarantee.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [F29.md](../../../docs/implementation/features/F29.md) · [F30.md](../../../docs/implementation/features/F30.md) · [F31.md](../../../docs/implementation/features/F31.md) · [F77.md](../../../docs/implementation/features/F77.md) · [52-safe-rust-and-contract-governance.md](../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [423-r092-paired-admission-and-retirement-review.md](../../../docs/implementation/423-r092-paired-admission-and-retirement-review.md).
+
+**REQ-9157C4B8783313DDD548-R193-01.** The example MUST not call a one-node observation a Strong read after loss of quorum.
+
+**TEST-9157C4B8783313DDD548-R193-01 (NotRun; verifies REQ-9157C4B8783313DDD548-R193-01).** Fixture 3 voters a,b,c at generation 1; isolate a after b,c elect generation 2. Deny Strong at a; permit only independently authorized stale result with its explicit cutoff. Compare generation/frontier trace, not client success text. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified membership, quorum, and distributed read profile plus isolated multi-node harness..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+### DIST-DEMO-DT1: executable owner-backed synthetic decision model demonstration
+This target exercises the prior approved DT1-LEDGER0 actual pure owner functions, not an independent simulator, remote cluster, actual mutation, quorum election or strong read. Selected normal run accepts exactly --reference-dt1; anything else refuses before owner input allocation. App constructs immutable synthetic operation K {tenant/scoped TxID, original digest, exact logical coordinator C, home incarnation7, participant-set digest, topology epoch12}, sorted two distinct expected participant IDs P,Q bound to respective incarnation/range generations, declared synthetic effects A=4 and B=6 and immutable effect digests. The effect sample labels and expected sum are illustrative oracle only, not persisted or query results.
+Call actual selected distributed owner routines to validate exact prepare evidence for P only; expect Incomplete/Conflict with no CommitCandidate; then P,Q exact markers and effect digests match, current authorization & validation fixture markers positive → CommitCandidate (not a durable decision). Separately supply matching synthetic terminal event for original logical coordinator and exact set under current config/term/committed-log marker, verify simulated immutable Commit. Attempt missing local prepare on Q and require IntegrityFault/held; then matching P,Q observed application fixtures and original decision identity. Check complete coverage=false with P only; true only with full exact P,Q. On full synthetic coverage output "both fixture participants applied" and independently computed declared sum 10 (label fixture arithmetic, not a database read). A genuine predicate classification of complete apply is the demonstrated behavior; no actual strong read mode, quorum proof or stale fallback. Replay exact prior decision → Existing; changed digest/participant set or conflicting terminal → refused. No arbitrary marker may be taken as actual proof. Caller passes original admitted Resource RequestGrant to owner list checks; no duplicate implementation of merge/routing logic or direct private state mutator. Fixture grant current and finite as admitted synthetic Resource policy; record actual charged calls and no owner/runtime mutation. Compare exact trace from actual owner outputs to independent expected sequence, label positive and negative separately. Failed comparison or unavailable fixture returns nonzero, not default expected output. Actual compiled owner functions not supplied by this design.
+
+Existing examples/distributed/src/main.rs binary target distributed, proposed package samueldb-example-distributed, independent selector demo-dt1-ledger0 default off, direct normal one edge samueldb-distributed/dt1-ledger0-reference (defaults off; prior approved eight distributed source roles plus Resource/Error g1-v inherited 15). No other normal/dev/build edges or target. Do not select DIST-CUT0 or other selectors simultaneously. Exact selected 24 Rust source roles (main +8+15), x86_64-unknown-linux-gnu host/target, edition2021, resolver2, Rust/Cargo1.97.1 proposed; default features disabled, no external/dev/build/proc-macro dependency unless exactly stated, no actual build.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [192-distributed-durable-decision-fencing.md](../../../docs/implementation/192-distributed-durable-decision-fencing.md) · [193-distributed-participant-outcome-recovery.md](../../../docs/implementation/193-distributed-participant-outcome-recovery.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [lib.contract.md](../../../crates/samueldb-distributed/src/lib.contract.md) · [consensus.contract.md](../../../crates/samueldb-distributed/src/consensus.contract.md) · [coordinator.contract.md](../../../crates/samueldb-distributed/src/coordinator.contract.md) · [partition.contract.md](../../../crates/samueldb-distributed/src/partition.contract.md) · [routing.contract.md](../../../crates/samueldb-distributed/src/routing.contract.md) · [shard.contract.md](../../../crates/samueldb-distributed/src/shard.contract.md) · [transaction.contract.md](../../../crates/samueldb-distributed/src/transaction.contract.md) · [recovery.contract.md](../../../crates/samueldb-distributed/src/recovery.contract.md).
+
+**REQ-9157C4B8783313DDD548-R197-01.** Distributed example MUST exercise actual selected pure DT1 owner model rather than simulate answers in test or report distributed runtime success.
+
+**TEST-9157C4B8783313DDD548-R197-01 (NotRun; verifies REQ-9157C4B8783313DDD548-R197-01).** DX-01: observed actual owner transitions for missing Q, P+Q CommitCandidate, separately supplied fixture terminal, partial then full apply model, exact duplicate/changed-digest refusal; verify separately declared arithmetic 4+6=10 and no live operation. NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; no wider readiness; NotRun.
+
+**Remaining gate:** Owner approval of new isolated example target and explicit one approved DT1-LEDGER0 direct edge only. True distributed consensus, storage durability and strong-read authorization remain outside..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion examples/distributed/src/main.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): DIST-DEMO-DT1. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-9157C4B8783313DDD548-R198-01.** Preserve exact approved role examples/distributed/src/main.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-9157C4B8783313DDD548-R198-01 (NotRun; verifies REQ-9157C4B8783313DDD548-R198-01).** RV198-APPROVAL: compare exact examples/distributed/src/main.contract.md membership and scope DIST-DEMO-DT1 with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

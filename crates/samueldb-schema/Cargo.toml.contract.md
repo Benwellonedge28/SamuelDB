@@ -3,8 +3,8 @@ document_id: "SDB-DOC-DC7CFC26633DC8BAC086"
 title: "Build contract: crates/samueldb-schema/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 160
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-schema/Cargo.toml"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/schema.md"
 parent_basis: "owner crate"
 dependencies: ["types","core","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-DC7CFC26633DC8BAC086-074848E0F6","REQ-DC7CFC26633DC8BAC086-2649C12C29","REQ-DC7CFC26633DC8BAC086-39988937F7","REQ-DC7CFC26633DC8BAC086-BBFC16FDE3","REQ-DC7CFC26633DC8BAC086-8BDBFFB283","REQ-DC7CFC26633DC8BAC086-5831A23246","REQ-DC7CFC26633DC8BAC086-FA19F47C71","REQ-DC7CFC26633DC8BAC086-R149-01","REQ-DC7CFC26633DC8BAC086-R149-02","REQ-DC7CFC26633DC8BAC086-R160-01"]
-test_ids: ["TEST-DC7CFC26633DC8BAC086-9A8163E88B","TEST-DC7CFC26633DC8BAC086-R149-01","TEST-DC7CFC26633DC8BAC086-R149-02","TEST-DC7CFC26633DC8BAC086-R160-01"]
+requirement_ids: ["REQ-DC7CFC26633DC8BAC086-074848E0F6","REQ-DC7CFC26633DC8BAC086-2649C12C29","REQ-DC7CFC26633DC8BAC086-39988937F7","REQ-DC7CFC26633DC8BAC086-BBFC16FDE3","REQ-DC7CFC26633DC8BAC086-8BDBFFB283","REQ-DC7CFC26633DC8BAC086-5831A23246","REQ-DC7CFC26633DC8BAC086-FA19F47C71","REQ-DC7CFC26633DC8BAC086-R149-01","REQ-DC7CFC26633DC8BAC086-R149-02","REQ-DC7CFC26633DC8BAC086-R160-01","REQ-DC7CFC26633DC8BAC086-R196-01"]
+test_ids: ["TEST-DC7CFC26633DC8BAC086-9A8163E88B","TEST-DC7CFC26633DC8BAC086-R149-01","TEST-DC7CFC26633DC8BAC086-R149-02","TEST-DC7CFC26633DC8BAC086-R160-01","TEST-DC7CFC26633DC8BAC086-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "8df05a3307b6fe6a78c9cdb6fd286dd382117d91f11a963d13b9d3d89110a718"
 source_revision: "Rev145"
-coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "216de09045b3390ae4d0628f0047efdd3d78ed003b2c29a87744dc74ae015c9b"
-paired_requirement_tests: [{"requirement":"REQ-DC7CFC26633DC8BAC086-R149-01","test":"TEST-DC7CFC26633DC8BAC086-R149-01","status":"NotRun"},{"requirement":"REQ-DC7CFC26633DC8BAC086-R149-02","test":"TEST-DC7CFC26633DC8BAC086-R149-02","status":"NotRun"},{"requirement":"REQ-DC7CFC26633DC8BAC086-R160-01","test":"TEST-DC7CFC26633DC8BAC086-R160-01","status":"NotRun"}]
+prior_msds_document_sha256: "d3e5a7dad1002532a015b782fa6da04329ca38fe25d3fd3d4ff602a212d68be6"
+paired_requirement_tests: [{"requirement":"REQ-DC7CFC26633DC8BAC086-R149-01","test":"TEST-DC7CFC26633DC8BAC086-R149-01","status":"NotRun"},{"requirement":"REQ-DC7CFC26633DC8BAC086-R149-02","test":"TEST-DC7CFC26633DC8BAC086-R149-02","status":"NotRun"},{"requirement":"REQ-DC7CFC26633DC8BAC086-R160-01","test":"TEST-DC7CFC26633DC8BAC086-R160-01","status":"NotRun"},{"requirement":"REQ-DC7CFC26633DC8BAC086-R196-01","test":"TEST-DC7CFC26633DC8BAC086-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
 ---
 
 # Ownership
@@ -183,3 +184,20 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **TEST-DC7CFC26633DC8BAC086-R160-01 (NotRun; verifies REQ-DC7CFC26633DC8BAC086-R160-01).** Proposed NotRun: add schema→storage-memory under d1c-id1 and compare the selected graph to the recorded set; reject the unexpected edge even if an owner ceiling or another profile admits it.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+Exact proposed schema-draft1 native selector graph only. SCHEMA-DRAFT1 default-off proposed selector schema-draft1, existing schema g1-v baseline eight roles compatibility,constraint,field,lib,schema,schema_id,schema_version,validation plus exactly evolution,migration. Schema→Types,Core,Error, all existing g1-v defaults off; inherited base55 exact roles and Types→Core,Numeric,Registry,Error; Core→Error,Resource,Registry; Registry→Error,Resource; Numeric→Resource,Error; Resource→Error; Error→none. 65 exact source roles; native existing x86_64-unknown-linux-gnu edition2021 lib, no dev/build/proc-macro/external edge or Catalog import. Private draft operations only, no DDL/cutover/backend. Input immutable admitted old/new relation descriptor, expected catalog epoch, independent complete fixture dependency/consumer list with per-consumer versioned requirements. FieldIDs owner-supplied exact identities, no allocation or by-name equality. Scope/profile/stop/grant before inspection, original resource through Core narrow reexport; copies checked measured and charged, complete result once, partial failure cleanup before refund. Validate full field list duplicate IDs/names and exact current typed descriptor. Local class supports same relation, unchanged primary key/constraint/comparator, identical existing field type/nullability/default. New field only nullable/no default, old relational rows use explicit read-Null, not document Missing. Same-ID rename needs matching name-bound consumer alias to same ID and type, stable-ID consumers preserve ordered declared projection. Exact existing normalized names pinned; no new normalization. Closed dependency roster required; unknown not no dependencies. Complete draft stores old/new identity and epoch, field IDs/ordinals, required consumers, no-change alternative, proof obligations. Aggregate strongest class Identity/MetadataRename/RelationalNullableReadDefault/RequiresSeparateTransition. No effect authorization, implicit cast, actual backfill or new rule registry.
+
+Controlling design references: [schema.md](../../docs/implementation/crates/schema.md) · [evolution.contract.md](src/evolution.contract.md) · [migration.contract.md](src/migration.contract.md).
+
+**REQ-DC7CFC26633DC8BAC086-R196-01.** Schema manifest MUST choose exact ten source roles and existing three direct normal edges only.
+
+**TEST-DC7CFC26633DC8BAC086-R196-01 (NotRun; verifies REQ-DC7CFC26633DC8BAC086-R196-01).** SGM01 schema8+evolution,migration, inherited55; reject direct Catalog/Resource or default activation. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate private exact fixture scope; owner approval pending.
+
+**Remaining gate:** Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8A6136556351317D737B"
 title: "Contract: tests/integration/adaptive_shadow_and_rollback.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/adaptive_shadow_and_rollback.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8A6136556351317D737B-R154-01","REQ-8A6136556351317D737B-R154-02"]
-test_ids: ["TEST-8A6136556351317D737B-C0E03918EF","TEST-8A6136556351317D737B-FCD0BF21F5","TEST-8A6136556351317D737B-88B49A6CAB","TEST-8A6136556351317D737B-R154-01","TEST-8A6136556351317D737B-R154-02"]
+requirement_ids: ["REQ-8A6136556351317D737B-R154-01","REQ-8A6136556351317D737B-R154-02","REQ-8A6136556351317D737B-R193-01","REQ-8A6136556351317D737B-R196-01","REQ-8A6136556351317D737B-R197-01"]
+test_ids: ["TEST-8A6136556351317D737B-C0E03918EF","TEST-8A6136556351317D737B-FCD0BF21F5","TEST-8A6136556351317D737B-88B49A6CAB","TEST-8A6136556351317D737B-R154-01","TEST-8A6136556351317D737B-R154-02","TEST-8A6136556351317D737B-R193-01","TEST-8A6136556351317D737B-R196-01","TEST-8A6136556351317D737B-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "e85526332a736800d64bf4cd99e60544f26fcffa3ef917ccbd483dbc2e708dc1"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "90c797f992966268a3f94c54c72eee28d9e9b55a9d916c8caf2fece6b9bb8b51"
+prior_msds_document_sha256: "4cd169a19ee7f01f01317bcab8414c878ee7448b066061be66a8c21fff3d60d8"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-8A6136556351317D737B-88B49A6CAB"],"verification":["TEST-8A6136556351317D737B-88B49A6CAB"]}}
-paired_requirement_tests: [{"requirement":"REQ-8A6136556351317D737B-R154-01","test":"TEST-8A6136556351317D737B-R154-01","status":"NotRun"},{"requirement":"REQ-8A6136556351317D737B-R154-02","test":"TEST-8A6136556351317D737B-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8A6136556351317D737B-R154-01","test":"TEST-8A6136556351317D737B-R154-01","status":"NotRun"},{"requirement":"REQ-8A6136556351317D737B-R154-02","test":"TEST-8A6136556351317D737B-R154-02","status":"NotRun"},{"requirement":"REQ-8A6136556351317D737B-R193-01","test":"TEST-8A6136556351317D737B-R193-01","status":"NotRun"},{"requirement":"REQ-8A6136556351317D737B-R196-01","test":"TEST-8A6136556351317D737B-R196-01","status":"NotRun"},{"requirement":"REQ-8A6136556351317D737B-R197-01","test":"TEST-8A6136556351317D737B-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified adaptive plan evidence and promotion/rollback authority, not Q0 reference scope alone."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"actual adaptive effect, shadow execution, rollback held."}
+approved_design_scopes: ["VERIFY-ADAPTIVE_SHADOW_AND_ROLLBACK: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/adaptive_shadow_and_rollback.rs
@@ -201,3 +204,54 @@ Later adaptive control integration; NotRun until qualified. Existing profile and
 **Open before D4:** Execute the specific paired fixtures under the named profile and retain independently verified owner/source evidence. Existing runtime acceptance and qualification remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Record baseline result and selected plan generation separately from shadow observations; never persist business effects from shadow execution. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [198-adaptive-plan-feedback-and-shadow.md](../../docs/implementation/198-adaptive-plan-feedback-and-shadow.md) · [199-adaptive-promotion-and-rollback.md](../../docs/implementation/199-adaptive-promotion-and-rollback.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [421-r090-paired-interface-boundary-review.md](../../docs/implementation/421-r090-paired-interface-boundary-review.md) · [physical_adaptation.contract.md](physical_adaptation.contract.md) · [427-r096-negative-controls-and-acceptance.md](../../docs/implementation/427-r096-negative-controls-and-acceptance.md) · [431-r100-end-to-end-schedules-round-three.md](../../docs/implementation/431-r100-end-to-end-schedules-round-three.md) · [forecast_explain_rebuild.contract.md](forecast_explain_rebuild.contract.md).
+
+**REQ-8A6136556351317D737B-R193-01.** A mismatching shadow result MUST prevent promotion regardless of improved latency.
+
+**TEST-8A6136556351317D737B-R193-01 (NotRun; verifies REQ-8A6136556351317D737B-R193-01).** Baseline ordered values [1,2], shadow [2,1] for same order-sensitive request; no promotion and zero shadow publication. Simulate stale promotion generation with matching rows; CAS of active plan refuses. Compare selected plan identity and ordered oracle. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified adaptive plan evidence and promotion/rollback authority, not Q0 reference scope alone..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+ADVISORY-LOCAL1 synthetic complete cohort canary and rollback intent only. New independently proposed verification-only attachment: existing source tests/integration/adaptive_shadow_and_rollback.rs as one private child module of crates/samueldb-adaptive/src/lib.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector adaptive-local1 (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/integration/adaptive_shadow_and_rollback.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-adaptive/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-adaptive/src/lib.contract.md) · [controllers.contract.md](../../crates/samueldb-adaptive/src/controllers.contract.md).
+
+**REQ-8A6136556351317D737B-R196-01.** Positive cohort parity and matching receipts MUST yield eligibility only; mismatched p95 or intervening effects veto promotion/inverse advice.
+
+**TEST-8A6136556351317D737B-R196-01 (NotRun; verifies REQ-8A6136556351317D737B-R196-01).** NotRun: AL12 baseline 20×100, candidate18×100+2×106 gives p95=106 >105% fail, all100 passes evidence only. AL13 original applied g1→g2 with intervening write needs operator; same matching retained inverse with no intervening effect EligibleIntent only. Independent sorted sample and decision table. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** actual adaptive effect, shadow execution, rollback held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/adaptive_shadow_and_rollback.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-ADAPTIVE_SHADOW_AND_ROLLBACK. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-8A6136556351317D737B-R197-01.** Preserve exact approved role tests/integration/adaptive_shadow_and_rollback.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-8A6136556351317D737B-R197-01 (NotRun; verifies REQ-8A6136556351317D737B-R197-01).** RV197-APPROVAL: compare exact tests/integration/adaptive_shadow_and_rollback.contract.md membership and scope VERIFY-ADAPTIVE_SHADOW_AND_ROLLBACK with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

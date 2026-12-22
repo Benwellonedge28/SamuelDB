@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E94544997F6201371E54"
 title: "Rust contract: crates/samueldb-mvcc/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 160
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-mvcc/src/lib.rs"
@@ -15,16 +15,18 @@ parent_contract: "docs/implementation/crates/mvcc.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E94544997F6201371E54-813FFB0E44","REQ-E94544997F6201371E54-6D2BA34116","REQ-E94544997F6201371E54-R150-01","REQ-E94544997F6201371E54-R150-02","REQ-E94544997F6201371E54-R159-01"]
-test_ids: ["TEST-E94544997F6201371E54-A2E94225D0","TEST-E94544997F6201371E54-9FC8F8A341","TEST-E94544997F6201371E54-A565AFE1CA","TEST-E94544997F6201371E54-R150-01","TEST-E94544997F6201371E54-R150-02","TEST-E94544997F6201371E54-R159-01"]
+requirement_ids: ["REQ-E94544997F6201371E54-813FFB0E44","REQ-E94544997F6201371E54-6D2BA34116","REQ-E94544997F6201371E54-R150-01","REQ-E94544997F6201371E54-R150-02","REQ-E94544997F6201371E54-R159-01","REQ-E94544997F6201371E54-R196-01","REQ-E94544997F6201371E54-R197-01"]
+test_ids: ["TEST-E94544997F6201371E54-A2E94225D0","TEST-E94544997F6201371E54-9FC8F8A341","TEST-E94544997F6201371E54-A565AFE1CA","TEST-E94544997F6201371E54-R150-01","TEST-E94544997F6201371E54-R150-02","TEST-E94544997F6201371E54-R159-01","TEST-E94544997F6201371E54-R196-01","TEST-E94544997F6201371E54-R197-01"]
 referenced_requirement_ids: ["F12","F13","F65","P099"]
 prior_document_sha256: "e9f2b767c62217b804149d5beede929fbd02006996e452ef28d7d86c21f4d796"
 source_revision: "Rev145"
-coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "bb7ef92db292550cc3d37b163fbf27c891b81a98ef23c1a473fc7fa2d7c277bc"
-paired_requirement_tests: [{"requirement":"REQ-E94544997F6201371E54-R150-01","test":"TEST-E94544997F6201371E54-R150-01","status":"NotRun"},{"requirement":"REQ-E94544997F6201371E54-R150-02","test":"TEST-E94544997F6201371E54-R150-02","status":"NotRun"},{"requirement":"REQ-E94544997F6201371E54-R159-01","test":"TEST-E94544997F6201371E54-R159-01","status":"NotRun"}]
+prior_msds_document_sha256: "20203ed2bbe36ad013ea720af54ea09c68b04aca24c95a064658331fe62c68e8"
+paired_requirement_tests: [{"requirement":"REQ-E94544997F6201371E54-R150-01","test":"TEST-E94544997F6201371E54-R150-01","status":"NotRun"},{"requirement":"REQ-E94544997F6201371E54-R150-02","test":"TEST-E94544997F6201371E54-R150-02","status":"NotRun"},{"requirement":"REQ-E94544997F6201371E54-R159-01","test":"TEST-E94544997F6201371E54-R159-01","status":"NotRun"},{"requirement":"REQ-E94544997F6201371E54-R196-01","test":"TEST-E94544997F6201371E54-R196-01","status":"NotRun"},{"requirement":"REQ-E94544997F6201371E54-R197-01","test":"TEST-E94544997F6201371E54-R197-01","status":"NotRun"}]
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure branch-base and retention plan approval pending; actual branch isolated authority, native conditional removal, physical erasure and distributed/tenant handling remain separate."}
+r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of the independent P021 exact fixture conflict evaluator/verification selector. Actual LOCAL-OCC1 multiwriter reservation, retained real journal, serialized decision, WAL/recovery and typed comparator activation remain unqualified."}
 ---
 
 # Rust contract: crates/samueldb-mvcc/src/lib.rs
@@ -241,3 +243,38 @@ The exact scoped mode3 library source module set (relative to src, all existing 
 Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [conflict.contract.md](conflict.contract.md) · [garbage_collection.contract.md](garbage_collection.contract.md) · [retention.contract.md](retention.contract.md) · [snapshot.contract.md](snapshot.contract.md) · [version.contract.md](version.contract.md) · [visibility.contract.md](visibility.contract.md).
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+Separate default-off mvcc-plan-v1 lib/branch_base/vacuum only Resource/Error. Positive exact pinned branch-base fixture and visibility-preserving version omission proposal; no actual writer branch, storage reclaim, compaction selection, transaction commit or erasure. Existing G1-V/D1C behavior unchanged. Source and output retained separately, no unchecked proof constructor. Actual providers/authorized real pins still outside.
+
+Controlling design references: [mvcc.md](../../../docs/implementation/crates/mvcc.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [28-branch-snapshots-what-if.md](../../../docs/implementation/28-branch-snapshots-what-if.md).
+
+**REQ-E94544997F6201371E54-R196-01.** MVCC facade MUST expose only positive pure base/retention plan, not actual branch or reclaim authority.
+
+**TEST-E94544997F6201371E54-R196-01 (NotRun; verifies REQ-E94544997F6201371E54-R196-01).** MV-01: selected fixture returns matched base proposal and retained-version candidate; cannot obtain native delete or branch writer API. Default inert. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure branch-base and retention plan approval pending; actual branch isolated authority, native conditional removal, physical erasure and distributed/tenant handling remain separate..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+Separate predicate-fence0-reference selector on samueldb-mvcc default off; exactly lib.rs and conflict.rs, normal direct Resource/g1-v and Error/g1-v only (defaults off), Resource→Error/Error→none; no Core/Types, actual MVCC provider or normal g1-v feature union. Test target serializable_predicate_fences at ../../tests/fault/serializable_predicate_fences.rs from crates/samueldb-mvcc with required selector; no new files, dev/build/external dependency or extra target. Exact 18 selected source paths 2 MVCC+15 inherited+1 test, x86_64-unknown-linux-gnu host/target, edition2021, resolver2, Rust/Cargo1.97.1 proposed; default features disabled, no external/dev/build/proc-macro dependency unless exactly stated, no actual build.
+Expose one narrow pure PredicateConflictFixture function over original frozen signed-i64 point/range/whole-object proof-shaped inputs and exact complete journal. No live fence, pin, MVCC root or commit permission can be minted by this function.
+
+Controlling design references: [mvcc.md](../../../docs/implementation/crates/mvcc.md) · [205-p021-serializable-predicate-conflicts.md](../../../docs/implementation/205-p021-serializable-predicate-conflicts.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [conflict.contract.md](conflict.contract.md).
+
+**REQ-E94544997F6201371E54-R197-01.** Fixture facade MUST not leak an authorizing conflict/validation token from reference result.
+
+**TEST-E94544997F6201371E54-R197-01 (NotRun; verifies REQ-E94544997F6201371E54-R197-01).** PFV-01 positive nonintersecting history only fixture EligibleCandidate; actual transaction cannot publish from it. NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; no wider readiness; NotRun.
+
+**Remaining gate:** Owner approval of the independent P021 exact fixture conflict evaluator/verification selector. Actual LOCAL-OCC1 multiwriter reservation, retained real journal, serialized decision, WAL/recovery and typed comparator activation remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

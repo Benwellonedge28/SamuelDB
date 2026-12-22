@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E085455E7B21FFD967AA"
 title: "P095 · Scientific observation interchange (SCI-OBS1)"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 196
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/302-p095-scientific-observations"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: ["TEST-E085455E7B21FFD967AA-881FD940F9"]
+requirement_ids: ["REQ-E085455E7B21FFD967AA-R196-01"]
+test_ids: ["TEST-E085455E7B21FFD967AA-881FD940F9","TEST-E085455E7B21FFD967AA-R196-01"]
 referenced_requirement_ids: ["F37","F43","F45","P095"]
 prior_document_sha256: "cc387399922f1b1a1206d708a481c7b8be7a0c8633c567a65de6fdbfbe4404cb"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "e38703dad3194384c7f530f74f1531a166c8da6c7a0bacf961817a1a2f3cfd71"
+prior_msds_document_sha256: "ae96fbe9af5180d6411330fc2be1c2bfc3192772d435c6d55379aaba32ca5445"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements","dependency","failure"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["TEST-E085455E7B21FFD967AA-881FD940F9"],"verification":["TEST-E085455E7B21FFD967AA-881FD940F9"]}}
+paired_requirement_tests: [{"requirement":"REQ-E085455E7B21FFD967AA-R196-01","test":"TEST-E085455E7B21FFD967AA-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"Positive narrow typed synthetic scope candidate; no live authority","remaining_gate":"Owner approval of exact MODEL-SCI1-observation-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded."}
 ---
 
 # P095 · Scientific observation interchange (SCI-OBS1)
@@ -112,3 +114,24 @@ Open evidence-location review: requirements, dependency, failure. A missing inde
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 196 — Candidate design closure
+
+Positive synthetic fully supplied immutable fixture validation or proposal only. Exact typed descriptor and checked resource grant, no actual authorization, provider, source read, transaction, digest authentication, simulator, actuator or public effect. Validate all required fixture input and preserve exact owner typed scalar/context and stable identities; immutable source, fallible bounded output/scratch charged through existing Core-mediated original Resource custody; refusal on malformed, incompatible, omitted required evidence or work failure. Actual source/build/runtime NotRun.
+
+Positive immutable logical dataset candidate validation over fully supplied finite synthetic observations of homogeneous exact Rational quantity (or narrow exact Integer if declared), one explicitly declared registered synthetic unit/dimension/calibration descriptor and supplied provenance reference. No unit transform: require exact quantity domain, unit identity/version, dimension and calibration context match; do not use Numeric-private UNIT-MEAS-LOCAL1 conversion or create public numeric/Type seam. For each observed value q and explicit uncertainty interval [lo,hi], require lo<=q<=hi under unchanged exact comparator, same typed unit/context for bounds. Missing required interval/ref fails rather than infer zero. Provenance record preserves supplied source dataset/source namespace/identity/epoch/sequence, observed/effective coordinate metadata, original artifact identity/digest as inert supplied metadata, explicit role measured vs simulated vs derived. No receipt or observed fact truth minted. Validate canonical observation keys unique and ordered by registered exact key comparator; same source label with different identity never merges. Complete supplied member list validates against descriptor and declared count; assemble immutable charged candidate with references and positive logical completeness of supplied fixture only. No deterministic fixture generator or digest algorithm/preimage in this branch, no SCI-OBS1 stream framing/import, conversion, calibration inference, source verification or atomic publish. Scope qualifies candidate descriptor/observation acceptance, not scientific validity or data interchange.
+
+Select separate default-off model-sci1-observation-pure Model library branch. Exact unchanged native Model G1-V 13+73 transitive source roles; add only scientific/dataset.rs, scientific/measurement.rs, scientific/provenance.rs, scientific/mod.rs. Normal direct edges still types/schema/catalog/core/error; no direct numeric, new provider, transaction, external/build/dev or new target. Exact selected owner role inventory registered separately; actual build NotRun.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../crates/samueldb-model/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-model/src/lib.contract.md) · [dataset.contract.md](../../crates/samueldb-model/src/scientific/dataset.contract.md) · [measurement.contract.md](../../crates/samueldb-model/src/scientific/measurement.contract.md) · [provenance.contract.md](../../crates/samueldb-model/src/scientific/provenance.contract.md) · [mod.contract.md](../../crates/samueldb-model/src/scientific/mod.contract.md) · [311-distributed-and-science-evidence-reconciliation.md](311-distributed-and-science-evidence-reconciliation.md).
+
+**REQ-E085455E7B21FFD967AA-R196-01.** The MODEL-SCI1-observation-pure helper MUST implement exact positive fixture behavior and preserve source identity, provenance and effect boundaries.
+
+**TEST-E085455E7B21FFD967AA-R196-01 (NotRun; verifies REQ-E085455E7B21FFD967AA-R196-01).** Fixture units m@v1 quantity 3/2 within [7/5,8/5] same context, source S epoch1 seq7 and measured role. Candidate immutable valid; quantity2 outside interval, sec context or duplicate source key refuses. Measured and simulated equal values keep different provenance tags; record cannot imply calibration or verified digest. Governing profile compares complete immutable artifact and all negative controls. NotRun.
+
+**Design handoff disposition:** Positive narrow typed synthetic scope candidate; no live authority.
+
+**Remaining gate:** Owner approval of exact MODEL-SCI1-observation-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

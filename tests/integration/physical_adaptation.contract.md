@@ -3,8 +3,8 @@ document_id: "SDB-DOC-72DD20EB5411321A52B8"
 title: "Contract: tests/integration/physical_adaptation.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/physical_adaptation.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-72DD20EB5411321A52B8-R154-01","REQ-72DD20EB5411321A52B8-R154-02"]
-test_ids: ["TEST-72DD20EB5411321A52B8-440AC05233","TEST-72DD20EB5411321A52B8-9A4EC0A2BE","TEST-72DD20EB5411321A52B8-E92D4DB7BD","TEST-72DD20EB5411321A52B8-R154-01","TEST-72DD20EB5411321A52B8-R154-02"]
+requirement_ids: ["REQ-72DD20EB5411321A52B8-R154-01","REQ-72DD20EB5411321A52B8-R154-02","REQ-72DD20EB5411321A52B8-R193-01","REQ-72DD20EB5411321A52B8-R196-01","REQ-72DD20EB5411321A52B8-R197-01"]
+test_ids: ["TEST-72DD20EB5411321A52B8-440AC05233","TEST-72DD20EB5411321A52B8-9A4EC0A2BE","TEST-72DD20EB5411321A52B8-E92D4DB7BD","TEST-72DD20EB5411321A52B8-R154-01","TEST-72DD20EB5411321A52B8-R154-02","TEST-72DD20EB5411321A52B8-R193-01","TEST-72DD20EB5411321A52B8-R196-01","TEST-72DD20EB5411321A52B8-R197-01"]
 referenced_requirement_ids: ["P072","P073","P074"]
 prior_document_sha256: "a73641f7c7155eaae742eaaf0ca019722cf4c8246892b31042ad0a8d03c1a7bc"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "bda36657d1731602dd080b9d694eedb5a400dd57f8444820ed31a13f3ddea323"
+prior_msds_document_sha256: "10b77f335a8b80aaa555546607ae505f64ebc0807c1fbb28244a3829df84e8ab"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-72DD20EB5411321A52B8-E92D4DB7BD"],"verification":["TEST-72DD20EB5411321A52B8-E92D4DB7BD"]}}
-paired_requirement_tests: [{"requirement":"REQ-72DD20EB5411321A52B8-R154-01","test":"TEST-72DD20EB5411321A52B8-R154-01","status":"NotRun"},{"requirement":"REQ-72DD20EB5411321A52B8-R154-02","test":"TEST-72DD20EB5411321A52B8-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-72DD20EB5411321A52B8-R154-01","test":"TEST-72DD20EB5411321A52B8-R154-01","status":"NotRun"},{"requirement":"REQ-72DD20EB5411321A52B8-R154-02","test":"TEST-72DD20EB5411321A52B8-R154-02","status":"NotRun"},{"requirement":"REQ-72DD20EB5411321A52B8-R193-01","test":"TEST-72DD20EB5411321A52B8-R193-01","status":"NotRun"},{"requirement":"REQ-72DD20EB5411321A52B8-R196-01","test":"TEST-72DD20EB5411321A52B8-R196-01","status":"NotRun"},{"requirement":"REQ-72DD20EB5411321A52B8-R197-01","test":"TEST-72DD20EB5411321A52B8-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P072–P074 storage migration, qualified lossless compression and scoped cache."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"actual codec, lossless migration, cache owner activation held."}
+approved_design_scopes: ["VERIFY-PHYSICAL_ADAPTATION: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/physical_adaptation.rs
@@ -201,3 +204,54 @@ Later physical migration/compression/cache. Existing profile and authority gates
 **Open before D4:** Execute the specific paired fixtures under the named profile and retain independently verified owner/source evidence. Existing runtime acceptance and qualification remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Compare before/after logical row oracle, exact bytes after decompression and independently owned cache scope. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [223-p072-adaptive-storage-migration.md](../../docs/implementation/223-p072-adaptive-storage-migration.md) · [224-p073-adaptive-lossless-compression.md](../../docs/implementation/224-p073-adaptive-lossless-compression.md) · [225-p074-scoped-cache-admission.md](../../docs/implementation/225-p074-scoped-cache-admission.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [421-r090-paired-interface-boundary-review.md](../../docs/implementation/421-r090-paired-interface-boundary-review.md) · [adaptive_shadow_and_rollback.contract.md](adaptive_shadow_and_rollback.contract.md) · [426-r095-implementation-acceptance-evidence-round-two.md](../../docs/implementation/426-r095-implementation-acceptance-evidence-round-two.md) · [433-r102-complete-end-to-end-coverage-and-first-build.md](../../docs/implementation/433-r102-complete-end-to-end-coverage-and-first-build.md).
+
+**REQ-72DD20EB5411321A52B8-R193-01.** A physical migration or compression advisory MUST NOT change visible semantics or grant cross-scope cache access.
+
+**TEST-72DD20EB5411321A52B8-R193-01 (NotRun; verifies REQ-72DD20EB5411321A52B8-R193-01).** Freeze rows [(1,9),(2,7)] and a pin on generation A; candidate B omits key 2 or fails lossless roundtrip, no promotion. A-cache entry cannot hit for unrelated B scope merely because key matches. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P072–P074 storage migration, qualified lossless compression and scoped cache..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+ADVISORY-LOCAL1 exact synthetic compression and cache eligibility observations only. New independently proposed verification-only attachment: existing source tests/integration/physical_adaptation.rs as one private child module of crates/samueldb-adaptive/src/lib.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector adaptive-local1 (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/integration/physical_adaptation.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-adaptive/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-adaptive/src/lib.contract.md) · [compression_advisor.contract.md](../../crates/samueldb-adaptive/src/compression_advisor.contract.md).
+
+**REQ-72DD20EB5411321A52B8-R196-01.** Compression/caching advice MUST bind verified parity and current tenant-scoped evidence, no actual provider state.
+
+**TEST-72DD20EB5411321A52B8-R196-01 (NotRun; verifies REQ-72DD20EB5411321A52B8-R196-01).** NotRun: AL09 baseline100+10=110 and candidate60+25+20=105 yields 5-byte saving advice with complete reader/parity evidence; cost115 no saving. AL08 A,B,A reuse distance1 for last A, first A/B Unknown; pinned80 target70 ineligible. Independent sums and reuse count, zero mutation. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** actual codec, lossless migration, cache owner activation held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/physical_adaptation.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-PHYSICAL_ADAPTATION. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-72DD20EB5411321A52B8-R197-01.** Preserve exact approved role tests/integration/physical_adaptation.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-72DD20EB5411321A52B8-R197-01 (NotRun; verifies REQ-72DD20EB5411321A52B8-R197-01).** RV197-APPROVAL: compare exact tests/integration/physical_adaptation.contract.md membership and scope VERIFY-PHYSICAL_ADAPTATION with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

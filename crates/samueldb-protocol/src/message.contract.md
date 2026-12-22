@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2BDD29213A47BF3DEBFC"
 title: "Rust contract: crates/samueldb-protocol/src/message.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-protocol/src/message.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/protocol.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2BDD29213A47BF3DEBFC-813FFB0E44","REQ-2BDD29213A47BF3DEBFC-6D2BA34116","REQ-2BDD29213A47BF3DEBFC-R154-01","REQ-2BDD29213A47BF3DEBFC-R154-02"]
-test_ids: ["TEST-2BDD29213A47BF3DEBFC-A2E94225D0","TEST-2BDD29213A47BF3DEBFC-BD8C88C062","TEST-2BDD29213A47BF3DEBFC-8FD252933C","TEST-2BDD29213A47BF3DEBFC-R154-01","TEST-2BDD29213A47BF3DEBFC-R154-02"]
+requirement_ids: ["REQ-2BDD29213A47BF3DEBFC-813FFB0E44","REQ-2BDD29213A47BF3DEBFC-6D2BA34116","REQ-2BDD29213A47BF3DEBFC-R154-01","REQ-2BDD29213A47BF3DEBFC-R154-02","REQ-2BDD29213A47BF3DEBFC-R193-01","REQ-2BDD29213A47BF3DEBFC-R194-01","REQ-2BDD29213A47BF3DEBFC-R195-01","REQ-2BDD29213A47BF3DEBFC-R196-01"]
+test_ids: ["TEST-2BDD29213A47BF3DEBFC-A2E94225D0","TEST-2BDD29213A47BF3DEBFC-BD8C88C062","TEST-2BDD29213A47BF3DEBFC-8FD252933C","TEST-2BDD29213A47BF3DEBFC-R154-01","TEST-2BDD29213A47BF3DEBFC-R154-02","TEST-2BDD29213A47BF3DEBFC-R193-01","TEST-2BDD29213A47BF3DEBFC-R194-01","TEST-2BDD29213A47BF3DEBFC-R195-01","TEST-2BDD29213A47BF3DEBFC-R196-01"]
 referenced_requirement_ids: ["F24","F25","F54"]
 prior_document_sha256: "c22a79792710ea7d8c64442761afe22ed64118ff69133853a27f19fa4eeac55a"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "0eca2495a3764c33f460db1115a3cb7369fe1f44b9b0091b8591bd51d1a6f007"
+prior_msds_document_sha256: "b2de6298e9c59fd5fe7f0d2593ed4dfd3f395d5d940ae736d9d3d92420d71497"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-2BDD29213A47BF3DEBFC-813FFB0E44","REQ-2BDD29213A47BF3DEBFC-6D2BA34116"],"dependency":["TEST-2BDD29213A47BF3DEBFC-8FD252933C"],"verification":["TEST-2BDD29213A47BF3DEBFC-8FD252933C"]}}
-paired_requirement_tests: [{"requirement":"REQ-2BDD29213A47BF3DEBFC-R154-01","test":"TEST-2BDD29213A47BF3DEBFC-R154-01","status":"NotRun"},{"requirement":"REQ-2BDD29213A47BF3DEBFC-R154-02","test":"TEST-2BDD29213A47BF3DEBFC-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2BDD29213A47BF3DEBFC-R154-01","test":"TEST-2BDD29213A47BF3DEBFC-R154-01","status":"NotRun"},{"requirement":"REQ-2BDD29213A47BF3DEBFC-R154-02","test":"TEST-2BDD29213A47BF3DEBFC-R154-02","status":"NotRun"},{"requirement":"REQ-2BDD29213A47BF3DEBFC-R193-01","test":"TEST-2BDD29213A47BF3DEBFC-R193-01","status":"NotRun"},{"requirement":"REQ-2BDD29213A47BF3DEBFC-R194-01","test":"TEST-2BDD29213A47BF3DEBFC-R194-01","status":"NotRun"},{"requirement":"REQ-2BDD29213A47BF3DEBFC-R195-01","test":"TEST-2BDD29213A47BF3DEBFC-R195-01","status":"NotRun"},{"requirement":"REQ-2BDD29213A47BF3DEBFC-R196-01","test":"TEST-2BDD29213A47BF3DEBFC-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact W1 field/route registry and concrete session/credit interface remain open."}
+r194_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit","remaining_gate":"Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun"}
+approved_design_scopes: ["W1-INERT0: D4 scoped; runtime NotRun"]
+r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 ---
 
 # Rust contract: crates/samueldb-protocol/src/message.rs
@@ -233,3 +237,73 @@ Only the existing protocol owner scope and actually qualified profile; no extra 
 **Open before D4:** Implementation, activated feature graph and conformance evidence remain unverified; do not infer D4 from these documentary acceptance criteria.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Message admission distinguishes data frames from separately granted control frames and mutation receipt resolution. Immutable envelope kind, connection correlation and current session/credit validate before route construction. Revocation after owner acceptance affects disclosure/output only, not durable owner effect.
+
+Readiness: targeted design refinement only. Exact W1 field/route registry and concrete session/credit interface remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [10-wire-sdk-and-studio.md](../../../docs/implementation/10-wire-sdk-and-studio.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [186-w1-bounded-typed-frames.md](../../../docs/implementation/186-w1-bounded-typed-frames.md).
+
+**REQ-2BDD29213A47BF3DEBFC-R193-01.** Message routing MUST not allow control credit to fund StreamData or refund route reservation twice after cancel/disconnect.
+
+**TEST-2BDD29213A47BF3DEBFC-R193-01 (NotRun; verifies REQ-2BDD29213A47BF3DEBFC-R193-01).** Grant one control frame but zero data credit; StreamData blocked, allowed control may proceed. Later valid data debited once, race cancel and disconnect; no second reservation settlement.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact W1 field/route registry and concrete session/credit interface remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+W1-INERT0 message classifier maps only selected structural kind byte 0x01→HelloShaped, 0x02→ChosenShaped. Labels indicate existing raw kind numbers, not typed message construction or new wire assignments. Every other kind is unsupported in this cell, including registered future/wider W1 kinds, without decoding unknown payload. Carry raw major, zero flags, u32 payload extent, raw correlation u64 even zero, borrowed exact opaque bytes. Do not associate correlation with session, treat Hello-shaped input as actual authenticated handshake, parse payload, or serialize response. No dispatch even with CV1-shaped bytes.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md) · [framing.contract.md](framing.contract.md) · [10-wire-sdk-and-studio.md](../../../docs/implementation/10-wire-sdk-and-studio.md) · [20-format-and-wire-registries.md](../../../docs/implementation/20-format-and-wire-registries.md) · [error.contract.md](error.contract.md).
+
+**REQ-2BDD29213A47BF3DEBFC-R194-01.** Structural kind classification MUST not imply typed payload validity, supported real capability, authorization or session binding.
+
+**TEST-2BDD29213A47BF3DEBFC-R194-01 (NotRun; verifies REQ-2BDD29213A47BF3DEBFC-R194-01).** WI-02–03: 20-byte Chosen-shaped empty payload returns structural view only; 0x03 (outside this cell) refuses Unsupported before flag/body interpretation. No dispatch or message codec invocation.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit.
+
+**Remaining gate:** Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion crates/samueldb-protocol/src/message.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): W1-INERT0. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md).
+
+**REQ-2BDD29213A47BF3DEBFC-R195-01.** Preserve the approved role boundary for W1-INERT0; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-2BDD29213A47BF3DEBFC-R195-01 (NotRun; verifies REQ-2BDD29213A47BF3DEBFC-R195-01).** RV195-APPROVAL-message.contract.md: verify this exact role against Rev194 scope membership W1-INERT0; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Carry only inert Hello metadata typed candidate, original correlation and strict literal schema role; cannot construct Chosen, dispatch or convert unknown feature name to support decision.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md) · [20-format-and-wire-registries.md](../../../docs/implementation/20-format-and-wire-registries.md) · [codec.contract.md](codec.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md).
+
+**REQ-2BDD29213A47BF3DEBFC-R196-01.** Hello message type MUST retain distinction between validated typed offer and qualified negotiated capability.
+
+**TEST-2BDD29213A47BF3DEBFC-R196-01 (NotRun; verifies REQ-2BDD29213A47BF3DEBFC-R196-01).** HC0-01 exact unknown synthetic feature labels remain text only; no authorization or Chosen.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation.
+
+**Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

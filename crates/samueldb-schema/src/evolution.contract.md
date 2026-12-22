@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C11035803D848008A4AA"
 title: "Rust contract: crates/samueldb-schema/src/evolution.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 165
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-schema/src/evolution.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/schema.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C11035803D848008A4AA-813FFB0E44","REQ-C11035803D848008A4AA-6D2BA34116","REQ-C11035803D848008A4AA-R149-01","REQ-C11035803D848008A4AA-R149-02","REQ-C11035803D848008A4AA-R165-01"]
-test_ids: ["TEST-C11035803D848008A4AA-A2E94225D0","TEST-C11035803D848008A4AA-BD8C88C062","TEST-C11035803D848008A4AA-765BC025D7","TEST-C11035803D848008A4AA-R149-01","TEST-C11035803D848008A4AA-R149-02","TEST-C11035803D848008A4AA-R165-01"]
+requirement_ids: ["REQ-C11035803D848008A4AA-813FFB0E44","REQ-C11035803D848008A4AA-6D2BA34116","REQ-C11035803D848008A4AA-R149-01","REQ-C11035803D848008A4AA-R149-02","REQ-C11035803D848008A4AA-R165-01","REQ-C11035803D848008A4AA-R193-01","REQ-C11035803D848008A4AA-R196-01","REQ-C11035803D848008A4AA-R197-01"]
+test_ids: ["TEST-C11035803D848008A4AA-A2E94225D0","TEST-C11035803D848008A4AA-BD8C88C062","TEST-C11035803D848008A4AA-765BC025D7","TEST-C11035803D848008A4AA-R149-01","TEST-C11035803D848008A4AA-R149-02","TEST-C11035803D848008A4AA-R165-01","TEST-C11035803D848008A4AA-R193-01","TEST-C11035803D848008A4AA-R196-01","TEST-C11035803D848008A4AA-R197-01"]
 referenced_requirement_ids: ["F14","F15","F36"]
 prior_document_sha256: "c4c2272f172382ac821a4ff18f55a7a438ded4e3c09ff059fbe301a726e2a637"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "eb06e3049a58581b73d74cd3cebcea485d7702a8ea76cebacaf800ee2d183962"
-paired_requirement_tests: [{"requirement":"REQ-C11035803D848008A4AA-R149-01","test":"TEST-C11035803D848008A4AA-R149-01","status":"NotRun"},{"requirement":"REQ-C11035803D848008A4AA-R149-02","test":"TEST-C11035803D848008A4AA-R149-02","status":"NotRun"},{"requirement":"REQ-C11035803D848008A4AA-R165-01","test":"TEST-C11035803D848008A4AA-R165-01","status":"NotRun"}]
+prior_msds_document_sha256: "4feca3ef542bfee03656e75b484a03d49393aac85ba7c0ea7e5b42e4bb83445c"
+paired_requirement_tests: [{"requirement":"REQ-C11035803D848008A4AA-R149-01","test":"TEST-C11035803D848008A4AA-R149-01","status":"NotRun"},{"requirement":"REQ-C11035803D848008A4AA-R149-02","test":"TEST-C11035803D848008A4AA-R149-02","status":"NotRun"},{"requirement":"REQ-C11035803D848008A4AA-R165-01","test":"TEST-C11035803D848008A4AA-R165-01","status":"NotRun"},{"requirement":"REQ-C11035803D848008A4AA-R193-01","test":"TEST-C11035803D848008A4AA-R193-01","status":"NotRun"},{"requirement":"REQ-C11035803D848008A4AA-R196-01","test":"TEST-C11035803D848008A4AA-R196-01","status":"NotRun"},{"requirement":"REQ-C11035803D848008A4AA-R197-01","test":"TEST-C11035803D848008A4AA-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Approve complete evolution class matrix including nullability/default/index changes and exact staged dependency closure."}
+r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
+approved_design_scopes: ["SCHEMA-DRAFT1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-schema/src/evolution.rs
@@ -213,3 +216,54 @@ Controlling design references: [06-catalog-schema-and-constraints.md](../../../d
 **TEST-C11035803D848008A4AA-R165-01 (NotRun; verifies REQ-C11035803D848008A4AA-R165-01).** NotRun: Rename price display key and preserve FieldID; then change comparator while one path-dependent materialized binding is unresolved; no compatible cutover proposal.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Classify one immutable old/new descriptor pair with a stable FieldID correspondence table. A same-ID rename remains metadata-only only when every relevant typed shape/predicate stays invariant and registered name-bound obligations continue resolving to that ID or an approved staged alias. Add/drop, changed comparator, nullability, default and type each remain independently classified; mixed changes cannot inherit the least restrictive class. List exact affected consumers and generation, with unresolved dependency explicitly blocking readiness.
+
+Controlling design references: [schema.md](../../../docs/implementation/crates/schema.md) · [329-r049-schema-and-interchange-contract.md](../../../docs/implementation/329-r049-schema-and-interchange-contract.md) · [408-r066-offline-schema-cutover.md](../../../docs/implementation/408-r066-offline-schema-cutover.md).
+
+**REQ-C11035803D848008A4AA-R193-01.** Evolution MUST classify the strongest required transition for the whole proposed delta and distinguish stable-ID compatibility from legacy-name compatibility.
+
+**TEST-C11035803D848008A4AA-R193-01 (NotRun; verifies REQ-C11035803D848008A4AA-R193-01).** A rename total→amount retains F12/Integer, but tightens another field F13 nullable→nonnullable. The full delta cannot be certified metadata-only. With a registered legacy total alias to F27, even rename-only fails that consumer obligation; alias F12 with unchanged shape may satisfy it.
+
+**Design handoff disposition:** Substantive design amendment; scoped D4 pending.
+
+**Remaining qualification gate:** Approve complete evolution class matrix including nullability/default/index changes and exact staged dependency closure..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+SCHEMA-DRAFT1 default-off proposed selector schema-draft1, existing schema g1-v baseline eight roles compatibility,constraint,field,lib,schema,schema_id,schema_version,validation plus exactly evolution,migration. Schema→Types,Core,Error, all existing g1-v defaults off; inherited base55 exact roles and Types→Core,Numeric,Registry,Error; Core→Error,Resource,Registry; Registry→Error,Resource; Numeric→Resource,Error; Resource→Error; Error→none. 65 exact source roles; native existing x86_64-unknown-linux-gnu edition2021 lib, no dev/build/proc-macro/external edge or Catalog import. Private draft operations only, no DDL/cutover/backend. Input immutable admitted old/new relation descriptor, expected catalog epoch, independent complete fixture dependency/consumer list with per-consumer versioned requirements. FieldIDs owner-supplied exact identities, no allocation or by-name equality. Scope/profile/stop/grant before inspection, original resource through Core narrow reexport; copies checked measured and charged, complete result once, partial failure cleanup before refund. Validate full field list duplicate IDs/names and exact current typed descriptor. Local class supports same relation, unchanged primary key/constraint/comparator, identical existing field type/nullability/default. New field only nullable/no default, old relational rows use explicit read-Null, not document Missing. Same-ID rename needs matching name-bound consumer alias to same ID and type, stable-ID consumers preserve ordered declared projection. Exact existing normalized names pinned; no new normalization. Closed dependency roster required; unknown not no dependencies. Complete draft stores old/new identity and epoch, field IDs/ordinals, required consumers, no-change alternative, proof obligations. Aggregate strongest class Identity/MetadataRename/RelationalNullableReadDefault/RequiresSeparateTransition. No effect authorization, implicit cast, actual backfill or new rule registry. Classify exact stable FieldID correspondence (new field, retained, removed). Existing reorder only when registered ordered projection intact by explicit ordinal mapping; unknown consumer alias/compatibility blocks positive result. Same-ID unchanged semantics and qualified alias allows rename; nullable new field admits read-default; type/comparator/default/constraint/drop change RequiresSeparateTransition. Return complete classifications ordered target fields plus removed IDs old order; no new catalog generation.
+
+Controlling design references: [schema.md](../../../docs/implementation/crates/schema.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [06-catalog-schema-and-constraints.md](../../../docs/implementation/06-catalog-schema-and-constraints.md) · [329-r049-schema-and-interchange-contract.md](../../../docs/implementation/329-r049-schema-and-interchange-contract.md) · [migration.contract.md](migration.contract.md).
+
+**REQ-C11035803D848008A4AA-R196-01.** Evolution MUST classify full descriptor delta and preserve complete old consumer obligations.
+
+**TEST-C11035803D848008A4AA-R196-01 (NotRun; verifies REQ-C11035803D848008A4AA-R196-01).** SE01 old total F1 Int, new amount F1 Int and F2 nullable Text; alias total→F1 qualifies nullable read-default draft. Alias F9 fails; changed comparator needs separate transition. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate private exact fixture scope; owner approval pending.
+
+**Remaining gate:** Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-schema/src/evolution.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): SCHEMA-DRAFT1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [schema.md](../../../docs/implementation/crates/schema.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-C11035803D848008A4AA-R197-01.** Preserve exact approved role crates/samueldb-schema/src/evolution.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-C11035803D848008A4AA-R197-01 (NotRun; verifies REQ-C11035803D848008A4AA-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-schema/src/evolution.contract.md membership and scope SCHEMA-DRAFT1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B02FD7F22DE3548FE988"
 title: "Concrete physical and wire registries"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 196
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/20-format-and-wire-registries"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: ["TEST-B02FD7F22DE3548FE988-EC8D5A788D"]
+requirement_ids: ["REQ-B02FD7F22DE3548FE988-R196-01"]
+test_ids: ["TEST-B02FD7F22DE3548FE988-EC8D5A788D","TEST-B02FD7F22DE3548FE988-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "d586429a656f04484f6102522a0791f75f00499ec81ff9fcc3ebf8d7ea6b67fd"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "a358f657c928eff09758a089503f57f156b3ac729e438ac9b3b5d6bdefe1cd64"
+prior_msds_document_sha256: "9c087fb9f18e693b95d8b2a7f51316d25fb35247ce2fb29489b9fda1296835a0"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"verification":["TEST-B02FD7F22DE3548FE988-EC8D5A788D"]}}
+paired_requirement_tests: [{"requirement":"REQ-B02FD7F22DE3548FE988-R196-01","test":"TEST-B02FD7F22DE3548FE988-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 ---
 
 # Concrete physical and wire registries
@@ -126,3 +128,29 @@ Open evidence-location review: interface, requirements, dependency, failure. A m
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 196 — Candidate design closure
+
+### Proposed W1-HELLO-CODEC0 narrow typed Hello registry and CV1 owner boundary
+Preserve 20-byte W1 prefix, existing unambiguous Hello kind 0x01 and CV1 map/tag rules. This adds **candidate typed field decisions only** for the already declared Hello names, not a new framing or wire edition. No Chosen/Auth/Request/Result/Error field typing or actual feature ID assignment. Use explicit selected synthetic outer major u8 (fixture 1, not production version claim), exact payload length cap and unambiguous correlation raw u64, flags zero, exactly one Hello-shaped frame. Decoder returns typed inert Hello offer referencing original immutable input; this is not an authenticated Hello/Chosen exchange or actual register of supported features.
+- version_min and version_max required: tag08 Sequence of exactly two complete tag03 nonnegative canonical Integer frames; major 0..255, minor 0..2^32−1 (candidate outer Hello schema widths only), inclusive lexicographic interval, min≤max. No version tuple inferred from raw prefix; selected major is expected framing edition. Outer major and offered capability interval are separate: no cross-narrowing or implicit negotiation.
+- max_frame required: tag03 nonnegative canonical Integer fits u32, payload bound counts payload not 20-byte prefix; zero may parse as inert offer, real selection can refuse unavailable semantics.
+- features_required,features_optional required: tag08 Sequence of tag06 canonical UTF-8 Text tokens. Each list strictly increasing by raw UTF-8 bytes, unique, disjoint across required/optional. No empty token; no normalization, case folding or registered actual semantics inferred. Unknown token remains opaque checked text at codec; negotiation, not decoder, decides support. Track finite payload extent/work; no arbitrary feature count or token cap other than explicit configured policy and real extent.
+- client_name optional: tag06 valid UTF-8, including empty; explicit input policy max_name_bytes u32 checks actual payload, never credentials or authorization. Required field omission/duplicate/wrong type/extra unknown field under this narrow fixed candidate schema refuses; no new field, arbitrary CV1 value or numeric coercion. Future optional editions need separate explicitly versioned schema.
+- Map keys exact raw UTF-8 sorted as CV1: client_name (if present), features_optional, features_required, max_frame, version_max, version_min. Mandatory five fields and no other fields. No key length/locale ordering. No field presence inferred from default or null. Empty distinct feature lists valid; absent client_name distinct from present empty Text.
+Encoding owner supplies a separately selected bounded borrowed structure validator and writer, protocol owns only literal key/type/range mapping and feature overlap/interval. No Protocol second CV1 parser, no actual W1 session. Exact interface, budget/precedence, vectors and graph in W1 independent qualification contract.
+
+Exact positive fixture CV1 payload length 142 octets, full W1 frame length 162. Payload hex 09 8b 01 06 0b 63 6c 69 65 6e 74 5f 6e 61 6d 65 06 07 66 69 78 74 75 72 65 06 11 66 65 61 74 75 72 65 73 5f 6f 70 74 69 6f 6e 61 6c 08 07 06 05 61 75 64 69 74 06 11 66 65 61 74 75 72 65 73 5f 72 65 71 75 69 72 65 64 08 07 06 05 65 78 61 63 74 06 09 6d 61 78 5f 66 72 61 6d 65 03 03 01 04 00 06 0b 76 65 72 73 69 6f 6e 5f 6d 61 78 08 08 03 02 01 01 03 02 01 02 06 0b 76 65 72 73 69 6f 6e 5f 6d 69 6e 08 07 03 02 01 01 03 01 00; full frame SHA-256 b84f8d7d9215bbaf67a873eced5d08ce0dd432f79d9f861352c9f347f1ade1ae. Independent Python generation from published CV1 tag/length/Integer/Sequence/Map framing verified these documentary values only.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [22-canonical-value-profile-draft.md](../design/22-canonical-value-profile-draft.md) · [184-w1-capability-negotiation.md](184-w1-capability-negotiation.md) · [186-w1-bounded-typed-frames.md](186-w1-bounded-typed-frames.md) · [187-w1-independent-qualification.md](187-w1-independent-qualification.md) · [codec.contract.md](../../crates/samueldb-protocol/src/codec.contract.md) · [composite_encoding.contract.md](../../crates/samueldb-encoding/src/composite_encoding.contract.md).
+
+**REQ-B02FD7F22DE3548FE988-R196-01.** The proposed Hello codec MUST preserve canonical CV1 byte layout, existing field names and exact selected typed Hello schema without granting negotiation/session authority.
+
+**TEST-B02FD7F22DE3548FE988-R196-01 (NotRun; verifies REQ-B02FD7F22DE3548FE988-R196-01).** HC0-01: independently construct the exact fixture, decode and encode with byte-for-byte parity, and compare raw canonical key ordering; actual Rust codec and wire/runtime qualification NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation.
+
+**Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

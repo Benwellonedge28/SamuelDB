@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F9C0271C29E4060FB62A"
 title: "Rust contract: crates/samueldb-platform/src/processor.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-platform/src/processor.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/platform.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F9C0271C29E4060FB62A-813FFB0E44","REQ-F9C0271C29E4060FB62A-6D2BA34116","REQ-F9C0271C29E4060FB62A-R153-01","REQ-F9C0271C29E4060FB62A-R153-02"]
-test_ids: ["TEST-F9C0271C29E4060FB62A-A2E94225D0","TEST-F9C0271C29E4060FB62A-55116AEEF9","TEST-F9C0271C29E4060FB62A-83E15902D6","TEST-F9C0271C29E4060FB62A-R153-01","TEST-F9C0271C29E4060FB62A-R153-02"]
+requirement_ids: ["REQ-F9C0271C29E4060FB62A-813FFB0E44","REQ-F9C0271C29E4060FB62A-6D2BA34116","REQ-F9C0271C29E4060FB62A-R153-01","REQ-F9C0271C29E4060FB62A-R153-02","REQ-F9C0271C29E4060FB62A-R193-01","REQ-F9C0271C29E4060FB62A-R196-01","REQ-F9C0271C29E4060FB62A-R197-01"]
+test_ids: ["TEST-F9C0271C29E4060FB62A-A2E94225D0","TEST-F9C0271C29E4060FB62A-55116AEEF9","TEST-F9C0271C29E4060FB62A-83E15902D6","TEST-F9C0271C29E4060FB62A-R153-01","TEST-F9C0271C29E4060FB62A-R153-02","TEST-F9C0271C29E4060FB62A-R193-01","TEST-F9C0271C29E4060FB62A-R196-01","TEST-F9C0271C29E4060FB62A-R197-01"]
 referenced_requirement_ids: ["F01","F03","F20","F50","F79"]
 prior_document_sha256: "66e385e5db819a300884a24bf19c36b6cc62c508b9501fdb596dd7150d7e674a"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "dc4e8ec53df7da3977b5842b01dd1ed710cab929a5d0a70922ae7e2b21541c6e"
+prior_msds_document_sha256: "9ec4979236cfaf1ec70cdb6235fc1b737656435ad5b10d3ed5d03c2a646d3804"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-F9C0271C29E4060FB62A-813FFB0E44","REQ-F9C0271C29E4060FB62A-6D2BA34116"],"dependency":["TEST-F9C0271C29E4060FB62A-83E15902D6"],"verification":["TEST-F9C0271C29E4060FB62A-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-F9C0271C29E4060FB62A-R153-01","test":"TEST-F9C0271C29E4060FB62A-R153-01","status":"NotRun"},{"requirement":"REQ-F9C0271C29E4060FB62A-R153-02","test":"TEST-F9C0271C29E4060FB62A-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F9C0271C29E4060FB62A-R153-01","test":"TEST-F9C0271C29E4060FB62A-R153-01","status":"NotRun"},{"requirement":"REQ-F9C0271C29E4060FB62A-R153-02","test":"TEST-F9C0271C29E4060FB62A-R153-02","status":"NotRun"},{"requirement":"REQ-F9C0271C29E4060FB62A-R193-01","test":"TEST-F9C0271C29E4060FB62A-R193-01","status":"NotRun"},{"requirement":"REQ-F9C0271C29E4060FB62A-R196-01","test":"TEST-F9C0271C29E4060FB62A-R196-01","status":"NotRun"},{"requirement":"REQ-F9C0271C29E4060FB62A-R197-01","test":"TEST-F9C0271C29E4060FB62A-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact processor/kernel profile registry and safe parity evidence."}
+r196_review: {"disposition":"PLAT0-QUALIFIED-METADATA scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
+approved_design_scopes: ["PLAT0-QUALIFIED-METADATA: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-platform/src/processor.rs
@@ -228,3 +231,54 @@ Processor routing is not numerical semantic authority, runtime profile activatio
 **Open before D4:** Concrete kernel feature test suite and exact reference parity remain NotRun.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Select only a kernel whose exact operator semantics, numeric context and target fingerprint have independent parity evidence. CPU capability detection is informational; no unsafe or approximation fallback. Reference kernel selection, if available, requires explicit qualification and its own grant.
+
+Controlling design references: [platform.md](../../../docs/implementation/crates/platform.md) · [accelerator.contract.md](accelerator.contract.md) · [version.contract.md](../../samueldb-extension-api/src/version.contract.md).
+
+**REQ-F9C0271C29E4060FB62A-R193-01.** Generic instruction availability must not substitute for semantic qualification.
+
+**TEST-F9C0271C29E4060FB62A-R193-01 (NotRun; verifies REQ-F9C0271C29E4060FB62A-R193-01).** Target reports supported instruction but parity evidence names different numeric context. Refuse that kernel before work; only separately qualified reference path can execute.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact processor/kernel profile registry and safe parity evidence..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Implement private qualified-path selector: exact full requested Context, explicit Reference/Accelerated kind, borrowed PathFact list precharge length under meter, scan all and require exactly one current qualified matching record. No candidate owns executable handle; ambiguous duplicate refused rather than first order; reference request separately and no hidden fallback.
+
+Controlling design references: [platform.md](../../../docs/implementation/crates/platform.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [accelerator.contract.md](accelerator.contract.md) · [network.contract.md](network.contract.md) · [lib.contract.md](lib.contract.md) · [268-p010-precision-hardware-parity.md](../../../docs/implementation/268-p010-precision-hardware-parity.md) · [196-sdk-opaque-operation-and-reconnect.md](../../../docs/implementation/196-sdk-opaque-operation-and-reconnect.md).
+
+**REQ-F9C0271C29E4060FB62A-R196-01.** Processor selector MUST select only unique qualified exact-context path, without deriving qualification from instruction/device presence.
+
+**TEST-F9C0271C29E4060FB62A-R196-01 (NotRun; verifies REQ-F9C0271C29E4060FB62A-R196-01).** PLAT0-P: same operator but changed numeric context refuses; one matching qualified/current ⇒ index; two matching ⇒ Ambiguous; request Accelerated cannot use qualified Reference.
+
+**Design handoff disposition:** PLAT0-QUALIFIED-METADATA scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-platform/src/processor.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): PLAT0-QUALIFIED-METADATA. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [platform.md](../../../docs/implementation/crates/platform.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-F9C0271C29E4060FB62A-R197-01.** Preserve exact approved role crates/samueldb-platform/src/processor.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-F9C0271C29E4060FB62A-R197-01 (NotRun; verifies REQ-F9C0271C29E4060FB62A-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-platform/src/processor.contract.md membership and scope PLAT0-QUALIFIED-METADATA with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

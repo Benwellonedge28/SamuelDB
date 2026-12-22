@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E00055B767A07668619B"
 title: "Rust contract: tests/integration/isolation.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 10
-package_revision: 172
+revision: 13
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/isolation.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E00055B767A07668619B-813FFB0E44","REQ-E00055B767A07668619B-6D2BA34116","REQ-E00055B767A07668619B-R150-01","REQ-E00055B767A07668619B-R150-02","REQ-E00055B767A07668619B-R158-01","REQ-E00055B767A07668619B-R160-01","REQ-E00055B767A07668619B-R164-01","REQ-E00055B767A07668619B-R167-01","REQ-E00055B767A07668619B-R168-01","REQ-E00055B767A07668619B-R170-01","REQ-E00055B767A07668619B-R171-01","REQ-E00055B767A07668619B-R172-01"]
-test_ids: ["TEST-E00055B767A07668619B-A2E94225D0","TEST-E00055B767A07668619B-7014960348","TEST-E00055B767A07668619B-92A28466EA","TEST-E00055B767A07668619B-R150-01","TEST-E00055B767A07668619B-R150-02","TEST-E00055B767A07668619B-R158-01","TEST-E00055B767A07668619B-R160-01","TEST-E00055B767A07668619B-R164-01","TEST-E00055B767A07668619B-R167-01","TEST-E00055B767A07668619B-R168-01","TEST-E00055B767A07668619B-R170-01","TEST-E00055B767A07668619B-R171-01","TEST-E00055B767A07668619B-R172-01"]
+requirement_ids: ["REQ-E00055B767A07668619B-813FFB0E44","REQ-E00055B767A07668619B-6D2BA34116","REQ-E00055B767A07668619B-R150-01","REQ-E00055B767A07668619B-R150-02","REQ-E00055B767A07668619B-R158-01","REQ-E00055B767A07668619B-R160-01","REQ-E00055B767A07668619B-R164-01","REQ-E00055B767A07668619B-R167-01","REQ-E00055B767A07668619B-R168-01","REQ-E00055B767A07668619B-R170-01","REQ-E00055B767A07668619B-R171-01","REQ-E00055B767A07668619B-R172-01","REQ-E00055B767A07668619B-R193-01","REQ-E00055B767A07668619B-R194-01","REQ-E00055B767A07668619B-R195-01"]
+test_ids: ["TEST-E00055B767A07668619B-A2E94225D0","TEST-E00055B767A07668619B-7014960348","TEST-E00055B767A07668619B-92A28466EA","TEST-E00055B767A07668619B-R150-01","TEST-E00055B767A07668619B-R150-02","TEST-E00055B767A07668619B-R158-01","TEST-E00055B767A07668619B-R160-01","TEST-E00055B767A07668619B-R164-01","TEST-E00055B767A07668619B-R167-01","TEST-E00055B767A07668619B-R168-01","TEST-E00055B767A07668619B-R170-01","TEST-E00055B767A07668619B-R171-01","TEST-E00055B767A07668619B-R172-01","TEST-E00055B767A07668619B-R193-01","TEST-E00055B767A07668619B-R194-01","TEST-E00055B767A07668619B-R195-01"]
 referenced_requirement_ids: ["F12","F13","F76","P099"]
 prior_document_sha256: "0de95eacbc1696e7369f51bcf56c93950e5f493f975230886a81cce3368a308a"
 source_revision: "Rev145"
-coverage_status: "R172 GROUP0 typed Integer grouped design; actual runtime NotRun"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "329e956fb9dfdaa5ebe3b50fbe902b6a8340094989612033e27010b67b4b8f8c"
-paired_requirement_tests: [{"requirement":"REQ-E00055B767A07668619B-R150-01","test":"TEST-E00055B767A07668619B-R150-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R150-02","test":"TEST-E00055B767A07668619B-R150-02","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R158-01","test":"TEST-E00055B767A07668619B-R158-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R160-01","test":"TEST-E00055B767A07668619B-R160-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R164-01","test":"TEST-E00055B767A07668619B-R164-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R167-01","test":"TEST-E00055B767A07668619B-R167-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R168-01","test":"TEST-E00055B767A07668619B-R168-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R170-01","test":"TEST-E00055B767A07668619B-R170-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R171-01","test":"TEST-E00055B767A07668619B-R171-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R172-01","test":"TEST-E00055B767A07668619B-R172-01","status":"NotRun"}]
+prior_msds_document_sha256: "d03d31b41d1648ade3c92a3d5c33db62a30de04541f18875c7cc56920fc2fa70"
+paired_requirement_tests: [{"requirement":"REQ-E00055B767A07668619B-R150-01","test":"TEST-E00055B767A07668619B-R150-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R150-02","test":"TEST-E00055B767A07668619B-R150-02","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R158-01","test":"TEST-E00055B767A07668619B-R158-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R160-01","test":"TEST-E00055B767A07668619B-R160-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R164-01","test":"TEST-E00055B767A07668619B-R164-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R167-01","test":"TEST-E00055B767A07668619B-R167-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R168-01","test":"TEST-E00055B767A07668619B-R168-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R170-01","test":"TEST-E00055B767A07668619B-R170-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R171-01","test":"TEST-E00055B767A07668619B-R171-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R172-01","test":"TEST-E00055B767A07668619B-R172-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R193-01","test":"TEST-E00055B767A07668619B-R193-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R194-01","test":"TEST-E00055B767A07668619B-R194-01","status":"NotRun"},{"requirement":"REQ-E00055B767A07668619B-R195-01","test":"TEST-E00055B767A07668619B-R195-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified selected serializable isolation and snapshot visibility semantics."}
+r194_review: {"disposition":"D4 scoped documentary handoff for inherited G1-V and Q0 read verification only; runtime NotRun","remaining_gate":"Broader roles remain outside this scoped D4: Generic serializable, distributed reads, unapproved operator compositions and remaining query scopes. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute."}
+approved_design_scopes: ["G1-V and Q0 read verification: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: tests/integration/isolation.rs
@@ -331,3 +334,54 @@ Controlling design references: [fixtures.contract.md](../../crates/samueldb-test
 **TEST-E00055B767A07668619B-R172-01 (NotRun; verifies REQ-E00055B767A07668619B-R172-01).** Proposed NotRun: use G0-EXACT at C1, publish new smaller key and NULL row at C2 before last page; old result remains exact C1. In fence-first variant result absent despite valid private C1 vectors.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Record full read/write sets and an independent legal serial-order oracle; transaction success is not enough. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [F12.md](../../docs/implementation/features/F12.md) · [F13.md](../../docs/implementation/features/F13.md) · [F76.md](../../docs/implementation/features/F76.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md).
+
+**REQ-E00055B767A07668619B-R193-01.** Two transactions with dependency cycle MUST not both report accepted serializable outcomes.
+
+**TEST-E00055B767A07668619B-R193-01 (NotRun; verifies REQ-E00055B767A07668619B-R193-01).** Initial a=b=1; T1 reads b=1 then sets a=0, T2 reads a=1 then sets b=0. Assert no two successful serializable commits yielding a=b=0. Compare each own-write view and outside snapshot independently before final publication. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified selected serializable isolation and snapshot visibility semantics..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+Under g1-v run LV3/LV4/LV6: single writer, immutable reader cut and scoped cursor. Under separate q0-reference select only its exact typed one-read Scan/Filter/Project case, with original pinned cut and independent transfer/cancel evidence. SQL0-Q0, SQL-J1, AGG0 and GROUP0 use existing distinct selected branches; no combined selector or broad serializable isolation guarantee. Existing package target is samueldb-example-embedded, explicit integration name isolation, manifest-relative ../../tests/integration/isolation.rs. No new member, target or direct edge is introduced: reuse the exact per-feature graph in the root and host manifest, the existing verification-only dev dependencies testkit and encoding, zero build edges, no default/all-features. In this target only the named case branch is selected under its corresponding already approved profile; unrelated optional cases remain excluded or explicitly Unsupported as their controlling contracts require. Public owner API is the exercised entry; never private owner state mutation. Capture expected and observed evidence separately, record actual source/lock/target/config/feature hashes and exact graph before any future run. Missing observation is incomplete, not pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-testkit/Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [88-g1v-acceptance-and-release-order.md](../../docs/implementation/88-g1v-acceptance-and-release-order.md) · [85-g1v-embedded-api-and-snapshots.md](../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [361-r053-query-implementation-handoff.md](../../docs/implementation/361-r053-query-implementation-handoff.md) · [database.contract.md](../../crates/samueldb-core/src/database.contract.md) · [executor.contract.md](../../crates/samueldb-query/src/execution/executor.contract.md).
+
+**REQ-E00055B767A07668619B-R194-01.** An admitted read MUST retain its original immutable cut and prevent stale or cross-scope cursor or row publication.
+
+**TEST-E00055B767A07668619B-R194-01 (NotRun; verifies REQ-E00055B767A07668619B-R194-01).** NotRun: create rows Integer keys -1,2,256; page capacity 2 has [-1,2] then [256]; use cursor with foreign Read or changed write overlay and require refusal. In separate q0-reference S1 with exact eligible rows [-1,2] then newer S2 row 3, verify projected S1 results only at successful transfer; scope fence before transfer yields zero rows, transfer first preserves only S1. In each, independent key table, original root identity, writer contention/ownership and gate trace; no later root substitution.
+
+**Design handoff disposition:** D4 scoped documentary handoff for inherited G1-V and Q0 read verification only; runtime NotRun.
+
+**Remaining gate:** Broader roles remain outside this scoped D4: Generic serializable, distributed reads, unapproved operator compositions and remaining query scopes. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion tests/integration/isolation.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): G1-V and Q0 read verification. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-E00055B767A07668619B-R195-01.** Preserve the approved role boundary for G1-V and Q0 read verification; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-E00055B767A07668619B-R195-01 (NotRun; verifies REQ-E00055B767A07668619B-R195-01).** RV195-APPROVAL-isolation.contract.md: verify this exact role against Rev194 scope membership G1-V and Q0 read verification; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

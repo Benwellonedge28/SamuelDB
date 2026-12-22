@@ -3,8 +3,8 @@ document_id: "SDB-DOC-291C3EED00B8C19B7BF8"
 title: "Rust contract: crates/samueldb-query/src/execution/spill.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/execution/spill.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-291C3EED00B8C19B7BF8-813FFB0E44","REQ-291C3EED00B8C19B7BF8-6D2BA34116","REQ-291C3EED00B8C19B7BF8-R153-01","REQ-291C3EED00B8C19B7BF8-R153-02"]
-test_ids: ["TEST-291C3EED00B8C19B7BF8-A2E94225D0","TEST-291C3EED00B8C19B7BF8-1865E8E7DD","TEST-291C3EED00B8C19B7BF8-D7459C4D65","TEST-291C3EED00B8C19B7BF8-R153-01","TEST-291C3EED00B8C19B7BF8-R153-02"]
+requirement_ids: ["REQ-291C3EED00B8C19B7BF8-813FFB0E44","REQ-291C3EED00B8C19B7BF8-6D2BA34116","REQ-291C3EED00B8C19B7BF8-R153-01","REQ-291C3EED00B8C19B7BF8-R153-02","REQ-291C3EED00B8C19B7BF8-R193-01","REQ-291C3EED00B8C19B7BF8-R197-01","REQ-291C3EED00B8C19B7BF8-R198-01"]
+test_ids: ["TEST-291C3EED00B8C19B7BF8-A2E94225D0","TEST-291C3EED00B8C19B7BF8-1865E8E7DD","TEST-291C3EED00B8C19B7BF8-D7459C4D65","TEST-291C3EED00B8C19B7BF8-R153-01","TEST-291C3EED00B8C19B7BF8-R153-02","TEST-291C3EED00B8C19B7BF8-R193-01","TEST-291C3EED00B8C19B7BF8-R197-01","TEST-291C3EED00B8C19B7BF8-R198-01"]
 referenced_requirement_ids: ["F02","F17","F79"]
 prior_document_sha256: "9b24869baa353f59f56ade669fd303acc1ac6d7a2b25a807b6f29205e30397e6"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "991b2274d747386d8533ac2c966615fe16d0789b08801a3418f10b470ed41a76"
+prior_msds_document_sha256: "9de2fa000859132eec226a93f9ec058c1ee890273b72c59f5aa0af26ffd9f037"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-291C3EED00B8C19B7BF8-813FFB0E44","REQ-291C3EED00B8C19B7BF8-6D2BA34116"],"dependency":["TEST-291C3EED00B8C19B7BF8-D7459C4D65"],"verification":["TEST-291C3EED00B8C19B7BF8-D7459C4D65"]}}
-paired_requirement_tests: [{"requirement":"REQ-291C3EED00B8C19B7BF8-R153-01","test":"TEST-291C3EED00B8C19B7BF8-R153-01","status":"NotRun"},{"requirement":"REQ-291C3EED00B8C19B7BF8-R153-02","test":"TEST-291C3EED00B8C19B7BF8-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-291C3EED00B8C19B7BF8-R153-01","test":"TEST-291C3EED00B8C19B7BF8-R153-01","status":"NotRun"},{"requirement":"REQ-291C3EED00B8C19B7BF8-R153-02","test":"TEST-291C3EED00B8C19B7BF8-R153-02","status":"NotRun"},{"requirement":"REQ-291C3EED00B8C19B7BF8-R193-01","test":"TEST-291C3EED00B8C19B7BF8-R193-01","status":"NotRun"},{"requirement":"REQ-291C3EED00B8C19B7BF8-R197-01","test":"TEST-291C3EED00B8C19B7BF8-R197-01","status":"NotRun"},{"requirement":"REQ-291C3EED00B8C19B7BF8-R198-01","test":"TEST-291C3EED00B8C19B7BF8-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Approved protected spill medium, run format, cleanup/recovery qualification"}
+r197_review: {"disposition":"Positive exact narrowly scoped private design candidate, not live authority or build evidence","remaining_gate":"Owner approval of exact QUERY-SPILL0-volatile-run-fixture private positive typed fixture role; Real protected/persistent spill medium, encrypted physical framing, path authority, actual cleanup/recovery qualification remain held; volatile fixture scratch is independent opt-in and is never substituted under a denied persistent request. Actual source/build/runtime NotRun."}
+approved_design_scopes: ["QUERY-SPILL0-volatile-run-fixture: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-query/src/execution/spill.rs
@@ -232,3 +235,58 @@ Temporary execution spill; not durable database storage/backup authority.
 **Open before D4:** Crash cleanup and actual medium protection evidence remain unexecuted.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Before any write reserve scoped temporary backing and verify protected media/policy. Run identity includes attempt/profile/order context; stale runs cannot resume a replacement request. Cleanup evidence is independent of result status. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [F02.md](../../../../docs/implementation/features/F02.md) · [F17.md](../../../../docs/implementation/features/F17.md) · [F79.md](../../../../docs/implementation/features/F79.md) · [RUST-CONTRACT-INDEX.md](../../../../docs/implementation/RUST-CONTRACT-INDEX.md).
+
+**REQ-291C3EED00B8C19B7BF8-R193-01.** Before any write reserve scoped temporary backing and verify protected media/policy; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-291C3EED00B8C19B7BF8-R193-01 (NotRun; verifies REQ-291C3EED00B8C19B7BF8-R193-01).** Cancel one spill then start equivalent new request: old temporary run cannot be consumed; missing cleanup evidence remains held, no ordinary output.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Approved protected spill medium, run format, cleanup/recovery qualification.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+QUERY-SPILL0-volatile-run-fixture: Own volatile private temporary run custody: reserve/write/typed validate/seal under unique attempt+run lineage, keep immutable read leases and charges until exact drain, merge bounded sorted run heads by exact key+ordinal, transfer complete independent output only after full coverage and scratch cleanup. No path, real protected spill or persistence. Retire after actual disposal, not predicted release.
+
+This narrow positive role is a real deterministic private typed operation on an admitted complete synthetic fixture; not mocked EnginePort, actual network, history archive, live source, provider proof, policy grant, clock, receipt or publicly authorized database result. Fixture authority freezes expected identity/type/use context independently of arrived material. Hold original input immutable until complete semantic result or refusal; use original admitted Resource-owned grant, RetainedTicket and ChargedBuffer for exact logical backing, checked host conversions only after extent admission, measured fallible allocation, prepay output/copy/scratch and exact comparison/numeric limb work. No implicit fallback, partial success, provider activation, I/O or secret disclosure. Candidate/result remains fixture-owned and local. Actual implementation, selected build graph and runtime NotRun; live authority independently held.
+
+Controlling exact interface and algorithm is the governing profile above; existing broader runtime gates unchanged.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [07-query-runtime-and-indexes.md](../../../../docs/implementation/07-query-runtime-and-indexes.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [lib.contract.md](../lib.contract.md) · [361-r053-query-implementation-handoff.md](../../../../docs/implementation/361-r053-query-implementation-handoff.md) · [reservation.contract.md](../../../samueldb-resource/src/reservation.contract.md) · [accounting.contract.md](../../../samueldb-resource/src/accounting.contract.md) · [sort.contract.md](sort.contract.md).
+
+**REQ-291C3EED00B8C19B7BF8-R197-01.** This execution/spill MUST produce the exact complete private typed operation result only after independent expected context/input coverage and ownership check.
+
+**TEST-291C3EED00B8C19B7BF8-R197-01 (NotRun; verifies REQ-291C3EED00B8C19B7BF8-R197-01).** W2 seals 3 distinct immutable charged runs for 5 rows; stable merged ordinal [1,3,2,0,4]. Record reserve/seal/borrow/drain/dispose counts; reject duplicate interval, equal-content other attempt and incomplete seal. Cancellation while merging holds tickets until disposal, never returns partial order. Actual implementation acceptance NotRun.
+
+**Design handoff disposition:** Positive exact narrowly scoped private design candidate, not live authority or build evidence.
+
+**Remaining gate:** Owner approval of exact QUERY-SPILL0-volatile-run-fixture private positive typed fixture role; Real protected/persistent spill medium, encrypted physical framing, path authority, actual cleanup/recovery qualification remain held; volatile fixture scratch is independent opt-in and is never substituted under a denied persistent request. Actual source/build/runtime NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion crates/samueldb-query/src/execution/spill.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): QUERY-SPILL0-volatile-run-fixture. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-291C3EED00B8C19B7BF8-R198-01.** Preserve exact approved role crates/samueldb-query/src/execution/spill.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-291C3EED00B8C19B7BF8-R198-01 (NotRun; verifies REQ-291C3EED00B8C19B7BF8-R198-01).** RV198-APPROVAL: compare exact crates/samueldb-query/src/execution/spill.contract.md membership and scope QUERY-SPILL0-volatile-run-fixture with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

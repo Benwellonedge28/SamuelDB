@@ -3,8 +3,8 @@ document_id: "SDB-DOC-DC702A958671CB70FB58"
 title: "Build contract: crates/samueldb-transaction/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 170
+revision: 8
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-transaction/Cargo.toml"
@@ -15,16 +15,18 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: ["wal","mvcc","catalog","schema","model","security","storage-api","index-api","core","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-DC702A958671CB70FB58-074848E0F6","REQ-DC702A958671CB70FB58-2649C12C29","REQ-DC702A958671CB70FB58-39988937F7","REQ-DC702A958671CB70FB58-BBFC16FDE3","REQ-DC702A958671CB70FB58-8BDBFFB283","REQ-DC702A958671CB70FB58-5831A23246","REQ-DC702A958671CB70FB58-FA19F47C71","REQ-DC702A958671CB70FB58-R150-01","REQ-DC702A958671CB70FB58-R150-02","REQ-DC702A958671CB70FB58-R160-01","REQ-DC702A958671CB70FB58-R166-01","REQ-DC702A958671CB70FB58-R170-01"]
-test_ids: ["TEST-DC702A958671CB70FB58-9A8163E88B","TEST-DC702A958671CB70FB58-R150-01","TEST-DC702A958671CB70FB58-R150-02","TEST-DC702A958671CB70FB58-R160-01","TEST-DC702A958671CB70FB58-R166-01","TEST-DC702A958671CB70FB58-R170-01"]
+requirement_ids: ["REQ-DC702A958671CB70FB58-074848E0F6","REQ-DC702A958671CB70FB58-2649C12C29","REQ-DC702A958671CB70FB58-39988937F7","REQ-DC702A958671CB70FB58-BBFC16FDE3","REQ-DC702A958671CB70FB58-8BDBFFB283","REQ-DC702A958671CB70FB58-5831A23246","REQ-DC702A958671CB70FB58-FA19F47C71","REQ-DC702A958671CB70FB58-R150-01","REQ-DC702A958671CB70FB58-R150-02","REQ-DC702A958671CB70FB58-R160-01","REQ-DC702A958671CB70FB58-R166-01","REQ-DC702A958671CB70FB58-R170-01","REQ-DC702A958671CB70FB58-R194-01","REQ-DC702A958671CB70FB58-R196-01"]
+test_ids: ["TEST-DC702A958671CB70FB58-9A8163E88B","TEST-DC702A958671CB70FB58-R150-01","TEST-DC702A958671CB70FB58-R150-02","TEST-DC702A958671CB70FB58-R160-01","TEST-DC702A958671CB70FB58-R166-01","TEST-DC702A958671CB70FB58-R170-01","TEST-DC702A958671CB70FB58-R194-01","TEST-DC702A958671CB70FB58-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "aa22fb2a94997923777136c78ba1456d7d88582da7a57c06f682433a3760b83c"
 source_revision: "Rev145"
-coverage_status: "R170 SQL-J1 local scoped design handoff; actual runtime NotRun"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "3b6ab3554196a5d2b98b1dabbbee4bedd39baf44a16867d23e1d85c95a4b8dce"
-paired_requirement_tests: [{"requirement":"REQ-DC702A958671CB70FB58-R150-01","test":"TEST-DC702A958671CB70FB58-R150-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R150-02","test":"TEST-DC702A958671CB70FB58-R150-02","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R160-01","test":"TEST-DC702A958671CB70FB58-R160-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R166-01","test":"TEST-DC702A958671CB70FB58-R166-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R170-01","test":"TEST-DC702A958671CB70FB58-R170-01","status":"NotRun"}]
+prior_msds_document_sha256: "88326f4a1ae4e25eddb0796065506232f2a65ea794821ba7be272b1f6c39d6ac"
+paired_requirement_tests: [{"requirement":"REQ-DC702A958671CB70FB58-R150-01","test":"TEST-DC702A958671CB70FB58-R150-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R150-02","test":"TEST-DC702A958671CB70FB58-R150-02","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R160-01","test":"TEST-DC702A958671CB70FB58-R160-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R166-01","test":"TEST-DC702A958671CB70FB58-R166-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R170-01","test":"TEST-DC702A958671CB70FB58-R170-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R194-01","test":"TEST-DC702A958671CB70FB58-R194-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R196-01","test":"TEST-DC702A958671CB70FB58-R196-01","status":"NotRun"}]
+r194_review: {"disposition":"SDL-K1 local scoped design candidate; existing G1-V paths remain unchanged","remaining_gate":"Owner approval of complete separate SDL-K1-local design scope; actual implementation, resolved build graph and runtime remain NotRun."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure transaction decision-plan fixture pending scope approval. Real lock authority, durable receipts, root transaction/owner lease arbitration and actual resource release stay held."}
 ---
 
 # Ownership
@@ -209,3 +211,38 @@ Controlling design references: [transaction.contract.md](src/transaction.contrac
 **TEST-DC702A958671CB70FB58-R170-01 (NotRun; verifies REQ-DC702A958671CB70FB58-R170-01).** NotRun: compare Q0-only versus explicit join-read selectors; Q0 cannot begin two-role read and does not acquire new cursor capability.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 194 — Scoped design closure
+
+Proposed default-off k1-read-extension requires own q0-read-extension over existing G1-V and forwards Core k1-read-extension via the already approved normal Core dependency. The existing transaction.rs, state.rs and manager.rs roles supply private point proof, state and registration; no new source role, normal dependency or test target. The public carrier is the existing narrow transaction-side generic API to its consumer, never Core private token or parser AST. The candidate does not enable J1, native Get profile changes, scanner, other language or durable fallback. Actual resolved graph and runtime qualification remain separately NotRun.
+
+Controlling design references: [transaction.md](../../docs/implementation/crates/transaction.md) · [138-sdl-k1-exact-key-value-lookup.md](../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [transaction.contract.md](src/transaction.contract.md) · [state.contract.md](src/state.contract.md) · [manager.contract.md](src/manager.contract.md) · [Cargo.toml.contract.md](../samueldb-core/Cargo.toml.contract.md).
+
+**REQ-DC702A958671CB70FB58-R194-01.** Transaction k1-read-extension MUST use only existing selected source paths and existing normal Core edge, and expose a distinct checked point-attempt entry.
+
+**TEST-DC702A958671CB70FB58-R194-01 (NotRun; verifies REQ-DC702A958671CB70FB58-R194-01).** K1-B2: compare candidate selected Transaction units/dependency set against existing q0-read-extension; no parser or Query import, no new unit path. Missing Core point-extension selector leaves no eligible K1 dispatch and no native fallback.
+
+**Design handoff disposition:** SDL-K1 local scoped design candidate; existing G1-V paths remain unchanged.
+
+**Remaining gate:** Owner approval of complete separate SDL-K1-local design scope; actual implementation, resolved build graph and runtime remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+### Proposed isolated tx-plan-v1
+Select only existing lib.rs, deadlock.rs, job_receipts.rs, savepoint.rs rooted at lib.rs; explicit default-off tx-plan-v1; direct normal edges Resource and Error, within existing allowlist, no other package/dev/build/native/proc-macro or target. Resource→Error if selected; Error→none. Existing qualified baseline scopes untouched. No unreviewed opaque authority transfer; independent owner context and safe fallible measured allocation/checks controlling. Native proposed x86_64-unknown-linux-gnu/Rust1.97.1/edition2021/resolver2 baseline, overflow checks, no actual source/build or manifest. Separate pure fixture selector no actual WAL/MVCC/Security/Core/Transaction effects. Existing G1-V and D1C and optional composition untouched.
+
+Controlling design references: [transaction.md](../../docs/implementation/crates/transaction.md) · [lib.contract.md](src/lib.contract.md) · [deadlock.contract.md](src/deadlock.contract.md) · [job_receipts.contract.md](src/job_receipts.contract.md) · [savepoint.contract.md](src/savepoint.contract.md).
+
+**REQ-DC702A958671CB70FB58-R196-01.** tx-plan-v1 MUST select exact named roles and explicitly reviewed normal graph only; broader operational profiles remain separately held.
+
+**TEST-DC702A958671CB70FB58-R196-01 (NotRun; verifies REQ-DC702A958671CB70FB58-R196-01).** tx-plan-v1 graph control: add an unselected owner/runtime edge to actual target; reject selected tuple even if synthetic result matches. Actual graph and tests NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure transaction decision-plan fixture pending scope approval. Real lock authority, durable receipts, root transaction/owner lease arbitration and actual resource release stay held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

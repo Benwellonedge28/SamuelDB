@@ -3,8 +3,8 @@ document_id: "SDB-DOC-DC1725DAF4F86240C57C"
 title: "Contract: crates/languages/samueldb-language-api/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 169
+revision: 6
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-language-api/src/lib.rs"
@@ -15,17 +15,18 @@ parent_contract: "docs/implementation/crates/language-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-DC1725DAF4F86240C57C-7F3E86DD5E","REQ-DC1725DAF4F86240C57C-R153-01","REQ-DC1725DAF4F86240C57C-R153-02","REQ-DC1725DAF4F86240C57C-R168-01","REQ-DC1725DAF4F86240C57C-R169-01"]
-test_ids: ["TEST-DC1725DAF4F86240C57C-822A5B4516","TEST-DC1725DAF4F86240C57C-E2D51FA9E8","TEST-DC1725DAF4F86240C57C-9F9797D6C9","TEST-DC1725DAF4F86240C57C-R153-01","TEST-DC1725DAF4F86240C57C-R153-02","TEST-DC1725DAF4F86240C57C-R168-01","TEST-DC1725DAF4F86240C57C-R169-01"]
+requirement_ids: ["REQ-DC1725DAF4F86240C57C-7F3E86DD5E","REQ-DC1725DAF4F86240C57C-R153-01","REQ-DC1725DAF4F86240C57C-R153-02","REQ-DC1725DAF4F86240C57C-R168-01","REQ-DC1725DAF4F86240C57C-R169-01","REQ-DC1725DAF4F86240C57C-R194-01"]
+test_ids: ["TEST-DC1725DAF4F86240C57C-822A5B4516","TEST-DC1725DAF4F86240C57C-E2D51FA9E8","TEST-DC1725DAF4F86240C57C-9F9797D6C9","TEST-DC1725DAF4F86240C57C-R153-01","TEST-DC1725DAF4F86240C57C-R153-02","TEST-DC1725DAF4F86240C57C-R168-01","TEST-DC1725DAF4F86240C57C-R169-01","TEST-DC1725DAF4F86240C57C-R194-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "2f17bae4ec93206d114966f0a6ee7f5a665cd716973935232661e0e12e73e73e"
 source_revision: "Rev145"
-coverage_status: "R169 SDL-Q0 scoped handoff and independent SQL-J1 boundaries; actual runtime NotRun"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "70d14092f4d7e2dd084e8f1b5f62ac374055160839698a779d171f1a24c899ee"
+prior_msds_document_sha256: "1747e6eca277850968e33d5c5edf314bf88e9c66c5e1256779c59acb8dc1ce6a"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-DC1725DAF4F86240C57C-7F3E86DD5E","TEST-DC1725DAF4F86240C57C-822A5B4516"],"dependency":["TEST-DC1725DAF4F86240C57C-9F9797D6C9"],"verification":["TEST-DC1725DAF4F86240C57C-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-DC1725DAF4F86240C57C-R153-01","test":"TEST-DC1725DAF4F86240C57C-R153-01","status":"NotRun"},{"requirement":"REQ-DC1725DAF4F86240C57C-R153-02","test":"TEST-DC1725DAF4F86240C57C-R153-02","status":"NotRun"},{"requirement":"REQ-DC1725DAF4F86240C57C-R168-01","test":"TEST-DC1725DAF4F86240C57C-R168-01","status":"NotRun"},{"requirement":"REQ-DC1725DAF4F86240C57C-R169-01","test":"TEST-DC1725DAF4F86240C57C-R169-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DC1725DAF4F86240C57C-R153-01","test":"TEST-DC1725DAF4F86240C57C-R153-01","status":"NotRun"},{"requirement":"REQ-DC1725DAF4F86240C57C-R153-02","test":"TEST-DC1725DAF4F86240C57C-R153-02","status":"NotRun"},{"requirement":"REQ-DC1725DAF4F86240C57C-R168-01","test":"TEST-DC1725DAF4F86240C57C-R168-01","status":"NotRun"},{"requirement":"REQ-DC1725DAF4F86240C57C-R169-01","test":"TEST-DC1725DAF4F86240C57C-R169-01","status":"NotRun"},{"requirement":"REQ-DC1725DAF4F86240C57C-R194-01","test":"TEST-DC1725DAF4F86240C57C-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 ---
 
 # Contract: crates/languages/samueldb-language-api/src/lib.rs
@@ -234,3 +235,20 @@ Controlling design references: [106-sdl0-grammar-and-type-rules.md](../../../../
 **TEST-DC1725DAF4F86240C57C-R169-01 (NotRun; verifies REQ-DC1725DAF4F86240C57C-R169-01).** NotRun: Compile-negative consumer attempts to import canonical Value, typed argument box and AST-to-Q0 authority constructor through language-api; none exists. Known inert local read and sanitized diagnostic remain exposed only for nominated cell.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 194 — Scoped design closure
+
+Expose inert point request and diagnostics/accessors only; no model dependency, authority constructors or broader surface activation.
+
+Controlling design references: [language-api.md](../../../../docs/implementation/crates/language-api.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [lookup.contract.md](surface/lookup.contract.md) · [key_lookup.contract.md](../../samueldb-sdl/src/parser/key_lookup.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md).
+
+**REQ-DC1725DAF4F86240C57C-R194-01.** The selected K1 role MUST enforce the stated boundary without authorizing wider execution or duplicate owner release.
+
+**TEST-DC1725DAF4F86240C57C-R194-01 (NotRun; verifies REQ-DC1725DAF4F86240C57C-R194-01).** K1-only neutral graph cannot invoke unqualified document path or import native provider.
+
+**Design handoff disposition:** SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure.
+
+**Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

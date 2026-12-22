@@ -3,8 +3,8 @@ document_id: "SDB-DOC-CCA99A2CDD4E135078C4"
 title: "Contract: crates/languages/samueldb-language-api/src/surface/vector_search.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-language-api/src/surface/vector_search.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/language-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-CCA99A2CDD4E135078C4-R153-01","REQ-CCA99A2CDD4E135078C4-R153-02"]
-test_ids: ["TEST-CCA99A2CDD4E135078C4-8280448FF8","TEST-CCA99A2CDD4E135078C4-3A3E996287","TEST-CCA99A2CDD4E135078C4-R153-01","TEST-CCA99A2CDD4E135078C4-R153-02"]
+requirement_ids: ["REQ-CCA99A2CDD4E135078C4-R153-01","REQ-CCA99A2CDD4E135078C4-R153-02","REQ-CCA99A2CDD4E135078C4-R193-01","REQ-CCA99A2CDD4E135078C4-R195-01","REQ-CCA99A2CDD4E135078C4-R196-01"]
+test_ids: ["TEST-CCA99A2CDD4E135078C4-8280448FF8","TEST-CCA99A2CDD4E135078C4-3A3E996287","TEST-CCA99A2CDD4E135078C4-R153-01","TEST-CCA99A2CDD4E135078C4-R153-02","TEST-CCA99A2CDD4E135078C4-R193-01","TEST-CCA99A2CDD4E135078C4-R195-01","TEST-CCA99A2CDD4E135078C4-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "87052c02472e3e05a2df98716e24aa19cd1be56a344dc2fd94c83a72bfc418a5"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "bc2131ce7c7c21e009795777d711ffc385a5ee2c159a6898ad4f9cfb86bd9191"
+prior_msds_document_sha256: "0f8c2abc8ae199d867c40c291456ff84162ea7aa42b444e0a1640e7ecd5f0b8e"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-CCA99A2CDD4E135078C4-3A3E996287"],"verification":["TEST-CCA99A2CDD4E135078C4-3A3E996287"]}}
-paired_requirement_tests: [{"requirement":"REQ-CCA99A2CDD4E135078C4-R153-01","test":"TEST-CCA99A2CDD4E135078C4-R153-01","status":"NotRun"},{"requirement":"REQ-CCA99A2CDD4E135078C4-R153-02","test":"TEST-CCA99A2CDD4E135078C4-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-CCA99A2CDD4E135078C4-R153-01","test":"TEST-CCA99A2CDD4E135078C4-R153-01","status":"NotRun"},{"requirement":"REQ-CCA99A2CDD4E135078C4-R153-02","test":"TEST-CCA99A2CDD4E135078C4-R153-02","status":"NotRun"},{"requirement":"REQ-CCA99A2CDD4E135078C4-R193-01","test":"TEST-CCA99A2CDD4E135078C4-R193-01","status":"NotRun"},{"requirement":"REQ-CCA99A2CDD4E135078C4-R195-01","test":"TEST-CCA99A2CDD4E135078C4-R195-01","status":"NotRun"},{"requirement":"REQ-CCA99A2CDD4E135078C4-R196-01","test":"TEST-CCA99A2CDD4E135078C4-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"V1 comparator, full eligible scan and result fence"}
+r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
+approved_design_scopes: ["SDL-V1-syntax: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/languages/samueldb-language-api/src/surface/vector_search.rs
@@ -207,3 +210,56 @@ Restricted to the existing language-api owner contract and its selected admitted
 **Open before D4:** Actual Safe Rust implementation, qualified build and execution evidence remain unavailable; no new public type or ABI is selected.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Keep requested k even when zero and preserve explicit squared-distance metric and target slot. Top-k is not a grant and does not waive descriptor or distance-use binding. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [language-api.md](../../../../../docs/implementation/crates/language-api.md) · [132-sdl-v1-exact-vector-profile.md](../../../../../docs/implementation/132-sdl-v1-exact-vector-profile.md) · [52-safe-rust-and-contract-governance.md](../../../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../../../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [423-r092-paired-admission-and-retirement-review.md](../../../../../docs/implementation/423-r092-paired-admission-and-retirement-review.md).
+
+**REQ-CCA99A2CDD4E135078C4-R193-01.** Keep requested k even when zero and preserve explicit squared-distance metric and target slot; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-CCA99A2CDD4E135078C4-R193-01 (NotRun; verifies REQ-CCA99A2CDD4E135078C4-R193-01).** TOP 0 with an incompatible target remains unqualified even when no candidates would be returned.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** V1 comparator, full eligible scan and result fence.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+SDL-V1-syntax: Own only the positively constructible selected inert neutral variant. Retain one relation, vector field, typed target parameter reference, literal nonnegative TOP, explicit L2_SQUARED, optional scalar predicate and projection/distance switch. TOP 0 remains distinct from absence of TOP. No scalar target reuse, vector literal, alternate metric, inference, wildcard or approximation; bind types and shape later. Neutral record preserves edition/profile and original span provenance, cannot carry executable handle; valid artifact produced without owner dispatch.
+
+Specific carrier observation: downstream neutral vector_search variant has explicit grammar tags and original occurrence order, not an AST-owned authority token or inferred bound descriptor.
+
+Controlling design references: [language-api.md](../../../../../docs/implementation/crates/language-api.md) · [132-sdl-v1-exact-vector-profile.md](../../../../../docs/implementation/132-sdl-v1-exact-vector-profile.md) · [106-sdl0-grammar-and-type-rules.md](../../../../../docs/implementation/106-sdl0-grammar-and-type-rules.md) · [105-sdl-foundation-and-workspace.md](../../../../../docs/implementation/105-sdl-foundation-and-workspace.md) · [107-sdl-universal-ir-and-authority.md](../../../../../docs/implementation/107-sdl-universal-ir-and-authority.md) · [Cargo.toml.contract.md](../../../samueldb-sdl/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [vector_search.contract.md](../../../samueldb-sdl/src/parser/vector_search.contract.md).
+
+**REQ-CCA99A2CDD4E135078C4-R195-01.** Neutral variant MUST retain exact syntax discriminants and explicit roles without synthesizing authority or defaults.
+
+**TEST-CCA99A2CDD4E135078C4-R195-01 (NotRun; verifies REQ-CCA99A2CDD4E135078C4-R195-01).** Neutral vector_search carrier: using the complete syntax fixture, inspect exact discriminant, role/field order and span correspondence at the lower-to-neutral boundary, not scanner or parser counts. An injected wrong variant/profile, omitted required neutral field or fabricated authority slot must not be admitted. Shared syntax fixtures: Positive parse SEARCH items NEAREST ON features TO $q USING L2_SQUARED TOP 0 RETURN id WITH DISTANCE; verify the complete neutral discriminant, ordered fields/roles/tagged atoms and full EOF provenance. Independent example SEARCH items NEAREST ON features TO $q USING L2_SQUARED WHERE enabled TOP 10 RETURN id,label WITH DISTANCE; negative SEARCH items NEAREST ON features TO $q USING COSINE TOP 1 RETURN id; append another statement to positive and require no neutral result or effect. Same positive with insufficient final neutral-buffer grant yields refusal and no partial output. NotRun.
+
+**Design handoff disposition:** Narrow positive design candidate pending explicit scope approval; no runtime activation.
+
+**Remaining gate:** Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/languages/samueldb-language-api/src/surface/vector_search.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): SDL-V1-syntax. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [language-api.md](../../../../../docs/implementation/crates/language-api.md) · [343-r050-file-contract-readiness-gate.md](../../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-CCA99A2CDD4E135078C4-R196-01.** Preserve exact approved role crates/languages/samueldb-language-api/src/surface/vector_search.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-CCA99A2CDD4E135078C4-R196-01 (NotRun; verifies REQ-CCA99A2CDD4E135078C4-R196-01).** RV196-APPROVAL: compare exact crates/languages/samueldb-language-api/src/surface/vector_search.contract.md membership and scope SDL-V1-syntax with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

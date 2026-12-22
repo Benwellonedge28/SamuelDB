@@ -3,8 +3,8 @@ document_id: "SDB-DOC-AA7D958442ACEE20DFD6"
 title: "Build contract: crates/samueldb-adaptive/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-adaptive/Cargo.toml"
@@ -15,17 +15,19 @@ parent_contract: "docs/implementation/crates/adaptive.md"
 parent_basis: "owner crate"
 dependencies: ["query","storage-api","governance","observability","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-AA7D958442ACEE20DFD6-074848E0F6","REQ-AA7D958442ACEE20DFD6-2649C12C29","REQ-AA7D958442ACEE20DFD6-39988937F7","REQ-AA7D958442ACEE20DFD6-BBFC16FDE3","REQ-AA7D958442ACEE20DFD6-8BDBFFB283","REQ-AA7D958442ACEE20DFD6-5831A23246","REQ-AA7D958442ACEE20DFD6-FA19F47C71","REQ-AA7D958442ACEE20DFD6-R154-01","REQ-AA7D958442ACEE20DFD6-R154-02"]
-test_ids: ["TEST-AA7D958442ACEE20DFD6-9A8163E88B","TEST-AA7D958442ACEE20DFD6-R154-01","TEST-AA7D958442ACEE20DFD6-R154-02"]
+requirement_ids: ["REQ-AA7D958442ACEE20DFD6-074848E0F6","REQ-AA7D958442ACEE20DFD6-2649C12C29","REQ-AA7D958442ACEE20DFD6-39988937F7","REQ-AA7D958442ACEE20DFD6-BBFC16FDE3","REQ-AA7D958442ACEE20DFD6-8BDBFFB283","REQ-AA7D958442ACEE20DFD6-5831A23246","REQ-AA7D958442ACEE20DFD6-FA19F47C71","REQ-AA7D958442ACEE20DFD6-R154-01","REQ-AA7D958442ACEE20DFD6-R154-02","REQ-AA7D958442ACEE20DFD6-R195-01","REQ-AA7D958442ACEE20DFD6-R196-01"]
+test_ids: ["TEST-AA7D958442ACEE20DFD6-9A8163E88B","TEST-AA7D958442ACEE20DFD6-R154-01","TEST-AA7D958442ACEE20DFD6-R154-02","TEST-AA7D958442ACEE20DFD6-R195-01","TEST-AA7D958442ACEE20DFD6-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "8fdfcc459911938a2c326f7fd6190b2e522a04e014c793055b731cfee07e3cd2"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "33ff1171eb93b7a305668bc2089f1c7e94d8cbd8f2716711f5bbab539cc1afda"
+prior_msds_document_sha256: "90664df82bfc6f52a3fe3b2cbd6b7e76b135afe8aa79486d9503e06d2c1d9a41"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-AA7D958442ACEE20DFD6-074848E0F6","REQ-AA7D958442ACEE20DFD6-2649C12C29"],"requirements":["REQ-AA7D958442ACEE20DFD6-39988937F7","REQ-AA7D958442ACEE20DFD6-BBFC16FDE3"],"dependency":["REQ-AA7D958442ACEE20DFD6-074848E0F6","REQ-AA7D958442ACEE20DFD6-2649C12C29"],"failure":["REQ-AA7D958442ACEE20DFD6-5831A23246","REQ-AA7D958442ACEE20DFD6-FA19F47C71"],"verification":["TEST-AA7D958442ACEE20DFD6-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-AA7D958442ACEE20DFD6-R154-01","test":"TEST-AA7D958442ACEE20DFD6-R154-01","status":"NotRun"},{"requirement":"REQ-AA7D958442ACEE20DFD6-R154-02","test":"TEST-AA7D958442ACEE20DFD6-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-AA7D958442ACEE20DFD6-R154-01","test":"TEST-AA7D958442ACEE20DFD6-R154-01","status":"NotRun"},{"requirement":"REQ-AA7D958442ACEE20DFD6-R154-02","test":"TEST-AA7D958442ACEE20DFD6-R154-02","status":"NotRun"},{"requirement":"REQ-AA7D958442ACEE20DFD6-R195-01","test":"TEST-AA7D958442ACEE20DFD6-R195-01","status":"NotRun"},{"requirement":"REQ-AA7D958442ACEE20DFD6-R196-01","test":"TEST-AA7D958442ACEE20DFD6-R196-01","status":"NotRun"}]
+r195_review: {"disposition":"D4 candidate bounded read-only advisory-local scope; owner approval pending","remaining_gate":"Owner approval of ADVISORY-LOCAL1 exact local synthetic scope. Actual providers, durable telemetry, auth and action/rollback execution require independent owner qualifications; actual graph and Rust acceptance NotRun."}
+r196_review: {"disposition":"New verification-only unit composition proposal; separate approval pending","remaining_gate":"Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun."}
 ---
 
 # Ownership
@@ -183,3 +185,39 @@ Manifest declaration only, not runtime admission. Existing profile and authority
 **Open before D4:** Execute the specific paired fixtures under the named profile and retain independently verified owner/source evidence. Existing runtime acceptance and qualification remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+**ADVISORY-LOCAL1** — first bounded read-only synthetic cohort advisory, proposed default-off selector adaptive-local1. Inputs are complete immutable synthetic evidence fixtures supplied through admitted local caller, not live telemetry, query, storage, governance, registry or authorization provider jobs. Exact scope witness = (fixture source identity, tenant/purpose, metric and unit identities, profile, catalog/policy/topology/meter epochs, window/owner generation); use full identity equality, not display names. Fixture proof is non-authorizing and never substitutes for actual live owner authority. All decision inputs include original current RequestGrant, admitted purpose/current policy snapshot and immutable expected evidence set. Authority/scope/profile/current grant and stop before private inspection, no authority lookup by identifier. Input IDs fixed 16-byte opaque fixture coordinates, generation/window ordinals checked u64 in this synthetic source (exhaustion refuses, no wrap or production identity assignment). Observed count/byte/time metric values u64 only in this local typed meter representation, no imposed business or logical data size cap; source can refuse if actual measurement exceeds representation. Aggregate counts and metric sums checked u128; for this x86_64 target finite input extent is native usize, convert to u64 after proof; product of two u64 fits u128. Signed differences use i128 when both u64; aggregate signed differences only when checked. For exact ratios use (u64 numerator,u64 positive denominator), compare cross products in u128; if terms require larger representation in this cell, return ResourceExhausted or unqualified measurement, never float/truncate. No Numeric edge. Intermediate work/allocations separately charged before use; immutable borrowed inputs, explicit fallible owned copies measured backing with original RetainedTicket and ChargedBuffer; no infallible allocating Clone. Deterministic serial order by predeclared ordinal or exact fixture identity comparison. Retire partial state and settle tickets before refund; final whole advisory result rechecks granted scope/stop, no hidden callback/effect. Private output disposition classes: incomplete evidence (not false), scoped denied/unsupported via existing G1vError semantics, qualified recommendation/measurement/eligibility, never activation. Public registry, persistence, durable episodes, signed receipt, actual trial execution or rollback outside. No external wire format or private data disclosure. Synthetic fixture only.
+
+Exact selected software graph: existing Adaptive lib.rs + all 14 listed existing source roles anomaly, cache_advisor, compression_advisor, controllers, index_advisor, intelligence, observation, partition_advisor, policy, prediction, recommendation, rollback, storage_advisor, workload. Adaptive direct normal edges Resource and Error (both g1-v defaults off); Resource→Error; Error→none. No other allowed ceiling edge selected, dev/build/proc-macro/external none. Existing native x86_64-unknown-linux-gnu edition2021 lib target, private same-module unit fixtures, no new source path or actual manifest. Resource g1-v roles accounting, admission, backpressure (synchronous complete-page only), budget, estimate, lib, reservation, usage; Error g1-v roles diagnostic, error, error_category, error_code, error_context, lib, result; 15+8+7=30 exact roles. No live adapter, owner-action dispatch or consumer needed by this local design. Selector adaptive-local1 is proposed only, no actual manifest; default no active Adaptive feature, no selected live owner edge.
+
+Controlling design references: [adaptive.md](../../docs/implementation/crates/adaptive.md) · [Cargo.toml.contract.md](Cargo.toml.contract.md) · [326-r048-adaptive-contract.md](../../docs/implementation/326-r048-adaptive-contract.md) · [401-r059-adaptive-implementation-handoff.md](../../docs/implementation/401-r059-adaptive-implementation-handoff.md) · [reservation.contract.md](../samueldb-resource/src/reservation.contract.md) · [error_code.contract.md](../samueldb-error/src/error_code.contract.md) · [lib.contract.md](src/lib.contract.md).
+
+**REQ-AA7D958442ACEE20DFD6-R195-01.** Adaptive selected graph MUST contain exact 15+8+7 source roles and direct normal edges only Resource/Error, not additional ceiling edges.
+
+**TEST-AA7D958442ACEE20DFD6-R195-01 (NotRun; verifies REQ-AA7D958442ACEE20DFD6-R195-01).** Compare requested unit graph with actual future selected closure; inclusion of Query/Storage/Observability/Governance fails this cell, even if crate ceiling permits those later. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate bounded read-only advisory-local scope; owner approval pending.
+
+**Remaining gate:** Owner approval of ADVISORY-LOCAL1 exact local synthetic scope. Actual providers, durable telemetry, auth and action/rollback execution require independent owner qualifications; actual graph and Rust acceptance NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New independent private unit source inclusion records, no new Cargo target or dependency; exact owner graph for each previously approved selected semantic feature as in this manifest is preserved in ordinary builds. Each explicit selected unit profile adds only named existing private child test source and retains original inline test fixtures. adaptive-local1: tests/integration/adaptive_shadow_and_rollback.rs from crates/samueldb-adaptive/src/lib.rs; adaptive-local1: tests/integration/forecast_explain_rebuild.rs from crates/samueldb-adaptive/src/prediction.rs; adaptive-local1: tests/integration/physical_adaptation.rs from crates/samueldb-adaptive/src/lib.rs; adaptive-local1: tests/integration/repartitioning_maintenance_and_signals.rs from crates/samueldb-adaptive/src/lib.rs. Never select unrelated features, duplicate same path as separate integration target, or create public export. Actual source/compiler path/cfg role inventory remains separate.
+
+Controlling design references: [adaptive.md](../../docs/implementation/crates/adaptive.md) · [lib.contract.md](src/lib.contract.md) · [prediction.contract.md](src/prediction.contract.md) · [adaptive_shadow_and_rollback.contract.md](../../tests/integration/adaptive_shadow_and_rollback.contract.md) · [forecast_explain_rebuild.contract.md](../../tests/integration/forecast_explain_rebuild.contract.md) · [physical_adaptation.contract.md](../../tests/integration/physical_adaptation.contract.md) · [repartitioning_maintenance_and_signals.contract.md](../../tests/integration/repartitioning_maintenance_and_signals.contract.md).
+
+**REQ-AA7D958442ACEE20DFD6-R196-01.** crates/samueldb-adaptive/Cargo.toml.contract.md MUST compare exact selected owner unit graph plus the named private child paths, with no normal reachability or new target/edge.
+
+**TEST-AA7D958442ACEE20DFD6-R196-01 (NotRun; verifies REQ-AA7D958442ACEE20DFD6-R196-01).** NotRun: select crates/samueldb-adaptive's original ordinary graph for each named selector in the above attachment register; unit-only source(s) tests/integration/adaptive_shadow_and_rollback.rs, tests/integration/forecast_explain_rebuild.rs, tests/integration/physical_adaptation.rs, tests/integration/repartitioning_maintenance_and_signals.rs appear only as child module(s) of crates/samueldb-adaptive/src/lib.rs, crates/samueldb-adaptive/src/prediction.rs, crates/samueldb-adaptive/src/lib.rs, crates/samueldb-adaptive/src/lib.rs. Add tests/integration/adaptive_shadow_and_rollback.rs as a separate external integration target in that same selector and reject duplicate inclusion before running the fixture.
+
+**Design handoff disposition:** New verification-only unit composition proposal; separate approval pending.
+
+**Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-CD1B59D8ECB6649516CD"
 title: "Rust contract: crates/samueldb-config/src/defaults.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-config/src/defaults.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/config.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-CD1B59D8ECB6649516CD-813FFB0E44","REQ-CD1B59D8ECB6649516CD-6D2BA34116","REQ-CD1B59D8ECB6649516CD-R153-01","REQ-CD1B59D8ECB6649516CD-R153-02","REQ-CD1B59D8ECB6649516CD-R165-01"]
-test_ids: ["TEST-CD1B59D8ECB6649516CD-A2E94225D0","TEST-CD1B59D8ECB6649516CD-BD8C88C062","TEST-CD1B59D8ECB6649516CD-3C46EDE415","TEST-CD1B59D8ECB6649516CD-R153-01","TEST-CD1B59D8ECB6649516CD-R153-02","TEST-CD1B59D8ECB6649516CD-R165-01"]
+requirement_ids: ["REQ-CD1B59D8ECB6649516CD-813FFB0E44","REQ-CD1B59D8ECB6649516CD-6D2BA34116","REQ-CD1B59D8ECB6649516CD-R153-01","REQ-CD1B59D8ECB6649516CD-R153-02","REQ-CD1B59D8ECB6649516CD-R165-01","REQ-CD1B59D8ECB6649516CD-R193-01","REQ-CD1B59D8ECB6649516CD-R194-01","REQ-CD1B59D8ECB6649516CD-R195-01","REQ-CD1B59D8ECB6649516CD-R195-02"]
+test_ids: ["TEST-CD1B59D8ECB6649516CD-A2E94225D0","TEST-CD1B59D8ECB6649516CD-BD8C88C062","TEST-CD1B59D8ECB6649516CD-3C46EDE415","TEST-CD1B59D8ECB6649516CD-R153-01","TEST-CD1B59D8ECB6649516CD-R153-02","TEST-CD1B59D8ECB6649516CD-R165-01","TEST-CD1B59D8ECB6649516CD-R193-01","TEST-CD1B59D8ECB6649516CD-R194-01","TEST-CD1B59D8ECB6649516CD-R195-01","TEST-CD1B59D8ECB6649516CD-R195-02"]
 referenced_requirement_ids: ["F02"]
 prior_document_sha256: "140f5602546ffa26e1a41a9642acf3a5a3869398c4fbf5b3bb4b2781c6872d79"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "d23b4b82a832373b985464bed077b9c7adde2b0755ba8a24330ef26fafd4facf"
+prior_msds_document_sha256: "50c305b21af197fd79348980b08eb4645730dadcfd5efa64b0863adccf504ce9"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-CD1B59D8ECB6649516CD-813FFB0E44","REQ-CD1B59D8ECB6649516CD-6D2BA34116"],"dependency":["TEST-CD1B59D8ECB6649516CD-3C46EDE415"],"verification":["TEST-CD1B59D8ECB6649516CD-3C46EDE415"]}}
-paired_requirement_tests: [{"requirement":"REQ-CD1B59D8ECB6649516CD-R153-01","test":"TEST-CD1B59D8ECB6649516CD-R153-01","status":"NotRun"},{"requirement":"REQ-CD1B59D8ECB6649516CD-R153-02","test":"TEST-CD1B59D8ECB6649516CD-R153-02","status":"NotRun"},{"requirement":"REQ-CD1B59D8ECB6649516CD-R165-01","test":"TEST-CD1B59D8ECB6649516CD-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-CD1B59D8ECB6649516CD-R153-01","test":"TEST-CD1B59D8ECB6649516CD-R153-01","status":"NotRun"},{"requirement":"REQ-CD1B59D8ECB6649516CD-R153-02","test":"TEST-CD1B59D8ECB6649516CD-R153-02","status":"NotRun"},{"requirement":"REQ-CD1B59D8ECB6649516CD-R165-01","test":"TEST-CD1B59D8ECB6649516CD-R165-01","status":"NotRun"},{"requirement":"REQ-CD1B59D8ECB6649516CD-R193-01","test":"TEST-CD1B59D8ECB6649516CD-R193-01","status":"NotRun"},{"requirement":"REQ-CD1B59D8ECB6649516CD-R194-01","test":"TEST-CD1B59D8ECB6649516CD-R194-01","status":"NotRun"},{"requirement":"REQ-CD1B59D8ECB6649516CD-R195-01","test":"TEST-CD1B59D8ECB6649516CD-R195-01","status":"NotRun"},{"requirement":"REQ-CD1B59D8ECB6649516CD-R195-02","test":"TEST-CD1B59D8ECB6649516CD-R195-02","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact default registry, revision evolution semantics and activation authorization."}
+r194_review: {"disposition":"CFG0-BUDGET-INSPECT D4 design candidate, owner approval pending; NotRun","remaining_gate":"Owner approval of CFG0-BUDGET-INSPECT design-only scope; actual source/build/runtime evidence NotRun."}
+r195_review: {"disposition":"CFG1-FIXTURE-TRANSITION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+approved_design_scopes: ["CFG0-BUDGET-INSPECT: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-config/src/defaults.rs
@@ -235,3 +239,73 @@ Controlling design references: [Cargo.toml.contract.md](../../../Cargo.toml.cont
 **TEST-CD1B59D8ECB6649516CD-R165-01 (NotRun; verifies REQ-CD1B59D8ECB6649516CD-R165-01).** Proposed NotRun: abstract plain mode3 defaults are combined with an unselected protected flag; refuse unsupported addition without changing current default record.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Resolve defaults by explicit pinned profile and revision; a missing optional value may use an authorized default, but a requested unknown profile has no default substitution. Record applied default source for audit without exposing raw secrets or inferring privileged capability.
+
+Controlling design references: [config.md](../../../docs/implementation/crates/config.md) · [config.contract.md](config.contract.md) · [validation.contract.md](validation.contract.md).
+
+**REQ-CD1B59D8ECB6649516CD-R193-01.** Default expansion must be stable for the pinned registry revision and cannot widen optional profile authority.
+
+**TEST-CD1B59D8ECB6649516CD-R193-01 (NotRun; verifies REQ-CD1B59D8ECB6649516CD-R193-01).** Candidate specifies unknown profile with otherwise valid defaults; no fallback to development and no effective configuration. Same missing field under older approved registry keeps its original default on replay.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact default registry, revision evolution semantics and activation authorization..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+### CFG0BudgetR1 inert seed registry
+
+Own constant table: (EmbeddedDev, CFG0BudgetR1) yields ordered pair DataMemoryBytes=67108864 and ActiveOperationMemoryBytes=16777216, origin Seed for both, no host fact. Profile and registry selectors are distinct closed enums with Unsupported alternatives. Compare both before touching override/host inputs; typed UnsupportedSelector if either unknown. No inference from zero overrides, host capacity, name or another version, and no env/config/credential/registry access. Local function Seed(ProfileSelector,RegistrySelector) -> inert two-field seed | local refusal. Fixed scalar slots, no allocation or conversion/provider. Runtime profiles or third fields excluded; no serialized/public discriminator.
+
+Controlling design references: [config.md](../../../docs/implementation/crates/config.md) · [01-profiles-and-defaults.md](../../../docs/implementation/01-profiles-and-defaults.md) · [367-r054-config-and-readiness-contract.md](../../../docs/implementation/367-r054-config-and-readiness-contract.md) · [config.contract.md](config.contract.md).
+
+**REQ-CD1B59D8ECB6649516CD-R194-01.** Seed MUST be exact, ordered and deterministic; refuse non-selected basis before override processing.
+
+**TEST-CD1B59D8ECB6649516CD-R194-01 (NotRun; verifies REQ-CD1B59D8ECB6649516CD-R194-01).** CFG0-D01 (proposed): exact defaults and Seed labels for EmbeddedDev/CFG0BudgetR1; Unsupported selector with malformed layer still rejects UnsupportedSelector first. Repeat fixture twice; no external calls or byte count changes.
+
+**Design handoff disposition:** CFG0-BUDGET-INSPECT D4 design candidate, owner approval pending; NotRun.
+
+**Remaining gate:** Owner approval of CFG0-BUDGET-INSPECT design-only scope; actual source/build/runtime evidence NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion crates/samueldb-config/src/defaults.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): CFG0-BUDGET-INSPECT. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [config.md](../../../docs/implementation/crates/config.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [config.contract.md](config.contract.md).
+
+**REQ-CD1B59D8ECB6649516CD-R195-01.** Preserve the approved role boundary for CFG0-BUDGET-INSPECT; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-CD1B59D8ECB6649516CD-R195-01 (NotRun; verifies REQ-CD1B59D8ECB6649516CD-R195-01).** RV195-APPROVAL-defaults.contract.md: verify this exact role against Rev194 scope membership CFG0-BUDGET-INSPECT; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+CFG1 retains exact local CFG0BudgetR1 registry defaults without parser supplying omitted values. Complete empty fixture text yields empty deployment map; only defaults owns inherited 67108864/16777216 seed. No reload mutation changes registry seed.
+
+Controlling design references: [config.md](../../../docs/implementation/crates/config.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [loader.contract.md](loader.contract.md) · [reload.contract.md](reload.contract.md).
+
+**REQ-CD1B59D8ECB6649516CD-R195-02.** Defaults MUST remain exact and independent of fixture state or source syntax.
+
+**TEST-CD1B59D8ECB6649516CD-R195-02 (NotRun; verifies REQ-CD1B59D8ECB6649516CD-R195-02).** Empty complete CFG1 text inherits Seed 64MiB/16MiB at suitable caps; after local fixture transition defaults still same; explicit zero never replaced by seed.
+
+**Design handoff disposition:** CFG1-FIXTURE-TRANSITION scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

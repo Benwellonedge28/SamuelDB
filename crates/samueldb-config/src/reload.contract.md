@@ -3,8 +3,8 @@ document_id: "SDB-DOC-646B7F04C9137AE13EC5"
 title: "Rust contract: crates/samueldb-config/src/reload.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-config/src/reload.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/config.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-646B7F04C9137AE13EC5-813FFB0E44","REQ-646B7F04C9137AE13EC5-6D2BA34116","REQ-646B7F04C9137AE13EC5-R152-01","REQ-646B7F04C9137AE13EC5-R152-02"]
-test_ids: ["TEST-646B7F04C9137AE13EC5-A2E94225D0","TEST-646B7F04C9137AE13EC5-045C4D0ACB","TEST-646B7F04C9137AE13EC5-988B5DEC8E","TEST-646B7F04C9137AE13EC5-R152-01","TEST-646B7F04C9137AE13EC5-R152-02"]
+requirement_ids: ["REQ-646B7F04C9137AE13EC5-813FFB0E44","REQ-646B7F04C9137AE13EC5-6D2BA34116","REQ-646B7F04C9137AE13EC5-R152-01","REQ-646B7F04C9137AE13EC5-R152-02","REQ-646B7F04C9137AE13EC5-R193-01","REQ-646B7F04C9137AE13EC5-R195-01","REQ-646B7F04C9137AE13EC5-R196-01"]
+test_ids: ["TEST-646B7F04C9137AE13EC5-A2E94225D0","TEST-646B7F04C9137AE13EC5-045C4D0ACB","TEST-646B7F04C9137AE13EC5-988B5DEC8E","TEST-646B7F04C9137AE13EC5-R152-01","TEST-646B7F04C9137AE13EC5-R152-02","TEST-646B7F04C9137AE13EC5-R193-01","TEST-646B7F04C9137AE13EC5-R195-01","TEST-646B7F04C9137AE13EC5-R196-01"]
 referenced_requirement_ids: ["F02","P099"]
 prior_document_sha256: "e8649b585accec31c49be547fb2f6f65fefcac14f4b8058ab1c3d91227179856"
 source_revision: "Rev145"
-coverage_status: "R152 source-backed review + scoped substantive refinement; D4 pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "23846f47034f12b09e9f77813923700c2332e3914fdf68c58d59f302f1a5c74e"
+prior_msds_document_sha256: "8ec9ac780d94c279c3ed46cfa3d992e183c628294780aba8629dd2d2d98b183c"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-646B7F04C9137AE13EC5-813FFB0E44","REQ-646B7F04C9137AE13EC5-6D2BA34116"],"dependency":["TEST-646B7F04C9137AE13EC5-988B5DEC8E"],"verification":["TEST-646B7F04C9137AE13EC5-988B5DEC8E"]}}
-paired_requirement_tests: [{"requirement":"REQ-646B7F04C9137AE13EC5-R152-01","test":"TEST-646B7F04C9137AE13EC5-R152-01","status":"NotRun"},{"requirement":"REQ-646B7F04C9137AE13EC5-R152-02","test":"TEST-646B7F04C9137AE13EC5-R152-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-646B7F04C9137AE13EC5-R152-01","test":"TEST-646B7F04C9137AE13EC5-R152-01","status":"NotRun"},{"requirement":"REQ-646B7F04C9137AE13EC5-R152-02","test":"TEST-646B7F04C9137AE13EC5-R152-02","status":"NotRun"},{"requirement":"REQ-646B7F04C9137AE13EC5-R193-01","test":"TEST-646B7F04C9137AE13EC5-R193-01","status":"NotRun"},{"requirement":"REQ-646B7F04C9137AE13EC5-R195-01","test":"TEST-646B7F04C9137AE13EC5-R195-01","status":"NotRun"},{"requirement":"REQ-646B7F04C9137AE13EC5-R196-01","test":"TEST-646B7F04C9137AE13EC5-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact immutable snapshot and generation representation, publication/resolve interface."}
+r195_review: {"disposition":"CFG1-FIXTURE-TRANSITION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+approved_design_scopes: ["CFG1-FIXTURE-TRANSITION: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-config/src/reload.rs
@@ -218,3 +221,56 @@ Related controlling paths: [validation.contract.md](validation.contract.md) · [
 **Open before D4:** Exact Rust signature, immutable snapshot layout and concurrent owner publication proof remain implementation evidence requirements; no active runtime support claimed.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Treat the validated next snapshot as immutable pending state carrying expected active generation. Publication changes only the owner generation binding after current proof and admissibility agree; losers release their own staged resources and must not reclaim old readers' snapshot ownership. Explicit outcome resolution precedes a second publication after lost reply.
+
+Controlling design references: [config.md](../../../docs/implementation/crates/config.md) · [config.contract.md](config.contract.md) · [validation.contract.md](validation.contract.md).
+
+**REQ-646B7F04C9137AE13EC5-R193-01.** Concurrent equal-valued reloads remain distinct candidates with one winning expected generation.
+
+**TEST-646B7F04C9137AE13EC5-R193-01 (NotRun; verifies REQ-646B7F04C9137AE13EC5-R193-01).** Candidate X and Y both based on G and yield equal fields; X wins, Y sees stale G, new readers get X, pinned old readers keep G, and Y cleanup never deletes X.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact immutable snapshot and generation representation, publication/resolve interface..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### CFG1-FIXTURE-TRANSITION selected local contract
+
+Own synchronous fixture transition Plan and Apply (private non-clone plan, exact borrowed fixture-instance marker, predecessor generation and report, new complete CFG0 report). Planning pure, no mutation. Apply exclusive &mut state, exact marker provenance via safe pointer equality of simultaneously borrowed distinct non-ZST marker, then compare generation+previous report and checked increment; only then replace fixed scalar report. No clone or reusable effect token; consumed plan only. Refuse stale/foreign/overflow without mutation, prior copied report remains historical. No live ConfigEpoch or external effect.
+
+Controlling design references: [config.md](../../../docs/implementation/crates/config.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [01-profiles-and-defaults.md](../../../docs/implementation/01-profiles-and-defaults.md) · [367-r054-config-and-readiness-contract.md](../../../docs/implementation/367-r054-config-and-readiness-contract.md) · [loader.contract.md](loader.contract.md) · [lib.contract.md](lib.contract.md) · [config.contract.md](config.contract.md) · [defaults.contract.md](defaults.contract.md) · [validation.contract.md](validation.contract.md).
+
+**REQ-646B7F04C9137AE13EC5-R195-01.** Apply MUST consume exact plan and mutate fixture state only once for matching predecessor, with no alias by equal facts.
+
+**TEST-646B7F04C9137AE13EC5-R195-01 (NotRun; verifies REQ-646B7F04C9137AE13EC5-R195-01).** State A generation7 and same-valued B different live markers; plan for A rejected by B; two plans for A from generation7: first ⇒8, second stale, unchanged 8; state at u64::MAX rejects overflow, no new state.
+
+**Design handoff disposition:** CFG1-FIXTURE-TRANSITION scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-config/src/reload.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): CFG1-FIXTURE-TRANSITION. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [config.md](../../../docs/implementation/crates/config.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-646B7F04C9137AE13EC5-R196-01.** Preserve exact approved role crates/samueldb-config/src/reload.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-646B7F04C9137AE13EC5-R196-01 (NotRun; verifies REQ-646B7F04C9137AE13EC5-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-config/src/reload.contract.md membership and scope CFG1-FIXTURE-TRANSITION with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

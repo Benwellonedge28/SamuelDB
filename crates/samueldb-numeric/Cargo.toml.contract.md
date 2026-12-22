@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8D3F267C5B7EDF0E9835"
 title: "Build contract: crates/samueldb-numeric/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 160
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/Cargo.toml"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: ["resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-8D3F267C5B7EDF0E9835-074848E0F6","REQ-8D3F267C5B7EDF0E9835-2649C12C29","REQ-8D3F267C5B7EDF0E9835-39988937F7","REQ-8D3F267C5B7EDF0E9835-BBFC16FDE3","REQ-8D3F267C5B7EDF0E9835-8BDBFFB283","REQ-8D3F267C5B7EDF0E9835-5831A23246","REQ-8D3F267C5B7EDF0E9835-FA19F47C71","REQ-8D3F267C5B7EDF0E9835-R148-01","REQ-8D3F267C5B7EDF0E9835-R148-02","REQ-8D3F267C5B7EDF0E9835-R160-01"]
-test_ids: ["TEST-8D3F267C5B7EDF0E9835-9A8163E88B","TEST-8D3F267C5B7EDF0E9835-R148-01","TEST-8D3F267C5B7EDF0E9835-R148-02","TEST-8D3F267C5B7EDF0E9835-R160-01"]
+requirement_ids: ["REQ-8D3F267C5B7EDF0E9835-074848E0F6","REQ-8D3F267C5B7EDF0E9835-2649C12C29","REQ-8D3F267C5B7EDF0E9835-39988937F7","REQ-8D3F267C5B7EDF0E9835-BBFC16FDE3","REQ-8D3F267C5B7EDF0E9835-8BDBFFB283","REQ-8D3F267C5B7EDF0E9835-5831A23246","REQ-8D3F267C5B7EDF0E9835-FA19F47C71","REQ-8D3F267C5B7EDF0E9835-R148-01","REQ-8D3F267C5B7EDF0E9835-R148-02","REQ-8D3F267C5B7EDF0E9835-R160-01","REQ-8D3F267C5B7EDF0E9835-R194-01","REQ-8D3F267C5B7EDF0E9835-R195-01","REQ-8D3F267C5B7EDF0E9835-R196-01"]
+test_ids: ["TEST-8D3F267C5B7EDF0E9835-9A8163E88B","TEST-8D3F267C5B7EDF0E9835-R148-01","TEST-8D3F267C5B7EDF0E9835-R148-02","TEST-8D3F267C5B7EDF0E9835-R160-01","TEST-8D3F267C5B7EDF0E9835-R194-01","TEST-8D3F267C5B7EDF0E9835-R195-01","TEST-8D3F267C5B7EDF0E9835-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "d61b49c06373a04119f5cdca0ea180cdb30470a3740e2eb76469e65c39bf3b7d"
 source_revision: "Rev145"
-coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c6d365912d4229b377eb1d802820cbf8e4ccdbc91efb7bb11ca69353a60e5d18"
-paired_requirement_tests: [{"requirement":"REQ-8D3F267C5B7EDF0E9835-R148-01","test":"TEST-8D3F267C5B7EDF0E9835-R148-01","status":"NotRun"},{"requirement":"REQ-8D3F267C5B7EDF0E9835-R148-02","test":"TEST-8D3F267C5B7EDF0E9835-R148-02","status":"NotRun"},{"requirement":"REQ-8D3F267C5B7EDF0E9835-R160-01","test":"TEST-8D3F267C5B7EDF0E9835-R160-01","status":"NotRun"}]
+prior_msds_document_sha256: "f7dc65ad16c65828e42e1fbb3104893fd82e0bbc0fa403cb53b0ce4672ee69db"
+paired_requirement_tests: [{"requirement":"REQ-8D3F267C5B7EDF0E9835-R148-01","test":"TEST-8D3F267C5B7EDF0E9835-R148-01","status":"NotRun"},{"requirement":"REQ-8D3F267C5B7EDF0E9835-R148-02","test":"TEST-8D3F267C5B7EDF0E9835-R148-02","status":"NotRun"},{"requirement":"REQ-8D3F267C5B7EDF0E9835-R160-01","test":"TEST-8D3F267C5B7EDF0E9835-R160-01","status":"NotRun"},{"requirement":"REQ-8D3F267C5B7EDF0E9835-R194-01","test":"TEST-8D3F267C5B7EDF0E9835-R194-01","status":"NotRun"},{"requirement":"REQ-8D3F267C5B7EDF0E9835-R195-01","test":"TEST-8D3F267C5B7EDF0E9835-R195-01","status":"NotRun"},{"requirement":"REQ-8D3F267C5B7EDF0E9835-R196-01","test":"TEST-8D3F267C5B7EDF0E9835-R196-01","status":"NotRun"}]
+r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
+r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
+r196_review: {"disposition":"New verification-only unit composition proposal; separate approval pending","remaining_gate":"Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun."}
 ---
 
 # Ownership
@@ -183,3 +186,60 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **TEST-8D3F267C5B7EDF0E9835-R160-01 (NotRun; verifies REQ-8D3F267C5B7EDF0E9835-R160-01).** Proposed NotRun: add numeric→storage-memory under d1c-id1 and compare the selected graph to the recorded set; reject the unexpected edge even if an owner ceiling or another profile admits it.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 194 — Scoped design closure
+
+Three mutually exclusive, separately proposed native mathematical cells: RND-Q1 (private quotient decision), CRAT-LOCAL1 (Numeric-local exact complex rational), IRAT-LOCAL1 (Numeric-local finite rational intervals). No public extension of Types, Query, SDL, SQL, CV1, AP1, persistent storage or default G1-V. Reuse existing private canonical BigInt/BigRational and resource/error-owned types; no foreign FFI, no new file, dependency, provider, code string or wire tag. Owner approval is required for each candidate. Build/runtime NotRun.
+
+Exact selected library cell: inherit existing Rev158 G1-V numeric src roles arithmetic.rs, bigdecimal.rs, bigint.rs, bigrational.rs, comparison.rs, conversion.rs, digit_count.rs, formatting.rs, lib.rs, limb.rs, parsing.rs, precision.rs, sign.rs; append exactly ONE existing leaf (rounding.rs for RND-Q1, complex.rs for CRAT-LOCAL1, interval.rs for IRAT-LOCAL1). Total 14 numeric source roles each. All other optional source files excluded, including other two proposed leaves; ordinary G1-V remains at 13 with all three excluded. Candidate selector names in design only: numeric-rnd-q1, numeric-crat-local1, numeric-irat-local1; each defaults off, implies g1-v in the Numeric target only, rejects joint selection. Numeric direct edges are exactly resource and error, each using existing g1-v, defaults off; no dev/build/proc-macro/external dependency, new target or graph. Reuse existing x86_64-unknown-linux-gnu library target and edition2021; tests in private cfg(test) leaf, no added source path or test target. Actual source and graph not created or observed. Inherited dependency closure: Resource g1-v selects accounting.rs, admission.rs, backpressure.rs (synchronous complete-page admission only), budget.rs, estimate.rs, lib.rs, reservation.rs, usage.rs; excludes priority.rs. Error g1-v selects diagnostic.rs, error.rs, error_category.rs, error_code.rs, error_context.rs, lib.rs, result.rs. Exact normal workspace edges Numeric→Resource, Numeric→Error, Resource→Error; Error→none. Thus 14+8+7=29 existing source roles in each isolated cell (28 inherited, one distinct new Numeric leaf). No host/build/dev/proc-macro/external additions.
+
+One new default-off selector per candidate is specified here as a proposed design change to the manifest contract only. No Cargo.toml, lock or Rust source creation, no toolchain install and no run. Candidate tests remain private unit fixtures selected within the same intended library target; no public CLI or example entry. Rejected graph mismatch is a documentary blocker, not permission to add an edge.
+
+Controlling design references: [numeric.md](../../docs/implementation/crates/numeric.md) · [lib.contract.md](src/lib.contract.md) · [rounding.contract.md](src/rounding.contract.md) · [complex.contract.md](src/complex.contract.md) · [interval.contract.md](src/interval.contract.md) · [lib.contract.md](../samueldb-resource/src/lib.contract.md) · [lib.contract.md](../samueldb-error/src/lib.contract.md) · [Cargo.toml.contract.md](../samueldb-resource/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../samueldb-error/Cargo.toml.contract.md).
+
+**REQ-8D3F267C5B7EDF0E9835-R194-01.** Selected build unit MUST contain baseline 13 plus only the selected leaf; actual selected graph requires native unit/provenance checks independently of design approval.
+
+**TEST-8D3F267C5B7EDF0E9835-R194-01 (NotRun; verifies REQ-8D3F267C5B7EDF0E9835-R194-01).** For RND-Q1 resolve exact desired leaf rounding; inclusion of interval.rs or an index edge fails. CRAT-LOCAL1 and IRAT-LOCAL1 similarly select one leaf. Reject a hidden default feature enabling any candidate in ordinary G1-V.
+
+**Design handoff disposition:** D4 candidate within exact named Numeric-local scope; owner approval pending.
+
+**Remaining gate:** Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Candidate selector matrix: numeric-bf-local1→bigfloat,rounding; numeric-dag-ad-local1→symbolic,expression; numeric-unit-meas-local1→units,measurement_context,interval. Use existing x86_64-unknown-linux-gnu, edition2021, default-off g1-v Numeric baseline 13 source roles (arithmetic, bigdecimal, bigint, bigrational, comparison, conversion, digit_count, formatting, lib, limb, parsing, precision, sign) plus only listed existing optional leaves for this candidate, all other optional siblings cfg-excluded. Numeric→Resource, Numeric→Error; Resource→Error; Error→none, all existing g1-v dependency profiles defaults disabled; no build/dev/proc-macro/external edges or new targets. Resource 8 roles accounting, admission, backpressure (synchronous complete-page only), budget, estimate, lib, reservation, usage; Error 7 diagnostic, error, error_category, error_code, error_context, lib, result. Actual graph and runtime NotRun. Candidate selector defaults off and is mutually exclusive with other optional Numeric cells; selecting a shared leaf privately inside this candidate does not enable a prior approved selector or broaden another cell. Private fixture and kernel exposure only; public G1-V surface unchanged. Source/manifest not created.
+
+Manifest contract owner: match exact default-off selector, source-target and direct/transitive closure; no actual manifest, source, install or lock change. Actual compile feature closure remains NotRun.
+
+Controlling design references: [numeric.md](../../docs/implementation/crates/numeric.md) · [bigfloat.contract.md](src/bigfloat.contract.md) · [symbolic.contract.md](src/symbolic.contract.md) · [expression.contract.md](src/expression.contract.md) · [units.contract.md](src/units.contract.md) · [measurement_context.contract.md](src/measurement_context.contract.md).
+
+**REQ-8D3F267C5B7EDF0E9835-R195-01.** New selector MUST be separately admitted, only selected modules compiled, and default/public surface remains unchanged.
+
+**TEST-8D3F267C5B7EDF0E9835-R195-01 (NotRun; verifies REQ-8D3F267C5B7EDF0E9835-R195-01).** Review three exact proposed native selectors: numeric-bf-local1 adds only bigfloat+rounding; numeric-dag-ad-local1 only symbolic+expression; numeric-unit-meas-local1 only units+measurement_context+interval. Reject a Numeric→Types edge, unexpected complex leaf or joint selectors. Actual graph observation NotRun.
+
+**Design handoff disposition:** D4 candidate scoped as specified; owner approval pending.
+
+**Remaining gate:** Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New independent private unit source inclusion records, no new Cargo target or dependency; exact owner graph for each previously approved selected semantic feature as in this manifest is preserved in ordinary builds. Each explicit selected unit profile adds only named existing private child test source and retains original inline test fixtures. numeric-unit-meas-local1: tests/integration/exact_intervals_and_units.rs from crates/samueldb-numeric/src/measurement_context.rs; numeric-unit-meas-local1: tests/integration/exact_units_and_comparison.rs from crates/samueldb-numeric/src/units.rs; numeric-crat-local1: tests/integration/numeric_extended_profiles.rs from crates/samueldb-numeric/src/complex.rs; numeric-dag-ad-local1: tests/integration/rounded_symbolic_and_ad.rs from crates/samueldb-numeric/src/expression.rs. Never select unrelated features, duplicate same path as separate integration target, or create public export. Actual source/compiler path/cfg role inventory remains separate.
+
+Controlling design references: [numeric.md](../../docs/implementation/crates/numeric.md) · [measurement_context.contract.md](src/measurement_context.contract.md) · [units.contract.md](src/units.contract.md) · [complex.contract.md](src/complex.contract.md) · [expression.contract.md](src/expression.contract.md) · [exact_intervals_and_units.contract.md](../../tests/integration/exact_intervals_and_units.contract.md) · [exact_units_and_comparison.contract.md](../../tests/integration/exact_units_and_comparison.contract.md) · [numeric_extended_profiles.contract.md](../../tests/integration/numeric_extended_profiles.contract.md) · [rounded_symbolic_and_ad.contract.md](../../tests/integration/rounded_symbolic_and_ad.contract.md).
+
+**REQ-8D3F267C5B7EDF0E9835-R196-01.** crates/samueldb-numeric/Cargo.toml.contract.md MUST compare exact selected owner unit graph plus the named private child paths, with no normal reachability or new target/edge.
+
+**TEST-8D3F267C5B7EDF0E9835-R196-01 (NotRun; verifies REQ-8D3F267C5B7EDF0E9835-R196-01).** NotRun: select crates/samueldb-numeric's original ordinary graph for each named selector in the above attachment register; unit-only source(s) tests/integration/exact_intervals_and_units.rs, tests/integration/exact_units_and_comparison.rs, tests/integration/numeric_extended_profiles.rs, tests/integration/rounded_symbolic_and_ad.rs appear only as child module(s) of crates/samueldb-numeric/src/measurement_context.rs, crates/samueldb-numeric/src/units.rs, crates/samueldb-numeric/src/complex.rs, crates/samueldb-numeric/src/expression.rs. Add tests/integration/exact_intervals_and_units.rs as a separate external integration target in that same selector and reject duplicate inclusion before running the fixture.
+
+**Design handoff disposition:** New verification-only unit composition proposal; separate approval pending.
+
+**Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

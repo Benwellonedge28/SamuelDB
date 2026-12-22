@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B31BDA00EF1AC3BDC445"
 title: "Rust contract: crates/samueldb-storage-btree/src/tree.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-btree/src/tree.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/storage-btree.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B31BDA00EF1AC3BDC445-813FFB0E44","REQ-B31BDA00EF1AC3BDC445-6D2BA34116","REQ-B31BDA00EF1AC3BDC445-R153-01","REQ-B31BDA00EF1AC3BDC445-R153-02"]
-test_ids: ["TEST-B31BDA00EF1AC3BDC445-A2E94225D0","TEST-B31BDA00EF1AC3BDC445-FEAEA5B23F","TEST-B31BDA00EF1AC3BDC445-83E15902D6","TEST-B31BDA00EF1AC3BDC445-R153-01","TEST-B31BDA00EF1AC3BDC445-R153-02"]
+requirement_ids: ["REQ-B31BDA00EF1AC3BDC445-813FFB0E44","REQ-B31BDA00EF1AC3BDC445-6D2BA34116","REQ-B31BDA00EF1AC3BDC445-R153-01","REQ-B31BDA00EF1AC3BDC445-R153-02","REQ-B31BDA00EF1AC3BDC445-R193-01","REQ-B31BDA00EF1AC3BDC445-R195-01","REQ-B31BDA00EF1AC3BDC445-R196-01"]
+test_ids: ["TEST-B31BDA00EF1AC3BDC445-A2E94225D0","TEST-B31BDA00EF1AC3BDC445-FEAEA5B23F","TEST-B31BDA00EF1AC3BDC445-83E15902D6","TEST-B31BDA00EF1AC3BDC445-R153-01","TEST-B31BDA00EF1AC3BDC445-R153-02","TEST-B31BDA00EF1AC3BDC445-R193-01","TEST-B31BDA00EF1AC3BDC445-R195-01","TEST-B31BDA00EF1AC3BDC445-R196-01"]
 referenced_requirement_ids: ["F48"]
 prior_document_sha256: "dbf0684a34da6ec8674c9a72d4784f23ed270384e2e6c25f2a3837903aeb8d0c"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "9fd934876b821f4a0c8d67e814ab44ba74e600a26dd65296519e1fde320f61b6"
+prior_msds_document_sha256: "1c29b25f17f7e36022a790eed2a612bc44774585328832a7c753a22ac855675e"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-B31BDA00EF1AC3BDC445-813FFB0E44","REQ-B31BDA00EF1AC3BDC445-6D2BA34116"],"dependency":["TEST-B31BDA00EF1AC3BDC445-83E15902D6"],"verification":["TEST-B31BDA00EF1AC3BDC445-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-B31BDA00EF1AC3BDC445-R153-01","test":"TEST-B31BDA00EF1AC3BDC445-R153-01","status":"NotRun"},{"requirement":"REQ-B31BDA00EF1AC3BDC445-R153-02","test":"TEST-B31BDA00EF1AC3BDC445-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B31BDA00EF1AC3BDC445-R153-01","test":"TEST-B31BDA00EF1AC3BDC445-R153-01","status":"NotRun"},{"requirement":"REQ-B31BDA00EF1AC3BDC445-R153-02","test":"TEST-B31BDA00EF1AC3BDC445-R153-02","status":"NotRun"},{"requirement":"REQ-B31BDA00EF1AC3BDC445-R193-01","test":"TEST-B31BDA00EF1AC3BDC445-R193-01","status":"NotRun"},{"requirement":"REQ-B31BDA00EF1AC3BDC445-R195-01","test":"TEST-B31BDA00EF1AC3BDC445-R195-01","status":"NotRun"},{"requirement":"REQ-B31BDA00EF1AC3BDC445-R196-01","test":"TEST-B31BDA00EF1AC3BDC445-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Separate B-tree provider profile requires exact comparator/layout/codec, source and dependency selection, and owner publication/visibility authority; no baseline activation."}
+r195_review: {"disposition":"Scoped pure reference design candidate; no durable/provider authority","remaining_gate":"Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed."}
+approved_design_scopes: ["BT-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-storage-btree/src/tree.rs
@@ -222,3 +225,55 @@ Qualified existing storage profile only; physical readiness or publication is no
 **Open before D4:** Exact source interfaces, dependency activation, codec/format qualification, and runtime evidence remain unimplemented or unverified; this does not activate the profile.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Construct copy-on-write candidate privately from exact pinned predecessor and owner-supplied edits. Require complete validated candidate root/node proofs and current predecessor comparison for publication. Before cleanup of losing candidate, distinguish definite refusal from unknown selection: unknown retains both old and proposed root protections. Read visibility stays at its original pinned root.
+
+Controlling design references: [storage-btree.md](../../../docs/implementation/crates/storage-btree.md) · [14-storage-provider-qualification.md](../../../docs/implementation/14-storage-provider-qualification.md) · [node.contract.md](node.contract.md) · [cursor.contract.md](cursor.contract.md) · [free_space.contract.md](../../samueldb-storage-native/src/free_space.contract.md).
+
+**REQ-B31BDA00EF1AC3BDC445-R193-01.** Tree MUST retain predecessor/candidate protection and resolve original publication attempt before either retry or reclaim after lost selection reply.
+
+**TEST-B31BDA00EF1AC3BDC445-R193-01 (NotRun; verifies REQ-B31BDA00EF1AC3BDC445-R193-01).** Build candidate R2 from R1, lose root-selection reply. Restart and try to reclaim R1 or submit R3; block until exact R2 outcome resolves. Old pinned cursor remains at R1; no double selection.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Separate B-tree provider profile requires exact comparator/layout/codec, source and dependency selection, and owner publication/visibility authority; no baseline activation..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### BT-V1 immutable edit/reference build
+Input is validated old tree or explicit empty candidate source, original live scope-bound owner, independent next generation identity from fixture caller and one finite batch of strictly increasing unique key edits (Put(key,value) or Delete(key)); generation must be newer than predecessor and already admitted under caller fixture, no autonomous durable ID issue. Delete absent key is deterministic no-op; put replaces equal key; no duplicate edit keys; empty edit may rebuild private equivalent candidate at fresh generation, no durable publication. Read old verified leaf prefix in ascending key order; merge old row and edit cursors: old smaller retain/advance, edit smaller emit Put or ignore Delete/advance, equal emit Put or omit/advance both; drain remainder. Exact distinct output cardinality T counted by checked pass, second pass identical immutable inputs fills private admitted vector of T records (actual capacity paid, no growth). Hold old tree/pins and edit backing throughout. New tree owns all pages separately; full COW rebuild is first deterministic equivalent of split/merge, not in-place partial update, no sharing between generations. For T=0 one empty leaf. Otherwise partition T rows into g=ceil(T/K) = T//K + indicator(T%K≠0); group sizes q=T//g, first rem=T%g groups q+1, rest q. No zero group, ≤K; append leaves left-to-right, ordinal from 0. For any current level N>1 partition ordered child list by same rule g=ceil(N/K), each group contains at least two (K≥3 and N≥2) and ≤K. Emit parents left-to-right with first key and child ordinal; repeat while >1, strictly decreasing level count. Root last. Precompute checked level counts, page counts and exact frame-byte totals by group counts before allocation; all preheld capacity measured actual. Validate candidate via node proof. Budget stop leaves no usable candidate; release only candidate-specific backing, predecessor remains unchanged. No partial root selection, private candidate result doesn't confer logical mutation or commit. Time O(T+edits+old entries+pages) including fixed two-pass count/fill and build, checked resource work per observation/record/page. Mutable staging only within owner and never appears to cursor.
+
+Controlling design references: [storage-btree.md](../../../docs/implementation/crates/storage-btree.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [14-storage-provider-qualification.md](../../../docs/implementation/14-storage-provider-qualification.md) · [node.contract.md](node.contract.md) · [page.contract.md](page.contract.md) · [cursor.contract.md](cursor.contract.md).
+
+**REQ-B31BDA00EF1AC3BDC445-R195-01.** BT-V1 tree MUST deterministically create a separate complete validated generation from original authorized rows and unique sorted edits, with balanced grouping and no partial predecessor mutation.
+
+**TEST-B31BDA00EF1AC3BDC445-R195-01 (NotRun; verifies REQ-B31BDA00EF1AC3BDC445-R195-01).** BT-03: K3 original (1,10),(3,30),(5,50); edits Put2=20,Delete3,Put5=55,Put6=60. New rows (1,10),(2,20),(5,55),(6,60), leaves2+2 and root count2 at ordinal2. Old range unchanged. Deny when second leaf backing not admitted, no candidate. Empty output one empty root. NotRun.
+
+**Design handoff disposition:** Scoped pure reference design candidate; no durable/provider authority.
+
+**Remaining gate:** Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-storage-btree/src/tree.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): BT-V1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [storage-btree.md](../../../docs/implementation/crates/storage-btree.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-B31BDA00EF1AC3BDC445-R196-01.** Preserve exact approved role crates/samueldb-storage-btree/src/tree.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-B31BDA00EF1AC3BDC445-R196-01 (NotRun; verifies REQ-B31BDA00EF1AC3BDC445-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-storage-btree/src/tree.contract.md membership and scope BT-V1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

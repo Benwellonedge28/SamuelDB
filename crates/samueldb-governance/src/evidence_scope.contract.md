@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3B3E8E2E542ABC36C22D"
 title: "Rust contract: crates/samueldb-governance/src/evidence_scope.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 173
+revision: 10
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-governance/src/evidence_scope.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/governance.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3B3E8E2E542ABC36C22D-813FFB0E44","REQ-3B3E8E2E542ABC36C22D-6D2BA34116","REQ-3B3E8E2E542ABC36C22D-R153-01","REQ-3B3E8E2E542ABC36C22D-R153-02","REQ-3B3E8E2E542ABC36C22D-R162-01","REQ-3B3E8E2E542ABC36C22D-R163-01","REQ-3B3E8E2E542ABC36C22D-R165-01","REQ-3B3E8E2E542ABC36C22D-R173-01"]
-test_ids: ["TEST-3B3E8E2E542ABC36C22D-A2E94225D0","TEST-3B3E8E2E542ABC36C22D-A7E75369AE","TEST-3B3E8E2E542ABC36C22D-73CFC5ACB1","TEST-3B3E8E2E542ABC36C22D-R153-01","TEST-3B3E8E2E542ABC36C22D-R153-02","TEST-3B3E8E2E542ABC36C22D-R162-01","TEST-3B3E8E2E542ABC36C22D-R163-01","TEST-3B3E8E2E542ABC36C22D-R165-01","TEST-3B3E8E2E542ABC36C22D-R173-01"]
+requirement_ids: ["REQ-3B3E8E2E542ABC36C22D-813FFB0E44","REQ-3B3E8E2E542ABC36C22D-6D2BA34116","REQ-3B3E8E2E542ABC36C22D-R153-01","REQ-3B3E8E2E542ABC36C22D-R153-02","REQ-3B3E8E2E542ABC36C22D-R162-01","REQ-3B3E8E2E542ABC36C22D-R163-01","REQ-3B3E8E2E542ABC36C22D-R165-01","REQ-3B3E8E2E542ABC36C22D-R173-01","REQ-3B3E8E2E542ABC36C22D-R193-01","REQ-3B3E8E2E542ABC36C22D-R195-01","REQ-3B3E8E2E542ABC36C22D-R196-01"]
+test_ids: ["TEST-3B3E8E2E542ABC36C22D-A2E94225D0","TEST-3B3E8E2E542ABC36C22D-A7E75369AE","TEST-3B3E8E2E542ABC36C22D-73CFC5ACB1","TEST-3B3E8E2E542ABC36C22D-R153-01","TEST-3B3E8E2E542ABC36C22D-R153-02","TEST-3B3E8E2E542ABC36C22D-R162-01","TEST-3B3E8E2E542ABC36C22D-R163-01","TEST-3B3E8E2E542ABC36C22D-R165-01","TEST-3B3E8E2E542ABC36C22D-R173-01","TEST-3B3E8E2E542ABC36C22D-R193-01","TEST-3B3E8E2E542ABC36C22D-R195-01","TEST-3B3E8E2E542ABC36C22D-R196-01"]
 referenced_requirement_ids: ["F66","F70","P099"]
 prior_document_sha256: "813ec8216e2d307ab41bdc8995ed7d7fc63a6b96bf68b85d32f7c71ea4183c9e"
 source_revision: "Rev145"
-coverage_status: "R173 AP1 structural verification and closed-scope evidence; exact wire/build registry held"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "fb7fadf47a87bbec86e20129cdb04d6cb35314e86cffdd531235e2cf11729b41"
+prior_msds_document_sha256: "0c3283af1722946e3e41947da75d28e279633e87c889275aa714a863a5ea084b"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-3B3E8E2E542ABC36C22D-813FFB0E44","REQ-3B3E8E2E542ABC36C22D-6D2BA34116"],"dependency":["TEST-3B3E8E2E542ABC36C22D-73CFC5ACB1"],"verification":["TEST-3B3E8E2E542ABC36C22D-73CFC5ACB1"]}}
-paired_requirement_tests: [{"requirement":"REQ-3B3E8E2E542ABC36C22D-R153-01","test":"TEST-3B3E8E2E542ABC36C22D-R153-01","status":"NotRun"},{"requirement":"REQ-3B3E8E2E542ABC36C22D-R153-02","test":"TEST-3B3E8E2E542ABC36C22D-R153-02","status":"NotRun"},{"requirement":"REQ-3B3E8E2E542ABC36C22D-R162-01","test":"TEST-3B3E8E2E542ABC36C22D-R162-01","status":"NotRun"},{"requirement":"REQ-3B3E8E2E542ABC36C22D-R163-01","test":"TEST-3B3E8E2E542ABC36C22D-R163-01","status":"NotRun"},{"requirement":"REQ-3B3E8E2E542ABC36C22D-R165-01","test":"TEST-3B3E8E2E542ABC36C22D-R165-01","status":"NotRun"},{"requirement":"REQ-3B3E8E2E542ABC36C22D-R173-01","test":"TEST-3B3E8E2E542ABC36C22D-R173-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3B3E8E2E542ABC36C22D-R153-01","test":"TEST-3B3E8E2E542ABC36C22D-R153-01","status":"NotRun"},{"requirement":"REQ-3B3E8E2E542ABC36C22D-R153-02","test":"TEST-3B3E8E2E542ABC36C22D-R153-02","status":"NotRun"},{"requirement":"REQ-3B3E8E2E542ABC36C22D-R162-01","test":"TEST-3B3E8E2E542ABC36C22D-R162-01","status":"NotRun"},{"requirement":"REQ-3B3E8E2E542ABC36C22D-R163-01","test":"TEST-3B3E8E2E542ABC36C22D-R163-01","status":"NotRun"},{"requirement":"REQ-3B3E8E2E542ABC36C22D-R165-01","test":"TEST-3B3E8E2E542ABC36C22D-R165-01","status":"NotRun"},{"requirement":"REQ-3B3E8E2E542ABC36C22D-R173-01","test":"TEST-3B3E8E2E542ABC36C22D-R173-01","status":"NotRun"},{"requirement":"REQ-3B3E8E2E542ABC36C22D-R193-01","test":"TEST-3B3E8E2E542ABC36C22D-R193-01","status":"NotRun"},{"requirement":"REQ-3B3E8E2E542ABC36C22D-R195-01","test":"TEST-3B3E8E2E542ABC36C22D-R195-01","status":"NotRun"},{"requirement":"REQ-3B3E8E2E542ABC36C22D-R196-01","test":"TEST-3B3E8E2E542ABC36C22D-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact evidence-scope view type and publication fence/allowed metadata schema."}
+r195_review: {"disposition":"GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+approved_design_scopes: ["GOV0-EVIDENCE: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-governance/src/evidence_scope.rs
@@ -297,3 +300,56 @@ Controlling design references: [25-independent-archive-reader.md](../../../docs/
 **TEST-3B3E8E2E542ABC36C22D-R173-01 (NotRun; verifies REQ-3B3E8E2E542ABC36C22D-R173-01).** NotRun: A tenant-scoped reviewer inspects a closed package with a claimed foreign object in a manifest. Report only permitted local inspection status without foreign ObjectID, count, receipt or freshness claim.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Represent a report scope as authorized audience, selected cut, source identity and permitted observation dimensions; independently project each report field before size/accounting and publication. Private structural observations beyond the cut remain private and cannot reveal omitted identifiers or missing-count metadata.
+
+Controlling design references: [governance.md](../../../docs/implementation/crates/governance.md) · [provenance.contract.md](provenance.contract.md) · [privacy.contract.md](../../samueldb-security/src/privacy.contract.md).
+
+**REQ-3B3E8E2E542ABC36C22D-R193-01.** Evidence completeness within one scope cannot authorize reporting outside its cut or audience.
+
+**TEST-3B3E8E2E542ABC36C22D-R193-01 (NotRun; verifies REQ-3B3E8E2E542ABC36C22D-R193-01).** Inspect full private archive containing later record R; authorized report through earlier cut omits R, its count/name and apparent absence; compare report with fixture containing no later record.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact evidence-scope view type and publication fence/allowed metadata schema..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### GOV0-EVIDENCE selected local contract
+
+Own basis matching and authorized synthetic projection mask over four fixed booleans (classification knowledge, provenance verification, quality observation, route completeness). Both source membership and observation kind must be explicitly selected; unselected facts yield None, selected unknown remains Some(Unknown). Exact cut check required before projection, no later identifiers or counts, no dynamic output. This fixture policy is no release authorization.
+
+Controlling design references: [governance.md](../../../docs/implementation/crates/governance.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [15-adaptive-governance-and-integrity.md](../../../docs/implementation/15-adaptive-governance-and-integrity.md) · [284-p046-retention-and-hold.md](../../../docs/implementation/284-p046-retention-and-hold.md) · [276-p029-geo-placement-enforcement.md](../../../docs/implementation/276-p029-geo-placement-enforcement.md) · [309-governance-publication-fence-reconciliation.md](../../../docs/implementation/309-governance-publication-fence-reconciliation.md) · [classification.contract.md](classification.contract.md) · [lineage.contract.md](lineage.contract.md) · [provenance.contract.md](provenance.contract.md) · [quality.contract.md](quality.contract.md) · [residency.contract.md](residency.contract.md) · [retention.contract.md](retention.contract.md) · [lib.contract.md](lib.contract.md).
+
+**REQ-3B3E8E2E542ABC36C22D-R195-01.** Projection MUST distinguish withheld from selected unknown and refuse changed basis.
+
+**TEST-3B3E8E2E542ABC36C22D-R195-01 (NotRun; verifies REQ-3B3E8E2E542ABC36C22D-R195-01).** Mask selects classification and quality only; lineage/provenance/route facts None; quality selected Unknown ⇒ Some(Unknown), not false. Change cut ⇒ BasisMismatch, no output.
+
+**Design handoff disposition:** GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-governance/src/evidence_scope.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): GOV0-EVIDENCE. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [governance.md](../../../docs/implementation/crates/governance.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-3B3E8E2E542ABC36C22D-R196-01.** Preserve exact approved role crates/samueldb-governance/src/evidence_scope.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-3B3E8E2E542ABC36C22D-R196-01 (NotRun; verifies REQ-3B3E8E2E542ABC36C22D-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-governance/src/evidence_scope.contract.md membership and scope GOV0-EVIDENCE with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

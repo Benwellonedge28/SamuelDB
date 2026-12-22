@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C87D980E44B5D1AB30B0"
 title: "Typed media selectors, extraction and derived lineage"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/155-multimodal-selectors-and-derived-lineage"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: []
+requirement_ids: ["REQ-C87D980E44B5D1AB30B0-R195-01"]
+test_ids: ["TEST-C87D980E44B5D1AB30B0-R195-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "b097c4030eb815e54847c42950f1449d5d62db6a1f943e4e4dadd9b24647e77e"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "77e2024b169fc74313e1a114af0b57cff8e9e389d8dd0ffd103dacfdf9a71ed8"
+prior_msds_document_sha256: "ba5967b723cae6a00614997530ba19b67fa21db3b3ccad027d7bd163b399575c"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
+paired_requirement_tests: [{"requirement":"REQ-C87D980E44B5D1AB30B0-R195-01","test":"TEST-C87D980E44B5D1AB30B0-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification","remaining_gate":"Explicit approval of exact MODEL-MEDIA1-range-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
 ---
 
 # Typed media selectors, extraction and derived lineage
@@ -111,3 +113,24 @@ Open evidence-location review: interface, requirements, dependency, failure, ver
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+Pure finite typed fixture operation, no actual authenticated database/view, catalog discovery, storage, provider, clock access, source mutation, transaction, durable receipt or output authority. Caller supplies a fully owned immutable fixture, explicit compatible descriptor/provenance and bounded work/retention grant; any scope evidence herein identifies only fixture origin, never authenticates live data. Check exact typed identities and checked host indexing; all backing/scratch allocations fallible and charged under original Resource custody via Core; no new allocator or direct dependency. Work exhaustion or malformed input discards private result; no partial output or guessed absence. Keep immutable source intact. No serialized ABI/physical layout. Actual implementation and runtime acceptance NotRun.
+
+Fully supplied immutable synthetic media descriptor tuple: scoped typed AssetID, RevisionID, declared original byte length nonnegative exact integer, original digest descriptor (opaque declared fact, not proof of actual content/authentication), representation kind/provenance version and complete supplied asset revision-link set. Validate typed identities and single asset membership, unique revisions, optional current must refer to same supplied set; no cross-scope equality by digest or label. Original Bytes selector only in first subcell, target exact revision and source coordinate identity. Accept integer bounds 0<=start<=end<=declared length, empty allowed per original-byte profile, compare exact before any host conversion or arithmetic. Return immutable checked range descriptor (RevisionID,start,end,original byte coordinate version), not bytes, decoded facts or authenticated digest; length=end-start via exact arithmetic owner, no allocation proportional to range. Other selector kinds, annotations, OCR, render, lineage and actual original byte range proof remain held. Identical bytes/digest in two assets do not identify rights or membership; no source storage or content locator. No implicit latest or auto-rebind to another revision.
+
+Existing G1-V native Model thirteen library roles and 73 exact transitive dependency roles from approved SDL-K1-local retained. Add only the selected Model source positions media/asset.rs, media/revision.rs, media/selector.rs, media/mod.rs under separate default-off model-media1-range-pure selector. Model normal edges types/schema/catalog/core/error unchanged; original G1-V dependency profiles only, no new package, target, dev/build edge, direct numeric, Query/Transaction/provider/storage. No other optional model branch activated. Exact role list in scope register; actual resolved build NotRun.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../crates/samueldb-model/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-model/src/lib.contract.md) · [asset.contract.md](../../crates/samueldb-model/src/media/asset.contract.md) · [revision.contract.md](../../crates/samueldb-model/src/media/revision.contract.md) · [selector.contract.md](../../crates/samueldb-model/src/media/selector.contract.md) · [mod.contract.md](../../crates/samueldb-model/src/media/mod.contract.md) · [153-multimodal-model-and-authority.md](153-multimodal-model-and-authority.md) · [156-sdl-media1-authorized-asset-reads.md](156-sdl-media1-authorized-asset-reads.md).
+
+**REQ-C87D980E44B5D1AB30B0-R195-01.** The MODEL-MEDIA1-range-pure scope MUST implement the exact positive fixture algorithm, preserve typed context and expose no unqualified database or mutation result.
+
+**TEST-C87D980E44B5D1AB30B0-R195-01 (NotRun; verifies REQ-C87D980E44B5D1AB30B0-R195-01).** Fixture asset A contains revision R1 original length 5 digest D and R2 length 6 digest E; validate explicit R1 range [1,4) length 3 and [5,5) length 0. R2 or unrelated asset B with same D cannot satisfy an R1 selector. [4,6) on R1 fails, no alternate bytes or digest trust claim. Governing acceptance compares complete typed artifact and all authority/resource negatives; actual tests NotRun.
+
+**Design handoff disposition:** Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification.
+
+**Remaining gate:** Explicit approval of exact MODEL-MEDIA1-range-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

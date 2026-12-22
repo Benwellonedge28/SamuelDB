@@ -3,8 +3,8 @@ document_id: "SDB-DOC-587B1CE75825A5054B94"
 title: "Implementation contract: samueldb-cli"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-assessed"
 component: "cli"
@@ -15,17 +15,19 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["client","core","config","backup","migration","observability","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-587B1CE75825A5054B94-R154-01","REQ-587B1CE75825A5054B94-R154-02"]
-test_ids: ["TEST-587B1CE75825A5054B94-EFF5EF978D","TEST-587B1CE75825A5054B94-R154-01","TEST-587B1CE75825A5054B94-R154-02"]
+requirement_ids: ["REQ-587B1CE75825A5054B94-R154-01","REQ-587B1CE75825A5054B94-R154-02","REQ-587B1CE75825A5054B94-R195-01","REQ-587B1CE75825A5054B94-R196-01"]
+test_ids: ["TEST-587B1CE75825A5054B94-EFF5EF978D","TEST-587B1CE75825A5054B94-R154-01","TEST-587B1CE75825A5054B94-R154-02","TEST-587B1CE75825A5054B94-R195-01","TEST-587B1CE75825A5054B94-R196-01"]
 referenced_requirement_ids: ["F20","F26","F55","F58"]
 prior_document_sha256: "3d72827b0702373937924f8a913d1f4690884ba06c76e0cd3ebfce4635e429fd"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "b4a3a548df39e4dc4635f69340bccb37db41cebd68cee97ec1bde67a83fe8e70"
+prior_msds_document_sha256: "3d925906594ebacb0c19077c294b5fd75f1d49cc547a4b8a71977e3e05ddca98"
 coverage_review: {"role":"crate-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["TEST-587B1CE75825A5054B94-EFF5EF978D"],"dependency":["TEST-587B1CE75825A5054B94-EFF5EF978D"],"failure":["TEST-587B1CE75825A5054B94-EFF5EF978D"],"verification":["TEST-587B1CE75825A5054B94-EFF5EF978D"]}}
-paired_requirement_tests: [{"requirement":"REQ-587B1CE75825A5054B94-R154-01","test":"TEST-587B1CE75825A5054B94-R154-01","status":"NotRun"},{"requirement":"REQ-587B1CE75825A5054B94-R154-02","test":"TEST-587B1CE75825A5054B94-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-587B1CE75825A5054B94-R154-01","test":"TEST-587B1CE75825A5054B94-R154-01","status":"NotRun"},{"requirement":"REQ-587B1CE75825A5054B94-R154-02","test":"TEST-587B1CE75825A5054B94-R154-02","status":"NotRun"},{"requirement":"REQ-587B1CE75825A5054B94-R195-01","test":"TEST-587B1CE75825A5054B94-R195-01","status":"NotRun"},{"requirement":"REQ-587B1CE75825A5054B94-R196-01","test":"TEST-587B1CE75825A5054B94-R196-01","status":"NotRun"}]
+r195_review: {"disposition":"CLI0-CATALOG scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+r196_review: {"disposition":"CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
 # Implementation contract: samueldb-cli
@@ -177,3 +179,45 @@ Only the existing cli owner scope and actually qualified profile; no extra capab
 **Open before D4:** Implementation, activated feature graph and conformance evidence remain unverified; do not infer D4 from these documentary acceptance criteria.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+### CLI0-CATALOG — standalone parser and local descriptor presentation
+
+Existing CLI owner already names nine command groups and separates parse, preview, effect admission and typed presentation. The first candidate is a strict parser of a borrowed UTF-8 token sequence, returning only a closed CommandShape descriptor; parsing does not authorize command execution. All nine group tags selected below; no target, identifier, data location, query text, actual evidence or remote call. This is a command-catalog introspection grammar, NOT the deployed operation grammar. Request grammar exactly two tokens: one of lowercase ASCII backup, cluster, database, diagnostics, query, restore, schema, status, user; second token exact literal "describe". A valid descriptor names group's semantic read-only catalogue and separately lists its effect modes, never builds actual owner request. The candidate introduces no effect-bearing grammar or selected command. More/fewer tokens -> WrongArity before keyword tests. First token unknown -> UnknownGroup. Second token unsupported -> UnsupportedVerb. Check token byte lengths against registry max for this scope before exact comparison (group max 11 bytes diagnostics, verb exactly 8); compare exact case-sensitive bytes only, no trim/case fold, paths/flags/aliases, shell evaluation, dynamic dispatch, temporary string allocation. Returned fixed descriptor contains group enum, typed ordered ModeList (static const slice with max four entries for this registry), descriptive capability category, and executable=false always; catalog metadata is not actual Ready/availability or a grant. Shape may display Inspect, Preview, Stage, Apply, Promote, Resolve, Execute, Create or Open as listed per group, without asserting eligibility. Output is a fixed scalar record; no JSON/terminal I/O or error-code publication. Typed parse refusal local to candidate; actual CLI Error/exit/command dispatch remains held. No public binary/main target selected; same-source private tests invoke library route; no real filesystem/env/network/secret, allocation or callback. All input bounded by arity and fixed per-token length; static label registry not a general CLI semantic cap. All output deterministic, no persistence/serialization/host synchronization involved; route leaf modules supply their predeclared group and modes, not hard-coded consumers.
+
+
+ Proposed isolated default-off cli0-catalog feature. Exact selected existing source roles: commands/backup.rs, commands/cluster.rs, commands/database.rs, commands/diagnostics.rs, commands/query.rs, commands/restore.rs, commands/schema.rs, commands/status.rs, commands/user.rs, commands/mod.rs, lib.rs, output.rs. Exact dependency graph: zero normal/dev/build dependencies. No extra targets, new paths, external packages, codegen or implicit default/all-features union. Existing native x86_64-unknown-linux-gnu host/target, edition2021 resolver2 and proposed Rust/Cargo 1.97.1 basis; actual toolchain/source/manifest/lock/unit graph/P-SAFE and same-source tests NotRun. This documents a candidate scope only; no existing scope or build activation changed.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../../crates/samueldb-cli/Cargo.toml.contract.md) · [197-scope-preserving-cli-rest.md](../197-scope-preserving-cli-rest.md) · [295-p067-cli-machine-output.md](../295-p067-cli-machine-output.md) · [backup.contract.md](../../../crates/samueldb-cli/src/commands/backup.contract.md) · [cluster.contract.md](../../../crates/samueldb-cli/src/commands/cluster.contract.md) · [database.contract.md](../../../crates/samueldb-cli/src/commands/database.contract.md) · [diagnostics.contract.md](../../../crates/samueldb-cli/src/commands/diagnostics.contract.md) · [query.contract.md](../../../crates/samueldb-cli/src/commands/query.contract.md) · [restore.contract.md](../../../crates/samueldb-cli/src/commands/restore.contract.md) · [schema.contract.md](../../../crates/samueldb-cli/src/commands/schema.contract.md) · [status.contract.md](../../../crates/samueldb-cli/src/commands/status.contract.md) · [user.contract.md](../../../crates/samueldb-cli/src/commands/user.contract.md) · [mod.contract.md](../../../crates/samueldb-cli/src/commands/mod.contract.md) · [lib.contract.md](../../../crates/samueldb-cli/src/lib.contract.md) · [output.contract.md](../../../crates/samueldb-cli/src/output.contract.md).
+
+**REQ-587B1CE75825A5054B94-R195-01.** Exact CLI0-CATALOG selected boundary MUST preserve its typed result authority and scope-defined validation, ordering and refusals without importing live capability.
+
+**TEST-587B1CE75825A5054B94-R195-01 (NotRun; verifies REQ-587B1CE75825A5054B94-R195-01).** CATALOG-OWNER: run all nine describe requests and compare exact group/mode descriptors. Wrong arity outranks unknown group; non-describe refusal; no executable flag or owner request. NotRun.
+
+**Design handoff disposition:** CLI0-CATALOG scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+### CLI1-CATALOG-BIN native catalog front door
+
+This is an actual independently usable, read-only command catalogue executable, separate from machine operational typed-json-v1 and owner dispatch. Accept executable name ignored and exactly two OS args as prior approved CLI0-CATALOG grammar (group describe). Acquire only OS argument adapter and output sink; no database or config/environment provider, credential, filesystem path opening or execution route. Host qualification must establish that its startup arguments and std::env::args_os collection fit actual process-admitted memory envelope; no claim that standard-library internal allocation is fallible or bounded by our parser after the fact. Inspect argument arity before decoding; if !=2 returns code 2 and static WRONG_ARITY + LF on stderr. Exactly two require both valid UTF-8; invalid UTF-8 code 2 static INVALID_TOKEN stderr, no raw token. CLI0 parser's unknown group / unsupported verb code 2 with corresponding ASCII label, no echo. Success takes prior static descriptor and writes a single ASCII record to stdout: "catalog-v1|<group>|<capability-category>|<comma-separated exact ordered ModeList>|executable=false
+". Group lowercase from CLI0, category and modes exact enum spelling from its accepted table (e.g., restore|RestoreWorkflow|Inspect,Stage,Promote,Resolve). No actual authority, readiness or status claim; record is explicitly catalogue-only. Serialization fixed registry strings, no string formatting arbitrary input. Preselected static byte fragments; write each fragment using bounded progress loop, zero-byte write, Interrupted or error ends local delivery code7 (no rerun; no retry on interrupted); flush once, failing flush code7. Stdout partial record never claimed complete, no contradictory diagnostic success marker. Successful full write+flush exits 0. Error diagnostic writes also bounded static fragments; if fails, code7. No JSON machine-operation format or additional exit meanings. These are existing CLI code 0,2,7 categories used for separate catalogue result; no request_id, durable result or receipt. No untrusted args after grammar, no raw data. No resource allocation outside qualified host adapter; conversion uses borrowed OS strings and checked bounded comparisons, no heap output buffer or unbounded loop. Synchronous call, no threads, no runtime provider or mutable owner state. A sink may block according to qualified host; no wall-time guarantee. Exact build: existing CLI package library under cli0-catalog + one existing src/main.rs binary target explicitly gated by cli1-catalog-bin feature depending on cli0-catalog. No package edges changed, same-source tests only, explicit bin target, no automatic default/all-target selection. Native x86_64-unknown-linux-gnu host/target, edition2021 resolver2 proposed 1.97.1. Actual OS adapter, source, graph, lock and Safe Rust checks NotRun. Existing CLI0 library alone unchanged.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../../crates/samueldb-cli/Cargo.toml.contract.md) · [lib.contract.md](../../../crates/samueldb-cli/src/lib.contract.md) · [mod.contract.md](../../../crates/samueldb-cli/src/commands/mod.contract.md) · [backup.contract.md](../../../crates/samueldb-cli/src/commands/backup.contract.md) · [cluster.contract.md](../../../crates/samueldb-cli/src/commands/cluster.contract.md) · [database.contract.md](../../../crates/samueldb-cli/src/commands/database.contract.md) · [diagnostics.contract.md](../../../crates/samueldb-cli/src/commands/diagnostics.contract.md) · [query.contract.md](../../../crates/samueldb-cli/src/commands/query.contract.md) · [restore.contract.md](../../../crates/samueldb-cli/src/commands/restore.contract.md) · [schema.contract.md](../../../crates/samueldb-cli/src/commands/schema.contract.md) · [status.contract.md](../../../crates/samueldb-cli/src/commands/status.contract.md) · [user.contract.md](../../../crates/samueldb-cli/src/commands/user.contract.md) · [output.contract.md](../../../crates/samueldb-cli/src/output.contract.md) · [main.contract.md](../../../crates/samueldb-cli/src/main.contract.md) · [295-p067-cli-machine-output.md](../295-p067-cli-machine-output.md) · [197-scope-preserving-cli-rest.md](../197-scope-preserving-cli-rest.md).
+
+**REQ-587B1CE75825A5054B94-R196-01.** CLI1 catalog binary MUST route only CLI0 describe syntax, static presentation and separate delivery disposition without any live owner dispatch.
+
+**TEST-587B1CE75825A5054B94-R196-01 (NotRun; verifies REQ-587B1CE75825A5054B94-R196-01).** CLI1-OWNER: restore describe prints exact catalogue record and returns 0, unknown group 2, sink short write 7; verify no data/config/provider open; operational typed-json-v1 unavailable.
+
+**Design handoff disposition:** CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

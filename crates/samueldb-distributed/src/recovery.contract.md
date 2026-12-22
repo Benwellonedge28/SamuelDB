@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1E5E448A28B8672E1C41"
 title: "Rust contract: crates/samueldb-distributed/src/recovery.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 165
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-distributed/src/recovery.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/distributed.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1E5E448A28B8672E1C41-C6867AC191","REQ-1E5E448A28B8672E1C41-7DB322AFFE","REQ-1E5E448A28B8672E1C41-R152-01","REQ-1E5E448A28B8672E1C41-R152-02","REQ-1E5E448A28B8672E1C41-R165-01"]
-test_ids: ["TEST-1E5E448A28B8672E1C41-1190F25CA0","TEST-1E5E448A28B8672E1C41-A7E75369AE","TEST-1E5E448A28B8672E1C41-73CFC5ACB1","TEST-1E5E448A28B8672E1C41-R152-01","TEST-1E5E448A28B8672E1C41-R152-02","TEST-1E5E448A28B8672E1C41-R165-01"]
+requirement_ids: ["REQ-1E5E448A28B8672E1C41-C6867AC191","REQ-1E5E448A28B8672E1C41-7DB322AFFE","REQ-1E5E448A28B8672E1C41-R152-01","REQ-1E5E448A28B8672E1C41-R152-02","REQ-1E5E448A28B8672E1C41-R165-01","REQ-1E5E448A28B8672E1C41-R193-01","REQ-1E5E448A28B8672E1C41-R195-01","REQ-1E5E448A28B8672E1C41-R196-01"]
+test_ids: ["TEST-1E5E448A28B8672E1C41-1190F25CA0","TEST-1E5E448A28B8672E1C41-A7E75369AE","TEST-1E5E448A28B8672E1C41-73CFC5ACB1","TEST-1E5E448A28B8672E1C41-R152-01","TEST-1E5E448A28B8672E1C41-R152-02","TEST-1E5E448A28B8672E1C41-R165-01","TEST-1E5E448A28B8672E1C41-R193-01","TEST-1E5E448A28B8672E1C41-R195-01","TEST-1E5E448A28B8672E1C41-R196-01"]
 referenced_requirement_ids: ["F31","F32","F33","P023"]
 prior_document_sha256: "edd8663aa2bda98c3bb3dd59fccc3e70bd51d948da5929b55deee622eeb6de23"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "d06b9b4efa74f377efb6c55b3b8f19d8fdd0043ccc50e4b129a7914512c2c9b4"
+prior_msds_document_sha256: "6914ca379fa4ad896be9b376f5bf2cc3167a2d5b473e7e5960593faee6041ef0"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-1E5E448A28B8672E1C41-C6867AC191","REQ-1E5E448A28B8672E1C41-7DB322AFFE"],"dependency":["TEST-1E5E448A28B8672E1C41-73CFC5ACB1"],"verification":["TEST-1E5E448A28B8672E1C41-73CFC5ACB1"]}}
-paired_requirement_tests: [{"requirement":"REQ-1E5E448A28B8672E1C41-R152-01","test":"TEST-1E5E448A28B8672E1C41-R152-01","status":"NotRun"},{"requirement":"REQ-1E5E448A28B8672E1C41-R152-02","test":"TEST-1E5E448A28B8672E1C41-R152-02","status":"NotRun"},{"requirement":"REQ-1E5E448A28B8672E1C41-R165-01","test":"TEST-1E5E448A28B8672E1C41-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1E5E448A28B8672E1C41-R152-01","test":"TEST-1E5E448A28B8672E1C41-R152-01","status":"NotRun"},{"requirement":"REQ-1E5E448A28B8672E1C41-R152-02","test":"TEST-1E5E448A28B8672E1C41-R152-02","status":"NotRun"},{"requirement":"REQ-1E5E448A28B8672E1C41-R165-01","test":"TEST-1E5E448A28B8672E1C41-R165-01","status":"NotRun"},{"requirement":"REQ-1E5E448A28B8672E1C41-R193-01","test":"TEST-1E5E448A28B8672E1C41-R193-01","status":"NotRun"},{"requirement":"REQ-1E5E448A28B8672E1C41-R195-01","test":"TEST-1E5E448A28B8672E1C41-R195-01","status":"NotRun"},{"requirement":"REQ-1E5E448A28B8672E1C41-R196-01","test":"TEST-1E5E448A28B8672E1C41-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Persistent coordinator codec/fence and successor authority proof remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["DT1-LEDGER0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-distributed/src/recovery.rs
@@ -237,3 +240,58 @@ Controlling design references: [coordinator.contract.md](coordinator.contract.md
 **TEST-1E5E448A28B8672E1C41-R165-01 (NotRun; verifies REQ-1E5E448A28B8672E1C41-R165-01).** NotRun: Participant A reports applied and B is unreachable; authoritative decision is unavailable. Retain unknown/fenced logical transaction and do not generate any new effect or claim completion.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+On restart recover exact coordinator identity/participant set and original operation digest before selecting replay steps. If durable coordinator decision absent/unreachable, preserve prepared state, reservations/retention and unresolved classification. Do not manufacture abort by participant timeout or stale home endpoint.
+
+Readiness: targeted design refinement only. Persistent coordinator codec/fence and successor authority proof remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [distributed.md](../../../docs/implementation/crates/distributed.md) · [12-replication-and-placement.md](../../../docs/implementation/12-replication-and-placement.md) · [382-r057-cross-shard-transaction-contract.md](../../../docs/implementation/382-r057-cross-shard-transaction-contract.md) · [193-distributed-participant-outcome-recovery.md](../../../docs/implementation/193-distributed-participant-outcome-recovery.md).
+
+**REQ-1E5E448A28B8672E1C41-R193-01.** Recovery MUST distinguish unreachable original authority from affirmative durable global abort.
+
+**TEST-1E5E448A28B8672E1C41-R193-01 (NotRun; verifies REQ-1E5E448A28B8672E1C41-R193-01).** Prepare P and Q, crash coordinator; P's intent persists, Q endpoint unavailable after restart. No presumed abort or unlock until exact qualified decision is recovered; do not Begin new operation.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Persistent coordinator codec/fence and successor authority proof remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Classify recovery state only from exact original home/operation/prepare and separately supplied terminal marker: unavailable leaves prepared unresolved, matching known decision routed to local transition, changed digest quarantines fixture.
+
+Scoped only to DT1-LEDGER0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [distributed.md](../../../docs/implementation/crates/distributed.md) · [192-distributed-durable-decision-fencing.md](../../../docs/implementation/192-distributed-durable-decision-fencing.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [193-distributed-participant-outcome-recovery.md](../../../docs/implementation/193-distributed-participant-outcome-recovery.md) · [382-r057-cross-shard-transaction-contract.md](../../../docs/implementation/382-r057-cross-shard-transaction-contract.md) · [275-p028-shard-split-merge.md](../../../docs/implementation/275-p028-shard-split-merge.md).
+
+**REQ-1E5E448A28B8672E1C41-R195-01.** Recovery model MUST never infer abort from absent/unreachable coordinator or expired lease.
+
+**TEST-1E5E448A28B8672E1C41-R195-01 (NotRun; verifies REQ-1E5E448A28B8672E1C41-R195-01).** DTM-06 original prepared with unavailable C remains unresolved despite redirect, no new Begin.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-distributed/src/recovery.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): DT1-LEDGER0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [distributed.md](../../../docs/implementation/crates/distributed.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-1E5E448A28B8672E1C41-R196-01.** Preserve exact approved role crates/samueldb-distributed/src/recovery.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-1E5E448A28B8672E1C41-R196-01 (NotRun; verifies REQ-1E5E448A28B8672E1C41-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-distributed/src/recovery.contract.md membership and scope DT1-LEDGER0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

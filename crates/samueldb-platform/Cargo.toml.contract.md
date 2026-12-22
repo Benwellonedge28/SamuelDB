@@ -3,8 +3,8 @@ document_id: "SDB-DOC-085C3F70C6928651452C"
 title: "Build contract: crates/samueldb-platform/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 160
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-platform/Cargo.toml"
@@ -15,17 +15,18 @@ parent_contract: "docs/implementation/crates/platform.md"
 parent_basis: "owner crate"
 dependencies: ["error","resource"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-085C3F70C6928651452C-074848E0F6","REQ-085C3F70C6928651452C-2649C12C29","REQ-085C3F70C6928651452C-39988937F7","REQ-085C3F70C6928651452C-BBFC16FDE3","REQ-085C3F70C6928651452C-8BDBFFB283","REQ-085C3F70C6928651452C-5831A23246","REQ-085C3F70C6928651452C-FA19F47C71","REQ-085C3F70C6928651452C-R153-01","REQ-085C3F70C6928651452C-R153-02","REQ-085C3F70C6928651452C-R160-01"]
-test_ids: ["TEST-085C3F70C6928651452C-9A8163E88B","TEST-085C3F70C6928651452C-R153-01","TEST-085C3F70C6928651452C-R153-02","TEST-085C3F70C6928651452C-R160-01"]
+requirement_ids: ["REQ-085C3F70C6928651452C-074848E0F6","REQ-085C3F70C6928651452C-2649C12C29","REQ-085C3F70C6928651452C-39988937F7","REQ-085C3F70C6928651452C-BBFC16FDE3","REQ-085C3F70C6928651452C-8BDBFFB283","REQ-085C3F70C6928651452C-5831A23246","REQ-085C3F70C6928651452C-FA19F47C71","REQ-085C3F70C6928651452C-R153-01","REQ-085C3F70C6928651452C-R153-02","REQ-085C3F70C6928651452C-R160-01","REQ-085C3F70C6928651452C-R196-01"]
+test_ids: ["TEST-085C3F70C6928651452C-9A8163E88B","TEST-085C3F70C6928651452C-R153-01","TEST-085C3F70C6928651452C-R153-02","TEST-085C3F70C6928651452C-R160-01","TEST-085C3F70C6928651452C-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "c0c5bda00638903eed7fe773eb44c3594847728d7e3628eb5cfe01ab8aca12f5"
 source_revision: "Rev145"
-coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "4ed613fceb3278440b74a8887c4aed667e33b95c0f8a285d3febe3923be15b43"
+prior_msds_document_sha256: "7b38808bb5cee7a8199406e4e07630eb85ffea840a12a5bdbaaca396fa21440e"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-085C3F70C6928651452C-074848E0F6","REQ-085C3F70C6928651452C-2649C12C29"],"requirements":["REQ-085C3F70C6928651452C-39988937F7","REQ-085C3F70C6928651452C-BBFC16FDE3"],"dependency":["REQ-085C3F70C6928651452C-074848E0F6","REQ-085C3F70C6928651452C-2649C12C29"],"failure":["REQ-085C3F70C6928651452C-5831A23246","REQ-085C3F70C6928651452C-FA19F47C71"],"verification":["TEST-085C3F70C6928651452C-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-085C3F70C6928651452C-R153-01","test":"TEST-085C3F70C6928651452C-R153-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R153-02","test":"TEST-085C3F70C6928651452C-R153-02","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R160-01","test":"TEST-085C3F70C6928651452C-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-085C3F70C6928651452C-R153-01","test":"TEST-085C3F70C6928651452C-R153-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R153-02","test":"TEST-085C3F70C6928651452C-R153-02","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R160-01","test":"TEST-085C3F70C6928651452C-R160-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R196-01","test":"TEST-085C3F70C6928651452C-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"PLAT0-QUALIFIED-METADATA scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
 # Ownership
@@ -207,3 +208,20 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **TEST-085C3F70C6928651452C-R160-01 (NotRun; verifies REQ-085C3F70C6928651452C-R160-01).** Proposed NotRun: add platform→storage-memory under d1c-id1 and compare the selected graph to the recorded set; reject the unexpected edge even if an owner ceiling or another profile admits it.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+Separate explicit default-off plat0-qualified-metadata design-only cell. Select exactly existing source positions processor.rs, accelerator.rs, network.rs, lib.rs. Zero added normal/dev/build package dependency edges, external deps, macro/build scripts or foreign linkage; only safe core/std scalar/borrowed-memory operations within this cell, same-source tests. Native x86_64-unknown-linux-gnu, edition2021 resolver2, proposed Rust/Cargo 1.97.1 baseline of previous selected cells. No implicit all-features union, no actual manifest/lock/build or activation.
+
+Controlling design references: [platform.md](../../docs/implementation/crates/platform.md) · [processor.contract.md](src/processor.contract.md) · [accelerator.contract.md](src/accelerator.contract.md) · [network.contract.md](src/network.contract.md) · [lib.contract.md](src/lib.contract.md) · [268-p010-precision-hardware-parity.md](../../docs/implementation/268-p010-precision-hardware-parity.md) · [196-sdk-opaque-operation-and-reconnect.md](../../docs/implementation/196-sdk-opaque-operation-and-reconnect.md).
+
+**REQ-085C3F70C6928651452C-R196-01.** PLAT0-QUALIFIED-METADATA build candidate MUST select only named existing positions and zero unreviewed package edges.
+
+**TEST-085C3F70C6928651452C-R196-01 (NotRun; verifies REQ-085C3F70C6928651452C-R196-01).** PLAT0-GRAPH: exact lib/processor/accelerator/network only; no provider/filesystem/device or external dependency, no real transport target.
+
+**Design handoff disposition:** PLAT0-QUALIFIED-METADATA scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

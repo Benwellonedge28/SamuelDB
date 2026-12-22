@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E9B9D7BFED4116198E2C"
 title: "Rust contract: crates/samueldb-numeric/src/rounding.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/rounding.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E9B9D7BFED4116198E2C-813FFB0E44","REQ-E9B9D7BFED4116198E2C-6D2BA34116","REQ-E9B9D7BFED4116198E2C-R148-01","REQ-E9B9D7BFED4116198E2C-R148-02","REQ-E9B9D7BFED4116198E2C-R155-01","REQ-E9B9D7BFED4116198E2C-R165-01"]
-test_ids: ["TEST-E9B9D7BFED4116198E2C-A2E94225D0","TEST-E9B9D7BFED4116198E2C-045C4D0ACB","TEST-E9B9D7BFED4116198E2C-988B5DEC8E","TEST-E9B9D7BFED4116198E2C-R148-01","TEST-E9B9D7BFED4116198E2C-R148-02","TEST-E9B9D7BFED4116198E2C-R155-01","TEST-E9B9D7BFED4116198E2C-R165-01"]
+requirement_ids: ["REQ-E9B9D7BFED4116198E2C-813FFB0E44","REQ-E9B9D7BFED4116198E2C-6D2BA34116","REQ-E9B9D7BFED4116198E2C-R148-01","REQ-E9B9D7BFED4116198E2C-R148-02","REQ-E9B9D7BFED4116198E2C-R155-01","REQ-E9B9D7BFED4116198E2C-R165-01","REQ-E9B9D7BFED4116198E2C-R193-01","REQ-E9B9D7BFED4116198E2C-R194-01","REQ-E9B9D7BFED4116198E2C-R195-01"]
+test_ids: ["TEST-E9B9D7BFED4116198E2C-A2E94225D0","TEST-E9B9D7BFED4116198E2C-045C4D0ACB","TEST-E9B9D7BFED4116198E2C-988B5DEC8E","TEST-E9B9D7BFED4116198E2C-R148-01","TEST-E9B9D7BFED4116198E2C-R148-02","TEST-E9B9D7BFED4116198E2C-R155-01","TEST-E9B9D7BFED4116198E2C-R165-01","TEST-E9B9D7BFED4116198E2C-R193-01","TEST-E9B9D7BFED4116198E2C-R194-01","TEST-E9B9D7BFED4116198E2C-R195-01"]
 referenced_requirement_ids: ["F06","F44","P099"]
 prior_document_sha256: "00744e8ad09318a51c85cd0b63b16459b5e14c752b14ef084a48ea49d4a4a56b"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "51fdb600ed55e81254d2d3c0cb3fea26f9d2411be5b9ac7c2c5cbd08e1b82fd3"
-paired_requirement_tests: [{"requirement":"REQ-E9B9D7BFED4116198E2C-R148-01","test":"TEST-E9B9D7BFED4116198E2C-R148-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R148-02","test":"TEST-E9B9D7BFED4116198E2C-R148-02","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R155-01","test":"TEST-E9B9D7BFED4116198E2C-R155-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R165-01","test":"TEST-E9B9D7BFED4116198E2C-R165-01","status":"NotRun"}]
+prior_msds_document_sha256: "a048304502b6bdb255eb5450564ed9afcc3ea2494d06d3889fda75f8891b7cd1"
+paired_requirement_tests: [{"requirement":"REQ-E9B9D7BFED4116198E2C-R148-01","test":"TEST-E9B9D7BFED4116198E2C-R148-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R148-02","test":"TEST-E9B9D7BFED4116198E2C-R148-02","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R155-01","test":"TEST-E9B9D7BFED4116198E2C-R155-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R165-01","test":"TEST-E9B9D7BFED4116198E2C-R165-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R193-01","test":"TEST-E9B9D7BFED4116198E2C-R193-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R194-01","test":"TEST-E9B9D7BFED4116198E2C-R194-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R195-01","test":"TEST-E9B9D7BFED4116198E2C-R195-01","status":"NotRun"}]
+r193_review: {"disposition":"Scoped D4 candidate for internal exact quotient increment decision only; independent review and owner scope approval pending, broader rounding held","remaining_gate":"Internal arithmetic rule is fully specified for valid admitted q,r,d,sign and one of five documented modes; confirm exact reuse of Numeric resource/error edges and owner approval. Broader mode/flag representation and rounding feature activation remain separate."}
+r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
+approved_design_scopes: ["RND-Q1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-numeric/src/rounding.rs
@@ -257,3 +260,62 @@ Controlling design references: [86-g1v-exact-numeric-kernels.md](../../../docs/i
 **TEST-E9B9D7BFED4116198E2C-R165-01 (NotRun; verifies REQ-E9B9D7BFED4116198E2C-R165-01).** NotRun: Attempt exact Rational 1/3 conversion with a named quantization preference and insufficient context for a separate optional call. Exact conversion stays nonterminating or bounded refusal, never approximate decimal output.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+An exact rational quotient yields nonnegative retained magnitude q and remainder r (0≤r<d,d>0). For named target quantum, compare r with d−r to determine less/equal/greater-than-half without forming 2r (equivalent exact relation); charge actual compare/subtraction. TowardZero leaves q, Floor increments only for negative inexact, Ceiling only positive inexact, HalfEven increments on greater or tie with odd q, HalfAway on greater/tie. Restore sign and canonicalize zero; emit result/status only after normalization and applicable range check. This supplies no implicit rounding for exact G1-V conversion. For the tightly scoped internal quotient decision only, the semantic output is (increment magnitude by one, remainder nonzero); an exact remainder always returns (false,false). In the other cases, the increment table is TowardZero=false; Floor=negative; Ceiling=not negative; HalfAway=cmp≥0; HalfEven=cmp>0 or cmp=0 and quotient odd, where cmp compares r to d−r. This is equivalent to comparing 2r with d because d−r is nonnegative; no additional representation, public profile, persistence or provider edge is required for this private arithmetic decision. Actual typed value construction, output flags, exponent checks and admission remain owned by the qualified caller. No API/feature activation inferred.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [230-p003-rounded-binary-float.md](../../../docs/implementation/230-p003-rounded-binary-float.md) · [05-numeric-algorithms.md](../../../docs/implementation/05-numeric-algorithms.md) · [308-numeric-error-and-scale-reconciliation.md](../../../docs/implementation/308-numeric-error-and-scale-reconciliation.md) · [bigint.contract.md](bigint.contract.md) · [comparison.contract.md](comparison.contract.md).
+
+**REQ-E9B9D7BFED4116198E2C-R193-01.** Rounding MUST make tie decisions on retained magnitude parity and sign-sensitive directed modes before restoring sign.
+
+**TEST-E9B9D7BFED4116198E2C-R193-01 (NotRun; verifies REQ-E9B9D7BFED4116198E2C-R193-01).** At quantum 1, −5/2 HalfEven→−2, HalfAway→−3, Floor→−3, Ceiling→−2; −1/4 TowardZero→canonical zero with inexact; for r=0 all modes preserve exact value. Unknown mode refuses. Independently enumerate q=0..7, d=1..9, r=0..d−1, both signs, all five modes and compare equivalent direct 2r-vs-d oracle. No code/runtime execution is claimed.
+
+**Design handoff disposition:** Scoped D4 candidate for internal exact quotient increment decision only; independent review and owner scope approval pending, broader rounding held.
+
+**Remaining qualification gate:** Internal arithmetic rule is fully specified for valid admitted q,r,d,sign and one of five documented modes; confirm exact reuse of Numeric resource/error edges and owner approval. Broader mode/flag representation and rounding feature activation remain separate..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+Three mutually exclusive, separately proposed native mathematical cells: RND-Q1 (private quotient decision), CRAT-LOCAL1 (Numeric-local exact complex rational), IRAT-LOCAL1 (Numeric-local finite rational intervals). No public extension of Types, Query, SDL, SQL, CV1, AP1, persistent storage or default G1-V. Reuse existing private canonical BigInt/BigRational and resource/error-owned types; no foreign FFI, no new file, dependency, provider, code string or wire tag. Owner approval is required for each candidate. Build/runtime NotRun.
+
+Exact selected library cell: inherit existing Rev158 G1-V numeric src roles arithmetic.rs, bigdecimal.rs, bigint.rs, bigrational.rs, comparison.rs, conversion.rs, digit_count.rs, formatting.rs, lib.rs, limb.rs, parsing.rs, precision.rs, sign.rs; append exactly ONE existing leaf (rounding.rs for RND-Q1, complex.rs for CRAT-LOCAL1, interval.rs for IRAT-LOCAL1). Total 14 numeric source roles each. All other optional source files excluded, including other two proposed leaves; ordinary G1-V remains at 13 with all three excluded. Candidate selector names in design only: numeric-rnd-q1, numeric-crat-local1, numeric-irat-local1; each defaults off, implies g1-v in the Numeric target only, rejects joint selection. Numeric direct edges are exactly resource and error, each using existing g1-v, defaults off; no dev/build/proc-macro/external dependency, new target or graph. Reuse existing x86_64-unknown-linux-gnu library target and edition2021; tests in private cfg(test) leaf, no added source path or test target. Actual source and graph not created or observed. Inherited dependency closure: Resource g1-v selects accounting.rs, admission.rs, backpressure.rs (synchronous complete-page admission only), budget.rs, estimate.rs, lib.rs, reservation.rs, usage.rs; excludes priority.rs. Error g1-v selects diagnostic.rs, error.rs, error_category.rs, error_code.rs, error_context.rs, lib.rs, result.rs. Exact normal workspace edges Numeric→Resource, Numeric→Error, Resource→Error; Error→none. Thus 14+8+7=29 existing source roles in each isolated cell (28 inherited, one distinct new Numeric leaf). No host/build/dev/proc-macro/external additions.
+
+Use a currently admitted RequestGrant and immutable borrowed operands. Outer owner first validates handle and scope, action and this exact selected profile, then clock/cancel/lifetime/deadline using existing native order. A local checkpoint observes scope-valid grant/stop, then admits work for actual inspection, semantic validation and arithmetic; no verdict on uninspected inputs. InvalidValue is used for proved malformed domain and the established division_by_zero reason. Withhold incomplete results on Cancelled/Deadline/Expired/ResourceExhausted; Unsupported for admitted scope with an unselected operation/profile. Use checked grant/usize bounds before arithmetic or allocation, and explicit measured retained backing via resource-owned RetainedTicket and ChargedBuffer. Each existing exact BigInt/BigRational primitive consumes charged work and returns owned canonical result or G1vError. Hold child charges across simultaneous intermediate lifetimes; never treat future scratch release as available capacity. Use fallible copies for borrowed results, including zero/one constructors; no infallible allocating Clone. Dispose or settle partially staged owned results before returning tickets; if cleanup unconfirmed retain original custody. Revalidate at final local transfer; release whole result once, never a prefix. Numeric result is not database publication; no network, storage, schema or query authority. No work uses a mutable shared cache; deterministic serial reference arithmetic. No mathematical digit-count ceiling beyond actual resource grant and host capacity.
+
+**Exact private semantic signature:** DecideIncrement(q:&BigInt,r:&BigInt,d:&BigInt,negative:bool,mode:RoundMode,grant:&mut RequestGrant) → Result<RoundDecision,G1vError>. RoundMode is the closed internal five-case enum TowardZero/Floor/Ceiling/HalfEven/HalfAway; no ordinal or wire meaning. RoundDecision carries two booleans increment and inexact. q,r are canonical nonnegative magnitudes; d must be strictly positive; r<d. q=0,r=0 still legal even with negative input sign (this is magnitude metadata, no negative-zero output). Unknown outer mode refuses prior to entering typed function; type-invalid values cannot enter through safe constructors. Once admitted charge sign inspection and exact r<d proof; violated conditions yield InvalidValue. No inspection shortcut when work grant is missing. If r=0 return (false,false) for every admitted mode, including negative input sign. Otherwise compute d−r under a charged scratch hold only for half modes, compare r to d−r (equivalent to compare 2r with d), then take q parity from first magnitude limb if any (empty=even). Directed modes need neither midpoint nor allocation. For r>0 return (increment,true): TowardZero false; Floor negative; Ceiling !negative; HalfAway cmp≥Equal; HalfEven cmp>Equal or cmp=Equal and q odd. Release midpoint scratch before final boolean result transfer; no retained numeric output; no arithmetic increment or rounding flags done here. Caller may choose increment and produce canonical rounded value only in an independently qualified rounded profile, not in this cell. Complexity O(max limb lengths) comparison and subtraction in half modes; checked grant, no q×d or q+1 allocation. The private helper has no persistence or Serialization; external rounded value/status stays unselected.
+
+**Oracle schedule QD01:** exhaustive q=0..7, d=1..9, every 0≤r<d, two signs, five modes compares the decision to independent exact 2r/d relation. QD02: q=2^128+1,d=2^130,r=2^129, negative=true, HalfEven→(true,true); same q−1→(false,true). QD03: q=0,r=0,d=1 all modes→(false,false); zero or negative divisor magnitude, or r≥d refuses only after proved invalid; deny scratch before midpoint in half-mode returns ResourceExhausted even if would be a tie; a directed mode under adequate proof work but no midpoint hold still succeeds; cancellation before transfer returns no decision. No canonical bytes assigned.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [05-numeric-algorithms.md](../../../docs/implementation/05-numeric-algorithms.md) · [86-g1v-exact-numeric-kernels.md](../../../docs/implementation/86-g1v-exact-numeric-kernels.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [error_code.contract.md](../../samueldb-error/src/error_code.contract.md) · [reservation.contract.md](../../samueldb-resource/src/reservation.contract.md) · [bigint.contract.md](bigint.contract.md) · [limb.contract.md](limb.contract.md) · [comparison.contract.md](comparison.contract.md) · [precision.contract.md](precision.contract.md) · [lib.contract.md](../../samueldb-resource/src/lib.contract.md) · [lib.contract.md](../../samueldb-error/src/lib.contract.md) · [Cargo.toml.contract.md](../../samueldb-resource/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../samueldb-error/Cargo.toml.contract.md).
+
+**REQ-E9B9D7BFED4116198E2C-R194-01.** The private quotient decision MUST validate admitted exact magnitudes, then select exactly one Boolean increment and inexact pair by the closed table, with no quantized output.
+
+**TEST-E9B9D7BFED4116198E2C-R194-01 (NotRun; verifies REQ-E9B9D7BFED4116198E2C-R194-01).** QD01–03: compare all 3600 small decisions and wide tie against independent arithmetic; verify domain errors, exact zeros, directed-mode distinct scratch use, exhausted midpoint and late stop separately. Actual Rust tests NotRun.
+
+**Design handoff disposition:** D4 candidate within exact named Numeric-local scope; owner approval pending.
+
+**Remaining gate:** Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion crates/samueldb-numeric/src/rounding.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): RND-Q1. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-E9B9D7BFED4116198E2C-R195-01.** Preserve the approved role boundary for RND-Q1; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-E9B9D7BFED4116198E2C-R195-01 (NotRun; verifies REQ-E9B9D7BFED4116198E2C-R195-01).** RV195-APPROVAL-rounding.contract.md: verify this exact role against Rev194 scope membership RND-Q1; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

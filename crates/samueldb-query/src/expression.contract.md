@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E5964F022C9083F64D51"
 title: "Rust contract: crates/samueldb-query/src/expression.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 192
+revision: 6
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/expression.rs"
@@ -15,18 +15,19 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E5964F022C9083F64D51-813FFB0E44","REQ-E5964F022C9083F64D51-6D2BA34116","REQ-E5964F022C9083F64D51-R153-01","REQ-E5964F022C9083F64D51-R153-02","REQ-E5964F022C9083F64D51-R164-01","REQ-E5964F022C9083F64D51-R192-01"]
-test_ids: ["TEST-E5964F022C9083F64D51-A2E94225D0","TEST-E5964F022C9083F64D51-25FC8B2EAD","TEST-E5964F022C9083F64D51-D7459C4D65","TEST-E5964F022C9083F64D51-R153-01","TEST-E5964F022C9083F64D51-R153-02","TEST-E5964F022C9083F64D51-R164-01","TEST-E5964F022C9083F64D51-R192-01"]
+requirement_ids: ["REQ-E5964F022C9083F64D51-813FFB0E44","REQ-E5964F022C9083F64D51-6D2BA34116","REQ-E5964F022C9083F64D51-R153-01","REQ-E5964F022C9083F64D51-R153-02","REQ-E5964F022C9083F64D51-R164-01","REQ-E5964F022C9083F64D51-R192-01","REQ-E5964F022C9083F64D51-R194-01"]
+test_ids: ["TEST-E5964F022C9083F64D51-A2E94225D0","TEST-E5964F022C9083F64D51-25FC8B2EAD","TEST-E5964F022C9083F64D51-D7459C4D65","TEST-E5964F022C9083F64D51-R153-01","TEST-E5964F022C9083F64D51-R153-02","TEST-E5964F022C9083F64D51-R164-01","TEST-E5964F022C9083F64D51-R192-01","TEST-E5964F022C9083F64D51-R194-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66","P099"]
 prior_document_sha256: "417ea4f828087f3c27ec9718c071269eb7cb5953fefbd5538cea49ff86f21a88"
 source_revision: "Rev145"
-coverage_status: "Q0-ORDER1 approved design scope; no activation"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "3c9e92305885fec7d1d275e0d08488af7074ed7aaffbd56127a2b4b823dc9726"
+prior_msds_document_sha256: "1909fe9d80cdb03121f7764365f6ec4f40b18fb178b34078650efa91708a50eb"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-E5964F022C9083F64D51-813FFB0E44","REQ-E5964F022C9083F64D51-6D2BA34116"],"dependency":["TEST-E5964F022C9083F64D51-D7459C4D65"],"verification":["TEST-E5964F022C9083F64D51-D7459C4D65"]}}
-paired_requirement_tests: [{"requirement":"REQ-E5964F022C9083F64D51-R153-01","test":"TEST-E5964F022C9083F64D51-R153-01","status":"NotRun"},{"requirement":"REQ-E5964F022C9083F64D51-R153-02","test":"TEST-E5964F022C9083F64D51-R153-02","status":"NotRun"},{"requirement":"REQ-E5964F022C9083F64D51-R164-01","test":"TEST-E5964F022C9083F64D51-R164-01","status":"NotRun"},{"requirement":"REQ-E5964F022C9083F64D51-R192-01","test":"TEST-E5964F022C9083F64D51-R192-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E5964F022C9083F64D51-R153-01","test":"TEST-E5964F022C9083F64D51-R153-01","status":"NotRun"},{"requirement":"REQ-E5964F022C9083F64D51-R153-02","test":"TEST-E5964F022C9083F64D51-R153-02","status":"NotRun"},{"requirement":"REQ-E5964F022C9083F64D51-R164-01","test":"TEST-E5964F022C9083F64D51-R164-01","status":"NotRun"},{"requirement":"REQ-E5964F022C9083F64D51-R192-01","test":"TEST-E5964F022C9083F64D51-R192-01","status":"NotRun"},{"requirement":"REQ-E5964F022C9083F64D51-R194-01","test":"TEST-E5964F022C9083F64D51-R194-01","status":"NotRun"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
+r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 ---
 
 # Rust contract: crates/samueldb-query/src/expression.rs
@@ -268,3 +269,20 @@ Controlling design references: [361-r053-query-implementation-handoff.md](../../
 **REQ-E5964F022C9083F64D51-R192-01.** The selected source role MUST preserve its approved Q0-ORDER1 scope without changing independent baseline behavior.
 
 **TEST-E5964F022C9083F64D51-R192-01 (NotRun; verifies REQ-E5964F022C9083F64D51-R192-01).** O-56: review selected source role against Doc361 and manifest; wider behavior or a hidden unapproved path fails scoped qualification, even when expected ordered rows agree.
+
+
+## Revision 194 — Scoped design closure
+
+K1 exact typed atom normalization only, no generic Bool/NULL/evaluator, host float or Text-to-Integer coercion. Existing Q0 unchanged.
+
+Controlling design references: [query.md](../../../docs/implementation/crates/query.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [361-r053-query-implementation-handoff.md](../../../docs/implementation/361-r053-query-implementation-handoff.md) · [validation.contract.md](validation.contract.md) · [database.contract.md](../../samueldb-core/src/database.contract.md) · [transaction.contract.md](../../samueldb-transaction/src/transaction.contract.md) · [model.contract.md](../../samueldb-model/src/model.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md).
+
+**REQ-E5964F022C9083F64D51-R194-01.** The selected K1 role MUST enforce the stated boundary without authorizing wider execution or duplicate owner release.
+
+**TEST-E5964F022C9083F64D51-R194-01 (NotRun; verifies REQ-E5964F022C9083F64D51-R194-01).** Text "1" refuses Integer domain; tagged INT "1" qualifies canonical key without expression evaluation.
+
+**Design handoff disposition:** SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure.
+
+**Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

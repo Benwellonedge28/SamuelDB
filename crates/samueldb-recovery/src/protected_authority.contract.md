@@ -3,8 +3,8 @@ document_id: "SDB-DOC-95236197B7A7C7F74F5D"
 title: "Contract: crates/samueldb-recovery/src/protected_authority.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-recovery/src/protected_authority.rs"
@@ -15,16 +15,20 @@ parent_contract: "docs/implementation/crates/recovery.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-95236197B7A7C7F74F5D-R151-01","REQ-95236197B7A7C7F74F5D-R151-02","REQ-95236197B7A7C7F74F5D-R163-01","REQ-95236197B7A7C7F74F5D-R165-01"]
-test_ids: ["TEST-95236197B7A7C7F74F5D-1307838DCB","TEST-95236197B7A7C7F74F5D-80780B3686","TEST-95236197B7A7C7F74F5D-R151-01","TEST-95236197B7A7C7F74F5D-R151-02","TEST-95236197B7A7C7F74F5D-R163-01","TEST-95236197B7A7C7F74F5D-R165-01"]
+requirement_ids: ["REQ-95236197B7A7C7F74F5D-R151-01","REQ-95236197B7A7C7F74F5D-R151-02","REQ-95236197B7A7C7F74F5D-R163-01","REQ-95236197B7A7C7F74F5D-R165-01","REQ-95236197B7A7C7F74F5D-R193-01","REQ-95236197B7A7C7F74F5D-R196-01","REQ-95236197B7A7C7F74F5D-R197-01","REQ-95236197B7A7C7F74F5D-R197-02"]
+test_ids: ["TEST-95236197B7A7C7F74F5D-1307838DCB","TEST-95236197B7A7C7F74F5D-80780B3686","TEST-95236197B7A7C7F74F5D-R151-01","TEST-95236197B7A7C7F74F5D-R151-02","TEST-95236197B7A7C7F74F5D-R163-01","TEST-95236197B7A7C7F74F5D-R165-01","TEST-95236197B7A7C7F74F5D-R193-01","TEST-95236197B7A7C7F74F5D-R196-01","TEST-95236197B7A7C7F74F5D-R197-01","TEST-95236197B7A7C7F74F5D-R197-02"]
 referenced_requirement_ids: ["P011","P012","P099"]
 prior_document_sha256: "bd9e8436def4ee33487e59181776914a469949fb68082c55d35c7ed5db6ef507"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "5f2786324008bf301bcac55efe2a8d7256114b794ea5f81f7ab42e064d101e97"
-paired_requirement_tests: [{"requirement":"REQ-95236197B7A7C7F74F5D-R151-01","test":"TEST-95236197B7A7C7F74F5D-R151-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R151-02","test":"TEST-95236197B7A7C7F74F5D-R151-02","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R163-01","test":"TEST-95236197B7A7C7F74F5D-R163-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R165-01","test":"TEST-95236197B7A7C7F74F5D-R165-01","status":"NotRun"}]
+prior_msds_document_sha256: "3b50aeb06f3d7527516150f615e59bb0944484ac35f90585ee110da1a01c8fd3"
+paired_requirement_tests: [{"requirement":"REQ-95236197B7A7C7F74F5D-R151-01","test":"TEST-95236197B7A7C7F74F5D-R151-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R151-02","test":"TEST-95236197B7A7C7F74F5D-R151-02","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R163-01","test":"TEST-95236197B7A7C7F74F5D-R163-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R165-01","test":"TEST-95236197B7A7C7F74F5D-R165-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R193-01","test":"TEST-95236197B7A7C7F74F5D-R193-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R196-01","test":"TEST-95236197B7A7C7F74F5D-R196-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R197-01","test":"TEST-95236197B7A7C7F74F5D-R197-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R197-02","test":"TEST-95236197B7A7C7F74F5D-R197-02","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Selected protected provider/authority and current freshness/writer proof prerequisites still held; no new cryptographic construction."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure evidence reconciliation/scrub fixture scope approval pending; real key, authentication, external freshness, provider/root activation, repair and actual recovered authority remain held."}
+r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"Owner approval exact provider-independent P011 structural parser/match and private test scope. Real P1R1 cipher, detached authenticated root/current freshness provider, key custody, live open and restore remain held; actual source/runtime NotRun."}
+approved_design_scopes: ["REC-EVIDENCE-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-recovery/src/protected_authority.rs
@@ -221,3 +225,75 @@ Controlling design references: [170-p1r1-authority-backup-and-restore.md](../../
 **TEST-95236197B7A7C7F74F5D-R165-01 (NotRun; verifies REQ-95236197B7A7C7F74F5D-R165-01).** Supply a fully qualified protected historical read cut but no current authoritative writer decision. Retain permitted historical status only; refuse live open and do not try unprotected fallback.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Keep authenticated object/cut identity, external freshness/writer authority, candidate root and WAL evidence as independent facts. A prior valid object authentication under one context cannot authorize selection of a new bootstrap/root under a different incarnation. Until all qualified authority dimensions settle, maintain read-only diagnostic disposition and do not advance selected frontier or permit writer reopening.
+
+Controlling design references: [recovery.md](../../../docs/implementation/crates/recovery.md) · [354-r052-protected-custody-evidence.md](../../../docs/implementation/354-r052-protected-custody-evidence.md) · [204-p011-protected-bootstrap-byte-registry.md](../../../docs/implementation/204-p011-protected-bootstrap-byte-registry.md) · [214-p012-protected-wal-frontier.md](../../../docs/implementation/214-p012-protected-wal-frontier.md).
+
+**REQ-95236197B7A7C7F74F5D-R193-01.** Protected recovery MUST refuse writable authority when authenticated bytes are complete but external freshness or writer fence is unavailable.
+
+**TEST-95236197B7A7C7F74F5D-R193-01 (NotRun; verifies REQ-95236197B7A7C7F74F5D-R193-01).** Provide complete admitted protected structural/authentication evidence from a prior allowed cut, but omit current external freshness and writer-fence proof. No selected writable root, append, reclaim or implicit unprotected fallback.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Selected protected provider/authority and current freshness/writer proof prerequisites still held; no new cryptographic construction..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Pure protected evidence reconciliation accepts independently admitted synthetic expected complete authority tuple B16 store/scope/provider identity and immutable incarnation, manifest/root descriptor identity, exact authority generation, writer fence, key epoch, WAL boundary and operation outcome identity. Separate opaque fixture proof records from authenticated-bootstrap authority, original exact frame/manifest provider and external freshness/writer authority; no signatures, keys or actual crypto operations in this cell. Compare each exact required tuple component and current purpose (historical-read vs current-live) against expected independent context. Positive EvidenceMatch only if every required observation is confirmed, same original tuple and freshness/lease evidence valid for requested purpose; historical proof never current-live, unknown/refused evidence remains unavailable. For rewrap receipt exact original operation and epoch, already-confirmed receipt matches inert cursor proposal once; otherwise unresolved, never infer from newer wrapper. Report fixed matched/mismatched/unavailable dimensions independently; no raw secret field or new writer token. Logical comparison/work bounded, no provider invocation; full operational P1R1/real proof qualification and actual recovery decision outside.
+
+Controlling design references: [recovery.md](../../../docs/implementation/crates/recovery.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [354-r052-protected-custody-evidence.md](../../../docs/implementation/354-r052-protected-custody-evidence.md) · [214-p012-protected-wal-frontier.md](../../../docs/implementation/214-p012-protected-wal-frontier.md).
+
+**REQ-95236197B7A7C7F74F5D-R196-01.** Protected recovery pure evidence evaluator MUST positively reconcile exact context-bound supplied evidence where all dimensions match and preserve independent freshness/outcome without minting actual recovery authority.
+
+**TEST-95236197B7A7C7F74F5D-R196-01 (NotRun; verifies REQ-95236197B7A7C7F74F5D-R196-01).** RE-02: exact store S/root R/key epoch2/fence4/WAL10 confirmed current freshness matches all; swap key epoch or freshness from historical/other invocation→Mismatch/Unavailable, no positive current authority. Replayed exact original rewrap receipt only inert progress proposal. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure evidence reconciliation/scrub fixture scope approval pending; real key, authentication, external freshness, provider/root activation, repair and actual recovered authority remain held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-recovery/src/protected_authority.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): REC-EVIDENCE-V1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [recovery.md](../../../docs/implementation/crates/recovery.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-95236197B7A7C7F74F5D-R197-01.** Preserve exact approved role crates/samueldb-recovery/src/protected_authority.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-95236197B7A7C7F74F5D-R197-01 (NotRun; verifies REQ-95236197B7A7C7F74F5D-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-recovery/src/protected_authority.contract.md membership and scope REC-EVIDENCE-V1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+parser scope REC-BOOT-STRUCT1. REC-BOOT-STRUCT1: proposed default-off rec-boot-struct1 recovery selector, exactly existing lib.rs and protected_authority.rs plus inherited Error seven roles (lib,error,error_category,error_code,error_context,diagnostic,result), one normal Recovery→Error only; Error→none. No dev/build/native/external/proc-macro/host provider, Resource edge, actual manifest or other recovery selector. Native x86_64-unknown-linux-gnu Rust1.97.1/edition2021/resolver2 proposed same reference basis; existing REC-EVIDENCE-V1 unchanged.
+
+Private structural P011 v1.0 parser accepts independently admitted complete immutable envelope span and caller-preheld checked inspection-work allowance, no authority supplied by bytes. Caller scope/profile/completeness/current stop already admitted; local inspect only authorized span, charge actual read/check before each referenced byte; unobserved/resource stop returns actual scoped refusal, never malformed verdict for uninspected content. Require ≥16 bytes completed span before header inspection, exact ASCII SDBBOOT1, decode major/minor little-endian and metadata u32; prove 16+extent equals actual span using checked conversion/add. If registered envelope extent valid but unsupported version, Unsupported without interpreting fields. For exact 1.0 require metadata length125 and file length141. Walk six fields strictly ordered IDs1..6, each header 8 bytes id LE16, flags LE16 exactly1, value length LE32; checked remaining extent before each bounded read, fixed widths [4,16,8,1,32,16]. ID1 exact P1R1; ID2 nonzero StoreID; ID3 generation u64 LE; ID4 one byte equal generation mod2 (0/1); ID5 exact opaque 32-byte claimed digest, not recomputed as proof; ID6 nonzero 16-byte proof-context ID. End precisely141, no trailing. Return structural borrowed BootMetadataView including original exact slice and six typed field views (generation/slot inline); no allocation/normalized reserialization or actual digest/crypto. Verified complete malformed domain returns InvalidValue; unsupported version Unsupported; exhausted inspection/cancel actual reached disposition. Generation value not current authority; zero not automatically invalid because original registry does not specify nonzero generation; parity required. No root/slot lookup, API accepts no path or key, no future minor registry or fallback. Independent scope check BootMatches(view, expected StoreID,generation,slot,digest,proof context) compares field claims with separately admitted expected exact fixture values, returns typed structural match/mismatch only, never evidence of signature/freshness/open or semantic authority. Current expected record deliberately comes from fixture author, not parsed data. No new Error codes/format assignment. Immutable original backing caller-owned, borrow lifetime only; no protected plaintext or provider effects.
+
+One private cfg(test)-only child of crates/samueldb-recovery/src/protected_authority.rs under exact default-off rec-boot-struct1 selected native library/unit invocation, relative path ../../../tests/compatibility/protected_bootstrap_metadata.rs resolves to original tests/compatibility/protected_bootstrap_metadata.rs. Preserve inline fixtures. No separate Cargo target, dependency or source relocation; no ordinary module or public reexport; verify future compiler unit graph and exact private path. Only same selected semantic role allowed, not feature-union; actual compile and Rust test NotRun.
+
+Controlling design references: [recovery.md](../../../docs/implementation/crates/recovery.md) · [204-p011-protected-bootstrap-byte-registry.md](../../../docs/implementation/204-p011-protected-bootstrap-byte-registry.md) · [protected_authority.contract.md](protected_authority.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [52-safe-rust-and-contract-governance.md](../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [protected_bootstrap_metadata.contract.md](../../../tests/compatibility/protected_bootstrap_metadata.contract.md).
+
+**REQ-95236197B7A7C7F74F5D-R197-02.** parser MUST preserve exact positive structural P011 parser/match without authenticated root or live capability. Structure parser unit graph MUST attach only exact bootstrap metadata child under rec-boot-struct1.
+
+**TEST-95236197B7A7C7F74F5D-R197-02 (NotRun; verifies REQ-95236197B7A7C7F74F5D-R197-02).** PB-P01 fixture parses six exact fields; proved invalid slot/flag/truncation fails, mismatch separate. Rust NotRun. PB-A01 actual private child path and cfg under selected graph, absent normal graph; Rust NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner approval pending; runtime NotRun.
+
+**Remaining gate:** Owner approval exact provider-independent P011 structural parser/match and private test scope. Real P1R1 cipher, detached authenticated root/current freshness provider, key custody, live open and restore remain held; actual source/runtime NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

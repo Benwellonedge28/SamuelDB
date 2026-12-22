@@ -3,8 +3,8 @@ document_id: "SDB-DOC-6836A0621293FD1E99FB"
 title: "Contract: tests/compatibility/protected_bootstrap_metadata.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "tests/compatibility/protected_bootstrap_metadata.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-6836A0621293FD1E99FB-R154-01","REQ-6836A0621293FD1E99FB-R154-02"]
-test_ids: ["TEST-6836A0621293FD1E99FB-17CB705FB6","TEST-6836A0621293FD1E99FB-57066B8AE1","TEST-6836A0621293FD1E99FB-BE6F09720D","TEST-6836A0621293FD1E99FB-R154-01","TEST-6836A0621293FD1E99FB-R154-02"]
+requirement_ids: ["REQ-6836A0621293FD1E99FB-R154-01","REQ-6836A0621293FD1E99FB-R154-02","REQ-6836A0621293FD1E99FB-R193-01","REQ-6836A0621293FD1E99FB-R197-01","REQ-6836A0621293FD1E99FB-R198-01"]
+test_ids: ["TEST-6836A0621293FD1E99FB-17CB705FB6","TEST-6836A0621293FD1E99FB-57066B8AE1","TEST-6836A0621293FD1E99FB-BE6F09720D","TEST-6836A0621293FD1E99FB-R154-01","TEST-6836A0621293FD1E99FB-R154-02","TEST-6836A0621293FD1E99FB-R193-01","TEST-6836A0621293FD1E99FB-R197-01","TEST-6836A0621293FD1E99FB-R198-01"]
 referenced_requirement_ids: ["P011"]
 prior_document_sha256: "09b0addd7d96aa4bb5de121bc701233348ac975fca41e2e60ab754b1281863a2"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "44dc3a027599a50b2edd2a9829b8a911e015ce214ee34b7f2c1ca2215a14eebf"
+prior_msds_document_sha256: "eac5a5a48ae17925c2a812dc5ffb738e87a933e18ca753b1925f7ecc7e13fbce"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-6836A0621293FD1E99FB-BE6F09720D"],"verification":["TEST-6836A0621293FD1E99FB-BE6F09720D"]}}
-paired_requirement_tests: [{"requirement":"REQ-6836A0621293FD1E99FB-R154-01","test":"TEST-6836A0621293FD1E99FB-R154-01","status":"NotRun"},{"requirement":"REQ-6836A0621293FD1E99FB-R154-02","test":"TEST-6836A0621293FD1E99FB-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-6836A0621293FD1E99FB-R154-01","test":"TEST-6836A0621293FD1E99FB-R154-01","status":"NotRun"},{"requirement":"REQ-6836A0621293FD1E99FB-R154-02","test":"TEST-6836A0621293FD1E99FB-R154-02","status":"NotRun"},{"requirement":"REQ-6836A0621293FD1E99FB-R193-01","test":"TEST-6836A0621293FD1E99FB-R193-01","status":"NotRun"},{"requirement":"REQ-6836A0621293FD1E99FB-R197-01","test":"TEST-6836A0621293FD1E99FB-R197-01","status":"NotRun"},{"requirement":"REQ-6836A0621293FD1E99FB-R198-01","test":"TEST-6836A0621293FD1E99FB-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P011 exact protected metadata registry and qualified trust/provider."}
+r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"Owner approval exact provider-independent P011 structural parser/match and private test scope. Real P1R1 cipher, detached authenticated root/current freshness provider, key custody, live open and restore remain held; actual source/runtime NotRun."}
+approved_design_scopes: ["VERIFY-P011-STRUCT-F1: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/compatibility/protected_bootstrap_metadata.rs
@@ -201,3 +204,58 @@ Read-only synthetic bootstrap compatibility harness, no actual root opening or s
 **Open before D4:** Independent current-root witness and exact field width observer remain unexecuted.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use two separately identified protected store fixtures, not altered live production objects; compare trusted registered scope and current root evidence. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [204-p011-protected-bootstrap-byte-registry.md](../../docs/implementation/204-p011-protected-bootstrap-byte-registry.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [422-r091-paired-failure-and-release-review.md](../../docs/implementation/422-r091-paired-failure-and-release-review.md) · [storage_failure.contract.md](../fault/storage_failure.contract.md) · [426-r095-implementation-acceptance-evidence-round-two.md](../../docs/implementation/426-r095-implementation-acceptance-evidence-round-two.md) · [430-r099-end-to-end-schedules-round-two.md](../../docs/implementation/430-r099-end-to-end-schedules-round-two.md) · [storage.contract.md](../../crates/samueldb-testkit/src/storage.contract.md).
+
+**REQ-6836A0621293FD1E99FB-R193-01.** Structurally valid metadata from store B MUST NOT open store A or change root generation.
+
+**TEST-6836A0621293FD1E99FB-R193-01 (NotRun; verifies REQ-6836A0621293FD1E99FB-R193-01).** Supply B's previously admitted synthetic bootstrap object with request for A and same displayed generation; independently verify scope mismatch and zero root-open/write actions. Missing required current-root evidence yields no successful open. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P011 exact protected metadata registry and qualified trust/provider..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+One private cfg(test)-only child of crates/samueldb-recovery/src/protected_authority.rs under exact default-off rec-boot-struct1 selected native library/unit invocation, relative path ../../../tests/compatibility/protected_bootstrap_metadata.rs resolves to original tests/compatibility/protected_bootstrap_metadata.rs. Preserve inline fixtures. No separate Cargo target, dependency or source relocation; no ordinary module or public reexport; verify future compiler unit graph and exact private path. Only same selected semantic role allowed, not feature-union; actual compile and Rust test NotRun.
+
+Positive P011 structural test. Independently literal exact 141-byte R163 fixture:
+534442424f4f5431010000007d00000001000100040000005031523102000100100000000102030405060708090a0b0c0d0e0f100300010008000000020000000000000004000100010000000005000100200000001111111111111111111111111111111111111111111111111111111111111111060001001000000022222222222222222222222222222222
+. Independent metadata expected from design registry, not parser: records begin 16,28,52,68,77,117, end141. StoreID 01..10, generation2, slot0, digest [0x11;32], context [0x22;16]. Feed complete admitted span with sufficient bounded inspection; actual owner structural parser must return exact original borrow and these six typed values; independently supplied matching expected fixture yields StructuralMatch (not a cryptographic verdict). Change expected context to 0x23 or generation3 and slot1 with original bytes unchanged: StructuralMismatch, no live open. Make valid generation3/slot1 in a new immutable fixture and compare to independently expected generation3 to pass syntax/match separately. Change byte76 slot to1 against generation2, field flags byte18 to0, duplicate field ID at offset28 to1, final byte removed, or append byte after exact extent: each complete malformed snapshot refused. Foreign minor version with valid header extent Unsupported. Prestop or short inspection allowance cannot make unsupported inner claims; no private view on refusal. Record actual parse result, exact borrowed extent identity and comparison, structural disposition only. No digest implementation or tag/authentication tested, no provider or live key/root access possible within selected graph. Existing broader P011/P1R1 trust, real authenticated current decision and root open remain explicitly unqualified.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [204-p011-protected-bootstrap-byte-registry.md](../../docs/implementation/204-p011-protected-bootstrap-byte-registry.md) · [protected_authority.contract.md](../../crates/samueldb-recovery/src/protected_authority.contract.md) · [lib.contract.md](../../crates/samueldb-recovery/src/lib.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-recovery/Cargo.toml.contract.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md).
+
+**REQ-6836A0621293FD1E99FB-R197-01.** Verification MUST call actual selected REC-BOOT-STRUCT1 parser and independent expected-claim matcher on exact P011 bytes, distinguishing structural match from auth/open.
+
+**TEST-6836A0621293FD1E99FB-R197-01 (NotRun; verifies REQ-6836A0621293FD1E99FB-R197-01).** PB01 independently expected six offsets/values and original extent; PB02 generation/context mismatch; PB03 reserved/parity/length/duplicate faults; PB04 preinspection refusal. Actual Rust NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner approval pending; runtime NotRun.
+
+**Remaining gate:** Owner approval exact provider-independent P011 structural parser/match and private test scope. Real P1R1 cipher, detached authenticated root/current freshness provider, key custody, live open and restore remain held; actual source/runtime NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion tests/compatibility/protected_bootstrap_metadata.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): VERIFY-P011-STRUCT-F1. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-6836A0621293FD1E99FB-R198-01.** Preserve exact approved role tests/compatibility/protected_bootstrap_metadata.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-6836A0621293FD1E99FB-R198-01 (NotRun; verifies REQ-6836A0621293FD1E99FB-R198-01).** RV198-APPROVAL: compare exact tests/compatibility/protected_bootstrap_metadata.contract.md membership and scope VERIFY-P011-STRUCT-F1 with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

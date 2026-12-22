@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BC72E1A596B05EA7A7F2"
 title: "Rust contract: crates/samueldb-numeric/src/measurement_context.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 148
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/measurement_context.rs"
@@ -15,16 +15,20 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-BC72E1A596B05EA7A7F2-9E73E878F3","REQ-BC72E1A596B05EA7A7F2-53D0C7ED15","REQ-BC72E1A596B05EA7A7F2-R148-01","REQ-BC72E1A596B05EA7A7F2-R148-02"]
-test_ids: ["TEST-BC72E1A596B05EA7A7F2-2B1D6194EB","TEST-BC72E1A596B05EA7A7F2-74354F9D29","TEST-BC72E1A596B05EA7A7F2-C887F60636","TEST-BC72E1A596B05EA7A7F2-R148-01","TEST-BC72E1A596B05EA7A7F2-R148-02"]
+requirement_ids: ["REQ-BC72E1A596B05EA7A7F2-9E73E878F3","REQ-BC72E1A596B05EA7A7F2-53D0C7ED15","REQ-BC72E1A596B05EA7A7F2-R148-01","REQ-BC72E1A596B05EA7A7F2-R148-02","REQ-BC72E1A596B05EA7A7F2-R193-01","REQ-BC72E1A596B05EA7A7F2-R195-01","REQ-BC72E1A596B05EA7A7F2-R196-01","REQ-BC72E1A596B05EA7A7F2-R196-02"]
+test_ids: ["TEST-BC72E1A596B05EA7A7F2-2B1D6194EB","TEST-BC72E1A596B05EA7A7F2-74354F9D29","TEST-BC72E1A596B05EA7A7F2-C887F60636","TEST-BC72E1A596B05EA7A7F2-R148-01","TEST-BC72E1A596B05EA7A7F2-R148-02","TEST-BC72E1A596B05EA7A7F2-R193-01","TEST-BC72E1A596B05EA7A7F2-R195-01","TEST-BC72E1A596B05EA7A7F2-R196-01","TEST-BC72E1A596B05EA7A7F2-R196-02"]
 referenced_requirement_ids: ["F68","P008","P099"]
 prior_document_sha256: "37e169df591bfbb42511d085f65364919776c2b04d4f9b256adf377994b27685"
 source_revision: "Rev145"
-coverage_status: "R148 scoped semantic clarification; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "2201095f749abefe8b00ae0f123e758d66aa9a525d73f4829d58b633ba9947af"
-paired_requirement_tests: [{"requirement":"REQ-BC72E1A596B05EA7A7F2-R148-01","test":"TEST-BC72E1A596B05EA7A7F2-R148-01","status":"NotRun"},{"requirement":"REQ-BC72E1A596B05EA7A7F2-R148-02","test":"TEST-BC72E1A596B05EA7A7F2-R148-02","status":"NotRun"}]
+prior_msds_document_sha256: "5b1a5aad32f86bff3752d7a6c9b6f92cb3eb1dc38db327c25d8792a44ec89723"
+paired_requirement_tests: [{"requirement":"REQ-BC72E1A596B05EA7A7F2-R148-01","test":"TEST-BC72E1A596B05EA7A7F2-R148-01","status":"NotRun"},{"requirement":"REQ-BC72E1A596B05EA7A7F2-R148-02","test":"TEST-BC72E1A596B05EA7A7F2-R148-02","status":"NotRun"},{"requirement":"REQ-BC72E1A596B05EA7A7F2-R193-01","test":"TEST-BC72E1A596B05EA7A7F2-R193-01","status":"NotRun"},{"requirement":"REQ-BC72E1A596B05EA7A7F2-R195-01","test":"TEST-BC72E1A596B05EA7A7F2-R195-01","status":"NotRun"},{"requirement":"REQ-BC72E1A596B05EA7A7F2-R196-01","test":"TEST-BC72E1A596B05EA7A7F2-R196-01","status":"NotRun"},{"requirement":"REQ-BC72E1A596B05EA7A7F2-R196-02","test":"TEST-BC72E1A596B05EA7A7F2-R196-02","status":"NotRun"}]
+r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Approve admitted chain/uncertainty descriptor registry and exact provenance interface; wider calibration remains separate."}
+r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
+r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
+approved_design_scopes: ["UNIT-MEAS-LOCAL1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-numeric/src/measurement_context.rs
@@ -219,3 +223,77 @@ Not G1-V. No calibration registry, policy or persistent observation owner; numer
 **Open before D4:** Qualified uncertainty kinds, descriptor revision proof and endpoint/containment acceptance must be reviewed before profile certification.
 
 **Revision history:** R148 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+For a qualified positive affine calibration chain, bind each source/reference identity and edition; convert using exact rational coefficients in the declared order. Apply the composed point rule to absolute interval endpoints and point; apply only composed multiplicative factor to displacement uncertainty, retaining inclusion. Unknown remains unknown. The staged derived envelope preserves source lineage and cannot replace original measurement on failure.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [191-exact-measurement-unit-profiles.md](../../../docs/implementation/191-exact-measurement-unit-profiles.md) · [05-numeric-algorithms.md](../../../docs/implementation/05-numeric-algorithms.md) · [308-numeric-error-and-scale-reconciliation.md](../../../docs/implementation/308-numeric-error-and-scale-reconciliation.md).
+
+**REQ-BC72E1A596B05EA7A7F2-R193-01.** Measurement conversion MUST preserve role-specific uncertainty semantics through every qualified descriptor in a chain.
+
+**TEST-BC72E1A596B05EA7A7F2-R193-01 (NotRun; verifies REQ-BC72E1A596B05EA7A7F2-R193-01).** With two approved maps y=2x+1, z=3y−4, point x=2→11, absolute [1,3)→[5,17), radius 1→6. Unknown uncertainty stays Unknown. Omitted second descriptor edition refuses whole result.
+
+**Design handoff disposition:** Substantive design amendment; scoped D4 pending.
+
+**Remaining qualification gate:** Approve admitted chain/uncertainty descriptor registry and exact provenance interface; wider calibration remains separate..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+UNIT-MEAS-LOCAL1 measurement leaf consumes the admitted descriptor conversion and point/displacement role defined in units.contract.md. Measurement input = original exact point or displacement, uncertainty enum Unknown | Absolute(FiniteInterval) for point/displacement coordinates | Radius(nonnegative exact Rational). Validate Empty absolute interval unsupported for this local measurement envelope; require exact inclusion of input value in its absolute interval before conversion (otherwise InvalidValue); radius nonnegative; Unknown preserved. Transform point and both absolute endpoints by identical admitted affine role map; since scale ratio positive, retain endpoint order and inclusion flags. Transform radius by positive scale ratio only, offsets cancel; no probabilistic estimates, no assumed uncertainty if absent. Stage point + entire uncertainty + descriptor evidence under same checked operation custody. Preserve symbolic Unknown unequal to singleton. No rebinding old lineage or writing measurement records.
+
+Measure the peak of retained transformed point, lower, upper and uncertainty metadata; apply one captured exact source/target descriptor to every conversion, then prove final stable topology using interval leaf. No descriptor relookup between endpoint work.
+
+Use existing x86_64-unknown-linux-gnu, edition2021, default-off g1-v Numeric baseline 13 source roles (arithmetic, bigdecimal, bigint, bigrational, comparison, conversion, digit_count, formatting, lib, limb, parsing, precision, sign) plus only listed existing optional leaves for this candidate, all other optional siblings cfg-excluded. Numeric→Resource, Numeric→Error; Resource→Error; Error→none, all existing g1-v dependency profiles defaults disabled; no build/dev/proc-macro/external edges or new targets. Resource 8 roles accounting, admission, backpressure (synchronous complete-page only), budget, estimate, lib, reservation, usage; Error 7 diagnostic, error, error_category, error_code, error_context, lib, result. Actual graph and runtime NotRun. Candidate selector defaults off and is mutually exclusive with other optional Numeric cells; selecting a shared leaf privately inside this candidate does not enable a prior approved selector or broaden another cell.
+
+The local typed operation uses the currently admitted RequestGrant and existing G1vError/resource owners. Validate controlling scope/profile and current clock/stop/grant in the documented native priority before inspecting admitted payload; return only the disposition reached on charged observations. Proved malformed domain uses InvalidValue; unsupported selected operation/profile Unsupported; exact scalar nontermination/inexact as existing; a missed inspection or allocation/work hold is ResourceExhausted, never a guessed semantic result. Native checked counters and fallible Vec/limb backing use exact measured capacity with original RetainedTicket and ChargedBuffer; every independently retained copy has its own held charge. Keep all intermediates and outputs private; peak accounting includes simultaneous live backing, checked before each acquisition. Dispose scratch before refund and retain unresolved custody if disposal unconfirmed. Hold no effectful locks across compute or cleanup; final local transfer rechecks admission and stop, transfers one complete owned result, with no partial publication or inference of database commit. Do not use native float, hidden allocation, infallible allocating Clone, unchecked code, fixed mathematical limits, or provider callbacks. No persistent/external format selected.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [lib.contract.md](lib.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [05-numeric-algorithms.md](../../../docs/implementation/05-numeric-algorithms.md) · [86-g1v-exact-numeric-kernels.md](../../../docs/implementation/86-g1v-exact-numeric-kernels.md) · [reservation.contract.md](../../samueldb-resource/src/reservation.contract.md) · [191-exact-measurement-unit-profiles.md](../../../docs/implementation/191-exact-measurement-unit-profiles.md) · [units.contract.md](units.contract.md) · [interval.contract.md](interval.contract.md).
+
+**REQ-BC72E1A596B05EA7A7F2-R195-01.** Measurement conversion MUST transfer the point, exact uncertainty and provenance together, preserving positive-affine topology and distinction among Unknown/singleton/radius.
+
+**TEST-BC72E1A596B05EA7A7F2-R195-01 (NotRun; verifies REQ-BC72E1A596B05EA7A7F2-R195-01).** U02: x=4, [3,5), x↦3x+2→14,[11,17), radius1→3, Unknown unchanged; x=4 with absolute (4,6] invalid because point excluded. Cancel after point before upper endpoint transfer; no derived envelope. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate scoped as specified; owner approval pending.
+
+**Remaining gate:** Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-numeric/src/measurement_context.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): UNIT-MEAS-LOCAL1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-BC72E1A596B05EA7A7F2-R196-01.** Preserve exact approved role crates/samueldb-numeric/src/measurement_context.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-BC72E1A596B05EA7A7F2-R196-01 (NotRun; verifies REQ-BC72E1A596B05EA7A7F2-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-numeric/src/measurement_context.contract.md membership and scope UNIT-MEAS-LOCAL1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New private unit fixture source attachment proposal, existing approved library/application semantic profiles remain unchanged. Only selected exact feature plus cfg(test) may attach the named existing repository path as a private child of this existing leaf; actual path-resolution must be independently observed during future authorized compilation. Existing inline fixtures preserved; no ordinary module or public re-export; no separate Cargo integration target, dependency or source relocation. numeric-unit-meas-local1 -> tests/integration/exact_intervals_and_units.rs (relative ../../../tests/integration/exact_intervals_and_units.rs).
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [exact_intervals_and_units.contract.md](../../../tests/integration/exact_intervals_and_units.contract.md).
+
+**REQ-BC72E1A596B05EA7A7F2-R196-02.** crates/samueldb-numeric/src/measurement_context.contract.md test graph MUST include only the explicitly named private verification child for its selected exact profile, not ordinary build or additional source role.
+
+**TEST-BC72E1A596B05EA7A7F2-R196-02 (NotRun; verifies REQ-BC72E1A596B05EA7A7F2-R196-02).** NotRun: separately inspect this leaf source graph under normal and selected unit compilation; exact private paths tests/integration/exact_intervals_and_units.contract.md appear only in matching approved test selector; an accidental normal path or duplicate target is a failed graph admission.
+
+**Design handoff disposition:** New verification-only source attachment proposal; separate approval pending.
+
+**Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
