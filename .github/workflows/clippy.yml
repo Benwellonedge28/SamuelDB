@@ -1,0 +1,20 @@
+name: SamuelDB Locked compilation and Clippy
+on:
+  workflow_call:
+    inputs:
+      profile:
+        required: true
+        type: string
+permissions: {}
+jobs:
+  admission:
+    name: Locked compilation and Clippy admission
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Refuse unqualified runtime lane
+        shell: bash
+        run: |
+          echo "Blocked: No actual Cargo workspace, selected toolchain/dependency closure or approved CI-1 tuple."
+          echo "Runtime evidence: NotRun. No success or release eligibility asserted."
+          exit 1

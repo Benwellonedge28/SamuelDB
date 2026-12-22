@@ -1,0 +1,95 @@
+name: SamuelDB CI
+on:
+  pull_request:
+    branches: [main]
+  merge_group:
+    types: [checks_requested]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: sdb-ci-${{ github.event_name }}-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    name: Plan exact D0 candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      phase: ${{ steps.plan.outputs.phase }}
+      identity: ${{ steps.plan.outputs.identity }}
+    steps:
+      - name: Checkout evaluated commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Establish reviewed D0 plan
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          CANDIDATE: ${{ github.sha }}
+          CONTROL: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.sha }}
+          PROPOSED: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+          BASE_REF: ${{ github.event.pull_request.base.ref && format('refs/heads/{0}', github.event.pull_request.base.ref) || github.event.merge_group.base_ref || github.ref }}
+          REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CONTROL" =~ ^[0-9a-f]{40}$ ]]
+          if ! git cat-file -e "$CONTROL:.github/ci/verify.py" ||
+             ! git cat-file -e "$CONTROL:.github/ci/policy.json"; then
+            echo "Blocked: reviewed D0 control is not yet installed in the base."
+            exit 1
+          fi
+          work=$(mktemp -d "$RUNNER_TEMP/sdb-ci.XXXXXXXX")
+          trap 'rm -rf -- "$work"' EXIT
+          git show "$CONTROL:.github/ci/verify.py" > "$work/verify.py"
+          git show "$CONTROL:.github/ci/policy.json" > "$work/policy.json"
+          python3 -I "$work/verify.py" --repo "$GITHUB_WORKSPACE" --policy "$work/policy.json" \
+            --candidate "$CANDIDATE" --control "$CONTROL" --proposed "$PROPOSED" \
+            --event "$EVENT" --ref "$BASE_REF" --repository "$REPOSITORY" --lane plan
+  format:
+    name: Documentation validation
+    needs: plan
+    uses: ./.github/workflows/format.yml
+    with:
+      phase: ${{ needs.plan.outputs.phase }}
+    permissions:
+      contents: read
+  security:
+    name: Workflow security validation
+    needs: plan
+    uses: ./.github/workflows/security.yml
+    with:
+      phase: ${{ needs.plan.outputs.phase }}
+    permissions:
+      contents: read
+  ci-required:
+    name: SamuelDB CI required
+    if: ${{ always() }}
+    needs: [plan, format, security]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Reconcile the complete expected D0 plan
+        env:
+          PLAN: ${{ needs.plan.result }}
+          PHASE: ${{ needs.plan.outputs.phase }}
+          IDENTITY: ${{ needs.plan.outputs.identity }}
+          FORMAT: ${{ needs.format.result }}
+          FORMAT_ID: ${{ needs.format.outputs.identity }}
+          SECURITY: ${{ needs.security.result }}
+          SECURITY_ID: ${{ needs.security.outputs.identity }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$PLAN" == success && "$PHASE" == D0 && "$IDENTITY" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$FORMAT" == success && "$SECURITY" == success ]]
+          [[ "$IDENTITY" == "$FORMAT_ID" && "$IDENTITY" == "$SECURITY_ID" ]]
+          printf '%s\n' 'D0 documentation and workflow checks passed; Rust build/test/fuzz NotRun; release/deploy Blocked.' >> "$GITHUB_STEP_SUMMARY"
