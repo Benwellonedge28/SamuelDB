@@ -1,0 +1,58 @@
+name: SamuelDB D0 workflow policy
+on:
+  workflow_call:
+    inputs:
+      phase:
+        required: true
+        type: string
+    outputs:
+      identity:
+        description: Digest of exact D0 subject and attempt
+        value: ${{ jobs.verify.outputs.identity }}
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: D0 workflow policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      identity: ${{ steps.verify.outputs.identity }}
+    steps:
+      - name: Checkout evaluated commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Require admitted phase and verify exact candidate
+        id: verify
+        env:
+          PHASE: ${{ inputs.phase }}
+          EVENT: ${{ github.event_name }}
+          CANDIDATE: ${{ github.sha }}
+          CONTROL: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.sha }}
+          PROPOSED: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+          BASE_REF: ${{ github.event.pull_request.base.ref && format('refs/heads/{0}', github.event.pull_request.base.ref) || github.event.merge_group.base_ref || github.ref }}
+          REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$PHASE" == D0 ]]
+          [[ "$CONTROL" =~ ^[0-9a-f]{40}$ ]]
+          if ! git cat-file -e "$CONTROL:.github/ci/verify.py" ||
+             ! git cat-file -e "$CONTROL:.github/ci/policy.json"; then
+            echo "Blocked: reviewed D0 control is not yet installed in the base."
+            exit 1
+          fi
+          work=$(mktemp -d "$RUNNER_TEMP/sdb-ci.XXXXXXXX")
+          trap 'rm -rf -- "$work"' EXIT
+          git show "$CONTROL:.github/ci/verify.py" > "$work/verify.py"
+          git show "$CONTROL:.github/ci/policy.json" > "$work/policy.json"
+          git show "$CONTROL:.github/ci/test_verify.py" > "$work/test_verify.py"
+          python3 -I "$work/test_verify.py"
+          python3 -I "$work/verify.py" --repo "$GITHUB_WORKSPACE" --policy "$work/policy.json" \
+            --candidate "$CANDIDATE" --control "$CONTROL" --proposed "$PROPOSED" \
+            --event "$EVENT" --ref "$BASE_REF" --repository "$REPOSITORY" --lane security

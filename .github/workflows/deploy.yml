@@ -1,0 +1,23 @@
+name: SamuelDB deployment admission (disabled)
+on:
+  workflow_call:
+    inputs:
+      release_digest:
+        required: true
+        type: string
+      target_environment:
+        required: true
+        type: string
+permissions: {}
+jobs:
+  admission:
+    name: Deployment target admission
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Refuse deployment without approved owner and evidence
+        shell: bash
+        run: |
+          echo "Blocked: no approved immutable release, qualified target environment, backup, compatibility, fencing, or rollback proof."
+          echo "No target calls or production effects."
+          exit 1

@@ -1,0 +1,20 @@
+name: SamuelDB Unit, integration and conformance
+on:
+  workflow_call:
+    inputs:
+      profile:
+        required: true
+        type: string
+permissions: {}
+jobs:
+  admission:
+    name: Unit, integration and conformance admission
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Refuse unqualified runtime lane
+        shell: bash
+        run: |
+          echo "Blocked: No executable targets, admitted test inventory or independent runtime fixture evidence."
+          echo "Runtime evidence: NotRun. No success or release eligibility asserted."
+          exit 1

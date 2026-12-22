@@ -1,0 +1,20 @@
+name: SamuelDB Bounded fuzzing
+on:
+  workflow_call:
+    inputs:
+      profile:
+        required: true
+        type: string
+permissions: {}
+jobs:
+  admission:
+    name: Bounded fuzzing admission
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Refuse unqualified runtime lane
+        shell: bash
+        run: |
+          echo "Blocked: No real fuzz targets, admitted corpus, qualified toolchain or resource plan."
+          echo "Runtime evidence: NotRun. No success or release eligibility asserted."
+          exit 1
