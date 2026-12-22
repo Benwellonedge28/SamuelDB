@@ -1,0 +1,214 @@
+---
+document_id: "SDB-DOC-2A81C69060586241E743"
+title: "Rust contract: crates/samueldb-transaction/src/deadlock.rs"
+document_type: "implementation-contract"
+schema_version: "1.0.0"
+revision: 2
+package_revision: 150
+status: "draft"
+implementation_status: "not-started"
+component: "crates/samueldb-transaction/src/deadlock.rs"
+contract_level: 4
+design_path: "crates/samueldb-transaction/src/deadlock.contract.md"
+implementation_path: "crates/samueldb-transaction/src/deadlock.rs"
+parent_contract: "docs/implementation/crates/transaction.md"
+parent_basis: "owner crate"
+dependencies: []
+dependency_status: "no independently approved direct dependency list asserted"
+requirement_ids: ["REQ-2A81C69060586241E743-9E73E878F3","REQ-2A81C69060586241E743-53D0C7ED15","REQ-2A81C69060586241E743-R150-01","REQ-2A81C69060586241E743-R150-02"]
+test_ids: ["TEST-2A81C69060586241E743-2B1D6194EB","TEST-2A81C69060586241E743-C5E10E3BB0","TEST-2A81C69060586241E743-431DB88930","TEST-2A81C69060586241E743-R150-01","TEST-2A81C69060586241E743-R150-02"]
+referenced_requirement_ids: ["F76","P025","P099"]
+prior_document_sha256: "b2d5d3ac34f4767c6b817d37a6bc8cec14dff63d68c84741bb84741bf163b049"
+source_revision: "Rev145"
+coverage_status: "R150 scoped semantic clarification; D4 review pending"
+maturity: "unassessed"
+runtime_evidence: "NotRun"
+prior_msds_document_sha256: "93777495619af69e088936450286d4e577d26d9119132cb025b8660221b0edba"
+paired_requirement_tests: [{"requirement":"REQ-2A81C69060586241E743-R150-01","test":"TEST-2A81C69060586241E743-R150-01","status":"NotRun"},{"requirement":"REQ-2A81C69060586241E743-R150-02","test":"TEST-2A81C69060586241E743-R150-02","status":"NotRun"}]
+---
+
+# Rust contract: crates/samueldb-transaction/src/deadlock.rs
+
+**Revision 045 P025:** [Candidate refinement](../../../docs/implementation/272-p025-deadlock-victim-decisions.md). Existing authority remains controlling.
+
+**Status:** proposed design; source not included. **Target type:** Owned internal module or façade.  
+**Source:** `crates/samueldb-transaction/src/deadlock.rs` · **Owner:** [transaction authority](../../../docs/implementation/crates/transaction.md) · **Origin:** Pinned blueprint.  
+**Feature obligations:** [F76](../../../docs/implementation/features/F76.md). [Inventory](../../../docs/implementation/RUST-CONTRACT-INDEX.md).
+
+## Inputs, outputs and ownership
+Scoped current wait-for graph and abort eligibility produce validated victim proposal.
+
+This file operates inside the transaction boundary and does not create a parallel type, transaction, storage or policy authority. Public exposure must stay within the nominated feature and qualified profile; keep intermediate handles private. Dependencies are constrained to the owning crate/target contract. Do not infer runtime support from this file plan.
+
+## Behavior and invariants
+Recheck cycle generation and choose only qualified abortable victim under declared deterministic policy.
+
+Pin applicable scope/version/resource grants at admission; use checked ownership and explicit fallibility at the boundary. If this file represents a harness, assertion evidence applies to the official feature interface rather than duplicating implementation in test code.
+
+## Failure and safety
+NoSafeVictim leaves prepared, durable and uncertain participants untouched.
+
+**Safe Rust only:** enforce [P-SAFE](../../../docs/implementation/52-safe-rust-and-contract-governance.md) for this file, its actual build target and dependency closure. No unsafe Rust, no native FFI or hidden linkage workaround. Use safe buffers, checked resource/size accounting and scope-safe outcomes. Profile remains disabled if requisite safety or runtime evidence is missing.
+
+## Observable acceptance
+- **Feature-specific:** Break one edge before validation; no transaction is aborted using the stale cycle.
+- **Boundary:** validate invalid input or scope, or a declared unsupported capability, before effects. Assert the documented typed failure and no unacknowledged mutation or leaked resource/pin on the real caller path.
+- **Coverage:** tracked source and this companion appear together under the exact paths; build profile passes the Safe Rust gate and separately records runtime test evidence. If not yet implemented, do not present the design as passed.
+
+## Fenced shared-to-exclusive lock conversion (R076)
+
+For conversion use all other incompatible holders plus only effective fairness-queue blockers. Record exact wait nonce and blocker generation in cycle proof; edge endpoint equality after reopening is not freshness. Revalidate the existing victim priority order, active abortability and identical cycle under arbitration before requesting abort.
+
+## Transaction ownership, identities and staged resource lifetimes (R081)
+
+Classify a victim proposal as provisional until the coordinator rechecks every blocking edge under one current arbitration view. If an edge disappears after one grant/cancel, discard the proposal even when its chosen victim is still active. A failed proposal does not release any lock or recursively terminate another root; rescan qualified waits with bounded work.
+
+## P099 · Contract-level requirement audit (R084)
+
+Master clauses: [M39-106](../../../docs/implementation/415-r084-master-authority-and-boundary-audit.md#m39-106).
+
+Record scoped wait edges under current lock-owner generation and recheck a full proposed cycle before selecting a victim under the qualified policy. If cancellation removes one edge before action, discard the obsolete proof; unsigned waits from another policy scope cannot nominate a victim or alter grants.
+
+## Implementation handoff R088
+
+[Build order and qualification evidence](../../../docs/implementation/419-r088-complete-file-implementation-handoff.md#fixtures). Interface names below are abstract design labels, not existing Rust symbols, encodings, or public ABI.
+
+Under separately qualified LOCK-VICTIM1, equal priority T1/T2 hold incompatible resources and wait on each other, with T2 later admission. Pause after detection; remove T2 wait and create a fresh wait with same endpoints but changed nonce before current arbitration. Old proof cannot abort T2. Fresh verified cycle may select T2 only after rechecking active abortability, then durable/volatile outcome follows exactly admitted mode before lock release. If all enrolled victims are prepared, NoSafeVictim preserves waits/locks and does not leak identities.
+
+## Paired interface R092 · R06
+
+[Integration rule R06](../../../docs/implementation/423-r092-paired-admission-and-retirement-review.md#r06) · [Counterpart](../../../crates/samueldb-error/src/error_category.contract.md).
+
+R06 producer for error/src/error_category: provide wait graph detection as a proposal and immutable owner resolution separately. Only qualified coordinator rechecking current scoped edges can declare victim outcome. Fixture one edge disappears before arbitration; no victim, grant release or definitive terminal deadlock effect follows.
+
+## Implementation acceptance R095-ROOT-14
+
+[Evidence protocol and card register](../../../docs/implementation/426-r095-implementation-acceptance-evidence-round-two.md#root). This card is proposed; implementation and runtime observation remain unverified.
+
+CP-14. For separately admitted lock-based profile, orchestrate A waiting on B and B waiting on A, then cancel B at the boundary between detection and victim arbitration. Old cycle is no longer proof; rescan and require no second victim and no double grant return. Positive persist a current cycle through coordinator compare and record exactly one permitted victim. Single-writer embedded modes are not evidence of deadlock detector functionality.
+
+## End-to-end schedule R099-T04-2
+
+[Implementation schedule T04](../../../docs/implementation/430-r099-end-to-end-schedules-round-two.md#t04) · [Step 1](../../../crates/samueldb-resource/src/priority.contract.md#end-to-end-schedule-r099-t04-1) · [Step 3](../../../crates/samueldb-transaction/src/rollback.contract.md#end-to-end-schedule-r099-t04-3). Documentary acceptance only; not executed.
+
+T04 · Step 2 of 3. Observe exact scoped cycle, pause before current-state arbitration, then cancel B through its own qualified pre-effect removal. Old cycle evidence is stale; reject proposal without changing A scope. Positive retained cycle with all edges still present allows the coordinator to nominate one eligible victim; priority isn't a terminal decision.
+
+## Implementation sign-off evidence R103
+
+[Evidence review rules](../../../docs/implementation/434-r103-implementation-signoff-evidence.md#how-to-sign-off). Design only; NotRun.
+
+Record R099-T04's exact original waits and the current verified cycle at arbitration, using the qualified optional lock-based profile only. Remove B through normal cancellation and prove old victim proposal is inert by comparing both owners before and after; separately maintain a cycle and see one eligible nomination. A stale edge producing even a private rollback blocks sign-off.
+
+## Build prerequisites and handoff R109
+
+[Module dependency and integration rules](../../../docs/implementation/440-r109-module-prerequisites-and-build-handoffs-round-two.md#build-in-dependency-order). Design only; NotRun.
+
+Wire only after the optional lock owner provides eligible waits and transaction state supplies live holder identity. Build the bounded cycle privately, then revalidate exact waits at victim arbitration before proposing one scoped victim to rollback. Missing or vanished waits invalidate the proposal rather than authorizing cleanup from an old graph; a nomination itself releases no lock or grant.
+
+## Failure decisions R113
+
+[Effect, cleanup and retry rules](../../../docs/implementation/444-r113-failure-decisions-round-two.md#decide-from-evidence). Design only; NotRun.
+
+Current complete bounded wait-cycle evidence can nominate one still eligible owner through qualified arbitration; disappeared edges, cancelled owners or epoch changes make the nomination inert. Either result leaves actual victim cleanup to rollback; no receipt or durable abort is invented. A later cycle needs a freshly captured exact wait graph, not resending the stale victim recommendation.
+
+## Master clause reconciliation R117 M14-015
+
+[Pinned master clause M14-015](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L713-L713) · [Reconciliation register](../../../docs/implementation/448-r117-pinned-master-clause-reconciliation.md#m14-015). Reviewed-partial; design only, runtime NotRun.
+
+Only a qualified lock-based mode supplies eligible owned wait edges. Observe bounded current waits scoped by incarnation, detect cycle and recheck affected edges against authoritative state before nomination. An obsolete observation cannot choose a victim or release locks; ordinary G1-V single-writer Busy is not a distributed wait graph.
+
+## Release qualification relevance R124
+
+[Named release boundaries](../../../docs/implementation/455-r124-profile-blockers-and-release-evidence-round-three.md#named-release-boundaries). Design only; runtime NotRun.
+
+Optional lock-based deadlock control only; ordinary G1-V Busy with one writer isn't a deadlock-policy proof. Verify current scoped waits and disappearance between nomination and arbitration. Missing owner-grounded wait evidence blocks this qualified release and leaves approved cancellation paths only; never terminate an unrelated or in-doubt transaction.
+
+## Dependency and authority boundary R129
+
+[Allowed edges and authority checks](../../../docs/implementation/460-r129-module-dependency-and-authority-round-four.md#review-the-edge-not-the-label). Design only; runtime NotRun.
+
+Only a separately qualified lock-owner path may supply open waits and current state to transaction arbitration. Priority and bounded counters from resource remain advisory to this decision; no direct cluster or transport scheduler can nominate a local victim. On stale cycle proof refuse arbitration without cleanup, leaving rollback authority scoped to actual victim.
+
+## Implementation evidence packet R135
+
+[Complete worksheet index and review order](../../../docs/implementation/466-r135-complete-implementation-evidence-index.md#review-and-acceptance). Planned validation: **NotRun**.
+
+Worksheet WAIT-CYCLE-VICTIM-FENCE, NotRun: only for separately qualified lock/conversion profile (not G1-V or first single-writer D1C), build reproducible wait cycle A→B→A, then release one scoped edge before owner arbitrates; matching current-edge control permits designated eligible proposal. Independent wait/abortability ledger must show stale case has no abort, unlocked grant or decision. Reviewer retains graph generation, wait identities and victim-proof recheck, including prepared/unknown roots as ineligible victims.
+
+
+## MSDS migration and readiness
+
+The original contract below the metadata is preserved without rewriting its clauses. These are candidate evidence locations in the preserved Revision 145 body (line numbers start at its first line), not coverage certification. A heading or literal term alone does not establish a guarantee. Parent references retain their existing scope; no approval or precedence is inferred.
+
+| Coverage area | Existing evidence location | Review state |
+|---|---|---|
+| Metadata | yaml front matter | Metadata recorded; not D4 |
+| Purpose | L9: Inputs, outputs and ownership | Review section |
+| Ownership | L9: Inputs, outputs and ownership | Review section |
+| Does not own | L97: Dependency and authority boundary R129 | Review section |
+| Requirements | L14: Behavior and invariants | Review section |
+| Invariants | L14: Behavior and invariants | Review section |
+| Dependencies | L73: Build prerequisites and handoff R109 | Review section |
+| Data model | L12: literal candidate | Review context |
+| Interfaces | L9: Inputs, outputs and ownership | Review section |
+| Behaviour | L14: Behavior and invariants | Review section |
+| Integration | L43: Implementation handoff R088 | Review section |
+| Concurrency | L1: Rust contract: crates/samueldb-transaction/src/deadlock.rs | Review section |
+| Scalability | L35: literal candidate | Review context |
+| Determinism | L15: literal candidate | Review context |
+| Resource safety | L19: Failure and safety | Review section |
+| Security | L19: Failure and safety | Review section |
+| Errors | L19: Failure and safety | Review section |
+| Recovery | L79: Failure decisions R113 | Review section |
+| Serialization | L77: literal candidate | Review context |
+| Compatibility | L29: Fenced shared-to-exclusive lock conversion (R076) | Review section |
+| Observability | L67: Implementation sign-off evidence R103 | Review section |
+| Testing | L24: Observable acceptance | Review section |
+| Acceptance criteria | L24: Observable acceptance | Review section |
+| Traceability | L33: Transaction ownership, identities and staged resource lifetimes (R081) | Review section |
+| Implementation readiness | MSDS coverage and readiness | Metadata recorded; not D4 |
+
+### Stable trace identifiers
+
+These are initial stable identifiers for existing requirement groups, normative lines and test/evidence groups. The IDs identify the existing text, not newly invented semantics. A requirement-to-test mapping is **not certified** until the named owner verifies exact fixtures and negative controls. Preserve IDs on later renames or edits; allocate a fresh ID only for a genuinely new clause.
+
+| ID | Original body line | Kind |
+|---|---:|---|
+| REQ-2A81C69060586241E743-9E73E878F3 | 14 | requirement_group |
+| REQ-2A81C69060586241E743-53D0C7ED15 | 19 | requirement_group |
+| TEST-2A81C69060586241E743-2B1D6194EB | 24 | evidence_group |
+| TEST-2A81C69060586241E743-C5E10E3BB0 | 67 | evidence_group |
+| TEST-2A81C69060586241E743-431DB88930 | 103 | evidence_group |
+
+**Readiness:** migration and identity are checked; substantive dependency, interface, invariant and requirement-to-test review remains open. D4 is not granted by this migration. Existing release and runtime statuses remain unchanged; proposed tests remain NotRun.
+
+**Revision history:** MSDS schema 1.0.0 introduced in package Revision 146. The complete Revision 145 body remains intact; existing requirement identifiers and links retain their meaning.
+
+
+## Revision 150 — transaction, snapshot and provider authority reconciliation
+
+This owner-local refinement preserves the previous contract and MSDS coverage audit. It adds scoped obligations without activating a new profile or issuing new format IDs. Interfaces below are semantic handoffs, not a frozen Rust ABI.
+
+### Interface and authority
+
+Optional LOCK-VICTIM1 local graph observation and deterministic victim proposal from current scoped waits/holders and eligible predecision state; serialized transaction authority records abort then cleanup.
+
+Controlling and related design paths: [transaction.md](../../../docs/implementation/crates/transaction.md) · [272-p025-deadlock-victim-decisions.md](../../../docs/implementation/272-p025-deadlock-victim-decisions.md) · [state.contract.md](state.contract.md) · [rollback.contract.md](rollback.contract.md) · [85-g1v-embedded-api-and-snapshots.md](../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [72-d1c-transaction-execution.md](../../../docs/implementation/72-d1c-transaction-execution.md).
+
+### Normative behaviour and paired verification
+
+**REQ-2A81C69060586241E743-R150-01.** MUST detect cycle using bounded generation-stamped exact wait identities and deterministic policy lowest priority, then newest admission ordinal, then lexicographically greatest canonical ID, only among abortable predecision roots. No eligible victim preserves waits/holds; prepared, decided, uncertain never selected.
+
+**TEST-2A81C69060586241E743-R150-01 (NotRun; verifies REQ-2A81C69060586241E743-R150-01).** Under optional LOCK-VICTIM1 construct equal-priority T1 ordinal 9 and T2 ordinal 10 cycle; T2 eligible -> proposal; if T2 prepared and T1 eligible, select T1; both prepared -> NoSafeVictim/unresolved no cleanup. G1-V/D1C baseline never enables this path.
+
+**REQ-2A81C69060586241E743-R150-02.** MUST revalidate exact current graph edges including nonce/generation and victim eligibility at serialized authority arbitration, then record definitive abort before eligible cleanup; stale graph proposal releases nothing. Refreshed same endpoints do not validate old nonce.
+
+**TEST-2A81C69060586241E743-R150-02 (NotRun; verifies REQ-2A81C69060586241E743-R150-02).** Detect A→B→A; remove B edge and reintroduce identical endpoints under fresh nonce before arbitration. Old proposal inert; verify zero victim abort, untouched lock/hold counts. Fresh proof may nominate current eligible victim; only confirmed abort allows owner cleanup and scoped retryable Deadlock.
+
+### Applicability and open decisions
+
+LOCK-VICTIM1 separate optional profile; no distributed deadlock inference or priority ownership transfer. Resource scheduling advisory only.
+
+**Open before D4:** Wait graph bounded traversal, exact owner generations, lock release and fault injection NotRun.
+
+**Revision history:** R150 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.

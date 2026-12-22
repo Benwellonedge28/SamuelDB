@@ -1,0 +1,255 @@
+---
+document_id: "SDB-DOC-25AF52E8F0F83DC3B413"
+title: "Rust contract: crates/samueldb-storage-native/src/io.rs"
+document_type: "implementation-contract"
+schema_version: "1.0.0"
+revision: 5
+package_revision: 162
+status: "draft"
+implementation_status: "not-started"
+component: "crates/samueldb-storage-native/src/io.rs"
+contract_level: 4
+design_path: "crates/samueldb-storage-native/src/io.contract.md"
+implementation_path: "crates/samueldb-storage-native/src/io.rs"
+parent_contract: "docs/implementation/crates/storage-native.md"
+parent_basis: "owner crate"
+dependencies: []
+dependency_status: "no independently approved direct dependency list asserted"
+requirement_ids: ["REQ-25AF52E8F0F83DC3B413-9E73E878F3","REQ-25AF52E8F0F83DC3B413-53D0C7ED15","REQ-25AF52E8F0F83DC3B413-R151-01","REQ-25AF52E8F0F83DC3B413-R151-02","REQ-25AF52E8F0F83DC3B413-R159-01","REQ-25AF52E8F0F83DC3B413-R160-01","REQ-25AF52E8F0F83DC3B413-R162-01"]
+test_ids: ["TEST-25AF52E8F0F83DC3B413-2B1D6194EB","TEST-25AF52E8F0F83DC3B413-8DBAC4B228","TEST-25AF52E8F0F83DC3B413-36E14C9B42","TEST-25AF52E8F0F83DC3B413-R151-01","TEST-25AF52E8F0F83DC3B413-R151-02","TEST-25AF52E8F0F83DC3B413-R159-01","TEST-25AF52E8F0F83DC3B413-R160-01","TEST-25AF52E8F0F83DC3B413-R162-01"]
+referenced_requirement_ids: ["F09","F10","F22","P099"]
+prior_document_sha256: "e7b59c42218ff78f341d2409c820af355f0ff3a166a1411f3c222c0f16fdfea3"
+source_revision: "Rev145"
+coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped D4 disposition recorded separately"
+maturity: "unassessed"
+runtime_evidence: "NotRun"
+prior_msds_document_sha256: "ac8c71dec5995b5a379224f47dec53131f2d99b48368d8bc28ab1c167cf2badf"
+paired_requirement_tests: [{"requirement":"REQ-25AF52E8F0F83DC3B413-R151-01","test":"TEST-25AF52E8F0F83DC3B413-R151-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R151-02","test":"TEST-25AF52E8F0F83DC3B413-R151-02","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R159-01","test":"TEST-25AF52E8F0F83DC3B413-R159-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R160-01","test":"TEST-25AF52E8F0F83DC3B413-R160-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R162-01","test":"TEST-25AF52E8F0F83DC3B413-R162-01","status":"NotRun"}]
+---
+
+# Rust contract: crates/samueldb-storage-native/src/io.rs
+
+**Revision 019 D1C seam:** Never replace a live lock anchor or continue after losing lease proof. Distinguish known partial progress from ambiguous terminal I/O and bind namespace barriers to the actual containing directory. [Provider behavior](../../../docs/implementation/89-d1c-safe-provider-and-fencing.md).
+
+**Status:** proposed design; source not included. **Target type:** Owned internal module or façade.  
+**Source:** `crates/samueldb-storage-native/src/io.rs` · **Owner:** [storage-native authority](../../../docs/implementation/crates/storage-native.md) · **Origin:** Pinned blueprint.  
+**Feature obligations:** [F09](../../../docs/implementation/features/F09.md), [F10](../../../docs/implementation/features/F10.md), [F22](../../../docs/implementation/features/F22.md). [Inventory](../../../docs/implementation/RUST-CONTRACT-INDEX.md).
+
+## Inputs, outputs and ownership
+Scoped object, checked offset and bytes produce positioned transfer and barrier evidence.
+
+This file operates inside the storage-native boundary and does not create a parallel type, transaction, storage or policy authority. Public exposure must stay within the nominated feature and qualified profile; keep intermediate handles private. Dependencies are constrained to the owning crate/target contract. Do not infer runtime support from this file plan.
+
+## Behavior and invariants
+Continue only positively verified short progress on the same qualified handle and known offset. Separate file and namespace/directory barriers; unresolved writes cannot be blindly retried.
+
+Pin applicable scope/version/resource grants at admission; use checked ownership and explicit fallibility at the boundary. If this file represents a harness, assertion evidence applies to the official feature interface rather than duplicating implementation in test code.
+
+## Failure and safety
+IoUnavailable or OutcomeUnknown never promotes an uncertain barrier to durable.
+
+**Safe Rust only:** enforce [P-SAFE](../../../docs/implementation/52-safe-rust-and-contract-governance.md) for this file, its actual build target and dependency closure. No unsafe Rust, no native FFI or hidden linkage workaround. Use safe buffers, checked resource/size accounting and scope-safe outcomes. Profile remains disabled if requisite safety or runtime evidence is missing.
+
+## Observable acceptance
+- **Feature-specific:** Inject a short write and failed directory sync; candidate root stays unqualified.
+- **Boundary:** validate invalid input or scope, or a declared unsupported capability, before effects. Assert the documented typed failure and no unacknowledged mutation or leaked resource/pin on the real caller path.
+- **Coverage:** tracked source and this companion appear together under the exact paths; build profile passes the Safe Rust gate and separately records runtime test evidence. If not yet implemented, do not present the design as passed.
+
+## D1C qualified physical operations (R061)
+
+The port accepts a still-admitted exclusive writer lease with exact provider/root/writer incarnation and fence plus an owned bounded append range. Return physical progress and a scoped barrier witness, not a commit result. Append may be short; reads returning only a prefix of a required object are not successful object reads. File barrier covers only the exact immutable member and confirmed prefix, and namespace/parent-directory barrier covers the named replacement in that qualified root; neither can silently substitute for the other. Old fenced I/O must be unable to modify the active root before another writer admits. Failed/uncertain sync fences writes without guaranteeing no bytes reached medium. Test readable complete terminal with failed sync: no success; matching witnessed recovery can later resolve the original operation.
+
+Exact-range reads/writes check offset≤total then len≤total−offset before host narrowing. Loop only positively verified short progress on the same qualified handle. Zero progress before end is incomplete, not success; an uncertain write offset never automatically retries. Fixture expected 8-byte read 3+5 verifies, 3+0 refuses; namespace barrier failure after replace permits no publication proof.
+
+## Verified WAL and checkpoint replay boundaries (R079)
+
+A qualified short read advances only the proven positive byte count on same handle. Uncertain write offset/effect cannot be transparently retried; reconcile pinned lineage or quarantine rather than guessing continuation.
+
+## P099 · Contract-level requirement audit (R084)
+
+Master clauses: [M12-044](../../../docs/implementation/415-r084-master-authority-and-boundary-audit.md#m12-044), [M12-046](../../../docs/implementation/415-r084-master-authority-and-boundary-audit.md#m12-046).
+
+Record optional measurements per qualified backend and operation class: positioned transfer, short progress, file barrier and namespace barrier separately. Report admitted count and finish/uncertain categories and preserve queueing distinction; an unresolved barrier is not a fast successful write. No profile is promoted based on timing when required correctness evidence remains missing.
+
+## Implementation handoff R085
+
+[Build order and qualification evidence](../../../docs/implementation/416-r085-first-implementation-handoff.md#storage). Interface names below are abstract design labels, not existing Rust symbols, encodings, or public ABI.
+
+Input scoped positioned transfer and applicable provider grant; output positively confirmed progress with original offset or unresolved operation evidence. Check offset-plus-size before access; only advance by confirmed bytes under the same verified handle and do not translate ambiguous results into zero progress. Release buffers when scoped I/O drains, retaining authority/retirement pins if uncertain. Fixture short confirmed prefix followed by exact completion works; zero-progress or lost-position completion cannot be called a complete write.
+
+## Paired interface R089 · S02
+
+[Integration rule S02](../../../docs/implementation/420-r089-paired-interface-consistency-review.md#s02) · [Counterpart](../../../crates/samueldb-wal/src/flush.contract.md).
+
+S02 producer to wal/src/flush: qualified provider returns precise positively covered byte extent bound to handle/object/incarnation and barrier operation kind, or unresolved evidence; don't translate loss into a successful range. Thread any protected I/O lease through receipt delivery or drain, and clear only private buffers on timeout. Fixture sync covers bytes through x while later terminal needs x+1: report only x even if both bytes are now locally readable.
+
+## Implementation acceptance R095-STORAGE-17
+
+[Evidence protocol and card register](../../../docs/implementation/426-r095-implementation-acceptance-evidence-round-two.md#storage). This card is proposed; implementation and runtime observation remain unverified.
+
+Gate PROGRESS-PROVENANCE: a repeated short-write test first confirms k bytes under one exact handle, then injects a closed/reopened handle before completion. Continue only with proved scope/offset under originally qualified transfer semantics; refusal or uncertainty keeps operation protected without claiming bytes after k. Positively verified short progress on original valid handle may continue normally. Drain private buffers but preserve unresolved effect identity.
+
+## End-to-end schedule R098-S08-1
+
+[Implementation schedule S08](../../../docs/implementation/429-r098-end-to-end-implementation-schedules.md#s08) · [Step 2](../../../crates/samueldb-storage-api/src/error.contract.md#end-to-end-schedule-r098-s08-2) · [Step 3](../../../crates/samueldb-recovery/src/undo.contract.md#end-to-end-schedule-r098-s08-3). Documentary acceptance only; not executed.
+
+S08 uncertain progress, phase 1: under qualified native handle attempt bounded write of N bytes, confirm k, then simulate loss on final provider response. Confirmed prefix stays k until exact result resolves; no retry at guessed offset or continued use under replaced handle. Control same positively verified handle continues only at original expected offset plus k. Drain transient buffers without freeing ownership of uncertain extent.
+
+## Implementation sign-off evidence R103
+
+[Evidence review rules](../../../docs/implementation/434-r103-implementation-signoff-evidence.md#how-to-sign-off). Design only; NotRun.
+
+Design-only signoff, NotRun: qualify the existing positioned native I/O provider before building its synthetic D1C fault target. Instrument object/handle identity, checked start, requested and proved byte counts, barrier kind and scope. Independently script a short write followed by moved handle or lost reply; only original scoped confirmed progress appears. Any continue at guessed offset, duplicate write, inferred directory barrier or premature ownership release is no-go.
+
+## Build prerequisites and handoff R110
+
+[Module dependency and integration rules](../../../docs/implementation/441-r110-module-prerequisites-and-build-handoffs-round-three.md#build-in-dependency-order). Design only; NotRun.
+
+Build handoff: require qualified platform handle with exact positioned and file/namespace operations, plus StoragePort scope and checked resource extent before native transfer. Report proved prefix or uncertain outcome to the same handle owner; independent barriers retain separate evidence. Never guess progress from file length or redirect to a substitute path; unqualified platform target returns unsupported rather than unsafe/FFI emulation.
+
+## Failure decisions R112
+
+[Design review rules](../../../docs/implementation/443-r112-complete-build-handoffs-and-failure-decisions.md#failure-decisions). Design only; NotRun.
+
+Failure-decision sheet: Confirmed short progress permits only bounded continuation at exact proved next offset on the same qualified scoped handle. Lost progress proof after write means physical extent and original attempt stay unresolved; the owning publication/transaction resolver, not provider retry, decides next effects. Pre-I/O denial closes private handle and grants without changing selected object. Never infer prefix from file length, or parent barrier from file barrier.
+
+## Master clause reconciliation R118 M12-012
+
+[Pinned master clause M12-012](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L622-L622) · [Reconciliation register](../../../docs/implementation/449-r118-pinned-master-clause-reconciliation-round-two.md#m12-012). Reviewed-partial; design only, runtime NotRun.
+
+A qualified file-data and parent-namespace durability pair may prove publication only for the same authorized installed identity, not merely the same pathname. When another handle replaces that name between operations, require independent exact authority/result verification; do not attach the parent's later proof to an earlier file barrier by naming coincidence. A successful local write remains physical progress until all required scoped durability facts match.
+
+## Release qualification relevance R123
+
+[Named release boundaries](../../../docs/implementation/454-r123-profile-blockers-and-release-evidence.md#named-release-boundaries). Design only; runtime NotRun.
+
+Release relevance: synthetic D1C positioned physical work requires exact qualified handle, bounded interval and independently matching file versus namespace guarantees. Verified short progress can continue only on authorized confirmed coordinate; ambiguity blocks extending extent or issuing durable proof. Keep original operation/fence, return disposable buffers after drain and requalify actual result via authority owner rather than guessing or switching media.
+
+## Dependency and authority boundary R128
+
+[Allowed edges and authority checks](../../../docs/implementation/459-r128-module-dependency-and-authority-round-three.md#review-the-edge-not-the-label). Design only; runtime NotRun.
+
+Dependency check: safe qualified platform calls and scoped storage-api/resource grants establish positioned progress and specific barriers. No direct transaction, WAL or recovery edge to settle actual committed outcome or choose automatic repair. Loss of identity/offset or unverified barrier suspends affected proof and returns scoped uncertainty rather than retrying guessed offset, replacing handle or announcing durable ACK.
+
+## Implementation evidence packet R131
+
+[Packet instructions and review order](../../../docs/implementation/462-r131-first-build-evidence-packets.md#review-and-acceptance). Planned validation: **NotRun**.
+
+Durable build evidence D1C-BARRIER-SPLIT, NotRun: independent fault harness records positioned bytes, file-barrier success and lost directory-barrier report after authority install may have landed. Review provider trace against exact intended operation identity. No reported completed publication or authorized reclaim on lost parent proof; matching control needs both applicable guarantees. Release only drained scratch; no path-based overwrite to manufacture a result.
+
+
+## MSDS migration and readiness
+
+The original contract below the metadata is preserved without rewriting its clauses. These are candidate evidence locations in the preserved Revision 145 body (line numbers start at its first line), not coverage certification. A heading or literal term alone does not establish a guarantee. Parent references retain their existing scope; no approval or precedence is inferred.
+
+| Coverage area | Existing evidence location | Review state |
+|---|---|---|
+| Metadata | yaml front matter | Metadata recorded; not D4 |
+| Purpose | L9: Inputs, outputs and ownership | Review section |
+| Ownership | L9: Inputs, outputs and ownership | Review section |
+| Does not own | L99: Dependency and authority boundary R128 | Review section |
+| Requirements | L14: Behavior and invariants | Review section |
+| Invariants | L14: Behavior and invariants | Review section |
+| Dependencies | L75: Build prerequisites and handoff R110 | Review section |
+| Data model | L12: literal candidate | Review context |
+| Interfaces | L9: Inputs, outputs and ownership | Review section |
+| Behaviour | L14: Behavior and invariants | Review section |
+| Integration | L45: Implementation handoff R085 | Review section |
+| Concurrency | L12: literal candidate | Review context |
+| Scalability | L31: literal candidate | Review context |
+| Determinism | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Resource safety | L19: Failure and safety | Review section |
+| Security | L19: Failure and safety | Review section |
+| Errors | L19: Failure and safety | Review section |
+| Recovery | L81: Failure decisions R112 | Review section |
+| Serialization | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Compatibility | L93: Release qualification relevance R123 | Review section |
+| Observability | L69: Implementation sign-off evidence R103 | Review section |
+| Testing | L24: Observable acceptance | Review section |
+| Acceptance criteria | L24: Observable acceptance | Review section |
+| Traceability | L39: P099 · Contract-level requirement audit (R084) | Review section |
+| Implementation readiness | MSDS coverage and readiness | Metadata recorded; not D4 |
+
+### Stable trace identifiers
+
+These are initial stable identifiers for existing requirement groups, normative lines and test/evidence groups. The IDs identify the existing text, not newly invented semantics. A requirement-to-test mapping is **not certified** until the named owner verifies exact fixtures and negative controls. Preserve IDs on later renames or edits; allocate a fresh ID only for a genuinely new clause.
+
+| ID | Original body line | Kind |
+|---|---:|---|
+| REQ-25AF52E8F0F83DC3B413-9E73E878F3 | 14 | requirement_group |
+| REQ-25AF52E8F0F83DC3B413-53D0C7ED15 | 19 | requirement_group |
+| TEST-25AF52E8F0F83DC3B413-2B1D6194EB | 24 | evidence_group |
+| TEST-25AF52E8F0F83DC3B413-8DBAC4B228 | 69 | evidence_group |
+| TEST-25AF52E8F0F83DC3B413-36E14C9B42 | 105 | evidence_group |
+
+**Readiness:** migration and identity are checked; substantive dependency, interface, invariant and requirement-to-test review remains open. D4 is not granted by this migration. Existing release and runtime statuses remain unchanged; proposed tests remain NotRun.
+
+**Revision history:** MSDS schema 1.0.0 introduced in package Revision 146. The complete Revision 145 body remains intact; existing requirement identifiers and links retain their meaning.
+
+
+## Revision 151 — durable storage, WAL, checkpoint and recovery reconciliation
+
+This scoped owner refinement preserves earlier design clauses and authority, with no new format IDs or activated runtime. Interface labels are semantic handoffs, not a frozen Rust ABI.
+
+### Interface and authority
+
+Scoped verified handle/fence and checked exact range plus resource grant yield positioned progress, exact file-content or containing-directory barrier evidence, or unknown receipt tied to original attempt.
+
+Controlling and related design paths: [89-d1c-safe-provider-and-fencing.md](../../../docs/implementation/89-d1c-safe-provider-and-fencing.md) · [90-d1c-genesis-rotation-and-ack.md](../../../docs/implementation/90-d1c-genesis-rotation-and-ack.md) · [file.contract.md](file.contract.md).
+
+### Normative behaviour and paired verification
+
+**REQ-25AF52E8F0F83DC3B413-R151-01.** MUST validate offset plus requested length before I/O; advance only by positively confirmed short progress on same verified handle, offset and fence. Ambiguous or zero-progress result cannot become complete or license guessed retry.
+
+**TEST-25AF52E8F0F83DC3B413-R151-01 (NotRun; verifies REQ-25AF52E8F0F83DC3B413-R151-01).** Admit bytes [100,108), provider confirms 3 then 5 bytes: exactly offsets 100 and 103 with final progress 8. Inject ambiguous second call instead: preserve unknown original range and no fresh offset; drain local buffers under existing accounting (NotRun).
+
+**REQ-25AF52E8F0F83DC3B413-R151-02.** MUST separate exact-file content barrier from containing-directory barrier after namespace change, binding identity, range/sequence and fence to each. Readback or unrelated file/directory receipt is insufficient; potential terminal submission without matching evidence remains unresolved, not durable ACK.
+
+**TEST-25AF52E8F0F83DC3B413-R151-02 (NotRun; verifies REQ-25AF52E8F0F83DC3B413-R151-02).** Stage manifest in destination slot parent, sync file, atomically replace slot, then omit root directory barrier or supply barrier for different directory: no qualified publication. Exact root barrier under same fence passes physical evidence only; coordinator still decides visibility and receipt (NotRun).
+
+### Applicability and open decisions
+
+Qualified storage-api/platform primitives only, not WAL replay or terminal transaction truth; no G1-V disk claims.
+
+**Open before D4:** Exact safe platform capabilities, fence loss, partial progress and crash-injected barrier evidence remain NotRun; no unsafe fallback.
+
+**Revision history:** R151 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and paths retained.
+
+
+## Revision 159 — G2-D1/D1C durable candidate reconciliation
+
+Applies only to the selected local synthetic G2-D1/D1C provider profile. No implementation, capability qualification, physical guarantee, new format field, or change to G1-V follows.
+
+Controlling design references: [89-d1c-safe-provider-and-fencing.md](../../../docs/implementation/89-d1c-safe-provider-and-fencing.md) · [90-d1c-genesis-rotation-and-ack.md](../../../docs/implementation/90-d1c-genesis-rotation-and-ack.md).
+
+**REQ-25AF52E8F0F83DC3B413-R159-01.** The I/O port MUST preserve the confirmed prefix and stop advancement when completion no longer proves the exact next extent; only known pre-effect failure may be classified as not submitted.
+
+**TEST-25AF52E8F0F83DC3B413-R159-01 (NotRun; verifies REQ-25AF52E8F0F83DC3B413-R159-01).** NotRun: At offset 10 request 8 bytes; confirm 3, then receive an ambiguous result for the remaining 5. Preserve confirmed boundary 13, fence further admission and never issue a write from offset 18.
+
+This amendment is limited to the named synthetic durable candidate and leaves the Rev158 G1-V selection unchanged. It neither authorizes later profiles nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 160 — D1C-ID1 durable identity candidate reconciliation
+
+D1C-ID1 mode3 only; modes 1/2, G1-V, existing IDs, earlier bytes and existing profile behavior are preserved. No qualification, runtime activation or new crate edge is asserted.
+
+Controlling design references: [65-wal-payload-and-chain-encoding.md](../../../docs/implementation/65-wal-payload-and-chain-encoding.md) · [89-d1c-safe-provider-and-fencing.md](../../../docs/implementation/89-d1c-safe-provider-and-fencing.md) · [90-d1c-genesis-rotation-and-ack.md](../../../docs/implementation/90-d1c-genesis-rotation-and-ack.md).
+
+**REQ-25AF52E8F0F83DC3B413-R160-01.** For reservation append, native I/O MUST preserve checked exact offset and confirmed progress in the already reachable active file under the fence. It MUST report exact-content barrier and any required namespace reachability independently; readable bytes are insufficient and short progress never emits a reservation receipt.
+
+**TEST-25AF52E8F0F83DC3B413-R160-01 (NotRun; verifies REQ-25AF52E8F0F83DC3B413-R160-01).** NotRun: Write only an initial prefix of a synthetic reservation and inject ambiguous completion; deny prefix advancement past positively confirmed bytes and do not issue the ID even if a readback returns full bytes.
+
+This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 162 — B1-ID1/H1-ID1 exact read-only archive reconciliation
+
+Rev162 synthetic B1-ID1/H1-ID1 inspection only. Native I/O evidence MUST not combine file barrier, readback or namespace barrier from different staging objects or operations; uncertainty leaves publication unavailable and never grants a writer. No existing profile bytes, runtime selection or public format freeze change.
+
+Controlling design references: [79-d1c-restore-and-promotion.md](../../../docs/implementation/79-d1c-restore-and-promotion.md) · [95-d1c-h1-exact-target-restore.md](../../../docs/implementation/95-d1c-h1-exact-target-restore.md) · [409-r067-restore-governance-barrier.md](../../../docs/implementation/409-r067-restore-governance-barrier.md).
+
+**REQ-25AF52E8F0F83DC3B413-R162-01.** Native I/O evidence MUST not combine file barrier, readback or namespace barrier from different staging objects or operations; uncertainty leaves publication unavailable and never grants a writer.
+
+**TEST-25AF52E8F0F83DC3B413-R162-01 (NotRun; verifies REQ-25AF52E8F0F83DC3B413-R162-01).** File sync is proved for staging A while supplied publication barrier refers to sibling staging B; withhold qualified output even though readback bytes match.
+
+This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.

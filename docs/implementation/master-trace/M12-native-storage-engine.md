@@ -1,0 +1,96 @@
+---
+document_id: "SDB-DOC-E8276CDF9DFD1F0F8F53"
+title: "§12: Native Storage Engine"
+document_type: "traceability-record"
+schema_version: "1.0.0"
+revision: 2
+package_revision: 152
+status: "draft"
+implementation_status: "not-assessed"
+component: "docs/implementation/master-trace/M12-native-storage-engine"
+contract_level: 5
+design_path: "docs/implementation/master-trace/M12-native-storage-engine.md"
+implementation_path: null
+parent_contract: "docs/ARCHITECTURE.md"
+parent_basis: "trace to master"
+dependencies: []
+dependency_status: "no independently approved direct dependency list asserted"
+requirement_ids: []
+test_ids: []
+referenced_requirement_ids: ["F03","F09","F11","F22","F47","F48","F49","F51","F74","F75"]
+prior_document_sha256: "81af92263753f100466fe79b7d90e6cb39c31f12570c77cfe8478f6616347965"
+source_revision: "Rev145"
+coverage_status: "R152 supporting-reference-preserved"
+maturity: "unassessed"
+runtime_evidence: "NotRun"
+prior_msds_document_sha256: "05ae28d285bf85437ad55c7a109246027012cec5c871f6cedff639e114fef69a"
+coverage_review: {"role":"traceability-record","source":"Rev151 exact body","disposition":"supporting-reference-preserved","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending"}
+---
+
+# §12: Native Storage Engine
+
+[Master audit index](../MASTER-DESIGN-TRACE.md) · [pinned master source](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L607-L669). Source excerpts are shortened; read the linked original for exact wording. Coverage describes designs, not implementation or test evidence.
+
+| Clause / original lines | Source clause excerpt | Disposition | Controlling design and rationale |
+|---|---|---|---|
+| [M12-001](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L607-L607) | SamuelDB must implement its own storage engine in Rust. | Cross-cutting | [P-SAFE: Safe Rust only and per-source contract gate](../52-safe-rust-and-contract-governance.md): Native storage preserves full Safe Rust gate, no foreign runtime authority. |
+| [M12-002](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L609-L609) | It must not depend on another database as its fundamental storage authority. | Cross-cutting | [Storage Architecture](../../storage/STORAGE_ARCHITECTURE.md): Independent native physical storage beneath the one transaction authority. |
+| [M12-003](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L613-L613) | - Page management. | Existing | [F48: Copy-on-write B-tree pages and LSM storage profiles](../features/F48.md): Qualified copy-on-write pages bind child links and verified root. |
+| [M12-004](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L614-L614) | - Segment management. | Existing | [Segment Format](../../storage/SEGMENT_FORMAT.md): Immutable published objects have versioned layout and exact boundaries. |
+| [M12-005](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L615-L615) | - File management. | Existing | [F09: Native F1 storage and durable authority slots](../features/F09.md): Qualified staging, file operations and verified manifest/authority slot. |
+| [M12-006](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L616-L616) | - Storage manifests. | Existing | [F09: Native F1 storage and durable authority slots](../features/F09.md): Qualified staging, file operations and verified manifest/authority slot. |
+| [M12-007](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L617-L617) | - Allocation management. | Added | [M12/M13: Physical allocation, expansion and verified defragmentation](../master-subdesigns/M12-space-lifecycle.md): Generation-scoped reservations and verifiable reusable physical capacity refine the lifecycle. |
+| [M12-008](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L618-L618) | - Free-space management. | Added | [M12/M13: Physical allocation, expansion and verified defragmentation](../master-subdesigns/M12-space-lifecycle.md): Generation-scoped reservations and verifiable reusable physical capacity refine the lifecycle. |
+| [M12-009](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L619-L619) | - Checksums. | Existing | [Concrete physical and wire registries](../20-format-and-wire-registries.md): CRC32C frame integrity distinct from protected authentication. |
+| [M12-010](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L620-L620) | - Integrity validation. | Existing | [F75: Continuous integrity, repair and regional disaster recovery](../features/F75.md): Scoped offline integrity verification, repair evidence and quarantine. |
+| [M12-011](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L621-L621) | - Storage metadata. | Existing | [Manifest Format](../../storage/MANIFEST_FORMAT.md): Named physical roots and required object/log descriptors. |
+| [M12-012](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L622-L622) | - Durable writes. | Existing | [F09: Native F1 storage and durable authority slots](../features/F09.md): Durable file and metadata barriers precede acknowledgment. |
+| [M12-013](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L623-L623) | - Recovery metadata. | Existing | [F11: WAL decisions, atomic visibility and deterministic replay](../features/F11.md): Recovery metadata verifies sealed, active and acknowledged replay ranges. |
+| [M12-014](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L627-L627) | The storage API should support interchangeable providers. | Cross-cutting | [Provider implementation profiles and authority tests](../14-storage-provider-qualification.md): Interchangeable candidates require separate profile evidence, not equal physical behavior. |
+| [M12-015](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L629-L629) | Initial implementations may include: | Cross-cutting | [Provider implementation profiles and authority tests](../14-storage-provider-qualification.md): Interchangeable candidates require separate profile evidence, not equal physical behavior. |
+| [M12-016](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L631-L631) | - In-memory storage. | Existing | [F03: Platform interface and volatile reference storage](../features/F03.md): Volatile in-memory reference cannot acknowledge durable persistence. |
+| [M12-017](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L632-L632) | - Native file-based storage. | Existing | [F09: Native F1 storage and durable authority slots](../features/F09.md): Native authenticated when required, immutable F1 files and authority. |
+| [M12-018](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L633-L633) | - LSM-tree storage. | Existing | [F48: Copy-on-write B-tree pages and LSM storage profiles](../features/F48.md): LSM and B-tree/B+tree profile staging and exact pinned semantics. |
+| [M12-019](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L634-L634) | - B-tree or B+tree storage. | Existing | [F48: Copy-on-write B-tree pages and LSM storage profiles](../features/F48.md): LSM and B-tree/B+tree profile staging and exact pinned semantics. |
+| [M12-020](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L635-L635) | - Columnar storage. | Existing | [F47: Analytics, derived views and columnar exchange](../features/F47.md): Derived columnar stripes preserve typed frontier without separate truth. |
+| [M12-021](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L637-L637) | Future providers may include: | Cross-cutting | [Roadmap, interfaces and capability gates](../../design/16-roadmap-compatibility.md): Future providers are capability-gated roadmap. |
+| [M12-022](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L639-L639) | - Row-column hybrid storage. | Existing | [F47: Analytics, derived views and columnar exchange](../features/F47.md): Hybrid authoritative rows plus graph-independent qualified derived stripes. |
+| [M12-023](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L640-L640) | - Append-only storage. | Existing | [F09: Native F1 storage and durable authority slots](../features/F09.md): Append-only physical generation and WAL authority. |
+| [M12-024](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L641-L641) | - Immutable storage. | Existing | [Segment Format](../../storage/SEGMENT_FORMAT.md): Immutable published segments replaced under verified manifest fencing. |
+| [M12-025](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L642-L642) | - Object storage. | Existing | [F49: Object tiers, compression, deduplication and erasure](../features/F49.md): Object tiers, relocation, bounded compression, scoped dedup or k-of-n recovery with explicit qualification. |
+| [M12-026](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L643-L643) | - Content-addressed storage. | Existing | [F51: Merkle proofs and immutable integrity](../features/F51.md): Content addressing, typed proof root and scoped verification. |
+| [M12-027](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L644-L644) | - Memory-mapped storage. | Superseded | [Safe Rust policy reconciliation of earlier revisions](../54-safe-rust-policy-reconciliation.md): Default to safe buffered/positional I/O; no unsafe mappings, optional only if fully Safe Rust-qualified. |
+| [M12-028](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L645-L645) | - Persistent-memory abstraction. | Superseded | [Safe Rust policy reconciliation of earlier revisions](../54-safe-rust-policy-reconciliation.md): Direct device/Persistent-memory shim is prohibited; optional medium needs safe and actual durability evidence. |
+| [M12-029](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L646-L646) | - Tiered storage. | Existing | [F49: Object tiers, compression, deduplication and erasure](../features/F49.md): Object tiers, relocation, bounded compression, scoped dedup or k-of-n recovery with explicit qualification. |
+| [M12-030](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L647-L647) | - Compressed storage. | Existing | [F49: Object tiers, compression, deduplication and erasure](../features/F49.md): Object tiers, relocation, bounded compression, scoped dedup or k-of-n recovery with explicit qualification. |
+| [M12-031](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L648-L648) | - Deduplicated storage. | Existing | [F49: Object tiers, compression, deduplication and erasure](../features/F49.md): Object tiers, relocation, bounded compression, scoped dedup or k-of-n recovery with explicit qualification. |
+| [M12-032](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L649-L649) | - Encrypted storage. | Existing | [F22: Authenticated at-rest envelope and key rotation](../features/F22.md): Protected storage uses qualified Safe Rust crypto and scope-specific trust, else refuses. |
+| [M12-033](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L650-L650) | - Distributed storage. | Existing | [Replicated group, membership, relocation and distributed transactions](../12-replication-and-placement.md): Distributed persistence follows quorum and fenced topology. |
+| [M12-034](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L651-L651) | - Erasure-coded storage. | Existing | [F49: Object tiers, compression, deduplication and erasure](../features/F49.md): Object tiers, relocation, bounded compression, scoped dedup or k-of-n recovery with explicit qualification. |
+| [M12-035](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L655-L655) | The database may recommend storage strategies using: | Added | [M12: Evidence-based storage strategy recommendations](../master-subdesigns/M12-storage-strategy-recommendation.md): The database may recommend storage strategies using:: bound evidence for the scoped recommendation; no direct physical authority. |
+| [M12-036](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L657-L657) | - Read/write ratios. | Added | [M12: Evidence-based storage strategy recommendations](../master-subdesigns/M12-storage-strategy-recommendation.md): Read/write ratios: bound evidence for the scoped recommendation; no direct physical authority. |
+| [M12-037](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L658-L658) | - Access locality. | Added | [M12: Evidence-based storage strategy recommendations](../master-subdesigns/M12-storage-strategy-recommendation.md): Access locality: bound evidence for the scoped recommendation; no direct physical authority. |
+| [M12-038](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L659-L659) | - Query patterns. | Added | [M12: Evidence-based storage strategy recommendations](../master-subdesigns/M12-storage-strategy-recommendation.md): Query patterns: bound evidence for the scoped recommendation; no direct physical authority. |
+| [M12-039](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L660-L660) | - Record characteristics. | Added | [M12: Evidence-based storage strategy recommendations](../master-subdesigns/M12-storage-strategy-recommendation.md): Record characteristics: bound evidence for the scoped recommendation; no direct physical authority. |
+| [M12-040](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L661-L661) | - Data volume. | Added | [M12: Evidence-based storage strategy recommendations](../master-subdesigns/M12-storage-strategy-recommendation.md): Data volume: bound evidence for the scoped recommendation; no direct physical authority. |
+| [M12-041](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L662-L662) | - Index usage. | Added | [M12: Evidence-based storage strategy recommendations](../master-subdesigns/M12-storage-strategy-recommendation.md): Index usage: bound evidence for the scoped recommendation; no direct physical authority. |
+| [M12-042](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L663-L663) | - Compression behavior. | Added | [M12: Evidence-based storage strategy recommendations](../master-subdesigns/M12-storage-strategy-recommendation.md): Compression behavior: bound evidence for the scoped recommendation; no direct physical authority. |
+| [M12-043](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L664-L664) | - Memory availability. | Added | [M12: Evidence-based storage strategy recommendations](../master-subdesigns/M12-storage-strategy-recommendation.md): Memory availability: bound evidence for the scoped recommendation; no direct physical authority. |
+| [M12-044](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L665-L665) | - I/O characteristics. | Added | [M12: Evidence-based storage strategy recommendations](../master-subdesigns/M12-storage-strategy-recommendation.md): I/O characteristics: bound evidence for the scoped recommendation; no direct physical authority. |
+| [M12-045](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L666-L666) | - Contention. | Added | [M12: Evidence-based storage strategy recommendations](../master-subdesigns/M12-storage-strategy-recommendation.md): Contention: bound evidence for the scoped recommendation; no direct physical authority. |
+| [M12-046](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L667-L667) | - Latency requirements. | Added | [M12: Evidence-based storage strategy recommendations](../master-subdesigns/M12-storage-strategy-recommendation.md): Latency requirements: bound evidence for the scoped recommendation; no direct physical authority. |
+| [M12-047](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L669-L669) | Storage selection must preserve logical data semantics, transaction guarantees, and exact numerical values. | Cross-cutting | [F74: Specialized adaptive controllers](../features/F74.md): Adaptation cannot change exact values, semantics or logical guarantees. |
+
+
+## MSDS migration and readiness
+
+This is a reference, historical trace or engineering guidance record, not an additional implementation authority. Its existing content and boundaries are preserved; do not manufacture component requirements or test obligations merely to fill a template. No implementation maturity is claimed.
+
+**Revision history:** MSDS schema 1.0.0 introduced in package Revision 146. The complete Revision 145 body remains intact; existing requirement identifiers and links retain their meaning.
+
+
+## Revision 152 — source-backed contract review
+
+This traceability-record is a supporting document, not an independent implementation owner. The original record is retained verbatim; no artificial source target, requirements or acceptance cases are introduced. Its original references were checked against the cumulative archive.
+
+**Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.

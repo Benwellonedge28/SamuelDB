@@ -1,0 +1,211 @@
+---
+document_id: "SDB-DOC-0885F6BCF5B33BB85582"
+title: "Build contract: crates/languages/samueldb-language-api/Cargo.toml"
+document_type: "implementation-contract"
+schema_version: "1.0.0"
+revision: 5
+package_revision: 169
+status: "draft"
+implementation_status: "not-started"
+component: "crates/languages/samueldb-language-api/Cargo.toml"
+contract_level: 4
+design_path: "crates/languages/samueldb-language-api/Cargo.toml.contract.md"
+implementation_path: "crates/languages/samueldb-language-api/Cargo.toml"
+parent_contract: "docs/implementation/crates/language-api.md"
+parent_basis: "owner crate"
+dependencies: ["error"]
+dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
+requirement_ids: ["REQ-0885F6BCF5B33BB85582-074848E0F6","REQ-0885F6BCF5B33BB85582-2649C12C29","REQ-0885F6BCF5B33BB85582-39988937F7","REQ-0885F6BCF5B33BB85582-BBFC16FDE3","REQ-0885F6BCF5B33BB85582-8BDBFFB283","REQ-0885F6BCF5B33BB85582-5831A23246","REQ-0885F6BCF5B33BB85582-FA19F47C71","REQ-0885F6BCF5B33BB85582-R153-01","REQ-0885F6BCF5B33BB85582-R153-02","REQ-0885F6BCF5B33BB85582-R168-01","REQ-0885F6BCF5B33BB85582-R169-01"]
+test_ids: ["TEST-0885F6BCF5B33BB85582-9A8163E88B","TEST-0885F6BCF5B33BB85582-R153-01","TEST-0885F6BCF5B33BB85582-R153-02","TEST-0885F6BCF5B33BB85582-R168-01","TEST-0885F6BCF5B33BB85582-R169-01"]
+referenced_requirement_ids: []
+prior_document_sha256: "167844863b37a328ec0427f57f610a7ece4dc6a293077ff46d6479bf3ff2dd7d"
+source_revision: "Rev145"
+coverage_status: "R169 SDL-Q0 scoped handoff and independent SQL-J1 boundaries; actual runtime NotRun"
+maturity: "unassessed"
+runtime_evidence: "NotRun"
+prior_msds_document_sha256: "d21ef75df6c0e8c609702f91e689b9900de5fcf851273eecf34dbaaf45d310da"
+coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-0885F6BCF5B33BB85582-074848E0F6","REQ-0885F6BCF5B33BB85582-2649C12C29"],"requirements":["REQ-0885F6BCF5B33BB85582-39988937F7","REQ-0885F6BCF5B33BB85582-BBFC16FDE3"],"dependency":["REQ-0885F6BCF5B33BB85582-074848E0F6","REQ-0885F6BCF5B33BB85582-2649C12C29"],"failure":["REQ-0885F6BCF5B33BB85582-5831A23246","REQ-0885F6BCF5B33BB85582-FA19F47C71"],"verification":["TEST-0885F6BCF5B33BB85582-9A8163E88B"]}}
+paired_requirement_tests: [{"requirement":"REQ-0885F6BCF5B33BB85582-R153-01","test":"TEST-0885F6BCF5B33BB85582-R153-01","status":"NotRun"},{"requirement":"REQ-0885F6BCF5B33BB85582-R153-02","test":"TEST-0885F6BCF5B33BB85582-R153-02","status":"NotRun"},{"requirement":"REQ-0885F6BCF5B33BB85582-R168-01","test":"TEST-0885F6BCF5B33BB85582-R168-01","status":"NotRun"},{"requirement":"REQ-0885F6BCF5B33BB85582-R169-01","test":"TEST-0885F6BCF5B33BB85582-R169-01","status":"NotRun"}]
+---
+
+# Ownership
+
+This file owns the planned package declaration at `crates/languages/samueldb-language-api/Cargo.toml`: package identity, target root, explicit feature/target selectors and the direct dependency declaration for `samueldb-language-api`. It is a design-only companion, not an active Cargo manifest. The existing [crate authority](../../../docs/implementation/crates/language-api.md) governs implementation. The planned crate role is: Represent unbound versioned frontend requests and bounded diagnostic spans; no binder or execution.
+
+Public boundary: Neutral request and diagnostics port.
+
+# Does not own
+
+This file does not own runtime admission, provider selection, version/format semantics or approval of external packages. It does not authorize an edge to `samueldb-query` or transfer that owner’s authority into `samueldb-language-api`.
+
+# Invariants
+
+- Candidate direct internal package allowlist from the owner contract: `samueldb-error`.
+- Every activated edge must also have a reviewed kind (normal/dev/build), target predicate and invoking feature. The allowlist is a ceiling, not a command to import all packages. All undeclared direct edges fail activation. Do not flatten dependencies to make an inconvenient import work.
+- Activate the exact library root only when its planned sources exist and pass [library-root contract](src/lib.contract.md); do not add empty members or an unqualified feature to the default. External versions, MSRV and feature names remain unresolved until the corresponding activation record.
+
+# Integration
+
+```text
+reviewed language-api activation record + pinned workspace policy
+   ↓
+crates/languages/samueldb-language-api/Cargo.toml
+   ↓
+locked resolved package units + language-api crate root
+```
+
+[Activation policy](../../../docs/implementation/327-r048-workspace-activation-and-authority.md) governs runtime/build/dev edge validation. A successful resolve is input to compilation, not runtime qualification.
+
+# Scalability
+
+No semantic limit is imposed on the count of supported feature/target combinations by this file. Review only actual supported tuples; do not require unbounded powerset compilation. Stream/partition graph evidence under a declared budget; budget exhaustion leaves qualification incomplete, never implicitly permitted.
+
+# Determinism
+
+Identical declared source, lock, toolchain, host/target, selected targets and features must yield equivalent resolved unit graph; record source/checksum and why each edge is enabled. Do not use ambient registry order or feature union across unrelated profiles as evidence for `samueldb-language-api`.
+
+# Resource safety
+
+All selected normal, dev, host/build and generated units are subject to [Safe Rust closure checks](../../../docs/ci-cd/BUILD.md). Refuse unreviewed native linkage, unchecked code generation and unqualified dependency downloads. Keep target output and caches isolated by the verified build basis; cancelled builds do not produce acceptance evidence.
+
+# Errors
+
+Missing source/approved feature/target, undeclared edge, lock drift, cycle, unproved dependency closure or P-SAFE failure blocks the build cell. An absent optional `samueldb-language-api` capability remains unsupported; never fake a successful result by enabling another implementation. Record NotRun, Blocked, Failed or Pass distinctly.
+
+# Serialization
+
+The future manifest uses Cargo TOML with explicit package identity and dependency selectors under reviewed workspace policy; no runtime credential, data, protocol ID or proof is embedded. Record the manifest bytes, lock digest and normalized resolved graph separately; TOML does not define database serialization.
+
+# Testing
+
+**Proposed, NotRun:** MANIFEST-LANGUAGE-API-01: resolve the approved minimal target and assert its selected direct edges are a subset of the named allowlist and every edge has an activation record. MANIFEST-LANGUAGE-API-02: inject a direct normal dependency on `samueldb-query`; reject before qualified compilation, even if hidden behind an optional feature. MANIFEST-LANGUAGE-API-03: enable an unreviewed build/dev edge or change a lock checksum; reject the affected target cell without invalidating an independently unchanged cell. After sources exist, compile the selected target and verify the owner-specific acceptance of Represent unbound versioned frontend requests and bounded diagnostic spans; no binder or execution. All runtime and Cargo execution remain NotRun.
+
+
+## MSDS migration and readiness
+
+The original contract below the metadata is preserved without rewriting its clauses. These are candidate evidence locations in the preserved Revision 145 body (line numbers start at its first line), not coverage certification. A heading or literal term alone does not establish a guarantee. Parent references retain their existing scope; no approval or precedence is inferred.
+
+| Coverage area | Existing evidence location | Review state |
+|---|---|---|
+| Metadata | yaml front matter | Metadata recorded; not D4 |
+| Purpose | L3: literal candidate | Review context |
+| Ownership | L1: Ownership | Review section |
+| Does not own | L7: Does not own | Review section |
+| Requirements | L11: Invariants | Review section |
+| Invariants | L11: Invariants | Review section |
+| Dependencies | L3: literal candidate | Review context |
+| Data model | L15: literal candidate | Review context |
+| Interfaces | L5: literal candidate | Review context |
+| Behaviour | L51: literal candidate | Review context |
+| Integration | L17: Integration | Review section |
+| Concurrency | L35: literal candidate | Review context |
+| Scalability | L29: Scalability | Review section |
+| Determinism | L33: Determinism | Review section |
+| Resource safety | L37: Resource safety | Review section |
+| Security | L39: literal candidate | Review context |
+| Errors | L41: Errors | Review section |
+| Recovery | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Serialization | L45: Serialization | Review section |
+| Compatibility | L9: literal candidate | Review context |
+| Observability | L3: literal candidate | Review context |
+| Testing | L49: Testing | Review section |
+| Acceptance criteria | L39: literal candidate | Review context |
+| Traceability | L37: Resource safety | Review section |
+| Implementation readiness | MSDS coverage and readiness | Metadata recorded; not D4 |
+
+### Stable trace identifiers
+
+These are initial stable identifiers for existing requirement groups, normative lines and test/evidence groups. The IDs identify the existing text, not newly invented semantics. A requirement-to-test mapping is **not certified** until the named owner verifies exact fixtures and negative controls. Preserve IDs on later renames or edits; allocate a fresh ID only for a genuinely new clause.
+
+| ID | Original body line | Kind |
+|---|---:|---|
+| REQ-0885F6BCF5B33BB85582-074848E0F6 | 1 | requirement_group |
+| REQ-0885F6BCF5B33BB85582-2649C12C29 | 7 | requirement_group |
+| REQ-0885F6BCF5B33BB85582-39988937F7 | 11 | requirement_group |
+| REQ-0885F6BCF5B33BB85582-BBFC16FDE3 | 17 | requirement_group |
+| REQ-0885F6BCF5B33BB85582-8BDBFFB283 | 37 | requirement_group |
+| REQ-0885F6BCF5B33BB85582-5831A23246 | 41 | requirement_group |
+| REQ-0885F6BCF5B33BB85582-FA19F47C71 | 45 | requirement_group |
+| TEST-0885F6BCF5B33BB85582-9A8163E88B | 49 | evidence_group |
+
+**Readiness:** migration and identity are checked; substantive dependency, interface, invariant and requirement-to-test review remains open. D4 is not granted by this migration. Existing release and runtime statuses remain unchanged; proposed tests remain NotRun.
+
+**Revision history:** MSDS schema 1.0.0 introduced in package Revision 146. The complete Revision 145 body remains intact; existing requirement identifiers and links retain their meaning.
+
+
+## Revision 152 — source-backed contract review
+
+This review records exact evidence locations from the preserved Revision 151 body (line 1 is the first body line, excluding YAML front matter). A located section or phrase is a candidate for owner review, not completion or semantic compatibility proof. MSDS applies all relevant and additional component-specific obligations without a fixed heading/topic list.
+
+Declared controlling/parent reference: [docs/implementation/crates/language-api.md](../../../docs/implementation/crates/language-api.md). Existing parent precedence and qualification remain controlling.
+
+Declared candidate dependency ceiling: `error`. An active edge needs exact target/feature/kind approval; an allowance is not activation.
+
+| Review focus | Exact preserved-body evidence | Review disposition |
+|---|---|---|
+| Scope/interface | L2–7, Ownership; L4: This file owns the planned package declaration at `crates/languages/samueldb-language-api/Cargo.toml`: package identity, target root, explicit feature/target selectors and the direct dependency declaration for `samueldb-language-api`. It is a design-only companion, not an active Cargo manifest. The existing [crate authority](../../../docs/implementation/crates/language-api.md) governs implementation. The planned crate role is: Represent unbound versioned frontend requests and bounded diagnostic  […]; existing IDs REQ-0885F6BCF5B33BB85582-074848E0F6, REQ-0885F6BCF5B33BB85582-2649C12C29 | Review applicability and completeness |
+| Required behaviour | L12–17, Invariants; L14: - Candidate direct internal package allowlist from the owner contract: `samueldb-error`.; existing IDs REQ-0885F6BCF5B33BB85582-39988937F7, REQ-0885F6BCF5B33BB85582-BBFC16FDE3 | Review applicability and completeness |
+| Ownership/dependency | L2–7, Ownership; L4: This file owns the planned package declaration at `crates/languages/samueldb-language-api/Cargo.toml`: package identity, target root, explicit feature/target selectors and the direct dependency declaration for `samueldb-language-api`. It is a design-only companion, not an active Cargo manifest. The existing [crate authority](../../../docs/implementation/crates/language-api.md) governs implementation. The planned crate role is: Represent unbound versioned frontend requests and bounded diagnostic  […]; existing IDs REQ-0885F6BCF5B33BB85582-074848E0F6, REQ-0885F6BCF5B33BB85582-2649C12C29 | Review applicability and completeness |
+| Failure/recovery | L42–45, Errors; L44: Missing source/approved feature/target, undeclared edge, lock drift, cycle, unproved dependency closure or P-SAFE failure blocks the build cell. An absent optional `samueldb-language-api` capability remains unsupported; never fake a successful result by enabling another implementation. Record NotRun, Blocked, Failed or Pass distinctly.; existing IDs REQ-0885F6BCF5B33BB85582-5831A23246, REQ-0885F6BCF5B33BB85582-FA19F47C71 | Review applicability and completeness |
+| Acceptance evidence | L50–54, Testing; L52: **Proposed, NotRun:** MANIFEST-LANGUAGE-API-01: resolve the approved minimal target and assert its selected direct edges are a subset of the named allowlist and every edge has an activation record. MANIFEST-LANGUAGE-API-02: inject a direct normal dependency on `samueldb-query`; reject before qualified compilation, even if hidden behind an optional feature. MANIFEST-LANGUAGE-API-03: enable an unreviewed build/dev edge or change a lock checksum; reject the affected target cell without invalidating […]; existing IDs TEST-0885F6BCF5B33BB85582-9A8163E88B | Review applicability and completeness |
+
+Candidate trace relationship: existing requirement identifiers REQ-0885F6BCF5B33BB85582-39988937F7, REQ-0885F6BCF5B33BB85582-BBFC16FDE3 and existing verification identifiers TEST-0885F6BCF5B33BB85582-9A8163E88B are located in the named sections. This is an evidence relationship for reviewer assessment, not a claim that every requirement is covered by those tests.
+
+Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
+
+**Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 153 — substantive design reconciliation
+
+This owner-specific review adds explicit implementer requirements and independent acceptance obligations to the original contract. Previous clauses, existing identifiers, profile gates and exact paths remain in force. No capability is activated; MSDS requires all applicable coverage, not a predetermined heading count. Interfaces below are semantic boundaries, not a frozen Rust ABI.
+
+### Interface and authority
+
+Planned Cargo package and activation edges under the language-api owner ceiling.
+
+Controlling and related design paths: [language-api.md](../../../docs/implementation/crates/language-api.md) · [lib.contract.md](src/lib.contract.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+### Normative behaviour and paired acceptance
+
+**REQ-0885F6BCF5B33BB85582-R153-01.** MUST enforce the sole candidate direct internal edge to error, with kind, target and selected feature review before activation
+
+**TEST-0885F6BCF5B33BB85582-R153-01 (NotRun; verifies REQ-0885F6BCF5B33BB85582-R153-01).** NotRun: introduce a query dependency only in dev selection and require refusal of that selected target
+
+**REQ-0885F6BCF5B33BB85582-R153-02.** MUST prevent target feature selection from exporting an engine or dialect-specific dependency through the neutral library root
+
+**TEST-0885F6BCF5B33BB85582-R153-02 (NotRun; verifies REQ-0885F6BCF5B33BB85582-R153-02).** NotRun: resolve a minimal API feature configuration with an attempted SDL edge and verify graph admission fails
+
+### Applicability and remaining decisions
+
+Restricted to the existing language-api owner contract and its selected admitted profile; no capability or execution authority added.
+
+**Open before D4:** Actual Safe Rust implementation, qualified build and execution evidence remain unavailable; no new public type or ABI is selected.
+
+**Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 168 — Narrow SQL0-Q0 adapter and independent SDL boundaries
+
+Proposed optional frontend-neutral handoff over existing typed Q0 only. No new language, provider, format or dependency allowance, no default build or runtime activation; existing dialect semantics remain distinct.
+
+Controlling design references: [105-sdl-foundation-and-workspace.md](../../../docs/implementation/105-sdl-foundation-and-workspace.md) · [111-sdl-path-overlay.md](../../../docs/implementation/111-sdl-path-overlay.md) · [07-query-runtime-and-indexes.md](../../../docs/implementation/07-query-runtime-and-indexes.md) · [Cargo.toml.contract.md](../samueldb-sdl/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../samueldb-query/Cargo.toml.contract.md).
+
+**REQ-0885F6BCF5B33BB85582-R168-01.** Manifest qualification MUST retain language-api to error as its sole candidate direct edge; optional existing SDL-neutral and Query-neutral assembly edges require reviewed target/feature/kind. SQL-only local normalization and typed-Q0-only cells MUST NOT require either language crate.
+
+**TEST-0885F6BCF5B33BB85582-R168-01 (NotRun; verifies REQ-0885F6BCF5B33BB85582-R168-01).** NotRun: Compare three isolated proposed graphs: typed-only and SQL-only exclude both language crates; SDL-neutral permits only its predeclared selected edges, and Query to SDL or language-api to model fails.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 169 — Narrow SDL-Q0 design and independent SQL-J1 boundaries
+
+Proposed SDL-neutral local read composition over existing typed Q0, design only. No new public values, syntax, engine authority, dependency ceiling, wire format, activation or runtime evidence. This clarification does not change existing standalone SDL or SQL dialects.
+
+Controlling design references: [106-sdl0-grammar-and-type-rules.md](../../../docs/implementation/106-sdl0-grammar-and-type-rules.md) · [111-sdl-path-overlay.md](../../../docs/implementation/111-sdl-path-overlay.md) · [07-query-runtime-and-indexes.md](../../../docs/implementation/07-query-runtime-and-indexes.md) · [107-sdl-universal-ir-and-authority.md](../../../docs/implementation/107-sdl-universal-ir-and-authority.md) · [Cargo.toml.contract.md](../samueldb-sdl/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../samueldb-query/Cargo.toml.contract.md).
+
+**REQ-0885F6BCF5B33BB85582-R169-01.** Named SDL-neutral local read MUST select only diagnostics.rs, frontend.rs, lib.rs, request.rs, surface/mod.rs and surface/expression.rs in language-api; Cargo declaration remains separate, dependency ceiling is error only. Query may use the separately selected neutral edge, never SDL parser. No language-api/types/model/resource imports or implicit SQL-only/typed-only activation.
+
+**TEST-0885F6BCF5B33BB85582-R169-01 (NotRun; verifies REQ-0885F6BCF5B33BB85582-R169-01).** NotRun: Toggle separately reviewed SDL-neutral lane: six modules and only reviewed error unit resolve; optional variant module or language-api to model fails selection, while SQL-only and typed Q0 require neither language crate.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.

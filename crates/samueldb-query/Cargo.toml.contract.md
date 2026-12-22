@@ -1,0 +1,323 @@
+---
+document_id: "SDB-DOC-CE03E74C2BBDFAD2BA00"
+title: "Build contract: crates/samueldb-query/Cargo.toml"
+document_type: "implementation-contract"
+schema_version: "1.0.0"
+revision: 11
+package_revision: 192
+status: "draft"
+implementation_status: "not-started"
+component: "crates/samueldb-query/Cargo.toml"
+contract_level: 4
+design_path: "crates/samueldb-query/Cargo.toml.contract.md"
+implementation_path: "crates/samueldb-query/Cargo.toml"
+parent_contract: "docs/implementation/crates/query.md"
+parent_basis: "owner crate"
+dependencies: ["catalog","types","numeric","model","transaction","index-api","security","resource","error"]
+dependency_status: "candidate ceiling; exact activated edges, kinds and features require review; optional language-api edge only in R023 profile"
+requirement_ids: ["REQ-CE03E74C2BBDFAD2BA00-074848E0F6","REQ-CE03E74C2BBDFAD2BA00-2649C12C29","REQ-CE03E74C2BBDFAD2BA00-39988937F7","REQ-CE03E74C2BBDFAD2BA00-BBFC16FDE3","REQ-CE03E74C2BBDFAD2BA00-8BDBFFB283","REQ-CE03E74C2BBDFAD2BA00-5831A23246","REQ-CE03E74C2BBDFAD2BA00-FA19F47C71","REQ-CE03E74C2BBDFAD2BA00-R152-01","REQ-CE03E74C2BBDFAD2BA00-R152-02","REQ-CE03E74C2BBDFAD2BA00-R164-01","REQ-CE03E74C2BBDFAD2BA00-R166-01","REQ-CE03E74C2BBDFAD2BA00-R168-01","REQ-CE03E74C2BBDFAD2BA00-R169-01","REQ-CE03E74C2BBDFAD2BA00-R170-01","REQ-CE03E74C2BBDFAD2BA00-R171-01","REQ-CE03E74C2BBDFAD2BA00-R172-01","REQ-CE03E74C2BBDFAD2BA00-R189-01","REQ-CE03E74C2BBDFAD2BA00-R192-01"]
+test_ids: ["TEST-CE03E74C2BBDFAD2BA00-9A8163E88B","TEST-CE03E74C2BBDFAD2BA00-R152-01","TEST-CE03E74C2BBDFAD2BA00-R152-02","TEST-CE03E74C2BBDFAD2BA00-R164-01","TEST-CE03E74C2BBDFAD2BA00-R166-01","TEST-CE03E74C2BBDFAD2BA00-R168-01","TEST-CE03E74C2BBDFAD2BA00-R169-01","TEST-CE03E74C2BBDFAD2BA00-R170-01","TEST-CE03E74C2BBDFAD2BA00-R171-01","TEST-CE03E74C2BBDFAD2BA00-R172-01","TEST-CE03E74C2BBDFAD2BA00-R189-01","TEST-CE03E74C2BBDFAD2BA00-R192-01"]
+referenced_requirement_ids: []
+prior_document_sha256: "7731edab4ff0828487353b91d5081f3720a2db46b82d7c28e1b7852bad417f20"
+source_revision: "Rev145"
+coverage_status: "Q0-ORDER1 approved design scope; no activation"
+maturity: "unassessed"
+runtime_evidence: "NotRun"
+prior_msds_document_sha256: "c96dab3c8f89868874232a3a2fe5b8a2a70aaff835caf4b44bb6c304a7841632"
+coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-CE03E74C2BBDFAD2BA00-074848E0F6","REQ-CE03E74C2BBDFAD2BA00-2649C12C29"],"requirements":["REQ-CE03E74C2BBDFAD2BA00-39988937F7","REQ-CE03E74C2BBDFAD2BA00-BBFC16FDE3"],"dependency":["REQ-CE03E74C2BBDFAD2BA00-074848E0F6","REQ-CE03E74C2BBDFAD2BA00-2649C12C29"],"failure":["REQ-CE03E74C2BBDFAD2BA00-5831A23246","REQ-CE03E74C2BBDFAD2BA00-FA19F47C71"],"verification":["TEST-CE03E74C2BBDFAD2BA00-9A8163E88B"]}}
+paired_requirement_tests: [{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R152-01","test":"TEST-CE03E74C2BBDFAD2BA00-R152-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R152-02","test":"TEST-CE03E74C2BBDFAD2BA00-R152-02","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R164-01","test":"TEST-CE03E74C2BBDFAD2BA00-R164-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R166-01","test":"TEST-CE03E74C2BBDFAD2BA00-R166-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R168-01","test":"TEST-CE03E74C2BBDFAD2BA00-R168-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R169-01","test":"TEST-CE03E74C2BBDFAD2BA00-R169-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R170-01","test":"TEST-CE03E74C2BBDFAD2BA00-R170-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R171-01","test":"TEST-CE03E74C2BBDFAD2BA00-R171-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R172-01","test":"TEST-CE03E74C2BBDFAD2BA00-R172-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R189-01","test":"TEST-CE03E74C2BBDFAD2BA00-R189-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R192-01","test":"TEST-CE03E74C2BBDFAD2BA00-R192-01","status":"NotRun"}]
+---
+
+# Ownership
+
+This file owns the planned package declaration at `crates/samueldb-query/Cargo.toml`: package identity, target root, explicit feature/target selectors and the direct dependency declaration for `samueldb-query`. It is a design-only companion, not an active Cargo manifest. The existing [crate authority](../../docs/implementation/crates/query.md) governs implementation. The planned crate role is: Parser/binder/planner/executor consume checked snapshot and scope. Emit result batches with cancellation and typed errors.
+
+Public boundary: Ast,BoundQuery,TypedIr,PhysicalPlan,RowStream.
+
+# Does not own
+
+This file does not own runtime admission, provider selection, version/format semantics or approval of external packages. It does not authorize an edge to `samueldb-sdl` or transfer that owner’s authority into `samueldb-query`. The later [SDL foundation](../../docs/implementation/105-sdl-foundation-and-workspace.md) permits a separately activated optional `samueldb-language-api` edge only; the SDL parser itself remains forbidden.
+
+# Invariants
+
+- Candidate direct internal package allowlist from the owner contract: `samueldb-catalog`, `samueldb-types`, `samueldb-numeric`, `samueldb-model`, `samueldb-transaction`, `samueldb-index-api`, `samueldb-security`, `samueldb-resource`, `samueldb-error`. The later [SDL foundation](../../docs/implementation/105-sdl-foundation-and-workspace.md) permits a separately activated optional `samueldb-language-api` edge only; the SDL parser itself remains forbidden.
+- Every activated edge must also have a reviewed kind (normal/dev/build), target predicate and invoking feature. The allowlist is a ceiling, not a command to import all packages. All undeclared direct edges fail activation. Do not flatten dependencies to make an inconvenient import work.
+- Activate the exact library root only when its planned sources exist and pass [library-root contract](src/lib.contract.md); do not add empty members or an unqualified feature to the default. External versions, MSRV and feature names remain unresolved until the corresponding activation record.
+
+# Integration
+
+```text
+reviewed query activation record + pinned workspace policy
+   ↓
+crates/samueldb-query/Cargo.toml
+   ↓
+locked resolved package units + query crate root
+```
+
+[Activation policy](../../docs/implementation/327-r048-workspace-activation-and-authority.md) governs runtime/build/dev edge validation. A successful resolve is input to compilation, not runtime qualification.
+
+# Scalability
+
+No semantic limit is imposed on the count of supported feature/target combinations by this file. Review only actual supported tuples; do not require unbounded powerset compilation. Stream/partition graph evidence under a declared budget; budget exhaustion leaves qualification incomplete, never implicitly permitted.
+
+# Determinism
+
+Identical declared source, lock, toolchain, host/target, selected targets and features must yield equivalent resolved unit graph; record source/checksum and why each edge is enabled. Do not use ambient registry order or feature union across unrelated profiles as evidence for `samueldb-query`.
+
+# Resource safety
+
+All selected normal, dev, host/build and generated units are subject to [Safe Rust closure checks](../../docs/ci-cd/BUILD.md). Refuse unreviewed native linkage, unchecked code generation and unqualified dependency downloads. Keep target output and caches isolated by the verified build basis; cancelled builds do not produce acceptance evidence.
+
+# Errors
+
+Missing source/approved feature/target, undeclared edge, lock drift, cycle, unproved dependency closure or P-SAFE failure blocks the build cell. An absent optional `samueldb-query` capability remains unsupported; never fake a successful result by enabling another implementation. Record NotRun, Blocked, Failed or Pass distinctly.
+
+# Serialization
+
+The future manifest uses Cargo TOML with explicit package identity and dependency selectors under reviewed workspace policy; no runtime credential, data, protocol ID or proof is embedded. Record the manifest bytes, lock digest and normalized resolved graph separately; TOML does not define database serialization.
+
+# Testing
+
+**Proposed, NotRun:** MANIFEST-QUERY-01: resolve the approved minimal target and assert its selected direct edges are a subset of the named allowlist and every edge has an activation record. MANIFEST-QUERY-02: inject a direct normal dependency on `samueldb-sdl`; reject before qualified compilation, even if hidden behind an optional feature. MANIFEST-QUERY-03: enable an unreviewed build/dev edge or change a lock checksum; reject the affected target cell without invalidating an independently unchanged cell. After sources exist, compile the selected target and verify the owner-specific acceptance of Parser/binder/planner/executor consume checked snapshot and scope. Emit result batches with cancellation and typed errors. All runtime and Cargo execution remain NotRun.
+
+
+## MSDS migration and readiness
+
+The original contract below the metadata is preserved without rewriting its clauses. These are candidate evidence locations in the preserved Revision 145 body (line numbers start at its first line), not coverage certification. A heading or literal term alone does not establish a guarantee. Parent references retain their existing scope; no approval or precedence is inferred.
+
+| Coverage area | Existing evidence location | Review state |
+|---|---|---|
+| Metadata | yaml front matter | Metadata recorded; not D4 |
+| Purpose | L3: literal candidate | Review context |
+| Ownership | L1: Ownership | Review section |
+| Does not own | L7: Does not own | Review section |
+| Requirements | L11: Invariants | Review section |
+| Invariants | L11: Invariants | Review section |
+| Dependencies | L3: literal candidate | Review context |
+| Data model | L3: literal candidate | Review context |
+| Interfaces | L27: literal candidate | Review context |
+| Behaviour | L3: literal candidate | Review context |
+| Integration | L17: Integration | Review section |
+| Concurrency | L3: literal candidate | Review context |
+| Scalability | L29: Scalability | Review section |
+| Determinism | L33: Determinism | Review section |
+| Resource safety | L37: Resource safety | Review section |
+| Security | L3: literal candidate | Review context |
+| Errors | L41: Errors | Review section |
+| Recovery | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Serialization | L45: Serialization | Review section |
+| Compatibility | L9: literal candidate | Review context |
+| Observability | L31: literal candidate | Review context |
+| Testing | L49: Testing | Review section |
+| Acceptance criteria | L39: literal candidate | Review context |
+| Traceability | L37: Resource safety | Review section |
+| Implementation readiness | MSDS coverage and readiness | Metadata recorded; not D4 |
+
+### Stable trace identifiers
+
+These are initial stable identifiers for existing requirement groups, normative lines and test/evidence groups. The IDs identify the existing text, not newly invented semantics. A requirement-to-test mapping is **not certified** until the named owner verifies exact fixtures and negative controls. Preserve IDs on later renames or edits; allocate a fresh ID only for a genuinely new clause.
+
+| ID | Original body line | Kind |
+|---|---:|---|
+| REQ-CE03E74C2BBDFAD2BA00-074848E0F6 | 1 | requirement_group |
+| REQ-CE03E74C2BBDFAD2BA00-2649C12C29 | 7 | requirement_group |
+| REQ-CE03E74C2BBDFAD2BA00-39988937F7 | 11 | requirement_group |
+| REQ-CE03E74C2BBDFAD2BA00-BBFC16FDE3 | 17 | requirement_group |
+| REQ-CE03E74C2BBDFAD2BA00-8BDBFFB283 | 37 | requirement_group |
+| REQ-CE03E74C2BBDFAD2BA00-5831A23246 | 41 | requirement_group |
+| REQ-CE03E74C2BBDFAD2BA00-FA19F47C71 | 45 | requirement_group |
+| TEST-CE03E74C2BBDFAD2BA00-9A8163E88B | 49 | evidence_group |
+
+**Readiness:** migration and identity are checked; substantive dependency, interface, invariant and requirement-to-test review remains open. D4 is not granted by this migration. Existing release and runtime statuses remain unchanged; proposed tests remain NotRun.
+
+**Revision history:** MSDS schema 1.0.0 introduced in package Revision 146. The complete Revision 145 body remains intact; existing requirement identifiers and links retain their meaning.
+
+
+## Revision 152 — source-backed contract review
+
+This review records exact evidence locations from the preserved Revision 151 body (line 1 is the first body line, excluding YAML front matter). A located section or phrase is a candidate for owner review, not completion or semantic compatibility proof. MSDS applies all relevant and additional component-specific obligations without a fixed heading/topic list.
+
+Declared controlling/parent reference: [docs/implementation/crates/query.md](../../docs/implementation/crates/query.md). Existing parent precedence and qualification remain controlling.
+
+Declared candidate dependency ceiling: `catalog`, `types`, `numeric`, `model`, `transaction`, `index-api`, `security`, `resource`, `error`. An active edge needs exact target/feature/kind approval; an allowance is not activation.
+
+| Review focus | Exact preserved-body evidence | Review disposition |
+|---|---|---|
+| Scope/interface | L2–7, Ownership; L4: This file owns the planned package declaration at `crates/samueldb-query/Cargo.toml`: package identity, target root, explicit feature/target selectors and the direct dependency declaration for `samueldb-query`. It is a design-only companion, not an active Cargo manifest. The existing [crate authority](../../docs/implementation/crates/query.md) governs implementation. The planned crate role is: Parser/binder/planner/executor consume checked snapshot and scope. Emit result batches with cancellatio […]; existing IDs REQ-CE03E74C2BBDFAD2BA00-074848E0F6, REQ-CE03E74C2BBDFAD2BA00-2649C12C29 | Review applicability and completeness |
+| Required behaviour | L12–17, Invariants; L14: - Candidate direct internal package allowlist from the owner contract: `samueldb-catalog`, `samueldb-types`, `samueldb-numeric`, `samueldb-model`, `samueldb-transaction`, `samueldb-index-api`, `samueldb-security`, `samueldb-resource`, `samueldb-error`. The later [SDL foundation](../../docs/implementation/105-sdl-foundation-and-workspace.md) permits a separately activated optional `samueldb-language-api` edge only; the SDL parser itself remains forbidden.; existing IDs REQ-CE03E74C2BBDFAD2BA00-39988937F7, REQ-CE03E74C2BBDFAD2BA00-BBFC16FDE3 | Review applicability and completeness |
+| Ownership/dependency | L2–7, Ownership; L4: This file owns the planned package declaration at `crates/samueldb-query/Cargo.toml`: package identity, target root, explicit feature/target selectors and the direct dependency declaration for `samueldb-query`. It is a design-only companion, not an active Cargo manifest. The existing [crate authority](../../docs/implementation/crates/query.md) governs implementation. The planned crate role is: Parser/binder/planner/executor consume checked snapshot and scope. Emit result batches with cancellatio […]; existing IDs REQ-CE03E74C2BBDFAD2BA00-074848E0F6, REQ-CE03E74C2BBDFAD2BA00-2649C12C29 | Review applicability and completeness |
+| Failure/recovery | L42–45, Errors; L44: Missing source/approved feature/target, undeclared edge, lock drift, cycle, unproved dependency closure or P-SAFE failure blocks the build cell. An absent optional `samueldb-query` capability remains unsupported; never fake a successful result by enabling another implementation. Record NotRun, Blocked, Failed or Pass distinctly.; existing IDs REQ-CE03E74C2BBDFAD2BA00-5831A23246, REQ-CE03E74C2BBDFAD2BA00-FA19F47C71 | Review applicability and completeness |
+| Acceptance evidence | L50–54, Testing; L52: **Proposed, NotRun:** MANIFEST-QUERY-01: resolve the approved minimal target and assert its selected direct edges are a subset of the named allowlist and every edge has an activation record. MANIFEST-QUERY-02: inject a direct normal dependency on `samueldb-sdl`; reject before qualified compilation, even if hidden behind an optional feature. MANIFEST-QUERY-03: enable an unreviewed build/dev edge or change a lock checksum; reject the affected target cell without invalidating an independently uncha […]; existing IDs TEST-CE03E74C2BBDFAD2BA00-9A8163E88B | Review applicability and completeness |
+
+Candidate trace relationship: existing requirement identifiers REQ-CE03E74C2BBDFAD2BA00-39988937F7, REQ-CE03E74C2BBDFAD2BA00-BBFC16FDE3 and existing verification identifiers TEST-CE03E74C2BBDFAD2BA00-9A8163E88B are located in the named sections. This is an evidence relationship for reviewer assessment, not a claim that every requirement is covered by those tests.
+
+Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
+
+### Independently reconciled authority clarification
+
+Planned manifest translates the base direct-package ceiling and separately authorized R023 language-api optional edge into reviewed feature/target/kind-specific package units; neither the YAML base ceiling nor successful compilation authorizes optional execution.
+
+Related controlling paths: [query.md](../../docs/implementation/crates/query.md) · [105-sdl-foundation-and-workspace.md](../../docs/implementation/105-sdl-foundation-and-workspace.md) · [language-api.md](../../docs/implementation/crates/language-api.md) · [sdl.md](../../docs/implementation/crates/sdl.md).
+
+
+**REQ-CE03E74C2BBDFAD2BA00-R152-01.** MUST keep the optional language-api edge separately qualified and disabled outside its reviewed activation; query MUST NOT depend directly on the SDL parser or other frontends.
+
+**TEST-CE03E74C2BBDFAD2BA00-R152-01 (NotRun; verifies REQ-CE03E74C2BBDFAD2BA00-R152-01).** NotRun: inspect the planned default feature graph and a separately activated language-api graph; assert absence/presence of only the permitted neutral edge respectively, and reject a candidate feature introducing direct SDL.
+
+**REQ-CE03E74C2BBDFAD2BA00-R152-02.** MUST verify each actual package unit against its invoking feature, target predicate and dependency kind instead of treating the allowlist as a requirement to activate every package.
+
+**TEST-CE03E74C2BBDFAD2BA00-R152-02 (NotRun; verifies REQ-CE03E74C2BBDFAD2BA00-R152-02).** NotRun: propose a test-only query dependency on a prohibited frontend while the normal graph remains valid; qualification rejects the unreviewed dev edge rather than approving it because the production graph compiled.
+
+**Applicability:** Design-only Cargo companion; direct base ceiling: catalog, types, numeric, model, transaction, index-api, security, resource and error. The R023 language-api edge is optional and cannot be inferred solely from YAML dependency metadata. Runtime profile negotiation remains outside manifest ownership.
+
+**Open before D4:** Exact feature names, dependency kind, target predicate, locked package units, external versions and MSRV require the activation record and actual Cargo evidence; no manifest implementation or compilation is claimed.
+
+**Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 164 — Typed reference query and advisory index reconciliation
+
+Propose q0-reference, default off, one Query library target only, no external or build dependencies. Exact proposed direct normal edges: catalog, types, numeric, model, transaction, security, resource, error. Purpose respectively: pinned relation/epoch, scalar descriptors, exact numeric comparator, typed row, admitted read/scan/release, current scoped authorization, budget/retention, typed errors. Available base roles are in the G1-V 144-module design; no added normal edges for other base crate targets. Keep query→index-api excluded from this feature, as well as concrete B-tree/hash, languages, Core, storage and platform. No runtime edge into tests. Only selected Query source paths:
+
+- `crates/samueldb-query/src/cancellation.rs`
+- `crates/samueldb-query/src/execution/executor.rs`
+- `crates/samueldb-query/src/execution/filter.rs`
+- `crates/samueldb-query/src/execution/mod.rs`
+- `crates/samueldb-query/src/execution/operator.rs`
+- `crates/samueldb-query/src/execution/pipeline.rs`
+- `crates/samueldb-query/src/execution/policy_barrier.rs`
+- `crates/samueldb-query/src/expression.rs`
+- `crates/samueldb-query/src/lib.rs`
+- `crates/samueldb-query/src/logical_plan.rs`
+- `crates/samueldb-query/src/parameter.rs`
+- `crates/samueldb-query/src/physical_plan.rs`
+- `crates/samueldb-query/src/profile.rs`
+- `crates/samueldb-query/src/statement.rs`
+- `crates/samueldb-query/src/validation.rs`
+
+Other Query source positions remain outside this feature. Actual build/lock/import/proof execution NotRun.
+
+Controlling design references: [07-query-runtime-and-indexes.md](../../docs/implementation/07-query-runtime-and-indexes.md) · [lib.contract.md](src/lib.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md).
+
+**REQ-CE03E74C2BBDFAD2BA00-R164-01.** The Query manifest design MUST keep q0-reference default off and limit its closure to the specified 15 source positions and exact listed normal edges.
+
+**TEST-CE03E74C2BBDFAD2BA00-R164-01 (NotRun; verifies REQ-CE03E74C2BBDFAD2BA00-R164-01).** NotRun: pass approved eight direct edges; inject reverse dependency via Core, or include an index-api or SQL module in q0-reference, and reject that exact cell.
+
+This amendment scopes proposed G1-V-Q0 and distinct future index eligibility. It neither activates a build cell nor changes earlier profiles, protected qualification, runtime evidence, or formats.
+
+
+## Revision 166 — Architecture and owner boundary reconciliation
+
+Retain exact 15 selected module positions and eight normal dependencies of Rev164. Only transaction q0-read-extension over existing proposed transaction edge; remaining seven owners use their admitted G1-V role. No alternate build substitute for checked actual host composition.
+
+Controlling design references: [lib.contract.md](src/lib.contract.md) · [transaction.contract.md](../samueldb-transaction/src/transaction.contract.md) · [Cargo.toml.contract.md](../samueldb-transaction/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md).
+
+**REQ-CE03E74C2BBDFAD2BA00-R166-01.** Query selector MUST exclude index-api, Core, concrete store and frontend independently from host invocation; keep default off and no unqualified optional closure.
+
+**TEST-CE03E74C2BBDFAD2BA00-R166-01 (NotRun; verifies REQ-CE03E74C2BBDFAD2BA00-R166-01).** NotRun: Same 15 files with hidden direct language or storage dependency fails selection. Omit policy_barrier from candidate list and refuse independently of graph correctness.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 168 — Narrow SQL0-Q0 adapter and independent SDL boundaries
+
+Proposed sql0-q0 selector is default off and implies q0-reference. Add exactly these six existing source paths to the existing 15 Q0 Query paths: `crates/samueldb-query/src/language/mod.rs`, `crates/samueldb-query/src/language/sql/mod.rs`, `crates/samueldb-query/src/language/sql/ast.rs`, `crates/samueldb-query/src/language/sql/lexer.rs`, `crates/samueldb-query/src/language/sql/parser.rs`, `crates/samueldb-query/src/language/sql/validation.rs`. No new direct normal/dev/build/macro/external edge; existing Transaction edge selects q0-read-extension under Q0 and still provides the only backend. This cell adds no SQL-J1, SDL, language-api, direct Core or storage provider, physical index or compatibility capability. Host must not select all profiles together.
+
+Controlling design references: [97-sql0-dialect-and-entry.md](../../docs/implementation/97-sql0-dialect-and-entry.md) · [mod.contract.md](src/language/mod.contract.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [361-r053-query-implementation-handoff.md](../../docs/implementation/361-r053-query-implementation-handoff.md).
+
+**REQ-CE03E74C2BBDFAD2BA00-R168-01.** Query manifest MUST select exactly 21 Query module positions for SQL0-Q0 without changing Q0-only or baseline profile module and dependency closures.
+
+**TEST-CE03E74C2BBDFAD2BA00-R168-01 (NotRun; verifies REQ-CE03E74C2BBDFAD2BA00-R168-01).** NotRun: resolve qualified SQL0-Q0 hypothetical locked host with exactly six SQL additions; injecting language-api, extra SQL module alias or adapting disabled Q0 must fail the cell.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 169 — Narrow SDL-Q0 design and independent SQL-J1 boundaries
+
+Default-off Query sdl0-q0 selects q0-reference plus optional language-api/neutral-sdl0-q0 on one additional normal edge. Retain exact 15 Query module paths; ingress lives in existing lib/statement/validation/parameter/logical_plan/profile under the new selection. No Query→SDL, SQL or language/mod.rs in this branch, no extra Core/storage/build edge, no default behavior change.
+
+Controlling design references: [105-sdl-foundation-and-workspace.md](../../docs/implementation/105-sdl-foundation-and-workspace.md) · [107-sdl-universal-ir-and-authority.md](../../docs/implementation/107-sdl-universal-ir-and-authority.md) · [361-r053-query-implementation-handoff.md](../../docs/implementation/361-r053-query-implementation-handoff.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../languages/samueldb-language-api/Cargo.toml.contract.md).
+
+**REQ-CE03E74C2BBDFAD2BA00-R169-01.** Query sdl0-q0 MUST select semantic ingress through the sole optional neutral edge without selecting a parser package or expanding source paths beyond existing Q0.
+
+**TEST-CE03E74C2BBDFAD2BA00-R169-01 (NotRun; verifies REQ-CE03E74C2BBDFAD2BA00-R169-01).** NotRun: normalize native, SQL and SDL unit graphs separately; reject accidental SQL frontend or direct SDL parser dependency under Query.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 170 — SQL-J1 local exact reference join handoff
+
+Default-off Query sqlj1-local selects the otherwise typed q0-reference base, the same existing six parser source positions used by SQL0-Q0, and existing execution/join.rs (22 Query source positions total). Share private parser/AST code behind one internal gate reached by either branch. Do not make sqlj1-local imply public sql0-q0 or sdl0-q0, change recognized input externally by enabling them, or include additional providers or planner modules. Query retains exact eight Q0 normal edges; explicitly forward Transaction local join-read extension on its existing edge. All other predicates, target and dependency kinds identical to the scoped Q0/SQL0 basis. No new package/dependency, source positions beyond the existing join companion, or privilege.
+
+Controlling design references: [101-sqlj1-dialect-and-binding.md](../../docs/implementation/101-sqlj1-dialect-and-binding.md) · [102-sqlj1-join-execution-and-order.md](../../docs/implementation/102-sqlj1-join-execution-and-order.md) · [361-r053-query-implementation-handoff.md](../../docs/implementation/361-r053-query-implementation-handoff.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md).
+
+**REQ-CE03E74C2BBDFAD2BA00-R170-01.** The join-specific Query selector MUST select exactly 22 Query module positions and only the existing eight scoped normal edges without implicit SQL0, SDL, optimizer or alternate provider activation.
+
+**TEST-CE03E74C2BBDFAD2BA00-R170-01 (NotRun; verifies REQ-CE03E74C2BBDFAD2BA00-R170-01).** NotRun: enumerate declared modules and graph for sqlj1-local separately; adding parser duplicate, default-off SQL0 entry, or optimizer dependency refuses qualification.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 171 — G1-V-AGG0 exact global aggregate handoff
+
+Default-off agg0-global implies q0-reference and adds ONLY existing execution/aggregation.rs. Its branch permits sequential typed global reducers only; no source path selected for SQL, SDL, index, grouping, spill, optimizer, remote or extra storage. Preserve the same eight Q0 normal edges, existing crate roots and no external/build additions. Native source/runtime profile tests NotRun.
+
+Controlling design references: [aggregation.contract.md](src/execution/aggregation.contract.md) · [361-r053-query-implementation-handoff.md](../../docs/implementation/361-r053-query-implementation-handoff.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md).
+
+**REQ-CE03E74C2BBDFAD2BA00-R171-01.** Query agg0-global MUST select exactly sixteen existing Query module paths and the prior scoped direct graph without selecting another frontend or evaluator.
+
+**TEST-CE03E74C2BBDFAD2BA00-R171-01 (NotRun; verifies REQ-CE03E74C2BBDFAD2BA00-R171-01).** NotRun: compare Q0 and aggregate opt-in planned unit records, requiring exactly the aggregation source position as additional; reject hidden parallel evaluator or optimizer.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 172 — GROUP0 exact grouped aggregation handoff
+
+Default-off agg0-grouped requires q0-reference and selects same exact sixteen existing Query paths as global AGG0. Branch in existing aggregation.rs; dedicated local group ordered state stays within that leaf rather than activating a generic sort or planner. Do not enable public agg0-global, SQL, SDL, joins, alternate providers or spill implicitly. Identical eight normal owner edges; no extra test/build/macro, targets or external packages. Roots, source layout and previous feature defaults unchanged.
+
+Controlling design references: [222-p054-exact-sql-grouping.md](../../docs/implementation/222-p054-exact-sql-grouping.md) · [aggregation.contract.md](src/execution/aggregation.contract.md) · [361-r053-query-implementation-handoff.md](../../docs/implementation/361-r053-query-implementation-handoff.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md).
+
+**REQ-CE03E74C2BBDFAD2BA00-R172-01.** The grouped Query build design MUST use the exact prior sixteen Query source positions but distinct optional activation, no inferred group support via agg0-global.
+
+**TEST-CE03E74C2BBDFAD2BA00-R172-01 (NotRun; verifies REQ-CE03E74C2BBDFAD2BA00-R172-01).** NotRun: compare both independently selected native host unit inventories; same source positions, only selected optional entry differs, and a sort/run or language selector is rejected.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 189 — Proposed Q0-ORDER1 typed scope and host handoff
+
+Proposed q0-order1 is default off and implies the exact prior q0-reference selection, adding only execution/sort.rs. Preserve the exact eight direct normal edges and inherited transaction extension; no new package, target, build, macro, dev or external edge in this cell. The following existing sixteen source companions are the closed proposed Query manifest selection:
+
+- [cancellation.contract.md](src/cancellation.contract.md)
+- [execution/executor.contract.md](src/execution/executor.contract.md)
+- [execution/filter.contract.md](src/execution/filter.contract.md)
+- [execution/mod.contract.md](src/execution/mod.contract.md)
+- [execution/operator.contract.md](src/execution/operator.contract.md)
+- [execution/pipeline.contract.md](src/execution/pipeline.contract.md)
+- [execution/policy_barrier.contract.md](src/execution/policy_barrier.contract.md)
+- [expression.contract.md](src/expression.contract.md)
+- [lib.contract.md](src/lib.contract.md)
+- [logical_plan.contract.md](src/logical_plan.contract.md)
+- [parameter.contract.md](src/parameter.contract.md)
+- [physical_plan.contract.md](src/physical_plan.contract.md)
+- [profile.contract.md](src/profile.contract.md)
+- [statement.contract.md](src/statement.contract.md)
+- [validation.contract.md](src/validation.contract.md)
+- [execution/sort.contract.md](src/execution/sort.contract.md)
+
+Controlling design references: [361-r053-query-implementation-handoff.md](../../docs/implementation/361-r053-query-implementation-handoff.md) · [lib.contract.md](src/lib.contract.md) · [mod.contract.md](src/execution/mod.contract.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md).
+
+**REQ-CE03E74C2BBDFAD2BA00-R189-01.** Proposed Query closure MUST select only the sixteen named source positions and eight inherited edges.
+
+**TEST-CE03E74C2BBDFAD2BA00-R189-01 (NotRun; verifies REQ-CE03E74C2BBDFAD2BA00-R189-01).** O-28: include execution/sort.rs as sole addition; injecting aggregation.rs or index-api in this cell fails closure qualification.
+
+
+## Revision 192 — Owner-approved scoped Q0-ORDER1 design
+
+Owner approved the exact Rev192 proposed design scope on 22 December 2026. The planned sixteen Query roles and eight inherited edges are the selected design boundary. Remain default-off and retain existing workspace layout and prior selectors. Actual source, manifest, lock, selected units and tests remain uncreated by this design. No scope broadening through the approval.
+
+Controlling design references: [361-r053-query-implementation-handoff.md](../../docs/implementation/361-r053-query-implementation-handoff.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-CE03E74C2BBDFAD2BA00-R192-01.** The approved design manifest boundary MUST remain separate from actual dependency and build execution.
+
+**TEST-CE03E74C2BBDFAD2BA00-R192-01 (NotRun; verifies REQ-CE03E74C2BBDFAD2BA00-R192-01).** O-54: design approval alone cannot select a compiled module graph or authorize adding a dependency.

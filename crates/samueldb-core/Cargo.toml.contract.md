@@ -1,0 +1,198 @@
+---
+document_id: "SDB-DOC-A5DB309D1B6B5B76B446"
+title: "Build contract: crates/samueldb-core/Cargo.toml"
+document_type: "implementation-contract"
+schema_version: "1.0.0"
+revision: 5
+package_revision: 166
+status: "draft"
+implementation_status: "not-started"
+component: "crates/samueldb-core/Cargo.toml"
+contract_level: 4
+design_path: "crates/samueldb-core/Cargo.toml.contract.md"
+implementation_path: "crates/samueldb-core/Cargo.toml"
+parent_contract: "docs/implementation/crates/core.md"
+parent_basis: "owner crate"
+dependencies: ["error","resource","registry"]
+dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
+requirement_ids: ["REQ-A5DB309D1B6B5B76B446-074848E0F6","REQ-A5DB309D1B6B5B76B446-2649C12C29","REQ-A5DB309D1B6B5B76B446-39988937F7","REQ-A5DB309D1B6B5B76B446-BBFC16FDE3","REQ-A5DB309D1B6B5B76B446-8BDBFFB283","REQ-A5DB309D1B6B5B76B446-5831A23246","REQ-A5DB309D1B6B5B76B446-FA19F47C71","REQ-A5DB309D1B6B5B76B446-R149-01","REQ-A5DB309D1B6B5B76B446-R149-02","REQ-A5DB309D1B6B5B76B446-R160-01","REQ-A5DB309D1B6B5B76B446-R166-01"]
+test_ids: ["TEST-A5DB309D1B6B5B76B446-9A8163E88B","TEST-A5DB309D1B6B5B76B446-R149-01","TEST-A5DB309D1B6B5B76B446-R149-02","TEST-A5DB309D1B6B5B76B446-R160-01","TEST-A5DB309D1B6B5B76B446-R166-01"]
+referenced_requirement_ids: []
+prior_document_sha256: "64fac8affc22578e9b4449ab33165ac117e84f82f8eaf24097e326548f5fae4a"
+source_revision: "Rev145"
+coverage_status: "R166 architecture and owner evidence reconciliation; scoped dispositions in register"
+maturity: "unassessed"
+runtime_evidence: "NotRun"
+prior_msds_document_sha256: "8c6056f5a654c37c8969a16349ab8c777013dbe78e6923d019fab0ea650c9d5f"
+paired_requirement_tests: [{"requirement":"REQ-A5DB309D1B6B5B76B446-R149-01","test":"TEST-A5DB309D1B6B5B76B446-R149-01","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R149-02","test":"TEST-A5DB309D1B6B5B76B446-R149-02","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R160-01","test":"TEST-A5DB309D1B6B5B76B446-R160-01","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R166-01","test":"TEST-A5DB309D1B6B5B76B446-R166-01","status":"NotRun"}]
+---
+
+# Ownership
+
+This file owns the planned package declaration at `crates/samueldb-core/Cargo.toml`: package identity, target root, explicit feature/target selectors and the direct dependency declaration for `samueldb-core`. It is a design-only companion, not an active Cargo manifest. The existing [crate authority](../../docs/implementation/crates/core.md) governs implementation. The planned crate role is: Constrain identity, scope and lifecycle. Compose through injected EnginePort; core must not depend on transaction/storage implementation.
+
+Public boundary: DatabaseId,SnapshotId,OpenContext,EnginePort,DatabaseHandle.
+
+# Does not own
+
+This file does not own runtime admission, provider selection, version/format semantics or approval of external packages. It does not authorize an edge to `samueldb-transaction` or transfer that owner’s authority into `samueldb-core`.
+
+# Invariants
+
+- Candidate direct internal package allowlist from the owner contract: `samueldb-error`, `samueldb-resource`, `samueldb-registry`.
+- Every activated edge must also have a reviewed kind (normal/dev/build), target predicate and invoking feature. The allowlist is a ceiling, not a command to import all packages. All undeclared direct edges fail activation. Do not flatten dependencies to make an inconvenient import work.
+- Activate the exact library root only when its planned sources exist and pass [library-root contract](src/lib.contract.md); do not add empty members or an unqualified feature to the default. External versions, MSRV and feature names remain unresolved until the corresponding activation record.
+
+# Integration
+
+```text
+reviewed core activation record + pinned workspace policy
+   ↓
+crates/samueldb-core/Cargo.toml
+   ↓
+locked resolved package units + core crate root
+```
+
+[Activation policy](../../docs/implementation/327-r048-workspace-activation-and-authority.md) governs runtime/build/dev edge validation. A successful resolve is input to compilation, not runtime qualification.
+
+# Scalability
+
+No semantic limit is imposed on the count of supported feature/target combinations by this file. Review only actual supported tuples; do not require unbounded powerset compilation. Stream/partition graph evidence under a declared budget; budget exhaustion leaves qualification incomplete, never implicitly permitted.
+
+# Determinism
+
+Identical declared source, lock, toolchain, host/target, selected targets and features must yield equivalent resolved unit graph; record source/checksum and why each edge is enabled. Do not use ambient registry order or feature union across unrelated profiles as evidence for `samueldb-core`.
+
+# Resource safety
+
+All selected normal, dev, host/build and generated units are subject to [Safe Rust closure checks](../../docs/ci-cd/BUILD.md). Refuse unreviewed native linkage, unchecked code generation and unqualified dependency downloads. Keep target output and caches isolated by the verified build basis; cancelled builds do not produce acceptance evidence.
+
+# Errors
+
+Missing source/approved feature/target, undeclared edge, lock drift, cycle, unproved dependency closure or P-SAFE failure blocks the build cell. An absent optional `samueldb-core` capability remains unsupported; never fake a successful result by enabling another implementation. Record NotRun, Blocked, Failed or Pass distinctly.
+
+# Serialization
+
+The future manifest uses Cargo TOML with explicit package identity and dependency selectors under reviewed workspace policy; no runtime credential, data, protocol ID or proof is embedded. Record the manifest bytes, lock digest and normalized resolved graph separately; TOML does not define database serialization.
+
+# Testing
+
+**Proposed, NotRun:** MANIFEST-CORE-01: resolve the approved minimal target and assert its selected direct edges are a subset of the named allowlist and every edge has an activation record. MANIFEST-CORE-02: inject a direct normal dependency on `samueldb-transaction`; reject before qualified compilation, even if hidden behind an optional feature. MANIFEST-CORE-03: enable an unreviewed build/dev edge or change a lock checksum; reject the affected target cell without invalidating an independently unchanged cell. After sources exist, compile the selected target and verify the owner-specific acceptance of Constrain identity, scope and lifecycle. Compose through injected EnginePort; core must not depend on transaction/storage implementation. All runtime and Cargo execution remain NotRun.
+
+
+## MSDS migration and readiness
+
+The original contract below the metadata is preserved without rewriting its clauses. These are candidate evidence locations in the preserved Revision 145 body (line numbers start at its first line), not coverage certification. A heading or literal term alone does not establish a guarantee. Parent references retain their existing scope; no approval or precedence is inferred.
+
+| Coverage area | Existing evidence location | Review state |
+|---|---|---|
+| Metadata | yaml front matter | Metadata recorded; not D4 |
+| Purpose | L3: literal candidate | Review context |
+| Ownership | L1: Ownership | Review section |
+| Does not own | L7: Does not own | Review section |
+| Requirements | L11: Invariants | Review section |
+| Invariants | L11: Invariants | Review section |
+| Dependencies | L3: literal candidate | Review context |
+| Data model | L15: literal candidate | Review context |
+| Interfaces | L27: literal candidate | Review context |
+| Behaviour | L51: literal candidate | Review context |
+| Integration | L17: Integration | Review section |
+| Concurrency | L35: literal candidate | Review context |
+| Scalability | L29: Scalability | Review section |
+| Determinism | L33: Determinism | Review section |
+| Resource safety | L37: Resource safety | Review section |
+| Security | L3: literal candidate | Review context |
+| Errors | L41: Errors | Review section |
+| Recovery | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Serialization | L45: Serialization | Review section |
+| Compatibility | L9: literal candidate | Review context |
+| Observability | L31: literal candidate | Review context |
+| Testing | L49: Testing | Review section |
+| Acceptance criteria | L39: literal candidate | Review context |
+| Traceability | L37: Resource safety | Review section |
+| Implementation readiness | MSDS coverage and readiness | Metadata recorded; not D4 |
+
+### Stable trace identifiers
+
+These are initial stable identifiers for existing requirement groups, normative lines and test/evidence groups. The IDs identify the existing text, not newly invented semantics. A requirement-to-test mapping is **not certified** until the named owner verifies exact fixtures and negative controls. Preserve IDs on later renames or edits; allocate a fresh ID only for a genuinely new clause.
+
+| ID | Original body line | Kind |
+|---|---:|---|
+| REQ-A5DB309D1B6B5B76B446-074848E0F6 | 1 | requirement_group |
+| REQ-A5DB309D1B6B5B76B446-2649C12C29 | 7 | requirement_group |
+| REQ-A5DB309D1B6B5B76B446-39988937F7 | 11 | requirement_group |
+| REQ-A5DB309D1B6B5B76B446-BBFC16FDE3 | 17 | requirement_group |
+| REQ-A5DB309D1B6B5B76B446-8BDBFFB283 | 37 | requirement_group |
+| REQ-A5DB309D1B6B5B76B446-5831A23246 | 41 | requirement_group |
+| REQ-A5DB309D1B6B5B76B446-FA19F47C71 | 45 | requirement_group |
+| TEST-A5DB309D1B6B5B76B446-9A8163E88B | 49 | evidence_group |
+
+**Readiness:** migration and identity are checked; substantive dependency, interface, invariant and requirement-to-test review remains open. D4 is not granted by this migration. Existing release and runtime statuses remain unchanged; proposed tests remain NotRun.
+
+**Revision history:** MSDS schema 1.0.0 introduced in package Revision 146. The complete Revision 145 body remains intact; existing requirement identifiers and links retain their meaning.
+
+
+## Revision 149 — lifecycle, capability and catalog authority reconciliation
+
+This owner-local refinement preserves the previous contract and MSDS coverage audit. It adds scoped obligations without activating a new profile or issuing new format IDs. Interfaces below are semantic handoffs, not a frozen Rust ABI.
+
+### Interface and authority
+
+Planned manifest declares package identity, exact library root, reviewed normal/dev/build target/feature predicates and direct internal edge ceiling error/resource/registry. Workspace activation and locked closure owners govern qualified build; manifest does not supply runtime authority.
+
+Controlling and related design paths: [core.md](../../docs/implementation/crates/core.md) · [lib.contract.md](src/lib.contract.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md).
+
+### Normative behaviour and paired verification
+
+**REQ-A5DB309D1B6B5B76B446-R149-01.** MUST activate only reviewed target/feature tuples with corresponding actual source and approved direct normal/dev/build edges in the existing error/resource/registry ceiling; no mandatory or hidden optional direct edge to transaction/storage/platform/catalog/query or unqualified feature activation. Lock/toolchain and selected-unit evidence must match exact basis.
+
+**TEST-A5DB309D1B6B5B76B446-R149-01 (NotRun; verifies REQ-A5DB309D1B6B5B76B446-R149-01).** Future minimal core target checks actual source coverage and direct edge list against declared activation; inject optional transaction and build-specific storage-native edges. Both fail review, independent unchanged approved cell retains its own evidence. Missing root source is Blocked, not successful empty package.
+
+**REQ-A5DB309D1B6B5B76B446-R149-02.** MUST require P-SAFE across selected normal, host/build/dev/generated units and preserve distinct source/checksum/provenance vs runtime qualification; no native hidden linkage or executable acceptance from manifest-only result.
+
+**TEST-A5DB309D1B6B5B76B446-R149-02 (NotRun; verifies REQ-A5DB309D1B6B5B76B446-R149-02).** Change lock digest on a resolved cell or introduce unreviewed generated host unit; fail affected build evidence instead of compiling under prior qualification. Once source is available, compile a qualified minimal fixture and prove import has zero provider/grant hooks; that build observation cannot certify runtime operation.
+
+### Applicability and open decisions
+
+G1-V minimal owner-target build only; no persistent serialization or data model in Cargo declaration, no concrete package versions/features added.
+
+**Open before D4:** Concrete Cargo source, feature IDs/version/edition/MSRV, lockfile and reviewed target closure remain unresolved.
+
+**Revision history:** R149 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 156 — G1-V semantic reconciliation
+
+### Rev156 exact selected G1-V library cell
+
+Select only existing `src/lib.rs` target for native x86_64-unknown-linux-gnu with `g1-v` and defaults disabled, edition 2021. Direct selected normal internal dependencies: error, resource, registry. Selected direct dev and build dependencies: none. All selected internal edges request the same `g1-v` dependency profile. The graph selection is design-approved only; do not add a new edge or target to satisfy a failing implementation. Source/manifest/lock and actual unit observations remain NotRun.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [core.md](../../docs/implementation/crates/core.md) · [BUILD.md](../../docs/ci-cd/BUILD.md).
+
+This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 160 — D1C-ID1 durable identity candidate reconciliation
+
+core is a selected runtime library in the proposed native D1C-ID1 cell. Exact direct normal edges: error, resource, registry. Zero selected dev and build edges; every selected edge is explicitly d1c-id1, defaults off and exact native target. Any other ceiling edge remains unselected. Existing G1-V owner selection, if present, does not change. The owner lib module register gates actual imports; no toolchain or Cargo evidence exists. Existing owner-specific G1-V direct edge roles remain unchanged; mode3 does not add a new direct edge here.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [lib.contract.md](src/lib.contract.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md).
+
+**REQ-A5DB309D1B6B5B76B446-R160-01.** MUST admit only the exact selected core edge set and corresponding role in the D1C-ID1 graph; reject any unreviewed direct edge or feature/target expansion.
+
+**TEST-A5DB309D1B6B5B76B446-R160-01 (NotRun; verifies REQ-A5DB309D1B6B5B76B446-R160-01).** Proposed NotRun: add core→storage-memory under d1c-id1 and compare the selected graph to the recorded set; reject the unexpected edge even if an owner ceiling or another profile admits it.
+
+This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 166 — Architecture and owner boundary reconciliation
+
+Proposed default-off q0-read-extension adds only generic Core module behavior under its already selected g1-v source path, no new normal edges or targets. Existing core error/resource/registry ceiling unchanged.
+
+Controlling design references: [database.contract.md](src/database.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../samueldb-transaction/Cargo.toml.contract.md).
+
+**REQ-A5DB309D1B6B5B76B446-R166-01.** Core manifest MUST avoid links to Transaction, Query or storage while permitting registered adapter composition through the externally implemented generic interface.
+
+**TEST-A5DB309D1B6B5B76B446-R166-01 (NotRun; verifies REQ-A5DB309D1B6B5B76B446-R166-01).** NotRun: Build graph test selects Core Q0 extension alone with existing G1-V and three direct owners; inject hidden Core→Transaction feature edge, reject.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.

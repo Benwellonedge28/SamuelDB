@@ -1,0 +1,246 @@
+---
+document_id: "SDB-DOC-327FCE96BFB73EF300DF"
+title: "Rust contract: crates/samueldb-platform/src/lib.rs"
+document_type: "implementation-contract"
+schema_version: "1.0.0"
+revision: 5
+package_revision: 160
+status: "draft"
+implementation_status: "not-started"
+component: "crates/samueldb-platform/src/lib.rs"
+contract_level: 4
+design_path: "crates/samueldb-platform/src/lib.contract.md"
+implementation_path: "crates/samueldb-platform/src/lib.rs"
+parent_contract: "docs/implementation/crates/platform.md"
+parent_basis: "owner crate"
+dependencies: []
+dependency_status: "no independently approved direct dependency list asserted"
+requirement_ids: ["REQ-327FCE96BFB73EF300DF-813FFB0E44","REQ-327FCE96BFB73EF300DF-6D2BA34116","REQ-327FCE96BFB73EF300DF-R153-01","REQ-327FCE96BFB73EF300DF-R153-02"]
+test_ids: ["TEST-327FCE96BFB73EF300DF-A2E94225D0","TEST-327FCE96BFB73EF300DF-55116AEEF9","TEST-327FCE96BFB73EF300DF-83E15902D6","TEST-327FCE96BFB73EF300DF-R153-01","TEST-327FCE96BFB73EF300DF-R153-02"]
+referenced_requirement_ids: ["F03","F20","F50","F79"]
+prior_document_sha256: "4683b5e2b541d38bcd77724aa53dd0cbf03c2e0576cad31662b124eb5e13a9f8"
+source_revision: "Rev145"
+coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
+maturity: "unassessed"
+runtime_evidence: "NotRun"
+prior_msds_document_sha256: "eb456b5de5d36929c4e53acbad346830c1915ebde382d49d2d414bb6379ca72b"
+coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-327FCE96BFB73EF300DF-813FFB0E44","REQ-327FCE96BFB73EF300DF-6D2BA34116"],"dependency":["TEST-327FCE96BFB73EF300DF-83E15902D6"],"verification":["TEST-327FCE96BFB73EF300DF-83E15902D6"]}}
+paired_requirement_tests: [{"requirement":"REQ-327FCE96BFB73EF300DF-R153-01","test":"TEST-327FCE96BFB73EF300DF-R153-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R153-02","test":"TEST-327FCE96BFB73EF300DF-R153-02","status":"NotRun"}]
+---
+
+# Rust contract: crates/samueldb-platform/src/lib.rs
+
+**Status:** proposed design; source not included. **Target type:** Owned internal module or façade.  
+**Source:** `crates/samueldb-platform/src/lib.rs` · **Owner:** [platform authority](../../../docs/implementation/crates/platform.md) · **Origin:** Pinned blueprint.  
+**Feature obligations:** [F03](../../../docs/implementation/features/F03.md), [F20](../../../docs/implementation/features/F20.md), [F50](../../../docs/implementation/features/F50.md), [F79](../../../docs/implementation/features/F79.md). [Inventory](../../../docs/implementation/RUST-CONTRACT-INDEX.md).
+
+## Inputs, outputs and ownership
+Consume owning crate configuration, typed module outputs and feature flags → documented Rust façade or namespace; no runtime side effects on import.
+
+This file operates inside the platform boundary and does not create a parallel type, transaction, storage or policy authority. Public exposure must stay within the nominated feature and qualified profile; keep intermediate handles private. Dependencies are constrained to the owning crate/target contract. Do not infer runtime support from this file plan.
+
+## Behavior and invariants
+Expose only owned stable surface for platform; bind declared sibling modules (accelerator, capabilities, filesystem, memory, memory_provider, network, platform, processor, provider), keep private validators and providers out of public re-exports; use allowlisted feature configuration.
+
+Pin applicable scope/version/resource grants at admission; use checked ownership and explicit fallibility at the boundary. If this file represents a harness, assertion evidence applies to the official feature interface rather than duplicating implementation in test code.
+
+## Failure and safety
+Unknown/unqualified feature reports Unsupported; no foreign ABI, hidden I/O, broad re-export or implicit runtime capability.
+
+**Safe Rust only:** enforce [P-SAFE](../../../docs/implementation/52-safe-rust-and-contract-governance.md) for this file, its actual build target and dependency closure. No unsafe Rust, no native FFI or hidden linkage workaround. Use safe buffers, checked resource/size accounting and scope-safe outcomes. Profile remains disabled if requisite safety or runtime evidence is missing.
+
+## Observable acceptance
+- **Feature-specific:** Compile minimal and eligible feature sets, verify intended exports against contract, and ensure unsupported providers do not become live by importing façade.
+- **Boundary:** validate invalid input or scope, or a declared unsupported capability, before effects. Assert the documented typed failure and no unacknowledged mutation or leaked resource/pin on the real caller path.
+- **Coverage:** tracked source and this companion appear together under the exact paths; build profile passes the Safe Rust gate and separately records runtime test evidence. If not yet implemented, do not present the design as passed.
+
+## Sealed profile wiring and provider boundaries (R080)
+
+Keep host discovery side-effect-free until an explicit profile requests acquisition. Stable exports identify capability classes and typed evidence, not raw mutable handles that bypass qualification. Verify enabling an optional accelerator adapter does not select it by default and does not change canonical numerical results or provider support reporting.
+
+## Implementation handoff R087
+
+[Build order and qualification evidence](../../../docs/implementation/418-r087-portability-operations-implementation-handoff.md#root). Interface names below are abstract design labels, not existing Rust symbols, encodings, or public ABI.
+
+HostSurface exposes inspection capabilities and scoped leased adapters but no direct writable authority or retained raw handles. A safe import has no provider scans/listeners and no side effects. Compile-check: without a qualified platform role, typed introspection can describe unsupported providers, but neither constructor nor default boot can produce a filesystem operation.
+
+## Paired interface R092 · R04
+
+[Integration rule R04](../../../docs/implementation/423-r092-paired-admission-and-retirement-review.md#r04) · [Counterpart](../../../crates/samueldb-platform/src/accelerator.contract.md).
+
+R04 consumer of platform/src/accelerator: expose typed eligible acceleration separately from observed hardware without silently modifying requested semantics. Select compatible fallback only when explicit logical profile admits it. Fixture device available but missing exact proof returns unsupported accelerator operation, while qualified CPU reference or data-only inspection remains available via its own authority.
+
+## Implementation acceptance R097-ROOT-05
+
+[Evidence protocol and card register](../../../docs/implementation/428-r097-complete-acceptance-inventory.md#root). This card is proposed; implementation and runtime observation remain unverified.
+
+AC-D05. Import minimal target façade with inert fixture ports and compare runtime activity counters before/after import plus passive capability inspection. No listener, optional provider acquisition or writer opens. Attempt qualification of an unavailable mapped provider and require explicit Unsupported without RAM advertised as automatically persistent. Actual qualified heap memory can be requested under separate explicit role.
+
+## End-to-end schedule R102-S03-1
+
+[Implementation schedule S03](../../../docs/implementation/433-r102-complete-end-to-end-coverage-and-first-build.md#s03) · [Step 2](../../../crates/samueldb-platform/src/platform.contract.md#end-to-end-schedule-r102-s03-2) · [Step 3](../../../crates/samueldb-platform/src/network.contract.md#end-to-end-schedule-r102-s03-3). Documentary acceptance only; not executed.
+
+S03 façade phase 1: pass explicit selected profile and scoped requested network capability to existing platform admission seam rather than open sockets on import or from default availability. Control configuration explicitly requests qualified server transport, negative uses embedded G1-V profile without network entitlement; request remains unsupported and no handle/credit is borrowed. Use deterministic synthetic instrumented opener to assert failed admission makes zero I/O.
+
+## Implementation sign-off evidence R107
+
+[Evidence review and implementation order](../../../docs/implementation/438-r107-complete-signoff-evidence-register.md#implementation-order). Design only; NotRun.
+
+Design sign-off NotRun: check minimal and independently qualified platform façade build targets, recording resolved features and runtime call trace on import versus explicit admitted open. Independent expectation supplies default no-I/O assembly and a named qualified operation control; unapproved caller must not construct privileged host handle through public convenience API or link FFI/unsafe dependency accidentally. No implicit provider or host fallback on absent feature; discharge only attempted private admission work.
+
+## Build prerequisites and handoff R110
+
+[Module dependency and integration rules](../../../docs/implementation/441-r110-module-prerequisites-and-build-handoffs-round-three.md#build-in-dependency-order). Design only; NotRun.
+
+Freeze the host profile and selected features with composition before giving any consumer a platform façade. Import exposes inert API roles only; native-provider handles follow an explicit admitted operation under matching proof and target. No eligible feature or unsafe/unqualified dependency stops that construction, without host fallback or an ambient privileged handle.
+
+## Failure decisions R115
+
+[Effect, cleanup and retry rules](../../../docs/implementation/446-r115-failure-decisions-round-four.md#decide-from-evidence). Design only; NotRun.
+
+A minimal façade import is inert; explicit admitted open on a frozen qualified host profile may construct only the scoped provider role requested. Absent capability, mismatched target or unqualified dependency yields no privileged handle or host fallback. Retire private assembly state without touching existing users; retry only with a separately verified current selection and qualified dependency closure.
+
+## Master clause reconciliation R119 M36-025
+
+[Pinned master clause M36-025](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L2377-L2377) · [Reconciliation register](../../../docs/implementation/450-r119-pinned-master-clause-reconciliation-round-three.md#m36-025). Reviewed-partial; design only, runtime NotRun.
+
+Expose registered provider capabilities without embedding hardware policy in foundational core. Discovery, qualification and operational authorization are separate phases; actual hosts with differing memory/network/storage support must refuse the unsupported requirement rather than changing database meaning or selecting a hidden provider. The facade exposes no private device authority.
+
+## Release qualification relevance R124
+
+[Named release boundaries](../../../docs/implementation/455-r124-profile-blockers-and-release-evidence-round-three.md#named-release-boundaries). Design only; runtime NotRun.
+
+For first G1-V verify that façade import is inert and only explicit scoped volatile assembly starts approved providers. Unrequested I/O, an implicit privileged handle, or construction of network/durable providers blocks the embedding release. Leave optional adapters unregistered; they require exact later profile and target proof plus separate operation authorization before being exposed.
+
+## Dependency and authority boundary R129
+
+[Allowed edges and authority checks](../../../docs/implementation/460-r129-module-dependency-and-authority-round-four.md#review-the-edge-not-the-label). Design only; runtime NotRun.
+
+Expose host facts and admitted provider roles behind the platform façade with only error/resource as direct internal edges. Composition owns explicit activation; platform must not import core, storage or server to open a service or engine on discovery. Without matching instance proof and scoped authority, return the appropriate refusal and expose no native privileged handle.
+
+## Implementation evidence packet R134
+
+[Evidence and remaining work](../../../docs/implementation/465-r134-owner-workbook-coverage.md#review-and-acceptance). Planned validation: **NotRun**.
+
+R134-H04: Load only the selected profile's façade in the future resolved target and independently trace filesystem, process, allocation boundary and network provider initializations. Import alone cannot initialize a store or listener; an admitted explicit host operation is the positive control. Retain the actual target graph and owner trace rather than matching declaration names.
+
+
+## MSDS migration and readiness
+
+The original contract below the metadata is preserved without rewriting its clauses. These are candidate evidence locations in the preserved Revision 145 body (line numbers start at its first line), not coverage certification. A heading or literal term alone does not establish a guarantee. Parent references retain their existing scope; no approval or precedence is inferred.
+
+| Coverage area | Existing evidence location | Review state |
+|---|---|---|
+| Metadata | yaml front matter | Metadata recorded; not D4 |
+| Purpose | L7: Inputs, outputs and ownership | Review section |
+| Ownership | L7: Inputs, outputs and ownership | Review section |
+| Does not own | L85: Dependency and authority boundary R129 | Review section |
+| Requirements | L12: Behavior and invariants | Review section |
+| Invariants | L12: Behavior and invariants | Review section |
+| Dependencies | L61: Build prerequisites and handoff R110 | Review section |
+| Data model | L8: literal candidate | Review context |
+| Interfaces | L7: Inputs, outputs and ownership | Review section |
+| Behaviour | L12: Behavior and invariants | Review section |
+| Integration | L31: Implementation handoff R087 | Review section |
+| Concurrency | L10: literal candidate | Review context |
+| Scalability | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Determinism | L29: literal candidate | Review context |
+| Resource safety | L17: Failure and safety | Review section |
+| Security | L17: Failure and safety | Review section |
+| Errors | L17: Failure and safety | Review section |
+| Recovery | L67: Failure decisions R115 | Review section |
+| Serialization | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Compatibility | L79: Release qualification relevance R124 | Review section |
+| Observability | L55: Implementation sign-off evidence R107 | Review section |
+| Testing | L22: Observable acceptance | Review section |
+| Acceptance criteria | L22: Observable acceptance | Review section |
+| Traceability | L4: literal candidate | Review context |
+| Implementation readiness | MSDS coverage and readiness | Metadata recorded; not D4 |
+
+### Stable trace identifiers
+
+These are initial stable identifiers for existing requirement groups, normative lines and test/evidence groups. The IDs identify the existing text, not newly invented semantics. A requirement-to-test mapping is **not certified** until the named owner verifies exact fixtures and negative controls. Preserve IDs on later renames or edits; allocate a fresh ID only for a genuinely new clause.
+
+| ID | Original body line | Kind |
+|---|---:|---|
+| REQ-327FCE96BFB73EF300DF-813FFB0E44 | 12 | requirement_group |
+| REQ-327FCE96BFB73EF300DF-6D2BA34116 | 17 | requirement_group |
+| TEST-327FCE96BFB73EF300DF-A2E94225D0 | 22 | evidence_group |
+| TEST-327FCE96BFB73EF300DF-55116AEEF9 | 55 | evidence_group |
+| TEST-327FCE96BFB73EF300DF-83E15902D6 | 91 | evidence_group |
+
+**Readiness:** migration and identity are checked; substantive dependency, interface, invariant and requirement-to-test review remains open. D4 is not granted by this migration. Existing release and runtime statuses remain unchanged; proposed tests remain NotRun.
+
+**Revision history:** MSDS schema 1.0.0 introduced in package Revision 146. The complete Revision 145 body remains intact; existing requirement identifiers and links retain their meaning.
+
+
+## Revision 152 — source-backed contract review
+
+This review records exact evidence locations from the preserved Revision 151 body (line 1 is the first body line, excluding YAML front matter). A located section or phrase is a candidate for owner review, not completion or semantic compatibility proof. MSDS applies all relevant and additional component-specific obligations without a fixed heading/topic list.
+
+Declared controlling/parent reference: [docs/implementation/crates/platform.md](../../../docs/implementation/crates/platform.md). Existing parent precedence and qualification remain controlling.
+
+| Review focus | Exact preserved-body evidence | Review disposition |
+|---|---|---|
+| Scope/interface | L32–37, Implementation handoff R087; L36: HostSurface exposes inspection capabilities and scoped leased adapters but no direct writable authority or retained raw handles. A safe import has no provider scans/listeners and no side effects. Compile-check: without a qualified platform role, typed introspection can describe unsupported providers, but neither constructor nor default boot can produce a filesystem operation. | Review applicability and completeness |
+| Required behaviour | L13–17, Behavior and invariants; L14: Expose only owned stable surface for platform; bind declared sibling modules (accelerator, capabilities, filesystem, memory, memory_provider, network, platform, processor, provider), keep private validators and providers out of public re-exports; use allowlisted feature configuration.; existing IDs REQ-327FCE96BFB73EF300DF-813FFB0E44, REQ-327FCE96BFB73EF300DF-6D2BA34116 | Review applicability and completeness |
+| Ownership/dependency | L86–91, Dependency and authority boundary R129; L90: Expose host facts and admitted provider roles behind the platform façade with only error/resource as direct internal edges. Composition owns explicit activation; platform must not import core, storage or server to open a service or engine on discovery. Without matching instance proof and scoped authority, return the appropriate refusal and expose no native privileged handle.; existing IDs TEST-327FCE96BFB73EF300DF-83E15902D6 | Review applicability and completeness |
+| Failure/recovery | L68–73, Failure decisions R115; L72: A minimal façade import is inert; explicit admitted open on a frozen qualified host profile may construct only the scoped provider role requested. Absent capability, mismatched target or unqualified dependency yields no privileged handle or host fallback. Retire private assembly state without touching existing users; retry only with a separately verified current selection and qualified dependency closure. | Review applicability and completeness |
+| Acceptance evidence | L92–98, Implementation evidence packet R134; L96: R134-H04: Load only the selected profile's façade in the future resolved target and independently trace filesystem, process, allocation boundary and network provider initializations. Import alone cannot initialize a store or listener; an admitted explicit host operation is the positive control. Retain the actual target graph and owner trace rather than matching declaration names.; existing IDs TEST-327FCE96BFB73EF300DF-83E15902D6 | Review applicability and completeness |
+
+Candidate trace relationship: existing requirement identifiers REQ-327FCE96BFB73EF300DF-813FFB0E44, REQ-327FCE96BFB73EF300DF-6D2BA34116 and existing verification identifiers TEST-327FCE96BFB73EF300DF-83E15902D6 are located in the named sections. This is an evidence relationship for reviewer assessment, not a claim that every requirement is covered by those tests.
+
+Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
+
+**Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 153 — substantive design reconciliation
+
+This owner-specific review adds explicit implementer requirements and independent acceptance obligations to the original contract. Previous clauses, existing identifiers, profile gates and exact paths remain in force. No capability is activated; MSDS requires all applicable coverage, not a predetermined heading count. Interfaces below are semantic boundaries, not a frozen Rust ABI.
+
+### Interface and authority
+
+Owned platform facade exposes qualified observation and safe scoped leased adapters without implicit device discovery or activation.
+
+Controlling and related design paths: [platform.md](../../../docs/implementation/crates/platform.md) · [platform.contract.md](platform.contract.md) · [provider.contract.md](provider.contract.md).
+
+### Normative behaviour and paired acceptance
+
+**REQ-327FCE96BFB73EF300DF-R153-01.** Platform library MUST be inert at import and MUST NOT open host resources by feature discovery alone.
+
+**TEST-327FCE96BFB73EF300DF-R153-01 (NotRun; verifies REQ-327FCE96BFB73EF300DF-R153-01).** NotRun: Use instrumented test environment and import public capability types; assert zero device/transport/filesystem open operations.
+
+**REQ-327FCE96BFB73EF300DF-R153-02.** Platform facade MUST exclude raw or independently writable provider handles from public exports.
+
+**TEST-327FCE96BFB73EF300DF-R153-02 (NotRun; verifies REQ-327FCE96BFB73EF300DF-R153-02).** NotRun: Compile consumer attempting to extract an unrestricted filesystem root from qualified scoped adapter; public API provides no such conversion.
+
+### Applicability and remaining decisions
+
+Primitive facade not storage lifecycle, transaction or profile assembly authority.
+
+**Open before D4:** Export allowlist, build tuples and inert-import test remain NotRun.
+
+**Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 157 — G1-V semantic reconciliation
+
+### Rev157 first-profile module admission register
+
+For the explicit first G1-V library cell, the eligible planned source module set (relative to this crate src directory, with .rs suffix) is: `capabilities.rs`, `lib.rs`, `memory.rs`, `memory_provider.rs`, `platform.rs`, `provider.rs`. Exclude from this cell: `accelerator.rs`, `filesystem.rs`, `network.rs`, `processor.rs`. Safe standard API local memory allocation and static trusted host capability evidence only; no native linkage, physical filesystem, network or processor/accelerator selection. This is an owner-constrained proposed module admission set, not an observed module import graph or an instruction to implement an entire shared module. Restrict each included shared module to the stated first-profile branch; expose only the qualified re-exports and keep internal helpers private. Explicitly cfg-exclude other files and non-G1-V code paths from this cell. If an included module requires an excluded module, an unreviewed import or an absent helper, stop before changing the graph and reconcile the owning port; do not remove a required fixture or add a default feature to make the build pass. The actual Rust module/import/target graph, cfgs, compilation and behavioral acceptance remain NotRun.
+
+Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [platform.md](../../../docs/implementation/crates/platform.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [85-g1v-embedded-api-and-snapshots.md](../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [capabilities.contract.md](capabilities.contract.md) · [memory.contract.md](memory.contract.md) · [memory_provider.contract.md](memory_provider.contract.md) · [platform.contract.md](platform.contract.md) · [provider.contract.md](provider.contract.md).
+
+This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 160 — D1C-ID1 durable identity candidate reconciliation
+
+### Rev160 D1C-ID1 planned module admission register
+
+The exact scoped mode3 library source module set (relative to src, all existing paths) is: `capabilities.rs`, `filesystem.rs`, `lib.rs`, `memory.rs`, `memory_provider.rs`, `platform.rs`, `provider.rs`. Exclude from this cell: `accelerator.rs`, `network.rs`, `processor.rs`. Role: Qualified private synthetic native filesystem interface, exact lock and barrier evidence, safe memory allocation and host capabilities; no network, accelerator or processor-specific extension. The listed module presence specifies only this branch; optional sibling branches stay cfg-excluded. Existing G1-V register, if present, remains unchanged. Actual selected import/export graph, feature closure and source compilation are NotRun. No new source or directory path.
+
+Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [capabilities.contract.md](capabilities.contract.md) · [filesystem.contract.md](filesystem.contract.md) · [memory.contract.md](memory.contract.md) · [memory_provider.contract.md](memory_provider.contract.md) · [platform.contract.md](platform.contract.md) · [provider.contract.md](provider.contract.md).
+
+This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.

@@ -1,0 +1,289 @@
+---
+document_id: "SDB-DOC-CD5A0AB73F8EC03C4BBE"
+title: "Rust contract: crates/samueldb-transaction/src/state.rs"
+document_type: "implementation-contract"
+schema_version: "1.0.0"
+revision: 8
+package_revision: 170
+status: "draft"
+implementation_status: "not-started"
+component: "crates/samueldb-transaction/src/state.rs"
+contract_level: 4
+design_path: "crates/samueldb-transaction/src/state.contract.md"
+implementation_path: "crates/samueldb-transaction/src/state.rs"
+parent_contract: "docs/implementation/crates/transaction.md"
+parent_basis: "owner crate"
+dependencies: []
+dependency_status: "no independently approved direct dependency list asserted"
+requirement_ids: ["REQ-CD5A0AB73F8EC03C4BBE-813FFB0E44","REQ-CD5A0AB73F8EC03C4BBE-6D2BA34116","REQ-CD5A0AB73F8EC03C4BBE-R150-01","REQ-CD5A0AB73F8EC03C4BBE-R150-02","REQ-CD5A0AB73F8EC03C4BBE-R158-01","REQ-CD5A0AB73F8EC03C4BBE-R159-01","REQ-CD5A0AB73F8EC03C4BBE-R160-01","REQ-CD5A0AB73F8EC03C4BBE-R163-01","REQ-CD5A0AB73F8EC03C4BBE-R167-01","REQ-CD5A0AB73F8EC03C4BBE-R170-01"]
+test_ids: ["TEST-CD5A0AB73F8EC03C4BBE-A2E94225D0","TEST-CD5A0AB73F8EC03C4BBE-7D0995E982","TEST-CD5A0AB73F8EC03C4BBE-R150-01","TEST-CD5A0AB73F8EC03C4BBE-R150-02","TEST-CD5A0AB73F8EC03C4BBE-R158-01","TEST-CD5A0AB73F8EC03C4BBE-R159-01","TEST-CD5A0AB73F8EC03C4BBE-R160-01","TEST-CD5A0AB73F8EC03C4BBE-R163-01","TEST-CD5A0AB73F8EC03C4BBE-R167-01","TEST-CD5A0AB73F8EC03C4BBE-R170-01"]
+referenced_requirement_ids: ["F04","F06","F11","F13","F67"]
+prior_document_sha256: "653b0e699568c7def700e141ab756cda8deee51028951ace23dc34a646b908d0"
+source_revision: "Rev145"
+coverage_status: "R170 SQL-J1 local scoped design handoff; actual runtime NotRun"
+maturity: "unassessed"
+runtime_evidence: "NotRun"
+prior_msds_document_sha256: "e3661c489483cd046b68b4eb73a64201bf1df08c656b39a15421df03a5649b4c"
+paired_requirement_tests: [{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R150-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R150-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R150-02","test":"TEST-CD5A0AB73F8EC03C4BBE-R150-02","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R158-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R158-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R159-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R159-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R160-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R160-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R163-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R163-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R167-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R167-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R170-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R170-01","status":"NotRun"}]
+---
+
+# Rust contract: crates/samueldb-transaction/src/state.rs
+
+**Status:** proposed design; source not included. **Target type:** Owned internal module or façade.  
+**Source:** `crates/samueldb-transaction/src/state.rs` · **Owner:** [transaction authority](../../../docs/implementation/crates/transaction.md) · **Origin:** Pinned blueprint.  
+**Feature obligations:** [F04](../../../docs/implementation/features/F04.md), [F11](../../../docs/implementation/features/F11.md), [F13](../../../docs/implementation/features/F13.md), [F67](../../../docs/implementation/features/F67.md). [Inventory](../../../docs/implementation/RUST-CONTRACT-INDEX.md).
+
+## Inputs, outputs and ownership
+Current transaction evidence and requested transition produce next scoped state.
+
+This file operates inside the transaction boundary and does not create a parallel type, transaction, storage or policy authority. Public exposure must stay within the nominated feature and qualified profile; keep intermediate handles private. Dependencies are constrained to the owning crate/target contract. Do not infer runtime support from this file plan.
+
+## Behavior and invariants
+Allow durable states only with qualified proof and never transition durable/unknown to abort by timeout.
+
+Pin applicable scope/version/resource grants at admission; use checked ownership and explicit fallibility at the boundary. If this file represents a harness, assertion evidence applies to the official feature interface rather than duplicating implementation in test code.
+
+## Failure and safety
+InvalidTransition exposes typed current state without changing decision.
+
+**Safe Rust only:** enforce [P-SAFE](../../../docs/implementation/52-safe-rust-and-contract-governance.md) for this file, its actual build target and dependency closure. No unsafe Rust, no native FFI or hidden linkage workaround. Use safe buffers, checked resource/size accounting and scope-safe outcomes. Profile remains disabled if requisite safety or runtime evidence is missing.
+
+## Observable acceptance
+- **Feature-specific:** Cancel after durable marker, observe wait release but preserved commit outcome.
+- **Boundary:** validate invalid input or scope, or a declared unsupported capability, before effects. Assert the documented typed failure and no unacknowledged mutation or leaked resource/pin on the real caller path.
+- **Coverage:** tracked source and this companion appear together under the exact paths; build profile passes the Safe Rust gate and separately records runtime test evidence. If not yet implemented, do not present the design as passed.
+
+## G1-V transition matrix (R060)
+
+States are ActiveRead(root pin), ActiveWrite(base pin, exclusive writer owner, private overlay generation), CommitPreparing, PublishedVolatile(frontier), ClosedNoEffect, and EndedRead. These are scoped state tags, not D1C decisions. Stage failures preserve an ActiveWrite overlay unless the entire transaction was explicitly canceled/expired. Successful mutations change its overlay generation only when admitted. Commit or Abort consumes external writer ownership; Close/cancel may fence outstanding work before visible effect. No durable terminal or historical Resolve is legal.
+
+Arbitrate final cancel/ownership against coherent root switch. Before switch: no effect and release provisional resources. After switch: known PublishedVolatile even if cancel set; later cleanup cannot change it. A losing completion bound to stale incarnation/ordinal/generation may not install work, nor refund resources owned by survivor. Reopen fresh after process loss without any assertion about the old instance. Test both pre- and post-switch schedules and exhausted frontier rejecting before wrap.
+
+## Fenced shared-to-exclusive lock conversion (R076)
+
+Separate shared hold, pending promotion identity, granted exclusive, and abort-requested states under the existing root arbiter. A delayed callback may alter only its own matching pending state. A prepared, decision-pending or decided root cannot be killed as an eligible predecision victim.
+
+## Transaction ownership, identities and staged resource lifetimes (R081)
+
+Apply transition as a compare over exact root incarnation, expected state and effect ownership, not enum equality alone. A re-entered waiting state with a new wait identity ignores an older timeout. Give the decision owner sole terminal classification once ownership transfers. A duplicated terminal callback may confirm only matching terminal evidence, not overwrite an already established decision.
+
+## Implementation handoff R085
+
+[Build order and qualification evidence](../../../docs/implementation/416-r085-first-implementation-handoff.md#root). Interface names below are abstract design labels, not existing Rust symbols, encodings, or public ABI.
+
+Inputs: a current owner token and admitted event (stage, cancel, freeze, decide, publish, close). Output: transition plus typed disposition. G1-V freeze/cancel precedes swap; swap commits even if cancel is set afterward. D1C ownership moves to Deciding before attempted append and barrier ambiguity fences it until resolution. Reject an unsolicited successor event by incarnation without updating the live transaction. Exercise state transition interleaving at the exact publication barrier, not wall-clock timing.
+
+## Paired interface R090 · F06
+
+[Integration rule F06](../../../docs/implementation/421-r090-paired-interface-boundary-review.md#f06) · [Counterpart](../../../crates/samueldb-transaction/src/transaction_id.contract.md).
+
+F06 consumer of transaction/src/transaction_id: enforce owner/incarnation and allowed state transition before executing an event. An obsolete Abort with matching displayed counter does not move J from Collecting or release its grants. If durable attempt may have crossed terminal authority, retain original identity and resolve by existing evidence rather than turning wrong-generation cleanup into a terminal result.
+
+## Implementation acceptance R095-ROOT-12
+
+[Evidence protocol and card register](../../../docs/implementation/426-r095-implementation-acceptance-evidence-round-two.md#root). This card is proposed; implementation and runtime observation remain unverified.
+
+CP-12. One local admitted writer reaches staged G1-V publication gate, then fixture A cancels before final boundary, fixture B cancels after snapshot swap. A remains old and B known volatile success. Deliver A's obsolete cleanup after B admitted; it may release only still-owned A resources and cannot mutate B. Observe root position and generation separately from task receipt.
+
+## End-to-end schedule R099-T03-3
+
+[Implementation schedule T03](../../../docs/implementation/430-r099-end-to-end-schedules-round-two.md#t03) · [Step 1](../../../crates/samueldb-resource/src/admission.contract.md#end-to-end-schedule-r099-t03-1) · [Step 2](../../../crates/samueldb-transaction/src/manager.contract.md#end-to-end-schedule-r099-t03-2). Documentary acceptance only; not executed.
+
+T03 · Step 3 of 3. Abort A before final publication and then admit a newly authorized B under exact state/owner transition. Dispatch delayed duplicate cancellation event for A after B begins; it cannot drop B's stage or refund B charges. Positive B commit advances one volatile frontier, no WAL; negative checks exact ownership and unchanged old reader. Assert gate order via reached callbacks, not sleep intervals.
+
+## G1-V first-build evidence R102
+
+[First-build evidence gate](../../../docs/implementation/433-r102-complete-end-to-end-coverage-and-first-build.md#first-build-evidence-gate). Documentary acceptance only; not executed.
+
+Trace an admitted valid stage followed by malformed independent stage under one writer: refusal of the second leaves prior private effect and overlay generation intact; a successful later stage increments that generation and invalidates old overlay cursor, while explicit transaction cancellation discards all unpublished stages. Record state deltas at each checked event and distinguish malformed-stage refusal, transaction cancellation and committed volatile terminal.
+
+## Build prerequisites and handoff R108
+
+[Module dependency and integration rules](../../../docs/implementation/439-r108-module-prerequisites-and-build-handoffs.md#build-in-dependency-order). Design only; NotRun.
+
+Derive transitions from actual staged, publication or durability evidence supplied by their owning paths, not caller-supplied flags. Validate state and operation identity before transferring held resources to a confirmed successor or owner cleanup. G1-V emits only volatile outcomes; no timeout, drain or transport callback can invent a known durable abort.
+
+## Failure decisions R113
+
+[Effect, cleanup and retry rules](../../../docs/implementation/444-r113-failure-decisions-round-two.md#decide-from-evidence). Design only; NotRun.
+
+If the exact attempt has only unpublished staged effects and its normal valid cancellation wins, transition to known stage cleanup. If commit publication already won, preserve the terminal volatile/durable status as appropriate; if proof is incomplete in a durable profile, retain unresolved state and protections. Reject stale or invalid transition requests before changing a decision; resume exact scoped resolution rather than restarting intent.
+
+## Master clause reconciliation R117 M14-013
+
+[Pinned master clause M14-013](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L711-L711) · [Reconciliation register](../../../docs/implementation/448-r117-pinned-master-clause-reconciliation.md#m14-013). Reviewed-partial; design only, runtime NotRun.
+
+Represent cancellation before publication as scoped no-effect only when the owning attempt actually wins the pre-effect cancellation boundary. After a proved terminal decision report that original outcome; after a possibly durable interruption preserve scoped uncertainty. Interruption of response delivery cannot convert published effects to aborted state.
+
+## Release qualification relevance R122
+
+[Named release boundaries](../../../docs/implementation/453-r122-master-dispositions-and-qualified-release-gates.md#named-release-boundaries). Design only; runtime NotRun.
+
+For the first volatile profile witness deterministic pre-publication cancellation and post-publication unchanged outcome, never a durable receipt. If a stale cancellation mutates a successor or can turn a visible result into a claimed abort, stop G1-V. In qualified D1C, unresolved durable cases preserve original outcome evidence under separately assessed states.
+
+## Dependency and authority boundary R129
+
+[Allowed edges and authority checks](../../../docs/implementation/460-r129-module-dependency-and-authority-round-four.md#review-the-edge-not-the-label). Design only; runtime NotRun.
+
+Only the local transaction state owner applies allowed transitions from exact admission, private execution and qualified publication evidence. WAL or MVCC observations may be consumed through the allowed crates but cannot drive a parallel lifecycle. No direct dependency on CDC, server, network transport or sync to infer a terminal decision from external response status.
+
+## Implementation evidence packet R131
+
+[Packet instructions and review order](../../../docs/implementation/462-r131-first-build-evidence-packets.md#review-and-acceptance). Planned validation: **NotRun**.
+
+G1V-TXN-STATE-HANDOVER: Start with a successful stage, then fail one ordinary stage validation and, in a separate run, deliver explicit cancellation. Capture overlay generation, ability to inspect the original item and writer permit ownership after each. Ordinary refusal preserves the first stage; cancellation terminates and discards it. Use the untouched external reader as the no-publication oracle.
+
+
+## MSDS migration and readiness
+
+The original contract below the metadata is preserved without rewriting its clauses. These are candidate evidence locations in the preserved Revision 145 body (line numbers start at its first line), not coverage certification. A heading or literal term alone does not establish a guarantee. Parent references retain their existing scope; no approval or precedence is inferred.
+
+| Coverage area | Existing evidence location | Review state |
+|---|---|---|
+| Metadata | yaml front matter | Metadata recorded; not D4 |
+| Purpose | L7: Inputs, outputs and ownership | Review section |
+| Ownership | L7: Inputs, outputs and ownership | Review section |
+| Does not own | L95: Dependency and authority boundary R129 | Review section |
+| Requirements | L12: Behavior and invariants | Review section |
+| Invariants | L12: Behavior and invariants | Review section |
+| Dependencies | L71: Build prerequisites and handoff R108 | Review section |
+| Data model | L10: literal candidate | Review context |
+| Interfaces | L7: Inputs, outputs and ownership | Review section |
+| Behaviour | L12: Behavior and invariants | Review section |
+| Integration | L41: Implementation handoff R085 | Review section |
+| Concurrency | L33: Fenced shared-to-exclusive lock conversion (R076) | Review section |
+| Scalability | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Determinism | L93: literal candidate | Review context |
+| Resource safety | L17: Failure and safety | Review section |
+| Security | L17: Failure and safety | Review section |
+| Errors | L17: Failure and safety | Review section |
+| Recovery | L77: Failure decisions R113 | Review section |
+| Serialization | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Compatibility | L33: Fenced shared-to-exclusive lock conversion (R076) | Review section |
+| Observability | L65: G1-V first-build evidence R102 | Review section |
+| Testing | L22: Observable acceptance | Review section |
+| Acceptance criteria | L22: Observable acceptance | Review section |
+| Traceability | L37: Transaction ownership, identities and staged resource lifetimes (R081) | Review section |
+| Implementation readiness | MSDS coverage and readiness | Metadata recorded; not D4 |
+
+### Stable trace identifiers
+
+These are initial stable identifiers for existing requirement groups, normative lines and test/evidence groups. The IDs identify the existing text, not newly invented semantics. A requirement-to-test mapping is **not certified** until the named owner verifies exact fixtures and negative controls. Preserve IDs on later renames or edits; allocate a fresh ID only for a genuinely new clause.
+
+| ID | Original body line | Kind |
+|---|---:|---|
+| REQ-CD5A0AB73F8EC03C4BBE-813FFB0E44 | 12 | requirement_group |
+| REQ-CD5A0AB73F8EC03C4BBE-6D2BA34116 | 17 | requirement_group |
+| TEST-CD5A0AB73F8EC03C4BBE-A2E94225D0 | 22 | evidence_group |
+| TEST-CD5A0AB73F8EC03C4BBE-7D0995E982 | 101 | evidence_group |
+
+**Readiness:** migration and identity are checked; substantive dependency, interface, invariant and requirement-to-test review remains open. D4 is not granted by this migration. Existing release and runtime statuses remain unchanged; proposed tests remain NotRun.
+
+**Revision history:** MSDS schema 1.0.0 introduced in package Revision 146. The complete Revision 145 body remains intact; existing requirement identifiers and links retain their meaning.
+
+
+## Revision 150 — transaction, snapshot and provider authority reconciliation
+
+This owner-local refinement preserves the previous contract and MSDS coverage audit. It adds scoped obligations without activating a new profile or issuing new format IDs. Interfaces below are semantic handoffs, not a frozen Rust ABI.
+
+### Interface and authority
+
+Owns checked local transaction phase and evidence-driven state transition from exact owner/incarnation token. Emits disposition and allowed cleanup/handoff, not a separate commit.
+
+Controlling and related design paths: [transaction.md](../../../docs/implementation/crates/transaction.md) · [85-g1v-embedded-api-and-snapshots.md](../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [72-d1c-transaction-execution.md](../../../docs/implementation/72-d1c-transaction-execution.md) · [transaction_id.contract.md](transaction_id.contract.md) · [rollback.contract.md](rollback.contract.md) · [commit.contract.md](commit.contract.md) · [durability.contract.md](durability.contract.md).
+
+### Normative behaviour and paired verification
+
+**REQ-CD5A0AB73F8EC03C4BBE-R150-01.** MUST distinguish active collection from validation/freeze, deciding, publication and closed state; only current owner and profile-specific evidence can advance or terminate. Ordinary stage error leaves Collecting with prior effects, while explicit prepublication cancel closes private state. Volatile swap is terminal even if cancellation arrives afterward.
+
+**TEST-CD5A0AB73F8EC03C4BBE-R150-01 (NotRun; verifies REQ-CD5A0AB73F8EC03C4BBE-R150-01).** Stage x=1; inject ordinary validation failure on x=2 with wrong domain, confirm Collecting and unchanged private x=1. Then explicit cancel before publication -> terminal private cleanup, pin/hold released only once, committed root unchanged. In a separate run cancel after switch -> CommittedVolatile remains known.
+
+**REQ-CD5A0AB73F8EC03C4BBE-R150-02.** MUST under qualified D1C transfer to Deciding before possible append, preserve unresolved state and protections while proof ambiguous, and never infer abort from timeout/transport/cleanup. Verified durable decision cannot be erased by failed local materialization; recovery required.
+
+**TEST-CD5A0AB73F8EC03C4BBE-R150-02 (NotRun; verifies REQ-CD5A0AB73F8EC03C4BBE-R150-02).** At D1C Deciding inject missing barrier reply; delayed Abort from old generation with same displayed counter refuses without releasing live holds or changing unknown. Then present verified terminal commit proof but inject local materialization failure: preserve original decision and fence ordinary readiness until recovery.
+
+### Applicability and open decisions
+
+Phase names are logical not ABI. Durable and recovery transitions require qualified D1C and supplied owner evidence; G1-V no durable state.
+
+**Open before D4:** Concrete state discriminants, event serialization/interruption and owner-proof types await implementation review.
+
+**Revision history:** R150 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 158 — G1-V semantic reconciliation
+
+The selected native G1-V transaction phase model is a private non-serialized enum, with ReadActive/ReadEnding/ReadClosed and WriteCollecting/WriteFrozen/WriteDeciding/WriteTerminal; terminal disposition carries KnownCommittedVolatile, KnownUnpublishedRefusal(G1vError), KnownAbortedVolatile, or UnavailableFenced with exact unresolved cleanup custody, not a fabricated historical terminal result. Read admission produces ReadActive with coherent pin. End/cancel/expiry fence new output and borrows through the provider gate; public End acknowledges release of its own pin (unit) once proved, without waiting for an independent already admitted child borrow to drain. The internal cleanup phase remains ReadEnding until all its associated independent children drain; only then record internal ReadClosed. No new access through the ended public token and no premature physical refund. WriteCollecting accepts valid successful stage and advances overlay generation, ordinary stage refusal retains prior effects/generation; qualified cancel/deadline closes unpublished state. An admitted Commit invocation freezes the stage and either known prepublication terminal refusal or enters WriteDeciding with complete prepared root and owner witness. One final gate transition installs coherent root and marks KnownCommittedVolatile or refuses before switch and detaches unpublished state; no second commit or return to Collecting after accepted Commit. Unknown/poisoned evidence fences Unavailable and preserves original live accounting until safe drain, not durable retry or exported Resolve. On known commit, cleanup failure changes only cleanup obligation. Abort permitted on active collecting/private unpublished owner and yields KnownAbortedVolatile only after required cleanup; no closed-token reactivation. Scope refusal before an operation is admitted never changes foreign owner state. All transition evidence is from owner gate and private tokens, not a public setter, caller enum value, or persisted/wire format. Existing selected error precedence governs ordinary refusal; no durable states or optional OCC/savepoint/recovery branches in G1-V cell.
+
+Controlling design references: [commit.contract.md](commit.contract.md) · [rollback.contract.md](rollback.contract.md) · [manager.contract.md](manager.contract.md) · [engine.contract.md](../../samueldb-storage-memory/src/engine.contract.md) · [error_code.contract.md](../../samueldb-error/src/error_code.contract.md) · [85-g1v-embedded-api-and-snapshots.md](../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md).
+
+**REQ-CD5A0AB73F8EC03C4BBE-R158-01.** G1-V transaction state MUST encode only scoped local read and write transitions with one terminal disposition and separate cleanup obligation.
+
+**TEST-CD5A0AB73F8EC03C4BBE-R158-01 (NotRun; verifies REQ-CD5A0AB73F8EC03C4BBE-R158-01).** NotRun: trace admitted ReadActive->Ending, End unit upon proven own-pin release while independent child remains charged, then internal Closed only at child drain; stage normal failure on W keeps Collecting, accepted Commit build refusal terminal; a separate W freezes and installs, then receives cancel and cleanup fault, remaining known CommittedVolatile. Closed and foreign callbacks never return token to Collecting or mint durable outcome.
+
+This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 159 — G2-D1/D1C durable candidate reconciliation
+
+Conflating durable decided/unpublished and volatile closed.
+
+Controlling design references: [56-terminal-outcome-and-wal-decision-format.md](../../../docs/implementation/56-terminal-outcome-and-wal-decision-format.md) · [72-d1c-transaction-execution.md](../../../docs/implementation/72-d1c-transaction-execution.md) · [90-d1c-genesis-rotation-and-ack.md](../../../docs/implementation/90-d1c-genesis-rotation-and-ack.md) · [91-d1c-crash-evidence-matrix.md](../../../docs/implementation/91-d1c-crash-evidence-matrix.md).
+
+**REQ-CD5A0AB73F8EC03C4BBE-R159-01.** D1C state MUST enter Deciding before first possible terminal append and retain separately known durable-but-unpublished versus unresolved. A cleanup result cannot change either disposition.
+
+**TEST-CD5A0AB73F8EC03C4BBE-R159-01 (NotRun; verifies REQ-CD5A0AB73F8EC03C4BBE-R159-01).** NotRun: Trace P02 versus P04 with cleanup error; first stays Unknown, second retains proved decision and blocked ordinary readiness without abort.
+
+This amendment is limited to the named synthetic durable candidate and leaves the Rev158 G1-V selection unchanged. It neither authorizes later profiles nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 160 — D1C-ID1 durable identity candidate reconciliation
+
+Explicit registration phase and uncertain progression. Candidate only for separately verified fresh mode3; not a migration or change to mode1/2 or G1-V. Binary registry, transaction owner and qualified provider boundaries remain separate.
+
+Controlling design references: [56-terminal-outcome-and-wal-decision-format.md](../../../docs/implementation/56-terminal-outcome-and-wal-decision-format.md) · [72-d1c-transaction-execution.md](../../../docs/implementation/72-d1c-transaction-execution.md) · [90-d1c-genesis-rotation-and-ack.md](../../../docs/implementation/90-d1c-genesis-rotation-and-ack.md) · [91-d1c-crash-evidence-matrix.md](../../../docs/implementation/91-d1c-crash-evidence-matrix.md).
+
+**REQ-CD5A0AB73F8EC03C4BBE-R160-01.** Mode3 transaction state MUST separate private candidate, reservation submission/uncertainty, qualified reservation and terminal deciding/outcome. A verified reserve advances only allocation evidence, not visibility or terminal receipt; once terminal apply is uncertain, established fence and original outcome cannot be lost by Close.
+
+**TEST-CD5A0AB73F8EC03C4BBE-R160-01 (NotRun; verifies REQ-CD5A0AB73F8EC03C4BBE-R160-01).** NotRun: Trace preflight failure, interrupted reserve, checked reserve-only replay, and later durable commit awaiting publication as four distinct states; only last has known terminal and none incorrectly opens Ready.
+
+This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 163 — Protected storage, authority and durable identity reconciliation
+
+Prospective combined lifecycle: private preflight → sealed and staged (not accepted) → barrier-qualified extent (not published) → allocation CAS submitted/unknown → exact allocation decision verified (burn, no terminal) → terminal staging/barrier/CAS submitted → verified terminal → coherent publication. Failure before possible submission can prove non-admission; uncertain authority stays fenced. New writer/root only after independently qualified recovery; never re-encrypt used ordinal. These are semantic stages, not assigned on-disk state codes.
+
+Controlling design references: [170-p1r1-authority-backup-and-restore.md](../../../docs/implementation/170-p1r1-authority-backup-and-restore.md) · [214-p012-protected-wal-frontier.md](../../../docs/implementation/214-p012-protected-wal-frontier.md) · [169-p1r1-key-registry-and-rotation.md](../../../docs/implementation/169-p1r1-key-registry-and-rotation.md).
+
+**REQ-CD5A0AB73F8EC03C4BBE-R163-01.** Protected transaction state MUST not report terminal or Ready from an allocation-only successor or local barrier; retain admitted original operation until authority resolution.
+
+**TEST-CD5A0AB73F8EC03C4BBE-R163-01 (NotRun; verifies REQ-CD5A0AB73F8EC03C4BBE-R163-01).** NotRun: interrupt after protected allocation CAS then rotate key; restoration without current authority remains closed; verified allocation-only successor advances H but no terminal, F/E unchanged.
+
+This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 167 — Q0 design handoff and adjacent owner boundaries
+
+Independent feasibility verdict, documentary only: existing R157 G1-V immutable scoped member inventory and associated opaque borrow/drain fit Q0 without a new storage edge or format. Core is sole logical final-transfer fence; physical backing guard is not an authorization authority. Proposal does not activate Q0 or change existing baseline selectors.
+
+Controlling design references: [database.contract.md](../../samueldb-core/src/database.contract.md) · [07-query-runtime-and-indexes.md](../../../docs/implementation/07-query-runtime-and-indexes.md) · [85-g1v-embedded-api-and-snapshots.md](../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [transaction.contract.md](transaction.contract.md) · [manager.contract.md](manager.contract.md) · [engine.contract.md](../../samueldb-storage-api/src/engine.contract.md).
+
+**REQ-CD5A0AB73F8EC03C4BBE-R167-01.** Q0 state MUST register one nonreusable Attempt with open available, then one owned scan; a consumed scan open right cannot reopen. Qualified exhaustion may precede explicit close and does not drain by itself. Only exact successful drain allows Finish; a failed drain consumes the scan token but retains a cleanup-only registered obligation. Finish consumes the pre-reserved right once; Drop/Abort fences unfinished work without closing caller Read.
+
+**TEST-CD5A0AB73F8EC03C4BBE-R167-01 (NotRun; verifies REQ-CD5A0AB73F8EC03C4BBE-R167-01).** NotRun: Use attempts A/B; duplicate Open A, Close A before terminal scan, and swap A exhaustion with B drain each refuse. For C inject inability to prove borrow release: no Drained, Finish refuses, retained cleanup survives. Complete D once and reject duplicate finish effects.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 170 — SQL-J1 local exact reference join handoff
+
+Separate candidate for the restricted local volatile two-role join on an already admitted G1-V Read. No modification to existing single-source Q0 semantics, broader SQL-J1 LIMIT/ORDER BY/D1C alternatives, physical providers, layouts, graph or build/runtime selection. One Core final release authority, no public cursor.
+
+Controlling design references: [101-sqlj1-dialect-and-binding.md](../../../docs/implementation/101-sqlj1-dialect-and-binding.md) · [102-sqlj1-join-execution-and-order.md](../../../docs/implementation/102-sqlj1-join-execution-and-order.md) · [database.contract.md](../../samueldb-core/src/database.contract.md) · [transaction.contract.md](transaction.contract.md) · [manager.contract.md](manager.contract.md).
+
+**REQ-CD5A0AB73F8EC03C4BBE-R170-01.** Separate JoinAttempt state MUST keep at most one live left scan and one live right replay, one active outer ordinal and one noncopyable open right per accepted outer row. After each right scan compare and consume exact EOF plus drain into checked monotonic completed-outer progress rather than retaining unbounded token vectors. Failure or missing drain blocks Finish and leaves exact registered cleanup obligation; Drop/Abort fences child work without closing caller Read.
+
+**TEST-CD5A0AB73F8EC03C4BBE-R170-01 (NotRun; verifies REQ-CD5A0AB73F8EC03C4BBE-R170-01).** NotRun: Open two right children for outer ordinal 1 (refuse), close first before EOF (no completion), then deliver delayed EOF/drain for prior ordinal under new child or duplicate completion (refuse). Clean empty-left control has equality accepted=completed=0, verified left EOF/drain and no right child.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.

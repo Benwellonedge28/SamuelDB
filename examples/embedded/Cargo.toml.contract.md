@@ -1,0 +1,364 @@
+---
+document_id: "SDB-DOC-CF305B28221F4C82F4EE"
+title: "Build contract: examples/embedded/Cargo.toml"
+document_type: "implementation-contract"
+schema_version: "1.0.0"
+revision: 17
+package_revision: 189
+status: "draft"
+implementation_status: "not-started"
+component: "examples/embedded/Cargo.toml"
+contract_level: 4
+design_path: "examples/embedded/Cargo.toml.contract.md"
+implementation_path: "examples/embedded/Cargo.toml"
+parent_contract: "Cargo.toml.contract.md"
+parent_basis: "workspace activation"
+dependencies: []
+dependency_status: "no independently approved direct dependency list asserted"
+requirement_ids: ["REQ-CF305B28221F4C82F4EE-074848E0F6","REQ-CF305B28221F4C82F4EE-DEB313FDFD","REQ-CF305B28221F4C82F4EE-5D5D127903","REQ-CF305B28221F4C82F4EE-115803FCBB","REQ-CF305B28221F4C82F4EE-BF4BC8F06B","REQ-CF305B28221F4C82F4EE-8105E7E390","REQ-CF305B28221F4C82F4EE-6B83857F5C","REQ-CF305B28221F4C82F4EE-R149-01","REQ-CF305B28221F4C82F4EE-R149-02","REQ-CF305B28221F4C82F4EE-R155-01","REQ-CF305B28221F4C82F4EE-R156-01","REQ-CF305B28221F4C82F4EE-R156-02","REQ-CF305B28221F4C82F4EE-R157-01","REQ-CF305B28221F4C82F4EE-R159-01","REQ-CF305B28221F4C82F4EE-R160-01","REQ-CF305B28221F4C82F4EE-R164-01","REQ-CF305B28221F4C82F4EE-R165-01","REQ-CF305B28221F4C82F4EE-R166-01","REQ-CF305B28221F4C82F4EE-R168-01","REQ-CF305B28221F4C82F4EE-R169-01","REQ-CF305B28221F4C82F4EE-R170-01","REQ-CF305B28221F4C82F4EE-R171-01","REQ-CF305B28221F4C82F4EE-R172-01","REQ-CF305B28221F4C82F4EE-R189-01"]
+test_ids: ["TEST-CF305B28221F4C82F4EE-DFAA566E25","TEST-CF305B28221F4C82F4EE-R149-01","TEST-CF305B28221F4C82F4EE-R149-02","TEST-CF305B28221F4C82F4EE-R155-01","TEST-CF305B28221F4C82F4EE-R156-01","TEST-CF305B28221F4C82F4EE-R156-02","TEST-CF305B28221F4C82F4EE-R157-01","TEST-CF305B28221F4C82F4EE-R159-01","TEST-CF305B28221F4C82F4EE-R160-01","TEST-CF305B28221F4C82F4EE-R164-01","TEST-CF305B28221F4C82F4EE-R165-01","TEST-CF305B28221F4C82F4EE-R166-01","TEST-CF305B28221F4C82F4EE-R168-01","TEST-CF305B28221F4C82F4EE-R169-01","TEST-CF305B28221F4C82F4EE-R170-01","TEST-CF305B28221F4C82F4EE-R171-01","TEST-CF305B28221F4C82F4EE-R172-01","TEST-CF305B28221F4C82F4EE-R189-01"]
+referenced_requirement_ids: []
+prior_document_sha256: "06173defc36541f754c6777cbe94ecaff280bdb447701adeda5b516a10682dc2"
+source_revision: "Rev145"
+coverage_status: "Q0-ORDER1 proposal; baseline unchanged"
+maturity: "unassessed"
+runtime_evidence: "NotRun"
+prior_msds_document_sha256: "fcebfe475ebb23a1cb6e9b562ca8acd9b13528e89e74dbc9674f3568d3c9c7fd"
+paired_requirement_tests: [{"requirement":"REQ-CF305B28221F4C82F4EE-R149-01","test":"TEST-CF305B28221F4C82F4EE-R149-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R149-02","test":"TEST-CF305B28221F4C82F4EE-R149-02","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R155-01","test":"TEST-CF305B28221F4C82F4EE-R155-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R156-01","test":"TEST-CF305B28221F4C82F4EE-R156-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R156-02","test":"TEST-CF305B28221F4C82F4EE-R156-02","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R157-01","test":"TEST-CF305B28221F4C82F4EE-R157-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R159-01","test":"TEST-CF305B28221F4C82F4EE-R159-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R160-01","test":"TEST-CF305B28221F4C82F4EE-R160-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R164-01","test":"TEST-CF305B28221F4C82F4EE-R164-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R165-01","test":"TEST-CF305B28221F4C82F4EE-R165-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R166-01","test":"TEST-CF305B28221F4C82F4EE-R166-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R168-01","test":"TEST-CF305B28221F4C82F4EE-R168-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R169-01","test":"TEST-CF305B28221F4C82F4EE-R169-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R170-01","test":"TEST-CF305B28221F4C82F4EE-R170-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R171-01","test":"TEST-CF305B28221F4C82F4EE-R171-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R172-01","test":"TEST-CF305B28221F4C82F4EE-R172-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R189-01","test":"TEST-CF305B28221F4C82F4EE-R189-01","status":"NotRun"}]
+---
+
+# Ownership
+
+This file owns the future manifest at `examples/embedded/Cargo.toml` and its selected target, dependency kind, feature and platform boundary. Role from the existing file plan: No-network cold create and restart sample: consume declared scoped synthetic inputs and return a typed "synthetic example" outcome with fixture identity. Design only. [main.contract.md](src/main.contract.md)
+
+# Does not own
+
+This file does not own crate implementation, runtime qualification, release credentials, production data or a new database authority. It cannot declare a dependency on private implementation just to make a demonstration or harness pass.
+
+# Invariants
+
+- Declare only the targets corresponding to reviewed owner-local source contracts. Require a recorded direct-edge allowlist for this exact target before activation; the archive does not establish an approved concrete Cargo edge list for every non-crate target.
+- Qualify the narrow profile of this target; never enable the whole workspace or change defaults to make a sample, benchmark or SDK build. Exclude unsupported target cells with a reason.
+- Preserve the existing path and separate source, dependency and runtime evidence.
+
+# Integration
+
+```text
+reviewed examples/embedded target + profile activation
+   ↓
+examples/embedded/Cargo.toml
+   ↓
+locked target build and named acceptance fixture
+```
+
+[Workspace activation](../../docs/implementation/327-r048-workspace-activation-and-authority.md) and [build closure](../../docs/ci-cd/BUILD.md) control admission.
+
+# Scalability
+
+No semantic limit is imposed on qualified workloads, clients or test cases. Bound each actual build and case by a recorded budget, preserving a distinct incomplete result when limits prevent coverage.
+
+# Determinism
+
+Freeze exact target/profile, features, compiler, lock and fixture identity. Record independently the activated dependencies and output evidence; a different host or default feature set is a new evidence cell.
+
+# Resource safety
+
+Isolate build artifacts and inputs; use no production dataset or credentials. Include test, macro, host and generated units in Safe Rust evidence. Cancelled or failed work does not publish a release artifact.
+
+# Errors
+
+Absent source, unapproved direct dependency, required capability mismatch, unreviewed closure or lock mismatch blocks the target. Refuse substitution with an unrelated example or provider. Record explicitly which target was not run.
+
+# Serialization
+
+Cargo TOML selects package/target inputs; keep runtime data and protocol representation in their owners. Record manifest/lock hashes and resolved dependency evidence; do not serialize actual secrets or user data into build metadata.
+
+# Testing
+
+**Proposed, NotRun:** TARGET-EXAMPLES-EMBEDDED-01: evaluate the target only after its named source and exact approved direct-edge list exist. Prove the recorded profile exercises the declared role: No-network cold create and restart sample: consume declared scoped synthetic inputs and return a typed "synthetic example" outcome with fixture identity. TARGET-EXAMPLES-EMBEDDED-02: request an unsupported feature or inject an undeclared direct edge; fail admission before build. TARGET-EXAMPLES-EMBEDDED-03: compare independent target evidence after an altered lock or profile; invalidate only the affected tuple. No executable source or manifest is included by this revision.
+
+
+## MSDS migration and readiness
+
+The original contract below the metadata is preserved without rewriting its clauses. These are candidate evidence locations in the preserved Revision 145 body (line numbers start at its first line), not coverage certification. A heading or literal term alone does not establish a guarantee. Parent references retain their existing scope; no approval or precedence is inferred.
+
+| Coverage area | Existing evidence location | Review state |
+|---|---|---|
+| Metadata | yaml front matter | Metadata recorded; not D4 |
+| Purpose | L3: literal candidate | Review context |
+| Ownership | L1: Ownership | Review section |
+| Does not own | L5: Does not own | Review section |
+| Requirements | L9: Invariants | Review section |
+| Invariants | L9: Invariants | Review section |
+| Dependencies | L3: literal candidate | Review context |
+| Data model | L3: literal candidate | Review context |
+| Interfaces | L33: literal candidate | Review context |
+| Behaviour | L3: literal candidate | Review context |
+| Integration | L15: Integration | Review section |
+| Concurrency | L33: literal candidate | Review context |
+| Scalability | L27: Scalability | Review section |
+| Determinism | L31: Determinism | Review section |
+| Resource safety | L35: Resource safety | Review section |
+| Security | L37: literal candidate | Review context |
+| Errors | L39: Errors | Review section |
+| Recovery | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Serialization | L43: Serialization | Review section |
+| Compatibility | L12: literal candidate | Review context |
+| Observability | L13: literal candidate | Review context |
+| Testing | L47: Testing | Review section |
+| Acceptance criteria | L12: literal candidate | Review context |
+| Traceability | L35: Resource safety | Review section |
+| Implementation readiness | MSDS coverage and readiness | Metadata recorded; not D4 |
+
+### Stable trace identifiers
+
+These are initial stable identifiers for existing requirement groups, normative lines and test/evidence groups. The IDs identify the existing text, not newly invented semantics. A requirement-to-test mapping is **not certified** until the named owner verifies exact fixtures and negative controls. Preserve IDs on later renames or edits; allocate a fresh ID only for a genuinely new clause.
+
+| ID | Original body line | Kind |
+|---|---:|---|
+| REQ-CF305B28221F4C82F4EE-074848E0F6 | 1 | requirement_group |
+| REQ-CF305B28221F4C82F4EE-DEB313FDFD | 5 | requirement_group |
+| REQ-CF305B28221F4C82F4EE-5D5D127903 | 9 | requirement_group |
+| REQ-CF305B28221F4C82F4EE-115803FCBB | 15 | requirement_group |
+| REQ-CF305B28221F4C82F4EE-BF4BC8F06B | 35 | requirement_group |
+| REQ-CF305B28221F4C82F4EE-8105E7E390 | 39 | requirement_group |
+| REQ-CF305B28221F4C82F4EE-6B83857F5C | 43 | requirement_group |
+| TEST-CF305B28221F4C82F4EE-DFAA566E25 | 47 | evidence_group |
+
+**Readiness:** migration and identity are checked; substantive dependency, interface, invariant and requirement-to-test review remains open. D4 is not granted by this migration. Existing release and runtime statuses remain unchanged; proposed tests remain NotRun.
+
+**Revision history:** MSDS schema 1.0.0 introduced in package Revision 146. The complete Revision 145 body remains intact; existing requirement identifiers and links retain their meaning.
+
+
+## Revision 149 — lifecycle, capability and catalog authority reconciliation
+
+This owner-local refinement preserves the previous contract and MSDS coverage audit. It adds scoped obligations without activating a new profile or issuing new format IDs. Interfaces below are semantic handoffs, not a frozen Rust ABI.
+
+### Interface and authority
+
+Planned single reviewed embedded demo target. Manifest must bind exact approved direct edges to public Core and selected host composition only after target-specific activation. Current archive contains design only; no approved exact non-crate edge list inferred.
+
+Controlling and related design paths: [main.contract.md](src/main.contract.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [BUILD.md](../../docs/ci-cd/BUILD.md).
+
+### Normative behaviour and paired verification
+
+**REQ-CF305B28221F4C82F4EE-R149-01.** MUST select the named synthetic target source/contract and freeze exact profile, target triple, lock, toolchain and dependency kinds. Minimum G1-V must not pull SQL/SDL, remote listener, concrete durable provider or unqualified extension via feature unification.
+
+**TEST-CF305B28221F4C82F4EE-R149-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R149-01).** Inject optional storage-native or server normal/build dependency into the minimum embedded example target, even if independently approved in another profile. Graph admission refuses the unapproved edge/feature; separate future durable example cannot qualify baseline or rewrite defaults.
+
+**REQ-CF305B28221F4C82F4EE-R149-02.** MUST separate artifact compilation/closure from lifecycle proof. No source means Blocked/NotRun; only executing the specified fixture with actual scoped identity/root and observed cleanup can qualify the example under that profile.
+
+**TEST-CF305B28221F4C82F4EE-R149-02 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R149-02).** Inspect actual resolved graph for minimal synthetic demo; then after implemented, execute explicit volatile create/read/close/reopen. Missing source or unavailable profile yields transparent Blocked/Unsupported, not source fabrication, mock success or release.
+
+### Applicability and open decisions
+
+No runtime authorization, identity registration, data formats or durability ownership. Root Cargo/lock and P-SAFE govern build closure.
+
+**Open before D4:** Non-crate target activation record including exact edges and feature selectors needs approval; no toolchain/source runtime test yet.
+
+**Revision history:** R149 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 155 — G1-V semantic reconciliation
+
+### Named embedding target versus test harness
+
+Keep examples/embedded/src/main.rs as a synthetic public-boundary candidate. Its selected dependencies cannot be inherited merely from the testkit owner ceiling. Record an independent target activation and exact direct edges for the example and each test harness, including feature and target selectors. A valid test-only edge is not permission for a packaged production or public example path. The G1-V evidence for fresh volatile open and absence of durable calls applies to the actual admitted boundary, not a persistent-mode sample or opaque test bypass.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [85-g1v-embedded-api-and-snapshots.md](../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [database.contract.md](../../crates/samueldb-testkit/src/database.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md).
+
+**REQ-CF305B28221F4C82F4EE-R155-01.** MUST validate the example dependency selection separately from harness-specific activation; test-only edges may not leak into the public example by feature unification.
+
+**TEST-CF305B28221F4C82F4EE-R155-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R155-01).** NotRun: compare example candidate graph without testkit against an altered selection pulling testkit through a dev-only shared feature; require separate cell refusal where test-only runtime reachability occurs.
+
+This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 156 — G1-V semantic reconciliation
+
+### Rev156 exact first host selection
+
+Use explicit package identity `samueldb-example-embedded`, binary target `embedded`, and exact integration test-target names matching file stems. Select only existing `examples/embedded/src/main.rs` native binary (no unrelated example or SDK). Normal direct internal edges: core, registry, resource, error, transaction, storage-memory, types, numeric, model, schema, security. Dev edges: testkit, encoding, only for explicit integration targets in root G1-V cell register. Build edges: none. Every selected direct edge requests `g1-v` with defaults disabled. No new source paths: explicitly declare the existing numeric_roundtrip, database_lifecycle, isolation, transaction_atomicity and resource_isolation integration source paths as test targets from this manifest; if actual Cargo target selection is impossible, block rather than invent a workspace restructuring. Host constructs the memory provider and uses reusable transaction-owned adapter via public Core EnginePort associated roles and current registry approval; no engine logic or hidden access to transaction/storage-private mutation. Its normal build never imports testkit. Independent dev target tests reuse the same public adapter with test-only observational hooks, without new product route.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [85-g1v-embedded-api-and-snapshots.md](../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [main.contract.md](src/main.contract.md) · [transaction.contract.md](../../crates/samueldb-transaction/src/transaction.contract.md) · [engine.contract.md](../../crates/samueldb-storage-memory/src/engine.contract.md) · [numeric_roundtrip.contract.md](../../tests/integration/numeric_roundtrip.contract.md) · [database_lifecycle.contract.md](../../tests/integration/database_lifecycle.contract.md) · [isolation.contract.md](../../tests/integration/isolation.contract.md) · [transaction_atomicity.contract.md](../../tests/integration/transaction_atomicity.contract.md) · [resource_isolation.contract.md](../../tests/integration/resource_isolation.contract.md).
+
+**REQ-CF305B28221F4C82F4EE-R156-01.** MUST select only exact host normal package edges and separate test-only direct dependencies and test targets.
+
+**TEST-CF305B28221F4C82F4EE-R156-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R156-01).** NotRun: inspect host normal and verification cells; introduce testkit into normal closure or select an unrelated integration target, assert refusal before evidence execution.
+
+**REQ-CF305B28221F4C82F4EE-R156-02.** MUST consume the same transaction-owned public volatile EnginePort implementation with injected memory provider in both host and verification targets.
+
+**TEST-CF305B28221F4C82F4EE-R156-02 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R156-02).** NotRun: compare embedding and lifecycle test admission with two isolated memory instances using the same adapter type; assert same typed scope behavior and no direct private storage mutation path.
+
+This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 157 — G1-V semantic reconciliation
+
+### Exact test-target path reconciliation
+
+The explicit integration test declarations for the existing embedded package use paths relative to examples/embedded: `../../tests/integration/numeric_roundtrip.rs`, `../../tests/integration/database_lifecycle.rs`, `../../tests/integration/isolation.rs`, `../../tests/integration/transaction_atomicity.rs`, `../../tests/integration/resource_isolation.rs`. Their normalized repository paths match existing source companions exactly. Target names remain corresponding file stems; select only the g1-v test branches, no unrelated target auto-discovery. Actual Cargo acceptance of those relative paths, source availability, concrete module linkage and target cells require future verification; no claim that the paths were compiled. For N10 record optional rounding Unsupported plus actual refusal witness, never positive rounding qualification.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [416-r085-first-implementation-handoff.md](../../docs/implementation/416-r085-first-implementation-handoff.md) · [88-g1v-acceptance-and-release-order.md](../../docs/implementation/88-g1v-acceptance-and-release-order.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [numeric_roundtrip.contract.md](../../tests/integration/numeric_roundtrip.contract.md) · [database_lifecycle.contract.md](../../tests/integration/database_lifecycle.contract.md) · [isolation.contract.md](../../tests/integration/isolation.contract.md) · [transaction_atomicity.contract.md](../../tests/integration/transaction_atomicity.contract.md) · [resource_isolation.contract.md](../../tests/integration/resource_isolation.contract.md).
+
+**REQ-CF305B28221F4C82F4EE-R157-01.** MUST reconcile resolved test target source paths against all five registered exact source companions and refuse any path mismatch or unsupported-profile branch selected by default.
+
+**TEST-CF305B28221F4C82F4EE-R157-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R157-01).** NotRun: replace one explicit relative isolation test path with an alternative same-stem file and select optional durable branch; assert both exact-path mismatch and profile widening independently block qualification.
+
+This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 159 — G2-D1/D1C durable candidate reconciliation
+
+Keep current embedded G1-V host target unchanged. D1C host candidate must identify exact existing source/companion target(s), target kinds and qualified normal/dev/build imports in a separate cell, with crash fixtures enabled only after review. Decide whether same package under explicit profile or another existing target is appropriate through the root graph owner; this revision does not select edges or features.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [70-d1c-typed-embedded-profile.md](../../docs/implementation/70-d1c-typed-embedded-profile.md) · [75-d1c-implementation-gates.md](../../docs/implementation/75-d1c-implementation-gates.md) · [BUILD.md](../../docs/ci-cd/BUILD.md).
+
+**REQ-CF305B28221F4C82F4EE-R159-01.** MUST prohibit a durable run from qualifying through the current G1-V host graph or undocumented target selection.
+
+**TEST-CF305B28221F4C82F4EE-R159-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R159-01).** Proposed NotRun: attempt a mode-2 host request with only G1-V evidence, then supply a separately scoped candidate lacking an actual crash target; both remain blocked and G1-V verification is unchanged.
+
+This amendment is limited to the named synthetic durable candidate and leaves the Rev158 G1-V selection unchanged. It neither authorizes later profiles nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 160 — D1C-ID1 durable identity candidate reconciliation
+
+The proposed D1C-ID1 feature is `d1c-id1` (defaults off) for each selected owner and host. Native build host and target are x86_64-unknown-linux-gnu, edition 2021 and resolver 2 as the existing first-cell basis; proposed compiler version 1.89.0 for the safe File::try_lock API boundary, not a qualified toolchain. Actual compiler digest, std/target/linker identities, lock and selected unit evidence remain NotRun. Isolate invocations from `g1-v`: never enable both profile features or all-features, no unreviewed external packages, toolchain/lock/linker/build inputs, proc macros, build scripts, FFI, or default features. The exact internal normal/test graph below is a complete candidate internal selection, not a complete qualified Cargo closure. SHA-256 required by the ID1 canonical request digest has no selected external safe implementation package yet; hold external integrity dependency selection and activation until exact owner package, source identity, Safe Rust dependency closure and independent algorithm vectors are reviewed. Do not implement bespoke cryptography or assume provider qualification. G1-V zero external selection is unchanged. Exact selected normal and test closures are independently checked. A clean fresh mode-3 candidate only; mode 1 remains golden-only and mode 2 retains all bytes and fixture meanings. No implicit conversion or fallback. G1-V exact graph and its prior fixture declarations remain unchanged.
+
+Host package `samueldb-example-embedded`, binary target `embedded`, existing `examples/embedded/src/main.rs`; owner libraries use their existing `src/lib.rs` and package names. Explicit integration target stems: numeric_roundtrip, database_lifecycle, isolation, transaction_atomicity, resource_isolation, crash_recovery, transaction_boundaries. The five previously declared G1-V integration targets are reused by identity (not declared twice); their durable branches must explicitly select the durable profile and corresponding test obligations. crash_recovery and transaction_boundaries are D1C-ID1-only in this selected graph. Disable auto-discovery; explicit invocations select exact named targets, not all-targets. Shared target declarations cannot require both profile features; feature-specific branches and independent exact invocation registers distinguish the cells. If the actual Cargo selection or conditional import graph does not achieve this without broadening prior profile, block.
+
+Normal exact edges: core, registry, resource, error, transaction, storage-native, types, numeric, model, schema, security, storage-api, wal, checkpoint, recovery, composition, platform. Dev only: testkit, encoding. No build edges. Host edge obligations: Core/registry/resource/error provide scope, provider selection, budgets and typed refusal; types/numeric/model/schema/security provide the existing typed synthetic application boundary; storage-native/storage-api/platform provide public factory, physical role contracts and provider qualification; WAL/checkpoint/recovery/transaction provide the separately owned adapter construction and replay/commit assembly; composition provides reusable abstract plan/assembly. Public host owns selecting native factory, binding approved platform/provider scope and existing owner interfaces, injecting WAL/checkpoint/recovery/transaction factory through Core and composition’s abstract ports; it must not implement or call private mutation/recovery authority. Test harness imports stay dev-only. The exact source paths for the seven named integration targets are tests/integration/<stem>.rs and corresponding companions. The G1-V target register remains separate and unchanged.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [416-r085-first-implementation-handoff.md](../../docs/implementation/416-r085-first-implementation-handoff.md) · [75-d1c-implementation-gates.md](../../docs/implementation/75-d1c-implementation-gates.md) · [numeric_roundtrip.contract.md](../../tests/integration/numeric_roundtrip.contract.md) · [database_lifecycle.contract.md](../../tests/integration/database_lifecycle.contract.md) · [isolation.contract.md](../../tests/integration/isolation.contract.md) · [transaction_atomicity.contract.md](../../tests/integration/transaction_atomicity.contract.md) · [resource_isolation.contract.md](../../tests/integration/resource_isolation.contract.md) · [crash_recovery.contract.md](../../tests/integration/crash_recovery.contract.md) · [transaction_boundaries.contract.md](../../tests/integration/transaction_boundaries.contract.md).
+
+**REQ-CF305B28221F4C82F4EE-R160-01.** MUST select exactly one native profile per host invocation, use one target declaration per shared identity and bind each test result to the actual selected cell.
+
+**TEST-CF305B28221F4C82F4EE-R160-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R160-01).** Proposed NotRun: select both profile features or omit crash_recovery from the proposed durable verification target set; refuse the affected cell with no alteration of the five target G1-V register.
+
+This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 161 — D1C-ID1 scoped durable module reconciliation
+
+### Corrected ID1 pinned design toolchain
+Rust 1.89.0 was only the minimum availability of safe File::try_lock, not compatible with the actual selected dependency's declared rust-version 1.97. For this distinct mode3 cell, select rustc 1.97.1 (8bab26f4f 2026-07-14; official 2026-07-16 patch fixes a 1.97.0 LLVM miscompilation), native x86_64-unknown-linux-gnu build host and target, SamuelDB's own edition 2021 and resolver 2 unchanged; the external crate uses edition 2024. No change to G1-V or earlier profile build basis. Verify exact runtime toolchain and locked units before execution; no compiler is installed or invoked in this review. Primary [release note](https://blog.rust-lang.org/2026/07/16/Rust-1.97.1/) and [release manifest](https://static.rust-lang.org/dist/channel-rust-1.97.1.toml) document the chosen candidate.
+No new direct external dependency in host; encoding owns it. Keep host dev-only testkit and encoding, no G1-V change. Actual selected target/feature/lock remains NotRun.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-encoding/Cargo.toml.contract.md).
+
+This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 164 — Typed reference query and advisory index reconciliation
+
+Propose optional normal Query edge only for q0-reference host cell, reusing base G1-V host dependencies and target; Query does not appear in existing G1-V, D1C-ID1, archive-id1 or defaults. Reject activation against any nonvolatile selection. No test or binary added.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-query/Cargo.toml.contract.md) · [main.contract.md](src/main.contract.md).
+
+**REQ-CF305B28221F4C82F4EE-R164-01.** The existing example MUST keep the new Query dependency scoped to explicit G1-V-Q0 opt-in and must not silently choose a volatile store for other requested profiles.
+
+**TEST-CF305B28221F4C82F4EE-R164-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R164-01).** NotRun: select durable mode and q0-reference together; no host read setup and no unrelated existing build cell changes.
+
+This amendment scopes proposed G1-V-Q0 and distinct future index eligibility. It neither activates a build cell nor changes earlier profiles, protected qualification, runtime evidence, or formats.
+
+
+## Revision 165 — Parallel owner-contract reconciliation
+
+Q0 host contract: use existing `embedded` target, base G1-V pipeline plus the exact allowed Query edge. Resolve requested Q0 before opening the database: no q0-reference combined with d1c-id1 or archive-id1; unsupported requests do not route to existing g1-v automatically. One host checked Read per demonstration with the exact volatile adapter and local grant. Identify source path, invoking feature, exact dependency kinds, prior typed carrier ownership and negative compile cases in acceptance. Build evidence NotRun.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-query/Cargo.toml.contract.md) · [database.contract.md](../../crates/samueldb-core/src/database.contract.md).
+
+**REQ-CF305B28221F4C82F4EE-R165-01.** The example manifest MUST opt into Query only for the Q0 volatile host cell, without default, durable or runtime testkit activation.
+
+**TEST-CF305B28221F4C82F4EE-R165-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R165-01).** NotRun: compare host target unit selection for Q0 versus independently selected mode3; inject all-features union and reject as unqualified.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 166 — Architecture and owner boundary reconciliation
+
+Keep existing embedded target and planned exact normal edge to Query only for explicit q0-reference activation. Existing Core/Transaction host edges forward approved features without additional normal/test/build dependencies. No externally published binary, no all-features union or durable fallback.
+
+Controlling design references: [main.contract.md](src/main.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-core/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-transaction/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-query/Cargo.toml.contract.md).
+
+**REQ-CF305B28221F4C82F4EE-R166-01.** Embedded cell MUST opt into Query only in the exact trusted volatile host composition.
+
+**TEST-CF305B28221F4C82F4EE-R166-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R166-01).** NotRun: Inspect normal host edge enabled only for q0-reference; run negative mode3/archive plus Q0 union and reject during capability admission.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 168 — Narrow SQL0-Q0 adapter and independent SDL boundaries
+
+Use existing embedded target and existing optional normal Query edge. Separate host selector sql0-q0 implies host q0-reference (prior q0-read-extension path) and query/sql0-q0, no extra dependencies. No durable/mode3/archive/SDL simultaneous choice; fail before provider opening. Use existing isolation integration target under SQL0-Q0 for separate conformance and existing resource_isolation for unchanged Q0 accounting checks with SQL parsing admission. Verification uses prior dev-only roles; no installed/runtime product claim or new directory.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-query/Cargo.toml.contract.md) · [361-r053-query-implementation-handoff.md](../../docs/implementation/361-r053-query-implementation-handoff.md).
+
+**REQ-CF305B28221F4C82F4EE-R168-01.** Host MUST explicitly opt into one eligible local SQL0-Q0 cell, refusing contradictory requested features before provider or parser work.
+
+**TEST-CF305B28221F4C82F4EE-R168-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R168-01).** NotRun: request host sql0-q0 with durable selection or default Q0 only then supply SQL. First refuses before open; second has no configured SQL entry; exact qualified candidate uses original local Read.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 169 — Narrow SDL-Q0 design and independent SQL-J1 boundaries
+
+Use existing samueldb-example-embedded target. Optional host sdl0-q0 forwards host q0-reference, query/sdl0-q0 and optional normal SDL/sdl0-q0. Pass inferred neutral output returned by SDL (no direct language-api import/edge). Refuse mixed SQL/SDL, durable/archive or nonincident host invocation before opening provider or parser. Use existing sdl_conformance integration source as dedicated SDL-Q0 verification target, with previously selected testkit/encoding dev edges; Q0 isolation/resource targets may verify unchanged gate under SDL. No new files, dependencies beyond stated optional edge or target executable.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [105-sdl-foundation-and-workspace.md](../../docs/implementation/105-sdl-foundation-and-workspace.md) · [Cargo.toml.contract.md](../../crates/samueldb-query/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/languages/samueldb-sdl/Cargo.toml.contract.md) · [sdl_conformance.contract.md](../../tests/integration/sdl_conformance.contract.md).
+
+**REQ-CF305B28221F4C82F4EE-R169-01.** The host MUST preserve disjoint scoped activation and route exactly one read through the existing owner-checked Q0 transfer, using separate conformance observation.
+
+**TEST-CF305B28221F4C82F4EE-R169-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R169-01).** NotRun: assess host graphs and execute only explicitly SDL-Q0 named conformance branch under host opt-in; refusal controls never enter parser or scan for mixed variant.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 170 — SQL-J1 local exact reference join handoff
+
+Use existing embedded target under separate default-off sqlj1-local, forwards g1-v and q0-reference host bridge, query/sqlj1-local, Transaction/j1-read-extension, and existing Core/q0-read-extension. No SQL0-Q0/SDL-Q0/durable/archive/all-features mixed host. Preserve inferred typed authority and original Read end, not two host commands. Independent join verification opts into the existing model_interoperability integration target, with isolation/resource checks using existing tests and dev roles. Actual test and compilation remain NotRun; no extra dev or external edge.
+
+Controlling design references: [transaction.contract.md](../../crates/samueldb-transaction/src/transaction.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-query/Cargo.toml.contract.md) · [104-sqlj1-goldens-and-qualification.md](../../docs/implementation/104-sqlj1-goldens-and-qualification.md) · [model_interoperability.contract.md](../../tests/integration/model_interoperability.contract.md).
+
+**REQ-CF305B28221F4C82F4EE-R170-01.** The host MUST isolate sqlj1-local selection, use the same externally owned Read exactly once for each joined request, and run join-only acceptance through the designated existing test without default activation.
+
+**TEST-CF305B28221F4C82F4EE-R170-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R170-01).** NotRun: mixed SDL and join requested; reject before open. Local join demonstration authorizes both role descriptors at one cut and closes that original host read once after the query.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 171 — G1-V-AGG0 exact global aggregate handoff
+
+Host default-off agg0-global forwards existing q0-reference and query/agg0-global only via the existing optional normal Query edge, selecting the prior Q0 bridge. No combination with SQL/SDL/join/durable/archive qualifiers; no unsupported fallback. Existing embedded example and explicit numeric_roundtrip, isolation, resource_isolation and database_lifecycle test paths provide scoped verification only, reusing prior testkit/encoding dev roles. No source/test file or new Cargo target beyond the named existing ones.
+
+Controlling design references: [Cargo.toml.contract.md](../../crates/samueldb-query/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [361-r053-query-implementation-handoff.md](../../docs/implementation/361-r053-query-implementation-handoff.md) · [numeric_roundtrip.contract.md](../../tests/integration/numeric_roundtrip.contract.md) · [resource_isolation.contract.md](../../tests/integration/resource_isolation.contract.md).
+
+**REQ-CF305B28221F4C82F4EE-R171-01.** The existing host MUST activate the typed aggregate scope only on its explicit local opt-in and run exactness and authoritatively complete read verification on existing scoped target paths.
+
+**TEST-CF305B28221F4C82F4EE-R171-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R171-01).** NotRun: compare Q0-only with aggregate branch on same replay seed; Q0 has no aggregate call and mixed archive refuses before open or analysis.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 172 — GROUP0 exact grouped aggregation handoff
+
+The existing embedded target optionally selects agg0-grouped plus the prior q0-reference local bridge, with same existing normal Query edge. No group/global mixed candidate, SQL/SDL, join or mode3/archive union, and no substitute provider. Use existing numeric_roundtrip, resource_isolation and isolation targets for distinct group fixtures; no added target files/dev edge and no rebuild or runtime evidence claim.
+
+Controlling design references: [Cargo.toml.contract.md](../../crates/samueldb-query/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [361-r053-query-implementation-handoff.md](../../docs/implementation/361-r053-query-implementation-handoff.md) · [resource_isolation.contract.md](../../tests/integration/resource_isolation.contract.md).
+
+**REQ-CF305B28221F4C82F4EE-R172-01.** The grouped host MUST run only under the explicit typed local GROUP0 selection and reuse the one original read/transfer owner.
+
+**TEST-CF305B28221F4C82F4EE-R172-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R172-01).** NotRun: request both native reducer variants and a durable host; reject before provider. Positive group fixture uses one original Q0 read and existing test sources with the named selector.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 189 — Proposed Q0-ORDER1 typed scope and host handoff
+
+The candidate uses the existing embedded target and existing optional G1-V-Q0 Query edge, with separately proposed q0-order1 selection forwarding to its Query counterpart. Do not introduce a second executable, test package or new dependency. No durable/archive/SQL/SDL/aggregate selector combination or downgrade. Keep all default and earlier feature scopes unchanged. Actual manifest and effective unit graph unverified.
+
+Controlling design references: [Cargo.toml.contract.md](../../crates/samueldb-query/Cargo.toml.contract.md) · [main.contract.md](src/main.contract.md) · [361-r053-query-implementation-handoff.md](../../docs/implementation/361-r053-query-implementation-handoff.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md).
+
+**REQ-CF305B28221F4C82F4EE-R189-01.** Host design MUST forward only the separately selected local ordered cell and reject unsupported combinations before source effects.
+
+**TEST-CF305B28221F4C82F4EE-R189-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R189-01).** O-29: request ordered feature with durable mode or GROUP0; refuse before opening database rather than silently select volatile Q0.

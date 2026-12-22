@@ -1,0 +1,216 @@
+---
+document_id: "SDB-DOC-4132CAD0A085E8E977FC"
+title: "Contract: crates/languages/samueldb-sdl/src/parser/media_read.rs"
+document_type: "implementation-contract"
+schema_version: "1.0.0"
+revision: 3
+package_revision: 153
+status: "draft"
+implementation_status: "not-started"
+component: "crates/languages/samueldb-sdl/src/parser/media_read.rs"
+contract_level: 4
+design_path: "crates/languages/samueldb-sdl/src/parser/media_read.contract.md"
+implementation_path: "crates/languages/samueldb-sdl/src/parser/media_read.rs"
+parent_contract: "docs/implementation/crates/sdl.md"
+parent_basis: "owner crate"
+dependencies: []
+dependency_status: "no independently approved direct dependency list asserted"
+requirement_ids: ["REQ-4132CAD0A085E8E977FC-R153-01","REQ-4132CAD0A085E8E977FC-R153-02"]
+test_ids: ["TEST-4132CAD0A085E8E977FC-BED7DE933A","TEST-4132CAD0A085E8E977FC-0DE88809FB","TEST-4132CAD0A085E8E977FC-R153-01","TEST-4132CAD0A085E8E977FC-R153-02"]
+referenced_requirement_ids: []
+prior_document_sha256: "d8ffe87cf8c773693d205e68ff847e86af49978f713fda378ed2ba97f30dcdf2"
+source_revision: "Rev145"
+coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+maturity: "unassessed"
+runtime_evidence: "NotRun"
+prior_msds_document_sha256: "6d51368e201d6808c8eecb22436386e80f6f114f9dc88e8856c7792f5d123fea"
+coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-4132CAD0A085E8E977FC-0DE88809FB"],"verification":["TEST-4132CAD0A085E8E977FC-0DE88809FB"]}}
+paired_requirement_tests: [{"requirement":"REQ-4132CAD0A085E8E977FC-R153-01","test":"TEST-4132CAD0A085E8E977FC-R153-01","status":"NotRun"},{"requirement":"REQ-4132CAD0A085E8E977FC-R153-02","test":"TEST-4132CAD0A085E8E977FC-R153-02","status":"NotRun"}]
+---
+
+# Contract: crates/languages/samueldb-sdl/src/parser/media_read.rs
+
+**Proposed Safe Rust source; not implemented.** Owner: sdl. [Multimodal model](../../../../../docs/implementation/153-multimodal-model-and-authority.md) · [Safe Rust](../../../../../docs/implementation/52-safe-rust-and-contract-governance.md).
+
+## Responsibility
+Parse explicit asset plus revision and supported read selector to EOF. No implicit latest, preview decode, writes or fetch.
+
+## Required acceptance
+Unqualified mode, scripts and untyped raw ranges refuse before execution.
+
+## Explicit SDL registry and inert syntax (R079)
+
+Distinguish asset/revision selector from range and source bytes from derived representation. Required pinned revision omission refuses; no adapter substitution of latest asset.
+
+## Implementation handoff R086
+
+[Build order and qualification evidence](../../../../../docs/implementation/417-r086-optional-profile-implementation-handoff.md#language). Interface names below are abstract design labels, not existing Rust symbols, encodings, or public ABI.
+
+Input admitted SDL-MEDIA1 token stream; output exactly one typed selector shape (metadata, byte range or annotation kind) with asset/revision operand slots. Enforce half-open range punctuation and exact end of input; ranges are not evaluated by the parser. A selector without AT REVISION never defaults to current. A parameterized original read binds separately from metadata-only authorization.
+
+## Paired interface R092 · Q03
+
+[Integration rule Q03](../../../../../docs/implementation/423-r092-paired-admission-and-retirement-review.md#q03) · [Counterpart](../../../../../crates/languages/samueldb-language-api/src/surface/media.contract.md).
+
+Q03 producer for language-api/surface/media. Validate one admitted SDL-MEDIA1 statement and EOF, preserving versioned asset/revision, selector and projection role without opening media. Fixture: accepted original-range syntax returns inert range intent; an appended clause or malformed selector does not yield a metadata-only fallback read.
+
+## Implementation acceptance R097-LANGUAGE-24
+
+[Evidence protocol and card register](../../../../../docs/implementation/428-r097-complete-acceptance-inventory.md#language). This card is proposed; implementation and runtime observation remain unverified.
+
+Parse READ MEDIA $asset AT REVISION $rev RETURN BYTES RANGE [$from,$to) and assert byte-range selector with ordered half-open endpoint references, no extent proof and no media access. Replace the closing ) with ]: assert syntax refusal, no admitted range and no automatic METADATA request.
+
+## End-to-end schedule R101-L04-1
+
+[Implementation schedule L04](../../../../../docs/implementation/432-r101-end-to-end-schedules-round-four.md#l04) · [Step 2](../../../../../crates/languages/samueldb-language-api/src/surface/media.contract.md#end-to-end-schedule-r101-l04-2) · [Step 3](../../../../../crates/languages/samueldb-language-api/src/request.contract.md#end-to-end-schedule-r101-l04-3). Documentary acceptance only; not executed.
+
+L04 · Step 1 of 3. Under SDL-MEDIA1 parse READ MEDIA $asset AT REVISION $rev RETURN BYTES RANGE [$lo,$hi) to exact EOF. Record distinct asset, revision and ordered half-open endpoint slots. Replace the range with [$lo,$hi] while preserving the remainder; refuse whole syntax, create no metadata fallback and invoke no asset/revision access.
+
+## Implementation sign-off evidence R105
+
+[Evidence collection and review](../../../../../docs/implementation/436-r105-implementation-signoff-evidence-wave-three.md#keep-the-oracle-independent). Design only; NotRun.
+
+Compare the accepted L04 parse against a fixed record with separate asset/revision slots and a BYTES RANGE selector with ordered [lo,hi) roles. The media-read parser owner must record zero data-port calls and full syntactic refusal when only the right delimiter changes to ]. Treat a partial output, guessed revision or METADATA fallback as blocking.
+
+## Build prerequisites and handoff R109
+
+[Module dependency and integration rules](../../../../../docs/implementation/440-r109-module-prerequisites-and-build-handoffs-round-two.md#build-in-dependency-order). Design only; NotRun.
+
+Require an accepted SDL-MEDIA1 route and same-edition lexer tokens before reading operand roles. Parse both immutable asset/revision parameter references and exactly one complete selector before handing the EOF-sealed shape to the media surface. A missing revision or invalid range delimiter stops publication; no latest, metadata fallback or media provider call.
+
+## Failure decisions R114
+
+[Effect, cleanup and retry rules](../../../../../docs/implementation/445-r114-failure-decisions-round-three.md#decide-from-evidence). Design only; NotRun.
+
+A complete SDL-MEDIA1 original-byte selector with asset, revision and [$lo,$hi) slots yields inert exact roles; omitting AT REVISION or closing the interval with ] yields no selector or partial bytes. Discard private syntax scratch without opening the asset. A retry must provide the full corrected selector under the registered profile, not default to latest or use metadata as a fallback.
+
+## Master clause reconciliation R119 M05-008
+
+[Pinned master clause M05-008](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L95-L95) · [Reconciliation register](../../../../../docs/implementation/450-r119-pinned-master-clause-reconciliation-round-three.md#m05-008). Reviewed-partial; design only, runtime NotRun.
+
+For SDL-MEDIA1, binary size is not a parser-imposed semantic ceiling. Preserve ordered half-open byte endpoints as typed parameter references and enforce only the scoped parse budget. The authoritative bind/data layer checks admitted extent, integer representation and output budget before releasing originals; the parser cannot shrink the requested range to fit.
+
+## Release qualification relevance R123
+
+[Named release boundaries](../../../../../docs/implementation/454-r123-profile-blockers-and-release-evidence.md#named-release-boundaries). Design only; runtime NotRun.
+
+SDL-MEDIA1 requires the SDL parser owner's exact asset and immutable revision role plus unambiguous selector/EOF witness before independent media authorization and extent validation. Omitted revision or a closed-right delimiter accepted as a valid range is a blocker. Binary data support in G1-V is not qualification; leave the profile unavailable without choosing latest or a metadata fallback.
+
+## Dependency and authority boundary R127
+
+[Allowed edges and authority checks](../../../../../docs/implementation/458-r127-module-dependency-and-authority-round-two.md#review-the-edge-not-the-label). Design only; runtime NotRun.
+
+Parse asset/revision slots and one complete media selector from bounded SDL-MEDIA1 tokens. Do not add media model, annotation, storage or connector dependencies to resolve asset metadata or interpret byte extents. Missing revision or malformed selector halts without retained read roles; media surface and qualified binder independently prove scoped representation access.
+
+## Implementation evidence packet R132
+
+[Optional profile review and evidence](../../../../../docs/implementation/463-r132-optional-profile-evidence-packets.md#review-and-acceptance). Planned validation: **NotRun**.
+
+Parse READ MEDIA $asset AT REVISION $rev RETURN BYTES RANGE [$lo,$hi) as one inert ordered selector. Change ) to ] or remove revision; neither yields metadata or a default latest read. Retain exact roles, EOF and refusal traces with zero asset access, separately from any range validation downstream.
+
+## Large exact-number implementation contracts R140
+
+[Wide-number scope and evidence](../../../../../docs/implementation/471-r140-large-exact-number-implementation-contracts.md#ready-to-implement-reference-path). These are design obligations; target execution **NotRun**.
+
+### LN-LNG-013
+
+**Sdl media endpoint width.**
+
+- **Input and exact expected result:** For SDL-MEDIA1 preserve BYTES RANGE [$lo,$hi) as distinct typed endpoint references. On a five-byte revision, exact endpoints 2 and 4 can bind with matching original-read grant; substituting 18446744073709551616 must be compared against actual extent before conversion.
+- **Scope, failure and reviewer evidence:** No wrap to zero, partial byte result or default metadata. Retain selector/parameter roles, extent check and independent original-open counters.
+
+
+## MSDS migration and readiness
+
+The original contract below the metadata is preserved without rewriting its clauses. These are candidate evidence locations in the preserved Revision 145 body (line numbers start at its first line), not coverage certification. A heading or literal term alone does not establish a guarantee. Parent references retain their existing scope; no approval or precedence is inferred.
+
+| Coverage area | Existing evidence location | Review state |
+|---|---|---|
+| Metadata | yaml front matter | Metadata recorded; not D4 |
+| Purpose | L55: literal candidate | Review context |
+| Ownership | L5: Responsibility | Review section |
+| Does not own | L69: Dependency and authority boundary R127 | Review section |
+| Requirements | L13: literal candidate | Review context |
+| Invariants | L19: literal candidate | Review context |
+| Dependencies | L45: Build prerequisites and handoff R109 | Review section |
+| Data model | L19: literal candidate | Review context |
+| Interfaces | L15: Implementation handoff R086 | Review section |
+| Behaviour | L25: literal candidate | Review context |
+| Integration | L15: Implementation handoff R086 | Review section |
+| Concurrency | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Scalability | L61: literal candidate | Review context |
+| Determinism | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Resource safety | L53: literal candidate | Review context |
+| Security | L3: literal candidate | Review context |
+| Errors | L51: Failure decisions R114 | Review section |
+| Recovery | L51: Failure decisions R114 | Review section |
+| Serialization | L6: literal candidate | Review context |
+| Compatibility | L63: Release qualification relevance R123 | Review section |
+| Observability | L39: Implementation sign-off evidence R105 | Review section |
+| Testing | L8: Required acceptance | Review section |
+| Acceptance criteria | L8: Required acceptance | Review section |
+| Traceability | L3: literal candidate | Review context |
+| Implementation readiness | MSDS coverage and readiness | Metadata recorded; not D4 |
+
+### Stable trace identifiers
+
+These are initial stable identifiers for existing requirement groups, normative lines and test/evidence groups. The IDs identify the existing text, not newly invented semantics. A requirement-to-test mapping is **not certified** until the named owner verifies exact fixtures and negative controls. Preserve IDs on later renames or edits; allocate a fresh ID only for a genuinely new clause.
+
+| ID | Original body line | Kind |
+|---|---:|---|
+| TEST-4132CAD0A085E8E977FC-BED7DE933A | 39 | evidence_group |
+| TEST-4132CAD0A085E8E977FC-0DE88809FB | 75 | evidence_group |
+
+**Readiness:** migration and identity are checked; substantive dependency, interface, invariant and requirement-to-test review remains open. D4 is not granted by this migration. Existing release and runtime statuses remain unchanged; proposed tests remain NotRun.
+
+**Revision history:** MSDS schema 1.0.0 introduced in package Revision 146. The complete Revision 145 body remains intact; existing requirement identifiers and links retain their meaning.
+
+
+## Revision 152 — source-backed contract review
+
+This review records exact evidence locations from the preserved Revision 151 body (line 1 is the first body line, excluding YAML front matter). A located section or phrase is a candidate for owner review, not completion or semantic compatibility proof. MSDS applies all relevant and additional component-specific obligations without a fixed heading/topic list.
+
+Declared controlling/parent reference: [docs/implementation/crates/sdl.md](../../../../../docs/implementation/crates/sdl.md). Existing parent precedence and qualification remain controlling.
+
+| Review focus | Exact preserved-body evidence | Review disposition |
+|---|---|---|
+| Scope/interface | L16–21, Implementation handoff R086; L20: Input admitted SDL-MEDIA1 token stream; output exactly one typed selector shape (metadata, byte range or annotation kind) with asset/revision operand slots. Enforce half-open range punctuation and exact end of input; ranges are not evaluated by the parser. A selector without AT REVISION never defaults to current. A parameterized original read binds separately from metadata-only authorization. | Review applicability and completeness |
+| Required behaviour | No evidence independently located by this review | Inspect owner contract, inherit exact clause, justify inapplicability or specify missing behaviour |
+| Ownership/dependency | L70–75, Dependency and authority boundary R127; L74: Parse asset/revision slots and one complete media selector from bounded SDL-MEDIA1 tokens. Do not add media model, annotation, storage or connector dependencies to resolve asset metadata or interpret byte extents. Missing revision or malformed selector halts without retained read roles; media surface and qualified binder independently prove scoped representation access.; existing IDs TEST-4132CAD0A085E8E977FC-0DE88809FB | Review applicability and completeness |
+| Failure/recovery | L52–57, Failure decisions R114; L56: A complete SDL-MEDIA1 original-byte selector with asset, revision and [$lo,$hi) slots yields inert exact roles; omitting AT REVISION or closing the interval with ] yields no selector or partial bytes. Discard private syntax scratch without opening the asset. A retry must provide the full corrected selector under the registered profile, not default to latest or use metadata as a fallback. | Review applicability and completeness |
+| Acceptance evidence | L76–81, Implementation evidence packet R132; L80: Parse READ MEDIA $asset AT REVISION $rev RETURN BYTES RANGE [$lo,$hi) as one inert ordered selector. Change ) to ] or remove revision; neither yields metadata or a default latest read. Retain exact roles, EOF and refusal traces with zero asset access, separately from any range validation downstream.; existing IDs TEST-4132CAD0A085E8E977FC-0DE88809FB | Review applicability and completeness |
+
+Open evidence-location review: requirements. A missing indexed location is not proof of absent requirements.
+
+Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
+
+**Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 153 — substantive design reconciliation
+
+This owner-specific review adds explicit implementer requirements and independent acceptance obligations to the original contract. Previous clauses, existing identifiers, profile gates and exact paths remain in force. No capability is activated; MSDS requires all applicable coverage, not a predetermined heading count. Interfaces below are semantic boundaries, not a frozen Rust ABI.
+
+### Interface and authority
+
+Admitted media read syntax with explicit asset/revision and selector.
+
+Controlling and related design paths: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [153-multimodal-model-and-authority.md](../../../../../docs/implementation/153-multimodal-model-and-authority.md) · [media.contract.md](../../../samueldb-language-api/src/surface/media.contract.md).
+
+### Normative behaviour and paired acceptance
+
+**REQ-4132CAD0A085E8E977FC-R153-01.** MUST require the pinned revision operand and do not infer latest from an absent or malformed AT REVISION clause
+
+**TEST-4132CAD0A085E8E977FC-R153-01 (NotRun; verifies REQ-4132CAD0A085E8E977FC-R153-01).** NotRun: omit revision from otherwise admitted metadata selector and assert no complete read syntax
+
+**REQ-4132CAD0A085E8E977FC-R153-02.** MUST preserve half-open range syntax and reject an untyped or mixed annotation/range selector without fetching bytes
+
+**TEST-4132CAD0A085E8E977FC-R153-02 (NotRun; verifies REQ-4132CAD0A085E8E977FC-R153-02).** NotRun: provide a range with missing closing bound before an annotation clause; assert diagnostic and zero asset access
+
+### Applicability and remaining decisions
+
+Restricted to the existing sdl owner contract and its selected admitted profile; no capability or execution authority added.
+
+**Open before D4:** Actual Safe Rust implementation, qualified build and execution evidence remain unavailable; no new public type or ABI is selected.
+
+**Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.

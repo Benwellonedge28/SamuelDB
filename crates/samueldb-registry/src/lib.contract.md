@@ -1,0 +1,224 @@
+---
+document_id: "SDB-DOC-07794CC7855B2879D2A2"
+title: "Rust contract: crates/samueldb-registry/src/lib.rs"
+document_type: "implementation-contract"
+schema_version: "1.0.0"
+revision: 4
+package_revision: 160
+status: "draft"
+implementation_status: "not-started"
+component: "crates/samueldb-registry/src/lib.rs"
+contract_level: 4
+design_path: "crates/samueldb-registry/src/lib.contract.md"
+implementation_path: "crates/samueldb-registry/src/lib.rs"
+parent_contract: "docs/implementation/crates/registry.md"
+parent_basis: "owner crate"
+dependencies: []
+dependency_status: "no independently approved direct dependency list asserted"
+requirement_ids: ["REQ-07794CC7855B2879D2A2-813FFB0E44","REQ-07794CC7855B2879D2A2-6D2BA34116","REQ-07794CC7855B2879D2A2-R149-01","REQ-07794CC7855B2879D2A2-R149-02"]
+test_ids: ["TEST-07794CC7855B2879D2A2-A2E94225D0","TEST-07794CC7855B2879D2A2-55116AEEF9","TEST-07794CC7855B2879D2A2-3C46EDE415","TEST-07794CC7855B2879D2A2-R149-01","TEST-07794CC7855B2879D2A2-R149-02"]
+referenced_requirement_ids: ["F01","F53"]
+prior_document_sha256: "09e762cfbd5d247b6fbc0cceeb99da0ab428bc0b34b1a43e3f8429a44b9f684d"
+source_revision: "Rev145"
+coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
+maturity: "unassessed"
+runtime_evidence: "NotRun"
+prior_msds_document_sha256: "494bb3536022bc7851cd7975c87e3b907a622f06ba61728f95085ceae16942d9"
+paired_requirement_tests: [{"requirement":"REQ-07794CC7855B2879D2A2-R149-01","test":"TEST-07794CC7855B2879D2A2-R149-01","status":"NotRun"},{"requirement":"REQ-07794CC7855B2879D2A2-R149-02","test":"TEST-07794CC7855B2879D2A2-R149-02","status":"NotRun"}]
+---
+
+# Rust contract: crates/samueldb-registry/src/lib.rs
+
+**Status:** proposed design; source not included. **Target type:** Owned internal module or façade.  
+**Source:** `crates/samueldb-registry/src/lib.rs` · **Owner:** [registry authority](../../../docs/implementation/crates/registry.md) · **Origin:** Pinned blueprint.  
+**Feature obligations:** [F01](../../../docs/implementation/features/F01.md), [F53](../../../docs/implementation/features/F53.md). [Inventory](../../../docs/implementation/RUST-CONTRACT-INDEX.md).
+
+## Inputs, outputs and ownership
+Consume owning crate configuration, typed module outputs and feature flags → documented Rust façade or namespace; no runtime side effects on import.
+
+This file operates inside the registry boundary and does not create a parallel type, transaction, storage or policy authority. Public exposure must stay within the nominated feature and qualified profile; keep intermediate handles private. Dependencies are constrained to the owning crate/target contract. Do not infer runtime support from this file plan.
+
+## Behavior and invariants
+Expose only owned stable surface for registry; bind declared sibling modules (compatibility, descriptor, discovery, negotiation, provider, registration, registry), keep private validators and providers out of public re-exports; use allowlisted feature configuration.
+
+Pin applicable scope/version/resource grants at admission; use checked ownership and explicit fallibility at the boundary. If this file represents a harness, assertion evidence applies to the official feature interface rather than duplicating implementation in test code.
+
+## Failure and safety
+Unknown/unqualified feature reports Unsupported; no foreign ABI, hidden I/O, broad re-export or implicit runtime capability.
+
+**Safe Rust only:** enforce [P-SAFE](../../../docs/implementation/52-safe-rust-and-contract-governance.md) for this file, its actual build target and dependency closure. No unsafe Rust, no native FFI or hidden linkage workaround. Use safe buffers, checked resource/size accounting and scope-safe outcomes. Profile remains disabled if requisite safety or runtime evidence is missing.
+
+## Observable acceptance
+- **Feature-specific:** Compile minimal and eligible feature sets, verify intended exports against contract, and ensure unsupported providers do not become live by importing façade.
+- **Boundary:** validate invalid input or scope, or a declared unsupported capability, before effects. Assert the documented typed failure and no unacknowledged mutation or leaked resource/pin on the real caller path.
+- **Coverage:** tracked source and this companion appear together under the exact paths; build profile passes the Safe Rust gate and separately records runtime test evidence. If not yet implemented, do not present the design as passed.
+
+## AP1 verdict composition and lifecycle façades (R082)
+
+Distinguish discovery metadata from qualified provider selection evidence. Registering a declared name exposes no ready provider; enforce approved version, profile and generation checks on owner selection. An unaudited replacement with the same name must not become runtime-default by import or re-export.
+
+## Implementation handoff R088
+
+[Build order and qualification evidence](../../../docs/implementation/419-r088-complete-file-implementation-handoff.md#ops). Interface names below are abstract design labels, not existing Rust symbols, encodings, or public ABI.
+
+**InspectProviderView(immutable registry snapshot, scope, requested display fields) → inert listing or refusal.** Scope and project before materializing unapproved effects or identity information. An eligible descriptor in the listing carries no activation handle; unsupported discovery detail remains unavailable. Release the view pin if output is aborted.
+
+## Paired interface R092 · U10
+
+[Integration rule U10](../../../docs/implementation/423-r092-paired-admission-and-retirement-review.md#u10) · [Counterpart](../../../crates/samueldb-extension-api/src/lib.contract.md).
+
+**U10 producer → Extension API Library (crates/samueldb-extension-api/src/lib.rs).** Provide inert ScopedDescriptorView with recorded registry generation and supported projection; no activation or runnable handle in the exported description. Same-name candidate from unrelated scope is absent or refused without disclosing its details. End listing releases the view pin.
+
+## Implementation acceptance R097-OPS-21
+
+[Evidence protocol and card register](../../../docs/implementation/428-r097-complete-acceptance-inventory.md#ops). This card is proposed; implementation and runtime observation remain unverified.
+
+**OPS-D21.** A snapshot at E exposes allowed staged/active distinction to an approved administrator; listing an active provider by name returns no owned port. A narrower caller cannot infer hidden entries from listing size/order unless separately permitted. Dispose listing pin upon close or refusal without activation.
+
+## End-to-end schedule R102-O03-1
+
+[Implementation schedule O03](../../../docs/implementation/433-r102-complete-end-to-end-coverage-and-first-build.md#o03) · [Step 2](../../../crates/samueldb-cli/src/commands/cluster.contract.md#end-to-end-schedule-r102-o03-2) · [Step 3](../../../crates/samueldb-error/src/lib.contract.md#end-to-end-schedule-r102-o03-3). Documentary acceptance only; not executed.
+
+**O03 · Observe approved topology metadata.** Return a bounded inert observation view with stable identity, observation generation and allowed projection; sanitized display names are not membership proofs. Staged/discovered entries carry no active topology authority, and terminating inspection drops the view pin without fencing a writer.
+
+## Implementation sign-off evidence R107
+
+[Evidence review and implementation order](../../../docs/implementation/438-r107-complete-signoff-evidence-register.md#implementation-order). Design only; NotRun.
+
+**Registry façade sign-off.** Capture generation-pinned scoped listing and independently inspect port/activation counters. A permitted descriptor view has only inert metadata; unapproved scope must not reveal names/counts and staged item cannot be invoked via the listing. Scope refusal or early close returns the snapshot loan with zero factory starts.
+
+## Build prerequisites and handoff R112
+
+[Design review rules](../../../docs/implementation/443-r112-complete-build-handoffs-and-failure-decisions.md#implementation-order). Design only; NotRun.
+
+**Build handoff:** Expose inert FeatureId, ProviderDescriptor and InstallPlan separately from qualified NegotiatedCapabilities evidence. Bind generation and current owner registration before presenting scoped registry view; actual port acquisition follows provider admission. Discovery/manifest inspection cannot activate a provider or yield a writable handle. Unsupported option remains absent or refused, without ambient selection.
+
+## Failure decisions R116
+
+[Failure decisions and implementation gate](../../../docs/implementation/447-r116-complete-failure-decision-register.md#decide-from-evidence). Design only; NotRun.
+
+**Failure decisions:** Unscoped/superseded view cannot activate or lend provider port; refuse without leaking hidden descriptors or kept lease. A rendered active-name listing cannot adjudicate a failed owner activation response. Resolve original operation and current authoritative binding using approved owner access; then renew scoped view, rather than guessing from listing text or startup.
+
+## Local profile reconciliation R121
+
+[Controlling local design](../../../docs/implementation/crates/registry.md) · [Per-file source and profile register](../../../docs/implementation/452-r121-complete-per-file-source-and-profile-register.md#locally-governed-contracts). Local profile decision; not attributed to a pinned master clause. Design only, runtime NotRun.
+
+The registry facade shall keep descriptor, inert plan and activated binding as separate visibility classes. Listing or improving discovery rank may not grant port borrowing. Consumers with current registry view still need qualifying effect, target and scope proofs at the actual boundary, and unsupported metadata must not auto-load dynamic providers or expose hidden activation diagnostics.
+
+## Release qualification relevance R126
+
+[Scoped implementation decision](../../../docs/implementation/457-r126-complete-release-index-and-dependency-boundaries.md#release-qualification). Design only; runtime NotRun.
+
+**Release relevance:** Static qualified provider metadata can support explicit G1-V composition; optional listing, registration and runtime provider access qualify separately. Need exact versioned visible descriptor proof and rejection of any inspection-to-activation shortcut. Without evidence keep unsupported interfaces inert/disabled, never auto-import executables or suggest listing authorizes effects.
+
+## Dependency and authority boundary R129
+
+[Allowed edges and authority checks](../../../docs/implementation/460-r129-module-dependency-and-authority-round-four.md#review-the-edge-not-the-label). Design only; runtime NotRun.
+
+**Dependency/authority guard:** Public registry view exposes projections of inert descriptors/plans and qualified selection evidence; keep allowed internal edges resource/error only. No dependency on executor, core or security internals to activate or sign grants through listing. If owner proof or scope is absent, return no usable binding or disclose only eligible metadata.
+
+## Implementation evidence packet R131
+
+[Packet instructions and review order](../../../docs/implementation/462-r131-first-build-evidence-packets.md#review-and-acceptance). Planned validation: **NotRun**.
+
+**First-build evidence:** Compare approved immutable qualification descriptors with runtime lookup/export view. Registry list or display-name reuse must not initialize a second provider; demonstrate via distinct factory counters at actual facade boundary. Keep evidence to explicit G1-V memory binding and scoped metadata, recording dynamic registration/negotiation and hosted capabilities as unqualified, not passed by nonexecution.
+
+
+## MSDS migration and readiness
+
+The original contract below the metadata is preserved without rewriting its clauses. These are candidate evidence locations in the preserved Revision 145 body (line numbers start at its first line), not coverage certification. A heading or literal term alone does not establish a guarantee. Parent references retain their existing scope; no approval or precedence is inferred.
+
+| Coverage area | Existing evidence location | Review state |
+|---|---|---|
+| Metadata | yaml front matter | Metadata recorded; not D4 |
+| Purpose | L7: Inputs, outputs and ownership | Review section |
+| Ownership | L7: Inputs, outputs and ownership | Review section |
+| Does not own | L85: Dependency and authority boundary R129 | Review section |
+| Requirements | L12: Behavior and invariants | Review section |
+| Invariants | L12: Behavior and invariants | Review section |
+| Dependencies | L61: Build prerequisites and handoff R112 | Review section |
+| Data model | L8: literal candidate | Review context |
+| Interfaces | L7: Inputs, outputs and ownership | Review section |
+| Behaviour | L12: Behavior and invariants | Review section |
+| Integration | L31: Implementation handoff R088 | Review section |
+| Concurrency | L10: literal candidate | Review context |
+| Scalability | L53: literal candidate | Review context |
+| Determinism | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Resource safety | L17: Failure and safety | Review section |
+| Security | L17: Failure and safety | Review section |
+| Errors | L17: Failure and safety | Review section |
+| Recovery | L67: Failure decisions R116 | Review section |
+| Serialization | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Compatibility | L79: Release qualification relevance R126 | Review section |
+| Observability | L55: Implementation sign-off evidence R107 | Review section |
+| Testing | L22: Observable acceptance | Review section |
+| Acceptance criteria | L22: Observable acceptance | Review section |
+| Traceability | L4: literal candidate | Review context |
+| Implementation readiness | MSDS coverage and readiness | Metadata recorded; not D4 |
+
+### Stable trace identifiers
+
+These are initial stable identifiers for existing requirement groups, normative lines and test/evidence groups. The IDs identify the existing text, not newly invented semantics. A requirement-to-test mapping is **not certified** until the named owner verifies exact fixtures and negative controls. Preserve IDs on later renames or edits; allocate a fresh ID only for a genuinely new clause.
+
+| ID | Original body line | Kind |
+|---|---:|---|
+| REQ-07794CC7855B2879D2A2-813FFB0E44 | 12 | requirement_group |
+| REQ-07794CC7855B2879D2A2-6D2BA34116 | 17 | requirement_group |
+| TEST-07794CC7855B2879D2A2-A2E94225D0 | 22 | evidence_group |
+| TEST-07794CC7855B2879D2A2-55116AEEF9 | 55 | evidence_group |
+| TEST-07794CC7855B2879D2A2-3C46EDE415 | 91 | evidence_group |
+
+**Readiness:** migration and identity are checked; substantive dependency, interface, invariant and requirement-to-test review remains open. D4 is not granted by this migration. Existing release and runtime statuses remain unchanged; proposed tests remain NotRun.
+
+**Revision history:** MSDS schema 1.0.0 introduced in package Revision 146. The complete Revision 145 body remains intact; existing requirement identifiers and links retain their meaning.
+
+
+## Revision 149 — lifecycle, capability and catalog authority reconciliation
+
+This owner-local refinement preserves the previous contract and MSDS coverage audit. It adds scoped obligations without activating a new profile or issuing new format IDs. Interfaces below are semantic handoffs, not a frozen Rust ABI.
+
+### Interface and authority
+
+Registry façade binds declared sibling modules and exposes the named owned stable semantic surfaces FeatureId, ProviderDescriptor, InstallPlan and NegotiatedCapabilities plus reviewed scoped view. Descriptor listings and inert plans are separate from actual current active qualified port access; importing a crate causes no runtime side effect.
+
+Controlling and related design paths: [registry.md](../../../docs/implementation/crates/registry.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [registry.contract.md](registry.contract.md) · [provider.contract.md](provider.contract.md) · [descriptor.contract.md](descriptor.contract.md) · [discovery.contract.md](discovery.contract.md) · [registration.contract.md](registration.contract.md) · [negotiation.contract.md](negotiation.contract.md) · [compatibility.contract.md](compatibility.contract.md) · [16-extensions-foreign-interfaces.md](../../../docs/implementation/16-extensions-foreign-interfaces.md) · [01-profiles-and-defaults.md](../../../docs/implementation/01-profiles-and-defaults.md) · [85-g1v-embedded-api-and-snapshots.md](../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [52-safe-rust-and-contract-governance.md](../../../docs/implementation/52-safe-rust-and-contract-governance.md).
+
+### Normative behaviour and paired verification
+
+**REQ-07794CC7855B2879D2A2-R149-01.** MUST keep raw descriptor/discovery, inert InstallPlan, active qualified binding and borrowed port as separate authority classes in the exposed interface. A caller can project only authorized fields from a generation-pinned view; hidden entries must not be inferred from unapproved names/count/order. No raw constructors or broad re-export enabling bypass.
+
+**TEST-07794CC7855B2879D2A2-R149-01 (NotRun; verifies REQ-07794CC7855B2879D2A2-R149-01).** Build a synthetic authorized view containing staged S, active A and hidden H. Inspect render for administrator then narrower viewer: permitted projection distinguishes S/A without exposing H name/count (including ordering/pagination metadata where forbidden); no active port/factory is obtainable from either listing. Cancel projection and confirm view pin released once.
+
+**REQ-07794CC7855B2879D2A2-R149-02.** MUST permit only reviewed crate exports and dependency closure (error/resource); importing namespace or reading metadata never scans, installs, creates provider or widens features. Unsupported optional interface remains inert/disabled, not a fallback to unnamed provider.
+
+**TEST-07794CC7855B2879D2A2-R149-02 (NotRun; verifies REQ-07794CC7855B2879D2A2-R149-02).** Compile planned minimal façade after actual source exists, separately inspect export/dependency closure and invoke a synthetic listing. Negative import of private unchecked activation helper or concrete provider module fails review; fixture observes zero startup/network/file/activation calls and no unqualified provider visibility.
+
+### Applicability and open decisions
+
+Applies initially to static qualified metadata for explicit G1-V composition; broader listing, registration and provider access remain profile-gated. No transport, topology, security authority or provider effect manufactured.
+
+**Open before D4:** Freeze actual exported symbol/type visibility and permitted projection policy, with independent Safe Rust closure and side-effect counters; all build and runtime acceptance remain NotRun.
+
+**Revision history:** R149 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 157 — G1-V semantic reconciliation
+
+### Rev157 first-profile module admission register
+
+For the explicit first G1-V library cell, the eligible planned source module set (relative to this crate src directory, with .rs suffix) is: `compatibility.rs`, `descriptor.rs`, `lib.rs`, `negotiation.rs`, `provider.rs`, `registration.rs`, `registry.rs`. Exclude from this cell: `discovery.rs`. Static approved descriptor, compatibility/negotiation and qualified provider identity; registration only immutable local binding required for first open, not install, discovery or dynamic plugin activation. This is an owner-constrained proposed module admission set, not an observed module import graph or an instruction to implement an entire shared module. Restrict each included shared module to the stated first-profile branch; expose only the qualified re-exports and keep internal helpers private. Explicitly cfg-exclude other files and non-G1-V code paths from this cell. If an included module requires an excluded module, an unreviewed import or an absent helper, stop before changing the graph and reconcile the owning port; do not remove a required fixture or add a default feature to make the build pass. The actual Rust module/import/target graph, cfgs, compilation and behavioral acceptance remain NotRun.
+
+Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [registry.md](../../../docs/implementation/crates/registry.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [85-g1v-embedded-api-and-snapshots.md](../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [compatibility.contract.md](compatibility.contract.md) · [descriptor.contract.md](descriptor.contract.md) · [negotiation.contract.md](negotiation.contract.md) · [provider.contract.md](provider.contract.md) · [registration.contract.md](registration.contract.md) · [registry.contract.md](registry.contract.md).
+
+This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 160 — D1C-ID1 durable identity candidate reconciliation
+
+### Rev160 D1C-ID1 planned module admission register
+
+The exact scoped mode3 library source module set (relative to src, all existing paths) is: `compatibility.rs`, `descriptor.rs`, `lib.rs`, `negotiation.rs`, `provider.rs`, `registration.rs`, `registry.rs`. Exclude from this cell: `discovery.rs`. Role: Static eligible provider role, exact Pending/Adopted lease, current selected cell and no dynamic discovery or runtime install. The listed module presence specifies only this branch; optional sibling branches stay cfg-excluded. Existing G1-V register, if present, remains unchanged. Actual selected import/export graph, feature closure and source compilation are NotRun. No new source or directory path.
+
+Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [compatibility.contract.md](compatibility.contract.md) · [descriptor.contract.md](descriptor.contract.md) · [negotiation.contract.md](negotiation.contract.md) · [provider.contract.md](provider.contract.md) · [registration.contract.md](registration.contract.md) · [registry.contract.md](registry.contract.md).
+
+This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
