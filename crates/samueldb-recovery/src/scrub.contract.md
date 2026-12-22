@@ -1,0 +1,229 @@
+---
+document_id: "SDB-DOC-98E4AE65106B90B27884"
+title: "Rust contract: crates/samueldb-recovery/src/scrub.rs"
+document_type: "implementation-contract"
+schema_version: "1.0.0"
+revision: 3
+package_revision: 159
+status: "draft"
+implementation_status: "not-started"
+component: "crates/samueldb-recovery/src/scrub.rs"
+contract_level: 4
+design_path: "crates/samueldb-recovery/src/scrub.contract.md"
+implementation_path: "crates/samueldb-recovery/src/scrub.rs"
+parent_contract: "docs/implementation/crates/recovery.md"
+parent_basis: "owner crate"
+dependencies: []
+dependency_status: "no independently approved direct dependency list asserted"
+requirement_ids: ["REQ-98E4AE65106B90B27884-C6867AC191","REQ-98E4AE65106B90B27884-7DB322AFFE","REQ-98E4AE65106B90B27884-R151-01","REQ-98E4AE65106B90B27884-R151-02","REQ-98E4AE65106B90B27884-R159-01"]
+test_ids: ["TEST-98E4AE65106B90B27884-1190F25CA0","TEST-98E4AE65106B90B27884-8A66E5B011","TEST-98E4AE65106B90B27884-C62C5C0C20","TEST-98E4AE65106B90B27884-R151-01","TEST-98E4AE65106B90B27884-R151-02","TEST-98E4AE65106B90B27884-R159-01"]
+referenced_requirement_ids: ["F75","P016","P017","P099"]
+prior_document_sha256: "e7912ea01e956b56335298a14f0600f07ef852b7c93a48921fd9876f6b02abf9"
+source_revision: "Rev145"
+coverage_status: "R159 G2-D1/D1C scoped durable reconciliation; D4 remains held"
+maturity: "unassessed"
+runtime_evidence: "NotRun"
+prior_msds_document_sha256: "f350833b1b30086f69fa39e9c42dc3f9ef94418d74420b639af60c712c3ce0a5"
+paired_requirement_tests: [{"requirement":"REQ-98E4AE65106B90B27884-R151-01","test":"TEST-98E4AE65106B90B27884-R151-01","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R151-02","test":"TEST-98E4AE65106B90B27884-R151-02","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R159-01","test":"TEST-98E4AE65106B90B27884-R159-01","status":"NotRun"}]
+---
+
+# Rust contract: crates/samueldb-recovery/src/scrub.rs
+
+**Revision 044 P017:** [Candidate refinement](../../../docs/implementation/253-p017-replica-repair-evidence.md). Existing authority remains controlling.
+
+**Revision 043 P016:** [Candidate refinement](../../../docs/implementation/235-p016-corruption-isolation.md). Existing authority remains controlling.
+
+**Status:** proposed design; source not included. **Target type:** Owned internal module or façade.  
+**Source:** `crates/samueldb-recovery/src/scrub.rs` · **Owner:** [recovery authority](../../../docs/implementation/crates/recovery.md) · **Origin:** [49-audit-work-packages](../../../docs/implementation/49-audit-work-packages.md).  
+**Feature obligations:** [F75](../../../docs/implementation/features/F75.md). [Inventory](../../../docs/implementation/RUST-CONTRACT-INDEX.md).
+
+## Inputs, outputs and ownership
+Verified manifest, retained pins and ordered verified data/evidence → bounded recovery or repair step
+
+This file operates inside the recovery boundary and does not create a parallel type, transaction, storage or policy authority. Public exposure must stay within the nominated feature and qualified profile; keep intermediate handles private. Dependencies are constrained to the owning crate/target contract. Do not infer runtime support from this file plan.
+
+## Behavior and invariants
+Use only qualified redundant history; quarantine ambiguity; never reclaim live pins or invent a commit
+
+Pin applicable scope/version/resource grants at admission; use checked ownership and explicit fallibility at the boundary. If this file represents a harness, assertion evidence applies to the official feature interface rather than duplicating implementation in test code.
+
+## Failure and safety
+Corrupt/Quarantined or Unsupported; no speculative fallback
+
+**Safe Rust only:** enforce [P-SAFE](../../../docs/implementation/52-safe-rust-and-contract-governance.md) for this file, its actual build target and dependency closure. No unsafe Rust, no native FFI or hidden linkage workaround. Use safe buffers, checked resource/size accounting and scope-safe outcomes. Profile remains disabled if requisite safety or runtime evidence is missing.
+
+## Observable acceptance
+- **Feature-specific:** Inject required-prefix gap and confirm refusal; safe pin remains protected
+- **Boundary:** validate invalid input or scope, or a declared unsupported capability, before effects. Assert the documented typed failure and no unacknowledged mutation or leaked resource/pin on the real caller path.
+- **Coverage:** tracked source and this companion appear together under the exact paths; build profile passes the Safe Rust gate and separately records runtime test evidence. If not yet implemented, do not present the design as passed.
+
+## Repair against the authoritative root (R077)
+
+Bind detected damage to the winning authority root, exact object incarnation and affected range/kind. Authenticate the expected descriptor independently of available bytes. Surviving unrelated portions or same path names do not establish integrity of the required set.
+
+## Recovery boundary and independently checked evidence (R081)
+
+Evaluate bounded scrub work against pinned expected descriptor authority. Cancellation or budget stop preserves inspected-prefix evidence but cannot mark the remaining object range clean. A checksum comparison under one old root cannot exonerate a replacement under a changed identity and must not clear that different object's damage status.
+
+## P099 · Contract-level requirement audit (R083)
+
+Master clauses: [M13-010](../../../docs/implementation/414-r083-master-clause-contract-audit.md#m13-010), [M39-090](../../../docs/implementation/414-r083-master-clause-contract-audit.md#m39-090).
+
+Record bounded scanned extent, independently expected root/member digest and separate unsupported/corrupt/unverified outcomes. A cancelled scrub checks no unscanned regions, and a required damaged object remains unhealthy even if neighbouring segments verify. Scrub reports evidence; it cannot promote a substitute, relax the selected root, or delete the examined bytes.
+
+## Implementation handoff R088
+
+[Build order and qualification evidence](../../../docs/implementation/419-r088-complete-file-implementation-handoff.md#storage). Interface names below are abstract design labels, not existing Rust symbols, encodings, or public ABI.
+
+Scrub accepts a bounded root-qualified member region and expected independent integrity metadata; check exact coverage before reporting clean. Produce scoped damage/checked-prefix facts, not mutation or adoption; advance work cursor only after a verified exact interval. Stop on lost pin and drain reads and buffers. Fixture cancellation after one healthy interval leaves the remaining region unverified, and a clean predecessor does not heal an authoritative current member.
+
+## Paired interface R092 · P06
+
+[Integration rule P06](../../../docs/implementation/423-r092-paired-admission-and-retirement-review.md#p06) · [Counterpart](../../../crates/samueldb-storage-lsm/src/lib.contract.md).
+
+P06 producer of qualified physical observations to composing maintenance owner; storage-lsm/src/lib is a candidate provider-side consumer only through existing authority ports, no dependency addition. Identify root, object role/generation, affected range and exact required proof before reporting damage; incomplete scans remain unverified. Release scratch, retain owner-scoped pins as required. Fixture optional Bloom bytes rejected while required run verifies is advice to bypass pruning; damage to required run itself remains quarantined, not merely a filter issue.
+
+## Implementation acceptance R094-STORAGE-18
+
+[Evidence protocol and card register](../../../docs/implementation/425-r094-implementation-acceptance-cards.md#storage). This card is proposed; implementation and runtime observation remain unverified.
+
+Gate DAMAGE-SCOPE: retain the exact selected root during bounded checks; issue verified-clean only for proven completed regions, distinguish unsupported from damage and end on pin loss. Fixture a repair swaps physical member identity mid-scrub: result remains tied to original member; does not erase successor damage or pronounce readiness. Return private scratch at cancellation and keep governed damage evidence.
+
+## End-to-end schedule R101-S05-3
+
+[Implementation schedule S05](../../../docs/implementation/432-r101-end-to-end-schedules-round-four.md#s05) · [Step 1](../../../crates/samueldb-storage-native/src/lib.contract.md#end-to-end-schedule-r101-s05-1) · [Step 2](../../../crates/samueldb-storage-native/src/page.contract.md#end-to-end-schedule-r101-s05-2). Documentary acceptance only; not executed.
+
+S05 regional inspection, phase 3: evaluate matched native observations and checked member scope against separately expected original descriptor. A failed selected member remains damaged despite a healthy predecessor or previously verified adjacent pages. Cancellation after validated prefix yields only that prefix's inspection evidence; control complete scan can establish checked region, never itself adopt repair or activate service. Drain scrub scratch, protect recorded exact damage dependencies.
+
+## Implementation sign-off evidence R105
+
+[Evidence collection and review](../../../docs/implementation/436-r105-implementation-signoff-evidence-wave-three.md#keep-the-oracle-independent). Design only; NotRun.
+
+Design sign-off NotRun: instrument exact selected-root/member identity and inspected byte ranges under a qualified bounded scrub scope. Independent fixture pauses after first checked range, then switches current object generation and supplies old successful callback. Later callback must neither exonerate successor nor mark untouched ranges clean. Mutating source or releasing another inspector's pin is no-go; dispose only drained private probe state.
+
+## Build prerequisites and handoff R110
+
+[Module dependency and integration rules](../../../docs/implementation/441-r110-module-prerequisites-and-build-handoffs-round-three.md#build-in-dependency-order). Design only; NotRun.
+
+Build handoff: take selected qualified root and bounded read evidence through StoragePort; pin affected member and independently expected descriptor before physical inspection. Report exact checked/damaged/unverified intervals to recovery owner, without mutation, automatic root substitution or generic repair request to concrete providers. If timeout or read limit prevents completion, keep unknown coverage explicit and release only private scratch.
+
+## Failure decisions R114
+
+[Effect, cleanup and retry rules](../../../docs/implementation/445-r114-failure-decisions-round-three.md#decide-from-evidence). Design only; NotRun.
+
+Failure decision: verified examined interval yields only scoped clean/damage findings for exact member generation; resource stop or changed selected identity leaves remaining interval unverified. Drop exhausted private scan work while retaining current protected root pins as owned. Later owner can requalify scope and recheck, not auto-repair, choose predecessor, or classify a new object clean from old results.
+
+## Master clause reconciliation R119 M12-010
+
+[Pinned master clause M12-010](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L620-L620) · [Reconciliation register](../../../docs/implementation/450-r119-pinned-master-clause-reconciliation-round-three.md#m12-010). Reviewed-partial; design only, runtime NotRun.
+
+A resumable scrutiny cursor is coverage over exact selected-root member identity and qualified examined byte range, not a generic reader offset. After reuse or replacement, inherited scrub position cannot declare unexamined bytes clean. When recording a prefix as independently verified, include precise evidence boundaries to permit bounded repetition; missing input, denied access and incomplete scan remain separate from detected corruption.
+
+## Release qualification relevance R124
+
+[Named release boundaries](../../../docs/implementation/455-r124-profile-blockers-and-release-evidence-round-three.md#named-release-boundaries). Design only; runtime NotRun.
+
+Release relevance: qualified physical scrub may report only exact selected immutable member/root ranges actually verified; healthy neighboring range is not release of affected required member. Scope drift, cancellation or incomplete reads leave unexamined coverage explicitly unknown and drain temporary reads; preserve owner damage evidence. Requalify current exact root and permission at resumed scope before any further declaration or independent maintenance.
+
+## Dependency and authority boundary R129
+
+[Allowed edges and authority checks](../../../docs/implementation/460-r129-module-dependency-and-authority-round-four.md#review-the-edge-not-the-label). Design only; runtime NotRun.
+
+Dependency boundary: use approved StoragePort to inspect exact required physical members and checkpoint/WAL scope evidence as applicable. Do not import concrete native/media implementation or security providers to rewrite corrupt data during scrub; controlled repair owners consume diagnostics separately. Loss of scope or completeness yields unverified interval, never implicit healthy range, rescan through another old root or automatic repair authorization.
+
+## Implementation evidence packet R132
+
+[Optional profile review and evidence](../../../docs/implementation/463-r132-optional-profile-evidence-packets.md#review-and-acceptance). Planned validation: **NotRun**.
+
+Worksheet ROOT-SCOPED-SCRUB-GAP, NotRun: authorized bounded member inspection checks first interval, then interrupts while a new physical generation appears. Independent expected checked-prefix and selected identity trace verifies old proof cannot exonerate new or unscanned bytes. Reviewer retains exact read extent, failure/unknown distinction and cleanup accounting; scrub performs no repair, root switch or durable release.
+
+
+## MSDS migration and readiness
+
+The original contract below the metadata is preserved without rewriting its clauses. These are candidate evidence locations in the preserved Revision 145 body (line numbers start at its first line), not coverage certification. A heading or literal term alone does not establish a guarantee. Parent references retain their existing scope; no approval or precedence is inferred.
+
+| Coverage area | Existing evidence location | Review state |
+|---|---|---|
+| Metadata | yaml front matter | Metadata recorded; not D4 |
+| Purpose | L11: Inputs, outputs and ownership | Review section |
+| Ownership | L11: Inputs, outputs and ownership | Review section |
+| Does not own | L35: Recovery boundary and independently checked evidence (R081) | Review section |
+| Requirements | L16: Behavior and invariants | Review section |
+| Invariants | L16: Behavior and invariants | Review section |
+| Dependencies | L75: Build prerequisites and handoff R110 | Review section |
+| Data model | L14: literal candidate | Review context |
+| Interfaces | L11: Inputs, outputs and ownership | Review section |
+| Behaviour | L16: Behavior and invariants | Review section |
+| Integration | L45: Implementation handoff R088 | Review section |
+| Concurrency | L14: literal candidate | Review context |
+| Scalability | L12: literal candidate | Review context |
+| Determinism | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Resource safety | L21: Failure and safety | Review section |
+| Security | L21: Failure and safety | Review section |
+| Errors | L21: Failure and safety | Review section |
+| Recovery | L1: Rust contract: crates/samueldb-recovery/src/scrub.rs | Review section |
+| Serialization | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Compatibility | L93: Release qualification relevance R124 | Review section |
+| Observability | L35: Recovery boundary and independently checked evidence (R081) | Review section |
+| Testing | L26: Observable acceptance | Review section |
+| Acceptance criteria | L26: Observable acceptance | Review section |
+| Traceability | L39: P099 · Contract-level requirement audit (R083) | Review section |
+| Implementation readiness | MSDS coverage and readiness | Metadata recorded; not D4 |
+
+### Stable trace identifiers
+
+These are initial stable identifiers for existing requirement groups, normative lines and test/evidence groups. The IDs identify the existing text, not newly invented semantics. A requirement-to-test mapping is **not certified** until the named owner verifies exact fixtures and negative controls. Preserve IDs on later renames or edits; allocate a fresh ID only for a genuinely new clause.
+
+| ID | Original body line | Kind |
+|---|---:|---|
+| REQ-98E4AE65106B90B27884-C6867AC191 | 16 | requirement_group |
+| REQ-98E4AE65106B90B27884-7DB322AFFE | 21 | requirement_group |
+| TEST-98E4AE65106B90B27884-1190F25CA0 | 26 | evidence_group |
+| TEST-98E4AE65106B90B27884-8A66E5B011 | 69 | evidence_group |
+| TEST-98E4AE65106B90B27884-C62C5C0C20 | 105 | evidence_group |
+
+**Readiness:** migration and identity are checked; substantive dependency, interface, invariant and requirement-to-test review remains open. D4 is not granted by this migration. Existing release and runtime statuses remain unchanged; proposed tests remain NotRun.
+
+**Revision history:** MSDS schema 1.0.0 introduced in package Revision 146. The complete Revision 145 body remains intact; existing requirement identifiers and links retain their meaning.
+
+
+## Revision 151 — durable storage, WAL, checkpoint and recovery reconciliation
+
+This scoped owner refinement preserves earlier design clauses and authority, with no new format IDs or activated runtime. Interface labels are semantic handoffs, not a frozen Rust ABI.
+
+### Interface and authority
+
+Consume selected root and immutable member identity, scoped range, independently expected integrity/coverage evidence, retained pins and finite grant. Emit bounded inspected-prefix and typed damage/unknown facts; no mutation or promotion.
+
+Controlling and related design paths: [recovery.md](../../../docs/implementation/crates/recovery.md) · [analysis.contract.md](analysis.contract.md) · [validation.contract.md](validation.contract.md) · [235-p016-corruption-isolation.md](../../../docs/implementation/235-p016-corruption-isolation.md) · [314-r047-storage-recovery-authority.md](../../../docs/implementation/314-r047-storage-recovery-authority.md).
+
+### Normative behaviour and paired verification
+
+**REQ-98E4AE65106B90B27884-R151-01.** MUST compare measured integrity against independent root-bound exact expected member identity and complete scoped coverage. A healthy neighboring segment, same pathname, checksum under old root or matching logical row count does not verify the required object.
+
+**TEST-98E4AE65106B90B27884-R151-01 (NotRun; verifies REQ-98E4AE65106B90B27884-R151-01).** Selected root R2 expects object O2 ranges [0,4096) and [4096,8192). Present old O1 bytes at reused pathname with valid old checksum, and healthy neighbor O3. Scrub reports current O2 unverified/damaged per evidence, not clean; no authority substitution or delete.
+
+**REQ-98E4AE65106B90B27884-R151-02.** MUST report cancellation/exhaustion as incomplete for unchecked ranges and retain required evidence; advance durable inspection cursor only for qualified covered intervals. Scrub reports facts to repair planning and may not adopt replacements or clear another incarnation’s damage marker.
+
+**TEST-98E4AE65106B90B27884-R151-02 (NotRun; verifies REQ-98E4AE65106B90B27884-R151-02).** Verify first 4096 bytes of a pinned 8192-byte region, cancel before second interval. Output checked [0,4096), remaining unverified; no clean result. Resume under a new root where same path resolves to new incarnation; previous checked prefix cannot transfer absent exact qualification, old cleanup only when ownership permits.
+
+### Applicability and open decisions
+
+Qualified corruption isolation and bounded inspection; repair/adoption and reclamation are separate owners. No physical fallback inferred from readability.
+
+**Open before D4:** Digest/provider expectations, pin-loss behavior, precise partial-coverage and resource accounting evidence remain to implement/test.
+
+**Revision history:** R151 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and paths retained.
+
+
+## Revision 159 — G2-D1/D1C durable candidate reconciliation
+
+G2-D1/D1C selected local profile only. Scrub MUST report bounded findings without authorizing in-place mutation or promoting cached data into authority. The paired fixture below is a planned independent acceptance test for this local candidate, not evidence of physical execution.
+
+Controlling design references: [68-g2-binary-recovery-cases.md](../../../docs/implementation/68-g2-binary-recovery-cases.md) · [57-restart-checkpoint-and-durability-evidence.md](../../../docs/implementation/57-restart-checkpoint-and-durability-evidence.md) · [91-d1c-crash-evidence-matrix.md](../../../docs/implementation/91-d1c-crash-evidence-matrix.md).
+
+**REQ-98E4AE65106B90B27884-R159-01.** Scrub MUST report bounded findings without authorizing in-place mutation or promoting cached data into authority.
+
+**TEST-98E4AE65106B90B27884-R159-01 (NotRun; verifies REQ-98E4AE65106B90B27884-R159-01).** At byte cut F cached reads still succeed in diagnostics; report required corruption, no ordinary readiness.
+
+This amendment is limited to the named synthetic durable candidate and leaves the Rev158 G1-V selection unchanged. It neither authorizes later profiles nor asserts runtime conformance or stable public format approval.

@@ -1,0 +1,247 @@
+---
+document_id: "SDB-DOC-BB8BACD01E118A83905F"
+title: "Rust contract: crates/samueldb-storage-native/src/recovery.rs"
+document_type: "implementation-contract"
+schema_version: "1.0.0"
+revision: 5
+package_revision: 163
+status: "draft"
+implementation_status: "not-started"
+component: "crates/samueldb-storage-native/src/recovery.rs"
+contract_level: 4
+design_path: "crates/samueldb-storage-native/src/recovery.contract.md"
+implementation_path: "crates/samueldb-storage-native/src/recovery.rs"
+parent_contract: "docs/implementation/crates/storage-native.md"
+parent_basis: "owner crate"
+dependencies: []
+dependency_status: "no independently approved direct dependency list asserted"
+requirement_ids: ["REQ-BB8BACD01E118A83905F-9E73E878F3","REQ-BB8BACD01E118A83905F-53D0C7ED15","REQ-BB8BACD01E118A83905F-R151-01","REQ-BB8BACD01E118A83905F-R151-02","REQ-BB8BACD01E118A83905F-R161-01","REQ-BB8BACD01E118A83905F-R162-01","REQ-BB8BACD01E118A83905F-R163-01"]
+test_ids: ["TEST-BB8BACD01E118A83905F-2B1D6194EB","TEST-BB8BACD01E118A83905F-1559B87472","TEST-BB8BACD01E118A83905F-988B5DEC8E","TEST-BB8BACD01E118A83905F-R151-01","TEST-BB8BACD01E118A83905F-R151-02","TEST-BB8BACD01E118A83905F-R161-01","TEST-BB8BACD01E118A83905F-R162-01","TEST-BB8BACD01E118A83905F-R163-01"]
+referenced_requirement_ids: ["F09","F10","F22"]
+prior_document_sha256: "c61c6fdae14465c16ce07a6a8c159c5f17d23fc6081019c68625a0163e880806"
+source_revision: "Rev145"
+coverage_status: "R163 protected security/authority candidate reconciliation; exact composition and provider gate pending"
+maturity: "unassessed"
+runtime_evidence: "NotRun"
+prior_msds_document_sha256: "a4c1fa0b5d8dfb8b70348c0ac47f34f23523636e38f1754f7d3e1e06ba05c7ed"
+paired_requirement_tests: [{"requirement":"REQ-BB8BACD01E118A83905F-R151-01","test":"TEST-BB8BACD01E118A83905F-R151-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R151-02","test":"TEST-BB8BACD01E118A83905F-R151-02","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R161-01","test":"TEST-BB8BACD01E118A83905F-R161-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R162-01","test":"TEST-BB8BACD01E118A83905F-R162-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R163-01","test":"TEST-BB8BACD01E118A83905F-R163-01","status":"NotRun"}]
+---
+
+# Rust contract: crates/samueldb-storage-native/src/recovery.rs
+
+**Revision 017 ownership:** see [cross-crate authority decisions](../../../docs/implementation/83-cross-crate-authority-boundaries.md).
+
+**Status:** proposed design; source not included. **Target type:** Owned internal module or façade.  
+**Source:** `crates/samueldb-storage-native/src/recovery.rs` · **Owner:** [storage-native authority](../../../docs/implementation/crates/storage-native.md) · **Origin:** Pinned blueprint.  
+**Feature obligations:** [F09](../../../docs/implementation/features/F09.md), [F10](../../../docs/implementation/features/F10.md), [F22](../../../docs/implementation/features/F22.md). [Inventory](../../../docs/implementation/RUST-CONTRACT-INDEX.md).
+
+## Inputs, outputs and ownership
+Scoped manifest, retained object pins and physical provider evidence → validated object availability, structural diagnostics or authorized provider-local maintenance proposal. No logical ReplayOutcome is returned.
+
+This file operates inside the storage-native boundary and does not create a parallel type, transaction, storage or policy authority. Public exposure must stay within the nominated feature and qualified profile; keep intermediate handles private. Dependencies are constrained to the owning crate/target contract. Do not infer runtime support from this file plan.
+
+## Behavior and invariants
+Inspect the physical objects and approved store invariants only. Report missing, unsupported and corrupt required members via storage-api. Do not apply, discard or decide logical mutations, move the logical frontier, or substitute unqualified history. The recovery crate coordinates authoritative replay.
+
+Pin applicable scope/version/resource grants at admission; use checked ownership and explicit fallibility at the boundary. If this file represents a harness, assertion evidence applies to the official feature interface rather than duplicating implementation in test code.
+
+## Failure and safety
+Corrupt/Quarantined or Unsupported; no speculative fallback
+
+**Safe Rust only:** enforce [P-SAFE](../../../docs/implementation/52-safe-rust-and-contract-governance.md) for this file, its actual build target and dependency closure. No unsafe Rust, no native FFI or hidden linkage workaround. Use safe buffers, checked resource/size accounting and scope-safe outcomes. Profile remains disabled if requisite safety or runtime evidence is missing.
+
+## Observable acceptance
+- **Feature-specific:** Inject required-prefix gap and confirm refusal; safe pin remains protected
+- **Boundary:** validate invalid input or scope, or a declared unsupported capability, before effects. Assert the documented typed failure and no unacknowledged mutation or leaked resource/pin on the real caller path.
+- **Coverage:** tracked source and this companion appear together under the exact paths; build profile passes the Safe Rust gate and separately records runtime test evidence. If not yet implemented, do not present the design as passed.
+
+## Native physical open is not logical replay (R061)
+
+Conceptual OpenPhysical under the qualified root/lease and explicit D1C mode yields validated bootstrap/site identity, selected slot/manifest, reachable immutable members and bounded WAL scan source. It does not infer transaction outcome, apply rows, mint logical Ready, or choose a replacement mode. Report required unavailable/corrupt members as physical evidence; preserve bytes on refusal. A partial active suffix is not a qualified ordinary append path; hand off observations to recovery without silent truncation or salvage. Unrecognized required mode/flag denies before mutable repair. Fixture mode-2 declares unsupported required protected profile: no data-frame decode, unwrap, repair or writable fallback even if bytes would otherwise parse.
+
+## Exact physical projection and retirement (R080)
+
+Return selected root and exact role with physical verification disposition. Distinguish unreachable interrupted stage from a missing required object; valid old bytes cannot justify Ready or truncating WAL when a current required member is missing.
+
+## Implementation handoff R088
+
+[Build order and qualification evidence](../../../docs/implementation/419-r088-complete-file-implementation-handoff.md#storage). Interface names below are abstract design labels, not existing Rust symbols, encodings, or public ABI.
+
+OpenPhysical consumes admitted native root/lease and returns exact physical member observations without deciding normal service readiness. Verify bootstrap mode, selected descriptor and immutable closure first, then report observed active-prefix limits to the owning recovery coordinator. Preserve bytes and protected pins on ambiguous selected authority. Fixture unreadable required member of selected newer root does not authorize fallback to an older readable slot or automatic truncate.
+
+## Paired interface R089 · S01
+
+[Integration rule S01](../../../docs/implementation/420-r089-paired-interface-consistency-review.md#s01) · [Counterpart](../../../crates/samueldb-recovery/src/analysis.contract.md).
+
+S01 producer to recovery/src/analysis: OpenPhysical provides the exact selected descriptor, qualified root/fence, scoped member facts and protected read handles, not interpreted transaction decisions. Transfer or retain counted dependencies until analysis accepts ownership; on failed handoff drain private readers without unpinning required authority. Fixture newer established descriptor with unreadable outcome object produces exact missing-member evidence, never the old readable manifest as an alternate input.
+
+## Implementation acceptance R096-STORAGE-11
+
+[Evidence protocol and card register](../../../docs/implementation/427-r096-negative-controls-and-acceptance.md#storage). This card is proposed; implementation and runtime observation remain unverified.
+
+Gate PHYSICAL-CLOSE-READ-ONLY: selected root has valid immutable members but required active suffix position cannot be proved under qualified provider after restart. OpenPhysical reports exact observed prefix and uncertain scope without mutating files or returning logical Ready. Control verifies the qualified physical source and passes it to recovery; even control does not claim replay. Drain unsuccessful private inspections while preserving required root/member pins.
+
+## End-to-end schedule R098-S03-2
+
+[Implementation schedule S03](../../../docs/implementation/429-r098-end-to-end-implementation-schedules.md#s03) · [Step 1](../../../crates/samueldb-storage-native/src/manifest.contract.md#end-to-end-schedule-r098-s03-1) · [Step 3](../../../crates/samueldb-recovery/src/analysis.contract.md#end-to-end-schedule-r098-s03-3). Documentary acceptance only; not executed.
+
+S03 physical inspection, phase 2: accept selected g+1 and currently qualified physical handle; test same missing g+1 member plus unrelated healthy unpublished copy at another identity. Return physical damage bound to missing expected member, not a substitute or Ready. Control exact g+1 members can hand off verified role/extent observations; avoid mutating source files and hold dependencies through owner handoff.
+
+## Implementation sign-off evidence R106
+
+[Evidence collection and review](../../../docs/implementation/437-r106-implementation-signoff-evidence-wave-four.md#keep-the-oracle-independent). Design only; NotRun.
+
+Design sign-off NotRun: synthetic D1C OpenPhysical target records independently selected descriptor, required physical member set and observed active-prefix boundaries separately from logical replay readiness. Delete one required member from newer authority and provide readable old copy; scoped damage only, no ownership fallback, truncation or Ready. Bound inspection resource use and keep selected-root requirements protected until owner-controlled resolution.
+
+## Build prerequisites and handoff R110
+
+[Module dependency and integration rules](../../../docs/implementation/441-r110-module-prerequisites-and-build-handoffs-round-three.md#build-in-dependency-order). Design only; NotRun.
+
+Build handoff: use scoped native bootstrap, selected manifest and qualified physical member providers to inspect exact required closure and report structural observations via storage-api. Recovery crate consumes the handoff later; native side does not import it or decide application, logical replay or service readiness. Missing required newest member or unknown suffix remains damage/uncertainty and cannot select old readable roots or authorize automatic truncate.
+
+## Failure decisions R114
+
+[Effect, cleanup and retry rules](../../../docs/implementation/445-r114-failure-decisions-round-three.md#decide-from-evidence). Design only; NotRun.
+
+Failure decision: qualified physical open may report exact verified members and anchored observations, not logical application or global Ready. Newer selected descriptor missing required object isolates that scope even with readable predecessor. Report incomplete active suffix without truncating; drain private read buffers and preserve required ownership proof. Recovery owner controls any repair/reopen, no alternate filename or inferred log rollback.
+
+## Master clause reconciliation R118 M12-013
+
+[Pinned master clause M12-013](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L623-L623) · [Reconciliation register](../../../docs/implementation/449-r118-pinned-master-clause-reconciliation-round-two.md#m12-013). Reviewed-partial; design only, runtime NotRun.
+
+Physical reopen reports missing selected member with exact expected role and immutable reference separately from a healthy object found at the same relative location. Recovery must receive selected identity plus structural observation, not discovery order or inferred logical outcome. This trace lets the owner distinguish damaged anchored history from harmless unused stages without scanning names as candidate authorities. No independent replay or repair grant.
+
+## Release qualification relevance R123
+
+[Named release boundaries](../../../docs/implementation/454-r123-profile-blockers-and-release-evidence.md#named-release-boundaries). Design only; runtime NotRun.
+
+Release relevance: local mode-2 D1C physically selected root and required exact members permit bounded OpenPhysical observation only; logical readiness requires separately qualified replay/application and owner activation. Higher established root damage blocks writable/open release without selecting older readable layout. Preserve observed identities and pending suffix, and requalify exact current authority through recovery; no automatic truncate.
+
+## Dependency and authority boundary R126
+
+[Scoped implementation decision](../../../docs/implementation/457-r126-complete-release-index-and-dependency-boundaries.md#dependency-and-authority). Design only; runtime NotRun.
+
+Dependency boundary: obtain physical root/member observations from owned native code through qualified platform/security and storage-api scope. Export physical availability to the consuming recovery owner; no import of recovery, transaction or WAL logical replay internals back into native. Unreadable required current member is scoped damage, not authority to discard uncertain history, apply rows or select an older root.
+
+## Implementation evidence packet R133
+
+[Evidence and remaining work](../../../docs/implementation/464-r133-evidence-coverage-and-remaining-work.md#review-and-acceptance). Planned validation: **NotRun**.
+
+Worksheet PHYSICAL-NEWER-DAMAGED-CURRENT, NotRun: independently establish higher required D1C authority and remove one required role while old predecessor remains readable. Physical OpenPhysical must report exact selected damaged scope and bounded diagnostics, no Ready or mutation/truncation. Reviewer retains authority ordering and actual reads plus before/after source hash; complete structural control may proceed to separate logical recovery, never imply outcome.
+
+
+## MSDS migration and readiness
+
+The original contract below the metadata is preserved without rewriting its clauses. These are candidate evidence locations in the preserved Revision 145 body (line numbers start at its first line), not coverage certification. A heading or literal term alone does not establish a guarantee. Parent references retain their existing scope; no approval or precedence is inferred.
+
+| Coverage area | Existing evidence location | Review state |
+|---|---|---|
+| Metadata | yaml front matter | Metadata recorded; not D4 |
+| Purpose | L9: Inputs, outputs and ownership | Review section |
+| Ownership | L9: Inputs, outputs and ownership | Review section |
+| Does not own | L91: Dependency and authority boundary R126 | Review section |
+| Requirements | L14: Behavior and invariants | Review section |
+| Invariants | L14: Behavior and invariants | Review section |
+| Dependencies | L67: Build prerequisites and handoff R110 | Review section |
+| Data model | L12: literal candidate | Review context |
+| Interfaces | L9: Inputs, outputs and ownership | Review section |
+| Behaviour | L14: Behavior and invariants | Review section |
+| Integration | L37: Implementation handoff R088 | Review section |
+| Concurrency | L12: literal candidate | Review context |
+| Scalability | L31: literal candidate | Review context |
+| Determinism | L101: literal candidate | Review context |
+| Resource safety | L19: Failure and safety | Review section |
+| Security | L19: Failure and safety | Review section |
+| Errors | L19: Failure and safety | Review section |
+| Recovery | L1: Rust contract: crates/samueldb-storage-native/src/recovery.rs | Review section |
+| Serialization | L31: literal candidate | Review context |
+| Compatibility | L85: Release qualification relevance R123 | Review section |
+| Observability | L61: Implementation sign-off evidence R106 | Review section |
+| Testing | L24: Observable acceptance | Review section |
+| Acceptance criteria | L24: Observable acceptance | Review section |
+| Traceability | L6: literal candidate | Review context |
+| Implementation readiness | MSDS coverage and readiness | Metadata recorded; not D4 |
+
+### Stable trace identifiers
+
+These are initial stable identifiers for existing requirement groups, normative lines and test/evidence groups. The IDs identify the existing text, not newly invented semantics. A requirement-to-test mapping is **not certified** until the named owner verifies exact fixtures and negative controls. Preserve IDs on later renames or edits; allocate a fresh ID only for a genuinely new clause.
+
+| ID | Original body line | Kind |
+|---|---:|---|
+| REQ-BB8BACD01E118A83905F-9E73E878F3 | 14 | requirement_group |
+| REQ-BB8BACD01E118A83905F-53D0C7ED15 | 19 | requirement_group |
+| TEST-BB8BACD01E118A83905F-2B1D6194EB | 24 | evidence_group |
+| TEST-BB8BACD01E118A83905F-1559B87472 | 61 | evidence_group |
+| TEST-BB8BACD01E118A83905F-988B5DEC8E | 97 | evidence_group |
+
+**Readiness:** migration and identity are checked; substantive dependency, interface, invariant and requirement-to-test review remains open. D4 is not granted by this migration. Existing release and runtime statuses remain unchanged; proposed tests remain NotRun.
+
+**Revision history:** MSDS schema 1.0.0 introduced in package Revision 146. The complete Revision 145 body remains intact; existing requirement identifiers and links retain their meaning.
+
+
+## Revision 151 — durable storage, WAL, checkpoint and recovery reconciliation
+
+This scoped owner refinement preserves earlier design clauses and authority, with no new format IDs or activated runtime. Interface labels are semantic handoffs, not a frozen Rust ABI.
+
+### Interface and authority
+
+Physical open/inspection consumes qualified selected manifest and live root/member pins, verifies exact required closure and active prefix observations; outputs scoped physical availability/damage only, not logical ReplayOutcome or Ready.
+
+Controlling and related design paths: [90-d1c-genesis-rotation-and-ack.md](../../../docs/implementation/90-d1c-genesis-rotation-and-ack.md) · [91-d1c-crash-evidence-matrix.md](../../../docs/implementation/91-d1c-crash-evidence-matrix.md) · [manifest.contract.md](manifest.contract.md).
+
+### Normative behaviour and paired verification
+
+**REQ-BB8BACD01E118A83905F-R151-01.** MUST report missing/corrupt/unsupported required selected members without interpreting older readable manifest as repair authority. Preserve original required history, source bytes and owner pins. Do not recreate bootstrap based on partial directory or infer complete set from decodable files.
+
+**TEST-BB8BACD01E118A83905F-R151-01 (NotRun; verifies REQ-BB8BACD01E118A83905F-R151-01).** Expose selected higher manifest requiring files A,B,C, remove B but retain complete old manifest and unlisted substitute B2; report missing B, before/after source hash same, ordinary service not Ready, no fallback or copied substitution (NotRun).
+
+**REQ-BB8BACD01E118A83905F-R151-02.** MUST distinguish readable active suffix/prefix from established durable persistence and logical terminal decisions; return anchored exact extent and uncertainty to recovery owner, no automatic in-place truncation, mutation replay or durable abort on local I/O failure.
+
+**TEST-BB8BACD01E118A83905F-R151-02 (NotRun; verifies REQ-BB8BACD01E118A83905F-R151-02).** Provide readable active prefix and incomplete/ambiguous trailing bytes with valid earlier records. Inspect reports prefix and remaining unresolved region, leaves bytes and pins intact; only recovery with verified required history/barriers can classify the suffix. Missing qualified file barrier never becomes durable outcome (NotRun).
+
+### Applicability and open decisions
+
+Native provider side physical diagnosis only; recovery and transaction own replay/readiness and outcomes; do not import them into native provider.
+
+**Open before D4:** Qualified recovery-open host/fence, exact member and prefix diagnostics, interrupted I/O and crash/source-hash fixture execution remain NotRun.
+
+**Revision history:** R151 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and paths retained.
+
+
+## Revision 161 — D1C-ID1 scoped durable module reconciliation
+
+Native recovery seam needs explicit provenance reporting for mode3 incomplete suffix and independent owner qualification. Clarification applies to the proposed synthetic D1C-ID1 profile only; no new formats or changes to mode1/2 or G1-V.
+
+Controlling design references: [64-store-bootstrap-and-authority-slots.md](../../../docs/implementation/64-store-bootstrap-and-authority-slots.md) · [66-manifest-and-checkpoint-payloads.md](../../../docs/implementation/66-manifest-and-checkpoint-payloads.md) · [89-d1c-safe-provider-and-fencing.md](../../../docs/implementation/89-d1c-safe-provider-and-fencing.md) · [90-d1c-genesis-rotation-and-ack.md](../../../docs/implementation/90-d1c-genesis-rotation-and-ack.md) · [91-d1c-crash-evidence-matrix.md](../../../docs/implementation/91-d1c-crash-evidence-matrix.md).
+
+**REQ-BB8BACD01E118A83905F-R161-01.** Native reopen MUST give the owning recovery coordinator exact selected scope/physical extent and required-member facts, precise first unresolved offset and independent barrier/reachability observations. It MUST NOT inspect live catalog IDs to derive H, qualify reservation burn, claim original abort, replace a required object, or truncate and resume after partial reserve; an older readable root needs full owner-proved continuation.
+
+**TEST-BB8BACD01E118A83905F-R161-01 (NotRun; verifies REQ-BB8BACD01E118A83905F-R161-01).** NotRun: A reachable mode3 file has a complete prior prefix and half reservation at boundary n; retain bytes and report exact uncertainty at n. Older root with equal current logical frontier but missing allocation evidence cannot be activated. No in-place repair exposed.
+
+This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 162 — B1-ID1/H1-ID1 exact read-only archive reconciliation
+
+Rev162 synthetic B1-ID1/H1-ID1 inspection only. Any read-only native recovery view MUST verify full input history privately but expose only the exact validated selector; never install CURRENT, take a write path, repair a source partial frame, or request writer resumption. No existing profile bytes, runtime selection or public format freeze change.
+
+Controlling design references: [79-d1c-restore-and-promotion.md](../../../docs/implementation/79-d1c-restore-and-promotion.md) · [95-d1c-h1-exact-target-restore.md](../../../docs/implementation/95-d1c-h1-exact-target-restore.md) · [409-r067-restore-governance-barrier.md](../../../docs/implementation/409-r067-restore-governance-barrier.md).
+
+**REQ-BB8BACD01E118A83905F-R162-01.** Any read-only native recovery view MUST verify full input history privately but expose only the exact validated selector; never install CURRENT, take a write path, repair a source partial frame, or request writer resumption.
+
+**TEST-BB8BACD01E118A83905F-R162-01 (NotRun; verifies REQ-BB8BACD01E118A83905F-R162-01).** Verify full history ending after selected reserve 02, with later 03 valid; result reports H=2 at exact cursor and no metadata about 03, and source remains unchanged.
+
+This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 163 — Protected storage, authority and durable identity reconciliation
+
+Protected restoration and ID1 retained evidence require separate authorities; unrelated successful restore, logical equality or payload authentication cannot qualify same-store activation. Current proposals do not activate any combined restore.
+
+Controlling design references: [66-manifest-and-checkpoint-payloads.md](../../../docs/implementation/66-manifest-and-checkpoint-payloads.md) · [168-p1r1-protected-object-format.md](../../../docs/implementation/168-p1r1-protected-object-format.md) · [214-p012-protected-wal-frontier.md](../../../docs/implementation/214-p012-protected-wal-frontier.md) · [354-r052-protected-custody-evidence.md](../../../docs/implementation/354-r052-protected-custody-evidence.md).
+
+**REQ-BB8BACD01E118A83905F-R163-01.** Recovery MUST withhold reader/writer activation and publication when requested combined scope has no approved cross-owner proof. Do not infer a successful retry, verified absence, or reusable allocation from an unverified suffix.
+
+**TEST-BB8BACD01E118A83905F-R163-01 (NotRun; verifies REQ-BB8BACD01E118A83905F-R163-01).** NotRun: Give synthetically successful historical protected restore plus valid-looking but incomplete ID1 reservation suffix. No promotion; leave prior recoverable history intact and unknown unresolved.
+
+This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.

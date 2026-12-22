@@ -1,0 +1,245 @@
+---
+document_id: "SDB-DOC-B021F52B0B885C5EC9E4"
+title: "Rust contract: crates/samueldb-encoding/src/canonical.rs"
+document_type: "implementation-contract"
+schema_version: "1.0.0"
+revision: 4
+package_revision: 161
+status: "draft"
+implementation_status: "not-started"
+component: "crates/samueldb-encoding/src/canonical.rs"
+contract_level: 4
+design_path: "crates/samueldb-encoding/src/canonical.contract.md"
+implementation_path: "crates/samueldb-encoding/src/canonical.rs"
+parent_contract: "docs/implementation/crates/encoding.md"
+parent_basis: "owner crate"
+dependencies: []
+dependency_status: "no independently approved direct dependency list asserted"
+requirement_ids: ["REQ-B021F52B0B885C5EC9E4-813FFB0E44","REQ-B021F52B0B885C5EC9E4-6D2BA34116","REQ-B021F52B0B885C5EC9E4-R148-01","REQ-B021F52B0B885C5EC9E4-R148-02","REQ-B021F52B0B885C5EC9E4-R158-01","REQ-B021F52B0B885C5EC9E4-R161-01"]
+test_ids: ["TEST-B021F52B0B885C5EC9E4-A2E94225D0","TEST-B021F52B0B885C5EC9E4-054E306228","TEST-B021F52B0B885C5EC9E4-FCECD3959D","TEST-B021F52B0B885C5EC9E4-R148-01","TEST-B021F52B0B885C5EC9E4-R148-02","TEST-B021F52B0B885C5EC9E4-R158-01","TEST-B021F52B0B885C5EC9E4-R161-01"]
+referenced_requirement_ids: ["F08","F09","F61","F64","P099"]
+prior_document_sha256: "8cf046ae7a1d8504ce7f0b03c8cf1e2a6656aa822418999674049ca624d02a24"
+source_revision: "Rev145"
+coverage_status: "R161 D1C-ID1 scoped module reconciliation; D4 design disposition separately recorded"
+maturity: "unassessed"
+runtime_evidence: "NotRun"
+prior_msds_document_sha256: "fe055e61e82de662a75f8aafe7dd42bb8bd107d4530e8e12e27451e15744bce2"
+paired_requirement_tests: [{"requirement":"REQ-B021F52B0B885C5EC9E4-R148-01","test":"TEST-B021F52B0B885C5EC9E4-R148-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R148-02","test":"TEST-B021F52B0B885C5EC9E4-R148-02","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R158-01","test":"TEST-B021F52B0B885C5EC9E4-R158-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R161-01","test":"TEST-B021F52B0B885C5EC9E4-R161-01","status":"NotRun"}]
+---
+
+# Rust contract: crates/samueldb-encoding/src/canonical.rs
+
+**Status:** proposed design; source not included. **Target type:** Owned internal module or façade.  
+**Source:** `crates/samueldb-encoding/src/canonical.rs` · **Owner:** [encoding authority](../../../docs/implementation/crates/encoding.md) · **Origin:** Pinned blueprint.  
+**Feature obligations:** [F08](../../../docs/implementation/features/F08.md), [F09](../../../docs/implementation/features/F09.md), [F61](../../../docs/implementation/features/F61.md), [F64](../../../docs/implementation/features/F64.md). [Inventory](../../../docs/implementation/RUST-CONTRACT-INDEX.md).
+
+## Inputs, outputs and ownership
+Typed candidate values or exact bytes under an admitted profile yield a canonical validation result suitable for digesting.
+
+This file operates inside the encoding boundary and does not create a parallel type, transaction, storage or policy authority. Public exposure must stay within the nominated feature and qualified profile; keep intermediate handles private. Dependencies are constrained to the owning crate/target contract. Do not infer runtime support from this file plan.
+
+## Behavior and invariants
+Require unique numeric forms and canonical map order without using locale normalization or treating canonical bytes as comparator order.
+
+Pin applicable scope/version/resource grants at admission; use checked ownership and explicit fallibility at the boundary. If this file represents a harness, assertion evidence applies to the official feature interface rather than duplicating implementation in test code.
+
+## Failure and safety
+Conflicting representations fail canonical validation instead of quietly changing identity in a committed reader.
+
+**Safe Rust only:** enforce [P-SAFE](../../../docs/implementation/52-safe-rust-and-contract-governance.md) for this file, its actual build target and dependency closure. No unsafe Rust, no native FFI or hidden linkage workaround. Use safe buffers, checked resource/size accounting and scope-safe outcomes. Profile remains disabled if requisite safety or runtime evidence is missing.
+
+## Observable acceptance
+- **Feature-specific:** Reject alternate encoded integer zero and a map whose repeated raw UTF-8 key would make hashing ambiguous.
+- **Boundary:** validate invalid input or scope, or a declared unsupported capability, before effects. Assert the documented typed failure and no unacknowledged mutation or leaked resource/pin on the real caller path.
+- **Coverage:** tracked source and this companion appear together under the exact paths; build profile passes the Safe Rust gate and separately records runtime test evidence. If not yet implemented, do not present the design as passed.
+
+## Canonical codec admission and publication (R081)
+
+Strict canonical validation is a predicate on received bytes under a named codec; do not normalize an accepted stored value to repair a bad encoding. Within CV1 exact tag identity is part of canonical identity; any authenticated semantic digest outside the codec must additionally bind its own domain and required descriptor context. Fixture: canonical Integer(1) and Decimal(1) differ, and a nonminimal Integer frame does not get the digest of normalized Integer(1).
+
+## P099 · Contract-level requirement audit (R083)
+
+Master clauses: [M11-001](../../../docs/implementation/414-r083-master-clause-contract-audit.md#m11-001), [M11-002](../../../docs/implementation/414-r083-master-clause-contract-audit.md#m11-002), [M11-015](../../../docs/implementation/414-r083-master-clause-contract-audit.md#m11-015), [M11-016](../../../docs/implementation/414-r083-master-clause-contract-audit.md#m11-016), [M11-018](../../../docs/implementation/414-r083-master-clause-contract-audit.md#m11-018), [M11-019](../../../docs/implementation/414-r083-master-clause-contract-audit.md#m11-019), [M11-020](../../../docs/implementation/414-r083-master-clause-contract-audit.md#m11-020), [M11-021](../../../docs/implementation/414-r083-master-clause-contract-audit.md#m11-021).
+
+Compare proposed canonical frames against independently generated byte fixtures across qualified targets and compiler versions; emit declared tag, shortest unsigned LEB128 and exact payload, never memory image or internal limb order. Fixture value −256 yields identical explicit integer bytes on different qualified host architectures; any native-layout shortcut that differs is excluded from qualification, not translated in committed decode.
+
+## Implementation handoff R085
+
+[Build order and qualification evidence](../../../docs/implementation/416-r085-first-implementation-handoff.md#num). Interface names below are abstract design labels, not existing Rust symbols, encodings, or public ABI.
+
+ConfirmCanonicalIdentity takes two exact frames in the same authorized type domain plus claimed comparison role. Use verified canonical bytes for identity; route ordering to the type comparator and never hash authority metadata away when a higher envelope requires it. Fixture CV1 length prefix would order z before aa but D1C Text keys order aa before z; equal numeric values in Integer and Decimal are not equal canonical identities.
+
+## Paired interface R090 · A02
+
+[Integration rule A02](../../../docs/implementation/421-r090-paired-interface-boundary-review.md#a02) · [Counterpart](../../../crates/samueldb-numeric/src/bigdecimal.contract.md).
+
+A02 ← crates/samueldb-numeric/src/bigdecimal.contract.md. VerifyCanonicalDecimalValue(receivedFrame,typedProfile,grant) checks exact canonical exponent/coefficient invariants on the original bytes before accepting identity, with separate comparators for query order. Fixture the qualified pair (123,−1) encodes one identity; incoming pair (1230,−2) rejects in strict decode even though an explicit constructor can make them mathematically equal.
+
+## Implementation acceptance R095-MODEL-07
+
+[Evidence protocol and card register](../../../docs/implementation/426-r095-implementation-acceptance-evidence-round-two.md#model). This card is proposed; implementation and runtime observation remain unverified.
+
+In qualified wider CV1 text-key map, keys 'aa' then 'b' are strict byte order irrespective of unequal length prefixes. Canonical map with values false and true is 09 0B 06 02 61 61 01 00 06 01 62 02 00. Reversing complete pairs preserves length but refuses strict canonical admission; temporary entries are dropped, and qualified G1-V scalar harness does not gain generic map decode.
+
+## End-to-end schedule R099-N02-3
+
+[Implementation schedule N02](../../../docs/implementation/430-r099-end-to-end-schedules-round-two.md#n02) · [Step 1](../../../crates/samueldb-numeric/src/bigdecimal.contract.md#end-to-end-schedule-r099-n02-1) · [Step 2](../../../crates/samueldb-numeric/src/comparison.contract.md#end-to-end-schedule-r099-n02-2). Documentary acceptance only; not executed.
+
+N02 role 3/3 · Evidence from canonical round-trip preserves original normalized pairs A and B and typed operation inputs; bytewise lexical order is not a substitute for N02 semantic Greater. Alternative unfolded coefficient representation of A rejects strict decoding even if mathematically equal; failed or interrupted comparison does not get a success digest by independently hashing valid operands.
+
+## Implementation sign-off evidence R105
+
+[Evidence collection and review](../../../docs/implementation/436-r105-implementation-signoff-evidence-wave-three.md#keep-the-oracle-independent). Design only; NotRun.
+
+Use R099-N02 pair A=(−125,7), independently listed minimal CV1 children and frame 04 08 03 02 02 7D 03 02 01 07. Establish exact byte equality and complete consumption against both canonical encode and strict receive paths. An alternative coefficient/exponent (−1250,6) must refuse even when it represents A mathematically; accepting normalized decoded output or treating byte order as numeric order blocks signoff.
+
+## Build prerequisites and handoff R109
+
+[Module dependency and integration rules](../../../docs/implementation/440-r109-module-prerequisites-and-build-handoffs-round-two.md#build-in-dependency-order). Design only; NotRun.
+
+Accept only declared canonical profile, exact span and independent typed/numeric evidence appropriate to strict validation. Verify unique normalized payload and framing as received before returning bytes or digest inputs to their scoped consumer; do not normalize untrusted persisted frames to manufacture canonicality. Missing format proof or inexact normalization work blocks canonical identity, and matching bytes alone do not establish comparator or mutation authority.
+
+## Failure decisions R113
+
+[Effect, cleanup and retry rules](../../../docs/implementation/444-r113-failure-decisions-round-two.md#decide-from-evidence). Design only; NotRun.
+
+A canonical frame may support exact typed identity within its qualified domain; a well-formed but noncanonical representation cannot be silently repaired in strict receive or committed-reader paths. Reject both alternate identity and unauthorized type before transferring canonical evidence, releasing temporary buffers. An explicit tolerant import remains a separate operation and its normalized output never validates the original stored representation.
+
+## Master clause reconciliation R119 M11-022
+
+[Pinned master clause M11-022](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L603-L603) · [Reconciliation register](../../../docs/implementation/450-r119-pinned-master-clause-reconciliation-round-three.md#m11-022). Reviewed-partial; design only, runtime NotRun.
+
+Canonical round-trip identity requires complete successful decode followed by re-encoding under the same typed edition, not byte digest comparison alone. For integer −256 verify exact CV1 03 03 02 01 00 and refusal of a redundant magnitude octet; a normalizer that rewrites invalid input into these bytes has not proven its original integrity. Bind higher-layer integrity/authorization proofs independently and do not use canonical bytes as numerical or collation order.
+
+## Release qualification relevance R123
+
+[Named release boundaries](../../../docs/implementation/454-r123-profile-blockers-and-release-evidence.md#named-release-boundaries). Design only; runtime NotRun.
+
+Independently qualified D1C persisted identity gate: strict accepted row/key frames must round-trip byte-for-byte within the exact mode and descriptor, without using bytes as numeric order or normalizing malformed persisted inputs. Do not admit candidate frame to replay or checkpoints when canonical proof is unavailable. Exit with synthetic cross-target canonical vectors and authorized durable identity/load controls under [d1c typed embedded profile](../../../docs/implementation/70-d1c-typed-embedded-profile.md) and [d1c rows keys and reads](../../../docs/implementation/73-d1c-rows-keys-and-reads.md); scalar G1-V evidence alone is not durable.
+
+## Dependency and authority boundary R128
+
+[Allowed edges and authority checks](../../../docs/implementation/459-r128-module-dependency-and-authority-round-three.md#review-the-edge-not-the-label). Design only; runtime NotRun.
+
+Encoding may use types/numeric to validate canonical meaning and resource/platform/error for bounded framing, but cannot pull schema or catalog into a canonical validator to locate an alternate descriptor. Receive the named authorized profile and exact immutable span from caller, then return canonical byte evidence only. Unknown mandatory semantics or failure to prove exact consumption stops handoff with no typed-value or ordered-key authority.
+
+## Implementation evidence packet R131
+
+[Packet instructions and review order](../../../docs/implementation/462-r131-first-build-evidence-packets.md#review-and-acceptance). Planned validation: **NotRun**.
+
+G1-V specimen V131-INT-CANON: Integer zero is 03 01 00, native mathematical zero; 03 02 00 00 must refuse strict input even if permissive constructor maps both to zero. Record independent fixture bytes, exact consumed extent and absence of retained value on alternate encoding. Canonical evidence cannot be repurposed as ordered key proof for all numeric/scalar tags or as durable provenance.
+
+## Large exact-number implementation contracts R140
+
+[Wide-number scope and evidence](../../../docs/implementation/471-r140-large-exact-number-implementation-contracts.md#ready-to-implement-reference-path). These are design obligations; target execution **NotRun**.
+
+### LN-ENC-001
+
+**Integer canonical sign.**
+
+- **Input and exact expected result:** G1-V candidate CV1 exact Integer 2^128 and -2^128 have 17-byte minimal big-endian magnitude (01 then 16 zero octets), framed as 03 12 then sign 01 or 02 followed by that magnitude. Leading additional magnitude zero is noncanonical, not same accepted value.
+- **Scope, failure and reviewer evidence:** Use separately constructed component bytes and exact Integer value oracle; reject sign/magnitude mismatch under scope and retain charged extent. Type identity is independent of sorting, D1C persistence or AP1 coverage.
+
+
+## MSDS migration and readiness
+
+The original contract below the metadata is preserved without rewriting its clauses. These are candidate evidence locations in the preserved Revision 145 body (line numbers start at its first line), not coverage certification. A heading or literal term alone does not establish a guarantee. Parent references retain their existing scope; no approval or precedence is inferred.
+
+| Coverage area | Existing evidence location | Review state |
+|---|---|---|
+| Metadata | yaml front matter | Metadata recorded; not D4 |
+| Purpose | L7: Inputs, outputs and ownership | Review section |
+| Ownership | L7: Inputs, outputs and ownership | Review section |
+| Does not own | L91: Dependency and authority boundary R128 | Review section |
+| Requirements | L12: Behavior and invariants | Review section |
+| Invariants | L12: Behavior and invariants | Review section |
+| Dependencies | L67: Build prerequisites and handoff R109 | Review section |
+| Data model | L8: literal candidate | Review context |
+| Interfaces | L7: Inputs, outputs and ownership | Review section |
+| Behaviour | L12: Behavior and invariants | Review section |
+| Integration | L37: Implementation handoff R085 | Review section |
+| Concurrency | L10: literal candidate | Review context |
+| Scalability | L95: literal candidate | Review context |
+| Determinism | L4: literal candidate | Review context |
+| Resource safety | L17: Failure and safety | Review section |
+| Security | L17: Failure and safety | Review section |
+| Errors | L17: Failure and safety | Review section |
+| Recovery | L73: Failure decisions R113 | Review section |
+| Serialization | L1: Rust contract: crates/samueldb-encoding/src/canonical.rs | Review section |
+| Compatibility | L85: Release qualification relevance R123 | Review section |
+| Observability | L61: Implementation sign-off evidence R105 | Review section |
+| Testing | L22: Observable acceptance | Review section |
+| Acceptance criteria | L22: Observable acceptance | Review section |
+| Traceability | L31: P099 · Contract-level requirement audit (R083) | Review section |
+| Implementation readiness | MSDS coverage and readiness | Metadata recorded; not D4 |
+
+### Stable trace identifiers
+
+These are initial stable identifiers for existing requirement groups, normative lines and test/evidence groups. The IDs identify the existing text, not newly invented semantics. A requirement-to-test mapping is **not certified** until the named owner verifies exact fixtures and negative controls. Preserve IDs on later renames or edits; allocate a fresh ID only for a genuinely new clause.
+
+| ID | Original body line | Kind |
+|---|---:|---|
+| REQ-B021F52B0B885C5EC9E4-813FFB0E44 | 12 | requirement_group |
+| REQ-B021F52B0B885C5EC9E4-6D2BA34116 | 17 | requirement_group |
+| TEST-B021F52B0B885C5EC9E4-A2E94225D0 | 22 | evidence_group |
+| TEST-B021F52B0B885C5EC9E4-054E306228 | 61 | evidence_group |
+| TEST-B021F52B0B885C5EC9E4-FCECD3959D | 97 | evidence_group |
+
+**Readiness:** migration and identity are checked; substantive dependency, interface, invariant and requirement-to-test review remains open. D4 is not granted by this migration. Existing release and runtime statuses remain unchanged; proposed tests remain NotRun.
+
+**Revision history:** MSDS schema 1.0.0 introduced in package Revision 146. The complete Revision 145 body remains intact; existing requirement identifiers and links retain their meaning.
+
+
+## Revision 148 — exact-value contract reconciliation
+
+This owner-local refinement preserves the previous contract and MSDS coverage audit. It adds scoped obligations without activating a new profile or issuing new format IDs. Interfaces below are semantic handoffs, not a frozen Rust ABI.
+
+### Interface and authority
+
+Strict canonical predicate over one authorized immutable byte extent and exact admitted codec/type role; returns validated canonical evidence, not normalized replacement or ordering. Domain-specific preimages and equality authority remain outside this module.
+
+Controlling and related design paths: [22-canonical-value-profile-draft.md](../../../docs/design/22-canonical-value-profile-draft.md) · [87-g1v-resources-errors-and-cv1.md](../../../docs/implementation/87-g1v-resources-errors-and-cv1.md) · [types.md](../../../docs/implementation/crates/types.md) · [numeric.md](../../../docs/implementation/crates/numeric.md) · [validation.contract.md](validation.contract.md).
+
+### Normative behaviour and paired verification
+
+**REQ-B021F52B0B885C5EC9E4-R148-01.** MUST validate bytes as received, using owning numeric/type semantic predicates and exact span consumption. A noncanonical but mathematically equivalent encoding has no valid strict identity or hash-input proof; explicit conversion/import is separate. Canonical typed identity includes its tag.
+
+**TEST-B021F52B0B885C5EC9E4-R148-01 (NotRun; verifies REQ-B021F52B0B885C5EC9E4-R148-01).** Validate integer 1 = 03 02 01 01 and decimal 1 = 04 07 03 02 01 01 03 01 00, distinct typed bytes even if an authorized numeric comparison equates values. Reject alternate integer zero 03 02 00 00 and do not return canonical zero digest, bytes or partial proof.
+
+**REQ-B021F52B0B885C5EC9E4-R148-02.** MUST preserve bytewise identity and raw UTF-8 distinctions without treating whole framed bytes as type comparator keys. Only the named wider map codec checks strictly increasing unique raw UTF-8 key bytes; G1-V scalar entry rejects map independent of well-formed shape.
+
+**TEST-B021F52B0B885C5EC9E4-R148-02 (NotRun; verifies REQ-B021F52B0B885C5EC9E4-R148-02).** Strict Text(é) = 06 02 C3 A9 and Text(e+combining acute) = 06 03 65 CC 81 remain distinct; ordering semantics delegated to types. Qualified wider map accepts 09 0B 06 01 61 02 00 06 02 62 62 00 00 but rejects reversed pair order; same canonical map still unsupported by G1-V.
+
+### Applicability and open decisions
+
+No persistence, commit, authorization decision or collation implementation. Hash owner binds named domain and descriptor/scope evidence; actual hash proof and semantic import distinct. Bounds and cancellation inherit current grant.
+
+**Open before D4:** Independent typed comparator and canonical golden corpus qualification remain required; no wider map/extension activation or new wire IDs.
+
+**Revision history:** R148 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 158 — G1-V semantic reconciliation
+
+For R148-02 acceptance distinguish request from delivered bytes: explicit wider-map required profile request is Unsupported before inspecting a frame; if exact G1-V scalar entry was correctly admitted and input then presents tag 09, it is InvalidValue after charged tag observation, no next byte read or canonical digest. Prior map example still separately qualified, unchanged bytes and raw comparator. This supersedes the word unsupported in the R148 scalar-frame fixture only.
+
+Controlling design references: [decoder.contract.md](decoder.contract.md) · [error_code.contract.md](../../samueldb-error/src/error_code.contract.md) · [87-g1v-resources-errors-and-cv1.md](../../../docs/implementation/87-g1v-resources-errors-and-cv1.md).
+
+**REQ-B021F52B0B885C5EC9E4-R158-01.** Canonical validator MUST retain the exact role-selected error distinction, never turn a prohibited frame tag into a request negotiation or digest.
+
+**TEST-B021F52B0B885C5EC9E4-R158-01 (NotRun; verifies REQ-B021F52B0B885C5EC9E4-R158-01).** NotRun — Supply canonical wider-map golden bytes to an admitted G1-V scalar validator: InvalidValue after tag 09, no digest or length read. Request explicit unsupported wider profile with same bytes: Unsupported before tag read.
+
+This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 161 — D1C-ID1 scoped durable module reconciliation
+
+Retain existing G1-V leaf role statuses. Candidate F1 outer kind and CV1 nested tag have separate places to reject. Canonical returns a borrowed checked value occurrence/range or owned charged result only through its bound role, never a durable record.
+
+Controlling design references: [63-g2-durable-format-profile.md](../../../docs/implementation/63-g2-durable-format-profile.md) · [65-wal-payload-and-chain-encoding.md](../../../docs/implementation/65-wal-payload-and-chain-encoding.md) · [70-d1c-typed-embedded-profile.md](../../../docs/implementation/70-d1c-typed-embedded-profile.md) · [format_version.contract.md](format_version.contract.md).
+
+**REQ-B021F52B0B885C5EC9E4-R161-01.** Unknown or unavailable durable profile/family MUST be refused before CV1. Within an admitted role, a prohibited CV1 tag MUST retain the leaf role’s documented invalid outcome, not trigger another profile or be relabeled successful structural frame verification.
+
+**TEST-B021F52B0B885C5EC9E4-R161-01 (NotRun; verifies REQ-B021F52B0B885C5EC9E4-R161-01).** NotRun: Send unknown outer kind with numeric-looking payload; verify no CV1 dispatch. Separately use valid outer candidate frame with invalid nested CV1 value: invalid nested encoding, not Unsupported profile and not a durable record.
+
+This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.

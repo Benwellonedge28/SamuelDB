@@ -1,0 +1,228 @@
+---
+document_id: "SDB-DOC-A04BFFB13C740138EE7C"
+title: "Rust contract: crates/samueldb-storage-native/src/lib.rs"
+document_type: "implementation-contract"
+schema_version: "1.0.0"
+revision: 4
+package_revision: 162
+status: "draft"
+implementation_status: "not-started"
+component: "crates/samueldb-storage-native/src/lib.rs"
+contract_level: 4
+design_path: "crates/samueldb-storage-native/src/lib.contract.md"
+implementation_path: "crates/samueldb-storage-native/src/lib.rs"
+parent_contract: "docs/implementation/crates/storage-native.md"
+parent_basis: "owner crate"
+dependencies: []
+dependency_status: "no independently approved direct dependency list asserted"
+requirement_ids: ["REQ-A04BFFB13C740138EE7C-813FFB0E44","REQ-A04BFFB13C740138EE7C-6D2BA34116","REQ-A04BFFB13C740138EE7C-R151-01","REQ-A04BFFB13C740138EE7C-R151-02"]
+test_ids: ["TEST-A04BFFB13C740138EE7C-A2E94225D0","TEST-A04BFFB13C740138EE7C-1559B87472","TEST-A04BFFB13C740138EE7C-988B5DEC8E","TEST-A04BFFB13C740138EE7C-R151-01","TEST-A04BFFB13C740138EE7C-R151-02"]
+referenced_requirement_ids: ["F09","F10","F22","P099"]
+prior_document_sha256: "0db3911eb77b492a32e0a4cd6b4482d9c64a626e3415b57eec025a322abfeabb"
+source_revision: "Rev145"
+coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped D4 disposition recorded separately"
+maturity: "unassessed"
+runtime_evidence: "NotRun"
+prior_msds_document_sha256: "2e1b0d6ed108f3745ebba3e9a98b55546109fdde35bf339600adcb5ce6e9c88f"
+paired_requirement_tests: [{"requirement":"REQ-A04BFFB13C740138EE7C-R151-01","test":"TEST-A04BFFB13C740138EE7C-R151-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R151-02","test":"TEST-A04BFFB13C740138EE7C-R151-02","status":"NotRun"}]
+---
+
+# Rust contract: crates/samueldb-storage-native/src/lib.rs
+
+**Status:** proposed design; source not included. **Target type:** Owned internal module or façade.  
+**Source:** `crates/samueldb-storage-native/src/lib.rs` · **Owner:** [storage-native authority](../../../docs/implementation/crates/storage-native.md) · **Origin:** Pinned blueprint.  
+**Feature obligations:** [F09](../../../docs/implementation/features/F09.md), [F10](../../../docs/implementation/features/F10.md), [F22](../../../docs/implementation/features/F22.md). [Inventory](../../../docs/implementation/RUST-CONTRACT-INDEX.md).
+
+## Inputs, outputs and ownership
+Consume owning crate configuration, typed module outputs and feature flags → documented Rust façade or namespace; no runtime side effects on import.
+
+This file operates inside the storage-native boundary and does not create a parallel type, transaction, storage or policy authority. Public exposure must stay within the nominated feature and qualified profile; keep intermediate handles private. Dependencies are constrained to the owning crate/target contract. Do not infer runtime support from this file plan.
+
+## Behavior and invariants
+Expose only owned stable surface for storage-native; bind declared sibling modules (allocator, checksum, file, free_space, io, manifest, page, page_id, recovery, segment), keep private validators and providers out of public re-exports; use allowlisted feature configuration.
+
+Pin applicable scope/version/resource grants at admission; use checked ownership and explicit fallibility at the boundary. If this file represents a harness, assertion evidence applies to the official feature interface rather than duplicating implementation in test code.
+
+## Failure and safety
+Unknown/unqualified feature reports Unsupported; no foreign ABI, hidden I/O, broad re-export or implicit runtime capability.
+
+**Safe Rust only:** enforce [P-SAFE](../../../docs/implementation/52-safe-rust-and-contract-governance.md) for this file, its actual build target and dependency closure. No unsafe Rust, no native FFI or hidden linkage workaround. Use safe buffers, checked resource/size accounting and scope-safe outcomes. Profile remains disabled if requisite safety or runtime evidence is missing.
+
+## Observable acceptance
+- **Feature-specific:** Compile minimal and eligible feature sets, verify intended exports against contract, and ensure unsupported providers do not become live by importing façade.
+- **Boundary:** validate invalid input or scope, or a declared unsupported capability, before effects. Assert the documented typed failure and no unacknowledged mutation or leaked resource/pin on the real caller path.
+- **Coverage:** tracked source and this companion appear together under the exact paths; build profile passes the Safe Rust gate and separately records runtime test evidence. If not yet implemented, do not present the design as passed.
+
+## Provider façades preserve proof and format boundaries (R082)
+
+Expose native physical open and declared layout descriptors separately from logical replay and service readiness. A native handle reports facts about the qualified root and immutable members; do not re-export raw mutable file handles, key material or unchecked publication helpers. A build selecting native storage must neither promote protected writable mode nor provide a path around explicit recovery verification by importing the façade.
+
+## P099 · Contract-level requirement audit (R084)
+
+Master clauses: [M04-004](../../../docs/implementation/415-r084-master-authority-and-boundary-audit.md#m04-004), [M06-010](../../../docs/implementation/415-r084-master-authority-and-boundary-audit.md#m06-010), [M56-012](../../../docs/implementation/415-r084-master-authority-and-boundary-audit.md#m56-012), [M56-020](../../../docs/implementation/415-r084-master-authority-and-boundary-audit.md#m56-020), [M57-021](../../../docs/implementation/415-r084-master-authority-and-boundary-audit.md#m57-021).
+
+Arrange durable native storage, manifest authority and recovery as independent evidence producers cooperating within a named profile. A read of the last valid object without evidence of the qualified barrier and winning manifest cannot claim durable success. Test process restart from stable previously committed media and compare both exact rows and original scoped receipts to a separate oracle.
+
+## Implementation handoff R088
+
+[Build order and qualification evidence](../../../docs/implementation/419-r088-complete-file-implementation-handoff.md#storage). Interface names below are abstract design labels, not existing Rust symbols, encodings, or public ABI.
+
+Expose native physical open separately from logical replay; mutable file paths, raw trust or unsigned descriptors cannot configure a new ordinary writer. Apply profile gate before returning native handles and unwind optimistic private opens on failure. Fixture verified native layout with unqualified logical replay/profile still has no writable Ready. Import does not create a store or activate P1R1.
+
+## Paired interface R092 · P05
+
+[Integration rule P05](../../../docs/implementation/423-r092-paired-admission-and-retirement-review.md#p05) · [Counterpart](../../../crates/samueldb-storage-native/src/allocator.contract.md).
+
+P05 consumer/encapsulation counterpart for storage-native/src/allocator: expose native operations and qualified descriptor references while keeping mutable allocation leases internal to owned staging. Check authority and exact state before transfer; cleanup only after isolation/no-surviving-owner evidence, never from a feasible capacity estimate. Fixture publicly supplied matching offsets/length do not recreate an allocator lease or expose writer readiness; unresolved publication remains charged.
+
+## Implementation acceptance R097-STORAGE-20
+
+[Evidence protocol and card register](../../../docs/implementation/428-r097-complete-acceptance-inventory.md#storage). This card is proposed; implementation and runtime observation remain unverified.
+
+Gate PHYSICAL-OPEN-NO-LOGICAL-BOOTSTRAP: open valid qualified native root, retain exact structural member observations, then inject missing recovery-required authority outside physical façade. Physical handle may describe exact scope but cannot produce ordinary Ready. Preserve required pins for owning recovery while draining failed caller inspection resources. Valid owner-driven acceptance follows separately; importing façade or receiving native file capability cannot enable protected writable mode.
+
+## End-to-end schedule R101-S05-1
+
+[Implementation schedule S05](../../../docs/implementation/432-r101-end-to-end-schedules-round-four.md#s05) · [Step 2](../../../crates/samueldb-storage-native/src/page.contract.md#end-to-end-schedule-r101-s05-2) · [Step 3](../../../crates/samueldb-recovery/src/scrub.contract.md#end-to-end-schedule-r101-s05-3). Documentary acceptance only; not executed.
+
+S05 physical qualification, phase 1: open existing native qualified scope with independent manifest/physical route, obtaining narrow structural observations and no logical readiness. Inject loss of physical source continuity while trying to reopen; retain exact selected identity and report failed physical observation, not fallback to another root. Close refused handles while preserving specific member proof dependencies held by owner.
+
+## Implementation sign-off evidence R106
+
+[Evidence collection and review](../../../docs/implementation/437-r106-implementation-signoff-evidence-wave-four.md#keep-the-oracle-independent). Design only; NotRun.
+
+Design sign-off NotRun: for synthetic D1C native physical façade, trace exact root/open, verified structural objects and subsequent recovery-owner handoff separately. Independent fault leaves all layout bytes readable but omits qualified replay authority; physical inspection can report facts, not ordinary writable Ready. Library import, raw file exposure or fallback to prior readable authority is no-go. Dispose only private refused handles after drain.
+
+## Build prerequisites and handoff R111
+
+[Module dependency and integration rules](../../../docs/implementation/442-r111-module-prerequisites-and-build-handoffs-round-four.md#build-in-dependency-order). Design only; NotRun.
+
+Build handoff: build native physical port against storage-api, encoding, qualified platform/security evidence and scoped resources; expose descriptors and owner-qualified native handles after bootstrap and immutable-member checks, not logical recovery or provider replacement. Qualified D1C open facts cross into composing/recovery scope later, never through a dependency on recovery. Unsupported required protected profile or incomplete authority leaves native inspection isolated.
+
+## Failure decisions R115
+
+[Effect, cleanup and retry rules](../../../docs/implementation/446-r115-failure-decisions-round-four.md#decide-from-evidence). Design only; NotRun.
+
+Use exact scoped provider capability and current opened store evidence before returning the native storage port. A missing parent barrier, wrong store identity or unresolved native recovery does not qualify Ready, and must not silently select memory or a replacement store. Release request-local candidate resources; keep owner evidence and restore eligibility only by separately verifying the same intended profile and store.
+
+## Master clause reconciliation R119 M12-002
+
+[Pinned master clause M12-002](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L609-L609) · [Reconciliation register](../../../docs/implementation/450-r119-pinned-master-clause-reconciliation-round-three.md#m12-002). Reviewed-partial; design only, runtime NotRun.
+
+A pluggable media adapter may provide authorized byte storage and its qualified primitive facts, but may not decide SamuelDB's manifest winner, identify authoritative logical outcomes or overwrite expected custody. When comparing provider answers, selected object identity and ancestry stay rooted in SamuelDB's owner evidence. An adapter's own row-store transaction outcome is not substitutable as a scoped native-store authority decision.
+
+## Release qualification relevance R125
+
+[Named release boundaries](../../../docs/implementation/456-r125-profile-blockers-and-release-evidence-round-four.md#named-release-boundaries). Design only; runtime NotRun.
+
+Release relevance: synthetic local D1C native façade admits physical open only after trusted scope, counterparty provider qualifications and exact selected-root requirements, without logical READY or protected writable grant. Missing required current member or unsupported guarantees keeps ordinary use disabled. Requalify same selected authority through verified structural handoff and separate owning replay/admission; importing native library never creates store.
+
+## Dependency and authority boundary R129
+
+[Allowed edges and authority checks](../../../docs/implementation/460-r129-module-dependency-and-authority-round-four.md#review-the-edge-not-the-label). Design only; runtime NotRun.
+
+Dependency boundary: public native façade uses only approved storage-api, encoding, platform, security, resource and error interfaces for scoped physical open and publication facts. Do not export recovery-ready or active transaction handles or add dependencies on recovery, backup or concrete product runtime. Unsupported protected/native mode or member damage leaves ordinary use isolated pending owner qualification.
+
+## Implementation evidence packet R133
+
+[Evidence and remaining work](../../../docs/implementation/464-r133-evidence-coverage-and-remaining-work.md#review-and-acceptance). Planned validation: **NotRun**.
+
+Worksheet PHYSICAL-FACADE-NOT-RECOVERY, NotRun: qualified local synthetic D1C physical open succeeds in exact structural scope while required logical recovery authority is withheld. Independent owner trace allows physical observations, never ordinary writer admission or old-root fallback. Reviewer checks public handle/proof separation, no raw mutable access and scoped cleanup. Fully qualified control still has separate logical replay/owner activation.
+
+
+## MSDS migration and readiness
+
+The original contract below the metadata is preserved without rewriting its clauses. These are candidate evidence locations in the preserved Revision 145 body (line numbers start at its first line), not coverage certification. A heading or literal term alone does not establish a guarantee. Parent references retain their existing scope; no approval or precedence is inferred.
+
+| Coverage area | Existing evidence location | Review state |
+|---|---|---|
+| Metadata | yaml front matter | Metadata recorded; not D4 |
+| Purpose | L7: Inputs, outputs and ownership | Review section |
+| Ownership | L7: Inputs, outputs and ownership | Review section |
+| Does not own | L91: Dependency and authority boundary R129 | Review section |
+| Requirements | L12: Behavior and invariants | Review section |
+| Invariants | L12: Behavior and invariants | Review section |
+| Dependencies | L67: Build prerequisites and handoff R111 | Review section |
+| Data model | L8: literal candidate | Review context |
+| Interfaces | L7: Inputs, outputs and ownership | Review section |
+| Behaviour | L12: Behavior and invariants | Review section |
+| Integration | L37: Implementation handoff R088 | Review section |
+| Concurrency | L10: literal candidate | Review context |
+| Scalability | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Determinism | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Resource safety | L17: Failure and safety | Review section |
+| Security | L17: Failure and safety | Review section |
+| Errors | L17: Failure and safety | Review section |
+| Recovery | L73: Failure decisions R115 | Review section |
+| Serialization | L27: Provider façades preserve proof and format boundaries (R082) | Review section |
+| Compatibility | L85: Release qualification relevance R125 | Review section |
+| Observability | L61: Implementation sign-off evidence R106 | Review section |
+| Testing | L22: Observable acceptance | Review section |
+| Acceptance criteria | L22: Observable acceptance | Review section |
+| Traceability | L31: P099 · Contract-level requirement audit (R084) | Review section |
+| Implementation readiness | MSDS coverage and readiness | Metadata recorded; not D4 |
+
+### Stable trace identifiers
+
+These are initial stable identifiers for existing requirement groups, normative lines and test/evidence groups. The IDs identify the existing text, not newly invented semantics. A requirement-to-test mapping is **not certified** until the named owner verifies exact fixtures and negative controls. Preserve IDs on later renames or edits; allocate a fresh ID only for a genuinely new clause.
+
+| ID | Original body line | Kind |
+|---|---:|---|
+| REQ-A04BFFB13C740138EE7C-813FFB0E44 | 12 | requirement_group |
+| REQ-A04BFFB13C740138EE7C-6D2BA34116 | 17 | requirement_group |
+| TEST-A04BFFB13C740138EE7C-A2E94225D0 | 22 | evidence_group |
+| TEST-A04BFFB13C740138EE7C-1559B87472 | 61 | evidence_group |
+| TEST-A04BFFB13C740138EE7C-988B5DEC8E | 97 | evidence_group |
+
+**Readiness:** migration and identity are checked; substantive dependency, interface, invariant and requirement-to-test review remains open. D4 is not granted by this migration. Existing release and runtime statuses remain unchanged; proposed tests remain NotRun.
+
+**Revision history:** MSDS schema 1.0.0 introduced in package Revision 146. The complete Revision 145 body remains intact; existing requirement identifiers and links retain their meaning.
+
+
+## Revision 151 — durable storage, WAL, checkpoint and recovery reconciliation
+
+This scoped owner refinement preserves earlier design clauses and authority, with no new format IDs or activated runtime. Interface labels are semantic handoffs, not a frozen Rust ABI.
+
+### Interface and authority
+
+Narrow native facade exposing only declared physical store/member/open/verification surfaces via reviewed storage-api, encoding, platform, security, resource and error interfaces; no logical replay or writable Ready authority.
+
+Controlling and related design paths: [storage-native.md](../../../docs/implementation/crates/storage-native.md) · [89-d1c-safe-provider-and-fencing.md](../../../docs/implementation/89-d1c-safe-provider-and-fencing.md) · [168-p1r1-protected-object-format.md](../../../docs/implementation/168-p1r1-protected-object-format.md).
+
+### Normative behaviour and paired verification
+
+**REQ-A04BFFB13C740138EE7C-R151-01.** MUST gate native capabilities and verified injected provider/root/fence before any mutable handle or ordinary open; never activate storage merely by facade import, raw path, layout proof or unsupported durable/protected request.
+
+**TEST-A04BFFB13C740138EE7C-R151-01 (NotRun; verifies REQ-A04BFFB13C740138EE7C-R151-01).** Import facade under minimal G1-V, observe no native file opens; require durable native with stale provider tuple and assert no Ready or writer; no memory/plaintext fallback (NotRun).
+
+**REQ-A04BFFB13C740138EE7C-R151-02.** MUST preserve private provider/member validation and explicit qualified outcomes; expose physical closure/barriers only to owning coordinator. Do not re-export transaction/recovery authority or silently activate P1R1 reads/writes from a native feature.
+
+**TEST-A04BFFB13C740138EE7C-R151-02 (NotRun; verifies REQ-A04BFFB13C740138EE7C-R151-02).** Compile-check selected public surfaces once source exists; attempt direct recovery-ready mutation via native facade fails. Native physical open with verified members but missing logical recovery proof remains ordinary-service unavailable; private candidate buffers release (NotRun).
+
+### Applicability and open decisions
+
+Native only; separate memory baseline, no SQL/catalog/policy/transaction ownership; no protected write activation.
+
+**Open before D4:** Exact public Rust surface, build profile activation and reviewed platform/security provider evidence remain open.
+
+**Revision history:** R151 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and paths retained.
+
+
+## Revision 160 — D1C-ID1 durable identity candidate reconciliation
+
+### Rev160 D1C-ID1 planned module admission register
+
+The exact scoped mode3 library source module set (relative to src, all existing paths) is: `allocator.rs`, `checksum.rs`, `file.rs`, `io.rs`, `lib.rs`, `manifest.rs`, `recovery.rs`, `segment.rs`. Exclude from this cell: `free_space.rs`, `page.rs`, `page_id.rs`, `protected_frame.rs`. Role: Plain native immutable object, checked physical allocation/extent, checksum, same-parent descriptor publication, verified availability, segment and physical recovery diagnostics; no page tree/protected formats, free-space reuse or logical redo. The listed module presence specifies only this branch; optional sibling branches stay cfg-excluded. Existing G1-V register, if present, remains unchanged. Actual selected import/export graph, feature closure and source compilation are NotRun. No new source or directory path.
+
+Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [allocator.contract.md](allocator.contract.md) · [checksum.contract.md](checksum.contract.md) · [file.contract.md](file.contract.md) · [io.contract.md](io.contract.md) · [manifest.contract.md](manifest.contract.md) · [recovery.contract.md](recovery.contract.md) · [segment.contract.md](segment.contract.md).
+
+This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 162 — B1-ID1/H1-ID1 exact read-only archive reconciliation
+
+Archive-id1 selects the same eight native source modules and excludes page/page_id/free_space/protected_frame. In shared file/io/manifest/recovery/allocator/segment boundaries, source member descriptors are immutable pinned read extents and destination is separately authorized private archive staging or read-only verification scratch, never a copied writable native root. Native implements the abstract archive physical read/write-staging/namespace/file barrier role via existing storage-api. Verify exact trusted exclusive destination directory custody and absent target under that gate before same-parent rename; if no proof or target exists, refuse without overwrite. No native business H/receipt proof, recovery coordinator import, activation of writer from archive, arbitrary source path or destructive reclaim.
+
+Controlling design references: [file.contract.md](file.contract.md) · [io.contract.md](io.contract.md) · [lib.contract.md](../../samueldb-storage-api/src/lib.contract.md) · [archive.contract.md](../../samueldb-backup/src/archive.contract.md).
+
+This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.

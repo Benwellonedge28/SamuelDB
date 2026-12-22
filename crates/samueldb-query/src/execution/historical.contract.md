@@ -1,0 +1,206 @@
+---
+document_id: "SDB-DOC-165F4CE905AF5D976A56"
+title: "Contract: crates/samueldb-query/src/execution/historical.rs"
+document_type: "implementation-contract"
+schema_version: "1.0.0"
+revision: 3
+package_revision: 153
+status: "draft"
+implementation_status: "not-started"
+component: "crates/samueldb-query/src/execution/historical.rs"
+contract_level: 4
+design_path: "crates/samueldb-query/src/execution/historical.contract.md"
+implementation_path: "crates/samueldb-query/src/execution/historical.rs"
+parent_contract: "docs/implementation/crates/query.md"
+parent_basis: "owner crate"
+dependencies: []
+dependency_status: "no independently approved direct dependency list asserted"
+requirement_ids: ["REQ-165F4CE905AF5D976A56-R153-01","REQ-165F4CE905AF5D976A56-R153-02"]
+test_ids: ["TEST-165F4CE905AF5D976A56-F7A86C685F","TEST-165F4CE905AF5D976A56-5396811B67","TEST-165F4CE905AF5D976A56-0DE88809FB","TEST-165F4CE905AF5D976A56-R153-01","TEST-165F4CE905AF5D976A56-R153-02"]
+referenced_requirement_ids: []
+prior_document_sha256: "ab4de2c9adb30b7c25c4b802a2979b4f52a466e8d1e2226702c786fafeecc24d"
+source_revision: "Rev145"
+coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+maturity: "unassessed"
+runtime_evidence: "NotRun"
+prior_msds_document_sha256: "0cc05c190f7c6b393dd54e2ff94b2643ecec73825ccec8278fcfdf30959f2c48"
+coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-165F4CE905AF5D976A56-0DE88809FB"],"verification":["TEST-165F4CE905AF5D976A56-0DE88809FB"]}}
+paired_requirement_tests: [{"requirement":"REQ-165F4CE905AF5D976A56-R153-01","test":"TEST-165F4CE905AF5D976A56-R153-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R153-02","test":"TEST-165F4CE905AF5D976A56-R153-02","status":"NotRun"}]
+---
+
+# Contract: crates/samueldb-query/src/execution/historical.rs
+
+**Proposed Safe Rust source; design only.** Owner: query. [SDL-T1 profile](../../../../docs/implementation/116-sdl-t1-historical-query-profile.md) · [Safe Rust](../../../../docs/implementation/52-safe-rust-and-contract-governance.md).
+
+## Responsibility
+Bind SELECT against a sealed injected read-only history view. Preserve historical catalog/types, current authorization and exact authorized cutoff.
+
+## Acceptance
+Unavailable HistorySource, mismatched cursor, rights revocation or budget failure releases pins and returns no rows; no provider/backup runtime dependency.
+
+## Query semantics and completion (R080)
+
+Bind a verified typed historical coordinate; COMMIT and TERMINAL are distinct. A later abort that leaves data unchanged cannot move a pinned COMMIT cut to its later terminal coordinate; missing evidence never substitutes latest.
+
+## Implementation handoff R087
+
+[Build order and qualification evidence](../../../../docs/implementation/418-r087-portability-operations-implementation-handoff.md#query). Interface names below are abstract design labels, not existing Rust symbols, encodings, or public ABI.
+
+Input AuthorizedHistoryView and typed CutSelector; output single bounded read with evidence for that exact cut. Verify selector scope/coverage before binding historic schema, keep present publication authorization, and release history pins after sealing or refusal. Fixture: a later abort at commit position 2 does not change CommitThrough(2); a typed cursor from another archive cannot silently fall back to latest.
+
+## Paired interface R093 · Q17
+
+[Integration rule Q17](../../../../docs/implementation/424-r093-complete-cross-module-handoff.md#q17) · [Counterpart](../../../../crates/languages/samueldb-language-api/src/surface/temporal.contract.md).
+
+Q17 consumer of bound temporal target and independent history evidence. Resolve selector against authenticated extent, preserve exact authorized cut and current policy through publication, and release view pins on refusal. Fixture: exact terminal target can distinguish same-data-cut history outcomes; malformed/expired selector never defaults to latest or nearest history.
+
+## Implementation acceptance R094-QUERY-18
+
+[Evidence protocol and card register](../../../../docs/implementation/425-r094-implementation-acceptance-cards.md#query). This card is proposed; implementation and runtime observation remain unverified.
+
+Q-A18 exact target vs later abort. Under individually qualified SDL-T1 HistorySource at base 0 with verified commit 2 followed by a terminal abort, request COMMIT 2 and then the typed abort TERMINAL cursor; witness final cuts must be different even if row values equal. Wrong-source cursor refuses prior to evaluation and pin release is verified. No timestamp syntax or writable restore is implied.
+
+## End-to-end schedule R100-Q01-3
+
+[Implementation schedule Q01](../../../../docs/implementation/431-r100-end-to-end-schedules-round-three.md#q01) · [Step 1](../../../../crates/languages/samueldb-sdl/src/parser/temporal.contract.md#end-to-end-schedule-r100-q01-1) · [Step 2](../../../../crates/languages/samueldb-language-api/src/surface/temporal.contract.md#end-to-end-schedule-r100-q01-2). Documentary acceptance only; not executed.
+
+Q01 role 3. Under independent qualified read-only history proof resolve COMMIT 2 exactly; later abort with same data frontier does not broaden cutoff. Positive coherent authorized result releases under live gate; control valid-shaped cursor from another archive or missing target coverage refuses, releases attempt pins and never reads latest. Preserve actual bound target/coverage proof and typed failure labels.
+
+## Implementation sign-off evidence R103
+
+[Evidence review rules](../../../../docs/implementation/434-r103-implementation-signoff-evidence.md#how-to-sign-off). Design only; NotRun.
+
+For individually qualified SDL-T1, record selected host history, typed target mapping, decoded verified cut, accepted scope and current live release evidence. Independently walk the fixture's commit/abort order and compare CommitThrough(2) to later TERMINAL despite equal row state. Treat output on wrong-archive cursor, guessed cut or revoked rights as signoff blocker; fixture does not qualify writable promotion.
+
+## Build prerequisites and handoff R109
+
+[Module dependency and integration rules](../../../../docs/implementation/440-r109-module-prerequisites-and-build-handoffs-round-two.md#build-in-dependency-order). Design only; NotRun.
+
+Consume an injected qualified history view with authenticated extent, exact typed target and independent current authorization, not backup/WAL/provider implementations. Bind read schema under captured history cut, stage authorized bounded results privately and deliver through current gate. Missing cut/source/selector proof returns refusal, releases history lease and never retargets to latest, nearest clock point or storage-repair path.
+
+## Failure decisions R113
+
+[Effect, cleanup and retry rules](../../../../docs/implementation/444-r113-failure-decisions-round-two.md#decide-from-evidence). Design only; NotRun.
+
+Qualified exact CommitThrough(2) history coverage with live permissions yields only its authorized cut; it neither advances to later same-data abort nor promotes writable state. A terminal cursor from wrong archive or missing authorized extent refuses; release history pin and private results. Retry only after newly qualified exact historical cut and current rights, not nearest/latest selection or unintended restore.
+
+## Master clause reconciliation R120 M09-043
+
+[Pinned master clause M09-043](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L413-L413) · [Reconciliation register](../../../../docs/implementation/451-r120-pinned-master-clause-reconciliation-round-four.md#m09-043). Reviewed-partial; design only, runtime NotRun.
+
+When qualifying historical analysis bind the selected temporal target and archived descriptor roles under one verified HistorySource extent, then acquire current authorization separately from snapshot contents. History does not replay old field-use rights, and identical current and historic projected values cannot satisfy missing historic cover. A pinned historical cut expires when its evidence no longer qualifies, not automatically when newer times exist.
+
+## Release qualification relevance R123
+
+[Named release boundaries](../../../../docs/implementation/454-r123-profile-blockers-and-release-evidence.md#named-release-boundaries). Design only; runtime NotRun.
+
+Later SDL-T1 read-only historical and distinct durable H1 evidence; G1-V volatile in-process retained pins do not imply replay or across-restart history. Require exact host-owned history/target scope, coverage and current authorization witnesses. While gated refuse AS OF operations rather than redirect to current view or enable writable restoration; present in-memory readers keep their ordinary pin semantics only.
+
+## Dependency and authority boundary R127
+
+[Allowed edges and authority checks](../../../../docs/implementation/458-r127-module-dependency-and-authority-round-two.md#review-the-edge-not-the-label). Design only; runtime NotRun.
+
+Accept a verified authorized read-only history port and typed historical target bound by existing source route; do not add link to backup restore engine, filesystem writer or durable promotion machinery. History owner certifies exact extent and current gate certifies exposure, query only stages read results. Unsupported/missing cut returns typed refusal, never this module promoting a restore or falling back to current data.
+
+## Implementation evidence packet R132
+
+[Optional profile review and evidence](../../../../docs/implementation/463-r132-optional-profile-evidence-packets.md#review-and-acceptance). Planned validation: **NotRun**.
+
+Independently qualify first SDL-T1 with known sealed history where commit 2 is followed by a verified abort terminal at same data frontier. Reference terminal walk proves COMMIT 2 and TERMINAL abort bind distinct accepted positions even if returned rows match. Wrong archive token/expired grant yields zero ordinary rows; reviewers retain typed target identity, verified extent and history-pin release plus evidence no writable promotion occurred.
+
+
+## MSDS migration and readiness
+
+The original contract below the metadata is preserved without rewriting its clauses. These are candidate evidence locations in the preserved Revision 145 body (line numbers start at its first line), not coverage certification. A heading or literal term alone does not establish a guarantee. Parent references retain their existing scope; no approval or precedence is inferred.
+
+| Coverage area | Existing evidence location | Review state |
+|---|---|---|
+| Metadata | yaml front matter | Metadata recorded; not D4 |
+| Purpose | L19: literal candidate | Review context |
+| Ownership | L5: Responsibility | Review section |
+| Does not own | L69: Dependency and authority boundary R127 | Review section |
+| Requirements | L31: literal candidate | Review context |
+| Invariants | L13: literal candidate | Review context |
+| Dependencies | L45: Build prerequisites and handoff R109 | Review section |
+| Data model | L13: literal candidate | Review context |
+| Interfaces | L15: Implementation handoff R087 | Review section |
+| Behaviour | L49: literal candidate | Review context |
+| Integration | L15: Implementation handoff R087 | Review section |
+| Concurrency | L61: literal candidate | Review context |
+| Scalability | L9: literal candidate | Review context |
+| Determinism | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Resource safety | L9: literal candidate | Review context |
+| Security | L3: literal candidate | Review context |
+| Errors | L51: Failure decisions R113 | Review section |
+| Recovery | L51: Failure decisions R113 | Review section |
+| Serialization | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Compatibility | L63: Release qualification relevance R123 | Review section |
+| Observability | L39: Implementation sign-off evidence R103 | Review section |
+| Testing | L8: Acceptance | Review section |
+| Acceptance criteria | L8: Acceptance | Review section |
+| Traceability | L3: literal candidate | Review context |
+| Implementation readiness | MSDS coverage and readiness | Metadata recorded; not D4 |
+
+### Stable trace identifiers
+
+These are initial stable identifiers for existing requirement groups, normative lines and test/evidence groups. The IDs identify the existing text, not newly invented semantics. A requirement-to-test mapping is **not certified** until the named owner verifies exact fixtures and negative controls. Preserve IDs on later renames or edits; allocate a fresh ID only for a genuinely new clause.
+
+| ID | Original body line | Kind |
+|---|---:|---|
+| TEST-165F4CE905AF5D976A56-F7A86C685F | 8 | evidence_group |
+| TEST-165F4CE905AF5D976A56-5396811B67 | 39 | evidence_group |
+| TEST-165F4CE905AF5D976A56-0DE88809FB | 75 | evidence_group |
+
+**Readiness:** migration and identity are checked; substantive dependency, interface, invariant and requirement-to-test review remains open. D4 is not granted by this migration. Existing release and runtime statuses remain unchanged; proposed tests remain NotRun.
+
+**Revision history:** MSDS schema 1.0.0 introduced in package Revision 146. The complete Revision 145 body remains intact; existing requirement identifiers and links retain their meaning.
+
+
+## Revision 152 — source-backed contract review
+
+This review records exact evidence locations from the preserved Revision 151 body (line 1 is the first body line, excluding YAML front matter). A located section or phrase is a candidate for owner review, not completion or semantic compatibility proof. MSDS applies all relevant and additional component-specific obligations without a fixed heading/topic list.
+
+Declared controlling/parent reference: [docs/implementation/crates/query.md](../../../../docs/implementation/crates/query.md). Existing parent precedence and qualification remain controlling.
+
+| Review focus | Exact preserved-body evidence | Review disposition |
+|---|---|---|
+| Scope/interface | L16–21, Implementation handoff R087; L20: Input AuthorizedHistoryView and typed CutSelector; output single bounded read with evidence for that exact cut. Verify selector scope/coverage before binding historic schema, keep present publication authorization, and release history pins after sealing or refusal. Fixture: a later abort at commit position 2 does not change CommitThrough(2); a typed cursor from another archive cannot silently fall back to latest. | Review applicability and completeness |
+| Required behaviour | No evidence independently located by this review | Inspect owner contract, inherit exact clause, justify inapplicability or specify missing behaviour |
+| Ownership/dependency | L70–75, Dependency and authority boundary R127; L74: Accept a verified authorized read-only history port and typed historical target bound by existing source route; do not add link to backup restore engine, filesystem writer or durable promotion machinery. History owner certifies exact extent and current gate certifies exposure, query only stages read results. Unsupported/missing cut returns typed refusal, never this module promoting a restore or falling back to current data.; existing IDs TEST-165F4CE905AF5D976A56-0DE88809FB | Review applicability and completeness |
+| Failure/recovery | L52–57, Failure decisions R113; L56: Qualified exact CommitThrough(2) history coverage with live permissions yields only its authorized cut; it neither advances to later same-data abort nor promotes writable state. A terminal cursor from wrong archive or missing authorized extent refuses; release history pin and private results. Retry only after newly qualified exact historical cut and current rights, not nearest/latest selection or unintended restore. | Review applicability and completeness |
+| Acceptance evidence | L76–82, Implementation evidence packet R132; L80: Independently qualify first SDL-T1 with known sealed history where commit 2 is followed by a verified abort terminal at same data frontier. Reference terminal walk proves COMMIT 2 and TERMINAL abort bind distinct accepted positions even if returned rows match. Wrong archive token/expired grant yields zero ordinary rows; reviewers retain typed target identity, verified extent and history-pin release plus evidence no writable promotion occurred.; existing IDs TEST-165F4CE905AF5D976A56-0DE88809FB | Review applicability and completeness |
+
+Open evidence-location review: requirements. A missing indexed location is not proof of absent requirements.
+
+Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
+
+**Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 153 — substantive design reconciliation
+
+This owner-specific review adds explicit implementer requirements and independent acceptance obligations to the original contract. Previous clauses, existing identifiers, profile gates and exact paths remain in force. No capability is activated; MSDS requires all applicable coverage, not a predetermined heading count. Interfaces below are semantic boundaries, not a frozen Rust ABI.
+
+### Interface and authority
+
+Sealed injected history view with typed coordinate and current scope → private selected historical rows.
+
+Controlling and related design paths: [query.md](../../../../docs/implementation/crates/query.md) · [validation.contract.md](../validation.contract.md) · [policy_barrier.contract.md](policy_barrier.contract.md).
+
+### Normative behaviour and paired acceptance
+
+**REQ-165F4CE905AF5D976A56-R153-01.** MUST bind COMMIT and TERMINAL as distinct verified cuts without substituting latest
+
+**TEST-165F4CE905AF5D976A56-R153-01 (NotRun; verifies REQ-165F4CE905AF5D976A56-R153-01).** NotRun: Provide commit c4 then aborted terminal t5; request COMMIT c4 and verify no silent t5/latest substitution.
+
+**REQ-165F4CE905AF5D976A56-R153-02.** MUST enforce current authorization despite historically valid access
+
+**TEST-165F4CE905AF5D976A56-R153-02 (NotRun; verifies REQ-165F4CE905AF5D976A56-R153-02).** NotRun: Historical catalog resolves field but current grant revoked; assert no rows and history pin released.
+
+### Applicability and remaining decisions
+
+Read-only history provider injection, not backup/runtime dependency or historical right revival.
+
+**Open before D4:** Verified historical coordinate and live permission integration remain unexecuted.
+
+**Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.

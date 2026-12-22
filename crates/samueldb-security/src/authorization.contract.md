@@ -1,0 +1,369 @@
+---
+document_id: "SDB-DOC-66629A68F913EAA5B08A"
+title: "Rust contract: crates/samueldb-security/src/authorization.rs"
+document_type: "implementation-contract"
+schema_version: "1.0.0"
+revision: 13
+package_revision: 187
+status: "draft"
+implementation_status: "not-started"
+component: "crates/samueldb-security/src/authorization.rs"
+contract_level: 4
+design_path: "crates/samueldb-security/src/authorization.contract.md"
+implementation_path: "crates/samueldb-security/src/authorization.rs"
+parent_contract: "docs/implementation/crates/security.md"
+parent_basis: "owner crate"
+dependencies: []
+dependency_status: "no independently approved direct dependency list asserted"
+requirement_ids: ["REQ-66629A68F913EAA5B08A-C6867AC191","REQ-66629A68F913EAA5B08A-7DB322AFFE","REQ-66629A68F913EAA5B08A-R153-01","REQ-66629A68F913EAA5B08A-R153-02","REQ-66629A68F913EAA5B08A-R158-01","REQ-66629A68F913EAA5B08A-R160-01","REQ-66629A68F913EAA5B08A-R162-01","REQ-66629A68F913EAA5B08A-R163-01","REQ-66629A68F913EAA5B08A-R164-01","REQ-66629A68F913EAA5B08A-R167-01","REQ-66629A68F913EAA5B08A-R170-01","REQ-66629A68F913EAA5B08A-R171-01","REQ-66629A68F913EAA5B08A-R172-01","REQ-66629A68F913EAA5B08A-R187-01"]
+test_ids: ["TEST-66629A68F913EAA5B08A-1190F25CA0","TEST-66629A68F913EAA5B08A-AACBDF48C5","TEST-66629A68F913EAA5B08A-B707C7B799","TEST-66629A68F913EAA5B08A-R153-01","TEST-66629A68F913EAA5B08A-R153-02","TEST-66629A68F913EAA5B08A-R158-01","TEST-66629A68F913EAA5B08A-R160-01","TEST-66629A68F913EAA5B08A-R162-01","TEST-66629A68F913EAA5B08A-R163-01","TEST-66629A68F913EAA5B08A-R164-01","TEST-66629A68F913EAA5B08A-R167-01","TEST-66629A68F913EAA5B08A-R170-01","TEST-66629A68F913EAA5B08A-R171-01","TEST-66629A68F913EAA5B08A-R172-01","TEST-66629A68F913EAA5B08A-R187-01"]
+referenced_requirement_ids: ["F21","F23","F82","P045","P099"]
+prior_document_sha256: "9ae4dd193541724e6d36960172e68e0347ee4179f39ee3499da136105566019a"
+source_revision: "Rev145"
+coverage_status: "Q0-ORDER1 proposal; baseline unchanged"
+maturity: "unassessed"
+runtime_evidence: "NotRun"
+prior_msds_document_sha256: "ace53738c7bbdb6daee149367b26825e36e3590aec5236cfcd68698d16ff8389"
+coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-66629A68F913EAA5B08A-C6867AC191","REQ-66629A68F913EAA5B08A-7DB322AFFE"],"dependency":["TEST-66629A68F913EAA5B08A-B707C7B799"],"verification":["TEST-66629A68F913EAA5B08A-B707C7B799"]}}
+paired_requirement_tests: [{"requirement":"REQ-66629A68F913EAA5B08A-R153-01","test":"TEST-66629A68F913EAA5B08A-R153-01","status":"NotRun"},{"requirement":"REQ-66629A68F913EAA5B08A-R153-02","test":"TEST-66629A68F913EAA5B08A-R153-02","status":"NotRun"},{"requirement":"REQ-66629A68F913EAA5B08A-R158-01","test":"TEST-66629A68F913EAA5B08A-R158-01","status":"NotRun"},{"requirement":"REQ-66629A68F913EAA5B08A-R160-01","test":"TEST-66629A68F913EAA5B08A-R160-01","status":"NotRun"},{"requirement":"REQ-66629A68F913EAA5B08A-R162-01","test":"TEST-66629A68F913EAA5B08A-R162-01","status":"NotRun"},{"requirement":"REQ-66629A68F913EAA5B08A-R163-01","test":"TEST-66629A68F913EAA5B08A-R163-01","status":"NotRun"},{"requirement":"REQ-66629A68F913EAA5B08A-R164-01","test":"TEST-66629A68F913EAA5B08A-R164-01","status":"NotRun"},{"requirement":"REQ-66629A68F913EAA5B08A-R167-01","test":"TEST-66629A68F913EAA5B08A-R167-01","status":"NotRun"},{"requirement":"REQ-66629A68F913EAA5B08A-R170-01","test":"TEST-66629A68F913EAA5B08A-R170-01","status":"NotRun"},{"requirement":"REQ-66629A68F913EAA5B08A-R171-01","test":"TEST-66629A68F913EAA5B08A-R171-01","status":"NotRun"},{"requirement":"REQ-66629A68F913EAA5B08A-R172-01","test":"TEST-66629A68F913EAA5B08A-R172-01","status":"NotRun"},{"requirement":"REQ-66629A68F913EAA5B08A-R187-01","test":"TEST-66629A68F913EAA5B08A-R187-01","status":"NotRun"}]
+---
+
+# Rust contract: crates/samueldb-security/src/authorization.rs
+
+**Revision 045 P045:** [Candidate refinement](../../../docs/implementation/283-p045-separation-of-approval.md). Existing authority remains controlling.
+
+**AUTH1 overlay:** [Policy input and decisions](../../../docs/implementation/172-auth1-permission-and-policy-decision.md) · [Query obligations](../../../docs/implementation/173-auth1-row-field-and-plan-obligations.md) · [Revocation gate](../../../docs/implementation/174-auth1-live-revocation-and-publication.md).
+
+**Status:** proposed design; source not included. **Target type:** Owned internal module or façade.  
+**Source:** `crates/samueldb-security/src/authorization.rs` · **Owner:** [security authority](../../../docs/implementation/crates/security.md) · **Origin:** Pinned blueprint.  
+**Feature obligations:** [F21](../../../docs/implementation/features/F21.md), [F23](../../../docs/implementation/features/F23.md), [F82](../../../docs/implementation/features/F82.md). [Inventory](../../../docs/implementation/RUST-CONTRACT-INDEX.md).
+
+## Inputs, outputs and ownership
+Trusted principal, requested operation/scope, policy version and execution boundary → bounded permit, mask plan or denial
+
+This file operates inside the security boundary and does not create a parallel type, transaction, storage or policy authority. Public exposure must stay within the nominated feature and qualified profile; keep intermediate handles private. Dependencies are constrained to the owning crate/target contract. Do not infer runtime support from this file plan.
+
+## Behavior and invariants
+Evaluate deny precedence and required obligations at admission, reauthorize before output or durable effect when epoch changed; never let prior query plan, index, backup or replay authorize new release.
+
+Pin applicable scope/version/resource grants at admission; use checked ownership and explicit fallibility at the boundary. If this file represents a harness, assertion evidence applies to the official feature interface rather than duplicating implementation in test code.
+
+## Failure and safety
+PolicyDenied; StalePolicy; ReauthenticationRequired; ScopeUnavailable.
+
+**Safe Rust only:** enforce [P-SAFE](../../../docs/implementation/52-safe-rust-and-contract-governance.md) for this file, its actual build target and dependency closure. No unsafe Rust, no native FFI or hidden linkage workaround. Use safe buffers, checked resource/size accounting and scope-safe outcomes. Profile remains disabled if requisite safety or runtime evidence is missing.
+
+## Observable acceptance
+- **Feature-specific:** Revoke grant after binding but before commit; new write is denied. Already committed decision stays true but receipt/data disclosure is independently scoped.
+- **Boundary:** validate invalid input or scope, or a declared unsupported capability, before effects. Assert the documented typed failure and no unacknowledged mutation or leaked resource/pin on the real caller path.
+- **Coverage:** tracked source and this companion appear together under the exact paths; build profile passes the Safe Rust gate and separately records runtime test evidence. If not yet implemented, do not present the design as passed.
+
+## Attribute provenance and reclassification (R079)
+
+Decision evidence binds current scope/action, classification revision and fact frontier. Recheck dependencies at ordinary admission and release, never reuse a boolean cached result from a different frontier.
+
+## P099 · Contract-level requirement audit (R083)
+
+Master clauses: [M20-005](../../../docs/implementation/414-r083-master-clause-contract-audit.md#m20-005), [M20-009](../../../docs/implementation/414-r083-master-clause-contract-audit.md#m20-009).
+
+Resolve only role bindings qualifying the tenant, scope and action, then apply row authorization at the owning boundary. Same role label across tenants cannot transfer authority. A row excluded from an authorized count cannot affect disclosed result or timing-independent page metadata; a row read grant does not authorize update.
+
+## Implementation handoff R086
+
+[Build order and qualification evidence](../../../docs/implementation/417-r086-optional-profile-implementation-handoff.md#governance). Interface names below are abstract design labels, not existing Rust symbols, encodings, or public ABI.
+
+**AuthorizeUse(verified principal, operation, immutable object context, policy snapshot) → scoped decision.** Bind policy-relative object and fact revisions before interpreting an effect. Authorization for inspect cannot satisfy apply even when both share object identity. On a denied or unsupported pair acquire no provider lease and emit no existence-sensitive details.
+
+## Paired interface R092 · U11
+
+[Integration rule U11](../../../docs/implementation/423-r092-paired-admission-and-retirement-review.md#u11) · [Counterpart](../../../crates/samueldb-security/src/permission.contract.md).
+
+**U11 consumer ← Security Permission (crates/samueldb-security/src/permission.rs).** Validate intersection against actual immutable operation context, current policy and output scope before producing gated owner use. Same grant presented for different object or action refuses with no resource loan. Return authorization context without assuming that projected data is already deliverable.
+
+## Paired interface R093 · U09
+
+[Integration rule U09](../../../docs/implementation/424-r093-complete-cross-module-handoff.md#u09) · [Counterpart](../../../crates/samueldb-security/src/lib.contract.md).
+
+**U09 producer → Security Library (crates/samueldb-security/src/lib.rs).** Offer bounded opaque authorization context for exact subject/object/action under current policy; only separately approved evidence projections are inspectable. Authenticated lookup without action grant yields no owner-use capability; free the evaluation lease.
+
+## Implementation acceptance R097-OPS-23
+
+[Evidence protocol and card register](../../../docs/implementation/428-r097-complete-acceptance-inventory.md#ops). This card is proposed; implementation and runtime observation remain unverified.
+
+**OPS-D23.** Current principal may read object A under immutable context but has no write grant or scope for B. Read A yields one narrowed owner context; write A and read B yield none even with matching display alias. Track zero provider reservations on refusals; valid read context is released after use.
+
+## End-to-end schedule R099-O07-3
+
+[Implementation schedule O07](../../../docs/implementation/430-r099-end-to-end-schedules-round-two.md#o07) · [Step 1](../../../crates/samueldb-security/src/policy_expression.contract.md#end-to-end-schedule-r099-o07-1) · [Step 2](../../../crates/samueldb-security/src/policy.contract.md#end-to-end-schedule-r099-o07-2). Documentary acceptance only; not executed.
+
+**O07 · Bind operation context.** Use same subject, object, action and epoch to create one bounded context for valid permitted read. Unknown evidence, deny or changing request to write receives no owner context/reservation. Transport or cached policy output cannot substitute authority, and context disposal changes no committed records.
+
+## Implementation sign-off evidence R107
+
+[Evidence review and implementation order](../../../docs/implementation/438-r107-complete-signoff-evidence-register.md#implementation-order). Design only; NotRun.
+
+**Use grant sign-off.** Observe permission owner resolution and actual owner-context/provider acquisition separately. One current read for exact subject/object can obtain a bounded context; same display alias, wrong object version, or applying permission to write fails before provider reservation. Public denial cannot disclose hidden row existence or a reusable grant.
+
+## Build prerequisites and handoff R112
+
+[Design review rules](../../../docs/implementation/443-r112-complete-build-handoffs-and-failure-decisions.md#implementation-order). Design only; NotRun.
+
+**Build handoff:** Bind verified PrincipalContext, immutable requested object/action/scope and current policy/facts before forming an AuthorizationDecision. Give only bounded context to the admitting query/transaction/runtime owner, retaining live disclosure checks for output. Prior principal display label, stale facts or unknown required permission never provides owner execution capability.
+
+## Failure decisions R116
+
+[Failure decisions and implementation gate](../../../docs/implementation/447-r116-complete-failure-decision-register.md#decide-from-evidence). Design only; NotRun.
+
+**Failure decisions:** Missing verified subject, wrong action/object or unknown required policy fact refuses before owner reservation and closes evaluation context. Revocation after accepted work denies future scoped release as applicable without deciding or rewriting earlier effects. Retry only with current exact authority and original disposition lookup where work may already be accepted.
+
+## Master clause reconciliation R119 M20-004
+
+[Pinned master clause M20-004](https://github.com/Benwellonedge28/SamuelDB/blob/7f3fa81720bb4f64adade9c1f4fef7de55958b6e/SAMUELDB-DESIGN.md#L1058-L1058) · [Reconciliation register](../../../docs/implementation/450-r119-pinned-master-clause-reconciliation-round-three.md#m20-004). Reviewed-partial; design only, runtime NotRun.
+
+Authorizing a delegated call requires exact calling actor, effective subject, target object generation and requested effect; delegated scope can only narrow the current owner's admissible operation rights. Evaluating one tenant/object cannot establish cross-tenant applicability. Pass a bounded owner-use context rather than a reusable permission for later results; release-stage checks remain separate.
+
+## Release qualification relevance R122
+
+[Named release boundaries](../../../docs/implementation/453-r122-master-dispositions-and-qualified-release-gates.md#named-release-boundaries). Design only; runtime NotRun.
+
+**Release relevance:** G1-V needs explicit scoped local owner authorization under its admitted synthetic profile, not a claim of hosted identity/authentication. Optional AUTH1/W1 deployment needs exact trusted facts, current scope and fail-closed controls at its own boundary. Absent current evidence, refuse affected scope/effect before dispatch, not silently admit an anonymous/default profile.
+
+## Dependency and authority boundary R129
+
+[Allowed edges and authority checks](../../../docs/implementation/460-r129-module-dependency-and-authority-round-four.md#review-the-edge-not-the-label). Design only; runtime NotRun.
+
+**Dependency/authority guard:** Security owns PrincipalContext, AuthorizationDecision and bounded scope under core/types/resource/platform/error; no direct query/catalog/transaction/server dependency to create owner work. Verify exact generation and grant before returning authorization evidence to service. Unresolved required facts block dispatch and publication, not permissive fallback, and decision object cannot settle owner mutation.
+
+## Implementation evidence packet R131
+
+[Packet instructions and review order](../../../docs/implementation/462-r131-first-build-evidence-packets.md#review-and-acceptance). Planned validation: **NotRun**.
+
+**First-build evidence:** Use explicitly supplied synthetic local identity/scope for G1-V, then on same admitted handle request forbidden tenant/object/effect. Independently inspect owner dispatch and reservation counts; exact test allows supported scoped read and zero denied owner work. Review notes bind synthetic grant and lifecycle and explicitly leave hosted authentication, persistent custody and composite AUTH1 routes unqualified.
+
+
+## MSDS migration and readiness
+
+The original contract below the metadata is preserved without rewriting its clauses. These are candidate evidence locations in the preserved Revision 145 body (line numbers start at its first line), not coverage certification. A heading or literal term alone does not establish a guarantee. Parent references retain their existing scope; no approval or precedence is inferred.
+
+| Coverage area | Existing evidence location | Review state |
+|---|---|---|
+| Metadata | yaml front matter | Metadata recorded; not D4 |
+| Purpose | L11: Inputs, outputs and ownership | Review section |
+| Ownership | L11: Inputs, outputs and ownership | Review section |
+| Does not own | L101: Dependency and authority boundary R129 | Review section |
+| Requirements | L16: Behavior and invariants | Review section |
+| Invariants | L16: Behavior and invariants | Review section |
+| Dependencies | L77: Build prerequisites and handoff R112 | Review section |
+| Data model | L5: literal candidate | Review context |
+| Interfaces | L11: Inputs, outputs and ownership | Review section |
+| Behaviour | L16: Behavior and invariants | Review section |
+| Integration | L41: Implementation handoff R086 | Review section |
+| Concurrency | L14: literal candidate | Review context |
+| Scalability | L12: literal candidate | Review context |
+| Determinism | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Resource safety | L21: Failure and safety | Review section |
+| Security | L1: Rust contract: crates/samueldb-security/src/authorization.rs | Review section |
+| Errors | L21: Failure and safety | Review section |
+| Recovery | L83: Failure decisions R116 | Review section |
+| Serialization | No independently located evidence for applicability review | Resolve, inherit explicitly or justify N/A |
+| Compatibility | L95: Release qualification relevance R122 | Review section |
+| Observability | L71: Implementation sign-off evidence R107 | Review section |
+| Testing | L26: Observable acceptance | Review section |
+| Acceptance criteria | L26: Observable acceptance | Review section |
+| Traceability | L35: P099 · Contract-level requirement audit (R083) | Review section |
+| Implementation readiness | MSDS coverage and readiness | Metadata recorded; not D4 |
+
+### Stable trace identifiers
+
+These are initial stable identifiers for existing requirement groups, normative lines and test/evidence groups. The IDs identify the existing text, not newly invented semantics. A requirement-to-test mapping is **not certified** until the named owner verifies exact fixtures and negative controls. Preserve IDs on later renames or edits; allocate a fresh ID only for a genuinely new clause.
+
+| ID | Original body line | Kind |
+|---|---:|---|
+| REQ-66629A68F913EAA5B08A-C6867AC191 | 16 | requirement_group |
+| REQ-66629A68F913EAA5B08A-7DB322AFFE | 21 | requirement_group |
+| TEST-66629A68F913EAA5B08A-1190F25CA0 | 26 | evidence_group |
+| TEST-66629A68F913EAA5B08A-AACBDF48C5 | 71 | evidence_group |
+| TEST-66629A68F913EAA5B08A-B707C7B799 | 107 | evidence_group |
+
+**Readiness:** migration and identity are checked; substantive dependency, interface, invariant and requirement-to-test review remains open. D4 is not granted by this migration. Existing release and runtime statuses remain unchanged; proposed tests remain NotRun.
+
+**Revision history:** MSDS schema 1.0.0 introduced in package Revision 146. The complete Revision 145 body remains intact; existing requirement identifiers and links retain their meaning.
+
+
+## Revision 152 — source-backed contract review
+
+This review records exact evidence locations from the preserved Revision 151 body (line 1 is the first body line, excluding YAML front matter). A located section or phrase is a candidate for owner review, not completion or semantic compatibility proof. MSDS applies all relevant and additional component-specific obligations without a fixed heading/topic list.
+
+Declared controlling/parent reference: [docs/implementation/crates/security.md](../../../docs/implementation/crates/security.md). Existing parent precedence and qualification remain controlling.
+
+| Review focus | Exact preserved-body evidence | Review disposition |
+|---|---|---|
+| Scope/interface | L42–47, Implementation handoff R086; L46: **AuthorizeUse(verified principal, operation, immutable object context, policy snapshot) → scoped decision.** Bind policy-relative object and fact revisions before interpreting an effect. Authorization for inspect cannot satisfy apply even when both share object identity. On a denied or unsupported pair acquire no provider lease and emit no existence-sensitive details. | Review applicability and completeness |
+| Required behaviour | L17–21, Behavior and invariants; L18: Evaluate deny precedence and required obligations at admission, reauthorize before output or durable effect when epoch changed; never let prior query plan, index, backup or replay authorize new release.; existing IDs REQ-66629A68F913EAA5B08A-C6867AC191, REQ-66629A68F913EAA5B08A-7DB322AFFE | Review applicability and completeness |
+| Ownership/dependency | L102–107, Dependency and authority boundary R129; L106: **Dependency/authority guard:** Security owns PrincipalContext, AuthorizationDecision and bounded scope under core/types/resource/platform/error; no direct query/catalog/transaction/server dependency to create owner work. Verify exact generation and grant before returning authorization evidence to service. Unresolved required facts block dispatch and publication, not permissive fallback, and decision object cannot settle owner mutation.; existing IDs TEST-66629A68F913EAA5B08A-B707C7B799 | Review applicability and completeness |
+| Failure/recovery | L84–89, Failure decisions R116; L88: **Failure decisions:** Missing verified subject, wrong action/object or unknown required policy fact refuses before owner reservation and closes evaluation context. Revocation after accepted work denies future scoped release as applicable without deciding or rewriting earlier effects. Retry only with current exact authority and original disposition lookup where work may already be accepted. | Review applicability and completeness |
+| Acceptance evidence | L108–114, Implementation evidence packet R131; L112: **First-build evidence:** Use explicitly supplied synthetic local identity/scope for G1-V, then on same admitted handle request forbidden tenant/object/effect. Independently inspect owner dispatch and reservation counts; exact test allows supported scoped read and zero denied owner work. Review notes bind synthetic grant and lifecycle and explicitly leave hosted authentication, persistent custody and composite AUTH1 routes unqualified.; existing IDs TEST-66629A68F913EAA5B08A-B707C7B799 | Review applicability and completeness |
+
+Candidate trace relationship: existing requirement identifiers REQ-66629A68F913EAA5B08A-C6867AC191, REQ-66629A68F913EAA5B08A-7DB322AFFE and existing verification identifiers TEST-66629A68F913EAA5B08A-B707C7B799 are located in the named sections. This is an evidence relationship for reviewer assessment, not a claim that every requirement is covered by those tests.
+
+Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
+
+**Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 153 — substantive design reconciliation
+
+This owner-specific review adds explicit implementer requirements and independent acceptance obligations to the original contract. Previous clauses, existing identifiers, profile gates and exact paths remain in force. No capability is activated; MSDS requires all applicable coverage, not a predetermined heading count. Interfaces below are semantic boundaries, not a frozen Rust ABI.
+
+### Interface and authority
+
+AuthorizeUse binds verified principal, actual operation, immutable object context and current policy snapshot to opaque scoped owner use.
+
+Controlling and related design paths: [permission.contract.md](permission.contract.md) · [principal.contract.md](principal.contract.md) · [policy.contract.md](policy.contract.md).
+
+### Normative behaviour and paired acceptance
+
+**REQ-66629A68F913EAA5B08A-R153-01.** Inspection authorization MUST NOT grant apply on same object even under identical principal.
+
+**TEST-66629A68F913EAA5B08A-R153-01 (NotRun; verifies REQ-66629A68F913EAA5B08A-R153-01).** NotRun: Present inspect-only grant for object O to apply caller; assert refused and no owner/provider lease acquired.
+
+**REQ-66629A68F913EAA5B08A-R153-02.** A grant MUST bind exact object and action within current policy generation; matching role alone is insufficient.
+
+**TEST-66629A68F913EAA5B08A-R153-02 (NotRun; verifies REQ-66629A68F913EAA5B08A-R153-02).** NotRun: Re-present eligible read grant for O1 as read of O2 in same role; assert no capability and no existence-sensitive details.
+
+### Applicability and remaining decisions
+
+Authorization is admission evidence, not delivery, persistence or commit evidence.
+
+**Open before D4:** Actual owner-use lease and current policy synchronization protocol remain unverified.
+
+**Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 158 — G1-V semantic reconciliation
+
+For G1-V local typed operations, evaluate already admitted principal/incarnation, lifecycle, exact operation family and synthetic scope before examining protected payload or looking up a catalog object. For CreateRelation/CreateKV, authority is namespace main + exact create action, not a nonexistent object or raw-ID constructor; catalog owner validates declarations/uniqueness separately. For ObjectRef ExactName, first gate exact authorized namespace/name-lookup scope and requested action, then model/catalog resolve exact UTF-8 name privately using pinned descriptor cut; before any typed row/key or provider data access or externally observable result, check resolved object identity/action against same live scope. For owner-issued opaque object handle, verify bound incarnation/kind/scope before lookup directly. If name or resolved object falls outside admitted scope, return nondisclosing Denied, not NotFound, count, schema or different detail. Only already authorized lookup can return typed absence. No new raw identifier, hosted attribution, policy expression or dynamic policy activation. Good private scope/permit does not authorize an unapproved effect simply because a write token is held.
+
+Controlling design references: [permission.contract.md](permission.contract.md) · [context.contract.md](../../samueldb-core/src/context.contract.md) · [model.contract.md](../../samueldb-model/src/model.contract.md) · [object.contract.md](../../samueldb-catalog/src/object.contract.md).
+
+**REQ-66629A68F913EAA5B08A-R158-01.** G1-V authorization MUST separate namespace/name lookup admission, exact object action binding, and create-in-namespace permission without leaking unauthorized object existence.
+
+**TEST-66629A68F913EAA5B08A-R158-01 (NotRun; verifies REQ-66629A68F913EAA5B08A-R158-01).** NotRun: Admit synthetic read of allowed relation A under main and name lookup only there; present unauthorized exact name B and unknown foreign name C, both Denied before protected row access, no metadata distinction. For name lookup independently allowed in a qualified scope, privately resolve A and verify exact object action before Get. A principal with namespace create action but no write on A can stage a valid new declaration under main, yet Put A remains Denied.
+
+This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 160 — D1C-ID1 durable identity candidate reconciliation
+
+### ID1 synthetic durable scope
+Use exact provisioned principal, StoreID-derived tenant, main namespace, policy epoch 0 and retry-window 1 only in this candidate. Validate explicit create permission and exact original scoped key before protected lookup or allocation/preflight; do not expose previously reserved ObjectID or digest on denied lookup. Recheck live qualified authorization/fence before reservation submission and terminal work; already durable burn survives subsequent revocation or close. Current authority for historical Resolve is separately checked on the current admitted instance using same original StoreID/tenant/client/window/action identity, not old process incarnation or knowledge of a raw key. Scope loss fences future admission, permits only owner-retained cleanup and preserves already established durable observations under permitted disclosure. No production credentials, secret keys or dynamic authorization features activated.
+
+Controlling design references: [permission.contract.md](permission.contract.md) · [retry.contract.md](../../samueldb-transaction/src/retry.contract.md) · [object_id.contract.md](../../samueldb-catalog/src/object_id.contract.md) · [70-d1c-typed-embedded-profile.md](../../../docs/implementation/70-d1c-typed-embedded-profile.md).
+
+**REQ-66629A68F913EAA5B08A-R160-01.** ID1 authorization MUST check current scope before revealing reservation or historical terminal evidence and must not rewind an already qualified allocation when permission expires.
+
+**TEST-66629A68F913EAA5B08A-R160-01 (NotRun; verifies REQ-66629A68F913EAA5B08A-R160-01).** NotRun: reserve ObjectID2 for authorized local key A then fence/revoke; current foreign or stale scope receives no reservation/receipt detail. After qualified reopen with current permitted matching scope recognize same reservation only, H stays2 and eligible new create selects3.
+
+This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 162 — B1-ID1/H1-ID1 exact read-only archive reconciliation
+
+Synthetic B1-ID1/H1-ID1 archive candidate only; not a runtime qualification or format freeze. The previous 1.0 mode 2 and other protected paths are unchanged.
+
+Controlling design references: [77-d1c-b1-archive-byte-format.md](../../../docs/implementation/77-d1c-b1-archive-byte-format.md) · [94-d1c-h1-binary-extent.md](../../../docs/implementation/94-d1c-h1-binary-extent.md) · [95-d1c-h1-exact-target-restore.md](../../../docs/implementation/95-d1c-h1-exact-target-restore.md).
+
+**REQ-66629A68F913EAA5B08A-R162-01.** MUST verify current exact authorized source/artifact and target scope before lookup, independently verify historical full extent in private and recheck authorization immediately before projected result publication. Snapshot or proof validity cannot substitute for current permission.
+
+**TEST-66629A68F913EAA5B08A-R162-01 (NotRun; verifies REQ-66629A68F913EAA5B08A-R162-01).** NotRun: Begin permitted AllocationThrough; revoke scope after private verification. No historical rows, H, archive cut metadata or receipt-existence signal reaches the revoked caller.
+
+This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 163 — Protected storage, authority and durable identity reconciliation
+
+Protected-candidate defensive authority boundary only. Preserve each existing profile. No new policy grammar, cryptographic mechanism, dependency edge, data effect or release authority.
+
+Controlling design references: [170-p1r1-authority-backup-and-restore.md](../../../docs/implementation/170-p1r1-authority-backup-and-restore.md) · [204-p011-protected-bootstrap-byte-registry.md](../../../docs/implementation/204-p011-protected-bootstrap-byte-registry.md) · [354-r052-protected-custody-evidence.md](../../../docs/implementation/354-r052-protected-custody-evidence.md).
+
+**REQ-66629A68F913EAA5B08A-R163-01.** MUST distinguish authorization to inspect protected metadata, custody lease eligibility, and release of the qualified view, all bound to exact current scope and owner proof. An authorized read-only release cannot confer writer authority, and historical permission cannot substitute for current grant.
+
+**TEST-66629A68F913EAA5B08A-R163-01 (NotRun; verifies REQ-66629A68F913EAA5B08A-R163-01).** NotRun: Provide authorized metadata view for archive A and historical grant for archive B; request restored data from B. Never use A proof or older B grant, and emit no partial view or protected existence witness.
+
+This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 164 — Typed reference query and advisory index reconciliation
+
+Separate opt-in G1-V typed reference query only; existing G1-V API and selectors are unchanged. Local host authorization MUST bind exact relation, projection scope and pinned query lease; revalidate live scope before releasing staged output, never infer scope from successful Scan or same display names. No executable code or production activation.
+
+Controlling design references: [85-g1v-embedded-api-and-snapshots.md](../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [87-g1v-resources-errors-and-cv1.md](../../../docs/implementation/87-g1v-resources-errors-and-cv1.md).
+
+**REQ-66629A68F913EAA5B08A-R164-01.** Local host authorization MUST bind exact relation, projection scope and pinned query lease; revalidate live scope before releasing staged output, never infer scope from successful Scan or same display names.
+
+**TEST-66629A68F913EAA5B08A-R164-01 (NotRun; verifies REQ-66629A68F913EAA5B08A-R164-01).** Revoke projected field grant after the last read but before publish; return the appropriate refusal without rows or success metadata.
+
+This amendment scopes proposed G1-V-Q0 and distinct future index eligibility. It neither activates a build cell nor changes earlier profiles, protected qualification, runtime evidence, or formats.
+
+
+## Revision 167 — Q0 design handoff and adjacent owner boundaries
+
+G1-V-Q0 synthetic local typed reference read only. Transaction owns finish settlement through the same Core lifecycle guard as public close and revocation; Security determines grant sufficiency; Resource owns accounting and ticket custody. Existing cells, formats, graph, and policy engines remain unchanged.
+
+Controlling design references: [transaction.contract.md](../../samueldb-transaction/src/transaction.contract.md) · [database.contract.md](../../samueldb-core/src/database.contract.md) · [policy_fence.contract.md](policy_fence.contract.md).
+
+**REQ-66629A68F913EAA5B08A-R167-01.** MUST bind local synthetic grant to exact host instance/incarnation, actor, relation, action, predicate-field and projected-field roles, attempt/pin and admitted immutable scope revision. Only the current same-owner guard observation can validate that revision at transfer; do not call an authorization provider under the guard or use copied approval as fresh authority.
+
+**TEST-66629A68F913EAA5B08A-R167-01 (NotRun; verifies REQ-66629A68F913EAA5B08A-R167-01).** NotRun: Projection grant covers field A but not a predicate on B: refuse before scanning even with same display-name field. With both roles granted, revoke revision 7 under owner guard before Finish; qualified scan remains private and no result appears.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 170 — SQL-J1 local exact reference join handoff
+
+Proposed SQLJ1-local G1-V narrow reference-only candidate. Preserves broader legacy SQL-J1 and all prior SQL0/SDL0/Q0 cells. No graph expansion, activation or runtime claim.
+
+Controlling design references: [101-sqlj1-dialect-and-binding.md](../../../docs/implementation/101-sqlj1-dialect-and-binding.md) · [102-sqlj1-join-execution-and-order.md](../../../docs/implementation/102-sqlj1-join-execution-and-order.md) · [transaction.contract.md](../../samueldb-transaction/src/transaction.contract.md) · [validation.contract.md](../../samueldb-query/src/validation.contract.md).
+
+**REQ-66629A68F913EAA5B08A-R170-01.** MUST bind both descriptor roles and full field-use grants to the same current authorized owner state before either scan; at final handoff revalidate the combined grant under existing owner guard. A descriptor’s successful structural check or left-side authorization is not right-side permission. Redact hidden absence and denied details.
+
+**TEST-66629A68F913EAA5B08A-R170-01 (NotRun; verifies REQ-66629A68F913EAA5B08A-R170-01).** NotRun: Grant L and R projection but revoke R join-key role before publication after both scans qualify privately. No staged count, row, column or side-specific existence diagnostic is released.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 171 — G1-V-AGG0 exact global aggregate handoff
+
+Restricted proposed typed one-source global reduction using original Q0 and sole Core final gate. No new authority, grouping, HAVING, spill, remote, join, SQL adapter, format or runtime activation claimed here. AGG0 does not admit filters or policy transformation operators; immutable local row visibility and deny-before-scan still apply.
+
+Controlling design references: [07-query-runtime-and-indexes.md](../../../docs/implementation/07-query-runtime-and-indexes.md) · [222-p054-exact-sql-grouping.md](../../../docs/implementation/222-p054-exact-sql-grouping.md) · [database.contract.md](../../samueldb-core/src/database.contract.md) · [transaction.contract.md](../../samueldb-transaction/src/transaction.contract.md) · [permission.contract.md](permission.contract.md) · [policy_fence.contract.md](policy_fence.contract.md).
+
+**REQ-66629A68F913EAA5B08A-R171-01.** Security authorization MUST preauthorize exact admitted relation row domain, existing key-order use, all predicate fields and explicit operands under aggregate-use semantics, and permitted derived-result disclosure within the same current local grant revision before scan. COUNT(*) counts only admitted row domain and is not a wildcard field projection or a substitute for denied scope; dynamic rows suppressed by governing policy remain genuinely noneligible, but an unauthorized request is denied, not empty.
+
+**TEST-66629A68F913EAA5B08A-R171-01 (NotRun; verifies REQ-66629A68F913EAA5B08A-R171-01).** NotRun: A principal authorized for row-domain aggregate and ordering but not salary may obtain COUNT(*) under admitted grant; COUNT(salary), AVG outside profile, or hidden salary predicate does not scan. Revoke valid grant after drain before finish: no result, not COUNT zero.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 172 — GROUP0 exact grouped aggregation handoff
+
+Proposed agg0-grouped/GROUP0 only: one admitted local typed nullable Integer grouping field; CountRows, CountField and SumInteger semantics belong to Query. Full exact ascending Integer groups then typed Null, one original scoped Q0 result only. No WHERE, spill, parallelism, SQL text, AUTH1/provider activation, index, formats or source changes.
+
+Controlling design references: [07-query-runtime-and-indexes.md](../../../docs/implementation/07-query-runtime-and-indexes.md) · [222-p054-exact-sql-grouping.md](../../../docs/implementation/222-p054-exact-sql-grouping.md) · [database.contract.md](../../samueldb-core/src/database.contract.md) · [transaction.contract.md](../../samueldb-transaction/src/transaction.contract.md) · [permission.contract.md](permission.contract.md) · [policy_fence.contract.md](policy_fence.contract.md).
+
+**REQ-66629A68F913EAA5B08A-R172-01.** GROUP0 authorization MUST before scan bind exact local actor/incarnation, captured relation/cut, scope revision, row visibility domain, implicit source key-order use, typed grouping-field use, emitted key/NULL-bucket identity, group existence/cardinality/order and each requested CountRows/CountField/SumInteger disclosure. Refuse whole requested projection if required grant is unavailable; do not substitute redaction, drop groups, or invoke hosted/external AUTH1. At final same Core gate revalidate revision; parameterized eligibility is local only.
+
+**TEST-66629A68F913EAA5B08A-R172-01 (NotRun; verifies REQ-66629A68F913EAA5B08A-R172-01).** NotRun: Principal may read total CountRows and field value but denied distinct-group existence: refuse before scan, not empty. Same authorized request after later revocation before final release produces no group/key/count, even with valid EOF and owner drain.
+
+This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 187 — Proposed Q0-ORDER1 owner handoff and resource isolation
+
+For this proposed cell, authorize relative ranking disclosure on the bound Integer FieldId even when it is not emitted. Retain original row visibility domain, implicit primary-key order use, filter and projected fields, actor/incarnation and policy generation. Do not infer ranking permission from projection permission or a display alias. Capture the original grant alongside the attempt and revalidate at the existing single Core publication gate. A denial never degrades to unsorted or redacted substitute output.
+
+Controlling design references: [07-query-runtime-and-indexes.md](../../../docs/implementation/07-query-runtime-and-indexes.md) · [database.contract.md](../../samueldb-core/src/database.contract.md) · [transaction.contract.md](../../samueldb-transaction/src/transaction.contract.md) · [validation.contract.md](../../samueldb-query/src/validation.contract.md).
+
+**REQ-66629A68F913EAA5B08A-R187-01.** Authorization MUST cover both the hidden sort key and final order disclosure without weakening existing Q0 visibility and release gates.
+
+**TEST-66629A68F913EAA5B08A-R187-01 (NotRun; verifies REQ-66629A68F913EAA5B08A-R187-01).** O-10: actor may project label but not rank by score. Refuse before scan; in separately authorized run revoke after sorting and before Core Finish, observe no label order.
