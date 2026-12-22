@@ -3,8 +3,8 @@ document_id: "SDB-DOC-22EF67FF3B92EC649CFB"
 title: "Implementation contract: samueldb-cdc"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 4
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "cdc"
@@ -15,17 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["transaction","wal","security","stream","core","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-22EF67FF3B92EC649CFB-R154-01","REQ-22EF67FF3B92EC649CFB-R154-02"]
-test_ids: ["TEST-22EF67FF3B92EC649CFB-EFF5EF978D","TEST-22EF67FF3B92EC649CFB-R154-01","TEST-22EF67FF3B92EC649CFB-R154-02"]
+requirement_ids: ["REQ-22EF67FF3B92EC649CFB-R154-01","REQ-22EF67FF3B92EC649CFB-R154-02","REQ-22EF67FF3B92EC649CFB-R195-01"]
+test_ids: ["TEST-22EF67FF3B92EC649CFB-EFF5EF978D","TEST-22EF67FF3B92EC649CFB-R154-01","TEST-22EF67FF3B92EC649CFB-R154-02","TEST-22EF67FF3B92EC649CFB-R195-01"]
 referenced_requirement_ids: ["F34"]
 prior_document_sha256: "a2951e9474d95e12473f78c608408d7852046ee812e20821d264f82fcd3ede96"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "3eeea348f203d12e3f5a2133602ea1a431c7570ad636e8c64fa4eb7a5e2ec48d"
+prior_msds_document_sha256: "4a8d7b05e170d7a2d77012c748db0b06bdd8233361883a881dfe2f2a57069ca5"
 coverage_review: {"role":"crate-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["TEST-22EF67FF3B92EC649CFB-EFF5EF978D"],"dependency":["TEST-22EF67FF3B92EC649CFB-EFF5EF978D"],"failure":["TEST-22EF67FF3B92EC649CFB-EFF5EF978D"],"verification":["TEST-22EF67FF3B92EC649CFB-EFF5EF978D"]}}
-paired_requirement_tests: [{"requirement":"REQ-22EF67FF3B92EC649CFB-R154-01","test":"TEST-22EF67FF3B92EC649CFB-R154-01","status":"NotRun"},{"requirement":"REQ-22EF67FF3B92EC649CFB-R154-02","test":"TEST-22EF67FF3B92EC649CFB-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-22EF67FF3B92EC649CFB-R154-01","test":"TEST-22EF67FF3B92EC649CFB-R154-01","status":"NotRun"},{"requirement":"REQ-22EF67FF3B92EC649CFB-R154-02","test":"TEST-22EF67FF3B92EC649CFB-R154-02","status":"NotRun"},{"requirement":"REQ-22EF67FF3B92EC649CFB-R195-01","test":"TEST-22EF67FF3B92EC649CFB-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun. Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 ---
 
 # Implementation contract: samueldb-cdc
@@ -169,3 +170,22 @@ CDC owns committed change/cursor semantics; stream owns transport and WAL owns r
 **Open before D4:** Snapshot/log integration and runtime trace evidence remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+C1-STRUCT0 proposed independently gated Single-slot, read-only exact C1 fixed-record structural codec (no C1 slot authority). The proposed selector c1-struct0-reference is default off; exact selected cdc roles: lib.rs, checkpoint_format.rs. Normal direct edges cdc→Resource and cdc→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 17 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun. The owner-level interface/algorithm and complete fixtures are in the designated anchor. Real capability remains unsupported until separately qualified; no architectural authority or version change.
+
+CDC-FRONTIER0 proposed independently gated Pure committed row-membership projection, private/public frontier and conservative pin/slot-reference classification. The proposed selector cdc-frontier0-reference is default off; exact selected cdc roles: lib.rs, change_record.rs, change_feed.rs, cursor.rs, retention.rs, durable_checkpoint.rs. Normal direct edges cdc→Resource and cdc→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 21 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun. The owner-level interface/algorithm and complete fixtures are in the designated anchor. Real capability remains unsupported until separately qualified; no architectural authority or version change.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [129-c1-checkpoint-format-and-publication.md](../129-c1-checkpoint-format-and-publication.md) · [Cargo.toml.contract.md](../../../crates/samueldb-cdc/Cargo.toml.contract.md) · [20-format-and-wire-registries.md](../20-format-and-wire-registries.md) · [128-sdl-stream2-restart-resume.md](../128-sdl-stream2-restart-resume.md) · [89-d1c-safe-provider-and-fencing.md](../89-d1c-safe-provider-and-fencing.md) · [125-sdl-stream1-change-semantics.md](../125-sdl-stream1-change-semantics.md) · [130-stream2-retention-and-recovery.md](../130-stream2-retention-and-recovery.md) · [391-r058-subscription-depth-contract.md](../391-r058-subscription-depth-contract.md).
+
+**REQ-22EF67FF3B92EC649CFB-R195-01.** C1-STRUCT0 design MUST keep this exact selected local scope separate from broader cdc runtime. Additionally: CDC-FRONTIER0 design MUST keep this exact selected local scope separate from broader cdc runtime.
+
+**TEST-22EF67FF3B92EC649CFB-R195-01 (NotRun; verifies REQ-22EF67FF3B92EC649CFB-R195-01).** C1-STRUCT0: try to treat candidate fixture result as actual authority; prohibited. Check exact role and dependency closure, no provider or runtime activation. Additionally: CDC-FRONTIER0: try to treat candidate fixture result as actual authority; prohibited. Check exact role and dependency closure, no provider or runtime activation.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun. Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

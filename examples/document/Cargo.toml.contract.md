@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2B0F2E971C90C832696C"
 title: "Build contract: examples/document/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 4
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "examples/document/Cargo.toml"
@@ -15,17 +15,18 @@ parent_contract: "Cargo.toml.contract.md"
 parent_basis: "workspace activation"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2B0F2E971C90C832696C-074848E0F6","REQ-2B0F2E971C90C832696C-DEB313FDFD","REQ-2B0F2E971C90C832696C-5D5D127903","REQ-2B0F2E971C90C832696C-115803FCBB","REQ-2B0F2E971C90C832696C-BF4BC8F06B","REQ-2B0F2E971C90C832696C-8105E7E390","REQ-2B0F2E971C90C832696C-6B83857F5C","REQ-2B0F2E971C90C832696C-R154-01","REQ-2B0F2E971C90C832696C-R154-02"]
-test_ids: ["TEST-2B0F2E971C90C832696C-DFAA566E25","TEST-2B0F2E971C90C832696C-R154-01","TEST-2B0F2E971C90C832696C-R154-02"]
+requirement_ids: ["REQ-2B0F2E971C90C832696C-074848E0F6","REQ-2B0F2E971C90C832696C-DEB313FDFD","REQ-2B0F2E971C90C832696C-5D5D127903","REQ-2B0F2E971C90C832696C-115803FCBB","REQ-2B0F2E971C90C832696C-BF4BC8F06B","REQ-2B0F2E971C90C832696C-8105E7E390","REQ-2B0F2E971C90C832696C-6B83857F5C","REQ-2B0F2E971C90C832696C-R154-01","REQ-2B0F2E971C90C832696C-R154-02","REQ-2B0F2E971C90C832696C-R197-01"]
+test_ids: ["TEST-2B0F2E971C90C832696C-DFAA566E25","TEST-2B0F2E971C90C832696C-R154-01","TEST-2B0F2E971C90C832696C-R154-02","TEST-2B0F2E971C90C832696C-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "a9dcfdf4deeb1fcdd206d439c330ab65b55193c9c18620dd188f521d52495a32"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "f655ce75851c167596ebdd674b0817e9a4a3a98a48e00a42810b47edfef57907"
+prior_msds_document_sha256: "b49153cce8eb43847d8725c9dc7b7c1f13d45adf545b412a6ae467ae514d3bc1"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-2B0F2E971C90C832696C-074848E0F6","REQ-2B0F2E971C90C832696C-DEB313FDFD"],"requirements":["REQ-2B0F2E971C90C832696C-5D5D127903","REQ-2B0F2E971C90C832696C-115803FCBB"],"dependency":["REQ-2B0F2E971C90C832696C-074848E0F6","REQ-2B0F2E971C90C832696C-DEB313FDFD"],"failure":["REQ-2B0F2E971C90C832696C-8105E7E390","REQ-2B0F2E971C90C832696C-6B83857F5C"],"verification":["TEST-2B0F2E971C90C832696C-DFAA566E25"]}}
-paired_requirement_tests: [{"requirement":"REQ-2B0F2E971C90C832696C-R154-01","test":"TEST-2B0F2E971C90C832696C-R154-01","status":"NotRun"},{"requirement":"REQ-2B0F2E971C90C832696C-R154-02","test":"TEST-2B0F2E971C90C832696C-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2B0F2E971C90C832696C-R154-01","test":"TEST-2B0F2E971C90C832696C-R154-01","status":"NotRun"},{"requirement":"REQ-2B0F2E971C90C832696C-R154-02","test":"TEST-2B0F2E971C90C832696C-R154-02","status":"NotRun"},{"requirement":"REQ-2B0F2E971C90C832696C-R197-01","test":"TEST-2B0F2E971C90C832696C-R197-01","status":"NotRun"}]
+r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Actual document storage, query/Model path authority, protected/access policy and atomic patch remain outside example scope."}
 ---
 
 # Ownership
@@ -179,3 +180,20 @@ Design-only future Cargo boundary; concrete direct-edge list is not approved by 
 **Open before D4:** Exact target/package unit, direct-edge allowlist, feature names, lock and actual build evidence remain open; no arbitrary activation inferred.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 197 — Candidate design closure
+
+Proposed separate existing example package samueldb-example-document, binary document at src/main.rs only; native x86_64-unknown-linux-gnu edition2021 resolver2, default-off isolated doc1-carrier-example selector forwards types/doc1-typed and core/g1-v, numeric/g1-v, registry/g1-v, resource/g1-v, error/g1-v, exactly these six normal direct edges, zero dev/build/external edges and no provider. Types inherits exact approved 12+46 source closure; other edges only already selected dependencies within it. One new example source role over inherited library graph and no runtime reverse path, no Model path/patch, no ordinary Value recursive type. Fixture caller explicitly admits synthetic local resource/scope through existing Core/Registry/Resource interfaces, binds original owner descriptor, never manufactures grant.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [main.contract.md](src/main.contract.md).
+
+**REQ-2B0F2E971C90C832696C-R197-01.** Document example manifest MUST select sole document binary and exact six declared owner edges, no Model/Query/Storage/provider or testkit route.
+
+**TEST-2B0F2E971C90C832696C-R197-01 (NotRun; verifies REQ-2B0F2E971C90C832696C-R197-01).** NotRun: compare samueldb-example-document src/main.rs target and exact Types doc1-typed + Core/Numeric/Registry/Resource/Error g1-v normal edges against approved carrier closure; inject Model→runtime or testkit edge and reject this example selection.
+
+**Design handoff disposition:** Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun.
+
+**Remaining gate:** Actual document storage, query/Model path authority, protected/access policy and atomic patch remain outside example scope..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-947A64C75401E5F47FBF"
 title: "Rust contract: tests/fault/network_partition.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/fault/network_partition.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-947A64C75401E5F47FBF-813FFB0E44","REQ-947A64C75401E5F47FBF-6D2BA34116","REQ-947A64C75401E5F47FBF-R154-01","REQ-947A64C75401E5F47FBF-R154-02"]
-test_ids: ["TEST-947A64C75401E5F47FBF-A2E94225D0","TEST-947A64C75401E5F47FBF-FAA3E4B4D5","TEST-947A64C75401E5F47FBF-26A923AB66","TEST-947A64C75401E5F47FBF-R154-01","TEST-947A64C75401E5F47FBF-R154-02"]
+requirement_ids: ["REQ-947A64C75401E5F47FBF-813FFB0E44","REQ-947A64C75401E5F47FBF-6D2BA34116","REQ-947A64C75401E5F47FBF-R154-01","REQ-947A64C75401E5F47FBF-R154-02","REQ-947A64C75401E5F47FBF-R193-01","REQ-947A64C75401E5F47FBF-R196-01","REQ-947A64C75401E5F47FBF-R197-01"]
+test_ids: ["TEST-947A64C75401E5F47FBF-A2E94225D0","TEST-947A64C75401E5F47FBF-FAA3E4B4D5","TEST-947A64C75401E5F47FBF-26A923AB66","TEST-947A64C75401E5F47FBF-R154-01","TEST-947A64C75401E5F47FBF-R154-02","TEST-947A64C75401E5F47FBF-R193-01","TEST-947A64C75401E5F47FBF-R196-01","TEST-947A64C75401E5F47FBF-R197-01"]
 referenced_requirement_ids: ["F29","F30","F31","F33","P099"]
 prior_document_sha256: "f7a622a52b0f49dc042a44ffec21c6e118b93fe68c0193d3991ae74cf2a58bc4"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "3ae1f54634ce2cfaeec907250d22f87e624a28ccd6ee41ad74b5ac72b88330fd"
+prior_msds_document_sha256: "dc0d942d25512cd1a79e6fa41959806884e00a45ae6c9640dea078216b1ccca0"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-947A64C75401E5F47FBF-813FFB0E44","REQ-947A64C75401E5F47FBF-6D2BA34116"],"dependency":["TEST-947A64C75401E5F47FBF-26A923AB66"],"verification":["TEST-947A64C75401E5F47FBF-26A923AB66"]}}
-paired_requirement_tests: [{"requirement":"REQ-947A64C75401E5F47FBF-R154-01","test":"TEST-947A64C75401E5F47FBF-R154-01","status":"NotRun"},{"requirement":"REQ-947A64C75401E5F47FBF-R154-02","test":"TEST-947A64C75401E5F47FBF-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-947A64C75401E5F47FBF-R154-01","test":"TEST-947A64C75401E5F47FBF-R154-01","status":"NotRun"},{"requirement":"REQ-947A64C75401E5F47FBF-R154-02","test":"TEST-947A64C75401E5F47FBF-R154-02","status":"NotRun"},{"requirement":"REQ-947A64C75401E5F47FBF-R193-01","test":"TEST-947A64C75401E5F47FBF-R193-01","status":"NotRun"},{"requirement":"REQ-947A64C75401E5F47FBF-R196-01","test":"TEST-947A64C75401E5F47FBF-R196-01","status":"NotRun"},{"requirement":"REQ-947A64C75401E5F47FBF-R197-01","test":"TEST-947A64C75401E5F47FBF-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified consensus membership/election and strong read/write provider."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"actual network partition fault and writable membership remain held."}
+approved_design_scopes: ["VERIFY-NETWORK_PARTITION: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: tests/fault/network_partition.rs
@@ -232,3 +235,54 @@ Scoped synthetic testkit fixture only; no production state or profile qualificat
 **Open before D4:** Concrete source interface, approved activation, and independent runtime evidence remain to be established. No maturity claim.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use independently specified voter membership and messages delivered across cuts, no simulated wall-clock success criterion. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [F29.md](../../docs/implementation/features/F29.md) · [F30.md](../../docs/implementation/features/F30.md) · [F31.md](../../docs/implementation/features/F31.md) · [F33.md](../../docs/implementation/features/F33.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md).
+
+**REQ-947A64C75401E5F47FBF-R193-01.** A minority and a fenced previous leader MUST not publish a fresh strong decision.
+
+**TEST-947A64C75401E5F47FBF-R193-01 (NotRun; verifies REQ-947A64C75401E5F47FBF-R193-01).** Three voters abc; cut a from bc after election by bc at new generation; attempt strong mutation at a and observe zero decided writes. Prepare state remains unresolved without authoritative quorum-backed decision. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified consensus membership/election and strong read/write provider..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+JOINT-COUNT0 synthetic partition evidence count only, no actual network election. New independently proposed verification-only attachment: existing source tests/fault/network_partition.rs as one private child module of crates/samueldb-cluster/src/lib.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector joint-count0-reference (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/fault/network_partition.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-cluster/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-cluster/src/lib.contract.md) · [216-p023-prepared-membership-takeover.md](../../docs/implementation/216-p023-prepared-membership-takeover.md).
+
+**REQ-947A64C75401E5F47FBF-R196-01.** Old and new fixture majority counts MUST both pass and stale incarnation never counts.
+
+**TEST-947A64C75401E5F47FBF-R196-01 (NotRun; verifies REQ-947A64C75401E5F47FBF-R196-01).** NotRun: JC-01 old A,B,C/new C,D,E, affirmative A,B,D gives (2/3,1/3) false; A,C,D gives (2/3,2/3) true. Substitute C old incarnation and recompute, not accepted current C. Independent count and fixed topology epoch; no true quorum proof or election. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** actual network partition fault and writable membership remain held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/fault/network_partition.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-NETWORK_PARTITION. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-947A64C75401E5F47FBF-R197-01.** Preserve exact approved role tests/fault/network_partition.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-947A64C75401E5F47FBF-R197-01 (NotRun; verifies REQ-947A64C75401E5F47FBF-R197-01).** RV197-APPROVAL: compare exact tests/fault/network_partition.contract.md membership and scope VERIFY-NETWORK_PARTITION with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

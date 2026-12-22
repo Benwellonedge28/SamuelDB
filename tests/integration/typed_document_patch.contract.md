@@ -3,8 +3,8 @@ document_id: "SDB-DOC-CCA899B3D4010F7AB66E"
 title: "Contract: tests/integration/typed_document_patch.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/typed_document_patch.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-CCA899B3D4010F7AB66E-R153-01","REQ-CCA899B3D4010F7AB66E-R153-02"]
-test_ids: ["TEST-CCA899B3D4010F7AB66E-17CB705FB6","TEST-CCA899B3D4010F7AB66E-9A4EC0A2BE","TEST-CCA899B3D4010F7AB66E-BE6F09720D","TEST-CCA899B3D4010F7AB66E-R153-01","TEST-CCA899B3D4010F7AB66E-R153-02"]
+requirement_ids: ["REQ-CCA899B3D4010F7AB66E-R153-01","REQ-CCA899B3D4010F7AB66E-R153-02","REQ-CCA899B3D4010F7AB66E-R193-01","REQ-CCA899B3D4010F7AB66E-R196-01","REQ-CCA899B3D4010F7AB66E-R197-01"]
+test_ids: ["TEST-CCA899B3D4010F7AB66E-17CB705FB6","TEST-CCA899B3D4010F7AB66E-9A4EC0A2BE","TEST-CCA899B3D4010F7AB66E-BE6F09720D","TEST-CCA899B3D4010F7AB66E-R153-01","TEST-CCA899B3D4010F7AB66E-R153-02","TEST-CCA899B3D4010F7AB66E-R193-01","TEST-CCA899B3D4010F7AB66E-R196-01","TEST-CCA899B3D4010F7AB66E-R197-01"]
 referenced_requirement_ids: ["P032"]
 prior_document_sha256: "5be495bd510442f136694e4708ad71d501f464a4efbd5c52566d4d28e2325c33"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "a7c19e984b93e659bfb902a102d8e5a2eff7deaa157dd5bb1dd263213243614b"
+prior_msds_document_sha256: "f7551472f2f1df5d221d634c441906dd3960687b6f96b01305ba38c5ff805143"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-CCA899B3D4010F7AB66E-BE6F09720D"],"verification":["TEST-CCA899B3D4010F7AB66E-BE6F09720D"]}}
-paired_requirement_tests: [{"requirement":"REQ-CCA899B3D4010F7AB66E-R153-01","test":"TEST-CCA899B3D4010F7AB66E-R153-01","status":"NotRun"},{"requirement":"REQ-CCA899B3D4010F7AB66E-R153-02","test":"TEST-CCA899B3D4010F7AB66E-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-CCA899B3D4010F7AB66E-R153-01","test":"TEST-CCA899B3D4010F7AB66E-R153-01","status":"NotRun"},{"requirement":"REQ-CCA899B3D4010F7AB66E-R153-02","test":"TEST-CCA899B3D4010F7AB66E-R153-02","status":"NotRun"},{"requirement":"REQ-CCA899B3D4010F7AB66E-R193-01","test":"TEST-CCA899B3D4010F7AB66E-R193-01","status":"NotRun"},{"requirement":"REQ-CCA899B3D4010F7AB66E-R196-01","test":"TEST-CCA899B3D4010F7AB66E-R196-01","status":"NotRun"},{"requirement":"REQ-CCA899B3D4010F7AB66E-R197-01","test":"TEST-CCA899B3D4010F7AB66E-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P032 exact path/patch and atomic publication authority."}
+r196_review: {"disposition":"Positive narrow candidate with joint pending Rev196 owner scope and private test-source approval; runtime NotRun","remaining_gate":"Broader P032 patch operations and atomic public transaction effects held."}
+approved_design_scopes: ["VERIFY-TYPED_DOCUMENT_PATCH: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/typed_document_patch.rs
@@ -201,3 +204,54 @@ Patch test verifies document/transaction owners, not parser defaults, path fallb
 **Open before D4:** Actual qualified P032 typed document adapter, exact path constraints, resource and effect counters NotRun.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use independently constructed original and expected immutable maps and compare complete revision under exact scope. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [206-p032-exact-document-patch.md](../../docs/implementation/206-p032-exact-document-patch.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [423-r092-paired-admission-and-retirement-review.md](../../docs/implementation/423-r092-paired-admission-and-retirement-review.md) · [main.contract.md](../../examples/document/src/main.contract.md) · [425-r094-implementation-acceptance-cards.md](../../docs/implementation/425-r094-implementation-acceptance-cards.md) · [431-r100-end-to-end-schedules-round-three.md](../../docs/implementation/431-r100-end-to-end-schedules-round-three.md) · [temporal_and_spatial_profiles.contract.md](temporal_and_spatial_profiles.contract.md).
+
+**REQ-CCA899B3D4010F7AB66E-R193-01.** Missing path precondition failure MUST not be conflated with explicit null or permit earlier patch steps to leak.
+
+**TEST-CCA899B3D4010F7AB66E-R193-01 (NotRun; verifies REQ-CCA899B3D4010F7AB66E-R193-01).** Original {a:null,b:7}; stage b=8 followed by test that absent c is explicit null. Failure preserves b=7 and old revision, no visible side effect. Separate admitted patch to b=8 under same original revision gives exact new map. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P032 exact path/patch and atomic publication authority..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Use complete validated Types-owned immutable DOC1 arena; owner-local typed set proposal only. Exact current Rev196 shared Types/Model role closure required jointly. Propose one private cfg(test) child attachment of tests/integration/typed_document_patch.rs (relative ../../../../tests/integration/typed_document_patch.rs) to crates/samueldb-model/src/document/update.rs only under exact named model-doc1-set-proposal unit selector. Same Rev196 owner proposal MODEL-DOC1-set-proposal plus DOC1-TYPED and this test attachment require JOINT explicit approval; no previously approved public runtime role or graph broadened. Preserve prior owner inline fixtures. No separate Cargo target, edges, new path, public exposure, or ordinary module inclusion; reject duplicate same-path target.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [update.contract.md](../../crates/samueldb-model/src/document/update.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-model/Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-CCA899B3D4010F7AB66E-R196-01.** Sequential valid staged sets MUST preserve last assigned leaf value and unchanged original tree; a wrong typed leaf or failed hold cannot yield any partial replacement.
+
+**TEST-CCA899B3D4010F7AB66E-R196-01 (NotRun; verifies REQ-CCA899B3D4010F7AB66E-R196-01).** NotRun: synthetic document {a:1,b:7}, Set a=2 then a=3 then b=8 yields private replacement {a:3,b:8} with original {a:1,b:7}. Reject typed Null into nonnullable leaf or undergrant before complete candidate. Independent literal tree oracle; no publication, patch receipt or public mutation.
+
+**Design handoff disposition:** Positive narrow candidate with joint pending Rev196 owner scope and private test-source approval; runtime NotRun.
+
+**Remaining gate:** Broader P032 patch operations and atomic public transaction effects held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/typed_document_patch.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-TYPED_DOCUMENT_PATCH. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-CCA899B3D4010F7AB66E-R197-01.** Preserve exact approved role tests/integration/typed_document_patch.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-CCA899B3D4010F7AB66E-R197-01 (NotRun; verifies REQ-CCA899B3D4010F7AB66E-R197-01).** RV197-APPROVAL: compare exact tests/integration/typed_document_patch.contract.md membership and scope VERIFY-TYPED_DOCUMENT_PATCH with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

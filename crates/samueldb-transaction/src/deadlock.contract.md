@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2A81C69060586241E743"
 title: "Rust contract: crates/samueldb-transaction/src/deadlock.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 150
+revision: 5
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-transaction/src/deadlock.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2A81C69060586241E743-9E73E878F3","REQ-2A81C69060586241E743-53D0C7ED15","REQ-2A81C69060586241E743-R150-01","REQ-2A81C69060586241E743-R150-02"]
-test_ids: ["TEST-2A81C69060586241E743-2B1D6194EB","TEST-2A81C69060586241E743-C5E10E3BB0","TEST-2A81C69060586241E743-431DB88930","TEST-2A81C69060586241E743-R150-01","TEST-2A81C69060586241E743-R150-02"]
+requirement_ids: ["REQ-2A81C69060586241E743-9E73E878F3","REQ-2A81C69060586241E743-53D0C7ED15","REQ-2A81C69060586241E743-R150-01","REQ-2A81C69060586241E743-R150-02","REQ-2A81C69060586241E743-R193-01","REQ-2A81C69060586241E743-R196-01","REQ-2A81C69060586241E743-R197-01"]
+test_ids: ["TEST-2A81C69060586241E743-2B1D6194EB","TEST-2A81C69060586241E743-C5E10E3BB0","TEST-2A81C69060586241E743-431DB88930","TEST-2A81C69060586241E743-R150-01","TEST-2A81C69060586241E743-R150-02","TEST-2A81C69060586241E743-R193-01","TEST-2A81C69060586241E743-R196-01","TEST-2A81C69060586241E743-R197-01"]
 referenced_requirement_ids: ["F76","P025","P099"]
 prior_document_sha256: "b2d5d3ac34f4767c6b817d37a6bc8cec14dff63d68c84741bb84741bf163b049"
 source_revision: "Rev145"
-coverage_status: "R150 scoped semantic clarification; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "93777495619af69e088936450286d4e577d26d9119132cb025b8660221b0edba"
-paired_requirement_tests: [{"requirement":"REQ-2A81C69060586241E743-R150-01","test":"TEST-2A81C69060586241E743-R150-01","status":"NotRun"},{"requirement":"REQ-2A81C69060586241E743-R150-02","test":"TEST-2A81C69060586241E743-R150-02","status":"NotRun"}]
+prior_msds_document_sha256: "b28aba8633263d7f778f91346c755d376f1c53315dbccd915004c52d4f726c83"
+paired_requirement_tests: [{"requirement":"REQ-2A81C69060586241E743-R150-01","test":"TEST-2A81C69060586241E743-R150-01","status":"NotRun"},{"requirement":"REQ-2A81C69060586241E743-R150-02","test":"TEST-2A81C69060586241E743-R150-02","status":"NotRun"},{"requirement":"REQ-2A81C69060586241E743-R193-01","test":"TEST-2A81C69060586241E743-R193-01","status":"NotRun"},{"requirement":"REQ-2A81C69060586241E743-R196-01","test":"TEST-2A81C69060586241E743-R196-01","status":"NotRun"},{"requirement":"REQ-2A81C69060586241E743-R197-01","test":"TEST-2A81C69060586241E743-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"LOCK-VICTIM1 exact owner graph source, bounded traversal interface/failure vocabulary and approved module composition still held."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure transaction decision-plan fixture pending scope approval. Real lock authority, durable receipts, root transaction/owner lease arbitration and actual resource release stay held."}
+approved_design_scopes: ["TX-PLAN-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-transaction/src/deadlock.rs
@@ -212,3 +215,54 @@ LOCK-VICTIM1 separate optional profile; no distributed deadlock inference or pri
 **Open before D4:** Wait graph bounded traversal, exact owner generations, lock release and fault injection NotRun.
 
 **Revision history:** R150 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Optional LOCK-VICTIM1 candidate: traverse only a bounded, immutable owner-observed graph view using private checked visited/ancestor state. A graph-work grant stop is incomplete observation, never no-cycle. For a fully observed cycle, existing R150 priority/newest/canonical-ID rule applies to eligible predecision members only. Submit a proposal with exact edge identities/nonces and observed generations; owner arbitration alone may record abort and release.
+
+Controlling design references: [transaction.md](../../../docs/implementation/crates/transaction.md) · [272-p025-deadlock-victim-decisions.md](../../../docs/implementation/272-p025-deadlock-victim-decisions.md) · [315-r047-transaction-recovery-contract.md](../../../docs/implementation/315-r047-transaction-recovery-contract.md).
+
+**REQ-2A81C69060586241E743-R193-01.** Deadlock detector MUST distinguish an incomplete graph traversal from an observed acyclic graph and MUST NOT nominate a victim from incomplete evidence.
+
+**TEST-2A81C69060586241E743-R193-01 (NotRun; verifies REQ-2A81C69060586241E743-R193-01).** Graph grant allows initial edges A→B and B→C but stops before inspecting C→A. Return incomplete and zero abort proposals. Fully admitted rerun sees cycle; same priority and newest ordinal eligible can be proposed, but replace one edge nonce before arbitration and require no abort.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** LOCK-VICTIM1 exact owner graph source, bounded traversal interface/failure vocabulary and approved module composition still held..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Admit complete immutable synthetic wait graph: sorted unique nonzero transaction IDs B16, priority integer (lower highest victim preference per R150), admission ordinal u64, eligibility explicit predecision or protected/uncertain, complete directed edge list (from,to,nonzero nonce B16,current graph generation), known vertices and unique edge identities. No self-wait in selected fixture (malformed); sort order by IDs/nonce validated, unknown owner evidence refuses. For each vertex v in canonical ID order run iterative DFS/BFS of outgoing edges, use paid V visited flags and V predecessor indices/queue, initialize from v with at least one edge, mark visited once, stop when edge leads back to v, retaining exact predecessor path and original edge nonce. Cyclic iff positive-length return path; no cycle from incomplete graph or work exhaustion. Collect eligible cyclic vertices (no protected/prepared/uncertain). Select deterministic lowest numeric priority, then newest (largest) admission ordinal, then lexicographically greatest canonical ID, per existing R150. If cyclic set nonempty but none eligible NoSafeVictim; fully complete no cycles NoCycle. Positive victim proposal includes one original valid witness cycle and exact complete graph/source generation; rewalk selected vertex deterministically with same complete original graph to obtain witness, no actual abort. Real owner must revalidate edge nonces and victim eligibility then record authoritative abort before cleanup; unavailable/stale stops. O(V*(V+E)) visits and fixed prepaid O(V) scratch+original/witness; charge before each observation; no recursion or partial NoCycle.
+
+Controlling design references: [transaction.md](../../../docs/implementation/crates/transaction.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [272-p025-deadlock-victim-decisions.md](../../../docs/implementation/272-p025-deadlock-victim-decisions.md).
+
+**REQ-2A81C69060586241E743-R196-01.** TX-PLAN-V1 MUST positively find exact cyclic eligible victim by existing deterministic priority on complete original graph, preserving witness identity and no actual abort.
+
+**TEST-2A81C69060586241E743-R196-01 (NotRun; verifies REQ-2A81C69060586241E743-R196-01).** TP-02: A↔B same priority ordinal9/10→B; separate C→D acyclic ignored. If B protected choose A; both protected NoSafeVictim. Deny before observing B→A, no NoCycle. Replace nonce before owner arbitration means old proposal stale. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure transaction decision-plan fixture pending scope approval. Real lock authority, durable receipts, root transaction/owner lease arbitration and actual resource release stay held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-transaction/src/deadlock.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): TX-PLAN-V1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [transaction.md](../../../docs/implementation/crates/transaction.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-2A81C69060586241E743-R197-01.** Preserve exact approved role crates/samueldb-transaction/src/deadlock.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-2A81C69060586241E743-R197-01 (NotRun; verifies REQ-2A81C69060586241E743-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-transaction/src/deadlock.contract.md membership and scope TX-PLAN-V1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

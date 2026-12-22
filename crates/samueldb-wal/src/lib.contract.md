@@ -3,8 +3,8 @@ document_id: "SDB-DOC-99694CEC9F6D60576BE8"
 title: "Rust contract: crates/samueldb-wal/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 162
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-wal/src/lib.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/wal.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-99694CEC9F6D60576BE8-813FFB0E44","REQ-99694CEC9F6D60576BE8-6D2BA34116","REQ-99694CEC9F6D60576BE8-R151-01","REQ-99694CEC9F6D60576BE8-R151-02","REQ-99694CEC9F6D60576BE8-R159-01","REQ-99694CEC9F6D60576BE8-R162-01"]
-test_ids: ["TEST-99694CEC9F6D60576BE8-A2E94225D0","TEST-99694CEC9F6D60576BE8-E3641F06A0","TEST-99694CEC9F6D60576BE8-765BC025D7","TEST-99694CEC9F6D60576BE8-R151-01","TEST-99694CEC9F6D60576BE8-R151-02","TEST-99694CEC9F6D60576BE8-R159-01","TEST-99694CEC9F6D60576BE8-R162-01"]
+requirement_ids: ["REQ-99694CEC9F6D60576BE8-813FFB0E44","REQ-99694CEC9F6D60576BE8-6D2BA34116","REQ-99694CEC9F6D60576BE8-R151-01","REQ-99694CEC9F6D60576BE8-R151-02","REQ-99694CEC9F6D60576BE8-R159-01","REQ-99694CEC9F6D60576BE8-R162-01","REQ-99694CEC9F6D60576BE8-R196-01"]
+test_ids: ["TEST-99694CEC9F6D60576BE8-A2E94225D0","TEST-99694CEC9F6D60576BE8-E3641F06A0","TEST-99694CEC9F6D60576BE8-765BC025D7","TEST-99694CEC9F6D60576BE8-R151-01","TEST-99694CEC9F6D60576BE8-R151-02","TEST-99694CEC9F6D60576BE8-R159-01","TEST-99694CEC9F6D60576BE8-R162-01","TEST-99694CEC9F6D60576BE8-R196-01"]
 referenced_requirement_ids: ["F09","F11"]
 prior_document_sha256: "e3dbf3594215309b10b762251626951408299523ea0ad2695a895032fa8b0b29"
 source_revision: "Rev145"
-coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped D4 disposition recorded separately"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "7e0936a13c739f228b5861245f67f6f279e0dd9299a8d58a5ba8ec51e3f37018"
-paired_requirement_tests: [{"requirement":"REQ-99694CEC9F6D60576BE8-R151-01","test":"TEST-99694CEC9F6D60576BE8-R151-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R151-02","test":"TEST-99694CEC9F6D60576BE8-R151-02","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R159-01","test":"TEST-99694CEC9F6D60576BE8-R159-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R162-01","test":"TEST-99694CEC9F6D60576BE8-R162-01","status":"NotRun"}]
+prior_msds_document_sha256: "22e8203d42c97b71572d09530071c10ffacba66a756a57087a944b30b746a15c"
+paired_requirement_tests: [{"requirement":"REQ-99694CEC9F6D60576BE8-R151-01","test":"TEST-99694CEC9F6D60576BE8-R151-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R151-02","test":"TEST-99694CEC9F6D60576BE8-R151-02","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R159-01","test":"TEST-99694CEC9F6D60576BE8-R159-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R162-01","test":"TEST-99694CEC9F6D60576BE8-R162-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R196-01","test":"TEST-99694CEC9F6D60576BE8-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure WAL diagnostic projection scope approval pending; real sink, operational field classification, WAL append/replay/decision authority remain unchanged."}
 ---
 
 # Rust contract: crates/samueldb-wal/src/lib.rs
@@ -240,3 +241,20 @@ Controlling design references: [93-d1c-h1-archive-coverage.md](../../../docs/imp
 **TEST-99694CEC9F6D60576BE8-R162-01 (NotRun; verifies REQ-99694CEC9F6D60576BE8-R162-01).** NotRun: A current mode3 WAL reader configured without archive candidate supports baseline validation but refuses historical extent API selection.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+Separate default-off wal-diag-v1 lib/log.rs and Resource/Error only, positive typed redacted diagnostic projection from independently supplied authoritative outcome/status evidence, no operation append/lookup/retry, provider, WAL format or sink execution. Preserve existing D1C and archive replay graph. No unchecked operation proof or terminal publication; default inert.
+
+Controlling design references: [wal.md](../../../docs/implementation/crates/wal.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [346-r051-wal-checkpoint-contract.md](../../../docs/implementation/346-r051-wal-checkpoint-contract.md).
+
+**REQ-99694CEC9F6D60576BE8-R196-01.** WAL diagnostic facade MUST preserve inert bounded report separate from actual WAL authority and other approved profiles.
+
+**TEST-99694CEC9F6D60576BE8-R196-01 (NotRun; verifies REQ-99694CEC9F6D60576BE8-R196-01).** WD-01: selected fixture yields diagnostic record only, no writer/replay API; default inert and D1C unchanged. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure WAL diagnostic projection scope approval pending; real sink, operational field classification, WAL append/replay/decision authority remain unchanged..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

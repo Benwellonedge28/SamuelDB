@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C545B3F1F45A3E0126D4"
 title: "Build contract: examples/vector/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 4
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "examples/vector/Cargo.toml"
@@ -15,17 +15,18 @@ parent_contract: "Cargo.toml.contract.md"
 parent_basis: "workspace activation"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C545B3F1F45A3E0126D4-074848E0F6","REQ-C545B3F1F45A3E0126D4-DEB313FDFD","REQ-C545B3F1F45A3E0126D4-5D5D127903","REQ-C545B3F1F45A3E0126D4-115803FCBB","REQ-C545B3F1F45A3E0126D4-BF4BC8F06B","REQ-C545B3F1F45A3E0126D4-8105E7E390","REQ-C545B3F1F45A3E0126D4-6B83857F5C","REQ-C545B3F1F45A3E0126D4-R154-01","REQ-C545B3F1F45A3E0126D4-R154-02"]
-test_ids: ["TEST-C545B3F1F45A3E0126D4-DFAA566E25","TEST-C545B3F1F45A3E0126D4-R154-01","TEST-C545B3F1F45A3E0126D4-R154-02"]
+requirement_ids: ["REQ-C545B3F1F45A3E0126D4-074848E0F6","REQ-C545B3F1F45A3E0126D4-DEB313FDFD","REQ-C545B3F1F45A3E0126D4-5D5D127903","REQ-C545B3F1F45A3E0126D4-115803FCBB","REQ-C545B3F1F45A3E0126D4-BF4BC8F06B","REQ-C545B3F1F45A3E0126D4-8105E7E390","REQ-C545B3F1F45A3E0126D4-6B83857F5C","REQ-C545B3F1F45A3E0126D4-R154-01","REQ-C545B3F1F45A3E0126D4-R154-02","REQ-C545B3F1F45A3E0126D4-R196-01"]
+test_ids: ["TEST-C545B3F1F45A3E0126D4-DFAA566E25","TEST-C545B3F1F45A3E0126D4-R154-01","TEST-C545B3F1F45A3E0126D4-R154-02","TEST-C545B3F1F45A3E0126D4-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "e0b3c1b501c769ecf707cd90b6bc423cd805083accdbba21a6b90c8b5b5fd50d"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c4bea2d47e3c707003e4d31a1d2b1bc9fb3a9c4d44f6968fd747cfbdf210db67"
+prior_msds_document_sha256: "4342325053731dd4a26245ba60e7ee4e6aaad1a74db51180967798bfdce2eb37"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-C545B3F1F45A3E0126D4-074848E0F6","REQ-C545B3F1F45A3E0126D4-DEB313FDFD"],"requirements":["REQ-C545B3F1F45A3E0126D4-5D5D127903","REQ-C545B3F1F45A3E0126D4-115803FCBB"],"dependency":["REQ-C545B3F1F45A3E0126D4-074848E0F6","REQ-C545B3F1F45A3E0126D4-DEB313FDFD"],"failure":["REQ-C545B3F1F45A3E0126D4-8105E7E390","REQ-C545B3F1F45A3E0126D4-6B83857F5C"],"verification":["TEST-C545B3F1F45A3E0126D4-DFAA566E25"]}}
-paired_requirement_tests: [{"requirement":"REQ-C545B3F1F45A3E0126D4-R154-01","test":"TEST-C545B3F1F45A3E0126D4-R154-01","status":"NotRun"},{"requirement":"REQ-C545B3F1F45A3E0126D4-R154-02","test":"TEST-C545B3F1F45A3E0126D4-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C545B3F1F45A3E0126D4-R154-01","test":"TEST-C545B3F1F45A3E0126D4-R154-01","status":"NotRun"},{"requirement":"REQ-C545B3F1F45A3E0126D4-R154-02","test":"TEST-C545B3F1F45A3E0126D4-R154-02","status":"NotRun"},{"requirement":"REQ-C545B3F1F45A3E0126D4-R196-01","test":"TEST-C545B3F1F45A3E0126D4-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"Search/rank, approximate indexes, external embedding/processor and provider authority held."}
 ---
 
 # Ownership
@@ -179,3 +180,20 @@ Design-only future Cargo boundary; concrete direct-edge list is not approved by 
 **Open before D4:** Exact target/package unit, direct-edge allowlist, feature names, lock and actual build evidence remain open; no arbitrary activation inferred.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 196 — Candidate design closure
+
+New explicit isolated synthetic example package samueldb-example-vector, existing binary vector at src/main.rs only. Native x86_64-unknown-linux-gnu edition2021 resolver2, default-off example selector model-vec1-l2-pure; exact normal edges model/model-vec1-l2-pure, types/g1-v, numeric/g1-v, resource/g1-v, error/g1-v; existing approved Model selected library closure only, all other owner edges inherit existing g1-v defaults-off, no dev/build/external/new targets or product reverse reachability. No real provider initialization, only public exact selected fixture façade. Build actual selected graph and exact inputs separately after approval.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [main.contract.md](src/main.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-model/Cargo.toml.contract.md) · [metric.contract.md](../../crates/samueldb-model/src/vector/metric.contract.md) · [lib.contract.md](../../crates/samueldb-model/src/lib.contract.md).
+
+**REQ-C545B3F1F45A3E0126D4-R196-01.** vector manifest MUST retain exact normal edge list and isolated source role, no runtime provider selection.
+
+**TEST-C545B3F1F45A3E0126D4-R196-01 (NotRun; verifies REQ-C545B3F1F45A3E0126D4-R196-01).** NotRun: match exact vector binary, normal edges model/model-vec1-l2-pure, types/g1-v, numeric/g1-v, resource/g1-v, error/g1-v, approved Model-family role set and no Query/runtime provider; inject a vector rank/provider path and reject altered cell.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** Search/rank, approximate indexes, external embedding/processor and provider authority held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

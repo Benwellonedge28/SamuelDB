@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C1D89848E3A9643904F2"
 title: "P004: exact complex rational arithmetic"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 194
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/213-p004-exact-complex-rationals"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: []
+requirement_ids: ["REQ-C1D89848E3A9643904F2-R194-01"]
+test_ids: ["TEST-C1D89848E3A9643904F2-R194-01"]
 referenced_requirement_ids: ["F44","P004"]
 prior_document_sha256: "5093b0f6186259150bfaa007ae3e61bb4bc548b5b4144a188d58a78d03f297c2"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "d7252b8a44b1137582ff79532b2efe1e0ce4f0c9478946bf57760eaed64f2665"
+prior_msds_document_sha256: "d8e7f9fb7be865f213b6b7f77adc434711ccd64aeb83be5272380fa249d50ad7"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
+paired_requirement_tests: [{"requirement":"REQ-C1D89848E3A9643904F2-R194-01","test":"TEST-C1D89848E3A9643904F2-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 ---
 
 # P004: exact complex rational arithmetic
@@ -94,3 +96,22 @@ Open evidence-location review: interface, requirements, dependency, failure, ver
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 194 — Scoped design closure
+
+Three mutually exclusive, separately proposed native mathematical cells: RND-Q1 (private quotient decision), CRAT-LOCAL1 (Numeric-local exact complex rational), IRAT-LOCAL1 (Numeric-local finite rational intervals). No public extension of Types, Query, SDL, SQL, CV1, AP1, persistent storage or default G1-V. Reuse existing private canonical BigInt/BigRational and resource/error-owned types; no foreign FFI, no new file, dependency, provider, code string or wire tag. Owner approval is required for each candidate. Build/runtime NotRun.
+
+Private CRAT-LOCAL1 uses the exact component algebra defined here and the exact native selection and resource rules in the Numeric owner and complex leaf. It makes a deliberately narrower typed-in-Numeric carrier, not a new public type ID. Explicit embed, checked nonreal refusal, componentwise equality, exact operation formulas and independently charged pair output are fully specified for that local scope. Existing public ComplexRationalV1 frame proposal, descriptor negotiation, canonical serialization and migration remain separate. No changes to current public contracts or codec IDs.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [numeric.md](crates/numeric.md) · [complex.contract.md](../../crates/samueldb-numeric/src/complex.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-numeric/Cargo.toml.contract.md).
+
+**REQ-C1D89848E3A9643904F2-R194-01.** Private local arithmetic conformance MUST not be represented as public P004 type, wire or migration readiness.
+
+**TEST-C1D89848E3A9643904F2-R194-01 (NotRun; verifies REQ-C1D89848E3A9643904F2-R194-01).** Perform local CR01–05 scope only; demand independent type/codec/version evidence for any attempt to use pair result as stored typed data and ensure no such encoding appears in local test output.
+
+**Design handoff disposition:** D4 candidate within exact named Numeric-local scope; owner approval pending.
+
+**Remaining gate:** Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

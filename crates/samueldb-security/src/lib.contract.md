@@ -3,8 +3,8 @@ document_id: "SDB-DOC-FCDD48502AC6CA333DC8"
 title: "Rust contract: crates/samueldb-security/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 162
+revision: 8
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-security/src/lib.rs"
@@ -15,17 +15,19 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-FCDD48502AC6CA333DC8-813FFB0E44","REQ-FCDD48502AC6CA333DC8-6D2BA34116","REQ-FCDD48502AC6CA333DC8-R153-01","REQ-FCDD48502AC6CA333DC8-R153-02","REQ-FCDD48502AC6CA333DC8-R162-01"]
-test_ids: ["TEST-FCDD48502AC6CA333DC8-A2E94225D0","TEST-FCDD48502AC6CA333DC8-9FC8F8A341","TEST-FCDD48502AC6CA333DC8-FCECD3959D","TEST-FCDD48502AC6CA333DC8-R153-01","TEST-FCDD48502AC6CA333DC8-R153-02","TEST-FCDD48502AC6CA333DC8-R162-01"]
+requirement_ids: ["REQ-FCDD48502AC6CA333DC8-813FFB0E44","REQ-FCDD48502AC6CA333DC8-6D2BA34116","REQ-FCDD48502AC6CA333DC8-R153-01","REQ-FCDD48502AC6CA333DC8-R153-02","REQ-FCDD48502AC6CA333DC8-R162-01","REQ-FCDD48502AC6CA333DC8-R195-01","REQ-FCDD48502AC6CA333DC8-R196-01"]
+test_ids: ["TEST-FCDD48502AC6CA333DC8-A2E94225D0","TEST-FCDD48502AC6CA333DC8-9FC8F8A341","TEST-FCDD48502AC6CA333DC8-FCECD3959D","TEST-FCDD48502AC6CA333DC8-R153-01","TEST-FCDD48502AC6CA333DC8-R153-02","TEST-FCDD48502AC6CA333DC8-R162-01","TEST-FCDD48502AC6CA333DC8-R195-01","TEST-FCDD48502AC6CA333DC8-R196-01"]
 referenced_requirement_ids: ["F21","F22","F23","F70","P099"]
 prior_document_sha256: "104edc5e6f5b9a878f34ce35dfa70f0a39d4fcd75fc1f857f7dec463d06879e8"
 source_revision: "Rev145"
-coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped D4 disposition recorded separately"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "242683cd433cbe23246d3d79cd7f3324099afcb90f0ada7fde4e637f06f1824f"
+prior_msds_document_sha256: "a39e754a29dda02a0f9c076f3cc690972306eb94fc536b2db4a9bf03c90b7ceb"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-FCDD48502AC6CA333DC8-813FFB0E44","REQ-FCDD48502AC6CA333DC8-6D2BA34116"],"dependency":["TEST-FCDD48502AC6CA333DC8-FCECD3959D"],"verification":["TEST-FCDD48502AC6CA333DC8-FCECD3959D"]}}
-paired_requirement_tests: [{"requirement":"REQ-FCDD48502AC6CA333DC8-R153-01","test":"TEST-FCDD48502AC6CA333DC8-R153-01","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R153-02","test":"TEST-FCDD48502AC6CA333DC8-R153-02","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R162-01","test":"TEST-FCDD48502AC6CA333DC8-R162-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-FCDD48502AC6CA333DC8-R153-01","test":"TEST-FCDD48502AC6CA333DC8-R153-01","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R153-02","test":"TEST-FCDD48502AC6CA333DC8-R153-02","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R162-01","test":"TEST-FCDD48502AC6CA333DC8-R162-01","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R195-01","test":"TEST-FCDD48502AC6CA333DC8-R195-01","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R196-01","test":"TEST-FCDD48502AC6CA333DC8-R196-01","status":"NotRun"}]
+r195_review: {"disposition":"SEC0-FACT-PROJECTION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+r196_review: {"disposition":"SEC1-LOCAL-CUSTODY scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
 # Rust contract: crates/samueldb-security/src/lib.rs
@@ -263,3 +265,39 @@ Controlling design references: [authorization.contract.md](authorization.contrac
 **TEST-FCDD48502AC6CA333DC8-R162-01 (NotRun; verifies REQ-FCDD48502AC6CA333DC8-R162-01).** NotRun: valid historical archived principal but current scope denied; no archive result or later receipt detail, and no privacy/policy-expression or protected provider initialized.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 195 — Candidate design closure
+
+For SEC0-FACT-PROJECTION alone, select only this façade and policy_expression/classification/masking leaves; local typed entry can return private predicate fact, handling observation or typed Omitted/Absent/Null/Unsigned projection. No active principal, policy, grant, host, crypto, transaction, resource or external Error route. This independent default-off selector does not add modules to G1-V, policy0, P1R1 or AUTH1. Existing scoped authority remains unchanged.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [policy_expression.contract.md](policy_expression.contract.md) · [classification.contract.md](classification.contract.md) · [masking.contract.md](masking.contract.md).
+
+**REQ-FCDD48502AC6CA333DC8-R195-01.** Façade MUST keep sterile local facts disjoint from actual policy or grant constructors.
+
+**TEST-FCDD48502AC6CA333DC8-R195-01 (NotRun; verifies REQ-FCDD48502AC6CA333DC8-R195-01).** Inspect valid predicate and projection through selected fixture route; no conversion to Permit or actual user result, no other source unit selected. G1-V graph alone lacks all three added leaves.
+
+**Design handoff disposition:** SEC0-FACT-PROJECTION scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+SEC1 private façade only routes local typed predecessor, fence state, privacy/share/retention planning and unsigned audit metadata; no public grants or real protected data, no actual AUTH1/SEC0/crypto provider graph. Existing security scopes unchanged.
+
+KEY0 distinct standalone façade exports only private scalar custody metadata plans and exact identity-resolution dispositions. No real key handle, encryption module, provider, wrapper codec or cross-scope authority; SEC1 and existing protected profiles not enabled by this feature.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [policy_admin.contract.md](policy_admin.contract.md) · [policy_fence.contract.md](policy_fence.contract.md) · [privacy.contract.md](privacy.contract.md) · [share_grant.contract.md](share_grant.contract.md) · [retention.contract.md](retention.contract.md) · [audit.contract.md](audit.contract.md) · [174-auth1-live-revocation-and-publication.md](../../../docs/implementation/174-auth1-live-revocation-and-publication.md) · [172-auth1-permission-and-policy-decision.md](../../../docs/implementation/172-auth1-permission-and-policy-decision.md) · [309-governance-publication-fence-reconciliation.md](../../../docs/implementation/309-governance-publication-fence-reconciliation.md) · [286-p048-signed-audit-records.md](../../../docs/implementation/286-p048-signed-audit-records.md) · [key_management.contract.md](key_management.contract.md) · [key_registry.contract.md](key_registry.contract.md) · [169-p1r1-key-registry-and-rotation.md](../../../docs/implementation/169-p1r1-key-registry-and-rotation.md) · [354-r052-protected-custody-evidence.md](../../../docs/implementation/354-r052-protected-custody-evidence.md) · [170-p1r1-authority-backup-and-restore.md](../../../docs/implementation/170-p1r1-authority-backup-and-restore.md).
+
+**REQ-FCDD48502AC6CA333DC8-R196-01.** SEC1 root MUST isolate private metadata records from authority-grant or durable commit/publication representations. KEY0 façade must keep local plans disjoint from real custody handles.
+
+**TEST-FCDD48502AC6CA333DC8-R196-01 (NotRun; verifies REQ-FCDD48502AC6CA333DC8-R196-01).** SEC1-LIB: local audit or transfer observation cannot construct AUTH1 grant, remote release or protected root receipt; other selected profiles unchanged. KEY0-LIB: positive rotation plan cannot be passed as active key or used to encrypt; no protected encoder reachable.
+
+**Design handoff disposition:** SEC1-LOCAL-CUSTODY scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

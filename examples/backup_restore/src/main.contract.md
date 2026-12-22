@@ -3,8 +3,8 @@ document_id: "SDB-DOC-282F3EF6900E08FF8772"
 title: "Rust contract: examples/backup_restore/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 162
+revision: 7
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "examples/backup_restore/src/main.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-282F3EF6900E08FF8772-813FFB0E44","REQ-282F3EF6900E08FF8772-6D2BA34116","REQ-282F3EF6900E08FF8772-R154-01","REQ-282F3EF6900E08FF8772-R154-02","REQ-282F3EF6900E08FF8772-R162-01"]
-test_ids: ["TEST-282F3EF6900E08FF8772-A2E94225D0","TEST-282F3EF6900E08FF8772-E3641F06A0","TEST-282F3EF6900E08FF8772-83E15902D6","TEST-282F3EF6900E08FF8772-R154-01","TEST-282F3EF6900E08FF8772-R154-02","TEST-282F3EF6900E08FF8772-R162-01"]
+requirement_ids: ["REQ-282F3EF6900E08FF8772-813FFB0E44","REQ-282F3EF6900E08FF8772-6D2BA34116","REQ-282F3EF6900E08FF8772-R154-01","REQ-282F3EF6900E08FF8772-R154-02","REQ-282F3EF6900E08FF8772-R162-01","REQ-282F3EF6900E08FF8772-R193-01","REQ-282F3EF6900E08FF8772-R194-01","REQ-282F3EF6900E08FF8772-R195-01"]
+test_ids: ["TEST-282F3EF6900E08FF8772-A2E94225D0","TEST-282F3EF6900E08FF8772-E3641F06A0","TEST-282F3EF6900E08FF8772-83E15902D6","TEST-282F3EF6900E08FF8772-R154-01","TEST-282F3EF6900E08FF8772-R154-02","TEST-282F3EF6900E08FF8772-R162-01","TEST-282F3EF6900E08FF8772-R193-01","TEST-282F3EF6900E08FF8772-R194-01","TEST-282F3EF6900E08FF8772-R195-01"]
 referenced_requirement_ids: ["F19","F64","F75"]
 prior_document_sha256: "df85e094c35d0d397bf64eeafa9ae592b3fb48a13922030f280bf056e3293e55"
 source_revision: "Rev145"
-coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped D4 disposition recorded separately"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "242c2b9da36a7a1905b5c240a023aa19600426be57d51450610b0d67c1837895"
+prior_msds_document_sha256: "63ffd56be18ac401b5adad18891abc9ddd8fbea5615c91f24fd0b5b49b300acb"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-282F3EF6900E08FF8772-813FFB0E44","REQ-282F3EF6900E08FF8772-6D2BA34116"],"dependency":["TEST-282F3EF6900E08FF8772-83E15902D6"],"verification":["TEST-282F3EF6900E08FF8772-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-282F3EF6900E08FF8772-R154-01","test":"TEST-282F3EF6900E08FF8772-R154-01","status":"NotRun"},{"requirement":"REQ-282F3EF6900E08FF8772-R154-02","test":"TEST-282F3EF6900E08FF8772-R154-02","status":"NotRun"},{"requirement":"REQ-282F3EF6900E08FF8772-R162-01","test":"TEST-282F3EF6900E08FF8772-R162-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-282F3EF6900E08FF8772-R154-01","test":"TEST-282F3EF6900E08FF8772-R154-01","status":"NotRun"},{"requirement":"REQ-282F3EF6900E08FF8772-R154-02","test":"TEST-282F3EF6900E08FF8772-R154-02","status":"NotRun"},{"requirement":"REQ-282F3EF6900E08FF8772-R162-01","test":"TEST-282F3EF6900E08FF8772-R162-01","status":"NotRun"},{"requirement":"REQ-282F3EF6900E08FF8772-R193-01","test":"TEST-282F3EF6900E08FF8772-R193-01","status":"NotRun"},{"requirement":"REQ-282F3EF6900E08FF8772-R194-01","test":"TEST-282F3EF6900E08FF8772-R194-01","status":"NotRun"},{"requirement":"REQ-282F3EF6900E08FF8772-R195-01","test":"TEST-282F3EF6900E08FF8772-R195-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified backup format, restore authority and target writer; no archive-derived activation."}
+r194_review: {"disposition":"D4 scoped documentary handoff for inherited archive-id1 host only; runtime NotRun","remaining_gate":"Broader roles remain outside this scoped D4: Writer restoration, AP1, protected import and adoption require independently approved scope. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute."}
+approved_design_scopes: ["archive-id1 host: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: examples/backup_restore/src/main.rs
@@ -235,3 +238,54 @@ Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.m
 **TEST-282F3EF6900E08FF8772-R162-01 (NotRun; verifies REQ-282F3EF6900E08FF8772-R162-01).** Proposed NotRun: synthetic host receives a structurally complete archive but missing independent H/allocation proof; report unqualified inspection, no writer-ready result and no source modification.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Read-only verification and target restoration are separate steps, with a frozen origin descriptor and independently identified empty destination. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. The synthetic example is not evidence of a production guarantee.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [F19.md](../../../docs/implementation/features/F19.md) · [F64.md](../../../docs/implementation/features/F64.md) · [F75.md](../../../docs/implementation/features/F75.md) · [52-safe-rust-and-contract-governance.md](../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [422-r091-paired-failure-and-release-review.md](../../../docs/implementation/422-r091-paired-failure-and-release-review.md) · [archive_format_parity.contract.md](../../../tests/integration/archive_format_parity.contract.md).
+
+**REQ-282F3EF6900E08FF8772-R193-01.** A restore demonstration MUST not turn matching archive bytes into permission to replace the origin or open a destination writer.
+
+**TEST-282F3EF6900E08FF8772-R193-01 (NotRun; verifies REQ-282F3EF6900E08FF8772-R193-01).** Use synthetic origin root A with rows [7,9] and empty target B; observe B's approved fresh-writer receipt before claiming restored rows. Run a target swap to A and require zero origin writer calls by independent trace; source remains byte-identical. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified backup format, restore authority and target writer; no archive-derived activation..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+Selected profile is archive-id1 on d1c-id1, never g1-v; use only existing backup_restore binary and one separately declared backup_restore integration target. Host composes existing exact native public providers and backup owner ports; report captured immutable coverage and read-only isolated target inspection separately. In this selected branch neither target adoption nor a fresh writer is requested. Rev193 broad writer-ready scenario remains held outside this narrow read-only profile. Accept no protected/AP1/native format substitution or implicit conversion. Existing binary graph in the root and owner manifest is unchanged. Select only its exact named design profile with defaults off; normal target has no testkit/encoding dev-only reachability (the archive host also receives no direct digest implementation). No actual Cargo, toolchain, source or execution evidence is asserted.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../crates/samueldb-testkit/Cargo.toml.contract.md) · [BUILD.md](../../../docs/ci-cd/BUILD.md) · [backup_restore.contract.md](../../../tests/integration/backup_restore.contract.md) · [96-d1c-h1-fixtures-and-qualification.md](../../../docs/implementation/96-d1c-h1-fixtures-and-qualification.md) · [backup.md](../../../docs/implementation/crates/backup.md).
+
+**REQ-282F3EF6900E08FF8772-R194-01.** Archive-id1 host MUST never infer target writer readiness or import authority from structural coverage or read-only target inspection.
+
+**TEST-282F3EF6900E08FF8772-R194-01 (NotRun; verifies REQ-282F3EF6900E08FF8772-R194-01).** NotRun: selected mode3 fixture begins F0/E0/H1, reserves ID2, commits creation, reserves ID3, then aborts. Choose second reservation cutoff; expect F/E of preceding commit, H3, reservation as last included record and later Abort absent. Independently inventory full original cut and allocation ledger, read-only target rows and source unchanged. Missing reserve-only entry or sealed required suffix refuses target publication. No writer-ready, adoption, signature or restored live state claim.
+
+**Design handoff disposition:** D4 scoped documentary handoff for inherited archive-id1 host only; runtime NotRun.
+
+**Remaining gate:** Broader roles remain outside this scoped D4: Writer restoration, AP1, protected import and adoption require independently approved scope. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion examples/backup_restore/src/main.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): archive-id1 host. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-282F3EF6900E08FF8772-R195-01.** Preserve the approved role boundary for archive-id1 host; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-282F3EF6900E08FF8772-R195-01 (NotRun; verifies REQ-282F3EF6900E08FF8772-R195-01).** RV195-APPROVAL-main.contract.md: verify this exact role against Rev194 scope membership archive-id1 host; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

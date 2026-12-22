@@ -3,8 +3,8 @@ document_id: "SDB-DOC-922A9D94719912BA9971"
 title: "Rust contract: crates/samueldb-model/src/digital_twin.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/digital_twin.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-922A9D94719912BA9971-9E73E878F3","REQ-922A9D94719912BA9971-53D0C7ED15","REQ-922A9D94719912BA9971-R153-01","REQ-922A9D94719912BA9971-R153-02"]
-test_ids: ["TEST-922A9D94719912BA9971-2B1D6194EB","TEST-922A9D94719912BA9971-1D8A8BD5B9","TEST-922A9D94719912BA9971-97D40E00E0","TEST-922A9D94719912BA9971-R153-01","TEST-922A9D94719912BA9971-R153-02"]
+requirement_ids: ["REQ-922A9D94719912BA9971-9E73E878F3","REQ-922A9D94719912BA9971-53D0C7ED15","REQ-922A9D94719912BA9971-R153-01","REQ-922A9D94719912BA9971-R153-02","REQ-922A9D94719912BA9971-R193-01","REQ-922A9D94719912BA9971-R195-01","REQ-922A9D94719912BA9971-R196-01"]
+test_ids: ["TEST-922A9D94719912BA9971-2B1D6194EB","TEST-922A9D94719912BA9971-1D8A8BD5B9","TEST-922A9D94719912BA9971-97D40E00E0","TEST-922A9D94719912BA9971-R153-01","TEST-922A9D94719912BA9971-R153-02","TEST-922A9D94719912BA9971-R193-01","TEST-922A9D94719912BA9971-R195-01","TEST-922A9D94719912BA9971-R196-01"]
 referenced_requirement_ids: ["F80","P098"]
 prior_document_sha256: "b70393f5d6f69d9b03a86a46e44a2750e3ca9a057938b202c97d1e1ae2d6b250"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "4b87dc7fecdefad48ba56413e2a3c3f2c501e9173bf31f7c5856a2f4f8e42b7d"
+prior_msds_document_sha256: "7372121132a605dc83b75b136a66066612495a558fdc6bb3ed9a94f8ab35404d"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-922A9D94719912BA9971-9E73E878F3","REQ-922A9D94719912BA9971-53D0C7ED15"],"dependency":["TEST-922A9D94719912BA9971-97D40E00E0"],"verification":["TEST-922A9D94719912BA9971-97D40E00E0"]}}
-paired_requirement_tests: [{"requirement":"REQ-922A9D94719912BA9971-R153-01","test":"TEST-922A9D94719912BA9971-R153-01","status":"NotRun"},{"requirement":"REQ-922A9D94719912BA9971-R153-02","test":"TEST-922A9D94719912BA9971-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-922A9D94719912BA9971-R153-01","test":"TEST-922A9D94719912BA9971-R153-01","status":"NotRun"},{"requirement":"REQ-922A9D94719912BA9971-R153-02","test":"TEST-922A9D94719912BA9971-R153-02","status":"NotRun"},{"requirement":"REQ-922A9D94719912BA9971-R193-01","test":"TEST-922A9D94719912BA9971-R193-01","status":"NotRun"},{"requirement":"REQ-922A9D94719912BA9971-R195-01","test":"TEST-922A9D94719912BA9971-R195-01","status":"NotRun"},{"requirement":"REQ-922A9D94719912BA9971-R196-01","test":"TEST-922A9D94719912BA9971-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"P098 checkpoint scope, durable event linkage and live-observation policy"}
+r195_review: {"disposition":"Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification","remaining_gate":"Explicit approval of exact MODEL-EVENT1-candidate-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
+approved_design_scopes: ["MODEL-EVENT1-candidate-pure: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-model/src/digital_twin.rs
@@ -230,3 +233,54 @@ Later F80 inert projection. Existing capability and owner gates remain controlli
 **Open before D4:** Exact paired acceptance, qualified caller/profile evidence and source conformance remain unverified. Implementation must establish model edition, scoped entity and event cut under the existing owner contract; fixtures remain NotRun.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Treat replayed observation identity as belonging to the original observed/simulated context and model edition. Feed checkpoints only committed event references; simulation cannot change observed state without a separately authorized fact. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../docs/implementation/crates/model.md) · [305-p098-digital-twin-checkpoints.md](../../../docs/implementation/305-p098-digital-twin-checkpoints.md) · [49-audit-work-packages.md](../../../docs/implementation/49-audit-work-packages.md) · [F80.md](../../../docs/implementation/features/F80.md) · [RUST-CONTRACT-INDEX.md](../../../docs/implementation/RUST-CONTRACT-INDEX.md).
+
+**REQ-922A9D94719912BA9971-R193-01.** Treat replayed observation identity as belonging to the original observed/simulated context and model edition; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-922A9D94719912BA9971-R193-01 (NotRun; verifies REQ-922A9D94719912BA9971-R193-01).** Same model/entity with simulated and observed sample at equal ticks retains two distinct contexts; replay simulation cannot overwrite observation.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** P098 checkpoint scope, durable event linkage and live-observation policy.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Validate supplied model/version and synthetic observed vs simulated origin tags on candidate only, not a live sensor observation. Keep distinct branch/source descriptor and typed scalar value; no simulation or control action. Pure finite typed fixture operation, no actual authenticated database/view, catalog discovery, storage, provider, clock access, source mutation, transaction, durable receipt or output authority. Caller supplies a fully owned immutable fixture, explicit compatible descriptor/provenance and bounded work/retention grant; any scope evidence herein identifies only fixture origin, never authenticates live data. Check exact typed identities and checked host indexing; all backing/scratch allocations fallible and charged under original Resource custody via Core; no new allocator or direct dependency. Work exhaustion or malformed input discards private result; no partial output or guessed absence. Keep immutable source intact. No serialized ABI/physical layout. Actual implementation and runtime acceptance NotRun.
+
+Controlling design references: [model.md](../../../docs/implementation/crates/model.md) · [45-event-sourcing-and-digital-twins.md](../../../docs/implementation/45-event-sourcing-and-digital-twins.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md) · [domain_event.contract.md](domain_event.contract.md) · [event.contract.md](event/event.contract.md) · [event_metadata.contract.md](event/event_metadata.contract.md) · [mod.contract.md](event/mod.contract.md).
+
+**REQ-922A9D94719912BA9971-R195-01.** This digital_twin role MUST perform its exact fixture computation and retain the stated owner boundary, not infer authorization or completeness from unrelated evidence.
+
+**TEST-922A9D94719912BA9971-R195-01 (NotRun; verifies REQ-922A9D94719912BA9971-R195-01).** Two candidates same ticks and value, branches Observed vs Simulated, remain different origins; model-version mismatch refuses before output; no actuator call. Actual acceptance NotRun.
+
+**Design handoff disposition:** Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification.
+
+**Remaining gate:** Explicit approval of exact MODEL-EVENT1-candidate-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-model/src/digital_twin.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): MODEL-EVENT1-candidate-pure. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-922A9D94719912BA9971-R196-01.** Preserve exact approved role crates/samueldb-model/src/digital_twin.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-922A9D94719912BA9971-R196-01 (NotRun; verifies REQ-922A9D94719912BA9971-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-model/src/digital_twin.contract.md membership and scope MODEL-EVENT1-candidate-pure with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

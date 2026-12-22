@@ -3,8 +3,8 @@ document_id: "SDB-DOC-91F36C73B5B439F02510"
 title: "Numeric algorithms and exact conversion"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 194
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/05-numeric-algorithms"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: ["TEST-91F36C73B5B439F02510-1742424ADF"]
+requirement_ids: ["REQ-91F36C73B5B439F02510-R194-01"]
+test_ids: ["TEST-91F36C73B5B439F02510-1742424ADF","TEST-91F36C73B5B439F02510-R194-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "90241a6f22f10a5143e98cf20c6c366c52d66f3b8de1810f309505e792152af8"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "a96bdf3a052d81ae29a216be9a65bf1b8109322d775f09f3b9728448f980513b"
+prior_msds_document_sha256: "e4102f0fcdc5131816e4fdb117923334d727c9d2d7a3cf242f6c67381b2c8660"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"verification":["TEST-91F36C73B5B439F02510-1742424ADF"]}}
+paired_requirement_tests: [{"requirement":"REQ-91F36C73B5B439F02510-R194-01","test":"TEST-91F36C73B5B439F02510-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 ---
 
 # Numeric algorithms and exact conversion
@@ -109,3 +111,22 @@ Open evidence-location review: interface, requirements, dependency, failure. A m
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 194 — Scoped design closure
+
+Three mutually exclusive, separately proposed native mathematical cells: RND-Q1 (private quotient decision), CRAT-LOCAL1 (Numeric-local exact complex rational), IRAT-LOCAL1 (Numeric-local finite rational intervals). No public extension of Types, Query, SDL, SQL, CV1, AP1, persistent storage or default G1-V. Reuse existing private canonical BigInt/BigRational and resource/error-owned types; no foreign FFI, no new file, dependency, provider, code string or wire tag. Owner approval is required for each candidate. Build/runtime NotRun.
+
+**Closed local operation matrix:** RND-Q1 only determines increment and inexact from canonical quotient/remainder, not rounded numeric value or flag envelope. CRAT-LOCAL1 provides private pair construction, embedding/narrowing, equality, add/subtract, multiply/divide, conjugate and exact norm squared. IRAT-LOCAL1 provides private canonical construction, containment/intersection/union/hull, add/subtract/multiply and finite division. Mathematical rules and exact local result types are in the corresponding leaves. No implicit conversion/total order, default flags or encoding. All computations use the previously selected scalar exact kernels and existing grant/error semantics. Domain errors and unavailable/range outcomes remain separate; no approximation/callback/substitution. The three private cells do not require descriptor or codec registration because their outputs are owned Numeric-local values only. Public/wire capability still requires independent parent approvals.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [numeric.md](crates/numeric.md) · [rounding.contract.md](../../crates/samueldb-numeric/src/rounding.contract.md) · [complex.contract.md](../../crates/samueldb-numeric/src/complex.contract.md) · [interval.contract.md](../../crates/samueldb-numeric/src/interval.contract.md) · [86-g1v-exact-numeric-kernels.md](86-g1v-exact-numeric-kernels.md).
+
+**REQ-91F36C73B5B439F02510-R194-01.** The local mathematical matrix MUST remain independent of any public type, codec, rounded quantization or optional operation qualification.
+
+**TEST-91F36C73B5B439F02510-R194-01 (NotRun; verifies REQ-91F36C73B5B439F02510-R194-01).** For each local cell assert exact private outcome for valid named operation and refusal for unrelated requested operation. A private exact pair or interval result cannot be passed as an admitted CV1 tag or database column without a separately selected type/codec profile.
+
+**Design handoff disposition:** D4 candidate within exact named Numeric-local scope; owner approval pending.
+
+**Remaining gate:** Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

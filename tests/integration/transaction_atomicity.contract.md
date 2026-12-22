@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D8020F8B8AAEA0492A10"
 title: "Rust contract: tests/integration/transaction_atomicity.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 160
+revision: 7
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/transaction_atomicity.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D8020F8B8AAEA0492A10-813FFB0E44","REQ-D8020F8B8AAEA0492A10-6D2BA34116","REQ-D8020F8B8AAEA0492A10-R150-01","REQ-D8020F8B8AAEA0492A10-R150-02","REQ-D8020F8B8AAEA0492A10-R158-01","REQ-D8020F8B8AAEA0492A10-R160-01"]
-test_ids: ["TEST-D8020F8B8AAEA0492A10-A2E94225D0","TEST-D8020F8B8AAEA0492A10-B707C7B799","TEST-D8020F8B8AAEA0492A10-R150-01","TEST-D8020F8B8AAEA0492A10-R150-02","TEST-D8020F8B8AAEA0492A10-R158-01","TEST-D8020F8B8AAEA0492A10-R160-01"]
+requirement_ids: ["REQ-D8020F8B8AAEA0492A10-813FFB0E44","REQ-D8020F8B8AAEA0492A10-6D2BA34116","REQ-D8020F8B8AAEA0492A10-R150-01","REQ-D8020F8B8AAEA0492A10-R150-02","REQ-D8020F8B8AAEA0492A10-R158-01","REQ-D8020F8B8AAEA0492A10-R160-01","REQ-D8020F8B8AAEA0492A10-R193-01","REQ-D8020F8B8AAEA0492A10-R194-01","REQ-D8020F8B8AAEA0492A10-R195-01"]
+test_ids: ["TEST-D8020F8B8AAEA0492A10-A2E94225D0","TEST-D8020F8B8AAEA0492A10-B707C7B799","TEST-D8020F8B8AAEA0492A10-R150-01","TEST-D8020F8B8AAEA0492A10-R150-02","TEST-D8020F8B8AAEA0492A10-R158-01","TEST-D8020F8B8AAEA0492A10-R160-01","TEST-D8020F8B8AAEA0492A10-R193-01","TEST-D8020F8B8AAEA0492A10-R194-01","TEST-D8020F8B8AAEA0492A10-R195-01"]
 referenced_requirement_ids: ["F11","F12","F13","F15","P099"]
 prior_document_sha256: "1a6143bd6bfcdd7fd6602188eeab2d2eb537ef038303f150aba7166e5b416dfa"
 source_revision: "Rev145"
-coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "df50a20b2702d7164719322bcef3378551108f7a229a5e2e55843de372212efa"
-paired_requirement_tests: [{"requirement":"REQ-D8020F8B8AAEA0492A10-R150-01","test":"TEST-D8020F8B8AAEA0492A10-R150-01","status":"NotRun"},{"requirement":"REQ-D8020F8B8AAEA0492A10-R150-02","test":"TEST-D8020F8B8AAEA0492A10-R150-02","status":"NotRun"},{"requirement":"REQ-D8020F8B8AAEA0492A10-R158-01","test":"TEST-D8020F8B8AAEA0492A10-R158-01","status":"NotRun"},{"requirement":"REQ-D8020F8B8AAEA0492A10-R160-01","test":"TEST-D8020F8B8AAEA0492A10-R160-01","status":"NotRun"}]
+prior_msds_document_sha256: "1c5ddb7bff73246cea48fa2887ac13a6c6274689bfe8d6a50e1c7f719d1b8b06"
+paired_requirement_tests: [{"requirement":"REQ-D8020F8B8AAEA0492A10-R150-01","test":"TEST-D8020F8B8AAEA0492A10-R150-01","status":"NotRun"},{"requirement":"REQ-D8020F8B8AAEA0492A10-R150-02","test":"TEST-D8020F8B8AAEA0492A10-R150-02","status":"NotRun"},{"requirement":"REQ-D8020F8B8AAEA0492A10-R158-01","test":"TEST-D8020F8B8AAEA0492A10-R158-01","status":"NotRun"},{"requirement":"REQ-D8020F8B8AAEA0492A10-R160-01","test":"TEST-D8020F8B8AAEA0492A10-R160-01","status":"NotRun"},{"requirement":"REQ-D8020F8B8AAEA0492A10-R193-01","test":"TEST-D8020F8B8AAEA0492A10-R193-01","status":"NotRun"},{"requirement":"REQ-D8020F8B8AAEA0492A10-R194-01","test":"TEST-D8020F8B8AAEA0492A10-R194-01","status":"NotRun"},{"requirement":"REQ-D8020F8B8AAEA0492A10-R195-01","test":"TEST-D8020F8B8AAEA0492A10-R195-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified selected transaction and durable outbox/visibility profile."}
+r194_review: {"disposition":"D4 scoped documentary handoff for inherited G1-V volatile publication verification only; runtime NotRun","remaining_gate":"Broader roles remain outside this scoped D4: Durable terminal receipts, outbox/participant coordination and broader savepoint contracts. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute."}
+approved_design_scopes: ["G1-V volatile publication verification: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: tests/integration/transaction_atomicity.rs
@@ -253,3 +256,54 @@ Controlling design references: [67-g2-durable-golden-vectors.md](../../docs/impl
 **TEST-D8020F8B8AAEA0492A10-R160-01 (NotRun; verifies REQ-D8020F8B8AAEA0492A10-R160-01).** NotRun: reserve ID2 then crash before TxBegin; H2/E0/F0, no receipt. In a new independent scenario reserve ID3 then verify original durable abort, no frontier increment and no ID reuse.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Observe root decision and each participant through independent external snapshots; internal staged state is not public. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [F11.md](../../docs/implementation/features/F11.md) · [F12.md](../../docs/implementation/features/F12.md) · [F13.md](../../docs/implementation/features/F13.md) · [F15.md](../../docs/implementation/features/F15.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md).
+
+**REQ-D8020F8B8AAEA0492A10-R193-01.** No child or participant staging MUST be independently visible as committed root outcome.
+
+**TEST-D8020F8B8AAEA0492A10-R193-01 (NotRun; verifies REQ-D8020F8B8AAEA0492A10-R193-01).** Stage x=7 and outbox event E; inject failure before root decision so neither visible; admitted known commit makes both visible under exact one root identity. Independently count one logical event despite lost response/replay. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified selected transaction and durable outbox/visibility profile..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+Use LV4 and LV5 and R158 two-effect schedule only under g1-v. Observe actual single publication root and no product effect through test observer. D1C-ID1 reserved identity/durable abort branch remains separately selected; no outbox or multi-provider guarantee in this initial cell. Existing package target is samueldb-example-embedded, explicit integration name transaction_atomicity, manifest-relative ../../tests/integration/transaction_atomicity.rs. No new member, target or direct edge is introduced: reuse the exact per-feature graph in the root and host manifest, the existing verification-only dev dependencies testkit and encoding, zero build edges, no default/all-features. In this target only the named case branch is selected under its corresponding already approved profile; unrelated optional cases remain excluded or explicitly Unsupported as their controlling contracts require. Public owner API is the exercised entry; never private owner state mutation. Capture expected and observed evidence separately, record actual source/lock/target/config/feature hashes and exact graph before any future run. Missing observation is incomplete, not pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-testkit/Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [88-g1v-acceptance-and-release-order.md](../../docs/implementation/88-g1v-acceptance-and-release-order.md) · [transaction.contract.md](../../crates/samueldb-transaction/src/transaction.contract.md) · [state.contract.md](../../crates/samueldb-transaction/src/state.contract.md) · [database.contract.md](../../crates/samueldb-core/src/database.contract.md).
+
+**REQ-D8020F8B8AAEA0492A10-R194-01.** Volatile coherent root publication MUST expose all staged candidate effects together or none, and terminal success cannot be recast as durable.
+
+**TEST-D8020F8B8AAEA0492A10-R194-01 (NotRun; verifies REQ-D8020F8B8AAEA0492A10-R194-01).** NotRun: stage x=7,y=9 as two eligible effects under W, second writer Busy; foreign Commit leaves W unchanged. Cancel before final check yields unchanged root/frontier and exact disposition of scratch. New W2 independently admitted publishes x,y together once (one frontier increment), cancellation after root switch cannot erase known volatile success. Capture external pre/post reader snapshots and gate event, not aggregate status.
+
+**Design handoff disposition:** D4 scoped documentary handoff for inherited G1-V volatile publication verification only; runtime NotRun.
+
+**Remaining gate:** Broader roles remain outside this scoped D4: Durable terminal receipts, outbox/participant coordination and broader savepoint contracts. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion tests/integration/transaction_atomicity.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): G1-V volatile publication verification. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-D8020F8B8AAEA0492A10-R195-01.** Preserve the approved role boundary for G1-V volatile publication verification; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-D8020F8B8AAEA0492A10-R195-01 (NotRun; verifies REQ-D8020F8B8AAEA0492A10-R195-01).** RV195-APPROVAL-transaction_atomicity.contract.md: verify this exact role against Rev194 scope membership G1-V volatile publication verification; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-9D01315AEE2A1553FDA7"
 title: "Rust contract: tests/integration/database_lifecycle.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 160
+revision: 7
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/database_lifecycle.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-9D01315AEE2A1553FDA7-813FFB0E44","REQ-9D01315AEE2A1553FDA7-6D2BA34116","REQ-9D01315AEE2A1553FDA7-R149-01","REQ-9D01315AEE2A1553FDA7-R149-02","REQ-9D01315AEE2A1553FDA7-R158-01","REQ-9D01315AEE2A1553FDA7-R160-01"]
-test_ids: ["TEST-9D01315AEE2A1553FDA7-A2E94225D0","TEST-9D01315AEE2A1553FDA7-DD3503CFD1","TEST-9D01315AEE2A1553FDA7-R149-01","TEST-9D01315AEE2A1553FDA7-R149-02","TEST-9D01315AEE2A1553FDA7-R158-01","TEST-9D01315AEE2A1553FDA7-R160-01"]
+requirement_ids: ["REQ-9D01315AEE2A1553FDA7-813FFB0E44","REQ-9D01315AEE2A1553FDA7-6D2BA34116","REQ-9D01315AEE2A1553FDA7-R149-01","REQ-9D01315AEE2A1553FDA7-R149-02","REQ-9D01315AEE2A1553FDA7-R158-01","REQ-9D01315AEE2A1553FDA7-R160-01","REQ-9D01315AEE2A1553FDA7-R193-01","REQ-9D01315AEE2A1553FDA7-R194-01","REQ-9D01315AEE2A1553FDA7-R195-01"]
+test_ids: ["TEST-9D01315AEE2A1553FDA7-A2E94225D0","TEST-9D01315AEE2A1553FDA7-DD3503CFD1","TEST-9D01315AEE2A1553FDA7-R149-01","TEST-9D01315AEE2A1553FDA7-R149-02","TEST-9D01315AEE2A1553FDA7-R158-01","TEST-9D01315AEE2A1553FDA7-R160-01","TEST-9D01315AEE2A1553FDA7-R193-01","TEST-9D01315AEE2A1553FDA7-R194-01","TEST-9D01315AEE2A1553FDA7-R195-01"]
 referenced_requirement_ids: ["F01","F03","F20","P099"]
 prior_document_sha256: "b925f1ea4aa00488a6daeaee457c6fca88bc8c3dc4eca39261465178b243868f"
 source_revision: "Rev145"
-coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "9a5bfba6566cf43efa165db6a66abab49fc7291f4f307fecd8f2ad05824bbeef"
-paired_requirement_tests: [{"requirement":"REQ-9D01315AEE2A1553FDA7-R149-01","test":"TEST-9D01315AEE2A1553FDA7-R149-01","status":"NotRun"},{"requirement":"REQ-9D01315AEE2A1553FDA7-R149-02","test":"TEST-9D01315AEE2A1553FDA7-R149-02","status":"NotRun"},{"requirement":"REQ-9D01315AEE2A1553FDA7-R158-01","test":"TEST-9D01315AEE2A1553FDA7-R158-01","status":"NotRun"},{"requirement":"REQ-9D01315AEE2A1553FDA7-R160-01","test":"TEST-9D01315AEE2A1553FDA7-R160-01","status":"NotRun"}]
+prior_msds_document_sha256: "3d2d10cce8b76f1c494c790799cfb4d6d198a19e25ff336eafb022dd29ba3d0a"
+paired_requirement_tests: [{"requirement":"REQ-9D01315AEE2A1553FDA7-R149-01","test":"TEST-9D01315AEE2A1553FDA7-R149-01","status":"NotRun"},{"requirement":"REQ-9D01315AEE2A1553FDA7-R149-02","test":"TEST-9D01315AEE2A1553FDA7-R149-02","status":"NotRun"},{"requirement":"REQ-9D01315AEE2A1553FDA7-R158-01","test":"TEST-9D01315AEE2A1553FDA7-R158-01","status":"NotRun"},{"requirement":"REQ-9D01315AEE2A1553FDA7-R160-01","test":"TEST-9D01315AEE2A1553FDA7-R160-01","status":"NotRun"},{"requirement":"REQ-9D01315AEE2A1553FDA7-R193-01","test":"TEST-9D01315AEE2A1553FDA7-R193-01","status":"NotRun"},{"requirement":"REQ-9D01315AEE2A1553FDA7-R194-01","test":"TEST-9D01315AEE2A1553FDA7-R194-01","status":"NotRun"},{"requirement":"REQ-9D01315AEE2A1553FDA7-R195-01","test":"TEST-9D01315AEE2A1553FDA7-R195-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified chosen lifecycle profile and actual target handle ownership."}
+r194_review: {"disposition":"D4 scoped documentary handoff for inherited G1-V lifecycle verification only; runtime NotRun","remaining_gate":"Broader roles remain outside this scoped D4: D1C-ID1 and every other closure branch remain independently qualified. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute."}
+approved_design_scopes: ["G1-V lifecycle verification: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: tests/integration/database_lifecycle.rs
@@ -247,3 +250,54 @@ Controlling design references: [67-g2-durable-golden-vectors.md](../../docs/impl
 **TEST-9D01315AEE2A1553FDA7-R160-01 (NotRun; verifies REQ-9D01315AEE2A1553FDA7-R160-01).** NotRun: after reserve-only at frontier0, restart with same StoreID and valid allocation ledger; H2, no new catalog row. Remove ledger entry or offer mode2 root; no Ready, no fallback.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Track instance identities and live handle generations, not human-readable database name. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [F01.md](../../docs/implementation/features/F01.md) · [F03.md](../../docs/implementation/features/F03.md) · [F20.md](../../docs/implementation/features/F20.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [88-g1v-acceptance-and-release-order.md](../../docs/implementation/88-g1v-acceptance-and-release-order.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md).
+
+**REQ-9D01315AEE2A1553FDA7-R193-01.** A handle from closed instance MUST not read or mutate a separately reopened instance even if raw name matches.
+
+**TEST-9D01315AEE2A1553FDA7-R193-01 (NotRun; verifies REQ-9D01315AEE2A1553FDA7-R193-01).** Open db A, acquire result/read handle, close according to owner lifecycle, reopen same name with new incarnation. Old handle yields refusal/no new result; track live grants before and after. Volatile profile must refuse a durable guarantee. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified chosen lifecycle profile and actual target handle ownership..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+Select g1-v LV1/LV2/LV8 and R158 lifecycle close sequence. Hold original live parent/child identity and explicit lease release trace. This narrow test is only volatile mode; D1C-ID1 restart/ledger tests remain separately selected. No production file or transport open. Existing package target is samueldb-example-embedded, explicit integration name database_lifecycle, manifest-relative ../../tests/integration/database_lifecycle.rs. No new member, target or direct edge is introduced: reuse the exact per-feature graph in the root and host manifest, the existing verification-only dev dependencies testkit and encoding, zero build edges, no default/all-features. In this target only the named case branch is selected under its corresponding already approved profile; unrelated optional cases remain excluded or explicitly Unsupported as their controlling contracts require. Public owner API is the exercised entry; never private owner state mutation. Capture expected and observed evidence separately, record actual source/lock/target/config/feature hashes and exact graph before any future run. Missing observation is incomplete, not pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-testkit/Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [88-g1v-acceptance-and-release-order.md](../../docs/implementation/88-g1v-acceptance-and-release-order.md) · [85-g1v-embedded-api-and-snapshots.md](../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [database.contract.md](../../crates/samueldb-core/src/database.contract.md) · [lifecycle.contract.md](../../crates/samueldb-core/src/lifecycle.contract.md).
+
+**REQ-9D01315AEE2A1553FDA7-R194-01.** Lifecycle harness MUST distinguish never-admitted instances, retained draining instances, and fresh instances without resurrecting stale handles.
+
+**TEST-9D01315AEE2A1553FDA7-R194-01 (NotRun; verifies REQ-9D01315AEE2A1553FDA7-R194-01).** NotRun: reject durable-only request with zero disk/provider admission; CreateRelation from volatile F0/E0 to F1/E1 while genesis pin cannot bind it. Inject Close deadline while child retained: DrainIncomplete and retained lease, then End child/parent causes exactly one retirement. Fresh same displayed database at F0 cannot accept old token. Independent instance identities, frontier/epoch and disposal count, not log text.
+
+**Design handoff disposition:** D4 scoped documentary handoff for inherited G1-V lifecycle verification only; runtime NotRun.
+
+**Remaining gate:** Broader roles remain outside this scoped D4: D1C-ID1 and every other closure branch remain independently qualified. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion tests/integration/database_lifecycle.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): G1-V lifecycle verification. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-9D01315AEE2A1553FDA7-R195-01.** Preserve the approved role boundary for G1-V lifecycle verification; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-9D01315AEE2A1553FDA7-R195-01 (NotRun; verifies REQ-9D01315AEE2A1553FDA7-R195-01).** RV195-APPROVAL-database_lifecycle.contract.md: verify this exact role against Rev194 scope membership G1-V lifecycle verification; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

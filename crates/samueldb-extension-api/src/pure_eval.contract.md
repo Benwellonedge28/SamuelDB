@@ -3,8 +3,8 @@ document_id: "SDB-DOC-09E44A8B3ABDF517E9D7"
 title: "Contract: crates/samueldb-extension-api/src/pure_eval.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-extension-api/src/pure_eval.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/extension-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-09E44A8B3ABDF517E9D7-R152-01","REQ-09E44A8B3ABDF517E9D7-R152-02"]
-test_ids: ["TEST-09E44A8B3ABDF517E9D7-F727EBBDC1","TEST-09E44A8B3ABDF517E9D7-60D661E9E1","TEST-09E44A8B3ABDF517E9D7-6E05B205D0","TEST-09E44A8B3ABDF517E9D7-R152-01","TEST-09E44A8B3ABDF517E9D7-R152-02"]
+requirement_ids: ["REQ-09E44A8B3ABDF517E9D7-R152-01","REQ-09E44A8B3ABDF517E9D7-R152-02","REQ-09E44A8B3ABDF517E9D7-R193-01","REQ-09E44A8B3ABDF517E9D7-R195-01","REQ-09E44A8B3ABDF517E9D7-R196-01"]
+test_ids: ["TEST-09E44A8B3ABDF517E9D7-F727EBBDC1","TEST-09E44A8B3ABDF517E9D7-60D661E9E1","TEST-09E44A8B3ABDF517E9D7-6E05B205D0","TEST-09E44A8B3ABDF517E9D7-R152-01","TEST-09E44A8B3ABDF517E9D7-R152-02","TEST-09E44A8B3ABDF517E9D7-R193-01","TEST-09E44A8B3ABDF517E9D7-R195-01","TEST-09E44A8B3ABDF517E9D7-R196-01"]
 referenced_requirement_ids: ["P049","P052"]
 prior_document_sha256: "7841dfd7fb35b23bba79af6d5bd29d22ddcb85bef0cba7bcae6be982c4cf89dd"
 source_revision: "Rev145"
-coverage_status: "R152 source-backed review + scoped substantive refinement; D4 pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "dcb02ebd5870805897cea4b1d7798af026c428c2b40ee93ffb860c31d440f347"
+prior_msds_document_sha256: "27492997ea1f66efab681a1d8b4006d4dcb27c28bf00bbd0f6bb5a4badb197ac"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-09E44A8B3ABDF517E9D7-6E05B205D0"],"verification":["TEST-09E44A8B3ABDF517E9D7-6E05B205D0"]}}
-paired_requirement_tests: [{"requirement":"REQ-09E44A8B3ABDF517E9D7-R152-01","test":"TEST-09E44A8B3ABDF517E9D7-R152-01","status":"NotRun"},{"requirement":"REQ-09E44A8B3ABDF517E9D7-R152-02","test":"TEST-09E44A8B3ABDF517E9D7-R152-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-09E44A8B3ABDF517E9D7-R152-01","test":"TEST-09E44A8B3ABDF517E9D7-R152-01","status":"NotRun"},{"requirement":"REQ-09E44A8B3ABDF517E9D7-R152-02","test":"TEST-09E44A8B3ABDF517E9D7-R152-02","status":"NotRun"},{"requirement":"REQ-09E44A8B3ABDF517E9D7-R193-01","test":"TEST-09E44A8B3ABDF517E9D7-R193-01","status":"NotRun"},{"requirement":"REQ-09E44A8B3ABDF517E9D7-R195-01","test":"TEST-09E44A8B3ABDF517E9D7-R195-01","status":"NotRun"},{"requirement":"REQ-09E44A8B3ABDF517E9D7-R196-01","test":"TEST-09E44A8B3ABDF517E9D7-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact graph/node and meter encodings, numeric context and qualified evaluation profile."}
+r195_review: {"disposition":"EXT0-BOOL-DESC scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+approved_design_scopes: ["EXT0-BOOL-DESC: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-extension-api/src/pure_eval.rs
@@ -198,3 +201,56 @@ Related controlling paths: [pure_validation.contract.md](pure_validation.contrac
 **Open before D4:** Executable graph representation, numeric-context and cost-policy encoding, cancellation races and qualification are not established here. Pure profile remains inactive pending evidence.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Create separate per-invocation evaluation frame with ordered operands and logical meter; conditional branch choice follows admitted typed condition. Memoization is keyed by the validated frame/binding identity and exact node, never node alone; a meter exhaustion produces no partial output and no evaluation of remaining nodes.
+
+Controlling design references: [extension-api.md](../../../docs/implementation/crates/extension-api.md) · [pure_validation.contract.md](pure_validation.contract.md) · [priority.contract.md](../../samueldb-resource/src/priority.contract.md).
+
+**REQ-09E44A8B3ABDF517E9D7-R193-01.** Memoized result reuse cannot cross changed argument frames or bypass logical meter.
+
+**TEST-09E44A8B3ABDF517E9D7-R193-01 (NotRun; verifies REQ-09E44A8B3ABDF517E9D7-R193-01).** Same graph node evaluates under x=2 then x=3; no result from first frame reused; one-unit-short budget refuses second evaluation without releasing partially evaluated expression.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact graph/node and meter encodings, numeric context and qualified evaluation profile..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### EXT0-BOOL-DESC selected local contract
+
+Own deterministic explicit frame stack evaluator with caller-owned exact n memo and frame slots, no recursion. Check proof basis and argument count, then scratch capacities, reset buffers. Use earlier-node order and three phases per frame: Start charges unseen node once and either resolves leaf or schedules cond/left; AfterLeftOrCondition selects right/branch, AfterRightOrBranch consumes child memo and writes parent. Memo hits do not recharge; equal left then right, conditional only chosen branch. Checked top index, max n frames, at most two child resolutions per evaluated nonleaf. Return root bool on success; on any failure clear private scratch and no partial result. On success copy root bool out, then clear both private scratch buffers before returning. Capacity/shape validation failure before admission leaves caller storage untouched.
+
+Controlling design references: [extension-api.md](../../../docs/implementation/crates/extension-api.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [180-pure-extension-interpreter-profile.md](../../../docs/implementation/180-pure-extension-interpreter-profile.md) · [181-pure-extension-budgets-and-determinism.md](../../../docs/implementation/181-pure-extension-budgets-and-determinism.md) · [182-pure-extension-registration-and-revocation.md](../../../docs/implementation/182-pure-extension-registration-and-revocation.md) · [183-pure-extension-evidence-and-boundaries.md](../../../docs/implementation/183-pure-extension-evidence-and-boundaries.md) · [manifest.contract.md](manifest.contract.md) · [version.contract.md](version.contract.md) · [compatibility.contract.md](compatibility.contract.md) · [capability.contract.md](capability.contract.md) · [pure_validation.contract.md](pure_validation.contract.md) · [portable_function.contract.md](portable_function.contract.md) · [extension.contract.md](extension.contract.md) · [lib.contract.md](lib.contract.md).
+
+**REQ-09E44A8B3ABDF517E9D7-R195-01.** Evaluator MUST meter only actually reached unseen nodes, select one branch and have bounded safe scratch custody.
+
+**TEST-09E44A8B3ABDF517E9D7-R195-01 (NotRun; verifies REQ-09E44A8B3ABDF517E9D7-R195-01).** Nodes 0 Const(true),1 Const(false),2 Argument(0),3 If(0,2,1); arg true ⇒ true, visits3, node1 not visited. fuel2 ⇒ exhausted/no result; exact n buffers, one-short buffer refuses before evaluation.
+
+**Design handoff disposition:** EXT0-BOOL-DESC scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-extension-api/src/pure_eval.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): EXT0-BOOL-DESC. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [extension-api.md](../../../docs/implementation/crates/extension-api.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-09E44A8B3ABDF517E9D7-R196-01.** Preserve exact approved role crates/samueldb-extension-api/src/pure_eval.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-09E44A8B3ABDF517E9D7-R196-01 (NotRun; verifies REQ-09E44A8B3ABDF517E9D7-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-extension-api/src/pure_eval.contract.md membership and scope EXT0-BOOL-DESC with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

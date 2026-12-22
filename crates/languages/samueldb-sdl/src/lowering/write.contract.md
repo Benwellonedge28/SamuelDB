@@ -3,8 +3,8 @@ document_id: "SDB-DOC-4E1CBF304D3DC06D6E44"
 title: "Contract: crates/languages/samueldb-sdl/src/lowering/write.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-sdl/src/lowering/write.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-4E1CBF304D3DC06D6E44-R152-01","REQ-4E1CBF304D3DC06D6E44-R152-02"]
-test_ids: ["TEST-4E1CBF304D3DC06D6E44-F7A86C685F","TEST-4E1CBF304D3DC06D6E44-BED7DE933A","TEST-4E1CBF304D3DC06D6E44-0DE88809FB","TEST-4E1CBF304D3DC06D6E44-R152-01","TEST-4E1CBF304D3DC06D6E44-R152-02"]
+requirement_ids: ["REQ-4E1CBF304D3DC06D6E44-R152-01","REQ-4E1CBF304D3DC06D6E44-R152-02","REQ-4E1CBF304D3DC06D6E44-R193-01","REQ-4E1CBF304D3DC06D6E44-R195-01","REQ-4E1CBF304D3DC06D6E44-R196-01","REQ-4E1CBF304D3DC06D6E44-R197-01"]
+test_ids: ["TEST-4E1CBF304D3DC06D6E44-F7A86C685F","TEST-4E1CBF304D3DC06D6E44-BED7DE933A","TEST-4E1CBF304D3DC06D6E44-0DE88809FB","TEST-4E1CBF304D3DC06D6E44-R152-01","TEST-4E1CBF304D3DC06D6E44-R152-02","TEST-4E1CBF304D3DC06D6E44-R193-01","TEST-4E1CBF304D3DC06D6E44-R195-01","TEST-4E1CBF304D3DC06D6E44-R196-01","TEST-4E1CBF304D3DC06D6E44-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "cc8b4a7e6f6bbca005755f40ad845d533f84dcc780a75df44900acc42ab26f08"
 source_revision: "Rev145"
-coverage_status: "R152 source-backed review + scoped substantive refinement; D4 pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c8cb311095c21a6d5df0d302a50c25e7dff73f26e06adfc5ced79860ad780004"
+prior_msds_document_sha256: "245f8493a7a9ee95e8fd24ac1273ed1b6b241d61e3109569a1207bc11a4be843"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-4E1CBF304D3DC06D6E44-0DE88809FB"],"verification":["TEST-4E1CBF304D3DC06D6E44-0DE88809FB"]}}
-paired_requirement_tests: [{"requirement":"REQ-4E1CBF304D3DC06D6E44-R152-01","test":"TEST-4E1CBF304D3DC06D6E44-R152-01","status":"NotRun"},{"requirement":"REQ-4E1CBF304D3DC06D6E44-R152-02","test":"TEST-4E1CBF304D3DC06D6E44-R152-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-4E1CBF304D3DC06D6E44-R152-01","test":"TEST-4E1CBF304D3DC06D6E44-R152-01","status":"NotRun"},{"requirement":"REQ-4E1CBF304D3DC06D6E44-R152-02","test":"TEST-4E1CBF304D3DC06D6E44-R152-02","status":"NotRun"},{"requirement":"REQ-4E1CBF304D3DC06D6E44-R193-01","test":"TEST-4E1CBF304D3DC06D6E44-R193-01","status":"NotRun"},{"requirement":"REQ-4E1CBF304D3DC06D6E44-R195-01","test":"TEST-4E1CBF304D3DC06D6E44-R195-01","status":"NotRun"},{"requirement":"REQ-4E1CBF304D3DC06D6E44-R196-01","test":"TEST-4E1CBF304D3DC06D6E44-R196-01","status":"NotRun"},{"requirement":"REQ-4E1CBF304D3DC06D6E44-R197-01","test":"TEST-4E1CBF304D3DC06D6E44-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"W1 authority-approved semantics and transaction preparation"}
+r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
+approved_design_scopes: ["SDL-W1-syntax: D4 scoped; runtime NotRun"]
+r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Actual SDL conditional KV, SQL DML constraints/grouping language profile, transactions and policy effect authority remain held."}
 ---
 
 # Contract: crates/languages/samueldb-sdl/src/lowering/write.rs
@@ -205,3 +209,71 @@ Related controlling paths: [sdl.md](../../../../../docs/implementation/crates/sd
 **Open before D4:** The R086 wording about resolved stable IDs and staged handoff is broader than the SDL owner boundary; implementation review must interpret it as downstream integration acceptance, not as additional SDL responsibilities. Verify actual binder/staging call graph when available.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Lower each ordered operation and its original guard as one neutral request record; never convert guard evaluation failure into absent guard. Retain source span for later semantic diagnostics without effects. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [112-sdl-w1-write-grammar-and-catalog.md](../../../../../docs/implementation/112-sdl-w1-write-grammar-and-catalog.md) · [52-safe-rust-and-contract-governance.md](../../../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../../../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [422-r091-paired-failure-and-release-review.md](../../../../../docs/implementation/422-r091-paired-failure-and-release-review.md).
+
+**REQ-4E1CBF304D3DC06D6E44-R193-01.** Lower each ordered operation and its original guard as one neutral request record; never convert guard evaluation failure into absent guard; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-4E1CBF304D3DC06D6E44-R193-01 (NotRun; verifies REQ-4E1CBF304D3DC06D6E44-R193-01).** Lower a block whose second operation has a guard; compare exact operation order and guard presence, with zero transaction starts.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** W1 authority-approved semantics and transaction preparation.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+W1-syntax: lower one sealed write AST into the neutral write variant preserving ordered create fields or ordered block mutations plus point/guard/assignment roles and original spans. Does not canonicalize typed values, evaluate guards, reserve write stage or construct retry ID. Scope and execution remain owner-bound downstream.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [112-sdl-w1-write-grammar-and-catalog.md](../../../../../docs/implementation/112-sdl-w1-write-grammar-and-catalog.md) · [106-sdl0-grammar-and-type-rules.md](../../../../../docs/implementation/106-sdl0-grammar-and-type-rules.md) · [105-sdl-foundation-and-workspace.md](../../../../../docs/implementation/105-sdl-foundation-and-workspace.md) · [107-sdl-universal-ir-and-authority.md](../../../../../docs/implementation/107-sdl-universal-ir-and-authority.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../samueldb-language-api/Cargo.toml.contract.md) · [write.contract.md](../parser/write.contract.md) · [write.contract.md](../../../samueldb-language-api/src/surface/write.contract.md).
+
+**REQ-4E1CBF304D3DC06D6E44-R195-01.** This role MUST produce only the complete profile-specific syntax/neutral artifact, preserving all explicit fields and independent refusal cases.
+
+**TEST-4E1CBF304D3DC06D6E44-R195-01 (NotRun; verifies REQ-4E1CBF304D3DC06D6E44-R195-01).** Lower a complete block with ordered INSERT then DELETE of same lexical target: compare two neutral operation records, exact preserved operand order/spans and guard presence; no transaction/effect record exists.
+
+**Design handoff disposition:** Narrow positive design candidate pending explicit scope approval; no runtime activation.
+
+**Remaining gate:** Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/languages/samueldb-sdl/src/lowering/write.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): SDL-W1-syntax. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [343-r050-file-contract-readiness-gate.md](../../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-4E1CBF304D3DC06D6E44-R196-01.** Preserve exact approved role crates/languages/samueldb-sdl/src/lowering/write.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-4E1CBF304D3DC06D6E44-R196-01 (NotRun; verifies REQ-4E1CBF304D3DC06D6E44-R196-01).** RV196-APPROVAL: compare exact crates/languages/samueldb-sdl/src/lowering/write.contract.md membership and scope SDL-W1-syntax with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+New private verification source proposal: exact tests/integration/typed_language_effects.rs relative ../../../../../tests/integration/typed_language_effects.rs to crates/languages/samueldb-sdl/src/lowering/write.rs as one private cfg(test)-only child under existing native sdl-w1-syntax selected owner unit target. No standalone Cargo integration/fuzz target, dependency, production module, public export, changed previous ordinary graph or relocation. Preserve existing owner inline tests; exact independent future compiler path, owner role/feature closure, and P-SAFE unit graph must be confirmed; duplicate target or ordinary inclusion refuses.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [Cargo.toml.contract.md](../../../../../Cargo.toml.contract.md) · [BUILD.md](../../../../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [typed_language_effects.contract.md](../../../../../tests/integration/typed_language_effects.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md).
+
+**REQ-4E1CBF304D3DC06D6E44-R197-01.** crates/languages/samueldb-sdl/src/lowering/write.contract.md MUST admit exactly one new private child only under sdl-w1-syntax cfg(test) for the stated named scope.
+
+**TEST-4E1CBF304D3DC06D6E44-R197-01 (NotRun; verifies REQ-4E1CBF304D3DC06D6E44-R197-01).** NotRun: inspect crates/languages/samueldb-sdl/src/lowering/write.contract.md normal/selected test source units, verify tests/integration/typed_language_effects.rs only as one private child. Reject duplicate external tests/integration/typed_language_effects.rs target or ordinary inclusion.
+
+**Design handoff disposition:** Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun.
+
+**Remaining gate:** Actual SDL conditional KV, SQL DML constraints/grouping language profile, transactions and policy effect authority remain held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

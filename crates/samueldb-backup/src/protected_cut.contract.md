@@ -3,8 +3,8 @@ document_id: "SDB-DOC-17CAF46997079C652612"
 title: "Contract: crates/samueldb-backup/src/protected_cut.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 163
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-backup/src/protected_cut.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/backup.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-17CAF46997079C652612-R154-01","REQ-17CAF46997079C652612-R154-02","REQ-17CAF46997079C652612-R163-01"]
-test_ids: ["TEST-17CAF46997079C652612-1AF5B1B171","TEST-17CAF46997079C652612-5847B9D4D7","TEST-17CAF46997079C652612-R154-01","TEST-17CAF46997079C652612-R154-02","TEST-17CAF46997079C652612-R163-01"]
+requirement_ids: ["REQ-17CAF46997079C652612-R154-01","REQ-17CAF46997079C652612-R154-02","REQ-17CAF46997079C652612-R163-01","REQ-17CAF46997079C652612-R193-01","REQ-17CAF46997079C652612-R196-01","REQ-17CAF46997079C652612-R197-01","REQ-17CAF46997079C652612-R197-02"]
+test_ids: ["TEST-17CAF46997079C652612-1AF5B1B171","TEST-17CAF46997079C652612-5847B9D4D7","TEST-17CAF46997079C652612-R154-01","TEST-17CAF46997079C652612-R154-02","TEST-17CAF46997079C652612-R163-01","TEST-17CAF46997079C652612-R193-01","TEST-17CAF46997079C652612-R196-01","TEST-17CAF46997079C652612-R197-01","TEST-17CAF46997079C652612-R197-02"]
 referenced_requirement_ids: ["P018"]
 prior_document_sha256: "a7c4ab91f4ca7d341ec2b0086e06bcbe7c02c66ef700c6ea90b091db3bc2a4e0"
 source_revision: "Rev145"
-coverage_status: "R163 protected security/authority candidate reconciliation; exact composition and provider gate pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "3a1f2402fab797fdef5af75c4ba9481bf015f4810cf3cbfb6aab00fec38bda40"
+prior_msds_document_sha256: "0192ecb319563d52ad89b2598d8d77f48686b7d2d1c32a60bef5c30f7a57c3a5"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-17CAF46997079C652612-5847B9D4D7"],"verification":["TEST-17CAF46997079C652612-5847B9D4D7"]}}
-paired_requirement_tests: [{"requirement":"REQ-17CAF46997079C652612-R154-01","test":"TEST-17CAF46997079C652612-R154-01","status":"NotRun"},{"requirement":"REQ-17CAF46997079C652612-R154-02","test":"TEST-17CAF46997079C652612-R154-02","status":"NotRun"},{"requirement":"REQ-17CAF46997079C652612-R163-01","test":"TEST-17CAF46997079C652612-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-17CAF46997079C652612-R154-01","test":"TEST-17CAF46997079C652612-R154-01","status":"NotRun"},{"requirement":"REQ-17CAF46997079C652612-R154-02","test":"TEST-17CAF46997079C652612-R154-02","status":"NotRun"},{"requirement":"REQ-17CAF46997079C652612-R163-01","test":"TEST-17CAF46997079C652612-R163-01","status":"NotRun"},{"requirement":"REQ-17CAF46997079C652612-R193-01","test":"TEST-17CAF46997079C652612-R193-01","status":"NotRun"},{"requirement":"REQ-17CAF46997079C652612-R196-01","test":"TEST-17CAF46997079C652612-R196-01","status":"NotRun"},{"requirement":"REQ-17CAF46997079C652612-R197-01","test":"TEST-17CAF46997079C652612-R197-01","status":"NotRun"},{"requirement":"REQ-17CAF46997079C652612-R197-02","test":"TEST-17CAF46997079C652612-R197-02","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Protected backup wrapper/key custody profile, cold target/source and independent outcome/freshness qualification remain held."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure admitted cut-plan fixture requires exact scope approval; real distributed coordinator, authenticated protected key custody, cold restore, archive layout and actual recoverability held."}
+r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"Owner approval exact verification-only attachment to approved BKP-CUT-V1. Actual protected restore, physical replica repair, media extraction, cryptographic digest/tag/key custody and real reader adoption remain unqualified. Rust NotRun."}
+approved_design_scopes: ["BKP-CUT-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-backup/src/protected_cut.rs
@@ -218,3 +222,71 @@ Controlling design references: [170-p1r1-authority-backup-and-restore.md](../../
 **TEST-17CAF46997079C652612-R163-01 (NotRun; verifies REQ-17CAF46997079C652612-R163-01).** Old authenticated cut and current requested cut share object bytes; no current authority match exists, so reject the current-cut request.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Protected cut staging must retain a destination custody descriptor tied to the exact cut, target scope and permitted wrapper profile as distinct from source live access. If destination custody changes between staging and publication, do not reuse earlier cold verification under the new destination. Confirm original outcome and all member identities before isolated read-only restoration; unknown publication retains original protections.
+
+Controlling design references: [backup.md](../../../docs/implementation/crates/backup.md) · [254-p018-portable-protected-backup.md](../../../docs/implementation/254-p018-portable-protected-backup.md) · [354-r052-protected-custody-evidence.md](../../../docs/implementation/354-r052-protected-custody-evidence.md) · [11-backup-migration-ops.md](../../../docs/implementation/11-backup-migration-ops.md).
+
+**REQ-17CAF46997079C652612-R193-01.** Protected cut MUST invalidate only the affected proposal when destination custody evidence changes, not convert source unwrap ability or prior warm reads into proof of cold destination eligibility.
+
+**TEST-17CAF46997079C652612-R193-01 (NotRun; verifies REQ-17CAF46997079C652612-R193-01).** Stage protected candidate with destination authority D1 and source A; switch destination to D2 while source live unwrap remains possible. No published verified artifact or cold-read claim. Retain original resource/retention obligations until qualified settlement.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Protected backup wrapper/key custody profile, cold target/source and independent outcome/freshness qualification remain held..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Pure protected custody plan accepts independent synthetic source/cut/member and original outcome identities; independently authorized destination-wrapper scope/epoch and complete cold-target verification evidence from a declared separate fixture authority, not live unwrap or cached source proof. Compare exact source/cut/destination tuples and ordered member identities against expected complete inventory; exact cold evidence must cover every required wrapper and member with same destination epoch and verified isolated read-only condition (no plaintext bytes, cryptographic keys, decryption, signature or provider operations in this model). Positive custody-evidence Match record only, separate from actual protected recoverability/cryptography; missing cold proof, wrong target or unresolved outcome refuse. Do not derive verified signature/custody from raw data. Return private fixed report/source-independent copies, original holds retained externally.
+
+Controlling design references: [backup.md](../../../docs/implementation/crates/backup.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [254-p018-portable-protected-backup.md](../../../docs/implementation/254-p018-portable-protected-backup.md) · [354-r052-protected-custody-evidence.md](../../../docs/implementation/354-r052-protected-custody-evidence.md).
+
+**REQ-17CAF46997079C652612-R196-01.** Protected-cut planner MUST positively reconcile matching independently admitted cold destination evidence without converting source-live readability into protected backup qualification.
+
+**TEST-17CAF46997079C652612-R196-01 (NotRun; verifies REQ-17CAF46997079C652612-R196-01).** BC-04: source A cut C outcome R, destination D epoch2, two expected member proofs and matching cold isolated target evidence → private tuple Match. Change destination epoch3, remove cold proof or outcome unresolved: Incomplete/Mismatch, no restore or artifact. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure admitted cut-plan fixture requires exact scope approval; real distributed coordinator, authenticated protected key custody, cold restore, archive layout and actual recoverability held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-backup/src/protected_cut.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): BKP-CUT-V1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [backup.md](../../../docs/implementation/crates/backup.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-17CAF46997079C652612-R197-01.** Preserve exact approved role crates/samueldb-backup/src/protected_cut.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-17CAF46997079C652612-R197-01 (NotRun; verifies REQ-17CAF46997079C652612-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-backup/src/protected_cut.contract.md membership and scope BKP-CUT-V1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+One private cfg(test)-only child of crates/samueldb-backup/src/protected_cut.rs under exact default-off bkp-cut-v1 selected native library/unit invocation, relative path ../../../tests/integration/protected_media_and_replica_evidence.rs resolves to original tests/integration/protected_media_and_replica_evidence.rs. Preserve inline fixtures. No separate Cargo target, dependency or source relocation; no ordinary module or public reexport; verify future compiler unit graph and exact private path. Only same selected semantic role allowed, not feature-union; actual compile and Rust test NotRun. Source-local test obligations: Invoke actual pure protected custody-evidence comparator through private child; compare exact admitted source/cut/revision/target and complete wrapper proof.
+
+Controlling design references: [backup.md](../../../docs/implementation/crates/backup.md) · [protected_media_and_replica_evidence.contract.md](../../../tests/integration/protected_media_and_replica_evidence.contract.md) · [protected_cut.contract.md](protected_cut.contract.md).
+
+**REQ-17CAF46997079C652612-R197-02.** BKP-CUT-V1 source leaf MUST bind its private child to the exact scoped semantic operation and expose no live effect.
+
+**TEST-17CAF46997079C652612-R197-02 (NotRun; verifies REQ-17CAF46997079C652612-R197-02).** PC-SOURCE01: Invoke actual pure protected custody-evidence comparator through private child; compare exact admitted source/cut/revision/target and complete wrapper proof. Actual source-local Rust invocation NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner approval pending; runtime NotRun.
+
+**Remaining gate:** Owner approval exact verification-only attachment to approved BKP-CUT-V1. Actual protected restore, physical replica repair, media extraction, cryptographic digest/tag/key custody and real reader adoption remain unqualified. Rust NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

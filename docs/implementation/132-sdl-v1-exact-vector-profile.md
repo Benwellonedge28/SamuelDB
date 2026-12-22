@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A7D2EC2E2FCBDA47F238"
 title: "SDL-V1: exact typed nearest-neighbour search"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/132-sdl-v1-exact-vector-profile"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: []
+requirement_ids: ["REQ-A7D2EC2E2FCBDA47F238-R195-01"]
+test_ids: ["TEST-A7D2EC2E2FCBDA47F238-R195-01"]
 referenced_requirement_ids: ["F42","F83"]
 prior_document_sha256: "33f8f9f1ab8e12c62fe4d7977d6ad88a4e5a355b3cccc48d4df4a46c9686b0e6"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "9d163954c9179d0a42243c93c579575692e91dd5a34c7791c914b13a91d7bed0"
+prior_msds_document_sha256: "5067a614daaad0fd5c2192109e0849eb53e62c46b11b0a07a282bf236c8f9d78"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
+paired_requirement_tests: [{"requirement":"REQ-A7D2EC2E2FCBDA47F238-R195-01","test":"TEST-A7D2EC2E2FCBDA47F238-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
 ---
 
 # SDL-V1: exact typed nearest-neighbour search
@@ -112,3 +114,30 @@ Open evidence-location review: interface, requirements, dependency, failure, ver
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+SDL-V1-syntax: Standalone positive inert library subcell, not a database capability. Consume explicit edition 0.1 + chosen named syntax-profile selector and one exact UTF-8 source under admitted parse/source/output/work budget. Use existing one SDL lexer/parser; accept ASCII whitespace, case folding of keywords/bare identifiers and exact doubled delimiter quoted tokens per Doc106; parameter names case-sensitive. Validate grammar and EOF, hold candidate privately until complete; no fallback to another grammar or partial prefix. Use typed discriminated syntax records, original byte spans and lexical parameter occurrences; lower to one neutral unbound request under existing language-api owner; no model values/host typed arguments bound by syntax, no descriptor, provider, policy, receipt, cursor or result authority. AST/neutral output preserves lexical kind, explicit optionality and source provenance. Separate source/token/AST/output backing and charged caller scope; checked/fallible storage, no partial output when resource/cancel/refusal; no semantic count limit. Actual selected syntax-only crate graph, source code and fixtures remain NotRun.
+
+Controlling grammar production (existing edition, no new syntax):
+
+search = SEARCH ident NEAREST ON ident TO param USING L2_SQUARED
+         [WHERE bool_expr] TOP unsigned RETURN ident {"," ident}
+         [WITH DISTANCE] [";"] EOF
+
+Retain one relation, vector field, typed target parameter reference, literal nonnegative TOP, explicit L2_SQUARED, optional scalar predicate and projection/distance switch. TOP 0 remains distinct from absence of TOP. No scalar target reuse, vector literal, alternate metric, inference, wildcard or approximation; bind types and shape later.
+
+Exact default-off selector sdl-v1-syntax: SDL library lib.rs and only lib.rs, ast/mod.rs, ast/statement.rs, lexer/mod.rs, lexer/scanner.rs, parser/mod.rs, parser/expression.rs, parser/statement.rs, lowering.rs, parser/vector_search.rs; language-api library only diagnostics.rs, frontend.rs, lib.rs, request.rs, surface/mod.rs, surface/expression.rs, surface/vector_search.rs. SDL normal edges only language-api (same selected neutral variant), resource,error; neutral language-api normal error only. Same prior native library target; no Query/Core/Model/Transaction, external/dev/build edge or additional target. Shared expression/statement roles do not authorize other profiles; model-specific parser selected exactly once.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [106-sdl0-grammar-and-type-rules.md](106-sdl0-grammar-and-type-rules.md) · [105-sdl-foundation-and-workspace.md](105-sdl-foundation-and-workspace.md) · [107-sdl-universal-ir-and-authority.md](107-sdl-universal-ir-and-authority.md) · [Cargo.toml.contract.md](../../crates/languages/samueldb-sdl/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/languages/samueldb-language-api/Cargo.toml.contract.md) · [vector_search.contract.md](../../crates/languages/samueldb-sdl/src/parser/vector_search.contract.md) · [vector_search.contract.md](../../crates/languages/samueldb-language-api/src/surface/vector_search.contract.md).
+
+**REQ-A7D2EC2E2FCBDA47F238-R195-01.** Selected syntax-only cell MUST parse and lower the exact admitted grammar with preserved tags/spans, no execution authority and exact closed library roles.
+
+**TEST-A7D2EC2E2FCBDA47F238-R195-01 (NotRun; verifies REQ-A7D2EC2E2FCBDA47F238-R195-01).** Governing profile-level acceptance: Positive parse SEARCH items NEAREST ON features TO $q USING L2_SQUARED TOP 0 RETURN id WITH DISTANCE; verify the complete neutral discriminant, ordered fields/roles/tagged atoms and full EOF provenance. Independent example SEARCH items NEAREST ON features TO $q USING L2_SQUARED WHERE enabled TOP 10 RETURN id,label WITH DISTANCE; negative SEARCH items NEAREST ON features TO $q USING COSINE TOP 1 RETURN id; append another statement to positive and require no neutral result or effect. Same positive with insufficient final neutral-buffer grant yields refusal and no partial output. NotRun. Verify complete family contract (positive artifact, negative controls, selected dependency roles and no broader owner effect) independently of individual leaf assertions.
+
+**Design handoff disposition:** Narrow positive design candidate pending explicit scope approval; no runtime activation.
+
+**Remaining gate:** Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

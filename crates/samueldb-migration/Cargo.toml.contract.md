@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E62B6451D5634835B481"
 title: "Build contract: crates/samueldb-migration/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-migration/Cargo.toml"
@@ -15,17 +15,19 @@ parent_contract: "docs/implementation/crates/migration.md"
 parent_basis: "owner crate"
 dependencies: ["ingestion","backup","catalog","security","transaction","core","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-E62B6451D5634835B481-074848E0F6","REQ-E62B6451D5634835B481-2649C12C29","REQ-E62B6451D5634835B481-39988937F7","REQ-E62B6451D5634835B481-BBFC16FDE3","REQ-E62B6451D5634835B481-8BDBFFB283","REQ-E62B6451D5634835B481-5831A23246","REQ-E62B6451D5634835B481-FA19F47C71","REQ-E62B6451D5634835B481-R154-01","REQ-E62B6451D5634835B481-R154-02"]
-test_ids: ["TEST-E62B6451D5634835B481-9A8163E88B","TEST-E62B6451D5634835B481-R154-01","TEST-E62B6451D5634835B481-R154-02"]
+requirement_ids: ["REQ-E62B6451D5634835B481-074848E0F6","REQ-E62B6451D5634835B481-2649C12C29","REQ-E62B6451D5634835B481-39988937F7","REQ-E62B6451D5634835B481-BBFC16FDE3","REQ-E62B6451D5634835B481-8BDBFFB283","REQ-E62B6451D5634835B481-5831A23246","REQ-E62B6451D5634835B481-FA19F47C71","REQ-E62B6451D5634835B481-R154-01","REQ-E62B6451D5634835B481-R154-02","REQ-E62B6451D5634835B481-R195-01","REQ-E62B6451D5634835B481-R196-01","REQ-E62B6451D5634835B481-R196-02"]
+test_ids: ["TEST-E62B6451D5634835B481-9A8163E88B","TEST-E62B6451D5634835B481-R154-01","TEST-E62B6451D5634835B481-R154-02","TEST-E62B6451D5634835B481-R195-01","TEST-E62B6451D5634835B481-R196-01","TEST-E62B6451D5634835B481-R196-02"]
 referenced_requirement_ids: []
 prior_document_sha256: "4f88d8664d9c88b665920499b3a08c59506a51c2dc34e323349673c439cac9ed"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "9bc41b110af138adc761895205a8fbe834362fb6c17133e58b96b8985481aae1"
+prior_msds_document_sha256: "adceff89036965a8c8c7122555594d099311325033099fa2a8fae8292d536d8d"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-E62B6451D5634835B481-074848E0F6","REQ-E62B6451D5634835B481-2649C12C29"],"requirements":["REQ-E62B6451D5634835B481-39988937F7","REQ-E62B6451D5634835B481-BBFC16FDE3"],"dependency":["REQ-E62B6451D5634835B481-074848E0F6","REQ-E62B6451D5634835B481-2649C12C29"],"failure":["REQ-E62B6451D5634835B481-5831A23246","REQ-E62B6451D5634835B481-FA19F47C71"],"verification":["TEST-E62B6451D5634835B481-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-E62B6451D5634835B481-R154-01","test":"TEST-E62B6451D5634835B481-R154-01","status":"NotRun"},{"requirement":"REQ-E62B6451D5634835B481-R154-02","test":"TEST-E62B6451D5634835B481-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E62B6451D5634835B481-R154-01","test":"TEST-E62B6451D5634835B481-R154-01","status":"NotRun"},{"requirement":"REQ-E62B6451D5634835B481-R154-02","test":"TEST-E62B6451D5634835B481-R154-02","status":"NotRun"},{"requirement":"REQ-E62B6451D5634835B481-R195-01","test":"TEST-E62B6451D5634835B481-R195-01","status":"NotRun"},{"requirement":"REQ-E62B6451D5634835B481-R196-01","test":"TEST-E62B6451D5634835B481-R196-01","status":"NotRun"},{"requirement":"REQ-E62B6451D5634835B481-R196-02","test":"TEST-E62B6451D5634835B481-R196-02","status":"NotRun"}]
+r195_review: {"disposition":"Pure graph proposal; actual build NotRun","remaining_gate":"Exact pure synthetic mapping/merge design candidate pending scope approval; no actual import, target mutation, branch publication, rollback, archive or operational provider."}
+r196_review: {"disposition":"New verification-only unit composition proposal; separate approval pending","remaining_gate":"Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun."}
 ---
 
 # Ownership
@@ -183,3 +185,55 @@ Build and graph evidence only; no runtime profile qualification or source activa
 **Open before D4:** Actual lock, toolchain, external version and target/feature qualification remain pending.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+Select only existing lib.rs, compatibility.rs, mapping_plan.rs, planner.rs, migration.rs, executor.rs, validator.rs, branch_merge.rs under proposed default-off mig-plan-v1. Direct normal Error only (existing ceiling); no Resource/Catalog/Transaction/Ingestion/Backup actual provider edge, external, dev/build/proc-macro package. Exact profile pure computation on synthetic fixture data and independently admitted context. Caller/test composition supplies retained immutable measured input and move-only preheld fixed output buffers plus finite logical work allotment; module must not allocate or grow buffers, grant resource globally, perform external effects or acquire leases. Caller owns actual backing accounting; incomplete output disposed/fenced until exact cleanup, no partial mutation or publication. No wire/digest assignment. Safe Rust checked arithmetic, native proposed x86_64-unknown-linux-gnu Rust1.97.1/edition2021/resolver2 baseline; existing wider ceiling untouched and actual graph NotRun.
+
+Controlling design references: [migration.md](../../docs/implementation/crates/migration.md) · [lib.contract.md](src/lib.contract.md) · [compatibility.contract.md](src/compatibility.contract.md) · [mapping_plan.contract.md](src/mapping_plan.contract.md) · [planner.contract.md](src/planner.contract.md) · [migration.contract.md](src/migration.contract.md) · [executor.contract.md](src/executor.contract.md) · [validator.contract.md](src/validator.contract.md) · [branch_merge.contract.md](src/branch_merge.contract.md).
+
+**REQ-E62B6451D5634835B481-R195-01.** MIG-PLAN-V1 MUST use exact eight source roles and Error-only normal edge with caller-preheld buffers and no actual publisher.
+
+**TEST-E62B6451D5634835B481-R195-01 (NotRun; verifies REQ-E62B6451D5634835B481-R195-01).** MP-01: actual candidate graph containing new Resource or transaction writer edge fails scoped review even if pure transform result matches. NotRun.
+
+**Design handoff disposition:** Pure graph proposal; actual build NotRun.
+
+**Remaining gate:** Exact pure synthetic mapping/merge design candidate pending scope approval; no actual import, target mutation, branch publication, rollback, archive or operational provider..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+### Proposed isolated mig-moveplan-v1
+Select only existing lib.rs, portable_archive.rs, rollback.rs rooted at lib.rs; explicit default-off mig-moveplan-v1; direct normal edges Error, within existing allowlist, no other package/dev/build/native/proc-macro or target. Resource→Error if selected; Error→none. Existing qualified baseline scopes untouched. No unreviewed opaque authority transfer; independent owner context and safe fallible measured allocation/checks controlling. Native proposed x86_64-unknown-linux-gnu/Rust1.97.1/edition2021/resolver2 baseline, overflow checks, no actual source/build or manifest. Caller retains measured immutable original inputs and moves preheld output under finite work; no allocation or Resource authority in this pure subcell. Existing mig-plan-v1 unchanged; no combined features.
+
+Controlling design references: [migration.md](../../docs/implementation/crates/migration.md) · [lib.contract.md](src/lib.contract.md) · [portable_archive.contract.md](src/portable_archive.contract.md) · [rollback.contract.md](src/rollback.contract.md).
+
+**REQ-E62B6451D5634835B481-R196-01.** mig-moveplan-v1 MUST select exact named roles and explicitly reviewed normal graph only; broader operational profiles remain separately held.
+
+**TEST-E62B6451D5634835B481-R196-01 (NotRun; verifies REQ-E62B6451D5634835B481-R196-01).** mig-moveplan-v1 graph control: add an unselected owner/runtime edge to actual target; reject selected tuple even if synthetic result matches. Actual graph and tests NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure independent movement-plan scope approval pending. Actual AP1 typed import, destination publication, writer fence/reverse operational history held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New independent private unit source inclusion records, no new Cargo target or dependency; exact owner graph for each previously approved selected semantic feature as in this manifest is preserved in ordinary builds. Each explicit selected unit profile adds only named existing private child test source and retains original inline test fixtures. mig-plan-v1: tests/integration/advanced_feature_contracts.rs from crates/samueldb-migration/src/branch_merge.rs. Never select unrelated features, duplicate same path as separate integration target, or create public export. Actual source/compiler path/cfg role inventory remains separate.
+
+Controlling design references: [migration.md](../../docs/implementation/crates/migration.md) · [branch_merge.contract.md](src/branch_merge.contract.md) · [advanced_feature_contracts.contract.md](../../tests/integration/advanced_feature_contracts.contract.md).
+
+**REQ-E62B6451D5634835B481-R196-02.** crates/samueldb-migration/Cargo.toml.contract.md MUST compare exact selected owner unit graph plus the named private child paths, with no normal reachability or new target/edge.
+
+**TEST-E62B6451D5634835B481-R196-02 (NotRun; verifies REQ-E62B6451D5634835B481-R196-02).** NotRun: select crates/samueldb-migration's original ordinary graph for each named selector in the above attachment register; unit-only source(s) tests/integration/advanced_feature_contracts.rs appear only as child module(s) of crates/samueldb-migration/src/branch_merge.rs. Add tests/integration/advanced_feature_contracts.rs as a separate external integration target in that same selector and reject duplicate inclusion before running the fixture.
+
+**Design handoff disposition:** New verification-only unit composition proposal; separate approval pending.
+
+**Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

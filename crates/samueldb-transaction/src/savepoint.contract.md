@@ -3,8 +3,8 @@ document_id: "SDB-DOC-CFD62689D20264D4DFB6"
 title: "Rust contract: crates/samueldb-transaction/src/savepoint.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 150
+revision: 5
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-transaction/src/savepoint.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-CFD62689D20264D4DFB6-9E73E878F3","REQ-CFD62689D20264D4DFB6-53D0C7ED15","REQ-CFD62689D20264D4DFB6-R150-01","REQ-CFD62689D20264D4DFB6-R150-02"]
-test_ids: ["TEST-CFD62689D20264D4DFB6-2B1D6194EB","TEST-CFD62689D20264D4DFB6-A430D5F66D","TEST-CFD62689D20264D4DFB6-CC7556B990","TEST-CFD62689D20264D4DFB6-R150-01","TEST-CFD62689D20264D4DFB6-R150-02"]
+requirement_ids: ["REQ-CFD62689D20264D4DFB6-9E73E878F3","REQ-CFD62689D20264D4DFB6-53D0C7ED15","REQ-CFD62689D20264D4DFB6-R150-01","REQ-CFD62689D20264D4DFB6-R150-02","REQ-CFD62689D20264D4DFB6-R193-01","REQ-CFD62689D20264D4DFB6-R196-01","REQ-CFD62689D20264D4DFB6-R197-01"]
+test_ids: ["TEST-CFD62689D20264D4DFB6-2B1D6194EB","TEST-CFD62689D20264D4DFB6-A430D5F66D","TEST-CFD62689D20264D4DFB6-CC7556B990","TEST-CFD62689D20264D4DFB6-R150-01","TEST-CFD62689D20264D4DFB6-R150-02","TEST-CFD62689D20264D4DFB6-R193-01","TEST-CFD62689D20264D4DFB6-R196-01","TEST-CFD62689D20264D4DFB6-R197-01"]
 referenced_requirement_ids: ["F12","F76","P024","P099"]
 prior_document_sha256: "ea2c0e777c49be4171e6a3bfacc880fbba1b976b1bfda98c32854d946576c5c9"
 source_revision: "Rev145"
-coverage_status: "R150 scoped semantic clarification; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c909396cf31ccf5dbfabad706b2d1a22105fdc23f0f55ebe16305c7ea699eb50"
-paired_requirement_tests: [{"requirement":"REQ-CFD62689D20264D4DFB6-R150-01","test":"TEST-CFD62689D20264D4DFB6-R150-01","status":"NotRun"},{"requirement":"REQ-CFD62689D20264D4DFB6-R150-02","test":"TEST-CFD62689D20264D4DFB6-R150-02","status":"NotRun"}]
+prior_msds_document_sha256: "4dc7d3b6b92ce67e2c579b1213c72edb3ee8d882058acd132db24c2f056a9112"
+paired_requirement_tests: [{"requirement":"REQ-CFD62689D20264D4DFB6-R150-01","test":"TEST-CFD62689D20264D4DFB6-R150-01","status":"NotRun"},{"requirement":"REQ-CFD62689D20264D4DFB6-R150-02","test":"TEST-CFD62689D20264D4DFB6-R150-02","status":"NotRun"},{"requirement":"REQ-CFD62689D20264D4DFB6-R193-01","test":"TEST-CFD62689D20264D4DFB6-R193-01","status":"NotRun"},{"requirement":"REQ-CFD62689D20264D4DFB6-R196-01","test":"TEST-CFD62689D20264D4DFB6-R196-01","status":"NotRun"},{"requirement":"REQ-CFD62689D20264D4DFB6-R197-01","test":"TEST-CFD62689D20264D4DFB6-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"SAVE-RES1 exact marker identity/ownership and nested drain composition need selected profile approval, separate from baseline."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure transaction decision-plan fixture pending scope approval. Real lock authority, durable receipts, root transaction/owner lease arbitration and actual resource release stay held."}
+approved_design_scopes: ["TX-PLAN-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-transaction/src/savepoint.rs
@@ -208,3 +211,54 @@ SAVE-RES1 remains optional and separate from baseline or LOCAL-OCC1 unless indep
 **Open before D4:** Exact marker ownership and drain/lease rules require Safe Rust implementation and independent resource/dependency tests.
 
 **Revision history:** R150 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+For optional SAVE-RES1, record marker against root identity and exact mutation/dependency ownership frontier, not reusable caller label. Rollback removes only descendant staged mutations and drains exclusively unreachable resource custody; surviving root read dependencies remain relevant even if produced in the removed suffix. Reuse marker while root live and unsealed; release merges surviving custody into parent and invalidates marker for future rollback.
+
+Controlling design references: [transaction.md](../../../docs/implementation/crates/transaction.md) · [271-p024-savepoint-resource-release.md](../../../docs/implementation/271-p024-savepoint-resource-release.md) · [315-r047-transaction-recovery-contract.md](../../../docs/implementation/315-r047-transaction-recovery-contract.md).
+
+**REQ-CFD62689D20264D4DFB6-R193-01.** Savepoint rollback MUST preserve surviving read dependencies and cannot release resource custody until descendant-only use is proven drained.
+
+**TEST-CFD62689D20264D4DFB6-R193-01 (NotRun; verifies REQ-CFD62689D20264D4DFB6-R193-01).** Within root R stage A, marker M, stage B and observe predicate P. Rollback M removes B but retains P when root validation depends on it. Rollback M again before further writes is inert except validation. Release M then attempt rollback with M; refuse stale marker. Drop B-only retained buffer only after its actual last borrower drains.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** SAVE-RES1 exact marker identity/ownership and nested drain composition need selected profile approval, separate from baseline..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Pure staged root fixture: nonzero exact root incarnation B16 live unsealed; monotonically checked mutation sequence u64, ordered staged edits with stable keys and resource-owner token IDs; marker identity u64>0 nonreused under root, records mutation frontier index p and original root ID, checked nonwrapping counter. Candidate state private owned fixed-capacity vectors; no external mutation/lock. Save returns marker bound exact current frontier; marker with same label from other root/stale/sealed refuses. RollbackTo marker produces private prefix edits[0,p) and removes later markers/edits, retains target marker reusable; conservatively retains all root read/predicate dependency observations even from removed suffix. Exclusive-unreachable resource proposal: compare ownership tokens of removed edits against all surviving edits/markers and independently supplied live borrowers/holds; only fully proved no remaining owner/dependents in candidate are eligible release suggestions, not actual refund. Unknown borrower keeps obligation. Release marker removes marker from candidate only, transfers surviving child ownership into parent conceptual scope, no effect or grant return independent of actual cleanup. Checked output sizes/prehold, stable original inputs immutable, private copied candidate complete only; original root never changed, no new child commit. Root actual arbiter must revalidate live/invocation and resource evidence before applying.
+
+Controlling design references: [transaction.md](../../../docs/implementation/crates/transaction.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [271-p024-savepoint-resource-release.md](../../../docs/implementation/271-p024-savepoint-resource-release.md).
+
+**REQ-CFD62689D20264D4DFB6-R196-01.** Savepoint pure candidate MUST positively preserve exact staged prefix/root read dependencies and reusable marker semantics while proposing only independently unreachable resource cleanup.
+
+**TEST-CFD62689D20264D4DFB6-R196-01 (NotRun; verifies REQ-CFD62689D20264D4DFB6-R196-01).** TP-04: staged A with tokenX, markerM, staged B tokenY plus predicate P; rollback M → A/M retained, P remains; Y eligible only when no borrower, X held. Repeated rollback M no further edits removed; Release M then rollback M refuses. Foreign root marker refuses. No WAL/actual refund. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure transaction decision-plan fixture pending scope approval. Real lock authority, durable receipts, root transaction/owner lease arbitration and actual resource release stay held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-transaction/src/savepoint.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): TX-PLAN-V1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [transaction.md](../../../docs/implementation/crates/transaction.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-CFD62689D20264D4DFB6-R197-01.** Preserve exact approved role crates/samueldb-transaction/src/savepoint.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-CFD62689D20264D4DFB6-R197-01 (NotRun; verifies REQ-CFD62689D20264D4DFB6-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-transaction/src/savepoint.contract.md membership and scope TX-PLAN-V1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

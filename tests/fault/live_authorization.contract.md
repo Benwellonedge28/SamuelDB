@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1E58818086C9A37EE93F"
 title: "Contract: tests/fault/live_authorization.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 164
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "tests/fault/live_authorization.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1E58818086C9A37EE93F-R154-01","REQ-1E58818086C9A37EE93F-R154-02","REQ-1E58818086C9A37EE93F-R164-01"]
-test_ids: ["TEST-1E58818086C9A37EE93F-6FF1BE9AF5","TEST-1E58818086C9A37EE93F-031101AF3E","TEST-1E58818086C9A37EE93F-R154-01","TEST-1E58818086C9A37EE93F-R154-02","TEST-1E58818086C9A37EE93F-R164-01"]
+requirement_ids: ["REQ-1E58818086C9A37EE93F-R154-01","REQ-1E58818086C9A37EE93F-R154-02","REQ-1E58818086C9A37EE93F-R164-01","REQ-1E58818086C9A37EE93F-R193-01","REQ-1E58818086C9A37EE93F-R195-01","REQ-1E58818086C9A37EE93F-R196-01"]
+test_ids: ["TEST-1E58818086C9A37EE93F-6FF1BE9AF5","TEST-1E58818086C9A37EE93F-031101AF3E","TEST-1E58818086C9A37EE93F-R154-01","TEST-1E58818086C9A37EE93F-R154-02","TEST-1E58818086C9A37EE93F-R164-01","TEST-1E58818086C9A37EE93F-R193-01","TEST-1E58818086C9A37EE93F-R195-01","TEST-1E58818086C9A37EE93F-R196-01"]
 referenced_requirement_ids: ["P099"]
 prior_document_sha256: "f6cacc359147ca5648c64cc523a73c951deba363146726f89d5b228fcc576252"
 source_revision: "Rev145"
-coverage_status: "R164 typed reference Query and advisory index design; Q0 scoped gate pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "81cdc1f9933f1fce5779f35bf41a27d7c8c4a4a2879ffebb8e2177b4ffef1e9a"
+prior_msds_document_sha256: "3092029af468c67b372d396d59bee30582f97b5444057f476b32796765f076d6"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-1E58818086C9A37EE93F-031101AF3E"],"verification":["TEST-1E58818086C9A37EE93F-031101AF3E"]}}
-paired_requirement_tests: [{"requirement":"REQ-1E58818086C9A37EE93F-R154-01","test":"TEST-1E58818086C9A37EE93F-R154-01","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R154-02","test":"TEST-1E58818086C9A37EE93F-R154-02","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R164-01","test":"TEST-1E58818086C9A37EE93F-R164-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1E58818086C9A37EE93F-R154-01","test":"TEST-1E58818086C9A37EE93F-R154-01","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R154-02","test":"TEST-1E58818086C9A37EE93F-R154-02","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R164-01","test":"TEST-1E58818086C9A37EE93F-R164-01","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R193-01","test":"TEST-1E58818086C9A37EE93F-R193-01","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R195-01","test":"TEST-1E58818086C9A37EE93F-R195-01","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R196-01","test":"TEST-1E58818086C9A37EE93F-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified live policy and effect/result gate; protected durable receipt profile separately."}
+r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Full AUTH1 policy mutation, hosted credentials and protected revocation consumers"}
+approved_design_scopes: ["VERIFY-EMBEDDED-q0-reference: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/fault/live_authorization.rs
@@ -222,3 +225,54 @@ Controlling design references: [361-r053-query-implementation-handoff.md](../../
 **TEST-1E58818086C9A37EE93F-R164-01 (NotRun; verifies REQ-1E58818086C9A37EE93F-R164-01).** NotRun: Pause after authorized private materialization, revoke projected-field or source permission, then resume. No result or count is emitted, no latest-cut retry occurs, and released scratch leaves no result handle.
 
 This amendment scopes proposed G1-V-Q0 and distinct future index eligibility. It neither activates a build cell nor changes earlier profiles, protected qualification, runtime evidence, or formats.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Place revocation before and after the authoritative publication linearization point; collect independent policy and durable effect evidence. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [172-auth1-permission-and-policy-decision.md](../../docs/implementation/172-auth1-permission-and-policy-decision.md) · [174-auth1-live-revocation-and-publication.md](../../docs/implementation/174-auth1-live-revocation-and-publication.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [421-r090-paired-interface-boundary-review.md](../../docs/implementation/421-r090-paired-interface-boundary-review.md) · [fault_injection.contract.md](../../crates/samueldb-testkit/src/fault_injection.contract.md) · [426-r095-implementation-acceptance-evidence-round-two.md](../../docs/implementation/426-r095-implementation-acceptance-evidence-round-two.md) · [429-r098-end-to-end-implementation-schedules.md](../../docs/implementation/429-r098-end-to-end-implementation-schedules.md).
+
+**REQ-1E58818086C9A37EE93F-R193-01.** A denial before publication MUST stop that publication, while later revocation cannot erase existing committed truth.
+
+**TEST-1E58818086C9A37EE93F-R193-01 (NotRun; verifies REQ-1E58818086C9A37EE93F-R193-01).** At policy epoch 7 authorize effect, change to revoked at epoch 8 before gate: zero mutation or result. In second schedule gate commits first then revocation occurs: effect remains, receipt visibility follows current authorization rather than pretending abort. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified live policy and effect/result gate; protected durable receipt profile separately..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Scoped synthetic Q0 result final gate, not broader live AUTH1/profile. Current local grant revision and original parent read are scoped; control interleaving under existing owner gate. No real credential provider, key/policy management or remote revoke action. Observe current authorization revision change/fence relative to release. New explicit verification target proposal in existing samueldb-example-embedded manifest: target live_authorization, exact relative path ../../tests/fault/live_authorization.rs, existing selector q0-reference defaults off; use only exact corresponding host normal and test graph from current root/host records (dev testkit and encoding, zero build, no extra owner edges), explicit selected test name; unrelated automatic discovery and mixed profiles excluded. Test invokes public owner and separately frozen oracle; no private-state access. Root/host manifest amendment for this exact target must be explicitly approved.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-testkit/Cargo.toml.contract.md) · [361-r053-query-implementation-handoff.md](../../docs/implementation/361-r053-query-implementation-handoff.md) · [authorization.contract.md](../../crates/samueldb-security/src/authorization.contract.md) · [database.contract.md](../../crates/samueldb-core/src/database.contract.md).
+
+**REQ-1E58818086C9A37EE93F-R195-01.** Before terminal transfer, missing current same-owner authorization MUST prevent visible Q0 result; a transfer already selected cannot be retracted as abort.
+
+**TEST-1E58818086C9A37EE93F-R195-01 (NotRun; verifies REQ-1E58818086C9A37EE93F-R195-01).** NotRun: authorized original S1 relation items rows [(-1,7),(2,9)]; stage complete result with EOF and Drained; change current local scope revision before gate, zero published rows. In transfer-first control exact two rows emitted once, later revocation does not invent rollback; close child custody as owner records. Independent event order, source cut, selected result and resource grant accounting.
+
+**Design handoff disposition:** Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun.
+
+**Remaining gate:** Full AUTH1 policy mutation, hosted credentials and protected revocation consumers.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion tests/fault/live_authorization.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): VERIFY-EMBEDDED-q0-reference. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-1E58818086C9A37EE93F-R196-01.** Preserve exact approved role tests/fault/live_authorization.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-1E58818086C9A37EE93F-R196-01 (NotRun; verifies REQ-1E58818086C9A37EE93F-R196-01).** RV196-APPROVAL: compare exact tests/fault/live_authorization.contract.md membership and scope VERIFY-EMBEDDED-q0-reference with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

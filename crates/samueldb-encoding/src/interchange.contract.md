@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E39CBB7F9B19EACE0E2A"
 title: "Rust contract: crates/samueldb-encoding/src/interchange.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 148
+revision: 5
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/interchange.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E39CBB7F9B19EACE0E2A-813FFB0E44","REQ-E39CBB7F9B19EACE0E2A-6D2BA34116","REQ-E39CBB7F9B19EACE0E2A-R148-01","REQ-E39CBB7F9B19EACE0E2A-R148-02"]
-test_ids: ["TEST-E39CBB7F9B19EACE0E2A-A2E94225D0","TEST-E39CBB7F9B19EACE0E2A-BD8C88C062","TEST-E39CBB7F9B19EACE0E2A-765BC025D7","TEST-E39CBB7F9B19EACE0E2A-R148-01","TEST-E39CBB7F9B19EACE0E2A-R148-02"]
+requirement_ids: ["REQ-E39CBB7F9B19EACE0E2A-813FFB0E44","REQ-E39CBB7F9B19EACE0E2A-6D2BA34116","REQ-E39CBB7F9B19EACE0E2A-R148-01","REQ-E39CBB7F9B19EACE0E2A-R148-02","REQ-E39CBB7F9B19EACE0E2A-R193-01","REQ-E39CBB7F9B19EACE0E2A-R196-01","REQ-E39CBB7F9B19EACE0E2A-R197-01"]
+test_ids: ["TEST-E39CBB7F9B19EACE0E2A-A2E94225D0","TEST-E39CBB7F9B19EACE0E2A-BD8C88C062","TEST-E39CBB7F9B19EACE0E2A-765BC025D7","TEST-E39CBB7F9B19EACE0E2A-R148-01","TEST-E39CBB7F9B19EACE0E2A-R148-02","TEST-E39CBB7F9B19EACE0E2A-R193-01","TEST-E39CBB7F9B19EACE0E2A-R196-01","TEST-E39CBB7F9B19EACE0E2A-R197-01"]
 referenced_requirement_ids: ["F61"]
 prior_document_sha256: "be90873923f7bed0490dac05a16223eab9ed55a8526a753a1383931501d22771"
 source_revision: "Rev145"
-coverage_status: "R148 scoped semantic clarification; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "bd9fc30a2ae2783b99861cb8a046274b166fa85315e9ab4c6c04d5e1d82213dc"
-paired_requirement_tests: [{"requirement":"REQ-E39CBB7F9B19EACE0E2A-R148-01","test":"TEST-E39CBB7F9B19EACE0E2A-R148-01","status":"NotRun"},{"requirement":"REQ-E39CBB7F9B19EACE0E2A-R148-02","test":"TEST-E39CBB7F9B19EACE0E2A-R148-02","status":"NotRun"}]
+prior_msds_document_sha256: "fdfd34f17dc9ff63016cf9d2dae847bfa6bc977f07b351f9dec6948c62b2ba6a"
+paired_requirement_tests: [{"requirement":"REQ-E39CBB7F9B19EACE0E2A-R148-01","test":"TEST-E39CBB7F9B19EACE0E2A-R148-01","status":"NotRun"},{"requirement":"REQ-E39CBB7F9B19EACE0E2A-R148-02","test":"TEST-E39CBB7F9B19EACE0E2A-R148-02","status":"NotRun"},{"requirement":"REQ-E39CBB7F9B19EACE0E2A-R193-01","test":"TEST-E39CBB7F9B19EACE0E2A-R193-01","status":"NotRun"},{"requirement":"REQ-E39CBB7F9B19EACE0E2A-R196-01","test":"TEST-E39CBB7F9B19EACE0E2A-R196-01","status":"NotRun"},{"requirement":"REQ-E39CBB7F9B19EACE0E2A-R197-01","test":"TEST-E39CBB7F9B19EACE0E2A-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Per-carrier versioned mapping registry and exact inverse oracle are still required."}
+r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
+approved_design_scopes: ["CV1-MAP-LOCAL1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-encoding/src/interchange.rs
@@ -211,3 +214,54 @@ G1-V exact CV1 values only; interchange/export/import F61/F64 stages separately 
 **Open before D4:** Need approved per-carrier capability matrix, independent companion/envelope verification and destination owner evidence; no exact interoperability claim for unqualified external adapter.
 
 **Revision history:** R148 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Model an interchange request as source format/version and capability plus target type/format/version and explicit mapping kind. Validate the whole source extent and only then stage target conversion using owner-supplied typed semantics. ExactLogical requires a lossless reversible interpretation at declared target semantics, not byte equality between unlike carriers. Any unsupported type, semantic loss or missing mapping refuses before target bytes are released; separately qualified opaque archival transfer carries bytes without typed interpretation or destination-write authority.
+
+Controlling design references: [encoding.md](../../../docs/implementation/crates/encoding.md) · [329-r049-schema-and-interchange-contract.md](../../../docs/implementation/329-r049-schema-and-interchange-contract.md) · [87-g1v-resources-errors-and-cv1.md](../../../docs/implementation/87-g1v-resources-errors-and-cv1.md).
+
+**REQ-E39CBB7F9B19EACE0E2A-R193-01.** Exact interchange MUST preserve distinctions among absent, explicit Null, empty bytes and unavailable mappings without introducing a default.
+
+**TEST-E39CBB7F9B19EACE0E2A-R193-01 (NotRun; verifies REQ-E39CBB7F9B19EACE0E2A-R193-01).** Fixture source has field A absent, B Null, C Bytes(empty) and D Rational(1/7). Target supports null and bytes but only finite decimal: ExactLogical refuses D with zero target-byte publication; qualified opaque archival path can preserve original bytes while reporting no typed import.
+
+**Design handoff disposition:** Substantive design amendment; scoped D4 pending.
+
+**Remaining qualification gate:** Per-carrier versioned mapping registry and exact inverse oracle are still required..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+CV1-MAP-LOCAL1 default-off proposed cv1-map-local1 selector, Encoding g1-v baseline ten canonical,compatibility,composite_encoding,decoder,encoder,format_version,lib,numeric_encoding,type_encoding,validation plus interchange only; checksum/W1 selectors excluded. Exact normal Encoding→Types,Numeric,Resource,Platform,Error; Platform→Error,Resource; inherited existing G1-V Types9,Numeric13,Core11,Registry7,Resource8,Error7,Platform6; Encoding11+61 inherited=72 exact roles. Existing native x86_64-unknown-linux-gnu edition2021 lib, all dependencies g1-v defaults off, no new edge/dev/build/proc-macro/external target. Positive private exact logical field mapping, original and target each admitted existing CV1 scalar carrier same edition, no generic format or external destination/import/companion. Independently admitted source/target complete field inventories with exact stable FieldID, scalar descriptor/edition, nullable/optional, comparator, required metadata including presentation scale and original ordinal. Plan validates complete duplicate-free bijection of fields with exact semantic type/metadata support, scope and descriptor identities, explicit target projection order maps same stable IDs and retains original ordinals. No inferred mapping by display or value equality. Input separately enumerated each source FieldID exactly once with private Absent or Present(canonical complete CV1 scalar frame)—Absent allowed only optional, stays explicit absence metadata (not serialized Null); Null frame only nullable. Decode complete canonical scalar frame via existing strict decoder, verify exact type and metadata, re-encode using owner encoder and compare original exact bytes under same declared canonical type; type/identity and required metadata separately verified, not just byte or numeric agreement. Stage full target-ordered typed transfer list with field IDs, original ordinal, exact byte frame and presence; if any mapping, metadata, extent or exact scalar type unavailable refuse entire stage. Optional unknown companion/lossy formats not admitted; no target row/DDL or public envelope format. Original RequestGrant, measured charged scratch/output, complete enumeration and current scope/stop recheck before whole private output; never connector/writer, original input unchanged. Actual graph/source/runtime NotRun.
+
+Controlling design references: [encoding.md](../../../docs/implementation/crates/encoding.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [decoder.contract.md](decoder.contract.md) · [encoder.contract.md](encoder.contract.md) · [22-lossless-interchange.md](../../../docs/implementation/22-lossless-interchange.md).
+
+**REQ-E39CBB7F9B19EACE0E2A-R196-01.** CV1-MAP-LOCAL1 MUST establish complete exact private field correspondence preserving scalar type, stable identity, presence and required metadata before stage transfer.
+
+**TEST-E39CBB7F9B19EACE0E2A-R196-01 (NotRun; verifies REQ-E39CBB7F9B19EACE0E2A-R196-01).** CM01 source F1 Rational1/3, F2 optional absent, F3 nullable Null, F4 Decimal12.30 scale2; target order [F3,F1,F4,F2] explicit bijection preserves presence/frames/metadata. Missing scale or substitute equal displayed Text refuses entire stage. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate private exact fixture scope; owner approval pending.
+
+**Remaining gate:** Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-encoding/src/interchange.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): CV1-MAP-LOCAL1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [encoding.md](../../../docs/implementation/crates/encoding.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-E39CBB7F9B19EACE0E2A-R197-01.** Preserve exact approved role crates/samueldb-encoding/src/interchange.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-E39CBB7F9B19EACE0E2A-R197-01 (NotRun; verifies REQ-E39CBB7F9B19EACE0E2A-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-encoding/src/interchange.contract.md membership and scope CV1-MAP-LOCAL1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

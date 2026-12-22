@@ -3,8 +3,8 @@ document_id: "SDB-DOC-9320CF97CE78F565D74B"
 title: "Implementation contract: samueldb-observability"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 5
+package_revision: 197
 status: "draft"
 implementation_status: "not-assessed"
 component: "observability"
@@ -15,17 +15,19 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["core","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-9320CF97CE78F565D74B-R154-01","REQ-9320CF97CE78F565D74B-R154-02"]
-test_ids: ["TEST-9320CF97CE78F565D74B-EFF5EF978D","TEST-9320CF97CE78F565D74B-R154-01","TEST-9320CF97CE78F565D74B-R154-02"]
+requirement_ids: ["REQ-9320CF97CE78F565D74B-R154-01","REQ-9320CF97CE78F565D74B-R154-02","REQ-9320CF97CE78F565D74B-R195-01","REQ-9320CF97CE78F565D74B-R197-01"]
+test_ids: ["TEST-9320CF97CE78F565D74B-EFF5EF978D","TEST-9320CF97CE78F565D74B-R154-01","TEST-9320CF97CE78F565D74B-R154-02","TEST-9320CF97CE78F565D74B-R195-01","TEST-9320CF97CE78F565D74B-R197-01"]
 referenced_requirement_ids: ["F26","F28","F52","F55"]
 prior_document_sha256: "a79c7459f2a6fea6fc7b87b39aa77ab21209dce1d4aa4c34c1c2bccda4f062f5"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "3a2c0c9bc3017a45cd4390920df57019a2b9a5eb419eb4855f93f15c67776f81"
+prior_msds_document_sha256: "5e8dd777677431c84a866ee4b0adabce1244fce7b3f0358fa4c49f7207b07505"
 coverage_review: {"role":"crate-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["TEST-9320CF97CE78F565D74B-EFF5EF978D"],"dependency":["TEST-9320CF97CE78F565D74B-EFF5EF978D"],"failure":["TEST-9320CF97CE78F565D74B-EFF5EF978D"],"verification":["TEST-9320CF97CE78F565D74B-EFF5EF978D"]}}
-paired_requirement_tests: [{"requirement":"REQ-9320CF97CE78F565D74B-R154-01","test":"TEST-9320CF97CE78F565D74B-R154-01","status":"NotRun"},{"requirement":"REQ-9320CF97CE78F565D74B-R154-02","test":"TEST-9320CF97CE78F565D74B-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-9320CF97CE78F565D74B-R154-01","test":"TEST-9320CF97CE78F565D74B-R154-01","status":"NotRun"},{"requirement":"REQ-9320CF97CE78F565D74B-R154-02","test":"TEST-9320CF97CE78F565D74B-R154-02","status":"NotRun"},{"requirement":"REQ-9320CF97CE78F565D74B-R195-01","test":"TEST-9320CF97CE78F565D74B-R195-01","status":"NotRun"},{"requirement":"REQ-9320CF97CE78F565D74B-R197-01","test":"TEST-9320CF97CE78F565D74B-R197-01","status":"NotRun"}]
+r195_review: {"disposition":"OBS0-SCALAR scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"Owner approval of exact isolated REC-SLO-F1 local reducer and verification source. Real P010 accelerator/device parity, P019 signed/authenticated time-to-cut restore, actual P020 observer-clock/availability/SLO deployment qualification remain independent; Rust NotRun."}
 ---
 
 # Implementation contract: samueldb-observability
@@ -171,3 +173,46 @@ Local evidence and independent optional export. Existing profile and authority g
 **Open before D4:** Execute the specific paired fixtures under the named profile and retain independently verified owner/source evidence. Existing runtime acceptance and qualification remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+### OBS0-SCALAR — scoped deterministic telemetry fixtures
+
+Refines existing P070 OBS-METRICS1 for isolated immutable synthetic observations; no actual sink, collector, clock, deployment metric, watch or process export. Registry version 1 exact Signal TerminalAttempt, StreamDisconnect, TelemetryDrop; unit Count, generation u64 fixture basis; observation Event{generation,id:u64,signal,eligible:bool}, id unique within signal/generation, not transaction or durable ID. Terminal observation distinct from commit. Input requested generation, borrowed event slice, work allowance and projection enum None|Summary; bounded signal tags only; no user strings, labels, paths, IDs in result, actual principal/tenant identities or protected values. Exact count after prefilter: charge n + n(n-1)/2 with checked usize→u64 computation prior to reads; compare only eligible events within exact generation; mismatch of event generation refuses rather than subtract mixed series. For same signal/id among eligible records, duplicate observations count once; distinct signals separate. Reject conflict only where same signal/id has incompatible facts (eligibility is filtered first, suppressed record cannot alter visible count). Increment u64 checked, no allocation, independent output [u64;3] in registry order, no reset calculation across epochs. Probe no input beyond scope and exact state observations. Status and diagnostics preserve unavailable vs zero, terminal/observed route separate from delivery. Local enums fixed; no callbacks or file/network/clock. Borrowed slices and scalars only, no global aggregation or sink/queue. No authorization by output, no public schema or new Error codes. Work/persistence/serialization limited to local pure fixture, no live conformance asserted.
+
+
+ Proposed isolated default-off obs0-scalar feature. Exact selected existing source roles: metrics.rs, redaction.rs, diagnostics.rs, health.rs, logging.rs, tracing.rs, lib.rs. Exact dependency graph: zero normal/dev/build dependencies. No extra targets, new paths, external packages, codegen or implicit default/all-features union. Existing native x86_64-unknown-linux-gnu host/target, edition2021 resolver2 and proposed Rust/Cargo 1.97.1 basis; actual toolchain/source/manifest/lock/unit graph/P-SAFE and same-source tests NotRun. This documents a candidate scope only; no existing scope or build activation changed.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../../crates/samueldb-observability/Cargo.toml.contract.md) · [298-p070-observability-redaction-and-counters.md](../298-p070-observability-redaction-and-counters.md) · [310-client-stream-and-telemetry-reconciliation.md](../310-client-stream-and-telemetry-reconciliation.md) · [metrics.contract.md](../../../crates/samueldb-observability/src/metrics.contract.md) · [redaction.contract.md](../../../crates/samueldb-observability/src/redaction.contract.md) · [diagnostics.contract.md](../../../crates/samueldb-observability/src/diagnostics.contract.md) · [health.contract.md](../../../crates/samueldb-observability/src/health.contract.md) · [logging.contract.md](../../../crates/samueldb-observability/src/logging.contract.md) · [tracing.contract.md](../../../crates/samueldb-observability/src/tracing.contract.md) · [lib.contract.md](../../../crates/samueldb-observability/src/lib.contract.md).
+
+**REQ-9320CF97CE78F565D74B-R195-01.** Exact OBS0-SCALAR selected boundary MUST preserve its typed result authority and scope-defined validation, ordering and refusals without importing live capability.
+
+**TEST-9320CF97CE78F565D74B-R195-01 (NotRun; verifies REQ-9320CF97CE78F565D74B-R195-01).** SCALAR-OWNER: same terminal identity observed twice counts once, stale health differs from Ready, Commit and failed local delivery remain distinct; suppressed events absent from metrics. NotRun.
+
+**Design handoff disposition:** OBS0-SCALAR scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+REC-SLO-F1 owner contract. Own exact synthetic SLO reducer scope and objective separation; no real recovery readiness.
+
+REC-SLO-F1, default-off rec-slo-f1 selector, independent of OBS0-SCALAR. Exact existing Observability lib.rs,metrics.rs,tracing.rs only; zero normal/dev/build/external/proc-macro edges, existing native x86_64-unknown-linux-gnu edition2021/Rust1.97.1/resolver2 library, no extra target. Pure synthetic fixture timing evidence, no clock acquisition, provider, real fault injection, restore, actual hardware comparison or service guarantee. Caller owns complete immutable admitted slices and preheld fixed output/checked work; no dynamic allocation or hidden grant. Every record binds same exact fixture drill/authority/source/clock-incarnation (opaque fixture IDs), same explicit monotonic tick unit, expected ordered independent ack and service observation rosters, fault onset F, completed verified clock continuity through observed horizon H, configured stability duration W≥1 and RPO/RTO threshold ticks. Actual record observations are separately supplied synthetic evidence; reducer validates identities/coverage/timestamps, does not authenticate or invent them. Validate requested scope/edition/current stop before bounded inspection; checked read/work budget includes each slot and exact identity comparison. No negative elapsed time, no overflow or wrap (u64 ticks are finite synthetic clock coordinate, not temporal semantic cap). Comparison of independently listed expected ack IDs and actual observed restored membership by exact IDs; duplicate expected IDs invalid, exact identical replay no-op only with complete original same-epoch body, conflicting duplicate invalid. Acknowledgment timestamp in same clock ≤F. Missing restored status must be independently proved absent under complete sealed restored inventory, not omission from incomplete scan. For complete confirmed ledger and inventory, lost count = number of expected acknowledged operations proved absent (including interior holes); RPO = F minus earliest lost timestamp, or zero if no lost acknowledgments. Return separate per-objective states Measured(count,elapsed) or Unmeasurable; incomplete/foreign/malformed evidence cannot yield numeric success. Do not derive real recovery authority.
+
+RTO uses complete expected contiguous observation schedule of exact non-overlapping half-open time intervals [start,end), F≤start<end≤H, monotonic one clock. Each independently supplied synthetic interval class Healthy only when authorized read AND authorized write successful with same required guarantees throughout that entire interval; Failed or Unknown otherwise, no interpolation from point probes or process restart. A fully proved first complete healthy run of consecutive intervals starting at S≥F and spanning at least W ticks from S yields RTO=S−F; any Failed interval breaks streak. Unknown/missing/gap or foreign monitor evidence prevents certifying first RTO; if an earlier unknown could conceal qualifying run, do not select later measured time—return Unmeasurable. Complete evidence without qualifying run before registered horizon can establish no measured recovery; separate confirmed threshold breach iff continuous complete known evidence rules out a qualifying start by deadline and coverage through deadline+W (checked add, no wrap). Exact interval roster and terminal end prove complete observation; no deadline conclusion from incomplete future observations. Threshold status for measured RTO/RPO compare exact elapsed against configured thresholds (equal within; greater breach). RPO independent of RTO evidence and vice versa; report measured/unknown/breach per objective, never omitted from enrolled population. Return one fixed local report after complete permitted inspection and checked elapsed arithmetic; no raw application payload, real observer IDs or service receipt.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [270-p020-recovery-slo-measurement.md](../270-p020-recovery-slo-measurement.md) · [observability.md](observability.md) · [Cargo.toml.contract.md](../../../crates/samueldb-observability/Cargo.toml.contract.md) · [metrics.contract.md](../../../crates/samueldb-observability/src/metrics.contract.md) · [tracing.contract.md](../../../crates/samueldb-observability/src/tracing.contract.md) · [52-safe-rust-and-contract-governance.md](../52-safe-rust-and-contract-governance.md).
+
+**REQ-9320CF97CE78F565D74B-R197-01.** REC-SLO-F1 owner MUST implement its exact local role without reconstructing unavailable recovery authority.
+
+**TEST-9320CF97CE78F565D74B-R197-01 (NotRun; verifies REQ-9320CF97CE78F565D74B-R197-01).** RS-O01 independent RPO measured while RTO unknown and no actual readiness claim. Rust NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner approval pending; runtime NotRun.
+
+**Remaining gate:** Owner approval of exact isolated REC-SLO-F1 local reducer and verification source. Real P010 accelerator/device parity, P019 signed/authenticated time-to-cut restore, actual P020 observer-clock/availability/SLO deployment qualification remain independent; Rust NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8CE9FB991CBA3EC811B6"
 title: "Rust contract: crates/samueldb-numeric/src/bigint.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 190
+revision: 7
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/bigint.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8CE9FB991CBA3EC811B6-813FFB0E44","REQ-8CE9FB991CBA3EC811B6-6D2BA34116","REQ-8CE9FB991CBA3EC811B6-R148-01","REQ-8CE9FB991CBA3EC811B6-R148-02","REQ-8CE9FB991CBA3EC811B6-R158-01","REQ-8CE9FB991CBA3EC811B6-R171-01","REQ-8CE9FB991CBA3EC811B6-R172-01","REQ-8CE9FB991CBA3EC811B6-R190-01"]
-test_ids: ["TEST-8CE9FB991CBA3EC811B6-A2E94225D0","TEST-8CE9FB991CBA3EC811B6-1865E8E7DD","TEST-8CE9FB991CBA3EC811B6-7D0995E982","TEST-8CE9FB991CBA3EC811B6-R148-01","TEST-8CE9FB991CBA3EC811B6-R148-02","TEST-8CE9FB991CBA3EC811B6-R158-01","TEST-8CE9FB991CBA3EC811B6-R171-01","TEST-8CE9FB991CBA3EC811B6-R172-01","TEST-8CE9FB991CBA3EC811B6-R190-01"]
+requirement_ids: ["REQ-8CE9FB991CBA3EC811B6-813FFB0E44","REQ-8CE9FB991CBA3EC811B6-6D2BA34116","REQ-8CE9FB991CBA3EC811B6-R148-01","REQ-8CE9FB991CBA3EC811B6-R148-02","REQ-8CE9FB991CBA3EC811B6-R158-01","REQ-8CE9FB991CBA3EC811B6-R171-01","REQ-8CE9FB991CBA3EC811B6-R172-01","REQ-8CE9FB991CBA3EC811B6-R190-01","REQ-8CE9FB991CBA3EC811B6-R194-01"]
+test_ids: ["TEST-8CE9FB991CBA3EC811B6-A2E94225D0","TEST-8CE9FB991CBA3EC811B6-1865E8E7DD","TEST-8CE9FB991CBA3EC811B6-7D0995E982","TEST-8CE9FB991CBA3EC811B6-R148-01","TEST-8CE9FB991CBA3EC811B6-R148-02","TEST-8CE9FB991CBA3EC811B6-R158-01","TEST-8CE9FB991CBA3EC811B6-R171-01","TEST-8CE9FB991CBA3EC811B6-R172-01","TEST-8CE9FB991CBA3EC811B6-R190-01","TEST-8CE9FB991CBA3EC811B6-R194-01"]
 referenced_requirement_ids: ["F05","P099"]
 prior_document_sha256: "745b5ffa5d02ab549ace606baa24afa183510c7a454befae2e2b20b8dc272ef1"
 source_revision: "Rev145"
-coverage_status: "Q0-ORDER1 proposal; baseline unchanged"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "df6ccecd563c08d21e174673dfc7adce458b71dc459ee4f07f91539f4cd227ed"
-paired_requirement_tests: [{"requirement":"REQ-8CE9FB991CBA3EC811B6-R148-01","test":"TEST-8CE9FB991CBA3EC811B6-R148-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R148-02","test":"TEST-8CE9FB991CBA3EC811B6-R148-02","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R158-01","test":"TEST-8CE9FB991CBA3EC811B6-R158-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R171-01","test":"TEST-8CE9FB991CBA3EC811B6-R171-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R172-01","test":"TEST-8CE9FB991CBA3EC811B6-R172-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R190-01","test":"TEST-8CE9FB991CBA3EC811B6-R190-01","status":"NotRun"}]
+prior_msds_document_sha256: "75580fa256894a8c7e11e7368cb990e5c58b12f37a9de12d51d2f2cdf656d0d2"
+paired_requirement_tests: [{"requirement":"REQ-8CE9FB991CBA3EC811B6-R148-01","test":"TEST-8CE9FB991CBA3EC811B6-R148-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R148-02","test":"TEST-8CE9FB991CBA3EC811B6-R148-02","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R158-01","test":"TEST-8CE9FB991CBA3EC811B6-R158-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R171-01","test":"TEST-8CE9FB991CBA3EC811B6-R171-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R172-01","test":"TEST-8CE9FB991CBA3EC811B6-R172-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R190-01","test":"TEST-8CE9FB991CBA3EC811B6-R190-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R194-01","test":"TEST-8CE9FB991CBA3EC811B6-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 ---
 
 # Rust contract: crates/samueldb-numeric/src/bigint.rs
@@ -291,3 +292,22 @@ Controlling design references: [361-r053-query-implementation-handoff.md](../../
 **REQ-8CE9FB991CBA3EC811B6-R190-01.** BigInt backing MUST preserve exact limb identity and distinct retained allocation obligations for separately owned copies.
 
 **TEST-8CE9FB991CBA3EC811B6-R190-01 (NotRun; verifies REQ-8CE9FB991CBA3EC811B6-R190-01).** O-47: wide signed key and same projected Integer are independently copied; deny one child backing before adoption, no rounded value or result.
+
+
+## Revision 194 — Scoped design closure
+
+Three mutually exclusive, separately proposed native mathematical cells: RND-Q1 (private quotient decision), CRAT-LOCAL1 (Numeric-local exact complex rational), IRAT-LOCAL1 (Numeric-local finite rational intervals). No public extension of Types, Query, SDL, SQL, CV1, AP1, persistent storage or default G1-V. Reuse existing private canonical BigInt/BigRational and resource/error-owned types; no foreign FFI, no new file, dependency, provider, code string or wire tag. Owner approval is required for each candidate. Build/runtime NotRun.
+
+Private RND-Q1 receives canonical integer magnitudes by borrow. Qualify q,r nonnegative and d positive using existing sign discriminant; check r<d exactly before any midpoint. When half mode and r≠0, checked subtraction d−r retains a private charged BigInt, then exact compare; release scratch before Boolean decision. Compute parity from least-significant limb after bounded read; empty zero even. Never allocate 2r, materialize q+1 or alter source sign for a Boolean-only result. Other leaves use canonical limb-backed integers only inside Rational owner and no new BigInt type/export.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [rounding.contract.md](rounding.contract.md) · [limb.contract.md](limb.contract.md) · [comparison.contract.md](comparison.contract.md).
+
+**REQ-8CE9FB991CBA3EC811B6-R194-01.** BigInt MUST support private midpoint comparison and parity without inferring allocation growth or leaking a scratch integer.
+
+**TEST-8CE9FB991CBA3EC811B6-R194-01 (NotRun; verifies REQ-8CE9FB991CBA3EC811B6-R194-01).** For q=2^130+1, d=2^130, r=2^129, q low limb odd; change q to q−1 even. Both midpoint relations exact; insufficient scratch for d−r returns no Decision and refunds scratch only after disposal.
+
+**Design handoff disposition:** D4 candidate within exact named Numeric-local scope; owner approval pending.
+
+**Remaining gate:** Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

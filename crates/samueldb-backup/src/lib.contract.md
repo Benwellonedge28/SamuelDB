@@ -3,8 +3,8 @@ document_id: "SDB-DOC-86D194C3EC8FFE20E0AC"
 title: "Rust contract: crates/samueldb-backup/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 162
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-backup/src/lib.rs"
@@ -15,17 +15,18 @@ parent_contract: "docs/implementation/crates/backup.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-86D194C3EC8FFE20E0AC-813FFB0E44","REQ-86D194C3EC8FFE20E0AC-6D2BA34116","REQ-86D194C3EC8FFE20E0AC-R154-01","REQ-86D194C3EC8FFE20E0AC-R154-02","REQ-86D194C3EC8FFE20E0AC-R162-01"]
-test_ids: ["TEST-86D194C3EC8FFE20E0AC-A2E94225D0","TEST-86D194C3EC8FFE20E0AC-E3641F06A0","TEST-86D194C3EC8FFE20E0AC-8FD252933C","TEST-86D194C3EC8FFE20E0AC-R154-01","TEST-86D194C3EC8FFE20E0AC-R154-02","TEST-86D194C3EC8FFE20E0AC-R162-01"]
+requirement_ids: ["REQ-86D194C3EC8FFE20E0AC-813FFB0E44","REQ-86D194C3EC8FFE20E0AC-6D2BA34116","REQ-86D194C3EC8FFE20E0AC-R154-01","REQ-86D194C3EC8FFE20E0AC-R154-02","REQ-86D194C3EC8FFE20E0AC-R162-01","REQ-86D194C3EC8FFE20E0AC-R196-01"]
+test_ids: ["TEST-86D194C3EC8FFE20E0AC-A2E94225D0","TEST-86D194C3EC8FFE20E0AC-E3641F06A0","TEST-86D194C3EC8FFE20E0AC-8FD252933C","TEST-86D194C3EC8FFE20E0AC-R154-01","TEST-86D194C3EC8FFE20E0AC-R154-02","TEST-86D194C3EC8FFE20E0AC-R162-01","TEST-86D194C3EC8FFE20E0AC-R196-01"]
 referenced_requirement_ids: ["F19","F58","F64","F75"]
 prior_document_sha256: "3fa14e948dec3cd18c2dde1b5afefea66b26b85d5e84c0f51c2f699a88789fa6"
 source_revision: "Rev145"
-coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped D4 disposition recorded separately"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "6a21e2ccaf9eda4fec5eb8dc96e57540527d522a3839ec473a2d4c7990b0d02b"
+prior_msds_document_sha256: "b55d8baf8461e098866e164a747dfe4b7df75b4ff1a04b96390ac20a01f26ca1"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-86D194C3EC8FFE20E0AC-813FFB0E44","REQ-86D194C3EC8FFE20E0AC-6D2BA34116"],"dependency":["TEST-86D194C3EC8FFE20E0AC-8FD252933C"],"verification":["TEST-86D194C3EC8FFE20E0AC-8FD252933C"]}}
-paired_requirement_tests: [{"requirement":"REQ-86D194C3EC8FFE20E0AC-R154-01","test":"TEST-86D194C3EC8FFE20E0AC-R154-01","status":"NotRun"},{"requirement":"REQ-86D194C3EC8FFE20E0AC-R154-02","test":"TEST-86D194C3EC8FFE20E0AC-R154-02","status":"NotRun"},{"requirement":"REQ-86D194C3EC8FFE20E0AC-R162-01","test":"TEST-86D194C3EC8FFE20E0AC-R162-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-86D194C3EC8FFE20E0AC-R154-01","test":"TEST-86D194C3EC8FFE20E0AC-R154-01","status":"NotRun"},{"requirement":"REQ-86D194C3EC8FFE20E0AC-R154-02","test":"TEST-86D194C3EC8FFE20E0AC-R154-02","status":"NotRun"},{"requirement":"REQ-86D194C3EC8FFE20E0AC-R162-01","test":"TEST-86D194C3EC8FFE20E0AC-R162-01","status":"NotRun"},{"requirement":"REQ-86D194C3EC8FFE20E0AC-R196-01","test":"TEST-86D194C3EC8FFE20E0AC-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure admitted cut-plan fixture requires exact scope approval; real distributed coordinator, authenticated protected key custody, cold restore, archive layout and actual recoverability held."}
 ---
 
 # Rust contract: crates/samueldb-backup/src/lib.rs
@@ -238,3 +239,20 @@ Controlling design references: [76-d1c-backup-cut-and-publication.md](../../../d
 **TEST-86D194C3EC8FFE20E0AC-R162-01 (NotRun; verifies REQ-86D194C3EC8FFE20E0AC-R162-01).** NotRun: Pass an archive request for mode2 to the candidate facade and observe refusal before staging or provider admission; old fixture remains readable through its independent path.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+BKP-CUT-V1 default-off lib/distributed_cut/incremental/protected_cut isolates pure complete evidence matching and cut proposal. Accept only admitted synthetic owner proof records and measured immutable inventory, return private coherent cut/interval/custody plan, no actual backup artifact, signer, unwrap key, recoverability or writer. Resource/Error only, no real coordinator/storage/wal/security call, no logical source data authority. Existing archive-id1/B1/H1 profile selectors unchanged. No public encoding assigned.
+
+Controlling design references: [backup.md](../../../docs/implementation/crates/backup.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [11-backup-migration-ops.md](../../../docs/implementation/11-backup-migration-ops.md).
+
+**REQ-86D194C3EC8FFE20E0AC-R196-01.** Backup pure facade MUST provide complete positive evidence plan without converting synthetic proof to actual cut/artifact authority.
+
+**TEST-86D194C3EC8FFE20E0AC-R196-01 (NotRun; verifies REQ-86D194C3EC8FFE20E0AC-R196-01).** BC-01: exact fixture yields agreed cut plan; attempt use as actual B1/H1 or protected writer authorization unavailable; default inactive. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure admitted cut-plan fixture requires exact scope approval; real distributed coordinator, authenticated protected key custody, cold restore, archive layout and actual recoverability held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

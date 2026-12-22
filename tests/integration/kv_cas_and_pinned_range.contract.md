@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D03F68B632F36A3FDD55"
 title: "Contract: tests/integration/kv_cas_and_pinned_range.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 159
+revision: 7
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/kv_cas_and_pinned_range.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D03F68B632F36A3FDD55-R154-01","REQ-D03F68B632F36A3FDD55-R154-02","REQ-D03F68B632F36A3FDD55-R159-01"]
-test_ids: ["TEST-D03F68B632F36A3FDD55-C0E03918EF","TEST-D03F68B632F36A3FDD55-C0A1699B44","TEST-D03F68B632F36A3FDD55-88B49A6CAB","TEST-D03F68B632F36A3FDD55-R154-01","TEST-D03F68B632F36A3FDD55-R154-02","TEST-D03F68B632F36A3FDD55-R159-01"]
+requirement_ids: ["REQ-D03F68B632F36A3FDD55-R154-01","REQ-D03F68B632F36A3FDD55-R154-02","REQ-D03F68B632F36A3FDD55-R159-01","REQ-D03F68B632F36A3FDD55-R193-01","REQ-D03F68B632F36A3FDD55-R197-01","REQ-D03F68B632F36A3FDD55-R198-01"]
+test_ids: ["TEST-D03F68B632F36A3FDD55-C0E03918EF","TEST-D03F68B632F36A3FDD55-C0A1699B44","TEST-D03F68B632F36A3FDD55-88B49A6CAB","TEST-D03F68B632F36A3FDD55-R154-01","TEST-D03F68B632F36A3FDD55-R154-02","TEST-D03F68B632F36A3FDD55-R159-01","TEST-D03F68B632F36A3FDD55-R193-01","TEST-D03F68B632F36A3FDD55-R197-01","TEST-D03F68B632F36A3FDD55-R198-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "d704551758c9662cb8164d9d017fccf571df38c809d1831cf365961e1d422d68"
 source_revision: "Rev145"
-coverage_status: "R159 G2-D1/D1C scoped durable reconciliation; D4 remains held"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "24666071d68c0438b69a2019546821b280d3221939a0140217cafa5aa0c4359d"
+prior_msds_document_sha256: "2ec631044b0ab01b6bb17a0a419e205e7e2ed2bc386abd39e534080b670985e8"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-D03F68B632F36A3FDD55-88B49A6CAB"],"verification":["TEST-D03F68B632F36A3FDD55-88B49A6CAB"]}}
-paired_requirement_tests: [{"requirement":"REQ-D03F68B632F36A3FDD55-R154-01","test":"TEST-D03F68B632F36A3FDD55-R154-01","status":"NotRun"},{"requirement":"REQ-D03F68B632F36A3FDD55-R154-02","test":"TEST-D03F68B632F36A3FDD55-R154-02","status":"NotRun"},{"requirement":"REQ-D03F68B632F36A3FDD55-R159-01","test":"TEST-D03F68B632F36A3FDD55-R159-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D03F68B632F36A3FDD55-R154-01","test":"TEST-D03F68B632F36A3FDD55-R154-01","status":"NotRun"},{"requirement":"REQ-D03F68B632F36A3FDD55-R154-02","test":"TEST-D03F68B632F36A3FDD55-R154-02","status":"NotRun"},{"requirement":"REQ-D03F68B632F36A3FDD55-R159-01","test":"TEST-D03F68B632F36A3FDD55-R159-01","status":"NotRun"},{"requirement":"REQ-D03F68B632F36A3FDD55-R193-01","test":"TEST-D03F68B632F36A3FDD55-R193-01","status":"NotRun"},{"requirement":"REQ-D03F68B632F36A3FDD55-R197-01","test":"TEST-D03F68B632F36A3FDD55-R197-01","status":"NotRun"},{"requirement":"REQ-D03F68B632F36A3FDD55-R198-01","test":"TEST-D03F68B632F36A3FDD55-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"KV-CAS1 and KV-RANGE1 plus qualified revision/cut/authority."}
+r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Positive native local range only; P051/P194 CAS conditional write, KV-RANGE1 reverse/portable/restart/remote token and durable result remain unqualified."}
+approved_design_scopes: ["VERIFY-G1V-KV-PINNED-RANGE: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/kv_cas_and_pinned_range.rs
@@ -214,3 +217,54 @@ Controlling design references: [70-d1c-typed-embedded-profile.md](../../docs/imp
 **TEST-D03F68B632F36A3FDD55-R159-01 (NotRun; verifies REQ-D03F68B632F36A3FDD55-R159-01).** NotRun: try legacy standalone Null fixture under D1C and record Unsupported/validation refusal as applicable, not successful CAS. In the separately admitted pinned read case, insert a later value while a page is pinned; page retains the old cut, but restart does not confer that pin.
 
 This amendment is limited to the named synthetic durable candidate and leaves the Rev158 G1-V selection unchanged. It neither authorizes later profiles nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use independently recorded key revision and snapshot cut; compare Missing, Present Null and value distinctly. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [194-typed-kv-compare-and-swap.md](../../docs/implementation/194-typed-kv-compare-and-swap.md) · [195-kv-exact-snapshot-iteration.md](../../docs/implementation/195-kv-exact-snapshot-iteration.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [416-r085-first-implementation-handoff.md](../../docs/implementation/416-r085-first-implementation-handoff.md) · [422-r091-paired-failure-and-release-review.md](../../docs/implementation/422-r091-paired-failure-and-release-review.md) · [isolation.contract.md](isolation.contract.md) · [425-r094-implementation-acceptance-cards.md](../../docs/implementation/425-r094-implementation-acceptance-cards.md) · [430-r099-end-to-end-schedules-round-two.md](../../docs/implementation/430-r099-end-to-end-schedules-round-two.md) · [online_index_cutover.contract.md](../fault/online_index_cutover.contract.md).
+
+**REQ-D03F68B632F36A3FDD55-R193-01.** An old expected revision MUST fail CAS after ABA even when value equals original.
+
+**TEST-D03F68B632F36A3FDD55-R193-01 (NotRun; verifies REQ-D03F68B632F36A3FDD55-R193-01).** Key k initial A@r1, changed B@r2 then A@r3; ExpectRevision(r1) cannot write C. Range pin captured r1 must return original admitted cut, not newer r3. Separate missing and null cases with independent state oracle. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** KV-CAS1 and KV-RANGE1 plus qualified revision/cut/authority..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+Only the already approved native G1-V KV object Scan branch: exact typed Key, half-open Range, admitted page capacity and opaque transaction-scoped continuation; no CAS predicate/conditional Put, durable recovery, reverse scan or authenticated portable KV-RANGE1 token. Explicitly create Text-key Integer-value KV with nonnullable scalar, write original b=7,c=9,d=12, commit, pin Read R. Scan [b,d) ascending capacity1 within existing public Core/Model EnginePort. Between pages independently admit writer updates c=99 and inserts bb=8, commit to newer cut; original active R and continuation remain bound to prior immutable cut. Test observes existing typed API and owner-issued cursor, not a manufactured raw token. New explicit existing integration source proposed as one test target kv_cas_and_pinned_range path ../../tests/integration/kv_cas_and_pinned_range.rs in existing samueldb-example-embedded manifest, exact g1-v selector only, prior exact host ordinary graph and dev testkit/encoding, zero build or new owner edges; no mixed selector, extra new target, standalone test package or automatic discovery. Earlier named targets unchanged.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [85-g1v-embedded-api-and-snapshots.md](../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [model.contract.md](../../crates/samueldb-model/src/model.contract.md) · [transaction.contract.md](../../crates/samueldb-transaction/src/transaction.contract.md) · [database.contract.md](../../crates/samueldb-core/src/database.contract.md).
+
+**REQ-D03F68B632F36A3FDD55-R197-01.** Native G1-V KV ascending Scan MUST preserve original pinned cut and exact opaque continuation scope through concurrent later writes; CAS is outside this test.
+
+**TEST-D03F68B632F36A3FDD55-R197-01 (NotRun; verifies REQ-D03F68B632F36A3FDD55-R197-01).** NotRun: R page1 [b→7] with opaque More; commit independent writer c=99, bb=8. Resume exact R continuation; expect [c→9], d excluded, complete only with exhaustion witness (if capacity stop yields More even with no more rows, require further admitted empty terminal page to establish exhaustion). Fresh R2 returns b7,bb8,c99; old token used against R2 or after original End refuses; positive capacity equal endpoints empty, reversed bounds reject, zero effective capacity resource refusal. Independent frozen key/value map and captured original root/frontier plus real cursor binding and custody trace; no durable decision or CAS.
+
+**Design handoff disposition:** Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun.
+
+**Remaining gate:** Positive native local range only; P051/P194 CAS conditional write, KV-RANGE1 reverse/portable/restart/remote token and durable result remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion tests/integration/kv_cas_and_pinned_range.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): VERIFY-G1V-KV-PINNED-RANGE. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-D03F68B632F36A3FDD55-R198-01.** Preserve exact approved role tests/integration/kv_cas_and_pinned_range.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-D03F68B632F36A3FDD55-R198-01 (NotRun; verifies REQ-D03F68B632F36A3FDD55-R198-01).** RV198-APPROVAL: compare exact tests/integration/kv_cas_and_pinned_range.contract.md membership and scope VERIFY-G1V-KV-PINNED-RANGE with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

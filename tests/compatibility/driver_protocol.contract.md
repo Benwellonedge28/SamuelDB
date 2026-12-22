@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EDE211AF4B8A5F135F12"
 title: "Rust contract: tests/compatibility/driver_protocol.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "tests/compatibility/driver_protocol.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-EDE211AF4B8A5F135F12-813FFB0E44","REQ-EDE211AF4B8A5F135F12-6D2BA34116","REQ-EDE211AF4B8A5F135F12-R154-01","REQ-EDE211AF4B8A5F135F12-R154-02"]
-test_ids: ["TEST-EDE211AF4B8A5F135F12-A2E94225D0","TEST-EDE211AF4B8A5F135F12-045C4D0ACB","TEST-EDE211AF4B8A5F135F12-988B5DEC8E","TEST-EDE211AF4B8A5F135F12-R154-01","TEST-EDE211AF4B8A5F135F12-R154-02"]
+requirement_ids: ["REQ-EDE211AF4B8A5F135F12-813FFB0E44","REQ-EDE211AF4B8A5F135F12-6D2BA34116","REQ-EDE211AF4B8A5F135F12-R154-01","REQ-EDE211AF4B8A5F135F12-R154-02","REQ-EDE211AF4B8A5F135F12-R193-01","REQ-EDE211AF4B8A5F135F12-R195-01","REQ-EDE211AF4B8A5F135F12-R196-01"]
+test_ids: ["TEST-EDE211AF4B8A5F135F12-A2E94225D0","TEST-EDE211AF4B8A5F135F12-045C4D0ACB","TEST-EDE211AF4B8A5F135F12-988B5DEC8E","TEST-EDE211AF4B8A5F135F12-R154-01","TEST-EDE211AF4B8A5F135F12-R154-02","TEST-EDE211AF4B8A5F135F12-R193-01","TEST-EDE211AF4B8A5F135F12-R195-01","TEST-EDE211AF4B8A5F135F12-R196-01"]
 referenced_requirement_ids: ["F24","F25","F54","P099"]
 prior_document_sha256: "3ad32dbfe981f3e9d9f8cdcb5c77c8c9ecc740c9f03c952bf51f2c4fd7918d48"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "0c970b5faf9036806c99703aa1d5999528f8fff3167ab367a9466bddf21c07fe"
+prior_msds_document_sha256: "47306f367abaf1170e88dd72c8f139e2d19e74586c9ecba6a36526bdc2b16042"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-EDE211AF4B8A5F135F12-813FFB0E44","REQ-EDE211AF4B8A5F135F12-6D2BA34116"],"dependency":["TEST-EDE211AF4B8A5F135F12-988B5DEC8E"],"verification":["TEST-EDE211AF4B8A5F135F12-988B5DEC8E"]}}
-paired_requirement_tests: [{"requirement":"REQ-EDE211AF4B8A5F135F12-R154-01","test":"TEST-EDE211AF4B8A5F135F12-R154-01","status":"NotRun"},{"requirement":"REQ-EDE211AF4B8A5F135F12-R154-02","test":"TEST-EDE211AF4B8A5F135F12-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-EDE211AF4B8A5F135F12-R154-01","test":"TEST-EDE211AF4B8A5F135F12-R154-01","status":"NotRun"},{"requirement":"REQ-EDE211AF4B8A5F135F12-R154-02","test":"TEST-EDE211AF4B8A5F135F12-R154-02","status":"NotRun"},{"requirement":"REQ-EDE211AF4B8A5F135F12-R193-01","test":"TEST-EDE211AF4B8A5F135F12-R193-01","status":"NotRun"},{"requirement":"REQ-EDE211AF4B8A5F135F12-R195-01","test":"TEST-EDE211AF4B8A5F135F12-R195-01","status":"NotRun"},{"requirement":"REQ-EDE211AF4B8A5F135F12-R196-01","test":"TEST-EDE211AF4B8A5F135F12-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"W1 exact supported version registry and driver targets."}
+r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Live driver/version and session compatibility remain unapproved"}
+approved_design_scopes: ["W1-INERT0-VERIFY-DRIVER_PROTOCOL: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: tests/compatibility/driver_protocol.rs
@@ -228,3 +231,54 @@ Offline driver matrix and synthetic data only; codec/framing is not session gran
 **Open before D4:** Actual old/new versions, auth observer, EOF/credit counter and independent exact oracle remain unexecuted.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Build compatibility matrix from version pairs explicitly listed compatible and incompatible, not from whichever decoder succeeds. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [F24.md](../../docs/implementation/features/F24.md) · [F25.md](../../docs/implementation/features/F25.md) · [F54.md](../../docs/implementation/features/F54.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md).
+
+**REQ-EDE211AF4B8A5F135F12-R193-01.** Negotiation MUST bind the selected version before decoding result and refuse unsupported required semantics.
+
+**TEST-EDE211AF4B8A5F135F12-R193-01 (NotRun; verifies REQ-EDE211AF4B8A5F135F12-R193-01).** Use a declared compatible old/new pair and exact Integer 9007199254740993, then unsupported required bit in otherwise complete fixture. Independent expected version and digit oracle, second has no normal typed result or owner dispatch. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** W1 exact supported version registry and driver targets..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Only the public inert ChooseFixtureBundle compatibility worksheet, not a driver session. Compare exact frozen typed offers against independent whole-row eligibility table; no wire version assignment or actual capability. Record input offers, row index and min cap as borrowed synthetic evidence. Propose one explicit standard integration target driver_protocol at ../../tests/compatibility/driver_protocol.rs in existing crates/samueldb-protocol/Cargo.toml; reuse already approved w1-inert-reference selector (defaults off), normal edges Resource and Error exact native g1-v cells, no new dev/build/normal edges, no unrelated targets. Only inert public façade exercised. New target admission explicitly reviewed; existing inline tests retained.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-protocol/Cargo.toml.contract.md) · [187-w1-independent-qualification.md](../../docs/implementation/187-w1-independent-qualification.md) · [lib.contract.md](../../crates/samueldb-protocol/src/lib.contract.md).
+
+**REQ-EDE211AF4B8A5F135F12-R195-01.** Whole-row compatibility worksheet MUST select exactly one complete eligible row, not aggregate features or claim authenticated driver session.
+
+**TEST-EDE211AF4B8A5F135F12-R195-01 (NotRun; verifies REQ-EDE211AF4B8A5F135F12-R195-01).** NotRun: WI-04 local interval (1,0)..(1,2), max80 required[7] optional[8,9]; peer max64 required[8] optional[7,9]; rows (1,0,[7,8],96),(1,1,[7,8,9],40),(1,2,[7],128); cap48 => row1 version(1,1), cap40, 68 logical work. Grant58 refuses before full scan, rows separately covering 7 and8 unsupported. Compare independent fixed table/counters; no payload or driver dispatch.
+
+**Design handoff disposition:** Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun.
+
+**Remaining gate:** Live driver/version and session compatibility remain unapproved.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion tests/compatibility/driver_protocol.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): W1-INERT0-VERIFY-DRIVER_PROTOCOL. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-EDE211AF4B8A5F135F12-R196-01.** Preserve exact approved role tests/compatibility/driver_protocol.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-EDE211AF4B8A5F135F12-R196-01 (NotRun; verifies REQ-EDE211AF4B8A5F135F12-R196-01).** RV196-APPROVAL: compare exact tests/compatibility/driver_protocol.contract.md membership and scope W1-INERT0-VERIFY-DRIVER_PROTOCOL with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

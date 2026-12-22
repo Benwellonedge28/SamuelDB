@@ -3,8 +3,8 @@ document_id: "SDB-DOC-454397C9EFE45B58BFB2"
 title: "Rust contract: crates/samueldb-query/src/language/timeseries/mod.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/language/timeseries/mod.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-454397C9EFE45B58BFB2-813FFB0E44","REQ-454397C9EFE45B58BFB2-6D2BA34116","REQ-454397C9EFE45B58BFB2-R153-01","REQ-454397C9EFE45B58BFB2-R153-02"]
-test_ids: ["TEST-454397C9EFE45B58BFB2-A2E94225D0","TEST-454397C9EFE45B58BFB2-275DA258E8","TEST-454397C9EFE45B58BFB2-D309996E76","TEST-454397C9EFE45B58BFB2-R153-01","TEST-454397C9EFE45B58BFB2-R153-02"]
+requirement_ids: ["REQ-454397C9EFE45B58BFB2-813FFB0E44","REQ-454397C9EFE45B58BFB2-6D2BA34116","REQ-454397C9EFE45B58BFB2-R153-01","REQ-454397C9EFE45B58BFB2-R153-02","REQ-454397C9EFE45B58BFB2-R193-01","REQ-454397C9EFE45B58BFB2-R196-01","REQ-454397C9EFE45B58BFB2-R197-01"]
+test_ids: ["TEST-454397C9EFE45B58BFB2-A2E94225D0","TEST-454397C9EFE45B58BFB2-275DA258E8","TEST-454397C9EFE45B58BFB2-D309996E76","TEST-454397C9EFE45B58BFB2-R153-01","TEST-454397C9EFE45B58BFB2-R153-02","TEST-454397C9EFE45B58BFB2-R193-01","TEST-454397C9EFE45B58BFB2-R196-01","TEST-454397C9EFE45B58BFB2-R197-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
 prior_document_sha256: "abad05eb59718ce3a7e1ab713f0c45493f470f829c0642dbc07cf44a61babf7d"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "beee443c38d363380d0b6881c890b5416ba12cccecf4749c2ce6ea8bf47c7e23"
+prior_msds_document_sha256: "f8a0f7ec066bc88580125b01e263c9b043673d56f4335a164e23a8bac204ffb3"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-454397C9EFE45B58BFB2-813FFB0E44","REQ-454397C9EFE45B58BFB2-6D2BA34116"],"dependency":["TEST-454397C9EFE45B58BFB2-D309996E76"],"verification":["TEST-454397C9EFE45B58BFB2-D309996E76"]}}
-paired_requirement_tests: [{"requirement":"REQ-454397C9EFE45B58BFB2-R153-01","test":"TEST-454397C9EFE45B58BFB2-R153-01","status":"NotRun"},{"requirement":"REQ-454397C9EFE45B58BFB2-R153-02","test":"TEST-454397C9EFE45B58BFB2-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-454397C9EFE45B58BFB2-R153-01","test":"TEST-454397C9EFE45B58BFB2-R153-01","status":"NotRun"},{"requirement":"REQ-454397C9EFE45B58BFB2-R153-02","test":"TEST-454397C9EFE45B58BFB2-R153-02","status":"NotRun"},{"requirement":"REQ-454397C9EFE45B58BFB2-R193-01","test":"TEST-454397C9EFE45B58BFB2-R193-01","status":"NotRun"},{"requirement":"REQ-454397C9EFE45B58BFB2-R196-01","test":"TEST-454397C9EFE45B58BFB2-R196-01","status":"NotRun"},{"requirement":"REQ-454397C9EFE45B58BFB2-R197-01","test":"TEST-454397C9EFE45B58BFB2-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"TS1 exact binding/graph and time-axis owner profile"}
+r196_review: {"disposition":"Positive narrow typed fixture design, no actual implementation or live provider/authority","remaining_gate":"Explicit approval of exact QUERY-TS1-buckets-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified."}
+approved_design_scopes: ["QUERY-TS1-buckets-fixture: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-query/src/language/timeseries/mod.rs
@@ -237,3 +240,55 @@ Qualified fixed time-series semantics with typed time basis; no external clock d
 **Open before D4:** Actual catalog clock/coverage binding remains unexecuted.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Expose only typed bucket-plan binding seam with exact tick contexts; do not provide calendar inference or competing reducer semantics. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [query.md](../../../../../docs/implementation/crates/query.md) · [F17.md](../../../../../docs/implementation/features/F17.md) · [F59.md](../../../../../docs/implementation/features/F59.md) · [F62.md](../../../../../docs/implementation/features/F62.md) · [F66.md](../../../../../docs/implementation/features/F66.md).
+
+**REQ-454397C9EFE45B58BFB2-R193-01.** Expose only typed bucket-plan binding seam with exact tick contexts; do not provide calendar inference or competing reducer semantics; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-454397C9EFE45B58BFB2-R193-01 (NotRun; verifies REQ-454397C9EFE45B58BFB2-R193-01).** Unqualified civil-calendar request cannot be dispatched through fixed-tick facade even when numeric width exists.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** TS1 exact binding/graph and time-axis owner profile.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+QUERY-TS1-buckets-fixture: Map approved inert time-series neutral shape to same supplied axis descriptor, exact named distinct range/width/origin parameter roles, reducer tags and INCLUDE EMPTY. No time-source or calendar inference.
+This positive reference cell accepts an explicitly constructed finite synthetic immutable typed fixture, already selected eligible fields/objects/coordinates in that fixed fixture scope. It is not a mock EnginePort or fabricated live database proof. Input is an owned/bounded private fixture and its typed descriptor plus exact immutable identity basis, predeclared allowed field-use/operation and finite work/retention grant. Only fixtures whose complete input extent is present in the supplied object can qualify; no arbitrary provider callback, cursor, network, storage, database pin, real authorization token or inferred data coverage. Synthetic fixture permission descriptor is checked before evaluation and output; no public live result, ledger/receipt or current policy claim. Preserve exact typed Value/Presence/comparator roles under original Types/model ownership; borrow immutable input, stage private output and account fallible scratch, comparison limb work, owned result copies and measured logical retained capacity before admission. Check counts/products before host conversion, no semantic precision/size cap. Cancel or inconsistent fixture/failed grant returns error with no partial artifact; dispose scratch independently, immutable input unchanged. On complete result transfer to fixture caller via existing fallible owned return path only, not Core database result release. Live engine selection, actual provider verification/final fence and runtime remain separate. No new source path/manifest or test execution.
+
+Controlling design references: [query.md](../../../../../docs/implementation/crates/query.md) · [142-sdl-ts1-buckets-and-exact-aggregates.md](../../../../../docs/implementation/142-sdl-ts1-buckets-and-exact-aggregates.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [time_buckets.contract.md](../../execution/time_buckets.contract.md).
+
+**REQ-454397C9EFE45B58BFB2-R196-01.** This language/timeseries/mod role MUST implement its stated exact positive fixture semantics, preserve exact typed source context and return no unqualified or partial result.
+
+**TEST-454397C9EFE45B58BFB2-R196-01 (NotRun; verifies REQ-454397C9EFE45B58BFB2-R196-01).** Swap width/origin parameters and test changed/invalid binding; missing origin never defaults to epoch. Equivalent typed direct fixture plan has identical aggregate descriptor. Actual implementation acceptance NotRun.
+
+**Design handoff disposition:** Positive narrow typed fixture design, no actual implementation or live provider/authority.
+
+**Remaining gate:** Explicit approval of exact QUERY-TS1-buckets-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-query/src/language/timeseries/mod.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): QUERY-TS1-buckets-fixture. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [query.md](../../../../../docs/implementation/crates/query.md) · [343-r050-file-contract-readiness-gate.md](../../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-454397C9EFE45B58BFB2-R197-01.** Preserve exact approved role crates/samueldb-query/src/language/timeseries/mod.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-454397C9EFE45B58BFB2-R197-01 (NotRun; verifies REQ-454397C9EFE45B58BFB2-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-query/src/language/timeseries/mod.contract.md membership and scope QUERY-TS1-buckets-fixture with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

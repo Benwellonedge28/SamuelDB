@@ -3,8 +3,8 @@ document_id: "SDB-DOC-FA53195E1C4E0AE151DC"
 title: "Rust contract: crates/samueldb-backup/src/distributed_cut.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-backup/src/distributed_cut.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/backup.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-FA53195E1C4E0AE151DC-813FFB0E44","REQ-FA53195E1C4E0AE151DC-6D2BA34116","REQ-FA53195E1C4E0AE151DC-R154-01","REQ-FA53195E1C4E0AE151DC-R154-02"]
-test_ids: ["TEST-FA53195E1C4E0AE151DC-A2E94225D0","TEST-FA53195E1C4E0AE151DC-BD8C88C062","TEST-FA53195E1C4E0AE151DC-765BC025D7","TEST-FA53195E1C4E0AE151DC-R154-01","TEST-FA53195E1C4E0AE151DC-R154-02"]
+requirement_ids: ["REQ-FA53195E1C4E0AE151DC-813FFB0E44","REQ-FA53195E1C4E0AE151DC-6D2BA34116","REQ-FA53195E1C4E0AE151DC-R154-01","REQ-FA53195E1C4E0AE151DC-R154-02","REQ-FA53195E1C4E0AE151DC-R193-01","REQ-FA53195E1C4E0AE151DC-R196-01","REQ-FA53195E1C4E0AE151DC-R197-01"]
+test_ids: ["TEST-FA53195E1C4E0AE151DC-A2E94225D0","TEST-FA53195E1C4E0AE151DC-BD8C88C062","TEST-FA53195E1C4E0AE151DC-765BC025D7","TEST-FA53195E1C4E0AE151DC-R154-01","TEST-FA53195E1C4E0AE151DC-R154-02","TEST-FA53195E1C4E0AE151DC-R193-01","TEST-FA53195E1C4E0AE151DC-R196-01","TEST-FA53195E1C4E0AE151DC-R197-01"]
 referenced_requirement_ids: ["F75"]
 prior_document_sha256: "8c990f10fb5a74ebf85e4cb9d414f1f0f31d9dba337ebb76ad715d0acc05bbd3"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "39a14ca5d1c6149e6099dda5941df36e06c42426a6e69a13f699c532ab519f19"
+prior_msds_document_sha256: "041cba0f7bc18551cdf41a62d3afec5eb9ba5a2034fb2dae59b88810b1f5083e"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-FA53195E1C4E0AE151DC-813FFB0E44","REQ-FA53195E1C4E0AE151DC-6D2BA34116"],"dependency":["TEST-FA53195E1C4E0AE151DC-765BC025D7"],"verification":["TEST-FA53195E1C4E0AE151DC-765BC025D7"]}}
-paired_requirement_tests: [{"requirement":"REQ-FA53195E1C4E0AE151DC-R154-01","test":"TEST-FA53195E1C4E0AE151DC-R154-01","status":"NotRun"},{"requirement":"REQ-FA53195E1C4E0AE151DC-R154-02","test":"TEST-FA53195E1C4E0AE151DC-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-FA53195E1C4E0AE151DC-R154-01","test":"TEST-FA53195E1C4E0AE151DC-R154-01","status":"NotRun"},{"requirement":"REQ-FA53195E1C4E0AE151DC-R154-02","test":"TEST-FA53195E1C4E0AE151DC-R154-02","status":"NotRun"},{"requirement":"REQ-FA53195E1C4E0AE151DC-R193-01","test":"TEST-FA53195E1C4E0AE151DC-R193-01","status":"NotRun"},{"requirement":"REQ-FA53195E1C4E0AE151DC-R196-01","test":"TEST-FA53195E1C4E0AE151DC-R196-01","status":"NotRun"},{"requirement":"REQ-FA53195E1C4E0AE151DC-R197-01","test":"TEST-FA53195E1C4E0AE151DC-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact distributed snapshot/coherence protocol, participant membership proof, topology generation authority and key-retention selected profile remain held."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure admitted cut-plan fixture requires exact scope approval; real distributed coordinator, authenticated protected key custody, cold restore, archive layout and actual recoverability held."}
+approved_design_scopes: ["BKP-CUT-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-backup/src/distributed_cut.rs
@@ -222,3 +225,54 @@ This is backup consumer of qualified cut evidence, not distributed consensus or 
 **Open before D4:** Cross-partition oracle and key-custody evidence remain to be qualified.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Model a cut proposal as the exact declared participating identities and the qualified snapshot/frontier evidence for each, tied to one admitted topology generation. Hold required retained ranges and key handles until backup publication is confirmed or cleanup completes. A later partition report cannot patch a different coherent cut in place. Failed or unresolved capture is distinct from a durable recoverable artifact.
+
+Controlling design references: [backup.md](../../../docs/implementation/crates/backup.md) · [11-backup-migration-ops.md](../../../docs/implementation/11-backup-migration-ops.md) · [384-r057-cross-region-recovery-contract.md](../../../docs/implementation/384-r057-cross-region-recovery-contract.md) · [incremental.contract.md](incremental.contract.md).
+
+**REQ-FA53195E1C4E0AE151DC-R193-01.** Distributed cut selection MUST bind participant inventory and topology generation before comparing per-partition frontier evidence; missing or changed participant disqualifies the cut.
+
+**TEST-FA53195E1C4E0AE151DC-R193-01 (NotRun; verifies REQ-FA53195E1C4E0AE151DC-R193-01).** Declared participants P1,P2 at topology generation 4; P1 evidence arrives and P2 report arrives at generation 5 after membership transition. Refuse publication even if numeric frontiers coincide; do not drop retained P1 range until cleanup is confirmed.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Exact distributed snapshot/coherence protocol, participant membership proof, topology generation authority and key-retention selected profile remain held..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Exact fixture request contains global cut identity B16 nonzero, topology generation u64>0, expected sorted unique participant IDs B16, required per-participant origin-local inclusive interval [lo,hi] valid u64, root/cut digest or immutable source identity supplied independently, retention token scope. Do not derive global cut from local latest. Receive complete immutable owner observation inventory one per declared participant, same global-cut ID/topology generation and exact local interval/root binding plus independently admitted retention covering entire required range. Compare ordered inventories at simultaneous exact EOF; no numeric frontier comparison across partitions. For each match preserve participant-specific local bounds and pinned evidence identity as candidate; complete positive coherent plan only after all participants match, no duplicate, extra, missing or mixed generation. Empty participant set refused this cell. Original retention held, output copies fixed identifiers/bounds into separately measured candidate, no real retain/release from label or backup publication. Linear merge of sorted vectors, checked counts/work, incomplete observation not absence. Global coherence supplied by independent coordinator fixture; actual distributed snapshot algorithms outside.
+
+Controlling design references: [backup.md](../../../docs/implementation/crates/backup.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [11-backup-migration-ops.md](../../../docs/implementation/11-backup-migration-ops.md) · [384-r057-cross-region-recovery-contract.md](../../../docs/implementation/384-r057-cross-region-recovery-contract.md).
+
+**REQ-FA53195E1C4E0AE151DC-R196-01.** BKP-CUT-V1 MUST positively match complete externally supplied global cut and independently retained participant coordinate inventory without synthesizing global coherence.
+
+**TEST-FA53195E1C4E0AE151DC-R196-01 (NotRun; verifies REQ-FA53195E1C4E0AE151DC-R196-01).** BC-02: P1 interval[4,9],P2[100,105] same global C/gen4 matching receipts gives coherent private vector; missing P2, gen5 or [101,105] refuses, no artifact. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure admitted cut-plan fixture requires exact scope approval; real distributed coordinator, authenticated protected key custody, cold restore, archive layout and actual recoverability held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-backup/src/distributed_cut.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): BKP-CUT-V1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [backup.md](../../../docs/implementation/crates/backup.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-FA53195E1C4E0AE151DC-R197-01.** Preserve exact approved role crates/samueldb-backup/src/distributed_cut.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-FA53195E1C4E0AE151DC-R197-01 (NotRun; verifies REQ-FA53195E1C4E0AE151DC-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-backup/src/distributed_cut.contract.md membership and scope BKP-CUT-V1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-AE3975A5BA046C9A50F1"
 title: "Rust contract: crates/samueldb-server/src/session_manager.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-server/src/session_manager.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/server.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-AE3975A5BA046C9A50F1-813FFB0E44","REQ-AE3975A5BA046C9A50F1-6D2BA34116","REQ-AE3975A5BA046C9A50F1-R152-01","REQ-AE3975A5BA046C9A50F1-R152-02"]
-test_ids: ["TEST-AE3975A5BA046C9A50F1-A2E94225D0","TEST-AE3975A5BA046C9A50F1-BD8C88C062","TEST-AE3975A5BA046C9A50F1-8FD252933C","TEST-AE3975A5BA046C9A50F1-R152-01","TEST-AE3975A5BA046C9A50F1-R152-02"]
+requirement_ids: ["REQ-AE3975A5BA046C9A50F1-813FFB0E44","REQ-AE3975A5BA046C9A50F1-6D2BA34116","REQ-AE3975A5BA046C9A50F1-R152-01","REQ-AE3975A5BA046C9A50F1-R152-02","REQ-AE3975A5BA046C9A50F1-R193-01","REQ-AE3975A5BA046C9A50F1-R195-01","REQ-AE3975A5BA046C9A50F1-R196-01"]
+test_ids: ["TEST-AE3975A5BA046C9A50F1-A2E94225D0","TEST-AE3975A5BA046C9A50F1-BD8C88C062","TEST-AE3975A5BA046C9A50F1-8FD252933C","TEST-AE3975A5BA046C9A50F1-R152-01","TEST-AE3975A5BA046C9A50F1-R152-02","TEST-AE3975A5BA046C9A50F1-R193-01","TEST-AE3975A5BA046C9A50F1-R195-01","TEST-AE3975A5BA046C9A50F1-R196-01"]
 referenced_requirement_ids: ["F21","F24","F25","F26"]
 prior_document_sha256: "5416eb31f21cfe61881d315f9c5c222f0abcd64019a16306f93efa69eee8b4bc"
 source_revision: "Rev145"
-coverage_status: "R152 source-backed review + scoped substantive refinement; D4 pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "8bfa9c06011c1121cb8ea6b518d01c7f9f2ea3e8b79beea28078859e167520de"
+prior_msds_document_sha256: "a21af12841b4fe7e6029f1851663b7337ea483e2a3e7b2af667995374478f3c3"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-AE3975A5BA046C9A50F1-813FFB0E44","REQ-AE3975A5BA046C9A50F1-6D2BA34116"],"dependency":["TEST-AE3975A5BA046C9A50F1-8FD252933C"],"verification":["TEST-AE3975A5BA046C9A50F1-8FD252933C"]}}
-paired_requirement_tests: [{"requirement":"REQ-AE3975A5BA046C9A50F1-R152-01","test":"TEST-AE3975A5BA046C9A50F1-R152-01","status":"NotRun"},{"requirement":"REQ-AE3975A5BA046C9A50F1-R152-02","test":"TEST-AE3975A5BA046C9A50F1-R152-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-AE3975A5BA046C9A50F1-R152-01","test":"TEST-AE3975A5BA046C9A50F1-R152-01","status":"NotRun"},{"requirement":"REQ-AE3975A5BA046C9A50F1-R152-02","test":"TEST-AE3975A5BA046C9A50F1-R152-02","status":"NotRun"},{"requirement":"REQ-AE3975A5BA046C9A50F1-R193-01","test":"TEST-AE3975A5BA046C9A50F1-R193-01","status":"NotRun"},{"requirement":"REQ-AE3975A5BA046C9A50F1-R195-01","test":"TEST-AE3975A5BA046C9A50F1-R195-01","status":"NotRun"},{"requirement":"REQ-AE3975A5BA046C9A50F1-R196-01","test":"TEST-AE3975A5BA046C9A50F1-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact session-ID nonreuse/lifetime and concurrent retirement scheme remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["SERVER-LIFE0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-server/src/session_manager.rs
@@ -212,3 +215,58 @@ Related controlling paths: [server.md](../../../docs/implementation/crates/serve
 **Open before D4:** Concrete session state implementation, credit enforcement and transaction-resolution integration require conformance evidence; no new frame or transaction protocol is proposed.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Index live session by scope-qualified transport generation and opaque identity; replace/retire disproves prior handle, release manager entry only when its tracked descendants settle or retain explicit custody. Lookup returns no partial unauthorized context on stale/reused ID.
+
+Readiness: targeted design refinement only. Exact session-ID nonreuse/lifetime and concurrent retirement scheme remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [server.md](../../../docs/implementation/crates/server.md) · [10-wire-sdk-and-studio.md](../../../docs/implementation/10-wire-sdk-and-studio.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md).
+
+**REQ-AE3975A5BA046C9A50F1-R193-01.** Manager MUST not bind an old descendant or callback to replacement session sharing visible key.
+
+**TEST-AE3975A5BA046C9A50F1-R193-01 (NotRun; verifies REQ-AE3975A5BA046C9A50F1-R193-01).** Retire S/gen1 with outstanding read, create S/gen2, then submit old gen1 cancellation/lookup. New session remains unaffected and old work tracked for cleanup.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact session-ID nonreuse/lifetime and concurrent retirement scheme remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Retire one current session once, replacement uses checked fresh generation; late old token cannot mutate new entry.
+
+Scoped only to SERVER-LIFE0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [server.md](../../../docs/implementation/crates/server.md) · [363-r054-connection-lifecycle-contract.md](../../../docs/implementation/363-r054-connection-lifecycle-contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [185-w1-authenticated-session-binding.md](../../../docs/implementation/185-w1-authenticated-session-binding.md).
+
+**REQ-AE3975A5BA046C9A50F1-R195-01.** Manager transition MUST reject retired-session callback without affecting replacement.
+
+**TEST-AE3975A5BA046C9A50F1-R195-01 (NotRun; verifies REQ-AE3975A5BA046C9A50F1-R195-01).** SL0-02 stale S/c4 callback leaves S2/c5 unchanged.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-server/src/session_manager.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): SERVER-LIFE0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [server.md](../../../docs/implementation/crates/server.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-AE3975A5BA046C9A50F1-R196-01.** Preserve exact approved role crates/samueldb-server/src/session_manager.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-AE3975A5BA046C9A50F1-R196-01 (NotRun; verifies REQ-AE3975A5BA046C9A50F1-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-server/src/session_manager.contract.md membership and scope SERVER-LIFE0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-5DC56B71087C481E97C8"
 title: "Rust contract: tests/fault/process_crash.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "tests/fault/process_crash.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-5DC56B71087C481E97C8-9E73E878F3","REQ-5DC56B71087C481E97C8-53D0C7ED15","REQ-5DC56B71087C481E97C8-R151-01","REQ-5DC56B71087C481E97C8-R151-02","REQ-5DC56B71087C481E97C8-R159-01","REQ-5DC56B71087C481E97C8-R165-01"]
-test_ids: ["TEST-5DC56B71087C481E97C8-2B1D6194EB","TEST-5DC56B71087C481E97C8-F1B43DFE62","TEST-5DC56B71087C481E97C8-FB90353C69","TEST-5DC56B71087C481E97C8-R151-01","TEST-5DC56B71087C481E97C8-R151-02","TEST-5DC56B71087C481E97C8-R159-01","TEST-5DC56B71087C481E97C8-R165-01"]
+requirement_ids: ["REQ-5DC56B71087C481E97C8-9E73E878F3","REQ-5DC56B71087C481E97C8-53D0C7ED15","REQ-5DC56B71087C481E97C8-R151-01","REQ-5DC56B71087C481E97C8-R151-02","REQ-5DC56B71087C481E97C8-R159-01","REQ-5DC56B71087C481E97C8-R165-01","REQ-5DC56B71087C481E97C8-R193-01","REQ-5DC56B71087C481E97C8-R195-01","REQ-5DC56B71087C481E97C8-R196-01"]
+test_ids: ["TEST-5DC56B71087C481E97C8-2B1D6194EB","TEST-5DC56B71087C481E97C8-F1B43DFE62","TEST-5DC56B71087C481E97C8-FB90353C69","TEST-5DC56B71087C481E97C8-R151-01","TEST-5DC56B71087C481E97C8-R151-02","TEST-5DC56B71087C481E97C8-R159-01","TEST-5DC56B71087C481E97C8-R165-01","TEST-5DC56B71087C481E97C8-R193-01","TEST-5DC56B71087C481E97C8-R195-01","TEST-5DC56B71087C481E97C8-R196-01"]
 referenced_requirement_ids: ["F11","F13","F19","P099"]
 prior_document_sha256: "03f57105296b34e81e47cbad905f1debc501dd1da39303820d65ae3ee9e51f57"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "db173d1ede08bd1c167506ccae83a15c0b9e289440e484caf85c9d4bd0421199"
-paired_requirement_tests: [{"requirement":"REQ-5DC56B71087C481E97C8-R151-01","test":"TEST-5DC56B71087C481E97C8-R151-01","status":"NotRun"},{"requirement":"REQ-5DC56B71087C481E97C8-R151-02","test":"TEST-5DC56B71087C481E97C8-R151-02","status":"NotRun"},{"requirement":"REQ-5DC56B71087C481E97C8-R159-01","test":"TEST-5DC56B71087C481E97C8-R159-01","status":"NotRun"},{"requirement":"REQ-5DC56B71087C481E97C8-R165-01","test":"TEST-5DC56B71087C481E97C8-R165-01","status":"NotRun"}]
+prior_msds_document_sha256: "cc313bcd40a2e9e3ed10116d6665ebd9728ab1a47f7cd9b2236c02e5b6968718"
+paired_requirement_tests: [{"requirement":"REQ-5DC56B71087C481E97C8-R151-01","test":"TEST-5DC56B71087C481E97C8-R151-01","status":"NotRun"},{"requirement":"REQ-5DC56B71087C481E97C8-R151-02","test":"TEST-5DC56B71087C481E97C8-R151-02","status":"NotRun"},{"requirement":"REQ-5DC56B71087C481E97C8-R159-01","test":"TEST-5DC56B71087C481E97C8-R159-01","status":"NotRun"},{"requirement":"REQ-5DC56B71087C481E97C8-R165-01","test":"TEST-5DC56B71087C481E97C8-R165-01","status":"NotRun"},{"requirement":"REQ-5DC56B71087C481E97C8-R193-01","test":"TEST-5DC56B71087C481E97C8-R193-01","status":"NotRun"},{"requirement":"REQ-5DC56B71087C481E97C8-R195-01","test":"TEST-5DC56B71087C481E97C8-R195-01","status":"NotRun"},{"requirement":"REQ-5DC56B71087C481E97C8-R196-01","test":"TEST-5DC56B71087C481E97C8-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified D1/D1C exact host writer, barrier, crash/reopen and original ID resolution."}
+r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Actual host/provider fault schedule, wider durable profiles and remote operation fault tolerance"}
+approved_design_scopes: ["VERIFY-EMBEDDED-d1c-id1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: tests/fault/process_crash.rs
@@ -248,3 +251,54 @@ Controlling design references: [75-d1c-implementation-gates.md](../../docs/imple
 **TEST-5DC56B71087C481E97C8-R165-01 (NotRun; verifies REQ-5DC56B71087C481E97C8-R165-01).** Proposed NotRun: expected reservation witness for ID 2 survives interrupted result, no terminal; compare to observed abstract state that omits burn and reject qualification even with equal rows.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use frozen original operation identity and the named durable profile fault matrix; distinguish crash boundary from lost transport reply. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [91-d1c-crash-evidence-matrix.md](../../docs/implementation/91-d1c-crash-evidence-matrix.md) · [F11.md](../../docs/implementation/features/F11.md) · [F13.md](../../docs/implementation/features/F13.md) · [F19.md](../../docs/implementation/features/F19.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [416-r085-first-implementation-handoff.md](../../docs/implementation/416-r085-first-implementation-handoff.md).
+
+**REQ-5DC56B71087C481E97C8-R193-01.** Postdecision crash recovery MUST resolve exactly the original operation; predecision no-effect is asserted only where original evidence proves it.
+
+**TEST-5DC56B71087C481E97C8-R193-01 (NotRun; verifies REQ-5DC56B71087C481E97C8-R193-01).** Run crash before durable decision and after durable decision but before reply, compare reopened exact old/new records and decision witness. Replay original resolution twice; no duplicate operation receipt or fake abort on uncertainty. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified D1/D1C exact host writer, barrier, crash/reopen and original ID resolution..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Run Doc91 five mode3 interruption schedules on same sealed starting fixture per independent reset. Process termination/restart and storage barrier are observed events, not mocked success. Host public durable open/read/resolve, never forge owner record. Both original K and candidate locator pinned before fault; no real data. New explicit verification target proposal in existing samueldb-example-embedded manifest: target process_crash, exact relative path ../../tests/fault/process_crash.rs, existing selector d1c-id1 defaults off; use only exact corresponding host normal and test graph from current root/host records (dev testkit and encoding, zero build, no extra owner edges), explicit selected test name; unrelated automatic discovery and mixed profiles excluded. Test invokes public owner and separately frozen oracle; no private-state access. Root/host manifest amendment for this exact target must be explicitly approved.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-testkit/Cargo.toml.contract.md) · [91-d1c-crash-evidence-matrix.md](../../docs/implementation/91-d1c-crash-evidence-matrix.md) · [92-d1c-provider-qualification-dossier.md](../../docs/implementation/92-d1c-provider-qualification-dossier.md) · [crash_recovery.contract.md](../integration/crash_recovery.contract.md).
+
+**REQ-5DC56B71087C481E97C8-R195-01.** Crash verification MUST separate known no-submission, burned reservation, unknown decision and resolved terminal outcome; lost reply never authorizes a new operation identity.
+
+**TEST-5DC56B71087C481E97C8-R195-01 (NotRun; verifies REQ-5DC56B71087C481E97C8-R195-01).** NotRun: at H1/F0/E0 cut before reserve; during partial write; after readable reserve with lost barrier; after verified ID2 barrier before TxBegin; after terminal barrier before reply. Independent expected proofs per Doc91: no-submission alone NotAdmitted, proven reserve H2 retained, uncertain terminal unresolved until owner resolve, original terminal receipt exactly once. Record actual barrier, restart mode/StoreID and visible frontier.
+
+**Design handoff disposition:** Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun.
+
+**Remaining gate:** Actual host/provider fault schedule, wider durable profiles and remote operation fault tolerance.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion tests/fault/process_crash.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): VERIFY-EMBEDDED-d1c-id1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-5DC56B71087C481E97C8-R196-01.** Preserve exact approved role tests/fault/process_crash.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-5DC56B71087C481E97C8-R196-01 (NotRun; verifies REQ-5DC56B71087C481E97C8-R196-01).** RV196-APPROVAL: compare exact tests/fault/process_crash.contract.md membership and scope VERIFY-EMBEDDED-d1c-id1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

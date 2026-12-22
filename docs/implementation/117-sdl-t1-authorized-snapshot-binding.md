@@ -3,8 +3,8 @@ document_id: "SDB-DOC-066041B3BCC265AA4B2D"
 title: "SDL-T1 historical snapshot binding and read isolation"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 166
+revision: 4
+package_revision: 197
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/117-sdl-t1-authorized-snapshot-binding"
@@ -15,17 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-066041B3BCC265AA4B2D-R166-01"]
-test_ids: ["TEST-066041B3BCC265AA4B2D-R166-01"]
+requirement_ids: ["REQ-066041B3BCC265AA4B2D-R166-01","REQ-066041B3BCC265AA4B2D-R197-01"]
+test_ids: ["TEST-066041B3BCC265AA4B2D-R166-01","TEST-066041B3BCC265AA4B2D-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "3b6ecad2d4e228cef7f1072b45a1a5b3a54ffdd7e8fccf59710cee56d729fe29"
 source_revision: "Rev145"
-coverage_status: "R166 architecture and owner evidence reconciliation; scoped dispositions in register"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "e7e8b28d77f5af7607a1fbf8b019ed7aeeae540a9d0dabdfa1224424da301c96"
+prior_msds_document_sha256: "b3d88c0568dae743a98d7135d43d2dc8c1ac67c06fdc428cfea8a4a84e5933fd"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
-paired_requirement_tests: [{"requirement":"REQ-066041B3BCC265AA4B2D-R166-01","test":"TEST-066041B3BCC265AA4B2D-R166-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-066041B3BCC265AA4B2D-R166-01","test":"TEST-066041B3BCC265AA4B2D-R166-01","status":"NotRun"},{"requirement":"REQ-066041B3BCC265AA4B2D-R197-01","test":"TEST-066041B3BCC265AA4B2D-R197-01","status":"NotRun"}]
+r197_review: {"disposition":"Positive exact narrowly scoped private design candidate, not live authority or build evidence","remaining_gate":"Owner approval of exact QUERY-T1-base-fixture private positive typed fixture role; Actual sealed typed HistorySource, independently verified B1/H1 source/cut/catalog/lease and real current-policy release remain held; physical archive verification must not be mistaken for typed historical execution. Actual source/build/runtime NotRun."}
 ---
 
 # SDL-T1 historical snapshot binding and read isolation
@@ -124,3 +125,24 @@ Controlling design references: [116-sdl-t1-historical-query-profile.md](116-sdl-
 **TEST-066041B3BCC265AA4B2D-R166-01 (NotRun; verifies REQ-066041B3BCC265AA4B2D-R166-01).** NotRun: Host supplies a verified H1-ID1 reserve cursor as TERMINAL; bind refuses type mismatch, and no reserve existence is inferred from absent results.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 197 — Candidate design closure
+
+QUERY-T1-base-fixture: This narrow positive role is a real deterministic private typed operation on an admitted complete synthetic fixture; not mocked EnginePort, actual network, history archive, live source, provider proof, policy grant, clock, receipt or publicly authorized database result. Fixture authority freezes expected identity/type/use context independently of arrived material. Hold original input immutable until complete semantic result or refusal; use original admitted Resource-owned grant, RetainedTicket and ChargedBuffer for exact logical backing, checked host conversions only after extent admission, measured fallible allocation, prepay output/copy/scratch and exact comparison/numeric limb work. No implicit fallback, partial success, provider activation, I/O or secret disclosure. Candidate/result remains fixture-owned and local. Actual implementation, selected build graph and runtime NotRun; live authority independently held.
+
+Positive exact BASE-only historical typed fixture selection and evaluation. Prior archive-id1/B1/H1 is structural and exact cutoff coverage design, not this typed view or actual archived source authority. Do not construct HistorySource, invent B1 digest, terminal cursor, verified transaction/recovery receipt or use live catalog/provider. Independently supplied finite fixture history inventory contains exactly one named expected BASE identity and cut metadata (fixture source/incarnation, original data frontier/catalog epoch, descriptor and typed complete expected ordered primary key inventory); original immutable typed base material separately supplied, plus optional later fixture revisions for negative controls, each tied to its exact own source/cut/catalog descriptor. Selection explicitly BASE only (typed selector or pre-parsed neutral equivalent; no language runtime edge), compare expected immutable base ID/source/incarnation/frontier/catalog and paired row extent/descriptor before any field binding. No nearest/latest fallback or implicit read of another revision. Use exact historical catalog descriptor (not current/later) to resolve one Relation and explicit unique scalar projection, optional direct typed same-domain equality predicate, implicit typed Integer primary-key order; bind all synthetic field-use permissions against original immutable object/field identity, including order/filter before zero-row consideration. Current fixture authorization input separate from historical metadata, old historical grant never a current permission. Unknown/unmappable original historical ID refuses. Scope narrow no COMMIT/TERMINAL/timestamp/replay or cursor; no LIMIT/order syntax altered. Validate complete selected base rows exact ascending unique typed primary keys against independently expected inventory, required field type/nullability and immutable descriptor; source extent mismatch not ordinary absence. Evaluate exact predicate, Null→UNKNOWN, only TRUE passes; project allowed fields and preserve exact original typed results, produce fully staged fixture result with exact chosen BASE cut and original catalog epoch only. No public history/source/cut claim beyond synthetic supplied inventory. Real approved B1/H1 typed HistorySource port, verified immutable archive lineage/digest/cut mapping, lease/pin/current authorization release must be separately qualified to execute actual historical query.
+
+Default-off query-t1-base-fixture selector uses exact existing 146 normal-library paths from owner-approved QUERY-REPRO1-semantic-fixture excluding only reproducibility.rs and selects only additional Query execution/historical.rs. Query direct normal edges unchanged catalog/types/numeric/model/transaction/security/resource/error; same inherited G1-V normal source closure, no optional neutral/parser, distributed/client/backup implementation edge, storage-memory/provider, executable host, testkit or new external/build/dev dependency. Shared exact Q0 reference source roles available internally but live Query/Transaction/EnginePort route not invoked. Existing Model/Types/Resource owner types unchanged. Exact selected source roles in scope inventory; no actual selected build claim.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [historical.contract.md](../../crates/samueldb-query/src/execution/historical.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-query/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-query/src/lib.contract.md) · [361-r053-query-implementation-handoff.md](361-r053-query-implementation-handoff.md) · [116-sdl-t1-historical-query-profile.md](116-sdl-t1-historical-query-profile.md) · [95-d1c-h1-exact-target-restore.md](95-d1c-h1-exact-target-restore.md) · [point_in_time.contract.md](../../crates/samueldb-backup/src/point_in_time.contract.md).
+
+**REQ-066041B3BCC265AA4B2D-R197-01.** The QUERY-T1-base-fixture private role MUST implement the positive exact typed algorithm and demonstrate complete scoped fixture evidence without claiming a live provider or broader authority.
+
+**TEST-066041B3BCC265AA4B2D-R197-01 (NotRun; verifies REQ-066041B3BCC265AA4B2D-R197-01).** Independent fixture expects BASE b1 at cut2 catalog epoch3 with relation original ID R1 name items and keys1,2 old values 10,20. Later snapshot cut5 reuses items name with different R2 or value99. BASE b1 selects exactly R1/10,20 (predicate value=20 yields 20), never 99; selected record carries cut2 epoch3. Base descriptor/cut mismatch, later R2 binding, expected key missing, denied historical-ID mapping or selector COMMIT/TERMINAL refuses, no nearest/latest fallback. Governing acceptance checks all semantic/custody negative controls; actual runtime NotRun.
+
+**Design handoff disposition:** Positive exact narrowly scoped private design candidate, not live authority or build evidence.
+
+**Remaining gate:** Owner approval of exact QUERY-T1-base-fixture private positive typed fixture role; Actual sealed typed HistorySource, independently verified B1/H1 source/cut/catalog/lease and real current-policy release remain held; physical archive verification must not be mistaken for typed historical execution. Actual source/build/runtime NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

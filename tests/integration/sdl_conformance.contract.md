@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8D0D085EE09A5F675161"
 title: "Contract: tests/integration/sdl_conformance.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 169
+revision: 7
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/sdl_conformance.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8D0D085EE09A5F675161-A710393741","REQ-8D0D085EE09A5F675161-R153-01","REQ-8D0D085EE09A5F675161-R153-02","REQ-8D0D085EE09A5F675161-R169-01"]
-test_ids: ["TEST-8D0D085EE09A5F675161-554CA2A2D8","TEST-8D0D085EE09A5F675161-35DECB6ADF","TEST-8D0D085EE09A5F675161-B2BBFF997C","TEST-8D0D085EE09A5F675161-R153-01","TEST-8D0D085EE09A5F675161-R153-02","TEST-8D0D085EE09A5F675161-R169-01"]
+requirement_ids: ["REQ-8D0D085EE09A5F675161-A710393741","REQ-8D0D085EE09A5F675161-R153-01","REQ-8D0D085EE09A5F675161-R153-02","REQ-8D0D085EE09A5F675161-R169-01","REQ-8D0D085EE09A5F675161-R193-01","REQ-8D0D085EE09A5F675161-R194-01","REQ-8D0D085EE09A5F675161-R195-01"]
+test_ids: ["TEST-8D0D085EE09A5F675161-554CA2A2D8","TEST-8D0D085EE09A5F675161-35DECB6ADF","TEST-8D0D085EE09A5F675161-B2BBFF997C","TEST-8D0D085EE09A5F675161-R153-01","TEST-8D0D085EE09A5F675161-R153-02","TEST-8D0D085EE09A5F675161-R169-01","TEST-8D0D085EE09A5F675161-R193-01","TEST-8D0D085EE09A5F675161-R194-01","TEST-8D0D085EE09A5F675161-R195-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "783c7c7f5ff388a3617a9e2258d92fa24468bf565371fda65b8e6a49028da374"
 source_revision: "Rev145"
-coverage_status: "R169 SDL-Q0 scoped handoff and independent SQL-J1 boundaries; actual runtime NotRun"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "b9b2f6f68ff502d122c97acf461868c6ed7f0668dd3122f870d971ee6ea3ab29"
+prior_msds_document_sha256: "3239badd50fc73d9e946e36bfa3c7e3038fc62fca34915e4c31046dfe381a614"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-8D0D085EE09A5F675161-A710393741","TEST-8D0D085EE09A5F675161-554CA2A2D8"],"dependency":["TEST-8D0D085EE09A5F675161-B2BBFF997C"],"verification":["TEST-8D0D085EE09A5F675161-B2BBFF997C"]}}
-paired_requirement_tests: [{"requirement":"REQ-8D0D085EE09A5F675161-R153-01","test":"TEST-8D0D085EE09A5F675161-R153-01","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R153-02","test":"TEST-8D0D085EE09A5F675161-R153-02","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R169-01","test":"TEST-8D0D085EE09A5F675161-R169-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8D0D085EE09A5F675161-R153-01","test":"TEST-8D0D085EE09A5F675161-R153-01","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R153-02","test":"TEST-8D0D085EE09A5F675161-R153-02","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R169-01","test":"TEST-8D0D085EE09A5F675161-R169-01","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R193-01","test":"TEST-8D0D085EE09A5F675161-R193-01","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R194-01","test":"TEST-8D0D085EE09A5F675161-R194-01","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R195-01","test":"TEST-8D0D085EE09A5F675161-R195-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"SDL0 reference scoped design, other listed tensor/spatial/time-series seams require distinct qualification."}
+r194_review: {"disposition":"D4 scoped documentary handoff for inherited SDL0 typed narrow bridge verification only; runtime NotRun","remaining_gate":"Broader roles remain outside this scoped D4: Other SDL seams and new SDL-K1 design proposal are outside this scope. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute."}
+approved_design_scopes: ["SDL-K1-local: D4 scoped; runtime NotRun","SDL0 typed narrow bridge verification: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/sdl_conformance.rs
@@ -252,3 +255,56 @@ Controlling design references: [110-sdl-reference-cases.md](../../docs/implement
 **TEST-8D0D085EE09A5F675161-R169-01 (NotRun; verifies REQ-8D0D085EE09A5F675161-R169-01).** Proposed NotRun: reverse supplied name order with $Key and $key and repeat $Key; actual mapping [1,2,1] and typed result pass independently from SQL positional practice. An otherwise valid parse with unsupported ORDER or missing authorized drain cannot produce output.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Scope frontend admission, lowering and exact result comparison to the selected SDL subprofile; do not mix unrelated seams. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [152-sdl-tensor1-fixtures-and-paths.md](../../docs/implementation/152-sdl-tensor1-fixtures-and-paths.md) · [148-sdl-sp1-fixtures-and-paths.md](../../docs/implementation/148-sdl-sp1-fixtures-and-paths.md) · [144-sdl-ts1-fixtures-and-paths.md](../../docs/implementation/144-sdl-ts1-fixtures-and-paths.md) · [140-sdl-document-kv-fixtures-and-paths.md](../../docs/implementation/140-sdl-document-kv-fixtures-and-paths.md) · [135-sdl-v1-fixtures-and-paths.md](../../docs/implementation/135-sdl-v1-fixtures-and-paths.md) · [130-stream2-retention-and-recovery.md](../../docs/implementation/130-stream2-retention-and-recovery.md) · [127-sdl-stream1-fixtures-and-paths.md](../../docs/implementation/127-sdl-stream1-fixtures-and-paths.md) · [121-sdl-g1-identity-and-policy.md](../../docs/implementation/121-sdl-g1-identity-and-policy.md) · [117-sdl-t1-authorized-snapshot-binding.md](../../docs/implementation/117-sdl-t1-authorized-snapshot-binding.md).
+
+**REQ-8D0D085EE09A5F675161-R193-01.** A wider syntactically accepted statement MUST NOT become an allowed read/effect by lowering to the narrow local reference profile.
+
+**TEST-8D0D085EE09A5F675161-R193-01 (NotRun; verifies REQ-8D0D085EE09A5F675161-R193-01).** Use approved SDL0 named slot fixture with repeated $Key and exact bound Integer 9007199254740993; verify lexical first-occurrence slot ordering and exact value without unsigned conversion. Attempt unsupported ORDER BY in same narrow bridge; no dispatch. Do not infer tensor/graph/temporal or generic effect qualification. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** SDL0 reference scoped design, other listed tensor/spatial/time-series seams require distinct qualification..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+Select existing sdl_conformance integration target only under the default-off sdl0-q0 selector in the already approved embedded SDL0 scope (named selectors remain source-owned). This is local read only with existing named slots; no SQL0-Q0, SQL-J1, SDL-K1, graph, temporal, tensor, editor or procedure route. Use original bound Read and existing owner adapter and public Query result semantics, no parser duplication in test. Existing package target is samueldb-example-embedded, explicit integration name sdl_conformance, manifest-relative ../../tests/integration/sdl_conformance.rs. No new member, target or direct edge is introduced: reuse the exact per-feature graph in the root and host manifest, the existing verification-only dev dependencies testkit and encoding, zero build edges, no default/all-features. In this target only the named case branch is selected under its corresponding already approved profile; unrelated optional cases remain excluded or explicitly Unsupported as their controlling contracts require. Public owner API is the exercised entry; never private owner state mutation. Capture expected and observed evidence separately, record actual source/lock/target/config/feature hashes and exact graph before any future run. Missing observation is incomplete, not pass.
+
+Separate proposed K1 branch under sdl-k1-local only, same existing target and dev dependencies. Use exact Doc138 independently frozen oracle for ratios, Blobs and Integer namespaces; perform each lookup against exactly one authorized original descriptor with original Read, not a test-owned replacement point engine. Log independently observed point-call/scan/write counts, storage outcome proof and child drain, Core terminal transfer/denial and charge conservation; no test-only bypass or injected fake owner success. Test result compares exact typed values, authorized absence and complete transfer evidence, not parser success. This branch is a candidate and independent of prior approved SDL0-Q0 cases.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-testkit/Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [361-r053-query-implementation-handoff.md](../../docs/implementation/361-r053-query-implementation-handoff.md) · [135-sdl-v1-fixtures-and-paths.md](../../docs/implementation/135-sdl-v1-fixtures-and-paths.md) · [scanner.contract.md](../../crates/languages/samueldb-sdl/src/lexer/scanner.contract.md) · [lowering.contract.md](../../crates/languages/samueldb-sdl/src/lowering.contract.md) · [138-sdl-k1-exact-key-value-lookup.md](../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [database.contract.md](../../crates/samueldb-core/src/database.contract.md) · [transaction.contract.md](../../crates/samueldb-transaction/src/transaction.contract.md).
+
+**REQ-8D0D085EE09A5F675161-R194-01.** Named SDL slots MUST retain exact lexical first-occurrence order, preserve case and repeats, and reject otherwise wider valid syntax outside narrow lowering. K1 fixture MUST run only in its separately approved scope and independently verify one private point observation and one final transfer, not a parser-only success.
+
+**TEST-8D0D085EE09A5F675161-R194-01 (NotRun; verifies REQ-8D0D085EE09A5F675161-R194-01).** NotRun: use existing R169 admitted SDL source with slots $Key, $key, $Key repeated and supplied values in reverse name order. Exact slot mapping [1,2,1] and exact wide value 9007199254740993, no positional SQL interpretation. Append otherwise valid ORDER BY/LIMIT form under wider grammar: no narrow dispatch. Denied drain or policy fence yields zero output, no borrowed Read closure. Capture original Read ID, admitted syntax/binder result and independent slot oracle. K1 branch NotRun: exact text e+combining acute returns -3/4; precomposed é is NotFound only with original proof; typed Bytes empty key returns FF and 7A returns Found(empty Bytes); wide Integer 9007199254740993 returns wide while adjacent key is NotFound, Text key refuses; wrong descriptor, cancellation-first and missing drain deny ordinary result. Inspect actual independent count and custody observations.
+
+**Design handoff disposition:** D4 scoped documentary handoff for inherited SDL0 typed narrow bridge verification only; runtime NotRun.
+
+**Remaining gate:** Broader roles remain outside this scoped D4: Other SDL seams and new SDL-K1 design proposal are outside this scope. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion tests/integration/sdl_conformance.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): SDL-K1-local; SDL0 typed narrow bridge verification. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [138-sdl-k1-exact-key-value-lookup.md](../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md).
+
+**REQ-8D0D085EE09A5F675161-R195-01.** Preserve the approved role boundary for SDL-K1-local; SDL0 typed narrow bridge verification; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-8D0D085EE09A5F675161-R195-01 (NotRun; verifies REQ-8D0D085EE09A5F675161-R195-01).** RV195-APPROVAL-sdl_conformance.contract.md: verify this exact role against Rev194 scope membership SDL-K1-local; SDL0 typed narrow bridge verification; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

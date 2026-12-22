@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D62E3764017CDA6077D7"
 title: "Rust contract: crates/samueldb-governance/src/private_releases.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-governance/src/private_releases.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/governance.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D62E3764017CDA6077D7-813FFB0E44","REQ-D62E3764017CDA6077D7-6D2BA34116","REQ-D62E3764017CDA6077D7-R153-01","REQ-D62E3764017CDA6077D7-R153-02"]
-test_ids: ["TEST-D62E3764017CDA6077D7-A2E94225D0","TEST-D62E3764017CDA6077D7-FEAEA5B23F","TEST-D62E3764017CDA6077D7-765BC025D7","TEST-D62E3764017CDA6077D7-R153-01","TEST-D62E3764017CDA6077D7-R153-02"]
+requirement_ids: ["REQ-D62E3764017CDA6077D7-813FFB0E44","REQ-D62E3764017CDA6077D7-6D2BA34116","REQ-D62E3764017CDA6077D7-R153-01","REQ-D62E3764017CDA6077D7-R153-02","REQ-D62E3764017CDA6077D7-R193-01","REQ-D62E3764017CDA6077D7-R196-01","REQ-D62E3764017CDA6077D7-R197-01"]
+test_ids: ["TEST-D62E3764017CDA6077D7-A2E94225D0","TEST-D62E3764017CDA6077D7-FEAEA5B23F","TEST-D62E3764017CDA6077D7-765BC025D7","TEST-D62E3764017CDA6077D7-R153-01","TEST-D62E3764017CDA6077D7-R153-02","TEST-D62E3764017CDA6077D7-R193-01","TEST-D62E3764017CDA6077D7-R196-01","TEST-D62E3764017CDA6077D7-R197-01"]
 referenced_requirement_ids: ["F71"]
 prior_document_sha256: "9616f054c9bd81aa255fc0932a5f0c4243ec3e0fa19c3d901231192a0818d35f"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "15a59b1f95ffa4a0296c8a1ca0024d29644f37f08c34a58251f896fd4e8e3935"
+prior_msds_document_sha256: "56362c17f266f274847eedda8d0bad94bb96aacc8d397152e52ffde34ea58e6f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-D62E3764017CDA6077D7-813FFB0E44","REQ-D62E3764017CDA6077D7-6D2BA34116"],"dependency":["TEST-D62E3764017CDA6077D7-765BC025D7"],"verification":["TEST-D62E3764017CDA6077D7-765BC025D7"]}}
-paired_requirement_tests: [{"requirement":"REQ-D62E3764017CDA6077D7-R153-01","test":"TEST-D62E3764017CDA6077D7-R153-01","status":"NotRun"},{"requirement":"REQ-D62E3764017CDA6077D7-R153-02","test":"TEST-D62E3764017CDA6077D7-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D62E3764017CDA6077D7-R153-01","test":"TEST-D62E3764017CDA6077D7-R153-01","status":"NotRun"},{"requirement":"REQ-D62E3764017CDA6077D7-R153-02","test":"TEST-D62E3764017CDA6077D7-R153-02","status":"NotRun"},{"requirement":"REQ-D62E3764017CDA6077D7-R193-01","test":"TEST-D62E3764017CDA6077D7-R193-01","status":"NotRun"},{"requirement":"REQ-D62E3764017CDA6077D7-R196-01","test":"TEST-D62E3764017CDA6077D7-R196-01","status":"NotRun"},{"requirement":"REQ-D62E3764017CDA6077D7-R197-01","test":"TEST-D62E3764017CDA6077D7-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Privacy mechanism and budget policy, exact release-intent and atomic owner publication protocol."}
+r196_review: {"disposition":"GOV1-RELEASE-RESOLVE scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
+approved_design_scopes: ["GOV1-RELEASE-RESOLVE: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-governance/src/private_releases.rs
@@ -222,3 +225,54 @@ Authority budget and privacy domain are explicit; no discretionary activation or
 **Open before D4:** Privacy mechanism, approved budget policy and atomic evidence protocol remain unverified.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Bind a private release intent to immutable source cut, approved transformation/recipient scope and original reservation identity. A locally complete candidate awaiting terminal receipt is not a fresh release opportunity; uncertain publication holds original reservation/evidence until resolution.
+
+Controlling design references: [governance.md](../../../docs/implementation/crates/governance.md) · [evidence_scope.contract.md](evidence_scope.contract.md) · [privacy.contract.md](../../samueldb-security/src/privacy.contract.md).
+
+**REQ-D62E3764017CDA6077D7-R193-01.** After lost publication reply a second release may not acquire a replacement budget without original terminal resolution.
+
+**TEST-D62E3764017CDA6077D7-R193-01 (NotRun; verifies REQ-D62E3764017CDA6077D7-R193-01).** Reserve 3 units under intent I, lose release reply; request same visible result under new I2. No second reservation or release inferred; resolve I first and account original reservation once.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Privacy mechanism and budget policy, exact release-intent and atomic owner publication protocol..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Own exact immutable DP0 intent and observed owner receipt disposition matching. Same op differing domain/audience/template/epoch/mechanism/parameter/template/group/budget digest fields conflicts. Pending/Unavailable remains unresolved (no reserve/sample), known committed with exact spend/result/terminal refs returns authorized private historical reference only, aborted historical no automatic retry. Missing only can propose original reservation when independent observed current scope and qualified mechanism/composition/budget fact match; never performs reservation/math or releases data. Distinguish current disclosure from historical accounting.
+
+Controlling design references: [governance.md](../../../docs/implementation/crates/governance.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md) · [34-privacy-preserving-aggregates.md](../../../docs/implementation/34-privacy-preserving-aggregates.md) · [15-adaptive-governance-and-integrity.md](../../../docs/implementation/15-adaptive-governance-and-integrity.md).
+
+**REQ-D62E3764017CDA6077D7-R196-01.** GOV1 resolver MUST never propose fresh spend/re-sampling after uncertain or known prior outcome and must bind all scope/template/parameter identities.
+
+**TEST-D62E3764017CDA6077D7-R196-01 (NotRun; verifies REQ-D62E3764017CDA6077D7-R196-01).** GOV1-R: Pending exact K ⇒ resolve original; K changed group digest conflicts; Known committed K with spend S/result R/terminal T + matching scope ⇒ historical reference only and no new reserve. Missing plus exact current qualified facts ⇒ CandidateReserve(K), missing composition basis refuses.
+
+**Design handoff disposition:** GOV1-RELEASE-RESOLVE scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-governance/src/private_releases.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): GOV1-RELEASE-RESOLVE. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [governance.md](../../../docs/implementation/crates/governance.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-D62E3764017CDA6077D7-R197-01.** Preserve exact approved role crates/samueldb-governance/src/private_releases.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-D62E3764017CDA6077D7-R197-01 (NotRun; verifies REQ-D62E3764017CDA6077D7-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-governance/src/private_releases.contract.md membership and scope GOV1-RELEASE-RESOLVE with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

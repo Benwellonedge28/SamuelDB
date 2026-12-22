@@ -3,8 +3,8 @@ document_id: "SDB-DOC-34D53B17414A1C108430"
 title: "Rust contract: examples/arbitrary_precision/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 165
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "examples/arbitrary_precision/src/main.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-34D53B17414A1C108430-813FFB0E44","REQ-34D53B17414A1C108430-6D2BA34116","REQ-34D53B17414A1C108430-R148-01","REQ-34D53B17414A1C108430-R148-02","REQ-34D53B17414A1C108430-R165-01"]
-test_ids: ["TEST-34D53B17414A1C108430-A2E94225D0","TEST-34D53B17414A1C108430-4F0E64211D","TEST-34D53B17414A1C108430-765BC025D7","TEST-34D53B17414A1C108430-R148-01","TEST-34D53B17414A1C108430-R148-02","TEST-34D53B17414A1C108430-R165-01"]
+requirement_ids: ["REQ-34D53B17414A1C108430-813FFB0E44","REQ-34D53B17414A1C108430-6D2BA34116","REQ-34D53B17414A1C108430-R148-01","REQ-34D53B17414A1C108430-R148-02","REQ-34D53B17414A1C108430-R165-01","REQ-34D53B17414A1C108430-R193-01","REQ-34D53B17414A1C108430-R195-01","REQ-34D53B17414A1C108430-R196-01"]
+test_ids: ["TEST-34D53B17414A1C108430-A2E94225D0","TEST-34D53B17414A1C108430-4F0E64211D","TEST-34D53B17414A1C108430-765BC025D7","TEST-34D53B17414A1C108430-R148-01","TEST-34D53B17414A1C108430-R148-02","TEST-34D53B17414A1C108430-R165-01","TEST-34D53B17414A1C108430-R193-01","TEST-34D53B17414A1C108430-R195-01","TEST-34D53B17414A1C108430-R196-01"]
 referenced_requirement_ids: ["F05","F06","F07","F08","P003","P006"]
 prior_document_sha256: "88ed8816013852a19f49c8faed7b2cb673e428940faac47e6fe9f378b37a1111"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "9c0578d7d188133f1ca10a8f990209560c737f33b62b402d21f437c1d0017387"
-paired_requirement_tests: [{"requirement":"REQ-34D53B17414A1C108430-R148-01","test":"TEST-34D53B17414A1C108430-R148-01","status":"NotRun"},{"requirement":"REQ-34D53B17414A1C108430-R148-02","test":"TEST-34D53B17414A1C108430-R148-02","status":"NotRun"},{"requirement":"REQ-34D53B17414A1C108430-R165-01","test":"TEST-34D53B17414A1C108430-R165-01","status":"NotRun"}]
+prior_msds_document_sha256: "e7a8fc8cbfe48c3dc9509290fe3dcc879f1eb87432ec16ec6d4fb0930ec3129b"
+paired_requirement_tests: [{"requirement":"REQ-34D53B17414A1C108430-R148-01","test":"TEST-34D53B17414A1C108430-R148-01","status":"NotRun"},{"requirement":"REQ-34D53B17414A1C108430-R148-02","test":"TEST-34D53B17414A1C108430-R148-02","status":"NotRun"},{"requirement":"REQ-34D53B17414A1C108430-R165-01","test":"TEST-34D53B17414A1C108430-R165-01","status":"NotRun"},{"requirement":"REQ-34D53B17414A1C108430-R193-01","test":"TEST-34D53B17414A1C108430-R193-01","status":"NotRun"},{"requirement":"REQ-34D53B17414A1C108430-R195-01","test":"TEST-34D53B17414A1C108430-R195-01","status":"NotRun"},{"requirement":"REQ-34D53B17414A1C108430-R196-01","test":"TEST-34D53B17414A1C108430-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Exact constructors, rendering and legal conversion path under an approved host example target."}
+r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Public rounded/complex/interval types and wire encodings remain outside exact example; private Rev194 numeric cells do not expose public examples"}
+approved_design_scopes: ["EXAMPLE-ARBITRARY_PRECISION-G1V: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: examples/arbitrary_precision/src/main.rs
@@ -224,3 +227,54 @@ Controlling design references: [86-g1v-exact-numeric-kernels.md](../../../docs/i
 **TEST-34D53B17414A1C108430-R165-01 (NotRun; verifies REQ-34D53B17414A1C108430-R165-01).** NotRun: Use design-only fixtures for huge exact decimal, Rational 1/3, insufficient work grant and optional BigFloat without qualification; state the four different outcomes and mark each fixture NotRun.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use only the admitted exact Integer/Decimal/Rational value constructors; the demonstration owns rendering and fixture identity rather than type conversion or numeric authority. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. The synthetic example is not evidence of a production guarantee.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [F05.md](../../../docs/implementation/features/F05.md) · [F06.md](../../../docs/implementation/features/F06.md) · [F07.md](../../../docs/implementation/features/F07.md) · [F08.md](../../../docs/implementation/features/F08.md) · [52-safe-rust-and-contract-governance.md](../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [421-r090-paired-interface-boundary-review.md](../../../docs/implementation/421-r090-paired-interface-boundary-review.md).
+
+**REQ-34D53B17414A1C108430-R193-01.** For each supported exact value the transcript MUST preserve its type and magnitude and distinguish nonterminating decimal conversion from a rounded result.
+
+**TEST-34D53B17414A1C108430-R193-01 (NotRun; verifies REQ-34D53B17414A1C108430-R193-01).** Render Integer 9007199254740993, Rational 1/3, and Decimal 1.25; compare against handwritten numerator/denominator or digits, not the renderer's own parse output. Attempt 1/3 to exact finite Decimal; no approximate value or result success on failure. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Exact constructors, rendering and legal conversion path under an approved host example target..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Use owner public checked constructors and parsing/arithmetic/conversion, not an invented numeric carrier or an arbitrary precision CLI. Fixed synthetic typed output record contains case label, exact digit/component text and disposition; no database or provider, no external input. Use independently expected literal values and stage complete result before emitting the synthetic report. Cancel/refusal reports no valid partial calculation. Proposed exact package samueldb-example-arbitrary-precision, existing binary name arbitrary_precision, path src/main.rs in examples/arbitrary_precision/Cargo.toml, native x86_64-unknown-linux-gnu, edition2021, workspace resolver2, feature g1-v defaults off forwarded precisely to each selected owner. Normal direct edges numeric, resource, error; no dev, build, external or macro edges, no auto-discovery or new source path. All transitive roles inherit the already approved G1-V owner graph, no workspace feature union or testkit runtime reachability. A new example package is a distinct selected build cell, not a dependency of the existing embedded runtime.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [BUILD.md](../../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [88-g1v-acceptance-and-release-order.md](../../../docs/implementation/88-g1v-acceptance-and-release-order.md) · [lib.contract.md](../../../crates/samueldb-numeric/src/lib.contract.md) · [parsing.contract.md](../../../crates/samueldb-numeric/src/parsing.contract.md) · [conversion.contract.md](../../../crates/samueldb-numeric/src/conversion.contract.md).
+
+**REQ-34D53B17414A1C108430-R195-01.** The selected exact example MUST preserve signed magnitude and rational/decimal identities and report nonterminating decimal conversion distinctly, not silently round.
+
+**TEST-34D53B17414A1C108430-R195-01 (NotRun; verifies REQ-34D53B17414A1C108430-R195-01).** NotRun: parse ASCII -0 and 1361129467683753853853498429727072845947, verify expected zero and exact magnitude; use owner Rational 6/-8 -> -3/4 and exact finite conversion 1/8 -> 0.125; 1/3 -> NonTerminating. Compare digits and rational components to independent constants and expected result boundaries, inspect exact owner charges disposed on refusal. No CV1 transport or wider numeric type activation.
+
+**Design handoff disposition:** Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun.
+
+**Remaining gate:** Public rounded/complex/interval types and wire encodings remain outside exact example; private Rev194 numeric cells do not expose public examples.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion examples/arbitrary_precision/src/main.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): EXAMPLE-ARBITRARY_PRECISION-G1V. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-34D53B17414A1C108430-R196-01.** Preserve exact approved role examples/arbitrary_precision/src/main.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-34D53B17414A1C108430-R196-01 (NotRun; verifies REQ-34D53B17414A1C108430-R196-01).** RV196-APPROVAL: compare exact examples/arbitrary_precision/src/main.contract.md membership and scope EXAMPLE-ARBITRARY_PRECISION-G1V with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

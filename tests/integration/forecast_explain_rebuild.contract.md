@@ -3,8 +3,8 @@ document_id: "SDB-DOC-684A803E67304653FAEE"
 title: "Contract: tests/integration/forecast_explain_rebuild.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/forecast_explain_rebuild.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-684A803E67304653FAEE-R154-01","REQ-684A803E67304653FAEE-R154-02"]
-test_ids: ["TEST-684A803E67304653FAEE-440AC05233","TEST-684A803E67304653FAEE-C0A1699B44","TEST-684A803E67304653FAEE-E92D4DB7BD","TEST-684A803E67304653FAEE-R154-01","TEST-684A803E67304653FAEE-R154-02"]
+requirement_ids: ["REQ-684A803E67304653FAEE-R154-01","REQ-684A803E67304653FAEE-R154-02","REQ-684A803E67304653FAEE-R193-01","REQ-684A803E67304653FAEE-R196-01","REQ-684A803E67304653FAEE-R197-01"]
+test_ids: ["TEST-684A803E67304653FAEE-440AC05233","TEST-684A803E67304653FAEE-C0A1699B44","TEST-684A803E67304653FAEE-E92D4DB7BD","TEST-684A803E67304653FAEE-R154-01","TEST-684A803E67304653FAEE-R154-02","TEST-684A803E67304653FAEE-R193-01","TEST-684A803E67304653FAEE-R196-01","TEST-684A803E67304653FAEE-R197-01"]
 referenced_requirement_ids: ["P078","P079","P080"]
 prior_document_sha256: "4d19fde6981595ffa7f6141bc8edf4d921de46fe9ea1aa4494006d4a101b2adc"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "b84c36bc4928a0b9fd07b0c09093ebf2eecbf0a1a1d141425a0443b567078367"
+prior_msds_document_sha256: "d7868dbc8e987999c0400ec445d97937b5618001ec816071ad310dfd8b576f88"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-684A803E67304653FAEE-E92D4DB7BD"],"verification":["TEST-684A803E67304653FAEE-E92D4DB7BD"]}}
-paired_requirement_tests: [{"requirement":"REQ-684A803E67304653FAEE-R154-01","test":"TEST-684A803E67304653FAEE-R154-01","status":"NotRun"},{"requirement":"REQ-684A803E67304653FAEE-R154-02","test":"TEST-684A803E67304653FAEE-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-684A803E67304653FAEE-R154-01","test":"TEST-684A803E67304653FAEE-R154-01","status":"NotRun"},{"requirement":"REQ-684A803E67304653FAEE-R154-02","test":"TEST-684A803E67304653FAEE-R154-02","status":"NotRun"},{"requirement":"REQ-684A803E67304653FAEE-R193-01","test":"TEST-684A803E67304653FAEE-R193-01","status":"NotRun"},{"requirement":"REQ-684A803E67304653FAEE-R196-01","test":"TEST-684A803E67304653FAEE-R196-01","status":"NotRun"},{"requirement":"REQ-684A803E67304653FAEE-R197-01","test":"TEST-684A803E67304653FAEE-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified P078–P080 forecast, optimizer explanation, rebuild/activation scopes."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"actual optimizer/rebuild activation held."}
+approved_design_scopes: ["VERIFY-FORECAST_EXPLAIN_REBUILD: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/forecast_explain_rebuild.rs
@@ -212,3 +215,54 @@ Later P078/P079/P080. Existing profile and authority gates remain controlling.
 **Open before D4:** Execute the specific paired fixtures under the named profile and retain independently verified owner/source evidence. Existing runtime acceptance and qualification remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use sealed workload observations, plan-generation captures and independent rebuild image expectations; advice does not authorize activation. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [261-p078-workload-forecasting.md](../../docs/implementation/261-p078-workload-forecasting.md) · [262-p079-explainable-optimizer.md](../../docs/implementation/262-p079-explainable-optimizer.md) · [263-p080-index-rebuild-and-recovery.md](../../docs/implementation/263-p080-index-rebuild-and-recovery.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [422-r091-paired-failure-and-release-review.md](../../docs/implementation/422-r091-paired-failure-and-release-review.md) · [sparse_views_and_ocr_exports.contract.md](sparse_views_and_ocr_exports.contract.md) · [426-r095-implementation-acceptance-evidence-round-two.md](../../docs/implementation/426-r095-implementation-acceptance-evidence-round-two.md) · [431-r100-end-to-end-schedules-round-three.md](../../docs/implementation/431-r100-end-to-end-schedules-round-three.md).
+
+**REQ-684A803E67304653FAEE-R193-01.** Forecast or explain assertion MUST NOT become index-promotion evidence.
+
+**TEST-684A803E67304653FAEE-R193-01 (NotRun; verifies REQ-684A803E67304653FAEE-R193-01).** Train synthetic advisory on workload counts [1,1,10], then change observed generation before applying proposal. Forecast may remain labeled old-generation, never activates index. Candidate missing one required committed row fails rebuild coverage despite faster explanation. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified P078–P080 forecast, optimizer explanation, rebuild/activation scopes..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+ADVISORY-LOCAL1 synthetic prediction only, no rebuild or optimizer action. New independently proposed verification-only attachment: existing source tests/integration/forecast_explain_rebuild.rs as one private child module of crates/samueldb-adaptive/src/prediction.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector adaptive-local1 (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/integration/forecast_explain_rebuild.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-adaptive/Cargo.toml.contract.md) · [prediction.contract.md](../../crates/samueldb-adaptive/src/prediction.contract.md).
+
+**REQ-684A803E67304653FAEE-R196-01.** A complete contiguous admitted history MUST produce exact forecast intervals under selected quantile rule; post-cut or missing facts not silently borrowed.
+
+**TEST-684A803E67304653FAEE-R196-01 (NotRun; verifies REQ-684A803E67304653FAEE-R196-01).** NotRun: AL03 observed [10,8,7,11,20] through cut, residuals[-2,-1,4,9], point20, qL1/4 qU3/4 gives [18,24]; after-cut30 ignored. Missing required bucket Unknown. Independently sort residuals and calculate rank; zero rebuild/optimizer calls. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** actual optimizer/rebuild activation held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/forecast_explain_rebuild.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-FORECAST_EXPLAIN_REBUILD. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-684A803E67304653FAEE-R197-01.** Preserve exact approved role tests/integration/forecast_explain_rebuild.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-684A803E67304653FAEE-R197-01 (NotRun; verifies REQ-684A803E67304653FAEE-R197-01).** RV197-APPROVAL: compare exact tests/integration/forecast_explain_rebuild.contract.md membership and scope VERIFY-FORECAST_EXPLAIN_REBUILD with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

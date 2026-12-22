@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A8D8FFB0BFFFEE05BF3C"
 title: "Implementation contract: samueldb-client"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 4
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "client"
@@ -15,17 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["protocol","core","types","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-A8D8FFB0BFFFEE05BF3C-R154-01","REQ-A8D8FFB0BFFFEE05BF3C-R154-02"]
-test_ids: ["TEST-A8D8FFB0BFFFEE05BF3C-EFF5EF978D","TEST-A8D8FFB0BFFFEE05BF3C-R154-01","TEST-A8D8FFB0BFFFEE05BF3C-R154-02"]
+requirement_ids: ["REQ-A8D8FFB0BFFFEE05BF3C-R154-01","REQ-A8D8FFB0BFFFEE05BF3C-R154-02","REQ-A8D8FFB0BFFFEE05BF3C-R195-01"]
+test_ids: ["TEST-A8D8FFB0BFFFEE05BF3C-EFF5EF978D","TEST-A8D8FFB0BFFFEE05BF3C-R154-01","TEST-A8D8FFB0BFFFEE05BF3C-R154-02","TEST-A8D8FFB0BFFFEE05BF3C-R195-01"]
 referenced_requirement_ids: ["F24","F25","F54"]
 prior_document_sha256: "3dc446a9c9cf96e2f1526a55aaecf7e8986bafa00f290865ccf51d971eab8e91"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "0341fd762ac14f7cc31355823e372dc1cecd9f78f860e32b1d0ebbbedec55804"
+prior_msds_document_sha256: "ea679ede28792037cce9f932ed6250136569a362548c62ddcf0d1613607aa574"
 coverage_review: {"role":"crate-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["TEST-A8D8FFB0BFFFEE05BF3C-EFF5EF978D"],"dependency":["TEST-A8D8FFB0BFFFEE05BF3C-EFF5EF978D"],"failure":["TEST-A8D8FFB0BFFFEE05BF3C-EFF5EF978D"],"verification":["TEST-A8D8FFB0BFFFEE05BF3C-EFF5EF978D"]}}
-paired_requirement_tests: [{"requirement":"REQ-A8D8FFB0BFFFEE05BF3C-R154-01","test":"TEST-A8D8FFB0BFFFEE05BF3C-R154-01","status":"NotRun"},{"requirement":"REQ-A8D8FFB0BFFFEE05BF3C-R154-02","test":"TEST-A8D8FFB0BFFFEE05BF3C-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A8D8FFB0BFFFEE05BF3C-R154-01","test":"TEST-A8D8FFB0BFFFEE05BF3C-R154-01","status":"NotRun"},{"requirement":"REQ-A8D8FFB0BFFFEE05BF3C-R154-02","test":"TEST-A8D8FFB0BFFFEE05BF3C-R154-02","status":"NotRun"},{"requirement":"REQ-A8D8FFB0BFFFEE05BF3C-R195-01","test":"TEST-A8D8FFB0BFFFEE05BF3C-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 ---
 
 # Implementation contract: samueldb-client
@@ -170,3 +171,20 @@ Only the existing client owner scope and actually qualified profile; no extra ca
 **Open before D4:** Implementation, activated feature graph and conformance evidence remain unverified; do not infer D4 from these documentary acceptance criteria.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+CLIENT-EXCHANGE0 proposed independently gated Pure one-connection, one-exchange correlation, retry and exact foreign-page continuity model. The proposed selector client-exchange0-reference is default off; exact selected client roles: lib.rs, client.rs, connection.rs, error.rs, pool.rs, transaction.rs, foreign_source.rs. Normal direct edges client→Resource and client→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 22 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun. The owner-level interface/algorithm and complete fixtures are in the designated anchor. Real capability remains unsupported until separately qualified; no architectural authority or version change.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [353-r052-durable-client-compatibility.md](../353-r052-durable-client-compatibility.md) · [Cargo.toml.contract.md](../../../crates/samueldb-client/Cargo.toml.contract.md) · [310-client-stream-and-telemetry-reconciliation.md](../310-client-stream-and-telemetry-reconciliation.md) · [378-r056-replica-read-contract.md](../378-r056-replica-read-contract.md) · [411-r069-sdk-recovery-journal.md](../411-r069-sdk-recovery-journal.md).
+
+**REQ-A8D8FFB0BFFFEE05BF3C-R195-01.** CLIENT-EXCHANGE0 design MUST keep this exact selected local scope separate from broader client runtime.
+
+**TEST-A8D8FFB0BFFFEE05BF3C-R195-01 (NotRun; verifies REQ-A8D8FFB0BFFFEE05BF3C-R195-01).** CLIENT-EXCHANGE0: try to treat candidate fixture result as actual authority; prohibited. Check exact role and dependency closure, no provider or runtime activation.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

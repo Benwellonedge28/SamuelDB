@@ -3,8 +3,8 @@ document_id: "SDB-DOC-0D78C1C262BB59D75B1A"
 title: "Rust contract: examples/embedded/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 15
-package_revision: 189
+revision: 18
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "examples/embedded/src/main.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-0D78C1C262BB59D75B1A-813FFB0E44","REQ-0D78C1C262BB59D75B1A-6D2BA34116","REQ-0D78C1C262BB59D75B1A-R149-01","REQ-0D78C1C262BB59D75B1A-R149-02","REQ-0D78C1C262BB59D75B1A-R158-01","REQ-0D78C1C262BB59D75B1A-R159-01","REQ-0D78C1C262BB59D75B1A-R160-01","REQ-0D78C1C262BB59D75B1A-R164-01","REQ-0D78C1C262BB59D75B1A-R165-01","REQ-0D78C1C262BB59D75B1A-R166-01","REQ-0D78C1C262BB59D75B1A-R167-01","REQ-0D78C1C262BB59D75B1A-R168-01","REQ-0D78C1C262BB59D75B1A-R169-01","REQ-0D78C1C262BB59D75B1A-R170-01","REQ-0D78C1C262BB59D75B1A-R171-01","REQ-0D78C1C262BB59D75B1A-R172-01","REQ-0D78C1C262BB59D75B1A-R189-01"]
-test_ids: ["TEST-0D78C1C262BB59D75B1A-A2E94225D0","TEST-0D78C1C262BB59D75B1A-4F0E64211D","TEST-0D78C1C262BB59D75B1A-3C46EDE415","TEST-0D78C1C262BB59D75B1A-R149-01","TEST-0D78C1C262BB59D75B1A-R149-02","TEST-0D78C1C262BB59D75B1A-R158-01","TEST-0D78C1C262BB59D75B1A-R159-01","TEST-0D78C1C262BB59D75B1A-R160-01","TEST-0D78C1C262BB59D75B1A-R164-01","TEST-0D78C1C262BB59D75B1A-R165-01","TEST-0D78C1C262BB59D75B1A-R166-01","TEST-0D78C1C262BB59D75B1A-R167-01","TEST-0D78C1C262BB59D75B1A-R168-01","TEST-0D78C1C262BB59D75B1A-R169-01","TEST-0D78C1C262BB59D75B1A-R170-01","TEST-0D78C1C262BB59D75B1A-R171-01","TEST-0D78C1C262BB59D75B1A-R172-01","TEST-0D78C1C262BB59D75B1A-R189-01"]
+requirement_ids: ["REQ-0D78C1C262BB59D75B1A-813FFB0E44","REQ-0D78C1C262BB59D75B1A-6D2BA34116","REQ-0D78C1C262BB59D75B1A-R149-01","REQ-0D78C1C262BB59D75B1A-R149-02","REQ-0D78C1C262BB59D75B1A-R158-01","REQ-0D78C1C262BB59D75B1A-R159-01","REQ-0D78C1C262BB59D75B1A-R160-01","REQ-0D78C1C262BB59D75B1A-R164-01","REQ-0D78C1C262BB59D75B1A-R165-01","REQ-0D78C1C262BB59D75B1A-R166-01","REQ-0D78C1C262BB59D75B1A-R167-01","REQ-0D78C1C262BB59D75B1A-R168-01","REQ-0D78C1C262BB59D75B1A-R169-01","REQ-0D78C1C262BB59D75B1A-R170-01","REQ-0D78C1C262BB59D75B1A-R171-01","REQ-0D78C1C262BB59D75B1A-R172-01","REQ-0D78C1C262BB59D75B1A-R189-01","REQ-0D78C1C262BB59D75B1A-R193-01","REQ-0D78C1C262BB59D75B1A-R194-01","REQ-0D78C1C262BB59D75B1A-R195-01"]
+test_ids: ["TEST-0D78C1C262BB59D75B1A-A2E94225D0","TEST-0D78C1C262BB59D75B1A-4F0E64211D","TEST-0D78C1C262BB59D75B1A-3C46EDE415","TEST-0D78C1C262BB59D75B1A-R149-01","TEST-0D78C1C262BB59D75B1A-R149-02","TEST-0D78C1C262BB59D75B1A-R158-01","TEST-0D78C1C262BB59D75B1A-R159-01","TEST-0D78C1C262BB59D75B1A-R160-01","TEST-0D78C1C262BB59D75B1A-R164-01","TEST-0D78C1C262BB59D75B1A-R165-01","TEST-0D78C1C262BB59D75B1A-R166-01","TEST-0D78C1C262BB59D75B1A-R167-01","TEST-0D78C1C262BB59D75B1A-R168-01","TEST-0D78C1C262BB59D75B1A-R169-01","TEST-0D78C1C262BB59D75B1A-R170-01","TEST-0D78C1C262BB59D75B1A-R171-01","TEST-0D78C1C262BB59D75B1A-R172-01","TEST-0D78C1C262BB59D75B1A-R189-01","TEST-0D78C1C262BB59D75B1A-R193-01","TEST-0D78C1C262BB59D75B1A-R194-01","TEST-0D78C1C262BB59D75B1A-R195-01"]
 referenced_requirement_ids: ["F01","F03","F20"]
 prior_document_sha256: "92240d15de71c3b5a5942226b9f71207c5ea2385b4e1f3c2cafc781f9a5d9a85"
 source_revision: "Rev145"
-coverage_status: "Q0-ORDER1 proposal; baseline unchanged"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "5dff97abfefa66b0d9e20f8a674017220baaf3e5e21e86c4616c4bd9caea7c90"
-paired_requirement_tests: [{"requirement":"REQ-0D78C1C262BB59D75B1A-R149-01","test":"TEST-0D78C1C262BB59D75B1A-R149-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R149-02","test":"TEST-0D78C1C262BB59D75B1A-R149-02","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R158-01","test":"TEST-0D78C1C262BB59D75B1A-R158-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R159-01","test":"TEST-0D78C1C262BB59D75B1A-R159-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R160-01","test":"TEST-0D78C1C262BB59D75B1A-R160-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R164-01","test":"TEST-0D78C1C262BB59D75B1A-R164-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R165-01","test":"TEST-0D78C1C262BB59D75B1A-R165-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R166-01","test":"TEST-0D78C1C262BB59D75B1A-R166-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R167-01","test":"TEST-0D78C1C262BB59D75B1A-R167-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R168-01","test":"TEST-0D78C1C262BB59D75B1A-R168-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R169-01","test":"TEST-0D78C1C262BB59D75B1A-R169-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R170-01","test":"TEST-0D78C1C262BB59D75B1A-R170-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R171-01","test":"TEST-0D78C1C262BB59D75B1A-R171-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R172-01","test":"TEST-0D78C1C262BB59D75B1A-R172-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R189-01","test":"TEST-0D78C1C262BB59D75B1A-R189-01","status":"NotRun"}]
+prior_msds_document_sha256: "4d383c2bee800d0db4491f2bd7b1465a1b3ede532403a3f2b59604ac032cc111"
+paired_requirement_tests: [{"requirement":"REQ-0D78C1C262BB59D75B1A-R149-01","test":"TEST-0D78C1C262BB59D75B1A-R149-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R149-02","test":"TEST-0D78C1C262BB59D75B1A-R149-02","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R158-01","test":"TEST-0D78C1C262BB59D75B1A-R158-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R159-01","test":"TEST-0D78C1C262BB59D75B1A-R159-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R160-01","test":"TEST-0D78C1C262BB59D75B1A-R160-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R164-01","test":"TEST-0D78C1C262BB59D75B1A-R164-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R165-01","test":"TEST-0D78C1C262BB59D75B1A-R165-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R166-01","test":"TEST-0D78C1C262BB59D75B1A-R166-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R167-01","test":"TEST-0D78C1C262BB59D75B1A-R167-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R168-01","test":"TEST-0D78C1C262BB59D75B1A-R168-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R169-01","test":"TEST-0D78C1C262BB59D75B1A-R169-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R170-01","test":"TEST-0D78C1C262BB59D75B1A-R170-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R171-01","test":"TEST-0D78C1C262BB59D75B1A-R171-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R172-01","test":"TEST-0D78C1C262BB59D75B1A-R172-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R189-01","test":"TEST-0D78C1C262BB59D75B1A-R189-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R193-01","test":"TEST-0D78C1C262BB59D75B1A-R193-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R194-01","test":"TEST-0D78C1C262BB59D75B1A-R194-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R195-01","test":"TEST-0D78C1C262BB59D75B1A-R195-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Existing host candidate is design scoped; actual qualified embedded target and persistence provider not run."}
+r194_review: {"disposition":"D4 scoped documentary handoff for inherited G1-V host only; runtime NotRun","remaining_gate":"Broader roles remain outside this scoped D4: Other durable and optional host branches must retain their independently selected profile-specific contracts; no wider runtime or backend selection. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute."}
+approved_design_scopes: ["SDL-K1-local: D4 scoped; runtime NotRun","G1-V host: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: examples/embedded/src/main.rs
@@ -369,3 +372,56 @@ Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.m
 **REQ-0D78C1C262BB59D75B1A-R189-01.** The proposed embedded host MUST preserve isolation of typed ordered fixtures from ordinary examples or other profile dispatch.
 
 **TEST-0D78C1C262BB59D75B1A-R189-01 (NotRun; verifies REQ-0D78C1C262BB59D75B1A-R189-01).** O-30: baseline example receives no ordered selector and retains normal behavior; separately selected authorized fixture uses only the qualified local read.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Choose the profile before opening and make the example report close/reopen outcomes separately from durability. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. The synthetic example is not evidence of a production guarantee.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [F01.md](../../../docs/implementation/features/F01.md) · [F03.md](../../../docs/implementation/features/F03.md) · [F20.md](../../../docs/implementation/features/F20.md) · [52-safe-rust-and-contract-governance.md](../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [420-r089-paired-interface-consistency-review.md](../../../docs/implementation/420-r089-paired-interface-consistency-review.md) · [database.contract.md](../../../crates/samueldb-testkit/src/database.contract.md).
+
+**REQ-0D78C1C262BB59D75B1A-R193-01.** The example MUST distinguish a fresh volatile instance from opening the same durable instance.
+
+**TEST-0D78C1C262BB59D75B1A-R193-01 (NotRun; verifies REQ-0D78C1C262BB59D75B1A-R193-01).** Write row 7, close, reopen with separately selected qualified persistent profile: row 7 and same identity expected. Under explicitly volatile profile a fresh instance does not claim preservation. Check profile and identity evidence independently of printed row. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Existing host candidate is design scoped; actual qualified embedded target and persistence provider not run..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+Implement only the existing independently admitted local volatile host factory composition as first-credit branch: public Core Open/Begin/Execute/Commit/Close, transaction-owned volatile EnginePort and injected storage-memory provider selected by current Registry. Exclude test fixture dev edges from binary. The fixture has one Relation items, Integer PK and nullable Decimal price, one synthetic write and separately captured read; no query SQL, durable format, or optional host starts are implied by this branch. Earlier approved independent host branches remain intact; new SDL-K1 work is intentionally not in this amendment. Existing binary graph in the root and owner manifest is unchanged. Select only its exact named design profile with defaults off; normal target has no testkit/encoding dev-only reachability (the archive host also receives no direct digest implementation). No actual Cargo, toolchain, source or execution evidence is asserted.
+
+Separate candidate SDL-K1-local host branch: only select the matching explicit host cell; capture a live original G1-V borrowed Read and the owner-issued authorized immutable KV descriptor before the request, supply exact edition and inert typed parameter under one admitted grant, then route the complete SDL-K1 neutral lookup through the existing semantic binder and Core/Transaction private point extension. No host parse fallback, fresh snapshot, alternative object, public Get before qualification, scan or write. Render only the single transferred exact Found(non-null Value and authorized visible version) or verified NotFound result; failure, unknown cleanup and cancellation are separate. End the original Read after returned borrows release and owner drain, no false successful Close. This does not change the previously approved G1-V branch.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../crates/samueldb-testkit/Cargo.toml.contract.md) · [BUILD.md](../../../docs/ci-cd/BUILD.md) · [88-g1v-acceptance-and-release-order.md](../../../docs/implementation/88-g1v-acceptance-and-release-order.md) · [85-g1v-embedded-api-and-snapshots.md](../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [database.contract.md](../../../crates/samueldb-core/src/database.contract.md) · [transaction.contract.md](../../../crates/samueldb-transaction/src/transaction.contract.md) · [engine.contract.md](../../../crates/samueldb-storage-memory/src/engine.contract.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md).
+
+**REQ-0D78C1C262BB59D75B1A-R194-01.** The selected embedded binary MUST make explicit volatile mode and current live instance part of the result, with no claimed durability or runtime testkit import. Separately selected K1 branch MUST preserve the original Read and private point owner, never expose interim Get or scan result.
+
+**TEST-0D78C1C262BB59D75B1A-R194-01 (NotRun; verifies REQ-0D78C1C262BB59D75B1A-R194-01).** NotRun: LV1 durable-only request must refuse before provider opening; select G1-V separately, create items then insert (9007199254740993,12.30), read own exact row and normalize price to 12.3 under typed descriptor. Independently expect F/E after create 1/1 and after insert 2/1; reopen a fresh volatile instance, expect empty catalog and F0, old handle rejected. Verify real scoped owner receipts, no WAL/native provider/testkit call, and retirement accounting. K1 host candidate (NotRun): freeze original ratios namespace and K=1/3, publish newer 2/3 via a separately completed writer, execute authorized old-reader lookup under matching selector, obtain exact 1/3; wrong selected mode refuses before parser/provider and original End handled once. No broad combined profile.
+
+**Design handoff disposition:** D4 scoped documentary handoff for inherited G1-V host only; runtime NotRun.
+
+**Remaining gate:** Broader roles remain outside this scoped D4: Other durable and optional host branches must retain their independently selected profile-specific contracts; no wider runtime or backend selection. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion examples/embedded/src/main.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): SDL-K1-local; G1-V host. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md).
+
+**REQ-0D78C1C262BB59D75B1A-R195-01.** Preserve the approved role boundary for SDL-K1-local; G1-V host; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-0D78C1C262BB59D75B1A-R195-01 (NotRun; verifies REQ-0D78C1C262BB59D75B1A-R195-01).** RV195-APPROVAL-main.contract.md: verify this exact role against Rev194 scope membership SDL-K1-local; G1-V host; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

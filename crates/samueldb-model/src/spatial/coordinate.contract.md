@@ -3,8 +3,8 @@ document_id: "SDB-DOC-6B57D0B778CEEC7FC677"
 title: "Rust contract: crates/samueldb-model/src/spatial/coordinate.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/spatial/coordinate.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-6B57D0B778CEEC7FC677-813FFB0E44","REQ-6B57D0B778CEEC7FC677-6D2BA34116","REQ-6B57D0B778CEEC7FC677-R153-01","REQ-6B57D0B778CEEC7FC677-R153-02","REQ-6B57D0B778CEEC7FC677-R165-01"]
-test_ids: ["TEST-6B57D0B778CEEC7FC677-A2E94225D0","TEST-6B57D0B778CEEC7FC677-E3641F06A0","TEST-6B57D0B778CEEC7FC677-83E15902D6","TEST-6B57D0B778CEEC7FC677-R153-01","TEST-6B57D0B778CEEC7FC677-R153-02","TEST-6B57D0B778CEEC7FC677-R165-01"]
+requirement_ids: ["REQ-6B57D0B778CEEC7FC677-813FFB0E44","REQ-6B57D0B778CEEC7FC677-6D2BA34116","REQ-6B57D0B778CEEC7FC677-R153-01","REQ-6B57D0B778CEEC7FC677-R153-02","REQ-6B57D0B778CEEC7FC677-R165-01","REQ-6B57D0B778CEEC7FC677-R193-01","REQ-6B57D0B778CEEC7FC677-R195-01","REQ-6B57D0B778CEEC7FC677-R196-01"]
+test_ids: ["TEST-6B57D0B778CEEC7FC677-A2E94225D0","TEST-6B57D0B778CEEC7FC677-E3641F06A0","TEST-6B57D0B778CEEC7FC677-83E15902D6","TEST-6B57D0B778CEEC7FC677-R153-01","TEST-6B57D0B778CEEC7FC677-R153-02","TEST-6B57D0B778CEEC7FC677-R165-01","TEST-6B57D0B778CEEC7FC677-R193-01","TEST-6B57D0B778CEEC7FC677-R195-01","TEST-6B57D0B778CEEC7FC677-R196-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39"]
 prior_document_sha256: "18fa5f383e67edac43087b65f0fbc141bed807af73cd38d400a09a24be14ee24"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "59d4c2365504939d6541a601d086ec661d19db2dd4b8c9b74f4648f0526b62e3"
+prior_msds_document_sha256: "e27efbd3cb9f8acbcf00ee4d60caacf91bd6c9111cf23e1411fc93af2d370c17"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-6B57D0B778CEEC7FC677-813FFB0E44","REQ-6B57D0B778CEEC7FC677-6D2BA34116"],"dependency":["TEST-6B57D0B778CEEC7FC677-83E15902D6"],"verification":["TEST-6B57D0B778CEEC7FC677-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-6B57D0B778CEEC7FC677-R153-01","test":"TEST-6B57D0B778CEEC7FC677-R153-01","status":"NotRun"},{"requirement":"REQ-6B57D0B778CEEC7FC677-R153-02","test":"TEST-6B57D0B778CEEC7FC677-R153-02","status":"NotRun"},{"requirement":"REQ-6B57D0B778CEEC7FC677-R165-01","test":"TEST-6B57D0B778CEEC7FC677-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-6B57D0B778CEEC7FC677-R153-01","test":"TEST-6B57D0B778CEEC7FC677-R153-01","status":"NotRun"},{"requirement":"REQ-6B57D0B778CEEC7FC677-R153-02","test":"TEST-6B57D0B778CEEC7FC677-R153-02","status":"NotRun"},{"requirement":"REQ-6B57D0B778CEEC7FC677-R165-01","test":"TEST-6B57D0B778CEEC7FC677-R165-01","status":"NotRun"},{"requirement":"REQ-6B57D0B778CEEC7FC677-R193-01","test":"TEST-6B57D0B778CEEC7FC677-R193-01","status":"NotRun"},{"requirement":"REQ-6B57D0B778CEEC7FC677-R195-01","test":"TEST-6B57D0B778CEEC7FC677-R195-01","status":"NotRun"},{"requirement":"REQ-6B57D0B778CEEC7FC677-R196-01","test":"TEST-6B57D0B778CEEC7FC677-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Exact coordinate/CRS context and conversion qualification"}
+r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature."}
+approved_design_scopes: ["MODEL-SP1-box-pure: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-model/src/spatial/coordinate.rs
@@ -241,3 +244,54 @@ Controlling design references: [145-sdl-sp1-spatial-query-profile.md](../../../.
 **TEST-6B57D0B778CEEC7FC677-R165-01 (NotRun; verifies REQ-6B57D0B778CEEC7FC677-R165-01).** NotRun: Equal numeric pair under longitude-first and latitude-first profiles refuses implicit equivalence; original typed axes preserved.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Keep axis identity, numeric domain, unit/context and descriptor version with every normalized coordinate. Swapping axis names is not a valid conversion without an authority-defined mapping. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [F15.md](../../../../docs/implementation/features/F15.md) · [F16.md](../../../../docs/implementation/features/F16.md) · [F38.md](../../../../docs/implementation/features/F38.md) · [F39.md](../../../../docs/implementation/features/F39.md).
+
+**REQ-6B57D0B778CEEC7FC677-R193-01.** Keep axis identity, numeric domain, unit/context and descriptor version with every normalized coordinate; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-6B57D0B778CEEC7FC677-R193-01 (NotRun; verifies REQ-6B57D0B778CEEC7FC677-R193-01).** (1,2) in XY versus YX descriptors is incompatible absent declared conversion even though the pair has equal bytes.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Exact coordinate/CRS context and conversion qualification.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Check exact synthetic Integer domain, axis order/version, declared unit and planar space before comparator; no conversion or default CRS. The exact selected pure family scope, grant and no-provider constraints remain in the controlling governing document and manifest. No database runtime or source authority follows.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [146-sdl-sp1-predicates-order-and-absence.md](../../../../docs/implementation/146-sdl-sp1-predicates-order-and-absence.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [geometry.contract.md](geometry.contract.md) · [mod.contract.md](mod.contract.md).
+
+**REQ-6B57D0B778CEEC7FC677-R195-01.** This role MUST preserve the stated positive exact typed helper semantics and owner boundary, returning no partial semantic result or unqualified provider claim.
+
+**TEST-6B57D0B778CEEC7FC677-R195-01 (NotRun; verifies REQ-6B57D0B778CEEC7FC677-R195-01).** Same numeric pair under XY vs YX descriptor refuses comparison; exact matching coordinate context passes. Actual verification NotRun.
+
+**Design handoff disposition:** Narrow positive design candidate pending explicit scope approval; no runtime activation.
+
+**Remaining gate:** Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-model/src/spatial/coordinate.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): MODEL-SP1-box-pure. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-6B57D0B778CEEC7FC677-R196-01.** Preserve exact approved role crates/samueldb-model/src/spatial/coordinate.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-6B57D0B778CEEC7FC677-R196-01 (NotRun; verifies REQ-6B57D0B778CEEC7FC677-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-model/src/spatial/coordinate.contract.md membership and scope MODEL-SP1-box-pure with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

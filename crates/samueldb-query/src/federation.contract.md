@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1B8D24211CD4E1E45B15"
 title: "Rust contract: crates/samueldb-query/src/federation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/federation.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1B8D24211CD4E1E45B15-9E73E878F3","REQ-1B8D24211CD4E1E45B15-53D0C7ED15","REQ-1B8D24211CD4E1E45B15-R153-01","REQ-1B8D24211CD4E1E45B15-R153-02"]
-test_ids: ["TEST-1B8D24211CD4E1E45B15-2B1D6194EB","TEST-1B8D24211CD4E1E45B15-045C4D0ACB","TEST-1B8D24211CD4E1E45B15-65BCA1FC25","TEST-1B8D24211CD4E1E45B15-R153-01","TEST-1B8D24211CD4E1E45B15-R153-02"]
+requirement_ids: ["REQ-1B8D24211CD4E1E45B15-9E73E878F3","REQ-1B8D24211CD4E1E45B15-53D0C7ED15","REQ-1B8D24211CD4E1E45B15-R153-01","REQ-1B8D24211CD4E1E45B15-R153-02","REQ-1B8D24211CD4E1E45B15-R193-01","REQ-1B8D24211CD4E1E45B15-R197-01","REQ-1B8D24211CD4E1E45B15-R198-01"]
+test_ids: ["TEST-1B8D24211CD4E1E45B15-2B1D6194EB","TEST-1B8D24211CD4E1E45B15-045C4D0ACB","TEST-1B8D24211CD4E1E45B15-65BCA1FC25","TEST-1B8D24211CD4E1E45B15-R153-01","TEST-1B8D24211CD4E1E45B15-R153-02","TEST-1B8D24211CD4E1E45B15-R193-01","TEST-1B8D24211CD4E1E45B15-R197-01","TEST-1B8D24211CD4E1E45B15-R198-01"]
 referenced_requirement_ids: ["F62","P087"]
 prior_document_sha256: "5d70d1f1a42978dd979fde70710bf1d780a0efe988747aa402706897abb3ffa5"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "4865932cb6353fa0b6ddb4cc631376ec541ba4c250690100e5208ba2e4a7356d"
+prior_msds_document_sha256: "8b13f8f1ac9f0f5092162d27dacffda8857bccdc64cca0f505fecaabdf4566ba"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-1B8D24211CD4E1E45B15-9E73E878F3","REQ-1B8D24211CD4E1E45B15-53D0C7ED15"],"dependency":["TEST-1B8D24211CD4E1E45B15-65BCA1FC25"],"verification":["TEST-1B8D24211CD4E1E45B15-65BCA1FC25"]}}
-paired_requirement_tests: [{"requirement":"REQ-1B8D24211CD4E1E45B15-R153-01","test":"TEST-1B8D24211CD4E1E45B15-R153-01","status":"NotRun"},{"requirement":"REQ-1B8D24211CD4E1E45B15-R153-02","test":"TEST-1B8D24211CD4E1E45B15-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1B8D24211CD4E1E45B15-R153-01","test":"TEST-1B8D24211CD4E1E45B15-R153-01","status":"NotRun"},{"requirement":"REQ-1B8D24211CD4E1E45B15-R153-02","test":"TEST-1B8D24211CD4E1E45B15-R153-02","status":"NotRun"},{"requirement":"REQ-1B8D24211CD4E1E45B15-R193-01","test":"TEST-1B8D24211CD4E1E45B15-R193-01","status":"NotRun"},{"requirement":"REQ-1B8D24211CD4E1E45B15-R197-01","test":"TEST-1B8D24211CD4E1E45B15-R197-01","status":"NotRun"},{"requirement":"REQ-1B8D24211CD4E1E45B15-R198-01","test":"TEST-1B8D24211CD4E1E45B15-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"P087 endpoint/source equivalence, scoped remote read and coverage qualification"}
+r197_review: {"disposition":"Positive exact narrowly scoped private design candidate, not live authority or build evidence","remaining_gate":"Owner approval of exact QUERY-FED1-observation-fixture private positive typed fixture role; Actual trusted connector, egress/identity/policy, remote capability/predicate coverage proof, transport/page digest authentication and global/live result release remain held; never claim connector bytes alone prove coverage. Actual source/build/runtime NotRun."}
+approved_design_scopes: ["QUERY-FED1-observation-fixture: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-query/src/federation.rs
@@ -228,3 +231,58 @@ Qualified read-only federation only, no endpoint registration or distributed com
 **Open before D4:** Provider trust, egress and snapshot evidence remain unexecuted.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Bind each pushed predicate/projection to source capability and equivalence evidence; remote filter cannot remove local required policy evaluation. Track original requested source coverage separately from received row count. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [query.md](../../../docs/implementation/crates/query.md) · [247-p087-federated-predicate-pushdown.md](../../../docs/implementation/247-p087-federated-predicate-pushdown.md) · [26-universality-work-packages.md](../../../docs/implementation/26-universality-work-packages.md) · [F62.md](../../../docs/implementation/features/F62.md) · [RUST-CONTRACT-INDEX.md](../../../docs/implementation/RUST-CONTRACT-INDEX.md).
+
+**REQ-1B8D24211CD4E1E45B15-R193-01.** Bind each pushed predicate/projection to source capability and equivalence evidence; remote filter cannot remove local required policy evaluation; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-1B8D24211CD4E1E45B15-R193-01 (NotRun; verifies REQ-1B8D24211CD4E1E45B15-R193-01).** Remote reports 0 rows without complete source coverage; no complete successful federation result. Unknown egress permission results in zero dispatch.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** P087 endpoint/source equivalence, scoped remote read and coverage qualification.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+QUERY-FED1-observation-fixture: Own exact frozen source observation/page-chain validation against complete independent synthetic key inventory and current fixture use mapping. Verify all sources, then strict local scalar predicate/projection, preserve per-source labeling and occurrences. No actual connector/credential/egress or global commitment.
+
+This narrow positive role is a real deterministic private typed operation on an admitted complete synthetic fixture; not mocked EnginePort, actual network, history archive, live source, provider proof, policy grant, clock, receipt or publicly authorized database result. Fixture authority freezes expected identity/type/use context independently of arrived material. Hold original input immutable until complete semantic result or refusal; use original admitted Resource-owned grant, RetainedTicket and ChargedBuffer for exact logical backing, checked host conversions only after extent admission, measured fallible allocation, prepay output/copy/scratch and exact comparison/numeric limb work. No implicit fallback, partial success, provider activation, I/O or secret disclosure. Candidate/result remains fixture-owned and local. Actual implementation, selected build graph and runtime NotRun; live authority independently held.
+
+Controlling exact interface and algorithm is the governing profile above; existing broader runtime gates unchanged.
+
+Controlling design references: [query.md](../../../docs/implementation/crates/query.md) · [247-p087-federated-predicate-pushdown.md](../../../docs/implementation/247-p087-federated-predicate-pushdown.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md) · [361-r053-query-implementation-handoff.md](../../../docs/implementation/361-r053-query-implementation-handoff.md) · [foreign_source.contract.md](../../samueldb-client/src/foreign_source.contract.md) · [310-client-stream-and-telemetry-reconciliation.md](../../../docs/implementation/310-client-stream-and-telemetry-reconciliation.md) · [distributed.contract.md](execution/distributed.contract.md).
+
+**REQ-1B8D24211CD4E1E45B15-R197-01.** This federation MUST produce the exact complete private typed operation result only after independent expected context/input coverage and ownership check.
+
+**TEST-1B8D24211CD4E1E45B15-R197-01 (NotRun; verifies REQ-1B8D24211CD4E1E45B15-R197-01).** A Text values "A","a" under exact predicate picks only "A"; B valid empty terminal represented as verified fixture-empty. Missing B marker, wrong cut or page predecessor refuses. Matching B row adds second equal projected occurrence; per-source cut labels remain distinct. Actual implementation acceptance NotRun.
+
+**Design handoff disposition:** Positive exact narrowly scoped private design candidate, not live authority or build evidence.
+
+**Remaining gate:** Owner approval of exact QUERY-FED1-observation-fixture private positive typed fixture role; Actual trusted connector, egress/identity/policy, remote capability/predicate coverage proof, transport/page digest authentication and global/live result release remain held; never claim connector bytes alone prove coverage. Actual source/build/runtime NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion crates/samueldb-query/src/federation.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): QUERY-FED1-observation-fixture. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [query.md](../../../docs/implementation/crates/query.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-1B8D24211CD4E1E45B15-R198-01.** Preserve exact approved role crates/samueldb-query/src/federation.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-1B8D24211CD4E1E45B15-R198-01 (NotRun; verifies REQ-1B8D24211CD4E1E45B15-R198-01).** RV198-APPROVAL: compare exact crates/samueldb-query/src/federation.contract.md membership and scope QUERY-FED1-observation-fixture with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

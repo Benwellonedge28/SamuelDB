@@ -3,8 +3,8 @@ document_id: "SDB-DOC-0F1B40D4883113417B8B"
 title: "Rust contract: crates/samueldb-numeric/src/precision.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 148
+revision: 3
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/precision.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-0F1B40D4883113417B8B-813FFB0E44","REQ-0F1B40D4883113417B8B-6D2BA34116","REQ-0F1B40D4883113417B8B-R148-01","REQ-0F1B40D4883113417B8B-R148-02"]
-test_ids: ["TEST-0F1B40D4883113417B8B-A2E94225D0","TEST-0F1B40D4883113417B8B-5C3208C2F6","TEST-0F1B40D4883113417B8B-D309996E76","TEST-0F1B40D4883113417B8B-R148-01","TEST-0F1B40D4883113417B8B-R148-02"]
+requirement_ids: ["REQ-0F1B40D4883113417B8B-813FFB0E44","REQ-0F1B40D4883113417B8B-6D2BA34116","REQ-0F1B40D4883113417B8B-R148-01","REQ-0F1B40D4883113417B8B-R148-02","REQ-0F1B40D4883113417B8B-R194-01"]
+test_ids: ["TEST-0F1B40D4883113417B8B-A2E94225D0","TEST-0F1B40D4883113417B8B-5C3208C2F6","TEST-0F1B40D4883113417B8B-D309996E76","TEST-0F1B40D4883113417B8B-R148-01","TEST-0F1B40D4883113417B8B-R148-02","TEST-0F1B40D4883113417B8B-R194-01"]
 referenced_requirement_ids: ["F05","F06","F07","F44","P003"]
 prior_document_sha256: "3ce2be6d25c03fd26307d184713aac305e0c77682abda2b9a2907c1416548126"
 source_revision: "Rev145"
-coverage_status: "R148 scoped semantic clarification; D4 review pending"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "fe910454cc04395ea0e5541ea1771403cae6f621e107b005b12e5012d789c91e"
-paired_requirement_tests: [{"requirement":"REQ-0F1B40D4883113417B8B-R148-01","test":"TEST-0F1B40D4883113417B8B-R148-01","status":"NotRun"},{"requirement":"REQ-0F1B40D4883113417B8B-R148-02","test":"TEST-0F1B40D4883113417B8B-R148-02","status":"NotRun"}]
+prior_msds_document_sha256: "5230a072a1378674f4051bc9b303e844429e53b281b2495b1465f91ebe7a24db"
+paired_requirement_tests: [{"requirement":"REQ-0F1B40D4883113417B8B-R148-01","test":"TEST-0F1B40D4883113417B8B-R148-01","status":"NotRun"},{"requirement":"REQ-0F1B40D4883113417B8B-R148-02","test":"TEST-0F1B40D4883113417B8B-R148-02","status":"NotRun"},{"requirement":"REQ-0F1B40D4883113417B8B-R194-01","test":"TEST-0F1B40D4883113417B8B-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 ---
 
 # Rust contract: crates/samueldb-numeric/src/precision.rs
@@ -210,3 +211,22 @@ Policy selection comes from upper caller, resource caps from existing owner. No 
 **Open before D4:** Confirm exact context/edition representation and P003 support matrix; external precision and compatibility choices need profile review.
 
 **Revision history:** R148 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 194 — Scoped design closure
+
+Three mutually exclusive, separately proposed native mathematical cells: RND-Q1 (private quotient decision), CRAT-LOCAL1 (Numeric-local exact complex rational), IRAT-LOCAL1 (Numeric-local finite rational intervals). No public extension of Types, Query, SDL, SQL, CV1, AP1, persistent storage or default G1-V. Reuse existing private canonical BigInt/BigRational and resource/error-owned types; no foreign FFI, no new file, dependency, provider, code string or wire tag. Owner approval is required for each candidate. Build/runtime NotRun.
+
+RND-Q1 receives an explicit admitted five-case mode; mode selection belongs to outer caller and this scope does not select exponent, radix, presentation scale, rounded output type or flags envelope. Internal helper yields Boolean increment/inexact pair only. Exact decimal conversion remains exact and on NonTerminating/Inexact refuses; no fallback into this leaf. A later separately admitted rounded operation may consume the private decision only after defining its own output and precision bounds; a local decision is not quantization qualification.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [rounding.contract.md](rounding.contract.md) · [conversion.contract.md](conversion.contract.md) · [05-numeric-algorithms.md](../../../docs/implementation/05-numeric-algorithms.md).
+
+**REQ-0F1B40D4883113417B8B-R194-01.** No precision context, missing mode, decimal scale or refused exact cast may be synthesized from an RND-Q1 decision.
+
+**TEST-0F1B40D4883113417B8B-R194-01 (NotRun; verifies REQ-0F1B40D4883113417B8B-R194-01).** Exact 1/3→Decimal remains NonTerminating in G1-V; explicit local q=2,r=1,d=2 HalfEven gives (false,true) but no Decimal(2,0) or rounded flags/publication.
+
+**Design handoff disposition:** D4 candidate within exact named Numeric-local scope; owner approval pending.
+
+**Remaining gate:** Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

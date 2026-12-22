@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3B522742CF369F53A8FA"
 title: "Contract: crates/languages/samueldb-sdl/src/lowering.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 169
+revision: 8
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-sdl/src/lowering.rs"
@@ -15,17 +15,18 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3B522742CF369F53A8FA-7F3E86DD5E","REQ-3B522742CF369F53A8FA-R153-01","REQ-3B522742CF369F53A8FA-R153-02","REQ-3B522742CF369F53A8FA-R165-01","REQ-3B522742CF369F53A8FA-R167-01","REQ-3B522742CF369F53A8FA-R168-01","REQ-3B522742CF369F53A8FA-R169-01"]
-test_ids: ["TEST-3B522742CF369F53A8FA-822A5B4516","TEST-3B522742CF369F53A8FA-CA0B7888D9","TEST-3B522742CF369F53A8FA-9F9797D6C9","TEST-3B522742CF369F53A8FA-R153-01","TEST-3B522742CF369F53A8FA-R153-02","TEST-3B522742CF369F53A8FA-R165-01","TEST-3B522742CF369F53A8FA-R167-01","TEST-3B522742CF369F53A8FA-R168-01","TEST-3B522742CF369F53A8FA-R169-01"]
+requirement_ids: ["REQ-3B522742CF369F53A8FA-7F3E86DD5E","REQ-3B522742CF369F53A8FA-R153-01","REQ-3B522742CF369F53A8FA-R153-02","REQ-3B522742CF369F53A8FA-R165-01","REQ-3B522742CF369F53A8FA-R167-01","REQ-3B522742CF369F53A8FA-R168-01","REQ-3B522742CF369F53A8FA-R169-01","REQ-3B522742CF369F53A8FA-R194-01"]
+test_ids: ["TEST-3B522742CF369F53A8FA-822A5B4516","TEST-3B522742CF369F53A8FA-CA0B7888D9","TEST-3B522742CF369F53A8FA-9F9797D6C9","TEST-3B522742CF369F53A8FA-R153-01","TEST-3B522742CF369F53A8FA-R153-02","TEST-3B522742CF369F53A8FA-R165-01","TEST-3B522742CF369F53A8FA-R167-01","TEST-3B522742CF369F53A8FA-R168-01","TEST-3B522742CF369F53A8FA-R169-01","TEST-3B522742CF369F53A8FA-R194-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "effb8aa529f25a1827b20c0469cb4e79aaa2d16a84271676980017b53ef1b86d"
 source_revision: "Rev145"
-coverage_status: "R169 SDL-Q0 scoped handoff and independent SQL-J1 boundaries; actual runtime NotRun"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "bfc854656966ca91422d6eec252258be8f9d26bd9e68dc7916e583dc88018e15"
+prior_msds_document_sha256: "bb2645d69e3fa5e893dcdc33df06c011059c0cacc47ec4232d57c0779127f686"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-3B522742CF369F53A8FA-7F3E86DD5E","TEST-3B522742CF369F53A8FA-822A5B4516"],"dependency":["TEST-3B522742CF369F53A8FA-9F9797D6C9"],"verification":["TEST-3B522742CF369F53A8FA-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-3B522742CF369F53A8FA-R153-01","test":"TEST-3B522742CF369F53A8FA-R153-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R153-02","test":"TEST-3B522742CF369F53A8FA-R153-02","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R165-01","test":"TEST-3B522742CF369F53A8FA-R165-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R167-01","test":"TEST-3B522742CF369F53A8FA-R167-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R168-01","test":"TEST-3B522742CF369F53A8FA-R168-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R169-01","test":"TEST-3B522742CF369F53A8FA-R169-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3B522742CF369F53A8FA-R153-01","test":"TEST-3B522742CF369F53A8FA-R153-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R153-02","test":"TEST-3B522742CF369F53A8FA-R153-02","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R165-01","test":"TEST-3B522742CF369F53A8FA-R165-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R167-01","test":"TEST-3B522742CF369F53A8FA-R167-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R168-01","test":"TEST-3B522742CF369F53A8FA-R168-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R169-01","test":"TEST-3B522742CF369F53A8FA-R169-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R194-01","test":"TEST-3B522742CF369F53A8FA-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 ---
 
 # Contract: crates/languages/samueldb-sdl/src/lowering.rs
@@ -271,3 +272,20 @@ Controlling design references: [106-sdl0-grammar-and-type-rules.md](../../../../
 **TEST-3B522742CF369F53A8FA-R169-01 (NotRun; verifies REQ-3B522742CF369F53A8FA-R169-01).** NotRun: Predicate $A = $a OR NOT ($A = $b) assigns A=1,a=2,b=3 and records repeated A origin; reorder supplied map lexically and assert ordinals unchanged. Introduce duplicate supplied A or stale mapped cut: refuse before scan.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 194 — Scoped design closure
+
+Lower complete K1 AST to inert PointKV, preserve exact source spans and key lexeme; no parameter binding, numeric coercion or native request.
+
+Controlling design references: [sdl.md](../../../../docs/implementation/crates/sdl.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [key_lookup.contract.md](parser/key_lookup.contract.md) · [lookup.contract.md](../../samueldb-language-api/src/surface/lookup.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md).
+
+**REQ-3B522742CF369F53A8FA-R194-01.** The selected K1 role MUST enforce the stated boundary without authorizing wider execution or duplicate owner release.
+
+**TEST-3B522742CF369F53A8FA-R194-01 (NotRun; verifies REQ-3B522742CF369F53A8FA-R194-01).** INT "-0" remains tagged lexeme until exact owner normalizes; parameter $A remains unresolved.
+
+**Design handoff disposition:** SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure.
+
+**Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

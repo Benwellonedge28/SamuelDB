@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EFC1556AA3775BE5EC49"
 title: "Rust contract: crates/samueldb-numeric/src/symbolic.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 148
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/symbolic.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-EFC1556AA3775BE5EC49-9E73E878F3","REQ-EFC1556AA3775BE5EC49-53D0C7ED15","REQ-EFC1556AA3775BE5EC49-R148-01","REQ-EFC1556AA3775BE5EC49-R148-02"]
-test_ids: ["TEST-EFC1556AA3775BE5EC49-2B1D6194EB","TEST-EFC1556AA3775BE5EC49-34388968DE","TEST-EFC1556AA3775BE5EC49-AB7845C4C1","TEST-EFC1556AA3775BE5EC49-R148-01","TEST-EFC1556AA3775BE5EC49-R148-02"]
+requirement_ids: ["REQ-EFC1556AA3775BE5EC49-9E73E878F3","REQ-EFC1556AA3775BE5EC49-53D0C7ED15","REQ-EFC1556AA3775BE5EC49-R148-01","REQ-EFC1556AA3775BE5EC49-R148-02","REQ-EFC1556AA3775BE5EC49-R193-01","REQ-EFC1556AA3775BE5EC49-R195-01","REQ-EFC1556AA3775BE5EC49-R196-01"]
+test_ids: ["TEST-EFC1556AA3775BE5EC49-2B1D6194EB","TEST-EFC1556AA3775BE5EC49-34388968DE","TEST-EFC1556AA3775BE5EC49-AB7845C4C1","TEST-EFC1556AA3775BE5EC49-R148-01","TEST-EFC1556AA3775BE5EC49-R148-02","TEST-EFC1556AA3775BE5EC49-R193-01","TEST-EFC1556AA3775BE5EC49-R195-01","TEST-EFC1556AA3775BE5EC49-R196-01"]
 referenced_requirement_ids: ["F45","P005","P006","P099"]
 prior_document_sha256: "c0edb36edb4eacf14741c7665e7162bcdcca53fc1015ad23fc3409ff68f123c2"
 source_revision: "Rev145"
-coverage_status: "R148 scoped semantic clarification; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "f6b97093fde4de3bd982dea45281b7b1674443a657baf74fcad63d0b0a9fb4c1"
-paired_requirement_tests: [{"requirement":"REQ-EFC1556AA3775BE5EC49-R148-01","test":"TEST-EFC1556AA3775BE5EC49-R148-01","status":"NotRun"},{"requirement":"REQ-EFC1556AA3775BE5EC49-R148-02","test":"TEST-EFC1556AA3775BE5EC49-R148-02","status":"NotRun"}]
+prior_msds_document_sha256: "a107d400cc85e7c0aa8a94d0244526742ac221de59b50d739c297c29bab8baf7"
+paired_requirement_tests: [{"requirement":"REQ-EFC1556AA3775BE5EC49-R148-01","test":"TEST-EFC1556AA3775BE5EC49-R148-01","status":"NotRun"},{"requirement":"REQ-EFC1556AA3775BE5EC49-R148-02","test":"TEST-EFC1556AA3775BE5EC49-R148-02","status":"NotRun"},{"requirement":"REQ-EFC1556AA3775BE5EC49-R193-01","test":"TEST-EFC1556AA3775BE5EC49-R193-01","status":"NotRun"},{"requirement":"REQ-EFC1556AA3775BE5EC49-R195-01","test":"TEST-EFC1556AA3775BE5EC49-R195-01","status":"NotRun"},{"requirement":"REQ-EFC1556AA3775BE5EC49-R196-01","test":"TEST-EFC1556AA3775BE5EC49-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Select exact rewrite registry/canonical comparator, inert graph descriptor and evaluation isolation; no execution activation."}
+r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
+approved_design_scopes: ["DAG-AD-LOCAL1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-numeric/src/symbolic.rs
@@ -214,3 +217,60 @@ Not G1-V. Structural semantic rules belong to supplied registered profile; seria
 **Open before D4:** P005 rule registration, canonical-byte comparator and independently verified rewrite idempotency, resource accounting and forward compatibility remain pending.
 
 **Revision history:** R148 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Validate the entire supplied DAG before rewriting; traversal maintains explicit visiting/finished states under a charged stack, each edge checked against arity/type and registry. A shared finished child may be traversed once for validation, but each incoming operand edge remains present. Canonicalize bottom-up under the approved rewrite edition; compare canonical structural operands only where the qualified rule permits sorting. Any unavailable proof or exhausted comparison prevents completed graph publication.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [231-p005-symbolic-canonicalization.md](../../../docs/implementation/231-p005-symbolic-canonicalization.md) · [05-numeric-algorithms.md](../../../docs/implementation/05-numeric-algorithms.md) · [308-numeric-error-and-scale-reconciliation.md](../../../docs/implementation/308-numeric-error-and-scale-reconciliation.md).
+
+**REQ-EFC1556AA3775BE5EC49-R193-01.** DAG validation MUST distinguish a backedge to a visiting node from reuse of a finished child and preserve repeated edges in canonicalization.
+
+**TEST-EFC1556AA3775BE5EC49-R193-01 (NotRun; verifies REQ-EFC1556AA3775BE5EC49-R193-01).** Graph root Add points twice to the same leaf x (valid shared DAG; multiplicity two). A backedge from x to root is invalid; no partial canonical graph. A budget failure when comparing Add operands cannot be represented by equal ordering.
+
+**Design handoff disposition:** Substantive design amendment; scoped D4 pending.
+
+**Remaining qualification gate:** Select exact rewrite registry/canonical comparator, inert graph descriptor and evaluation isolation; no execution activation..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+**DAG-AD-LOCAL1** selector numeric-dag-ad-local1 selects only symbolic.rs and expression.rs in addition to exact owner modules. Private graph input is an immutable finite Vec<Node> with root index and caller-admitted stable symbol environment; Node=Literal(canonical Rational)|Symbol(nonzero stable 16-byte fixture identifier)|Add|Subtract|Multiply|Divide with exactly two ordered child indices. Duplicate symbol IDs in declared binding environment invalid; all references use the same authenticated local fixture source/edition. This scope implements inert canonicalization and exact forward AD, no parser, registry installation, externally callable functions, persistent digest or wire profile. Internal symbolic canonicalization: validate complete graph node types/arity/reference extents incl unreachable nodes; DFS colour states white/gray/black with explicit charged stack, reject any gray edge, black reuse allowed; root traversal follows child order. All nodes must be reachable from root in this private graph (reject otherwise), so unreachable payload never survives. Bottom-up normalize leaves. For exact Add/Multiply, flatten child node of same opcode into complete ordered operand list with edge multiplicity only if the entire parent subtree is total in this restricted rational domain; any unevaluated Divide makes that subtree conservatively non-total, keep all original parent operand ordering and do not flatten/sort. Subtract/Divide preserve ordered pair. Fold literal-only nodes with exact scalar arithmetic; zero-divide remains inert operator, no domain masking; resource refusal aborts entire canonicalization, not optional fold. Never simplify x/x or 0*x by erasing potentially failing subtree. Private structural comparator uses exact canonical tree key bytes: node tag L=00,S=01,A=02,SUB=03,M=04,D=05; literal payload = canonical signed numerator and positive denominator. Integer key = sign tag zero=0,pos=1,neg=2 plus minimal unsigned LEB128 magnitude-byte length and shortest big-endian unsigned magnitude bytes, zero length only for zero magnitude. Symbol key tag 01 followed by full 16 bytes. Operator key = tag plus minimal ULEB128 child cardinality and sequence of each minimal ULEB128 child-key byte extent followed by exact complete child key, using checked finite size arithmetic. Key bytes local ephemeral ordering only, no public serialization/tag assignment/digest claim; can refuse under actual charge for expansion. Build children before sorting; use stable exact byte lexicographic compare, no comparator callback or hash-only dedupe. For eligible flattened sorted operator, preserve child multiplicity; fold entire literal-only group by exact serial op under grant. Rebuild unique postorder node records by traversing normalized root left-to-right, append child records before parent, deduplicate only by full equal structural key; reference positions canonical. Internally allow n-ary Add/Mul in output; other nodes remain binary. Recanonicalizing canonical internal n-ary structure under same rules/edition produces identical keys and postorder. Canonicalization stage is pure data transformation, not evaluation authorization; no dynamic callback, no numeric total order of expressions.
+
+The canonical output admission branch recognizes n-ary Add/Multiply with at least two children in this private edition; it validates whole graph and applies the same exact totality, fold, flatten, sort and dedupe rules. Other operators remain binary. Canonicalization never supplies AD binding authority.
+
+Use existing x86_64-unknown-linux-gnu, edition2021, default-off g1-v Numeric baseline 13 source roles (arithmetic, bigdecimal, bigint, bigrational, comparison, conversion, digit_count, formatting, lib, limb, parsing, precision, sign) plus only listed existing optional leaves for this candidate, all other optional siblings cfg-excluded. Numeric→Resource, Numeric→Error; Resource→Error; Error→none, all existing g1-v dependency profiles defaults disabled; no build/dev/proc-macro/external edges or new targets. Resource 8 roles accounting, admission, backpressure (synchronous complete-page only), budget, estimate, lib, reservation, usage; Error 7 diagnostic, error, error_category, error_code, error_context, lib, result. Actual graph and runtime NotRun. Candidate selector defaults off and is mutually exclusive with other optional Numeric cells; selecting a shared leaf privately inside this candidate does not enable a prior approved selector or broaden another cell.
+
+The local typed operation uses the currently admitted RequestGrant and existing G1vError/resource owners. Validate controlling scope/profile and current clock/stop/grant in the documented native priority before inspecting admitted payload; return only the disposition reached on charged observations. Proved malformed domain uses InvalidValue; unsupported selected operation/profile Unsupported; exact scalar nontermination/inexact as existing; a missed inspection or allocation/work hold is ResourceExhausted, never a guessed semantic result. Native checked counters and fallible Vec/limb backing use exact measured capacity with original RetainedTicket and ChargedBuffer; every independently retained copy has its own held charge. Keep all intermediates and outputs private; peak accounting includes simultaneous live backing, checked before each acquisition. Dispose scratch before refund and retain unresolved custody if disposal unconfirmed. Hold no effectful locks across compute or cleanup; final local transfer rechecks admission and stop, transfers one complete owned result, with no partial publication or inference of database commit. Do not use native float, hidden allocation, infallible allocating Clone, unchecked code, fixed mathematical limits, or provider callbacks. No persistent/external format selected.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [lib.contract.md](lib.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [05-numeric-algorithms.md](../../../docs/implementation/05-numeric-algorithms.md) · [86-g1v-exact-numeric-kernels.md](../../../docs/implementation/86-g1v-exact-numeric-kernels.md) · [reservation.contract.md](../../samueldb-resource/src/reservation.contract.md) · [231-p005-symbolic-canonicalization.md](../../../docs/implementation/231-p005-symbolic-canonicalization.md) · [232-p006-exact-forward-ad.md](../../../docs/implementation/232-p006-exact-forward-ad.md) · [expression.contract.md](expression.contract.md).
+
+**REQ-EFC1556AA3775BE5EC49-R195-01.** Local symbolic canonicalization MUST validate and fully canonicalize an admitted pure graph using exact structural bytes and deterministic postorder without changing mathematical edge multiplicity or suppressing domain failure.
+
+**TEST-EFC1556AA3775BE5EC49-R195-01 (NotRun; verifies REQ-EFC1556AA3775BE5EC49-R195-01).** DAG01: x+y and y+x same canonical bytes, x+x two edges, x−y distinct; x/x preserved; 0*(1/0) not erased; self-backedge refuses. Recanonicalizing local output idempotent; insufficient structural comparison or fold work withholds graph. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate scoped as specified; owner approval pending.
+
+**Remaining gate:** Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-numeric/src/symbolic.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): DAG-AD-LOCAL1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-EFC1556AA3775BE5EC49-R196-01.** Preserve exact approved role crates/samueldb-numeric/src/symbolic.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-EFC1556AA3775BE5EC49-R196-01 (NotRun; verifies REQ-EFC1556AA3775BE5EC49-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-numeric/src/symbolic.contract.md membership and scope DAG-AD-LOCAL1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

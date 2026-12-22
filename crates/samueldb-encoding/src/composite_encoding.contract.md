@@ -3,8 +3,8 @@ document_id: "SDB-DOC-DDB54EB619CB2D44DDDD"
 title: "Rust contract: crates/samueldb-encoding/src/composite_encoding.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 160
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/composite_encoding.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-DDB54EB619CB2D44DDDD-813FFB0E44","REQ-DDB54EB619CB2D44DDDD-6D2BA34116","REQ-DDB54EB619CB2D44DDDD-R148-01","REQ-DDB54EB619CB2D44DDDD-R148-02","REQ-DDB54EB619CB2D44DDDD-R155-01","REQ-DDB54EB619CB2D44DDDD-R158-01","REQ-DDB54EB619CB2D44DDDD-R160-01"]
-test_ids: ["TEST-DDB54EB619CB2D44DDDD-A2E94225D0","TEST-DDB54EB619CB2D44DDDD-BD8C88C062","TEST-DDB54EB619CB2D44DDDD-3C46EDE415","TEST-DDB54EB619CB2D44DDDD-R148-01","TEST-DDB54EB619CB2D44DDDD-R148-02","TEST-DDB54EB619CB2D44DDDD-R155-01","TEST-DDB54EB619CB2D44DDDD-R158-01","TEST-DDB54EB619CB2D44DDDD-R160-01"]
+requirement_ids: ["REQ-DDB54EB619CB2D44DDDD-813FFB0E44","REQ-DDB54EB619CB2D44DDDD-6D2BA34116","REQ-DDB54EB619CB2D44DDDD-R148-01","REQ-DDB54EB619CB2D44DDDD-R148-02","REQ-DDB54EB619CB2D44DDDD-R155-01","REQ-DDB54EB619CB2D44DDDD-R158-01","REQ-DDB54EB619CB2D44DDDD-R160-01","REQ-DDB54EB619CB2D44DDDD-R196-01"]
+test_ids: ["TEST-DDB54EB619CB2D44DDDD-A2E94225D0","TEST-DDB54EB619CB2D44DDDD-BD8C88C062","TEST-DDB54EB619CB2D44DDDD-3C46EDE415","TEST-DDB54EB619CB2D44DDDD-R148-01","TEST-DDB54EB619CB2D44DDDD-R148-02","TEST-DDB54EB619CB2D44DDDD-R155-01","TEST-DDB54EB619CB2D44DDDD-R158-01","TEST-DDB54EB619CB2D44DDDD-R160-01","TEST-DDB54EB619CB2D44DDDD-R196-01"]
 referenced_requirement_ids: ["F08","F09","F61","F64"]
 prior_document_sha256: "9f12a0b0839165bff48cdcb684c50c037aec182cf3748c1bdcfbcb5fc4b78709"
 source_revision: "Rev145"
-coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "51179796b38446e44c5ed06d10ae5c7180ed9103cb3fa27d00eb1abc79e2b2d1"
-paired_requirement_tests: [{"requirement":"REQ-DDB54EB619CB2D44DDDD-R148-01","test":"TEST-DDB54EB619CB2D44DDDD-R148-01","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R148-02","test":"TEST-DDB54EB619CB2D44DDDD-R148-02","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R155-01","test":"TEST-DDB54EB619CB2D44DDDD-R155-01","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R158-01","test":"TEST-DDB54EB619CB2D44DDDD-R158-01","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R160-01","test":"TEST-DDB54EB619CB2D44DDDD-R160-01","status":"NotRun"}]
+prior_msds_document_sha256: "1dca0e8308f2e6d826f940855b5aab3662bdc983d35b425bfad3593f005661b0"
+paired_requirement_tests: [{"requirement":"REQ-DDB54EB619CB2D44DDDD-R148-01","test":"TEST-DDB54EB619CB2D44DDDD-R148-01","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R148-02","test":"TEST-DDB54EB619CB2D44DDDD-R148-02","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R155-01","test":"TEST-DDB54EB619CB2D44DDDD-R155-01","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R158-01","test":"TEST-DDB54EB619CB2D44DDDD-R158-01","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R160-01","test":"TEST-DDB54EB619CB2D44DDDD-R160-01","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R196-01","test":"TEST-DDB54EB619CB2D44DDDD-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 ---
 
 # Rust contract: crates/samueldb-encoding/src/composite_encoding.rs
@@ -257,3 +258,20 @@ Controlling design references: [65-wal-payload-and-chain-encoding.md](../../../d
 **TEST-DDB54EB619CB2D44DDDD-R160-01 (NotRun; verifies REQ-DDB54EB619CB2D44DDDD-R160-01).** NotRun: Attempt to insert a 0x0016 metadata body as a new typed-row value; Unsupported without creating reservation, publish or data outcome.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+New narrow cv1-hello-map0-reference Encoding structural profile: exactly outer tag09 map of canonical tag06 keys sorted raw UTF-8 unique. Each value is Text tag06, bounded nonnegative canonical metadata Integer tag03 or tag08 homogeneous primitive sequence of those same kinds. Empty sequence may be either shape until consumer schema check. Validate all child frames with shortest ULEB128 and enclosing exact extent, complete map pair (no odd key), key sort/duplicate, every leaf structurally valid. Use forward span cursor, remaining extents checked, no recursion or allocation, no field name semantics; retain original immutable borrow. MapView exposes checked re-iterable views, each pass independently metered; downstream Protocol owns semantic field widths/list and present mask. Generic maps, nested maps, arbitrary nested sequences, unknown tags, Extensions, D1 records, profile fallback prohibited in this cell. Encoder accepts immutable ordered unique text-key descriptors with metadata primitive or shallow homogeneous primitive sequence value; validate and size first, then fixed private scratch fill upon complete grant. No field registry in Encoding. Exact structural helper covers metadata UInt up to u32 (selected schema carrier, not wider CV1 product numeric limit).
+
+Controlling design references: [encoding.md](../../../docs/implementation/crates/encoding.md) · [22-canonical-value-profile-draft.md](../../../docs/design/22-canonical-value-profile-draft.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md) · [decoder.contract.md](decoder.contract.md) · [encoder.contract.md](encoder.contract.md) · [composite_encoding.contract.md](composite_encoding.contract.md) · [validation.contract.md](validation.contract.md) · [canonical.contract.md](canonical.contract.md) · [numeric_encoding.contract.md](numeric_encoding.contract.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md) · [20-format-and-wire-registries.md](../../../docs/implementation/20-format-and-wire-registries.md).
+
+**REQ-DDB54EB619CB2D44DDDD-R196-01.** Encoding composite helper MUST validate and write exact canonical ordered metadata-map/shallow-sequence structure from original bounded spans without importing Protocol or allowing generic map activation.
+
+**TEST-DDB54EB619CB2D44DDDD-R196-01 (NotRun; verifies REQ-DDB54EB619CB2D44DDDD-R196-01).** HC0-01 exact hex roundtrip via owner map helper; HC0-03 duplicate/reversed key, odd map pair, mixed/unsupported sequence or malformed trailing child rejected; no allocation.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation.
+
+**Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

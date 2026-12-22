@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A6B3C9B519B3079D835A"
 title: "Rust contract: crates/samueldb-model/src/graph/traversal.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 165
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/graph/traversal.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A6B3C9B519B3079D835A-F7DBDA700C","REQ-A6B3C9B519B3079D835A-DBDCF8E3CB","REQ-A6B3C9B519B3079D835A-R152-01","REQ-A6B3C9B519B3079D835A-R152-02","REQ-A6B3C9B519B3079D835A-R165-01"]
-test_ids: ["TEST-A6B3C9B519B3079D835A-14F7D18269","TEST-A6B3C9B519B3079D835A-DC9504B2F7","TEST-A6B3C9B519B3079D835A-B42D054B72","TEST-A6B3C9B519B3079D835A-R152-01","TEST-A6B3C9B519B3079D835A-R152-02","TEST-A6B3C9B519B3079D835A-R165-01"]
+requirement_ids: ["REQ-A6B3C9B519B3079D835A-F7DBDA700C","REQ-A6B3C9B519B3079D835A-DBDCF8E3CB","REQ-A6B3C9B519B3079D835A-R152-01","REQ-A6B3C9B519B3079D835A-R152-02","REQ-A6B3C9B519B3079D835A-R165-01","REQ-A6B3C9B519B3079D835A-R193-01","REQ-A6B3C9B519B3079D835A-R195-01","REQ-A6B3C9B519B3079D835A-R196-01","REQ-A6B3C9B519B3079D835A-R196-02"]
+test_ids: ["TEST-A6B3C9B519B3079D835A-14F7D18269","TEST-A6B3C9B519B3079D835A-DC9504B2F7","TEST-A6B3C9B519B3079D835A-B42D054B72","TEST-A6B3C9B519B3079D835A-R152-01","TEST-A6B3C9B519B3079D835A-R152-02","TEST-A6B3C9B519B3079D835A-R165-01","TEST-A6B3C9B519B3079D835A-R193-01","TEST-A6B3C9B519B3079D835A-R195-01","TEST-A6B3C9B519B3079D835A-R196-01","TEST-A6B3C9B519B3079D835A-R196-02"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P034","P057","P099"]
 prior_document_sha256: "88b90b7c934725d1379c67f4c9de8e5f23efe38786eb03c68d40589a8081c9ba"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "e8fe47e0165ee5aa558cbe40a0e13cc6723cd1df2b3d2d621bb0a991f5535f61"
+prior_msds_document_sha256: "a0ab330494bf9abb5607dd001e7dad721105c907041ac8e926468230997de0d4"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-A6B3C9B519B3079D835A-F7DBDA700C","REQ-A6B3C9B519B3079D835A-DBDCF8E3CB"],"dependency":["TEST-A6B3C9B519B3079D835A-B42D054B72"],"verification":["TEST-A6B3C9B519B3079D835A-B42D054B72"]}}
-paired_requirement_tests: [{"requirement":"REQ-A6B3C9B519B3079D835A-R152-01","test":"TEST-A6B3C9B519B3079D835A-R152-01","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R152-02","test":"TEST-A6B3C9B519B3079D835A-R152-02","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R165-01","test":"TEST-A6B3C9B519B3079D835A-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A6B3C9B519B3079D835A-R152-01","test":"TEST-A6B3C9B519B3079D835A-R152-01","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R152-02","test":"TEST-A6B3C9B519B3079D835A-R152-02","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R165-01","test":"TEST-A6B3C9B519B3079D835A-R165-01","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R193-01","test":"TEST-A6B3C9B519B3079D835A-R193-01","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R195-01","test":"TEST-A6B3C9B519B3079D835A-R195-01","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R196-01","test":"TEST-A6B3C9B519B3079D835A-R196-01","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R196-02","test":"TEST-A6B3C9B519B3079D835A-R196-02","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Admitted traversal termination/deduplication and exact graph-view profile"}
+r195_review: {"disposition":"Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification","remaining_gate":"Explicit approval of exact MODEL-GRAPH1-path-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
+r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
+approved_design_scopes: ["MODEL-GRAPH1-path-pure: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-model/src/graph/traversal.rs
@@ -247,3 +251,71 @@ Controlling design references: [120-sdl-g1-property-graph-profile.md](../../../.
 **TEST-A6B3C9B519B3079D835A-R165-01 (NotRun; verifies REQ-A6B3C9B519B3079D835A-R165-01).** NotRun: A visible path lies after the permitted work limit and a shorter hidden route is filtered; return resource refusal not NoPath and never disclose hidden edge.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Apply endpoint and edge visibility before adding work to frontier/visited. Track reachable identity separately from path multiplicity; work exhaustion yields no complete result. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [241-p057-cypher-read-adapter.md](../../../../docs/implementation/241-p057-cypher-read-adapter.md) · [218-p034-exact-multi-hop-paths.md](../../../../docs/implementation/218-p034-exact-multi-hop-paths.md) · [121-sdl-g1-identity-and-policy.md](../../../../docs/implementation/121-sdl-g1-identity-and-policy.md) · [F15.md](../../../../docs/implementation/features/F15.md).
+
+**REQ-A6B3C9B519B3079D835A-R193-01.** Apply endpoint and edge visibility before adding work to frontier/visited; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-A6B3C9B519B3079D835A-R193-01 (NotRun; verifies REQ-A6B3C9B519B3079D835A-R193-01).** A→B→D and A→C→D reach D once under distinct reachable mode; hiding both bridges never emits D.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Admitted traversal termination/deduplication and exact graph-view profile.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Enumerate exact bounded directed simple paths using iterative stack and path-local membership, ascending edge then endpoint comparator; count every visit and backing, preserve parallel-edge multiplicity. Never report complete list after exhausted work. Pure finite typed fixture operation, no actual authenticated database/view, catalog discovery, storage, provider, clock access, source mutation, transaction, durable receipt or output authority. Caller supplies a fully owned immutable fixture, explicit compatible descriptor/provenance and bounded work/retention grant; any scope evidence herein identifies only fixture origin, never authenticates live data. Check exact typed identities and checked host indexing; all backing/scratch allocations fallible and charged under original Resource custody via Core; no new allocator or direct dependency. Work exhaustion or malformed input discards private result; no partial output or guessed absence. Keep immutable source intact. No serialized ABI/physical layout. Actual implementation and runtime acceptance NotRun.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [218-p034-exact-multi-hop-paths.md](../../../../docs/implementation/218-p034-exact-multi-hop-paths.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [lib.contract.md](../lib.contract.md) · [node.contract.md](node.contract.md) · [edge.contract.md](edge.contract.md) · [path.contract.md](path.contract.md) · [mod.contract.md](mod.contract.md) · [121-sdl-g1-identity-and-policy.md](../../../../docs/implementation/121-sdl-g1-identity-and-policy.md).
+
+**REQ-A6B3C9B519B3079D835A-R195-01.** This graph/traversal role MUST perform its exact fixture computation and retain the stated owner boundary, not infer authorization or completeness from unrelated evidence.
+
+**TEST-A6B3C9B519B3079D835A-R195-01 (NotRun; verifies REQ-A6B3C9B519B3079D835A-R195-01).** Diamond+parallel graph A→D emits 3 exact paths [e1,e3],[e1,e5],[e2,e4] under depth [2,2]; zero-hop A→A only if min=0. Exhausted work after first match releases no list. Actual acceptance NotRun.
+
+**Design handoff disposition:** Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification.
+
+**Remaining gate:** Explicit approval of exact MODEL-GRAPH1-path-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-model/src/graph/traversal.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): MODEL-GRAPH1-path-pure. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-A6B3C9B519B3079D835A-R196-01.** Preserve exact approved role crates/samueldb-model/src/graph/traversal.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-A6B3C9B519B3079D835A-R196-01 (NotRun; verifies REQ-A6B3C9B519B3079D835A-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-model/src/graph/traversal.contract.md membership and scope MODEL-GRAPH1-path-pure with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New private unit fixture source attachment proposal, existing approved library/application semantic profiles remain unchanged. Only selected exact feature plus cfg(test) may attach the named existing repository path as a private child of this existing leaf; actual path-resolution must be independently observed during future authorized compilation. Existing inline fixtures preserved; no ordinary module or public re-export; no separate Cargo integration target, dependency or source relocation. model-graph1-path-pure -> tests/integration/document_graph_authority.rs (relative ../../../../tests/integration/document_graph_authority.rs).
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [document_graph_authority.contract.md](../../../../tests/integration/document_graph_authority.contract.md).
+
+**REQ-A6B3C9B519B3079D835A-R196-02.** crates/samueldb-model/src/graph/traversal.contract.md test graph MUST include only the explicitly named private verification child for its selected exact profile, not ordinary build or additional source role.
+
+**TEST-A6B3C9B519B3079D835A-R196-02 (NotRun; verifies REQ-A6B3C9B519B3079D835A-R196-02).** NotRun: separately inspect this leaf source graph under normal and selected unit compilation; exact private paths tests/integration/document_graph_authority.contract.md appear only in matching approved test selector; an accidental normal path or duplicate target is a failed graph admission.
+
+**Design handoff disposition:** New verification-only source attachment proposal; separate approval pending.
+
+**Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

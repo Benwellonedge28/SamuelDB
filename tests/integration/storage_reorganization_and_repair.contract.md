@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3D0E3094DD91566774B1"
 title: "Contract: tests/integration/storage_reorganization_and_repair.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/storage_reorganization_and_repair.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3D0E3094DD91566774B1-R154-01","REQ-3D0E3094DD91566774B1-R154-02"]
-test_ids: ["TEST-3D0E3094DD91566774B1-440AC05233","TEST-3D0E3094DD91566774B1-C1C70FE99F","TEST-3D0E3094DD91566774B1-EE18F1FF61","TEST-3D0E3094DD91566774B1-R154-01","TEST-3D0E3094DD91566774B1-R154-02"]
+requirement_ids: ["REQ-3D0E3094DD91566774B1-R154-01","REQ-3D0E3094DD91566774B1-R154-02","REQ-3D0E3094DD91566774B1-R193-01","REQ-3D0E3094DD91566774B1-R196-01","REQ-3D0E3094DD91566774B1-R197-01"]
+test_ids: ["TEST-3D0E3094DD91566774B1-440AC05233","TEST-3D0E3094DD91566774B1-C1C70FE99F","TEST-3D0E3094DD91566774B1-EE18F1FF61","TEST-3D0E3094DD91566774B1-R154-01","TEST-3D0E3094DD91566774B1-R154-02","TEST-3D0E3094DD91566774B1-R193-01","TEST-3D0E3094DD91566774B1-R196-01","TEST-3D0E3094DD91566774B1-R197-01"]
 referenced_requirement_ids: ["P013","P014","P016","P099"]
 prior_document_sha256: "e5c832ce87a1e862c26a9e9d66134e527e44f8996e6feb5da7414bc02213d186"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "aaabedd74c6cc5ba03e698ae1bd97ef2362450998038aefcabe5922e05ee7687"
+prior_msds_document_sha256: "855c896b47d0bd088afc4f1f4a4c9b8d0a38ca6023240cd1f735ced1122b1b33"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-3D0E3094DD91566774B1-EE18F1FF61"],"verification":["TEST-3D0E3094DD91566774B1-EE18F1FF61"]}}
-paired_requirement_tests: [{"requirement":"REQ-3D0E3094DD91566774B1-R154-01","test":"TEST-3D0E3094DD91566774B1-R154-01","status":"NotRun"},{"requirement":"REQ-3D0E3094DD91566774B1-R154-02","test":"TEST-3D0E3094DD91566774B1-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3D0E3094DD91566774B1-R154-01","test":"TEST-3D0E3094DD91566774B1-R154-01","status":"NotRun"},{"requirement":"REQ-3D0E3094DD91566774B1-R154-02","test":"TEST-3D0E3094DD91566774B1-R154-02","status":"NotRun"},{"requirement":"REQ-3D0E3094DD91566774B1-R193-01","test":"TEST-3D0E3094DD91566774B1-R193-01","status":"NotRun"},{"requirement":"REQ-3D0E3094DD91566774B1-R196-01","test":"TEST-3D0E3094DD91566774B1-R196-01","status":"NotRun"},{"requirement":"REQ-3D0E3094DD91566774B1-R197-01","test":"TEST-3D0E3094DD91566774B1-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P013/P014/P016 protected reorg, compaction and corruption isolation."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"protected page reorg, physical repair and durable compaction provider held."}
+approved_design_scopes: ["VERIFY-STORAGE_REORGANIZATION_AND_REPAIR: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/storage_reorganization_and_repair.rs
@@ -207,3 +210,54 @@ Later exact reorganization/repair. Existing profile and authority gates remain c
 **Open before D4:** Execute the specific paired fixtures under the named profile and retain independently verified owner/source evidence. Existing runtime acceptance and qualification remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Record pinned history frontier and old/new object evidence independent of candidate success labels. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [233-p013-protected-page-reorganization.md](../../docs/implementation/233-p013-protected-page-reorganization.md) · [234-p014-compaction-retention-proof.md](../../docs/implementation/234-p014-compaction-retention-proof.md) · [235-p016-corruption-isolation.md](../../docs/implementation/235-p016-corruption-isolation.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [418-r087-portability-operations-implementation-handoff.md](../../docs/implementation/418-r087-portability-operations-implementation-handoff.md).
+
+**REQ-3D0E3094DD91566774B1-R193-01.** Compaction MUST NOT discard data needed by a live qualified pin or publish corrupted replacement.
+
+**TEST-3D0E3094DD91566774B1-R193-01 (NotRun; verifies REQ-3D0E3094DD91566774B1-R193-01).** Two roots old r1 x=7, new r2 x=8; hold reader pin r1. Reorg candidate missing required version r1 is not promotable for claimed coverage, and corrupt required object yields scoped unavailable, not invented current value. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P013/P014/P016 protected reorg, compaction and corruption isolation..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+LSM-V1 immutable supplied run compaction reference candidate only. New independently proposed verification-only attachment: existing source tests/integration/storage_reorganization_and_repair.rs as one private child module of crates/samueldb-storage-lsm/src/compaction.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector lsm-v1 (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/integration/storage_reorganization_and_repair.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-storage-lsm/Cargo.toml.contract.md) · [compaction.contract.md](../../crates/samueldb-storage-lsm/src/compaction.contract.md).
+
+**REQ-3D0E3094DD91566774B1-R196-01.** Pure candidate compaction MUST preserve exact visible winners at required captured generation, with no live root publication or reclamation.
+
+**TEST-3D0E3094DD91566774B1-R196-01 (NotRun; verifies REQ-3D0E3094DD91566774B1-R196-01).** NotRun: LS-04 K versions10=Put100,8=Delete,5=Put50,2=Put20 at F6 retain10,8,5; H6,7→50; H8,9→absence; H10→100. F0 retains all. Divergent duplicate v8 invalid; second-pass denied retains predecessor intact. Independent winning sequence, no actual publisher. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** protected page reorg, physical repair and durable compaction provider held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/storage_reorganization_and_repair.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-STORAGE_REORGANIZATION_AND_REPAIR. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-3D0E3094DD91566774B1-R197-01.** Preserve exact approved role tests/integration/storage_reorganization_and_repair.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-3D0E3094DD91566774B1-R197-01 (NotRun; verifies REQ-3D0E3094DD91566774B1-R197-01).** RV197-APPROVAL: compare exact tests/integration/storage_reorganization_and_repair.contract.md membership and scope VERIFY-STORAGE_REORGANIZATION_AND_REPAIR with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

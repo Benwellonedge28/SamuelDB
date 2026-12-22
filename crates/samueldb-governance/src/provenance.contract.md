@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2B3DD80B170B0FC3E25A"
 title: "Rust contract: crates/samueldb-governance/src/provenance.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 173
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-governance/src/provenance.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/governance.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2B3DD80B170B0FC3E25A-813FFB0E44","REQ-2B3DD80B170B0FC3E25A-6D2BA34116","REQ-2B3DD80B170B0FC3E25A-R153-01","REQ-2B3DD80B170B0FC3E25A-R153-02","REQ-2B3DD80B170B0FC3E25A-R173-01"]
-test_ids: ["TEST-2B3DD80B170B0FC3E25A-A2E94225D0","TEST-2B3DD80B170B0FC3E25A-CC6A21A591","TEST-2B3DD80B170B0FC3E25A-B42D054B72","TEST-2B3DD80B170B0FC3E25A-R153-01","TEST-2B3DD80B170B0FC3E25A-R153-02","TEST-2B3DD80B170B0FC3E25A-R173-01"]
+requirement_ids: ["REQ-2B3DD80B170B0FC3E25A-813FFB0E44","REQ-2B3DD80B170B0FC3E25A-6D2BA34116","REQ-2B3DD80B170B0FC3E25A-R153-01","REQ-2B3DD80B170B0FC3E25A-R153-02","REQ-2B3DD80B170B0FC3E25A-R173-01","REQ-2B3DD80B170B0FC3E25A-R193-01","REQ-2B3DD80B170B0FC3E25A-R195-01","REQ-2B3DD80B170B0FC3E25A-R196-01"]
+test_ids: ["TEST-2B3DD80B170B0FC3E25A-A2E94225D0","TEST-2B3DD80B170B0FC3E25A-CC6A21A591","TEST-2B3DD80B170B0FC3E25A-B42D054B72","TEST-2B3DD80B170B0FC3E25A-R153-01","TEST-2B3DD80B170B0FC3E25A-R153-02","TEST-2B3DD80B170B0FC3E25A-R173-01","TEST-2B3DD80B170B0FC3E25A-R193-01","TEST-2B3DD80B170B0FC3E25A-R195-01","TEST-2B3DD80B170B0FC3E25A-R196-01"]
 referenced_requirement_ids: ["F28","F51","F70","F71","P099"]
 prior_document_sha256: "74cfaa4571babef772107cf637647a1cb01d068ce9de8fc6c9b7407b3571755d"
 source_revision: "Rev145"
-coverage_status: "R173 AP1 structural verification and closed-scope evidence; exact wire/build registry held"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "ca424fc3c940cd363943a65d29d9eef0860dc26bf5a3b7377c390d1fe3e16baa"
+prior_msds_document_sha256: "c4f6b876317e178e7d42326b3b2e9eb54bd18e39014fa90cdec9f9f3f569de3f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-2B3DD80B170B0FC3E25A-813FFB0E44","REQ-2B3DD80B170B0FC3E25A-6D2BA34116"],"dependency":["TEST-2B3DD80B170B0FC3E25A-B42D054B72"],"verification":["TEST-2B3DD80B170B0FC3E25A-B42D054B72"]}}
-paired_requirement_tests: [{"requirement":"REQ-2B3DD80B170B0FC3E25A-R153-01","test":"TEST-2B3DD80B170B0FC3E25A-R153-01","status":"NotRun"},{"requirement":"REQ-2B3DD80B170B0FC3E25A-R153-02","test":"TEST-2B3DD80B170B0FC3E25A-R153-02","status":"NotRun"},{"requirement":"REQ-2B3DD80B170B0FC3E25A-R173-01","test":"TEST-2B3DD80B170B0FC3E25A-R173-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2B3DD80B170B0FC3E25A-R153-01","test":"TEST-2B3DD80B170B0FC3E25A-R153-01","status":"NotRun"},{"requirement":"REQ-2B3DD80B170B0FC3E25A-R153-02","test":"TEST-2B3DD80B170B0FC3E25A-R153-02","status":"NotRun"},{"requirement":"REQ-2B3DD80B170B0FC3E25A-R173-01","test":"TEST-2B3DD80B170B0FC3E25A-R173-01","status":"NotRun"},{"requirement":"REQ-2B3DD80B170B0FC3E25A-R193-01","test":"TEST-2B3DD80B170B0FC3E25A-R193-01","status":"NotRun"},{"requirement":"REQ-2B3DD80B170B0FC3E25A-R195-01","test":"TEST-2B3DD80B170B0FC3E25A-R195-01","status":"NotRun"},{"requirement":"REQ-2B3DD80B170B0FC3E25A-R196-01","test":"TEST-2B3DD80B170B0FC3E25A-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact provenance proof representation and source authentication interface."}
+r195_review: {"disposition":"GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+approved_design_scopes: ["GOV0-EVIDENCE: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-governance/src/provenance.rs
@@ -257,3 +260,56 @@ Controlling design references: [25-independent-archive-reader.md](../../../docs/
 **TEST-2B3DD80B170B0FC3E25A-R173-01 (NotRun; verifies REQ-2B3DD80B170B0FC3E25A-R173-01).** NotRun: Two AP1 containers are structurally identical but their external source expectations disagree. Retain same structural verdict and leave origin and outcome qualification unresolved rather than merging claims.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Retain provenance assertions with their evidence origin and verification disposition; a self-declared origin cannot upgrade itself after structural verification. Separate exact artifact digest from identity of source transformation and qualified execution observation.
+
+Controlling design references: [governance.md](../../../docs/implementation/crates/governance.md) · [lineage.contract.md](lineage.contract.md) · [quality.contract.md](quality.contract.md).
+
+**REQ-2B3DD80B170B0FC3E25A-R193-01.** Content identity is not proof of qualified origin or execution.
+
+**TEST-2B3DD80B170B0FC3E25A-R193-01 (NotRun; verifies REQ-2B3DD80B170B0FC3E25A-R193-01).** Two equal artifacts have different claimed origins; only one has externally qualified provenance for its actual transformation. Structural verification leaves second origin unverified.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact provenance proof representation and source authentication interface..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### GOV0-EVIDENCE selected local contract
+
+Own one exact evidence-chain comparison. Request expected basis, artifact digest [u8;32], transform:u64, origin:u64; supplied admitted external witness or Unknown contains identical tuple plus observed verification bool. Return Verified only if full tuple matches and true; mismatching verified tuple ⇒ Mismatch, missing or false verification ⇒ Unverified. Self-declared origin/digest separate and never substitutes independent witness. No digest algorithm or signature verification implemented.
+
+Controlling design references: [governance.md](../../../docs/implementation/crates/governance.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [15-adaptive-governance-and-integrity.md](../../../docs/implementation/15-adaptive-governance-and-integrity.md) · [284-p046-retention-and-hold.md](../../../docs/implementation/284-p046-retention-and-hold.md) · [276-p029-geo-placement-enforcement.md](../../../docs/implementation/276-p029-geo-placement-enforcement.md) · [309-governance-publication-fence-reconciliation.md](../../../docs/implementation/309-governance-publication-fence-reconciliation.md) · [classification.contract.md](classification.contract.md) · [evidence_scope.contract.md](evidence_scope.contract.md) · [lineage.contract.md](lineage.contract.md) · [quality.contract.md](quality.contract.md) · [residency.contract.md](residency.contract.md) · [retention.contract.md](retention.contract.md) · [lib.contract.md](lib.contract.md).
+
+**REQ-2B3DD80B170B0FC3E25A-R195-01.** Artifact equality alone MUST NOT prove transformation/origin provenance.
+
+**TEST-2B3DD80B170B0FC3E25A-R195-01 (NotRun; verifies REQ-2B3DD80B170B0FC3E25A-R195-01).** Equal digest and transform, different origin ⇒ Mismatch; full matching external witness verified ⇒ Verified; self-declared only ⇒ Unverified.
+
+**Design handoff disposition:** GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-governance/src/provenance.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): GOV0-EVIDENCE. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [governance.md](../../../docs/implementation/crates/governance.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-2B3DD80B170B0FC3E25A-R196-01.** Preserve exact approved role crates/samueldb-governance/src/provenance.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-2B3DD80B170B0FC3E25A-R196-01 (NotRun; verifies REQ-2B3DD80B170B0FC3E25A-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-governance/src/provenance.contract.md membership and scope GOV0-EVIDENCE with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

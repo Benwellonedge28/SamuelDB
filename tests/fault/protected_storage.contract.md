@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1B34E1A0582F9485BF63"
 title: "Contract: tests/fault/protected_storage.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "tests/fault/protected_storage.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1B34E1A0582F9485BF63-R154-01","REQ-1B34E1A0582F9485BF63-R154-02"]
-test_ids: ["TEST-1B34E1A0582F9485BF63-937C5C40E8","TEST-1B34E1A0582F9485BF63-D309996E76","TEST-1B34E1A0582F9485BF63-R154-01","TEST-1B34E1A0582F9485BF63-R154-02"]
+requirement_ids: ["REQ-1B34E1A0582F9485BF63-R154-01","REQ-1B34E1A0582F9485BF63-R154-02","REQ-1B34E1A0582F9485BF63-R193-01","REQ-1B34E1A0582F9485BF63-R197-01","REQ-1B34E1A0582F9485BF63-R198-01"]
+test_ids: ["TEST-1B34E1A0582F9485BF63-937C5C40E8","TEST-1B34E1A0582F9485BF63-D309996E76","TEST-1B34E1A0582F9485BF63-R154-01","TEST-1B34E1A0582F9485BF63-R154-02","TEST-1B34E1A0582F9485BF63-R193-01","TEST-1B34E1A0582F9485BF63-R197-01","TEST-1B34E1A0582F9485BF63-R198-01"]
 referenced_requirement_ids: ["P099"]
 prior_document_sha256: "00e9715b9a2799b98fc494f65896bff5ba51168c0b74df5165df680a8dccb85a"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "4542ce1df3d0f5e03c77285bc64a9d14833df9d41f93186f68cb0baf62a78179"
+prior_msds_document_sha256: "b8828a34d3313edf6568c64b6d94b3596a2aa10a952b2cef88eb59faccbab6b0"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-1B34E1A0582F9485BF63-D309996E76"],"verification":["TEST-1B34E1A0582F9485BF63-D309996E76"]}}
-paired_requirement_tests: [{"requirement":"REQ-1B34E1A0582F9485BF63-R154-01","test":"TEST-1B34E1A0582F9485BF63-R154-01","status":"NotRun"},{"requirement":"REQ-1B34E1A0582F9485BF63-R154-02","test":"TEST-1B34E1A0582F9485BF63-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1B34E1A0582F9485BF63-R154-01","test":"TEST-1B34E1A0582F9485BF63-R154-01","status":"NotRun"},{"requirement":"REQ-1B34E1A0582F9485BF63-R154-02","test":"TEST-1B34E1A0582F9485BF63-R154-02","status":"NotRun"},{"requirement":"REQ-1B34E1A0582F9485BF63-R193-01","test":"TEST-1B34E1A0582F9485BF63-R193-01","status":"NotRun"},{"requirement":"REQ-1B34E1A0582F9485BF63-R197-01","test":"TEST-1B34E1A0582F9485BF63-R197-01","status":"NotRun"},{"requirement":"REQ-1B34E1A0582F9485BF63-R198-01","test":"TEST-1B34E1A0582F9485BF63-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified protected object/provider and trust/authority plus exact interruption harness."}
+r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"JOINT owner approval of P1R1-FRAME0 isolated structural owner scope and this exact private test attachment. Actual protected AEAD/tag authentication, key custody, freshness/root, manifest barrier, protected writer/repair and real provider selection remain held. Rust NotRun."}
+approved_design_scopes: ["VERIFY-P1R1-FRAME0: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/fault/protected_storage.rs
@@ -223,3 +226,62 @@ No production backend, live keys or real data. P1R1 and spill qualification stay
 **Open before D4:** Actual provider frame, barrier, restore and cleanup behavior remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Drive independent sealed synthetic P1R1 specimens and compare observed events with authorized frame scope and selected barrier. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [168-p1r1-protected-object-format.md](../../docs/implementation/168-p1r1-protected-object-format.md) · [170-p1r1-authority-backup-and-restore.md](../../docs/implementation/170-p1r1-authority-backup-and-restore.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md) · [416-r085-first-implementation-handoff.md](../../docs/implementation/416-r085-first-implementation-handoff.md) · [423-r092-paired-admission-and-retirement-review.md](../../docs/implementation/423-r092-paired-admission-and-retirement-review.md).
+
+**REQ-1B34E1A0582F9485BF63-R193-01.** No structurally valid but unauthorized protected object MUST become visible before current origin and authenticated authority pass.
+
+**TEST-1B34E1A0582F9485BF63-R193-01 (NotRun; verifies REQ-1B34E1A0582F9485BF63-R193-01).** Submit an admitted synthetic scope-A object under scope B, and separately a valid A object interrupted before its publication boundary. Verify no B output, no new root and no false durable success, with resource custody accounted. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified protected object/provider and trust/authority plus exact interruption harness..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+One private cfg(test)-only child of crates/samueldb-storage-native/src/protected_frame.rs under exact default-off p1r1-frame0 selected native library/unit invocation, relative path ../../../tests/fault/protected_storage.rs resolves to original tests/fault/protected_storage.rs. Preserve inline fixtures. No separate Cargo target, dependency or source relocation; no ordinary module or public reexport; verify future compiler unit graph and exact private path. Only same selected semantic role allowed, not feature-union; actual compile and Rust test NotRun.
+
+Invoke proposed actual P1R1-FRAME0 structural parser/metadata builder only through selected admitted synthetic SegmentEntry fixture. Source header and isolated frame independently declared complete immutable bytes with independently supplied expected store incarnation 11×16, object ID9, scope22×16, slot33×16, role SegmentEntry and ordinal0. Independent Doc168 literal header100:
+5344425345473031010000006400000001010000000000000000000000000000111111111111111111111111111111110900000000000000c95b423300000000010024002222222222222222222222222222222233333333333333333333333333333333
+Frame41:
+020000001500000000000000000000001fbb2353ce29357249a957987bb90c093015d79d00ee2a6d6a
+Expected header CRC32C 0x33425bc9, frame CRC32C 0x6a6d2aee, raw SHA256(header100 including stored CRC) 0e42166767e309a35d8e5232bb81be05fbbc94e79f1e9e70520b1dd1a17e3cd1. Exact expected AAD76 5344422d46312d50315231000e42166767e309a35d8e5232bb81be05fbbc94e79f1e9e70520b1dd1a17e3cd12222222222222222222222222222222202000000150000000000000000000000; nonce12 000000000000000000000000. Compare actual StructuralFramingVerified result metadata, lengths stored21/ciphertext5, exact CRC/hash/AAD/nonce with literal independently approved fixture values, not implementation-produced expected. No nonce issuance, cipher open/seal call, key, plaintext or authenticated result. The approved structural graph only has digest/CRC and no AEAD/provider.
+
+Change independent expected object or ordinal/scope without changing bytes: refuse mismatch. Truncate frame or flip one stored CRC octet in complete span: actual malformed proof rejected. Interrupt after header CRC but before full frame complete, or deny preheld measured result backing: no completed structural metadata and original charge custody resolved per owner contract. A second independently constructed complete public inert same-context opaque fixture with different stored byte and independently verified CRC is 020000001500000000000000000000001fbb2353ce29357249a957987bb90c093015d79d01eda90698. Expected structural metadata header SHA/AAD/nonce remains unchanged, and CRC field is 0x9806a9ed; structural positive is not authentication. No cipher or protected authority inference. Positive payload is structural metadata only, no true protected storage readiness. Prior fault cases P1R1 operational barrier, manifest uncertainty, live nonce/custody/rotation, restore still separate.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [protected_frame.contract.md](../../crates/samueldb-storage-native/src/protected_frame.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-storage-native/Cargo.toml.contract.md) · [168-p1r1-protected-object-format.md](../../docs/implementation/168-p1r1-protected-object-format.md) · [170-p1r1-authority-backup-and-restore.md](../../docs/implementation/170-p1r1-authority-backup-and-restore.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md).
+
+**REQ-1B34E1A0582F9485BF63-R197-01.** Protected storage verification MUST compare actual proposed structural-frame result against independent complete literal known-answer metadata, and distinguish structural success from any cipher/tag or authority verdict.
+
+**TEST-1B34E1A0582F9485BF63-R197-01 (NotRun; verifies REQ-1B34E1A0582F9485BF63-R197-01).** PF01 complete 100/41-byte expected fixture matches exact CRC/hash/AAD76/nonce12 and stored21/ciphertext5. PF02 foreign expected scope/ordinal or CRC/truncation variant refuses. PF03 stopped grant before full frame/output yields no result; no provider/AEAD graph. Rust NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner approval pending; runtime NotRun.
+
+**Remaining gate:** JOINT owner approval of P1R1-FRAME0 isolated structural owner scope and this exact private test attachment. Actual protected AEAD/tag authentication, key custody, freshness/root, manifest barrier, protected writer/repair and real provider selection remain held. Rust NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion tests/fault/protected_storage.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): VERIFY-P1R1-FRAME0. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-1B34E1A0582F9485BF63-R198-01.** Preserve exact approved role tests/fault/protected_storage.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-1B34E1A0582F9485BF63-R198-01 (NotRun; verifies REQ-1B34E1A0582F9485BF63-R198-01).** RV198-APPROVAL: compare exact tests/fault/protected_storage.contract.md membership and scope VERIFY-P1R1-FRAME0 with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

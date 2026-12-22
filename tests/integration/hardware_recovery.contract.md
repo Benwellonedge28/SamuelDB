@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D852749778FBF5B5A3A2"
 title: "Contract: tests/integration/hardware_recovery.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/hardware_recovery.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D852749778FBF5B5A3A2-R154-01","REQ-D852749778FBF5B5A3A2-R154-02"]
-test_ids: ["TEST-D852749778FBF5B5A3A2-440AC05233","TEST-D852749778FBF5B5A3A2-E2D51FA9E8","TEST-D852749778FBF5B5A3A2-9F9797D6C9","TEST-D852749778FBF5B5A3A2-R154-01","TEST-D852749778FBF5B5A3A2-R154-02"]
+requirement_ids: ["REQ-D852749778FBF5B5A3A2-R154-01","REQ-D852749778FBF5B5A3A2-R154-02","REQ-D852749778FBF5B5A3A2-R193-01","REQ-D852749778FBF5B5A3A2-R197-01","REQ-D852749778FBF5B5A3A2-R198-01"]
+test_ids: ["TEST-D852749778FBF5B5A3A2-440AC05233","TEST-D852749778FBF5B5A3A2-E2D51FA9E8","TEST-D852749778FBF5B5A3A2-9F9797D6C9","TEST-D852749778FBF5B5A3A2-R154-01","TEST-D852749778FBF5B5A3A2-R154-02","TEST-D852749778FBF5B5A3A2-R193-01","TEST-D852749778FBF5B5A3A2-R197-01","TEST-D852749778FBF5B5A3A2-R198-01"]
 referenced_requirement_ids: ["P010","P019","P020","P099"]
 prior_document_sha256: "583782b7fb9455d1a6a8aa523bb0b6ce42379a45d1bc4945b62ef5e63ced3ed5"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "6ecd291bdcd9cf1dc2f145604d50ff696044957cd85cf2fdcad02d7993294bf4"
+prior_msds_document_sha256: "83bbe5441891f8bebe4a396d9942fd4a5b2ab75f906cefdabe757e92dbba231e"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-D852749778FBF5B5A3A2-9F9797D6C9"],"verification":["TEST-D852749778FBF5B5A3A2-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-D852749778FBF5B5A3A2-R154-01","test":"TEST-D852749778FBF5B5A3A2-R154-01","status":"NotRun"},{"requirement":"REQ-D852749778FBF5B5A3A2-R154-02","test":"TEST-D852749778FBF5B5A3A2-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D852749778FBF5B5A3A2-R154-01","test":"TEST-D852749778FBF5B5A3A2-R154-01","status":"NotRun"},{"requirement":"REQ-D852749778FBF5B5A3A2-R154-02","test":"TEST-D852749778FBF5B5A3A2-R154-02","status":"NotRun"},{"requirement":"REQ-D852749778FBF5B5A3A2-R193-01","test":"TEST-D852749778FBF5B5A3A2-R193-01","status":"NotRun"},{"requirement":"REQ-D852749778FBF5B5A3A2-R197-01","test":"TEST-D852749778FBF5B5A3A2-R197-01","status":"NotRun"},{"requirement":"REQ-D852749778FBF5B5A3A2-R198-01","test":"TEST-D852749778FBF5B5A3A2-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P010 hardware parity, P019 restore timeline and P020 qualified time/SLO."}
+r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"Owner approval of exact isolated REC-SLO-F1 local reducer and verification source. Real P010 accelerator/device parity, P019 signed/authenticated time-to-cut restore, actual P020 observer-clock/availability/SLO deployment qualification remain independent; Rust NotRun."}
+approved_design_scopes: ["VERIFY-REC-SLO-F1: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/hardware_recovery.rs
@@ -207,3 +210,56 @@ Later qualified host/provider recovery. Existing profile and authority gates rem
 **Open before D4:** Execute the specific paired fixtures under the named profile and retain independently verified owner/source evidence. Existing runtime acceptance and qualification remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Golden expected exact arithmetic and restore timeline are fixture-owned; host measurements require independently qualified clocks. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [268-p010-precision-hardware-parity.md](../../docs/implementation/268-p010-precision-hardware-parity.md) · [269-p019-wall-clock-restore-targeting.md](../../docs/implementation/269-p019-wall-clock-restore-targeting.md) · [270-p020-recovery-slo-measurement.md](../../docs/implementation/270-p020-recovery-slo-measurement.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md) · [418-r087-portability-operations-implementation-handoff.md](../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [423-r092-paired-admission-and-retirement-review.md](../../docs/implementation/423-r092-paired-admission-and-retirement-review.md) · [protected_storage.contract.md](../fault/protected_storage.contract.md) · [427-r096-negative-controls-and-acceptance.md](../../docs/implementation/427-r096-negative-controls-and-acceptance.md).
+
+**REQ-D852749778FBF5B5A3A2-R193-01.** A timing target MUST NOT be asserted from guessed wall-clock labels or use unqualified arithmetic result.
+
+**TEST-D852749778FBF5B5A3A2-R193-01 (NotRun; verifies REQ-D852749778FBF5B5A3A2-R193-01).** Compute 9007199254740993+1 as exact 9007199254740994 on each selected host; compare mathematical oracle. Restore target between known commits only with supported time-to-cut evidence; missing clock proof leaves SLO unknown. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P010 hardware parity, P019 restore timeline and P020 qualified time/SLO..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+One private cfg(test)-only child of crates/samueldb-observability/src/lib.rs under exact default-off rec-slo-f1 selected native library/unit invocation, relative path ../../../tests/integration/hardware_recovery.rs resolves to original tests/integration/hardware_recovery.rs. Preserve inline fixtures. No separate Cargo target, dependency or source relocation; no ordinary module or public reexport; verify future compiler unit graph and exact private path. Only same selected semantic role allowed, not feature-union; actual compile and Rust test NotRun.
+
+Joint positive REC-SLO-F1 actual pure local Observability timing reducer. Independent fixture A monotonic same clock ticks F=110, H=130, acknowledgments IDs A101,B104,C108. Complete restored ledger confirms A and C, independently proves missing B. Oracle count1, elapsed RPO6. Restore all => count0,RPO0. Missing complete acknowledgment ledger or restored status B Unknown => unmeasurable RPO; no success inferred from latest surviving C. Threshold6 equals within, threshold5 breach. Independent fixture B clock onset100, expected service intervals [100,112) known Failed, [112,115) Healthy authorized read+write same guarantee, [115,117) contiguous Healthy, stability5, horizon117. Earliest qualifying start112 => RTO12. Threshold12 within; threshold11 breach with complete interval record. Process restart at105 is not readiness. Replace first healthy interval with read-only/no qualifying write, expected record Unknown or incomplete: no RTO. Missing or unknown earlier interval cannot claim later first recovery. For complete known Failed through deadline+stability, report confirmed no qualifying start by deadline (not guessed duration); mixed clocks/unproved continuity Unmeasurable. Verify independently that same typed synthetic source evidence drives actual renderer/report fields, no device, driver, clock acquisition or provider needed. A separate test-only arithmetic sanity literal 9007199254740993+1=9007199254740994 using checked integer oracle verifies test fixture precision only; it is not P010 accelerator reference/device parity. P019 actual authenticated wall-clock restore targeting likewise not in selected observer reducer; explicit independent held obligations remain. No production SLO, actual fault or restore claim.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [270-p020-recovery-slo-measurement.md](../../docs/implementation/270-p020-recovery-slo-measurement.md) · [observability.md](../../docs/implementation/crates/observability.md) · [Cargo.toml.contract.md](../../crates/samueldb-observability/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-observability/src/lib.contract.md) · [metrics.contract.md](../../crates/samueldb-observability/src/metrics.contract.md) · [tracing.contract.md](../../crates/samueldb-observability/src/tracing.contract.md) · [268-p010-precision-hardware-parity.md](../../docs/implementation/268-p010-precision-hardware-parity.md) · [269-p019-wall-clock-restore-targeting.md](../../docs/implementation/269-p019-wall-clock-restore-targeting.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md).
+
+**REQ-D852749778FBF5B5A3A2-R197-01.** Hardware/recovery verification MUST call positive actual selected local RPO/RTO reducer against independent exact loss and stable-service observation fixtures, without inferring hardware/provider or wall-clock restore qualification.
+
+**TEST-D852749778FBF5B5A3A2-R197-01 (NotRun; verifies REQ-D852749778FBF5B5A3A2-R197-01).** RS01 interior acknowledged loss count1/RPO6, no loss0; RS02 onset100 healthy first run112..117 gives RTO12; RS03 unknown/read-only/mixed clock and threshold breach independent; RS04 fixture precision sanity not device evidence. Actual Rust NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner approval pending; runtime NotRun.
+
+**Remaining gate:** Owner approval of exact isolated REC-SLO-F1 local reducer and verification source. Real P010 accelerator/device parity, P019 signed/authenticated time-to-cut restore, actual P020 observer-clock/availability/SLO deployment qualification remain independent; Rust NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion tests/integration/hardware_recovery.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): VERIFY-REC-SLO-F1. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-D852749778FBF5B5A3A2-R198-01.** Preserve exact approved role tests/integration/hardware_recovery.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-D852749778FBF5B5A3A2-R198-01 (NotRun; verifies REQ-D852749778FBF5B5A3A2-R198-01).** RV198-APPROVAL: compare exact tests/integration/hardware_recovery.contract.md membership and scope VERIFY-REC-SLO-F1 with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

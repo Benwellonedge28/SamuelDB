@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2578A22374E20B61479C"
 title: "Contract: crates/languages/samueldb-language-api/src/surface/lookup.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-language-api/src/surface/lookup.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/language-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2578A22374E20B61479C-R153-01","REQ-2578A22374E20B61479C-R153-02"]
-test_ids: ["TEST-2578A22374E20B61479C-521A5466F5","TEST-2578A22374E20B61479C-F64E85B391","TEST-2578A22374E20B61479C-R153-01","TEST-2578A22374E20B61479C-R153-02"]
+requirement_ids: ["REQ-2578A22374E20B61479C-R153-01","REQ-2578A22374E20B61479C-R153-02","REQ-2578A22374E20B61479C-R193-01","REQ-2578A22374E20B61479C-R194-01","REQ-2578A22374E20B61479C-R195-01","REQ-2578A22374E20B61479C-R195-02"]
+test_ids: ["TEST-2578A22374E20B61479C-521A5466F5","TEST-2578A22374E20B61479C-F64E85B391","TEST-2578A22374E20B61479C-R153-01","TEST-2578A22374E20B61479C-R153-02","TEST-2578A22374E20B61479C-R193-01","TEST-2578A22374E20B61479C-R194-01","TEST-2578A22374E20B61479C-R195-01","TEST-2578A22374E20B61479C-R195-02"]
 referenced_requirement_ids: []
 prior_document_sha256: "e016c2acdc5961507d68b3ff73db1a7e7c35b118254b8210484afa71e500b868"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "30e771c02f3348c6b8e5b947c09e739ec053a58d339e0c990667541ecb418d6b"
+prior_msds_document_sha256: "c5b926b1a3b4aed3adfe10bc836da80f4ebf3da941b8c9fb409509e9b77149da"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-2578A22374E20B61479C-F64E85B391"],"verification":["TEST-2578A22374E20B61479C-F64E85B391"]}}
-paired_requirement_tests: [{"requirement":"REQ-2578A22374E20B61479C-R153-01","test":"TEST-2578A22374E20B61479C-R153-01","status":"NotRun"},{"requirement":"REQ-2578A22374E20B61479C-R153-02","test":"TEST-2578A22374E20B61479C-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2578A22374E20B61479C-R153-01","test":"TEST-2578A22374E20B61479C-R153-01","status":"NotRun"},{"requirement":"REQ-2578A22374E20B61479C-R153-02","test":"TEST-2578A22374E20B61479C-R153-02","status":"NotRun"},{"requirement":"REQ-2578A22374E20B61479C-R193-01","test":"TEST-2578A22374E20B61479C-R193-01","status":"NotRun"},{"requirement":"REQ-2578A22374E20B61479C-R194-01","test":"TEST-2578A22374E20B61479C-R194-01","status":"NotRun"},{"requirement":"REQ-2578A22374E20B61479C-R195-01","test":"TEST-2578A22374E20B61479C-R195-01","status":"NotRun"},{"requirement":"REQ-2578A22374E20B61479C-R195-02","test":"TEST-2578A22374E20B61479C-R195-02","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"SDL-D1 typed path/point binding and authorized snapshot"}
+r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
+approved_design_scopes: ["SDL-K1-local: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/languages/samueldb-language-api/src/surface/lookup.rs
@@ -214,3 +218,73 @@ Restricted to the existing language-api owner contract and its selected admitted
 **Open before D4:** Actual Safe Rust implementation, qualified build and execution evidence remain unavailable; no new public type or ABI is selected.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Encode member and array-index steps as disjoint variants. A text member "0" is never the integer index 0; a parameter is an unresolved reference rather than a fabricated literal path. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [language-api.md](../../../../../docs/implementation/crates/language-api.md) · [136-sdl-d1-document-and-hierarchy-profile.md](../../../../../docs/implementation/136-sdl-d1-document-and-hierarchy-profile.md) · [52-safe-rust-and-contract-governance.md](../../../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../../../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [422-r091-paired-failure-and-release-review.md](../../../../../docs/implementation/422-r091-paired-failure-and-release-review.md).
+
+**REQ-2578A22374E20B61479C-R193-01.** Encode member and array-index steps as disjoint variants; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-2578A22374E20B61479C-R193-01 (NotRun; verifies REQ-2578A22374E20B61479C-R193-01).** Normalize member("0") and index(0); neither equals the other; unknown step prevents any provider call.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** SDL-D1 typed path/point binding and authorized snapshot.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+Neutral K1 PointKV owns one namespace atom and Integer lexical literal, Text literal or typed parameter reference, all in source spans within complete edition/profile envelope. Broader DocumentPath distinct and unavailable in this scope. No model value/descriptor or authority-bearing fields; do not manufacture ObjectRef or interpret raw path. No wire encoding created.
+
+Controlling design references: [language-api.md](../../../../../docs/implementation/crates/language-api.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [key_lookup.contract.md](../../../samueldb-sdl/src/parser/key_lookup.contract.md) · [lowering.contract.md](../../../samueldb-sdl/src/lowering.contract.md) · [request.contract.md](../request.contract.md) · [validation.contract.md](../../../../samueldb-query/src/validation.contract.md).
+
+**REQ-2578A22374E20B61479C-R194-01.** Carrier MUST preserve exactly one inert PointKV request, namespace/key tags, source extent and phase.
+
+**TEST-2578A22374E20B61479C-R194-01 (NotRun; verifies REQ-2578A22374E20B61479C-R194-01).** Point(Text "K"), Point(Param $K), Point(Int lexical "1") remain distinct; wrong profile, DocumentPath or raw ObjectID cannot enter binding.
+
+**Design handoff disposition:** SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure.
+
+**Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion crates/languages/samueldb-language-api/src/surface/lookup.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): SDL-K1-local. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [language-api.md](../../../../../docs/implementation/crates/language-api.md) · [343-r050-file-contract-readiness-gate.md](../../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md).
+
+**REQ-2578A22374E20B61479C-R195-01.** Preserve the approved role boundary for SDL-K1-local; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-2578A22374E20B61479C-R195-01 (NotRun; verifies REQ-2578A22374E20B61479C-R195-01).** RV195-APPROVAL-lookup.contract.md: verify this exact role against Rev194 scope membership SDL-K1-local; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+SDL-D1-syntax: Own only the positively constructible selected inert neutral variant. Path steps distinguish exact quoted Member from minimal unsigned Index and retain projection aliases, optional predicate and cap. Duplicate aliases invalid, path root must lexically match declared alias; no dynamic path, wildcard or negative index. Output is DocumentPath neutral variant, not K1 PointKV. Bound-field alias/shape remain downstream. Neutral record preserves edition/profile and original span provenance, cannot carry executable handle; valid artifact produced without owner dispatch.
+
+Specific carrier observation: downstream neutral lookup variant has explicit grammar tags and original occurrence order, not an AST-owned authority token or inferred bound descriptor.
+
+Controlling design references: [language-api.md](../../../../../docs/implementation/crates/language-api.md) · [136-sdl-d1-document-and-hierarchy-profile.md](../../../../../docs/implementation/136-sdl-d1-document-and-hierarchy-profile.md) · [106-sdl0-grammar-and-type-rules.md](../../../../../docs/implementation/106-sdl0-grammar-and-type-rules.md) · [105-sdl-foundation-and-workspace.md](../../../../../docs/implementation/105-sdl-foundation-and-workspace.md) · [107-sdl-universal-ir-and-authority.md](../../../../../docs/implementation/107-sdl-universal-ir-and-authority.md) · [Cargo.toml.contract.md](../../../samueldb-sdl/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [document_read.contract.md](../../../samueldb-sdl/src/parser/document_read.contract.md).
+
+**REQ-2578A22374E20B61479C-R195-02.** Neutral variant MUST retain exact syntax discriminants and explicit roles without synthesizing authority or defaults.
+
+**TEST-2578A22374E20B61479C-R195-02 (NotRun; verifies REQ-2578A22374E20B61479C-R195-02).** Neutral lookup carrier: using the complete syntax fixture, inspect exact discriminant, role/field order and span correspondence at the lower-to-neutral boundary, not scanner or parser counts. An injected wrong variant/profile, omitted required neutral field or fabricated authority slot must not be admitted. Shared syntax fixtures: Positive parse FROM DOCUMENT orders AS o SELECT o["0"] AS m, o[0] AS i; verify the complete neutral discriminant, ordered fields/roles/tagged atoms and full EOF provenance. Independent example FROM DOCUMENT orders AS o WHERE o["price"] >= DEC "12.30" SELECT o["items"][0]["sku"] AS sku LIMIT 10; negative FROM DOCUMENT orders AS o SELECT o[*] AS x; append another statement to positive and require no neutral result or effect. Same positive with insufficient final neutral-buffer grant yields refusal and no partial output. NotRun.
+
+**Design handoff disposition:** Narrow positive design candidate pending explicit scope approval; no runtime activation.
+
+**Remaining gate:** Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

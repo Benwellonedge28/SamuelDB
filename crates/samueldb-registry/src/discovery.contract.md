@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8EFCD39D48104631579A"
 title: "Rust contract: crates/samueldb-registry/src/discovery.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 149
+revision: 5
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-registry/src/discovery.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/registry.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8EFCD39D48104631579A-813FFB0E44","REQ-8EFCD39D48104631579A-6D2BA34116","REQ-8EFCD39D48104631579A-R149-01","REQ-8EFCD39D48104631579A-R149-02"]
-test_ids: ["TEST-8EFCD39D48104631579A-A2E94225D0","TEST-8EFCD39D48104631579A-55116AEEF9","TEST-8EFCD39D48104631579A-66BC268FF8","TEST-8EFCD39D48104631579A-R149-01","TEST-8EFCD39D48104631579A-R149-02"]
+requirement_ids: ["REQ-8EFCD39D48104631579A-813FFB0E44","REQ-8EFCD39D48104631579A-6D2BA34116","REQ-8EFCD39D48104631579A-R149-01","REQ-8EFCD39D48104631579A-R149-02","REQ-8EFCD39D48104631579A-R193-01","REQ-8EFCD39D48104631579A-R196-01","REQ-8EFCD39D48104631579A-R197-01"]
+test_ids: ["TEST-8EFCD39D48104631579A-A2E94225D0","TEST-8EFCD39D48104631579A-55116AEEF9","TEST-8EFCD39D48104631579A-66BC268FF8","TEST-8EFCD39D48104631579A-R149-01","TEST-8EFCD39D48104631579A-R149-02","TEST-8EFCD39D48104631579A-R193-01","TEST-8EFCD39D48104631579A-R196-01","TEST-8EFCD39D48104631579A-R197-01"]
 referenced_requirement_ids: ["F01","F53"]
 prior_document_sha256: "20b0dbe068b0f496328c513c701969bbd53095e7da75c333ab5e942cb6844a67"
 source_revision: "Rev145"
-coverage_status: "R149 scoped semantic clarification; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "739ac7a2790af3d54b85bcf7b499ffd07ce0a6d98aff0479f393968726e49ee3"
-paired_requirement_tests: [{"requirement":"REQ-8EFCD39D48104631579A-R149-01","test":"TEST-8EFCD39D48104631579A-R149-01","status":"NotRun"},{"requirement":"REQ-8EFCD39D48104631579A-R149-02","test":"TEST-8EFCD39D48104631579A-R149-02","status":"NotRun"}]
+prior_msds_document_sha256: "61be8540e357b8666b399d521c17c50f487a9bd0b6d77be5dc0b09752f4ff1ad"
+paired_requirement_tests: [{"requirement":"REQ-8EFCD39D48104631579A-R149-01","test":"TEST-8EFCD39D48104631579A-R149-01","status":"NotRun"},{"requirement":"REQ-8EFCD39D48104631579A-R149-02","test":"TEST-8EFCD39D48104631579A-R149-02","status":"NotRun"},{"requirement":"REQ-8EFCD39D48104631579A-R193-01","test":"TEST-8EFCD39D48104631579A-R193-01","status":"NotRun"},{"requirement":"REQ-8EFCD39D48104631579A-R196-01","test":"TEST-8EFCD39D48104631579A-R196-01","status":"NotRun"},{"requirement":"REQ-8EFCD39D48104631579A-R197-01","test":"TEST-8EFCD39D48104631579A-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact discovery identity/origin proof and freshness policy."}
+r196_review: {"disposition":"REG0-OBSERVATION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
+approved_design_scopes: ["REG0-OBSERVATION: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-registry/src/discovery.rs
@@ -200,3 +203,54 @@ G1-V is in-process with injected qualified handles; peer discovery and network s
 **Open before D4:** Exact discovery scopes, origin proof/epoch sources, resource policy and permitted projection decisions require owner-specific review; no network scanning, enrollment or runtime profile activation has been performed.
 
 **Revision history:** R149 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Produce discovery observation scoped by verifier origin, observed locator, exact candidate identity and observation generation/expiry basis. Repeated locator may hold distinct evidence, with unavailable verification not treated as trusted. No discovery result acquires channel, membership or placement capability.
+
+Controlling design references: [registry.md](../../../docs/implementation/crates/registry.md) · [network.contract.md](../../samueldb-platform/src/network.contract.md) · [audit.contract.md](../../samueldb-security/src/audit.contract.md).
+
+**REQ-8EFCD39D48104631579A-R193-01.** Locator reuse does not transfer verified identity or trust.
+
+**TEST-8EFCD39D48104631579A-R193-01 (NotRun; verifies REQ-8EFCD39D48104631579A-R193-01).** Previously trusted A at locator L is replaced by unverified B; new discovery observation cannot inherit A trust or enroll B; no network or write capability from observation.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact discovery identity/origin proof and freshness policy..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Own exact context and scoped observation normalization. Reject zero issuer/scope/candidate; compare issuer/scope/generation, require positive independently supplied origin fact, then observed<=current<=valid_through. Preserve separate candidate identity at reused opaque locator and timestamps; no automatic enrollment/connection, no cryptographic verification or clock. Output private normalized observation only.
+
+Controlling design references: [registry.md](../../../docs/implementation/crates/registry.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md) · [01-profiles-and-defaults.md](../../../docs/implementation/01-profiles-and-defaults.md) · [16-extensions-foreign-interfaces.md](../../../docs/implementation/16-extensions-foreign-interfaces.md).
+
+**REQ-8EFCD39D48104631579A-R196-01.** REG0 discovery MUST reject stale/foreign/unverified observation and preserve candidate identity independently of locator.
+
+**TEST-8EFCD39D48104631579A-R196-01 (NotRun; verifies REQ-8EFCD39D48104631579A-R196-01).** REG0-D: observed5 valid10 current8 exact context returns inert candidate A; same locator candidate B separately returned; generation mismatch or origin missing refuses; current11 expired, no channel or membership action.
+
+**Design handoff disposition:** REG0-OBSERVATION scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-registry/src/discovery.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): REG0-OBSERVATION. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [registry.md](../../../docs/implementation/crates/registry.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-8EFCD39D48104631579A-R197-01.** Preserve exact approved role crates/samueldb-registry/src/discovery.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-8EFCD39D48104631579A-R197-01 (NotRun; verifies REQ-8EFCD39D48104631579A-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-registry/src/discovery.contract.md membership and scope REG0-OBSERVATION with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

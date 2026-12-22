@@ -3,8 +3,8 @@ document_id: "SDB-DOC-832DFD8F6754D04F70CC"
 title: "Build contract: sdks/rust/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 166
+revision: 5
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "sdks/rust/Cargo.toml"
@@ -15,17 +15,18 @@ parent_contract: "Cargo.toml.contract.md"
 parent_basis: "workspace activation"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-832DFD8F6754D04F70CC-074848E0F6","REQ-832DFD8F6754D04F70CC-DEB313FDFD","REQ-832DFD8F6754D04F70CC-5D5D127903","REQ-832DFD8F6754D04F70CC-115803FCBB","REQ-832DFD8F6754D04F70CC-BF4BC8F06B","REQ-832DFD8F6754D04F70CC-8105E7E390","REQ-832DFD8F6754D04F70CC-6B83857F5C","REQ-832DFD8F6754D04F70CC-R154-01","REQ-832DFD8F6754D04F70CC-R154-02","REQ-832DFD8F6754D04F70CC-R166-01"]
-test_ids: ["TEST-832DFD8F6754D04F70CC-DFAA566E25","TEST-832DFD8F6754D04F70CC-R154-01","TEST-832DFD8F6754D04F70CC-R154-02","TEST-832DFD8F6754D04F70CC-R166-01"]
+requirement_ids: ["REQ-832DFD8F6754D04F70CC-074848E0F6","REQ-832DFD8F6754D04F70CC-DEB313FDFD","REQ-832DFD8F6754D04F70CC-5D5D127903","REQ-832DFD8F6754D04F70CC-115803FCBB","REQ-832DFD8F6754D04F70CC-BF4BC8F06B","REQ-832DFD8F6754D04F70CC-8105E7E390","REQ-832DFD8F6754D04F70CC-6B83857F5C","REQ-832DFD8F6754D04F70CC-R154-01","REQ-832DFD8F6754D04F70CC-R154-02","REQ-832DFD8F6754D04F70CC-R166-01","REQ-832DFD8F6754D04F70CC-R197-01"]
+test_ids: ["TEST-832DFD8F6754D04F70CC-DFAA566E25","TEST-832DFD8F6754D04F70CC-R154-01","TEST-832DFD8F6754D04F70CC-R154-02","TEST-832DFD8F6754D04F70CC-R166-01","TEST-832DFD8F6754D04F70CC-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "154d2efec07c74921053304996ce86729d658bc4b2b0285217f0c4664a73ea36"
 source_revision: "Rev145"
-coverage_status: "R166 architecture and owner evidence reconciliation; scoped dispositions in register"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "b298702b0fb061262db9b1ea6dfed3eec7643e9bcf560bffe739a882c9d17a6c"
+prior_msds_document_sha256: "30ebc1b21f42f36a0a84e5827edabeb4111f2eb1c5987b848e059cc1db958334"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-832DFD8F6754D04F70CC-074848E0F6","REQ-832DFD8F6754D04F70CC-DEB313FDFD"],"requirements":["REQ-832DFD8F6754D04F70CC-5D5D127903","REQ-832DFD8F6754D04F70CC-115803FCBB"],"dependency":["REQ-832DFD8F6754D04F70CC-074848E0F6","REQ-832DFD8F6754D04F70CC-DEB313FDFD"],"failure":["REQ-832DFD8F6754D04F70CC-8105E7E390","REQ-832DFD8F6754D04F70CC-6B83857F5C"],"verification":["TEST-832DFD8F6754D04F70CC-DFAA566E25"]}}
-paired_requirement_tests: [{"requirement":"REQ-832DFD8F6754D04F70CC-R154-01","test":"TEST-832DFD8F6754D04F70CC-R154-01","status":"NotRun"},{"requirement":"REQ-832DFD8F6754D04F70CC-R154-02","test":"TEST-832DFD8F6754D04F70CC-R154-02","status":"NotRun"},{"requirement":"REQ-832DFD8F6754D04F70CC-R166-01","test":"TEST-832DFD8F6754D04F70CC-R166-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-832DFD8F6754D04F70CC-R154-01","test":"TEST-832DFD8F6754D04F70CC-R154-01","status":"NotRun"},{"requirement":"REQ-832DFD8F6754D04F70CC-R154-02","test":"TEST-832DFD8F6754D04F70CC-R154-02","status":"NotRun"},{"requirement":"REQ-832DFD8F6754D04F70CC-R166-01","test":"TEST-832DFD8F6754D04F70CC-R166-01","status":"NotRun"},{"requirement":"REQ-832DFD8F6754D04F70CC-R197-01","test":"TEST-832DFD8F6754D04F70CC-R197-01","status":"NotRun"}]
+r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of exact native local Rust SDK public wrapper and separately selected same-owner compatibility verification target; no remote/W1/durable/cross-language SDK claim."}
 ---
 
 # Ownership
@@ -192,3 +193,21 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **TEST-832DFD8F6754D04F70CC-R166-01 (NotRun; verifies REQ-832DFD8F6754D04F70CC-R166-01).** Proposed NotRun: SDK candidate imports an unselected physical writer adapter while authorizing only archive read-only projection; reject qualification before build.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 197 — Candidate design closure
+
+New independent proposed package name samueldb-sdk-rust, library target samueldb_sdk_rust existing sdks/rust/src/lib.rs, local-only selector rsdk-local1 default off; direct normal edges only samueldb-core/g1-v and samueldb-error/g1-v defaults off. Core transitive Resource and Registry, Registry→Resource/Error, Resource→Error, Error→none. No direct concrete provider/transaction/storage/Model/Types or Client/Protocol packages in SDK normal closure. Exact selected normal SDK facet roles: 11 Core+7 Registry+8 Resource+7 Error=33 plus SDK lib=34. Actual host must independently select public concrete G1-V owner adapter. x86_64-unknown-linux-gnu host/target, edition2021, resolver2, Rust/Cargo1.97.1 proposed; default features disabled, no external/dev/build/proc-macro dependency unless exactly stated, no actual build.
+Separate explicit sdk_compatibility integration target declared once in sdks/rust/Cargo.toml: ../../tests/integration/sdk_compatibility.rs, required rsdk-local1 and distinct sdk-local-verify selection; normal SDK graph unchanged, exact dev-only host owner edges registry, resource, transaction, storage-memory, types, numeric, model, schema, security all g1-v defaults off (Core/Error already normal). Do not put provider/testkit normal SDK edge; no Testkit dependency needed; dev host reaches same complete 135 G1-V normal companion roles, plus SDK lib, test source =137 selected role paths. No external/build/proc macro or extra test target; no all-features. x86_64-unknown-linux-gnu host/target, edition2021, resolver2, Rust/Cargo1.97.1 proposed; default features disabled, no external/dev/build/proc-macro dependency unless exactly stated, no actual build.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [lib.contract.md](src/lib.contract.md) · [sdk_compatibility.contract.md](../../tests/integration/sdk_compatibility.contract.md) · [289-p061-rust-sdk-lifecycle.md](../../docs/implementation/289-p061-rust-sdk-lifecycle.md).
+
+**REQ-832DFD8F6754D04F70CC-R197-01.** SDK manifest MUST separate 34-role normal Core wrapper from 137-role actual compatibility verification source graph; no concrete provider reachable normally.
+
+**TEST-832DFD8F6754D04F70CC-R197-01 (NotRun; verifies REQ-832DFD8F6754D04F70CC-R197-01).** SK-06 graph inspection reject normal storage-memory/transaction/testkit or remote feature union, exact test path and required selector. Actual build NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; no wider readiness; NotRun.
+
+**Remaining gate:** Owner approval of exact native local Rust SDK public wrapper and separately selected same-owner compatibility verification target; no remote/W1/durable/cross-language SDK claim..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

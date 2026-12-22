@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C0CD71BDB2E1E2502BF5"
 title: "Independent archive reader, portable verification and import"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 9
-package_revision: 184
+revision: 10
+package_revision: 194
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/25-independent-archive-reader"
@@ -15,17 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C0CD71BDB2E1E2502BF5-R162-01","REQ-C0CD71BDB2E1E2502BF5-R167-01","REQ-C0CD71BDB2E1E2502BF5-R173-01","REQ-C0CD71BDB2E1E2502BF5-R173-02","REQ-C0CD71BDB2E1E2502BF5-R174-01","REQ-C0CD71BDB2E1E2502BF5-R175-01","REQ-C0CD71BDB2E1E2502BF5-R176-01","REQ-C0CD71BDB2E1E2502BF5-R184-01"]
-test_ids: ["TEST-C0CD71BDB2E1E2502BF5-R162-01","TEST-C0CD71BDB2E1E2502BF5-R167-01","TEST-C0CD71BDB2E1E2502BF5-R173-01","TEST-C0CD71BDB2E1E2502BF5-R173-02","TEST-C0CD71BDB2E1E2502BF5-R174-01","TEST-C0CD71BDB2E1E2502BF5-R175-01","TEST-C0CD71BDB2E1E2502BF5-R176-01","TEST-C0CD71BDB2E1E2502BF5-R184-01"]
+requirement_ids: ["REQ-C0CD71BDB2E1E2502BF5-R162-01","REQ-C0CD71BDB2E1E2502BF5-R167-01","REQ-C0CD71BDB2E1E2502BF5-R173-01","REQ-C0CD71BDB2E1E2502BF5-R173-02","REQ-C0CD71BDB2E1E2502BF5-R174-01","REQ-C0CD71BDB2E1E2502BF5-R175-01","REQ-C0CD71BDB2E1E2502BF5-R176-01","REQ-C0CD71BDB2E1E2502BF5-R184-01","REQ-C0CD71BDB2E1E2502BF5-R194-01"]
+test_ids: ["TEST-C0CD71BDB2E1E2502BF5-R162-01","TEST-C0CD71BDB2E1E2502BF5-R167-01","TEST-C0CD71BDB2E1E2502BF5-R173-01","TEST-C0CD71BDB2E1E2502BF5-R173-02","TEST-C0CD71BDB2E1E2502BF5-R174-01","TEST-C0CD71BDB2E1E2502BF5-R175-01","TEST-C0CD71BDB2E1E2502BF5-R176-01","TEST-C0CD71BDB2E1E2502BF5-R184-01","TEST-C0CD71BDB2E1E2502BF5-R194-01"]
 referenced_requirement_ids: ["F64"]
 prior_document_sha256: "da2c359a2d12e17a666da232f53ddfba9c277dff6bc246c7d6340003ff3bc4de"
 source_revision: "Rev145"
-coverage_status: "U1-F terminal arbitration design; no activation"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "656881790aaab8d0f897be330a6db18887e726693602277d52b7d78a37d5ba43"
+prior_msds_document_sha256: "0f9a3a8f3111f4301f0e753a3dcc74f8c5b8dd4d413fee130b76a69872495731"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
-paired_requirement_tests: [{"requirement":"REQ-C0CD71BDB2E1E2502BF5-R162-01","test":"TEST-C0CD71BDB2E1E2502BF5-R162-01","status":"NotRun"},{"requirement":"REQ-C0CD71BDB2E1E2502BF5-R167-01","test":"TEST-C0CD71BDB2E1E2502BF5-R167-01","status":"NotRun"},{"requirement":"REQ-C0CD71BDB2E1E2502BF5-R173-01","test":"TEST-C0CD71BDB2E1E2502BF5-R173-01","status":"NotRun"},{"requirement":"REQ-C0CD71BDB2E1E2502BF5-R173-02","test":"TEST-C0CD71BDB2E1E2502BF5-R173-02","status":"NotRun"},{"requirement":"REQ-C0CD71BDB2E1E2502BF5-R174-01","test":"TEST-C0CD71BDB2E1E2502BF5-R174-01","status":"NotRun"},{"requirement":"REQ-C0CD71BDB2E1E2502BF5-R175-01","test":"TEST-C0CD71BDB2E1E2502BF5-R175-01","status":"NotRun"},{"requirement":"REQ-C0CD71BDB2E1E2502BF5-R176-01","test":"TEST-C0CD71BDB2E1E2502BF5-R176-01","status":"NotRun"},{"requirement":"REQ-C0CD71BDB2E1E2502BF5-R184-01","test":"TEST-C0CD71BDB2E1E2502BF5-R184-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C0CD71BDB2E1E2502BF5-R162-01","test":"TEST-C0CD71BDB2E1E2502BF5-R162-01","status":"NotRun"},{"requirement":"REQ-C0CD71BDB2E1E2502BF5-R167-01","test":"TEST-C0CD71BDB2E1E2502BF5-R167-01","status":"NotRun"},{"requirement":"REQ-C0CD71BDB2E1E2502BF5-R173-01","test":"TEST-C0CD71BDB2E1E2502BF5-R173-01","status":"NotRun"},{"requirement":"REQ-C0CD71BDB2E1E2502BF5-R173-02","test":"TEST-C0CD71BDB2E1E2502BF5-R173-02","status":"NotRun"},{"requirement":"REQ-C0CD71BDB2E1E2502BF5-R174-01","test":"TEST-C0CD71BDB2E1E2502BF5-R174-01","status":"NotRun"},{"requirement":"REQ-C0CD71BDB2E1E2502BF5-R175-01","test":"TEST-C0CD71BDB2E1E2502BF5-R175-01","status":"NotRun"},{"requirement":"REQ-C0CD71BDB2E1E2502BF5-R176-01","test":"TEST-C0CD71BDB2E1E2502BF5-R176-01","status":"NotRun"},{"requirement":"REQ-C0CD71BDB2E1E2502BF5-R184-01","test":"TEST-C0CD71BDB2E1E2502BF5-R184-01","status":"NotRun"},{"requirement":"REQ-C0CD71BDB2E1E2502BF5-R194-01","test":"TEST-C0CD71BDB2E1E2502BF5-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"U1-F narrow design candidate — approval pending; no runtime qualification","remaining_gate":"Exact private U1-F design candidate; full owner scope approval pending (Rev179 approved only digest edge). Actual source/build/host/acceptance qualification separately NotRun."}
 ---
 
 # Independent archive reader, portable verification and import
@@ -211,3 +212,21 @@ Controlling design references: [main.contract.md](../../apps/samueldb-archive-ve
 **REQ-C0CD71BDB2E1E2502BF5-R184-01.** U1-F MUST arbitrate accepted cancellation and one prepared terminal move after confirmed cleanup, independently of delivery.
 
 **TEST-C0CD71BDB2E1E2502BF5-R184-01 (NotRun; verifies REQ-C0CD71BDB2E1E2502BF5-R184-01).** T-01 and T-02: control the winning order; observe exact release and at most one result.
+
+
+## Revision 194 — Scoped design closure
+
+### Exact private U1-F review
+R174 private grammar, Rev175 sealed synthetic source, Rev183 phase precedence and Rev184 terminal owner unchanged. R193/R194 reader completes checked deterministic inventory, outer shallow framing, full selected descriptor rescans, exact independently admitted role/namespace closure and same-original member digest/framing; measured original input/expectations and fixed scratch S/result R backing separately held. No variable verification backing or fallback. Terminal selection requires confirmed actual custody release; cancel-first suppresses archive-derived result, sink separate. Positive StructurallyValidUnauthenticated means only exact original private fixture structural rules; no public AP1 registry, typed data coverage, authenticity/freshness, encryption, real host directory, import/restore, writable root or disclosure. Actual allocator/host, source/lock/compiler units and acceptance remain distinct execution requirements. Owner review of this private cell remains pending; no D4 promotion until exact scope approval/crosswalk. Ordinary command only refusal. All public AP1/U1-H gates outside.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [reader.contract.md](../../apps/samueldb-archive-verify/src/reader.contract.md) · [main.contract.md](../../apps/samueldb-archive-verify/src/main.contract.md) · [Cargo.toml.contract.md](../../apps/samueldb-archive-verify/Cargo.toml.contract.md) · [manifest.contract.md](../../crates/samueldb-archive-format/src/ap1/manifest.contract.md) · [member.contract.md](../../crates/samueldb-archive-format/src/ap1/member.contract.md) · [coverage.contract.md](../../crates/samueldb-archive-format/src/ap1/verify/coverage.contract.md) · [27-portability-conformance-and-vectors.md](27-portability-conformance-and-vectors.md).
+
+**REQ-C0CD71BDB2E1E2502BF5-R194-01.** Private U1-F design review MUST distinguish exact complete structural/custody candidate from public/live archive capability and action authorization.
+
+**TEST-C0CD71BDB2E1E2502BF5-R194-01 (NotRun; verifies REQ-C0CD71BDB2E1E2502BF5-R194-01).** U-194-11: same bytes offered through unqualified live source, public AP1 and exact synthetic source; only last eligible for private structural verdict after future qualification. No typed/provenance/write result in any case. NotRun.
+
+**Design handoff disposition:** U1-F narrow design candidate — approval pending; no runtime qualification.
+
+**Remaining gate:** Exact private U1-F design candidate; full owner scope approval pending (Rev179 approved only digest edge). Actual source/build/host/acceptance qualification separately NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-47F2F5202A3EB46ED9B0"
 title: "Rust contract: crates/samueldb-security/src/audit.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 163
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-security/src/audit.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-47F2F5202A3EB46ED9B0-9E73E878F3","REQ-47F2F5202A3EB46ED9B0-53D0C7ED15","REQ-47F2F5202A3EB46ED9B0-R153-01","REQ-47F2F5202A3EB46ED9B0-R153-02","REQ-47F2F5202A3EB46ED9B0-R163-01"]
-test_ids: ["TEST-47F2F5202A3EB46ED9B0-2B1D6194EB","TEST-47F2F5202A3EB46ED9B0-23B65ECCE3","TEST-47F2F5202A3EB46ED9B0-2097E7EB35","TEST-47F2F5202A3EB46ED9B0-R153-01","TEST-47F2F5202A3EB46ED9B0-R153-02","TEST-47F2F5202A3EB46ED9B0-R163-01"]
+requirement_ids: ["REQ-47F2F5202A3EB46ED9B0-9E73E878F3","REQ-47F2F5202A3EB46ED9B0-53D0C7ED15","REQ-47F2F5202A3EB46ED9B0-R153-01","REQ-47F2F5202A3EB46ED9B0-R153-02","REQ-47F2F5202A3EB46ED9B0-R163-01","REQ-47F2F5202A3EB46ED9B0-R193-01","REQ-47F2F5202A3EB46ED9B0-R196-01","REQ-47F2F5202A3EB46ED9B0-R197-01"]
+test_ids: ["TEST-47F2F5202A3EB46ED9B0-2B1D6194EB","TEST-47F2F5202A3EB46ED9B0-23B65ECCE3","TEST-47F2F5202A3EB46ED9B0-2097E7EB35","TEST-47F2F5202A3EB46ED9B0-R153-01","TEST-47F2F5202A3EB46ED9B0-R153-02","TEST-47F2F5202A3EB46ED9B0-R163-01","TEST-47F2F5202A3EB46ED9B0-R193-01","TEST-47F2F5202A3EB46ED9B0-R196-01","TEST-47F2F5202A3EB46ED9B0-R197-01"]
 referenced_requirement_ids: ["F21","F22","F23","F70","P048","P099"]
 prior_document_sha256: "0bd1ee0f8be81aa6631b298c09f11553a063c33b73de917f8704881e012700de"
 source_revision: "Rev145"
-coverage_status: "R163 protected security/authority candidate reconciliation; exact composition and provider gate pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "1bd904b690e5649f1d333b0e367394ccbaaf273ddab765502bb2f7b51202e388"
+prior_msds_document_sha256: "f7d0d560e7c2437ac2cbfabaffdb4d3fa86f89a9e07675c8a75822c65899671b"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-47F2F5202A3EB46ED9B0-9E73E878F3","REQ-47F2F5202A3EB46ED9B0-53D0C7ED15"],"dependency":["TEST-47F2F5202A3EB46ED9B0-2097E7EB35"],"verification":["TEST-47F2F5202A3EB46ED9B0-2097E7EB35"]}}
-paired_requirement_tests: [{"requirement":"REQ-47F2F5202A3EB46ED9B0-R153-01","test":"TEST-47F2F5202A3EB46ED9B0-R153-01","status":"NotRun"},{"requirement":"REQ-47F2F5202A3EB46ED9B0-R153-02","test":"TEST-47F2F5202A3EB46ED9B0-R153-02","status":"NotRun"},{"requirement":"REQ-47F2F5202A3EB46ED9B0-R163-01","test":"TEST-47F2F5202A3EB46ED9B0-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-47F2F5202A3EB46ED9B0-R153-01","test":"TEST-47F2F5202A3EB46ED9B0-R153-01","status":"NotRun"},{"requirement":"REQ-47F2F5202A3EB46ED9B0-R153-02","test":"TEST-47F2F5202A3EB46ED9B0-R153-02","status":"NotRun"},{"requirement":"REQ-47F2F5202A3EB46ED9B0-R163-01","test":"TEST-47F2F5202A3EB46ED9B0-R163-01","status":"NotRun"},{"requirement":"REQ-47F2F5202A3EB46ED9B0-R193-01","test":"TEST-47F2F5202A3EB46ED9B0-R193-01","status":"NotRun"},{"requirement":"REQ-47F2F5202A3EB46ED9B0-R196-01","test":"TEST-47F2F5202A3EB46ED9B0-R196-01","status":"NotRun"},{"requirement":"REQ-47F2F5202A3EB46ED9B0-R197-01","test":"TEST-47F2F5202A3EB46ED9B0-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact signed audit record representation and durable evidence/append protocol."}
+r196_review: {"disposition":"SEC1-LOCAL-CUSTODY scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
+approved_design_scopes: ["SEC1-LOCAL-CUSTODY: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-security/src/audit.rs
@@ -253,3 +256,54 @@ Controlling design references: [170-p1r1-authority-backup-and-restore.md](../../
 **TEST-47F2F5202A3EB46ED9B0-R163-01 (NotRun; verifies REQ-47F2F5202A3EB46ED9B0-R163-01).** NotRun: With an ambiguous outcome and revoked inspection grant, capture a restricted original-intent pointer. The caller must not learn whether any protected receipt or later generation exists.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Create audit intent with exact operation identity and authorized evidence projection; append outcome link only from corresponding owner proof. Lost append reply preserves original audit intent and resolution key; no second event inferred from matching human-readable fields. Sink/render status stays separate from durable evidence.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [logging.contract.md](../../samueldb-observability/src/logging.contract.md) · [policy_admin.contract.md](policy_admin.contract.md).
+
+**REQ-47F2F5202A3EB46ED9B0-R193-01.** Audit link must identify actual owner outcome and not claim commit from log delivery.
+
+**TEST-47F2F5202A3EB46ED9B0-R193-01 (NotRun; verifies REQ-47F2F5202A3EB46ED9B0-R193-01).** Two operations have identical labels; one confirmed and one unresolved. Render only corresponding scoped outcome; lost append reply resolved by original audit identity, no duplicate or payload leakage.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact signed audit record representation and durable evidence/append protocol..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Own bounded private unsigned metadata ledger, caller-owned initialized Option<Record> slots and used count. Exact instance/tenant/basis/operation and event kind. Validate Intent Unknown/no receipt, proven Outcome only known terminal with required receipt for committed/aborted; unresolved outcome reports Pending without append. Scan used prefix under precharged count, same op/kind and full record returns existing index; conflicting exact key refuses; Outcome needs existing matching Intent. Capacity/checked used increment before mutation, no overwrite, no raw payload/secret or signatures/persistence. Initialize all slots None and internal used=0 through private owner constructor; retain exclusive borrow, no caller supplied used count. Used prefix is initialized records, suffix None; capacity/checked used increment before writing next slot.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [policy_admin.contract.md](policy_admin.contract.md) · [policy_fence.contract.md](policy_fence.contract.md) · [privacy.contract.md](privacy.contract.md) · [share_grant.contract.md](share_grant.contract.md) · [retention.contract.md](retention.contract.md) · [lib.contract.md](lib.contract.md) · [174-auth1-live-revocation-and-publication.md](../../../docs/implementation/174-auth1-live-revocation-and-publication.md) · [172-auth1-permission-and-policy-decision.md](../../../docs/implementation/172-auth1-permission-and-policy-decision.md) · [309-governance-publication-fence-reconciliation.md](../../../docs/implementation/309-governance-publication-fence-reconciliation.md) · [286-p048-signed-audit-records.md](../../../docs/implementation/286-p048-signed-audit-records.md).
+
+**REQ-47F2F5202A3EB46ED9B0-R196-01.** SEC1 audit MUST append one intent and one proven terminal outcome at most per operation, idempotent on exact re-observation and distinct from durable signature evidence.
+
+**TEST-47F2F5202A3EB46ED9B0-R196-01 (NotRun; verifies REQ-47F2F5202A3EB46ED9B0-R196-01).** SEC1-AUD: add Intent K, repeat identical returns its index, Pending adds nothing, known Commit with receipt R yields Outcome once; changed receipt conflict. Capacity=1 with intent present rejects outcome without overwrite.
+
+**Design handoff disposition:** SEC1-LOCAL-CUSTODY scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-security/src/audit.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): SEC1-LOCAL-CUSTODY. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-47F2F5202A3EB46ED9B0-R197-01.** Preserve exact approved role crates/samueldb-security/src/audit.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-47F2F5202A3EB46ED9B0-R197-01 (NotRun; verifies REQ-47F2F5202A3EB46ED9B0-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-security/src/audit.contract.md membership and scope SEC1-LOCAL-CUSTODY with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

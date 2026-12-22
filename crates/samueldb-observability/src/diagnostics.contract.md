@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E18A8626802B75B289F1"
 title: "Rust contract: crates/samueldb-observability/src/diagnostics.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-observability/src/diagnostics.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/observability.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E18A8626802B75B289F1-813FFB0E44","REQ-E18A8626802B75B289F1-6D2BA34116","REQ-E18A8626802B75B289F1-R154-01","REQ-E18A8626802B75B289F1-R154-02"]
-test_ids: ["TEST-E18A8626802B75B289F1-A2E94225D0","TEST-E18A8626802B75B289F1-1559B87472","TEST-E18A8626802B75B289F1-462CB555EF","TEST-E18A8626802B75B289F1-R154-01","TEST-E18A8626802B75B289F1-R154-02"]
+requirement_ids: ["REQ-E18A8626802B75B289F1-813FFB0E44","REQ-E18A8626802B75B289F1-6D2BA34116","REQ-E18A8626802B75B289F1-R154-01","REQ-E18A8626802B75B289F1-R154-02","REQ-E18A8626802B75B289F1-R193-01","REQ-E18A8626802B75B289F1-R195-01","REQ-E18A8626802B75B289F1-R196-01"]
+test_ids: ["TEST-E18A8626802B75B289F1-A2E94225D0","TEST-E18A8626802B75B289F1-1559B87472","TEST-E18A8626802B75B289F1-462CB555EF","TEST-E18A8626802B75B289F1-R154-01","TEST-E18A8626802B75B289F1-R154-02","TEST-E18A8626802B75B289F1-R193-01","TEST-E18A8626802B75B289F1-R195-01","TEST-E18A8626802B75B289F1-R196-01"]
 referenced_requirement_ids: ["F26","F52","F74","P099"]
 prior_document_sha256: "df454602b2c6fffe2724fe867eae0d99640cf25988217dc7c32b984bd0f7c45e"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "234aca662d85e6790e19e769d3425dc3062f46f684fee8e82b2344a2c07b0630"
+prior_msds_document_sha256: "de4f44e3353440b1ec4b6d83b3724321aacb9f5b47efb2203e039ca39d1a20eb"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-E18A8626802B75B289F1-813FFB0E44","REQ-E18A8626802B75B289F1-6D2BA34116"],"dependency":["TEST-E18A8626802B75B289F1-462CB555EF"],"verification":["TEST-E18A8626802B75B289F1-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-E18A8626802B75B289F1-R154-01","test":"TEST-E18A8626802B75B289F1-R154-01","status":"NotRun"},{"requirement":"REQ-E18A8626802B75B289F1-R154-02","test":"TEST-E18A8626802B75B289F1-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E18A8626802B75B289F1-R154-01","test":"TEST-E18A8626802B75B289F1-R154-01","status":"NotRun"},{"requirement":"REQ-E18A8626802B75B289F1-R154-02","test":"TEST-E18A8626802B75B289F1-R154-02","status":"NotRun"},{"requirement":"REQ-E18A8626802B75B289F1-R193-01","test":"TEST-E18A8626802B75B289F1-R193-01","status":"NotRun"},{"requirement":"REQ-E18A8626802B75B289F1-R195-01","test":"TEST-E18A8626802B75B289F1-R195-01","status":"NotRun"},{"requirement":"REQ-E18A8626802B75B289F1-R196-01","test":"TEST-E18A8626802B75B289F1-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact allowed fields and documented output/cardinality policy."}
+r195_review: {"disposition":"OBS0-SCALAR scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+approved_design_scopes: ["OBS0-SCALAR: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-observability/src/diagnostics.rs
@@ -228,3 +231,56 @@ Optional diagnostics external projection. Existing profile and authority gates r
 **Open before D4:** Execute the specific paired fixtures under the named profile and retain independently verified owner/source evidence. Existing runtime acceptance and qualification remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Construct diagnostics from admitted observation record and owner outcome as independently typed inputs; unavailable signal stays unavailable, not measured zero. Apply redaction before computing displayed counts or labels; local output interruption leaves recorded owner state unchanged.
+
+Controlling design references: [observability.md](../../../docs/implementation/crates/observability.md) · [redaction.contract.md](redaction.contract.md) · [logging.contract.md](logging.contract.md).
+
+**REQ-E18A8626802B75B289F1-R193-01.** Diagnostic empty field and inaccessible/unobserved field must not collapse.
+
+**TEST-E18A8626802B75B289F1-R193-01 (NotRun; verifies REQ-E18A8626802B75B289F1-R193-01).** A failed owner operation has no latency sample after cancellation; display failure with latency unavailable, neither zero nor guessed success, and log projection drops restricted identifiers.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact allowed fields and documented output/cardinality policy..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### OBS0-SCALAR selected local contract
+
+Own local typed DiagnosticObservation {terminal: Unknown|Committed|Aborted|Cancelled|Unresolved, latency: Option<u64>, delivery: Unknown|Complete|Failed}; copy only fixed approved fields under projection. Latency is externally supplied monotonic delta observation, never measured by fixture. Missing remains None; committed and delivery failed distinct. No raw diagnostics text or provider lookup.
+
+Controlling design references: [observability.md](../../../docs/implementation/crates/observability.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [298-p070-observability-redaction-and-counters.md](../../../docs/implementation/298-p070-observability-redaction-and-counters.md) · [310-client-stream-and-telemetry-reconciliation.md](../../../docs/implementation/310-client-stream-and-telemetry-reconciliation.md) · [metrics.contract.md](metrics.contract.md) · [redaction.contract.md](redaction.contract.md) · [health.contract.md](health.contract.md) · [logging.contract.md](logging.contract.md) · [tracing.contract.md](tracing.contract.md) · [lib.contract.md](lib.contract.md).
+
+**REQ-E18A8626802B75B289F1-R195-01.** Diagnostics MUST preserve each observation dimension and avoid synthetic terminal outcome.
+
+**TEST-E18A8626802B75B289F1-R195-01 (NotRun; verifies REQ-E18A8626802B75B289F1-R195-01).** Committed + latency None + delivery Failed remains exact triple; compare latency Some(0), not same as None. Redacted projection omits all rather than replacing with zero.
+
+**Design handoff disposition:** OBS0-SCALAR scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-observability/src/diagnostics.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): OBS0-SCALAR. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [observability.md](../../../docs/implementation/crates/observability.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-E18A8626802B75B289F1-R196-01.** Preserve exact approved role crates/samueldb-observability/src/diagnostics.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-E18A8626802B75B289F1-R196-01 (NotRun; verifies REQ-E18A8626802B75B289F1-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-observability/src/diagnostics.contract.md membership and scope OBS0-SCALAR with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

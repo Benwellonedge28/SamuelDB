@@ -3,8 +3,8 @@ document_id: "SDB-DOC-832EC1BF7FE4C76F292C"
 title: "Contract: tests/integration/media_search.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/media_search.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-832EC1BF7FE4C76F292C-R154-01","REQ-832EC1BF7FE4C76F292C-R154-02"]
-test_ids: ["TEST-832EC1BF7FE4C76F292C-BED7DE933A","TEST-832EC1BF7FE4C76F292C-0DE88809FB","TEST-832EC1BF7FE4C76F292C-R154-01","TEST-832EC1BF7FE4C76F292C-R154-02"]
+requirement_ids: ["REQ-832EC1BF7FE4C76F292C-R154-01","REQ-832EC1BF7FE4C76F292C-R154-02","REQ-832EC1BF7FE4C76F292C-R193-01","REQ-832EC1BF7FE4C76F292C-R196-01","REQ-832EC1BF7FE4C76F292C-R197-01"]
+test_ids: ["TEST-832EC1BF7FE4C76F292C-BED7DE933A","TEST-832EC1BF7FE4C76F292C-0DE88809FB","TEST-832EC1BF7FE4C76F292C-R154-01","TEST-832EC1BF7FE4C76F292C-R154-02","TEST-832EC1BF7FE4C76F292C-R193-01","TEST-832EC1BF7FE4C76F292C-R196-01","TEST-832EC1BF7FE4C76F292C-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "6cd5978c6d1953f9aa49d0a9596241694f442aff4f8b9a936a064b6ccff7033c"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "389d14e02f4e1fbd8f7650efc0c61487a7a93eec3bb66adf3850707cddadeb70"
+prior_msds_document_sha256: "5506ec2d8b08515a749c0cc4c974cc52f3703ecc4de4e3f56ee41155fe618b2d"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-832EC1BF7FE4C76F292C-0DE88809FB"],"verification":["TEST-832EC1BF7FE4C76F292C-0DE88809FB"]}}
-paired_requirement_tests: [{"requirement":"REQ-832EC1BF7FE4C76F292C-R154-01","test":"TEST-832EC1BF7FE4C76F292C-R154-01","status":"NotRun"},{"requirement":"REQ-832EC1BF7FE4C76F292C-R154-02","test":"TEST-832EC1BF7FE4C76F292C-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-832EC1BF7FE4C76F292C-R154-01","test":"TEST-832EC1BF7FE4C76F292C-R154-01","status":"NotRun"},{"requirement":"REQ-832EC1BF7FE4C76F292C-R154-02","test":"TEST-832EC1BF7FE4C76F292C-R154-02","status":"NotRun"},{"requirement":"REQ-832EC1BF7FE4C76F292C-R193-01","test":"TEST-832EC1BF7FE4C76F292C-R193-01","status":"NotRun"},{"requirement":"REQ-832EC1BF7FE4C76F292C-R196-01","test":"TEST-832EC1BF7FE4C76F292C-R196-01","status":"NotRun"},{"requirement":"REQ-832EC1BF7FE4C76F292C-R197-01","test":"TEST-832EC1BF7FE4C76F292C-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"MEDIAQ1 exact cross-modal scoring and complete authorization; no approximate fallback."}
+r196_review: {"disposition":"Positive narrow candidate with joint pending Rev196 owner scope and private test-source approval; runtime NotRun","remaining_gate":"Actual protected search, embedding provider and live final fence remain held."}
+approved_design_scopes: ["VERIFY-MEDIA_SEARCH: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/media_search.rs
@@ -203,3 +206,54 @@ Profile-specific matching and publication scopes remain separate from approximat
 **Open before D4:** Actual index/query oracle, revocation and descriptor validation remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use sealed eligible media IDs and independently scored part contributions under one exact profile. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [164-sdl-mediaq1-exact-cross-modal-search.md](../../docs/implementation/164-sdl-mediaq1-exact-cross-modal-search.md) · [166-mediaq1-policy-publication-and-compatibility.md](../../docs/implementation/166-mediaq1-policy-publication-and-compatibility.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [420-r089-paired-interface-consistency-review.md](../../docs/implementation/420-r089-paired-interface-consistency-review.md) · [media_extraction.contract.md](media_extraction.contract.md) · [425-r094-implementation-acceptance-cards.md](../../docs/implementation/425-r094-implementation-acceptance-cards.md) · [429-r098-end-to-end-implementation-schedules.md](../../docs/implementation/429-r098-end-to-end-implementation-schedules.md) · [multimodal_assets.contract.md](multimodal_assets.contract.md).
+
+**REQ-832EC1BF7FE4C76F292C-R193-01.** A denied media candidate MUST not leak through fusion rank, count, or redacted-but-identifiable output.
+
+**TEST-832EC1BF7FE4C76F292C-R193-01 (NotRun; verifies REQ-832EC1BF7FE4C76F292C-R193-01).** Synthetic admitted assets A/B plus denied C with strongest score. Compute eligible order from exact qualified scoring fixture for A/B; C absent from result and diagnostics. Inject missing required component and require no full result. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** MEDIAQ1 exact cross-modal scoring and complete authorization; no approximate fallback..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Exact synthetic finite eligible revision ranking fusion; no actual search engine or processor. Propose one private cfg(test) child attachment of tests/integration/media_search.rs (relative ../../../../tests/integration/media_search.rs) to crates/samueldb-query/src/execution/media_search.rs only under exact named query-mediaq1-fusion-fixture unit selector. Same Rev196 owner proposal QUERY-MEDIAQ1-fusion-fixture and this test attachment require JOINT explicit approval; no previously approved public runtime role or graph broadened. Preserve prior owner inline fixtures. No separate Cargo target, edges, new path, public exposure, or ordinary module inclusion; reject duplicate same-path target.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [media_search.contract.md](../../crates/samueldb-query/src/execution/media_search.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-query/Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-832EC1BF7FE4C76F292C-R196-01.** Complete authorized fixture fusion MUST retain exact rational tie semantics, canonical pair comparison and segment boundaries; no intermediate scores/output on incomplete coverage.
+
+**TEST-832EC1BF7FE4C76F292C-R196-01 (NotRun; verifies REQ-832EC1BF7FE4C76F292C-R196-01).** NotRun: selected Q lane r1/r2 reversed ranks produce tie 1/61+1/62 independently by rational addition; canonical pair comparator selects stable result. Separate segments a,b cannot match ab across boundary. Missing required evidence or work prevents complete fusion, no raw score/snippet output or real provider.
+
+**Design handoff disposition:** Positive narrow candidate with joint pending Rev196 owner scope and private test-source approval; runtime NotRun.
+
+**Remaining gate:** Actual protected search, embedding provider and live final fence remain held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/media_search.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-MEDIA_SEARCH. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-832EC1BF7FE4C76F292C-R197-01.** Preserve exact approved role tests/integration/media_search.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-832EC1BF7FE4C76F292C-R197-01 (NotRun; verifies REQ-832EC1BF7FE4C76F292C-R197-01).** RV197-APPROVAL: compare exact tests/integration/media_search.contract.md membership and scope VERIFY-MEDIA_SEARCH with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

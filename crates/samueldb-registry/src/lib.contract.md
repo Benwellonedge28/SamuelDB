@@ -3,8 +3,8 @@ document_id: "SDB-DOC-07794CC7855B2879D2A2"
 title: "Rust contract: crates/samueldb-registry/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 160
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-registry/src/lib.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/registry.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-07794CC7855B2879D2A2-813FFB0E44","REQ-07794CC7855B2879D2A2-6D2BA34116","REQ-07794CC7855B2879D2A2-R149-01","REQ-07794CC7855B2879D2A2-R149-02"]
-test_ids: ["TEST-07794CC7855B2879D2A2-A2E94225D0","TEST-07794CC7855B2879D2A2-55116AEEF9","TEST-07794CC7855B2879D2A2-3C46EDE415","TEST-07794CC7855B2879D2A2-R149-01","TEST-07794CC7855B2879D2A2-R149-02"]
+requirement_ids: ["REQ-07794CC7855B2879D2A2-813FFB0E44","REQ-07794CC7855B2879D2A2-6D2BA34116","REQ-07794CC7855B2879D2A2-R149-01","REQ-07794CC7855B2879D2A2-R149-02","REQ-07794CC7855B2879D2A2-R196-01"]
+test_ids: ["TEST-07794CC7855B2879D2A2-A2E94225D0","TEST-07794CC7855B2879D2A2-55116AEEF9","TEST-07794CC7855B2879D2A2-3C46EDE415","TEST-07794CC7855B2879D2A2-R149-01","TEST-07794CC7855B2879D2A2-R149-02","TEST-07794CC7855B2879D2A2-R196-01"]
 referenced_requirement_ids: ["F01","F53"]
 prior_document_sha256: "09e762cfbd5d247b6fbc0cceeb99da0ab428bc0b34b1a43e3f8429a44b9f684d"
 source_revision: "Rev145"
-coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "494bb3536022bc7851cd7975c87e3b907a622f06ba61728f95085ceae16942d9"
-paired_requirement_tests: [{"requirement":"REQ-07794CC7855B2879D2A2-R149-01","test":"TEST-07794CC7855B2879D2A2-R149-01","status":"NotRun"},{"requirement":"REQ-07794CC7855B2879D2A2-R149-02","test":"TEST-07794CC7855B2879D2A2-R149-02","status":"NotRun"}]
+prior_msds_document_sha256: "e23e8a5bc192f54fa1cee8494420fe1502eda543bb86ed0891f442b299804293"
+paired_requirement_tests: [{"requirement":"REQ-07794CC7855B2879D2A2-R149-01","test":"TEST-07794CC7855B2879D2A2-R149-01","status":"NotRun"},{"requirement":"REQ-07794CC7855B2879D2A2-R149-02","test":"TEST-07794CC7855B2879D2A2-R149-02","status":"NotRun"},{"requirement":"REQ-07794CC7855B2879D2A2-R196-01","test":"TEST-07794CC7855B2879D2A2-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"REG0-OBSERVATION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
 # Rust contract: crates/samueldb-registry/src/lib.rs
@@ -222,3 +223,20 @@ The exact scoped mode3 library source module set (relative to src, all existing 
 Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [compatibility.contract.md](compatibility.contract.md) · [descriptor.contract.md](descriptor.contract.md) · [negotiation.contract.md](negotiation.contract.md) · [provider.contract.md](provider.contract.md) · [registration.contract.md](registration.contract.md) · [registry.contract.md](registry.contract.md).
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+REG0 root exposes only private fixed observation normalization and outcome, no provider, registry mutation, discovery network or qualified-origin constructor. Other Registry roles are unselected for this cell.
+
+Controlling design references: [registry.md](../../../docs/implementation/crates/registry.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [discovery.contract.md](discovery.contract.md) · [01-profiles-and-defaults.md](../../../docs/implementation/01-profiles-and-defaults.md) · [16-extensions-foreign-interfaces.md](../../../docs/implementation/16-extensions-foreign-interfaces.md).
+
+**REQ-07794CC7855B2879D2A2-R196-01.** REG0 root MUST preserve passive observation authority and not manufacture connection, trust or enrollment.
+
+**TEST-07794CC7855B2879D2A2-R196-01 (NotRun; verifies REQ-07794CC7855B2879D2A2-R196-01).** REG0-LIB: normalize positive observation; no convert to provider descriptor registration or network open route; base registry profile unchanged.
+
+**Design handoff disposition:** REG0-OBSERVATION scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

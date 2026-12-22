@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A8548607156470452A23"
 title: "Rust contract: crates/samueldb-protocol/src/negotiation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-protocol/src/negotiation.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/protocol.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A8548607156470452A23-9E73E878F3","REQ-A8548607156470452A23-53D0C7ED15","REQ-A8548607156470452A23-R154-01","REQ-A8548607156470452A23-R154-02"]
-test_ids: ["TEST-A8548607156470452A23-2B1D6194EB","TEST-A8548607156470452A23-34388968DE","TEST-A8548607156470452A23-AB7845C4C1","TEST-A8548607156470452A23-R154-01","TEST-A8548607156470452A23-R154-02"]
+requirement_ids: ["REQ-A8548607156470452A23-9E73E878F3","REQ-A8548607156470452A23-53D0C7ED15","REQ-A8548607156470452A23-R154-01","REQ-A8548607156470452A23-R154-02","REQ-A8548607156470452A23-R193-01","REQ-A8548607156470452A23-R194-01","REQ-A8548607156470452A23-R195-01"]
+test_ids: ["TEST-A8548607156470452A23-2B1D6194EB","TEST-A8548607156470452A23-34388968DE","TEST-A8548607156470452A23-AB7845C4C1","TEST-A8548607156470452A23-R154-01","TEST-A8548607156470452A23-R154-02","TEST-A8548607156470452A23-R193-01","TEST-A8548607156470452A23-R194-01","TEST-A8548607156470452A23-R195-01"]
 referenced_requirement_ids: ["F24","F25","F54","P099"]
 prior_document_sha256: "cca99518e507804edd49bc28ba0ca8ffff918f8ec63b59e4f07b149d38e43002"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "f0063e9f8c67d8bfaa7e8e86f58f0ad20d82009945413327858b1bdb0bc99800"
+prior_msds_document_sha256: "43059d652804579c23733efbc4fc6dd84f55c430551789d8b6fc63a45491ad3f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-A8548607156470452A23-9E73E878F3","REQ-A8548607156470452A23-53D0C7ED15"],"dependency":["TEST-A8548607156470452A23-AB7845C4C1"],"verification":["TEST-A8548607156470452A23-AB7845C4C1"]}}
-paired_requirement_tests: [{"requirement":"REQ-A8548607156470452A23-R154-01","test":"TEST-A8548607156470452A23-R154-01","status":"NotRun"},{"requirement":"REQ-A8548607156470452A23-R154-02","test":"TEST-A8548607156470452A23-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A8548607156470452A23-R154-01","test":"TEST-A8548607156470452A23-R154-01","status":"NotRun"},{"requirement":"REQ-A8548607156470452A23-R154-02","test":"TEST-A8548607156470452A23-R154-02","status":"NotRun"},{"requirement":"REQ-A8548607156470452A23-R193-01","test":"TEST-A8548607156470452A23-R193-01","status":"NotRun"},{"requirement":"REQ-A8548607156470452A23-R194-01","test":"TEST-A8548607156470452A23-R194-01","status":"NotRun"},{"requirement":"REQ-A8548607156470452A23-R195-01","test":"TEST-A8548607156470452A23-R195-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Whole-bundle registry and admissible protected adapter selection remain open."}
+r194_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit","remaining_gate":"Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun"}
+approved_design_scopes: ["W1-INERT0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-protocol/src/negotiation.rs
@@ -241,3 +244,56 @@ Only the existing protocol owner scope and actually qualified profile; no extra 
 **Open before D4:** Implementation, activated feature graph and conformance evidence remain unverified; do not infer D4 from these documentary acceptance criteria.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Select whole registered bundle compatible with both peers' required semantics, local qualified capability and resource grants before freezing tuple. Optional unknown semantics omitted, required unknown refuses; effective limits cannot exceed either side. Do not change chosen tuple mid-request due to refreshed settings.
+
+Readiness: targeted design refinement only. Whole-bundle registry and admissible protected adapter selection remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [10-wire-sdk-and-studio.md](../../../docs/implementation/10-wire-sdk-and-studio.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [186-w1-bounded-typed-frames.md](../../../docs/implementation/186-w1-bounded-typed-frames.md).
+
+**REQ-A8548607156470452A23-R193-01.** Negotiation MUST reject nonempty individual-feature intersections that do not form one admitted supported bundle.
+
+**TEST-A8548607156470452A23-R193-01 (NotRun; verifies REQ-A8548607156470452A23-R193-01).** Peer requires feature X with version 2; local only v1+X and v2+Y. No v2+X manufactured; repeated Hello cannot amend an active binding.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Whole-bundle registry and admissible protected adapter selection remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+ChooseFixtureBundle is independent of frame inspection and receives immutable synthetic local/remote typed offers, complete sorted unique registered bundle rows and host cap. Validate local, peer, then all registry rows before selection. For every offer validate closed interval and strictly increasing unique disjoint required/optional feature lists; for each registry row strict version order and strict feature order. FeatureKey u32 labels only test inputs. Candidate predicate: version within both intervals; local required subset row; peer required subset row; row subset local union and peer union. Implement sorted merge checks with forward indexes, no allocating unions; retain only last eligible row while scanning whole registry. Meter list/row observations, interval/order/merge comparisons, and final cap min comparisons through Resource before access. Work failure anywhere, including after provisional eligible row, discards candidate and returns ResourceExhausted. Return exact row's borrowed features, index, version and min of four payload caps only after complete pass. Empty/no eligible → Unsupported. No synthetic Chosen wire encode, peer capability registry mutation, mid-session renegotiation or broadened selector.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [version.contract.md](version.contract.md) · [error.contract.md](error.contract.md) · [admission.contract.md](../../samueldb-resource/src/admission.contract.md) · [accounting.contract.md](../../samueldb-resource/src/accounting.contract.md).
+
+**REQ-A8548607156470452A23-R194-01.** Typed offer selection MUST return one complete row only after validating all inputs and exhausting actual whole-registry search, without combining features across rows or emitting partial selection on grant refusal.
+
+**TEST-A8548607156470452A23-R194-01 (NotRun; verifies REQ-A8548607156470452A23-R194-01).** WI-04–05: supplied rows yield index 1, (1,1,[7,8,9],40); two rows individually missing alternate mandatory feature -> Unsupported; duplicate/reversed/overlap inputs -> InvalidValue; grant limited to 58 steps after provisional WI-04 row -> ResourceExhausted, complete run consumes 68 steps.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit.
+
+**Remaining gate:** Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion crates/samueldb-protocol/src/negotiation.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): W1-INERT0. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md).
+
+**REQ-A8548607156470452A23-R195-01.** Preserve the approved role boundary for W1-INERT0; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-A8548607156470452A23-R195-01 (NotRun; verifies REQ-A8548607156470452A23-R195-01).** RV195-APPROVAL-negotiation.contract.md: verify this exact role against Rev194 scope membership W1-INERT0; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

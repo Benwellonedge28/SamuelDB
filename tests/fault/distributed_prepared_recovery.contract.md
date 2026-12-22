@@ -3,8 +3,8 @@ document_id: "SDB-DOC-18F3573275ACCE52568B"
 title: "Contract: tests/fault/distributed_prepared_recovery.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/fault/distributed_prepared_recovery.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-18F3573275ACCE52568B-R154-01","REQ-18F3573275ACCE52568B-R154-02"]
-test_ids: ["TEST-18F3573275ACCE52568B-C0E03918EF","TEST-18F3573275ACCE52568B-9A4EC0A2BE","TEST-18F3573275ACCE52568B-88B49A6CAB","TEST-18F3573275ACCE52568B-R154-01","TEST-18F3573275ACCE52568B-R154-02"]
+requirement_ids: ["REQ-18F3573275ACCE52568B-R154-01","REQ-18F3573275ACCE52568B-R154-02","REQ-18F3573275ACCE52568B-R193-01","REQ-18F3573275ACCE52568B-R196-01","REQ-18F3573275ACCE52568B-R197-01"]
+test_ids: ["TEST-18F3573275ACCE52568B-C0E03918EF","TEST-18F3573275ACCE52568B-9A4EC0A2BE","TEST-18F3573275ACCE52568B-88B49A6CAB","TEST-18F3573275ACCE52568B-R154-01","TEST-18F3573275ACCE52568B-R154-02","TEST-18F3573275ACCE52568B-R193-01","TEST-18F3573275ACCE52568B-R196-01","TEST-18F3573275ACCE52568B-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "9799ef096e0131b2dc8f0442adaa49334271b9e24dab68171ac759569bc40fac"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "6b1d4420131823ff9d00ac3b666530c5ee4d80c99fdfd3b7368c9401daf3a556"
+prior_msds_document_sha256: "aaebaecec97531de00e70803ccff6889efd3a8cdbbac3298ab5819f9e392f1da"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-18F3573275ACCE52568B-88B49A6CAB"],"verification":["TEST-18F3573275ACCE52568B-88B49A6CAB"]}}
-paired_requirement_tests: [{"requirement":"REQ-18F3573275ACCE52568B-R154-01","test":"TEST-18F3573275ACCE52568B-R154-01","status":"NotRun"},{"requirement":"REQ-18F3573275ACCE52568B-R154-02","test":"TEST-18F3573275ACCE52568B-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-18F3573275ACCE52568B-R154-01","test":"TEST-18F3573275ACCE52568B-R154-01","status":"NotRun"},{"requirement":"REQ-18F3573275ACCE52568B-R154-02","test":"TEST-18F3573275ACCE52568B-R154-02","status":"NotRun"},{"requirement":"REQ-18F3573275ACCE52568B-R193-01","test":"TEST-18F3573275ACCE52568B-R193-01","status":"NotRun"},{"requirement":"REQ-18F3573275ACCE52568B-R196-01","test":"TEST-18F3573275ACCE52568B-R196-01","status":"NotRun"},{"requirement":"REQ-18F3573275ACCE52568B-R197-01","test":"TEST-18F3573275ACCE52568B-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified coordinator log/quorum, durable participant identity, recovery and membership fences."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"live coordinator/provider quorum and crash recovery remain held."}
+approved_design_scopes: ["VERIFY-DISTRIBUTED_PREPARED_RECOVERY: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/fault/distributed_prepared_recovery.rs
@@ -201,3 +204,54 @@ Scoped synthetic testkit fixture only; no production state or profile qualificat
 **Open before D4:** Concrete source interface, approved activation, and independent runtime evidence remain to be established. No maturity claim.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Independently model prepare, authoritative terminal decision, participant apply and observed acknowledgement. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [192-distributed-durable-decision-fencing.md](../../docs/implementation/192-distributed-durable-decision-fencing.md) · [193-distributed-participant-outcome-recovery.md](../../docs/implementation/193-distributed-participant-outcome-recovery.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [422-r091-paired-failure-and-release-review.md](../../docs/implementation/422-r091-paired-failure-and-release-review.md) · [network_partition.contract.md](network_partition.contract.md) · [425-r094-implementation-acceptance-cards.md](../../docs/implementation/425-r094-implementation-acceptance-cards.md) · [429-r098-end-to-end-implementation-schedules.md](../../docs/implementation/429-r098-end-to-end-implementation-schedules.md) · [frontier_and_membership.contract.md](../integration/frontier_and_membership.contract.md).
+
+**REQ-18F3573275ACCE52568B-R193-01.** A new participant owner MUST resolve the original quorum-backed decision, not infer one from a prepared marker.
+
+**TEST-18F3573275ACCE52568B-R193-01 (NotRun; verifies REQ-18F3573275ACCE52568B-R193-01).** Prepare on A and B, lose B before decision observed; restart B and replay same ID. In no-decision history remain InDoubt/no apply; in committed history apply once despite repeated recovery and compare exact one logical effect. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified coordinator log/quorum, durable participant identity, recovery and membership fences..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+DT1-LEDGER0 candidate ledger and replay disposition over sealed fixture records, no real quorum/commit. New independently proposed verification-only attachment: existing source tests/fault/distributed_prepared_recovery.rs as one private child module of crates/samueldb-distributed/src/lib.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector dt1-ledger0-reference (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/fault/distributed_prepared_recovery.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-distributed/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-distributed/src/lib.contract.md) · [192-distributed-durable-decision-fencing.md](../../docs/implementation/192-distributed-durable-decision-fencing.md).
+
+**REQ-18F3573275ACCE52568B-R196-01.** CommitCandidate requires exact complete prepared participant set; repeated exact terminal marker must not become new decision.
+
+**TEST-18F3573275ACCE52568B-R196-01 (NotRun; verifies REQ-18F3573275ACCE52568B-R196-01).** NotRun: DTM-01 expected P,Q,R; observed P,Q only => incomplete; P,Q,P duplicate rejects; complete P,Q,R exact digest and marker yields CommitCandidate only. DTM-02 original K same terminal event Existing, conflicting Abort integrity fault. Compare literal set and marker table, no actual owner receipt. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** live coordinator/provider quorum and crash recovery remain held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/fault/distributed_prepared_recovery.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-DISTRIBUTED_PREPARED_RECOVERY. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-18F3573275ACCE52568B-R197-01.** Preserve exact approved role tests/fault/distributed_prepared_recovery.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-18F3573275ACCE52568B-R197-01 (NotRun; verifies REQ-18F3573275ACCE52568B-R197-01).** RV197-APPROVAL: compare exact tests/fault/distributed_prepared_recovery.contract.md membership and scope VERIFY-DISTRIBUTED_PREPARED_RECOVERY with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

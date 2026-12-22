@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EA082BE534D257F98B82"
 title: "Rust contract: crates/samueldb-index-hash/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 164
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-index-hash/src/lib.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/index-hash.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-EA082BE534D257F98B82-813FFB0E44","REQ-EA082BE534D257F98B82-6D2BA34116","REQ-EA082BE534D257F98B82-R153-01","REQ-EA082BE534D257F98B82-R153-02","REQ-EA082BE534D257F98B82-R164-01"]
-test_ids: ["TEST-EA082BE534D257F98B82-A2E94225D0","TEST-EA082BE534D257F98B82-054E306228","TEST-EA082BE534D257F98B82-65BCA1FC25","TEST-EA082BE534D257F98B82-R153-01","TEST-EA082BE534D257F98B82-R153-02","TEST-EA082BE534D257F98B82-R164-01"]
+requirement_ids: ["REQ-EA082BE534D257F98B82-813FFB0E44","REQ-EA082BE534D257F98B82-6D2BA34116","REQ-EA082BE534D257F98B82-R153-01","REQ-EA082BE534D257F98B82-R153-02","REQ-EA082BE534D257F98B82-R164-01","REQ-EA082BE534D257F98B82-R193-01","REQ-EA082BE534D257F98B82-R196-01","REQ-EA082BE534D257F98B82-R197-01"]
+test_ids: ["TEST-EA082BE534D257F98B82-A2E94225D0","TEST-EA082BE534D257F98B82-054E306228","TEST-EA082BE534D257F98B82-65BCA1FC25","TEST-EA082BE534D257F98B82-R153-01","TEST-EA082BE534D257F98B82-R153-02","TEST-EA082BE534D257F98B82-R164-01","TEST-EA082BE534D257F98B82-R193-01","TEST-EA082BE534D257F98B82-R196-01","TEST-EA082BE534D257F98B82-R197-01"]
 referenced_requirement_ids: ["F18","P099"]
 prior_document_sha256: "a21d5a6ca19938c4d2d036b7e9fa2ec9c2fa2e14dec07680615f2448a48a5e74"
 source_revision: "Rev145"
-coverage_status: "R164 typed reference Query and advisory index design; Q0 scoped gate pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "6822343c0043363f37e2466593ffdfdffb5f43dfb8d67872486bc4332b812ada"
+prior_msds_document_sha256: "7876ecf8faa44fe4474781cd16abcdfab6a3cefc60a900d9f24565b25864dbd8"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-EA082BE534D257F98B82-813FFB0E44","REQ-EA082BE534D257F98B82-6D2BA34116"],"dependency":["TEST-EA082BE534D257F98B82-65BCA1FC25"],"verification":["TEST-EA082BE534D257F98B82-65BCA1FC25"]}}
-paired_requirement_tests: [{"requirement":"REQ-EA082BE534D257F98B82-R153-01","test":"TEST-EA082BE534D257F98B82-R153-01","status":"NotRun"},{"requirement":"REQ-EA082BE534D257F98B82-R153-02","test":"TEST-EA082BE534D257F98B82-R153-02","status":"NotRun"},{"requirement":"REQ-EA082BE534D257F98B82-R164-01","test":"TEST-EA082BE534D257F98B82-R164-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-EA082BE534D257F98B82-R153-01","test":"TEST-EA082BE534D257F98B82-R153-01","status":"NotRun"},{"requirement":"REQ-EA082BE534D257F98B82-R153-02","test":"TEST-EA082BE534D257F98B82-R153-02","status":"NotRun"},{"requirement":"REQ-EA082BE534D257F98B82-R164-01","test":"TEST-EA082BE534D257F98B82-R164-01","status":"NotRun"},{"requirement":"REQ-EA082BE534D257F98B82-R193-01","test":"TEST-EA082BE534D257F98B82-R193-01","status":"NotRun"},{"requirement":"REQ-EA082BE534D257F98B82-R196-01","test":"TEST-EA082BE534D257F98B82-R196-01","status":"NotRun"},{"requirement":"REQ-EA082BE534D257F98B82-R197-01","test":"TEST-EA082BE534D257F98B82-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Select hash/equality algorithms, seed/version and collision/chain format without arbitrary numeric truncation."}
+r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
+approved_design_scopes: ["IX-HASH-F1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-index-hash/src/lib.rs
@@ -252,3 +255,60 @@ Controlling design references: [85-g1v-embedded-api-and-snapshots.md](../../../d
 **TEST-EA082BE534D257F98B82-R164-01 (NotRun; verifies REQ-EA082BE534D257F98B82-R164-01).** NotRun: Use two distinct typed keys with an injected equal bucket label and a third matching visible key missing from the bucket: typed recheck alone cannot qualify completeness, and reference evaluation supplies all eligible results.
 
 This amendment scopes proposed G1-V-Q0 and distinct future index eligibility. It neither activates a build cell nor changes earlier profiles, protected qualification, runtime evidence, or formats.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Hash matching is candidate routing, not canonical typed equality. Use registered hash/equality pair; compare candidate typed keys under named descriptor for every matching bucket. Keep all row identities for a logical equality group, and treat truncated bucket chain as incomplete rather than empty. Hash seed/version is descriptor-bound; no ordered range claim.
+
+Controlling design references: [index-hash.md](../../../docs/implementation/crates/index-hash.md) · [322-r048-query-index-contract.md](../../../docs/implementation/322-r048-query-index-contract.md) · [413-r070-online-index-deltas-and-reader-handoff.md](../../../docs/implementation/413-r070-online-index-deltas-and-reader-handoff.md) · [07-query-runtime-and-indexes.md](../../../docs/implementation/07-query-runtime-and-indexes.md).
+
+**REQ-EA082BE534D257F98B82-R193-01.** Hash lookup MUST verify typed equality despite collisions and complete bucket coverage before empty candidate proof.
+
+**TEST-EA082BE534D257F98B82-R193-01 (NotRun; verifies REQ-EA082BE534D257F98B82-R193-01).** Inject a fixture hash mapping Int(3) and Int(4) to the same bucket. Lookup of 3 returns rows for 3 only after equality refinement and complete chain; missing trailing chain cannot prove emptiness.
+
+**Design handoff disposition:** Substantive design amendment; scoped D4 pending.
+
+**Remaining qualification gate:** Select hash/equality algorithms, seed/version and collision/chain format without arbitrary numeric truncation..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Immutable exact equality buckets. Encode each checked Text key via existing CV1 Text owner; local reference Sum64 digest is sum unsigned canonical frame octets modulo 2^64 by explicitly defined modular arithmetic, deliberately collision-prone single synthetic routing oracle, not production hash/security. Choose admitted bucket count B≥1, route digest mod B into charged vectors; retain every row/key/digest, original closed inventory. Lookup obtains complete query frame, digest, scans complete bucket; compare full typed Text bytes exactly for each matching digest, then retain all equal row IDs sorted by raw ID. Verify bucket completion before empty result. No range, security signature, ordered key semantics, production seed or persistence.
+
+IX-*-F1 synthetic immutable candidate profiles: actual typed candidate index construction/retrieval on complete admitted in-memory original fixture source; no live provider, persistence, transaction maintenance, catalog activation, public query release or policy implementation. Each family independently selected. Scope=(source identity,tenant,relation,catalog/descriptor epoch,policy scope,original cut,generation), each identity exact owner-supplied fixture witness. Row identity nonzero private 16-byte identity separate from logical key. Expected complete row ID inventory separately supplied before family stage, exact comparison of independently supplied identities against complete observed records; reject duplicates/missing/additions after charged original enumeration, never infer empty from incomplete. Private IndexStage retains exact descriptor/generation and origin source borrow tied to lifetime; no new live lease. Current fixture policy/scope checked at admission and final candidate transfer; no live authority claim. Candidate result = complete private ordered list of row IDs, optionally positions/scores as named family plus exact origin/descriptor/cut witness. Candidate completeness only relative to declared fixture predicate; not public result, public row truth or actual database coverage. No fallback, automatic provider installation or cursor migration.
+
+Use existing RequestGrant, immutable borrowed inputs and measured retained tickets/charged backing. Exact same-domain Types comparators when admitted; Rational math only through a selected permitted Numeric edge. Checked extent/work, fallible measured capacity, no unchecked code or infallible allocating Clone. Validate scope/selector/cut/generation/descriptor and current stop before payload. Invalid semantic evidence only after charged complete observation; unsupported operation distinct from incomplete/corrupt proof; uninspected data gives only actual scoped refusal. Stage all private row IDs/keys/scores/positions separately charged; final whole result after origin proof and current grant; no partial prefix. Dispose each backing before refund, retain unresolved custody on uncertain cleanup. Stable exact comparisons, no fixed logical limit or host float. No live provider/cutover qualification.
+
+Graph: existing x86_64-unknown-linux-gnu edition2021 lib targets, default-off independent family selector ix-btree-f1/ix-hash-f1/ix-inverted-f1/ix-spatial-f1/ix-vector-f1 selects index-api local-fixture selector and existing g1-v default-off dependencies. Index API exact seven roles index,index_descriptor,index_error,index_key,index_provider,index_scan,lib; API→Types,Core,Resource,Error. Family one existing lib.rs; family→API,Types,Resource,Error; additional Encoding for B-tree/Hash and Numeric for Spatial/Vector only. Inherited closure Types→Core,Numeric,Registry,Error; Core→Error,Resource,Registry; Registry→Error,Resource; Numeric→Resource,Error; Resource→Error; Error→none. If Encoding selected Encoding→Types,Numeric,Resource,Platform,Error; Platform→Error,Resource. Existing G1-V roles Types9, Numeric13, Core11, Registry7, Resource8, Error7; B-tree/Hash add Encoding10,Platform6. API+family+55 dependencies=63, B-tree/Hash add16=79. No other role, source, dependency, proc-macro/dev/build/external edge or target. Private fixtures inside existing lib; no actual manifest or source, no build or runtime evidence.
+
+Controlling design references: [index-hash.md](../../../docs/implementation/crates/index-hash.md) · [index-api.md](../../../docs/implementation/crates/index-api.md) · [07-query-runtime-and-indexes.md](../../../docs/implementation/07-query-runtime-and-indexes.md) · [322-r048-query-index-contract.md](../../../docs/implementation/322-r048-query-index-contract.md) · [413-r070-online-index-deltas-and-reader-handoff.md](../../../docs/implementation/413-r070-online-index-deltas-and-reader-handoff.md) · [type_descriptor.contract.md](../../samueldb-types/src/type_descriptor.contract.md) · [reservation.contract.md](../../samueldb-resource/src/reservation.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [index.contract.md](../../samueldb-index-api/src/index.contract.md).
+
+**REQ-EA082BE534D257F98B82-R196-01.** IX-HASH-F1 MUST build and retrieve actual complete original-fixture candidates under its named exact algorithm, no live effect.
+
+**TEST-EA082BE534D257F98B82-R196-01 (NotRun; verifies REQ-EA082BE534D257F98B82-R196-01).** IH01 same length Text ab/ba have equal Sum64 because same frame header and same octet sum; collision lookup ab returns only ab rows, all retained; range unsupported. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate private exact fixture scope; owner approval pending.
+
+**Remaining gate:** Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-index-hash/src/lib.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): IX-HASH-F1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [index-hash.md](../../../docs/implementation/crates/index-hash.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-EA082BE534D257F98B82-R197-01.** Preserve exact approved role crates/samueldb-index-hash/src/lib.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-EA082BE534D257F98B82-R197-01 (NotRun; verifies REQ-EA082BE534D257F98B82-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-index-hash/src/lib.contract.md membership and scope IX-HASH-F1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

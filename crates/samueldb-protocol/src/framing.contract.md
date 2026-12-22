@@ -3,8 +3,8 @@ document_id: "SDB-DOC-68336CB6957D9AB61E2E"
 title: "Rust contract: crates/samueldb-protocol/src/framing.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-protocol/src/framing.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/protocol.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-68336CB6957D9AB61E2E-9E73E878F3","REQ-68336CB6957D9AB61E2E-53D0C7ED15","REQ-68336CB6957D9AB61E2E-R152-01","REQ-68336CB6957D9AB61E2E-R152-02"]
-test_ids: ["TEST-68336CB6957D9AB61E2E-2B1D6194EB","TEST-68336CB6957D9AB61E2E-6637840178","TEST-68336CB6957D9AB61E2E-616AA0FBA3","TEST-68336CB6957D9AB61E2E-R152-01","TEST-68336CB6957D9AB61E2E-R152-02"]
+requirement_ids: ["REQ-68336CB6957D9AB61E2E-9E73E878F3","REQ-68336CB6957D9AB61E2E-53D0C7ED15","REQ-68336CB6957D9AB61E2E-R152-01","REQ-68336CB6957D9AB61E2E-R152-02","REQ-68336CB6957D9AB61E2E-R193-01","REQ-68336CB6957D9AB61E2E-R194-01","REQ-68336CB6957D9AB61E2E-R195-01","REQ-68336CB6957D9AB61E2E-R196-01"]
+test_ids: ["TEST-68336CB6957D9AB61E2E-2B1D6194EB","TEST-68336CB6957D9AB61E2E-6637840178","TEST-68336CB6957D9AB61E2E-616AA0FBA3","TEST-68336CB6957D9AB61E2E-R152-01","TEST-68336CB6957D9AB61E2E-R152-02","TEST-68336CB6957D9AB61E2E-R193-01","TEST-68336CB6957D9AB61E2E-R194-01","TEST-68336CB6957D9AB61E2E-R195-01","TEST-68336CB6957D9AB61E2E-R196-01"]
 referenced_requirement_ids: ["F24","F25","F54"]
 prior_document_sha256: "1de4c099138c54bb3b73c6b80ad05b5a1fd811a92f7ea0eafcb2addff6be4b39"
 source_revision: "Rev145"
-coverage_status: "R152 source-backed review + scoped substantive refinement; D4 pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "77d48b3dd5a7bb2c9a58fe9f4a735c4e99389222727b0a2a2aa05dd6ffeb1a16"
+prior_msds_document_sha256: "84d63bf9b3eb773838a09b414706174a4faf84f675e625af64dcd421a9c376f9"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-68336CB6957D9AB61E2E-9E73E878F3","REQ-68336CB6957D9AB61E2E-53D0C7ED15"],"dependency":["TEST-68336CB6957D9AB61E2E-616AA0FBA3"],"verification":["TEST-68336CB6957D9AB61E2E-616AA0FBA3"]}}
-paired_requirement_tests: [{"requirement":"REQ-68336CB6957D9AB61E2E-R152-01","test":"TEST-68336CB6957D9AB61E2E-R152-01","status":"NotRun"},{"requirement":"REQ-68336CB6957D9AB61E2E-R152-02","test":"TEST-68336CB6957D9AB61E2E-R152-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-68336CB6957D9AB61E2E-R152-01","test":"TEST-68336CB6957D9AB61E2E-R152-01","status":"NotRun"},{"requirement":"REQ-68336CB6957D9AB61E2E-R152-02","test":"TEST-68336CB6957D9AB61E2E-R152-02","status":"NotRun"},{"requirement":"REQ-68336CB6957D9AB61E2E-R193-01","test":"TEST-68336CB6957D9AB61E2E-R193-01","status":"NotRun"},{"requirement":"REQ-68336CB6957D9AB61E2E-R194-01","test":"TEST-68336CB6957D9AB61E2E-R194-01","status":"NotRun"},{"requirement":"REQ-68336CB6957D9AB61E2E-R195-01","test":"TEST-68336CB6957D9AB61E2E-R195-01","status":"NotRun"},{"requirement":"REQ-68336CB6957D9AB61E2E-R196-01","test":"TEST-68336CB6957D9AB61E2E-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact selected wire codec/message registry, grant-accounting type and transport-fragment qualification remain open."}
+r194_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit","remaining_gate":"Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun"}
+approved_design_scopes: ["W1-INERT0: D4 scoped; runtime NotRun"]
+r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 ---
 
 # Rust contract: crates/samueldb-protocol/src/framing.rs
@@ -225,3 +229,73 @@ Related controlling paths: [186-w1-bounded-typed-frames.md](../../../docs/implem
 **Open before D4:** A specific activated buffer implementation, configured budgets and measured cancellation/cleanup behavior require runtime qualification.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+For W1 prefix 20 bytes, accumulate incrementally, validate magic/version/kind/flags and u32 payload size before acquiring body entitlement. Checked total serialized charge uses 20+payload length and native conversions. EOF with retained prefix or payload bytes yields framing failure and releases staging; adjacent frame starts only after exact prior payload extent.
+
+Readiness: targeted design refinement only. Exact selected wire codec/message registry, grant-accounting type and transport-fragment qualification remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [10-wire-sdk-and-studio.md](../../../docs/implementation/10-wire-sdk-and-studio.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [186-w1-bounded-typed-frames.md](../../../docs/implementation/186-w1-bounded-typed-frames.md).
+
+**REQ-68336CB6957D9AB61E2E-R193-01.** Framing MUST distinguish cap on advertised payload from full-frame credit and reject EOF truncation without partial dispatch.
+
+**TEST-68336CB6957D9AB61E2E-R193-01 (NotRun; verifies REQ-68336CB6957D9AB61E2E-R193-01).** With payload cap 12, valid 12-byte payload frame costs 32 frame octets. Give 31 output credit or truncate input by one; no partial data send/dispatch; valid contiguous or split frame identical.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact selected wire codec/message registry, grant-accounting type and transport-fragment qualification remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+For W1-INERT0, InspectExactFrame examines only one immutable already-admitted outer extent and returns an exact borrowed payload plus structural WireHeader. No incremental parser, payload decode, external I/O, dynamic allocation or copy. Charge one extent-inspection work step before obtaining size; if <20 InvalidValue, otherwise charge all 20 header-byte steps before accessing header. Decode raw header once from exact indexes and big-endian integers: magic 0..4, major 4, kind 5, flags 6..8, payload length 8..12, correlation 12..20. Check magic, selected synthetic major, admitted narrow synthetic kind set (Hello 01 or Chosen 02), zero flags, checked u64 total 20+advertised u32 length, exact equality to actual outer extent, then payload cap. Fixed precedence from qualification contract; no body read, no leading/trailing salvage, no semantic CV1 claim. Return borrowed [20..actual_extent] only after all checks; checked native conversions. Cap 3 accepts exact 23-byte fixture despite full frame 23; same fixture cap 2 refuses ResourceExhausted; same declared length with extra byte refuses InvalidValue before cap. Short input and header-grant failure never inspect unavailable bytes. Work consumption never refunded as held capacity; no payload-sized reserve because caller retains backing.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md) · [10-wire-sdk-and-studio.md](../../../docs/implementation/10-wire-sdk-and-studio.md) · [20-format-and-wire-registries.md](../../../docs/implementation/20-format-and-wire-registries.md) · [186-w1-bounded-typed-frames.md](../../../docs/implementation/186-w1-bounded-typed-frames.md) · [message.contract.md](message.contract.md) · [error.contract.md](error.contract.md) · [admission.contract.md](../../samueldb-resource/src/admission.contract.md) · [accounting.contract.md](../../samueldb-resource/src/accounting.contract.md).
+
+**REQ-68336CB6957D9AB61E2E-R194-01.** Framing MUST inspect only the charged original header and exact outer extent, with checked arithmetic, fixed rejection precedence and unchanged borrowed payload.
+
+**TEST-68336CB6957D9AB61E2E-R194-01 (NotRun; verifies REQ-68336CB6957D9AB61E2E-R194-01).** WI-01–03,06: independently read byte indexes and check expected raw correlation 0x0102030405060708, payload [61,62,63], work 21, short/extra/multifault/cap failures and u32 max total 4294967315 without allocating large payload.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit.
+
+**Remaining gate:** Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion crates/samueldb-protocol/src/framing.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): W1-INERT0. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md).
+
+**REQ-68336CB6957D9AB61E2E-R195-01.** Preserve the approved role boundary for W1-INERT0; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-68336CB6957D9AB61E2E-R195-01 (NotRun; verifies REQ-68336CB6957D9AB61E2E-R195-01).** RV195-APPROVAL-framing.contract.md: verify this exact role against Rev194 scope membership W1-INERT0; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Reuse exact W1 structural header/length check for Hello 0x01 only; charged 20 bytes and exact extent, payload cap before Encoding helper. Encoder writes fixed BE prefix with computed u32 payload length after complete preflight and no write on failure.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md) · [20-format-and-wire-registries.md](../../../docs/implementation/20-format-and-wire-registries.md) · [codec.contract.md](codec.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md).
+
+**REQ-68336CB6957D9AB61E2E-R196-01.** Hello framing MUST not accept Chosen/other kind or truncated/trailing frame and must retain unchanged existing W1 prefix format.
+
+**TEST-68336CB6957D9AB61E2E-R196-01 (NotRun; verifies REQ-68336CB6957D9AB61E2E-R196-01).** HC0-01/03: exact 20-byte header + checked payload; changed kind/major unsupported and appended byte invalid.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation.
+
+**Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-0554A058CD5CEBEF44BA"
 title: "Rust contract: crates/samueldb-wal/src/log.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-wal/src/log.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/wal.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-0554A058CD5CEBEF44BA-813FFB0E44","REQ-0554A058CD5CEBEF44BA-6D2BA34116","REQ-0554A058CD5CEBEF44BA-R151-01","REQ-0554A058CD5CEBEF44BA-R151-02","REQ-0554A058CD5CEBEF44BA-R159-01","REQ-0554A058CD5CEBEF44BA-R165-01"]
-test_ids: ["TEST-0554A058CD5CEBEF44BA-A2E94225D0","TEST-0554A058CD5CEBEF44BA-BD8C88C062","TEST-0554A058CD5CEBEF44BA-765BC025D7","TEST-0554A058CD5CEBEF44BA-R151-01","TEST-0554A058CD5CEBEF44BA-R151-02","TEST-0554A058CD5CEBEF44BA-R159-01","TEST-0554A058CD5CEBEF44BA-R165-01"]
+requirement_ids: ["REQ-0554A058CD5CEBEF44BA-813FFB0E44","REQ-0554A058CD5CEBEF44BA-6D2BA34116","REQ-0554A058CD5CEBEF44BA-R151-01","REQ-0554A058CD5CEBEF44BA-R151-02","REQ-0554A058CD5CEBEF44BA-R159-01","REQ-0554A058CD5CEBEF44BA-R165-01","REQ-0554A058CD5CEBEF44BA-R193-01","REQ-0554A058CD5CEBEF44BA-R196-01","REQ-0554A058CD5CEBEF44BA-R197-01"]
+test_ids: ["TEST-0554A058CD5CEBEF44BA-A2E94225D0","TEST-0554A058CD5CEBEF44BA-BD8C88C062","TEST-0554A058CD5CEBEF44BA-765BC025D7","TEST-0554A058CD5CEBEF44BA-R151-01","TEST-0554A058CD5CEBEF44BA-R151-02","TEST-0554A058CD5CEBEF44BA-R159-01","TEST-0554A058CD5CEBEF44BA-R165-01","TEST-0554A058CD5CEBEF44BA-R193-01","TEST-0554A058CD5CEBEF44BA-R196-01","TEST-0554A058CD5CEBEF44BA-R197-01"]
 referenced_requirement_ids: ["F09","F11"]
 prior_document_sha256: "c52781dd83888e058a0cb36f208b932c4128201560e1372c57906d81996f5ef4"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c64e2057f3e1cbd53a4934cb1900d539c61ce553311c775c6ec4f00de7c40ca7"
-paired_requirement_tests: [{"requirement":"REQ-0554A058CD5CEBEF44BA-R151-01","test":"TEST-0554A058CD5CEBEF44BA-R151-01","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R151-02","test":"TEST-0554A058CD5CEBEF44BA-R151-02","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R159-01","test":"TEST-0554A058CD5CEBEF44BA-R159-01","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R165-01","test":"TEST-0554A058CD5CEBEF44BA-R165-01","status":"NotRun"}]
+prior_msds_document_sha256: "444db9e8d4974ac1d51debae281f431faa3be7594c24a0c9c3f40bbfa669a773"
+paired_requirement_tests: [{"requirement":"REQ-0554A058CD5CEBEF44BA-R151-01","test":"TEST-0554A058CD5CEBEF44BA-R151-01","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R151-02","test":"TEST-0554A058CD5CEBEF44BA-R151-02","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R159-01","test":"TEST-0554A058CD5CEBEF44BA-R159-01","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R165-01","test":"TEST-0554A058CD5CEBEF44BA-R165-01","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R193-01","test":"TEST-0554A058CD5CEBEF44BA-R193-01","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R196-01","test":"TEST-0554A058CD5CEBEF44BA-R196-01","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R197-01","test":"TEST-0554A058CD5CEBEF44BA-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact WAL diagnostic allowlist and bounded sink composition not yet selected; no change to WAL bytes/replay authority."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure WAL diagnostic projection scope approval pending; real sink, operational field classification, WAL append/replay/decision authority remain unchanged."}
+approved_design_scopes: ["WAL-DIAG-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-wal/src/log.rs
@@ -226,3 +229,54 @@ Controlling design references: [79-d1c-restore-and-promotion.md](../../../docs/i
 **TEST-0554A058CD5CEBEF44BA-R165-01 (NotRun; verifies REQ-0554A058CD5CEBEF44BA-R165-01).** A fully sealed exact historical WAL extent publishes a read-only target. Attempt append using the verified extent locator; deny without changing the seal or either store.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Log is diagnostic projection from authoritative append/decision evidence, not decision storage or replay source. Separate operation disposition, permitted correlation identifier and sink delivery status so a missing log does not change terminal operation state. Use existing error-owner redaction; hold sensitive payload privately and do not serialize raw value/keys merely because diagnostic capacity is available.
+
+Controlling design references: [wal.md](../../../docs/implementation/crates/wal.md) · [346-r051-wal-checkpoint-contract.md](../../../docs/implementation/346-r051-wal-checkpoint-contract.md) · [56-terminal-outcome-and-wal-decision-format.md](../../../docs/implementation/56-terminal-outcome-and-wal-decision-format.md) · [diagnostic.contract.md](../../samueldb-error/src/diagnostic.contract.md).
+
+**REQ-0554A058CD5CEBEF44BA-R193-01.** WAL diagnostics MUST preserve original operation disposition and authority even when diagnostic delivery fails and MUST NOT expose raw transaction payload.
+
+**TEST-0554A058CD5CEBEF44BA-R193-01 (NotRun; verifies REQ-0554A058CD5CEBEF44BA-R193-01).** Known UnknownOutcome for original locator L is retained, diagnostic sink fails, retry scan requests L. Observe same outcome and no additional append or reclaim. Give sensitive payload in failure context; output only allowed correlation/failure fields with no raw bytes.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Exact WAL diagnostic allowlist and bounded sink composition not yet selected; no change to WAL bytes/replay authority..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Exact private diagnostic record family source from independently admitted owner envelope: stage enum Validate/Append/Barrier/Resolve, disposition enum RejectedBeforeEffect/Confirmed/UnknownOutcome, owner attempt correlation opaque B16 only if independently permitted, detail enum bounded InvalidInput/Unavailable/Denied/None. No raw payload, key, locator/offset, store identity, tenant, bytes, arbitrary user strings or error chain. Unknown/unselected stage refuses projection rather than fabricate success; missing correlation permission yields no correlation regardless of actual presence. Validate scope, allowed stage/disposition and detail against owner evidence; cannot infer Confirmed from receipt log or convert Unknown due sink failure. Construct fixed record in preheld result capacity with checked work, no dynamic formatting/serialization/public code assignment. Positive redacted report only, external delivery separate and not actual log sink in this cell. Any delivery failure cannot change original authoritative outcome, retry or refund. No actual WAL read/write.
+
+Controlling design references: [wal.md](../../../docs/implementation/crates/wal.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [346-r051-wal-checkpoint-contract.md](../../../docs/implementation/346-r051-wal-checkpoint-contract.md) · [diagnostic.contract.md](../../samueldb-error/src/diagnostic.contract.md).
+
+**REQ-0554A058CD5CEBEF44BA-R196-01.** WAL diagnostic projection MUST positively construct bounded allowlisted status record only from admitted original owner evidence, preserve Unknown and no unauthorized details.
+
+**TEST-0554A058CD5CEBEF44BA-R196-01 (NotRun; verifies REQ-0554A058CD5CEBEF44BA-R196-01).** WD-02: stage Resolve, outcome Unknown, allowed Unavailable, absent correlation permission → projected stage/status/detail with correlation None even if source supplied one. Authorized exact correlation distinct. Simulated sink fail leaves original Unknown; no second append/refund. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure WAL diagnostic projection scope approval pending; real sink, operational field classification, WAL append/replay/decision authority remain unchanged..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-wal/src/log.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): WAL-DIAG-V1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [wal.md](../../../docs/implementation/crates/wal.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-0554A058CD5CEBEF44BA-R197-01.** Preserve exact approved role crates/samueldb-wal/src/log.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-0554A058CD5CEBEF44BA-R197-01 (NotRun; verifies REQ-0554A058CD5CEBEF44BA-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-wal/src/log.contract.md membership and scope WAL-DIAG-V1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

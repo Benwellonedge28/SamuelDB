@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1168436CDFC53669E4DF"
 title: "Rust contract: crates/samueldb-resource/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 182
+revision: 8
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-resource/src/lib.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/resource.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1168436CDFC53669E4DF-813FFB0E44","REQ-1168436CDFC53669E4DF-6D2BA34116","REQ-1168436CDFC53669E4DF-R147-01","REQ-1168436CDFC53669E4DF-R147-02","REQ-1168436CDFC53669E4DF-R180-01","REQ-1168436CDFC53669E4DF-R182-01"]
-test_ids: ["TEST-1168436CDFC53669E4DF-A2E94225D0","TEST-1168436CDFC53669E4DF-55116AEEF9","TEST-1168436CDFC53669E4DF-66BC268FF8","TEST-1168436CDFC53669E4DF-R147-01","TEST-1168436CDFC53669E4DF-R147-02","TEST-1168436CDFC53669E4DF-R180-01","TEST-1168436CDFC53669E4DF-R182-01"]
+requirement_ids: ["REQ-1168436CDFC53669E4DF-813FFB0E44","REQ-1168436CDFC53669E4DF-6D2BA34116","REQ-1168436CDFC53669E4DF-R147-01","REQ-1168436CDFC53669E4DF-R147-02","REQ-1168436CDFC53669E4DF-R180-01","REQ-1168436CDFC53669E4DF-R182-01","REQ-1168436CDFC53669E4DF-R195-01"]
+test_ids: ["TEST-1168436CDFC53669E4DF-A2E94225D0","TEST-1168436CDFC53669E4DF-55116AEEF9","TEST-1168436CDFC53669E4DF-66BC268FF8","TEST-1168436CDFC53669E4DF-R147-01","TEST-1168436CDFC53669E4DF-R147-02","TEST-1168436CDFC53669E4DF-R180-01","TEST-1168436CDFC53669E4DF-R182-01","TEST-1168436CDFC53669E4DF-R195-01"]
 referenced_requirement_ids: ["F02"]
 prior_document_sha256: "4ac438ea7909ac13d0456991e4fdaaafae472dbcc91d4175cb77efdb2eae8b6d"
 source_revision: "Rev145"
-coverage_status: "U1-F source owner handoff; proposed scope only, no activation"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "81db2180eedbb9dabc045106b933f3c42dc4c7721b8d947f5ce21c1052d98b4c"
-paired_requirement_tests: [{"requirement":"REQ-1168436CDFC53669E4DF-R147-01","test":"TEST-1168436CDFC53669E4DF-R147-01","status":"NotRun"},{"requirement":"REQ-1168436CDFC53669E4DF-R147-02","test":"TEST-1168436CDFC53669E4DF-R147-02","status":"NotRun"},{"requirement":"REQ-1168436CDFC53669E4DF-R180-01","test":"TEST-1168436CDFC53669E4DF-R180-01","status":"NotRun"},{"requirement":"REQ-1168436CDFC53669E4DF-R182-01","test":"TEST-1168436CDFC53669E4DF-R182-01","status":"NotRun"}]
+prior_msds_document_sha256: "e37f218a2418c3a0e1fbf9c4ed790232bb97e258acc5ed569fd67dd6a6145a34"
+paired_requirement_tests: [{"requirement":"REQ-1168436CDFC53669E4DF-R147-01","test":"TEST-1168436CDFC53669E4DF-R147-01","status":"NotRun"},{"requirement":"REQ-1168436CDFC53669E4DF-R147-02","test":"TEST-1168436CDFC53669E4DF-R147-02","status":"NotRun"},{"requirement":"REQ-1168436CDFC53669E4DF-R180-01","test":"TEST-1168436CDFC53669E4DF-R180-01","status":"NotRun"},{"requirement":"REQ-1168436CDFC53669E4DF-R182-01","test":"TEST-1168436CDFC53669E4DF-R182-01","status":"NotRun"},{"requirement":"REQ-1168436CDFC53669E4DF-R195-01","test":"TEST-1168436CDFC53669E4DF-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"RES0-RANK scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 ---
 
 # Rust contract: crates/samueldb-resource/src/lib.rs
@@ -260,3 +261,20 @@ Controlling design references: [Cargo.toml.contract.md](../../../apps/samueldb-a
 **REQ-1168436CDFC53669E4DF-R182-01.** Resource facade MUST expose only the existing checked grants, reservations, observed usage and bounded policy roles needed in the selected cell; never expose or infer source custody by public wrapper assertion.
 
 **TEST-1168436CDFC53669E4DF-R182-01 (NotRun; verifies REQ-1168436CDFC53669E4DF-R182-01).** static boundary fixture lists exact eight selected Resource positions; attempt reaching test collector or promoting an application-built fake charge/scope witness via re-export must fail. Existing other Resource memberships unchanged.
+
+
+## Revision 195 — Candidate design closure
+
+In standalone res0-rank feature select this façade and priority.rs only, no other owner resource roles. Return local ranked candidate descriptor from explicitly supplied immutable policy snapshot; no reservation/admission/usage grant types. Existing broader G1-V resource roles unchanged, no scheduler or fallback activated.
+
+Controlling design references: [resource.md](../../../docs/implementation/crates/resource.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [priority.contract.md](priority.contract.md).
+
+**REQ-1168436CDFC53669E4DF-R195-01.** Standalone ranking MUST remain a read-only metadata function with no grant or changed G1-V graph.
+
+**TEST-1168436CDFC53669E4DF-R195-01 (NotRun; verifies REQ-1168436CDFC53669E4DF-R195-01).** Selected feature returns ranked fixture id only; no method to spend/allocate or activate another lane. Independent G1-V graph unchanged.
+
+**Design handoff disposition:** RES0-RANK scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

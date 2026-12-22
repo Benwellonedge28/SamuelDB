@@ -3,8 +3,8 @@ document_id: "SDB-DOC-45AE7946D41B276FBBE8"
 title: "Contract: tests/compatibility/opaque_outcome_adapters.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/compatibility/opaque_outcome_adapters.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-45AE7946D41B276FBBE8-R154-01","REQ-45AE7946D41B276FBBE8-R154-02"]
-test_ids: ["TEST-45AE7946D41B276FBBE8-C0E03918EF","TEST-45AE7946D41B276FBBE8-9A4EC0A2BE","TEST-45AE7946D41B276FBBE8-BE6F09720D","TEST-45AE7946D41B276FBBE8-R154-01","TEST-45AE7946D41B276FBBE8-R154-02"]
+requirement_ids: ["REQ-45AE7946D41B276FBBE8-R154-01","REQ-45AE7946D41B276FBBE8-R154-02","REQ-45AE7946D41B276FBBE8-R193-01","REQ-45AE7946D41B276FBBE8-R196-01","REQ-45AE7946D41B276FBBE8-R197-01"]
+test_ids: ["TEST-45AE7946D41B276FBBE8-C0E03918EF","TEST-45AE7946D41B276FBBE8-9A4EC0A2BE","TEST-45AE7946D41B276FBBE8-BE6F09720D","TEST-45AE7946D41B276FBBE8-R154-01","TEST-45AE7946D41B276FBBE8-R154-02","TEST-45AE7946D41B276FBBE8-R193-01","TEST-45AE7946D41B276FBBE8-R196-01","TEST-45AE7946D41B276FBBE8-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "b5e92bbc107c9a787ebfb94eccbf60ee74cfc6c420d6625933bd260b7c5783fb"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "3e911bd81fbbfeefcc9b8acf5957e59c80d605fdb6a8772195ae977c2174bde0"
+prior_msds_document_sha256: "73f8cc5772f3e9ce5317f3e3e60c5bf9ab9def696d78330826c4cfa7218f4b6d"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-45AE7946D41B276FBBE8-BE6F09720D"],"verification":["TEST-45AE7946D41B276FBBE8-BE6F09720D"]}}
-paired_requirement_tests: [{"requirement":"REQ-45AE7946D41B276FBBE8-R154-01","test":"TEST-45AE7946D41B276FBBE8-R154-01","status":"NotRun"},{"requirement":"REQ-45AE7946D41B276FBBE8-R154-02","test":"TEST-45AE7946D41B276FBBE8-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-45AE7946D41B276FBBE8-R154-01","test":"TEST-45AE7946D41B276FBBE8-R154-01","status":"NotRun"},{"requirement":"REQ-45AE7946D41B276FBBE8-R154-02","test":"TEST-45AE7946D41B276FBBE8-R154-02","status":"NotRun"},{"requirement":"REQ-45AE7946D41B276FBBE8-R193-01","test":"TEST-45AE7946D41B276FBBE8-R193-01","status":"NotRun"},{"requirement":"REQ-45AE7946D41B276FBBE8-R196-01","test":"TEST-45AE7946D41B276FBBE8-R196-01","status":"NotRun"},{"requirement":"REQ-45AE7946D41B276FBBE8-R197-01","test":"TEST-45AE7946D41B276FBBE8-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Approved durable operation ledger, exact versioned SDK/CLI/REST adapters."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"actual opaque cross-language adapters, live receipts and SDK transport remain held."}
+approved_design_scopes: ["VERIFY-OPAQUE_OUTCOME_ADAPTERS: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/compatibility/opaque_outcome_adapters.rs
@@ -201,3 +204,54 @@ Offline compatibility observation of authority resolver; local cache cannot dete
 **Open before D4:** Actual decision/dispatch counts and connection rollover evidence remain unexecuted.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Separate receipt truth, transport delivery and adapter serialization from operation identity. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [196-sdk-opaque-operation-and-reconnect.md](../../docs/implementation/196-sdk-opaque-operation-and-reconnect.md) · [197-scope-preserving-cli-rest.md](../../docs/implementation/197-scope-preserving-cli-rest.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [421-r090-paired-interface-boundary-review.md](../../docs/implementation/421-r090-paired-interface-boundary-review.md) · [idempotency_and_delivery_receipts.contract.md](../integration/idempotency_and_delivery_receipts.contract.md) · [426-r095-implementation-acceptance-evidence-round-two.md](../../docs/implementation/426-r095-implementation-acceptance-evidence-round-two.md) · [430-r099-end-to-end-schedules-round-two.md](../../docs/implementation/430-r099-end-to-end-schedules-round-two.md) · [transactions.contract.md](../../crates/samueldb-testkit/src/transactions.contract.md).
+
+**REQ-45AE7946D41B276FBBE8-R193-01.** Adapters MUST preserve an unresolved outcome and exact original scope across reconnect.
+
+**TEST-45AE7946D41B276FBBE8-R193-01 (NotRun; verifies REQ-45AE7946D41B276FBBE8-R193-01).** Record operation K in tenant A, drop response after owner decision; reconnect original A and Resolve K, compare same receipt. Try same raw K under B and require no A receipt. Compare typed integer 9007199254740993 before/after adapter, plus no redispatch. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Approved durable operation ledger, exact versioned SDK/CLI/REST adapters..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+CLIENT-EXCHANGE0 exact original outcome matching, not wire serialization or SDK transport. New independently proposed verification-only attachment: existing source tests/compatibility/opaque_outcome_adapters.rs as one private child module of crates/samueldb-client/src/transaction.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector client-exchange0-reference (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/compatibility/opaque_outcome_adapters.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-client/Cargo.toml.contract.md) · [transaction.contract.md](../../crates/samueldb-client/src/transaction.contract.md) · [353-r052-durable-client-compatibility.md](../../docs/implementation/353-r052-durable-client-compatibility.md).
+
+**REQ-45AE7946D41B276FBBE8-R196-01.** Exact matching current fixture outcome MUST resolve original K only and a changed digest must not create a new submit.
+
+**TEST-45AE7946D41B276FBBE8-R196-01 (NotRun; verifies REQ-45AE7946D41B276FBBE8-R196-01).** NotRun: CE0-04 original K scope S owner O digest D, allowed exact current synthetic marker returns known terminal candidate. Substitute D' conflicts; deny marker yields nondisclosing unresolved. Count zero new submit calls; compare expected complete identity tuple independently. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** actual opaque cross-language adapters, live receipts and SDK transport remain held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/compatibility/opaque_outcome_adapters.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-OPAQUE_OUTCOME_ADAPTERS. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-45AE7946D41B276FBBE8-R197-01.** Preserve exact approved role tests/compatibility/opaque_outcome_adapters.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-45AE7946D41B276FBBE8-R197-01 (NotRun; verifies REQ-45AE7946D41B276FBBE8-R197-01).** RV197-APPROVAL: compare exact tests/compatibility/opaque_outcome_adapters.contract.md membership and scope VERIFY-OPAQUE_OUTCOME_ADAPTERS with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

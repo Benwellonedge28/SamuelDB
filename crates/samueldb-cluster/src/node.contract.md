@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C6BEBC6F36C3A9133454"
 title: "Rust contract: crates/samueldb-cluster/src/node.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-cluster/src/node.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/cluster.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C6BEBC6F36C3A9133454-813FFB0E44","REQ-C6BEBC6F36C3A9133454-6D2BA34116","REQ-C6BEBC6F36C3A9133454-R154-01","REQ-C6BEBC6F36C3A9133454-R154-02"]
-test_ids: ["TEST-C6BEBC6F36C3A9133454-A2E94225D0","TEST-C6BEBC6F36C3A9133454-FEAEA5B23F","TEST-C6BEBC6F36C3A9133454-83E15902D6","TEST-C6BEBC6F36C3A9133454-R154-01","TEST-C6BEBC6F36C3A9133454-R154-02"]
+requirement_ids: ["REQ-C6BEBC6F36C3A9133454-813FFB0E44","REQ-C6BEBC6F36C3A9133454-6D2BA34116","REQ-C6BEBC6F36C3A9133454-R154-01","REQ-C6BEBC6F36C3A9133454-R154-02","REQ-C6BEBC6F36C3A9133454-R193-01","REQ-C6BEBC6F36C3A9133454-R195-01","REQ-C6BEBC6F36C3A9133454-R196-01"]
+test_ids: ["TEST-C6BEBC6F36C3A9133454-A2E94225D0","TEST-C6BEBC6F36C3A9133454-FEAEA5B23F","TEST-C6BEBC6F36C3A9133454-83E15902D6","TEST-C6BEBC6F36C3A9133454-R154-01","TEST-C6BEBC6F36C3A9133454-R154-02","TEST-C6BEBC6F36C3A9133454-R193-01","TEST-C6BEBC6F36C3A9133454-R195-01","TEST-C6BEBC6F36C3A9133454-R196-01"]
 referenced_requirement_ids: ["F29","F30","F32"]
 prior_document_sha256: "5c91ae9a2f0045c97167edb16065faaee30ae8a76d5954acd68129e86fd77bf6"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "f6c578deccba1b5f3bfacbe3f9bc0e432f7fbf4a3678b4819bf139e6cc2bb911"
+prior_msds_document_sha256: "e03508350b5903bdddac9c41dc702deb1ab6560cdcb49628986efd8fa114d7c9"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-C6BEBC6F36C3A9133454-813FFB0E44","REQ-C6BEBC6F36C3A9133454-6D2BA34116"],"dependency":["TEST-C6BEBC6F36C3A9133454-83E15902D6"],"verification":["TEST-C6BEBC6F36C3A9133454-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-C6BEBC6F36C3A9133454-R154-01","test":"TEST-C6BEBC6F36C3A9133454-R154-01","status":"NotRun"},{"requirement":"REQ-C6BEBC6F36C3A9133454-R154-02","test":"TEST-C6BEBC6F36C3A9133454-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C6BEBC6F36C3A9133454-R154-01","test":"TEST-C6BEBC6F36C3A9133454-R154-01","status":"NotRun"},{"requirement":"REQ-C6BEBC6F36C3A9133454-R154-02","test":"TEST-C6BEBC6F36C3A9133454-R154-02","status":"NotRun"},{"requirement":"REQ-C6BEBC6F36C3A9133454-R193-01","test":"TEST-C6BEBC6F36C3A9133454-R193-01","status":"NotRun"},{"requirement":"REQ-C6BEBC6F36C3A9133454-R195-01","test":"TEST-C6BEBC6F36C3A9133454-R195-01","status":"NotRun"},{"requirement":"REQ-C6BEBC6F36C3A9133454-R196-01","test":"TEST-C6BEBC6F36C3A9133454-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Durable node registration/incarnation generation and role authorization mechanism remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["JOINT-COUNT0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-cluster/src/node.rs
@@ -222,3 +225,58 @@ Only the named separately qualified candidate profile and current authorization 
 **Open before D4:** Concrete source interface, approved activation, and independent runtime evidence remain to be established. No maturity claim.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Node descriptor contains identity/incarnation, declared role/capabilities and transport evidence separate from local readiness. Replacing incarnation invalidates earlier node-bound handles, including same endpoint and same display ID. Never inherit old match or vote caches into replacement.
+
+Readiness: targeted design refinement only. Durable node registration/incarnation generation and role authorization mechanism remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [cluster.md](../../../docs/implementation/crates/cluster.md) · [12-replication-and-placement.md](../../../docs/implementation/12-replication-and-placement.md) · [216-p023-prepared-membership-takeover.md](../../../docs/implementation/216-p023-prepared-membership-takeover.md).
+
+**REQ-C6BEBC6F36C3A9133454-R193-01.** A new incarnation MUST acquire current role evidence and fresh session binding before any node-bound authority use.
+
+**TEST-C6BEBC6F36C3A9133454-R193-01 (NotRun; verifies REQ-C6BEBC6F36C3A9133454-R193-01).** Replace node X/3 with X/4 at same address; inject qualified-for-X/3 readiness receipt. X/4 remains unqualified until its own evidence; no cached vote or log match imported.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Durable node registration/incarnation generation and role authorization mechanism remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Define full fixture NodeKey identity and compare immutable incarnation, not display/address alias. Current group/epoch binding required in membership comparison.
+
+Scoped only to JOINT-COUNT0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [cluster.md](../../../docs/implementation/crates/cluster.md) · [216-p023-prepared-membership-takeover.md](../../../docs/implementation/216-p023-prepared-membership-takeover.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [12-replication-and-placement.md](../../../docs/implementation/12-replication-and-placement.md) · [376-r056-follower-depth-contract.md](../../../docs/implementation/376-r056-follower-depth-contract.md).
+
+**REQ-C6BEBC6F36C3A9133454-R195-01.** Node fixture identity MUST remain distinct when endpoint reused across incarnations.
+
+**TEST-C6BEBC6F36C3A9133454-R195-01 (NotRun; verifies REQ-C6BEBC6F36C3A9133454-R195-01).** JC-03 N/inc1 and N/inc2 same endpoint label classify Different, never same member.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-cluster/src/node.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): JOINT-COUNT0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [cluster.md](../../../docs/implementation/crates/cluster.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-C6BEBC6F36C3A9133454-R196-01.** Preserve exact approved role crates/samueldb-cluster/src/node.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-C6BEBC6F36C3A9133454-R196-01 (NotRun; verifies REQ-C6BEBC6F36C3A9133454-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-cluster/src/node.contract.md membership and scope JOINT-COUNT0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

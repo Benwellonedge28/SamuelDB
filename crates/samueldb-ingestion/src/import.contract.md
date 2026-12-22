@@ -3,8 +3,8 @@ document_id: "SDB-DOC-87E145077448B535435E"
 title: "Rust contract: crates/samueldb-ingestion/src/import.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-ingestion/src/import.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/ingestion.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-87E145077448B535435E-C6867AC191","REQ-87E145077448B535435E-7DB322AFFE","REQ-87E145077448B535435E-R154-01","REQ-87E145077448B535435E-R154-02","REQ-87E145077448B535435E-R165-01"]
-test_ids: ["TEST-87E145077448B535435E-1190F25CA0","TEST-87E145077448B535435E-82B97136A0","TEST-87E145077448B535435E-F61641013B","TEST-87E145077448B535435E-R154-01","TEST-87E145077448B535435E-R154-02","TEST-87E145077448B535435E-R165-01"]
+requirement_ids: ["REQ-87E145077448B535435E-C6867AC191","REQ-87E145077448B535435E-7DB322AFFE","REQ-87E145077448B535435E-R154-01","REQ-87E145077448B535435E-R154-02","REQ-87E145077448B535435E-R165-01","REQ-87E145077448B535435E-R193-01","REQ-87E145077448B535435E-R196-01","REQ-87E145077448B535435E-R197-01"]
+test_ids: ["TEST-87E145077448B535435E-1190F25CA0","TEST-87E145077448B535435E-82B97136A0","TEST-87E145077448B535435E-F61641013B","TEST-87E145077448B535435E-R154-01","TEST-87E145077448B535435E-R154-02","TEST-87E145077448B535435E-R165-01","TEST-87E145077448B535435E-R193-01","TEST-87E145077448B535435E-R196-01","TEST-87E145077448B535435E-R197-01"]
 referenced_requirement_ids: ["F14","F36","F37","F61","P086","P088"]
 prior_document_sha256: "aeb8062c697e026cfac04176a823f7c33faeee424409d543db0ac8153f258acf"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "5a2658489b6bc0d677c81afd581c1de708a20e9be0ffbab3082e4ca313a4e05c"
+prior_msds_document_sha256: "b592ca84a76030fc29a61dba26be172f41fcb658af6328c104561edef034ac7d"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-87E145077448B535435E-C6867AC191","REQ-87E145077448B535435E-7DB322AFFE"],"dependency":["TEST-87E145077448B535435E-F61641013B"],"verification":["TEST-87E145077448B535435E-F61641013B"]}}
-paired_requirement_tests: [{"requirement":"REQ-87E145077448B535435E-R154-01","test":"TEST-87E145077448B535435E-R154-01","status":"NotRun"},{"requirement":"REQ-87E145077448B535435E-R154-02","test":"TEST-87E145077448B535435E-R154-02","status":"NotRun"},{"requirement":"REQ-87E145077448B535435E-R165-01","test":"TEST-87E145077448B535435E-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-87E145077448B535435E-R154-01","test":"TEST-87E145077448B535435E-R154-01","status":"NotRun"},{"requirement":"REQ-87E145077448B535435E-R154-02","test":"TEST-87E145077448B535435E-R154-02","status":"NotRun"},{"requirement":"REQ-87E145077448B535435E-R165-01","test":"TEST-87E145077448B535435E-R165-01","status":"NotRun"},{"requirement":"REQ-87E145077448B535435E-R193-01","test":"TEST-87E145077448B535435E-R193-01","status":"NotRun"},{"requirement":"REQ-87E145077448B535435E-R196-01","test":"TEST-87E145077448B535435E-R196-01","status":"NotRun"},{"requirement":"REQ-87E145077448B535435E-R197-01","test":"TEST-87E145077448B535435E-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact ingestion source adapter, parser and durable job/transaction profile selection (including original receipt handling) remain outside completed baseline scope."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure synthetic ingestion/stage/workflow fixture scope approval pending; live adapters, actual Schema/Transaction/processor, media trust, persistent receipts/CAS and authorized imports held."}
+approved_design_scopes: ["INGEST-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-ingestion/src/import.rs
@@ -243,3 +246,54 @@ Controlling design references: [13-sync-cdc-and-ingestion.md](../../../docs/impl
 **TEST-87E145077448B535435E-R165-01 (NotRun; verifies REQ-87E145077448B535435E-R165-01).** NotRun: Input declares three rows, first two are valid, third revised source appears after unknown B2; neither whole-import completion nor resumed source substitution occurs, prior verified receipt still intact.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Partition import authority into source capture, approved mapping plan, stable operation identity, and publication owner receipt. A mapping produced in preview remains inert until the exact source and target bindings and mode are re-admitted. If the source changes after preview, retain original plan for diagnosis but require a new approved identity before staging; a lost publication reply must resolve the old identity first.
+
+Controlling design references: [ingestion.md](../../../docs/implementation/crates/ingestion.md) · [13-sync-cdc-and-ingestion.md](../../../docs/implementation/13-sync-cdc-and-ingestion.md) · [source.contract.md](source.contract.md) · [validation.contract.md](validation.contract.md) · [job_receipts.contract.md](../../samueldb-transaction/src/job_receipts.contract.md).
+
+**REQ-87E145077448B535435E-R193-01.** Import MUST refuse changed source or mapping identity before new staging, and distinguish unresolved prior publication from a new authorized job.
+
+**TEST-87E145077448B535435E-R193-01 (NotRun; verifies REQ-87E145077448B535435E-R193-01).** Preview source S epoch 3 mapping M target T. Change source to epoch 4 without changing schema or row count, then request Apply under old approval. Zero new stage/commit. For matching epoch 3 with lost reply, query original operation owner; do not submit new work.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Exact ingestion source adapter, parser and durable job/transaction profile selection (including original receipt handling) remain outside completed baseline scope..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Pure import preparation accepts exact complete parsed-row fixture with stable source capture identity and generation, explicit independently admitted target fixture schema (one nullable i128), target identity and plan/batch mode. Validate exact matching source/target/mapping context; build complete batch plan and return immutable ImportCandidate with original source and fixed copied row/batch evidence, not real target rows. Complete typed fixture conversion is identity; unknown field/type/mapping mode refuses before staging. Same source identity cannot silently rebind after preview; independent target fixture changed means fresh plan required. Zero rows closed result valid. No actual writer, publication, job receipt or durable progress; actual migration/transaction owner outside. Separate charged buffers and terminal cleanup.
+
+Controlling design references: [ingestion.md](../../../docs/implementation/crates/ingestion.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [13-sync-cdc-and-ingestion.md](../../../docs/implementation/13-sync-cdc-and-ingestion.md) · [pipeline.contract.md](pipeline.contract.md) · [bulk.contract.md](bulk.contract.md).
+
+**REQ-87E145077448B535435E-R196-01.** Pure import preparation MUST positively construct exact matching complete fixture candidate without acquiring/claiming target write or durable receipt.
+
+**TEST-87E145077448B535435E-R196-01 (NotRun; verifies REQ-87E145077448B535435E-R196-01).** IN-06: same-source valid 3 rows and matching schema yields 3-row candidate; changed generation or extra mapped field refuses, no target mutation. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure synthetic ingestion/stage/workflow fixture scope approval pending; live adapters, actual Schema/Transaction/processor, media trust, persistent receipts/CAS and authorized imports held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-ingestion/src/import.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): INGEST-V1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [ingestion.md](../../../docs/implementation/crates/ingestion.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-87E145077448B535435E-R197-01.** Preserve exact approved role crates/samueldb-ingestion/src/import.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-87E145077448B535435E-R197-01 (NotRun; verifies REQ-87E145077448B535435E-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-ingestion/src/import.contract.md membership and scope INGEST-V1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-798803300106AB540985"
 title: "Rust contract: crates/samueldb-ingestion/src/validation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-ingestion/src/validation.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/ingestion.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-798803300106AB540985-813FFB0E44","REQ-798803300106AB540985-6D2BA34116","REQ-798803300106AB540985-R154-01","REQ-798803300106AB540985-R154-02","REQ-798803300106AB540985-R165-01"]
-test_ids: ["TEST-798803300106AB540985-A2E94225D0","TEST-798803300106AB540985-E56B962EE5","TEST-798803300106AB540985-5A1D7819C5","TEST-798803300106AB540985-R154-01","TEST-798803300106AB540985-R154-02","TEST-798803300106AB540985-R165-01"]
+requirement_ids: ["REQ-798803300106AB540985-813FFB0E44","REQ-798803300106AB540985-6D2BA34116","REQ-798803300106AB540985-R154-01","REQ-798803300106AB540985-R154-02","REQ-798803300106AB540985-R165-01","REQ-798803300106AB540985-R193-01","REQ-798803300106AB540985-R196-01","REQ-798803300106AB540985-R197-01"]
+test_ids: ["TEST-798803300106AB540985-A2E94225D0","TEST-798803300106AB540985-E56B962EE5","TEST-798803300106AB540985-5A1D7819C5","TEST-798803300106AB540985-R154-01","TEST-798803300106AB540985-R154-02","TEST-798803300106AB540985-R165-01","TEST-798803300106AB540985-R193-01","TEST-798803300106AB540985-R196-01","TEST-798803300106AB540985-R197-01"]
 referenced_requirement_ids: ["F36","F37","F61"]
 prior_document_sha256: "266bc5299836a845cfccd720fda34b3bc6590979ac8e9e5ad281a5ff98fdd498"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "db1b98c654940d937bc4411c06811b0c123958550cb2bb75190c10b1c79cbe8b"
+prior_msds_document_sha256: "fc8f103266b7f6cdf3bf47579e58d4a1e2667a4b2f373e45d5996de260873c25"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-798803300106AB540985-813FFB0E44","REQ-798803300106AB540985-6D2BA34116"],"dependency":["TEST-798803300106AB540985-5A1D7819C5"],"verification":["TEST-798803300106AB540985-5A1D7819C5"]}}
-paired_requirement_tests: [{"requirement":"REQ-798803300106AB540985-R154-01","test":"TEST-798803300106AB540985-R154-01","status":"NotRun"},{"requirement":"REQ-798803300106AB540985-R154-02","test":"TEST-798803300106AB540985-R154-02","status":"NotRun"},{"requirement":"REQ-798803300106AB540985-R165-01","test":"TEST-798803300106AB540985-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-798803300106AB540985-R154-01","test":"TEST-798803300106AB540985-R154-01","status":"NotRun"},{"requirement":"REQ-798803300106AB540985-R154-02","test":"TEST-798803300106AB540985-R154-02","status":"NotRun"},{"requirement":"REQ-798803300106AB540985-R165-01","test":"TEST-798803300106AB540985-R165-01","status":"NotRun"},{"requirement":"REQ-798803300106AB540985-R193-01","test":"TEST-798803300106AB540985-R193-01","status":"NotRun"},{"requirement":"REQ-798803300106AB540985-R196-01","test":"TEST-798803300106AB540985-R196-01","status":"NotRun"},{"requirement":"REQ-798803300106AB540985-R197-01","test":"TEST-798803300106AB540985-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact ingestion source adapter, parser and durable job/transaction profile selection (including original receipt handling) remain outside completed baseline scope."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure synthetic ingestion/stage/workflow fixture scope approval pending; live adapters, actual Schema/Transaction/processor, media trust, persistent receipts/CAS and authorized imports held."}
+approved_design_scopes: ["INGEST-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-ingestion/src/validation.rs
@@ -239,3 +242,57 @@ Controlling design references: [13-sync-cdc-and-ingestion.md](../../../docs/impl
 **TEST-798803300106AB540985-R165-01 (NotRun; verifies REQ-798803300106AB540985-R165-01).** NotRun: Four otherwise identical rows have absent amount, NULL, decimal 0 and invalid 'zero'; only absent may select authorized default, other states cannot share its normalization.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Validate row against an exact versioned parser/mapping and independently supplied source coordinate; match typed field identity before conversion. Distinguish explicit typed null, missing required field, failed conversion and authorized omission; no default to zero or precision loss. Return only scoped redacted rejection coordinates, retaining raw row privately until its grant can be released.
+
+Controlling design references: [ingestion.md](../../../docs/implementation/crates/ingestion.md) · [13-sync-cdc-and-ingestion.md](../../../docs/implementation/13-sync-cdc-and-ingestion.md) · [import.contract.md](import.contract.md) · [pipeline.contract.md](pipeline.contract.md).
+
+**REQ-798803300106AB540985-R193-01.** Validation MUST NOT collapse precision loss or absent required field into an accepted nullable/zero value.
+
+**TEST-798803300106AB540985-R193-01 (NotRun; verifies REQ-798803300106AB540985-R193-01).** Use source integer 9007199254740993 under exact permitted Integer mapping and compare typed equality. For a lossy target mode reject rather than round; remove required field in second fixture and expect missing-field rejection, not zero or null. Neither rejected row receives accepted-coordinate credit.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Exact ingestion source adapter, parser and durable job/transaction profile selection (including original receipt handling) remain outside completed baseline scope..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Row fixture grammar (not production CSV/SDL): each row ASCII positive nonzero u64 row-id, TAB hex09, value, LF hex0A. Value either exact uppercase NULL (None) or canonical signed base10 i128: zero exactly 0, optional minus only for nonzero, positive no plus, no leading zeros, digits ASCII, no whitespace/CR/quotes/empty field. Entire nonempty source must end LF; no BOM, blank line, delimiter in value or incomplete trailing row. Parse row ID checked base10 multiplication/addition <=u64 max; i128 magnitude accumulate using u128 with limit 2^127−1 positive, 2^127 negative, check m<= (limit−digit)//10 before multiply/add. Negative minimum handled by exact i128::MIN special case, otherwise negate representable positive; no rounded value or machine float. Ordered row identity validation across source performed pipeline, per-row parser returns exact (u64,Option<i128>) plus scoped coordinate reason on malformed bytes only, no raw data error. Checked per-byte reads, no allocation/copy/normalization. No type promotion or actual schema mapping. Complete exact syntax and value boundary required before acceptance.
+
+Controlling design references: [ingestion.md](../../../docs/implementation/crates/ingestion.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [13-sync-cdc-and-ingestion.md](../../../docs/implementation/13-sync-cdc-and-ingestion.md) · [source.contract.md](source.contract.md) · [pipeline.contract.md](pipeline.contract.md).
+
+**REQ-798803300106AB540985-R196-01.** Fixture row validation MUST accept exact canonical signed i128/null and positive u64 row ID with explicit delimiter and complete LF boundary, preserving zero/null and rejecting overflow/malformed.
+
+**TEST-798803300106AB540985-R196-01 (NotRun; verifies REQ-798803300106AB540985-R196-01).** IN-03: 1	NULL
+2	0
+3	-170141183460469231731687303715884105728
+ outputs None,0,i128 MIN. +1, -0, 01, 2^127 positive, missing LF, row-id0, CRLF invalid. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure synthetic ingestion/stage/workflow fixture scope approval pending; live adapters, actual Schema/Transaction/processor, media trust, persistent receipts/CAS and authorized imports held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-ingestion/src/validation.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): INGEST-V1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [ingestion.md](../../../docs/implementation/crates/ingestion.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-798803300106AB540985-R197-01.** Preserve exact approved role crates/samueldb-ingestion/src/validation.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-798803300106AB540985-R197-01 (NotRun; verifies REQ-798803300106AB540985-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-ingestion/src/validation.contract.md membership and scope INGEST-V1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

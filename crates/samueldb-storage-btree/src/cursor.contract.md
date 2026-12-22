@@ -3,8 +3,8 @@ document_id: "SDB-DOC-39F351CFFF4833A65A9D"
 title: "Rust contract: crates/samueldb-storage-btree/src/cursor.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-btree/src/cursor.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/storage-btree.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-39F351CFFF4833A65A9D-813FFB0E44","REQ-39F351CFFF4833A65A9D-6D2BA34116","REQ-39F351CFFF4833A65A9D-R153-01","REQ-39F351CFFF4833A65A9D-R153-02"]
-test_ids: ["TEST-39F351CFFF4833A65A9D-A2E94225D0","TEST-39F351CFFF4833A65A9D-8B424E012D","TEST-39F351CFFF4833A65A9D-462CB555EF","TEST-39F351CFFF4833A65A9D-R153-01","TEST-39F351CFFF4833A65A9D-R153-02"]
+requirement_ids: ["REQ-39F351CFFF4833A65A9D-813FFB0E44","REQ-39F351CFFF4833A65A9D-6D2BA34116","REQ-39F351CFFF4833A65A9D-R153-01","REQ-39F351CFFF4833A65A9D-R153-02","REQ-39F351CFFF4833A65A9D-R193-01","REQ-39F351CFFF4833A65A9D-R195-01","REQ-39F351CFFF4833A65A9D-R196-01"]
+test_ids: ["TEST-39F351CFFF4833A65A9D-A2E94225D0","TEST-39F351CFFF4833A65A9D-8B424E012D","TEST-39F351CFFF4833A65A9D-462CB555EF","TEST-39F351CFFF4833A65A9D-R153-01","TEST-39F351CFFF4833A65A9D-R153-02","TEST-39F351CFFF4833A65A9D-R193-01","TEST-39F351CFFF4833A65A9D-R195-01","TEST-39F351CFFF4833A65A9D-R196-01"]
 referenced_requirement_ids: ["F48","P099"]
 prior_document_sha256: "b9908fd87953626cf9920d45dc9c725b1c0a5340390740b03bb89679acdfa92c"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "380e2f2c45ac629a7b22fecc5f8cfed6bd71dab32f2a29aa3a93a7f934a939b8"
+prior_msds_document_sha256: "3c2922703269f977c710b2c94a5f4472a0d96fbe2678e1e947c1bfc6e52be933"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-39F351CFFF4833A65A9D-813FFB0E44","REQ-39F351CFFF4833A65A9D-6D2BA34116"],"dependency":["TEST-39F351CFFF4833A65A9D-462CB555EF"],"verification":["TEST-39F351CFFF4833A65A9D-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-39F351CFFF4833A65A9D-R153-01","test":"TEST-39F351CFFF4833A65A9D-R153-01","status":"NotRun"},{"requirement":"REQ-39F351CFFF4833A65A9D-R153-02","test":"TEST-39F351CFFF4833A65A9D-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-39F351CFFF4833A65A9D-R153-01","test":"TEST-39F351CFFF4833A65A9D-R153-01","status":"NotRun"},{"requirement":"REQ-39F351CFFF4833A65A9D-R153-02","test":"TEST-39F351CFFF4833A65A9D-R153-02","status":"NotRun"},{"requirement":"REQ-39F351CFFF4833A65A9D-R193-01","test":"TEST-39F351CFFF4833A65A9D-R193-01","status":"NotRun"},{"requirement":"REQ-39F351CFFF4833A65A9D-R195-01","test":"TEST-39F351CFFF4833A65A9D-R195-01","status":"NotRun"},{"requirement":"REQ-39F351CFFF4833A65A9D-R196-01","test":"TEST-39F351CFFF4833A65A9D-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Separate B-tree provider profile requires exact comparator/layout/codec, source and dependency selection, and owner publication/visibility authority; no baseline activation."}
+r195_review: {"disposition":"Scoped pure reference design candidate; no durable/provider authority","remaining_gate":"Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed."}
+approved_design_scopes: ["BT-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-storage-btree/src/cursor.rs
@@ -239,3 +242,55 @@ Qualified existing storage profile only; physical readiness or publication is no
 **Open before D4:** Exact source interfaces, dependency activation, codec/format qualification, and runtime evidence remain unimplemented or unverified; this does not activate the profile.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use a private cursor bound to one immutable root, exact typed range and comparator, with current page lease and last emitted logical coordinate. Resume opens only a qualified next child from the original root traversal, never a newer root or a bytewise key comparator. Emit each eligible logical coordinate at most once; if lease/budget expires, distinguish incomplete traversal from original-root EOF.
+
+Controlling design references: [storage-btree.md](../../../docs/implementation/crates/storage-btree.md) · [14-storage-provider-qualification.md](../../../docs/implementation/14-storage-provider-qualification.md) · [node.contract.md](node.contract.md) · [tree.contract.md](tree.contract.md).
+
+**REQ-39F351CFFF4833A65A9D-R193-01.** Cursor MUST preserve exact original root and range semantics when advancing across page boundaries, or return explicit noncompletion.
+
+**TEST-39F351CFFF4833A65A9D-R193-01 (NotRun; verifies REQ-39F351CFFF4833A65A9D-R193-01).** Range [2,8), original root R1 contains keys 2,5,7 across two leaves and R2 later includes 6. Expire R1 lease after 5; no 6 or 7 from R2 and no EOF success. With intact R1 resume exactly to 7 then original EOF.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Separate B-tree provider profile requires exact comparator/layout/codec, source and dependency selection, and owner publication/visibility authority; no baseline activation..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### BT-V1 exact page-tree traversal
+Consume only fully verified immutable tree/pin; cursor owns charged position and borrowed root lease. Query exact u64 half-open [lower,upper) or unbounded endpoint explicitly selected; lower>upper invalid, equal gives verified empty, do not use max-key+1 sentinel. Point lookup K use branch separators to find greatest first-key≤K by bounded binary search (or empty if below first); follow checked child ordinal, leaf binary search equality; map absence only after verified node/root. Range scan uses verified leaf prefix and bound seek in first qualifying leaf; private state current leaf ordinal and slot; skip ordered keys below lower then emit in order until first ≥upper or original leaf end. A descending mode, arbitrary comparator or duplicate keys is not selected. For range output, count exact selected records and reserve measured fixed Vec capacity, fill second identical pinned scan preserving order; no streaming partial success in this profile. Denied grant/refused comparison or expired original pin discards partial output, no graft newer generation or synthesized EOF. Checked visits/work and actual backing released outside terminal move. Caller output records are owned copied scalar values, not page borrows; original cursor/root must drain when returning.
+
+Controlling design references: [storage-btree.md](../../../docs/implementation/crates/storage-btree.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [14-storage-provider-qualification.md](../../../docs/implementation/14-storage-provider-qualification.md) · [tree.contract.md](tree.contract.md) · [node.contract.md](node.contract.md).
+
+**REQ-39F351CFFF4833A65A9D-R195-01.** BT-V1 cursor MUST preserve exact immutable original range/point semantics, including proved absence and all-or-none bounded copied range result.
+
+**TEST-39F351CFFF4833A65A9D-R195-01 (NotRun; verifies REQ-39F351CFFF4833A65A9D-R195-01).** BT-04: old root keys1,3,5 and rebuilt root1,2,5,6; range [2,6) on old returns3,5, on new2,5, max-u64 query point uses equality without upper overflow. Pin loss after first old output staging: no returned partial vector; old unchanged. NotRun.
+
+**Design handoff disposition:** Scoped pure reference design candidate; no durable/provider authority.
+
+**Remaining gate:** Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-storage-btree/src/cursor.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): BT-V1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [storage-btree.md](../../../docs/implementation/crates/storage-btree.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-39F351CFFF4833A65A9D-R196-01.** Preserve exact approved role crates/samueldb-storage-btree/src/cursor.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-39F351CFFF4833A65A9D-R196-01 (NotRun; verifies REQ-39F351CFFF4833A65A9D-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-storage-btree/src/cursor.contract.md membership and scope BT-V1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

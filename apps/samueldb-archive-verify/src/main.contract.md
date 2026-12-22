@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D2DD178B3C06CAEFD911"
 title: "Rust contract: apps/samueldb-archive-verify/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 16
-package_revision: 185
+revision: 19
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "apps/samueldb-archive-verify/src/main.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/migration.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D2DD178B3C06CAEFD911-813FFB0E44","REQ-D2DD178B3C06CAEFD911-6D2BA34116","REQ-D2DD178B3C06CAEFD911-R154-01","REQ-D2DD178B3C06CAEFD911-R154-02","REQ-D2DD178B3C06CAEFD911-R165-01","REQ-D2DD178B3C06CAEFD911-R167-01","REQ-D2DD178B3C06CAEFD911-R173-01","REQ-D2DD178B3C06CAEFD911-R174-01","REQ-D2DD178B3C06CAEFD911-R175-01","REQ-D2DD178B3C06CAEFD911-R176-01","REQ-D2DD178B3C06CAEFD911-R177-01","REQ-D2DD178B3C06CAEFD911-R180-01","REQ-D2DD178B3C06CAEFD911-R181-01","REQ-D2DD178B3C06CAEFD911-R182-01","REQ-D2DD178B3C06CAEFD911-R183-01","REQ-D2DD178B3C06CAEFD911-R184-01","REQ-D2DD178B3C06CAEFD911-R185-01"]
-test_ids: ["TEST-D2DD178B3C06CAEFD911-A2E94225D0","TEST-D2DD178B3C06CAEFD911-FEAEA5B23F","TEST-D2DD178B3C06CAEFD911-8FD252933C","TEST-D2DD178B3C06CAEFD911-R154-01","TEST-D2DD178B3C06CAEFD911-R154-02","TEST-D2DD178B3C06CAEFD911-R165-01","TEST-D2DD178B3C06CAEFD911-R167-01","TEST-D2DD178B3C06CAEFD911-R173-01","TEST-D2DD178B3C06CAEFD911-R174-01","TEST-D2DD178B3C06CAEFD911-R175-01","TEST-D2DD178B3C06CAEFD911-R176-01","TEST-D2DD178B3C06CAEFD911-R177-01","TEST-D2DD178B3C06CAEFD911-R180-01","TEST-D2DD178B3C06CAEFD911-R181-01","TEST-D2DD178B3C06CAEFD911-R182-01","TEST-D2DD178B3C06CAEFD911-R183-01","TEST-D2DD178B3C06CAEFD911-R184-01","TEST-D2DD178B3C06CAEFD911-R185-01"]
+requirement_ids: ["REQ-D2DD178B3C06CAEFD911-813FFB0E44","REQ-D2DD178B3C06CAEFD911-6D2BA34116","REQ-D2DD178B3C06CAEFD911-R154-01","REQ-D2DD178B3C06CAEFD911-R154-02","REQ-D2DD178B3C06CAEFD911-R165-01","REQ-D2DD178B3C06CAEFD911-R167-01","REQ-D2DD178B3C06CAEFD911-R173-01","REQ-D2DD178B3C06CAEFD911-R174-01","REQ-D2DD178B3C06CAEFD911-R175-01","REQ-D2DD178B3C06CAEFD911-R176-01","REQ-D2DD178B3C06CAEFD911-R177-01","REQ-D2DD178B3C06CAEFD911-R180-01","REQ-D2DD178B3C06CAEFD911-R181-01","REQ-D2DD178B3C06CAEFD911-R182-01","REQ-D2DD178B3C06CAEFD911-R183-01","REQ-D2DD178B3C06CAEFD911-R184-01","REQ-D2DD178B3C06CAEFD911-R185-01","REQ-D2DD178B3C06CAEFD911-R193-01","REQ-D2DD178B3C06CAEFD911-R194-01","REQ-D2DD178B3C06CAEFD911-R195-01"]
+test_ids: ["TEST-D2DD178B3C06CAEFD911-A2E94225D0","TEST-D2DD178B3C06CAEFD911-FEAEA5B23F","TEST-D2DD178B3C06CAEFD911-8FD252933C","TEST-D2DD178B3C06CAEFD911-R154-01","TEST-D2DD178B3C06CAEFD911-R154-02","TEST-D2DD178B3C06CAEFD911-R165-01","TEST-D2DD178B3C06CAEFD911-R167-01","TEST-D2DD178B3C06CAEFD911-R173-01","TEST-D2DD178B3C06CAEFD911-R174-01","TEST-D2DD178B3C06CAEFD911-R175-01","TEST-D2DD178B3C06CAEFD911-R176-01","TEST-D2DD178B3C06CAEFD911-R177-01","TEST-D2DD178B3C06CAEFD911-R180-01","TEST-D2DD178B3C06CAEFD911-R181-01","TEST-D2DD178B3C06CAEFD911-R182-01","TEST-D2DD178B3C06CAEFD911-R183-01","TEST-D2DD178B3C06CAEFD911-R184-01","TEST-D2DD178B3C06CAEFD911-R185-01","TEST-D2DD178B3C06CAEFD911-R193-01","TEST-D2DD178B3C06CAEFD911-R194-01","TEST-D2DD178B3C06CAEFD911-R195-01"]
 referenced_requirement_ids: ["F64"]
 prior_document_sha256: "fb7e26a0506fe1f6a4719ebdaedaa9cad6b9f82978f8f4ff857853934bce3fcc"
 source_revision: "Rev145"
-coverage_status: "U1-F implementation handoff design; no activation"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "eb0ca39e279d85f8604b6f3968934b0e5d7f34566437d3dead1667cba8a375a0"
+prior_msds_document_sha256: "f1918590a6583cbd29e3658328402ad15011501664b53f44da3f1542e69c63a7"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-D2DD178B3C06CAEFD911-813FFB0E44","REQ-D2DD178B3C06CAEFD911-6D2BA34116"],"dependency":["TEST-D2DD178B3C06CAEFD911-8FD252933C"],"verification":["TEST-D2DD178B3C06CAEFD911-8FD252933C"]}}
-paired_requirement_tests: [{"requirement":"REQ-D2DD178B3C06CAEFD911-R154-01","test":"TEST-D2DD178B3C06CAEFD911-R154-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R154-02","test":"TEST-D2DD178B3C06CAEFD911-R154-02","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R165-01","test":"TEST-D2DD178B3C06CAEFD911-R165-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R167-01","test":"TEST-D2DD178B3C06CAEFD911-R167-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R173-01","test":"TEST-D2DD178B3C06CAEFD911-R173-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R174-01","test":"TEST-D2DD178B3C06CAEFD911-R174-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R175-01","test":"TEST-D2DD178B3C06CAEFD911-R175-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R176-01","test":"TEST-D2DD178B3C06CAEFD911-R176-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R177-01","test":"TEST-D2DD178B3C06CAEFD911-R177-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R180-01","test":"TEST-D2DD178B3C06CAEFD911-R180-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R181-01","test":"TEST-D2DD178B3C06CAEFD911-R181-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R182-01","test":"TEST-D2DD178B3C06CAEFD911-R182-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R183-01","test":"TEST-D2DD178B3C06CAEFD911-R183-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R184-01","test":"TEST-D2DD178B3C06CAEFD911-R184-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R185-01","test":"TEST-D2DD178B3C06CAEFD911-R185-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D2DD178B3C06CAEFD911-R154-01","test":"TEST-D2DD178B3C06CAEFD911-R154-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R154-02","test":"TEST-D2DD178B3C06CAEFD911-R154-02","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R165-01","test":"TEST-D2DD178B3C06CAEFD911-R165-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R167-01","test":"TEST-D2DD178B3C06CAEFD911-R167-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R173-01","test":"TEST-D2DD178B3C06CAEFD911-R173-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R174-01","test":"TEST-D2DD178B3C06CAEFD911-R174-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R175-01","test":"TEST-D2DD178B3C06CAEFD911-R175-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R176-01","test":"TEST-D2DD178B3C06CAEFD911-R176-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R177-01","test":"TEST-D2DD178B3C06CAEFD911-R177-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R180-01","test":"TEST-D2DD178B3C06CAEFD911-R180-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R181-01","test":"TEST-D2DD178B3C06CAEFD911-R181-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R182-01","test":"TEST-D2DD178B3C06CAEFD911-R182-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R183-01","test":"TEST-D2DD178B3C06CAEFD911-R183-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R184-01","test":"TEST-D2DD178B3C06CAEFD911-R184-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R185-01","test":"TEST-D2DD178B3C06CAEFD911-R185-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R193-01","test":"TEST-D2DD178B3C06CAEFD911-R193-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R194-01","test":"TEST-D2DD178B3C06CAEFD911-R194-01","status":"NotRun"},{"requirement":"REQ-D2DD178B3C06CAEFD911-R195-01","test":"TEST-D2DD178B3C06CAEFD911-R195-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"U1-F terminal shape and source algorithm remain proposed; owner scope approval and closed measured envelope needed, exact build qualification and runtime separate NotRun."}
+r194_review: {"disposition":"U1-F narrow design candidate — approval pending; no runtime qualification","remaining_gate":"Exact private U1-F design candidate; full owner scope approval pending (Rev179 approved only digest edge). Actual source/build/host/acceptance qualification separately NotRun."}
+approved_design_scopes: ["U1-F: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: apps/samueldb-archive-verify/src/main.rs
@@ -382,3 +385,60 @@ Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.m
 **REQ-D2DD178B3C06CAEFD911-R185-01.** The composition MUST NOT let a successful private test substitute for the separately observed ordinary-entry negative control.
 
 **TEST-D2DD178B3C06CAEFD911-R185-01 (NotRun; verifies REQ-D2DD178B3C06CAEFD911-R185-01).** EJ-05: provide private golden success with no normal-entry observation; leave normal evidence NotRun even with matching planned source bytes.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+For the proposed U1-F target, treat admitted result capacity, reader return, original-source drain, terminal selection, and report delivery as five separate evidence boundaries. StructurallyValidUnauthenticated is eligible only on completed original capture and confirmed drain. An ordinary binary invocation with any external archive path has no entry to that private path; no shipped argument or test-only configuration may open one. A successful private fixture report is not a normal-entry or external compatibility assertion. Bounded refusal itself must not transfer a reader handle or result capacity to a later invocation.
+
+**Candidate result ownership record:** one pre-admitted private discriminant cell holds exactly one of Empty, CandidateUnselected, Selected, or Cancelled. CandidateUnselected is not publicly observable and carries no borrowed source. Cancel-first transitions Empty/CandidateUnselected irreversibly to Cancelled; settlement-first moves redacted candidate into Selected only after source-drain proof. Any second terminal transition refuses and does not modify stored discriminant; sink is attempted outside the gate once and separately records delivery. A disposal fault retains unresolved source custody and never occupies a successful Selected cell. No public ABI, numeric exit code, or telemetry serialization assigned.
+
+Controlling design references: [migration.md](../../../docs/implementation/crates/migration.md) · [25-independent-archive-reader.md](../../../docs/implementation/25-independent-archive-reader.md) · [27-portability-conformance-and-vectors.md](../../../docs/implementation/27-portability-conformance-and-vectors.md) · [reader.contract.md](reader.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md).
+
+**REQ-D2DD178B3C06CAEFD911-R193-01.** The normal process entry MUST refuse externally supplied sources before fixture-provider admission; private selection MUST consume only a completed redacted candidate and exactly one capacity ticket. For this candidate private owner, the sole terminal cell MUST admit at most one transition to Selected or Cancelled and a duplicate terminal request MUST have no sink or custody effect.
+
+**TEST-D2DD178B3C06CAEFD911-R193-01 (NotRun; verifies REQ-D2DD178B3C06CAEFD911-R193-01).** Run ordinary entry with a text argument equal to a known synthetic fixture name: observe no reader/provider/output-side effects except authorized bounded refusal. Separately run the same-source private test. Deny terminal capacity after fixture setup but before reader dispatch; assert zero admitted reads and one cleanup for each retained asset. Neither observation substitutes for the other. Schedule candidate Invalid, cancel winner, then duplicate settlement request; both terminal attempts after cancellation are inert. In a separate candidate with confirmed drain, settle then issue two cancels: Selected persists, one sink attempt even on sink failure.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** U1-F terminal shape and source algorithm remain proposed; owner scope approval and closed measured envelope needed, exact build qualification and runtime separate NotRun..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+### Fixed private terminal ownership
+Ordinary entry with or without args always gives one fixed redacted unavailable-mode refusal; no external path interpretation, fixture-name registry, source/provider admission, I/O into archive/database/network or public command. Same-source private unit-test configuration alone may create sealed fixture owner and independent expected roles; no shipped flag/ABI, standalone test program or host utility.
+One fixed preadmitted R cell as reader contract: Empty → CandidateUnselected (only bounded redacted reason/status, no source borrow) → Selected after confirmed original source, expectation and S disposal and current permission. If controlled cancellation wins before selection, Empty/CandidateUnselected → Cancelled irreversibly. R183 vocabulary unchanged (Refused admission/binding, Invalid, Unsupported, Indeterminate, StructurallyValidUnauthenticated); inert stage/status only, no public numeric Error or result wire assignment. Cancellation suppresses archive-derived verdict even when private candidate Invalid. Unknown cleanup retains pending actual owner obligation and blocks selection. Exact one terminal transition, no callback, allocation, provider call, I/O, effectful destructor or report formatting in guard; settle move only. Source/expectations and S must be drained before result selection; if S/R preadmission refuses, no reader dispatch. Attempt one authorized fixed redacted delivery only for Selected, outside guard; delivery records separately and R discharged only after confirmed disposal. Late cancel and duplicate settlement no state change, source reopen, second sink or double refund. A sink failure after selection does not reclassify archive. No real async runtime; first private cell single serial owner observes fixture scheduler schedule at bounded points and immediately before settlement; no callbacks under transition. Unavailable/expired deadline or cancellation stops new events and preserves custody. Actual host observation and P-SAFE qualification separately required.
+
+Private fixture schedule uses one pre-admitted fixed script record (optional checked event ordinal for cancellation or grant stop, optional sink failure, independent context/deadline-validity indication from existing Resource fixture contract). The boundary ordinal increments checked before each event; one matching event applies the predetermined synthetic refusal/cancel, not a caller callback or unqualified host clock. Use separate invocations for each competing order. No actual wall-clock deadline or simultaneous thread claims; unqualified real clock/live-source request outside cell. Any additional storage attributable to fixed script is included exactly once in S.
+
+Controlling design references: [migration.md](../../../docs/implementation/crates/migration.md) · [reader.contract.md](reader.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [25-independent-archive-reader.md](../../../docs/implementation/25-independent-archive-reader.md) · [27-portability-conformance-and-vectors.md](../../../docs/implementation/27-portability-conformance-and-vectors.md) · [reservation.contract.md](../../../crates/samueldb-resource/src/reservation.contract.md) · [accounting.contract.md](../../../crates/samueldb-resource/src/accounting.contract.md).
+
+**REQ-D2DD178B3C06CAEFD911-R194-01.** U1-F composition MUST admit fixed S/R before reader dispatch, settle one guarded terminal result only after confirmed original drain, and keep ordinary refusal and later delivery independent of private semantics and source authority.
+
+**TEST-D2DD178B3C06CAEFD911-R194-01 (NotRun; verifies REQ-D2DD178B3C06CAEFD911-R194-01).** U-194-06: denied R with original source held, zero reader dispatch; release exact source once on disposal. U-194-07: select after drain then late cancel and sink failure; Selected persists, at most one sink, R until confirmed disposal. U-194-08: cancel after Invalid candidate before cleanup, no archive-derived Invalid or sink and unresolved charge retained. U-194-09: ordinary no-arg and path-looking argument same bounded refusal, independent zero external effects. All NotRun.
+
+**Design handoff disposition:** U1-F narrow design candidate — approval pending; no runtime qualification.
+
+**Remaining gate:** Exact private U1-F design candidate; full owner scope approval pending (Rev179 approved only digest edge). Actual source/build/host/acceptance qualification separately NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion apps/samueldb-archive-verify/src/main.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): U1-F. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [migration.md](../../../docs/implementation/crates/migration.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [25-independent-archive-reader.md](../../../docs/implementation/25-independent-archive-reader.md).
+
+**REQ-D2DD178B3C06CAEFD911-R195-01.** Preserve the approved role boundary for U1-F; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-D2DD178B3C06CAEFD911-R195-01 (NotRun; verifies REQ-D2DD178B3C06CAEFD911-R195-01).** RV195-APPROVAL-main.contract.md: verify this exact role against Rev194 scope membership U1-F; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

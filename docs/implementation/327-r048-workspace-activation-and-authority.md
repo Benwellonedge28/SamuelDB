@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E4857FAFFDA57EF946FF"
 title: "Workspace activation and single-owner authority at build and runtime"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 9
-package_revision: 192
+revision: 13
+package_revision: 198
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/327-r048-workspace-activation-and-authority"
@@ -15,17 +15,17 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E4857FAFFDA57EF946FF-R177-01","REQ-E4857FAFFDA57EF946FF-R178-01","REQ-E4857FAFFDA57EF946FF-R179-01","REQ-E4857FAFFDA57EF946FF-R180-01","REQ-E4857FAFFDA57EF946FF-R181-01","REQ-E4857FAFFDA57EF946FF-R189-01","REQ-E4857FAFFDA57EF946FF-R192-01"]
-test_ids: ["TEST-E4857FAFFDA57EF946FF-F7C39778C1","TEST-E4857FAFFDA57EF946FF-R177-01","TEST-E4857FAFFDA57EF946FF-R178-01","TEST-E4857FAFFDA57EF946FF-R179-01","TEST-E4857FAFFDA57EF946FF-R180-01","TEST-E4857FAFFDA57EF946FF-R181-01","TEST-E4857FAFFDA57EF946FF-R189-01","TEST-E4857FAFFDA57EF946FF-R192-01"]
+requirement_ids: ["REQ-E4857FAFFDA57EF946FF-R177-01","REQ-E4857FAFFDA57EF946FF-R178-01","REQ-E4857FAFFDA57EF946FF-R179-01","REQ-E4857FAFFDA57EF946FF-R180-01","REQ-E4857FAFFDA57EF946FF-R181-01","REQ-E4857FAFFDA57EF946FF-R189-01","REQ-E4857FAFFDA57EF946FF-R192-01","REQ-E4857FAFFDA57EF946FF-R195-01","REQ-E4857FAFFDA57EF946FF-R196-01","REQ-E4857FAFFDA57EF946FF-R197-01","REQ-E4857FAFFDA57EF946FF-R198-01"]
+test_ids: ["TEST-E4857FAFFDA57EF946FF-F7C39778C1","TEST-E4857FAFFDA57EF946FF-R177-01","TEST-E4857FAFFDA57EF946FF-R178-01","TEST-E4857FAFFDA57EF946FF-R179-01","TEST-E4857FAFFDA57EF946FF-R180-01","TEST-E4857FAFFDA57EF946FF-R181-01","TEST-E4857FAFFDA57EF946FF-R189-01","TEST-E4857FAFFDA57EF946FF-R192-01","TEST-E4857FAFFDA57EF946FF-R195-01","TEST-E4857FAFFDA57EF946FF-R196-01","TEST-E4857FAFFDA57EF946FF-R197-01","TEST-E4857FAFFDA57EF946FF-R198-01"]
 referenced_requirement_ids: ["F01","F02","F03","F14","F53","F56"]
 prior_document_sha256: "96e4e9de7f04d7f05702ea3aba712ec3b545ba6e61b8c34c43049d651ece594a"
 source_revision: "Rev145"
-coverage_status: "Q0-ORDER1 approved design scope; no activation"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c873771ce4b0668d754a83704c5a4e0960d1a5124d32649342dfa2fb47407c6c"
+prior_msds_document_sha256: "7632f266ebb9b657916613b366d7bf5f1484c1c22bbe50cbaeb45bf019225159"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"verification":["TEST-E4857FAFFDA57EF946FF-F7C39778C1"]}}
-paired_requirement_tests: [{"requirement":"REQ-E4857FAFFDA57EF946FF-R177-01","test":"TEST-E4857FAFFDA57EF946FF-R177-01","status":"NotRun"},{"requirement":"REQ-E4857FAFFDA57EF946FF-R178-01","test":"TEST-E4857FAFFDA57EF946FF-R178-01","status":"NotRun"},{"requirement":"REQ-E4857FAFFDA57EF946FF-R179-01","test":"TEST-E4857FAFFDA57EF946FF-R179-01","status":"NotRun"},{"requirement":"REQ-E4857FAFFDA57EF946FF-R180-01","test":"TEST-E4857FAFFDA57EF946FF-R180-01","status":"NotRun"},{"requirement":"REQ-E4857FAFFDA57EF946FF-R181-01","test":"TEST-E4857FAFFDA57EF946FF-R181-01","status":"NotRun"},{"requirement":"REQ-E4857FAFFDA57EF946FF-R189-01","test":"TEST-E4857FAFFDA57EF946FF-R189-01","status":"NotRun"},{"requirement":"REQ-E4857FAFFDA57EF946FF-R192-01","test":"TEST-E4857FAFFDA57EF946FF-R192-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E4857FAFFDA57EF946FF-R177-01","test":"TEST-E4857FAFFDA57EF946FF-R177-01","status":"NotRun"},{"requirement":"REQ-E4857FAFFDA57EF946FF-R178-01","test":"TEST-E4857FAFFDA57EF946FF-R178-01","status":"NotRun"},{"requirement":"REQ-E4857FAFFDA57EF946FF-R179-01","test":"TEST-E4857FAFFDA57EF946FF-R179-01","status":"NotRun"},{"requirement":"REQ-E4857FAFFDA57EF946FF-R180-01","test":"TEST-E4857FAFFDA57EF946FF-R180-01","status":"NotRun"},{"requirement":"REQ-E4857FAFFDA57EF946FF-R181-01","test":"TEST-E4857FAFFDA57EF946FF-R181-01","status":"NotRun"},{"requirement":"REQ-E4857FAFFDA57EF946FF-R189-01","test":"TEST-E4857FAFFDA57EF946FF-R189-01","status":"NotRun"},{"requirement":"REQ-E4857FAFFDA57EF946FF-R192-01","test":"TEST-E4857FAFFDA57EF946FF-R192-01","status":"NotRun"},{"requirement":"REQ-E4857FAFFDA57EF946FF-R195-01","test":"TEST-E4857FAFFDA57EF946FF-R195-01","status":"NotRun"},{"requirement":"REQ-E4857FAFFDA57EF946FF-R196-01","test":"TEST-E4857FAFFDA57EF946FF-R196-01","status":"NotRun"},{"requirement":"REQ-E4857FAFFDA57EF946FF-R197-01","test":"TEST-E4857FAFFDA57EF946FF-R197-01","status":"NotRun"},{"requirement":"REQ-E4857FAFFDA57EF946FF-R198-01","test":"TEST-E4857FAFFDA57EF946FF-R198-01","status":"NotRun"}]
 ---
 
 # Workspace activation and single-owner authority at build and runtime
@@ -190,3 +190,71 @@ Controlling design references: [361-r053-query-implementation-handoff.md](361-r0
 **REQ-E4857FAFFDA57EF946FF-R192-01.** Activation MUST distinguish explicit design approval from any subsequent source/build/repository authorization.
 
 **TEST-E4857FAFFDA57EF946FF-R192-01 (NotRun; verifies REQ-E4857FAFFDA57EF946FF-R192-01).** O-55: owner selects design-only approval, attempts actual build without separate authorization remain blocked.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Record design-only authority for the seven separate feature candidates RND-Q1, CRAT-LOCAL1, IRAT-LOCAL1, CFG0-BUDGET-INSPECT, W1-INERT0, U1-F and SDL-K1-local plus twelve existing-profile host/verification roles enumerated in the Rev194 package and readiness gate. None authorizes actual feature selection, manifest/lock or source change, default workspace activation, installation, network, live source, Rust build or run, Git write or release. The approved candidates are independent; two selected feature gates do not imply combined semantics. Public wire, protected/live archive, broader numeric wire formats, actual configuration activation, and wider language modes remain separately held. Any unresolved verification custody or nonmatching selected units blocks runtime independently, not converted into test evidence.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [343-r050-file-contract-readiness-gate.md](343-r050-file-contract-readiness-gate.md) · [rounding.contract.md](../../crates/samueldb-numeric/src/rounding.contract.md) · [complex.contract.md](../../crates/samueldb-numeric/src/complex.contract.md) · [interval.contract.md](../../crates/samueldb-numeric/src/interval.contract.md) · [config.contract.md](../../crates/samueldb-config/src/config.contract.md) · [187-w1-independent-qualification.md](187-w1-independent-qualification.md) · [25-independent-archive-reader.md](25-independent-archive-reader.md) · [138-sdl-k1-exact-key-value-lookup.md](138-sdl-k1-exact-key-value-lookup.md) · [main.contract.md](../../examples/embedded/src/main.contract.md) · [main.contract.md](../../examples/backup_restore/src/main.contract.md) · [numeric_roundtrip.contract.md](../../tests/integration/numeric_roundtrip.contract.md) · [database_lifecycle.contract.md](../../tests/integration/database_lifecycle.contract.md) · [isolation.contract.md](../../tests/integration/isolation.contract.md) · [transaction_atomicity.contract.md](../../tests/integration/transaction_atomicity.contract.md) · [resource_isolation.contract.md](../../tests/integration/resource_isolation.contract.md) · [crash_recovery.contract.md](../../tests/integration/crash_recovery.contract.md) · [transaction_boundaries.contract.md](../../tests/integration/transaction_boundaries.contract.md) · [backup_restore.contract.md](../../tests/integration/backup_restore.contract.md) · [sdl_conformance.contract.md](../../tests/integration/sdl_conformance.contract.md) · [model_interoperability.contract.md](../../tests/integration/model_interoperability.contract.md).
+
+**REQ-E4857FAFFDA57EF946FF-R195-01.** Workspace activation MUST distinguish the accepted design scope from a later authorized exact implementation/build tuple.
+
+**TEST-E4857FAFFDA57EF946FF-R195-01 (NotRun; verifies REQ-E4857FAFFDA57EF946FF-R195-01).** RV195-D2: submit a request for all features or public AP1 with only the Rev194 scope approval; reject as unapproved, no actual Cargo or network/tool invocation. Accept the documentary decision for the exact listed candidate scope only.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Record the owner’s design-only approval of the 64 independent Rev195 named scopes in the readiness gate, including independently admitted verification targets and source-only candidate selectors. A selected design neither determines actual Cargo feature union nor authorizes dependency acquisition, compilation, CI, a new provider, real network/credential operations, live storage, migration/cutover, PR or release. Candidate scope co-occurrence is allowed only if separately specified and qualified. Select exact target/feature/unit/provider context later under separate implementation authorization; absence or mismatched evidence remains blocked or NotRun.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [343-r050-file-contract-readiness-gate.md](343-r050-file-contract-readiness-gate.md).
+
+**REQ-E4857FAFFDA57EF946FF-R196-01.** Separate accepted design and actual executable activation for every Rev195 named scope.
+
+**TEST-E4857FAFFDA57EF946FF-R196-01 (NotRun; verifies REQ-E4857FAFFDA57EF946FF-R196-01).** RV196-ACT: present a broader all-features build or live provider enablement with only the Rev195 design approval. Do not admit actual action or claim successful runtime; scope record alone changes no executable selection.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Record the owner’s design-only approval of the 93 independent Rev196 named scopes in the readiness gate, including independently admitted verification targets and source-only candidate selectors. A selected design neither determines actual Cargo feature union nor authorizes dependency acquisition, compilation, CI, a new provider, real network/credential operations, live storage, migration/cutover, PR or release. Candidate scope co-occurrence is allowed only if separately specified and qualified. Select exact target/feature/unit/provider context later under separate implementation authorization; absence or mismatched evidence remains blocked or NotRun.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [343-r050-file-contract-readiness-gate.md](343-r050-file-contract-readiness-gate.md).
+
+**REQ-E4857FAFFDA57EF946FF-R197-01.** Separate accepted design and actual executable activation for every Rev196 named scope.
+
+**TEST-E4857FAFFDA57EF946FF-R197-01 (NotRun; verifies REQ-E4857FAFFDA57EF946FF-R197-01).** RV197-ACT: present a broader all-features build or live provider enablement with only the Rev196 design approval. Do not admit actual action or claim successful runtime; scope record alone changes no executable selection.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Record the owner’s design-only approval of the 22 independent Rev197 named scopes in the readiness gate, including independently admitted verification targets and source-only candidate selectors. A selected design neither determines actual Cargo feature union nor authorizes dependency acquisition, compilation, CI, a new provider, real network/credential operations, live storage, migration/cutover, PR or release. Candidate scope co-occurrence is allowed only if separately specified and qualified. Select exact target/feature/unit/provider context later under separate implementation authorization; absence or mismatched evidence remains blocked or NotRun.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [343-r050-file-contract-readiness-gate.md](343-r050-file-contract-readiness-gate.md).
+
+**REQ-E4857FAFFDA57EF946FF-R198-01.** Separate accepted design and actual executable activation for every Rev197 named scope.
+
+**TEST-E4857FAFFDA57EF946FF-R198-01 (NotRun; verifies REQ-E4857FAFFDA57EF946FF-R198-01).** RV198-ACT: present a broader all-features build or live provider enablement with only the Rev197 design approval. Do not admit actual action or claim successful runtime; scope record alone changes no executable selection.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

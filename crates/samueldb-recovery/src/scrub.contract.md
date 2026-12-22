@@ -3,8 +3,8 @@ document_id: "SDB-DOC-98E4AE65106B90B27884"
 title: "Rust contract: crates/samueldb-recovery/src/scrub.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 159
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-recovery/src/scrub.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/recovery.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-98E4AE65106B90B27884-C6867AC191","REQ-98E4AE65106B90B27884-7DB322AFFE","REQ-98E4AE65106B90B27884-R151-01","REQ-98E4AE65106B90B27884-R151-02","REQ-98E4AE65106B90B27884-R159-01"]
-test_ids: ["TEST-98E4AE65106B90B27884-1190F25CA0","TEST-98E4AE65106B90B27884-8A66E5B011","TEST-98E4AE65106B90B27884-C62C5C0C20","TEST-98E4AE65106B90B27884-R151-01","TEST-98E4AE65106B90B27884-R151-02","TEST-98E4AE65106B90B27884-R159-01"]
+requirement_ids: ["REQ-98E4AE65106B90B27884-C6867AC191","REQ-98E4AE65106B90B27884-7DB322AFFE","REQ-98E4AE65106B90B27884-R151-01","REQ-98E4AE65106B90B27884-R151-02","REQ-98E4AE65106B90B27884-R159-01","REQ-98E4AE65106B90B27884-R193-01","REQ-98E4AE65106B90B27884-R196-01","REQ-98E4AE65106B90B27884-R197-01"]
+test_ids: ["TEST-98E4AE65106B90B27884-1190F25CA0","TEST-98E4AE65106B90B27884-8A66E5B011","TEST-98E4AE65106B90B27884-C62C5C0C20","TEST-98E4AE65106B90B27884-R151-01","TEST-98E4AE65106B90B27884-R151-02","TEST-98E4AE65106B90B27884-R159-01","TEST-98E4AE65106B90B27884-R193-01","TEST-98E4AE65106B90B27884-R196-01","TEST-98E4AE65106B90B27884-R197-01"]
 referenced_requirement_ids: ["F75","P016","P017","P099"]
 prior_document_sha256: "e7912ea01e956b56335298a14f0600f07ef852b7c93a48921fd9876f6b02abf9"
 source_revision: "Rev145"
-coverage_status: "R159 G2-D1/D1C scoped durable reconciliation; D4 remains held"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "f350833b1b30086f69fa39e9c42dc3f9ef94418d74420b639af60c712c3ce0a5"
-paired_requirement_tests: [{"requirement":"REQ-98E4AE65106B90B27884-R151-01","test":"TEST-98E4AE65106B90B27884-R151-01","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R151-02","test":"TEST-98E4AE65106B90B27884-R151-02","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R159-01","test":"TEST-98E4AE65106B90B27884-R159-01","status":"NotRun"}]
+prior_msds_document_sha256: "b57e073230798ef09d9966d330537662c5c6aaffe3236abbd900ccb56e0c4ff1"
+paired_requirement_tests: [{"requirement":"REQ-98E4AE65106B90B27884-R151-01","test":"TEST-98E4AE65106B90B27884-R151-01","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R151-02","test":"TEST-98E4AE65106B90B27884-R151-02","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R159-01","test":"TEST-98E4AE65106B90B27884-R159-01","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R193-01","test":"TEST-98E4AE65106B90B27884-R193-01","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R196-01","test":"TEST-98E4AE65106B90B27884-R196-01","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R197-01","test":"TEST-98E4AE65106B90B27884-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact scrub inventory/expected digest and qualified provider/read identity contract not selected; repair remains separate."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure evidence reconciliation/scrub fixture scope approval pending; real key, authentication, external freshness, provider/root activation, repair and actual recovered authority remain held."}
+approved_design_scopes: ["REC-EVIDENCE-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-recovery/src/scrub.rs
@@ -227,3 +230,54 @@ Controlling design references: [68-g2-binary-recovery-cases.md](../../../docs/im
 **TEST-98E4AE65106B90B27884-R159-01 (NotRun; verifies REQ-98E4AE65106B90B27884-R159-01).** At byte cut F cached reads still succeed in diagnostics; report required corruption, no ordinary readiness.
 
 This amendment is limited to the named synthetic durable candidate and leaves the Rev158 G1-V selection unchanged. It neither authorizes later profiles nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Freeze the exact scan inventory and source generation at admission, report per-coordinate verified, damaged or unobserved separately, and mark complete coverage only from original EOF/closure. Scrub is observational; do not clear a defect marker merely because a later page/extent with the same locator is healthy. A repair proposal must enter its own qualified owner path.
+
+Controlling design references: [recovery.md](../../../docs/implementation/crates/recovery.md) · [314-r047-storage-recovery-authority.md](../../../docs/implementation/314-r047-storage-recovery-authority.md) · [page_id.contract.md](../../samueldb-storage-native/src/page_id.contract.md) · [page.contract.md](../../samueldb-storage-native/src/page.contract.md).
+
+**REQ-98E4AE65106B90B27884-R193-01.** Scrub MUST mark interrupted or differently scoped extent as unobserved and MUST NOT clear damage or publish repair from incomplete coverage.
+
+**TEST-98E4AE65106B90B27884-R193-01 (NotRun; verifies REQ-98E4AE65106B90B27884-R193-01).** Inventory P1,P2,P3, verify P1, observe P2 damaged, interrupt before P3. Report P3 unobserved and scan incomplete. Later same locator healthy under new incarnation does not clear P2 damage in original scan; zero writes.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Exact scrub inventory/expected digest and qualified provider/read identity contract not selected; repair remains separate..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Select complete original sealed synthetic observed extent inventory with ordered unique scoped occupant/coordinate IDs and exact original byte spans; independently admitted expected matching ordered IDs and exact expected bytes from fixture author (not from observed source, no digest primitive/real scrub authority). Align by identity, same source generation, checked length and monotone per-byte exact comparison. For each expected member, report ExactMatch only after full comparison; known length/byte mismatch Damaged; unavailable/uninspected original member Unobserved. Missing/extra only after complete declared inventory closure; incomplete observation no synthesized missing/healthy. Caller supplies preheld fixed report slots; each scoped coordinate result retains allowed identity/state, no raw byte exposure. Work precharged locally before each inspection, deterministic order; grant stop can return explicitly incomplete report over confirmed prefix plus Unobserved remainder if original expected inventory fully admitted, never complete health. No writes, repair/reset marker or credential/copy of sensitive payload. Real source/provider checksum/repair qualification separately held.
+
+Controlling design references: [recovery.md](../../../docs/implementation/crates/recovery.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [314-r047-storage-recovery-authority.md](../../../docs/implementation/314-r047-storage-recovery-authority.md) · [protected_authority.contract.md](protected_authority.contract.md).
+
+**REQ-98E4AE65106B90B27884-R196-01.** Scrub fixture MUST positively report exact comparison findings from original and independent expected bytes, distinguishing observed damage from unobserved coverage.
+
+**TEST-98E4AE65106B90B27884-R196-01 (NotRun; verifies REQ-98E4AE65106B90B27884-R196-01).** RE-03: expected P1=[1],P2=[2],P3=[3]; observed P1 same,P2=[9],stop before P3 → Match,Damaged,Unobserved incomplete. Complete P3 same gives closed report still damaged P2; no repair or marker clear. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure evidence reconciliation/scrub fixture scope approval pending; real key, authentication, external freshness, provider/root activation, repair and actual recovered authority remain held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-recovery/src/scrub.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): REC-EVIDENCE-V1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [recovery.md](../../../docs/implementation/crates/recovery.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-98E4AE65106B90B27884-R197-01.** Preserve exact approved role crates/samueldb-recovery/src/scrub.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-98E4AE65106B90B27884-R197-01 (NotRun; verifies REQ-98E4AE65106B90B27884-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-recovery/src/scrub.contract.md membership and scope REC-EVIDENCE-V1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-300C1F05B7754CE3ADC2"
 title: "Contract: tests/integration/frontier_and_membership.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/frontier_and_membership.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-300C1F05B7754CE3ADC2-R154-01","REQ-300C1F05B7754CE3ADC2-R154-02"]
-test_ids: ["TEST-300C1F05B7754CE3ADC2-440AC05233","TEST-300C1F05B7754CE3ADC2-57066B8AE1","TEST-300C1F05B7754CE3ADC2-E92D4DB7BD","TEST-300C1F05B7754CE3ADC2-R154-01","TEST-300C1F05B7754CE3ADC2-R154-02"]
+requirement_ids: ["REQ-300C1F05B7754CE3ADC2-R154-01","REQ-300C1F05B7754CE3ADC2-R154-02","REQ-300C1F05B7754CE3ADC2-R193-01","REQ-300C1F05B7754CE3ADC2-R196-01","REQ-300C1F05B7754CE3ADC2-R197-01"]
+test_ids: ["TEST-300C1F05B7754CE3ADC2-440AC05233","TEST-300C1F05B7754CE3ADC2-57066B8AE1","TEST-300C1F05B7754CE3ADC2-E92D4DB7BD","TEST-300C1F05B7754CE3ADC2-R154-01","TEST-300C1F05B7754CE3ADC2-R154-02","TEST-300C1F05B7754CE3ADC2-R193-01","TEST-300C1F05B7754CE3ADC2-R196-01","TEST-300C1F05B7754CE3ADC2-R197-01"]
 referenced_requirement_ids: ["P012","P022","P023"]
 prior_document_sha256: "d6d5177a478b3006d995c5805ea857ca1285706fe87f4ce344297114c2fc78f5"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "7aaf8bd47a9d75004c38d2f882141ad32de82c22a48bb9d1baf90bb054006be3"
+prior_msds_document_sha256: "c522756a1c70b425c1d0a2051763c0dd8bd9388209510fef444748a0ee1b1533"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-300C1F05B7754CE3ADC2-E92D4DB7BD"],"verification":["TEST-300C1F05B7754CE3ADC2-E92D4DB7BD"]}}
-paired_requirement_tests: [{"requirement":"REQ-300C1F05B7754CE3ADC2-R154-01","test":"TEST-300C1F05B7754CE3ADC2-R154-01","status":"NotRun"},{"requirement":"REQ-300C1F05B7754CE3ADC2-R154-02","test":"TEST-300C1F05B7754CE3ADC2-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-300C1F05B7754CE3ADC2-R154-01","test":"TEST-300C1F05B7754CE3ADC2-R154-01","status":"NotRun"},{"requirement":"REQ-300C1F05B7754CE3ADC2-R154-02","test":"TEST-300C1F05B7754CE3ADC2-R154-02","status":"NotRun"},{"requirement":"REQ-300C1F05B7754CE3ADC2-R193-01","test":"TEST-300C1F05B7754CE3ADC2-R193-01","status":"NotRun"},{"requirement":"REQ-300C1F05B7754CE3ADC2-R196-01","test":"TEST-300C1F05B7754CE3ADC2-R196-01","status":"NotRun"},{"requirement":"REQ-300C1F05B7754CE3ADC2-R197-01","test":"TEST-300C1F05B7754CE3ADC2-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified protected WAL proof plus distributed snapshot and takeover profiles."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"protected WAL frontier, live group snapshot/membership authority held."}
+approved_design_scopes: ["VERIFY-FRONTIER_AND_MEMBERSHIP: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/frontier_and_membership.rs
@@ -201,3 +204,54 @@ Scoped synthetic testkit fixture only; no production state or profile qualificat
 **Open before D4:** Concrete source interface, approved activation, and independent runtime evidence remain to be established. No maturity claim.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Track protected WAL frontier, each distributed group position and membership generation separately. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [214-p012-protected-wal-frontier.md](../../docs/implementation/214-p012-protected-wal-frontier.md) · [215-p022-distributed-snapshot-frontier.md](../../docs/implementation/215-p022-distributed-snapshot-frontier.md) · [216-p023-prepared-membership-takeover.md](../../docs/implementation/216-p023-prepared-membership-takeover.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [421-r090-paired-interface-boundary-review.md](../../docs/implementation/421-r090-paired-interface-boundary-review.md) · [distributed_consistency.contract.md](distributed_consistency.contract.md) · [426-r095-implementation-acceptance-evidence-round-two.md](../../docs/implementation/426-r095-implementation-acceptance-evidence-round-two.md) · [429-r098-end-to-end-implementation-schedules.md](../../docs/implementation/429-r098-end-to-end-implementation-schedules.md).
+
+**REQ-300C1F05B7754CE3ADC2-R193-01.** A membership takeover MUST not make an old prepare decision authoritative without the required durable witness.
+
+**TEST-300C1F05B7754CE3ADC2-R193-01 (NotRun; verifies REQ-300C1F05B7754CE3ADC2-R193-01).** Old membership g=3 has prepare K and no decision proof, g=4 replacement observes it. No terminal effect; if independently supplied verified decision binds same K, resolve exactly once. Protected frontier cannot use unrelated cut or damage source. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified protected WAL proof plus distributed snapshot and takeover profiles..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+JOINT-COUNT0 exact fixture incarnation/topology comparison and both-majority count. New independently proposed verification-only attachment: existing source tests/integration/frontier_and_membership.rs as one private child module of crates/samueldb-cluster/src/membership.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector joint-count0-reference (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/integration/frontier_and_membership.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-cluster/Cargo.toml.contract.md) · [membership.contract.md](../../crates/samueldb-cluster/src/membership.contract.md) · [216-p023-prepared-membership-takeover.md](../../docs/implementation/216-p023-prepared-membership-takeover.md).
+
+**REQ-300C1F05B7754CE3ADC2-R196-01.** A complete current old/new voter occurrence MUST count only once and must not confer actual membership takeover.
+
+**TEST-300C1F05B7754CE3ADC2-R196-01 (NotRun; verifies REQ-300C1F05B7754CE3ADC2-R196-01).** NotRun: JC-01 old A,B,C/new C,D,E affirmative A,C,D gives both 2/3. JC-02 delayed C/inc0 while known C/inc1 never counts, duplicate A invalid. JC-04 E8/E9 mixed not same complete topology; independent set/epoch oracle no provider. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** protected WAL frontier, live group snapshot/membership authority held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/frontier_and_membership.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-FRONTIER_AND_MEMBERSHIP. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-300C1F05B7754CE3ADC2-R197-01.** Preserve exact approved role tests/integration/frontier_and_membership.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-300C1F05B7754CE3ADC2-R197-01 (NotRun; verifies REQ-300C1F05B7754CE3ADC2-R197-01).** RV197-APPROVAL: compare exact tests/integration/frontier_and_membership.contract.md membership and scope VERIFY-FRONTIER_AND_MEMBERSHIP with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

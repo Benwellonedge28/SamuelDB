@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E128C97722A9DB318BBE"
 title: "Rust contract: crates/samueldb-client/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-client/src/lib.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/client.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E128C97722A9DB318BBE-813FFB0E44","REQ-E128C97722A9DB318BBE-6D2BA34116","REQ-E128C97722A9DB318BBE-R154-01","REQ-E128C97722A9DB318BBE-R154-02"]
-test_ids: ["TEST-E128C97722A9DB318BBE-A2E94225D0","TEST-E128C97722A9DB318BBE-1559B87472","TEST-E128C97722A9DB318BBE-FCECD3959D","TEST-E128C97722A9DB318BBE-R154-01","TEST-E128C97722A9DB318BBE-R154-02"]
+requirement_ids: ["REQ-E128C97722A9DB318BBE-813FFB0E44","REQ-E128C97722A9DB318BBE-6D2BA34116","REQ-E128C97722A9DB318BBE-R154-01","REQ-E128C97722A9DB318BBE-R154-02","REQ-E128C97722A9DB318BBE-R193-01","REQ-E128C97722A9DB318BBE-R195-01","REQ-E128C97722A9DB318BBE-R196-01"]
+test_ids: ["TEST-E128C97722A9DB318BBE-A2E94225D0","TEST-E128C97722A9DB318BBE-1559B87472","TEST-E128C97722A9DB318BBE-FCECD3959D","TEST-E128C97722A9DB318BBE-R154-01","TEST-E128C97722A9DB318BBE-R154-02","TEST-E128C97722A9DB318BBE-R193-01","TEST-E128C97722A9DB318BBE-R195-01","TEST-E128C97722A9DB318BBE-R196-01"]
 referenced_requirement_ids: ["F24","F25","F54","P099"]
 prior_document_sha256: "b3d5dc39d0a074810821e07143434d6e0be877adc913dd83ff1dbe53872fbd2b"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "a1192342c38870d46835e604c11032f0ed2060d091e91972957be4df6e68ae54"
+prior_msds_document_sha256: "c447e3d009e49b4023d3ec521f967404e2b4d459dea66bd4aca7778cf8e1dc83"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-E128C97722A9DB318BBE-813FFB0E44","REQ-E128C97722A9DB318BBE-6D2BA34116"],"dependency":["TEST-E128C97722A9DB318BBE-FCECD3959D"],"verification":["TEST-E128C97722A9DB318BBE-FCECD3959D"]}}
-paired_requirement_tests: [{"requirement":"REQ-E128C97722A9DB318BBE-R154-01","test":"TEST-E128C97722A9DB318BBE-R154-01","status":"NotRun"},{"requirement":"REQ-E128C97722A9DB318BBE-R154-02","test":"TEST-E128C97722A9DB318BBE-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E128C97722A9DB318BBE-R154-01","test":"TEST-E128C97722A9DB318BBE-R154-01","status":"NotRun"},{"requirement":"REQ-E128C97722A9DB318BBE-R154-02","test":"TEST-E128C97722A9DB318BBE-R154-02","status":"NotRun"},{"requirement":"REQ-E128C97722A9DB318BBE-R193-01","test":"TEST-E128C97722A9DB318BBE-R193-01","status":"NotRun"},{"requirement":"REQ-E128C97722A9DB318BBE-R195-01","test":"TEST-E128C97722A9DB318BBE-R195-01","status":"NotRun"},{"requirement":"REQ-E128C97722A9DB318BBE-R196-01","test":"TEST-E128C97722A9DB318BBE-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Actual public Rust handle visibility and selected feature graph remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["CLIENT-EXCHANGE0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-client/src/lib.rs
@@ -239,3 +242,58 @@ Only the existing client owner scope and actually qualified profile; no extra ca
 **Open before D4:** Implementation, activated feature graph and conformance evidence remain unverified; do not infer D4 from these documentary acceptance criteria.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Separate inert data builders from capability-bearing client/session handles. Public construction of a request never asserts authorization, opens a connection or auto-selects a route. Do not reexport private authentication tokens, pool checkout internals or retry decision adapters.
+
+Readiness: targeted design refinement only. Actual public Rust handle visibility and selected feature graph remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [client.md](../../../docs/implementation/crates/client.md) · [10-wire-sdk-and-studio.md](../../../docs/implementation/10-wire-sdk-and-studio.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [411-r069-sdk-recovery-journal.md](../../../docs/implementation/411-r069-sdk-recovery-journal.md).
+
+**REQ-E128C97722A9DB318BBE-R193-01.** Client façade MUST not create an authenticated/dispatched operation from request values alone.
+
+**TEST-E128C97722A9DB318BBE-R193-01 (NotRun; verifies REQ-E128C97722A9DB318BBE-R193-01).** Create a typed request containing a forged target context, verify only inert validation occurs, and require separately issued live route before dispatch is available; zero transport factory calls.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Actual public Rust handle visibility and selected feature graph remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Expose scalar fixture route, correlation and retry decision data only; no real transport factory, scoped client session or mutation API.
+
+Scoped only to CLIENT-EXCHANGE0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [client.md](../../../docs/implementation/crates/client.md) · [353-r052-durable-client-compatibility.md](../../../docs/implementation/353-r052-durable-client-compatibility.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [310-client-stream-and-telemetry-reconciliation.md](../../../docs/implementation/310-client-stream-and-telemetry-reconciliation.md) · [378-r056-replica-read-contract.md](../../../docs/implementation/378-r056-replica-read-contract.md) · [411-r069-sdk-recovery-journal.md](../../../docs/implementation/411-r069-sdk-recovery-journal.md).
+
+**REQ-E128C97722A9DB318BBE-R195-01.** Client fixture facade MUST not construct live session or authorized route.
+
+**TEST-E128C97722A9DB318BBE-R195-01 (NotRun; verifies REQ-E128C97722A9DB318BBE-R195-01).** CE0-01 selection candidate does not open network.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-client/src/lib.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): CLIENT-EXCHANGE0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [client.md](../../../docs/implementation/crates/client.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-E128C97722A9DB318BBE-R196-01.** Preserve exact approved role crates/samueldb-client/src/lib.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-E128C97722A9DB318BBE-R196-01 (NotRun; verifies REQ-E128C97722A9DB318BBE-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-client/src/lib.contract.md membership and scope CLIENT-EXCHANGE0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EA07A6861691A6EA4CDA"
 title: "P087: verified federated read pushdown"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 197
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/247-p087-federated-predicate-pushdown"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: []
+requirement_ids: ["REQ-EA07A6861691A6EA4CDA-R197-01"]
+test_ids: ["TEST-EA07A6861691A6EA4CDA-R197-01"]
 referenced_requirement_ids: ["F62","P087"]
 prior_document_sha256: "547c570c220d6d589739b4dd7eeea2ad562e022567ac34645ceae85473c7674e"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "97abbaf18f6fa8637317d156c986b879a4cd87ed75a5cdfff81614b199ac9088"
+prior_msds_document_sha256: "69a905f8e080b1571e59d337d14453daa5e7f3c891d1ef3dd9ccea6eb288ce0c"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
+paired_requirement_tests: [{"requirement":"REQ-EA07A6861691A6EA4CDA-R197-01","test":"TEST-EA07A6861691A6EA4CDA-R197-01","status":"NotRun"}]
+r197_review: {"disposition":"Positive exact narrowly scoped private design candidate, not live authority or build evidence","remaining_gate":"Owner approval of exact QUERY-FED1-observation-fixture private positive typed fixture role; Actual trusted connector, egress/identity/policy, remote capability/predicate coverage proof, transport/page digest authentication and global/live result release remain held; never claim connector bytes alone prove coverage. Actual source/build/runtime NotRun."}
 ---
 
 # P087: verified federated read pushdown
@@ -96,3 +98,24 @@ Open evidence-location review: interface, requirements, dependency, failure, ver
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 197 — Candidate design closure
+
+QUERY-FED1-observation-fixture: This narrow positive role is a real deterministic private typed operation on an admitted complete synthetic fixture; not mocked EnginePort, actual network, history archive, live source, provider proof, policy grant, clock, receipt or publicly authorized database result. Fixture authority freezes expected identity/type/use context independently of arrived material. Hold original input immutable until complete semantic result or refusal; use original admitted Resource-owned grant, RetainedTicket and ChargedBuffer for exact logical backing, checked host conversions only after extent admission, measured fallible allocation, prepay output/copy/scratch and exact comparison/numeric limb work. No implicit fallback, partial success, provider activation, I/O or secret disclosure. Candidate/result remains fixture-owned and local. Actual implementation, selected build graph and runtime NotRun; live authority independently held.
+
+Positive private per-source observation assembly and exact local residual filter on complete supplied immutable ordered synthetic source page transcripts. Prior approved CLIENT-EXCHANGE0 verifies fixture cut/ordered pages only; no live connector or actual remote proof. Admit one finite explicit list of distinct required source/connector identity slots, each pinned independent observation ID/cut (independent labels, no global cut), exact semantic epoch and object/field descriptor mapping; separate fixture authorization input binds allowed outbound intent (no literal/credential/remote request actually sent), allowed fields/operation and exact expected source key inventory per static fixture. Narrow no pushdown: supplied pages model complete unrestricted eligible read under known fixture expectation, local typed mapping is identity of exact admitted Integer/Text/Bytes scalar domain, no coercion, locale normalization, approximation or joins. Each immutable page role carries exact source/observation/cut/semantic epoch, contiguous zero-based ordinal, expected predecessor and continuation edge identity as explicitly supplied fixture metadata, unique ascending source key occurrences and complete typed row field shape. Validate page0 start, checked contiguous ordinal, predecessor/next continuity and exactly one final terminal (zero-page terminal valid only when expected source inventory empty), compare complete concatenated key sequence with independently declared full fixture inventory, require all typed rows and field permissions; repeated identical replay counts once only if exact full context/ordered values match, differing or forked page rejects. Transport EOF not substitute for explicit terminal/coverage. After all required source observations fully verified and drained, evaluate original local exact same-domain scalar predicate over authorized rows using typed comparator; explicit Null yields UNKNOWN, only TRUE passes, denied/unknown eligibility fails rather than filtering out hidden values. No remote execution or actual egress. Project allowed fields, arrange output by declared immutable source-role order then ascending source typed key, preserve duplicate projection occurrences across sources, output complete per-source observation fixture evidence and independent cut labels, never a global snapshot or proof of remote completeness. Missing/expired source/epoch or unknown semantic mapping refuses whole fixture. No alternate endpoint, changed cut retry or live network, writes, leaked credentials or partial source result.
+
+Default-off query-fed1-observation-fixture selector uses exact existing 146 normal-library paths from owner-approved QUERY-REPRO1-semantic-fixture excluding only reproducibility.rs and selects only additional Query federation.rs. Query direct normal edges unchanged catalog/types/numeric/model/transaction/security/resource/error; same inherited G1-V normal source closure, no optional neutral/parser, distributed/client/backup implementation edge, storage-memory/provider, executable host, testkit or new external/build/dev dependency. Shared exact Q0 reference source roles available internally but live Query/Transaction/EnginePort route not invoked. Existing Model/Types/Resource owner types unchanged. Exact selected source roles in scope inventory; no actual selected build claim.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [federation.contract.md](../../crates/samueldb-query/src/federation.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-query/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-query/src/lib.contract.md) · [361-r053-query-implementation-handoff.md](361-r053-query-implementation-handoff.md) · [foreign_source.contract.md](../../crates/samueldb-client/src/foreign_source.contract.md) · [310-client-stream-and-telemetry-reconciliation.md](310-client-stream-and-telemetry-reconciliation.md) · [distributed.contract.md](../../crates/samueldb-query/src/execution/distributed.contract.md).
+
+**REQ-EA07A6861691A6EA4CDA-R197-01.** The QUERY-FED1-observation-fixture private role MUST implement the positive exact typed algorithm and demonstrate complete scoped fixture evidence without claiming a live provider or broader authority.
+
+**TEST-EA07A6861691A6EA4CDA-R197-01 (NotRun; verifies REQ-EA07A6861691A6EA4CDA-R197-01).** Fixture A cut a3 with keys1,2 values Text "A","a"; B cut b7 expected empty with valid zero-page final. Local exact equality Text "A" returns A key1 only, not a; result has both source observations and no global cut. Page 1 from a4, omitted B terminal, swapped predecessor, mismatched typed Text bytes or denied field fails. If B contains key1 value "A" result two distinct occurrence rows, not de-duplicated. Governing acceptance checks all semantic/custody negative controls; actual runtime NotRun.
+
+**Design handoff disposition:** Positive exact narrowly scoped private design candidate, not live authority or build evidence.
+
+**Remaining gate:** Owner approval of exact QUERY-FED1-observation-fixture private positive typed fixture role; Actual trusted connector, egress/identity/policy, remote capability/predicate coverage proof, transport/page digest authentication and global/live result release remain held; never claim connector bytes alone prove coverage. Actual source/build/runtime NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

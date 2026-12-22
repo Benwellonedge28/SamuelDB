@@ -3,8 +3,8 @@ document_id: "SDB-DOC-85FFCED3E3473CC9C32D"
 title: "Rust contract: crates/samueldb-storage-lsm/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-lsm/src/lib.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/storage-lsm.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-85FFCED3E3473CC9C32D-813FFB0E44","REQ-85FFCED3E3473CC9C32D-6D2BA34116","REQ-85FFCED3E3473CC9C32D-R153-01","REQ-85FFCED3E3473CC9C32D-R153-02"]
-test_ids: ["TEST-85FFCED3E3473CC9C32D-A2E94225D0","TEST-85FFCED3E3473CC9C32D-E3641F06A0","TEST-85FFCED3E3473CC9C32D-83E15902D6","TEST-85FFCED3E3473CC9C32D-R153-01","TEST-85FFCED3E3473CC9C32D-R153-02"]
+requirement_ids: ["REQ-85FFCED3E3473CC9C32D-813FFB0E44","REQ-85FFCED3E3473CC9C32D-6D2BA34116","REQ-85FFCED3E3473CC9C32D-R153-01","REQ-85FFCED3E3473CC9C32D-R153-02","REQ-85FFCED3E3473CC9C32D-R193-01","REQ-85FFCED3E3473CC9C32D-R195-01","REQ-85FFCED3E3473CC9C32D-R196-01"]
+test_ids: ["TEST-85FFCED3E3473CC9C32D-A2E94225D0","TEST-85FFCED3E3473CC9C32D-E3641F06A0","TEST-85FFCED3E3473CC9C32D-83E15902D6","TEST-85FFCED3E3473CC9C32D-R153-01","TEST-85FFCED3E3473CC9C32D-R153-02","TEST-85FFCED3E3473CC9C32D-R193-01","TEST-85FFCED3E3473CC9C32D-R195-01","TEST-85FFCED3E3473CC9C32D-R196-01"]
 referenced_requirement_ids: ["F48"]
 prior_document_sha256: "2f63cd1a76474e2c5c2174b6034612fef24c94fb67c926dcf7919183489d626a"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "51b7ae368e12432b3bbf4fcfb7b8f10ee1a221a127dff07b3aaa9a575396ba95"
+prior_msds_document_sha256: "6c5c9b49431a3ec2e1f58d53d14ea47f2860eae2fe8ea0c27a552e7bcc217be9"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-85FFCED3E3473CC9C32D-813FFB0E44","REQ-85FFCED3E3473CC9C32D-6D2BA34116"],"dependency":["TEST-85FFCED3E3473CC9C32D-83E15902D6"],"verification":["TEST-85FFCED3E3473CC9C32D-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-85FFCED3E3473CC9C32D-R153-01","test":"TEST-85FFCED3E3473CC9C32D-R153-01","status":"NotRun"},{"requirement":"REQ-85FFCED3E3473CC9C32D-R153-02","test":"TEST-85FFCED3E3473CC9C32D-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-85FFCED3E3473CC9C32D-R153-01","test":"TEST-85FFCED3E3473CC9C32D-R153-01","status":"NotRun"},{"requirement":"REQ-85FFCED3E3473CC9C32D-R153-02","test":"TEST-85FFCED3E3473CC9C32D-R153-02","status":"NotRun"},{"requirement":"REQ-85FFCED3E3473CC9C32D-R193-01","test":"TEST-85FFCED3E3473CC9C32D-R193-01","status":"NotRun"},{"requirement":"REQ-85FFCED3E3473CC9C32D-R195-01","test":"TEST-85FFCED3E3473CC9C32D-R195-01","status":"NotRun"},{"requirement":"REQ-85FFCED3E3473CC9C32D-R196-01","test":"TEST-85FFCED3E3473CC9C32D-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Separate LSM provider profile needs exact run/manifest/codec/overlap and retention proof plus selected authority; no baseline storage change."}
+r195_review: {"disposition":"Scoped pure reference design candidate; no durable/provider authority","remaining_gate":"Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed."}
+approved_design_scopes: ["LSM-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-storage-lsm/src/lib.rs
@@ -222,3 +225,55 @@ Qualified existing storage profile only; physical readiness or publication is no
 **Open before D4:** Exact source interfaces, dependency activation, codec/format qualification, and runtime evidence remain unimplemented or unverified; this does not activate the profile.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Facade exports qualified provider composition without automatically starting maintenance or creating a reclamation candidate. A read capability may consume a selected exact manifest but does not grant compaction authority. Unselected format/ordering remains refused and no substitute provider is selected by availability.
+
+Controlling design references: [storage-lsm.md](../../../docs/implementation/crates/storage-lsm.md) · [14-storage-provider-qualification.md](../../../docs/implementation/14-storage-provider-qualification.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [engine.contract.md](engine.contract.md).
+
+**REQ-85FFCED3E3473CC9C32D-R193-01.** LSM facade MUST NOT instantiate background compaction or retire objects on import/capability inspection, nor promote a read-only manifest lease to maintenance.
+
+**TEST-85FFCED3E3473CC9C32D-R193-01 (NotRun; verifies REQ-85FFCED3E3473CC9C32D-R193-01).** Import namespace and inspect capability with valid read-only manifest. No background task, writer or reclamation handle. Request compaction using that lease alone; refuse before accessing candidate output.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Separate LSM provider profile needs exact run/manifest/codec/overlap and retention proof plus selected authority; no baseline storage change..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### LSM-V1 source closure
+Six internal roles memtable/run/manifest/compaction/bloom/engine and lib.rs facade under explicit default-off isolated reference selector. Expose opaque verified synthetic run inventory, positive sorted freeze/seal, exact point read and private immutable compaction candidate; no unchecked manifests or real write/reclamation capability. Resource/Error only direct normal dependencies; no Storage API/Platform/Encoding/WAL or host I/O, absent selector no active provider. Scope uses fixed u64 synthetic keys and externally admitted versions—not generic typed storage/comparator, persistent manifest/CRC, transaction visibility or production compaction. Same-source private tests only.
+
+Controlling design references: [storage-lsm.md](../../../docs/implementation/crates/storage-lsm.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [14-storage-provider-qualification.md](../../../docs/implementation/14-storage-provider-qualification.md) · [engine.contract.md](engine.contract.md) · [manifest.contract.md](manifest.contract.md).
+
+**REQ-85FFCED3E3473CC9C32D-R195-01.** LSM-V1 facade MUST preserve verified pure candidate boundary and positive scoped operation without exposing real publisher or unsupported comparator/codec.
+
+**TEST-85FFCED3E3473CC9C32D-R195-01 (NotRun; verifies REQ-85FFCED3E3473CC9C32D-R195-01).** LS-07: selected fixture freezes and reads LS-01/06, compacts LS-04; default namespace no provider effects, unverified run/frame cannot construct qualified manifest. NotRun.
+
+**Design handoff disposition:** Scoped pure reference design candidate; no durable/provider authority.
+
+**Remaining gate:** Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-storage-lsm/src/lib.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): LSM-V1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [storage-lsm.md](../../../docs/implementation/crates/storage-lsm.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-85FFCED3E3473CC9C32D-R196-01.** Preserve exact approved role crates/samueldb-storage-lsm/src/lib.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-85FFCED3E3473CC9C32D-R196-01 (NotRun; verifies REQ-85FFCED3E3473CC9C32D-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-storage-lsm/src/lib.contract.md membership and scope LSM-V1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

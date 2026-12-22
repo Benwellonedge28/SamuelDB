@@ -3,8 +3,8 @@ document_id: "SDB-DOC-6CCEEDD488FE721EFC92"
 title: "Contract: crates/samueldb-model/src/media/revision.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/media/revision.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-6CCEEDD488FE721EFC92-R153-01","REQ-6CCEEDD488FE721EFC92-R153-02"]
-test_ids: ["TEST-6CCEEDD488FE721EFC92-91F18CA287","TEST-6CCEEDD488FE721EFC92-6E05B205D0","TEST-6CCEEDD488FE721EFC92-R153-01","TEST-6CCEEDD488FE721EFC92-R153-02"]
+requirement_ids: ["REQ-6CCEEDD488FE721EFC92-R153-01","REQ-6CCEEDD488FE721EFC92-R153-02","REQ-6CCEEDD488FE721EFC92-R193-01","REQ-6CCEEDD488FE721EFC92-R195-01","REQ-6CCEEDD488FE721EFC92-R196-01"]
+test_ids: ["TEST-6CCEEDD488FE721EFC92-91F18CA287","TEST-6CCEEDD488FE721EFC92-6E05B205D0","TEST-6CCEEDD488FE721EFC92-R153-01","TEST-6CCEEDD488FE721EFC92-R153-02","TEST-6CCEEDD488FE721EFC92-R193-01","TEST-6CCEEDD488FE721EFC92-R195-01","TEST-6CCEEDD488FE721EFC92-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "261ea168779d55472dcb37628d2eed2cadde08c96374e3541e52af74cce8a3c4"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "8eeeb81b1d5bfc147282239e9d4836b20cb6efda7555a4bfb1f694e069ed508c"
+prior_msds_document_sha256: "143f20d4aefa9047edc209f9c63879ecc8678211005b049cef9da461fe9ca233"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-6CCEEDD488FE721EFC92-6E05B205D0"],"verification":["TEST-6CCEEDD488FE721EFC92-6E05B205D0"]}}
-paired_requirement_tests: [{"requirement":"REQ-6CCEEDD488FE721EFC92-R153-01","test":"TEST-6CCEEDD488FE721EFC92-R153-01","status":"NotRun"},{"requirement":"REQ-6CCEEDD488FE721EFC92-R153-02","test":"TEST-6CCEEDD488FE721EFC92-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-6CCEEDD488FE721EFC92-R153-01","test":"TEST-6CCEEDD488FE721EFC92-R153-01","status":"NotRun"},{"requirement":"REQ-6CCEEDD488FE721EFC92-R153-02","test":"TEST-6CCEEDD488FE721EFC92-R153-02","status":"NotRun"},{"requirement":"REQ-6CCEEDD488FE721EFC92-R193-01","test":"TEST-6CCEEDD488FE721EFC92-R193-01","status":"NotRun"},{"requirement":"REQ-6CCEEDD488FE721EFC92-R195-01","test":"TEST-6CCEEDD488FE721EFC92-R195-01","status":"NotRun"},{"requirement":"REQ-6CCEEDD488FE721EFC92-R196-01","test":"TEST-6CCEEDD488FE721EFC92-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Immutable revision registration and byte assurance profile"}
+r195_review: {"disposition":"Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification","remaining_gate":"Explicit approval of exact MODEL-MEDIA1-range-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
+approved_design_scopes: ["MODEL-MEDIA1-range-pure: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-model/src/media/revision.rs
@@ -214,3 +217,54 @@ Later MEDIA1 immutable original. Existing capability and owner gates remain cont
 **Open before D4:** Exact paired acceptance, qualified caller/profile evidence and source conformance remain unverified. Implementation must establish immutable original bytes length/digest and representation under the existing owner contract; fixtures remain NotRun.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Carry length, digest and encoding/provenance independently of asset identity; a verified digest still requires exact expected revision association. Transcode creates a distinct immutable revision. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [153-multimodal-model-and-authority.md](../../../../docs/implementation/153-multimodal-model-and-authority.md) · [52-safe-rust-and-contract-governance.md](../../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [420-r089-paired-interface-consistency-review.md](../../../../docs/implementation/420-r089-paired-interface-consistency-review.md).
+
+**REQ-6CCEEDD488FE721EFC92-R193-01.** Carry length, digest and encoding/provenance independently of asset identity; a verified digest still requires exact expected revision association; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-6CCEEDD488FE721EFC92-R193-01 (NotRun; verifies REQ-6CCEEDD488FE721EFC92-R193-01).** Same asset has original and transcoded revision; selecting old identity returns old descriptor, not the replacement bytes.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Immutable revision registration and byte assurance profile.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Validate supplied immutable RevisionID, asset association, declared original byte length and digest/provenance metadata, without asserting actual bytes checked or changing revision. Pure finite typed fixture operation, no actual authenticated database/view, catalog discovery, storage, provider, clock access, source mutation, transaction, durable receipt or output authority. Caller supplies a fully owned immutable fixture, explicit compatible descriptor/provenance and bounded work/retention grant; any scope evidence herein identifies only fixture origin, never authenticates live data. Check exact typed identities and checked host indexing; all backing/scratch allocations fallible and charged under original Resource custody via Core; no new allocator or direct dependency. Work exhaustion or malformed input discards private result; no partial output or guessed absence. Keep immutable source intact. No serialized ABI/physical layout. Actual implementation and runtime acceptance NotRun.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [155-multimodal-selectors-and-derived-lineage.md](../../../../docs/implementation/155-multimodal-selectors-and-derived-lineage.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [lib.contract.md](../lib.contract.md) · [asset.contract.md](asset.contract.md) · [selector.contract.md](selector.contract.md) · [mod.contract.md](mod.contract.md) · [153-multimodal-model-and-authority.md](../../../../docs/implementation/153-multimodal-model-and-authority.md) · [156-sdl-media1-authorized-asset-reads.md](../../../../docs/implementation/156-sdl-media1-authorized-asset-reads.md).
+
+**REQ-6CCEEDD488FE721EFC92-R195-01.** This media/revision role MUST perform its exact fixture computation and retain the stated owner boundary, not infer authorization or completeness from unrelated evidence.
+
+**TEST-6CCEEDD488FE721EFC92-R195-01 (NotRun; verifies REQ-6CCEEDD488FE721EFC92-R195-01).** R1 length5 and R2 length6 remain distinct immutable descriptors; negative declared length or mismatched asset refuses; digest equal does not merge revision IDs. Actual acceptance NotRun.
+
+**Design handoff disposition:** Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification.
+
+**Remaining gate:** Explicit approval of exact MODEL-MEDIA1-range-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-model/src/media/revision.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): MODEL-MEDIA1-range-pure. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-6CCEEDD488FE721EFC92-R196-01.** Preserve exact approved role crates/samueldb-model/src/media/revision.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-6CCEEDD488FE721EFC92-R196-01 (NotRun; verifies REQ-6CCEEDD488FE721EFC92-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-model/src/media/revision.contract.md membership and scope MODEL-MEDIA1-range-pure with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

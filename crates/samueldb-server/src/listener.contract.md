@@ -3,8 +3,8 @@ document_id: "SDB-DOC-38D86233404F7F2ABEBB"
 title: "Rust contract: crates/samueldb-server/src/listener.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-server/src/listener.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/server.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-38D86233404F7F2ABEBB-813FFB0E44","REQ-38D86233404F7F2ABEBB-6D2BA34116","REQ-38D86233404F7F2ABEBB-R154-01","REQ-38D86233404F7F2ABEBB-R154-02"]
-test_ids: ["TEST-38D86233404F7F2ABEBB-A2E94225D0","TEST-38D86233404F7F2ABEBB-55116AEEF9","TEST-38D86233404F7F2ABEBB-8FD252933C","TEST-38D86233404F7F2ABEBB-R154-01","TEST-38D86233404F7F2ABEBB-R154-02"]
+requirement_ids: ["REQ-38D86233404F7F2ABEBB-813FFB0E44","REQ-38D86233404F7F2ABEBB-6D2BA34116","REQ-38D86233404F7F2ABEBB-R154-01","REQ-38D86233404F7F2ABEBB-R154-02","REQ-38D86233404F7F2ABEBB-R193-01","REQ-38D86233404F7F2ABEBB-R195-01","REQ-38D86233404F7F2ABEBB-R196-01"]
+test_ids: ["TEST-38D86233404F7F2ABEBB-A2E94225D0","TEST-38D86233404F7F2ABEBB-55116AEEF9","TEST-38D86233404F7F2ABEBB-8FD252933C","TEST-38D86233404F7F2ABEBB-R154-01","TEST-38D86233404F7F2ABEBB-R154-02","TEST-38D86233404F7F2ABEBB-R193-01","TEST-38D86233404F7F2ABEBB-R195-01","TEST-38D86233404F7F2ABEBB-R196-01"]
 referenced_requirement_ids: ["F21","F24","F25","F26"]
 prior_document_sha256: "3550b999fe064bad30e6a11a19fcc3b0a54354496a4d9e8b76a3dd4fada39ef3"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "9373eb8b7ca6e591b33d21ba0c5c709069b483da6f059c57e84ab045d6dbbf12"
+prior_msds_document_sha256: "de56f5cd3f01549b396f1fd8fc4bf57e74acde95a9463b09074dd8846ed9aeaf"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-38D86233404F7F2ABEBB-813FFB0E44","REQ-38D86233404F7F2ABEBB-6D2BA34116"],"dependency":["TEST-38D86233404F7F2ABEBB-8FD252933C"],"verification":["TEST-38D86233404F7F2ABEBB-8FD252933C"]}}
-paired_requirement_tests: [{"requirement":"REQ-38D86233404F7F2ABEBB-R154-01","test":"TEST-38D86233404F7F2ABEBB-R154-01","status":"NotRun"},{"requirement":"REQ-38D86233404F7F2ABEBB-R154-02","test":"TEST-38D86233404F7F2ABEBB-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-38D86233404F7F2ABEBB-R154-01","test":"TEST-38D86233404F7F2ABEBB-R154-01","status":"NotRun"},{"requirement":"REQ-38D86233404F7F2ABEBB-R154-02","test":"TEST-38D86233404F7F2ABEBB-R154-02","status":"NotRun"},{"requirement":"REQ-38D86233404F7F2ABEBB-R193-01","test":"TEST-38D86233404F7F2ABEBB-R193-01","status":"NotRun"},{"requirement":"REQ-38D86233404F7F2ABEBB-R195-01","test":"TEST-38D86233404F7F2ABEBB-R195-01","status":"NotRun"},{"requirement":"REQ-38D86233404F7F2ABEBB-R196-01","test":"TEST-38D86233404F7F2ABEBB-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Actual safe transport and endpoint publication/withdrawal lease interface remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["SERVER-LIFE0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-server/src/listener.rs
@@ -222,3 +225,58 @@ Only the existing server owner scope and actually qualified profile; no extra ca
 **Open before D4:** Implementation, activated feature graph and conformance evidence remain unverified; do not infer D4 from these documentary acceptance criteria.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Listener owns unpublished/bound/published/draining transport endpoints for current startup generation; bound socket success is not admission readiness. Closing an unpublished endpoint disposes only that transport resource. New accepts require published generation and independent authenticated session handshake.
+
+Readiness: targeted design refinement only. Actual safe transport and endpoint publication/withdrawal lease interface remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [server.md](../../../docs/implementation/crates/server.md) · [10-wire-sdk-and-studio.md](../../../docs/implementation/10-wire-sdk-and-studio.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md).
+
+**REQ-38D86233404F7F2ABEBB-R193-01.** Listener MUST refuse new admission when readiness generation withdraws even if old socket still accepts connections.
+
+**TEST-38D86233404F7F2ABEBB-R193-01 (NotRun; verifies REQ-38D86233404F7F2ABEBB-R193-01).** Publish E under gen 7, begin draining gen 7, inject accepted connection from buffered callback. No session, no owner dispatch; transfer or close transport custody once.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Actual safe transport and endpoint publication/withdrawal lease interface remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Track two required endpoint staging outcomes for selected fixture generation; failure prevents Ready and cleanup tracked independently.
+
+Scoped only to SERVER-LIFE0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [server.md](../../../docs/implementation/crates/server.md) · [363-r054-connection-lifecycle-contract.md](../../../docs/implementation/363-r054-connection-lifecycle-contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [185-w1-authenticated-session-binding.md](../../../docs/implementation/185-w1-authenticated-session-binding.md).
+
+**REQ-38D86233404F7F2ABEBB-R195-01.** Listener fixture MUST not turn one successful bind into ready after another required bind fails.
+
+**TEST-38D86233404F7F2ABEBB-R195-01 (NotRun; verifies REQ-38D86233404F7F2ABEBB-R195-01).** SL0-01 bind A succeeds, B fails, no Ready and A cleanup retained.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-server/src/listener.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): SERVER-LIFE0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [server.md](../../../docs/implementation/crates/server.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-38D86233404F7F2ABEBB-R196-01.** Preserve exact approved role crates/samueldb-server/src/listener.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-38D86233404F7F2ABEBB-R196-01 (NotRun; verifies REQ-38D86233404F7F2ABEBB-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-server/src/listener.contract.md membership and scope SERVER-LIFE0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

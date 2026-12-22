@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E4A99820E7B7E809FE13"
 title: "Rust contract: crates/samueldb-sync/src/schema_sync.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-sync/src/schema_sync.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/sync.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E4A99820E7B7E809FE13-813FFB0E44","REQ-E4A99820E7B7E809FE13-6D2BA34116","REQ-E4A99820E7B7E809FE13-R154-01","REQ-E4A99820E7B7E809FE13-R154-02","REQ-E4A99820E7B7E809FE13-R165-01"]
-test_ids: ["TEST-E4A99820E7B7E809FE13-A2E94225D0","TEST-E4A99820E7B7E809FE13-937C5C40E8","TEST-E4A99820E7B7E809FE13-28E4535CA7","TEST-E4A99820E7B7E809FE13-R154-01","TEST-E4A99820E7B7E809FE13-R154-02","TEST-E4A99820E7B7E809FE13-R165-01"]
+requirement_ids: ["REQ-E4A99820E7B7E809FE13-813FFB0E44","REQ-E4A99820E7B7E809FE13-6D2BA34116","REQ-E4A99820E7B7E809FE13-R154-01","REQ-E4A99820E7B7E809FE13-R154-02","REQ-E4A99820E7B7E809FE13-R165-01","REQ-E4A99820E7B7E809FE13-R193-01","REQ-E4A99820E7B7E809FE13-R195-01","REQ-E4A99820E7B7E809FE13-R196-01"]
+test_ids: ["TEST-E4A99820E7B7E809FE13-A2E94225D0","TEST-E4A99820E7B7E809FE13-937C5C40E8","TEST-E4A99820E7B7E809FE13-28E4535CA7","TEST-E4A99820E7B7E809FE13-R154-01","TEST-E4A99820E7B7E809FE13-R154-02","TEST-E4A99820E7B7E809FE13-R165-01","TEST-E4A99820E7B7E809FE13-R193-01","TEST-E4A99820E7B7E809FE13-R195-01","TEST-E4A99820E7B7E809FE13-R196-01"]
 referenced_requirement_ids: ["F09","F35"]
 prior_document_sha256: "402e3b2f735ef2b8f4256e3df7e55b70e36a5c0151f8da497598fb31b2c26f3c"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "05531e40d7276334dc8993416c9181a2f7dfb6b8ab19f0ced8ac9b3cf2399a29"
+prior_msds_document_sha256: "c2eda8be549301b4ba578bdff515d255c7b37aac6345615ab6372024715fd053"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-E4A99820E7B7E809FE13-813FFB0E44","REQ-E4A99820E7B7E809FE13-6D2BA34116"],"dependency":["TEST-E4A99820E7B7E809FE13-28E4535CA7"],"verification":["TEST-E4A99820E7B7E809FE13-28E4535CA7"]}}
-paired_requirement_tests: [{"requirement":"REQ-E4A99820E7B7E809FE13-R154-01","test":"TEST-E4A99820E7B7E809FE13-R154-01","status":"NotRun"},{"requirement":"REQ-E4A99820E7B7E809FE13-R154-02","test":"TEST-E4A99820E7B7E809FE13-R154-02","status":"NotRun"},{"requirement":"REQ-E4A99820E7B7E809FE13-R165-01","test":"TEST-E4A99820E7B7E809FE13-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E4A99820E7B7E809FE13-R154-01","test":"TEST-E4A99820E7B7E809FE13-R154-01","status":"NotRun"},{"requirement":"REQ-E4A99820E7B7E809FE13-R154-02","test":"TEST-E4A99820E7B7E809FE13-R154-02","status":"NotRun"},{"requirement":"REQ-E4A99820E7B7E809FE13-R165-01","test":"TEST-E4A99820E7B7E809FE13-R165-01","status":"NotRun"},{"requirement":"REQ-E4A99820E7B7E809FE13-R193-01","test":"TEST-E4A99820E7B7E809FE13-R193-01","status":"NotRun"},{"requirement":"REQ-E4A99820E7B7E809FE13-R195-01","test":"TEST-E4A99820E7B7E809FE13-R195-01","status":"NotRun"},{"requirement":"REQ-E4A99820E7B7E809FE13-R196-01","test":"TEST-E4A99820E7B7E809FE13-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact schema cutover proof, historical decoder retention and transform registry remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["OFF1-SETTLE0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-sync/src/schema_sync.rs
@@ -239,3 +242,58 @@ Controlling design references: [checkpoint.contract.md](checkpoint.contract.md) 
 **TEST-E4A99820E7B7E809FE13-R165-01 (NotRun; verifies REQ-E4A99820E7B7E809FE13-R165-01).** NotRun: Offline Decimal value was recorded under schema v1; reconnect under incompatible v2. Keep original exact v1 payload and unresolved indication; no checkpoint advance or automatic resubmission.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Decode historical bytes only through admitted original schema descriptor; compare exact referenced stable IDs/types/defaults/keys/constraints/comparator/policy semantics to current published descriptor. Qualified rename changes display metadata only and binds derived effect digest separately; changed shape returns review required without replacing original bytes.
+
+Readiness: targeted design refinement only. Exact schema cutover proof, historical decoder retention and transform registry remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [sync.md](../../../docs/implementation/crates/sync.md) · [13-sync-cdc-and-ingestion.md](../../../docs/implementation/13-sync-cdc-and-ingestion.md) · [390-r058-offline-settlement-contract.md](../../../docs/implementation/390-r058-offline-settlement-contract.md) · [408-r066-offline-schema-cutover.md](../../../docs/implementation/408-r066-offline-schema-cutover.md).
+
+**REQ-E4A99820E7B7E809FE13-R193-01.** Schema sync MUST distinguish authority-approved stable-ID rename from type/scale/key/constraint change.
+
+**TEST-E4A99820E7B7E809FE13-R193-01 (NotRun; verifies REQ-E4A99820E7B7E809FE13-R193-01).** Rename amount to value preserving FieldID and scale; qualified transform may produce separately bound derived effect. Change Decimal scale or key then same original replay is held, no silent resubmission.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact schema cutover proof, historical decoder retention and transform registry remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Compare stable IDs and shape/policy/effect fingerprint equality as typed synthetic metadata proof; compatible rename preserves original historical identity and derived binding separate.
+
+Scoped only to OFF1-SETTLE0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [sync.md](../../../docs/implementation/crates/sync.md) · [390-r058-offline-settlement-contract.md](../../../docs/implementation/390-r058-offline-settlement-contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [200-offline-provisional-batches.md](../../../docs/implementation/200-offline-provisional-batches.md) · [201-offline-bounded-reconnect.md](../../../docs/implementation/201-offline-bounded-reconnect.md) · [408-r066-offline-schema-cutover.md](../../../docs/implementation/408-r066-offline-schema-cutover.md).
+
+**REQ-E4A99820E7B7E809FE13-R195-01.** Schema fixture MUST not treat modified scale/key/comparator/policy as rename-only compatibility.
+
+**TEST-E4A99820E7B7E809FE13-R195-01 (NotRun; verifies REQ-E4A99820E7B7E809FE13-R195-01).** OF0-04 same stable field rename compatible, scale change ReviewRequired.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-sync/src/schema_sync.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): OFF1-SETTLE0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [sync.md](../../../docs/implementation/crates/sync.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-E4A99820E7B7E809FE13-R196-01.** Preserve exact approved role crates/samueldb-sync/src/schema_sync.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-E4A99820E7B7E809FE13-R196-01 (NotRun; verifies REQ-E4A99820E7B7E809FE13-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-sync/src/schema_sync.contract.md membership and scope OFF1-SETTLE0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

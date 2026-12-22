@@ -3,8 +3,8 @@ document_id: "SDB-DOC-08E529A20AEA7E4143F6"
 title: "Rust contract: crates/samueldb-client/src/transaction.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-client/src/transaction.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/client.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-08E529A20AEA7E4143F6-9E73E878F3","REQ-08E529A20AEA7E4143F6-53D0C7ED15","REQ-08E529A20AEA7E4143F6-R152-01","REQ-08E529A20AEA7E4143F6-R152-02"]
-test_ids: ["TEST-08E529A20AEA7E4143F6-2B1D6194EB","TEST-08E529A20AEA7E4143F6-6272067425","TEST-08E529A20AEA7E4143F6-BE4445D0AB","TEST-08E529A20AEA7E4143F6-R152-01","TEST-08E529A20AEA7E4143F6-R152-02"]
+requirement_ids: ["REQ-08E529A20AEA7E4143F6-9E73E878F3","REQ-08E529A20AEA7E4143F6-53D0C7ED15","REQ-08E529A20AEA7E4143F6-R152-01","REQ-08E529A20AEA7E4143F6-R152-02","REQ-08E529A20AEA7E4143F6-R193-01","REQ-08E529A20AEA7E4143F6-R195-01","REQ-08E529A20AEA7E4143F6-R196-01","REQ-08E529A20AEA7E4143F6-R196-02"]
+test_ids: ["TEST-08E529A20AEA7E4143F6-2B1D6194EB","TEST-08E529A20AEA7E4143F6-6272067425","TEST-08E529A20AEA7E4143F6-BE4445D0AB","TEST-08E529A20AEA7E4143F6-R152-01","TEST-08E529A20AEA7E4143F6-R152-02","TEST-08E529A20AEA7E4143F6-R193-01","TEST-08E529A20AEA7E4143F6-R195-01","TEST-08E529A20AEA7E4143F6-R196-01","TEST-08E529A20AEA7E4143F6-R196-02"]
 referenced_requirement_ids: ["F24","F25","F54","P099"]
 prior_document_sha256: "faeed27a12b1509c201e5c7a7d44b176b4a0e2c6b837e057109ff5dad5aef66f"
 source_revision: "Rev145"
-coverage_status: "R152 source-backed review + scoped substantive refinement; D4 pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "fd52cddecfa155fe2b43050f68a6b807f4c4e8bad7221a7fe118e0d19b4d1c22"
+prior_msds_document_sha256: "3647d1570f2ebb0dfb6c58d8507d05e03694ce75afaa0f2eff880f73aa4c23ac"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-08E529A20AEA7E4143F6-9E73E878F3","REQ-08E529A20AEA7E4143F6-53D0C7ED15"],"dependency":["TEST-08E529A20AEA7E4143F6-BE4445D0AB"],"verification":["TEST-08E529A20AEA7E4143F6-BE4445D0AB"]}}
-paired_requirement_tests: [{"requirement":"REQ-08E529A20AEA7E4143F6-R152-01","test":"TEST-08E529A20AEA7E4143F6-R152-01","status":"NotRun"},{"requirement":"REQ-08E529A20AEA7E4143F6-R152-02","test":"TEST-08E529A20AEA7E4143F6-R152-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-08E529A20AEA7E4143F6-R152-01","test":"TEST-08E529A20AEA7E4143F6-R152-01","status":"NotRun"},{"requirement":"REQ-08E529A20AEA7E4143F6-R152-02","test":"TEST-08E529A20AEA7E4143F6-R152-02","status":"NotRun"},{"requirement":"REQ-08E529A20AEA7E4143F6-R193-01","test":"TEST-08E529A20AEA7E4143F6-R193-01","status":"NotRun"},{"requirement":"REQ-08E529A20AEA7E4143F6-R195-01","test":"TEST-08E529A20AEA7E4143F6-R195-01","status":"NotRun"},{"requirement":"REQ-08E529A20AEA7E4143F6-R196-01","test":"TEST-08E529A20AEA7E4143F6-R196-01","status":"NotRun"},{"requirement":"REQ-08E529A20AEA7E4143F6-R196-02","test":"TEST-08E529A20AEA7E4143F6-R196-02","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact durable operation journal/resolution profile and owner proof interface remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
+approved_design_scopes: ["CLIENT-EXCHANGE0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-client/src/transaction.rs
@@ -243,3 +247,75 @@ Related controlling paths: [196-sdk-opaque-operation-and-reconnect.md](../../../
 **Open before D4:** Actual server resolver evidence, supported replay-window behavior and activated recovery-reference support remain to be qualified; no new durable operation encoding is selected.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Keep authoritative operation identity, semantic digest, owner and durable scope independent of transient request correlation. A lost transport receipt triggers an explicit original resolution path, never inferred abort; if original receipt has expired or cannot be legally returned, preserve unresolved state rather than regenerate a mutation key.
+
+Readiness: targeted design refinement only. Exact durable operation journal/resolution profile and owner proof interface remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [client.md](../../../docs/implementation/crates/client.md) · [10-wire-sdk-and-studio.md](../../../docs/implementation/10-wire-sdk-and-studio.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [411-r069-sdk-recovery-journal.md](../../../docs/implementation/411-r069-sdk-recovery-journal.md).
+
+**REQ-08E529A20AEA7E4143F6-R193-01.** The transaction client MUST distinguish resolution unavailable/expired from affirmative old non-effect when deciding retry.
+
+**TEST-08E529A20AEA7E4143F6-R193-01 (NotRun; verifies REQ-08E529A20AEA7E4143F6-R193-01).** Lose response after original K committed, then obtain retention-expired resolution response with no owner proof. No replacement K2 and no second mutation allowed; record only unresolved/expired disposition.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact durable operation journal/resolution profile and owner proof interface remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Resolve original immutable key, digest, logical owner, scope only under matching current fixture permission and outcome evidence, never synthesize replacement mutation.
+
+Scoped only to CLIENT-EXCHANGE0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [client.md](../../../docs/implementation/crates/client.md) · [353-r052-durable-client-compatibility.md](../../../docs/implementation/353-r052-durable-client-compatibility.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [310-client-stream-and-telemetry-reconciliation.md](../../../docs/implementation/310-client-stream-and-telemetry-reconciliation.md) · [378-r056-replica-read-contract.md](../../../docs/implementation/378-r056-replica-read-contract.md) · [411-r069-sdk-recovery-journal.md](../../../docs/implementation/411-r069-sdk-recovery-journal.md).
+
+**REQ-08E529A20AEA7E4143F6-R195-01.** Retry classifier MUST distinguish same-key changed digest and unproved outcome from known terminal.
+
+**TEST-08E529A20AEA7E4143F6-R195-01 (NotRun; verifies REQ-08E529A20AEA7E4143F6-R195-01).** CE0-04 same K,D known decision; D’ conflict; denied cannot yield new operation.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-client/src/transaction.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): CLIENT-EXCHANGE0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [client.md](../../../docs/implementation/crates/client.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-08E529A20AEA7E4143F6-R196-01.** Preserve exact approved role crates/samueldb-client/src/transaction.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-08E529A20AEA7E4143F6-R196-01 (NotRun; verifies REQ-08E529A20AEA7E4143F6-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-client/src/transaction.contract.md membership and scope CLIENT-EXCHANGE0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New private unit fixture source attachment proposal, existing approved library/application semantic profiles remain unchanged. Only selected exact feature plus cfg(test) may attach the named existing repository path as a private child of this existing leaf; actual path-resolution must be independently observed during future authorized compilation. Existing inline fixtures preserved; no ordinary module or public re-export; no separate Cargo integration target, dependency or source relocation. client-exchange0-reference -> tests/compatibility/opaque_outcome_adapters.rs (relative ../../../tests/compatibility/opaque_outcome_adapters.rs).
+
+Controlling design references: [client.md](../../../docs/implementation/crates/client.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [opaque_outcome_adapters.contract.md](../../../tests/compatibility/opaque_outcome_adapters.contract.md).
+
+**REQ-08E529A20AEA7E4143F6-R196-02.** crates/samueldb-client/src/transaction.contract.md test graph MUST include only the explicitly named private verification child for its selected exact profile, not ordinary build or additional source role.
+
+**TEST-08E529A20AEA7E4143F6-R196-02 (NotRun; verifies REQ-08E529A20AEA7E4143F6-R196-02).** NotRun: separately inspect this leaf source graph under normal and selected unit compilation; exact private paths tests/compatibility/opaque_outcome_adapters.contract.md appear only in matching approved test selector; an accidental normal path or duplicate target is a failed graph admission.
+
+**Design handoff disposition:** New verification-only source attachment proposal; separate approval pending.
+
+**Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

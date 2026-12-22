@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2188C811D302A3C7FAB8"
 title: "Build contract: examples/relational/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 4
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "examples/relational/Cargo.toml"
@@ -15,17 +15,18 @@ parent_contract: "Cargo.toml.contract.md"
 parent_basis: "workspace activation"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2188C811D302A3C7FAB8-074848E0F6","REQ-2188C811D302A3C7FAB8-DEB313FDFD","REQ-2188C811D302A3C7FAB8-5D5D127903","REQ-2188C811D302A3C7FAB8-115803FCBB","REQ-2188C811D302A3C7FAB8-BF4BC8F06B","REQ-2188C811D302A3C7FAB8-8105E7E390","REQ-2188C811D302A3C7FAB8-6B83857F5C","REQ-2188C811D302A3C7FAB8-R154-01","REQ-2188C811D302A3C7FAB8-R154-02"]
-test_ids: ["TEST-2188C811D302A3C7FAB8-DFAA566E25","TEST-2188C811D302A3C7FAB8-R154-01","TEST-2188C811D302A3C7FAB8-R154-02"]
+requirement_ids: ["REQ-2188C811D302A3C7FAB8-074848E0F6","REQ-2188C811D302A3C7FAB8-DEB313FDFD","REQ-2188C811D302A3C7FAB8-5D5D127903","REQ-2188C811D302A3C7FAB8-115803FCBB","REQ-2188C811D302A3C7FAB8-BF4BC8F06B","REQ-2188C811D302A3C7FAB8-8105E7E390","REQ-2188C811D302A3C7FAB8-6B83857F5C","REQ-2188C811D302A3C7FAB8-R154-01","REQ-2188C811D302A3C7FAB8-R154-02","REQ-2188C811D302A3C7FAB8-R195-01"]
+test_ids: ["TEST-2188C811D302A3C7FAB8-DFAA566E25","TEST-2188C811D302A3C7FAB8-R154-01","TEST-2188C811D302A3C7FAB8-R154-02","TEST-2188C811D302A3C7FAB8-R195-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "33d6a397bef0cf5ac4cfe93bcd8e3909daf42ad82f0635f2de4f5e3ad59294db"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "94f8ccdae11d2a5cdc569722e198ed033b7322b6e22aae1e832479183e2856d0"
+prior_msds_document_sha256: "9e71779d3d4e9ebf3bd17d172156cc42bf98c5e3e3651d8eaf64d3fe5841a60f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-2188C811D302A3C7FAB8-074848E0F6","REQ-2188C811D302A3C7FAB8-DEB313FDFD"],"requirements":["REQ-2188C811D302A3C7FAB8-5D5D127903","REQ-2188C811D302A3C7FAB8-115803FCBB"],"dependency":["REQ-2188C811D302A3C7FAB8-074848E0F6","REQ-2188C811D302A3C7FAB8-DEB313FDFD"],"failure":["REQ-2188C811D302A3C7FAB8-8105E7E390","REQ-2188C811D302A3C7FAB8-6B83857F5C"],"verification":["TEST-2188C811D302A3C7FAB8-DFAA566E25"]}}
-paired_requirement_tests: [{"requirement":"REQ-2188C811D302A3C7FAB8-R154-01","test":"TEST-2188C811D302A3C7FAB8-R154-01","status":"NotRun"},{"requirement":"REQ-2188C811D302A3C7FAB8-R154-02","test":"TEST-2188C811D302A3C7FAB8-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2188C811D302A3C7FAB8-R154-01","test":"TEST-2188C811D302A3C7FAB8-R154-01","status":"NotRun"},{"requirement":"REQ-2188C811D302A3C7FAB8-R154-02","test":"TEST-2188C811D302A3C7FAB8-R154-02","status":"NotRun"},{"requirement":"REQ-2188C811D302A3C7FAB8-R195-01","test":"TEST-2188C811D302A3C7FAB8-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Insert-only duplicate-PK, foreign-key and multi-model mutation capabilities remain unapproved"}
 ---
 
 # Ownership
@@ -179,3 +180,20 @@ Design-only future Cargo boundary; concrete direct-edge list is not approved by 
 **Open before D4:** Exact target/package unit, direct-edge allowlist, feature names, lock and actual build evidence remain open; no arbitrary activation inferred.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+Proposed exact package samueldb-example-relational, existing binary name relational, path src/main.rs in examples/relational/Cargo.toml, native x86_64-unknown-linux-gnu, edition2021, workspace resolver2, feature g1-v defaults off forwarded precisely to each selected owner. Normal direct edges core, registry, resource, error, transaction, storage-memory, types, numeric, model, schema, security; no dev, build, external or macro edges, no auto-discovery or new source path. All transitive roles inherit the already approved G1-V owner graph, no workspace feature union or testkit runtime reachability. A new example package is a distinct selected build cell, not a dependency of the existing embedded runtime.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [main.contract.md](src/main.contract.md) · [88-g1v-acceptance-and-release-order.md](../../docs/implementation/88-g1v-acceptance-and-release-order.md) · [85-g1v-embedded-api-and-snapshots.md](../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [database.contract.md](../../crates/samueldb-core/src/database.contract.md) · [transaction.contract.md](../../crates/samueldb-transaction/src/transaction.contract.md).
+
+**REQ-2188C811D302A3C7FAB8-R195-01.** Example relational manifest MUST select only binary relational, native G1-V, exact normal edges core, registry, resource, error, transaction, storage-memory, types, numeric, model, schema, security without independent implementation policy or fallback.
+
+**TEST-2188C811D302A3C7FAB8-R195-01 (NotRun; verifies REQ-2188C811D302A3C7FAB8-R195-01).** NotRun: compare samueldb-example-relational binary relational selected unit inventory, sole src/main.rs, normal edges core, registry, resource, error, transaction, storage-memory, types, numeric, model, schema, security, no extra dependencies; inject Query or foreign schema evolution edge and refuse altered qualification independently of other examples.
+
+**Design handoff disposition:** Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun.
+
+**Remaining gate:** Insert-only duplicate-PK, foreign-key and multi-model mutation capabilities remain unapproved.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

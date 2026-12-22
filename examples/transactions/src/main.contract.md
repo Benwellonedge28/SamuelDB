@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BDEE9270A0AA199377B1"
 title: "Rust contract: examples/transactions/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 165
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "examples/transactions/src/main.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-BDEE9270A0AA199377B1-813FFB0E44","REQ-BDEE9270A0AA199377B1-6D2BA34116","REQ-BDEE9270A0AA199377B1-R150-01","REQ-BDEE9270A0AA199377B1-R150-02","REQ-BDEE9270A0AA199377B1-R165-01"]
-test_ids: ["TEST-BDEE9270A0AA199377B1-A2E94225D0","TEST-BDEE9270A0AA199377B1-E3641F06A0","TEST-BDEE9270A0AA199377B1-765BC025D7","TEST-BDEE9270A0AA199377B1-R150-01","TEST-BDEE9270A0AA199377B1-R150-02","TEST-BDEE9270A0AA199377B1-R165-01"]
+requirement_ids: ["REQ-BDEE9270A0AA199377B1-813FFB0E44","REQ-BDEE9270A0AA199377B1-6D2BA34116","REQ-BDEE9270A0AA199377B1-R150-01","REQ-BDEE9270A0AA199377B1-R150-02","REQ-BDEE9270A0AA199377B1-R165-01","REQ-BDEE9270A0AA199377B1-R193-01","REQ-BDEE9270A0AA199377B1-R195-01","REQ-BDEE9270A0AA199377B1-R196-01"]
+test_ids: ["TEST-BDEE9270A0AA199377B1-A2E94225D0","TEST-BDEE9270A0AA199377B1-E3641F06A0","TEST-BDEE9270A0AA199377B1-765BC025D7","TEST-BDEE9270A0AA199377B1-R150-01","TEST-BDEE9270A0AA199377B1-R150-02","TEST-BDEE9270A0AA199377B1-R165-01","TEST-BDEE9270A0AA199377B1-R193-01","TEST-BDEE9270A0AA199377B1-R195-01","TEST-BDEE9270A0AA199377B1-R196-01"]
 referenced_requirement_ids: ["F11","F12","F13","F76"]
 prior_document_sha256: "0eb6c1e1fda218f6bb31bb6b3ab50428e338e14d533b56a98d9607a837530185"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "4446d915864b99bd7ab25f8dcdce462ca9b335d30af8fceb42ec6cc026f52cac"
-paired_requirement_tests: [{"requirement":"REQ-BDEE9270A0AA199377B1-R150-01","test":"TEST-BDEE9270A0AA199377B1-R150-01","status":"NotRun"},{"requirement":"REQ-BDEE9270A0AA199377B1-R150-02","test":"TEST-BDEE9270A0AA199377B1-R150-02","status":"NotRun"},{"requirement":"REQ-BDEE9270A0AA199377B1-R165-01","test":"TEST-BDEE9270A0AA199377B1-R165-01","status":"NotRun"}]
+prior_msds_document_sha256: "cee972bb4f0deef775d8a8987c258aa21cefd97850f5ff3a970ee6d5284e8ac5"
+paired_requirement_tests: [{"requirement":"REQ-BDEE9270A0AA199377B1-R150-01","test":"TEST-BDEE9270A0AA199377B1-R150-01","status":"NotRun"},{"requirement":"REQ-BDEE9270A0AA199377B1-R150-02","test":"TEST-BDEE9270A0AA199377B1-R150-02","status":"NotRun"},{"requirement":"REQ-BDEE9270A0AA199377B1-R165-01","test":"TEST-BDEE9270A0AA199377B1-R165-01","status":"NotRun"},{"requirement":"REQ-BDEE9270A0AA199377B1-R193-01","test":"TEST-BDEE9270A0AA199377B1-R193-01","status":"NotRun"},{"requirement":"REQ-BDEE9270A0AA199377B1-R195-01","test":"TEST-BDEE9270A0AA199377B1-R195-01","status":"NotRun"},{"requirement":"REQ-BDEE9270A0AA199377B1-R196-01","test":"TEST-BDEE9270A0AA199377B1-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified parent/savepoint or nested transaction, durable receipt resolution and host example."}
+r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Nested transactions, savepoints, durable/outcome receipts and distributed effects remain unapproved"}
+approved_design_scopes: ["EXAMPLE-TRANSACTIONS-G1V: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: examples/transactions/src/main.rs
@@ -213,3 +216,54 @@ Controlling design references: [Cargo.toml.contract.md](../../../Cargo.toml.cont
 **TEST-BDEE9270A0AA199377B1-R165-01 (NotRun; verifies REQ-BDEE9270A0AA199377B1-R165-01).** Proposed NotRun: synthetic create reservation is accepted and terminal evidence unavailable; report unknown, no visible row or committed result and no second identity.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Parent and child operation identities and receipt stages are carried separately; demonstration cannot manufacture durable outcomes. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. The synthetic example is not evidence of a production guarantee.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [F11.md](../../../docs/implementation/features/F11.md) · [F12.md](../../../docs/implementation/features/F12.md) · [F13.md](../../../docs/implementation/features/F13.md) · [F76.md](../../../docs/implementation/features/F76.md) · [52-safe-rust-and-contract-governance.md](../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [424-r093-complete-cross-module-handoff.md](../../../docs/implementation/424-r093-complete-cross-module-handoff.md).
+
+**REQ-BDEE9270A0AA199377B1-R193-01.** A child result MUST not be displayed as committed root effect and original identity must be retained after response loss.
+
+**TEST-BDEE9270A0AA199377B1-R193-01 (NotRun; verifies REQ-BDEE9270A0AA199377B1-R193-01).** Stage A=7 under root, child stages B=9 then abort child. Before root decision external read unchanged; after commit only A=7. Drop commit reply and resolve original operation; compare one root receipt and no B effect. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified parent/savepoint or nested transaction, durable receipt resolution and host example..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Open only volatile G1-V, construct through same reusable owner factory, stage two independent relation rows under one admitted writer and demonstrate coherent publish or none using an external immutable read. No nested savepoint or durable unknown-outcome retry in this branch. Proposed exact package samueldb-example-transactions, existing binary name transactions, path src/main.rs in examples/transactions/Cargo.toml, native x86_64-unknown-linux-gnu, edition2021, workspace resolver2, feature g1-v defaults off forwarded precisely to each selected owner. Normal direct edges core, registry, resource, error, transaction, storage-memory, types, numeric, model, schema, security; no dev, build, external or macro edges, no auto-discovery or new source path. All transitive roles inherit the already approved G1-V owner graph, no workspace feature union or testkit runtime reachability. A new example package is a distinct selected build cell, not a dependency of the existing embedded runtime.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [BUILD.md](../../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [88-g1v-acceptance-and-release-order.md](../../../docs/implementation/88-g1v-acceptance-and-release-order.md) · [85-g1v-embedded-api-and-snapshots.md](../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [transaction.contract.md](../../../crates/samueldb-transaction/src/transaction.contract.md).
+
+**REQ-BDEE9270A0AA199377B1-R195-01.** Example MUST preserve one writer and single coherent publication; a canceled private stage must not advance the frontier or imply durable outcome.
+
+**TEST-BDEE9270A0AA199377B1-R195-01 (NotRun; verifies REQ-BDEE9270A0AA199377B1-R195-01).** NotRun: with preexisting relation and F1/E1, stage (7,12),(9,15); hold external reader at F1; second writer returns Busy. Cancel before final check => no new rows, F1/E1, private custody disposed once. A fresh admitted writer repeats both changes and publishes F2/E1, old reader sees none, new reader sees both in exact key order. Independently compare snapshots, gate trace and no WAL or durable receipt.
+
+**Design handoff disposition:** Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun.
+
+**Remaining gate:** Nested transactions, savepoints, durable/outcome receipts and distributed effects remain unapproved.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion examples/transactions/src/main.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): EXAMPLE-TRANSACTIONS-G1V. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [core.md](../../../docs/implementation/crates/core.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-BDEE9270A0AA199377B1-R196-01.** Preserve exact approved role examples/transactions/src/main.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-BDEE9270A0AA199377B1-R196-01 (NotRun; verifies REQ-BDEE9270A0AA199377B1-R196-01).** RV196-APPROVAL: compare exact examples/transactions/src/main.contract.md membership and scope EXAMPLE-TRANSACTIONS-G1V with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

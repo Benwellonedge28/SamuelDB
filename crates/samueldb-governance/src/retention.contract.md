@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3D179599FEF9A82EF1E2"
 title: "Rust contract: crates/samueldb-governance/src/retention.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 163
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-governance/src/retention.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/governance.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3D179599FEF9A82EF1E2-F7DBDA700C","REQ-3D179599FEF9A82EF1E2-DBDCF8E3CB","REQ-3D179599FEF9A82EF1E2-R152-01","REQ-3D179599FEF9A82EF1E2-R152-02","REQ-3D179599FEF9A82EF1E2-R163-01"]
-test_ids: ["TEST-3D179599FEF9A82EF1E2-14F7D18269","TEST-3D179599FEF9A82EF1E2-A8B18F0624","TEST-3D179599FEF9A82EF1E2-D207DD3773","TEST-3D179599FEF9A82EF1E2-R152-01","TEST-3D179599FEF9A82EF1E2-R152-02","TEST-3D179599FEF9A82EF1E2-R163-01"]
+requirement_ids: ["REQ-3D179599FEF9A82EF1E2-F7DBDA700C","REQ-3D179599FEF9A82EF1E2-DBDCF8E3CB","REQ-3D179599FEF9A82EF1E2-R152-01","REQ-3D179599FEF9A82EF1E2-R152-02","REQ-3D179599FEF9A82EF1E2-R163-01","REQ-3D179599FEF9A82EF1E2-R193-01","REQ-3D179599FEF9A82EF1E2-R195-01","REQ-3D179599FEF9A82EF1E2-R196-01"]
+test_ids: ["TEST-3D179599FEF9A82EF1E2-14F7D18269","TEST-3D179599FEF9A82EF1E2-A8B18F0624","TEST-3D179599FEF9A82EF1E2-D207DD3773","TEST-3D179599FEF9A82EF1E2-R152-01","TEST-3D179599FEF9A82EF1E2-R152-02","TEST-3D179599FEF9A82EF1E2-R163-01","TEST-3D179599FEF9A82EF1E2-R193-01","TEST-3D179599FEF9A82EF1E2-R195-01","TEST-3D179599FEF9A82EF1E2-R196-01"]
 referenced_requirement_ids: ["F28","F51","F70","F71","P014","P015","P046","P099"]
 prior_document_sha256: "59a4a9c30a9cdd6a42beb1200ddb6841ea4000193584de1955e28c7970180ec5"
 source_revision: "Rev145"
-coverage_status: "R163 protected security/authority candidate reconciliation; exact composition and provider gate pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "394880a6601656c282cc035eddef0dd8a7e83ef894bb0c8cd1298351bcd330ec"
+prior_msds_document_sha256: "4c462e0b573b47238dc5a3669292de5e3982f7f0995d623ed0f7a620b29b9b25"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-3D179599FEF9A82EF1E2-F7DBDA700C","REQ-3D179599FEF9A82EF1E2-DBDCF8E3CB"],"dependency":["TEST-3D179599FEF9A82EF1E2-D207DD3773"],"verification":["TEST-3D179599FEF9A82EF1E2-D207DD3773"]}}
-paired_requirement_tests: [{"requirement":"REQ-3D179599FEF9A82EF1E2-R152-01","test":"TEST-3D179599FEF9A82EF1E2-R152-01","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R152-02","test":"TEST-3D179599FEF9A82EF1E2-R152-02","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R163-01","test":"TEST-3D179599FEF9A82EF1E2-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3D179599FEF9A82EF1E2-R152-01","test":"TEST-3D179599FEF9A82EF1E2-R152-01","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R152-02","test":"TEST-3D179599FEF9A82EF1E2-R152-02","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R163-01","test":"TEST-3D179599FEF9A82EF1E2-R163-01","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R193-01","test":"TEST-3D179599FEF9A82EF1E2-R193-01","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R195-01","test":"TEST-3D179599FEF9A82EF1E2-R195-01","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R196-01","test":"TEST-3D179599FEF9A82EF1E2-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact copy-graph traversal and hold/fence evidence protocol, external legal policy not assumed."}
+r195_review: {"disposition":"GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+approved_design_scopes: ["GOV0-EVIDENCE: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-governance/src/retention.rs
@@ -251,3 +254,56 @@ Controlling design references: [169-p1r1-key-registry-and-rotation.md](../../../
 **TEST-3D179599FEF9A82EF1E2-R163-01 (NotRun; verifies REQ-3D179599FEF9A82EF1E2-R163-01).** NotRun: A retention report lists expiry but archive dependency status is missing while a scoped lease remains active. Do not authorize retirement or advertise erasure, and retain unresolved owner evidence.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Maintain eligibility at an authoritative dependency-graph cut with explicit required holds and copy classes. A removal observation for one physical copy is only evidence for that identity; cannot close graph coverage or imply legal authorization. Recheck closure generation before custody retirement and leave unresolved dependencies pinned.
+
+Controlling design references: [governance.md](../../../docs/implementation/crates/governance.md) · [key_registry.contract.md](../../samueldb-security/src/key_registry.contract.md) · [retention.contract.md](../../samueldb-security/src/retention.contract.md).
+
+**REQ-3D179599FEF9A82EF1E2-R193-01.** Retention expiry cannot replace dependency closure or current erasure permission.
+
+**TEST-3D179599FEF9A82EF1E2-R193-01 (NotRun; verifies REQ-3D179599FEF9A82EF1E2-R193-01).** Primary copy removed, snapshot still pinned and cold archive inventory incomplete. Report primary removal only; graph unresolved, no key retirement/erasure completion.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact copy-graph traversal and hold/fence evidence protocol, external legal policy not assumed..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### GOV0-EVIDENCE selected local contract
+
+Own copy graph dry-run reducer over complete flag and copy closure facts at exact basis; copy state Removed|Retained|Unknown, active hold Known<bool>, required pin Known<bool>. Validate closure basis and checked lengths first. If hold or pin present true ⇒ Blocked; unresolved hold/pin, incomplete graph, Unknown copy ⇒ Unresolved; any retained copy ⇒ ResidualCopies; complete nonempty all Removed and explicit hold=false/pin=false ⇒ ObservedClosed. Empty inventory not closure evidence. Result no deletion/retirement intent.
+
+Controlling design references: [governance.md](../../../docs/implementation/crates/governance.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [15-adaptive-governance-and-integrity.md](../../../docs/implementation/15-adaptive-governance-and-integrity.md) · [284-p046-retention-and-hold.md](../../../docs/implementation/284-p046-retention-and-hold.md) · [276-p029-geo-placement-enforcement.md](../../../docs/implementation/276-p029-geo-placement-enforcement.md) · [309-governance-publication-fence-reconciliation.md](../../../docs/implementation/309-governance-publication-fence-reconciliation.md) · [classification.contract.md](classification.contract.md) · [evidence_scope.contract.md](evidence_scope.contract.md) · [lineage.contract.md](lineage.contract.md) · [provenance.contract.md](provenance.contract.md) · [quality.contract.md](quality.contract.md) · [residency.contract.md](residency.contract.md) · [lib.contract.md](lib.contract.md).
+
+**REQ-3D179599FEF9A82EF1E2-R195-01.** Expired TTL or removed primary MUST not establish all-copy closure without complete authoritative evidence.
+
+**TEST-3D179599FEF9A82EF1E2-R195-01 (NotRun; verifies REQ-3D179599FEF9A82EF1E2-R195-01).** Removed primary + Unknown archive ⇒ Unresolved; all Removed but pin=true ⇒ Blocked; complete nonempty removed copies and hold/pin false ⇒ ObservedClosed only. Empty complete list still Unresolved.
+
+**Design handoff disposition:** GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-governance/src/retention.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): GOV0-EVIDENCE. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [governance.md](../../../docs/implementation/crates/governance.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-3D179599FEF9A82EF1E2-R196-01.** Preserve exact approved role crates/samueldb-governance/src/retention.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-3D179599FEF9A82EF1E2-R196-01 (NotRun; verifies REQ-3D179599FEF9A82EF1E2-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-governance/src/retention.contract.md membership and scope GOV0-EVIDENCE with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

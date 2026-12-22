@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F11C5590CA020FD72B68"
 title: "Contract: crates/languages/samueldb-sdl/src/parser/statement.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 168
+revision: 8
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-sdl/src/parser/statement.rs"
@@ -15,17 +15,19 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F11C5590CA020FD72B68-7F3E86DD5E","REQ-F11C5590CA020FD72B68-R153-01","REQ-F11C5590CA020FD72B68-R153-02","REQ-F11C5590CA020FD72B68-R165-01","REQ-F11C5590CA020FD72B68-R167-01","REQ-F11C5590CA020FD72B68-R168-01"]
-test_ids: ["TEST-F11C5590CA020FD72B68-822A5B4516","TEST-F11C5590CA020FD72B68-DE5F64D119","TEST-F11C5590CA020FD72B68-99608A2A07","TEST-F11C5590CA020FD72B68-R153-01","TEST-F11C5590CA020FD72B68-R153-02","TEST-F11C5590CA020FD72B68-R165-01","TEST-F11C5590CA020FD72B68-R167-01","TEST-F11C5590CA020FD72B68-R168-01"]
+requirement_ids: ["REQ-F11C5590CA020FD72B68-7F3E86DD5E","REQ-F11C5590CA020FD72B68-R153-01","REQ-F11C5590CA020FD72B68-R153-02","REQ-F11C5590CA020FD72B68-R165-01","REQ-F11C5590CA020FD72B68-R167-01","REQ-F11C5590CA020FD72B68-R168-01","REQ-F11C5590CA020FD72B68-R194-01","REQ-F11C5590CA020FD72B68-R197-01"]
+test_ids: ["TEST-F11C5590CA020FD72B68-822A5B4516","TEST-F11C5590CA020FD72B68-DE5F64D119","TEST-F11C5590CA020FD72B68-99608A2A07","TEST-F11C5590CA020FD72B68-R153-01","TEST-F11C5590CA020FD72B68-R153-02","TEST-F11C5590CA020FD72B68-R165-01","TEST-F11C5590CA020FD72B68-R167-01","TEST-F11C5590CA020FD72B68-R168-01","TEST-F11C5590CA020FD72B68-R194-01","TEST-F11C5590CA020FD72B68-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "9a591fb8cbf390eeb1fb07832986335c52c8e4e9021303ef16a874be4fdcbd6e"
 source_revision: "Rev145"
-coverage_status: "R168 SQL0-Q0 scoped design and separate SDL owner boundaries; actual runtime NotRun"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "f5f435b35bb13e6d934990e023f543a81d353e0853aad428fd5f659d5b8927b7"
+prior_msds_document_sha256: "e57d17fff5d73b0154f880008aa92e4e2c5891a4df5615f64134829c01fdfb9d"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-F11C5590CA020FD72B68-7F3E86DD5E","TEST-F11C5590CA020FD72B68-822A5B4516"],"dependency":["TEST-F11C5590CA020FD72B68-99608A2A07"],"verification":["TEST-F11C5590CA020FD72B68-99608A2A07"]}}
-paired_requirement_tests: [{"requirement":"REQ-F11C5590CA020FD72B68-R153-01","test":"TEST-F11C5590CA020FD72B68-R153-01","status":"NotRun"},{"requirement":"REQ-F11C5590CA020FD72B68-R153-02","test":"TEST-F11C5590CA020FD72B68-R153-02","status":"NotRun"},{"requirement":"REQ-F11C5590CA020FD72B68-R165-01","test":"TEST-F11C5590CA020FD72B68-R165-01","status":"NotRun"},{"requirement":"REQ-F11C5590CA020FD72B68-R167-01","test":"TEST-F11C5590CA020FD72B68-R167-01","status":"NotRun"},{"requirement":"REQ-F11C5590CA020FD72B68-R168-01","test":"TEST-F11C5590CA020FD72B68-R168-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F11C5590CA020FD72B68-R153-01","test":"TEST-F11C5590CA020FD72B68-R153-01","status":"NotRun"},{"requirement":"REQ-F11C5590CA020FD72B68-R153-02","test":"TEST-F11C5590CA020FD72B68-R153-02","status":"NotRun"},{"requirement":"REQ-F11C5590CA020FD72B68-R165-01","test":"TEST-F11C5590CA020FD72B68-R165-01","status":"NotRun"},{"requirement":"REQ-F11C5590CA020FD72B68-R167-01","test":"TEST-F11C5590CA020FD72B68-R167-01","status":"NotRun"},{"requirement":"REQ-F11C5590CA020FD72B68-R168-01","test":"TEST-F11C5590CA020FD72B68-R168-01","status":"NotRun"},{"requirement":"REQ-F11C5590CA020FD72B68-R194-01","test":"TEST-F11C5590CA020FD72B68-R194-01","status":"NotRun"},{"requirement":"REQ-F11C5590CA020FD72B68-R197-01","test":"TEST-F11C5590CA020FD72B68-R197-01","status":"NotRun"}]
+r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only."}
 ---
 
 # Contract: crates/languages/samueldb-sdl/src/parser/statement.rs
@@ -258,3 +260,37 @@ Controlling design references: [106-sdl0-grammar-and-type-rules.md](../../../../
 **TEST-F11C5590CA020FD72B68-R168-01 (NotRun; verifies REQ-F11C5590CA020FD72B68-R168-01).** NotRun: FROM t SELECT a LIMIT 1 gives preserved clause node then unsupported bridge; second statement after separator yields syntax refusal even if first AST valid.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 194 — Scoped design closure
+
+One selected statement route; FROM remains outside K1 and LOOKUP outside existing SDL-Q0.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [key_lookup.contract.md](key_lookup.contract.md) · [lookup.contract.md](../../../samueldb-language-api/src/surface/lookup.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md).
+
+**REQ-F11C5590CA020FD72B68-R194-01.** The selected K1 role MUST enforce the stated boundary without authorizing wider execution or duplicate owner release.
+
+**TEST-F11C5590CA020FD72B68-R194-01 (NotRun; verifies REQ-F11C5590CA020FD72B68-R194-01).** K1 input to SDL-Q0 and SDL-Q0 input to K1 each refuse rather than fallback.
+
+**Design handoff disposition:** SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure.
+
+**Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+P052 already defines PROCEDURE qualified "(" formal ")" RETURNS type PURE "{" RETURN expr ";" "}" EOF as a superset. Narrow local subset only: PROCEDURE main.<bare_name>(<bare_name>: BOOLEAN) RETURNS BOOLEAN PURE { RETURN <bare_name-or-TRUE-or-FALSE>; } EOF. Exactly one nonreserved ASCII bare formal and nonreserved ASCII procedure name, canonical bare identifiers ASCII-folded under existing Doc106 rules, namespace exactly main, keyword matching ASCII-insensitive. ASCII whitespace separators, no comments/quoted identifiers/literals, no LET/CALL/operators/folds/effects/recursive constructs, no optional trailing semicolon in this exact header/block form. Add only needed punctuation "." ":" "(" ")" "{" "}" ";" in this selected lexer mode and lexical keyword PROCEDURE/RETURNS/PURE/RETURN/BOOLEAN/TRUE/FALSE; other accepted bare names cannot be these canonical reserved tokens. Use full UTF-8 validation and complete extent, one single parser route, no fallback. Parser checks formal and return names by canonical exact equality; return references only declared one formal, otherwise Invalid/unsupported selected syntax. Private inert ProcedureFixtureSyntax record contains namespace/name/formal preserved token spans, exact BOOLEAN type tags and return either Formal-slot0 or Boolean literal with source spans, full-source identity. This is a parser/descriptor only; even identity return expression is not evaluated against supplied argument and no PEX1 graph/neutral callable procedure/registry write, invocation, permission or lowering. No output prefix. Charge work for token read and checked comparisons/spans, stage measured token/AST backing and complete result privately under existing Resource/Error owner; fixed node shape but no semantic length cap on checked bare identifiers, actual extent and resource grant govern lengths. Stop/refusal has one typed error/no partial syntax; no allocation after transfer; dispose before releasing charges. Proposed default-off sdl-proc0-syntax SDL-private parser cell, exact existing native library roles src/lib.rs, ast/mod.rs, ast/statement.rs, lexer/mod.rs, lexer/scanner.rs, parser/mod.rs, parser/expression.rs, parser/statement.rs (eight). No new paths or neutral public procedure variant. Existing SDL direct normal language-api (neutral-sdl0-q0 six source roles, not a live route), Resource and Error through existing g1-v owner support; neutral Language API→Error, Resource→Error, Error→none. 8 SDL +6 neutral+8 Resource+7 Error =29 exact ordinary planned source roles. Zero dev/build/external or other package; no lowering/formatter/model/Query/extension/provider. Existing SDL0 and SDL-W1 typed grammar unaffected; explicit selector mutually exclusive, default absent. Proposed private cfg(test) child tests/integration/sdl_bounded_procedure.rs of parser/statement.rs, relative ../../../../../tests/integration/sdl_bounded_procedure.rs, exact normal graph unchanged, only unit test build adds this source; no independent integration target or public reexport. Scope only sdl-proc0-syntax; see existing P052 grammar and exact manifest candidate. No actual source or graph activation.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [Cargo.toml.contract.md](../../../../../Cargo.toml.contract.md) · [BUILD.md](../../../../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [sdl_bounded_procedure.contract.md](../../../../../tests/integration/sdl_bounded_procedure.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [207-p052-bounded-sdl-pure-procedures.md](../../../../../docs/implementation/207-p052-bounded-sdl-pure-procedures.md).
+
+**REQ-F11C5590CA020FD72B68-R197-01.** Statement parser MUST validate exact local header/formal/return/EOF sequence and include private fixture child only in named cfg(test) selector.
+
+**TEST-F11C5590CA020FD72B68-R197-01 (NotRun; verifies REQ-F11C5590CA020FD72B68-R197-01).** NotRun: statement parser under SDL-PROC0 consumes the exact full UTF-8 declared PROCEDURE main.echo(x: BOOLEAN) RETURNS BOOLEAN PURE { RETURN x; } fixture to EOF and records namespace/name, one Boolean formal and return-name source span. Add a second RETURN or trailing statement; incomplete/extra syntax never produces a valid complete AST, and no registration/PEX1 dispatcher is called. This asserts parser boundary rather than the standalone source fixture harness result.
+
+**Design handoff disposition:** Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun.
+
+**Remaining gate:** Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

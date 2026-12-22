@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E3D3D493629951F35009"
 title: "Rust contract: crates/samueldb-config/src/config.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-config/src/config.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/config.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E3D3D493629951F35009-813FFB0E44","REQ-E3D3D493629951F35009-6D2BA34116","REQ-E3D3D493629951F35009-R153-01","REQ-E3D3D493629951F35009-R153-02"]
-test_ids: ["TEST-E3D3D493629951F35009-A2E94225D0","TEST-E3D3D493629951F35009-BD8C88C062","TEST-E3D3D493629951F35009-3C46EDE415","TEST-E3D3D493629951F35009-R153-01","TEST-E3D3D493629951F35009-R153-02"]
+requirement_ids: ["REQ-E3D3D493629951F35009-813FFB0E44","REQ-E3D3D493629951F35009-6D2BA34116","REQ-E3D3D493629951F35009-R153-01","REQ-E3D3D493629951F35009-R153-02","REQ-E3D3D493629951F35009-R193-01","REQ-E3D3D493629951F35009-R194-01","REQ-E3D3D493629951F35009-R195-01","REQ-E3D3D493629951F35009-R195-02"]
+test_ids: ["TEST-E3D3D493629951F35009-A2E94225D0","TEST-E3D3D493629951F35009-BD8C88C062","TEST-E3D3D493629951F35009-3C46EDE415","TEST-E3D3D493629951F35009-R153-01","TEST-E3D3D493629951F35009-R153-02","TEST-E3D3D493629951F35009-R193-01","TEST-E3D3D493629951F35009-R194-01","TEST-E3D3D493629951F35009-R195-01","TEST-E3D3D493629951F35009-R195-02"]
 referenced_requirement_ids: ["F02"]
 prior_document_sha256: "0e68189485cf03aa90ad80e3df09f6b493f59d8f44def7c93f885177d8debd61"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "65b7a33c673f5e7bd9b47d14fe8a513f3df855e489dfd304b6c82b65e3c1b500"
+prior_msds_document_sha256: "071701510abae826b81155c87ebe06b7c4751660f77f08f494e179fd9e79af75"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-E3D3D493629951F35009-813FFB0E44","REQ-E3D3D493629951F35009-6D2BA34116"],"dependency":["TEST-E3D3D493629951F35009-3C46EDE415"],"verification":["TEST-E3D3D493629951F35009-3C46EDE415"]}}
-paired_requirement_tests: [{"requirement":"REQ-E3D3D493629951F35009-R153-01","test":"TEST-E3D3D493629951F35009-R153-01","status":"NotRun"},{"requirement":"REQ-E3D3D493629951F35009-R153-02","test":"TEST-E3D3D493629951F35009-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E3D3D493629951F35009-R153-01","test":"TEST-E3D3D493629951F35009-R153-01","status":"NotRun"},{"requirement":"REQ-E3D3D493629951F35009-R153-02","test":"TEST-E3D3D493629951F35009-R153-02","status":"NotRun"},{"requirement":"REQ-E3D3D493629951F35009-R193-01","test":"TEST-E3D3D493629951F35009-R193-01","status":"NotRun"},{"requirement":"REQ-E3D3D493629951F35009-R194-01","test":"TEST-E3D3D493629951F35009-R194-01","status":"NotRun"},{"requirement":"REQ-E3D3D493629951F35009-R195-01","test":"TEST-E3D3D493629951F35009-R195-01","status":"NotRun"},{"requirement":"REQ-E3D3D493629951F35009-R195-02","test":"TEST-E3D3D493629951F35009-R195-02","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact field types, approved layer precedence and canonical configuration identity."}
+r194_review: {"disposition":"CFG0-BUDGET-INSPECT D4 design candidate, owner approval pending; NotRun","remaining_gate":"Owner approval of CFG0-BUDGET-INSPECT design-only scope; actual source/build/runtime evidence NotRun."}
+r195_review: {"disposition":"CFG1-FIXTURE-TRANSITION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+approved_design_scopes: ["CFG0-BUDGET-INSPECT: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-config/src/config.rs
@@ -222,3 +226,73 @@ Config composes values, not activation, raw provider selection or durable semant
 **Open before D4:** Field schema and precedence table runtime conformance remain pending.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Store effective fields as a resolved value plus provenance of the admitted source layer, distinguishing missing, explicitly set and rejected candidates. Keep normalized candidate identity immutable through proof handoff; do not expose secret provenance detail through public diagnostics.
+
+Controlling design references: [config.md](../../../docs/implementation/crates/config.md) · [defaults.contract.md](defaults.contract.md) · [validation.contract.md](validation.contract.md).
+
+**REQ-E3D3D493629951F35009-R193-01.** Equal resolved field values from different candidate histories cannot reuse a validation proof unless admitted identity matches exactly.
+
+**TEST-E3D3D493629951F35009-R193-01 (NotRun; verifies REQ-E3D3D493629951F35009-R193-01).** Default grant value equals explicit value in another candidate; proof for candidate 1 cannot publish candidate 2 merely because resolved number matches.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact field types, approved layer precedence and canonical configuration identity..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+### CFG0 private fixed-shape composition
+
+Own typed field pair DataMemoryBytes then ActiveOperationMemoryBytes, u64 bytes. Consume shape-checked canonical [Option<u64>;2] maps for deployment, session, operation and both host caps; None inherits, Some(0) explicit. Seed from defaults. Apply deployment against seed, then min(host), then session, operation, with exact failure order in Doc367. Every explicit setting <= previous field amount, data check first then operation; relation op<=data after both, including after host reduction. Strict host-lowering captured independently, latest explicit source unchanged by min; host cap/flag held through later restriction as historical observation. Explicit equal changes source label. No fallback, unit conversion, cap enlargement, clamping invalid explicit request, implicit paired correction, or borrow from another field. Failure returns no staged facts. Comparisons/assignment, no runtime arithmetic overflow; fixed slots/return shape, no allocations or owner handles. Inert facts not live EffectiveProfile. Projection belongs to façade after complete success.
+
+Controlling design references: [config.md](../../../docs/implementation/crates/config.md) · [367-r054-config-and-readiness-contract.md](../../../docs/implementation/367-r054-config-and-readiness-contract.md) · [defaults.contract.md](defaults.contract.md) · [validation.contract.md](validation.contract.md) · [lib.contract.md](lib.contract.md).
+
+**REQ-E3D3D493629951F35009-R194-01.** Composition MUST preserve exact phase order, latest explicit source, host cap and host-phase reduction; no partial facts on refusal.
+
+**TEST-E3D3D493629951F35009-R194-01 (NotRun; verifies REQ-E3D3D493629951F35009-R194-01).** CFG0-C01 (proposed): deployment data32MiB op8MiB; caps data24MiB op8MiB; session data16MiB op8MiB explicitly equal; operation data0/op0 yields both zero Operation source, caps preserved, historical host flag true only for data. Absent op layer instead inherits session data16/op8. Session data25MiB > host24 refuses WideningRejected. Host data4MiB/op8MiB refuses RelationRejected not secretly changing op.
+
+**Design handoff disposition:** CFG0-BUDGET-INSPECT D4 design candidate, owner approval pending; NotRun.
+
+**Remaining gate:** Owner approval of CFG0-BUDGET-INSPECT design-only scope; actual source/build/runtime evidence NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion crates/samueldb-config/src/config.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): CFG0-BUDGET-INSPECT. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [config.md](../../../docs/implementation/crates/config.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-E3D3D493629951F35009-R195-01.** Preserve the approved role boundary for CFG0-BUDGET-INSPECT; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-E3D3D493629951F35009-R195-01 (NotRun; verifies REQ-E3D3D493629951F35009-R195-01).** RV195-APPROVAL-config.contract.md: verify this exact role against Rev194 scope membership CFG0-BUDGET-INSPECT; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+CFG1 loader hands complete normalized deployment slots to CFG0 scalar composer. Its private verified Both fact can enter sterile plan only under exact fixture state marker; no live EffectiveProfile by copying output. Existing numeric staging and provenance unchanged for both separate profiles.
+
+Controlling design references: [config.md](../../../docs/implementation/crates/config.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [loader.contract.md](loader.contract.md) · [reload.contract.md](reload.contract.md).
+
+**REQ-E3D3D493629951F35009-R195-02.** CFG1 composer MUST preserve original typed input precedence for text-derived overrides and never manufacture live snapshot.
+
+**TEST-E3D3D493629951F35009-R195-02 (NotRun; verifies REQ-E3D3D493629951F35009-R195-02).** Text deployment data=33554432 then caps 25165824/op16777216 and session data16777216 yields exact 16777216 with Session origin and host flag, matching CFG0 typed fixture.
+
+**Design handoff disposition:** CFG1-FIXTURE-TRANSITION scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

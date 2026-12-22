@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D6BFB3809996E98BF7E4"
 title: "Build contract: crates/samueldb-archive-format/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 173
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-archive-format/Cargo.toml"
@@ -15,17 +15,18 @@ parent_contract: "docs/implementation/crates/archive-format.md"
 parent_basis: "owner crate"
 dependencies: ["encoding","types","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-D6BFB3809996E98BF7E4-074848E0F6","REQ-D6BFB3809996E98BF7E4-2649C12C29","REQ-D6BFB3809996E98BF7E4-39988937F7","REQ-D6BFB3809996E98BF7E4-BBFC16FDE3","REQ-D6BFB3809996E98BF7E4-8BDBFFB283","REQ-D6BFB3809996E98BF7E4-5831A23246","REQ-D6BFB3809996E98BF7E4-FA19F47C71","REQ-D6BFB3809996E98BF7E4-R153-01","REQ-D6BFB3809996E98BF7E4-R153-02","REQ-D6BFB3809996E98BF7E4-R173-01"]
-test_ids: ["TEST-D6BFB3809996E98BF7E4-9A8163E88B","TEST-D6BFB3809996E98BF7E4-R153-01","TEST-D6BFB3809996E98BF7E4-R153-02","TEST-D6BFB3809996E98BF7E4-R173-01"]
+requirement_ids: ["REQ-D6BFB3809996E98BF7E4-074848E0F6","REQ-D6BFB3809996E98BF7E4-2649C12C29","REQ-D6BFB3809996E98BF7E4-39988937F7","REQ-D6BFB3809996E98BF7E4-BBFC16FDE3","REQ-D6BFB3809996E98BF7E4-8BDBFFB283","REQ-D6BFB3809996E98BF7E4-5831A23246","REQ-D6BFB3809996E98BF7E4-FA19F47C71","REQ-D6BFB3809996E98BF7E4-R153-01","REQ-D6BFB3809996E98BF7E4-R153-02","REQ-D6BFB3809996E98BF7E4-R173-01","REQ-D6BFB3809996E98BF7E4-R196-01","REQ-D6BFB3809996E98BF7E4-R196-02"]
+test_ids: ["TEST-D6BFB3809996E98BF7E4-9A8163E88B","TEST-D6BFB3809996E98BF7E4-R153-01","TEST-D6BFB3809996E98BF7E4-R153-02","TEST-D6BFB3809996E98BF7E4-R173-01","TEST-D6BFB3809996E98BF7E4-R196-01","TEST-D6BFB3809996E98BF7E4-R196-02"]
 referenced_requirement_ids: []
 prior_document_sha256: "fb025a321b46067ea3c2272ead2d24dd87df8c9ac4c1a530f54ea0a65c0b6dbc"
 source_revision: "Rev145"
-coverage_status: "R173 AP1 structural verification and closed-scope evidence; exact wire/build registry held"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "ce2419eaf05d33d605bc6e7ea1db8c096817511261aef7c175d8f0b0c3e313b1"
+prior_msds_document_sha256: "0d35dd0301a1079eab1b657f52d1d034a2a8650916b55920df588a4c2a3b1566"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-D6BFB3809996E98BF7E4-074848E0F6","REQ-D6BFB3809996E98BF7E4-2649C12C29"],"requirements":["REQ-D6BFB3809996E98BF7E4-39988937F7","REQ-D6BFB3809996E98BF7E4-BBFC16FDE3"],"dependency":["REQ-D6BFB3809996E98BF7E4-074848E0F6","REQ-D6BFB3809996E98BF7E4-2649C12C29"],"failure":["REQ-D6BFB3809996E98BF7E4-5831A23246","REQ-D6BFB3809996E98BF7E4-FA19F47C71"],"verification":["TEST-D6BFB3809996E98BF7E4-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-D6BFB3809996E98BF7E4-R153-01","test":"TEST-D6BFB3809996E98BF7E4-R153-01","status":"NotRun"},{"requirement":"REQ-D6BFB3809996E98BF7E4-R153-02","test":"TEST-D6BFB3809996E98BF7E4-R153-02","status":"NotRun"},{"requirement":"REQ-D6BFB3809996E98BF7E4-R173-01","test":"TEST-D6BFB3809996E98BF7E4-R173-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D6BFB3809996E98BF7E4-R153-01","test":"TEST-D6BFB3809996E98BF7E4-R153-01","status":"NotRun"},{"requirement":"REQ-D6BFB3809996E98BF7E4-R153-02","test":"TEST-D6BFB3809996E98BF7E4-R153-02","status":"NotRun"},{"requirement":"REQ-D6BFB3809996E98BF7E4-R173-01","test":"TEST-D6BFB3809996E98BF7E4-R173-01","status":"NotRun"},{"requirement":"REQ-D6BFB3809996E98BF7E4-R196-01","test":"TEST-D6BFB3809996E98BF7E4-R196-01","status":"NotRun"},{"requirement":"REQ-D6BFB3809996E98BF7E4-R196-02","test":"TEST-D6BFB3809996E98BF7E4-R196-02","status":"NotRun"}]
+r196_review: {"disposition":"New joint verification scope, no activation","remaining_gate":"Actual source/build and fixture evidence NotRun."}
 ---
 
 # Ownership
@@ -196,3 +197,38 @@ Controlling design references: [25-independent-archive-reader.md](../../docs/imp
 **TEST-D6BFB3809996E98BF7E4-R173-01 (NotRun; verifies REQ-D6BFB3809996E98BF7E4-R173-01).** Present two host source companions, no host manifest, and a potentially valid exact archive-format library graph. Structural design can be reviewed, but report host build blocked by target absence, never running or qualifying the library as a substitute verifier.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 196 — Candidate design closure
+
+### Proposed isolated ap1-s1
+Select only existing lib.rs, error.rs, ap1/mod.rs, ap1/manifest.rs, ap1/member.rs, ap1/verify/mod.rs, ap1/verify/coverage.rs rooted at lib.rs; explicit default-off ap1-s1; direct normal edges Encoding (only proposed stored-byte digest subcell), Resource and Error, within existing allowlist, no other package/dev/build/native/proc-macro or target. Resource→Error if selected; Error→none. Existing qualified baseline scopes untouched. No unreviewed opaque authority transfer; independent owner context and safe fallible measured allocation/checks controlling. Native proposed x86_64-unknown-linux-gnu/Rust1.97.1/edition2021/resolver2 baseline, overflow checks, no actual source/build or manifest. The Encoding subcell exact root lib.rs, checksum.rs; its normal edges Resource, Error and exact compute-sha256 =0.0.4 defaults off/no extra features; artifact SHA/versions unchanged from Rev178–179, but prior D1C and U1-F authorizations do not transfer. No Types, production CV1 decoder, external app or U1-F dependency. Archive decoder independently implements the exact limited structural registry using checked spans, does not reuse U1-F source. The independent cross-reader fixture contract for this candidate remains required before any public interoperability/deployment; U1-F is not a same-version AP1-S1 implementation. No actual compiler selection.
+
+Controlling design references: [archive-format.md](../../docs/implementation/crates/archive-format.md) · [lib.contract.md](src/lib.contract.md) · [error.contract.md](src/error.contract.md) · [mod.contract.md](src/ap1/mod.contract.md) · [manifest.contract.md](src/ap1/manifest.contract.md) · [member.contract.md](src/ap1/member.contract.md) · [mod.contract.md](src/ap1/verify/mod.contract.md) · [coverage.contract.md](src/ap1/verify/coverage.contract.md).
+
+**REQ-D6BFB3809996E98BF7E4-R196-01.** ap1-s1 MUST select exact named roles and explicitly reviewed normal graph only; broader operational profiles remain separately held.
+
+**TEST-D6BFB3809996E98BF7E4-R196-01 (NotRun; verifies REQ-D6BFB3809996E98BF7E4-R196-01).** ap1-s1 graph control: add an unselected owner/runtime edge to actual target; reject selected tuple even if synthetic result matches. Actual graph and tests NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Scope proposal approval needed for AP1-S1 companion-only unsigned structural registry and separately proposed Encoding stored-byte digest adapter. No public wire deployment/typed root/signature/trust/restore/live provider qualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Joint AP1-S1 with exact stored-byte digest Encoding subcell / ap1-s1 verification-only proposal: private child tests/integration/portability.rs of crates/samueldb-archive-format/src/ap1/verify/mod.rs cfg(test) only, no ordinary exposure or extra edges.
+
+Controlling design references: [archive-format.md](../../docs/implementation/crates/archive-format.md) · [portability.contract.md](../../tests/integration/portability.contract.md) · [mod.contract.md](src/ap1/verify/mod.contract.md).
+
+**REQ-D6BFB3809996E98BF7E4-R196-02.** crates/samueldb-archive-format/Cargo.toml.contract.md MUST isolate jointly approved ap1-s1 owner graph and only this extra private test child.
+
+**TEST-D6BFB3809996E98BF7E4-R196-02 (NotRun; verifies REQ-D6BFB3809996E98BF7E4-R196-02).** NotRun: compare ordinary ap1-s1 source scope to named unit child tests/integration/portability.rs; duplicate separate test target or new dependency invalid.
+
+**Design handoff disposition:** New joint verification scope, no activation.
+
+**Remaining gate:** Actual source/build and fixture evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

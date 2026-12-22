@@ -3,8 +3,8 @@ document_id: "SDB-DOC-52820F3C2E78EC6D6602"
 title: "Build contract: apps/samueldb-admin/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 4
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "apps/samueldb-admin/Cargo.toml"
@@ -15,17 +15,18 @@ parent_contract: "Cargo.toml.contract.md"
 parent_basis: "workspace activation"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-52820F3C2E78EC6D6602-074848E0F6","REQ-52820F3C2E78EC6D6602-DEB313FDFD","REQ-52820F3C2E78EC6D6602-5D5D127903","REQ-52820F3C2E78EC6D6602-115803FCBB","REQ-52820F3C2E78EC6D6602-BF4BC8F06B","REQ-52820F3C2E78EC6D6602-8105E7E390","REQ-52820F3C2E78EC6D6602-6B83857F5C","REQ-52820F3C2E78EC6D6602-R154-01","REQ-52820F3C2E78EC6D6602-R154-02"]
-test_ids: ["TEST-52820F3C2E78EC6D6602-DFAA566E25","TEST-52820F3C2E78EC6D6602-R154-01","TEST-52820F3C2E78EC6D6602-R154-02"]
+requirement_ids: ["REQ-52820F3C2E78EC6D6602-074848E0F6","REQ-52820F3C2E78EC6D6602-DEB313FDFD","REQ-52820F3C2E78EC6D6602-5D5D127903","REQ-52820F3C2E78EC6D6602-115803FCBB","REQ-52820F3C2E78EC6D6602-BF4BC8F06B","REQ-52820F3C2E78EC6D6602-8105E7E390","REQ-52820F3C2E78EC6D6602-6B83857F5C","REQ-52820F3C2E78EC6D6602-R154-01","REQ-52820F3C2E78EC6D6602-R154-02","REQ-52820F3C2E78EC6D6602-R196-01"]
+test_ids: ["TEST-52820F3C2E78EC6D6602-DFAA566E25","TEST-52820F3C2E78EC6D6602-R154-01","TEST-52820F3C2E78EC6D6602-R154-02","TEST-52820F3C2E78EC6D6602-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "54c415afd13240d4f9c5f05389b542a12f97a9e6eef075fbeb6bcd646a46990f"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "1d2ca5e6f4fca1fa3d4576b87feacaf9e85260b56696736d54d58d1333e67cb7"
+prior_msds_document_sha256: "633941036a097f8e947d0514d699c4f0d92945999dccf3aa440353bc42ae558e"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-52820F3C2E78EC6D6602-074848E0F6","REQ-52820F3C2E78EC6D6602-DEB313FDFD"],"requirements":["REQ-52820F3C2E78EC6D6602-5D5D127903","REQ-52820F3C2E78EC6D6602-115803FCBB"],"dependency":["REQ-52820F3C2E78EC6D6602-074848E0F6","REQ-52820F3C2E78EC6D6602-DEB313FDFD"],"failure":["REQ-52820F3C2E78EC6D6602-8105E7E390","REQ-52820F3C2E78EC6D6602-6B83857F5C"],"verification":["TEST-52820F3C2E78EC6D6602-DFAA566E25"]}}
-paired_requirement_tests: [{"requirement":"REQ-52820F3C2E78EC6D6602-R154-01","test":"TEST-52820F3C2E78EC6D6602-R154-01","status":"NotRun"},{"requirement":"REQ-52820F3C2E78EC6D6602-R154-02","test":"TEST-52820F3C2E78EC6D6602-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-52820F3C2E78EC6D6602-R154-01","test":"TEST-52820F3C2E78EC6D6602-R154-01","status":"NotRun"},{"requirement":"REQ-52820F3C2E78EC6D6602-R154-02","test":"TEST-52820F3C2E78EC6D6602-R154-02","status":"NotRun"},{"requirement":"REQ-52820F3C2E78EC6D6602-R196-01","test":"TEST-52820F3C2E78EC6D6602-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"ADM0-WORKFLOW-PLAN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
 # Ownership
@@ -179,3 +180,23 @@ Design-only future Cargo boundary; concrete direct-edge list is not approved by 
 **Open before D4:** Exact target/package unit, direct-edge allowlist, feature names, lock and actual build evidence remain open; no arbitrary activation inferred.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 196 — Candidate design closure
+
+### ADM0-WORKFLOW-PLAN sterile offline preview of next workflow transition
+
+Existing admin application and workflow runner own current step/lease/receipt adaptation. Select a standalone read-only preview executable for exact fixed local workflow state; actual authenticated job state, durable cursor/outbox, CLI apply and current tenant authority separately gated. Typed WorkflowInput {job:u64, step:u64, expected_cursor:u64, observed_cursor:u64, expected_lease:u64, observed_lease:u64, original_operation:u64, observed_operation:u64, effect: NotSubmitted|Pending|Committed|Aborted|Unknown}; all numbers nonzero except cursor, no display names or strings. IDs local model labels, not durable IDs. Shape expected_cursor equal step (next step), compare observed cursor and lease, then exact original/observed operation. Stale lease/cursor or mismatched operation ⇒ Refused; never rebase. If NotSubmitted => ProposedDispatch(original op) only; Pending/Unknown => ResolveOriginal; Committed => AdvanceProposal{old cursor,checked old+1,op}; Aborted => KnownAborted (no advance/no automatic retry). Exhaustion checked before advance. No effect initiated or job mutated. A lost effect reply never becomes retry; a committed effect receipt permits a proposal only, no actual cursor update. Owner who supplied actual durable evidence remains only permitted publication authority. Caller-supplied argv is expressly untrusted illustrative input, not proof. Fixed typed scalar state and no heap during reducer. No network, store, provider or credential. No durable tokens, wire encodings or actual workflow authority. Native argv adapter only under host qualification analogous CLI1: one verb + job, step, expected_cursor, observed_cursor, expected_lease, observed_lease, original_operation, observed_operation, effect (10 tokens excluding executable). Require exact arity 10; first token "preview"; eight number tokens exact canonical ASCII unsigned u64 decimal (1–20 chars, no leading zero except 0, no sign, checked arithmetic; IDs nonzero; cursor may zero; step nonzero); effect exact not-submitted|pending|committed|aborted|unknown. Wrong arity before decoding; parse positions left to right, then effect. Static output "workflow-preview-v1|UNVERIFIED_INPUT|<outcome>
+" using tags proposed-dispatch/resolve-original/advance-proposal/known-aborted/refused; no supplied values echoed. Valid parsed planning refusal output code 0 because preview delivered; syntax invalid static stderr code2; any sink local failure code7. Bounded static sink writes and one flush; zero/interrupted/error no retry. Actual argv qualification requires admitted host startup extent; no claim of fallible std allocation. Exact existing two source positions app main and workflow_runner, one binary only, default-off adm0-workflow-plan, no package edges, no external deps or real command ingress. Native prior target/edition/resolver/toolchain proposal. No actual runtime/build evidence.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [main.contract.md](src/main.contract.md) · [workflow_runner.contract.md](src/workflow_runner.contract.md) · [cli.md](../../docs/implementation/crates/cli.md) · [197-scope-preserving-cli-rest.md](../../docs/implementation/197-scope-preserving-cli-rest.md) · [retry.contract.md](../../crates/samueldb-transaction/src/retry.contract.md).
+
+**REQ-52820F3C2E78EC6D6602-R196-01.** ADM0 existing binary manifest MUST select only two source roles for read-only offline workflow planning, no owner dispatch dependencies.
+
+**TEST-52820F3C2E78EC6D6602-R196-01 (NotRun; verifies REQ-52820F3C2E78EC6D6602-R196-01).** ADM0-GRAPH: exact admin main+workflow_runner only, zero package edges, injected CLI runtime or transaction provider invalidates graph; no live target.
+
+**Design handoff disposition:** ADM0-WORKFLOW-PLAN scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-73316AD317505DACC76E"
 title: "Contract: tests/integration/sdk_compatibility.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/sdk_compatibility.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-73316AD317505DACC76E-R154-01","REQ-73316AD317505DACC76E-R154-02"]
-test_ids: ["TEST-73316AD317505DACC76E-440AC05233","TEST-73316AD317505DACC76E-7380118847","TEST-73316AD317505DACC76E-1AC4DDC351","TEST-73316AD317505DACC76E-R154-01","TEST-73316AD317505DACC76E-R154-02"]
+requirement_ids: ["REQ-73316AD317505DACC76E-R154-01","REQ-73316AD317505DACC76E-R154-02","REQ-73316AD317505DACC76E-R193-01","REQ-73316AD317505DACC76E-R197-01","REQ-73316AD317505DACC76E-R198-01"]
+test_ids: ["TEST-73316AD317505DACC76E-440AC05233","TEST-73316AD317505DACC76E-7380118847","TEST-73316AD317505DACC76E-1AC4DDC351","TEST-73316AD317505DACC76E-R154-01","TEST-73316AD317505DACC76E-R154-02","TEST-73316AD317505DACC76E-R193-01","TEST-73316AD317505DACC76E-R197-01","TEST-73316AD317505DACC76E-R198-01"]
 referenced_requirement_ids: ["P061","P062","P063","P064","P065","P066","P099"]
 prior_document_sha256: "2392fc1c4d4989c30a401bbe97c8a9d8defd2f6b75a3c8f60faabfad73234196"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "16b3f840a8a5bc622e71b4a4265d74967a73f757049feceb3bbd0f8c91a7a9ba"
+prior_msds_document_sha256: "7b24588cec05556fd4fbcf7ee8da416d5968c041c68cce6a3fdafb6f2c9bc999"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-73316AD317505DACC76E-1AC4DDC351"],"verification":["TEST-73316AD317505DACC76E-1AC4DDC351"]}}
-paired_requirement_tests: [{"requirement":"REQ-73316AD317505DACC76E-R154-01","test":"TEST-73316AD317505DACC76E-R154-01","status":"NotRun"},{"requirement":"REQ-73316AD317505DACC76E-R154-02","test":"TEST-73316AD317505DACC76E-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-73316AD317505DACC76E-R154-01","test":"TEST-73316AD317505DACC76E-R154-01","status":"NotRun"},{"requirement":"REQ-73316AD317505DACC76E-R154-02","test":"TEST-73316AD317505DACC76E-R154-02","status":"NotRun"},{"requirement":"REQ-73316AD317505DACC76E-R193-01","test":"TEST-73316AD317505DACC76E-R193-01","status":"NotRun"},{"requirement":"REQ-73316AD317505DACC76E-R197-01","test":"TEST-73316AD317505DACC76E-R197-01","status":"NotRun"},{"requirement":"REQ-73316AD317505DACC76E-R198-01","test":"TEST-73316AD317505DACC76E-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P061–P066 exact SDK/transport profile, language host qualifications and retirement rule."}
+r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of exact native local Rust SDK public wrapper and separately selected same-owner compatibility verification target; no remote/W1/durable/cross-language SDK claim."}
+approved_design_scopes: ["RSDK-LOCAL1-VERIFY: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/sdk_compatibility.rs
@@ -232,3 +235,56 @@ Offline SDK compatibility tests; no provider bypass or live connection/credentia
 **Open before D4:** Actual version matrix, exact carrier and independent scope/ack observer remain unexecuted.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Compare exact tagged values and original operation state across independently qualified adapters; distinguish host activation from common wire agreement. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [289-p061-rust-sdk-lifecycle.md](../../docs/implementation/289-p061-rust-sdk-lifecycle.md) · [290-p062-python-exact-api.md](../../docs/implementation/290-p062-python-exact-api.md) · [291-p063-js-typescript-exact-api.md](../../docs/implementation/291-p063-js-typescript-exact-api.md) · [292-p064-java-exact-api.md](../../docs/implementation/292-p064-java-exact-api.md) · [293-p065-go-exact-api.md](../../docs/implementation/293-p065-go-exact-api.md) · [294-p066-c-compatible-process-protocol.md](../../docs/implementation/294-p066-c-compatible-process-protocol.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md).
+
+**REQ-73316AD317505DACC76E-R193-01.** A client MUST NOT coerce exact big integer to IEEE floating value or silently map unresolved operation to success.
+
+**TEST-73316AD317505DACC76E-R193-01 (NotRun; verifies REQ-73316AD317505DACC76E-R193-01).** Integer 9007199254740993 travels through each qualified Rust/Python/JS/Java/Go adapter preserving exact digits. Interrupted response must preserve original operation scope. C route only separately qualified process protocol; no Rust C ABI target. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P061–P066 exact SDK/transport profile, language host qualifications and retirement rule..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+### RSDK-LOCAL1-VERIFY exact local compatibility target
+Run separately under rsdk-local1 and sdk-local-verify. This test source constructs two independent actual admitted G1-V private memory instances via approved transaction-owned adapter; native public Core route A and SDK wrapper route B, no test-only mutation/fabricated responses. Create KV service_sdk (nonnullable Integer key/value) separately in each, genuine Write commit frontier1, Put exact 9007199254740993 at key7 commit frontier2. Get exact key7 in fresh owner snapshot for both and assert actual complete Model Found integer matches independent canonical typed value, not float/display. Get absent8 yields actual NotFound, not null/denied. Keep owner grant error identity and result custody; compare observed native and SDK CommittedVolatile, frontier and scope separately (different store identities expected). End each read, dispose result, close owner through corresponding route; assert cleanup/close state successful and no held child grant. Keep first SDK writer active while attempting another; expect Busy; abort first and verify no staged effects, do not attempt unsupported concurrent write mode. Negative controls pass stale or wrong-scope owner handle where checked public API permits; otherwise compile-negative lifetime case (documented separately, no bypass); denied output not NotFound. Close during live read fences new admission, exact End followed by cleanup-only Close where allowed; no synthetic commit/abort. No remote or other language SDK comparison, no P062–066 or wire compatibility credit. This is actual library SDK wrapper parity through existing public APIs and test owns independent expected values only. Check static normal/verification role closure separately.
+Separate explicit sdk_compatibility integration target declared once in sdks/rust/Cargo.toml: ../../tests/integration/sdk_compatibility.rs, required rsdk-local1 and distinct sdk-local-verify selection; normal SDK graph unchanged, exact dev-only host owner edges registry, resource, transaction, storage-memory, types, numeric, model, schema, security all g1-v defaults off (Core/Error already normal). Do not put provider/testkit normal SDK edge; no Testkit dependency needed; dev host reaches same complete 135 G1-V normal companion roles, plus SDK lib, test source =137 selected role paths. No external/build/proc macro or extra test target; no all-features. x86_64-unknown-linux-gnu host/target, edition2021, resolver2, Rust/Cargo1.97.1 proposed; default features disabled, no external/dev/build/proc-macro dependency unless exactly stated, no actual build.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [289-p061-rust-sdk-lifecycle.md](../../docs/implementation/289-p061-rust-sdk-lifecycle.md) · [lib.contract.md](../../sdks/rust/src/lib.contract.md) · [Cargo.toml.contract.md](../../sdks/rust/Cargo.toml.contract.md) · [database.contract.md](../../crates/samueldb-core/src/database.contract.md) · [transaction.contract.md](../../crates/samueldb-transaction/src/transaction.contract.md) · [model.contract.md](../../crates/samueldb-model/src/model.contract.md) · [85-g1v-embedded-api-and-snapshots.md](../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md).
+
+**REQ-73316AD317505DACC76E-R197-01.** SDK compatibility test MUST compare real native and SDK owner routes with independently expected exact typed outcomes and lifecycle evidence, not certify wire/cross-language compatibility.
+
+**TEST-73316AD317505DACC76E-R197-01 (NotRun; verifies REQ-73316AD317505DACC76E-R197-01).** SK-01 exact wide Integer, SK-02 NotFound vs denial, SK-03 two owner commits, SK-04 stale scope/lifetime and second Busy, SK-05 End/close cleanup, SK-06 exact graph; all runtime NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; no wider readiness; NotRun.
+
+**Remaining gate:** Owner approval of exact native local Rust SDK public wrapper and separately selected same-owner compatibility verification target; no remote/W1/durable/cross-language SDK claim..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion tests/integration/sdk_compatibility.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): RSDK-LOCAL1-VERIFY. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-73316AD317505DACC76E-R198-01.** Preserve exact approved role tests/integration/sdk_compatibility.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-73316AD317505DACC76E-R198-01 (NotRun; verifies REQ-73316AD317505DACC76E-R198-01).** RV198-APPROVAL: compare exact tests/integration/sdk_compatibility.contract.md membership and scope RSDK-LOCAL1-VERIFY with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

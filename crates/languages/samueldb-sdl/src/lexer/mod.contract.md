@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3899D1C3287056653502"
 title: "Contract: crates/languages/samueldb-sdl/src/lexer/mod.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 169
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-sdl/src/lexer/mod.rs"
@@ -15,17 +15,19 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3899D1C3287056653502-7F3E86DD5E","REQ-3899D1C3287056653502-R153-01","REQ-3899D1C3287056653502-R153-02","REQ-3899D1C3287056653502-R169-01"]
-test_ids: ["TEST-3899D1C3287056653502-822A5B4516","TEST-3899D1C3287056653502-88F5CC3D8B","TEST-3899D1C3287056653502-9F9797D6C9","TEST-3899D1C3287056653502-R153-01","TEST-3899D1C3287056653502-R153-02","TEST-3899D1C3287056653502-R169-01"]
+requirement_ids: ["REQ-3899D1C3287056653502-7F3E86DD5E","REQ-3899D1C3287056653502-R153-01","REQ-3899D1C3287056653502-R153-02","REQ-3899D1C3287056653502-R169-01","REQ-3899D1C3287056653502-R194-01","REQ-3899D1C3287056653502-R197-01"]
+test_ids: ["TEST-3899D1C3287056653502-822A5B4516","TEST-3899D1C3287056653502-88F5CC3D8B","TEST-3899D1C3287056653502-9F9797D6C9","TEST-3899D1C3287056653502-R153-01","TEST-3899D1C3287056653502-R153-02","TEST-3899D1C3287056653502-R169-01","TEST-3899D1C3287056653502-R194-01","TEST-3899D1C3287056653502-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "9f5f6c3dc0b58f5fea2ba37bb4bcd37b3b6d407e069a452d019c0ff0a7f99395"
 source_revision: "Rev145"
-coverage_status: "R169 SDL-Q0 scoped handoff and independent SQL-J1 boundaries; actual runtime NotRun"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "62d5ffcc10a24cb5103c3fb4786da5031c9730ac28124666e0b1b6cfafeaf4ce"
+prior_msds_document_sha256: "157b94bc48eb0c067c9e2dfe54cd7f40a24d0cc72f9ef0c74dbb3be68a38de0a"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-3899D1C3287056653502-7F3E86DD5E","TEST-3899D1C3287056653502-822A5B4516"],"dependency":["TEST-3899D1C3287056653502-9F9797D6C9"],"verification":["TEST-3899D1C3287056653502-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-3899D1C3287056653502-R153-01","test":"TEST-3899D1C3287056653502-R153-01","status":"NotRun"},{"requirement":"REQ-3899D1C3287056653502-R153-02","test":"TEST-3899D1C3287056653502-R153-02","status":"NotRun"},{"requirement":"REQ-3899D1C3287056653502-R169-01","test":"TEST-3899D1C3287056653502-R169-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3899D1C3287056653502-R153-01","test":"TEST-3899D1C3287056653502-R153-01","status":"NotRun"},{"requirement":"REQ-3899D1C3287056653502-R153-02","test":"TEST-3899D1C3287056653502-R153-02","status":"NotRun"},{"requirement":"REQ-3899D1C3287056653502-R169-01","test":"TEST-3899D1C3287056653502-R169-01","status":"NotRun"},{"requirement":"REQ-3899D1C3287056653502-R194-01","test":"TEST-3899D1C3287056653502-R194-01","status":"NotRun"},{"requirement":"REQ-3899D1C3287056653502-R197-01","test":"TEST-3899D1C3287056653502-R197-01","status":"NotRun"}]
+r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only."}
 ---
 
 # Contract: crates/languages/samueldb-sdl/src/lexer/mod.rs
@@ -232,3 +234,37 @@ Controlling design references: [106-sdl0-grammar-and-type-rules.md](../../../../
 **TEST-3899D1C3287056653502-R169-01 (NotRun; verifies REQ-3899D1C3287056653502-R169-01).** NotRun: Bare Team and TEAM fold alike; backtick Team preserves case. Parameter names A and a remain distinct. Compare original multibyte spans in quoted identifier and reject doubled-backtick followed by unterminated token.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 194 — Scoped design closure
+
+Use existing SDL lexer with exact chosen grammar; no second scanner or recovery execution.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [key_lookup.contract.md](../parser/key_lookup.contract.md) · [lookup.contract.md](../../../samueldb-language-api/src/surface/lookup.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md).
+
+**REQ-3899D1C3287056653502-R194-01.** The selected K1 role MUST enforce the stated boundary without authorizing wider execution or duplicate owner release.
+
+**TEST-3899D1C3287056653502-R194-01 (NotRun; verifies REQ-3899D1C3287056653502-R194-01).** Mixed case keyword recognized; foreign profile refuses rather than retrying lexer.
+
+**Design handoff disposition:** SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure.
+
+**Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+Dispatch private procedure lexer only from exact approved selector; no fallback to ordinary SDL or write mode. Scope only sdl-proc0-syntax; see existing P052 grammar and exact manifest candidate. No actual source or graph activation.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [Cargo.toml.contract.md](../../../../../Cargo.toml.contract.md) · [BUILD.md](../../../../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [sdl_bounded_procedure.contract.md](../../../../../tests/integration/sdl_bounded_procedure.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [207-p052-bounded-sdl-pure-procedures.md](../../../../../docs/implementation/207-p052-bounded-sdl-pure-procedures.md).
+
+**REQ-3899D1C3287056653502-R197-01.** Lexer selector MUST route once according to stated scope.
+
+**TEST-3899D1C3287056653502-R197-01 (NotRun; verifies REQ-3899D1C3287056653502-R197-01).** NotRun: same source with different opcode or disabled selector cannot implicitly enable private grammar.
+
+**Design handoff disposition:** Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun.
+
+**Remaining gate:** Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

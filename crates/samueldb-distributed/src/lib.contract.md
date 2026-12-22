@@ -3,8 +3,8 @@ document_id: "SDB-DOC-6CE839B303160F2AE398"
 title: "Rust contract: crates/samueldb-distributed/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-distributed/src/lib.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/distributed.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-6CE839B303160F2AE398-813FFB0E44","REQ-6CE839B303160F2AE398-6D2BA34116","REQ-6CE839B303160F2AE398-R154-01","REQ-6CE839B303160F2AE398-R154-02"]
-test_ids: ["TEST-6CE839B303160F2AE398-A2E94225D0","TEST-6CE839B303160F2AE398-55116AEEF9","TEST-6CE839B303160F2AE398-83E15902D6","TEST-6CE839B303160F2AE398-R154-01","TEST-6CE839B303160F2AE398-R154-02"]
+requirement_ids: ["REQ-6CE839B303160F2AE398-813FFB0E44","REQ-6CE839B303160F2AE398-6D2BA34116","REQ-6CE839B303160F2AE398-R154-01","REQ-6CE839B303160F2AE398-R154-02","REQ-6CE839B303160F2AE398-R193-01","REQ-6CE839B303160F2AE398-R195-01","REQ-6CE839B303160F2AE398-R196-01","REQ-6CE839B303160F2AE398-R196-02"]
+test_ids: ["TEST-6CE839B303160F2AE398-A2E94225D0","TEST-6CE839B303160F2AE398-55116AEEF9","TEST-6CE839B303160F2AE398-83E15902D6","TEST-6CE839B303160F2AE398-R154-01","TEST-6CE839B303160F2AE398-R154-02","TEST-6CE839B303160F2AE398-R193-01","TEST-6CE839B303160F2AE398-R195-01","TEST-6CE839B303160F2AE398-R196-01","TEST-6CE839B303160F2AE398-R196-02"]
 referenced_requirement_ids: ["F31","F32","F33"]
 prior_document_sha256: "e7e912b3d8952eb311261c9d055fb64675c08e3581607e2e8640659dee9d52ff"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "d834861a1aba0892454d52d634249db6eeeb3e3874388e6ee4d25cc5a5832773"
+prior_msds_document_sha256: "ad8725d5759b42ee057546f472c99c504afb6fe04a79b56c98ab2be67270c3a2"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-6CE839B303160F2AE398-813FFB0E44","REQ-6CE839B303160F2AE398-6D2BA34116"],"dependency":["TEST-6CE839B303160F2AE398-83E15902D6"],"verification":["TEST-6CE839B303160F2AE398-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-6CE839B303160F2AE398-R154-01","test":"TEST-6CE839B303160F2AE398-R154-01","status":"NotRun"},{"requirement":"REQ-6CE839B303160F2AE398-R154-02","test":"TEST-6CE839B303160F2AE398-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-6CE839B303160F2AE398-R154-01","test":"TEST-6CE839B303160F2AE398-R154-01","status":"NotRun"},{"requirement":"REQ-6CE839B303160F2AE398-R154-02","test":"TEST-6CE839B303160F2AE398-R154-02","status":"NotRun"},{"requirement":"REQ-6CE839B303160F2AE398-R193-01","test":"TEST-6CE839B303160F2AE398-R193-01","status":"NotRun"},{"requirement":"REQ-6CE839B303160F2AE398-R195-01","test":"TEST-6CE839B303160F2AE398-R195-01","status":"NotRun"},{"requirement":"REQ-6CE839B303160F2AE398-R196-01","test":"TEST-6CE839B303160F2AE398-R196-01","status":"NotRun"},{"requirement":"REQ-6CE839B303160F2AE398-R196-02","test":"TEST-6CE839B303160F2AE398-R196-02","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact enabled source graph and supported G4/G5 profile authority remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun. Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
+approved_design_scopes: ["DIST-CUT0: D4 scoped; runtime NotRun","DT1-LEDGER0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-distributed/src/lib.rs
@@ -222,3 +226,79 @@ Only the named separately qualified candidate profile and current authorization 
 **Open before D4:** Concrete source interface, approved activation, and independent runtime evidence remain to be established. No maturity claim.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Separate route hints, participant prepared evidence, durable decision and strong query result at façade. Do not expose constructors that turn local commit/term metadata into global terminal. Unsupported local profile refuses before coordinator, cluster or replication access.
+
+Readiness: targeted design refinement only. Exact enabled source graph and supported G4/G5 profile authority remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [distributed.md](../../../docs/implementation/crates/distributed.md) · [12-replication-and-placement.md](../../../docs/implementation/12-replication-and-placement.md) · [382-r057-cross-shard-transaction-contract.md](../../../docs/implementation/382-r057-cross-shard-transaction-contract.md) · [193-distributed-participant-outcome-recovery.md](../../../docs/implementation/193-distributed-participant-outcome-recovery.md).
+
+**REQ-6CE839B303160F2AE398-R193-01.** Distributed facade MUST make unsupported strong/global modes inert and require authority-owned decision evidence for exposed outcomes.
+
+**TEST-6CE839B303160F2AE398-R193-01 (NotRun; verifies REQ-6CE839B303160F2AE398-R193-01).** Request global linearizable read under local G1-V with cached route and successful local result; no multi-group calls, no fabricated global consistency.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact enabled source graph and supported G4/G5 profile authority remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Expose inert exact participation merge, terminal evidence transition and range-route predicates only, no distributed operation or authenticated proof.
+
+Scoped only to DT1-LEDGER0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Expose inert range-shape, movement phase and exact complete query coverage fixtures only; no actual topology owner, migration or global query.
+
+Scoped only to DIST-CUT0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [distributed.md](../../../docs/implementation/crates/distributed.md) · [192-distributed-durable-decision-fencing.md](../../../docs/implementation/192-distributed-durable-decision-fencing.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [193-distributed-participant-outcome-recovery.md](../../../docs/implementation/193-distributed-participant-outcome-recovery.md) · [382-r057-cross-shard-transaction-contract.md](../../../docs/implementation/382-r057-cross-shard-transaction-contract.md) · [275-p028-shard-split-merge.md](../../../docs/implementation/275-p028-shard-split-merge.md) · [42-elastic-sharding-and-distributed-query.md](../../../docs/implementation/42-elastic-sharding-and-distributed-query.md).
+
+**REQ-6CE839B303160F2AE398-R195-01.** DT1 fixture facade MUST not perform prepare, consensus, commit, topology update or strong read. Additionally: Cutover model facade MUST not return live writer route or query rows from coverage candidate.
+
+**TEST-6CE839B303160F2AE398-R195-01 (NotRun; verifies REQ-6CE839B303160F2AE398-R195-01).** DTM-01 candidate complete prepare set creates no real Commit; scope mismatch held. Additionally: DC0-01–03 candidate only; no publication or result release.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun. Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-distributed/src/lib.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): DIST-CUT0; DT1-LEDGER0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [distributed.md](../../../docs/implementation/crates/distributed.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-6CE839B303160F2AE398-R196-01.** Preserve exact approved role crates/samueldb-distributed/src/lib.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-6CE839B303160F2AE398-R196-01 (NotRun; verifies REQ-6CE839B303160F2AE398-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-distributed/src/lib.contract.md membership and scope DIST-CUT0; DT1-LEDGER0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New private unit fixture source attachment proposal, existing approved library/application semantic profiles remain unchanged. Only selected exact feature plus cfg(test) may attach the named existing repository path as a private child of this existing leaf; actual path-resolution must be independently observed during future authorized compilation. Existing inline fixtures preserved; no ordinary module or public re-export; no separate Cargo integration target, dependency or source relocation. dt1-ledger0-reference -> tests/fault/distributed_prepared_recovery.rs (relative ../../../tests/fault/distributed_prepared_recovery.rs); dist-cut0-reference -> tests/integration/distributed_consistency.rs (relative ../../../tests/integration/distributed_consistency.rs).
+
+Controlling design references: [distributed.md](../../../docs/implementation/crates/distributed.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [distributed_prepared_recovery.contract.md](../../../tests/fault/distributed_prepared_recovery.contract.md) · [distributed_consistency.contract.md](../../../tests/integration/distributed_consistency.contract.md).
+
+**REQ-6CE839B303160F2AE398-R196-02.** crates/samueldb-distributed/src/lib.contract.md test graph MUST include only the explicitly named private verification child for its selected exact profile, not ordinary build or additional source role.
+
+**TEST-6CE839B303160F2AE398-R196-02 (NotRun; verifies REQ-6CE839B303160F2AE398-R196-02).** NotRun: separately inspect this leaf source graph under normal and selected unit compilation; exact private paths tests/fault/distributed_prepared_recovery.contract.md, tests/integration/distributed_consistency.contract.md appear only in matching approved test selector; an accidental normal path or duplicate target is a failed graph admission.
+
+**Design handoff disposition:** New verification-only source attachment proposal; separate approval pending.
+
+**Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

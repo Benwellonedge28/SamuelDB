@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A079F9DBB3DA57B99C28"
 title: "Rust contract: crates/samueldb-protocol/src/handshake.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-protocol/src/handshake.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/protocol.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A079F9DBB3DA57B99C28-813FFB0E44","REQ-A079F9DBB3DA57B99C28-6D2BA34116","REQ-A079F9DBB3DA57B99C28-R154-01","REQ-A079F9DBB3DA57B99C28-R154-02"]
-test_ids: ["TEST-A079F9DBB3DA57B99C28-A2E94225D0","TEST-A079F9DBB3DA57B99C28-53324E2052","TEST-A079F9DBB3DA57B99C28-F6E841C861","TEST-A079F9DBB3DA57B99C28-R154-01","TEST-A079F9DBB3DA57B99C28-R154-02"]
+requirement_ids: ["REQ-A079F9DBB3DA57B99C28-813FFB0E44","REQ-A079F9DBB3DA57B99C28-6D2BA34116","REQ-A079F9DBB3DA57B99C28-R154-01","REQ-A079F9DBB3DA57B99C28-R154-02","REQ-A079F9DBB3DA57B99C28-R193-01","REQ-A079F9DBB3DA57B99C28-R195-01","REQ-A079F9DBB3DA57B99C28-R196-01"]
+test_ids: ["TEST-A079F9DBB3DA57B99C28-A2E94225D0","TEST-A079F9DBB3DA57B99C28-53324E2052","TEST-A079F9DBB3DA57B99C28-F6E841C861","TEST-A079F9DBB3DA57B99C28-R154-01","TEST-A079F9DBB3DA57B99C28-R154-02","TEST-A079F9DBB3DA57B99C28-R193-01","TEST-A079F9DBB3DA57B99C28-R195-01","TEST-A079F9DBB3DA57B99C28-R196-01"]
 referenced_requirement_ids: ["F24","F25","F54"]
 prior_document_sha256: "2433c36f7c963e621a9841eb2e8a4aa6dc5b1c2c9615a4624512264e9e3bcc55"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "b02aa6383065363b1dd5c8e86d0f5c80563c58b359cf3eab97f93fc81dafc0d8"
+prior_msds_document_sha256: "4e2d69b2632cbd6ede56ac843a677f4bfface32a950b9e70a217cee035b9b49c"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-A079F9DBB3DA57B99C28-813FFB0E44","REQ-A079F9DBB3DA57B99C28-6D2BA34116"],"dependency":["TEST-A079F9DBB3DA57B99C28-F6E841C861"],"verification":["TEST-A079F9DBB3DA57B99C28-F6E841C861"]}}
-paired_requirement_tests: [{"requirement":"REQ-A079F9DBB3DA57B99C28-R154-01","test":"TEST-A079F9DBB3DA57B99C28-R154-01","status":"NotRun"},{"requirement":"REQ-A079F9DBB3DA57B99C28-R154-02","test":"TEST-A079F9DBB3DA57B99C28-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A079F9DBB3DA57B99C28-R154-01","test":"TEST-A079F9DBB3DA57B99C28-R154-01","status":"NotRun"},{"requirement":"REQ-A079F9DBB3DA57B99C28-R154-02","test":"TEST-A079F9DBB3DA57B99C28-R154-02","status":"NotRun"},{"requirement":"REQ-A079F9DBB3DA57B99C28-R193-01","test":"TEST-A079F9DBB3DA57B99C28-R193-01","status":"NotRun"},{"requirement":"REQ-A079F9DBB3DA57B99C28-R195-01","test":"TEST-A079F9DBB3DA57B99C28-R195-01","status":"NotRun"},{"requirement":"REQ-A079F9DBB3DA57B99C28-R196-01","test":"TEST-A079F9DBB3DA57B99C28-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact channel binding, identity result carrier and approved transport adapter remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["W1-HSSTEP0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-protocol/src/handshake.rs
@@ -226,3 +229,58 @@ Only the existing protocol owner scope and actually qualified profile; no extra 
 **Open before D4:** Implementation, activated feature graph and conformance evidence remain unverified; do not infer D4 from these documentary acceptance criteria.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Enforce AwaitHello→NegotiatedUnauthenticated→SessionBound→Closing→Closed with one connection-local transcript. Authenticate result must bind exact live transport plus frozen negotiated tuple; repeated Hello, midstream renegotiation or Request before session bound produces refusal and no handoff.
+
+Readiness: targeted design refinement only. Exact channel binding, identity result carrier and approved transport adapter remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [10-wire-sdk-and-studio.md](../../../docs/implementation/10-wire-sdk-and-studio.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [186-w1-bounded-typed-frames.md](../../../docs/implementation/186-w1-bounded-typed-frames.md).
+
+**REQ-A079F9DBB3DA57B99C28-R193-01.** Handshake MUST consume identity evidence only against its still-current frozen transcript and live connection generation.
+
+**TEST-A079F9DBB3DA57B99C28-R193-01 (NotRun; verifies REQ-A079F9DBB3DA57B99C28-R193-01).** Transport A and B negotiate identical tuples; pass A's authenticated result to B's pending handshake. B refuses, no session or grant; A may finish once if evidence still current.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact channel binding, identity result carrier and approved transport adapter remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Implement fixed state transitions AwaitHello→NegotiatedUnauthenticated→SessionBoundCandidate/Closing→Closed under exact generation/binding/transcript/nonce/identity markers. No wire decode or live identity proof.
+
+Scoped only to W1-HSSTEP0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [185-w1-authenticated-session-binding.md](../../../docs/implementation/185-w1-authenticated-session-binding.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md).
+
+**REQ-A079F9DBB3DA57B99C28-R195-01.** Handshake transition MUST reject replay/foreign result and never admit request before matching current fixture evidence.
+
+**TEST-A079F9DBB3DA57B99C28-R195-01 (NotRun; verifies REQ-A079F9DBB3DA57B99C28-R195-01).** HS0-02/03 foreign transport, repeated Hello and retired nonce refuse; closed never reopened.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-protocol/src/handshake.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): W1-HSSTEP0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-A079F9DBB3DA57B99C28-R196-01.** Preserve exact approved role crates/samueldb-protocol/src/handshake.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-A079F9DBB3DA57B99C28-R196-01 (NotRun; verifies REQ-A079F9DBB3DA57B99C28-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-protocol/src/handshake.contract.md membership and scope W1-HSSTEP0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

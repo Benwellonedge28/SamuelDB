@@ -3,8 +3,8 @@ document_id: "SDB-DOC-6F0289FCFFD4390C9445"
 title: "Contract: crates/languages/samueldb-language-api/src/surface/media.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-language-api/src/surface/media.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/language-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-6F0289FCFFD4390C9445-R153-01","REQ-6F0289FCFFD4390C9445-R153-02"]
-test_ids: ["TEST-6F0289FCFFD4390C9445-6FF1BE9AF5","TEST-6F0289FCFFD4390C9445-108F977BCC","TEST-6F0289FCFFD4390C9445-R153-01","TEST-6F0289FCFFD4390C9445-R153-02"]
+requirement_ids: ["REQ-6F0289FCFFD4390C9445-R153-01","REQ-6F0289FCFFD4390C9445-R153-02","REQ-6F0289FCFFD4390C9445-R193-01","REQ-6F0289FCFFD4390C9445-R195-01","REQ-6F0289FCFFD4390C9445-R196-01"]
+test_ids: ["TEST-6F0289FCFFD4390C9445-6FF1BE9AF5","TEST-6F0289FCFFD4390C9445-108F977BCC","TEST-6F0289FCFFD4390C9445-R153-01","TEST-6F0289FCFFD4390C9445-R153-02","TEST-6F0289FCFFD4390C9445-R193-01","TEST-6F0289FCFFD4390C9445-R195-01","TEST-6F0289FCFFD4390C9445-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "0be534751518249c6a99420f9537b1b52cb67eb226f05481126b7aabf6853cb2"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c45fac2ef069f9614dc6903ccbe086523fb2e848fef76ef600f406a90750136f"
+prior_msds_document_sha256: "2e56ac301902cd11b7614fb78ac367705a9634c2276912788c97092d2f523ca2"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-6F0289FCFFD4390C9445-108F977BCC"],"verification":["TEST-6F0289FCFFD4390C9445-108F977BCC"]}}
-paired_requirement_tests: [{"requirement":"REQ-6F0289FCFFD4390C9445-R153-01","test":"TEST-6F0289FCFFD4390C9445-R153-01","status":"NotRun"},{"requirement":"REQ-6F0289FCFFD4390C9445-R153-02","test":"TEST-6F0289FCFFD4390C9445-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-6F0289FCFFD4390C9445-R153-01","test":"TEST-6F0289FCFFD4390C9445-R153-01","status":"NotRun"},{"requirement":"REQ-6F0289FCFFD4390C9445-R153-02","test":"TEST-6F0289FCFFD4390C9445-R153-02","status":"NotRun"},{"requirement":"REQ-6F0289FCFFD4390C9445-R193-01","test":"TEST-6F0289FCFFD4390C9445-R193-01","status":"NotRun"},{"requirement":"REQ-6F0289FCFFD4390C9445-R195-01","test":"TEST-6F0289FCFFD4390C9445-R195-01","status":"NotRun"},{"requirement":"REQ-6F0289FCFFD4390C9445-R196-01","test":"TEST-6F0289FCFFD4390C9445-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Media revision descriptor and verified provider range"}
+r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
+approved_design_scopes: ["SDL-MEDIA1-syntax: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/languages/samueldb-language-api/src/surface/media.rs
@@ -209,3 +212,56 @@ Restricted to the existing language-api owner contract and its selected admitted
 **Open before D4:** Actual Safe Rust implementation, qualified build and execution evidence remain unavailable; no new public type or ABI is selected.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Keep range, metadata and annotation selectors mutually exclusive and tied to an explicit revision slot. Byte units and scalar/frame selector units cannot share an untyped numeric field. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [language-api.md](../../../../../docs/implementation/crates/language-api.md) · [153-multimodal-model-and-authority.md](../../../../../docs/implementation/153-multimodal-model-and-authority.md) · [52-safe-rust-and-contract-governance.md](../../../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [419-r088-complete-file-implementation-handoff.md](../../../../../docs/implementation/419-r088-complete-file-implementation-handoff.md) · [423-r092-paired-admission-and-retirement-review.md](../../../../../docs/implementation/423-r092-paired-admission-and-retirement-review.md).
+
+**REQ-6F0289FCFFD4390C9445-R193-01.** Keep range, metadata and annotation selectors mutually exclusive and tied to an explicit revision slot; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-6F0289FCFFD4390C9445-R193-01 (NotRun; verifies REQ-6F0289FCFFD4390C9445-R193-01).** Same asset with two revision slots remains two distinct requests; no implicit latest or byte-to-frame conversion.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Media revision descriptor and verified provider range.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+SDL-MEDIA1-syntax: Own only the positively constructible selected inert neutral variant. Retain asset and explicit revision typed parameter roles and disjoint METADATA, BYTES RANGE or ANNOTATIONS KIND selector. Range is half-open typed parameter reference, never byte arithmetic in syntax. No implicit latest, pathname, URI, decoder, fetch or alternate revision. Neutral record preserves edition/profile and original span provenance, cannot carry executable handle; valid artifact produced without owner dispatch.
+
+Specific carrier observation: downstream neutral media variant has explicit grammar tags and original occurrence order, not an AST-owned authority token or inferred bound descriptor.
+
+Controlling design references: [language-api.md](../../../../../docs/implementation/crates/language-api.md) · [156-sdl-media1-authorized-asset-reads.md](../../../../../docs/implementation/156-sdl-media1-authorized-asset-reads.md) · [106-sdl0-grammar-and-type-rules.md](../../../../../docs/implementation/106-sdl0-grammar-and-type-rules.md) · [105-sdl-foundation-and-workspace.md](../../../../../docs/implementation/105-sdl-foundation-and-workspace.md) · [107-sdl-universal-ir-and-authority.md](../../../../../docs/implementation/107-sdl-universal-ir-and-authority.md) · [Cargo.toml.contract.md](../../../samueldb-sdl/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [media_read.contract.md](../../../samueldb-sdl/src/parser/media_read.contract.md).
+
+**REQ-6F0289FCFFD4390C9445-R195-01.** Neutral variant MUST retain exact syntax discriminants and explicit roles without synthesizing authority or defaults.
+
+**TEST-6F0289FCFFD4390C9445-R195-01 (NotRun; verifies REQ-6F0289FCFFD4390C9445-R195-01).** Neutral media carrier: using the complete syntax fixture, inspect exact discriminant, role/field order and span correspondence at the lower-to-neutral boundary, not scanner or parser counts. An injected wrong variant/profile, omitted required neutral field or fabricated authority slot must not be admitted. Shared syntax fixtures: Positive parse READ MEDIA $asset AT REVISION $rev RETURN ANNOTATIONS KIND note; verify the complete neutral discriminant, ordered fields/roles/tagged atoms and full EOF provenance. Independent example READ MEDIA $asset AT REVISION $rev RETURN BYTES RANGE [$from,$to); negative READ MEDIA $asset RETURN METADATA; append another statement to positive and require no neutral result or effect. Same positive with insufficient final neutral-buffer grant yields refusal and no partial output. NotRun.
+
+**Design handoff disposition:** Narrow positive design candidate pending explicit scope approval; no runtime activation.
+
+**Remaining gate:** Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/languages/samueldb-language-api/src/surface/media.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): SDL-MEDIA1-syntax. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [language-api.md](../../../../../docs/implementation/crates/language-api.md) · [343-r050-file-contract-readiness-gate.md](../../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-6F0289FCFFD4390C9445-R196-01.** Preserve exact approved role crates/languages/samueldb-language-api/src/surface/media.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-6F0289FCFFD4390C9445-R196-01 (NotRun; verifies REQ-6F0289FCFFD4390C9445-R196-01).** RV196-APPROVAL: compare exact crates/languages/samueldb-language-api/src/surface/media.contract.md membership and scope SDL-MEDIA1-syntax with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-14B128F20CC8CE45B8C3"
 title: "Contract: crates/languages/samueldb-sdl/src/parser/mod.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 5
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-sdl/src/parser/mod.rs"
@@ -15,17 +15,19 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-14B128F20CC8CE45B8C3-7F3E86DD5E","REQ-14B128F20CC8CE45B8C3-R153-01","REQ-14B128F20CC8CE45B8C3-R153-02"]
-test_ids: ["TEST-14B128F20CC8CE45B8C3-822A5B4516","TEST-14B128F20CC8CE45B8C3-CA0B7888D9","TEST-14B128F20CC8CE45B8C3-9F9797D6C9","TEST-14B128F20CC8CE45B8C3-R153-01","TEST-14B128F20CC8CE45B8C3-R153-02"]
+requirement_ids: ["REQ-14B128F20CC8CE45B8C3-7F3E86DD5E","REQ-14B128F20CC8CE45B8C3-R153-01","REQ-14B128F20CC8CE45B8C3-R153-02","REQ-14B128F20CC8CE45B8C3-R194-01","REQ-14B128F20CC8CE45B8C3-R197-01"]
+test_ids: ["TEST-14B128F20CC8CE45B8C3-822A5B4516","TEST-14B128F20CC8CE45B8C3-CA0B7888D9","TEST-14B128F20CC8CE45B8C3-9F9797D6C9","TEST-14B128F20CC8CE45B8C3-R153-01","TEST-14B128F20CC8CE45B8C3-R153-02","TEST-14B128F20CC8CE45B8C3-R194-01","TEST-14B128F20CC8CE45B8C3-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "a75c4d05e7d19642fea2a46f1b3bf5526f48ce007b96fe26676cf53ee7914e1e"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "8082472bd93b40ec365b9623604d8861dfbf420aceca4280a7a64b52a311fe05"
+prior_msds_document_sha256: "26c7d0044b2ec94b781de7fd4cebd91d17cd2bd106c89f8f29bef2158699db12"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-14B128F20CC8CE45B8C3-7F3E86DD5E","TEST-14B128F20CC8CE45B8C3-822A5B4516"],"dependency":["TEST-14B128F20CC8CE45B8C3-9F9797D6C9"],"verification":["TEST-14B128F20CC8CE45B8C3-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-14B128F20CC8CE45B8C3-R153-01","test":"TEST-14B128F20CC8CE45B8C3-R153-01","status":"NotRun"},{"requirement":"REQ-14B128F20CC8CE45B8C3-R153-02","test":"TEST-14B128F20CC8CE45B8C3-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-14B128F20CC8CE45B8C3-R153-01","test":"TEST-14B128F20CC8CE45B8C3-R153-01","status":"NotRun"},{"requirement":"REQ-14B128F20CC8CE45B8C3-R153-02","test":"TEST-14B128F20CC8CE45B8C3-R153-02","status":"NotRun"},{"requirement":"REQ-14B128F20CC8CE45B8C3-R194-01","test":"TEST-14B128F20CC8CE45B8C3-R194-01","status":"NotRun"},{"requirement":"REQ-14B128F20CC8CE45B8C3-R197-01","test":"TEST-14B128F20CC8CE45B8C3-R197-01","status":"NotRun"}]
+r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only."}
 ---
 
 # Contract: crates/languages/samueldb-sdl/src/parser/mod.rs
@@ -208,3 +210,37 @@ Restricted to the existing sdl owner contract and its selected admitted profile;
 **Open before D4:** Actual Safe Rust implementation, qualified build and execution evidence remain unavailable; no new public type or ABI is selected.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 194 — Scoped design closure
+
+Select key_lookup parser once for explicit K1; unsupported leading shape or mixed source tokens fail.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [key_lookup.contract.md](key_lookup.contract.md) · [lookup.contract.md](../../../samueldb-language-api/src/surface/lookup.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md).
+
+**REQ-14B128F20CC8CE45B8C3-R194-01.** The selected K1 role MUST enforce the stated boundary without authorizing wider execution or duplicate owner release.
+
+**TEST-14B128F20CC8CE45B8C3-R194-01 (NotRun; verifies REQ-14B128F20CC8CE45B8C3-R194-01).** Two LOOKUP commands produce no sealed AST, one parser dispatch and no point call.
+
+**Design handoff disposition:** SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure.
+
+**Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+Dispatch only one complete selected procedure parser; no automatic fallback to statement parser of other mode. Scope only sdl-proc0-syntax; see existing P052 grammar and exact manifest candidate. No actual source or graph activation.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [Cargo.toml.contract.md](../../../../../Cargo.toml.contract.md) · [BUILD.md](../../../../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [sdl_bounded_procedure.contract.md](../../../../../tests/integration/sdl_bounded_procedure.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [207-p052-bounded-sdl-pure-procedures.md](../../../../../docs/implementation/207-p052-bounded-sdl-pure-procedures.md).
+
+**REQ-14B128F20CC8CE45B8C3-R197-01.** Parser selection MUST retain private syntax-only scope.
+
+**TEST-14B128F20CC8CE45B8C3-R197-01 (NotRun; verifies REQ-14B128F20CC8CE45B8C3-R197-01).** NotRun: complete procedure sample reaches one private dispatcher, trailing unconsumed source fails whole candidate.
+
+**Design handoff disposition:** Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun.
+
+**Remaining gate:** Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

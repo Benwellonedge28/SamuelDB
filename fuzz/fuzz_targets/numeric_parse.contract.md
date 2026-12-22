@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C5A6166FAEAAD37D50E2"
 title: "Rust contract: fuzz/fuzz_targets/numeric_parse.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 148
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "fuzz/fuzz_targets/numeric_parse.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C5A6166FAEAAD37D50E2-813FFB0E44","REQ-C5A6166FAEAAD37D50E2-6D2BA34116","REQ-C5A6166FAEAAD37D50E2-R148-01","REQ-C5A6166FAEAAD37D50E2-R148-02"]
-test_ids: ["TEST-C5A6166FAEAAD37D50E2-A2E94225D0","TEST-C5A6166FAEAAD37D50E2-1559B87472","TEST-C5A6166FAEAAD37D50E2-988B5DEC8E","TEST-C5A6166FAEAAD37D50E2-R148-01","TEST-C5A6166FAEAAD37D50E2-R148-02"]
+requirement_ids: ["REQ-C5A6166FAEAAD37D50E2-813FFB0E44","REQ-C5A6166FAEAAD37D50E2-6D2BA34116","REQ-C5A6166FAEAAD37D50E2-R148-01","REQ-C5A6166FAEAAD37D50E2-R148-02","REQ-C5A6166FAEAAD37D50E2-R193-01","REQ-C5A6166FAEAAD37D50E2-R195-01","REQ-C5A6166FAEAAD37D50E2-R196-01"]
+test_ids: ["TEST-C5A6166FAEAAD37D50E2-A2E94225D0","TEST-C5A6166FAEAAD37D50E2-1559B87472","TEST-C5A6166FAEAAD37D50E2-988B5DEC8E","TEST-C5A6166FAEAAD37D50E2-R148-01","TEST-C5A6166FAEAAD37D50E2-R148-02","TEST-C5A6166FAEAAD37D50E2-R193-01","TEST-C5A6166FAEAAD37D50E2-R195-01","TEST-C5A6166FAEAAD37D50E2-R196-01"]
 referenced_requirement_ids: ["F02","F05","F06","F07","P099"]
 prior_document_sha256: "785e33c0aa4d619691a81bacd4d420fbe276bb9e28846aca5cc3a897e7f5f0d2"
 source_revision: "Rev145"
-coverage_status: "R148 scoped semantic clarification; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "cb722a87a59e1d580fa8b58c2f56eb12a33cf494d42e253becf095a4787b8041"
-paired_requirement_tests: [{"requirement":"REQ-C5A6166FAEAAD37D50E2-R148-01","test":"TEST-C5A6166FAEAAD37D50E2-R148-01","status":"NotRun"},{"requirement":"REQ-C5A6166FAEAAD37D50E2-R148-02","test":"TEST-C5A6166FAEAAD37D50E2-R148-02","status":"NotRun"}]
+prior_msds_document_sha256: "b6b12ef9f7bce4e362a634e9664f0cb3091efc7a3b293c2ed80ad3ae13c2a019"
+paired_requirement_tests: [{"requirement":"REQ-C5A6166FAEAAD37D50E2-R148-01","test":"TEST-C5A6166FAEAAD37D50E2-R148-01","status":"NotRun"},{"requirement":"REQ-C5A6166FAEAAD37D50E2-R148-02","test":"TEST-C5A6166FAEAAD37D50E2-R148-02","status":"NotRun"},{"requirement":"REQ-C5A6166FAEAAD37D50E2-R193-01","test":"TEST-C5A6166FAEAAD37D50E2-R193-01","status":"NotRun"},{"requirement":"REQ-C5A6166FAEAAD37D50E2-R195-01","test":"TEST-C5A6166FAEAAD37D50E2-R195-01","status":"NotRun"},{"requirement":"REQ-C5A6166FAEAAD37D50E2-R196-01","test":"TEST-C5A6166FAEAAD37D50E2-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified numeric parser, grammar/lexical policy, bounded host and fuzz runner."}
+r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"NUMTEXT1, decimal/rational textual grammar and private rounded/complex/interval cells"}
+approved_design_scopes: ["FUZZ-NUMERIC_PARSE: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: fuzz/fuzz_targets/numeric_parse.rs
@@ -217,3 +220,54 @@ No persistent values or schema registration, network, runtime deployment or nume
 **Open before D4:** Freeze exact parse-mode grammar/version, selected Safe Rust fuzz target and corpus provenance when executable; no arbitrary default semantic digit ceiling.
 
 **Revision history:** R148 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+The fuzzer separates lexical admission, exact mathematical value, and budget refusal; it never derives expected value via the parser under test. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [F02.md](../../docs/implementation/features/F02.md) · [F05.md](../../docs/implementation/features/F05.md) · [F06.md](../../docs/implementation/features/F06.md) · [F07.md](../../docs/implementation/features/F07.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md).
+
+**REQ-C5A6166FAEAAD37D50E2-R193-01.** Accepted Integer spellings MUST preserve exact signed digits and never wrap to fixed precision.
+
+**TEST-C5A6166FAEAAD37D50E2-R193-01 (NotRun; verifies REQ-C5A6166FAEAAD37D50E2-R193-01).** Seed 9007199254740993, -1, empty, and digit sequence one longer than granted length. Compare valid values to independent decimal digit accumulation; malformed or over-budget runs retain distinct disposition and no partially constructed value. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified numeric parser, grammar/lexical policy, bounded host and fuzz runner..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Use public strict ASCII G1-V Integer parser, no unqualified numeric text parser or host fixed width. For independently generated alphabet tokens over bytes [2d,2b,30,31,39,20] of lengths 0 through 3, expected syntax accepts exactly -?(0|[1-9][0-9]*); oracle direct checked base-ten arithmetic up to three digits, not parser under test. Separate published long tokens with independent expected digit strings. Exact proposed isolated standard test target numeric_parse at fuzz_targets/numeric_parse.rs in samueldb-reference-fuzz; feature fuzz-g1v-numeric only, normal optional edges numeric, resource, error with g1-v; zero dev/build/external and no product reachability. Use bounded synthetic deterministic seed/mutation corpus, actual owner public entry and independent oracle. No full-mode execution or live data. Source, defined seed iteration order, budget and selected graph immutable in one evidence run.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [88-g1v-acceptance-and-release-order.md](../../docs/implementation/88-g1v-acceptance-and-release-order.md) · [parsing.contract.md](../../crates/samueldb-numeric/src/parsing.contract.md).
+
+**REQ-C5A6166FAEAAD37D50E2-R195-01.** The parser MUST classify full authorized numeric spelling exactly and refuse partial-prefix success; uninspected work-limited suffix cannot be declared malformed.
+
+**TEST-C5A6166FAEAAD37D50E2-R195-01 (NotRun; verifies REQ-C5A6166FAEAAD37D50E2-R195-01).** NotRun: generate all 259 alphabet tokens of lengths 0..3; compare accepted exact signed values (including -0 = 0) and invalidity. Published wide token exact value; leading zero 303031 and Unicode minus E2889231 refuse with full grant, same bad suffix beyond inspected work => ResourceExhausted. No partial owner value and dispose measured scratch.
+
+**Design handoff disposition:** Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun.
+
+**Remaining gate:** NUMTEXT1, decimal/rational textual grammar and private rounded/complex/interval cells.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion fuzz/fuzz_targets/numeric_parse.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): FUZZ-NUMERIC_PARSE. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-C5A6166FAEAAD37D50E2-R196-01.** Preserve exact approved role fuzz/fuzz_targets/numeric_parse.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-C5A6166FAEAAD37D50E2-R196-01 (NotRun; verifies REQ-C5A6166FAEAAD37D50E2-R196-01).** RV196-APPROVAL: compare exact fuzz/fuzz_targets/numeric_parse.contract.md membership and scope FUZZ-NUMERIC_PARSE with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

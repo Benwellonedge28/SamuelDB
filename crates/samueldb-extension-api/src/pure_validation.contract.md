@@ -3,8 +3,8 @@ document_id: "SDB-DOC-21CC5D37DC9EA049CDE2"
 title: "Contract: crates/samueldb-extension-api/src/pure_validation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-extension-api/src/pure_validation.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/extension-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-21CC5D37DC9EA049CDE2-R153-01","REQ-21CC5D37DC9EA049CDE2-R153-02","REQ-21CC5D37DC9EA049CDE2-R165-01"]
-test_ids: ["TEST-21CC5D37DC9EA049CDE2-F7A86C685F","TEST-21CC5D37DC9EA049CDE2-BED7DE933A","TEST-21CC5D37DC9EA049CDE2-F3BC8883CC","TEST-21CC5D37DC9EA049CDE2-R153-01","TEST-21CC5D37DC9EA049CDE2-R153-02","TEST-21CC5D37DC9EA049CDE2-R165-01"]
+requirement_ids: ["REQ-21CC5D37DC9EA049CDE2-R153-01","REQ-21CC5D37DC9EA049CDE2-R153-02","REQ-21CC5D37DC9EA049CDE2-R165-01","REQ-21CC5D37DC9EA049CDE2-R193-01","REQ-21CC5D37DC9EA049CDE2-R195-01","REQ-21CC5D37DC9EA049CDE2-R196-01"]
+test_ids: ["TEST-21CC5D37DC9EA049CDE2-F7A86C685F","TEST-21CC5D37DC9EA049CDE2-BED7DE933A","TEST-21CC5D37DC9EA049CDE2-F3BC8883CC","TEST-21CC5D37DC9EA049CDE2-R153-01","TEST-21CC5D37DC9EA049CDE2-R153-02","TEST-21CC5D37DC9EA049CDE2-R165-01","TEST-21CC5D37DC9EA049CDE2-R193-01","TEST-21CC5D37DC9EA049CDE2-R195-01","TEST-21CC5D37DC9EA049CDE2-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "96554f252008d88cc77e20211edad18f1b0728fea1bcf7d6c42a221918277a14"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "89c51a16deefa1b8fded7d472d31406e6506acb37404df94adef362dc8fd6421"
+prior_msds_document_sha256: "86830539670632e1b6d55bd59eab58d7229567845dab48006b4bb8b546a349a9"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-21CC5D37DC9EA049CDE2-F3BC8883CC"],"verification":["TEST-21CC5D37DC9EA049CDE2-F3BC8883CC"]}}
-paired_requirement_tests: [{"requirement":"REQ-21CC5D37DC9EA049CDE2-R153-01","test":"TEST-21CC5D37DC9EA049CDE2-R153-01","status":"NotRun"},{"requirement":"REQ-21CC5D37DC9EA049CDE2-R153-02","test":"TEST-21CC5D37DC9EA049CDE2-R153-02","status":"NotRun"},{"requirement":"REQ-21CC5D37DC9EA049CDE2-R165-01","test":"TEST-21CC5D37DC9EA049CDE2-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-21CC5D37DC9EA049CDE2-R153-01","test":"TEST-21CC5D37DC9EA049CDE2-R153-01","status":"NotRun"},{"requirement":"REQ-21CC5D37DC9EA049CDE2-R153-02","test":"TEST-21CC5D37DC9EA049CDE2-R153-02","status":"NotRun"},{"requirement":"REQ-21CC5D37DC9EA049CDE2-R165-01","test":"TEST-21CC5D37DC9EA049CDE2-R165-01","status":"NotRun"},{"requirement":"REQ-21CC5D37DC9EA049CDE2-R193-01","test":"TEST-21CC5D37DC9EA049CDE2-R193-01","status":"NotRun"},{"requirement":"REQ-21CC5D37DC9EA049CDE2-R195-01","test":"TEST-21CC5D37DC9EA049CDE2-R195-01","status":"NotRun"},{"requirement":"REQ-21CC5D37DC9EA049CDE2-R196-01","test":"TEST-21CC5D37DC9EA049CDE2-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Concrete graph schema, cost/depth policy and operator registry."}
+r195_review: {"disposition":"EXT0-BOOL-DESC scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+approved_design_scopes: ["EXT0-BOOL-DESC: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-extension-api/src/pure_validation.rs
@@ -217,3 +220,56 @@ Controlling design references: [180-pure-extension-interpreter-profile.md](../..
 **TEST-21CC5D37DC9EA049CDE2-R165-01 (NotRun; verifies REQ-21CC5D37DC9EA049CDE2-R165-01).** NotRun: Graph bytes unchanged but one frozen operator cost profile changes; reuse refuses. Reusing exact proof after authorization revoked still cannot start evaluation.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Validate each graph component against exact immutable operator/type/context registry; record reachable operand constraints and checked depth separately from any current runtime grant. Revalidation after registry change must not rely on a cached proof for coincidentally equal structure.
+
+Controlling design references: [extension-api.md](../../../docs/implementation/crates/extension-api.md) · [pure_eval.contract.md](pure_eval.contract.md) · [version.contract.md](version.contract.md).
+
+**REQ-21CC5D37DC9EA049CDE2-R193-01.** A validation proof must bind transitive operator revisions, not just graph bytes.
+
+**TEST-21CC5D37DC9EA049CDE2-R193-01 (NotRun; verifies REQ-21CC5D37DC9EA049CDE2-R193-01).** Graph uses operator K at revision 1; K revision changes while graph hash remains equal. Reject cached proof for old K and do not start evaluation until exact new proof.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Concrete graph schema, cost/depth policy and operator registry..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### EXT0-BOOL-DESC selected local contract
+
+Own complete pre-evaluation graph scan. Nonempty and exact lengths; charge n validation work first, each node references earlier index; argument references in declared bounds and usize-valid; every node type Boolean. Store proof by immutable graph borrow plus exact arg count; no cache/serialized proof. Check all If branches structurally even if condition constant. Return no proof on first invalid node in index order.
+
+Controlling design references: [extension-api.md](../../../docs/implementation/crates/extension-api.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [180-pure-extension-interpreter-profile.md](../../../docs/implementation/180-pure-extension-interpreter-profile.md) · [181-pure-extension-budgets-and-determinism.md](../../../docs/implementation/181-pure-extension-budgets-and-determinism.md) · [182-pure-extension-registration-and-revocation.md](../../../docs/implementation/182-pure-extension-registration-and-revocation.md) · [183-pure-extension-evidence-and-boundaries.md](../../../docs/implementation/183-pure-extension-evidence-and-boundaries.md) · [manifest.contract.md](manifest.contract.md) · [version.contract.md](version.contract.md) · [compatibility.contract.md](compatibility.contract.md) · [capability.contract.md](capability.contract.md) · [pure_eval.contract.md](pure_eval.contract.md) · [portable_function.contract.md](portable_function.contract.md) · [extension.contract.md](extension.contract.md) · [lib.contract.md](lib.contract.md).
+
+**REQ-21CC5D37DC9EA049CDE2-R195-01.** Structure proof MUST bind actual immutable graph and validate even untaken branches.
+
+**TEST-21CC5D37DC9EA049CDE2-R195-01 (NotRun; verifies REQ-21CC5D37DC9EA049CDE2-R195-01).** Graph Const(true), Argument(0), If(0,1,3) self/forward ref ⇒ invalid despite true condition; graph Const(true), Argument(0), If(0,1,0) with one argument passes. n−1 validation allowance refuses before node reads.
+
+**Design handoff disposition:** EXT0-BOOL-DESC scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-extension-api/src/pure_validation.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): EXT0-BOOL-DESC. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [extension-api.md](../../../docs/implementation/crates/extension-api.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-21CC5D37DC9EA049CDE2-R196-01.** Preserve exact approved role crates/samueldb-extension-api/src/pure_validation.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-21CC5D37DC9EA049CDE2-R196-01 (NotRun; verifies REQ-21CC5D37DC9EA049CDE2-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-extension-api/src/pure_validation.contract.md membership and scope EXT0-BOOL-DESC with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

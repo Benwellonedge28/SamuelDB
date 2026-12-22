@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1A4135924773978DB4BA"
 title: "Contract: crates/samueldb-model/src/media/derivation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/media/derivation.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1A4135924773978DB4BA-R153-01","REQ-1A4135924773978DB4BA-R153-02"]
-test_ids: ["TEST-1A4135924773978DB4BA-6FF1BE9AF5","TEST-1A4135924773978DB4BA-505E70D13A","TEST-1A4135924773978DB4BA-R153-01","TEST-1A4135924773978DB4BA-R153-02"]
+requirement_ids: ["REQ-1A4135924773978DB4BA-R153-01","REQ-1A4135924773978DB4BA-R153-02","REQ-1A4135924773978DB4BA-R193-01","REQ-1A4135924773978DB4BA-R196-01","REQ-1A4135924773978DB4BA-R197-01"]
+test_ids: ["TEST-1A4135924773978DB4BA-6FF1BE9AF5","TEST-1A4135924773978DB4BA-505E70D13A","TEST-1A4135924773978DB4BA-R153-01","TEST-1A4135924773978DB4BA-R153-02","TEST-1A4135924773978DB4BA-R193-01","TEST-1A4135924773978DB4BA-R196-01","TEST-1A4135924773978DB4BA-R197-01"]
 referenced_requirement_ids: ["P091"]
 prior_document_sha256: "32ac917f133aedda61097d225d5fff7cc3f38c7ff19a10481e77f2835d68c529"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "cc901b81ea1c78224160086fc94bece497c5cf55ea47f810b6ff578853dc5974"
+prior_msds_document_sha256: "b7735d97efa42b1383b08a51bf0e1256f1e31e3cf3bcff82eba45357642b6607"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-1A4135924773978DB4BA-505E70D13A"],"verification":["TEST-1A4135924773978DB4BA-505E70D13A"]}}
-paired_requirement_tests: [{"requirement":"REQ-1A4135924773978DB4BA-R153-01","test":"TEST-1A4135924773978DB4BA-R153-01","status":"NotRun"},{"requirement":"REQ-1A4135924773978DB4BA-R153-02","test":"TEST-1A4135924773978DB4BA-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1A4135924773978DB4BA-R153-01","test":"TEST-1A4135924773978DB4BA-R153-01","status":"NotRun"},{"requirement":"REQ-1A4135924773978DB4BA-R153-02","test":"TEST-1A4135924773978DB4BA-R153-02","status":"NotRun"},{"requirement":"REQ-1A4135924773978DB4BA-R193-01","test":"TEST-1A4135924773978DB4BA-R193-01","status":"NotRun"},{"requirement":"REQ-1A4135924773978DB4BA-R196-01","test":"TEST-1A4135924773978DB4BA-R196-01","status":"NotRun"},{"requirement":"REQ-1A4135924773978DB4BA-R197-01","test":"TEST-1A4135924773978DB4BA-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Approved provenance and derived result publication policy"}
+r196_review: {"disposition":"Positive narrow typed fixture design, no actual implementation or live provider/authority","remaining_gate":"Explicit approval of exact MODEL-MEDIA-LINEAGE1-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified."}
+approved_design_scopes: ["MODEL-MEDIA-LINEAGE1-fixture: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-model/src/media/derivation.rs
@@ -216,3 +219,55 @@ Later MEDIA-CURRENT1. Existing capability and owner gates remain controlling.
 **Open before D4:** Exact paired acceptance, qualified caller/profile evidence and source conformance remain unverified. Implementation must establish source revision, processor edition, config and reviewed publication context under the existing owner contract; fixtures remain NotRun.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Freeze exact ordered source-revision set, processor/config edition and output representation identity as derivation evidence. New output is staged independently, not added as implicit latest or reviewed truth. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [257-p091-ocr-export-evidence.md](../../../../docs/implementation/257-p091-ocr-export-evidence.md) · [153-multimodal-model-and-authority.md](../../../../docs/implementation/153-multimodal-model-and-authority.md) · [52-safe-rust-and-contract-governance.md](../../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../../../docs/implementation/417-r086-optional-profile-implementation-handoff.md).
+
+**REQ-1A4135924773978DB4BA-R193-01.** Freeze exact ordered source-revision set, processor/config edition and output representation identity as derivation evidence; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-1A4135924773978DB4BA-R193-01 (NotRun; verifies REQ-1A4135924773978DB4BA-R193-01).** Processor finishes after source revision replacement: late output may retain original provenance only, cannot retarget to new revision.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Approved provenance and derived result publication policy.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+MODEL-MEDIA-LINEAGE1-fixture: Validate supplied source+output identities, explicit processor/config profile and immutable derivation source association; old revision reference never retargeted to current. No digest authenticity or job/publish proof.
+This positive reference cell accepts an explicitly constructed finite synthetic immutable typed fixture, already selected eligible fields/objects/coordinates in that fixed fixture scope. It is not a mock EnginePort or fabricated live database proof. Input is an owned/bounded private fixture and its typed descriptor plus exact immutable identity basis, predeclared allowed field-use/operation and finite work/retention grant. Only fixtures whose complete input extent is present in the supplied object can qualify; no arbitrary provider callback, cursor, network, storage, database pin, real authorization token or inferred data coverage. Synthetic fixture permission descriptor is checked before evaluation and output; no public live result, ledger/receipt or current policy claim. Preserve exact typed Value/Presence/comparator roles under original Types/model ownership; borrow immutable input, stage private output and account fallible scratch, comparison limb work, owned result copies and measured logical retained capacity before admission. Check counts/products before host conversion, no semantic precision/size cap. Cancel or inconsistent fixture/failed grant returns error with no partial artifact; dispose scratch independently, immutable input unchanged. On complete result transfer to fixture caller via existing fallible owned return path only, not Core database result release. Live engine selection, actual provider verification/final fence and runtime remain separate. No new source path/manifest or test execution.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [160-extract1-result-envelope-and-coordinates.md](../../../../docs/implementation/160-extract1-result-envelope-and-coordinates.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [asset.contract.md](asset.contract.md) · [revision.contract.md](revision.contract.md) · [selector.contract.md](selector.contract.md) · [mod.contract.md](mod.contract.md) · [extraction_result.contract.md](extraction_result.contract.md) · [review.contract.md](review.contract.md) · [155-multimodal-selectors-and-derived-lineage.md](../../../../docs/implementation/155-multimodal-selectors-and-derived-lineage.md) · [301-p094-multimodal-review.md](../../../../docs/implementation/301-p094-multimodal-review.md).
+
+**REQ-1A4135924773978DB4BA-R196-01.** This media/derivation role MUST implement its stated exact positive fixture semantics, preserve exact typed source context and return no unqualified or partial result.
+
+**TEST-1A4135924773978DB4BA-R196-01 (NotRun; verifies REQ-1A4135924773978DB4BA-R196-01).** Synthetic derived record for R1 stays R1 after supplied R2 newer; mismatched target/profile rejects even equal text. Actual implementation acceptance NotRun.
+
+**Design handoff disposition:** Positive narrow typed fixture design, no actual implementation or live provider/authority.
+
+**Remaining gate:** Explicit approval of exact MODEL-MEDIA-LINEAGE1-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-model/src/media/derivation.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): MODEL-MEDIA-LINEAGE1-fixture. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-1A4135924773978DB4BA-R197-01.** Preserve exact approved role crates/samueldb-model/src/media/derivation.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-1A4135924773978DB4BA-R197-01 (NotRun; verifies REQ-1A4135924773978DB4BA-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-model/src/media/derivation.contract.md membership and scope MODEL-MEDIA-LINEAGE1-fixture with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

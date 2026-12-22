@@ -3,8 +3,8 @@ document_id: "SDB-DOC-88AACE80E4896432161A"
 title: "Contract: crates/samueldb-security/src/policy_fence.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 167
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-security/src/policy_fence.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-88AACE80E4896432161A-R152-01","REQ-88AACE80E4896432161A-R152-02","REQ-88AACE80E4896432161A-R163-01","REQ-88AACE80E4896432161A-R167-01"]
-test_ids: ["TEST-88AACE80E4896432161A-5396811B67","TEST-88AACE80E4896432161A-0DE88809FB","TEST-88AACE80E4896432161A-R152-01","TEST-88AACE80E4896432161A-R152-02","TEST-88AACE80E4896432161A-R163-01","TEST-88AACE80E4896432161A-R167-01"]
+requirement_ids: ["REQ-88AACE80E4896432161A-R152-01","REQ-88AACE80E4896432161A-R152-02","REQ-88AACE80E4896432161A-R163-01","REQ-88AACE80E4896432161A-R167-01","REQ-88AACE80E4896432161A-R193-01","REQ-88AACE80E4896432161A-R196-01","REQ-88AACE80E4896432161A-R197-01"]
+test_ids: ["TEST-88AACE80E4896432161A-5396811B67","TEST-88AACE80E4896432161A-0DE88809FB","TEST-88AACE80E4896432161A-R152-01","TEST-88AACE80E4896432161A-R152-02","TEST-88AACE80E4896432161A-R163-01","TEST-88AACE80E4896432161A-R167-01","TEST-88AACE80E4896432161A-R193-01","TEST-88AACE80E4896432161A-R196-01","TEST-88AACE80E4896432161A-R197-01"]
 referenced_requirement_ids: ["SEC-A01"]
 prior_document_sha256: "9690db1a6043f1ea45ad4bf2385c5c1ba90e0ccb85d244e398c42026e39be711"
 source_revision: "Rev145"
-coverage_status: "R167 Q0 scoped D4 handoff and adjacent design boundaries; actual runtime NotRun"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "b988599954f173c23cd1062aab7bbce255e2b20ff5a57322de31b2d54fc38003"
+prior_msds_document_sha256: "0658f8ec71eb114c91d32a5c8b88457be062bfbf706f26ec8eb575cfb81f23ac"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-88AACE80E4896432161A-0DE88809FB"],"verification":["TEST-88AACE80E4896432161A-0DE88809FB"]}}
-paired_requirement_tests: [{"requirement":"REQ-88AACE80E4896432161A-R152-01","test":"TEST-88AACE80E4896432161A-R152-01","status":"NotRun"},{"requirement":"REQ-88AACE80E4896432161A-R152-02","test":"TEST-88AACE80E4896432161A-R152-02","status":"NotRun"},{"requirement":"REQ-88AACE80E4896432161A-R163-01","test":"TEST-88AACE80E4896432161A-R163-01","status":"NotRun"},{"requirement":"REQ-88AACE80E4896432161A-R167-01","test":"TEST-88AACE80E4896432161A-R167-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-88AACE80E4896432161A-R152-01","test":"TEST-88AACE80E4896432161A-R152-01","status":"NotRun"},{"requirement":"REQ-88AACE80E4896432161A-R152-02","test":"TEST-88AACE80E4896432161A-R152-02","status":"NotRun"},{"requirement":"REQ-88AACE80E4896432161A-R163-01","test":"TEST-88AACE80E4896432161A-R163-01","status":"NotRun"},{"requirement":"REQ-88AACE80E4896432161A-R167-01","test":"TEST-88AACE80E4896432161A-R167-01","status":"NotRun"},{"requirement":"REQ-88AACE80E4896432161A-R193-01","test":"TEST-88AACE80E4896432161A-R193-01","status":"NotRun"},{"requirement":"REQ-88AACE80E4896432161A-R196-01","test":"TEST-88AACE80E4896432161A-R196-01","status":"NotRun"},{"requirement":"REQ-88AACE80E4896432161A-R197-01","test":"TEST-88AACE80E4896432161A-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact general release scope/lease representation and sink resolution protocol; local Q0 scope remains separately governed."}
+r196_review: {"disposition":"SEC1-LOCAL-CUSTODY scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
+approved_design_scopes: ["SEC1-LOCAL-CUSTODY: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-security/src/policy_fence.rs
@@ -219,3 +222,54 @@ Controlling design references: [transaction.contract.md](../../samueldb-transact
 **TEST-88AACE80E4896432161A-R167-01 (NotRun; verifies REQ-88AACE80E4896432161A-R167-01).** NotRun: Schedule deterministic ties in both orders: fence-first no result and detached cleanup once; transfer-first exactly one envelope held by recipient, a new operation denied, and later fence cannot reclaim the previously transferred charge.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+A release candidate is private until current owner scope/incarnation binding, grant and selected projection/recipient agree at the existing publication gate. Revocation after ownership transfer cannot retrospectively reclaim recipient custody; revocation before gate denies new transfer. Publication ambiguity resolves by original intent, not another disclosure.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [permission.contract.md](../../samueldb-extension-api/src/permission.contract.md) · [share_grant.contract.md](share_grant.contract.md).
+
+**REQ-88AACE80E4896432161A-R193-01.** No release of a private candidate under stale authorization after fence-first ordering.
+
+**TEST-88AACE80E4896432161A-R193-01 (NotRun; verifies REQ-88AACE80E4896432161A-R193-01).** Private candidate complete, old grant fenced before transfer; prove no recipient custody, detach cleanup once. If transfer preceded fence, recipient custody exists once and no later transfer allowed.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact general release scope/lease representation and sink resolution protocol; local Q0 scope remains separately governed..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Own exclusive local metadata publication guard and moved transfer proposal. Match instance/tenant + generation, expected next sequence, full basis and separate current positive observed release fact, cancellation/closed; only then checked sequence commit and return private transfer observation. Revoke increments generation, closes on overflow, denies prepared old-generation work. No data bytes or live gate; no owner effect outside state.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [policy_admin.contract.md](policy_admin.contract.md) · [privacy.contract.md](privacy.contract.md) · [share_grant.contract.md](share_grant.contract.md) · [retention.contract.md](retention.contract.md) · [audit.contract.md](audit.contract.md) · [lib.contract.md](lib.contract.md) · [174-auth1-live-revocation-and-publication.md](../../../docs/implementation/174-auth1-live-revocation-and-publication.md) · [172-auth1-permission-and-policy-decision.md](../../../docs/implementation/172-auth1-permission-and-policy-decision.md) · [309-governance-publication-fence-reconciliation.md](../../../docs/implementation/309-governance-publication-fence-reconciliation.md) · [286-p048-signed-audit-records.md](../../../docs/implementation/286-p048-signed-audit-records.md).
+
+**REQ-88AACE80E4896432161A-R196-01.** SEC1 fence MUST order local metadata transfer and revocation under exclusive state; old scope cannot replay or reclaim prior historical observation.
+
+**TEST-88AACE80E4896432161A-R196-01 (NotRun; verifies REQ-88AACE80E4896432161A-R196-01).** SEC1-F: proposal at gen7 sequence1, revoke then apply ⇒ refuse; apply first ⇒ transfer observation once, later revoke does not change it; duplicate sequence rejects; exhausted generation closes new transfers.
+
+**Design handoff disposition:** SEC1-LOCAL-CUSTODY scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-security/src/policy_fence.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): SEC1-LOCAL-CUSTODY. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-88AACE80E4896432161A-R197-01.** Preserve exact approved role crates/samueldb-security/src/policy_fence.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-88AACE80E4896432161A-R197-01 (NotRun; verifies REQ-88AACE80E4896432161A-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-security/src/policy_fence.contract.md membership and scope SEC1-LOCAL-CUSTODY with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3FFD58631CAA36E68AD3"
 title: "Rust contract: crates/samueldb-numeric/src/comparison.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 187
+revision: 5
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/comparison.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3FFD58631CAA36E68AD3-9E73E878F3","REQ-3FFD58631CAA36E68AD3-53D0C7ED15","REQ-3FFD58631CAA36E68AD3-R148-01","REQ-3FFD58631CAA36E68AD3-R148-02","REQ-3FFD58631CAA36E68AD3-R172-01","REQ-3FFD58631CAA36E68AD3-R187-01"]
-test_ids: ["TEST-3FFD58631CAA36E68AD3-2B1D6194EB","TEST-3FFD58631CAA36E68AD3-A7E75369AE","TEST-3FFD58631CAA36E68AD3-D1764D4AC7","TEST-3FFD58631CAA36E68AD3-R148-01","TEST-3FFD58631CAA36E68AD3-R148-02","TEST-3FFD58631CAA36E68AD3-R172-01","TEST-3FFD58631CAA36E68AD3-R187-01"]
+requirement_ids: ["REQ-3FFD58631CAA36E68AD3-9E73E878F3","REQ-3FFD58631CAA36E68AD3-53D0C7ED15","REQ-3FFD58631CAA36E68AD3-R148-01","REQ-3FFD58631CAA36E68AD3-R148-02","REQ-3FFD58631CAA36E68AD3-R172-01","REQ-3FFD58631CAA36E68AD3-R187-01","REQ-3FFD58631CAA36E68AD3-R194-01"]
+test_ids: ["TEST-3FFD58631CAA36E68AD3-2B1D6194EB","TEST-3FFD58631CAA36E68AD3-A7E75369AE","TEST-3FFD58631CAA36E68AD3-D1764D4AC7","TEST-3FFD58631CAA36E68AD3-R148-01","TEST-3FFD58631CAA36E68AD3-R148-02","TEST-3FFD58631CAA36E68AD3-R172-01","TEST-3FFD58631CAA36E68AD3-R187-01","TEST-3FFD58631CAA36E68AD3-R194-01"]
 referenced_requirement_ids: ["F05","F06","F07","F44","P009","P099"]
 prior_document_sha256: "799e8d33b47abd9f2d15674c54503bf154e594f2978210d832e3bdde6bbf03ad"
 source_revision: "Rev145"
-coverage_status: "Q0-ORDER1 proposal; baseline unchanged"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "23f823e1d591ad517bb78de9b41116058cd43985d0a940a17421f65dbc40f171"
-paired_requirement_tests: [{"requirement":"REQ-3FFD58631CAA36E68AD3-R148-01","test":"TEST-3FFD58631CAA36E68AD3-R148-01","status":"NotRun"},{"requirement":"REQ-3FFD58631CAA36E68AD3-R148-02","test":"TEST-3FFD58631CAA36E68AD3-R148-02","status":"NotRun"},{"requirement":"REQ-3FFD58631CAA36E68AD3-R172-01","test":"TEST-3FFD58631CAA36E68AD3-R172-01","status":"NotRun"},{"requirement":"REQ-3FFD58631CAA36E68AD3-R187-01","test":"TEST-3FFD58631CAA36E68AD3-R187-01","status":"NotRun"}]
+prior_msds_document_sha256: "64c77674db6f86e5fd76deac5f7a48d3961c7cac4cb30ea8537674bd4f8f9790"
+paired_requirement_tests: [{"requirement":"REQ-3FFD58631CAA36E68AD3-R148-01","test":"TEST-3FFD58631CAA36E68AD3-R148-01","status":"NotRun"},{"requirement":"REQ-3FFD58631CAA36E68AD3-R148-02","test":"TEST-3FFD58631CAA36E68AD3-R148-02","status":"NotRun"},{"requirement":"REQ-3FFD58631CAA36E68AD3-R172-01","test":"TEST-3FFD58631CAA36E68AD3-R172-01","status":"NotRun"},{"requirement":"REQ-3FFD58631CAA36E68AD3-R187-01","test":"TEST-3FFD58631CAA36E68AD3-R187-01","status":"NotRun"},{"requirement":"REQ-3FFD58631CAA36E68AD3-R194-01","test":"TEST-3FFD58631CAA36E68AD3-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 ---
 
 # Rust contract: crates/samueldb-numeric/src/comparison.rs
@@ -267,3 +268,22 @@ Controlling design references: [07-query-runtime-and-indexes.md](../../../docs/i
 **REQ-3FFD58631CAA36E68AD3-R187-01.** Numeric MUST return exact Integer comparison or refusal, never a rounded tie or guessed order under an insufficient grant.
 
 **TEST-3FFD58631CAA36E68AD3-R187-01 (NotRun; verifies REQ-3FFD58631CAA36E68AD3-R187-01).** O-12: compare -2^128-1, -2^128, 2^128, 2^128+1; equal-prefix positive limbs require exact inspection. Deny needed comparison work and assert no comparison relation.
+
+
+## Revision 194 — Scoped design closure
+
+Three mutually exclusive, separately proposed native mathematical cells: RND-Q1 (private quotient decision), CRAT-LOCAL1 (Numeric-local exact complex rational), IRAT-LOCAL1 (Numeric-local finite rational intervals). No public extension of Types, Query, SDL, SQL, CV1, AP1, persistent storage or default G1-V. Reuse existing private canonical BigInt/BigRational and resource/error-owned types; no foreign FFI, no new file, dependency, provider, code string or wire tag. Owner approval is required for each candidate. Build/runtime NotRun.
+
+Compare borrowed canonical magnitudes for RND-Q1 exact r<d and r versus d−r; comparisons are fallible and check the work hold before significant limbs. CRAT-LOCAL1 exact equality compares canonical component values independently, properly distinguishing an uninspected component and proved inequality. IRAT-LOCAL1 exact endpoint order uses existing scalar Rational compare, never float or byte order. Every returned Ordering is an exact proved result; cancellation or resource refusal never maps to Equal. No mathematical order for Pair/Interval carriers, no new exported comparator or tie-break based on source identity.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [bigint.contract.md](bigint.contract.md) · [bigrational.contract.md](bigrational.contract.md) · [rounding.contract.md](rounding.contract.md) · [complex.contract.md](complex.contract.md) · [interval.contract.md](interval.contract.md).
+
+**REQ-3FFD58631CAA36E68AD3-R194-01.** All candidate ordering/equality MUST rely on completed existing exact scalar comparisons; refused work cannot produce a scalar or composite equality.
+
+**TEST-3FFD58631CAA36E68AD3-R194-01 (NotRun; verifies REQ-3FFD58631CAA36E68AD3-R194-01).** Use rationals (2^128+1)/3 and 2^128/3 to distinguish exact endpoint order independently of host Float; injected work refusal before decisive comparison produces no ordering or extrema. Complex inequality may short-circuit a proved unequal first component only.
+
+**Design handoff disposition:** D4 candidate within exact named Numeric-local scope; owner approval pending.
+
+**Remaining gate:** Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

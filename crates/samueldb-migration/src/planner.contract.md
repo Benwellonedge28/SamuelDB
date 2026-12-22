@@ -3,8 +3,8 @@ document_id: "SDB-DOC-24C513A775F7CE6AE9B7"
 title: "Rust contract: crates/samueldb-migration/src/planner.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-migration/src/planner.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/migration.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-24C513A775F7CE6AE9B7-9E73E878F3","REQ-24C513A775F7CE6AE9B7-53D0C7ED15","REQ-24C513A775F7CE6AE9B7-R154-01","REQ-24C513A775F7CE6AE9B7-R154-02"]
-test_ids: ["TEST-24C513A775F7CE6AE9B7-2B1D6194EB","TEST-24C513A775F7CE6AE9B7-6637840178","TEST-24C513A775F7CE6AE9B7-EB5F2AB0C0","TEST-24C513A775F7CE6AE9B7-R154-01","TEST-24C513A775F7CE6AE9B7-R154-02"]
+requirement_ids: ["REQ-24C513A775F7CE6AE9B7-9E73E878F3","REQ-24C513A775F7CE6AE9B7-53D0C7ED15","REQ-24C513A775F7CE6AE9B7-R154-01","REQ-24C513A775F7CE6AE9B7-R154-02","REQ-24C513A775F7CE6AE9B7-R193-01","REQ-24C513A775F7CE6AE9B7-R195-01","REQ-24C513A775F7CE6AE9B7-R196-01"]
+test_ids: ["TEST-24C513A775F7CE6AE9B7-2B1D6194EB","TEST-24C513A775F7CE6AE9B7-6637840178","TEST-24C513A775F7CE6AE9B7-EB5F2AB0C0","TEST-24C513A775F7CE6AE9B7-R154-01","TEST-24C513A775F7CE6AE9B7-R154-02","TEST-24C513A775F7CE6AE9B7-R193-01","TEST-24C513A775F7CE6AE9B7-R195-01","TEST-24C513A775F7CE6AE9B7-R196-01"]
 referenced_requirement_ids: ["F15","F27","F58","F61","F64","P060"]
 prior_document_sha256: "138c18814b9c39a4c07649eb95a186706d586269ec5a6faacf526f68d80d9611"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "2a5bd470f9d9462a00e55e68e68d80086da109bca186f674dd9e5d22f912bf50"
+prior_msds_document_sha256: "db81f539d0f524387e4b4a158106aeda28bd1b92de56b41a3f6a8e064182fa34"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-24C513A775F7CE6AE9B7-9E73E878F3","REQ-24C513A775F7CE6AE9B7-53D0C7ED15"],"dependency":["TEST-24C513A775F7CE6AE9B7-EB5F2AB0C0"],"verification":["TEST-24C513A775F7CE6AE9B7-EB5F2AB0C0"]}}
-paired_requirement_tests: [{"requirement":"REQ-24C513A775F7CE6AE9B7-R154-01","test":"TEST-24C513A775F7CE6AE9B7-R154-01","status":"NotRun"},{"requirement":"REQ-24C513A775F7CE6AE9B7-R154-02","test":"TEST-24C513A775F7CE6AE9B7-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-24C513A775F7CE6AE9B7-R154-01","test":"TEST-24C513A775F7CE6AE9B7-R154-01","status":"NotRun"},{"requirement":"REQ-24C513A775F7CE6AE9B7-R154-02","test":"TEST-24C513A775F7CE6AE9B7-R154-02","status":"NotRun"},{"requirement":"REQ-24C513A775F7CE6AE9B7-R193-01","test":"TEST-24C513A775F7CE6AE9B7-R193-01","status":"NotRun"},{"requirement":"REQ-24C513A775F7CE6AE9B7-R195-01","test":"TEST-24C513A775F7CE6AE9B7-R195-01","status":"NotRun"},{"requirement":"REQ-24C513A775F7CE6AE9B7-R196-01","test":"TEST-24C513A775F7CE6AE9B7-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact qualified source/target mapping registry, selected migration mode and fenced publication/recovery profile still require closure."}
+r195_review: {"disposition":"Scoped positive pure mapping/merge design candidate; no writer","remaining_gate":"Exact pure synthetic mapping/merge design candidate pending scope approval; no actual import, target mutation, branch publication, rollback, archive or operational provider."}
+approved_design_scopes: ["MIG-PLAN-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-migration/src/planner.rs
@@ -224,3 +227,54 @@ Planning is inert, not cutover admission or irreversible-operation approval.
 **Open before D4:** Coverage oracle and rollback preflight evidence remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Plan output is a versioned private proposal containing exact source/target identities, approved mapping obligations, required staged members and independently named prerequisite evidence. Preconditions are monotone for one plan identity: replacing source, capability or mapping invalidates it. Plan generation cannot acquire a target writer; only owner revalidation of a fully approved immutable plan allows subsequent execution.
+
+Controlling design references: [migration.md](../../../docs/implementation/crates/migration.md) · [11-backup-migration-ops.md](../../../docs/implementation/11-backup-migration-ops.md) · [mapping_plan.contract.md](mapping_plan.contract.md) · [executor.contract.md](executor.contract.md).
+
+**REQ-24C513A775F7CE6AE9B7-R193-01.** Planner MUST build a complete prerequisite inventory bound to one exact plan and refuse to rebind it silently after a target or mapping change.
+
+**TEST-24C513A775F7CE6AE9B7-R193-01 (NotRun; verifies REQ-24C513A775F7CE6AE9B7-R193-01).** Generate plan P for target generation 4 with required codec C. Remove C or recreate target at generation 5 before Apply. Both changes require a newly qualified plan; no writer acquisition and no reuse merely because target name stayed unchanged.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Exact qualified source/target mapping registry, selected migration mode and fenced publication/recovery profile still require closure..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Capture original immutable source fixture rows, exact source/target schema/generation context, admitted mapping and mode. Validate row IDs strictly increasing unique, flat row-major value slot count checked N*F exactly. Prepare plan N rows and target N*F slots, exact retained owner/plan context, not later same-byte source. Zero rows valid only with complete closed inventory; check host conversions. No writer acquisition or cutover; require moved preheld output with measured capacity at least needed before transforming. Debit each bounded observation; insufficient work/capacity refuses, no rebind, auto grant or partial plan.
+
+Controlling design references: [migration.md](../../../docs/implementation/crates/migration.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [11-backup-migration-ops.md](../../../docs/implementation/11-backup-migration-ops.md) · [mapping_plan.contract.md](mapping_plan.contract.md) · [migration.contract.md](migration.contract.md).
+
+**REQ-24C513A775F7CE6AE9B7-R195-01.** Planner MUST bind exact original source, mapping and complete row/value requirements before staging.
+
+**TEST-24C513A775F7CE6AE9B7-R195-01 (NotRun; verifies REQ-24C513A775F7CE6AE9B7-R195-01).** MP-04: 3 rows×2 fields needs6 slots; source with5 invalid, output capacity5 refusal, later same-value generation cannot use old plan. NotRun.
+
+**Design handoff disposition:** Scoped positive pure mapping/merge design candidate; no writer.
+
+**Remaining gate:** Exact pure synthetic mapping/merge design candidate pending scope approval; no actual import, target mutation, branch publication, rollback, archive or operational provider..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-migration/src/planner.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): MIG-PLAN-V1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [migration.md](../../../docs/implementation/crates/migration.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-24C513A775F7CE6AE9B7-R196-01.** Preserve exact approved role crates/samueldb-migration/src/planner.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-24C513A775F7CE6AE9B7-R196-01 (NotRun; verifies REQ-24C513A775F7CE6AE9B7-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-migration/src/planner.contract.md membership and scope MIG-PLAN-V1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

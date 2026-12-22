@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BC8F8128E8C2E3C1657A"
 title: "Rust contract: tests/integration/numeric_roundtrip.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 160
+revision: 8
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/numeric_roundtrip.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-BC8F8128E8C2E3C1657A-9E73E878F3","REQ-BC8F8128E8C2E3C1657A-53D0C7ED15","REQ-BC8F8128E8C2E3C1657A-R148-01","REQ-BC8F8128E8C2E3C1657A-R148-02","REQ-BC8F8128E8C2E3C1657A-R155-01","REQ-BC8F8128E8C2E3C1657A-R158-01","REQ-BC8F8128E8C2E3C1657A-R160-01"]
-test_ids: ["TEST-BC8F8128E8C2E3C1657A-2B1D6194EB","TEST-BC8F8128E8C2E3C1657A-1865E8E7DD","TEST-BC8F8128E8C2E3C1657A-7D0995E982","TEST-BC8F8128E8C2E3C1657A-R148-01","TEST-BC8F8128E8C2E3C1657A-R148-02","TEST-BC8F8128E8C2E3C1657A-R155-01","TEST-BC8F8128E8C2E3C1657A-R158-01","TEST-BC8F8128E8C2E3C1657A-R160-01"]
+requirement_ids: ["REQ-BC8F8128E8C2E3C1657A-9E73E878F3","REQ-BC8F8128E8C2E3C1657A-53D0C7ED15","REQ-BC8F8128E8C2E3C1657A-R148-01","REQ-BC8F8128E8C2E3C1657A-R148-02","REQ-BC8F8128E8C2E3C1657A-R155-01","REQ-BC8F8128E8C2E3C1657A-R158-01","REQ-BC8F8128E8C2E3C1657A-R160-01","REQ-BC8F8128E8C2E3C1657A-R193-01","REQ-BC8F8128E8C2E3C1657A-R194-01","REQ-BC8F8128E8C2E3C1657A-R195-01"]
+test_ids: ["TEST-BC8F8128E8C2E3C1657A-2B1D6194EB","TEST-BC8F8128E8C2E3C1657A-1865E8E7DD","TEST-BC8F8128E8C2E3C1657A-7D0995E982","TEST-BC8F8128E8C2E3C1657A-R148-01","TEST-BC8F8128E8C2E3C1657A-R148-02","TEST-BC8F8128E8C2E3C1657A-R155-01","TEST-BC8F8128E8C2E3C1657A-R158-01","TEST-BC8F8128E8C2E3C1657A-R160-01","TEST-BC8F8128E8C2E3C1657A-R193-01","TEST-BC8F8128E8C2E3C1657A-R194-01","TEST-BC8F8128E8C2E3C1657A-R195-01"]
 referenced_requirement_ids: ["F05","F06","F07","F08","F61","P099"]
 prior_document_sha256: "57e2674435d35ec8f4e35c0aa2ff04d35561372255d2805c8967eb435c95b298"
 source_revision: "Rev145"
-coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "a62a1b529c417de29e21b84669687dbeb42ccaf171b687a944ded47c1a85117e"
-paired_requirement_tests: [{"requirement":"REQ-BC8F8128E8C2E3C1657A-R148-01","test":"TEST-BC8F8128E8C2E3C1657A-R148-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R148-02","test":"TEST-BC8F8128E8C2E3C1657A-R148-02","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R155-01","test":"TEST-BC8F8128E8C2E3C1657A-R155-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R158-01","test":"TEST-BC8F8128E8C2E3C1657A-R158-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R160-01","test":"TEST-BC8F8128E8C2E3C1657A-R160-01","status":"NotRun"}]
+prior_msds_document_sha256: "493aa456304050b215bfd565cb509a1f7b7a6819b517044f8dc49cb607566928"
+paired_requirement_tests: [{"requirement":"REQ-BC8F8128E8C2E3C1657A-R148-01","test":"TEST-BC8F8128E8C2E3C1657A-R148-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R148-02","test":"TEST-BC8F8128E8C2E3C1657A-R148-02","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R155-01","test":"TEST-BC8F8128E8C2E3C1657A-R155-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R158-01","test":"TEST-BC8F8128E8C2E3C1657A-R158-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R160-01","test":"TEST-BC8F8128E8C2E3C1657A-R160-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R193-01","test":"TEST-BC8F8128E8C2E3C1657A-R193-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R194-01","test":"TEST-BC8F8128E8C2E3C1657A-R194-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R195-01","test":"TEST-BC8F8128E8C2E3C1657A-R195-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Selected exact numeric and codec profile; wider driver/scale guarantees separately qualified."}
+r194_review: {"disposition":"D4 scoped documentary handoff for inherited G1-V CV1 verification only; runtime NotRun","remaining_gate":"Broader roles remain outside this scoped D4: Rounded floating, extended numerics, unqualified codecs/carriers, transport/scale or durable state claims. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute."}
+approved_design_scopes: ["G1-V CV1 verification: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: tests/integration/numeric_roundtrip.rs
@@ -263,3 +266,54 @@ Controlling design references: [67-g2-durable-golden-vectors.md](../../docs/impl
 **TEST-BC8F8128E8C2E3C1657A-R160-01 (NotRun; verifies REQ-BC8F8128E8C2E3C1657A-R160-01).** NotRun: mode3 valid 9007199254740993 and normalized 12.3 row roundtrip under checked descriptor; malformed alternate Decimal frame rejected, digest match alone never marks durable commit.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Preserve typed magnitude path and selected descriptor metadata; compare independent digit tuples rather than renderer roundtrip only. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [88-g1v-acceptance-and-release-order.md](../../docs/implementation/88-g1v-acceptance-and-release-order.md) · [F05.md](../../docs/implementation/features/F05.md) · [F06.md](../../docs/implementation/features/F06.md) · [F07.md](../../docs/implementation/features/F07.md) · [F08.md](../../docs/implementation/features/F08.md) · [F61.md](../../docs/implementation/features/F61.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md).
+
+**REQ-BC8F8128E8C2E3C1657A-R193-01.** Wide integers and exact rationals MUST not narrow silently across encoding and consumer boundaries.
+
+**TEST-BC8F8128E8C2E3C1657A-R193-01 (NotRun; verifies REQ-BC8F8128E8C2E3C1657A-R193-01).** Use signed Integer -9007199254740993, Rational 1/3, and Decimal 1.25; compare exact digit and rational component oracle after roundtrip. A rejected conversion must produce no substitute approximation; declared scale metadata checked separately from canonical value. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Selected exact numeric and codec profile; wider driver/scale guarantees separately qualified..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+Select g1-v exact-only test branch. Pin independent table N01–N09 from Doc88 and strict CV1 grammar. Assert exact bytes and full consumption independently of serialization roundtrip; no host floating arithmetic, no external digest, no live database needed to evaluate codec. Optional N10 rounding must be explicitly observed Unsupported, not passed. Keep R160 durable numeric branch separate and distinct. Existing package target is samueldb-example-embedded, explicit integration name numeric_roundtrip, manifest-relative ../../tests/integration/numeric_roundtrip.rs. No new member, target or direct edge is introduced: reuse the exact per-feature graph in the root and host manifest, the existing verification-only dev dependencies testkit and encoding, zero build edges, no default/all-features. In this target only the named case branch is selected under its corresponding already approved profile; unrelated optional cases remain excluded or explicitly Unsupported as their controlling contracts require. Public owner API is the exercised entry; never private owner state mutation. Capture expected and observed evidence separately, record actual source/lock/target/config/feature hashes and exact graph before any future run. Missing observation is incomplete, not pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-testkit/Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [88-g1v-acceptance-and-release-order.md](../../docs/implementation/88-g1v-acceptance-and-release-order.md) · [87-g1v-resources-errors-and-cv1.md](../../docs/implementation/87-g1v-resources-errors-and-cv1.md) · [decoder.contract.md](../../crates/samueldb-encoding/src/decoder.contract.md).
+
+**REQ-BC8F8128E8C2E3C1657A-R194-01.** The selected numeric test MUST reject alternate canonical spellings and ensure exact accepted mathematical values and consumed byte extents match the frozen independent table.
+
+**TEST-BC8F8128E8C2E3C1657A-R194-01 (NotRun; verifies REQ-BC8F8128E8C2E3C1657A-R194-01).** NotRun: N01 integer zero expected hex 030100 including ASCII -0 and rejection of Unicode-minus; N03 wide integer 1361129467683753853853498429727072845947 expected 031201040000000000000000000000000000007b; N04 Decimal 12.30 expected 04080302017b03020201; N06 Rational 1/3 expected 05080302010103020103; run all remaining N02,N05,N07,N08,N09 per Doc88. N10 HalfEven 2.5 unsupported. Add canonical length with proven missing extent versus existing extent with denied body grant; reflect invalid versus resource refusal independently. Trace no fallback and no partial allocation leak.
+
+**Design handoff disposition:** D4 scoped documentary handoff for inherited G1-V CV1 verification only; runtime NotRun.
+
+**Remaining gate:** Broader roles remain outside this scoped D4: Rounded floating, extended numerics, unqualified codecs/carriers, transport/scale or durable state claims. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion tests/integration/numeric_roundtrip.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): G1-V CV1 verification. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-BC8F8128E8C2E3C1657A-R195-01.** Preserve the approved role boundary for G1-V CV1 verification; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-BC8F8128E8C2E3C1657A-R195-01 (NotRun; verifies REQ-BC8F8128E8C2E3C1657A-R195-01).** RV195-APPROVAL-numeric_roundtrip.contract.md: verify this exact role against Rev194 scope membership G1-V CV1 verification; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E22625927DBA5AAD2255"
 title: "EXTRACT1: bound result envelope and exact coordinates"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 196
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/160-extract1-result-envelope-and-coordinates"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: []
+requirement_ids: ["REQ-E22625927DBA5AAD2255-R196-01"]
+test_ids: ["TEST-E22625927DBA5AAD2255-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "4f730880d0dfca1e83327e6d1198356bb676982918a236c42df0ed1e0cb17e56"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "80fe99c983c223a43fdda353894a75828bbd70a6edcceff36df10997d689bac1"
+prior_msds_document_sha256: "d204171969205a196ba43bcec84dfcf2d9b46a62834aa7161a5179f356c75209"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
+paired_requirement_tests: [{"requirement":"REQ-E22625927DBA5AAD2255-R196-01","test":"TEST-E22625927DBA5AAD2255-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"Positive narrow typed fixture design, no actual implementation or live provider/authority","remaining_gate":"Explicit approval of exact MODEL-MEDIA-LINEAGE1-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified."}
 ---
 
 # EXTRACT1: bound result envelope and exact coordinates
@@ -106,3 +108,24 @@ Open evidence-location review: interface, requirements, dependency, failure, ver
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 196 — Candidate design closure
+
+MODEL-MEDIA-LINEAGE1-fixture: This positive reference cell accepts an explicitly constructed finite synthetic immutable typed fixture, already selected eligible fields/objects/coordinates in that fixed fixture scope. It is not a mock EnginePort or fabricated live database proof. Input is an owned/bounded private fixture and its typed descriptor plus exact immutable identity basis, predeclared allowed field-use/operation and finite work/retention grant. Only fixtures whose complete input extent is present in the supplied object can qualify; no arbitrary provider callback, cursor, network, storage, database pin, real authorization token or inferred data coverage. Synthetic fixture permission descriptor is checked before evaluation and output; no public live result, ledger/receipt or current policy claim. Preserve exact typed Value/Presence/comparator roles under original Types/model ownership; borrow immutable input, stage private output and account fallible scratch, comparison limb work, owned result copies and measured logical retained capacity before admission. Check counts/products before host conversion, no semantic precision/size cap. Cancel or inconsistent fixture/failed grant returns error with no partial artifact; dispose scratch independently, immutable input unchanged. On complete result transfer to fixture caller via existing fallible owned return path only, not Core database result release. Live engine selection, actual provider verification/final fence and runtime remain separate. No new source path/manifest or test execution.
+
+Positive bounded validation of complete supplied synthetic derivation/extraction record descriptor, matching fixed asset+revision and supplied immutable text representation identity/version, scoped source selector and exact processor/config/attempt profile identity as inert fixture fields; no worker authentication/content digest validation, scheduling or publish. Narrow OCR single synthetic image/page: source raster dimensions positive exact integers, declared orientation/profile match; supplied text valid UTF-8 literal-utf8-v1, compute exact Unicode scalar count by checked iteration. Each segment has distinct consecutive ordinal (canonical zero or one base only if registered; for fixture choose explicitly declared one-based), nonempty text span [lo,hi) in exact scalar count, one half-open integer page region strictly positive extent inside same named page. Validate all bounds before conversion; boxes may overlap, keep ordinal order, no spatial sorting. Coverage one explicitly selected page status Observed/Unreadable/Unsupported; no inference of content absence or authenticity from zero segments; if page not Observed no candidate segment claims observed text for that page. Optional confidence typed exact Rational in closed [0,1] with explicit calibration descriptor; unknown absent, no auto acceptance. Keep supplied digest as opaque metadata, no verification claim; machine-unreviewed marker only, never published/reviewed. Return immutable validated logical record fixture or typed refusal. Derivation output references original immutable source, not newer revision. Review helper separate inert transition sequence: supplied exact prior review identity+source+selector+generation and candidate proposed state, validate source/identity and known transition shape only; no CAS/publication/fence, authority or confidence inference. For first positive fixture Proposed→Accepted or Proposed→Rejected candidate; Accepted→Retracted candidate only if same source/decision basis; no rewrite or approval effect.
+
+Select separate default-off model-media-lineage1-fixture native library branch only. Preserve existing exact qualified G1-V Model library 13 roles plus 73 transitive owner roles, add only media/asset.rs, media/revision.rs, media/selector.rs, media/mod.rs, media/derivation.rs, media/extraction_result.rs, media/review.rs. Model normal edges types/schema/catalog/core/error unchanged. No extra external/build/dev dependency, provider, host, test target or feature union. Exact selected source list recorded in scope inventory; actual graph NotRun.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../crates/samueldb-model/Cargo.toml.contract.md) · [asset.contract.md](../../crates/samueldb-model/src/media/asset.contract.md) · [revision.contract.md](../../crates/samueldb-model/src/media/revision.contract.md) · [selector.contract.md](../../crates/samueldb-model/src/media/selector.contract.md) · [mod.contract.md](../../crates/samueldb-model/src/media/mod.contract.md) · [derivation.contract.md](../../crates/samueldb-model/src/media/derivation.contract.md) · [extraction_result.contract.md](../../crates/samueldb-model/src/media/extraction_result.contract.md) · [review.contract.md](../../crates/samueldb-model/src/media/review.contract.md) · [155-multimodal-selectors-and-derived-lineage.md](155-multimodal-selectors-and-derived-lineage.md) · [301-p094-multimodal-review.md](301-p094-multimodal-review.md).
+
+**REQ-E22625927DBA5AAD2255-R196-01.** The selected MODEL-MEDIA-LINEAGE1-fixture fixture operation MUST evaluate exact complete supplied typed data and preserve the stated ownership and output boundary.
+
+**TEST-E22625927DBA5AAD2255-R196-01 (NotRun; verifies REQ-E22625927DBA5AAD2255-R196-01).** Synthetic page P size10×10, text "éa" has 2 Unicode scalars (3 UTF-8 bytes), segment ordinal1 text [0,1), box [1,3)×[2,4) valid. Span [0,3) invalid; mismatched revision refuses, absent confidence retained. Review Accepted candidate of R1 cannot retarget R2; retract candidate references prior R1 decision only. Governing acceptance checks complete reference output, resource and malformed input refusal; actual execution NotRun.
+
+**Design handoff disposition:** Positive narrow typed fixture design, no actual implementation or live provider/authority.
+
+**Remaining gate:** Explicit approval of exact MODEL-MEDIA-LINEAGE1-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

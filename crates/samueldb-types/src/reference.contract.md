@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8F71E83917E2DB581A1F"
 title: "Rust contract: crates/samueldb-types/src/reference.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 165
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/reference.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8F71E83917E2DB581A1F-813FFB0E44","REQ-8F71E83917E2DB581A1F-6D2BA34116","REQ-8F71E83917E2DB581A1F-R148-01","REQ-8F71E83917E2DB581A1F-R148-02","REQ-8F71E83917E2DB581A1F-R165-01"]
-test_ids: ["TEST-8F71E83917E2DB581A1F-A2E94225D0","TEST-8F71E83917E2DB581A1F-1559B87472","TEST-8F71E83917E2DB581A1F-988B5DEC8E","TEST-8F71E83917E2DB581A1F-R148-01","TEST-8F71E83917E2DB581A1F-R148-02","TEST-8F71E83917E2DB581A1F-R165-01"]
+requirement_ids: ["REQ-8F71E83917E2DB581A1F-813FFB0E44","REQ-8F71E83917E2DB581A1F-6D2BA34116","REQ-8F71E83917E2DB581A1F-R148-01","REQ-8F71E83917E2DB581A1F-R148-02","REQ-8F71E83917E2DB581A1F-R165-01","REQ-8F71E83917E2DB581A1F-R193-01","REQ-8F71E83917E2DB581A1F-R196-01","REQ-8F71E83917E2DB581A1F-R197-01"]
+test_ids: ["TEST-8F71E83917E2DB581A1F-A2E94225D0","TEST-8F71E83917E2DB581A1F-1559B87472","TEST-8F71E83917E2DB581A1F-988B5DEC8E","TEST-8F71E83917E2DB581A1F-R148-01","TEST-8F71E83917E2DB581A1F-R148-02","TEST-8F71E83917E2DB581A1F-R165-01","TEST-8F71E83917E2DB581A1F-R193-01","TEST-8F71E83917E2DB581A1F-R196-01","TEST-8F71E83917E2DB581A1F-R197-01"]
 referenced_requirement_ids: ["F08","F43","F68","P099"]
 prior_document_sha256: "e9cc016abdbcfab6e2485e41fbd13859a4df17713643d49d2ceb6d89471b7380"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "ada81130aabf175315a180b0bbcef95ba85940084f4c65e027ecac531fbffa80"
-paired_requirement_tests: [{"requirement":"REQ-8F71E83917E2DB581A1F-R148-01","test":"TEST-8F71E83917E2DB581A1F-R148-01","status":"NotRun"},{"requirement":"REQ-8F71E83917E2DB581A1F-R148-02","test":"TEST-8F71E83917E2DB581A1F-R148-02","status":"NotRun"},{"requirement":"REQ-8F71E83917E2DB581A1F-R165-01","test":"TEST-8F71E83917E2DB581A1F-R165-01","status":"NotRun"}]
+prior_msds_document_sha256: "3451d6c7faee0f48291cb2f9d8096a70d906b181d817fc40c60fdd6824ee94bf"
+paired_requirement_tests: [{"requirement":"REQ-8F71E83917E2DB581A1F-R148-01","test":"TEST-8F71E83917E2DB581A1F-R148-01","status":"NotRun"},{"requirement":"REQ-8F71E83917E2DB581A1F-R148-02","test":"TEST-8F71E83917E2DB581A1F-R148-02","status":"NotRun"},{"requirement":"REQ-8F71E83917E2DB581A1F-R165-01","test":"TEST-8F71E83917E2DB581A1F-R165-01","status":"NotRun"},{"requirement":"REQ-8F71E83917E2DB581A1F-R193-01","test":"TEST-8F71E83917E2DB581A1F-R193-01","status":"NotRun"},{"requirement":"REQ-8F71E83917E2DB581A1F-R196-01","test":"TEST-8F71E83917E2DB581A1F-R196-01","status":"NotRun"},{"requirement":"REQ-8F71E83917E2DB581A1F-R197-01","test":"TEST-8F71E83917E2DB581A1F-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Select domain/identity representation and equality/owner-resolution interface; opaque display remains non-authorizing."}
+r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
+approved_design_scopes: ["REF-CARRIER1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-types/src/reference.rs
@@ -226,3 +229,56 @@ Controlling design references: [98-sql0-binding-and-exact-predicates.md](../../.
 **TEST-8F71E83917E2DB581A1F-R165-01 (NotRun; verifies REQ-8F71E83917E2DB581A1F-R165-01).** NotRun: Supply an opaque reference and equal textual display for a scalar text slot; reject foreign reference or unsupported type before any owner read, while a true text value remains text only.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Represent an opaque typed reference as an identity with explicit target domain and originating context/version. Structural identity is not existence, resolution, authorization or equality with text; any comparison/resolution semantic comes from a named qualified owner. Keep absent identity and explicit invalid identity distinct; retain provenance without escalating access to the referred object.
+
+Controlling design references: [types.md](../../../docs/implementation/crates/types.md) · [107-sdl-universal-ir-and-authority.md](../../../docs/implementation/107-sdl-universal-ir-and-authority.md) · [87-g1v-resources-errors-and-cv1.md](../../../docs/implementation/87-g1v-resources-errors-and-cv1.md).
+
+**REQ-8F71E83917E2DB581A1F-R193-01.** A reference MUST preserve its domain and origin independently of display identity and require owner evidence before claiming resolved target semantics.
+
+**TEST-8F71E83917E2DB581A1F-R193-01 (NotRun; verifies REQ-8F71E83917E2DB581A1F-R193-01).** References under two separately qualified target domains use raw identity 9 yet must not be silently unified. Matching Text("9") does not authorize conversion or lookup; absent origin evidence produces unsupported/refusal. No owner read through this type constructor.
+
+**Design handoff disposition:** Substantive design amendment; scoped D4 pending.
+
+**Remaining qualification gate:** Select domain/identity representation and equality/owner-resolution interface; opaque display remains non-authorizing..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+REF-CARRIER1 proposes selector types-ref-carrier1. Private bound LogicalReference fixture carrier: exact tuple scope/tenant/store-incarnation/origin-descriptor+edition/target-class/target-ID, opaque nonzero 16-byte fixture identities, independently admitted complete local registration binding. No pointer/address or implied target existence. Construct validate presence, nonzero representation and exact scope/class/edition; private immutable inline metadata copy. SameIdentity under admitted compatible scope/class/edition compares exact tenant/incarnation/target coordinate; return structural bool, not resolved semantic equality. Foreign scope/incarnation refuses, distinct target IDs compare false. Borrowed accessor returns exact typed coordinates only under current admitted purpose. No dereference, graph traversal, foreign constraint/dangling policy, public codec or Text conversion. Positive construction/copy/identity only.
+
+Independent default-off Types local cell selects g1-v baseline nine roles lib,optional,record,scalar,type_descriptor,type_id,type_version,validation,value plus exact named one leaf. No DOC1-TYPED or collection-local1 selector co-selection, no public Value variant. Types→Core,Numeric,Registry,Error; Core→Error,Resource,Registry; Registry→Error,Resource; Numeric→Resource,Error; Resource→Error; Error→none; inherited 46 roles, Types10=56 exact source roles. Native existing x86_64-unknown-linux-gnu edition2021 lib, no dev/build/proc-macro/external/target additions. Independently admitted immutable local synthetic fixture source/registration via Core/Registry; no live registry or public format. Existing original Resource grant via Core reexport, checked measured fallible backing and charged owned copy; scope/profile/stop/current grant before inspection, final complete local transfer recheck. Keep source unchanged, cleanup before refund, unresolved custody retained. No unsafe or mathematical cap; runtime and actual graph NotRun.
+
+Controlling design references: [types.md](../../../docs/implementation/crates/types.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md) · [type_descriptor.contract.md](type_descriptor.contract.md) · [472-r141-universal-data-type-catalog-and-contracts.md](../../../docs/implementation/472-r141-universal-data-type-catalog-and-contracts.md).
+
+**REQ-8F71E83917E2DB581A1F-R196-01.** REF-CARRIER1 MUST create and compare exact bound structural reference identity without resolving target.
+
+**TEST-8F71E83917E2DB581A1F-R196-01 (NotRun; verifies REQ-8F71E83917E2DB581A1F-R196-01).** RT01 same fixture scope/class/edition and target9 same identity, target10 false; foreign tenant/incarnation refused before target access, missing origin refuses. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate private exact fixture scope; owner approval pending.
+
+**Remaining gate:** Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-types/src/reference.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): REF-CARRIER1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [types.md](../../../docs/implementation/crates/types.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-8F71E83917E2DB581A1F-R197-01.** Preserve exact approved role crates/samueldb-types/src/reference.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-8F71E83917E2DB581A1F-R197-01 (NotRun; verifies REQ-8F71E83917E2DB581A1F-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-types/src/reference.contract.md membership and scope REF-CARRIER1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

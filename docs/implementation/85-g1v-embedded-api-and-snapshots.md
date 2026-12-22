@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1AE5BDB94BAE7F1A1451"
 title: "G1-V embedded reference API and snapshot behavior"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 157
+revision: 6
+package_revision: 194
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/85-g1v-embedded-api-and-snapshots"
@@ -15,16 +15,17 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1AE5BDB94BAE7F1A1451-R149-01","REQ-1AE5BDB94BAE7F1A1451-R149-02","REQ-1AE5BDB94BAE7F1A1451-R155-01","REQ-1AE5BDB94BAE7F1A1451-R156-01","REQ-1AE5BDB94BAE7F1A1451-R157-01"]
-test_ids: ["TEST-1AE5BDB94BAE7F1A1451-R149-01","TEST-1AE5BDB94BAE7F1A1451-R149-02","TEST-1AE5BDB94BAE7F1A1451-R155-01","TEST-1AE5BDB94BAE7F1A1451-R156-01","TEST-1AE5BDB94BAE7F1A1451-R157-01"]
+requirement_ids: ["REQ-1AE5BDB94BAE7F1A1451-R149-01","REQ-1AE5BDB94BAE7F1A1451-R149-02","REQ-1AE5BDB94BAE7F1A1451-R155-01","REQ-1AE5BDB94BAE7F1A1451-R156-01","REQ-1AE5BDB94BAE7F1A1451-R157-01","REQ-1AE5BDB94BAE7F1A1451-R194-01"]
+test_ids: ["TEST-1AE5BDB94BAE7F1A1451-R149-01","TEST-1AE5BDB94BAE7F1A1451-R149-02","TEST-1AE5BDB94BAE7F1A1451-R155-01","TEST-1AE5BDB94BAE7F1A1451-R156-01","TEST-1AE5BDB94BAE7F1A1451-R157-01","TEST-1AE5BDB94BAE7F1A1451-R194-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "68eb73f2236eb4dcd9929ea8576e8169c48ff2b8d36bb9c949ca3af7335cb4ba"
 source_revision: "Rev145"
-coverage_status: "R157 G1-V scoped semantic reconciliation; D4 disposition separately recorded"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "4737523b0bd99ea5743a307d897f0b8195e2a133998d3bb1db66adf9cf98c89f"
-paired_requirement_tests: [{"requirement":"REQ-1AE5BDB94BAE7F1A1451-R149-01","test":"TEST-1AE5BDB94BAE7F1A1451-R149-01","status":"NotRun"},{"requirement":"REQ-1AE5BDB94BAE7F1A1451-R149-02","test":"TEST-1AE5BDB94BAE7F1A1451-R149-02","status":"NotRun"},{"requirement":"REQ-1AE5BDB94BAE7F1A1451-R155-01","test":"TEST-1AE5BDB94BAE7F1A1451-R155-01","status":"NotRun"},{"requirement":"REQ-1AE5BDB94BAE7F1A1451-R156-01","test":"TEST-1AE5BDB94BAE7F1A1451-R156-01","status":"NotRun"},{"requirement":"REQ-1AE5BDB94BAE7F1A1451-R157-01","test":"TEST-1AE5BDB94BAE7F1A1451-R157-01","status":"NotRun"}]
+prior_msds_document_sha256: "53f48225fd1b7d73be5bc9662f112dde52f682a5e32c1418b434b405e06fa9fc"
+paired_requirement_tests: [{"requirement":"REQ-1AE5BDB94BAE7F1A1451-R149-01","test":"TEST-1AE5BDB94BAE7F1A1451-R149-01","status":"NotRun"},{"requirement":"REQ-1AE5BDB94BAE7F1A1451-R149-02","test":"TEST-1AE5BDB94BAE7F1A1451-R149-02","status":"NotRun"},{"requirement":"REQ-1AE5BDB94BAE7F1A1451-R155-01","test":"TEST-1AE5BDB94BAE7F1A1451-R155-01","status":"NotRun"},{"requirement":"REQ-1AE5BDB94BAE7F1A1451-R156-01","test":"TEST-1AE5BDB94BAE7F1A1451-R156-01","status":"NotRun"},{"requirement":"REQ-1AE5BDB94BAE7F1A1451-R157-01","test":"TEST-1AE5BDB94BAE7F1A1451-R157-01","status":"NotRun"},{"requirement":"REQ-1AE5BDB94BAE7F1A1451-R194-01","test":"TEST-1AE5BDB94BAE7F1A1451-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"SDL-K1 local scoped design candidate; existing G1-V paths remain unchanged","remaining_gate":"Owner approval of complete separate SDL-K1-local design scope; actual implementation, resolved build graph and runtime remain NotRun."}
 ---
 
 # G1-V embedded reference API and snapshot behavior
@@ -184,3 +185,20 @@ Controlling design references: [database.contract.md](../../crates/samueldb-core
 **TEST-1AE5BDB94BAE7F1A1451-R157-01 (NotRun; verifies REQ-1AE5BDB94BAE7F1A1451-R157-01).** NotRun: Start reader R with live child borrow and writer W with uncommitted effect. End R prevents further access while child's root stays protected. Abort W proves no publication and returns AbortedVolatile. Request Close with a deadline before the child drains; require DrainIncomplete, no new admission and no durable receipt. After final child drain the original cleanup reaches Closed once; a fresh explicit instance cannot reuse the old handles.
 
 This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 194 — Scoped design closure
+
+SDL-K1-local is only a proposed default-off local language consumer of G1-V borrowed Read. It uses the existing authorized exact point observation on the original immutable KV descriptor and Core/Transaction's private point-attempt/sole release gate; no publicly released native Get followed by a type check, separate instance, owner or format. Native typed Get stays unchanged. Names are resolved only inside admitted namespace scope and never search foreign descriptors; NotFound is independently observed absence at the original authorized cut, not a permission or provider error. Same-instance later committed values do not replace the old root for an admitted read. If policy invalidated before final gate, no result escapes. Any end-of-reader cleanup remains on the original host; language parse success is not read authorization. Existing G1-V, Q0, SQL0/SDL0, ORDER1, D1C and other profiles stay distinct.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [138-sdl-k1-exact-key-value-lookup.md](138-sdl-k1-exact-key-value-lookup.md) · [database.contract.md](../../crates/samueldb-core/src/database.contract.md) · [transaction.contract.md](../../crates/samueldb-transaction/src/transaction.contract.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md).
+
+**REQ-1AE5BDB94BAE7F1A1451-R194-01.** SDL-K1-local MUST preserve native G1-V point ownership, snapshot and exact non-null KV semantics while keeping separate design-only capability selection.
+
+**TEST-1AE5BDB94BAE7F1A1451-R194-01 (NotRun; verifies REQ-1AE5BDB94BAE7F1A1451-R194-01).** K1-G1: capture reader R at frontier 1 with K=Rational(1/3). Commit new value 2/3 to the same key after R. K1 under R yields exact 1/3 plus original authorized version; fresh reader may yield 2/3. Deny scope at final release; no old or new value, no fallback.
+
+**Design handoff disposition:** SDL-K1 local scoped design candidate; existing G1-V paths remain unchanged.
+
+**Remaining gate:** Owner approval of complete separate SDL-K1-local design scope; actual implementation, resolved build graph and runtime remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

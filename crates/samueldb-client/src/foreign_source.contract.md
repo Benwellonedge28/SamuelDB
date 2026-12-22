@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F00A273CB2AC4CB48502"
 title: "Rust contract: crates/samueldb-client/src/foreign_source.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-client/src/foreign_source.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/client.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F00A273CB2AC4CB48502-813FFB0E44","REQ-F00A273CB2AC4CB48502-6D2BA34116","REQ-F00A273CB2AC4CB48502-R154-01","REQ-F00A273CB2AC4CB48502-R154-02"]
-test_ids: ["TEST-F00A273CB2AC4CB48502-A2E94225D0","TEST-F00A273CB2AC4CB48502-937C5C40E8","TEST-F00A273CB2AC4CB48502-5A1D7819C5","TEST-F00A273CB2AC4CB48502-R154-01","TEST-F00A273CB2AC4CB48502-R154-02"]
+requirement_ids: ["REQ-F00A273CB2AC4CB48502-813FFB0E44","REQ-F00A273CB2AC4CB48502-6D2BA34116","REQ-F00A273CB2AC4CB48502-R154-01","REQ-F00A273CB2AC4CB48502-R154-02","REQ-F00A273CB2AC4CB48502-R193-01","REQ-F00A273CB2AC4CB48502-R195-01","REQ-F00A273CB2AC4CB48502-R196-01","REQ-F00A273CB2AC4CB48502-R196-02"]
+test_ids: ["TEST-F00A273CB2AC4CB48502-A2E94225D0","TEST-F00A273CB2AC4CB48502-937C5C40E8","TEST-F00A273CB2AC4CB48502-5A1D7819C5","TEST-F00A273CB2AC4CB48502-R154-01","TEST-F00A273CB2AC4CB48502-R154-02","TEST-F00A273CB2AC4CB48502-R193-01","TEST-F00A273CB2AC4CB48502-R195-01","TEST-F00A273CB2AC4CB48502-R196-01","TEST-F00A273CB2AC4CB48502-R196-02"]
 referenced_requirement_ids: ["F62"]
 prior_document_sha256: "a8a458020cd5c409d9760c385c88874524bf2a1ca5ae52e0abd3b7a1fb99e98b"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "073b6e671d260a8804874b0204768d66d387990b60784006405491b6be6cb93c"
+prior_msds_document_sha256: "fcf9846758f93c6a3779e40f24162223f962fdb45db8a5f69b7fea035d5d3ef1"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-F00A273CB2AC4CB48502-813FFB0E44","REQ-F00A273CB2AC4CB48502-6D2BA34116"],"dependency":["TEST-F00A273CB2AC4CB48502-5A1D7819C5"],"verification":["TEST-F00A273CB2AC4CB48502-5A1D7819C5"]}}
-paired_requirement_tests: [{"requirement":"REQ-F00A273CB2AC4CB48502-R154-01","test":"TEST-F00A273CB2AC4CB48502-R154-01","status":"NotRun"},{"requirement":"REQ-F00A273CB2AC4CB48502-R154-02","test":"TEST-F00A273CB2AC4CB48502-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F00A273CB2AC4CB48502-R154-01","test":"TEST-F00A273CB2AC4CB48502-R154-01","status":"NotRun"},{"requirement":"REQ-F00A273CB2AC4CB48502-R154-02","test":"TEST-F00A273CB2AC4CB48502-R154-02","status":"NotRun"},{"requirement":"REQ-F00A273CB2AC4CB48502-R193-01","test":"TEST-F00A273CB2AC4CB48502-R193-01","status":"NotRun"},{"requirement":"REQ-F00A273CB2AC4CB48502-R195-01","test":"TEST-F00A273CB2AC4CB48502-R195-01","status":"NotRun"},{"requirement":"REQ-F00A273CB2AC4CB48502-R196-01","test":"TEST-F00A273CB2AC4CB48502-R196-01","status":"NotRun"},{"requirement":"REQ-F00A273CB2AC4CB48502-R196-02","test":"TEST-F00A273CB2AC4CB48502-R196-02","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Qualified provider read-only cut/continuation interface and federated exact semantics remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
+approved_design_scopes: ["CLIENT-EXCHANGE0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-client/src/foreign_source.rs
@@ -237,3 +241,75 @@ Only the existing client owner scope and actually qualified profile; no extra ca
 **Open before D4:** Implementation, activated feature graph and conformance evidence remain unverified; do not infer D4 from these documentary acceptance criteria.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Before issuing read, pin source adapter identity, incarnation, declared snapshot/cut and projection grant; each returned page must match that original binding and ordered continuation. On partial page or lost continuation release the source cursor, preserving an incomplete result distinct from an empty page. No ambient source discovery or latest fallback.
+
+Readiness: targeted design refinement only. Qualified provider read-only cut/continuation interface and federated exact semantics remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [client.md](../../../docs/implementation/crates/client.md) · [10-wire-sdk-and-studio.md](../../../docs/implementation/10-wire-sdk-and-studio.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [411-r069-sdk-recovery-journal.md](../../../docs/implementation/411-r069-sdk-recovery-journal.md).
+
+**REQ-F00A273CB2AC4CB48502-R193-01.** Foreign source adapter MUST certify page continuation against the same authorized foreign cut, independently of valid payload shape.
+
+**TEST-F00A273CB2AC4CB48502-R193-01 (NotRun; verifies REQ-F00A273CB2AC4CB48502-R193-01).** Receive first authorized page at cut C, then a syntactically valid final page from newer cut C+1. Refuse completion and release original cursor; do not splice C+1 into result.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Qualified provider read-only cut/continuation interface and federated exact semantics remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Check exact source adapter/incarnation/cut/projection and ordered ordinal; final complete marker produces only scoped fixture completion, mismatch Gap and close candidate.
+
+Scoped only to CLIENT-EXCHANGE0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [client.md](../../../docs/implementation/crates/client.md) · [353-r052-durable-client-compatibility.md](../../../docs/implementation/353-r052-durable-client-compatibility.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [310-client-stream-and-telemetry-reconciliation.md](../../../docs/implementation/310-client-stream-and-telemetry-reconciliation.md) · [378-r056-replica-read-contract.md](../../../docs/implementation/378-r056-replica-read-contract.md) · [411-r069-sdk-recovery-journal.md](../../../docs/implementation/411-r069-sdk-recovery-journal.md).
+
+**REQ-F00A273CB2AC4CB48502-R195-01.** Foreign page model MUST not silently splice pages from different pinned cuts.
+
+**TEST-F00A273CB2AC4CB48502-R195-01 (NotRun; verifies REQ-F00A273CB2AC4CB48502-R195-01).** CE0-05 C page0 and C+1 page1 fails; exact C ordered final page qualifies.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-client/src/foreign_source.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): CLIENT-EXCHANGE0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [client.md](../../../docs/implementation/crates/client.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-F00A273CB2AC4CB48502-R196-01.** Preserve exact approved role crates/samueldb-client/src/foreign_source.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-F00A273CB2AC4CB48502-R196-01 (NotRun; verifies REQ-F00A273CB2AC4CB48502-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-client/src/foreign_source.contract.md membership and scope CLIENT-EXCHANGE0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New private unit fixture source attachment proposal, existing approved library/application semantic profiles remain unchanged. Only selected exact feature plus cfg(test) may attach the named existing repository path as a private child of this existing leaf; actual path-resolution must be independently observed during future authorized compilation. Existing inline fixtures preserved; no ordinary module or public re-export; no separate Cargo integration target, dependency or source relocation. client-exchange0-reference -> tests/integration/federation.rs (relative ../../../tests/integration/federation.rs); client-exchange0-reference -> tests/integration/outbox_interchange_and_federation.rs (relative ../../../tests/integration/outbox_interchange_and_federation.rs).
+
+Controlling design references: [client.md](../../../docs/implementation/crates/client.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [federation.contract.md](../../../tests/integration/federation.contract.md) · [outbox_interchange_and_federation.contract.md](../../../tests/integration/outbox_interchange_and_federation.contract.md).
+
+**REQ-F00A273CB2AC4CB48502-R196-02.** crates/samueldb-client/src/foreign_source.contract.md test graph MUST include only the explicitly named private verification child for its selected exact profile, not ordinary build or additional source role.
+
+**TEST-F00A273CB2AC4CB48502-R196-02 (NotRun; verifies REQ-F00A273CB2AC4CB48502-R196-02).** NotRun: separately inspect this leaf source graph under normal and selected unit compilation; exact private paths tests/integration/federation.contract.md, tests/integration/outbox_interchange_and_federation.contract.md appear only in matching approved test selector; an accidental normal path or duplicate target is a failed graph admission.
+
+**Design handoff disposition:** New verification-only source attachment proposal; separate approval pending.
+
+**Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

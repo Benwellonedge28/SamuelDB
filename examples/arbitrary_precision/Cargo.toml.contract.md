@@ -3,8 +3,8 @@ document_id: "SDB-DOC-95E0F979FD58CB70E671"
 title: "Build contract: examples/arbitrary_precision/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 148
+revision: 3
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "examples/arbitrary_precision/Cargo.toml"
@@ -15,16 +15,17 @@ parent_contract: "Cargo.toml.contract.md"
 parent_basis: "workspace activation"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-95E0F979FD58CB70E671-074848E0F6","REQ-95E0F979FD58CB70E671-DEB313FDFD","REQ-95E0F979FD58CB70E671-5D5D127903","REQ-95E0F979FD58CB70E671-115803FCBB","REQ-95E0F979FD58CB70E671-BF4BC8F06B","REQ-95E0F979FD58CB70E671-8105E7E390","REQ-95E0F979FD58CB70E671-6B83857F5C","REQ-95E0F979FD58CB70E671-R148-01","REQ-95E0F979FD58CB70E671-R148-02"]
-test_ids: ["TEST-95E0F979FD58CB70E671-DFAA566E25","TEST-95E0F979FD58CB70E671-R148-01","TEST-95E0F979FD58CB70E671-R148-02"]
+requirement_ids: ["REQ-95E0F979FD58CB70E671-074848E0F6","REQ-95E0F979FD58CB70E671-DEB313FDFD","REQ-95E0F979FD58CB70E671-5D5D127903","REQ-95E0F979FD58CB70E671-115803FCBB","REQ-95E0F979FD58CB70E671-BF4BC8F06B","REQ-95E0F979FD58CB70E671-8105E7E390","REQ-95E0F979FD58CB70E671-6B83857F5C","REQ-95E0F979FD58CB70E671-R148-01","REQ-95E0F979FD58CB70E671-R148-02","REQ-95E0F979FD58CB70E671-R195-01"]
+test_ids: ["TEST-95E0F979FD58CB70E671-DFAA566E25","TEST-95E0F979FD58CB70E671-R148-01","TEST-95E0F979FD58CB70E671-R148-02","TEST-95E0F979FD58CB70E671-R195-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "4ac708c682cf54b4b3e55774397f06f0b4a52ecd1e7660afff4964580c3d2b1c"
 source_revision: "Rev145"
-coverage_status: "R148 scoped semantic clarification; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c2dedbff6103c8fe814f0a4a223dbbf12ee9b495c6ee00ee96e459bcceb1ebdc"
-paired_requirement_tests: [{"requirement":"REQ-95E0F979FD58CB70E671-R148-01","test":"TEST-95E0F979FD58CB70E671-R148-01","status":"NotRun"},{"requirement":"REQ-95E0F979FD58CB70E671-R148-02","test":"TEST-95E0F979FD58CB70E671-R148-02","status":"NotRun"}]
+prior_msds_document_sha256: "fea5ab9cbfd58787439f8061820877b431c9f916485d76dd5573c0858f7be4bb"
+paired_requirement_tests: [{"requirement":"REQ-95E0F979FD58CB70E671-R148-01","test":"TEST-95E0F979FD58CB70E671-R148-01","status":"NotRun"},{"requirement":"REQ-95E0F979FD58CB70E671-R148-02","test":"TEST-95E0F979FD58CB70E671-R148-02","status":"NotRun"},{"requirement":"REQ-95E0F979FD58CB70E671-R195-01","test":"TEST-95E0F979FD58CB70E671-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Public rounded/complex/interval types and wire encodings remain outside exact example; private Rev194 numeric cells do not expose public examples"}
 ---
 
 # Ownership
@@ -157,3 +158,20 @@ No runtime persistence, transport, format or numeric authority. The root Cargo a
 **Open before D4:** Non-crate exact direct edge list, edition/versions, target root and SDB Safe Rust closure require activation review.
 
 **Revision history:** R148 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 195 — Candidate design closure
+
+Proposed exact package samueldb-example-arbitrary-precision, existing binary name arbitrary_precision, path src/main.rs in examples/arbitrary_precision/Cargo.toml, native x86_64-unknown-linux-gnu, edition2021, workspace resolver2, feature g1-v defaults off forwarded precisely to each selected owner. Normal direct edges numeric, resource, error; no dev, build, external or macro edges, no auto-discovery or new source path. All transitive roles inherit the already approved G1-V owner graph, no workspace feature union or testkit runtime reachability. A new example package is a distinct selected build cell, not a dependency of the existing embedded runtime.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [main.contract.md](src/main.contract.md) · [88-g1v-acceptance-and-release-order.md](../../docs/implementation/88-g1v-acceptance-and-release-order.md) · [lib.contract.md](../../crates/samueldb-numeric/src/lib.contract.md) · [parsing.contract.md](../../crates/samueldb-numeric/src/parsing.contract.md) · [conversion.contract.md](../../crates/samueldb-numeric/src/conversion.contract.md).
+
+**REQ-95E0F979FD58CB70E671-R195-01.** Example arbitrary_precision manifest MUST select only binary arbitrary_precision, native G1-V, exact normal edges numeric, resource, error without independent implementation policy or fallback.
+
+**TEST-95E0F979FD58CB70E671-R195-01 (NotRun; verifies REQ-95E0F979FD58CB70E671-R195-01).** NotRun: compare samueldb-example-arbitrary-precision binary arbitrary_precision selected unit inventory, sole src/main.rs, normal edges numeric, resource, error, no extra dependencies; inject core or storage-memory edge and refuse altered qualification independently of other examples.
+
+**Design handoff disposition:** Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun.
+
+**Remaining gate:** Public rounded/complex/interval types and wire encodings remain outside exact example; private Rev194 numeric cells do not expose public examples.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

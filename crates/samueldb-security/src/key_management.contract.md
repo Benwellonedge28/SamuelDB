@@ -3,8 +3,8 @@ document_id: "SDB-DOC-82FCD9C7B36843B4ADA2"
 title: "Rust contract: crates/samueldb-security/src/key_management.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 163
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-security/src/key_management.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-82FCD9C7B36843B4ADA2-813FFB0E44","REQ-82FCD9C7B36843B4ADA2-6D2BA34116","REQ-82FCD9C7B36843B4ADA2-R153-01","REQ-82FCD9C7B36843B4ADA2-R153-02","REQ-82FCD9C7B36843B4ADA2-R163-01"]
-test_ids: ["TEST-82FCD9C7B36843B4ADA2-A2E94225D0","TEST-82FCD9C7B36843B4ADA2-DC70548C24","TEST-82FCD9C7B36843B4ADA2-C62C5C0C20","TEST-82FCD9C7B36843B4ADA2-R153-01","TEST-82FCD9C7B36843B4ADA2-R153-02","TEST-82FCD9C7B36843B4ADA2-R163-01"]
+requirement_ids: ["REQ-82FCD9C7B36843B4ADA2-813FFB0E44","REQ-82FCD9C7B36843B4ADA2-6D2BA34116","REQ-82FCD9C7B36843B4ADA2-R153-01","REQ-82FCD9C7B36843B4ADA2-R153-02","REQ-82FCD9C7B36843B4ADA2-R163-01","REQ-82FCD9C7B36843B4ADA2-R193-01","REQ-82FCD9C7B36843B4ADA2-R196-01","REQ-82FCD9C7B36843B4ADA2-R197-01"]
+test_ids: ["TEST-82FCD9C7B36843B4ADA2-A2E94225D0","TEST-82FCD9C7B36843B4ADA2-DC70548C24","TEST-82FCD9C7B36843B4ADA2-C62C5C0C20","TEST-82FCD9C7B36843B4ADA2-R153-01","TEST-82FCD9C7B36843B4ADA2-R153-02","TEST-82FCD9C7B36843B4ADA2-R163-01","TEST-82FCD9C7B36843B4ADA2-R193-01","TEST-82FCD9C7B36843B4ADA2-R196-01","TEST-82FCD9C7B36843B4ADA2-R197-01"]
 referenced_requirement_ids: ["F22"]
 prior_document_sha256: "4d69ceb5d22c29bcd8beca59f3492d82939a4d4104ad50c7c0bbe8d2fd76644c"
 source_revision: "Rev145"
-coverage_status: "R163 protected security/authority candidate reconciliation; exact composition and provider gate pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "dcb0e7b8769ee0c47ffadc5b17ffc1bccbc75737d1c061646e7989e26135d463"
+prior_msds_document_sha256: "e8ff51087748dfaabb1990a2895ec4f57ab07600a91ae3944305600329142f0e"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-82FCD9C7B36843B4ADA2-813FFB0E44","REQ-82FCD9C7B36843B4ADA2-6D2BA34116"],"dependency":["TEST-82FCD9C7B36843B4ADA2-C62C5C0C20"],"verification":["TEST-82FCD9C7B36843B4ADA2-C62C5C0C20"]}}
-paired_requirement_tests: [{"requirement":"REQ-82FCD9C7B36843B4ADA2-R153-01","test":"TEST-82FCD9C7B36843B4ADA2-R153-01","status":"NotRun"},{"requirement":"REQ-82FCD9C7B36843B4ADA2-R153-02","test":"TEST-82FCD9C7B36843B4ADA2-R153-02","status":"NotRun"},{"requirement":"REQ-82FCD9C7B36843B4ADA2-R163-01","test":"TEST-82FCD9C7B36843B4ADA2-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-82FCD9C7B36843B4ADA2-R153-01","test":"TEST-82FCD9C7B36843B4ADA2-R153-01","status":"NotRun"},{"requirement":"REQ-82FCD9C7B36843B4ADA2-R153-02","test":"TEST-82FCD9C7B36843B4ADA2-R153-02","status":"NotRun"},{"requirement":"REQ-82FCD9C7B36843B4ADA2-R163-01","test":"TEST-82FCD9C7B36843B4ADA2-R163-01","status":"NotRun"},{"requirement":"REQ-82FCD9C7B36843B4ADA2-R193-01","test":"TEST-82FCD9C7B36843B4ADA2-R193-01","status":"NotRun"},{"requirement":"REQ-82FCD9C7B36843B4ADA2-R196-01","test":"TEST-82FCD9C7B36843B4ADA2-R196-01","status":"NotRun"},{"requirement":"REQ-82FCD9C7B36843B4ADA2-R197-01","test":"TEST-82FCD9C7B36843B4ADA2-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact custody reference, generation/lease lifecycle and provider outcome-resolution protocol."}
+r196_review: {"disposition":"KEY0-METADATA scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
+approved_design_scopes: ["KEY0-METADATA: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-security/src/key_management.rs
@@ -249,3 +252,54 @@ Controlling design references: [169-p1r1-key-registry-and-rotation.md](../../../
 **TEST-82FCD9C7B36843B4ADA2-R163-01 (NotRun; verifies REQ-82FCD9C7B36843B4ADA2-R163-01).** NotRun: Lose the response from an injected custody operation, then expire its loan and change the display alias. Resolve the original outcome by opaque reference only; no renewed loan, new request or release.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Maintain opaque operation-scoped custody reference to immutable key generation and admitted purpose; later alias lookup is metadata only. Separate requested provider outcome resolution from renewal of access: resolution may identify original observation but cannot extend expired authority or re-run provider action.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [encryption.contract.md](encryption.contract.md) · [key_registry.contract.md](key_registry.contract.md).
+
+**REQ-82FCD9C7B36843B4ADA2-R193-01.** Lost reply must preserve original custody identity independently of current aliases.
+
+**TEST-82FCD9C7B36843B4ADA2-R193-01 (NotRun; verifies REQ-82FCD9C7B36843B4ADA2-R193-01).** Alias changes from generation A to B while original scoped A operation pending; expire original loan then resolve by its original reference only; no B invocation or renewed loan.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact custody reference, generation/lease lifecycle and provider outcome-resolution protocol..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Own exact KEY0 original intent and observed receipt resolver. First match original operation+KeyRef+purpose+object+opaque context+authority generation/write epoch; changed content same ID ⇒ Conflict. Prior Pending/Unavailable stays unresolved, Known exact with independent current disclosure fact returns local already-observed receipt ref; no renewed use. Missing prior may return PrepareIntent only under exact current grant/eligible state (ReadOnly prohibits Wrap; quarantined or retired unknown no preparation). No alias lookup, real key, provider invocation, retry, crypto or wrapper.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md) · [key_registry.contract.md](key_registry.contract.md) · [169-p1r1-key-registry-and-rotation.md](../../../docs/implementation/169-p1r1-key-registry-and-rotation.md) · [354-r052-protected-custody-evidence.md](../../../docs/implementation/354-r052-protected-custody-evidence.md) · [170-p1r1-authority-backup-and-restore.md](../../../docs/implementation/170-p1r1-authority-backup-and-restore.md).
+
+**REQ-82FCD9C7B36843B4ADA2-R196-01.** KEY0 key management MUST resolve original intent before any fresh-use proposal and distinguish historical known receipt from renewed custody authority.
+
+**TEST-82FCD9C7B36843B4ADA2-R196-01 (NotRun; verifies REQ-82FCD9C7B36843B4ADA2-R196-01).** KEY0-M: Pending old K under new alias remains ResolveOriginal; same op different purpose conflicts; Known exact/current disclosure returns observed receipt ref only; Missing plus ActiveWrite and matching current grant ⇒ prepare plan; ReadOnly Wrap refuses.
+
+**Design handoff disposition:** KEY0-METADATA scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-security/src/key_management.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): KEY0-METADATA. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-82FCD9C7B36843B4ADA2-R197-01.** Preserve exact approved role crates/samueldb-security/src/key_management.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-82FCD9C7B36843B4ADA2-R197-01 (NotRun; verifies REQ-82FCD9C7B36843B4ADA2-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-security/src/key_management.contract.md membership and scope KEY0-METADATA with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

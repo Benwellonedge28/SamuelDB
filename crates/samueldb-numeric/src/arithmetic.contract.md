@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2B85DCB93306A2882821"
 title: "Rust contract: crates/samueldb-numeric/src/arithmetic.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 158
+revision: 4
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/arithmetic.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2B85DCB93306A2882821-813FFB0E44","REQ-2B85DCB93306A2882821-6D2BA34116","REQ-2B85DCB93306A2882821-R148-01","REQ-2B85DCB93306A2882821-R148-02","REQ-2B85DCB93306A2882821-R158-01"]
-test_ids: ["TEST-2B85DCB93306A2882821-A2E94225D0","TEST-2B85DCB93306A2882821-880BE89DB8","TEST-2B85DCB93306A2882821-B707C7B799","TEST-2B85DCB93306A2882821-R148-01","TEST-2B85DCB93306A2882821-R148-02","TEST-2B85DCB93306A2882821-R158-01"]
+requirement_ids: ["REQ-2B85DCB93306A2882821-813FFB0E44","REQ-2B85DCB93306A2882821-6D2BA34116","REQ-2B85DCB93306A2882821-R148-01","REQ-2B85DCB93306A2882821-R148-02","REQ-2B85DCB93306A2882821-R158-01","REQ-2B85DCB93306A2882821-R194-01"]
+test_ids: ["TEST-2B85DCB93306A2882821-A2E94225D0","TEST-2B85DCB93306A2882821-880BE89DB8","TEST-2B85DCB93306A2882821-B707C7B799","TEST-2B85DCB93306A2882821-R148-01","TEST-2B85DCB93306A2882821-R148-02","TEST-2B85DCB93306A2882821-R158-01","TEST-2B85DCB93306A2882821-R194-01"]
 referenced_requirement_ids: ["F05","F06","F07","F44","P006","P099"]
 prior_document_sha256: "37b9a7a8c763803cafa5506c5ab38a2f3fa9f3a5526219ff3ac69a5f8aeab59c"
 source_revision: "Rev145"
-coverage_status: "R158 G1-V scoped semantic reconciliation; D4 disposition separately recorded"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c1c53a5cede672cea570c913c04863381709e5a45f7c4c507371743458fadf67"
-paired_requirement_tests: [{"requirement":"REQ-2B85DCB93306A2882821-R148-01","test":"TEST-2B85DCB93306A2882821-R148-01","status":"NotRun"},{"requirement":"REQ-2B85DCB93306A2882821-R148-02","test":"TEST-2B85DCB93306A2882821-R148-02","status":"NotRun"},{"requirement":"REQ-2B85DCB93306A2882821-R158-01","test":"TEST-2B85DCB93306A2882821-R158-01","status":"NotRun"}]
+prior_msds_document_sha256: "d67ed9cdd8c8bfc838e2cb564c00c50de82003961099fc63a5e9ec9619a3895c"
+paired_requirement_tests: [{"requirement":"REQ-2B85DCB93306A2882821-R148-01","test":"TEST-2B85DCB93306A2882821-R148-01","status":"NotRun"},{"requirement":"REQ-2B85DCB93306A2882821-R148-02","test":"TEST-2B85DCB93306A2882821-R148-02","status":"NotRun"},{"requirement":"REQ-2B85DCB93306A2882821-R158-01","test":"TEST-2B85DCB93306A2882821-R158-01","status":"NotRun"},{"requirement":"REQ-2B85DCB93306A2882821-R194-01","test":"TEST-2B85DCB93306A2882821-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 ---
 
 # Rust contract: crates/samueldb-numeric/src/arithmetic.rs
@@ -249,3 +250,22 @@ Controlling design references: [86-g1v-exact-numeric-kernels.md](../../../docs/i
 **TEST-2B85DCB93306A2882821-R158-01 (NotRun; verifies REQ-2B85DCB93306A2882821-R158-01).** NotRun: DivRem(-29,6) yields (-4,-5) under adequate grant; force second output reservation failure, no quotient or remainder escapes. Request optional N10 rounded path in exact-only first profile and assert Unsupported, not approximate Decimal or host-float fallback.
 
 This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 194 — Scoped design closure
+
+Three mutually exclusive, separately proposed native mathematical cells: RND-Q1 (private quotient decision), CRAT-LOCAL1 (Numeric-local exact complex rational), IRAT-LOCAL1 (Numeric-local finite rational intervals). No public extension of Types, Query, SDL, SQL, CV1, AP1, persistent storage or default G1-V. Reuse existing private canonical BigInt/BigRational and resource/error-owned types; no foreign FFI, no new file, dependency, provider, code string or wire tag. Owner approval is required for each candidate. Build/runtime NotRun.
+
+When invoked by an admitted candidate leaf, reserve only the named primitive operation (existing canonical Rational add, multiply, divide; exact BigInt subtraction for rounding and sign-normalized copy for Rational negation). If Rational subtraction is required, form a charged canonical copy of rhs numerator with reversed nonzero sign, retaining canonical positive denominator, then Rational add. No unqualified new scalar opcode or private helper exported as baseline. Return each fully normalized owning result or G1vError; caller keeps composite stage private and settles all retained intermediate tickets. A primitive success alone cannot publish Pair, Interval or RoundDecision. No implicit scalar conversions, approximate arithmetic or storage effects.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [bigrational.contract.md](bigrational.contract.md) · [complex.contract.md](complex.contract.md) · [interval.contract.md](interval.contract.md) · [rounding.contract.md](rounding.contract.md).
+
+**REQ-2B85DCB93306A2882821-R194-01.** Shared arithmetic MUST preserve exact scalar contracts and never reinterpret an intermediate success as completed composite output.
+
+**TEST-2B85DCB93306A2882821-R194-01 (NotRun; verifies REQ-2B85DCB93306A2882821-R194-01).** CRAT-LOCAL1 exact subtract 3/2−1/2=1 via sign-inverted copy and add; stop after rhs copy, before add: no completed pair. IRAT-LOCAL1 extrema use same exact kernel, no newly exposed baseline Rational subtraction operation.
+
+**Design handoff disposition:** D4 candidate within exact named Numeric-local scope; owner approval pending.
+
+**Remaining gate:** Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

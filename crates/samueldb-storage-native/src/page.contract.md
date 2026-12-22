@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3BFC3643FB66B5282244"
 title: "Rust contract: crates/samueldb-storage-native/src/page.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 151
+revision: 5
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/page.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3BFC3643FB66B5282244-813FFB0E44","REQ-3BFC3643FB66B5282244-6D2BA34116","REQ-3BFC3643FB66B5282244-R151-01","REQ-3BFC3643FB66B5282244-R151-02"]
-test_ids: ["TEST-3BFC3643FB66B5282244-A2E94225D0","TEST-3BFC3643FB66B5282244-1559B87472","TEST-3BFC3643FB66B5282244-988B5DEC8E","TEST-3BFC3643FB66B5282244-R151-01","TEST-3BFC3643FB66B5282244-R151-02"]
+requirement_ids: ["REQ-3BFC3643FB66B5282244-813FFB0E44","REQ-3BFC3643FB66B5282244-6D2BA34116","REQ-3BFC3643FB66B5282244-R151-01","REQ-3BFC3643FB66B5282244-R151-02","REQ-3BFC3643FB66B5282244-R193-01","REQ-3BFC3643FB66B5282244-R196-01","REQ-3BFC3643FB66B5282244-R197-01"]
+test_ids: ["TEST-3BFC3643FB66B5282244-A2E94225D0","TEST-3BFC3643FB66B5282244-1559B87472","TEST-3BFC3643FB66B5282244-988B5DEC8E","TEST-3BFC3643FB66B5282244-R151-01","TEST-3BFC3643FB66B5282244-R151-02","TEST-3BFC3643FB66B5282244-R193-01","TEST-3BFC3643FB66B5282244-R196-01","TEST-3BFC3643FB66B5282244-R197-01"]
 referenced_requirement_ids: ["F09","F10","F22","P099"]
 prior_document_sha256: "f38d2f4364e9b1f17b7fa5773b63f2356bf530ef87eab9f958c12a9d08b5455d"
 source_revision: "Rev145"
-coverage_status: "R151 scoped semantic clarification; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "9fa1a00d5a4ce311d8cd47b3ef57fef7e92b6ebf604640c94406307a38d852ff"
-paired_requirement_tests: [{"requirement":"REQ-3BFC3643FB66B5282244-R151-01","test":"TEST-3BFC3643FB66B5282244-R151-01","status":"NotRun"},{"requirement":"REQ-3BFC3643FB66B5282244-R151-02","test":"TEST-3BFC3643FB66B5282244-R151-02","status":"NotRun"}]
+prior_msds_document_sha256: "313ad0e7cc7ed1de0e53e0d5314c95923fd3b6d2af560807fbe67ae02397fc1a"
+paired_requirement_tests: [{"requirement":"REQ-3BFC3643FB66B5282244-R151-01","test":"TEST-3BFC3643FB66B5282244-R151-01","status":"NotRun"},{"requirement":"REQ-3BFC3643FB66B5282244-R151-02","test":"TEST-3BFC3643FB66B5282244-R151-02","status":"NotRun"},{"requirement":"REQ-3BFC3643FB66B5282244-R193-01","test":"TEST-3BFC3643FB66B5282244-R193-01","status":"NotRun"},{"requirement":"REQ-3BFC3643FB66B5282244-R196-01","test":"TEST-3BFC3643FB66B5282244-R196-01","status":"NotRun"},{"requirement":"REQ-3BFC3643FB66B5282244-R197-01","test":"TEST-3BFC3643FB66B5282244-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact admitted native page role/layout/locator and provider extent qualification outside already selected narrow D1C page-independent scope."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure opaque native page view fixture pending scope approval; actual native page registry/checksum/host/provider/protected frame format remained held, prior native extent/D1C unchanged."}
+approved_design_scopes: ["NATIVE-PAGE-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-storage-native/src/page.rs
@@ -217,3 +220,55 @@ Page support derives only from admitted native layout; G1-V memory does not impl
 **Open before D4:** Actual admitted layout/roles and immutable page test vectors, allocator/resource integration and host exact-range proof need target qualification.
 
 **Revision history:** R151 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and paths retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Page authority combines expected immutable locator, selected format role/edition and independently admitted bounded extent. Check extent bounds before interpreting variable fields; require all required checksum/identity evidence and exact consumption before exposing a decoded view. Keep failed private allocations charged until confirmed disposal; never pass an unverified view to tree/columnar consumers.
+
+Controlling design references: [storage-native.md](../../../docs/implementation/crates/storage-native.md) · [03-native-storage-protocol.md](../../../docs/implementation/03-native-storage-protocol.md) · [page_id.contract.md](page_id.contract.md) · [protected_frame.contract.md](protected_frame.contract.md).
+
+**REQ-3BFC3643FB66B5282244-R193-01.** Native page decode MUST refuse missing tail, trailing bytes or wrong selected identity before any downstream page view escapes.
+
+**TEST-3BFC3643FB66B5282244-R193-01 (NotRun; verifies REQ-3BFC3643FB66B5282244-R193-01).** Admit expected 64-byte extent and selected role R; read 63 bytes, then compare a prior matching checksum from another record. No page view and no attempt to fill missing byte. In complete 64-byte same-length wrong-role fixture refuse independently of checksum.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Exact admitted native page role/layout/locator and provider extent qualification outside already selected narrow D1C page-independent scope..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+### NATIVE-PAGE-V1 exact private opaque frame
+Only independently admitted synthetic immutable original extent and expected nonzero raw medium identity B16, generation u64>0, ordinal u64 and exact expected opaque Bytes payload (not logical row). Frame: ASCII NPV1 four octets, role byte=1 opaque private fixture, 3 reserved zero, medium B16, generation u64 BE, ordinal u64 BE, payload length u64 BE, followed by exact length bytes, header total 48 bytes: 4+1+3+16+8+8+8 =48. Zero-length payload allowed, extent exact 48+L checked using remaining bound before addition/host conversion; no trailing, padding, checksum or type conversion. Compare independently expected medium/gen/ordinal and exact original payload bytes, not hash/other source; validate entire expected bytes with bounded original views and checked work before returning complete opaque borrowed view. Encoder copies original opaque fixture into measured preadmitted output capacity exactly 48+L, then independent decoder tests full expected identity/payload closure. Hold original and separate output backing; no variable parser scratch or reallocation. Malformed frame Invalid, context mismatch Refused, denied/unknown original closure Indeterminate. Dispose failed new backing under exact charge. Private frame distinct from real F1, protected P1R1, BT/Columnar/LSM; no production native registry or physical checksum/authentication implication.
+
+Controlling design references: [storage-native.md](../../../docs/implementation/crates/storage-native.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [03-native-storage-protocol.md](../../../docs/implementation/03-native-storage-protocol.md) · [lib.contract.md](lib.contract.md).
+
+**REQ-3BFC3643FB66B5282244-R196-01.** NATIVE-PAGE-V1 MUST encode/decode exact opaque original fixture frame with checked extent and independently matched identity/bytes, no partial view or native format substitution.
+
+**TEST-3BFC3643FB66B5282244-R196-01 (NotRun; verifies REQ-3BFC3643FB66B5282244-R196-01).** NP-02: payload 01 02 03, medium sixteen11, gen1,ordinal0 exact 51-byte frame; wrong medium/gen, nonzero reserved, trailing or short length refuses; empty payload exact48. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure opaque native page view fixture pending scope approval; actual native page registry/checksum/host/provider/protected frame format remained held, prior native extent/D1C unchanged..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-storage-native/src/page.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): NATIVE-PAGE-V1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [storage-native.md](../../../docs/implementation/crates/storage-native.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-3BFC3643FB66B5282244-R197-01.** Preserve exact approved role crates/samueldb-storage-native/src/page.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-3BFC3643FB66B5282244-R197-01 (NotRun; verifies REQ-3BFC3643FB66B5282244-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-storage-native/src/page.contract.md membership and scope NATIVE-PAGE-V1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

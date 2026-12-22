@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A3F1DDDA9CB852ECA654"
 title: "Rust contract: crates/samueldb-storage-lsm/src/bloom.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-lsm/src/bloom.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/storage-lsm.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A3F1DDDA9CB852ECA654-813FFB0E44","REQ-A3F1DDDA9CB852ECA654-6D2BA34116","REQ-A3F1DDDA9CB852ECA654-R153-01","REQ-A3F1DDDA9CB852ECA654-R153-02"]
-test_ids: ["TEST-A3F1DDDA9CB852ECA654-A2E94225D0","TEST-A3F1DDDA9CB852ECA654-BD8C88C062","TEST-A3F1DDDA9CB852ECA654-83E15902D6","TEST-A3F1DDDA9CB852ECA654-R153-01","TEST-A3F1DDDA9CB852ECA654-R153-02"]
+requirement_ids: ["REQ-A3F1DDDA9CB852ECA654-813FFB0E44","REQ-A3F1DDDA9CB852ECA654-6D2BA34116","REQ-A3F1DDDA9CB852ECA654-R153-01","REQ-A3F1DDDA9CB852ECA654-R153-02","REQ-A3F1DDDA9CB852ECA654-R193-01","REQ-A3F1DDDA9CB852ECA654-R195-01","REQ-A3F1DDDA9CB852ECA654-R196-01"]
+test_ids: ["TEST-A3F1DDDA9CB852ECA654-A2E94225D0","TEST-A3F1DDDA9CB852ECA654-BD8C88C062","TEST-A3F1DDDA9CB852ECA654-83E15902D6","TEST-A3F1DDDA9CB852ECA654-R153-01","TEST-A3F1DDDA9CB852ECA654-R153-02","TEST-A3F1DDDA9CB852ECA654-R193-01","TEST-A3F1DDDA9CB852ECA654-R195-01","TEST-A3F1DDDA9CB852ECA654-R196-01"]
 referenced_requirement_ids: ["F48"]
 prior_document_sha256: "45251ee1eb126ec5cd3607fbaae051d4496df9e9574ab3e1d68ed97463080a92"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "904ce08a317500fcaca997b5319587f1e3df06af7f92c5e7a2542d641aeb7151"
+prior_msds_document_sha256: "daadcfc052270f5514388d7f4c6da26a7a71fd0295e216673c019e1cae840107"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-A3F1DDDA9CB852ECA654-813FFB0E44","REQ-A3F1DDDA9CB852ECA654-6D2BA34116"],"dependency":["TEST-A3F1DDDA9CB852ECA654-83E15902D6"],"verification":["TEST-A3F1DDDA9CB852ECA654-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-A3F1DDDA9CB852ECA654-R153-01","test":"TEST-A3F1DDDA9CB852ECA654-R153-01","status":"NotRun"},{"requirement":"REQ-A3F1DDDA9CB852ECA654-R153-02","test":"TEST-A3F1DDDA9CB852ECA654-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A3F1DDDA9CB852ECA654-R153-01","test":"TEST-A3F1DDDA9CB852ECA654-R153-01","status":"NotRun"},{"requirement":"REQ-A3F1DDDA9CB852ECA654-R153-02","test":"TEST-A3F1DDDA9CB852ECA654-R153-02","status":"NotRun"},{"requirement":"REQ-A3F1DDDA9CB852ECA654-R193-01","test":"TEST-A3F1DDDA9CB852ECA654-R193-01","status":"NotRun"},{"requirement":"REQ-A3F1DDDA9CB852ECA654-R195-01","test":"TEST-A3F1DDDA9CB852ECA654-R195-01","status":"NotRun"},{"requirement":"REQ-A3F1DDDA9CB852ECA654-R196-01","test":"TEST-A3F1DDDA9CB852ECA654-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Separate LSM provider profile needs exact run/manifest/codec/overlap and retention proof plus selected authority; no baseline storage change."}
+r195_review: {"disposition":"Scoped pure reference design candidate; no durable/provider authority","remaining_gate":"Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed."}
+approved_design_scopes: ["LSM-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-storage-lsm/src/bloom.rs
@@ -222,3 +225,55 @@ Qualified existing storage profile only; physical readiness or publication is no
 **Open before D4:** Exact source interfaces, dependency activation, codec/format qualification, and runtime evidence remain unimplemented or unverified; this does not activate the profile.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Filter query consumes the admitted exact run identity plus comparator and filter-format identities. Interpret negative only as an optimization for that one already-qualified run; it cannot prove validity of a required run whose integrity was not established. A missing/unsupported filter falls back only to the same run under an independently admitted exact lookup mode, never to another source or global absence.
+
+Controlling design references: [storage-lsm.md](../../../docs/implementation/crates/storage-lsm.md) · [14-storage-provider-qualification.md](../../../docs/implementation/14-storage-provider-qualification.md) · [run.contract.md](run.contract.md) · [engine.contract.md](engine.contract.md).
+
+**REQ-A3F1DDDA9CB852ECA654-R193-01.** Bloom negative MUST NOT suppress underlying run qualification, error or another run probe, and its result MUST remain local to the exact run.
+
+**TEST-A3F1DDDA9CB852ECA654-R193-01 (NotRun; verifies REQ-A3F1DDDA9CB852ECA654-R193-01).** Admitted run A filter reports absent but A run integrity unresolved; do not publish key absent. Run B has the key under same comparator; an independently valid negative on A cannot suppress B lookup. Unknown filter format yields no negative fact.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Separate LSM provider profile needs exact run/manifest/codec/overlap and retention proof plus selected authority; no baseline storage change..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### LSM-V1 simple positive reference membership filter
+Optional per-run Bloom accelerator is one deterministic one-hash bit vector, accepted configuration b≥1 bits chosen under actual grant; no universal quality/semantic cap. For each original verified record key k (including tombstones) set bit k mod b; index byte=bit//8, mask=1<<(bit%8); byte count b//8+indicator(b%8!=0), unused high final bits zero. Build from empty all-zero preheld exact capacity; verify every original record's bit set before qualifying (can allow conservative additional bits? canonical candidate requires exact bits, compare rebuilt expected or compare each bit against actual run iteration; first selected only own generated sealed vector, no imported bits). Filter is private same run/generation and config proof, no persisted format or unqualified filter use; negative qualifies only after run integrity/identity verified and complete filter build. Positive is possible match, not found; exact lookup determines. If budget denies filter, explicit unavailable (no claim negative); separately admitted exact scan of same run can proceed only in caller-selected no-filter mode, no implicit switch. No external hash or crypto.
+
+Controlling design references: [storage-lsm.md](../../../docs/implementation/crates/storage-lsm.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [14-storage-provider-qualification.md](../../../docs/implementation/14-storage-provider-qualification.md) · [run.contract.md](run.contract.md) · [engine.contract.md](engine.contract.md).
+
+**REQ-A3F1DDDA9CB852ECA654-R195-01.** LSM-V1 Bloom negative MUST be scoped to a verified original run and filter bit-build proof including tombstones; positives require exact lookup, no unsupported filter fallback.
+
+**TEST-A3F1DDDA9CB852ECA654-R195-01 (NotRun; verifies REQ-A3F1DDDA9CB852ECA654-R195-01).** LS-05: b=8 keys1 and9 set only bit1 (02); query1 or9 possible, query17 false-positive possible, query2 negative for same run. Empty run all zero. Different generation and understated filter refuse before negative fact. NotRun.
+
+**Design handoff disposition:** Scoped pure reference design candidate; no durable/provider authority.
+
+**Remaining gate:** Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-storage-lsm/src/bloom.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): LSM-V1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [storage-lsm.md](../../../docs/implementation/crates/storage-lsm.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-A3F1DDDA9CB852ECA654-R196-01.** Preserve exact approved role crates/samueldb-storage-lsm/src/bloom.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-A3F1DDDA9CB852ECA654-R196-01 (NotRun; verifies REQ-A3F1DDDA9CB852ECA654-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-storage-lsm/src/bloom.contract.md membership and scope LSM-V1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

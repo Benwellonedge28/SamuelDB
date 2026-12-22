@@ -3,8 +3,8 @@ document_id: "SDB-DOC-430D7A56D35F88351E35"
 title: "Rust contract: crates/samueldb-numeric/src/complex.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 148
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/complex.rs"
@@ -15,16 +15,20 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-430D7A56D35F88351E35-9E73E878F3","REQ-430D7A56D35F88351E35-53D0C7ED15","REQ-430D7A56D35F88351E35-R148-01","REQ-430D7A56D35F88351E35-R148-02"]
-test_ids: ["TEST-430D7A56D35F88351E35-2B1D6194EB","TEST-430D7A56D35F88351E35-82B97136A0","TEST-430D7A56D35F88351E35-AB7845C4C1","TEST-430D7A56D35F88351E35-R148-01","TEST-430D7A56D35F88351E35-R148-02"]
+requirement_ids: ["REQ-430D7A56D35F88351E35-9E73E878F3","REQ-430D7A56D35F88351E35-53D0C7ED15","REQ-430D7A56D35F88351E35-R148-01","REQ-430D7A56D35F88351E35-R148-02","REQ-430D7A56D35F88351E35-R193-01","REQ-430D7A56D35F88351E35-R194-01","REQ-430D7A56D35F88351E35-R195-01","REQ-430D7A56D35F88351E35-R196-01"]
+test_ids: ["TEST-430D7A56D35F88351E35-2B1D6194EB","TEST-430D7A56D35F88351E35-82B97136A0","TEST-430D7A56D35F88351E35-AB7845C4C1","TEST-430D7A56D35F88351E35-R148-01","TEST-430D7A56D35F88351E35-R148-02","TEST-430D7A56D35F88351E35-R193-01","TEST-430D7A56D35F88351E35-R194-01","TEST-430D7A56D35F88351E35-R195-01","TEST-430D7A56D35F88351E35-R196-01"]
 referenced_requirement_ids: ["F44","P004","P099"]
 prior_document_sha256: "d1a7acabf372c87bfef3335ba52437906eb6687ccd2f158f0a3f6226d2238c61"
 source_revision: "Rev145"
-coverage_status: "R148 scoped semantic clarification; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "087df13917c4e306c005ab6b726b361e83831f54aed63eed78d1f076852173d1"
-paired_requirement_tests: [{"requirement":"REQ-430D7A56D35F88351E35-R148-01","test":"TEST-430D7A56D35F88351E35-R148-01","status":"NotRun"},{"requirement":"REQ-430D7A56D35F88351E35-R148-02","test":"TEST-430D7A56D35F88351E35-R148-02","status":"NotRun"}]
+prior_msds_document_sha256: "4199a01f7178b3652e5bb7820f6d3d0fa082c7de917690527972dd896d85cbb8"
+paired_requirement_tests: [{"requirement":"REQ-430D7A56D35F88351E35-R148-01","test":"TEST-430D7A56D35F88351E35-R148-01","status":"NotRun"},{"requirement":"REQ-430D7A56D35F88351E35-R148-02","test":"TEST-430D7A56D35F88351E35-R148-02","status":"NotRun"},{"requirement":"REQ-430D7A56D35F88351E35-R193-01","test":"TEST-430D7A56D35F88351E35-R193-01","status":"NotRun"},{"requirement":"REQ-430D7A56D35F88351E35-R194-01","test":"TEST-430D7A56D35F88351E35-R194-01","status":"NotRun"},{"requirement":"REQ-430D7A56D35F88351E35-R195-01","test":"TEST-430D7A56D35F88351E35-R195-01","status":"NotRun"},{"requirement":"REQ-430D7A56D35F88351E35-R196-01","test":"TEST-430D7A56D35F88351E35-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Select admitted complex op/descriptor/codec set, zero-division mapping and pair budget qualification."}
+r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
+approved_design_scopes: ["CRAT-LOCAL1: D4 scoped; runtime NotRun"]
+r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
 ---
 
 # Rust contract: crates/samueldb-numeric/src/complex.rs
@@ -214,3 +218,79 @@ Not G1-V. Descriptor/encoding and admitted consumer conversion are separately ow
 **Open before D4:** P004 operation and real-narrowing gates and exact pair resource proof still need qualification; no implicit wider complex math functions.
 
 **Revision history:** R148 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+For P004 exact Rational pairs, stage multiplication/division through the canonical arithmetic owner. For inputs (a,b) and (c,d), division denominator D=c²+d²: real=(ac+bd)/D, imaginary=(bc−ad)/D. Zero divisor detected from both components before quotient work; exact denominator positive. Reuse only charged intermediates, not host scalar floats or pair partial results. Retire all temporaries if either component fails.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [213-p004-exact-complex-rationals.md](../../../docs/implementation/213-p004-exact-complex-rationals.md) · [05-numeric-algorithms.md](../../../docs/implementation/05-numeric-algorithms.md) · [308-numeric-error-and-scale-reconciliation.md](../../../docs/implementation/308-numeric-error-and-scale-reconciliation.md).
+
+**REQ-430D7A56D35F88351E35-R193-01.** Complex division MUST test the joint exact zero denominator and transfer both normalized Rational components atomically.
+
+**TEST-430D7A56D35F88351E35-R193-01 (NotRun; verifies REQ-430D7A56D35F88351E35-R193-01).** (3−2i)/(1+2i) = −1/5 − 8/5 i, independently calculated. Force budget failure after real normalized component; transfer no pair, original immutable operands unchanged. Divide by (0,0) refuses.
+
+**Design handoff disposition:** Substantive design amendment; scoped D4 pending.
+
+**Remaining qualification gate:** Select admitted complex op/descriptor/codec set, zero-division mapping and pair budget qualification..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+Three mutually exclusive, separately proposed native mathematical cells: RND-Q1 (private quotient decision), CRAT-LOCAL1 (Numeric-local exact complex rational), IRAT-LOCAL1 (Numeric-local finite rational intervals). No public extension of Types, Query, SDL, SQL, CV1, AP1, persistent storage or default G1-V. Reuse existing private canonical BigInt/BigRational and resource/error-owned types; no foreign FFI, no new file, dependency, provider, code string or wire tag. Owner approval is required for each candidate. Build/runtime NotRun.
+
+Exact selected library cell: inherit existing Rev158 G1-V numeric src roles arithmetic.rs, bigdecimal.rs, bigint.rs, bigrational.rs, comparison.rs, conversion.rs, digit_count.rs, formatting.rs, lib.rs, limb.rs, parsing.rs, precision.rs, sign.rs; append exactly ONE existing leaf (rounding.rs for RND-Q1, complex.rs for CRAT-LOCAL1, interval.rs for IRAT-LOCAL1). Total 14 numeric source roles each. All other optional source files excluded, including other two proposed leaves; ordinary G1-V remains at 13 with all three excluded. Candidate selector names in design only: numeric-rnd-q1, numeric-crat-local1, numeric-irat-local1; each defaults off, implies g1-v in the Numeric target only, rejects joint selection. Numeric direct edges are exactly resource and error, each using existing g1-v, defaults off; no dev/build/proc-macro/external dependency, new target or graph. Reuse existing x86_64-unknown-linux-gnu library target and edition2021; tests in private cfg(test) leaf, no added source path or test target. Actual source and graph not created or observed. Inherited dependency closure: Resource g1-v selects accounting.rs, admission.rs, backpressure.rs (synchronous complete-page admission only), budget.rs, estimate.rs, lib.rs, reservation.rs, usage.rs; excludes priority.rs. Error g1-v selects diagnostic.rs, error.rs, error_category.rs, error_code.rs, error_context.rs, lib.rs, result.rs. Exact normal workspace edges Numeric→Resource, Numeric→Error, Resource→Error; Error→none. Thus 14+8+7=29 existing source roles in each isolated cell (28 inherited, one distinct new Numeric leaf). No host/build/dev/proc-macro/external additions.
+
+Use a currently admitted RequestGrant and immutable borrowed operands. Outer owner first validates handle and scope, action and this exact selected profile, then clock/cancel/lifetime/deadline using existing native order. A local checkpoint observes scope-valid grant/stop, then admits work for actual inspection, semantic validation and arithmetic; no verdict on uninspected inputs. InvalidValue is used for proved malformed domain and the established division_by_zero reason. Withhold incomplete results on Cancelled/Deadline/Expired/ResourceExhausted; Unsupported for admitted scope with an unselected operation/profile. Use checked grant/usize bounds before arithmetic or allocation, and explicit measured retained backing via resource-owned RetainedTicket and ChargedBuffer. Each existing exact BigInt/BigRational primitive consumes charged work and returns owned canonical result or G1vError. Hold child charges across simultaneous intermediate lifetimes; never treat future scratch release as available capacity. Use fallible copies for borrowed results, including zero/one constructors; no infallible allocating Clone. Dispose or settle partially staged owned results before returning tickets; if cleanup unconfirmed retain original custody. Revalidate at final local transfer; release whole result once, never a prefix. Numeric result is not database publication; no network, storage, schema or query authority. No work uses a mutable shared cache; deterministic serial reference arithmetic. No mathematical digit-count ceiling beyond actual resource grant and host capacity.
+
+**Exact private semantic interface CRAT-LOCAL1:** ComplexPair=(owned canonical BigRational re,im), immutable, private constructor. Operations consume borrowed canonical input with the original RequestGrant; return Result<typed output,G1vError>. Make(re:&Rat,im:&Rat)→ComplexPair makes two fallible retained copies; Embed(re:&Rat)→ComplexPair yields checked copy and Rat(0/1); Narrow(z:&Pair)→Rat only if imaginary numerator is exactly zero, otherwise Inexact (no scalar-domain substitution). Equal(a:&Pair,b:&Pair)→bool compares componentwise exact canonical pair identity, short-circuit false only after proof, never Equal from refusal. Add and Subtract→Pair componentwise; subtraction uses exact rational addition with private charged sign-inverted copy. Conjugate→Pair copies real and negates imaginary; negate canonical zero as zero. Multiply→Pair schedules p=ac,q=bd,r=ad,t=bc, then (p−q,r+t); release p/q/r/t as soon as consumed and no longer borrowed. Divide→Pair first prove (c,d) not both zero before expensive work, form c²,d², sum D>0, then numerators ac+bd and bc−ad, divide each by D. NormSquared→Rat computes a²+b². All products and sums reuse exact scalar owner kernels; no magnitude root, transcendentals, total order, conversion by display or approximate alternate. Equality uses existing exact proof; no encoding to decide. The private Pair components are owned by the result together: retain real while constructing imaginary and charge simultaneously retained intermediates; drop and settle both on failure. No partial real/tangent, partial norm or stage returned. Add/Subtract/Multiply/Divide use one staged pair result, not two independent caller transactions. Output Rat for Narrow/NormSquared is private and still subject to checked copy/transfer, not published database conversion. Computation only; public ComplexRationalV1 descriptor, wire/register and schema unavailable.
+
+**Independent oracle CR01–05**: (3/2,−3/4)+(1/2,1/4)=(2,−1/2); subtraction=(1,−1); product=(15/16,0); quotient=(9/5,−12/5), conjugate first=(3/2,3/4), norm squared first=45/16. Embed 7/11 gives (7/11,0/1); narrow embedded returns 7/11; narrow nonreal refuses. Divide by (0/1,0/1) invalid; force insufficient second result hold after prepared first and observe unchanged source/no result or orphan charge; unknown/unselected operation refuses with zero optional dispatch.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [05-numeric-algorithms.md](../../../docs/implementation/05-numeric-algorithms.md) · [86-g1v-exact-numeric-kernels.md](../../../docs/implementation/86-g1v-exact-numeric-kernels.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [error_code.contract.md](../../samueldb-error/src/error_code.contract.md) · [reservation.contract.md](../../samueldb-resource/src/reservation.contract.md) · [213-p004-exact-complex-rationals.md](../../../docs/implementation/213-p004-exact-complex-rationals.md) · [bigrational.contract.md](bigrational.contract.md) · [arithmetic.contract.md](arithmetic.contract.md) · [comparison.contract.md](comparison.contract.md) · [lib.contract.md](../../samueldb-resource/src/lib.contract.md) · [lib.contract.md](../../samueldb-error/src/lib.contract.md) · [Cargo.toml.contract.md](../../samueldb-resource/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../samueldb-error/Cargo.toml.contract.md).
+
+**REQ-430D7A56D35F88351E35-R194-01.** CRAT-LOCAL1 MUST compute the listed exact local pair operations as one operation over canonical rationals and no partial/approximate output.
+
+**TEST-430D7A56D35F88351E35-R194-01 (NotRun; verifies REQ-430D7A56D35F88351E35-R194-01).** CR01–05: use independent rational pair oracle for add/subtract/product/division/conjugation/norm, compare embedded and narrowed exact values; prove zero-divisor, nonreal narrowing, unavailable operation and post-real-result budget failure; both candidate component charges accounted. Rust acceptance NotRun.
+
+**Design handoff disposition:** D4 candidate within exact named Numeric-local scope; owner approval pending.
+
+**Remaining gate:** Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion crates/samueldb-numeric/src/complex.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): CRAT-LOCAL1. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-430D7A56D35F88351E35-R195-01.** Preserve the approved role boundary for CRAT-LOCAL1; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-430D7A56D35F88351E35-R195-01 (NotRun; verifies REQ-430D7A56D35F88351E35-R195-01).** RV195-APPROVAL-complex.contract.md: verify this exact role against Rev194 scope membership CRAT-LOCAL1; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New private unit fixture source attachment proposal, existing approved library/application semantic profiles remain unchanged. Only selected exact feature plus cfg(test) may attach the named existing repository path as a private child of this existing leaf; actual path-resolution must be independently observed during future authorized compilation. Existing inline fixtures preserved; no ordinary module or public re-export; no separate Cargo integration target, dependency or source relocation. numeric-crat-local1 -> tests/integration/numeric_extended_profiles.rs (relative ../../../tests/integration/numeric_extended_profiles.rs).
+
+Controlling design references: [numeric.md](../../../docs/implementation/crates/numeric.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [numeric_extended_profiles.contract.md](../../../tests/integration/numeric_extended_profiles.contract.md).
+
+**REQ-430D7A56D35F88351E35-R196-01.** crates/samueldb-numeric/src/complex.contract.md test graph MUST include only the explicitly named private verification child for its selected exact profile, not ordinary build or additional source role.
+
+**TEST-430D7A56D35F88351E35-R196-01 (NotRun; verifies REQ-430D7A56D35F88351E35-R196-01).** NotRun: separately inspect this leaf source graph under normal and selected unit compilation; exact private paths tests/integration/numeric_extended_profiles.contract.md appear only in matching approved test selector; an accidental normal path or duplicate target is a failed graph admission.
+
+**Design handoff disposition:** New verification-only source attachment proposal; separate approval pending.
+
+**Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

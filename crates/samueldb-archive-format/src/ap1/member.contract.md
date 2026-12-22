@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F1A0FA40D8C63887057E"
 title: "Contract: crates/samueldb-archive-format/src/ap1/member.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 12
-package_revision: 183
+revision: 16
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-archive-format/src/ap1/member.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/archive-format.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F1A0FA40D8C63887057E-R153-01","REQ-F1A0FA40D8C63887057E-R153-02","REQ-F1A0FA40D8C63887057E-R167-01","REQ-F1A0FA40D8C63887057E-R173-01","REQ-F1A0FA40D8C63887057E-R174-01","REQ-F1A0FA40D8C63887057E-R175-01","REQ-F1A0FA40D8C63887057E-R176-01","REQ-F1A0FA40D8C63887057E-R177-01","REQ-F1A0FA40D8C63887057E-R178-01","REQ-F1A0FA40D8C63887057E-R179-01","REQ-F1A0FA40D8C63887057E-R183-01"]
-test_ids: ["TEST-F1A0FA40D8C63887057E-DE5F64D119","TEST-F1A0FA40D8C63887057E-9F9797D6C9","TEST-F1A0FA40D8C63887057E-R153-01","TEST-F1A0FA40D8C63887057E-R153-02","TEST-F1A0FA40D8C63887057E-R167-01","TEST-F1A0FA40D8C63887057E-R173-01","TEST-F1A0FA40D8C63887057E-R174-01","TEST-F1A0FA40D8C63887057E-R175-01","TEST-F1A0FA40D8C63887057E-R176-01","TEST-F1A0FA40D8C63887057E-R177-01","TEST-F1A0FA40D8C63887057E-R178-01","TEST-F1A0FA40D8C63887057E-R179-01","TEST-F1A0FA40D8C63887057E-R183-01"]
+requirement_ids: ["REQ-F1A0FA40D8C63887057E-R153-01","REQ-F1A0FA40D8C63887057E-R153-02","REQ-F1A0FA40D8C63887057E-R167-01","REQ-F1A0FA40D8C63887057E-R173-01","REQ-F1A0FA40D8C63887057E-R174-01","REQ-F1A0FA40D8C63887057E-R175-01","REQ-F1A0FA40D8C63887057E-R176-01","REQ-F1A0FA40D8C63887057E-R177-01","REQ-F1A0FA40D8C63887057E-R178-01","REQ-F1A0FA40D8C63887057E-R179-01","REQ-F1A0FA40D8C63887057E-R183-01","REQ-F1A0FA40D8C63887057E-R193-01","REQ-F1A0FA40D8C63887057E-R194-01","REQ-F1A0FA40D8C63887057E-R196-01","REQ-F1A0FA40D8C63887057E-R197-01"]
+test_ids: ["TEST-F1A0FA40D8C63887057E-DE5F64D119","TEST-F1A0FA40D8C63887057E-9F9797D6C9","TEST-F1A0FA40D8C63887057E-R153-01","TEST-F1A0FA40D8C63887057E-R153-02","TEST-F1A0FA40D8C63887057E-R167-01","TEST-F1A0FA40D8C63887057E-R173-01","TEST-F1A0FA40D8C63887057E-R174-01","TEST-F1A0FA40D8C63887057E-R175-01","TEST-F1A0FA40D8C63887057E-R176-01","TEST-F1A0FA40D8C63887057E-R177-01","TEST-F1A0FA40D8C63887057E-R178-01","TEST-F1A0FA40D8C63887057E-R179-01","TEST-F1A0FA40D8C63887057E-R183-01","TEST-F1A0FA40D8C63887057E-R193-01","TEST-F1A0FA40D8C63887057E-R194-01","TEST-F1A0FA40D8C63887057E-R196-01","TEST-F1A0FA40D8C63887057E-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "32af7740ea471c36c146bb1e969c6174fd7c4f76ce401613476f38f693904ce9"
 source_revision: "Rev145"
-coverage_status: "U1-F structural decision order design; no activation"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "e6b2f8b02eeee4645f80fa0671c2b8368b308ed2a66fa120367b0b68ff61d60e"
+prior_msds_document_sha256: "b101d2d08923aabfd85167cf54c89da3c6fc9d58bedd24a90cde6f7553b8c8f4"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-F1A0FA40D8C63887057E-9F9797D6C9"],"verification":["TEST-F1A0FA40D8C63887057E-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-F1A0FA40D8C63887057E-R153-01","test":"TEST-F1A0FA40D8C63887057E-R153-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R153-02","test":"TEST-F1A0FA40D8C63887057E-R153-02","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R167-01","test":"TEST-F1A0FA40D8C63887057E-R167-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R173-01","test":"TEST-F1A0FA40D8C63887057E-R173-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R174-01","test":"TEST-F1A0FA40D8C63887057E-R174-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R175-01","test":"TEST-F1A0FA40D8C63887057E-R175-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R176-01","test":"TEST-F1A0FA40D8C63887057E-R176-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R177-01","test":"TEST-F1A0FA40D8C63887057E-R177-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R178-01","test":"TEST-F1A0FA40D8C63887057E-R178-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R179-01","test":"TEST-F1A0FA40D8C63887057E-R179-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R183-01","test":"TEST-F1A0FA40D8C63887057E-R183-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F1A0FA40D8C63887057E-R153-01","test":"TEST-F1A0FA40D8C63887057E-R153-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R153-02","test":"TEST-F1A0FA40D8C63887057E-R153-02","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R167-01","test":"TEST-F1A0FA40D8C63887057E-R167-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R173-01","test":"TEST-F1A0FA40D8C63887057E-R173-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R174-01","test":"TEST-F1A0FA40D8C63887057E-R174-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R175-01","test":"TEST-F1A0FA40D8C63887057E-R175-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R176-01","test":"TEST-F1A0FA40D8C63887057E-R176-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R177-01","test":"TEST-F1A0FA40D8C63887057E-R177-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R178-01","test":"TEST-F1A0FA40D8C63887057E-R178-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R179-01","test":"TEST-F1A0FA40D8C63887057E-R179-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R183-01","test":"TEST-F1A0FA40D8C63887057E-R183-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R193-01","test":"TEST-F1A0FA40D8C63887057E-R193-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R194-01","test":"TEST-F1A0FA40D8C63887057E-R194-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R196-01","test":"TEST-F1A0FA40D8C63887057E-R196-01","status":"NotRun"},{"requirement":"REQ-F1A0FA40D8C63887057E-R197-01","test":"TEST-F1A0FA40D8C63887057E-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Public AP1 exact registered literal/member schemas, container, logical root and authority coverage remain unresolved. Private U1-F is not this crate activation."}
+r194_review: {"disposition":"U1-F narrow design candidate — approval pending; no runtime qualification","remaining_gate":"Public AP1 typed member registry and coverage held; private app documentary reference only."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Scope proposal approval needed for AP1-S1 companion-only unsigned structural registry and separately proposed Encoding stored-byte digest adapter. No public wire deployment/typed root/signature/trust/restore/live provider qualified."}
+approved_design_scopes: ["AP1-S1: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-archive-format/src/ap1/member.rs
@@ -317,3 +321,72 @@ Controlling design references: [manifest.contract.md](manifest.contract.md) · [
 **REQ-F1A0FA40D8C63887057E-R183-01.** The U1-F member owner MUST reject object observation authorization until manifest and independent binding stages have settled successfully.
 
 **TEST-F1A0FA40D8C63887057E-R183-01 (NotRun; verifies REQ-F1A0FA40D8C63887057E-R183-01).** P-04 unsupported member kind leaves reader object-opens zero even with matching object bytes and a funded hashing grant.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+For the exact selected registry a member view consumes only the member-local admitted interval. Maintain a checked remaining extent and require terminal EOF or equivalent same-source closure before committing the member observation. A complete hash without that closure is not a successful member fact; on unknown closure drain private buffers without promoting coverage. The private U1 tag-07 payload must not be routed into a typed AP1 restore decoder.
+
+Controlling design references: [archive-format.md](../../../../docs/implementation/crates/archive-format.md) · [25-independent-archive-reader.md](../../../../docs/implementation/25-independent-archive-reader.md) · [27-portability-conformance-and-vectors.md](../../../../docs/implementation/27-portability-conformance-and-vectors.md) · [coverage.contract.md](verify/coverage.contract.md).
+
+**REQ-F1A0FA40D8C63887057E-R193-01.** An exact member observation MUST include source role, declared extent and completed same-source closure independently of digest equality.
+
+**TEST-F1A0FA40D8C63887057E-R193-01 (NotRun; verifies REQ-F1A0FA40D8C63887057E-R193-01).** Feed a correct five-byte private synthetic member then simulate a source whose EOF fact is unavailable; even matching descriptor length and digest cannot certify the required member. Distinguish confirmed trailing byte from missing EOF and produce no typed logical result.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Public AP1 exact registered literal/member schemas, container, logical root and authority coverage remain unresolved. Private U1-F is not this crate activation..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+### Private U1-F member handoff
+Private Rev194 reader validates same admitted original slot, exact member extent/EOF and nonempty sequence of canonical tag-07 frames, one permitted digest context. It charges each exact stored byte and one-byte update before provider call, then one finish after complete original closure. Parser metadata fixed, no copied/reconstructed payload, native source reopening, cross-source digest or raw state escape. This is scoped deterministic schedule not a revision of AP1 codec/provider. Archive-format remains documentary only, not app import or public typed decode.
+
+Controlling design references: [archive-format.md](../../../../docs/implementation/crates/archive-format.md) · [reader.contract.md](../../../../apps/samueldb-archive-verify/src/reader.contract.md) · [Cargo.toml.contract.md](../../../../apps/samueldb-archive-verify/Cargo.toml.contract.md) · [25-independent-archive-reader.md](../../../../docs/implementation/25-independent-archive-reader.md) · [27-portability-conformance-and-vectors.md](../../../../docs/implementation/27-portability-conformance-and-vectors.md).
+
+**REQ-F1A0FA40D8C63887057E-R194-01.** U1-F documentary member work MUST use original complete stored bytes and selected exact extent and frame/digest closure independent of any public typed semantics.
+
+**TEST-F1A0FA40D8C63887057E-R194-01 (NotRun; verifies REQ-F1A0FA40D8C63887057E-R194-01).** U-194-05: known five-byte original, deny final update or finish; no prefix success, no typed output. Runtime NotRun.
+
+**Design handoff disposition:** U1-F narrow design candidate — approval pending; no runtime qualification.
+
+**Remaining gate:** Public AP1 typed member registry and coverage held; private app documentary reference only..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Original member exact name objects/ plus 64 lowercase hex digits of declared digest (high nibble first); source-local sealed regular slot proof and exact measured length = declared u64. Stored companion bytes are nonempty sequence of complete tag07 Bytes frames, empty individual payload legal, no outer sequence/envelope/padding/extraction/typed payload. Use checked shortest u64 LEB128 per frame; complete original EOF before eligible digest result. Digest over entire exact stored bytes including tag and length, no domain prefix, not hex metadata. One private Encoding stored-byte context with preheld fixed state, exact observed one-byte nonempty update schedule or bounded immutable windows; select one-byte updates here for deterministic reviewed baseline, each checked work before update, cumulative <=2^61−1 and actual grants/host span; finalize once only after exact frame/whole closure. Compare 32 octets complete, no partial digest, typed data or source handle output. Different provider/mode refuses; unknown budget before decisive observation Indeterminate. No new digest primitive, no signature/trust or compressed archive.
+
+Controlling design references: [archive-format.md](../../../../docs/implementation/crates/archive-format.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [25-independent-archive-reader.md](../../../../docs/implementation/25-independent-archive-reader.md) · [27-portability-conformance-and-vectors.md](../../../../docs/implementation/27-portability-conformance-and-vectors.md) · [manifest.contract.md](manifest.contract.md) · [checksum.contract.md](../../../samueldb-encoding/src/checksum.contract.md).
+
+**REQ-F1A0FA40D8C63887057E-R196-01.** AP1-S1 member MUST establish exact original scope-bound descriptor, complete framing and raw stored SHA-256 only under separately qualified digest adapter.
+
+**TEST-F1A0FA40D8C63887057E-R196-01 (NotRun; verifies REQ-F1A0FA40D8C63887057E-R196-01).** AS-02: original hex0703616263 length5 SHA b45d5063c11f1c7e73f45309b1e75d3195eea5d07ea2b4536f012a040eb719f6; wrong tag/length/name/digest or denied last byte/finish yields appropriate Invalid or Indeterminate, no prefix/typed proof. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Scope proposal approval needed for AP1-S1 companion-only unsigned structural registry and separately proposed Encoding stored-byte digest adapter. No public wire deployment/typed root/signature/trust/restore/live provider qualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-archive-format/src/ap1/member.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): AP1-S1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [archive-format.md](../../../../docs/implementation/crates/archive-format.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-F1A0FA40D8C63887057E-R197-01.** Preserve exact approved role crates/samueldb-archive-format/src/ap1/member.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-F1A0FA40D8C63887057E-R197-01 (NotRun; verifies REQ-F1A0FA40D8C63887057E-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-archive-format/src/ap1/member.contract.md membership and scope AP1-S1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

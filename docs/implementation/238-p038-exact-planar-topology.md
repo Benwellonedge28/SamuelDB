@@ -3,8 +3,8 @@ document_id: "SDB-DOC-6318F1C5007CFE462BE1"
 title: "P038: exact planar topology and transactional adjacency"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 196
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/238-p038-exact-planar-topology"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: []
+requirement_ids: ["REQ-6318F1C5007CFE462BE1-R196-01"]
+test_ids: ["TEST-6318F1C5007CFE462BE1-R196-01"]
 referenced_requirement_ids: ["F41","P038"]
 prior_document_sha256: "b11d5be739d7d8d57724561e932341357c7b9c353354f34f0a201ef86ea2e6e4"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "ae5031c240aac84e8d07584a709e0a0499f666e01646efcdd997b03dd9ad9764"
+prior_msds_document_sha256: "a4cfbd38d2d0e80000f424c75292b1bc243a4e4508a25b8b56b937c779f1f8c4"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
+paired_requirement_tests: [{"requirement":"REQ-6318F1C5007CFE462BE1-R196-01","test":"TEST-6318F1C5007CFE462BE1-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"Positive narrow typed synthetic scope candidate; no live authority","remaining_gate":"Owner approval of exact MODEL-SP-NODE1-split-proposal-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded."}
 ---
 
 # P038: exact planar topology and transactional adjacency
@@ -94,3 +96,24 @@ Open evidence-location review: interface, requirements, dependency, failure, ver
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 196 — Candidate design closure
+
+Positive synthetic fully supplied immutable fixture validation or proposal only. Exact typed descriptor and checked resource grant, no actual authorization, provider, source read, transaction, digest authentication, simulator, actuator or public effect. Validate all required fixture input and preserve exact owner typed scalar/context and stable identities; immutable source, fallible bounded output/scratch charged through existing Core-mediated original Resource custody; refusal on malformed, incompatible, omitted required evidence or work failure. Actual source/build/runtime NotRun.
+
+Positive exact pure shared-edge interior split candidate only, narrow axis-aligned nondegenerate Integer planar segment A→C in one supplied compatible declared space/version/axes/unit and exact supplied complete incident face occurrence set. Geometry owner spatial/topology independently validates B strictly interior: horizontal A.y=C.y=B.y and min(A.x,C.x)<B.x<max(A.x,C.x); vertical symmetric; rejects diagonal/unsupported orientation, endpoint, different CRS or malformed adjacency. Verify target edge and endpoint IDs, supplied split node B identity and two distinct new edge fixture IDs do not alias existing IDs; actual owner-issued IDs remain transaction concern. Each supplied ordered incident face is closed under directed edge sequence: every edge's end equals next start identity including wrap; check exactly one occurrence of original edge per admitted face with orientation Forward or Reverse and matched face generation. Required actual complete dependency closure is not proven from inert fixture; this branch validates only supplied complete known fixture. Build orientation-specific incidence evidence in spatial/topology; spatial_topology mutation adapter consumes that proof privately and stages replacement A→B,B→C for forward face; reverse incidence traverses C→B,B→A with same edge identities reversed (no new reverse ID). Preserve unrelated occurrences and original face sequence order. Checked full candidate allocation/edge references, revalidate candidate face closure before returning all-or-nothing proposal. Do not mutate original faces/provider/index or publish; no general polygon interior proof, arbitrary noding, automatic catalog identity, topology authority duplication or atomic transaction effect. Real affected-edge/face completeness, permission and epoch CAS remain independent qualified owner gates.
+
+Select separate default-off model-sp-node1-split-proposal-pure Model library branch. Exact unchanged native Model G1-V 13+73 transitive source roles; add only spatial/topology.rs, spatial_topology.rs and prior approved MODEL-SP1-box-pure model helper roles. Normal direct edges still types/schema/catalog/core/error; no direct numeric, new provider, transaction, external/build/dev or new target. Exact selected owner role inventory registered separately; actual build NotRun.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../crates/samueldb-model/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-model/src/lib.contract.md) · [topology.contract.md](../../crates/samueldb-model/src/spatial/topology.contract.md) · [spatial_topology.contract.md](../../crates/samueldb-model/src/spatial_topology.contract.md) · [43-geospatial-topology-and-spatial-joins.md](43-geospatial-topology-and-spatial-joins.md).
+
+**REQ-6318F1C5007CFE462BE1-R196-01.** The MODEL-SP-NODE1-split-proposal-pure helper MUST implement exact positive fixture behavior and preserve source identity, provenance and effect boundaries.
+
+**TEST-6318F1C5007CFE462BE1-R196-01 (NotRun; verifies REQ-6318F1C5007CFE462BE1-R196-01).** Fixture A=(0,0),C=(4,0),B=(2,0), shared edge E forward on F1 and reverse on F2; supplied closed faces/maps qualified. Exact split witness, F1 replacement A→B→C, F2 C→B→A, unrelated references unchanged. B=C, other CRS, mismatched face generation or repeated edge occurrence rejects whole proposal; original faces unchanged. Governing profile compares complete immutable artifact and all negative controls. NotRun.
+
+**Design handoff disposition:** Positive narrow typed synthetic scope candidate; no live authority.
+
+**Remaining gate:** Owner approval of exact MODEL-SP-NODE1-split-proposal-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

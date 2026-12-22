@@ -3,8 +3,8 @@ document_id: "SDB-DOC-AAA840EDF3507BD66614"
 title: "Rust contract: crates/samueldb-observability/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-observability/src/lib.rs"
@@ -15,17 +15,22 @@ parent_contract: "docs/implementation/crates/observability.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-AAA840EDF3507BD66614-813FFB0E44","REQ-AAA840EDF3507BD66614-6D2BA34116","REQ-AAA840EDF3507BD66614-R154-01","REQ-AAA840EDF3507BD66614-R154-02"]
-test_ids: ["TEST-AAA840EDF3507BD66614-A2E94225D0","TEST-AAA840EDF3507BD66614-1559B87472","TEST-AAA840EDF3507BD66614-462CB555EF","TEST-AAA840EDF3507BD66614-R154-01","TEST-AAA840EDF3507BD66614-R154-02"]
+requirement_ids: ["REQ-AAA840EDF3507BD66614-813FFB0E44","REQ-AAA840EDF3507BD66614-6D2BA34116","REQ-AAA840EDF3507BD66614-R154-01","REQ-AAA840EDF3507BD66614-R154-02","REQ-AAA840EDF3507BD66614-R193-01","REQ-AAA840EDF3507BD66614-R195-01","REQ-AAA840EDF3507BD66614-R196-01","REQ-AAA840EDF3507BD66614-R196-02","REQ-AAA840EDF3507BD66614-R197-01"]
+test_ids: ["TEST-AAA840EDF3507BD66614-A2E94225D0","TEST-AAA840EDF3507BD66614-1559B87472","TEST-AAA840EDF3507BD66614-462CB555EF","TEST-AAA840EDF3507BD66614-R154-01","TEST-AAA840EDF3507BD66614-R154-02","TEST-AAA840EDF3507BD66614-R193-01","TEST-AAA840EDF3507BD66614-R195-01","TEST-AAA840EDF3507BD66614-R196-01","TEST-AAA840EDF3507BD66614-R196-02","TEST-AAA840EDF3507BD66614-R197-01"]
 referenced_requirement_ids: ["F26","F52","F74","P099"]
 prior_document_sha256: "48069cebcdd87cfd28fdba9ce4d2ed1536fd3f29bd3d79c35c42fb0968a8b946"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "e1bce328b11dfec4640bc540a785c009cb24806d24a16d05526a91a9c860ea83"
+prior_msds_document_sha256: "f56c9ff311dac984328de68d68ec4de8bc2273bb16da830545d79081e14fbe2d"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-AAA840EDF3507BD66614-813FFB0E44","REQ-AAA840EDF3507BD66614-6D2BA34116"],"dependency":["TEST-AAA840EDF3507BD66614-462CB555EF"],"verification":["TEST-AAA840EDF3507BD66614-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-AAA840EDF3507BD66614-R154-01","test":"TEST-AAA840EDF3507BD66614-R154-01","status":"NotRun"},{"requirement":"REQ-AAA840EDF3507BD66614-R154-02","test":"TEST-AAA840EDF3507BD66614-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-AAA840EDF3507BD66614-R154-01","test":"TEST-AAA840EDF3507BD66614-R154-01","status":"NotRun"},{"requirement":"REQ-AAA840EDF3507BD66614-R154-02","test":"TEST-AAA840EDF3507BD66614-R154-02","status":"NotRun"},{"requirement":"REQ-AAA840EDF3507BD66614-R193-01","test":"TEST-AAA840EDF3507BD66614-R193-01","status":"NotRun"},{"requirement":"REQ-AAA840EDF3507BD66614-R195-01","test":"TEST-AAA840EDF3507BD66614-R195-01","status":"NotRun"},{"requirement":"REQ-AAA840EDF3507BD66614-R196-01","test":"TEST-AAA840EDF3507BD66614-R196-01","status":"NotRun"},{"requirement":"REQ-AAA840EDF3507BD66614-R196-02","test":"TEST-AAA840EDF3507BD66614-R196-02","status":"NotRun"},{"requirement":"REQ-AAA840EDF3507BD66614-R197-01","test":"TEST-AAA840EDF3507BD66614-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact export inventory and opt-in collector capability/configuration."}
+r195_review: {"disposition":"OBS0-SCALAR scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
+approved_design_scopes: ["OBS0-SCALAR: D4 scoped; runtime NotRun"]
+r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"Owner approval of exact isolated REC-SLO-F1 local reducer and verification source. Real P010 accelerator/device parity, P019 signed/authenticated time-to-cut restore, actual P020 observer-clock/availability/SLO deployment qualification remain independent; Rust NotRun."}
 ---
 
 # Rust contract: crates/samueldb-observability/src/lib.rs
@@ -228,3 +233,96 @@ Optional destination-specific monitoring. Existing profile and authority gates r
 **Open before D4:** Execute the specific paired fixtures under the named profile and retain independently verified owner/source evidence. Existing runtime acceptance and qualification remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Expose passive event/metric descriptors separately from an explicitly admitted collector or export capability; construction alone may not allocate host transport or background work. A collector attaching after policy rotation receives only currently allowed projection and cannot replay suppressed history by default.
+
+Controlling design references: [observability.md](../../../docs/implementation/crates/observability.md) · [diagnostics.contract.md](diagnostics.contract.md) · [redaction.contract.md](redaction.contract.md).
+
+**REQ-AAA840EDF3507BD66614-R193-01.** Observability import or descriptor use must not activate a sink.
+
+**TEST-AAA840EDF3507BD66614-R193-01 (NotRun; verifies REQ-AAA840EDF3507BD66614-R193-01).** Construct metric descriptor with exporter disabled and transport unavailable: no I/O or spawned collector; explicit unqualified attach refuses without affecting database outcome.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact export inventory and opt-in collector capability/configuration..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+### OBS0-SCALAR selected local contract
+
+Own typed local request/response union for counters, diagnostics, health, log facts and trace close count; no external collector/provider. Select projection, validate source scalar shape and invoke one exact leaf only, then return tagged fixed fact or bounded typed rejection. Work allowance for slice routes, scalar routes fixed work. No cross-family cast; projection None does not skip validation.
+
+Controlling design references: [observability.md](../../../docs/implementation/crates/observability.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [298-p070-observability-redaction-and-counters.md](../../../docs/implementation/298-p070-observability-redaction-and-counters.md) · [310-client-stream-and-telemetry-reconciliation.md](../../../docs/implementation/310-client-stream-and-telemetry-reconciliation.md) · [metrics.contract.md](metrics.contract.md) · [redaction.contract.md](redaction.contract.md) · [diagnostics.contract.md](diagnostics.contract.md) · [health.contract.md](health.contract.md) · [logging.contract.md](logging.contract.md) · [tracing.contract.md](tracing.contract.md).
+
+**REQ-AAA840EDF3507BD66614-R195-01.** Façade MUST be passive and reject malformed observation without publishing partial data.
+
+**TEST-AAA840EDF3507BD66614-R195-01 (NotRun; verifies REQ-AAA840EDF3507BD66614-R195-01).** Import-only/static descriptor has no collector; valid counter result cannot create live metric or span; invalid trace generation still refuses under None.
+
+**Design handoff disposition:** OBS0-SCALAR scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-observability/src/lib.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): OBS0-SCALAR. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [observability.md](../../../docs/implementation/crates/observability.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-AAA840EDF3507BD66614-R196-01.** Preserve exact approved role crates/samueldb-observability/src/lib.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-AAA840EDF3507BD66614-R196-01 (NotRun; verifies REQ-AAA840EDF3507BD66614-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-observability/src/lib.contract.md membership and scope OBS0-SCALAR with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New private unit fixture source attachment proposal, existing approved library/application semantic profiles remain unchanged. Only selected exact feature plus cfg(test) may attach the named existing repository path as a private child of this existing leaf; actual path-resolution must be independently observed during future authorized compilation. Existing inline fixtures preserved; no ordinary module or public re-export; no separate Cargo integration target, dependency or source relocation. obs0-scalar -> tests/integration/operational_interfaces.rs (relative ../../../tests/integration/operational_interfaces.rs).
+
+Controlling design references: [observability.md](../../../docs/implementation/crates/observability.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [operational_interfaces.contract.md](../../../tests/integration/operational_interfaces.contract.md).
+
+**REQ-AAA840EDF3507BD66614-R196-02.** crates/samueldb-observability/src/lib.contract.md test graph MUST include only the explicitly named private verification child for its selected exact profile, not ordinary build or additional source role.
+
+**TEST-AAA840EDF3507BD66614-R196-02 (NotRun; verifies REQ-AAA840EDF3507BD66614-R196-02).** NotRun: separately inspect this leaf source graph under normal and selected unit compilation; exact private paths tests/integration/operational_interfaces.contract.md appear only in matching approved test selector; an accidental normal path or duplicate target is a failed graph admission.
+
+**Design handoff disposition:** New verification-only source attachment proposal; separate approval pending.
+
+**Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+REC-SLO-F1 facade contract. Route only admitted synthetic ledger and interval records to local immutable reducer, no clock/provider export.
+
+REC-SLO-F1, default-off rec-slo-f1 selector, independent of OBS0-SCALAR. Exact existing Observability lib.rs,metrics.rs,tracing.rs only; zero normal/dev/build/external/proc-macro edges, existing native x86_64-unknown-linux-gnu edition2021/Rust1.97.1/resolver2 library, no extra target. Pure synthetic fixture timing evidence, no clock acquisition, provider, real fault injection, restore, actual hardware comparison or service guarantee. Caller owns complete immutable admitted slices and preheld fixed output/checked work; no dynamic allocation or hidden grant. Every record binds same exact fixture drill/authority/source/clock-incarnation (opaque fixture IDs), same explicit monotonic tick unit, expected ordered independent ack and service observation rosters, fault onset F, completed verified clock continuity through observed horizon H, configured stability duration W≥1 and RPO/RTO threshold ticks. Actual record observations are separately supplied synthetic evidence; reducer validates identities/coverage/timestamps, does not authenticate or invent them. Validate requested scope/edition/current stop before bounded inspection; checked read/work budget includes each slot and exact identity comparison. No negative elapsed time, no overflow or wrap (u64 ticks are finite synthetic clock coordinate, not temporal semantic cap). Comparison of independently listed expected ack IDs and actual observed restored membership by exact IDs; duplicate expected IDs invalid, exact identical replay no-op only with complete original same-epoch body, conflicting duplicate invalid. Acknowledgment timestamp in same clock ≤F. Missing restored status must be independently proved absent under complete sealed restored inventory, not omission from incomplete scan. For complete confirmed ledger and inventory, lost count = number of expected acknowledged operations proved absent (including interior holes); RPO = F minus earliest lost timestamp, or zero if no lost acknowledgments. Return separate per-objective states Measured(count,elapsed) or Unmeasurable; incomplete/foreign/malformed evidence cannot yield numeric success. Do not derive real recovery authority.
+
+RTO uses complete expected contiguous observation schedule of exact non-overlapping half-open time intervals [start,end), F≤start<end≤H, monotonic one clock. Each independently supplied synthetic interval class Healthy only when authorized read AND authorized write successful with same required guarantees throughout that entire interval; Failed or Unknown otherwise, no interpolation from point probes or process restart. A fully proved first complete healthy run of consecutive intervals starting at S≥F and spanning at least W ticks from S yields RTO=S−F; any Failed interval breaks streak. Unknown/missing/gap or foreign monitor evidence prevents certifying first RTO; if an earlier unknown could conceal qualifying run, do not select later measured time—return Unmeasurable. Complete evidence without qualifying run before registered horizon can establish no measured recovery; separate confirmed threshold breach iff continuous complete known evidence rules out a qualifying start by deadline and coverage through deadline+W (checked add, no wrap). Exact interval roster and terminal end prove complete observation; no deadline conclusion from incomplete future observations. Threshold status for measured RTO/RPO compare exact elapsed against configured thresholds (equal within; greater breach). RPO independent of RTO evidence and vice versa; report measured/unknown/breach per objective, never omitted from enrolled population. Return one fixed local report after complete permitted inspection and checked elapsed arithmetic; no raw application payload, real observer IDs or service receipt.
+
+One private cfg(test)-only child of crates/samueldb-observability/src/lib.rs under exact default-off rec-slo-f1 selected native library/unit invocation, relative path ../../../tests/integration/hardware_recovery.rs resolves to original tests/integration/hardware_recovery.rs. Preserve inline fixtures. No separate Cargo target, dependency or source relocation; no ordinary module or public reexport; verify future compiler unit graph and exact private path. Only same selected semantic role allowed, not feature-union; actual compile and Rust test NotRun.
+
+Controlling design references: [observability.md](../../../docs/implementation/crates/observability.md) · [270-p020-recovery-slo-measurement.md](../../../docs/implementation/270-p020-recovery-slo-measurement.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [metrics.contract.md](metrics.contract.md) · [tracing.contract.md](tracing.contract.md) · [52-safe-rust-and-contract-governance.md](../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [hardware_recovery.contract.md](../../../tests/integration/hardware_recovery.contract.md).
+
+**REQ-AAA840EDF3507BD66614-R197-01.** REC-SLO-F1 facade MUST implement its exact local role without reconstructing unavailable recovery authority. REC-SLO-F1 unit graph MUST attach exact hardware-recovery synthetic evidence test only under its selected private target.
+
+**TEST-AAA840EDF3507BD66614-R197-01 (NotRun; verifies REQ-AAA840EDF3507BD66614-R197-01).** RS-L01 selected complete fixture returns local report; no real observer/sink capability. Rust NotRun. RS-A01 exact private test path under rec-slo-f1 and absent ordinary/OBS0-SCALAR build; Rust NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner approval pending; runtime NotRun.
+
+**Remaining gate:** Owner approval of exact isolated REC-SLO-F1 local reducer and verification source. Real P010 accelerator/device parity, P019 signed/authenticated time-to-cut restore, actual P020 observer-clock/availability/SLO deployment qualification remain independent; Rust NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

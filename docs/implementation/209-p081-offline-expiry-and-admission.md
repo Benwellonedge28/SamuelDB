@@ -3,8 +3,8 @@ document_id: "SDB-DOC-94F0F79009FB01AA37B1"
 title: "P081: offline grant expiry and admission"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 197
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/209-p081-offline-expiry-and-admission"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: []
+requirement_ids: ["REQ-94F0F79009FB01AA37B1-R197-01"]
+test_ids: ["TEST-94F0F79009FB01AA37B1-R197-01"]
 referenced_requirement_ids: ["P081"]
 prior_document_sha256: "9fcaec13be29c1ea3fa01f492a04e90797f4a9f3cd4cc5ed3b5da7da7cbf329f"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "4f276261003882a8c8dd039ed2ddc52b4a62b2b2019aed8786a7df53795b719b"
+prior_msds_document_sha256: "9ddf340e0f33b9f58e055da4463009c12d62fd311e64e8734b3ee76cc2afd0a5"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
+paired_requirement_tests: [{"requirement":"REQ-94F0F79009FB01AA37B1-R197-01","test":"TEST-94F0F79009FB01AA37B1-R197-01","status":"NotRun"}]
+r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of the independent OFF1-EXPIRY0 scalar reference and exact existing fault test target. Actual signed grant verification, persistent anti-rollback/spend and reconnect authority remain held, no real offline admission."}
 ---
 
 # P081: offline grant expiry and admission
@@ -96,3 +98,24 @@ Open evidence-location review: interface, requirements, dependency, failure, ver
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 197 — Candidate design closure
+
+### OFF1-EXPIRY0: independently testable exact offline expiry and spend fixture
+This reference has concrete behavior as a pure owner-side scalar transition model, independent of earlier OFF1-SETTLE0 group/union scope. It accepts fixed-size by-value signed-grant-shaped synthetic descriptors; no real signature proof or authority, no volatile substitute for a durable spend. Exact fixture identity fields: tenant, device, grant IDs [16], incarnation u64, policy/schema epoch u64, operation class opaque u8, original operation key [16] and digest D32. Descriptor includes half-open validity [notBefore,expiry) u64, anchor [lo,hi] u64 inclusive and monotone elapsed [min,max] u64 inclusive, continuity identity D32, current observed continuity binding and explicit validated synthetic grant/clock/spend-state markers. Counters operations/bytes/work each unsigned u64 limit and current admitted usage; new request costs one operation and specified nonnegative byte/work costs. Retain prior recorded disposition for original exact scoped operation and any unresolved previous spend. This is one-record fixture, not a universal dedupe journal. Record state prior=Absent/Unknown(original)/Known(original,usage_after); value is fixture metadata, not authenticated receipt.
+Pure function EvaluateNewSpend consumes immutable fixture state and proposed same-scope operation: first exact scope, grant, epochs, class, current synthetic authorization and identity checks; foreign/mismatched grants refuse without time check or pending-state disclosure. Same known original key+digest under current disclosure marker returns Existing unchanged; changed digest for same key Conflict unchanged; original unknown or any unresolved previous spend => HoldOriginal, no additional spend. For genuinely new candidate check positive synthetic qualified issuer/continuity/spend markers and exact continuity identity; restore old usage, reboot without continuity or changed incarnation refuse regardless displayed wall time. Validate notBefore<expiry, lo≤hi, min≤max and current monotonic anchor validity marker, usage≤limit each dimension. Compute low=lo+min and upper=hi+max with checked u64 additions; failure invalid/refuse, never saturate; admit entire closed interval iff low≥notBefore and upper<expiry. Equality upper=expiry refuses. Checked simultaneous new usage ops+1, bytes+cost, work+cost; any overflow or >cap refuses unchanged, no cross-dimension borrowing. Return Candidate with full expected usage vector and immutable original operation identity, no externally effective operation. A separately supplied synthetic complete local atomic spend-and-provisional-write marker matching exact original operation and candidate before/after usage may return fixture Known new state; ambiguous marker leaves original Unknown and prohibits next spend; matching duplicate no second usage delta. No new key, operation authorization, destination effect or durable proof. Actual signed encoding, verifier, anti-rollback store, local transaction and continuity provider remain required in OFF1, not supplied here. All transitions by-value fixed O(1), no heap or external state, no test clock access.
+Separate off1-expiry0-reference default-off selector on existing samueldb-sync library; selects only lib.rs and offline.rs, zero direct normal/dev/build/external/proc-macro dependencies. Fixed-size scalar fixture model, no host provider, crypto, durable store or unbounded list. Exact integration test target offline_grant_expiry at ../../tests/fault/offline_grant_expiry.rs relative to crates/samueldb-sync, required off1-expiry0-reference; no other test targets or auto-discovery, actual selected role count three. x86_64-unknown-linux-gnu host/target, edition2021, resolver2, Rust/Cargo1.97.1 proposed; default features disabled, no external/dev/build/proc-macro dependency unless exactly stated, no actual build.
+OE0-01 validity [100,120), anchor[104,105], elapsed[8,14] gives [112,119], candidate usage (1,4,7); separate exact matching commit marker records Known(usage1,4,7). Elapsed[8,15] gives [112,120] refusal. Replay same known exact key after expiry under valid current disclosure returns Existing unchanged, cannot authorize new spend. OE0-02 same key changed digest Conflict; Unknown prior prevents new spends K2 even within valid interval, same original resolution only. OE0-03 limits operations2,bytes10,work20, initial usage(1,9,19), costs(1,2,1): bytes exceeds cap, no changes to any dimension. u64::MAX +1 fails checked; lo or hi addition overflowing refuses. OE0-04 changed continuity or rollback marker false, restored stale spend marker false, different device incarnation: unchanged provisional/Unknown; no new privilege. OE0-05 positive valid local marker cannot imply destination acceptance; no real provider/auth/signature/ledger invoked. These fixtures exercise actual selected Sync reference function via explicit test target; independent expected arithmetic and state, not a second implementation in test. All Rust tests NotRun.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [offline_grant_expiry.contract.md](../../tests/fault/offline_grant_expiry.contract.md) · [sync.md](crates/sync.md) · [Cargo.toml.contract.md](../../crates/samueldb-sync/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-sync/src/lib.contract.md) · [offline.contract.md](../../crates/samueldb-sync/src/offline.contract.md) · [200-offline-provisional-batches.md](200-offline-provisional-batches.md).
+
+**REQ-94F0F79009FB01AA37B1-R197-01.** Offline expiry reference MUST enforce complete conservative time interval, checked simultaneous usage and original identity recovery without claiming actual signed/durable authority.
+
+**TEST-94F0F79009FB01AA37B1-R197-01 (NotRun; verifies REQ-94F0F79009FB01AA37B1-R197-01).** OE0-01–05 independently compare [112,119] admitted candidate vs strict [112,120] refusal, overflow, continuity and same-operation fixture spend; actual tests NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; no wider readiness; NotRun.
+
+**Remaining gate:** Owner approval of the independent OFF1-EXPIRY0 scalar reference and exact existing fault test target. Actual signed grant verification, persistent anti-rollback/spend and reconnect authority remain held, no real offline admission..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

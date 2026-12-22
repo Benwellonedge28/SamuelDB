@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B5FFFE3890593E3653DD"
 title: "Rust contract: crates/samueldb-model/src/event/event_metadata.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/event/event_metadata.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B5FFFE3890593E3653DD-813FFB0E44","REQ-B5FFFE3890593E3653DD-6D2BA34116","REQ-B5FFFE3890593E3653DD-R153-01","REQ-B5FFFE3890593E3653DD-R153-02"]
-test_ids: ["TEST-B5FFFE3890593E3653DD-A2E94225D0","TEST-B5FFFE3890593E3653DD-E3641F06A0","TEST-B5FFFE3890593E3653DD-765BC025D7","TEST-B5FFFE3890593E3653DD-R153-01","TEST-B5FFFE3890593E3653DD-R153-02"]
+requirement_ids: ["REQ-B5FFFE3890593E3653DD-813FFB0E44","REQ-B5FFFE3890593E3653DD-6D2BA34116","REQ-B5FFFE3890593E3653DD-R153-01","REQ-B5FFFE3890593E3653DD-R153-02","REQ-B5FFFE3890593E3653DD-R193-01","REQ-B5FFFE3890593E3653DD-R195-01","REQ-B5FFFE3890593E3653DD-R196-01"]
+test_ids: ["TEST-B5FFFE3890593E3653DD-A2E94225D0","TEST-B5FFFE3890593E3653DD-E3641F06A0","TEST-B5FFFE3890593E3653DD-765BC025D7","TEST-B5FFFE3890593E3653DD-R153-01","TEST-B5FFFE3890593E3653DD-R153-02","TEST-B5FFFE3890593E3653DD-R193-01","TEST-B5FFFE3890593E3653DD-R195-01","TEST-B5FFFE3890593E3653DD-R196-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","F80"]
 prior_document_sha256: "fae4281aac72b9bc4a0f099ff6651af061df758403e138e0bd8265b4320323fd"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "861f7af6d13a47ee07c9f46e465e8b323e813a1a66a88f498f2ae76d4975bdad"
+prior_msds_document_sha256: "cb62e1c0d65d19d886961639a218ce62e40e1bad399edaf318ea452922f99f4c"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-B5FFFE3890593E3653DD-813FFB0E44","REQ-B5FFFE3890593E3653DD-6D2BA34116"],"dependency":["TEST-B5FFFE3890593E3653DD-765BC025D7"],"verification":["TEST-B5FFFE3890593E3653DD-765BC025D7"]}}
-paired_requirement_tests: [{"requirement":"REQ-B5FFFE3890593E3653DD-R153-01","test":"TEST-B5FFFE3890593E3653DD-R153-01","status":"NotRun"},{"requirement":"REQ-B5FFFE3890593E3653DD-R153-02","test":"TEST-B5FFFE3890593E3653DD-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B5FFFE3890593E3653DD-R153-01","test":"TEST-B5FFFE3890593E3653DD-R153-01","status":"NotRun"},{"requirement":"REQ-B5FFFE3890593E3653DD-R153-02","test":"TEST-B5FFFE3890593E3653DD-R153-02","status":"NotRun"},{"requirement":"REQ-B5FFFE3890593E3653DD-R193-01","test":"TEST-B5FFFE3890593E3653DD-R193-01","status":"NotRun"},{"requirement":"REQ-B5FFFE3890593E3653DD-R195-01","test":"TEST-B5FFFE3890593E3653DD-R195-01","status":"NotRun"},{"requirement":"REQ-B5FFFE3890593E3653DD-R196-01","test":"TEST-B5FFFE3890593E3653DD-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Declared clock domains and authoritative transaction receipt mapping"}
+r195_review: {"disposition":"Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification","remaining_gate":"Explicit approval of exact MODEL-EVENT1-candidate-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
+approved_design_scopes: ["MODEL-EVENT1-candidate-pure: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-model/src/event/event_metadata.rs
@@ -222,3 +225,54 @@ Later F80. Existing capability and owner gates remain controlling.
 **Open before D4:** Exact paired acceptance, qualified caller/profile evidence and source conformance remain unverified. Implementation must establish source/event/observed clock context and optional owner proof under the existing owner contract; fixtures remain NotRun.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Represent source/effective/observed clock contexts without fabricating transaction-assigned recorded coordinate. When no owner receipt exists, absence must be explicit and cannot be rendered as zero or current time. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [F15.md](../../../../docs/implementation/features/F15.md) · [F16.md](../../../../docs/implementation/features/F16.md) · [F38.md](../../../../docs/implementation/features/F38.md) · [F39.md](../../../../docs/implementation/features/F39.md).
+
+**REQ-B5FFFE3890593E3653DD-R193-01.** Represent source/effective/observed clock contexts without fabricating transaction-assigned recorded coordinate; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-B5FFFE3890593E3653DD-R193-01 (NotRun; verifies REQ-B5FFFE3890593E3653DD-R193-01).** Validate metadata before and after matching receipt, then supply a different source receipt: only matching receipt establishes recorded position.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Declared clock domains and authoritative transaction receipt mapping.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Construct immutable supplied metadata capturing source identity, declared tick contexts, effective tick and observed tick independently; recorded coordinate absent in inert proposal. Do not accept client-asserted committed position. Pure finite typed fixture operation, no actual authenticated database/view, catalog discovery, storage, provider, clock access, source mutation, transaction, durable receipt or output authority. Caller supplies a fully owned immutable fixture, explicit compatible descriptor/provenance and bounded work/retention grant; any scope evidence herein identifies only fixture origin, never authenticates live data. Check exact typed identities and checked host indexing; all backing/scratch allocations fallible and charged under original Resource custody via Core; no new allocator or direct dependency. Work exhaustion or malformed input discards private result; no partial output or guessed absence. Keep immutable source intact. No serialized ABI/physical layout. Actual implementation and runtime acceptance NotRun.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [45-event-sourcing-and-digital-twins.md](../../../../docs/implementation/45-event-sourcing-and-digital-twins.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [lib.contract.md](../lib.contract.md) · [domain_event.contract.md](../domain_event.contract.md) · [event.contract.md](event.contract.md) · [mod.contract.md](mod.contract.md) · [digital_twin.contract.md](../digital_twin.contract.md).
+
+**REQ-B5FFFE3890593E3653DD-R195-01.** This event/event_metadata role MUST perform its exact fixture computation and retain the stated owner boundary, not infer authorization or completeness from unrelated evidence.
+
+**TEST-B5FFFE3890593E3653DD-R195-01 (NotRun; verifies REQ-B5FFFE3890593E3653DD-R195-01).** Effective10 observed17 and recorded absent remain distinct; input asserted recorded20 refuses. Equal effective values do not derive recorded order. Actual acceptance NotRun.
+
+**Design handoff disposition:** Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification.
+
+**Remaining gate:** Explicit approval of exact MODEL-EVENT1-candidate-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-model/src/event/event_metadata.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): MODEL-EVENT1-candidate-pure. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-B5FFFE3890593E3653DD-R196-01.** Preserve exact approved role crates/samueldb-model/src/event/event_metadata.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-B5FFFE3890593E3653DD-R196-01 (NotRun; verifies REQ-B5FFFE3890593E3653DD-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-model/src/event/event_metadata.contract.md membership and scope MODEL-EVENT1-candidate-pure with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

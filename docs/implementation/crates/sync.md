@@ -3,8 +3,8 @@ document_id: "SDB-DOC-CE057E4C430588EF8B98"
 title: "Implementation contract: samueldb-sync"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 5
+package_revision: 197
 status: "draft"
 implementation_status: "not-assessed"
 component: "sync"
@@ -15,17 +15,19 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["transaction","catalog","security","cdc","core","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-CE057E4C430588EF8B98-R154-01","REQ-CE057E4C430588EF8B98-R154-02"]
-test_ids: ["TEST-CE057E4C430588EF8B98-EFF5EF978D","TEST-CE057E4C430588EF8B98-R154-01","TEST-CE057E4C430588EF8B98-R154-02"]
+requirement_ids: ["REQ-CE057E4C430588EF8B98-R154-01","REQ-CE057E4C430588EF8B98-R154-02","REQ-CE057E4C430588EF8B98-R195-01","REQ-CE057E4C430588EF8B98-R197-01"]
+test_ids: ["TEST-CE057E4C430588EF8B98-EFF5EF978D","TEST-CE057E4C430588EF8B98-R154-01","TEST-CE057E4C430588EF8B98-R154-02","TEST-CE057E4C430588EF8B98-R195-01","TEST-CE057E4C430588EF8B98-R197-01"]
 referenced_requirement_ids: ["F35"]
 prior_document_sha256: "12281aa924f608590628b94015072b32b32b623b4a717c0e77dafe934e8ff2fc"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "cf8709172c50e8b49900aea807027d643efcef20195ee4d1db338a3271e0156f"
+prior_msds_document_sha256: "381543dc060dfea100111ad0c2812a2ea7a66d78eb9dac3c4940d54d4fca6b0f"
 coverage_review: {"role":"crate-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["TEST-CE057E4C430588EF8B98-EFF5EF978D"],"dependency":["TEST-CE057E4C430588EF8B98-EFF5EF978D"],"failure":["TEST-CE057E4C430588EF8B98-EFF5EF978D"],"verification":["TEST-CE057E4C430588EF8B98-EFF5EF978D"]}}
-paired_requirement_tests: [{"requirement":"REQ-CE057E4C430588EF8B98-R154-01","test":"TEST-CE057E4C430588EF8B98-R154-01","status":"NotRun"},{"requirement":"REQ-CE057E4C430588EF8B98-R154-02","test":"TEST-CE057E4C430588EF8B98-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-CE057E4C430588EF8B98-R154-01","test":"TEST-CE057E4C430588EF8B98-R154-01","status":"NotRun"},{"requirement":"REQ-CE057E4C430588EF8B98-R154-02","test":"TEST-CE057E4C430588EF8B98-R154-02","status":"NotRun"},{"requirement":"REQ-CE057E4C430588EF8B98-R195-01","test":"TEST-CE057E4C430588EF8B98-R195-01","status":"NotRun"},{"requirement":"REQ-CE057E4C430588EF8B98-R197-01","test":"TEST-CE057E4C430588EF8B98-R197-01","status":"NotRun"}]
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of the independent OFF1-EXPIRY0 scalar reference and exact existing fault test target. Actual signed grant verification, persistent anti-rollback/spend and reconnect authority remain held, no real offline admission."}
 ---
 
 # Implementation contract: samueldb-sync
@@ -172,3 +174,38 @@ Only the named separately qualified candidate profile and current authorization 
 **Open before D4:** Concrete source interface, approved activation, and independent runtime evidence remain to be established. No maturity claim.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+OFF1-SETTLE0 proposed independently gated Pure OFF1 ordered-group settlement and nonfinancial grow-only set merge reference. The proposed selector off1-settle0-reference is default off; exact selected sync roles: lib.rs, change.rs, checkpoint.rs, conflict.rs, offline.rs, reconciliation.rs, schema_sync.rs, synchronizer.rs. Normal direct edges sync→Resource and sync→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 23 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun. The owner-level interface/algorithm and complete fixtures are in the designated anchor. Real capability remains unsupported until separately qualified; no architectural authority or version change.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [390-r058-offline-settlement-contract.md](../390-r058-offline-settlement-contract.md) · [Cargo.toml.contract.md](../../../crates/samueldb-sync/Cargo.toml.contract.md) · [200-offline-provisional-batches.md](../200-offline-provisional-batches.md) · [201-offline-bounded-reconnect.md](../201-offline-bounded-reconnect.md) · [408-r066-offline-schema-cutover.md](../408-r066-offline-schema-cutover.md).
+
+**REQ-CE057E4C430588EF8B98-R195-01.** OFF1-SETTLE0 design MUST keep this exact selected local scope separate from broader sync runtime.
+
+**TEST-CE057E4C430588EF8B98-R195-01 (NotRun; verifies REQ-CE057E4C430588EF8B98-R195-01).** OFF1-SETTLE0: try to treat candidate fixture result as actual authority; prohibited. Check exact role and dependency closure, no provider or runtime activation.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+Separate off1-expiry0-reference default-off selector on existing samueldb-sync library; selects only lib.rs and offline.rs, zero direct normal/dev/build/external/proc-macro dependencies. Fixed-size scalar fixture model, no host provider, crypto, durable store or unbounded list. Exact integration test target offline_grant_expiry at ../../tests/fault/offline_grant_expiry.rs relative to crates/samueldb-sync, required off1-expiry0-reference; no other test targets or auto-discovery, actual selected role count three. x86_64-unknown-linux-gnu host/target, edition2021, resolver2, Rust/Cargo1.97.1 proposed; default features disabled, no external/dev/build/proc-macro dependency unless exactly stated, no actual build.
+OFF1-EXPIRY0 selects actual pure scalar reference, not a real grant, clock, signed verifier or durable spend; OFF1-SETTLE0 and live OFF1 remain separate.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [209-p081-offline-expiry-and-admission.md](../209-p081-offline-expiry-and-admission.md) · [Cargo.toml.contract.md](../../../crates/samueldb-sync/Cargo.toml.contract.md) · [lib.contract.md](../../../crates/samueldb-sync/src/lib.contract.md) · [offline.contract.md](../../../crates/samueldb-sync/src/offline.contract.md).
+
+**REQ-CE057E4C430588EF8B98-R197-01.** Offline reference scope MUST stay isolated and cannot activate earlier OFF1 or provider features.
+
+**TEST-CE057E4C430588EF8B98-R197-01 (NotRun; verifies REQ-CE057E4C430588EF8B98-R197-01).** OE0-05 exact positive local fixture candidate cannot create destination authorization. NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; no wider readiness; NotRun.
+
+**Remaining gate:** Owner approval of the independent OFF1-EXPIRY0 scalar reference and exact existing fault test target. Actual signed grant verification, persistent anti-rollback/spend and reconnect authority remain held, no real offline admission..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

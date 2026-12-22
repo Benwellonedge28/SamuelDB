@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F7369EC95E80F45998FF"
 title: "Build contract: crates/samueldb-cli/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-cli/Cargo.toml"
@@ -15,17 +15,19 @@ parent_contract: "docs/implementation/crates/cli.md"
 parent_basis: "owner crate"
 dependencies: ["client","core","config","backup","migration","observability","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-F7369EC95E80F45998FF-074848E0F6","REQ-F7369EC95E80F45998FF-2649C12C29","REQ-F7369EC95E80F45998FF-39988937F7","REQ-F7369EC95E80F45998FF-BBFC16FDE3","REQ-F7369EC95E80F45998FF-8BDBFFB283","REQ-F7369EC95E80F45998FF-5831A23246","REQ-F7369EC95E80F45998FF-FA19F47C71","REQ-F7369EC95E80F45998FF-R154-01","REQ-F7369EC95E80F45998FF-R154-02"]
-test_ids: ["TEST-F7369EC95E80F45998FF-9A8163E88B","TEST-F7369EC95E80F45998FF-R154-01","TEST-F7369EC95E80F45998FF-R154-02"]
+requirement_ids: ["REQ-F7369EC95E80F45998FF-074848E0F6","REQ-F7369EC95E80F45998FF-2649C12C29","REQ-F7369EC95E80F45998FF-39988937F7","REQ-F7369EC95E80F45998FF-BBFC16FDE3","REQ-F7369EC95E80F45998FF-8BDBFFB283","REQ-F7369EC95E80F45998FF-5831A23246","REQ-F7369EC95E80F45998FF-FA19F47C71","REQ-F7369EC95E80F45998FF-R154-01","REQ-F7369EC95E80F45998FF-R154-02","REQ-F7369EC95E80F45998FF-R195-01","REQ-F7369EC95E80F45998FF-R196-01"]
+test_ids: ["TEST-F7369EC95E80F45998FF-9A8163E88B","TEST-F7369EC95E80F45998FF-R154-01","TEST-F7369EC95E80F45998FF-R154-02","TEST-F7369EC95E80F45998FF-R195-01","TEST-F7369EC95E80F45998FF-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "c4109ee4d1c68b6c17073cce1ae48360312ad4fdfaa3262c638fe84404d5d2d2"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "d3a0545900f3cdcdf37e7b1edfd931048450ca6e1e871f5fa9993ae872d0ef42"
+prior_msds_document_sha256: "88d1b91b263c7ca8ef095de71495118817691bae72ec0b7be342154ae9796c71"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-F7369EC95E80F45998FF-074848E0F6","REQ-F7369EC95E80F45998FF-2649C12C29"],"requirements":["REQ-F7369EC95E80F45998FF-39988937F7","REQ-F7369EC95E80F45998FF-BBFC16FDE3"],"dependency":["REQ-F7369EC95E80F45998FF-074848E0F6","REQ-F7369EC95E80F45998FF-2649C12C29"],"failure":["REQ-F7369EC95E80F45998FF-5831A23246","REQ-F7369EC95E80F45998FF-FA19F47C71"],"verification":["TEST-F7369EC95E80F45998FF-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-F7369EC95E80F45998FF-R154-01","test":"TEST-F7369EC95E80F45998FF-R154-01","status":"NotRun"},{"requirement":"REQ-F7369EC95E80F45998FF-R154-02","test":"TEST-F7369EC95E80F45998FF-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F7369EC95E80F45998FF-R154-01","test":"TEST-F7369EC95E80F45998FF-R154-01","status":"NotRun"},{"requirement":"REQ-F7369EC95E80F45998FF-R154-02","test":"TEST-F7369EC95E80F45998FF-R154-02","status":"NotRun"},{"requirement":"REQ-F7369EC95E80F45998FF-R195-01","test":"TEST-F7369EC95E80F45998FF-R195-01","status":"NotRun"},{"requirement":"REQ-F7369EC95E80F45998FF-R196-01","test":"TEST-F7369EC95E80F45998FF-R196-01","status":"NotRun"}]
+r195_review: {"disposition":"CLI0-CATALOG scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+r196_review: {"disposition":"CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
 # Ownership
@@ -183,3 +185,37 @@ Only the existing cli owner scope and actually qualified profile; no extra capab
 **Open before D4:** Implementation, activated feature graph and conformance evidence remain unverified; do not infer D4 from these documentary acceptance criteria.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+Proposed isolated default-off cli0-catalog feature. Exact selected existing source roles: commands/backup.rs, commands/cluster.rs, commands/database.rs, commands/diagnostics.rs, commands/query.rs, commands/restore.rs, commands/schema.rs, commands/status.rs, commands/user.rs, commands/mod.rs, lib.rs, output.rs. Exact dependency graph: zero normal/dev/build dependencies. No extra targets, new paths, external packages, codegen or implicit default/all-features union. Existing native x86_64-unknown-linux-gnu host/target, edition2021 resolver2 and proposed Rust/Cargo 1.97.1 basis; actual toolchain/source/manifest/lock/unit graph/P-SAFE and same-source tests NotRun. This documents a candidate scope only; no existing scope or build activation changed.
+
+Controlling design references: [cli.md](../../docs/implementation/crates/cli.md) · [197-scope-preserving-cli-rest.md](../../docs/implementation/197-scope-preserving-cli-rest.md) · [295-p067-cli-machine-output.md](../../docs/implementation/295-p067-cli-machine-output.md) · [backup.contract.md](src/commands/backup.contract.md) · [cluster.contract.md](src/commands/cluster.contract.md) · [database.contract.md](src/commands/database.contract.md) · [diagnostics.contract.md](src/commands/diagnostics.contract.md) · [query.contract.md](src/commands/query.contract.md) · [restore.contract.md](src/commands/restore.contract.md) · [schema.contract.md](src/commands/schema.contract.md) · [status.contract.md](src/commands/status.contract.md) · [user.contract.md](src/commands/user.contract.md) · [mod.contract.md](src/commands/mod.contract.md) · [lib.contract.md](src/lib.contract.md) · [output.contract.md](src/output.contract.md).
+
+**REQ-F7369EC95E80F45998FF-R195-01.** Exact CLI0-CATALOG build candidate MUST select its listed source positions and declared graph independently, not implicitly import existing default or runtime roles.
+
+**TEST-F7369EC95E80F45998FF-R195-01 (NotRun; verifies REQ-F7369EC95E80F45998FF-R195-01).** CATALOG-GRAPH: exact nine leaves, commands/mod, lib, output only; injecting main or client dependency breaks selected graph; no operational binary or dispatch. NotRun.
+
+**Design handoff disposition:** CLI0-CATALOG scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Select exact inherited CLI0 lib/modules and additionally src/main.rs as named existing binary, separate default-off cli1-catalog-bin depends on cli0-catalog. Zero extra normal/dev/build dependency edges; no new CLI app/target file, no runtime graph. Explicit bin selector, host/toolchain as owner contract. Same-source tests only.
+
+Controlling design references: [cli.md](../../docs/implementation/crates/cli.md) · [lib.contract.md](src/lib.contract.md) · [mod.contract.md](src/commands/mod.contract.md) · [backup.contract.md](src/commands/backup.contract.md) · [cluster.contract.md](src/commands/cluster.contract.md) · [database.contract.md](src/commands/database.contract.md) · [diagnostics.contract.md](src/commands/diagnostics.contract.md) · [query.contract.md](src/commands/query.contract.md) · [restore.contract.md](src/commands/restore.contract.md) · [schema.contract.md](src/commands/schema.contract.md) · [status.contract.md](src/commands/status.contract.md) · [user.contract.md](src/commands/user.contract.md) · [output.contract.md](src/output.contract.md) · [main.contract.md](src/main.contract.md) · [295-p067-cli-machine-output.md](../../docs/implementation/295-p067-cli-machine-output.md) · [197-scope-preserving-cli-rest.md](../../docs/implementation/197-scope-preserving-cli-rest.md).
+
+**REQ-F7369EC95E80F45998FF-R196-01.** CLI1 manifest MUST add only the existing binary target to the independently selected CLI0 source graph.
+
+**TEST-F7369EC95E80F45998FF-R196-01 (NotRun; verifies REQ-F7369EC95E80F45998FF-R196-01).** CLI1-GRAPH: CLI0 alone has no binary. CLI1 selects one binary + inherited twelve library roles; adding client/core dependency or other binary fails, no operational typed-json graph.
+
+**Design handoff disposition:** CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

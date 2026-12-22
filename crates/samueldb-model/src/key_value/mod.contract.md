@@ -3,8 +3,8 @@ document_id: "SDB-DOC-30B1BC8E12EFDDE88616"
 title: "Rust contract: crates/samueldb-model/src/key_value/mod.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 158
+revision: 5
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/key_value/mod.rs"
@@ -15,17 +15,18 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-30B1BC8E12EFDDE88616-813FFB0E44","REQ-30B1BC8E12EFDDE88616-6D2BA34116","REQ-30B1BC8E12EFDDE88616-R153-01","REQ-30B1BC8E12EFDDE88616-R153-02"]
-test_ids: ["TEST-30B1BC8E12EFDDE88616-A2E94225D0","TEST-30B1BC8E12EFDDE88616-1559B87472","TEST-30B1BC8E12EFDDE88616-462CB555EF","TEST-30B1BC8E12EFDDE88616-R153-01","TEST-30B1BC8E12EFDDE88616-R153-02"]
+requirement_ids: ["REQ-30B1BC8E12EFDDE88616-813FFB0E44","REQ-30B1BC8E12EFDDE88616-6D2BA34116","REQ-30B1BC8E12EFDDE88616-R153-01","REQ-30B1BC8E12EFDDE88616-R153-02","REQ-30B1BC8E12EFDDE88616-R194-01"]
+test_ids: ["TEST-30B1BC8E12EFDDE88616-A2E94225D0","TEST-30B1BC8E12EFDDE88616-1559B87472","TEST-30B1BC8E12EFDDE88616-462CB555EF","TEST-30B1BC8E12EFDDE88616-R153-01","TEST-30B1BC8E12EFDDE88616-R153-02","TEST-30B1BC8E12EFDDE88616-R194-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P099"]
 prior_document_sha256: "361dedb36941d442f4e00460a84e6799d31c53112a81f751ece6c455d962944e"
 source_revision: "Rev145"
-coverage_status: "R158 G1-V scoped semantic reconciliation; D4 disposition separately recorded"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "0dbb3deadc793e0b98cf356f0c3db2f72656b7b49a3f4a3da2d5c880244d8bb6"
+prior_msds_document_sha256: "50b07211d96fd62b671951f5fbcb14e05fe8b072e4a3a90a28e80b58559d211a"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-30B1BC8E12EFDDE88616-813FFB0E44","REQ-30B1BC8E12EFDDE88616-6D2BA34116"],"dependency":["TEST-30B1BC8E12EFDDE88616-462CB555EF"],"verification":["TEST-30B1BC8E12EFDDE88616-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-30B1BC8E12EFDDE88616-R153-01","test":"TEST-30B1BC8E12EFDDE88616-R153-01","status":"NotRun"},{"requirement":"REQ-30B1BC8E12EFDDE88616-R153-02","test":"TEST-30B1BC8E12EFDDE88616-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-30B1BC8E12EFDDE88616-R153-01","test":"TEST-30B1BC8E12EFDDE88616-R153-01","status":"NotRun"},{"requirement":"REQ-30B1BC8E12EFDDE88616-R153-02","test":"TEST-30B1BC8E12EFDDE88616-R153-02","status":"NotRun"},{"requirement":"REQ-30B1BC8E12EFDDE88616-R194-01","test":"TEST-30B1BC8E12EFDDE88616-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 ---
 
 # Rust contract: crates/samueldb-model/src/key_value/mod.rs
@@ -238,3 +239,20 @@ Under the selected G1-V library cell, expose only the logical exact typed KV des
 Controlling design references: [namespace.contract.md](namespace.contract.md) · [entry.contract.md](entry.contract.md) · [model.contract.md](../model.contract.md) · [85-g1v-embedded-api-and-snapshots.md](../../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md).
 
 This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 194 — Scoped design closure
+
+Existing three KV roles only; no new module or feature, no nullable/CAS scope or automatic provider call.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [85-g1v-embedded-api-and-snapshots.md](../../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [namespace.contract.md](namespace.contract.md) · [entry.contract.md](entry.contract.md) · [database.contract.md](../../../samueldb-core/src/database.contract.md) · [transaction.contract.md](../../../samueldb-transaction/src/transaction.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md).
+
+**REQ-30B1BC8E12EFDDE88616-R194-01.** The selected K1 role MUST enforce the stated boundary without authorizing wider execution or duplicate owner release.
+
+**TEST-30B1BC8E12EFDDE88616-R194-01 (NotRun; verifies REQ-30B1BC8E12EFDDE88616-R194-01).** Selected graph unchanged and no language parser/model dependency.
+
+**Design handoff disposition:** SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure.
+
+**Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

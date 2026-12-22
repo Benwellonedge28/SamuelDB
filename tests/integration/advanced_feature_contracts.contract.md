@@ -3,8 +3,8 @@ document_id: "SDB-DOC-632F826B173B0EFA7F05"
 title: "Rust contract: tests/integration/advanced_feature_contracts.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/advanced_feature_contracts.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-632F826B173B0EFA7F05-813FFB0E44","REQ-632F826B173B0EFA7F05-6D2BA34116","REQ-632F826B173B0EFA7F05-R154-01","REQ-632F826B173B0EFA7F05-R154-02"]
-test_ids: ["TEST-632F826B173B0EFA7F05-A2E94225D0","TEST-632F826B173B0EFA7F05-A7E75369AE","TEST-632F826B173B0EFA7F05-73CFC5ACB1","TEST-632F826B173B0EFA7F05-R154-01","TEST-632F826B173B0EFA7F05-R154-02"]
+requirement_ids: ["REQ-632F826B173B0EFA7F05-813FFB0E44","REQ-632F826B173B0EFA7F05-6D2BA34116","REQ-632F826B173B0EFA7F05-R154-01","REQ-632F826B173B0EFA7F05-R154-02","REQ-632F826B173B0EFA7F05-R193-01","REQ-632F826B173B0EFA7F05-R196-01","REQ-632F826B173B0EFA7F05-R197-01"]
+test_ids: ["TEST-632F826B173B0EFA7F05-A2E94225D0","TEST-632F826B173B0EFA7F05-A7E75369AE","TEST-632F826B173B0EFA7F05-73CFC5ACB1","TEST-632F826B173B0EFA7F05-R154-01","TEST-632F826B173B0EFA7F05-R154-02","TEST-632F826B173B0EFA7F05-R193-01","TEST-632F826B173B0EFA7F05-R196-01","TEST-632F826B173B0EFA7F05-R197-01"]
 referenced_requirement_ids: ["F65","F66","F67","F68","F69","F70","F71","P099"]
 prior_document_sha256: "6f91da3b74425dd24d63c50ea04f3aeae7c752ce6323925c3971b4977b54ce73"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "d06cfcf0977845cc6f881d53a11fc1be3a162488de54239d2aa2320166340d77"
+prior_msds_document_sha256: "1fe696b1f4a14f0deb42d58d988b9e76d7acda62df5bddbc8cf37b72eba3c248"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-632F826B173B0EFA7F05-813FFB0E44","REQ-632F826B173B0EFA7F05-6D2BA34116"],"dependency":["TEST-632F826B173B0EFA7F05-73CFC5ACB1"],"verification":["TEST-632F826B173B0EFA7F05-73CFC5ACB1"]}}
-paired_requirement_tests: [{"requirement":"REQ-632F826B173B0EFA7F05-R154-01","test":"TEST-632F826B173B0EFA7F05-R154-01","status":"NotRun"},{"requirement":"REQ-632F826B173B0EFA7F05-R154-02","test":"TEST-632F826B173B0EFA7F05-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-632F826B173B0EFA7F05-R154-01","test":"TEST-632F826B173B0EFA7F05-R154-01","status":"NotRun"},{"requirement":"REQ-632F826B173B0EFA7F05-R154-02","test":"TEST-632F826B173B0EFA7F05-R154-02","status":"NotRun"},{"requirement":"REQ-632F826B173B0EFA7F05-R193-01","test":"TEST-632F826B173B0EFA7F05-R193-01","status":"NotRun"},{"requirement":"REQ-632F826B173B0EFA7F05-R196-01","test":"TEST-632F826B173B0EFA7F05-R196-01","status":"NotRun"},{"requirement":"REQ-632F826B173B0EFA7F05-R197-01","test":"TEST-632F826B173B0EFA7F05-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified branching, incremental view and privacy accounting profiles independently."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"actual branch publication, materialized view and privacy accounting held."}
+approved_design_scopes: ["VERIFY-ADVANCED_FEATURE_CONTRACTS: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: tests/integration/advanced_feature_contracts.rs
@@ -234,3 +237,54 @@ Per-feature receipts and negative controls remain separate; no shared Pass.
 **Open before D4:** Specific production profile implementations and evidence are not yet verified.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Distinct branch, incremental view, and privacy identity owners require separate acceptance; one passing feature cannot qualify others. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [35-advanced-features-work-packages.md](../../docs/implementation/35-advanced-features-work-packages.md) · [F65.md](../../docs/implementation/features/F65.md) · [F66.md](../../docs/implementation/features/F66.md) · [F67.md](../../docs/implementation/features/F67.md) · [F68.md](../../docs/implementation/features/F68.md) · [F69.md](../../docs/implementation/features/F69.md) · [F70.md](../../docs/implementation/features/F70.md) · [F71.md](../../docs/implementation/features/F71.md).
+
+**REQ-632F826B173B0EFA7F05-R193-01.** A change on isolated branch MUST NOT be projected as a parent mutation.
+
+**TEST-632F826B173B0EFA7F05-R193-01 (NotRun; verifies REQ-632F826B173B0EFA7F05-R193-01).** From parent x=5, branch x=8, compare parent 5 and branch 8 before explicit authorized merge. Separate view fixture contributions +3,+5 then retract +3 gives 5, verify full recompute independent of incremental logic; repeated one authorized privacy accounting ID must not recharge. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified branching, incremental view and privacy accounting profiles independently..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Pure exact migration/branch candidate mapping or merge proposal only. New independently proposed verification-only attachment: existing source tests/integration/advanced_feature_contracts.rs as one private child module of crates/samueldb-migration/src/branch_merge.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector mig-plan-v1 (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/integration/advanced_feature_contracts.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-migration/Cargo.toml.contract.md) · [branch_merge.contract.md](../../crates/samueldb-migration/src/branch_merge.contract.md).
+
+**REQ-632F826B173B0EFA7F05-R196-01.** A complete matching fixture branch proposal MUST remain distinct from parent publication, conflict never becomes accepted merge.
+
+**TEST-632F826B173B0EFA7F05-R196-01 (NotRun; verifies REQ-632F826B173B0EFA7F05-R196-01).** NotRun: MP-08 base1 branch2 parent1→2; base1 branch1 parent3→3; both Deleted→Deleted; base1 branch2 parent3→Conflict; missing required parent state prevents plan. Independent literal field-by-field outcome and no target writable state. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** actual branch publication, materialized view and privacy accounting held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/advanced_feature_contracts.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-ADVANCED_FEATURE_CONTRACTS. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-632F826B173B0EFA7F05-R197-01.** Preserve exact approved role tests/integration/advanced_feature_contracts.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-632F826B173B0EFA7F05-R197-01 (NotRun; verifies REQ-632F826B173B0EFA7F05-R197-01).** RV197-APPROVAL: compare exact tests/integration/advanced_feature_contracts.contract.md membership and scope VERIFY-ADVANCED_FEATURE_CONTRACTS with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-54FAE70FB8425ADDC1A4"
 title: "Contract: tests/integration/offline_scope_and_merge.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/offline_scope_and_merge.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-54FAE70FB8425ADDC1A4-R154-01","REQ-54FAE70FB8425ADDC1A4-R154-02"]
-test_ids: ["TEST-54FAE70FB8425ADDC1A4-440AC05233","TEST-54FAE70FB8425ADDC1A4-57066B8AE1","TEST-54FAE70FB8425ADDC1A4-E92D4DB7BD","TEST-54FAE70FB8425ADDC1A4-R154-01","TEST-54FAE70FB8425ADDC1A4-R154-02"]
+requirement_ids: ["REQ-54FAE70FB8425ADDC1A4-R154-01","REQ-54FAE70FB8425ADDC1A4-R154-02","REQ-54FAE70FB8425ADDC1A4-R193-01","REQ-54FAE70FB8425ADDC1A4-R196-01","REQ-54FAE70FB8425ADDC1A4-R197-01"]
+test_ids: ["TEST-54FAE70FB8425ADDC1A4-440AC05233","TEST-54FAE70FB8425ADDC1A4-57066B8AE1","TEST-54FAE70FB8425ADDC1A4-E92D4DB7BD","TEST-54FAE70FB8425ADDC1A4-R154-01","TEST-54FAE70FB8425ADDC1A4-R154-02","TEST-54FAE70FB8425ADDC1A4-R193-01","TEST-54FAE70FB8425ADDC1A4-R196-01","TEST-54FAE70FB8425ADDC1A4-R197-01"]
 referenced_requirement_ids: ["P082","P083","P084"]
 prior_document_sha256: "54df7706b56af820997b4795f55f269d0dcfff6a485059fb83b3fcce7bdcbc29"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "d455557d32c202b39d83f2889874980bf18e5ee372313e1b7a44116f0fdf0e40"
+prior_msds_document_sha256: "88510fde892160f245462f10cc75510890718d69a4797b46d45521236f879cf4"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-54FAE70FB8425ADDC1A4-E92D4DB7BD"],"verification":["TEST-54FAE70FB8425ADDC1A4-E92D4DB7BD"]}}
-paired_requirement_tests: [{"requirement":"REQ-54FAE70FB8425ADDC1A4-R154-01","test":"TEST-54FAE70FB8425ADDC1A4-R154-01","status":"NotRun"},{"requirement":"REQ-54FAE70FB8425ADDC1A4-R154-02","test":"TEST-54FAE70FB8425ADDC1A4-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-54FAE70FB8425ADDC1A4-R154-01","test":"TEST-54FAE70FB8425ADDC1A4-R154-01","status":"NotRun"},{"requirement":"REQ-54FAE70FB8425ADDC1A4-R154-02","test":"TEST-54FAE70FB8425ADDC1A4-R154-02","status":"NotRun"},{"requirement":"REQ-54FAE70FB8425ADDC1A4-R193-01","test":"TEST-54FAE70FB8425ADDC1A4-R193-01","status":"NotRun"},{"requirement":"REQ-54FAE70FB8425ADDC1A4-R196-01","test":"TEST-54FAE70FB8425ADDC1A4-R196-01","status":"NotRun"},{"requirement":"REQ-54FAE70FB8425ADDC1A4-R197-01","test":"TEST-54FAE70FB8425ADDC1A4-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P082 conflict resolution, P083 grow-only merge and P084 device reenrollment."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"actual offline grants, revocation and authoritative merges held."}
+approved_design_scopes: ["VERIFY-OFFLINE_SCOPE_AND_MERGE: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/offline_scope_and_merge.rs
@@ -201,3 +204,54 @@ Scoped synthetic testkit fixture only; no production state or profile qualificat
 **Open before D4:** Concrete source interface, approved activation, and independent runtime evidence remain to be established. No maturity claim.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use independent per-device origin and grant histories; merge only a declared qualified commutative reducer. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [226-p082-offline-conflict-resolution.md](../../docs/implementation/226-p082-offline-conflict-resolution.md) · [227-p083-qualified-grow-only-merge.md](../../docs/implementation/227-p083-qualified-grow-only-merge.md) · [228-p084-device-revocation-reenrollment.md](../../docs/implementation/228-p084-device-revocation-reenrollment.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [421-r090-paired-interface-boundary-review.md](../../docs/implementation/421-r090-paired-interface-boundary-review.md) · [offline_grant_expiry.contract.md](../fault/offline_grant_expiry.contract.md) · [427-r096-negative-controls-and-acceptance.md](../../docs/implementation/427-r096-negative-controls-and-acceptance.md) · [429-r098-end-to-end-implementation-schedules.md](../../docs/implementation/429-r098-end-to-end-implementation-schedules.md).
+
+**REQ-54FAE70FB8425ADDC1A4-R193-01.** Device reenrollment MUST NOT restore revoked incarnation's grant or replay its previous accepted spend.
+
+**TEST-54FAE70FB8425ADDC1A4-R193-01 (NotRun; verifies REQ-54FAE70FB8425ADDC1A4-R193-01).** Devices A/B propose grow-only elements {x}/{y}, same authorized target and qualified reducer: expected union {x,y} once. Revoke A1, reenroll A2 and replay A1 evidence; refusal, no change to accepted union or budget. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P082 conflict resolution, P083 grow-only merge and P084 device reenrollment..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+OFF1-SETTLE0 exact synthetic grow-only set reducer and schema descriptor compatibility. New independently proposed verification-only attachment: existing source tests/integration/offline_scope_and_merge.rs as one private child module of crates/samueldb-sync/src/lib.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector off1-settle0-reference (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/integration/offline_scope_and_merge.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-sync/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-sync/src/lib.contract.md) · [390-r058-offline-settlement-contract.md](../../docs/implementation/390-r058-offline-settlement-contract.md).
+
+**REQ-54FAE70FB8425ADDC1A4-R196-01.** Approved grow-only fixture merge MUST preserve sorted deduplicated union and distinguish deleted/recreated object identity.
+
+**TEST-54FAE70FB8425ADDC1A4-R196-01 (NotRun; verifies REQ-54FAE70FB8425ADDC1A4-R196-01).** NotRun: OF0-03 old[A,C] additions[B,C] → count3, ordinal0 A,1 B,2 C,3 None; replay unchanged; deleted/recreated ObjectID or financial field denied. OF0-04 matching FieldID and shape rename fixture-compatible, changed scale ReviewRequired. Independent set union and exact IDs, no actual device reenrollment. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** actual offline grants, revocation and authoritative merges held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/offline_scope_and_merge.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-OFFLINE_SCOPE_AND_MERGE. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-54FAE70FB8425ADDC1A4-R197-01.** Preserve exact approved role tests/integration/offline_scope_and_merge.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-54FAE70FB8425ADDC1A4-R197-01 (NotRun; verifies REQ-54FAE70FB8425ADDC1A4-R197-01).** RV197-APPROVAL: compare exact tests/integration/offline_scope_and_merge.contract.md membership and scope VERIFY-OFFLINE_SCOPE_AND_MERGE with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

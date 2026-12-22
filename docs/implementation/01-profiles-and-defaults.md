@@ -3,8 +3,8 @@ document_id: "SDB-DOC-31E23D2D71F81EBF7627"
 title: "Profiles, defaults and effective configuration"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 194
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/01-profiles-and-defaults"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: []
+requirement_ids: ["REQ-31E23D2D71F81EBF7627-R194-01"]
+test_ids: ["TEST-31E23D2D71F81EBF7627-R194-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "89f0f209693b5d47fb60d35b842d996f341ae4c1155ab5e54f895b327d78c29c"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "113898e09b711fb7681753ea41761faeba03b00dda1315ba4a2461f6bfe926f3"
+prior_msds_document_sha256: "4f63a94d6447639820dea8c123f30464d1a6d6fa4ba807c0ebf5c870e2447086"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
+paired_requirement_tests: [{"requirement":"REQ-31E23D2D71F81EBF7627-R194-01","test":"TEST-31E23D2D71F81EBF7627-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"CFG0-BUDGET-INSPECT D4 design candidate, owner approval pending; NotRun","remaining_gate":"Owner approval of CFG0-BUDGET-INSPECT design-only scope; actual source/build/runtime evidence NotRun."}
 ---
 
 # Profiles, defaults and effective configuration
@@ -115,3 +117,22 @@ Open evidence-location review: interface, requirements, dependency, failure, ver
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 194 — Scoped design closure
+
+### Narrow projection of the embedded-dev budget table
+
+Standalone CFG0-BUDGET-INSPECT uses solely existing embedded-dev data-memory 64 MiB and active-operation 16 MiB defaults. Registry CFG0BudgetR1 is local fixture registry for these two typed byte-count fields (67108864 and 16777216). No public deployment registry code, no other default, no validation of complete embedded-dev profile. Explicit zero denotes disabled requested budget; omission inherits. The fixture allows only narrowing deployment/session/operation values and independent hypothetical host caps; wider approved deployment policy remains outside cell. Host caps lower fields, but never prove actual capacity or activate provider. Active-operation <= data-memory must hold after each phase; no implicit editing of another field. Exact algorithm, private type labels, error precedence and output in scoped handoff.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [367-r054-config-and-readiness-contract.md](367-r054-config-and-readiness-contract.md) · [config.md](crates/config.md) · [defaults.contract.md](../../crates/samueldb-config/src/defaults.contract.md).
+
+**REQ-31E23D2D71F81EBF7627-R194-01.** Registry MUST preserve exact embedded-dev defaults without substitution of another profile or revision.
+
+**TEST-31E23D2D71F81EBF7627-R194-01 (NotRun; verifies REQ-31E23D2D71F81EBF7627-R194-01).** CFG0-P01 (proposed): no overrides with exact default caps yields 67108864/16777216 Seed provenance and false host flags; u64::MAX caps also leave seeds unchanged. Unknown profile/revision refuses, not standalone-dev fallback.
+
+**Design handoff disposition:** CFG0-BUDGET-INSPECT D4 design candidate, owner approval pending; NotRun.
+
+**Remaining gate:** Owner approval of CFG0-BUDGET-INSPECT design-only scope; actual source/build/runtime evidence NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

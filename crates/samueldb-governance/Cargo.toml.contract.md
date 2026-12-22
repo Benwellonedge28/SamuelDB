@@ -3,8 +3,8 @@ document_id: "SDB-DOC-7FCFBA72BDD201B74A6B"
 title: "Build contract: crates/samueldb-governance/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-governance/Cargo.toml"
@@ -15,17 +15,19 @@ parent_contract: "docs/implementation/crates/governance.md"
 parent_basis: "owner crate"
 dependencies: ["core","types","security","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-7FCFBA72BDD201B74A6B-074848E0F6","REQ-7FCFBA72BDD201B74A6B-2649C12C29","REQ-7FCFBA72BDD201B74A6B-39988937F7","REQ-7FCFBA72BDD201B74A6B-BBFC16FDE3","REQ-7FCFBA72BDD201B74A6B-8BDBFFB283","REQ-7FCFBA72BDD201B74A6B-5831A23246","REQ-7FCFBA72BDD201B74A6B-FA19F47C71","REQ-7FCFBA72BDD201B74A6B-R153-01","REQ-7FCFBA72BDD201B74A6B-R153-02"]
-test_ids: ["TEST-7FCFBA72BDD201B74A6B-9A8163E88B","TEST-7FCFBA72BDD201B74A6B-R153-01","TEST-7FCFBA72BDD201B74A6B-R153-02"]
+requirement_ids: ["REQ-7FCFBA72BDD201B74A6B-074848E0F6","REQ-7FCFBA72BDD201B74A6B-2649C12C29","REQ-7FCFBA72BDD201B74A6B-39988937F7","REQ-7FCFBA72BDD201B74A6B-BBFC16FDE3","REQ-7FCFBA72BDD201B74A6B-8BDBFFB283","REQ-7FCFBA72BDD201B74A6B-5831A23246","REQ-7FCFBA72BDD201B74A6B-FA19F47C71","REQ-7FCFBA72BDD201B74A6B-R153-01","REQ-7FCFBA72BDD201B74A6B-R153-02","REQ-7FCFBA72BDD201B74A6B-R195-01","REQ-7FCFBA72BDD201B74A6B-R196-01","REQ-7FCFBA72BDD201B74A6B-R196-02"]
+test_ids: ["TEST-7FCFBA72BDD201B74A6B-9A8163E88B","TEST-7FCFBA72BDD201B74A6B-R153-01","TEST-7FCFBA72BDD201B74A6B-R153-02","TEST-7FCFBA72BDD201B74A6B-R195-01","TEST-7FCFBA72BDD201B74A6B-R196-01","TEST-7FCFBA72BDD201B74A6B-R196-02"]
 referenced_requirement_ids: []
 prior_document_sha256: "77a94ddad3a4a0ee1e94c1b49864081bde48bafc2c324e8981bb83b2b64b614b"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "7f7ef76734061db986380976d0b78238e286b84f021333268ecc649cc53dcefe"
+prior_msds_document_sha256: "5d5e50b3ded190f1aa18d06e70cd7b9c3f31be6275a988033221d0100a40d8e1"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-7FCFBA72BDD201B74A6B-074848E0F6","REQ-7FCFBA72BDD201B74A6B-2649C12C29"],"requirements":["REQ-7FCFBA72BDD201B74A6B-39988937F7","REQ-7FCFBA72BDD201B74A6B-BBFC16FDE3"],"dependency":["REQ-7FCFBA72BDD201B74A6B-074848E0F6","REQ-7FCFBA72BDD201B74A6B-2649C12C29"],"failure":["REQ-7FCFBA72BDD201B74A6B-5831A23246","REQ-7FCFBA72BDD201B74A6B-FA19F47C71"],"verification":["TEST-7FCFBA72BDD201B74A6B-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-7FCFBA72BDD201B74A6B-R153-01","test":"TEST-7FCFBA72BDD201B74A6B-R153-01","status":"NotRun"},{"requirement":"REQ-7FCFBA72BDD201B74A6B-R153-02","test":"TEST-7FCFBA72BDD201B74A6B-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-7FCFBA72BDD201B74A6B-R153-01","test":"TEST-7FCFBA72BDD201B74A6B-R153-01","status":"NotRun"},{"requirement":"REQ-7FCFBA72BDD201B74A6B-R153-02","test":"TEST-7FCFBA72BDD201B74A6B-R153-02","status":"NotRun"},{"requirement":"REQ-7FCFBA72BDD201B74A6B-R195-01","test":"TEST-7FCFBA72BDD201B74A6B-R195-01","status":"NotRun"},{"requirement":"REQ-7FCFBA72BDD201B74A6B-R196-01","test":"TEST-7FCFBA72BDD201B74A6B-R196-01","status":"NotRun"},{"requirement":"REQ-7FCFBA72BDD201B74A6B-R196-02","test":"TEST-7FCFBA72BDD201B74A6B-R196-02","status":"NotRun"}]
+r195_review: {"disposition":"GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
+r196_review: {"disposition":"New verification-only unit composition proposal; separate approval pending","remaining_gate":"Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun."}
 ---
 
 # Ownership
@@ -183,3 +185,54 @@ Governance does not own transaction effects or grant enforcement.
 **Open before D4:** No active Cargo manifest or dependency qualification established.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+Proposed isolated default-off gov0-evidence feature. Exact selected existing source roles: classification.rs, evidence_scope.rs, lineage.rs, provenance.rs, quality.rs, residency.rs, retention.rs, lib.rs. Exact dependency graph: zero normal/dev/build dependencies. No extra targets, new paths, external packages, codegen or implicit default/all-features union. Existing native x86_64-unknown-linux-gnu host/target, edition2021 resolver2 and proposed Rust/Cargo 1.97.1 basis; actual toolchain/source/manifest/lock/unit graph/P-SAFE and same-source tests NotRun. This documents a candidate scope only; no existing scope or build activation changed.
+
+Controlling design references: [governance.md](../../docs/implementation/crates/governance.md) · [15-adaptive-governance-and-integrity.md](../../docs/implementation/15-adaptive-governance-and-integrity.md) · [284-p046-retention-and-hold.md](../../docs/implementation/284-p046-retention-and-hold.md) · [276-p029-geo-placement-enforcement.md](../../docs/implementation/276-p029-geo-placement-enforcement.md) · [309-governance-publication-fence-reconciliation.md](../../docs/implementation/309-governance-publication-fence-reconciliation.md) · [classification.contract.md](src/classification.contract.md) · [evidence_scope.contract.md](src/evidence_scope.contract.md) · [lineage.contract.md](src/lineage.contract.md) · [provenance.contract.md](src/provenance.contract.md) · [quality.contract.md](src/quality.contract.md) · [residency.contract.md](src/residency.contract.md) · [retention.contract.md](src/retention.contract.md) · [lib.contract.md](src/lib.contract.md).
+
+**REQ-7FCFBA72BDD201B74A6B-R195-01.** Exact GOV0-EVIDENCE build candidate MUST select its listed source positions and declared graph independently, not implicitly import existing default or runtime roles.
+
+**TEST-7FCFBA72BDD201B74A6B-R195-01 (NotRun; verifies REQ-7FCFBA72BDD201B74A6B-R195-01).** EVIDENCE-GRAPH: exact eight roles; adding private_releases or Security/transaction dependencies invalidates isolated reducer cell; no privacy output or publication. NotRun.
+
+**Design handoff disposition:** GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Separate explicit default-off gov1-release-resolve design-only cell. Select exactly existing source positions private_releases.rs, lib.rs. Zero added normal/dev/build package dependency edges, external deps, macro/build scripts or foreign linkage; only safe core/std scalar/borrowed-memory operations within this cell, same-source tests. Native x86_64-unknown-linux-gnu, edition2021 resolver2, proposed Rust/Cargo 1.97.1 baseline of previous selected cells. No implicit all-features union, no actual manifest/lock/build or activation.
+
+Controlling design references: [governance.md](../../docs/implementation/crates/governance.md) · [private_releases.contract.md](src/private_releases.contract.md) · [lib.contract.md](src/lib.contract.md) · [34-privacy-preserving-aggregates.md](../../docs/implementation/34-privacy-preserving-aggregates.md) · [15-adaptive-governance-and-integrity.md](../../docs/implementation/15-adaptive-governance-and-integrity.md).
+
+**REQ-7FCFBA72BDD201B74A6B-R196-01.** GOV1-RELEASE-RESOLVE build candidate MUST select only named existing positions and zero unreviewed package edges.
+
+**TEST-7FCFBA72BDD201B74A6B-R196-01 (NotRun; verifies REQ-7FCFBA72BDD201B74A6B-R196-01).** GOV1-GRAPH: exact lib+private_releases; inject privacy math/sampler, Security runtime or transaction dependencies and fail; no actual DP0 output.
+
+**Design handoff disposition:** GOV1-RELEASE-RESOLVE scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New independent private unit source inclusion records, no new Cargo target or dependency; exact owner graph for each previously approved selected semantic feature as in this manifest is preserved in ordinary builds. Each explicit selected unit profile adds only named existing private child test source and retains original inline test fixtures. gov0-evidence: tests/integration/governance_authority.rs from crates/samueldb-governance/src/lib.rs. Never select unrelated features, duplicate same path as separate integration target, or create public export. Actual source/compiler path/cfg role inventory remains separate.
+
+Controlling design references: [governance.md](../../docs/implementation/crates/governance.md) · [lib.contract.md](src/lib.contract.md) · [governance_authority.contract.md](../../tests/integration/governance_authority.contract.md).
+
+**REQ-7FCFBA72BDD201B74A6B-R196-02.** crates/samueldb-governance/Cargo.toml.contract.md MUST compare exact selected owner unit graph plus the named private child paths, with no normal reachability or new target/edge.
+
+**TEST-7FCFBA72BDD201B74A6B-R196-02 (NotRun; verifies REQ-7FCFBA72BDD201B74A6B-R196-02).** NotRun: select crates/samueldb-governance's original ordinary graph for each named selector in the above attachment register; unit-only source(s) tests/integration/governance_authority.rs appear only as child module(s) of crates/samueldb-governance/src/lib.rs. Add tests/integration/governance_authority.rs as a separate external integration target in that same selector and reject duplicate inclusion before running the fixture.
+
+**Design handoff disposition:** New verification-only unit composition proposal; separate approval pending.
+
+**Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

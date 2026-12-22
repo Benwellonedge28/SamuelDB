@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A7BE9CDB7FFD42BAF1D1"
 title: "Rust contract: crates/samueldb-sync/src/change.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-sync/src/change.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/sync.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A7BE9CDB7FFD42BAF1D1-813FFB0E44","REQ-A7BE9CDB7FFD42BAF1D1-6D2BA34116","REQ-A7BE9CDB7FFD42BAF1D1-R154-01","REQ-A7BE9CDB7FFD42BAF1D1-R154-02"]
-test_ids: ["TEST-A7BE9CDB7FFD42BAF1D1-A2E94225D0","TEST-A7BE9CDB7FFD42BAF1D1-E3641F06A0","TEST-A7BE9CDB7FFD42BAF1D1-83E15902D6","TEST-A7BE9CDB7FFD42BAF1D1-R154-01","TEST-A7BE9CDB7FFD42BAF1D1-R154-02"]
+requirement_ids: ["REQ-A7BE9CDB7FFD42BAF1D1-813FFB0E44","REQ-A7BE9CDB7FFD42BAF1D1-6D2BA34116","REQ-A7BE9CDB7FFD42BAF1D1-R154-01","REQ-A7BE9CDB7FFD42BAF1D1-R154-02","REQ-A7BE9CDB7FFD42BAF1D1-R193-01","REQ-A7BE9CDB7FFD42BAF1D1-R195-01","REQ-A7BE9CDB7FFD42BAF1D1-R196-01"]
+test_ids: ["TEST-A7BE9CDB7FFD42BAF1D1-A2E94225D0","TEST-A7BE9CDB7FFD42BAF1D1-E3641F06A0","TEST-A7BE9CDB7FFD42BAF1D1-83E15902D6","TEST-A7BE9CDB7FFD42BAF1D1-R154-01","TEST-A7BE9CDB7FFD42BAF1D1-R154-02","TEST-A7BE9CDB7FFD42BAF1D1-R193-01","TEST-A7BE9CDB7FFD42BAF1D1-R195-01","TEST-A7BE9CDB7FFD42BAF1D1-R196-01"]
 referenced_requirement_ids: ["F10","F35"]
 prior_document_sha256: "cc5c536e618cfbdd140979b921a7c2d07febfda3bc7434d7c7e980e7c914224b"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "d945e628f4e2b4ff3328c86ba3a13e0554b78c82038a55a42e17292e6573fffc"
+prior_msds_document_sha256: "345a1f775417b99ff329051f7b3d1eef5459d499dee27caa4b04e2484e1013f3"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-A7BE9CDB7FFD42BAF1D1-813FFB0E44","REQ-A7BE9CDB7FFD42BAF1D1-6D2BA34116"],"dependency":["TEST-A7BE9CDB7FFD42BAF1D1-83E15902D6"],"verification":["TEST-A7BE9CDB7FFD42BAF1D1-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-A7BE9CDB7FFD42BAF1D1-R154-01","test":"TEST-A7BE9CDB7FFD42BAF1D1-R154-01","status":"NotRun"},{"requirement":"REQ-A7BE9CDB7FFD42BAF1D1-R154-02","test":"TEST-A7BE9CDB7FFD42BAF1D1-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A7BE9CDB7FFD42BAF1D1-R154-01","test":"TEST-A7BE9CDB7FFD42BAF1D1-R154-01","status":"NotRun"},{"requirement":"REQ-A7BE9CDB7FFD42BAF1D1-R154-02","test":"TEST-A7BE9CDB7FFD42BAF1D1-R154-02","status":"NotRun"},{"requirement":"REQ-A7BE9CDB7FFD42BAF1D1-R193-01","test":"TEST-A7BE9CDB7FFD42BAF1D1-R193-01","status":"NotRun"},{"requirement":"REQ-A7BE9CDB7FFD42BAF1D1-R195-01","test":"TEST-A7BE9CDB7FFD42BAF1D1-R195-01","status":"NotRun"},{"requirement":"REQ-A7BE9CDB7FFD42BAF1D1-R196-01","test":"TEST-A7BE9CDB7FFD42BAF1D1-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact offline canonical envelope, digest registry and authentication profile remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["OFF1-SETTLE0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-sync/src/change.rs
@@ -222,3 +225,58 @@ Only the named separately qualified candidate profile and current authorization 
 **Open before D4:** Concrete source interface, approved activation, and independent runtime evidence remain to be established. No maturity claim.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Preserve immutable original device/sequence/incarnation/authenticated scope, original declared schema and exact canonical request digest. A target migration may derive a separate qualified effect digest but cannot alter historical operation or its signed bytes. Queue serialization is provisional, never an authoritative committed receipt.
+
+Readiness: targeted design refinement only. Exact offline canonical envelope, digest registry and authentication profile remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [sync.md](../../../docs/implementation/crates/sync.md) · [13-sync-cdc-and-ingestion.md](../../../docs/implementation/13-sync-cdc-and-ingestion.md) · [390-r058-offline-settlement-contract.md](../../../docs/implementation/390-r058-offline-settlement-contract.md) · [408-r066-offline-schema-cutover.md](../../../docs/implementation/408-r066-offline-schema-cutover.md).
+
+**REQ-A7BE9CDB7FFD42BAF1D1-R193-01.** Offline change admission MUST reject edited payload reusing original identity even if target descriptor/effect appears equivalent.
+
+**TEST-A7BE9CDB7FFD42BAF1D1-R193-01 (NotRun; verifies REQ-A7BE9CDB7FFD42BAF1D1-R193-01).** Stage op K with original Decimal 1.00 under S1; submit same K with payload 1.0 or changed schema tag. Even equal numeric value does not bypass original digest mismatch; no target write unless separately authorized corrected identity.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact offline canonical envelope, digest registry and authentication profile remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Compare complete immutable historical identity and original digest, group ordered membership and sequence, not modified payload or target-derived digest.
+
+Scoped only to OFF1-SETTLE0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [sync.md](../../../docs/implementation/crates/sync.md) · [390-r058-offline-settlement-contract.md](../../../docs/implementation/390-r058-offline-settlement-contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [200-offline-provisional-batches.md](../../../docs/implementation/200-offline-provisional-batches.md) · [201-offline-bounded-reconnect.md](../../../docs/implementation/201-offline-bounded-reconnect.md) · [408-r066-offline-schema-cutover.md](../../../docs/implementation/408-r066-offline-schema-cutover.md).
+
+**REQ-A7BE9CDB7FFD42BAF1D1-R195-01.** Change model MUST reject changed original digest or identity despite equivalent derived semantics.
+
+**TEST-A7BE9CDB7FFD42BAF1D1-R195-01 (NotRun; verifies REQ-A7BE9CDB7FFD42BAF1D1-R195-01).** OF0-02 changed schema/digest cannot reuse original key under same group.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-sync/src/change.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): OFF1-SETTLE0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [sync.md](../../../docs/implementation/crates/sync.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-A7BE9CDB7FFD42BAF1D1-R196-01.** Preserve exact approved role crates/samueldb-sync/src/change.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-A7BE9CDB7FFD42BAF1D1-R196-01 (NotRun; verifies REQ-A7BE9CDB7FFD42BAF1D1-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-sync/src/change.contract.md membership and scope OFF1-SETTLE0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

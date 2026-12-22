@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A2426556C42F5D98880C"
 title: "Rust contract: crates/samueldb-migration/src/rollback.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-migration/src/rollback.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/migration.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A2426556C42F5D98880C-813FFB0E44","REQ-A2426556C42F5D98880C-6D2BA34116","REQ-A2426556C42F5D98880C-R154-01","REQ-A2426556C42F5D98880C-R154-02","REQ-A2426556C42F5D98880C-R165-01"]
-test_ids: ["TEST-A2426556C42F5D98880C-A2E94225D0","TEST-A2426556C42F5D98880C-E3641F06A0","TEST-A2426556C42F5D98880C-66BC268FF8","TEST-A2426556C42F5D98880C-R154-01","TEST-A2426556C42F5D98880C-R154-02","TEST-A2426556C42F5D98880C-R165-01"]
+requirement_ids: ["REQ-A2426556C42F5D98880C-813FFB0E44","REQ-A2426556C42F5D98880C-6D2BA34116","REQ-A2426556C42F5D98880C-R154-01","REQ-A2426556C42F5D98880C-R154-02","REQ-A2426556C42F5D98880C-R165-01","REQ-A2426556C42F5D98880C-R193-01","REQ-A2426556C42F5D98880C-R196-01","REQ-A2426556C42F5D98880C-R197-01"]
+test_ids: ["TEST-A2426556C42F5D98880C-A2E94225D0","TEST-A2426556C42F5D98880C-E3641F06A0","TEST-A2426556C42F5D98880C-66BC268FF8","TEST-A2426556C42F5D98880C-R154-01","TEST-A2426556C42F5D98880C-R154-02","TEST-A2426556C42F5D98880C-R165-01","TEST-A2426556C42F5D98880C-R193-01","TEST-A2426556C42F5D98880C-R196-01","TEST-A2426556C42F5D98880C-R197-01"]
 referenced_requirement_ids: ["F27","F58","F61","F64"]
 prior_document_sha256: "92bf3a2796e5c8655131f0125b12154d3537dcee90cc6f65beb6b3a05670d14f"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "6f2c68b98137051ecbe382a06a9627ead50a1d3af7c9ed8727634f1f272ef48c"
+prior_msds_document_sha256: "d0b04aa3318ff6df60c407b834d9e550ab6d93110ea76b0c27f6f90f27d753b3"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-A2426556C42F5D98880C-813FFB0E44","REQ-A2426556C42F5D98880C-6D2BA34116"],"dependency":["TEST-A2426556C42F5D98880C-66BC268FF8"],"verification":["TEST-A2426556C42F5D98880C-66BC268FF8"]}}
-paired_requirement_tests: [{"requirement":"REQ-A2426556C42F5D98880C-R154-01","test":"TEST-A2426556C42F5D98880C-R154-01","status":"NotRun"},{"requirement":"REQ-A2426556C42F5D98880C-R154-02","test":"TEST-A2426556C42F5D98880C-R154-02","status":"NotRun"},{"requirement":"REQ-A2426556C42F5D98880C-R165-01","test":"TEST-A2426556C42F5D98880C-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A2426556C42F5D98880C-R154-01","test":"TEST-A2426556C42F5D98880C-R154-01","status":"NotRun"},{"requirement":"REQ-A2426556C42F5D98880C-R154-02","test":"TEST-A2426556C42F5D98880C-R154-02","status":"NotRun"},{"requirement":"REQ-A2426556C42F5D98880C-R165-01","test":"TEST-A2426556C42F5D98880C-R165-01","status":"NotRun"},{"requirement":"REQ-A2426556C42F5D98880C-R193-01","test":"TEST-A2426556C42F5D98880C-R193-01","status":"NotRun"},{"requirement":"REQ-A2426556C42F5D98880C-R196-01","test":"TEST-A2426556C42F5D98880C-R196-01","status":"NotRun"},{"requirement":"REQ-A2426556C42F5D98880C-R197-01","test":"TEST-A2426556C42F5D98880C-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact qualified source/target mapping registry, selected migration mode and fenced publication/recovery profile still require closure."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure independent movement-plan scope approval pending. Actual AP1 typed import, destination publication, writer fence/reverse operational history held."}
+approved_design_scopes: ["MIG-MOVEPLAN-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-migration/src/rollback.rs
@@ -235,3 +238,54 @@ Controlling design references: [79-d1c-restore-and-promotion.md](../../../docs/i
 **TEST-A2426556C42F5D98880C-R165-01 (NotRun; verifies REQ-A2426556C42F5D98880C-R165-01).** Fail after staging while path now refers to a preexisting verified archive. Refuse cleanup of aliased artifact and leave committed source and target unchanged.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+A rollback proposal covers previous and current writer fences and the exact verified post-cut write history. Before the owner changes a fence, revalidate no unaccounted writes or unresolved decisions lie outside that history. If old-format reverse mapping cannot represent post-cut effects, block rather than silently discard them; a rollback is a distinct approved publication, not an undo of arbitrary committed rows.
+
+Controlling design references: [migration.md](../../../docs/implementation/crates/migration.md) · [11-backup-migration-ops.md](../../../docs/implementation/11-backup-migration-ops.md) · [executor.contract.md](executor.contract.md) · [validator.contract.md](validator.contract.md).
+
+**REQ-A2426556C42F5D98880C-R193-01.** Rollback MUST require complete verified post-cut history and exact current fence before proposing a safe reverse transition.
+
+**TEST-A2426556C42F5D98880C-R193-01 (NotRun; verifies REQ-A2426556C42F5D98880C-R193-01).** Cutover A→B at generation 4; confirmed B receipt R occurs after cut, but reverse representation unavailable for R. Block rollback despite old A still readable. Lose R delivery and verify unknown still blocks rather than selecting A.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Exact qualified source/target mapping registry, selected migration mode and fenced publication/recovery profile still require closure..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Pure reversible-data fixture: exact independently supplied previous/current writer fence identities as inert observed context (not issued here), complete source/target same-type nullable i128 schemas with one-to-one field mapping supplied, exact original target rows and independently verified post-cut ordered receipt inventory (fixture operation IDs unique, row stable IDs, before/after exact values or explicit row deletion). Reconcile full receipt sequence using checked contiguous ordinal with no gaps/duplicates, match each before-state to current private target candidate, apply after-state to preheld private copy in order. Reverse-map final current values into old field order using checked one-to-one inverse (no narrowing/unsupported types); explicit insertion/deletion by stable row ID allowed only exact before/after receipt, bounded linear lookup/copy into preheld fixed row slots, no growth. Complete verified original context and new/old fences independently match; unknown receipt or changed fence refuses. Positive returned reverse-data suggestion preserves all post-cut effects; no actual writer reactivation, CAS or rollback approval; no real source mutation. Missing evidence/type mismatch never silently discards after-cut writes.
+
+Controlling design references: [migration.md](../../../docs/implementation/crates/migration.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [11-backup-migration-ops.md](../../../docs/implementation/11-backup-migration-ops.md) · [mapping_plan.contract.md](mapping_plan.contract.md).
+
+**REQ-A2426556C42F5D98880C-R196-01.** Rollback fixture MUST positively calculate reverse data candidate with all exact admitted post-cut effects under complete current/prior context, not issue actual fence transition.
+
+**TEST-A2426556C42F5D98880C-R196-01 (NotRun; verifies REQ-A2426556C42F5D98880C-R196-01).** MM-03: old field order [A,B], new [B,A], post-cut row target [2,1]→[3,1], reverse candidate [1,3] preserves new change; lost receipt or before mismatch/current fence changes blocks complete plan. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure independent movement-plan scope approval pending. Actual AP1 typed import, destination publication, writer fence/reverse operational history held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-migration/src/rollback.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): MIG-MOVEPLAN-V1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [migration.md](../../../docs/implementation/crates/migration.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-A2426556C42F5D98880C-R197-01.** Preserve exact approved role crates/samueldb-migration/src/rollback.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-A2426556C42F5D98880C-R197-01 (NotRun; verifies REQ-A2426556C42F5D98880C-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-migration/src/rollback.contract.md membership and scope MIG-MOVEPLAN-V1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

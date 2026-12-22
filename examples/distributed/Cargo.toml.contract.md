@@ -3,8 +3,8 @@ document_id: "SDB-DOC-16B2F81B489E861B2F30"
 title: "Build contract: examples/distributed/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 4
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "examples/distributed/Cargo.toml"
@@ -15,17 +15,18 @@ parent_contract: "Cargo.toml.contract.md"
 parent_basis: "workspace activation"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-16B2F81B489E861B2F30-074848E0F6","REQ-16B2F81B489E861B2F30-DEB313FDFD","REQ-16B2F81B489E861B2F30-5D5D127903","REQ-16B2F81B489E861B2F30-115803FCBB","REQ-16B2F81B489E861B2F30-BF4BC8F06B","REQ-16B2F81B489E861B2F30-8105E7E390","REQ-16B2F81B489E861B2F30-6B83857F5C","REQ-16B2F81B489E861B2F30-R154-01","REQ-16B2F81B489E861B2F30-R154-02"]
-test_ids: ["TEST-16B2F81B489E861B2F30-DFAA566E25","TEST-16B2F81B489E861B2F30-R154-01","TEST-16B2F81B489E861B2F30-R154-02"]
+requirement_ids: ["REQ-16B2F81B489E861B2F30-074848E0F6","REQ-16B2F81B489E861B2F30-DEB313FDFD","REQ-16B2F81B489E861B2F30-5D5D127903","REQ-16B2F81B489E861B2F30-115803FCBB","REQ-16B2F81B489E861B2F30-BF4BC8F06B","REQ-16B2F81B489E861B2F30-8105E7E390","REQ-16B2F81B489E861B2F30-6B83857F5C","REQ-16B2F81B489E861B2F30-R154-01","REQ-16B2F81B489E861B2F30-R154-02","REQ-16B2F81B489E861B2F30-R197-01"]
+test_ids: ["TEST-16B2F81B489E861B2F30-DFAA566E25","TEST-16B2F81B489E861B2F30-R154-01","TEST-16B2F81B489E861B2F30-R154-02","TEST-16B2F81B489E861B2F30-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "94c2153502d6d6850a24916fbb5e66895d735411336675888065c02de97951aa"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "debe0655634bcd1df88f5769c6bba7218179959194cd174b1b337eca567ee2e2"
+prior_msds_document_sha256: "0095f9c0ff9fa1a153e92ab6d26e9ad330e51ab00fa7dfd303d70e234945a3d3"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-16B2F81B489E861B2F30-074848E0F6","REQ-16B2F81B489E861B2F30-DEB313FDFD"],"requirements":["REQ-16B2F81B489E861B2F30-5D5D127903","REQ-16B2F81B489E861B2F30-115803FCBB"],"dependency":["REQ-16B2F81B489E861B2F30-074848E0F6","REQ-16B2F81B489E861B2F30-DEB313FDFD"],"failure":["REQ-16B2F81B489E861B2F30-8105E7E390","REQ-16B2F81B489E861B2F30-6B83857F5C"],"verification":["TEST-16B2F81B489E861B2F30-DFAA566E25"]}}
-paired_requirement_tests: [{"requirement":"REQ-16B2F81B489E861B2F30-R154-01","test":"TEST-16B2F81B489E861B2F30-R154-01","status":"NotRun"},{"requirement":"REQ-16B2F81B489E861B2F30-R154-02","test":"TEST-16B2F81B489E861B2F30-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-16B2F81B489E861B2F30-R154-01","test":"TEST-16B2F81B489E861B2F30-R154-01","status":"NotRun"},{"requirement":"REQ-16B2F81B489E861B2F30-R154-02","test":"TEST-16B2F81B489E861B2F30-R154-02","status":"NotRun"},{"requirement":"REQ-16B2F81B489E861B2F30-R197-01","test":"TEST-16B2F81B489E861B2F30-R197-01","status":"NotRun"}]
+r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of new isolated example target and explicit one approved DT1-LEDGER0 direct edge only. True distributed consensus, storage durability and strong-read authorization remain outside."}
 ---
 
 # Ownership
@@ -179,3 +180,20 @@ Design-only future Cargo boundary; concrete direct-edge list is not approved by 
 **Open before D4:** Exact target/package unit, direct-edge allowlist, feature names, lock and actual build evidence remain open; no arbitrary activation inferred.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 197 — Candidate design closure
+
+Existing examples/distributed/src/main.rs binary target distributed, proposed package samueldb-example-distributed, independent selector demo-dt1-ledger0 default off, direct normal one edge samueldb-distributed/dt1-ledger0-reference (defaults off; prior approved eight distributed source roles plus Resource/Error g1-v inherited 15). No other normal/dev/build edges or target. Do not select DIST-CUT0 or other selectors simultaneously. Exact selected 24 Rust source roles (main +8+15), x86_64-unknown-linux-gnu host/target, edition2021, resolver2, Rust/Cargo1.97.1 proposed; default features disabled, no external/dev/build/proc-macro dependency unless exactly stated, no actual build.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [main.contract.md](src/main.contract.md) · [192-distributed-durable-decision-fencing.md](../../docs/implementation/192-distributed-durable-decision-fencing.md) · [lib.contract.md](../../crates/samueldb-distributed/src/lib.contract.md) · [consensus.contract.md](../../crates/samueldb-distributed/src/consensus.contract.md) · [coordinator.contract.md](../../crates/samueldb-distributed/src/coordinator.contract.md) · [partition.contract.md](../../crates/samueldb-distributed/src/partition.contract.md) · [routing.contract.md](../../crates/samueldb-distributed/src/routing.contract.md) · [shard.contract.md](../../crates/samueldb-distributed/src/shard.contract.md) · [transaction.contract.md](../../crates/samueldb-distributed/src/transaction.contract.md) · [recovery.contract.md](../../crates/samueldb-distributed/src/recovery.contract.md).
+
+**REQ-16B2F81B489E861B2F30-R197-01.** Example manifest MUST select only approved DT1-LEDGER0 pure owner graph and the existing binary path; no remote features or independent mock model.
+
+**TEST-16B2F81B489E861B2F30-R197-01 (NotRun; verifies REQ-16B2F81B489E861B2F30-R197-01).** DX-01: inspect exact role graph; extra consensus/transport/Storage dependency or default selector union rejects before build. NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; no wider readiness; NotRun.
+
+**Remaining gate:** Owner approval of new isolated example target and explicit one approved DT1-LEDGER0 direct edge only. True distributed consensus, storage durability and strong-read authorization remain outside..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A45E62663DA8C4AA27C8"
 title: "SDL-V1 exact distance, bounded ranking and result semantics"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 4
+package_revision: 196
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/133-sdl-v1-reference-scoring-and-ranking"
@@ -15,16 +15,19 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: []
+requirement_ids: ["REQ-A45E62663DA8C4AA27C8-R195-01","REQ-A45E62663DA8C4AA27C8-R196-01"]
+test_ids: ["TEST-A45E62663DA8C4AA27C8-R195-01","TEST-A45E62663DA8C4AA27C8-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "154f0a95845055f5606a018342e888a8b199a63d7527a8c48c594e06ebe0df7f"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c25d7d912b3589720f57caa8c5750ffb2ec377b21f715f3123d9da29ee888244"
+prior_msds_document_sha256: "e1d06c399772b4eeee7954866293fdfda8f08dcd78c3343d48ee99d699c5e039"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
+paired_requirement_tests: [{"requirement":"REQ-A45E62663DA8C4AA27C8-R195-01","test":"TEST-A45E62663DA8C4AA27C8-R195-01","status":"NotRun"},{"requirement":"REQ-A45E62663DA8C4AA27C8-R196-01","test":"TEST-A45E62663DA8C4AA27C8-R196-01","status":"NotRun"}]
+r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature."}
+r196_review: {"disposition":"Positive narrow typed fixture design, no actual implementation or live provider/authority","remaining_gate":"Explicit approval of exact QUERY-V1-nearest-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified."}
 ---
 
 # SDL-V1 exact distance, bounded ranking and result semantics
@@ -104,3 +107,45 @@ Open evidence-location review: interface, requirements, dependency, verification
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+MODEL-VEC1-l2-pure: This is a positive in-process pure logical helper on fully supplied, caller-owned synthetic typed immutable material, not a qualified database/storage view. Inputs are exact compatible descriptor + values + admitted finite resource/work context; no device/network/provider/catalog discovery, mutation, receipt, tenant authentication or Query result release. Never claim authoritative live data from an inert fixture. Reserve/charge retained output and scratch before use; checked host conversions separate from semantic counts, fallible allocations and exact-owner numeric comparison only. No physical RSS promise or hardcoded semantic limit. On any invalid input, incompatible type/context, incomplete supplied extent or budget/cancel failure, discard private output and return shared typed error, no partial success; input remains unchanged. No serialized ABI or database layout introduced.
+
+Exact positive pair metric only, homogeneous Integer component domain narrow first cell. Two owned vectors share exact bound descriptor space/version, axis order, nonzero dimension, and each coordinate exact required Integer. Validate dimension/type and matching embedding provenance identity (not raw same length). Compute d=a[i]−b[i], t=d*d, total=canonical zero plus terms in coordinate order using existing qualified exact owner-backed arithmetic, checked work/limb resource. Return exact squared-L2 Integer score; no sqrt, mixed types/rounding, embedding generation/inference or candidate ranking. Require the exact existing typed operation seam from numeric owner, consumed via existing allowed interface; if unavailable stop rather than add direct Model→Numeric. No provider/cut or relevance claim.
+
+ Exact default-off Model library subcell selects inherited G1-V 13 source roles plus embedding_space.rs, vector/embedding.rs, vector/metric.rs, vector/mod.rs, vector/vector.rs. Existing normal edge set types/schema/catalog/core/error only; unchanged qualified G1-V internal dependency profiles, no model→numeric/resource/provider/Query/Transaction edge. Numeric operations supplied by existing qualified caller/owner typed boundary; no arbitrary caller function claims authority. Standalone logical helper never enters EnginePort. No external/dev/build edge or new target. Other optional modules explicitly excluded.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../crates/samueldb-model/Cargo.toml.contract.md) · [embedding_space.contract.md](../../crates/samueldb-model/src/embedding_space.contract.md) · [embedding.contract.md](../../crates/samueldb-model/src/vector/embedding.contract.md) · [metric.contract.md](../../crates/samueldb-model/src/vector/metric.contract.md) · [mod.contract.md](../../crates/samueldb-model/src/vector/mod.contract.md) · [vector.contract.md](../../crates/samueldb-model/src/vector/vector.contract.md).
+
+**REQ-A45E62663DA8C4AA27C8-R195-01.** The isolated helper MUST accept the defined fully supplied compatible fixture and return the exact positive result without provider, hidden coercion or broader runtime authority.
+
+**TEST-A45E62663DA8C4AA27C8-R195-01 (NotRun; verifies REQ-A45E62663DA8C4AA27C8-R195-01).** Governing profile-level acceptance: Independent pair [9007199254740993,-1] vs [9007199254740992,3] yields 17; [0,0] vs [3,4] yields 25. Same numeric values different space/version, malformed dimension and arithmetic grant refusal produce no score. No float fallback. NotRun. Verify complete family contract (positive artifact, negative controls, selected dependency roles and no broader owner effect) independently of individual leaf assertions.
+
+**Design handoff disposition:** Narrow positive design candidate pending explicit scope approval; no runtime activation.
+
+**Remaining gate:** Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+QUERY-V1-nearest-fixture: This positive reference cell accepts an explicitly constructed finite synthetic immutable typed fixture, already selected eligible fields/objects/coordinates in that fixed fixture scope. It is not a mock EnginePort or fabricated live database proof. Input is an owned/bounded private fixture and its typed descriptor plus exact immutable identity basis, predeclared allowed field-use/operation and finite work/retention grant. Only fixtures whose complete input extent is present in the supplied object can qualify; no arbitrary provider callback, cursor, network, storage, database pin, real authorization token or inferred data coverage. Synthetic fixture permission descriptor is checked before evaluation and output; no public live result, ledger/receipt or current policy claim. Preserve exact typed Value/Presence/comparator roles under original Types/model ownership; borrow immutable input, stage private output and account fallible scratch, comparison limb work, owned result copies and measured logical retained capacity before admission. Check counts/products before host conversion, no semantic precision/size cap. Cancel or inconsistent fixture/failed grant returns error with no partial artifact; dispose scratch independently, immutable input unchanged. On complete result transfer to fixture caller via existing fallible owned return path only, not Core database result release. Live engine selection, actual provider verification/final fence and runtime remain separate. No new source path/manifest or test execution.
+
+One complete finite synthetic collection of allowed immutable rows, distinct typed canonical Integer key, same positive dimension/Integer vector domain/registered space and exact permitted projected scalar fields. Query target same supplied space and exact Integer components; authorize requested ranking/key/projection and optional direct scalar same-domain equality predicate from synthetic descriptor before scan, including k=0. Model exact pair score helper MODEL-VEC1-l2-pure computes sum of squared differences with arbitrary-precision Integer. Full qualifying row enumeration; malformed required vector/descriptor or missing row outside verified fixture is error, not skipped. TOP k nonnegative exact, checked against grant before host conversion, never silently lower. For k>0 retain bounded max-heap of up to k tuples (score,stable key,original row handle/ordinal); compare exact score then numeric key ascending. While below k insert, otherwise replace root only if tuple strictly better. Heap comparator exact fallible, partial heap remains private on error. After full qualified enumeration, sort retained tuples by exact pair order using charged existing safe sort/permutation, then copy explicitly requested scalar fields and optional score slot (separate from field identity). No score leakage if distance omitted; result count min(k,eligible), no ANN, omitted coverage, new provider, Euclidean sqrt or float. k=0 after bind typed empty and no score/scan.
+
+Select separate default-off query-v1-nearest-fixture native library branch only. Query preserves exact earlier 15 shared q0-reference source positions and original direct normal edges catalog/types/numeric/model/transaction/security/resource/error, selects only additional roles execution/exact_nearest.rs, language/vector/mod.rs, retrieval.rs. No Query reference scan or live Q0 operation is called by fixture route; shared source roles stay selected but inactive. Optional existing neutral language-api edge selects exactly SDL-V1-syntax inert surface library role subset; no direct SDL parser. Retain 146 exact existing normal library paths from approved SDL-K1-local, excluding language packages until explicitly selected neutral, testkit, storage-memory, host and integration target; selected Model profiles contribute only their exact previously approved extra source paths. No extra external/build/dev dependency, provider, host, test target or feature union. Exact selected source list recorded in scope inventory; actual graph NotRun.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../crates/samueldb-query/Cargo.toml.contract.md) · [exact_nearest.contract.md](../../crates/samueldb-query/src/execution/exact_nearest.contract.md) · [mod.contract.md](../../crates/samueldb-query/src/language/vector/mod.contract.md) · [retrieval.contract.md](../../crates/samueldb-query/src/retrieval.contract.md) · [132-sdl-v1-exact-vector-profile.md](132-sdl-v1-exact-vector-profile.md).
+
+**REQ-A45E62663DA8C4AA27C8-R196-01.** The selected QUERY-V1-nearest-fixture fixture operation MUST evaluate exact complete supplied typed data and preserve the stated ownership and output boundary.
+
+**TEST-A45E62663DA8C4AA27C8-R196-01 (NotRun; verifies REQ-A45E62663DA8C4AA27C8-R196-01).** Target [0,0], key2->[3,4], key1->[0,5], key3->[1,0], k2 yields key3 score1 then key1 score25; key2 tie excluded. Exact adjacent wide integers score1. k=0 with unauthorized distance slot refuses; score error on last candidate cannot publish early heap result. Governing acceptance checks complete reference output, resource and malformed input refusal; actual execution NotRun.
+
+**Design handoff disposition:** Positive narrow typed fixture design, no actual implementation or live provider/authority.
+
+**Remaining gate:** Explicit approval of exact QUERY-V1-nearest-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

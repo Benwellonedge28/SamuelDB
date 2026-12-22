@@ -3,8 +3,8 @@ document_id: "SDB-DOC-801D97CC745A83F994DC"
 title: "Implementation contract: samueldb-registry"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 149
+revision: 3
+package_revision: 196
 status: "draft"
 implementation_status: "not-assessed"
 component: "registry"
@@ -15,16 +15,17 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["error","resource"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-801D97CC745A83F994DC-R149-01","REQ-801D97CC745A83F994DC-R149-02"]
-test_ids: ["TEST-801D97CC745A83F994DC-EFF5EF978D","TEST-801D97CC745A83F994DC-R149-01","TEST-801D97CC745A83F994DC-R149-02"]
+requirement_ids: ["REQ-801D97CC745A83F994DC-R149-01","REQ-801D97CC745A83F994DC-R149-02","REQ-801D97CC745A83F994DC-R196-01"]
+test_ids: ["TEST-801D97CC745A83F994DC-EFF5EF978D","TEST-801D97CC745A83F994DC-R149-01","TEST-801D97CC745A83F994DC-R149-02","TEST-801D97CC745A83F994DC-R196-01"]
 referenced_requirement_ids: ["F01","F53"]
 prior_document_sha256: "eedbd6eaf9e03defffec0de5a1a2580f4b0eabd8083858709b664446855ae6ab"
 source_revision: "Rev145"
-coverage_status: "R149 scoped semantic clarification; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "6dc2fb57c4dcd258363f7cb6c3692f4d277d84f5c41f446f2b2706fcc4d295de"
-paired_requirement_tests: [{"requirement":"REQ-801D97CC745A83F994DC-R149-01","test":"TEST-801D97CC745A83F994DC-R149-01","status":"NotRun"},{"requirement":"REQ-801D97CC745A83F994DC-R149-02","test":"TEST-801D97CC745A83F994DC-R149-02","status":"NotRun"}]
+prior_msds_document_sha256: "c9b8aacf174d678f17d6c26dbf6242027cdd4aa1672031817bec0f3036cae90c"
+paired_requirement_tests: [{"requirement":"REQ-801D97CC745A83F994DC-R149-01","test":"TEST-801D97CC745A83F994DC-R149-01","status":"NotRun"},{"requirement":"REQ-801D97CC745A83F994DC-R149-02","test":"TEST-801D97CC745A83F994DC-R149-02","status":"NotRun"},{"requirement":"REQ-801D97CC745A83F994DC-R196-01","test":"TEST-801D97CC745A83F994DC-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"REG0-OBSERVATION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
 # Implementation contract: samueldb-registry
@@ -148,3 +149,25 @@ Baseline G1-V consumes explicitly approved injected memory provider evidence and
 **Open before D4:** D4 blockers include reviewed public interfaces, exact immutable identity/feature/profile schema, qualified trust and compatibility evidence, current-generation/pin/retirement protocol and concrete approved manifest closure. Actual implementation, conformance, integration schedules and runtime evidence remain NotRun.
 
 **Revision history:** R149 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 196 — Candidate design closure
+
+### REG0-OBSERVATION — normalize verified-source discovery metadata
+
+Registry discovery already consumes qualified identity context and returns inert observation. Standalone private normalization of owner-supplied verified observation, not a discoverer/network/identity verifier. Expected Context {issuer:u128, scope:u128, current_generation:u64, current_observation_tick:u64}; observation {issuer,scope,generation, candidate_id:u128, locator:[u8;16], observed_tick:u64, valid_through:u64, origin_verified:Option<bool>}. All identity labels nonzero; locator fixed opaque fixture bytes, not IP/path/URL, no connection method. Compare exact issuer/scope/generation first; origin_verified=None/false refuses; temporal bounds observed<=current<=valid_through and observed<=valid_through with checked comparisons; stale/future refuse, no clock read. Return exact inert private record retaining candidate ID, locator, generation, observed/expiry, scoped issuer evidence. No name/locator equality identity coalescing: two candidate IDs at same locator yield distinct observations. No trust inferred from caller text, qualified source supplying evidence separate; module does not certify origin cryptography. Input fixed scalar, no heap/network/discovery enrollment or authority grant. No public source claims, wire serialization or persistence. Actual live scanner/issuer provider and external receipt freshness remain separate.
+
+
+Separate explicit default-off reg0-observation design-only cell. Select exactly existing source positions discovery.rs, lib.rs. Zero added normal/dev/build package dependency edges, external deps, macro/build scripts or foreign linkage; only safe core/std scalar/borrowed-memory operations within this cell, same-source tests. Native x86_64-unknown-linux-gnu, edition2021 resolver2, proposed Rust/Cargo 1.97.1 baseline of previous selected cells. No implicit all-features union, no actual manifest/lock/build or activation.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../../crates/samueldb-registry/Cargo.toml.contract.md) · [discovery.contract.md](../../../crates/samueldb-registry/src/discovery.contract.md) · [lib.contract.md](../../../crates/samueldb-registry/src/lib.contract.md) · [01-profiles-and-defaults.md](../01-profiles-and-defaults.md) · [16-extensions-foreign-interfaces.md](../16-extensions-foreign-interfaces.md).
+
+**REQ-801D97CC745A83F994DC-R196-01.** REG0-OBSERVATION owner MUST preserve exact private owner-input/output semantics and scope specified here; no effect authority inferred.
+
+**TEST-801D97CC745A83F994DC-R196-01 (NotRun; verifies REQ-801D97CC745A83F994DC-R196-01).** REG0-OWNER: two valid distinct candidate IDs at same locator remain distinct; stale/unverified never eligible, no provider or write handle.
+
+**Design handoff disposition:** REG0-OBSERVATION scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

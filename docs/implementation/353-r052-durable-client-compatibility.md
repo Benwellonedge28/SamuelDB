@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8AEBE59ED7073983D24B"
 title: "Known commit read floor and preservation of original outcomes"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 166
+revision: 4
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/353-r052-durable-client-compatibility"
@@ -15,17 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8AEBE59ED7073983D24B-R166-01"]
-test_ids: ["TEST-8AEBE59ED7073983D24B-R166-01"]
+requirement_ids: ["REQ-8AEBE59ED7073983D24B-R166-01","REQ-8AEBE59ED7073983D24B-R195-01"]
+test_ids: ["TEST-8AEBE59ED7073983D24B-R166-01","TEST-8AEBE59ED7073983D24B-R195-01"]
 referenced_requirement_ids: ["F04","F12","F19","F25","F27","F61"]
 prior_document_sha256: "a892039bf7633d3abf3105ad159bd3066a894a79eca21f226857d5044efe88bd"
 source_revision: "Rev145"
-coverage_status: "R166 architecture and owner evidence reconciliation; scoped dispositions in register"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "904e8f15044425ed2da3aa42cc5531b164f158a24712cb60da4b00fcbc860160"
+prior_msds_document_sha256: "eea87d00856e45862382b41710fd676d88dda0679c28f99ff4efdc88825b8d2f"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
-paired_requirement_tests: [{"requirement":"REQ-8AEBE59ED7073983D24B-R166-01","test":"TEST-8AEBE59ED7073983D24B-R166-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8AEBE59ED7073983D24B-R166-01","test":"TEST-8AEBE59ED7073983D24B-R166-01","status":"NotRun"},{"requirement":"REQ-8AEBE59ED7073983D24B-R195-01","test":"TEST-8AEBE59ED7073983D24B-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 ---
 
 # Known commit read floor and preservation of original outcomes
@@ -116,3 +117,30 @@ Controlling design references: [56-terminal-outcome-and-wal-decision-format.md](
 **TEST-8AEBE59ED7073983D24B-R166-01 (NotRun; verifies REQ-8AEBE59ED7073983D24B-R166-01).** Lose first response after a qualified reservation-only append; exact scoped key lookup returns unresolved and never reveals the allocated ID as committed or increases H.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 195 — Candidate design closure
+
+### Proposed CLIENT-EXCHANGE0: Pure one-connection, one-exchange correlation, retry and exact foreign-page continuity model
+Native fixed-size fixture state: explicit route request kind Direct/Remote, profile identity D32, target scope[16], endpoint label[16] not network address, connection generation u64, session epoch u64, next u64 correlation or Exhausted, zero or one pending exchange, Idle/CheckedOut/Quarantined/Closed. Route selector matches requested kind/profile and target exact fixture permitted candidate; no ambient discovery/fallback. One exchange only in this scoped cell, not a product concurrency limit. Checkout if Idle, current tuple complete, previous exchange drained and same scope/profile/generation; sets CheckedOut and lease nonreused generation token. Register correlation from Next, issue then checked increase or Exhausted (max can issue once). Pending contains fixture mutation identity (scope[16],key[16],digest D32,logical owner[16]), transport generation and ID, phase Prepared or HandedOff. Mark handoff only by exact fixture event. Complete response must match both generation+ID and pending; owner outcome marker may yield KnownDecision or Unknown; foreign/late callback unchanged. Disconnect Prepared => local no-dispatch candidate; HandedOff => retain original operation tuple Unknown, no replacement key; no live mutation. Quarantine returned connection with pending or uncertain drain, no reuse. Idle only confirmed current transport drain with no pending/unknown slot; operation resolution may remain external and cannot be synthesized by pooling. Exact durable resolution evidence must match original key/digest/owner/scope with current synthetic permission marker; terminal existing disposition not new submit. Same-key changed digest → conflict. Exposure separate: denied/expired resolution never fabricate abort or output private receipt.
+Read-only foreign source fixture page model: source adapter identity, incarnation, exact pinned cut, projection D32, continuation expected ordinal u64 and complete marker. Each page matches full scope and expected ordinal, checked next; terminal EOF only with complete current matching final-page marker, otherwise Incomplete/Gap. No payload access, federation, source provider, authentication or actual cursor/pin. At terminal or gap return close-candidate not actual cleanup. O(1) fixed scalar per operation under live Resource work grant; no lists/heap or networking. Each step returns new candidate state or old unchanged; no pending completion mutates replacement generation.
+
+### Selected roles and dependency closure
+The proposed selector client-exchange0-reference is default off; exact selected client roles: lib.rs, client.rs, connection.rs, error.rs, pool.rs, transaction.rs, foreign_source.rs. Normal direct edges client→Resource and client→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 22 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun.
+
+### Independent fixture acceptance
+CE0-01 Direct profile L with available remote candidate R does not route network on local unavailability; remote explicit R qualifies fixture route only. CE0-02 checkout idle G7, issue ID=MAX once then Exhausted. Prepared cancellation returns local no-dispatch; after handoff disconnect retains K Unknown. Reopen G8 with new ID7, old G7/7 response ignored. CE0-03 return unconfirmed-drain connection with pending exchange -> Quarantined; later matching clean drain and no pending under current generation permits Idle, old-generation proof cannot. CE0-04 original K,digest D actor outcome matching scope permitted -> Known terminal candidate; D' conflicts; denied resolution remains nondisclosing and no new submit. CE0-05 foreign source C page ordinal0 then C+1 page1 -> Gap, no complete result; C page0 then exact final page1 with complete marker -> complete fixture boundary. No owner calls or sockets.
+
+No authority is transferred by this model. A positive fixture output is a deterministic expected observation or candidate transition; actual owner permission, custody, publication or proof must be independently acquired in the broader profile, not constructed from supplied booleans or hashes. Applicability limited to this selected fixture graph. Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [client.md](crates/client.md) · [Cargo.toml.contract.md](../../crates/samueldb-client/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-client/src/lib.contract.md) · [client.contract.md](../../crates/samueldb-client/src/client.contract.md) · [connection.contract.md](../../crates/samueldb-client/src/connection.contract.md) · [error.contract.md](../../crates/samueldb-client/src/error.contract.md) · [pool.contract.md](../../crates/samueldb-client/src/pool.contract.md) · [transaction.contract.md](../../crates/samueldb-client/src/transaction.contract.md) · [foreign_source.contract.md](../../crates/samueldb-client/src/foreign_source.contract.md) · [310-client-stream-and-telemetry-reconciliation.md](310-client-stream-and-telemetry-reconciliation.md) · [378-r056-replica-read-contract.md](378-r056-replica-read-contract.md) · [411-r069-sdk-recovery-journal.md](411-r069-sdk-recovery-journal.md) · [admission.contract.md](../../crates/samueldb-resource/src/admission.contract.md) · [reservation.contract.md](../../crates/samueldb-resource/src/reservation.contract.md) · [error_code.contract.md](../../crates/samueldb-error/src/error_code.contract.md).
+
+**REQ-8AEBE59ED7073983D24B-R195-01.** CLIENT-EXCHANGE0 MUST implement precisely the selected bounded reference algorithm and preserve the separation from actual live authorities.
+
+**TEST-8AEBE59ED7073983D24B-R195-01 (NotRun; verifies REQ-8AEBE59ED7073983D24B-R195-01).** CLIENT-EXCHANGE0: all independent fixture vectors defined above must match expected outputs and negative controls, with no forbidden owner/provider invocation.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-48B02F858582AB3087A0"
 title: "Rust contract: crates/samueldb-model/src/model.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 157
+revision: 6
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/model.rs"
@@ -15,17 +15,18 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-48B02F858582AB3087A0-813FFB0E44","REQ-48B02F858582AB3087A0-6D2BA34116","REQ-48B02F858582AB3087A0-R153-01","REQ-48B02F858582AB3087A0-R153-02","REQ-48B02F858582AB3087A0-R156-01","REQ-48B02F858582AB3087A0-R157-01"]
-test_ids: ["TEST-48B02F858582AB3087A0-A2E94225D0","TEST-48B02F858582AB3087A0-55116AEEF9","TEST-48B02F858582AB3087A0-83E15902D6","TEST-48B02F858582AB3087A0-R153-01","TEST-48B02F858582AB3087A0-R153-02","TEST-48B02F858582AB3087A0-R156-01","TEST-48B02F858582AB3087A0-R157-01"]
+requirement_ids: ["REQ-48B02F858582AB3087A0-813FFB0E44","REQ-48B02F858582AB3087A0-6D2BA34116","REQ-48B02F858582AB3087A0-R153-01","REQ-48B02F858582AB3087A0-R153-02","REQ-48B02F858582AB3087A0-R156-01","REQ-48B02F858582AB3087A0-R157-01","REQ-48B02F858582AB3087A0-R194-01"]
+test_ids: ["TEST-48B02F858582AB3087A0-A2E94225D0","TEST-48B02F858582AB3087A0-55116AEEF9","TEST-48B02F858582AB3087A0-83E15902D6","TEST-48B02F858582AB3087A0-R153-01","TEST-48B02F858582AB3087A0-R153-02","TEST-48B02F858582AB3087A0-R156-01","TEST-48B02F858582AB3087A0-R157-01","TEST-48B02F858582AB3087A0-R194-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39"]
 prior_document_sha256: "782f9e17592795a3dd54434af0b1e66509df05a8edc44e1609e5ac6d2e8622ae"
 source_revision: "Rev145"
-coverage_status: "R157 G1-V scoped semantic reconciliation; D4 disposition separately recorded"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "d174b785c15b39385372b702e7ccc8b00d486fa937ce41ed73f627cfe94896bd"
+prior_msds_document_sha256: "2e01c379ea157d1a122759f32b7acf78c2c549acf281c1887ddf7ae0f405e20b"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-48B02F858582AB3087A0-813FFB0E44","REQ-48B02F858582AB3087A0-6D2BA34116"],"dependency":["TEST-48B02F858582AB3087A0-83E15902D6"],"verification":["TEST-48B02F858582AB3087A0-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-48B02F858582AB3087A0-R153-01","test":"TEST-48B02F858582AB3087A0-R153-01","status":"NotRun"},{"requirement":"REQ-48B02F858582AB3087A0-R153-02","test":"TEST-48B02F858582AB3087A0-R153-02","status":"NotRun"},{"requirement":"REQ-48B02F858582AB3087A0-R156-01","test":"TEST-48B02F858582AB3087A0-R156-01","status":"NotRun"},{"requirement":"REQ-48B02F858582AB3087A0-R157-01","test":"TEST-48B02F858582AB3087A0-R157-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-48B02F858582AB3087A0-R153-01","test":"TEST-48B02F858582AB3087A0-R153-01","status":"NotRun"},{"requirement":"REQ-48B02F858582AB3087A0-R153-02","test":"TEST-48B02F858582AB3087A0-R153-02","status":"NotRun"},{"requirement":"REQ-48B02F858582AB3087A0-R156-01","test":"TEST-48B02F858582AB3087A0-R156-01","status":"NotRun"},{"requirement":"REQ-48B02F858582AB3087A0-R157-01","test":"TEST-48B02F858582AB3087A0-R157-01","status":"NotRun"},{"requirement":"REQ-48B02F858582AB3087A0-R194-01","test":"TEST-48B02F858582AB3087A0-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 ---
 
 # Rust contract: crates/samueldb-model/src/model.rs
@@ -254,3 +255,20 @@ Controlling design references: [transaction.contract.md](../../samueldb-transact
 **TEST-48B02F858582AB3087A0-R157-01 (NotRun; verifies REQ-48B02F858582AB3087A0-R157-01).** NotRun: genesis reader pinned before CreateRelation items cannot bind items by name; fresh reader after create and row Put at frontier2 gets exact typed entry Committed(2). Writer stages replacement and scans own page with Staged(no position), while old reader retains Committed(2); raw ID bytes or same-name foreign handle refuse before row seek. Complete final full page has no More token when cover is exact.
 
 This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 194 — Scoped design closure
+
+K1 reuses native model Get and Found(entry) or NotFound from original scope; Found requires non-null scalar KV and committed visible evidence. Wrong kind, Page/Staged or invalid value refused before owner's release, not processed after public Get. No new result ABI.
+
+Controlling design references: [model.md](../../../docs/implementation/crates/model.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [85-g1v-embedded-api-and-snapshots.md](../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [namespace.contract.md](key_value/namespace.contract.md) · [entry.contract.md](key_value/entry.contract.md) · [database.contract.md](../../samueldb-core/src/database.contract.md) · [transaction.contract.md](../../samueldb-transaction/src/transaction.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md).
+
+**REQ-48B02F858582AB3087A0-R194-01.** The selected K1 role MUST enforce the stated boundary without authorizing wider execution or duplicate owner release.
+
+**TEST-48B02F858582AB3087A0-R194-01 (NotRun; verifies REQ-48B02F858582AB3087A0-R194-01).** Point provider attempts Page or staged visible entry; owner refuses before transfer. Valid value retains original committed position and known key.
+
+**Design handoff disposition:** SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure.
+
+**Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

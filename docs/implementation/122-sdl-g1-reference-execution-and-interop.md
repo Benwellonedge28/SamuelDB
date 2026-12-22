@@ -3,8 +3,8 @@ document_id: "SDB-DOC-27D2E7670654858B5B3C"
 title: "SDL-G1 traversal, ordering, resource and adapter limits"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 196
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/122-sdl-g1-reference-execution-and-interop"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: []
+requirement_ids: ["REQ-27D2E7670654858B5B3C-R196-01"]
+test_ids: ["TEST-27D2E7670654858B5B3C-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "c6dc7ef0d78d9c75d8924565a30cb2fef96243f3a86e9b50b22c0df66f405fda"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "bc1e05068835e3e879f152f7c4844635fd442a645288fa9b5597577ee5a6fbba"
+prior_msds_document_sha256: "3526198a5475ae27b1c8fe7608cadef788098f7619380b74eed1019860d29acf"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
+paired_requirement_tests: [{"requirement":"REQ-27D2E7670654858B5B3C-R196-01","test":"TEST-27D2E7670654858B5B3C-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"Positive narrow typed fixture design, no actual implementation or live provider/authority","remaining_gate":"Explicit approval of exact QUERY-G1-edge-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified."}
 ---
 
 # SDL-G1 traversal, ordering, resource and adapter limits
@@ -106,3 +108,24 @@ Open evidence-location review: interface, requirements, dependency, failure, ver
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 196 — Candidate design closure
+
+QUERY-G1-edge-fixture: This positive reference cell accepts an explicitly constructed finite synthetic immutable typed fixture, already selected eligible fields/objects/coordinates in that fixed fixture scope. It is not a mock EnginePort or fabricated live database proof. Input is an owned/bounded private fixture and its typed descriptor plus exact immutable identity basis, predeclared allowed field-use/operation and finite work/retention grant. Only fixtures whose complete input extent is present in the supplied object can qualify; no arbitrary provider callback, cursor, network, storage, database pin, real authorization token or inferred data coverage. Synthetic fixture permission descriptor is checked before evaluation and output; no public live result, ledger/receipt or current policy claim. Preserve exact typed Value/Presence/comparator roles under original Types/model ownership; borrow immutable input, stage private output and account fallible scratch, comparison limb work, owned result copies and measured logical retained capacity before admission. Check counts/products before host conversion, no semantic precision/size cap. Cancel or inconsistent fixture/failed grant returns error with no partial artifact; dispose scratch independently, immutable input unchanged. On complete result transfer to fixture caller via existing fallible owned return path only, not Core database result release. Live engine selection, actual provider verification/final fence and runtime remain separate. No new source path/manifest or test execution.
+
+Finite complete authorized synthetic directed graph with unique raw canonical 16-byte EdgeID identity and typed distinct endpoint roles/kinds, complete supplied endpoint map and exact scalar property descriptors. Use approved MODEL-GRAPH1-path-pure identity/incidence validation. Bind one graph descriptor/name, node/edge pattern roles/kinds and every projection/predicate field, including denied/unqualified fixture field declaration before any row work. Narrow first evaluation supports explicit typed field equality or absent filter; equality uses exact same-domain comparator, Null/Missing makes UNKNOWN, only TRUE passes. Graph fixture may contain optional absent properties, no recursive map. Validate all fixture edge IDs and endpoints before evaluation; visit edge identity ascending via bounded checked order/permutation (strictly increasing unique IDs); project distinct occurrences for parallel edge identities even when projection equal. LIMIT exact nonnegative count if present, cap after filter, validate all bindings before LIMIT 0 and don't enumerate edges for zero cap after fixture admission; complete bounded supplied fixture allows exact ordered prefix. Stop at requested number, not a promise of whole graph result. Return ordered projection entries with declared type and explicit Present/Null/Missing. No undirected traversal, arbitrary path, schema/graph provider or live policy evidence.
+
+Select separate default-off query-g1-edge-fixture native library branch only. Query preserves exact earlier 15 shared q0-reference source positions and original direct normal edges catalog/types/numeric/model/transaction/security/resource/error, selects only additional roles execution/graph_match.rs, language/graph/mod.rs. No Query reference scan or live Q0 operation is called by fixture route; shared source roles stay selected but inactive. Optional existing neutral language-api edge selects exactly SDL-G1-syntax inert surface library role subset; no direct SDL parser. Retain 146 exact existing normal library paths from approved SDL-K1-local, excluding language packages until explicitly selected neutral, testkit, storage-memory, host and integration target; selected Model profiles contribute only their exact previously approved extra source paths. No extra external/build/dev dependency, provider, host, test target or feature union. Exact selected source list recorded in scope inventory; actual graph NotRun.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../crates/samueldb-query/Cargo.toml.contract.md) · [graph_match.contract.md](../../crates/samueldb-query/src/execution/graph_match.contract.md) · [mod.contract.md](../../crates/samueldb-query/src/language/graph/mod.contract.md) · [121-sdl-g1-identity-and-policy.md](121-sdl-g1-identity-and-policy.md).
+
+**REQ-27D2E7670654858B5B3C-R196-01.** The selected QUERY-G1-edge-fixture fixture operation MUST evaluate exact complete supplied typed data and preserve the stated ownership and output boundary.
+
+**TEST-27D2E7670654858B5B3C-R196-01 (NotRun; verifies REQ-27D2E7670654858B5B3C-R196-01).** Fixture edges e01 and e02 A→B same properties rank1, e03 A→C rank2, filter edge rank=1 cap2 returns two identical projection occurrences A,B with independent underlying edge IDs and no dedup. Cap1 e01 only, cap0 typed empty; denied filter field refuses cap0. Duplicate e02 or missing required node fails fixture. Governing acceptance checks complete reference output, resource and malformed input refusal; actual execution NotRun.
+
+**Design handoff disposition:** Positive narrow typed fixture design, no actual implementation or live provider/authority.
+
+**Remaining gate:** Explicit approval of exact QUERY-G1-edge-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

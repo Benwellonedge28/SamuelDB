@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D88103E17B71DB249997"
 title: "Rust contract: crates/samueldb-recovery/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 162
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-recovery/src/lib.rs"
@@ -15,16 +15,18 @@ parent_contract: "docs/implementation/crates/recovery.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D88103E17B71DB249997-813FFB0E44","REQ-D88103E17B71DB249997-6D2BA34116","REQ-D88103E17B71DB249997-R151-01","REQ-D88103E17B71DB249997-R151-02","REQ-D88103E17B71DB249997-R159-01","REQ-D88103E17B71DB249997-R162-01"]
-test_ids: ["TEST-D88103E17B71DB249997-A2E94225D0","TEST-D88103E17B71DB249997-E3641F06A0","TEST-D88103E17B71DB249997-765BC025D7","TEST-D88103E17B71DB249997-R151-01","TEST-D88103E17B71DB249997-R151-02","TEST-D88103E17B71DB249997-R159-01","TEST-D88103E17B71DB249997-R162-01"]
+requirement_ids: ["REQ-D88103E17B71DB249997-813FFB0E44","REQ-D88103E17B71DB249997-6D2BA34116","REQ-D88103E17B71DB249997-R151-01","REQ-D88103E17B71DB249997-R151-02","REQ-D88103E17B71DB249997-R159-01","REQ-D88103E17B71DB249997-R162-01","REQ-D88103E17B71DB249997-R196-01","REQ-D88103E17B71DB249997-R197-01"]
+test_ids: ["TEST-D88103E17B71DB249997-A2E94225D0","TEST-D88103E17B71DB249997-E3641F06A0","TEST-D88103E17B71DB249997-765BC025D7","TEST-D88103E17B71DB249997-R151-01","TEST-D88103E17B71DB249997-R151-02","TEST-D88103E17B71DB249997-R159-01","TEST-D88103E17B71DB249997-R162-01","TEST-D88103E17B71DB249997-R196-01","TEST-D88103E17B71DB249997-R197-01"]
 referenced_requirement_ids: ["F11","F19","F75"]
 prior_document_sha256: "fd0b0b455d2ac7d2680722c2fd7c29eaf8fa41e1fadf4089415d835f8e5db20a"
 source_revision: "Rev145"
-coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped D4 disposition recorded separately"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "e92b957af4f996623ee13e9f910ddcbb1618630128c1507e3ced24a48a1e5bc4"
-paired_requirement_tests: [{"requirement":"REQ-D88103E17B71DB249997-R151-01","test":"TEST-D88103E17B71DB249997-R151-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R151-02","test":"TEST-D88103E17B71DB249997-R151-02","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R159-01","test":"TEST-D88103E17B71DB249997-R159-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R162-01","test":"TEST-D88103E17B71DB249997-R162-01","status":"NotRun"}]
+prior_msds_document_sha256: "b4102080328168439ed4dd3ee804ab9eb84eb3113d0075a3f84e8109bbc1c928"
+paired_requirement_tests: [{"requirement":"REQ-D88103E17B71DB249997-R151-01","test":"TEST-D88103E17B71DB249997-R151-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R151-02","test":"TEST-D88103E17B71DB249997-R151-02","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R159-01","test":"TEST-D88103E17B71DB249997-R159-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R162-01","test":"TEST-D88103E17B71DB249997-R162-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R196-01","test":"TEST-D88103E17B71DB249997-R196-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R197-01","test":"TEST-D88103E17B71DB249997-R197-01","status":"NotRun"}]
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure evidence reconciliation/scrub fixture scope approval pending; real key, authentication, external freshness, provider/root activation, repair and actual recovered authority remain held."}
+r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"Owner approval exact provider-independent P011 structural parser/match and private test scope. Real P1R1 cipher, detached authenticated root/current freshness provider, key custody, live open and restore remain held; actual source/runtime NotRun."}
 ---
 
 # Rust contract: crates/samueldb-recovery/src/lib.rs
@@ -237,3 +239,39 @@ Controlling design references: [93-d1c-h1-archive-coverage.md](../../../docs/imp
 **TEST-D88103E17B71DB249997-R162-01 (NotRun; verifies REQ-D88103E17B71DB249997-R162-01).** NotRun: Invoke proposed historical projection with complete bytes but without explicit archive variant selection; no writer-ready or historical output.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+Separate default-off rec-evidence-v1 lib/protected_authority/scrub, Error direct normal only. Positive finite independent protected evidence matching and exact original simulated page-byte scrub report. No actual crypto/key custody/freshness issuance, writer/root restoration, actual provider or repair path. Caller/test owns admitted measured original input/preheld moved result backing; no internal allocation or authority. Existing actual recovery profiles and selected B1/H1 semantics unchanged.
+
+Controlling design references: [recovery.md](../../../docs/implementation/crates/recovery.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [314-r047-storage-recovery-authority.md](../../../docs/implementation/314-r047-storage-recovery-authority.md).
+
+**REQ-D88103E17B71DB249997-R196-01.** Recovery pure facade MUST expose positive evidence reports without actual root/repair/crypto authority.
+
+**TEST-D88103E17B71DB249997-R196-01 (NotRun; verifies REQ-D88103E17B71DB249997-R196-01).** RE-01: selected matching complete fixture yields evidence match and scrub report; no writer/repair or key API from result, default inactive. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure evidence reconciliation/scrub fixture scope approval pending; real key, authentication, external freshness, provider/root activation, repair and actual recovered authority remain held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+facade scope REC-BOOT-STRUCT1. REC-BOOT-STRUCT1: proposed default-off rec-boot-struct1 recovery selector, exactly existing lib.rs and protected_authority.rs plus inherited Error seven roles (lib,error,error_category,error_code,error_context,diagnostic,result), one normal Recovery→Error only; Error→none. No dev/build/native/external/proc-macro/host provider, Resource edge, actual manifest or other recovery selector. Native x86_64-unknown-linux-gnu Rust1.97.1/edition2021/resolver2 proposed same reference basis; existing REC-EVIDENCE-V1 unchanged.
+
+Private structural P011 v1.0 parser accepts independently admitted complete immutable envelope span and caller-preheld checked inspection-work allowance, no authority supplied by bytes. Caller scope/profile/completeness/current stop already admitted; local inspect only authorized span, charge actual read/check before each referenced byte; unobserved/resource stop returns actual scoped refusal, never malformed verdict for uninspected content. Require ≥16 bytes completed span before header inspection, exact ASCII SDBBOOT1, decode major/minor little-endian and metadata u32; prove 16+extent equals actual span using checked conversion/add. If registered envelope extent valid but unsupported version, Unsupported without interpreting fields. For exact 1.0 require metadata length125 and file length141. Walk six fields strictly ordered IDs1..6, each header 8 bytes id LE16, flags LE16 exactly1, value length LE32; checked remaining extent before each bounded read, fixed widths [4,16,8,1,32,16]. ID1 exact P1R1; ID2 nonzero StoreID; ID3 generation u64 LE; ID4 one byte equal generation mod2 (0/1); ID5 exact opaque 32-byte claimed digest, not recomputed as proof; ID6 nonzero 16-byte proof-context ID. End precisely141, no trailing. Return structural borrowed BootMetadataView including original exact slice and six typed field views (generation/slot inline); no allocation/normalized reserialization or actual digest/crypto. Verified complete malformed domain returns InvalidValue; unsupported version Unsupported; exhausted inspection/cancel actual reached disposition. Generation value not current authority; zero not automatically invalid because original registry does not specify nonzero generation; parity required. No root/slot lookup, API accepts no path or key, no future minor registry or fallback. Independent scope check BootMatches(view, expected StoreID,generation,slot,digest,proof context) compares field claims with separately admitted expected exact fixture values, returns typed structural match/mismatch only, never evidence of signature/freshness/open or semantic authority. Current expected record deliberately comes from fixture author, not parsed data. No new Error codes/format assignment. Immutable original backing caller-owned, borrow lifetime only; no protected plaintext or provider effects.
+
+Controlling design references: [recovery.md](../../../docs/implementation/crates/recovery.md) · [204-p011-protected-bootstrap-byte-registry.md](../../../docs/implementation/204-p011-protected-bootstrap-byte-registry.md) · [protected_authority.contract.md](protected_authority.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [52-safe-rust-and-contract-governance.md](../../../docs/implementation/52-safe-rust-and-contract-governance.md).
+
+**REQ-D88103E17B71DB249997-R197-01.** facade MUST preserve exact positive structural P011 parser/match without authenticated root or live capability.
+
+**TEST-D88103E17B71DB249997-R197-01 (NotRun; verifies REQ-D88103E17B71DB249997-R197-01).** PB-L01 default selector absent; selected private parser returns structural view only, no root/key/open export. Rust NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner approval pending; runtime NotRun.
+
+**Remaining gate:** Owner approval exact provider-independent P011 structural parser/match and private test scope. Real P1R1 cipher, detached authenticated root/current freshness provider, key custody, live open and restore remain held; actual source/runtime NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

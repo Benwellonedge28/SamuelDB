@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F76AD264369BFC74C753"
 title: "Rust contract: crates/samueldb-cdc/src/change_record.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-cdc/src/change_record.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/cdc.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F76AD264369BFC74C753-813FFB0E44","REQ-F76AD264369BFC74C753-6D2BA34116","REQ-F76AD264369BFC74C753-R154-01","REQ-F76AD264369BFC74C753-R154-02"]
-test_ids: ["TEST-F76AD264369BFC74C753-A2E94225D0","TEST-F76AD264369BFC74C753-275DA258E8","TEST-F76AD264369BFC74C753-28E4535CA7","TEST-F76AD264369BFC74C753-R154-01","TEST-F76AD264369BFC74C753-R154-02"]
+requirement_ids: ["REQ-F76AD264369BFC74C753-813FFB0E44","REQ-F76AD264369BFC74C753-6D2BA34116","REQ-F76AD264369BFC74C753-R154-01","REQ-F76AD264369BFC74C753-R154-02","REQ-F76AD264369BFC74C753-R193-01","REQ-F76AD264369BFC74C753-R195-01","REQ-F76AD264369BFC74C753-R196-01"]
+test_ids: ["TEST-F76AD264369BFC74C753-A2E94225D0","TEST-F76AD264369BFC74C753-275DA258E8","TEST-F76AD264369BFC74C753-28E4535CA7","TEST-F76AD264369BFC74C753-R154-01","TEST-F76AD264369BFC74C753-R154-02","TEST-F76AD264369BFC74C753-R193-01","TEST-F76AD264369BFC74C753-R195-01","TEST-F76AD264369BFC74C753-R196-01"]
 referenced_requirement_ids: ["F34"]
 prior_document_sha256: "5aea53b654ced9cccfbb2834aa62628f9cecf0b50b0fc40628e44cabdd658f58"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "69e6bf02cfb2d70023eec76e6c5692c5e02019862375565d1df94df4e06b55f3"
+prior_msds_document_sha256: "a74fd65c723cf3507fe38ad15c93c653acc5340c645e87c032718c980a6c91bd"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-F76AD264369BFC74C753-813FFB0E44","REQ-F76AD264369BFC74C753-6D2BA34116"],"dependency":["TEST-F76AD264369BFC74C753-28E4535CA7"],"verification":["TEST-F76AD264369BFC74C753-28E4535CA7"]}}
-paired_requirement_tests: [{"requirement":"REQ-F76AD264369BFC74C753-R154-01","test":"TEST-F76AD264369BFC74C753-R154-01","status":"NotRun"},{"requirement":"REQ-F76AD264369BFC74C753-R154-02","test":"TEST-F76AD264369BFC74C753-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F76AD264369BFC74C753-R154-01","test":"TEST-F76AD264369BFC74C753-R154-01","status":"NotRun"},{"requirement":"REQ-F76AD264369BFC74C753-R154-02","test":"TEST-F76AD264369BFC74C753-R154-02","status":"NotRun"},{"requirement":"REQ-F76AD264369BFC74C753-R193-01","test":"TEST-F76AD264369BFC74C753-R193-01","status":"NotRun"},{"requirement":"REQ-F76AD264369BFC74C753-R195-01","test":"TEST-F76AD264369BFC74C753-R195-01","status":"NotRun"},{"requirement":"REQ-F76AD264369BFC74C753-R196-01","test":"TEST-F76AD264369BFC74C753-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact projection-specific envelope identity/encoding extension and qualified source adapter remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["CDC-FRONTIER0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-cdc/src/change_record.rs
@@ -226,3 +229,58 @@ Record authority is projection of committed evidence, not a commit receipt gener
 **Open before D4:** Exact envelope and redaction implementation remain unverified.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Projection-specific envelope construction first proves committed complete transaction evidence and separately qualifies predicate use and output transform on the same immutable context. Encode permitted change kinds from qualified before/after states, retaining visible transaction identity without internal count; if any needed preimage is absent, return gap instead of converting a missing image to null or Exit.
+
+Readiness: targeted design refinement only. Exact projection-specific envelope identity/encoding extension and qualified source adapter remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [cdc.md](../../../docs/implementation/crates/cdc.md) · [13-sync-cdc-and-ingestion.md](../../../docs/implementation/13-sync-cdc-and-ingestion.md) · [391-r058-subscription-depth-contract.md](../../../docs/implementation/391-r058-subscription-depth-contract.md) · [128-sdl-stream2-restart-resume.md](../../../docs/implementation/128-sdl-stream2-restart-resume.md).
+
+**REQ-F76AD264369BFC74C753-R193-01.** A change envelope MUST distinguish proved absent before/after under the admitted image contract from unavailable evidence.
+
+**TEST-F76AD264369BFC74C753-R193-01 (NotRun; verifies REQ-F76AD264369BFC74C753-R193-01).** For update changing predicate membership, remove required before-image evidence but leave after-image and transaction stamp valid; no Enter/Update/Exit, no hidden count, and gap/refusal retained at original position.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact projection-specific envelope identity/encoding extension and qualified source adapter remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Exact four-case membership transition table over authorized synthetic scalar images plus Absent/Missing distinction; true/true Update even identical projected value.
+
+Scoped only to CDC-FRONTIER0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [cdc.md](../../../docs/implementation/crates/cdc.md) · [125-sdl-stream1-change-semantics.md](../../../docs/implementation/125-sdl-stream1-change-semantics.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [128-sdl-stream2-restart-resume.md](../../../docs/implementation/128-sdl-stream2-restart-resume.md) · [129-c1-checkpoint-format-and-publication.md](../../../docs/implementation/129-c1-checkpoint-format-and-publication.md) · [130-stream2-retention-and-recovery.md](../../../docs/implementation/130-stream2-retention-and-recovery.md) · [391-r058-subscription-depth-contract.md](../../../docs/implementation/391-r058-subscription-depth-contract.md).
+
+**REQ-F76AD264369BFC74C753-R195-01.** Change model MUST not fabricate null/nonmember from missing or denied image.
+
+**TEST-F76AD264369BFC74C753-R195-01 (NotRun; verifies REQ-F76AD264369BFC74C753-R195-01).** CF0-01 identical projected 7→7 Update; missing preimage Gap.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-cdc/src/change_record.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): CDC-FRONTIER0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [cdc.md](../../../docs/implementation/crates/cdc.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-F76AD264369BFC74C753-R196-01.** Preserve exact approved role crates/samueldb-cdc/src/change_record.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-F76AD264369BFC74C753-R196-01 (NotRun; verifies REQ-F76AD264369BFC74C753-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-cdc/src/change_record.contract.md membership and scope CDC-FRONTIER0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

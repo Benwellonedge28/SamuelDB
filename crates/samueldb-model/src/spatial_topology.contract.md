@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B898856D04C6518A3128"
 title: "Rust contract: crates/samueldb-model/src/spatial_topology.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/spatial_topology.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B898856D04C6518A3128-9E73E878F3","REQ-B898856D04C6518A3128-53D0C7ED15","REQ-B898856D04C6518A3128-R153-01","REQ-B898856D04C6518A3128-R153-02"]
-test_ids: ["TEST-B898856D04C6518A3128-2B1D6194EB","TEST-B898856D04C6518A3128-34388968DE","TEST-B898856D04C6518A3128-AB7845C4C1","TEST-B898856D04C6518A3128-R153-01","TEST-B898856D04C6518A3128-R153-02"]
+requirement_ids: ["REQ-B898856D04C6518A3128-9E73E878F3","REQ-B898856D04C6518A3128-53D0C7ED15","REQ-B898856D04C6518A3128-R153-01","REQ-B898856D04C6518A3128-R153-02","REQ-B898856D04C6518A3128-R193-01","REQ-B898856D04C6518A3128-R196-01","REQ-B898856D04C6518A3128-R197-01"]
+test_ids: ["TEST-B898856D04C6518A3128-2B1D6194EB","TEST-B898856D04C6518A3128-34388968DE","TEST-B898856D04C6518A3128-AB7845C4C1","TEST-B898856D04C6518A3128-R153-01","TEST-B898856D04C6518A3128-R153-02","TEST-B898856D04C6518A3128-R193-01","TEST-B898856D04C6518A3128-R196-01","TEST-B898856D04C6518A3128-R197-01"]
 referenced_requirement_ids: ["F78","P099"]
 prior_document_sha256: "9dd7c943ad7075af9452966673ed006ac98d359ea0da6dff4c209b0a4f2085e2"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "47a2fcb8eaf36c66be3d1c78e66125b7f9f8356b081378a443fd353817644184"
+prior_msds_document_sha256: "8ed143eef7a6a9bea81f1c1b002b31b49684230c9948fb34c958718fffd6728f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-B898856D04C6518A3128-9E73E878F3","REQ-B898856D04C6518A3128-53D0C7ED15"],"dependency":["TEST-B898856D04C6518A3128-AB7845C4C1"],"verification":["TEST-B898856D04C6518A3128-AB7845C4C1"]}}
-paired_requirement_tests: [{"requirement":"REQ-B898856D04C6518A3128-R153-01","test":"TEST-B898856D04C6518A3128-R153-01","status":"NotRun"},{"requirement":"REQ-B898856D04C6518A3128-R153-02","test":"TEST-B898856D04C6518A3128-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B898856D04C6518A3128-R153-01","test":"TEST-B898856D04C6518A3128-R153-01","status":"NotRun"},{"requirement":"REQ-B898856D04C6518A3128-R153-02","test":"TEST-B898856D04C6518A3128-R153-02","status":"NotRun"},{"requirement":"REQ-B898856D04C6518A3128-R193-01","test":"TEST-B898856D04C6518A3128-R193-01","status":"NotRun"},{"requirement":"REQ-B898856D04C6518A3128-R196-01","test":"TEST-B898856D04C6518A3128-R196-01","status":"NotRun"},{"requirement":"REQ-B898856D04C6518A3128-R197-01","test":"TEST-B898856D04C6518A3128-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Topology authority overlap reconciliation and exact witness profile"}
+r196_review: {"disposition":"Positive narrow typed synthetic scope candidate; no live authority","remaining_gate":"Owner approval of exact MODEL-SP-NODE1-split-proposal-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded."}
+approved_design_scopes: ["MODEL-SP-NODE1-split-proposal-pure: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-model/src/spatial_topology.rs
@@ -230,3 +233,54 @@ Later planar topology/noding. Existing capability and owner gates remain control
 **Open before D4:** Exact paired acceptance, qualified caller/profile evidence and source conformance remain unverified. Implementation must establish authorized edit and affected edge/face versions under the existing owner contract; fixtures remain NotRun.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Any topology result must identify original geometry IDs/versions and qualified predicate edition. An index candidate or cross-space hit cannot become an authoritative relation by dropping descriptors. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../docs/implementation/crates/model.md) · [83-cross-crate-authority-boundaries.md](../../../docs/implementation/83-cross-crate-authority-boundaries.md) · [49-audit-work-packages.md](../../../docs/implementation/49-audit-work-packages.md) · [F78.md](../../../docs/implementation/features/F78.md) · [RUST-CONTRACT-INDEX.md](../../../docs/implementation/RUST-CONTRACT-INDEX.md).
+
+**REQ-B898856D04C6518A3128-R193-01.** Any topology result must identify original geometry IDs/versions and qualified predicate edition; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-B898856D04C6518A3128-R193-01 (NotRun; verifies REQ-B898856D04C6518A3128-R193-01).** Re-use witness after one geometry revision changes: incompatible even if old and new bounding boxes match.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Topology authority overlap reconciliation and exact witness profile.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Consume the spatial/topology exact witness and complete supplied oriented incident face fixture, assemble private coherent split proposal with two explicitly supplied nonalias fixture edge IDs; forward and reverse traversal preserve exact shared edge identities/orientation. Recheck closed faces and original dependency generations, no effect or ID issuance. Positive synthetic fully supplied immutable fixture validation or proposal only. Exact typed descriptor and checked resource grant, no actual authorization, provider, source read, transaction, digest authentication, simulator, actuator or public effect. Validate all required fixture input and preserve exact owner typed scalar/context and stable identities; immutable source, fallible bounded output/scratch charged through existing Core-mediated original Resource custody; refusal on malformed, incompatible, omitted required evidence or work failure. Actual source/build/runtime NotRun.
+
+Controlling design references: [model.md](../../../docs/implementation/crates/model.md) · [238-p038-exact-planar-topology.md](../../../docs/implementation/238-p038-exact-planar-topology.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md) · [topology.contract.md](spatial/topology.contract.md) · [43-geospatial-topology-and-spatial-joins.md](../../../docs/implementation/43-geospatial-topology-and-spatial-joins.md).
+
+**REQ-B898856D04C6518A3128-R196-01.** The spatial_topology role MUST implement its exact positive fixture contract while excluding live authority.
+
+**TEST-B898856D04C6518A3128-R196-01 (NotRun; verifies REQ-B898856D04C6518A3128-R196-01).** F1 forward replacement A→B→C, F2 reverse C→B→A; stale face or repeated original edge refuses all private proposal, original face records unchanged. Actual verification NotRun.
+
+**Design handoff disposition:** Positive narrow typed synthetic scope candidate; no live authority.
+
+**Remaining gate:** Owner approval of exact MODEL-SP-NODE1-split-proposal-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-model/src/spatial_topology.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): MODEL-SP-NODE1-split-proposal-pure. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-B898856D04C6518A3128-R197-01.** Preserve exact approved role crates/samueldb-model/src/spatial_topology.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-B898856D04C6518A3128-R197-01 (NotRun; verifies REQ-B898856D04C6518A3128-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-model/src/spatial_topology.contract.md membership and scope MODEL-SP-NODE1-split-proposal-pure with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

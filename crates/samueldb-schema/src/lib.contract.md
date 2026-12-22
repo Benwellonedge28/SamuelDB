@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BF30D4ED37B03773E165"
 title: "Rust contract: crates/samueldb-schema/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 160
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-schema/src/lib.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/schema.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-BF30D4ED37B03773E165-813FFB0E44","REQ-BF30D4ED37B03773E165-6D2BA34116","REQ-BF30D4ED37B03773E165-R149-01","REQ-BF30D4ED37B03773E165-R149-02"]
-test_ids: ["TEST-BF30D4ED37B03773E165-A2E94225D0","TEST-BF30D4ED37B03773E165-E3641F06A0","TEST-BF30D4ED37B03773E165-83E15902D6","TEST-BF30D4ED37B03773E165-R149-01","TEST-BF30D4ED37B03773E165-R149-02"]
+requirement_ids: ["REQ-BF30D4ED37B03773E165-813FFB0E44","REQ-BF30D4ED37B03773E165-6D2BA34116","REQ-BF30D4ED37B03773E165-R149-01","REQ-BF30D4ED37B03773E165-R149-02","REQ-BF30D4ED37B03773E165-R196-01"]
+test_ids: ["TEST-BF30D4ED37B03773E165-A2E94225D0","TEST-BF30D4ED37B03773E165-E3641F06A0","TEST-BF30D4ED37B03773E165-83E15902D6","TEST-BF30D4ED37B03773E165-R149-01","TEST-BF30D4ED37B03773E165-R149-02","TEST-BF30D4ED37B03773E165-R196-01"]
 referenced_requirement_ids: ["F14","F15","F36"]
 prior_document_sha256: "63bd3ea395ac30464b9342a6b926fa8cc8dbc94fa8bdcfda0f5395601f731140"
 source_revision: "Rev145"
-coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "db5a3cab5325668566b815bed507be159ccf07427ad6f99f7ab0ad583dfbe502"
-paired_requirement_tests: [{"requirement":"REQ-BF30D4ED37B03773E165-R149-01","test":"TEST-BF30D4ED37B03773E165-R149-01","status":"NotRun"},{"requirement":"REQ-BF30D4ED37B03773E165-R149-02","test":"TEST-BF30D4ED37B03773E165-R149-02","status":"NotRun"}]
+prior_msds_document_sha256: "836fb0eab514f30cb712679ecb1e78450932af0bbab8ead6b68e50bb378fbe25"
+paired_requirement_tests: [{"requirement":"REQ-BF30D4ED37B03773E165-R149-01","test":"TEST-BF30D4ED37B03773E165-R149-01","status":"NotRun"},{"requirement":"REQ-BF30D4ED37B03773E165-R149-02","test":"TEST-BF30D4ED37B03773E165-R149-02","status":"NotRun"},{"requirement":"REQ-BF30D4ED37B03773E165-R196-01","test":"TEST-BF30D4ED37B03773E165-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
 ---
 
 # Rust contract: crates/samueldb-schema/src/lib.rs
@@ -222,3 +223,20 @@ The exact scoped mode3 library source module set (relative to src, all existing 
 Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [compatibility.contract.md](compatibility.contract.md) · [constraint.contract.md](constraint.contract.md) · [field.contract.md](field.contract.md) · [schema.contract.md](schema.contract.md) · [schema_id.contract.md](schema_id.contract.md) · [schema_version.contract.md](schema_version.contract.md) · [validation.contract.md](validation.contract.md).
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+Private fixture facade receives descriptors and exposes pure compatibility/recipe under admitted selector only. SCHEMA-DRAFT1 default-off proposed selector schema-draft1, existing schema g1-v baseline eight roles compatibility,constraint,field,lib,schema,schema_id,schema_version,validation plus exactly evolution,migration. Schema→Types,Core,Error, all existing g1-v defaults off; inherited base55 exact roles and Types→Core,Numeric,Registry,Error; Core→Error,Resource,Registry; Registry→Error,Resource; Numeric→Resource,Error; Resource→Error; Error→none. 65 exact source roles; native existing x86_64-unknown-linux-gnu edition2021 lib, no dev/build/proc-macro/external edge or Catalog import. Private draft operations only, no DDL/cutover/backend. Input immutable admitted old/new relation descriptor, expected catalog epoch, independent complete fixture dependency/consumer list with per-consumer versioned requirements. FieldIDs owner-supplied exact identities, no allocation or by-name equality. Scope/profile/stop/grant before inspection, original resource through Core narrow reexport; copies checked measured and charged, complete result once, partial failure cleanup before refund. Validate full field list duplicate IDs/names and exact current typed descriptor. Local class supports same relation, unchanged primary key/constraint/comparator, identical existing field type/nullability/default. New field only nullable/no default, old relational rows use explicit read-Null, not document Missing. Same-ID rename needs matching name-bound consumer alias to same ID and type, stable-ID consumers preserve ordered declared projection. Exact existing normalized names pinned; no new normalization. Closed dependency roster required; unknown not no dependencies. Complete draft stores old/new identity and epoch, field IDs/ordinals, required consumers, no-change alternative, proof obligations. Aggregate strongest class Identity/MetadataRename/RelationalNullableReadDefault/RequiresSeparateTransition. No effect authorization, implicit cast, actual backfill or new rule registry.
+
+Controlling design references: [schema.md](../../../docs/implementation/crates/schema.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [evolution.contract.md](evolution.contract.md) · [migration.contract.md](migration.contract.md).
+
+**REQ-BF30D4ED37B03773E165-R196-01.** Schema facade MUST return no DDL/migration executor or publication capability.
+
+**TEST-BF30D4ED37B03773E165-R196-01 (NotRun; verifies REQ-BF30D4ED37B03773E165-R196-01).** SGL01 admitted positive rename draft, baseline g1-v DDL/nullable-add operation disabled, no writer. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate private exact fixture scope; owner approval pending.
+
+**Remaining gate:** Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

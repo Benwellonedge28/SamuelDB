@@ -3,8 +3,8 @@ document_id: "SDB-DOC-26EB2109FD51B25FD8F1"
 title: "Contract: tests/integration/multimodal_assets.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/multimodal_assets.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-26EB2109FD51B25FD8F1-R154-01","REQ-26EB2109FD51B25FD8F1-R154-02"]
-test_ids: ["TEST-26EB2109FD51B25FD8F1-02D1EC4D60","TEST-26EB2109FD51B25FD8F1-0DE88809FB","TEST-26EB2109FD51B25FD8F1-R154-01","TEST-26EB2109FD51B25FD8F1-R154-02"]
+requirement_ids: ["REQ-26EB2109FD51B25FD8F1-R154-01","REQ-26EB2109FD51B25FD8F1-R154-02","REQ-26EB2109FD51B25FD8F1-R193-01","REQ-26EB2109FD51B25FD8F1-R196-01","REQ-26EB2109FD51B25FD8F1-R197-01"]
+test_ids: ["TEST-26EB2109FD51B25FD8F1-02D1EC4D60","TEST-26EB2109FD51B25FD8F1-0DE88809FB","TEST-26EB2109FD51B25FD8F1-R154-01","TEST-26EB2109FD51B25FD8F1-R154-02","TEST-26EB2109FD51B25FD8F1-R193-01","TEST-26EB2109FD51B25FD8F1-R196-01","TEST-26EB2109FD51B25FD8F1-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "e8375eb8c0a870ded76e28db8e1640f4d77f26b77d002e281cd25091649cf4ac"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "b108b1324379e44d62d4b407cbe2875a5af4d778257c5d21da8382c18fdd4924"
+prior_msds_document_sha256: "dd212066dff0cd2dad75a06b9428214cf4bdf401ecde7313f2f7187252a8a75c"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-26EB2109FD51B25FD8F1-0DE88809FB"],"verification":["TEST-26EB2109FD51B25FD8F1-0DE88809FB"]}}
-paired_requirement_tests: [{"requirement":"REQ-26EB2109FD51B25FD8F1-R154-01","test":"TEST-26EB2109FD51B25FD8F1-R154-01","status":"NotRun"},{"requirement":"REQ-26EB2109FD51B25FD8F1-R154-02","test":"TEST-26EB2109FD51B25FD8F1-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-26EB2109FD51B25FD8F1-R154-01","test":"TEST-26EB2109FD51B25FD8F1-R154-01","status":"NotRun"},{"requirement":"REQ-26EB2109FD51B25FD8F1-R154-02","test":"TEST-26EB2109FD51B25FD8F1-R154-02","status":"NotRun"},{"requirement":"REQ-26EB2109FD51B25FD8F1-R193-01","test":"TEST-26EB2109FD51B25FD8F1-R193-01","status":"NotRun"},{"requirement":"REQ-26EB2109FD51B25FD8F1-R196-01","test":"TEST-26EB2109FD51B25FD8F1-R196-01","status":"NotRun"},{"requirement":"REQ-26EB2109FD51B25FD8F1-R197-01","test":"TEST-26EB2109FD51B25FD8F1-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified multimodal asset owner, policy and recovery/restore."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"broader asset publication, payload read and processor qualification held."}
+approved_design_scopes: ["VERIFY-MULTIMODAL_ASSETS: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/multimodal_assets.rs
@@ -203,3 +206,54 @@ Synthetic assets and restored identities provide test evidence, not real process
 **Open before D4:** Actual restore and annotation acquisition under qualified profile pending.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use frozen source bytes/geometry and independent asset revision registry. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [153-multimodal-model-and-authority.md](../../docs/implementation/153-multimodal-model-and-authority.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [422-r091-paired-failure-and-release-review.md](../../docs/implementation/422-r091-paired-failure-and-release-review.md) · [multimodal_qualification.contract.md](multimodal_qualification.contract.md) · [428-r097-complete-acceptance-inventory.md](../../docs/implementation/428-r097-complete-acceptance-inventory.md) · [429-r098-end-to-end-implementation-schedules.md](../../docs/implementation/429-r098-end-to-end-implementation-schedules.md) · [media_extraction.contract.md](media_extraction.contract.md) · [media_search.contract.md](media_search.contract.md).
+
+**REQ-26EB2109FD51B25FD8F1-R193-01.** A byte-identical asset in another scope MUST NOT silently cross authorization or count as a readable duplicate.
+
+**TEST-26EB2109FD51B25FD8F1-R193-01 (NotRun; verifies REQ-26EB2109FD51B25FD8F1-R193-01).** Tenant A and B each declare equal bytes for image with immutable digest. Admit A only: no B metadata or payload; extraction bound to v1 cannot publish as v2. Restore fixture must invoke zero processor calls. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified multimodal asset owner, policy and recovery/restore..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+MODEL-MEDIA1-range-pure exact immutable revision-bounded byte selector, no extraction/storage/authorization. New independently proposed verification-only attachment: existing source tests/integration/multimodal_assets.rs as one private child module of crates/samueldb-model/src/media/selector.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector model-media1-range-pure (default-off, no combined selectors). Path relative to declaring source directory ../../../../tests/integration/multimodal_assets.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-model/Cargo.toml.contract.md) · [selector.contract.md](../../crates/samueldb-model/src/media/selector.contract.md).
+
+**REQ-26EB2109FD51B25FD8F1-R196-01.** A verified supplied revision and half-open bounds MUST produce an exact range descriptor only, substituted revision never passes.
+
+**TEST-26EB2109FD51B25FD8F1-R196-01 (NotRun; verifies REQ-26EB2109FD51B25FD8F1-R196-01).** NotRun: R1 length5, [1,4) gives length3, [5,5) empty; [4,6) wrong extent and same [1,4) against R2 both reject. Independent subtraction and immutable ID equality; no byte reads, custody or actual payload. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** broader asset publication, payload read and processor qualification held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/multimodal_assets.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-MULTIMODAL_ASSETS. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-26EB2109FD51B25FD8F1-R197-01.** Preserve exact approved role tests/integration/multimodal_assets.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-26EB2109FD51B25FD8F1-R197-01 (NotRun; verifies REQ-26EB2109FD51B25FD8F1-R197-01).** RV197-APPROVAL: compare exact tests/integration/multimodal_assets.contract.md membership and scope VERIFY-MULTIMODAL_ASSETS with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-DB446CBC160EB97B7C24"
 title: "Contract: tests/integration/scientific_descriptors.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/scientific_descriptors.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-DB446CBC160EB97B7C24-R154-01","REQ-DB446CBC160EB97B7C24-R154-02"]
-test_ids: ["TEST-DB446CBC160EB97B7C24-440AC05233","TEST-DB446CBC160EB97B7C24-88F5CC3D8B","TEST-DB446CBC160EB97B7C24-9F9797D6C9","TEST-DB446CBC160EB97B7C24-R154-01","TEST-DB446CBC160EB97B7C24-R154-02"]
+requirement_ids: ["REQ-DB446CBC160EB97B7C24-R154-01","REQ-DB446CBC160EB97B7C24-R154-02","REQ-DB446CBC160EB97B7C24-R193-01","REQ-DB446CBC160EB97B7C24-R196-01","REQ-DB446CBC160EB97B7C24-R197-01"]
+test_ids: ["TEST-DB446CBC160EB97B7C24-440AC05233","TEST-DB446CBC160EB97B7C24-88F5CC3D8B","TEST-DB446CBC160EB97B7C24-9F9797D6C9","TEST-DB446CBC160EB97B7C24-R154-01","TEST-DB446CBC160EB97B7C24-R154-02","TEST-DB446CBC160EB97B7C24-R193-01","TEST-DB446CBC160EB97B7C24-R196-01","TEST-DB446CBC160EB97B7C24-R197-01"]
 referenced_requirement_ids: ["P095","P096","P097","P098","P099"]
 prior_document_sha256: "224555e0b5fcd50b183e621106df13bd2f448b6e4b1e790b3a30294803cd477b"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "03fd5a7d36c1a21aab7f92056abf598052c6efd2b2e7b2d7d4f9ee4e005aa3d8"
+prior_msds_document_sha256: "6daf84ed7e2fdfdbef7ba1c23a7a5ac2de11b1c2cf7817cbde1cad165b330102"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-DB446CBC160EB97B7C24-9F9797D6C9"],"verification":["TEST-DB446CBC160EB97B7C24-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-DB446CBC160EB97B7C24-R154-01","test":"TEST-DB446CBC160EB97B7C24-R154-01","status":"NotRun"},{"requirement":"REQ-DB446CBC160EB97B7C24-R154-02","test":"TEST-DB446CBC160EB97B7C24-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DB446CBC160EB97B7C24-R154-01","test":"TEST-DB446CBC160EB97B7C24-R154-01","status":"NotRun"},{"requirement":"REQ-DB446CBC160EB97B7C24-R154-02","test":"TEST-DB446CBC160EB97B7C24-R154-02","status":"NotRun"},{"requirement":"REQ-DB446CBC160EB97B7C24-R193-01","test":"TEST-DB446CBC160EB97B7C24-R193-01","status":"NotRun"},{"requirement":"REQ-DB446CBC160EB97B7C24-R196-01","test":"TEST-DB446CBC160EB97B7C24-R196-01","status":"NotRun"},{"requirement":"REQ-DB446CBC160EB97B7C24-R197-01","test":"TEST-DB446CBC160EB97B7C24-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P095–P098 scientific, quantum descriptors, waveform and twin checkpoint profiles."}
+r196_review: {"disposition":"Positive joint narrow verification candidate; owner scope and private attachment approval pending; NotRun","remaining_gate":"Scientific interchange, quantum/HDL/twin execution, actual source measurement or provenance authentication remain held."}
+approved_design_scopes: ["VERIFY-SCIENTIFIC_DESCRIPTORS: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/scientific_descriptors.rs
@@ -207,3 +210,54 @@ P095–P098 are descriptor/profile fixtures; no hardware execution qualification
 **Open before D4:** Scientific data models and independent actual descriptor runtime evidence remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use frozen scientific observation descriptor and independently sealed waveform/checkpoint histories; no live measurement authority. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [302-p095-scientific-observations.md](../../docs/implementation/302-p095-scientific-observations.md) · [303-p096-quantum-data-descriptors.md](../../docs/implementation/303-p096-quantum-data-descriptors.md) · [304-p097-hdl-immutable-waveform-index.md](../../docs/implementation/304-p097-hdl-immutable-waveform-index.md) · [305-p098-digital-twin-checkpoints.md](../../docs/implementation/305-p098-digital-twin-checkpoints.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md).
+
+**REQ-DB446CBC160EB97B7C24-R193-01.** Data import MUST preserve semantic model and units and never turn a descriptor into an executable experiment or simulation command.
+
+**TEST-DB446CBC160EB97B7C24-R193-01 (NotRun; verifies REQ-DB446CBC160EB97B7C24-R193-01).** Observation 2 m at scoped timestamp; preserve exact unit/identity in admitted typed interchange. Waveform sample t=1 value 0, t=2 value 1; reject index omitting t=2. Checkpoint with different simulator digest cannot claim same continuation state. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P095–P098 scientific, quantum descriptors, waveform and twin checkpoint profiles..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Exact supplied complete synthetic rational observation dataset under matching unit/descriptor/version and explicitly distinct measured/simulated provenance roles; no actual measurement or external interchange. Joint proposal with underlying Rev196 candidate MODEL-SCI1-observation-pure: one private cfg(test)-only child tests/integration/scientific_descriptors.rs (relative ../../../../tests/integration/scientific_descriptors.rs) from crates/samueldb-model/src/scientific/dataset.rs only in exact isolated model-sci1-observation-pure native unit selector. Preserve earlier inline tests and ordinary graph; exact underlying owner source and normal dependency role set jointly approved first. No additional package, dev/build edge, separate Cargo integration target or public export; verify actual source resolution independently, no duplicated path inclusion.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [dataset.contract.md](../../crates/samueldb-model/src/scientific/dataset.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-model/Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-DB446CBC160EB97B7C24-R196-01.** Every supplied observation MUST retain exact quantity, unit, role and unique source identity; invalid interval or missing required calibration cannot yield a complete dataset candidate.
+
+**TEST-DB446CBC160EB97B7C24-R196-01 (NotRun; verifies REQ-DB446CBC160EB97B7C24-R196-01).** NotRun: 3/2 m inside [7/5,8/5] m valid; 2 m outside or interval seconds refuses; two distinct ordered source keys with equal measured and simulated value retain both distinct provenance roles, duplicate source key/missing required calibration/declared count mismatch rejects whole. Independently calculate endpoint comparisons, key ordering and exact count; digest cannot authenticate either role.
+
+**Design handoff disposition:** Positive joint narrow verification candidate; owner scope and private attachment approval pending; NotRun.
+
+**Remaining gate:** Scientific interchange, quantum/HDL/twin execution, actual source measurement or provenance authentication remain held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/scientific_descriptors.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-SCIENTIFIC_DESCRIPTORS. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-DB446CBC160EB97B7C24-R197-01.** Preserve exact approved role tests/integration/scientific_descriptors.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-DB446CBC160EB97B7C24-R197-01 (NotRun; verifies REQ-DB446CBC160EB97B7C24-R197-01).** RV197-APPROVAL: compare exact tests/integration/scientific_descriptors.contract.md membership and scope VERIFY-SCIENTIFIC_DESCRIPTORS with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

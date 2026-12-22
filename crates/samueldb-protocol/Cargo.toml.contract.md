@@ -3,8 +3,8 @@ document_id: "SDB-DOC-924794401085ED40D716"
 title: "Build contract: crates/samueldb-protocol/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-protocol/Cargo.toml"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/protocol.md"
 parent_basis: "owner crate"
 dependencies: ["encoding","core","types","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-924794401085ED40D716-074848E0F6","REQ-924794401085ED40D716-2649C12C29","REQ-924794401085ED40D716-39988937F7","REQ-924794401085ED40D716-BBFC16FDE3","REQ-924794401085ED40D716-8BDBFFB283","REQ-924794401085ED40D716-5831A23246","REQ-924794401085ED40D716-FA19F47C71","REQ-924794401085ED40D716-R154-01","REQ-924794401085ED40D716-R154-02"]
-test_ids: ["TEST-924794401085ED40D716-9A8163E88B","TEST-924794401085ED40D716-R154-01","TEST-924794401085ED40D716-R154-02"]
+requirement_ids: ["REQ-924794401085ED40D716-074848E0F6","REQ-924794401085ED40D716-2649C12C29","REQ-924794401085ED40D716-39988937F7","REQ-924794401085ED40D716-BBFC16FDE3","REQ-924794401085ED40D716-8BDBFFB283","REQ-924794401085ED40D716-5831A23246","REQ-924794401085ED40D716-FA19F47C71","REQ-924794401085ED40D716-R154-01","REQ-924794401085ED40D716-R154-02","REQ-924794401085ED40D716-R194-01","REQ-924794401085ED40D716-R195-01","REQ-924794401085ED40D716-R195-02","REQ-924794401085ED40D716-R196-01"]
+test_ids: ["TEST-924794401085ED40D716-9A8163E88B","TEST-924794401085ED40D716-R154-01","TEST-924794401085ED40D716-R154-02","TEST-924794401085ED40D716-R194-01","TEST-924794401085ED40D716-R195-01","TEST-924794401085ED40D716-R195-02","TEST-924794401085ED40D716-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "5fea74a49faa2b7142d487b740d4816f8d9be679da64a5930bd3a1b0aaeb5efe"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "89e6ba25b48bac66fd974b82ad75df74e8114ba1b52924dd6c4189460ec8712c"
+prior_msds_document_sha256: "9190dd11e9aff2d0769ff5910982904b34745b823c40d1e652c1bdb98e5484b0"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-924794401085ED40D716-074848E0F6","REQ-924794401085ED40D716-2649C12C29"],"requirements":["REQ-924794401085ED40D716-39988937F7","REQ-924794401085ED40D716-BBFC16FDE3"],"dependency":["REQ-924794401085ED40D716-074848E0F6","REQ-924794401085ED40D716-2649C12C29"],"failure":["REQ-924794401085ED40D716-5831A23246","REQ-924794401085ED40D716-FA19F47C71"],"verification":["TEST-924794401085ED40D716-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-924794401085ED40D716-R154-01","test":"TEST-924794401085ED40D716-R154-01","status":"NotRun"},{"requirement":"REQ-924794401085ED40D716-R154-02","test":"TEST-924794401085ED40D716-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-924794401085ED40D716-R154-01","test":"TEST-924794401085ED40D716-R154-01","status":"NotRun"},{"requirement":"REQ-924794401085ED40D716-R154-02","test":"TEST-924794401085ED40D716-R154-02","status":"NotRun"},{"requirement":"REQ-924794401085ED40D716-R194-01","test":"TEST-924794401085ED40D716-R194-01","status":"NotRun"},{"requirement":"REQ-924794401085ED40D716-R195-01","test":"TEST-924794401085ED40D716-R195-01","status":"NotRun"},{"requirement":"REQ-924794401085ED40D716-R195-02","test":"TEST-924794401085ED40D716-R195-02","status":"NotRun"},{"requirement":"REQ-924794401085ED40D716-R196-01","test":"TEST-924794401085ED40D716-R196-01","status":"NotRun"}]
+r194_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit","remaining_gate":"Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun"}
+r195_review: {"disposition":"Proposed design declaration only, existing owner scopes retained; exact new verification target authorization required","remaining_gate":"Owner review and approval of target matrix, implementation/actual selected unit evidence NotRun."}
+r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 ---
 
 # Ownership
@@ -183,3 +186,73 @@ Only the existing protocol owner scope and actually qualified profile; no extra 
 **Open before D4:** Implementation, activated feature graph and conformance evidence remain unverified; do not infer D4 from these documentary acceptance criteria.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 194 — Scoped design closure
+
+Candidate design selector w1-inert-reference is default off and selects only the existing library root plus module declarations framing, message, version, negotiation, error. These six source roles are the entire direct selected module closure; no codec.rs, handshake.rs, external dependency or executable target. Exactly samueldb-resource and samueldb-error are selected direct normal internal dependencies under this selector; only existing qualified owner identities, no broad feature union, no dev/build/proc-macro or external dependencies in protocol cell. Future inline tests use selected owners only. No active Cargo TOML, resolved selected graph or test execution is implied. Resource/Error transitive graph, host/toolchain and exact normal+test units must be independently recorded and screened under Safe Rust before authorized build. Do not select incomplete wider protocol modes as fallback. This does not alter the existing allowed direct dependency ceiling.
+
+Exact native design dependency selection: Resource and Error normal edges both select their existing g1-v profiles with defaults off on x86_64-unknown-linux-gnu, edition2021. Resource has Error as its only selected normal edge, Error has none; both have zero selected dev/build edges. The selected 15 inherited source companions are crates/samueldb-resource/src/accounting.rs, crates/samueldb-resource/src/admission.rs, crates/samueldb-resource/src/backpressure.rs, crates/samueldb-resource/src/budget.rs, crates/samueldb-resource/src/estimate.rs, crates/samueldb-resource/src/lib.rs, crates/samueldb-resource/src/reservation.rs, crates/samueldb-resource/src/usage.rs, crates/samueldb-error/src/diagnostic.rs, crates/samueldb-error/src/error.rs, crates/samueldb-error/src/error_category.rs, crates/samueldb-error/src/error_code.rs, crates/samueldb-error/src/error_context.rs, crates/samueldb-error/src/lib.rs, crates/samueldb-error/src/result.rs. The complete selected design role count is 21 (6 Protocol + 8 Resource + 7 Error), no new package edges beyond the two already allowed Protocol edges in this separate profile. Actual resolved Rust units remain NotRun.
+
+Controlling design references: [protocol.md](../../docs/implementation/crates/protocol.md) · [187-w1-independent-qualification.md](../../docs/implementation/187-w1-independent-qualification.md) · [lib.contract.md](src/lib.contract.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../samueldb-resource/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../samueldb-error/Cargo.toml.contract.md).
+
+**REQ-924794401085ED40D716-R194-01.** The W1-INERT0 manifest design MUST select exactly six existing protocol roles and two inherited direct normal edges, with default off and no additional target.
+
+**TEST-924794401085ED40D716-R194-01 (NotRun; verifies REQ-924794401085ED40D716-R194-01).** WI-07: an attempted protocol→Encoding edge or inclusion of codec.rs in inert selection fails selected-design boundary; no claim actual resolution or compilation occurred.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit.
+
+**Remaining gate:** Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+W1-HSSTEP0 proposed package activation design only: The proposed selector w1-hsstep0-reference is default off; exact selected protocol roles: lib.rs, handshake.rs. Normal direct edges protocol→Resource and protocol→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 17 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun. The existing allowed edges remain a ceiling, not implicit activation. Inline tests in existing selected files only; no active Cargo manifest or lock/source change. Do not combine this selector with broader profiles by default.
+
+Controlling design references: [protocol.md](../../docs/implementation/crates/protocol.md) · [185-w1-authenticated-session-binding.md](../../docs/implementation/185-w1-authenticated-session-binding.md) · [lib.contract.md](src/lib.contract.md) · [handshake.contract.md](src/handshake.contract.md).
+
+**REQ-924794401085ED40D716-R195-01.** W1-HSSTEP0 selector MUST be default-off with exact planned source/edge closure only.
+
+**TEST-924794401085ED40D716-R195-01 (NotRun; verifies REQ-924794401085ED40D716-R195-01).** W1-HSSTEP0: test selecting any excluded module/edge or broader public capability in this selected cell; must fail design closure. Actual cargo checks NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Independent verification-only addition proposal: existing protocol library w1-inert-reference selector, defaults off, exact native six owner source roles (src/lib.rs, framing.rs, message.rs, version.rs, negotiation.rs, error.rs), normal direct Resource and Error existing g1-v, no build/dev/external edges. Preserve already approved inline fixtures. Declare only explicit integration test driver_protocol path ../../tests/compatibility/driver_protocol.rs and w1_scoped_sessions path ../../tests/compatibility/w1_scoped_sessions.rs from crates/samueldb-protocol/Cargo.toml, matching w1-inert-reference required feature and explicit named invocation. No other test target, no automatic discovery, no exposed session, handshake, codec or transport module. Source-role delta only these two independently selected existing test paths; same previously approved 21 source-role owner closure (6 Protocol + 8 Resource + 7 Error). New target admission only, not product codec/version or actual Cargo change.
+
+Controlling design references: [protocol.md](../../docs/implementation/crates/protocol.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [187-w1-independent-qualification.md](../../docs/implementation/187-w1-independent-qualification.md) · [driver_protocol.contract.md](../../tests/compatibility/driver_protocol.contract.md) · [w1_scoped_sessions.contract.md](../../tests/compatibility/w1_scoped_sessions.contract.md).
+
+**REQ-924794401085ED40D716-R195-02.** The new inert compatibility targets MUST reuse the exact existing owner graph and expose only inert structure and whole-bundle fixture choices.
+
+**TEST-924794401085ED40D716-R195-02 (NotRun; verifies REQ-924794401085ED40D716-R195-02).** NotRun: compare selected graph and the six Protocol plus fifteen inherited Resource/Error module paths to approved WI07; a separate test entry may contain only its declared source path. Add handshake.rs or credential/session import and reject the altered graph. Actual public lifetime and unit evidence remains NotRun.
+
+**Design handoff disposition:** Proposed design declaration only, existing owner scopes retained; exact new verification target authorization required.
+
+**Remaining gate:** Owner review and approval of target matrix, implementation/actual selected unit evidence NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Protocol w1-hello-codec0-reference (default off) selects exactly lib, codec, framing, message, error. Three exact direct normal edges Encoding/cv1-hello-map0-reference, Resource/g1-v, Error/g1-v defaults off; no handshake, negotiation/version, Core, Types, transport/other server profile or existing W1-INERT0 union. Resource→Error, Error→none; eight Resource and seven Error selected roles as previously approved, exact combined design count 27 (5 Protocol +7 Encoding +15 inherited). Native x86_64-unknown-linux-gnu, edition2021 resolver2, proposed Rust/Cargo1.97.1. No actual source/manifests, selected units, package install, code/build or runtime qualifies.
+
+Controlling design references: [protocol.md](../../docs/implementation/crates/protocol.md) · [187-w1-independent-qualification.md](../../docs/implementation/187-w1-independent-qualification.md) · [Cargo.toml.contract.md](../samueldb-encoding/Cargo.toml.contract.md) · [lib.contract.md](src/lib.contract.md) · [codec.contract.md](src/codec.contract.md) · [framing.contract.md](src/framing.contract.md) · [message.contract.md](src/message.contract.md) · [error.contract.md](src/error.contract.md).
+
+**REQ-924794401085ED40D716-R196-01.** Hello codec selector MUST select exact five Protocol and inherited Encoding owner units only, default-off.
+
+**TEST-924794401085ED40D716-R196-01 (NotRun; verifies REQ-924794401085ED40D716-R196-01).** HC0-05 actual selected graph must match candidate and no other features/targets; NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation.
+
+**Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

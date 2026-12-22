@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1701E4DCDE151C5DBC0F"
 title: "Rust contract: fuzz/fuzz_targets/encoding_decode.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 148
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "fuzz/fuzz_targets/encoding_decode.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1701E4DCDE151C5DBC0F-813FFB0E44","REQ-1701E4DCDE151C5DBC0F-6D2BA34116","REQ-1701E4DCDE151C5DBC0F-R148-01","REQ-1701E4DCDE151C5DBC0F-R148-02"]
-test_ids: ["TEST-1701E4DCDE151C5DBC0F-A2E94225D0","TEST-1701E4DCDE151C5DBC0F-C5E10E3BB0","TEST-1701E4DCDE151C5DBC0F-D1764D4AC7","TEST-1701E4DCDE151C5DBC0F-R148-01","TEST-1701E4DCDE151C5DBC0F-R148-02"]
+requirement_ids: ["REQ-1701E4DCDE151C5DBC0F-813FFB0E44","REQ-1701E4DCDE151C5DBC0F-6D2BA34116","REQ-1701E4DCDE151C5DBC0F-R148-01","REQ-1701E4DCDE151C5DBC0F-R148-02","REQ-1701E4DCDE151C5DBC0F-R193-01","REQ-1701E4DCDE151C5DBC0F-R195-01","REQ-1701E4DCDE151C5DBC0F-R196-01"]
+test_ids: ["TEST-1701E4DCDE151C5DBC0F-A2E94225D0","TEST-1701E4DCDE151C5DBC0F-C5E10E3BB0","TEST-1701E4DCDE151C5DBC0F-D1764D4AC7","TEST-1701E4DCDE151C5DBC0F-R148-01","TEST-1701E4DCDE151C5DBC0F-R148-02","TEST-1701E4DCDE151C5DBC0F-R193-01","TEST-1701E4DCDE151C5DBC0F-R195-01","TEST-1701E4DCDE151C5DBC0F-R196-01"]
 referenced_requirement_ids: ["F02","F08","P099"]
 prior_document_sha256: "b10ac7bc8fa9d8e0d3fbb650c1f1992df240b043edebdac676802f700bbe96f7"
 source_revision: "Rev145"
-coverage_status: "R148 scoped semantic clarification; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "d957d23cdb8a46cfd3d072a87e9db7219d1b9d83ea4f064f5dfea10547f47696"
-paired_requirement_tests: [{"requirement":"REQ-1701E4DCDE151C5DBC0F-R148-01","test":"TEST-1701E4DCDE151C5DBC0F-R148-01","status":"NotRun"},{"requirement":"REQ-1701E4DCDE151C5DBC0F-R148-02","test":"TEST-1701E4DCDE151C5DBC0F-R148-02","status":"NotRun"}]
+prior_msds_document_sha256: "1e31a0ef0916ca044432a230684640a72f97ce39b648d5c4c4f56d078c6cf680"
+paired_requirement_tests: [{"requirement":"REQ-1701E4DCDE151C5DBC0F-R148-01","test":"TEST-1701E4DCDE151C5DBC0F-R148-01","status":"NotRun"},{"requirement":"REQ-1701E4DCDE151C5DBC0F-R148-02","test":"TEST-1701E4DCDE151C5DBC0F-R148-02","status":"NotRun"},{"requirement":"REQ-1701E4DCDE151C5DBC0F-R193-01","test":"TEST-1701E4DCDE151C5DBC0F-R193-01","status":"NotRun"},{"requirement":"REQ-1701E4DCDE151C5DBC0F-R195-01","test":"TEST-1701E4DCDE151C5DBC0F-R195-01","status":"NotRun"},{"requirement":"REQ-1701E4DCDE151C5DBC0F-R196-01","test":"TEST-1701E4DCDE151C5DBC0F-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified Safe Rust fuzz host and selected exact decoder; F1 tests separate."}
+r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"general map/F1, durable physical formats and protected codec remain excluded"}
+approved_design_scopes: ["FUZZ-ENCODING_DECODE: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: fuzz/fuzz_targets/encoding_decode.rs
@@ -223,3 +226,54 @@ Fuzz scheduler and corpus storage are test tooling, not production policy; no us
 **Open before D4:** Need actual supported fuzz toolchain/P-SAFE closure, exact per-profile resource instrumentation and replayable minimized fixtures. All engine fuzz acceptance remains NotRun.
 
 **Revision history:** R148 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Fuzzer observes bounded parser results on deterministic seed and selected CV1 dialect, with independent expected bytes and no repair by oracle. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [F02.md](../../docs/implementation/features/F02.md) · [F08.md](../../docs/implementation/features/F08.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md) · [418-r087-portability-operations-implementation-handoff.md](../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [87-g1v-resources-errors-and-cv1.md](../../docs/implementation/87-g1v-resources-errors-and-cv1.md).
+
+**REQ-1701E4DCDE151C5DBC0F-R193-01.** A truncated CV1 payload MUST not decode as a shorter complete value.
+
+**TEST-1701E4DCDE151C5DBC0F-R193-01 (NotRun; verifies REQ-1701E4DCDE151C5DBC0F-R193-01).** Seed bytes 07 03 61 62 63 (opaque abc); delete final byte and repeat with one-byte budget. Full canonical bytes round-trip when admitted; truncated frame fails, budget refusal tracked separately; no accepted prefix or uncharged allocation. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified Safe Rust fuzz host and selected exact decoder; F1 tests separate..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Use only public checked G1-V strict CV1 scalar decode and authorized exact complete span. Independent fixed tiny golden frame classifier: label the known bytes for Integer zero, exact wide Integer, Rational 1/3, Text ab; compare full consumption and value. Mutations whose validity is not independently knowable have weaker invariants (no panic, full input consumed before success, charges exact) and do not earn canonical-validity credit. Differentiate role Unsupported from scalar-invalid tag. Exact proposed isolated standard test target encoding_decode at fuzz_targets/encoding_decode.rs in samueldb-reference-fuzz; feature fuzz-g1v-cv1 only, normal optional edges encoding, types, numeric, resource, error with g1-v; zero dev/build/external and no product reachability. Use bounded synthetic deterministic seed/mutation corpus, actual owner public entry and independent oracle. No full-mode execution or live data. Source, defined seed iteration order, budget and selected graph immutable in one evidence run.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [88-g1v-acceptance-and-release-order.md](../../docs/implementation/88-g1v-acceptance-and-release-order.md) · [87-g1v-resources-errors-and-cv1.md](../../docs/implementation/87-g1v-resources-errors-and-cv1.md) · [decoder.contract.md](../../crates/samueldb-encoding/src/decoder.contract.md) · [lib.contract.md](../../crates/samueldb-encoding/src/lib.contract.md).
+
+**REQ-1701E4DCDE151C5DBC0F-R195-01.** Each fixed oracle case MUST classify according to authorized complete extent and grant, with no shortened prefix value or alternate typed fallback.
+
+**TEST-1701E4DCDE151C5DBC0F-R195-01 (NotRun; verifies REQ-1701E4DCDE151C5DBC0F-R195-01).** NotRun: 030100 Integer zero; 05080302010103020103 Rational 1/3; 06026162 Text(ab). Truncate every prefix independently, append 00, overlong 06810061, alternate zero 03020000 => no scalar success; scalar input 0900 invalid, separately requested generic-map role Unsupported/no read. Same complete input with insufficient body grant yields ResourceExhausted, no retained partial result. Record full extent, typed oracle and measured custody.
+
+**Design handoff disposition:** Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun.
+
+**Remaining gate:** general map/F1, durable physical formats and protected codec remain excluded.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion fuzz/fuzz_targets/encoding_decode.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): FUZZ-ENCODING_DECODE. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-1701E4DCDE151C5DBC0F-R196-01.** Preserve exact approved role fuzz/fuzz_targets/encoding_decode.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-1701E4DCDE151C5DBC0F-R196-01 (NotRun; verifies REQ-1701E4DCDE151C5DBC0F-R196-01).** RV196-APPROVAL: compare exact fuzz/fuzz_targets/encoding_decode.contract.md membership and scope FUZZ-ENCODING_DECODE with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

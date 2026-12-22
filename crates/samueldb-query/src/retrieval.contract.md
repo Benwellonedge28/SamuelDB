@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F0BEC6887CB753D8E8CF"
 title: "Rust contract: crates/samueldb-query/src/retrieval.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/retrieval.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F0BEC6887CB753D8E8CF-9E73E878F3","REQ-F0BEC6887CB753D8E8CF-53D0C7ED15","REQ-F0BEC6887CB753D8E8CF-R153-01","REQ-F0BEC6887CB753D8E8CF-R153-02"]
-test_ids: ["TEST-F0BEC6887CB753D8E8CF-2B1D6194EB","TEST-F0BEC6887CB753D8E8CF-054E306228","TEST-F0BEC6887CB753D8E8CF-65BCA1FC25","TEST-F0BEC6887CB753D8E8CF-R153-01","TEST-F0BEC6887CB753D8E8CF-R153-02"]
+requirement_ids: ["REQ-F0BEC6887CB753D8E8CF-9E73E878F3","REQ-F0BEC6887CB753D8E8CF-53D0C7ED15","REQ-F0BEC6887CB753D8E8CF-R153-01","REQ-F0BEC6887CB753D8E8CF-R153-02","REQ-F0BEC6887CB753D8E8CF-R193-01","REQ-F0BEC6887CB753D8E8CF-R196-01","REQ-F0BEC6887CB753D8E8CF-R197-01"]
+test_ids: ["TEST-F0BEC6887CB753D8E8CF-2B1D6194EB","TEST-F0BEC6887CB753D8E8CF-054E306228","TEST-F0BEC6887CB753D8E8CF-65BCA1FC25","TEST-F0BEC6887CB753D8E8CF-R153-01","TEST-F0BEC6887CB753D8E8CF-R153-02","TEST-F0BEC6887CB753D8E8CF-R193-01","TEST-F0BEC6887CB753D8E8CF-R196-01","TEST-F0BEC6887CB753D8E8CF-R197-01"]
 referenced_requirement_ids: ["F72"]
 prior_document_sha256: "f43f2a1ab2efbddb3272fefcd2fe99a5d0de9bc8d7381cc7dcb015bd62fae1f0"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "82b4ce943f5f9843cbd57baab3f334c5b7ed13a08544ffa8aa50726b3a11ae16"
+prior_msds_document_sha256: "a1ad702e64b96e11ffc44e6ee6447f1abfb19f41f4be9426126cade627c4562c"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-F0BEC6887CB753D8E8CF-9E73E878F3","REQ-F0BEC6887CB753D8E8CF-53D0C7ED15"],"dependency":["TEST-F0BEC6887CB753D8E8CF-65BCA1FC25"],"verification":["TEST-F0BEC6887CB753D8E8CF-65BCA1FC25"]}}
-paired_requirement_tests: [{"requirement":"REQ-F0BEC6887CB753D8E8CF-R153-01","test":"TEST-F0BEC6887CB753D8E8CF-R153-01","status":"NotRun"},{"requirement":"REQ-F0BEC6887CB753D8E8CF-R153-02","test":"TEST-F0BEC6887CB753D8E8CF-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F0BEC6887CB753D8E8CF-R153-01","test":"TEST-F0BEC6887CB753D8E8CF-R153-01","status":"NotRun"},{"requirement":"REQ-F0BEC6887CB753D8E8CF-R153-02","test":"TEST-F0BEC6887CB753D8E8CF-R153-02","status":"NotRun"},{"requirement":"REQ-F0BEC6887CB753D8E8CF-R193-01","test":"TEST-F0BEC6887CB753D8E8CF-R193-01","status":"NotRun"},{"requirement":"REQ-F0BEC6887CB753D8E8CF-R196-01","test":"TEST-F0BEC6887CB753D8E8CF-R196-01","status":"NotRun"},{"requirement":"REQ-F0BEC6887CB753D8E8CF-R197-01","test":"TEST-F0BEC6887CB753D8E8CF-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Exact/approximate profile distinction and independent comparator/coverage"}
+r196_review: {"disposition":"Positive narrow typed fixture design, no actual implementation or live provider/authority","remaining_gate":"Explicit approval of exact QUERY-V1-nearest-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified."}
+approved_design_scopes: ["QUERY-V1-nearest-fixture: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-query/src/retrieval.rs
@@ -228,3 +231,55 @@ Query retrieval qualification, not index implementation or external model infere
 **Open before D4:** Provider evidence and ranking parity remain unexecuted.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Keep exact complete rankings and approximate candidates as disjoint result/evidence modes. Only qualified comparator, same model space, full candidate scope and final fence allow exact result; do not label recall measurement as completeness. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [query.md](../../../docs/implementation/crates/query.md) · [135-sdl-v1-fixtures-and-paths.md](../../../docs/implementation/135-sdl-v1-fixtures-and-paths.md) · [49-audit-work-packages.md](../../../docs/implementation/49-audit-work-packages.md) · [F72.md](../../../docs/implementation/features/F72.md) · [RUST-CONTRACT-INDEX.md](../../../docs/implementation/RUST-CONTRACT-INDEX.md).
+
+**REQ-F0BEC6887CB753D8E8CF-R193-01.** Keep exact complete rankings and approximate candidates as disjoint result/evidence modes; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-F0BEC6887CB753D8E8CF-R193-01 (NotRun; verifies REQ-F0BEC6887CB753D8E8CF-R193-01).** Same dimension, differing embedding edition refuses; ANN returns candidate set with recall evidence but not exact complete rank.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Exact/approximate profile distinction and independent comparator/coverage.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+QUERY-V1-nearest-fixture: Expose only exact complete synthetic top-k artifact after verified supplied fixture coverage and exact score/key ranking. Keep completeness and mode distinguished from approximate candidate list, no score when omitted.
+This positive reference cell accepts an explicitly constructed finite synthetic immutable typed fixture, already selected eligible fields/objects/coordinates in that fixed fixture scope. It is not a mock EnginePort or fabricated live database proof. Input is an owned/bounded private fixture and its typed descriptor plus exact immutable identity basis, predeclared allowed field-use/operation and finite work/retention grant. Only fixtures whose complete input extent is present in the supplied object can qualify; no arbitrary provider callback, cursor, network, storage, database pin, real authorization token or inferred data coverage. Synthetic fixture permission descriptor is checked before evaluation and output; no public live result, ledger/receipt or current policy claim. Preserve exact typed Value/Presence/comparator roles under original Types/model ownership; borrow immutable input, stage private output and account fallible scratch, comparison limb work, owned result copies and measured logical retained capacity before admission. Check counts/products before host conversion, no semantic precision/size cap. Cancel or inconsistent fixture/failed grant returns error with no partial artifact; dispose scratch independently, immutable input unchanged. On complete result transfer to fixture caller via existing fallible owned return path only, not Core database result release. Live engine selection, actual provider verification/final fence and runtime remain separate. No new source path/manifest or test execution.
+
+Controlling design references: [query.md](../../../docs/implementation/crates/query.md) · [133-sdl-v1-reference-scoring-and-ranking.md](../../../docs/implementation/133-sdl-v1-reference-scoring-and-ranking.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [exact_nearest.contract.md](execution/exact_nearest.contract.md) · [mod.contract.md](language/vector/mod.contract.md) · [132-sdl-v1-exact-vector-profile.md](../../../docs/implementation/132-sdl-v1-exact-vector-profile.md).
+
+**REQ-F0BEC6887CB753D8E8CF-R196-01.** This retrieval role MUST implement its stated exact positive fixture semantics, preserve exact typed source context and return no unqualified or partial result.
+
+**TEST-F0BEC6887CB753D8E8CF-R196-01 (NotRun; verifies REQ-F0BEC6887CB753D8E8CF-R196-01).** Exact fixture k2 marks requested supplied universe complete; fabricated approximate candidate subset or incomplete eligible extent cannot satisfy exact mode, even if IDs agree. Actual implementation acceptance NotRun.
+
+**Design handoff disposition:** Positive narrow typed fixture design, no actual implementation or live provider/authority.
+
+**Remaining gate:** Explicit approval of exact QUERY-V1-nearest-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-query/src/retrieval.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): QUERY-V1-nearest-fixture. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [query.md](../../../docs/implementation/crates/query.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-F0BEC6887CB753D8E8CF-R197-01.** Preserve exact approved role crates/samueldb-query/src/retrieval.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-F0BEC6887CB753D8E8CF-R197-01 (NotRun; verifies REQ-F0BEC6887CB753D8E8CF-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-query/src/retrieval.contract.md membership and scope QUERY-V1-nearest-fixture with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

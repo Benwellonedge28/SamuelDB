@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C951624CCCB0D883D9E6"
 title: "P032: exact typed document patch"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 196
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/206-p032-exact-document-patch"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: []
+requirement_ids: ["REQ-C951624CCCB0D883D9E6-R196-01"]
+test_ids: ["TEST-C951624CCCB0D883D9E6-R196-01"]
 referenced_requirement_ids: ["F38","P032"]
 prior_document_sha256: "f895dc174b310333365802a890289cae273f474818f0d020c2ee5efdaa2f9a94"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "efd596e85255fb1d98a128a88cc545dc2fece234aae7a6c9e9cef8576d7286eb"
+prior_msds_document_sha256: "ff234bc7bcd2528d62c4e9e5dab1812285e52a0e8271b35db2401c86c715b1fd"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
+paired_requirement_tests: [{"requirement":"REQ-C951624CCCB0D883D9E6-R196-01","test":"TEST-C951624CCCB0D883D9E6-R196-01","status":"NotRun"}]
+r196_review: {"disposition":"Positive narrow typed fixture design, no actual implementation or live provider/authority","remaining_gate":"Explicit approval of exact MODEL-DOC1-set-proposal typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified."}
 ---
 
 # P032: exact typed document patch
@@ -96,3 +98,26 @@ Open evidence-location review: interface, requirements, dependency, failure, ver
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 196 — Candidate design closure
+
+MODEL-DOC1-set-proposal: This positive reference cell accepts an explicitly constructed finite synthetic immutable typed fixture, already selected eligible fields/objects/coordinates in that fixed fixture scope. It is not a mock EnginePort or fabricated live database proof. Input is an owned/bounded private fixture and its typed descriptor plus exact immutable identity basis, predeclared allowed field-use/operation and finite work/retention grant. Only fixtures whose complete input extent is present in the supplied object can qualify; no arbitrary provider callback, cursor, network, storage, database pin, real authorization token or inferred data coverage. Synthetic fixture permission descriptor is checked before evaluation and output; no public live result, ledger/receipt or current policy claim. Preserve exact typed Value/Presence/comparator roles under original Types/model ownership; borrow immutable input, stage private output and account fallible scratch, comparison limb work, owned result copies and measured logical retained capacity before admission. Check counts/products before host conversion, no semantic precision/size cap. Cancel or inconsistent fixture/failed grant returns error with no partial artifact; dispose scratch independently, immutable input unchanged. On complete result transfer to fixture caller via existing fallible owned return path only, not Core database result release. Live engine selection, actual provider verification/final fence and runtime remain separate. No new source path/manifest or test execution.
+
+Pure staged typed replacement proposal on already fully validated complete immutable Types DocDescriptor/DocValue from DOC1-TYPED. Narrow actual positive operator set Set existing terminal scalar leaf (including explicit Null only if nullable) or existing scalar array slot at typed route; no root shape replacement, remove, insert, missing member growth, index shifts, schema evolution or writer/transaction. Bind all supplied ordered typed path routes via Model typed Member/Index descriptor/authorized fixture prefix and verify existing target terminal before staging; reject ancestor shape changes and non-scalar terminal. Ordered repeated Set same exact leaf means later value wins; no path rebase or alternate identity. Preserve private list of checked leaf replacement descriptors with borrowed immutable source and owned charged replacement scalar values (not model-local recursive tree); iterate original supplied tree in existing deterministic postorder, for each terminal choose last matching exact typed route and feed original/changed child material to existing Types complete constructor to create one new immutable independently charged DocValue. Validation of complete output/descriptor and exact stage identity required before returning proposal, no partial output. Keep original source alive and unchanged, no mutation effect or commit. Type layer must provide approved complete constructor/owned copy and stable borrowed traversal over declared children; if exact safe assembly unavailable hold scope, no direct mutable arena or generic deep clone. Live patch/receipt remains gated.
+
+Select separate default-off model-doc1-set-proposal native library branch only. Preserve existing exact qualified G1-V Model library 13 roles plus 73 transitive owner roles, add only document/document.rs, document/mod.rs, document/path.rs, document/update.rs. Model normal edges types/schema/catalog/core/error unchanged. No extra external/build/dev dependency, provider, host, test target or feature union. Exact selected source list recorded in scope inventory; actual graph NotRun.
+
+For DOC1 only select existing Types edge with separate doc1-typed feature (Types 12 selected source roles including array/map/composite, plus exact 46 inherited roles in coordinated DOC1-TYPED scope). Consume original immutable flat arena views; no baseline Value expansion or CV1, duplicate tree representation or new dependency. Model path uses same approved carrier and resource-owner custody; query fixture selects matching Model and Types branch.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [Cargo.toml.contract.md](../../crates/samueldb-model/Cargo.toml.contract.md) · [document.contract.md](../../crates/samueldb-model/src/document/document.contract.md) · [mod.contract.md](../../crates/samueldb-model/src/document/mod.contract.md) · [path.contract.md](../../crates/samueldb-model/src/document/path.contract.md) · [update.contract.md](../../crates/samueldb-model/src/document/update.contract.md) · [types.md](crates/types.md) · [Cargo.toml.contract.md](../../crates/samueldb-types/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-types/src/lib.contract.md) · [value.contract.md](../../crates/samueldb-types/src/value.contract.md) · [type_descriptor.contract.md](../../crates/samueldb-types/src/type_descriptor.contract.md) · [map.contract.md](../../crates/samueldb-types/src/map.contract.md) · [array.contract.md](../../crates/samueldb-types/src/array.contract.md) · [composite.contract.md](../../crates/samueldb-types/src/composite.contract.md) · [137-sdl-d1-path-state-and-bounds.md](137-sdl-d1-path-state-and-bounds.md).
+
+**REQ-C951624CCCB0D883D9E6-R196-01.** The selected MODEL-DOC1-set-proposal fixture operation MUST evaluate exact complete supplied typed data and preserve the stated ownership and output boundary.
+
+**TEST-C951624CCCB0D883D9E6-R196-01 (NotRun; verifies REQ-C951624CCCB0D883D9E6-R196-01).** Original map required scalar a=1,b=2. Set a=3, Set a=4 then b=5 gives separately staged complete a4,b5; original unchanged. Set a=Null with nonnullable descriptor, invalid terminal and grant failure during materialization refuse no replacement. Repeated set to existing typed array slot preserves extent. No transaction effect. Governing acceptance checks complete reference output, resource and malformed input refusal; actual execution NotRun.
+
+**Design handoff disposition:** Positive narrow typed fixture design, no actual implementation or live provider/authority.
+
+**Remaining gate:** Explicit approval of exact MODEL-DOC1-set-proposal typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

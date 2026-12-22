@@ -3,8 +3,8 @@ document_id: "SDB-DOC-165F4CE905AF5D976A56"
 title: "Contract: crates/samueldb-query/src/execution/historical.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/execution/historical.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-165F4CE905AF5D976A56-R153-01","REQ-165F4CE905AF5D976A56-R153-02"]
-test_ids: ["TEST-165F4CE905AF5D976A56-F7A86C685F","TEST-165F4CE905AF5D976A56-5396811B67","TEST-165F4CE905AF5D976A56-0DE88809FB","TEST-165F4CE905AF5D976A56-R153-01","TEST-165F4CE905AF5D976A56-R153-02"]
+requirement_ids: ["REQ-165F4CE905AF5D976A56-R153-01","REQ-165F4CE905AF5D976A56-R153-02","REQ-165F4CE905AF5D976A56-R193-01","REQ-165F4CE905AF5D976A56-R197-01","REQ-165F4CE905AF5D976A56-R198-01"]
+test_ids: ["TEST-165F4CE905AF5D976A56-F7A86C685F","TEST-165F4CE905AF5D976A56-5396811B67","TEST-165F4CE905AF5D976A56-0DE88809FB","TEST-165F4CE905AF5D976A56-R153-01","TEST-165F4CE905AF5D976A56-R153-02","TEST-165F4CE905AF5D976A56-R193-01","TEST-165F4CE905AF5D976A56-R197-01","TEST-165F4CE905AF5D976A56-R198-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "ab4de2c9adb30b7c25c4b802a2979b4f52a466e8d1e2226702c786fafeecc24d"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "0cc05c190f7c6b393dd54e2ff94b2643ecec73825ccec8278fcfdf30959f2c48"
+prior_msds_document_sha256: "3e851d1f29b7dc40b21dac05e2f193e3c948bb4b86343f9aa9314bf4f4619e2c"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-165F4CE905AF5D976A56-0DE88809FB"],"verification":["TEST-165F4CE905AF5D976A56-0DE88809FB"]}}
-paired_requirement_tests: [{"requirement":"REQ-165F4CE905AF5D976A56-R153-01","test":"TEST-165F4CE905AF5D976A56-R153-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R153-02","test":"TEST-165F4CE905AF5D976A56-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-165F4CE905AF5D976A56-R153-01","test":"TEST-165F4CE905AF5D976A56-R153-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R153-02","test":"TEST-165F4CE905AF5D976A56-R153-02","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R193-01","test":"TEST-165F4CE905AF5D976A56-R193-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R197-01","test":"TEST-165F4CE905AF5D976A56-R197-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R198-01","test":"TEST-165F4CE905AF5D976A56-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"T1 verified history source, current policy fence and immutable historical catalog"}
+r197_review: {"disposition":"Positive exact narrowly scoped private design candidate, not live authority or build evidence","remaining_gate":"Owner approval of exact QUERY-T1-base-fixture private positive typed fixture role; Actual sealed typed HistorySource, independently verified B1/H1 source/cut/catalog/lease and real current-policy release remain held; physical archive verification must not be mistaken for typed historical execution. Actual source/build/runtime NotRun."}
+approved_design_scopes: ["QUERY-T1-base-fixture: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-query/src/execution/historical.rs
@@ -204,3 +207,58 @@ Read-only history provider injection, not backup/runtime dependency or historica
 **Open before D4:** Verified historical coordinate and live permission integration remain unexecuted.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Bind selected sealed cut and historical catalog before query; apply current authorization to historical facts, not past privileges. Hold original evidence through final result fence including empty rows. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [116-sdl-t1-historical-query-profile.md](../../../../docs/implementation/116-sdl-t1-historical-query-profile.md) · [52-safe-rust-and-contract-governance.md](../../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [424-r093-complete-cross-module-handoff.md](../../../../docs/implementation/424-r093-complete-cross-module-handoff.md).
+
+**REQ-165F4CE905AF5D976A56-R193-01.** Bind selected sealed cut and historical catalog before query; apply current authorization to historical facts, not past privileges; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-165F4CE905AF5D976A56-R193-01 (NotRun; verifies REQ-165F4CE905AF5D976A56-R193-01).** Request historical terminal cursor then swap history incarnation; no rows return even if commit number matches.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** T1 verified history source, current policy fence and immutable historical catalog.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+QUERY-T1-base-fixture: Select only exact independently expected BASE fixture by source/incarnation/cut/catalog identity; bind historical object/fields by original descriptor under separate fixture authorization, verify complete eligible row extent, run exact typed scalar filter/projection and return original fixture cut metadata. No fake cursor, archive proof or live/latest read.
+
+This narrow positive role is a real deterministic private typed operation on an admitted complete synthetic fixture; not mocked EnginePort, actual network, history archive, live source, provider proof, policy grant, clock, receipt or publicly authorized database result. Fixture authority freezes expected identity/type/use context independently of arrived material. Hold original input immutable until complete semantic result or refusal; use original admitted Resource-owned grant, RetainedTicket and ChargedBuffer for exact logical backing, checked host conversions only after extent admission, measured fallible allocation, prepay output/copy/scratch and exact comparison/numeric limb work. No implicit fallback, partial success, provider activation, I/O or secret disclosure. Candidate/result remains fixture-owned and local. Actual implementation, selected build graph and runtime NotRun; live authority independently held.
+
+Controlling exact interface and algorithm is the governing profile above; existing broader runtime gates unchanged.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [117-sdl-t1-authorized-snapshot-binding.md](../../../../docs/implementation/117-sdl-t1-authorized-snapshot-binding.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [lib.contract.md](../lib.contract.md) · [361-r053-query-implementation-handoff.md](../../../../docs/implementation/361-r053-query-implementation-handoff.md) · [116-sdl-t1-historical-query-profile.md](../../../../docs/implementation/116-sdl-t1-historical-query-profile.md) · [95-d1c-h1-exact-target-restore.md](../../../../docs/implementation/95-d1c-h1-exact-target-restore.md) · [point_in_time.contract.md](../../../samueldb-backup/src/point_in_time.contract.md).
+
+**REQ-165F4CE905AF5D976A56-R197-01.** This execution/historical MUST produce the exact complete private typed operation result only after independent expected context/input coverage and ownership check.
+
+**TEST-165F4CE905AF5D976A56-R197-01 (NotRun; verifies REQ-165F4CE905AF5D976A56-R197-01).** BASE b1 at cut2 epoch3 R1 values10,20 filtered value20 returns old20, not later same-name R2/value99; mismatch of original descriptor, missing expected key and denied historical identity all refuse. COMMIT/TERMINAL unsupported before view selection. Actual implementation acceptance NotRun.
+
+**Design handoff disposition:** Positive exact narrowly scoped private design candidate, not live authority or build evidence.
+
+**Remaining gate:** Owner approval of exact QUERY-T1-base-fixture private positive typed fixture role; Actual sealed typed HistorySource, independently verified B1/H1 source/cut/catalog/lease and real current-policy release remain held; physical archive verification must not be mistaken for typed historical execution. Actual source/build/runtime NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion crates/samueldb-query/src/execution/historical.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): QUERY-T1-base-fixture. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-165F4CE905AF5D976A56-R198-01.** Preserve exact approved role crates/samueldb-query/src/execution/historical.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-165F4CE905AF5D976A56-R198-01 (NotRun; verifies REQ-165F4CE905AF5D976A56-R198-01).** RV198-APPROVAL: compare exact crates/samueldb-query/src/execution/historical.contract.md membership and scope QUERY-T1-base-fixture with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

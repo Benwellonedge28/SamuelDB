@@ -3,8 +3,8 @@ document_id: "SDB-DOC-33F7408BE857160533C3"
 title: "Build contract: crates/samueldb-encoding/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 162
+revision: 8
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/Cargo.toml"
@@ -15,16 +15,18 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: ["types","numeric","resource","platform","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-33F7408BE857160533C3-074848E0F6","REQ-33F7408BE857160533C3-2649C12C29","REQ-33F7408BE857160533C3-39988937F7","REQ-33F7408BE857160533C3-BBFC16FDE3","REQ-33F7408BE857160533C3-8BDBFFB283","REQ-33F7408BE857160533C3-5831A23246","REQ-33F7408BE857160533C3-FA19F47C71","REQ-33F7408BE857160533C3-R148-01","REQ-33F7408BE857160533C3-R148-02","REQ-33F7408BE857160533C3-R160-01","REQ-33F7408BE857160533C3-R161-01","REQ-33F7408BE857160533C3-R162-01"]
-test_ids: ["TEST-33F7408BE857160533C3-9A8163E88B","TEST-33F7408BE857160533C3-R148-01","TEST-33F7408BE857160533C3-R148-02","TEST-33F7408BE857160533C3-R160-01","TEST-33F7408BE857160533C3-R161-01","TEST-33F7408BE857160533C3-R162-01"]
+requirement_ids: ["REQ-33F7408BE857160533C3-074848E0F6","REQ-33F7408BE857160533C3-2649C12C29","REQ-33F7408BE857160533C3-39988937F7","REQ-33F7408BE857160533C3-BBFC16FDE3","REQ-33F7408BE857160533C3-8BDBFFB283","REQ-33F7408BE857160533C3-5831A23246","REQ-33F7408BE857160533C3-FA19F47C71","REQ-33F7408BE857160533C3-R148-01","REQ-33F7408BE857160533C3-R148-02","REQ-33F7408BE857160533C3-R160-01","REQ-33F7408BE857160533C3-R161-01","REQ-33F7408BE857160533C3-R162-01","REQ-33F7408BE857160533C3-R196-01","REQ-33F7408BE857160533C3-R196-02","REQ-33F7408BE857160533C3-R196-03","REQ-33F7408BE857160533C3-R197-01","REQ-33F7408BE857160533C3-R197-02"]
+test_ids: ["TEST-33F7408BE857160533C3-9A8163E88B","TEST-33F7408BE857160533C3-R148-01","TEST-33F7408BE857160533C3-R148-02","TEST-33F7408BE857160533C3-R160-01","TEST-33F7408BE857160533C3-R161-01","TEST-33F7408BE857160533C3-R162-01","TEST-33F7408BE857160533C3-R196-01","TEST-33F7408BE857160533C3-R196-02","TEST-33F7408BE857160533C3-R196-03","TEST-33F7408BE857160533C3-R197-01","TEST-33F7408BE857160533C3-R197-02"]
 referenced_requirement_ids: []
 prior_document_sha256: "a0ccbad0e5359a00e95e39050f126912d6c54a7032488f28aa480f5773a002a7"
 source_revision: "Rev145"
-coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped D4 disposition recorded separately"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "6c4067e031a1f8f234eb910c384603e03139208018dd1860d1aead9e8fa405c1"
-paired_requirement_tests: [{"requirement":"REQ-33F7408BE857160533C3-R148-01","test":"TEST-33F7408BE857160533C3-R148-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R148-02","test":"TEST-33F7408BE857160533C3-R148-02","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R160-01","test":"TEST-33F7408BE857160533C3-R160-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R161-01","test":"TEST-33F7408BE857160533C3-R161-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R162-01","test":"TEST-33F7408BE857160533C3-R162-01","status":"NotRun"}]
+prior_msds_document_sha256: "49a7d1343f2a5f4ed0010dd0123e6c4927839e558a5d582e4319f505b31c668f"
+paired_requirement_tests: [{"requirement":"REQ-33F7408BE857160533C3-R148-01","test":"TEST-33F7408BE857160533C3-R148-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R148-02","test":"TEST-33F7408BE857160533C3-R148-02","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R160-01","test":"TEST-33F7408BE857160533C3-R160-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R161-01","test":"TEST-33F7408BE857160533C3-R161-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R162-01","test":"TEST-33F7408BE857160533C3-R162-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R196-01","test":"TEST-33F7408BE857160533C3-R196-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R196-02","test":"TEST-33F7408BE857160533C3-R196-02","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R196-03","test":"TEST-33F7408BE857160533C3-R196-03","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R197-01","test":"TEST-33F7408BE857160533C3-R197-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R197-02","test":"TEST-33F7408BE857160533C3-R197-02","status":"NotRun"}]
+r196_review: {"disposition":"D4 candidate scoped private exact field mapping; owner approval pending","remaining_gate":"Owner approval precise local mapping design; actual graph/runtime NotRun."}
+r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Generic raw schema grammar parser, schema DDL and SCHEMA-DRAFT1 migration authority remain distinct; typed descriptor validation beyond selected codec belongs to owner."}
 ---
 
 # Ownership
@@ -212,3 +214,89 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **TEST-33F7408BE857160533C3-R162-01 (NotRun; verifies REQ-33F7408BE857160533C3-R162-01).** Proposed NotRun: Pass a B1-ID1 allocation digest role where member digest required; refuse role substitution. Add an unselected archive-format or migration dependency and reject altered graph.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+Encoding cv1-hello-map0-reference (default off) has exactly seven selected source roles lib, canonical, decoder, encoder, composite_encoding, numeric_encoding, validation over inherited resource/g1-v and error/g1-v defaults off. All other Encoding paths, checksum, interchange, broad g1-v row/scalar feature, Types, Numeric, Platform and all external/dev/build dependencies are excluded; metadata unsigned Integer conversion remains Encoding CV1 byte validation plus Protocol-bound type range, not general numeric semantics.
+
+Controlling design references: [encoding.md](../../docs/implementation/crates/encoding.md) · [22-canonical-value-profile-draft.md](../../docs/design/22-canonical-value-profile-draft.md) · [Cargo.toml.contract.md](Cargo.toml.contract.md) · [lib.contract.md](src/lib.contract.md) · [decoder.contract.md](src/decoder.contract.md) · [encoder.contract.md](src/encoder.contract.md) · [composite_encoding.contract.md](src/composite_encoding.contract.md) · [validation.contract.md](src/validation.contract.md) · [canonical.contract.md](src/canonical.contract.md) · [numeric_encoding.contract.md](src/numeric_encoding.contract.md) · [187-w1-independent-qualification.md](../../docs/implementation/187-w1-independent-qualification.md) · [20-format-and-wire-registries.md](../../docs/implementation/20-format-and-wire-registries.md).
+
+**REQ-33F7408BE857160533C3-R196-01.** The separate Encoding helper manifest design MUST admit exactly seven selected source roles and two inherited direct normal edges, with defaults off.
+
+**TEST-33F7408BE857160533C3-R196-01 (NotRun; verifies REQ-33F7408BE857160533C3-R196-01).** HC0-05 reject any additional package (including checksum/crypto, Types/Numeric) in separate selected helper profile; all actual builds NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation.
+
+**Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+### Proposed distinct ap1-s1-digest subcell (not D1C or U1-F activation)
+Exactly existing lib.rs and checksum.rs, direct normal Resource, Error and compute-sha256 =0.0.4 default-off/no extra features, Resource→Error; external artifact/hash/source unchanged from Rev178, exact archive b61a6ec7f387e73e3960874e627d5fdd75ad60427c3216a6d044bab717751775, normalized manifest 866dba1b93fbc252f3ebdfa60858855f642f7b9dd207ab4cb744b6f3d0457ad2, lib 446995ba54951c1d9f12f22dc7cd675b8fb148fd97af74cd62abe57b43c1a02a. Existing source version approval is artifact reference only; selector/edge proposed separately, no actual activation. No other Encoding decoder/codec/W1/interchange role, no combined feature union. Exact caller Archive-format ap1-s1 only (ceiling existing), private independent U1-F continues its own direct dependency and no Encoding edge, D1C unchanged.
+
+Controlling design references: [encoding.md](../../docs/implementation/crates/encoding.md) · [lib.contract.md](src/lib.contract.md) · [checksum.contract.md](src/checksum.contract.md) · [Cargo.toml.contract.md](../samueldb-archive-format/Cargo.toml.contract.md).
+
+**REQ-33F7408BE857160533C3-R196-02.** AP1-S1 digest MUST use separate exact scoped reviewed role/edge and raw stored byte domain, never widen D1C, W1 or independent U1-F graph.
+
+**TEST-33F7408BE857160533C3-R196-02 (NotRun; verifies REQ-33F7408BE857160533C3-R196-02).** AS-DG1: exact AP1-S1 digest selector plus accidental W1/D1C decoder role is rejected in actual reviewed graph. No compiled evidence inferred. NotRun.
+
+**Design handoff disposition:** Separate AP1-S1 digest subcell proposal; no combined selector.
+
+**Remaining gate:** Scope proposal approval needed for AP1-S1 companion-only unsigned structural registry and separately proposed Encoding stored-byte digest adapter. No public wire deployment/typed root/signature/trust/restore/live provider qualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Independent CV1-MAP-LOCAL1 manifest scope. CV1-MAP-LOCAL1 default-off proposed cv1-map-local1 selector, Encoding g1-v baseline ten canonical,compatibility,composite_encoding,decoder,encoder,format_version,lib,numeric_encoding,type_encoding,validation plus interchange only; checksum/W1 selectors excluded. Exact normal Encoding→Types,Numeric,Resource,Platform,Error; Platform→Error,Resource; inherited existing G1-V Types9,Numeric13,Core11,Registry7,Resource8,Error7,Platform6; Encoding11+61 inherited=72 exact roles. Existing native x86_64-unknown-linux-gnu edition2021 lib, all dependencies g1-v defaults off, no new edge/dev/build/proc-macro/external target. Positive private exact logical field mapping, original and target each admitted existing CV1 scalar carrier same edition, no generic format or external destination/import/companion. Independently admitted source/target complete field inventories with exact stable FieldID, scalar descriptor/edition, nullable/optional, comparator, required metadata including presentation scale and original ordinal. Plan validates complete duplicate-free bijection of fields with exact semantic type/metadata support, scope and descriptor identities, explicit target projection order maps same stable IDs and retains original ordinals. No inferred mapping by display or value equality. Input separately enumerated each source FieldID exactly once with private Absent or Present(canonical complete CV1 scalar frame)—Absent allowed only optional, stays explicit absence metadata (not serialized Null); Null frame only nullable. Decode complete canonical scalar frame via existing strict decoder, verify exact type and metadata, re-encode using owner encoder and compare original exact bytes under same declared canonical type; type/identity and required metadata separately verified, not just byte or numeric agreement. Stage full target-ordered typed transfer list with field IDs, original ordinal, exact byte frame and presence; if any mapping, metadata, extent or exact scalar type unavailable refuse entire stage. Optional unknown companion/lossy formats not admitted; no target row/DDL or public envelope format. Original RequestGrant, measured charged scratch/output, complete enumeration and current scope/stop recheck before whole private output; never connector/writer, original input unchanged. Actual graph/source/runtime NotRun.
+
+Controlling design references: [encoding.md](../../docs/implementation/crates/encoding.md) · [interchange.contract.md](src/interchange.contract.md) · [22-lossless-interchange.md](../../docs/implementation/22-lossless-interchange.md).
+
+**REQ-33F7408BE857160533C3-R196-03.** Encoding manifest MUST preserve exact private mapping scope independent of W1/AP1 and no live destination authority.
+
+**TEST-33F7408BE857160533C3-R196-03 (NotRun; verifies REQ-33F7408BE857160533C3-R196-03).** CMG01 Encoding11+61 inherited source roles, no checksum, external host or combined W1 selectors. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate scoped private exact field mapping; owner approval pending.
+
+**Remaining gate:** Owner approval precise local mapping design; actual graph/runtime NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+Proposed separately isolated p1r1-frame-digest0 Encoding subcell only existing lib.rs and checksum.rs. Direct normal Resource, Error and compute-sha256 =0.0.4 default off/no extras; Resource→Error, Error→none. Exact prior source artifact sha256 b61a6ec7f387e73e3960874e627d5fdd75ad60427c3216a6d044bab717751775, normalized Cargo manifest 866dba1b93fbc252f3ebdfa60858855f642f7b9dd207ab4cb744b6f3d0457ad2, lib source 446995ba54951c1d9f12f22dc7cd675b8fb148fd97af74cd62abe57b43c1a02a. Proposed raw exact header100 SHA and existing structural CRC32C roles only; separate scope review, no combined D1C/W1/AP1 or independent U1-F graph. No new dependency version, install, actual source/compile, codec or authentication. Caller storage-native p1r1-frame0 only; no real crypto provider.
+
+Controlling design references: [encoding.md](../../docs/implementation/crates/encoding.md) · [lib.contract.md](src/lib.contract.md) · [checksum.contract.md](src/checksum.contract.md) · [Cargo.toml.contract.md](../samueldb-storage-native/Cargo.toml.contract.md) · [168-p1r1-protected-object-format.md](../../docs/implementation/168-p1r1-protected-object-format.md).
+
+**REQ-33F7408BE857160533C3-R197-01.** Encoding must separately scope exact P1R1 header digest/CRC and graph, not inherit another approved artifact edge.
+
+**TEST-33F7408BE857160533C3-R197-01 (NotRun; verifies REQ-33F7408BE857160533C3-R197-01).** PF-197-EG: add CV1/legacy decoder or concurrent AP1-S1/D1C digest capability; reject selected tuple even when header hash matches. NotRun.
+
+**Design handoff disposition:** Scoped positive P1R1-FRAME0 structural design candidate; approval pending, actual provider/runtime NotRun.
+
+**Remaining gate:** P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+New private verification source proposal: exact fuzz/fuzz_targets/schema_parse.rs relative ../../../fuzz/fuzz_targets/schema_parse.rs to crates/samueldb-encoding/src/decoder.rs as one private cfg(test)-only child under existing native d1c-id1 selected owner unit target. No standalone Cargo integration/fuzz target, dependency, production module, public export, changed previous ordinary graph or relocation. Preserve existing owner inline tests; exact independent future compiler path, owner role/feature closure, and P-SAFE unit graph must be confirmed; duplicate target or ordinary inclusion refuses. Keep previously approved fuzz package matrix unchanged: this is an Encoding-owner private unit child, not another Cargo fuzz feature. Ordinary mode3 Encoding retains exact eleven roles canonical, checksum, compatibility, composite_encoding, decoder, encoder, format_version, lib, numeric_encoding, type_encoding, validation; direct normal Types, Numeric, Resource, Platform, Error plus its previously pinned compute-sha256 =0.0.4 default-off, zero dev/build. Additional private child only under the same explicit selected unit profile. No interchange or provider role.
+
+Controlling design references: [encoding.md](../../docs/implementation/crates/encoding.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [schema_parse.contract.md](../../fuzz/fuzz_targets/schema_parse.contract.md) · [decoder.contract.md](src/decoder.contract.md).
+
+**REQ-33F7408BE857160533C3-R197-02.** crates/samueldb-encoding/Cargo.toml.contract.md MUST preserve exact previous d1c-id1 ordinary role/edge closure and add only this private test source in matching unit compilation.
+
+**TEST-33F7408BE857160533C3-R197-02 (NotRun; verifies REQ-33F7408BE857160533C3-R197-02).** NotRun: compare selected d1c-id1 ordinary graph versus unit graph with source fuzz/fuzz_targets/schema_parse.rs, existing manifest crates/samueldb-encoding/Cargo.toml.contract.md; inject separate matching test target or unrelated dependency and reject.
+
+**Design handoff disposition:** Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun.
+
+**Remaining gate:** Generic raw schema grammar parser, schema DDL and SCHEMA-DRAFT1 migration authority remain distinct; typed descriptor validation beyond selected codec belongs to owner..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

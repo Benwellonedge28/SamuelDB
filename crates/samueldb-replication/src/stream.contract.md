@@ -3,8 +3,8 @@ document_id: "SDB-DOC-AA91C89D1ADB049E08B8"
 title: "Rust contract: crates/samueldb-replication/src/stream.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-replication/src/stream.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/replication.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-AA91C89D1ADB049E08B8-813FFB0E44","REQ-AA91C89D1ADB049E08B8-6D2BA34116","REQ-AA91C89D1ADB049E08B8-R154-01","REQ-AA91C89D1ADB049E08B8-R154-02"]
-test_ids: ["TEST-AA91C89D1ADB049E08B8-A2E94225D0","TEST-AA91C89D1ADB049E08B8-25FC8B2EAD","TEST-AA91C89D1ADB049E08B8-DC6826F8DE","TEST-AA91C89D1ADB049E08B8-R154-01","TEST-AA91C89D1ADB049E08B8-R154-02"]
+requirement_ids: ["REQ-AA91C89D1ADB049E08B8-813FFB0E44","REQ-AA91C89D1ADB049E08B8-6D2BA34116","REQ-AA91C89D1ADB049E08B8-R154-01","REQ-AA91C89D1ADB049E08B8-R154-02","REQ-AA91C89D1ADB049E08B8-R193-01","REQ-AA91C89D1ADB049E08B8-R195-01","REQ-AA91C89D1ADB049E08B8-R196-01"]
+test_ids: ["TEST-AA91C89D1ADB049E08B8-A2E94225D0","TEST-AA91C89D1ADB049E08B8-25FC8B2EAD","TEST-AA91C89D1ADB049E08B8-DC6826F8DE","TEST-AA91C89D1ADB049E08B8-R154-01","TEST-AA91C89D1ADB049E08B8-R154-02","TEST-AA91C89D1ADB049E08B8-R193-01","TEST-AA91C89D1ADB049E08B8-R195-01","TEST-AA91C89D1ADB049E08B8-R196-01"]
 referenced_requirement_ids: ["F29","F30","F31","P099"]
 prior_document_sha256: "9c0a94e1e5bf83612b668261c8a463c6910b9184a63261090b5f9587b95bc28b"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "3c3d74c18c65848be264bd1ac5f447450a49ef5ca2ac9464774e8391e57fdcba"
+prior_msds_document_sha256: "a8db70f98dd1880ee9252242f734e2aaaab51641e167b018f073e6bc2b485d52"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-AA91C89D1ADB049E08B8-813FFB0E44","REQ-AA91C89D1ADB049E08B8-6D2BA34116"],"dependency":["TEST-AA91C89D1ADB049E08B8-DC6826F8DE"],"verification":["TEST-AA91C89D1ADB049E08B8-DC6826F8DE"]}}
-paired_requirement_tests: [{"requirement":"REQ-AA91C89D1ADB049E08B8-R154-01","test":"TEST-AA91C89D1ADB049E08B8-R154-01","status":"NotRun"},{"requirement":"REQ-AA91C89D1ADB049E08B8-R154-02","test":"TEST-AA91C89D1ADB049E08B8-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-AA91C89D1ADB049E08B8-R154-01","test":"TEST-AA91C89D1ADB049E08B8-R154-01","status":"NotRun"},{"requirement":"REQ-AA91C89D1ADB049E08B8-R154-02","test":"TEST-AA91C89D1ADB049E08B8-R154-02","status":"NotRun"},{"requirement":"REQ-AA91C89D1ADB049E08B8-R193-01","test":"TEST-AA91C89D1ADB049E08B8-R193-01","status":"NotRun"},{"requirement":"REQ-AA91C89D1ADB049E08B8-R195-01","test":"TEST-AA91C89D1ADB049E08B8-R195-01","status":"NotRun"},{"requirement":"REQ-AA91C89D1ADB049E08B8-R196-01","test":"TEST-AA91C89D1ADB049E08B8-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact peer append/probe wire representation and bounded queue/accounting interface remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["REPL-MODEL0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-replication/src/stream.rs
@@ -232,3 +235,58 @@ Only the named separately qualified candidate profile and current authorization 
 **Open before D4:** Concrete source interface, approved activation, and independent runtime evidence remain to be established. No maturity claim.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+One append prefix probe per peer generation binds nonce, previous index/term, and maximum sent bound. On negative reply do not lower certified match merely by hint; probe retained predecessors and stage qualified snapshot if predecessor unavailable. Old cancellation/nonce callback cannot affect replacement probe.
+
+Readiness: targeted design refinement only. Exact peer append/probe wire representation and bounded queue/accounting interface remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [replication.md](../../../docs/implementation/crates/replication.md) · [12-replication-and-placement.md](../../../docs/implementation/12-replication-and-placement.md) · [376-r056-follower-depth-contract.md](../../../docs/implementation/376-r056-follower-depth-contract.md) · [379-r056-replicated-authority-contract.md](../../../docs/implementation/379-r056-replicated-authority-contract.md).
+
+**REQ-AA91C89D1ADB049E08B8-R193-01.** Replication stream MUST preserve verified match when stale hint arrives and avoid probing compacted history.
+
+**TEST-AA91C89D1ADB049E08B8-R193-01 (NotRun; verifies REQ-AA91C89D1ADB049E08B8-R193-01).** Current probe N2 follows N1; receive old N1 NACK asking predecessor below retained floor. Ignore old hint; current verified probe requiring earlier than floor selects staged snapshot, not missing-log retry.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact peer append/probe wire representation and bounded queue/accounting interface remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Model retained predecessor selection from fixture floor and requested predecessor; below floor returns StageSnapshot, conflict committed prefix IntegrityFault. No actual peer traffic.
+
+Scoped only to REPL-MODEL0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [replication.md](../../../docs/implementation/crates/replication.md) · [376-r056-follower-depth-contract.md](../../../docs/implementation/376-r056-follower-depth-contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [12-replication-and-placement.md](../../../docs/implementation/12-replication-and-placement.md) · [379-r056-replicated-authority-contract.md](../../../docs/implementation/379-r056-replicated-authority-contract.md) · [253-p017-replica-repair-evidence.md](../../../docs/implementation/253-p017-replica-repair-evidence.md).
+
+**REQ-AA91C89D1ADB049E08B8-R195-01.** Catch-up selection model MUST not probe compacted predecessor or truncate conflicting committed history.
+
+**TEST-AA91C89D1ADB049E08B8-R195-01 (NotRun; verifies REQ-AA91C89D1ADB049E08B8-R195-01).** RM-01 predecessor39/floor40 selects snapshot; committed prefix conflict IntegrityFault.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-replication/src/stream.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): REPL-MODEL0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [replication.md](../../../docs/implementation/crates/replication.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-AA91C89D1ADB049E08B8-R196-01.** Preserve exact approved role crates/samueldb-replication/src/stream.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-AA91C89D1ADB049E08B8-R196-01 (NotRun; verifies REQ-AA91C89D1ADB049E08B8-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-replication/src/stream.contract.md membership and scope REPL-MODEL0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

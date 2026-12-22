@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EF43C6D266191A5DB0D1"
 title: "Rust contract: crates/samueldb-model/src/key_value/entry.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 161
+revision: 6
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/key_value/entry.rs"
@@ -15,17 +15,18 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-EF43C6D266191A5DB0D1-8BCC922F12","REQ-EF43C6D266191A5DB0D1-666DC17444","REQ-EF43C6D266191A5DB0D1-R153-01","REQ-EF43C6D266191A5DB0D1-R153-02","REQ-EF43C6D266191A5DB0D1-R155-01","REQ-EF43C6D266191A5DB0D1-R155-02","REQ-EF43C6D266191A5DB0D1-R161-01"]
-test_ids: ["TEST-EF43C6D266191A5DB0D1-80F3EC842C","TEST-EF43C6D266191A5DB0D1-8DBAC4B228","TEST-EF43C6D266191A5DB0D1-36E14C9B42","TEST-EF43C6D266191A5DB0D1-R153-01","TEST-EF43C6D266191A5DB0D1-R153-02","TEST-EF43C6D266191A5DB0D1-R155-01","TEST-EF43C6D266191A5DB0D1-R155-02","TEST-EF43C6D266191A5DB0D1-R161-01"]
+requirement_ids: ["REQ-EF43C6D266191A5DB0D1-8BCC922F12","REQ-EF43C6D266191A5DB0D1-666DC17444","REQ-EF43C6D266191A5DB0D1-R153-01","REQ-EF43C6D266191A5DB0D1-R153-02","REQ-EF43C6D266191A5DB0D1-R155-01","REQ-EF43C6D266191A5DB0D1-R155-02","REQ-EF43C6D266191A5DB0D1-R161-01","REQ-EF43C6D266191A5DB0D1-R194-01"]
+test_ids: ["TEST-EF43C6D266191A5DB0D1-80F3EC842C","TEST-EF43C6D266191A5DB0D1-8DBAC4B228","TEST-EF43C6D266191A5DB0D1-36E14C9B42","TEST-EF43C6D266191A5DB0D1-R153-01","TEST-EF43C6D266191A5DB0D1-R153-02","TEST-EF43C6D266191A5DB0D1-R155-01","TEST-EF43C6D266191A5DB0D1-R155-02","TEST-EF43C6D266191A5DB0D1-R161-01","TEST-EF43C6D266191A5DB0D1-R194-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P031","P051","P099"]
 prior_document_sha256: "843c01426f0424f3a1b83121255ef5ced6e6b6f5d3d0fc5b2fc4bb27ee0b1448"
 source_revision: "Rev145"
-coverage_status: "R161 D1C-ID1 scoped module reconciliation; D4 design disposition separately recorded"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c230c68d40d39e358700844a11562c9bb8b1cb8c09ea7ff5ff265f6deddb107c"
+prior_msds_document_sha256: "dc89b3e88eacbf6a9e4ea44a345fa379075933d2ae571fc6c339a04b5d7a59c1"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-EF43C6D266191A5DB0D1-8BCC922F12","REQ-EF43C6D266191A5DB0D1-666DC17444"],"dependency":["TEST-EF43C6D266191A5DB0D1-36E14C9B42"],"verification":["TEST-EF43C6D266191A5DB0D1-36E14C9B42"]}}
-paired_requirement_tests: [{"requirement":"REQ-EF43C6D266191A5DB0D1-R153-01","test":"TEST-EF43C6D266191A5DB0D1-R153-01","status":"NotRun"},{"requirement":"REQ-EF43C6D266191A5DB0D1-R153-02","test":"TEST-EF43C6D266191A5DB0D1-R153-02","status":"NotRun"},{"requirement":"REQ-EF43C6D266191A5DB0D1-R155-01","test":"TEST-EF43C6D266191A5DB0D1-R155-01","status":"NotRun"},{"requirement":"REQ-EF43C6D266191A5DB0D1-R155-02","test":"TEST-EF43C6D266191A5DB0D1-R155-02","status":"NotRun"},{"requirement":"REQ-EF43C6D266191A5DB0D1-R161-01","test":"TEST-EF43C6D266191A5DB0D1-R161-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-EF43C6D266191A5DB0D1-R153-01","test":"TEST-EF43C6D266191A5DB0D1-R153-01","status":"NotRun"},{"requirement":"REQ-EF43C6D266191A5DB0D1-R153-02","test":"TEST-EF43C6D266191A5DB0D1-R153-02","status":"NotRun"},{"requirement":"REQ-EF43C6D266191A5DB0D1-R155-01","test":"TEST-EF43C6D266191A5DB0D1-R155-01","status":"NotRun"},{"requirement":"REQ-EF43C6D266191A5DB0D1-R155-02","test":"TEST-EF43C6D266191A5DB0D1-R155-02","status":"NotRun"},{"requirement":"REQ-EF43C6D266191A5DB0D1-R161-01","test":"TEST-EF43C6D266191A5DB0D1-R161-01","status":"NotRun"},{"requirement":"REQ-EF43C6D266191A5DB0D1-R194-01","test":"TEST-EF43C6D266191A5DB0D1-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 ---
 
 # Rust contract: crates/samueldb-model/src/key_value/entry.rs
@@ -266,3 +267,20 @@ Controlling design references: [71-d1c-catalog-records.md](../../../../docs/impl
 **TEST-EF43C6D266191A5DB0D1-R161-01 (NotRun; verifies REQ-EF43C6D266191A5DB0D1-R161-01).** NotRun: Against a committed Bytes-to-Integer namespace send standalone Null, then use a valid exact value with mismatched prior version under the existing fixture seam. Neither changes logical data or produces a commit receipt.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 194 — Scoped design closure
+
+Expose non-null exact value or proven authorized absence from original pinned snapshot. Empty value is Found, tombstone omission does not reveal history. No CAS, writer overlay or synthetic commit position.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [85-g1v-embedded-api-and-snapshots.md](../../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [namespace.contract.md](namespace.contract.md) · [database.contract.md](../../../samueldb-core/src/database.contract.md) · [transaction.contract.md](../../../samueldb-transaction/src/transaction.contract.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md).
+
+**REQ-EF43C6D266191A5DB0D1-R194-01.** The selected K1 role MUST enforce the stated boundary without authorizing wider execution or duplicate owner release.
+
+**TEST-EF43C6D266191A5DB0D1-R194-01 (NotRun; verifies REQ-EF43C6D266191A5DB0D1-R194-01).** Bytes empty key returns FF; [7A] returns empty Bytes as Found. Incomplete proof never NotFound.
+
+**Design handoff disposition:** SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure.
+
+**Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

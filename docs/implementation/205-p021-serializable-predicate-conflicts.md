@@ -3,8 +3,8 @@ document_id: "SDB-DOC-7C414B5415C80D80BFD8"
 title: "P021: local serializable predicate validation"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 197
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/205-p021-serializable-predicate-conflicts"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: []
+requirement_ids: ["REQ-7C414B5415C80D80BFD8-R197-01"]
+test_ids: ["TEST-7C414B5415C80D80BFD8-R197-01"]
 referenced_requirement_ids: ["F13","P021"]
 prior_document_sha256: "ffc429bfb786cf6ebce5f805db7943ee45f62a5a2352fdcdf9677f900a279ec9"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "bf085ddee322f608b50e7ed9db575bd873187396129dd4c7bde5a4a90750c87f"
+prior_msds_document_sha256: "01872901588e3794699fabfd4ed4b5b64d91bce87038cbda7015d308f3d8d0ba"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
+paired_requirement_tests: [{"requirement":"REQ-7C414B5415C80D80BFD8-R197-01","test":"TEST-7C414B5415C80D80BFD8-R197-01","status":"NotRun"}]
+r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of the independent P021 exact fixture conflict evaluator/verification selector. Actual LOCAL-OCC1 multiwriter reservation, retained real journal, serialized decision, WAL/recovery and typed comparator activation remain unqualified."}
 ---
 
 # P021: local serializable predicate validation
@@ -100,3 +102,24 @@ Open evidence-location review: interface, requirements, dependency, failure, ver
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 197 — Candidate design closure
+
+### PREDICATE-FENCE0 independent exact conflict reference and verification cell
+This is a genuine deterministic owner-side comparison algorithm, not the live LOCAL-OCC1 engine or a test-only duplicate. Use immutable fixture Scope {tenant[16], object[16], schema/comparator generation u64}, captured S u64 and decision frontier H u64 (H≥S), frozen list of point/range/whole-object read footprints. Native signed i64 keys only (mathematical comparison in this fixture), Point(k) includes exact k even absent; Range[lo,hi) requires lo≤hi, equality empty domain, not confused with nonempty range yielding zero rows; WholeObject covers all keys. Capture range read footprint regardless LIMIT or closed cursor; explicit fixture flag denotes complete sealed footprint. Any changed schema/comparator/tenant, missing read coverage or unproved scope is Unavailable/Refused, not safe validation. Metadata dependencies represented explicitly by fixture metadata-dependency marker; whole-object/typed range interpretation fences schema/comparator changes even if no row hit.
+Input complete ordered per-commit journal of exact contiguous frontiers S+1 through H (empty when H=S); validate no skips/duplicates, use checked next only when successor needed, allow H=u64::MAX when final reached. Each commit holds immutable exact-scope list of changed rows old/new Option<i64> (at least one present, update equal keys permitted), non-key changes conservatively treated result-affecting, and metadata-change marker; empty changed-row list allowed only with explicit complete no-effect-at-scope fixture marker. Per-commit proof marker means supplied synthetic record completeness only, not actual retained evidence. Each record must match exact captured scope/generation, and complete input coverage proven before returning EligibleCandidate or conclusive Conflict (missing/journal invalid -> Unavailable/Refused; no partial conclusion). Compare every old OR new key against every sealed footprint: point equality; Range lo≤key<hi; WholeObject true. A row change hits if either endpoint matches (insert/delete/move/non-key effect included). Metadata change affecting captured dependency/comparator/schema conservatively Conflict. Do not reduce LIMIT footprints, compare only final values or treat missing old/new automatically as absence if provenance marker missing. Out-of-range change alone no conflict. Complete no-hit returns EligibleCandidate (not actual commit); any hit returns Conflict without public key contents; unavailable footprint/commit data refuses. No authoritative write decision, retry/receipt mint, actual chronology/provider. Resource grant charged before each length/element/record/comparison; no hidden allocation or buffer, immutable references and scalar boolean output. Worst-case O(f*c) comparisons for f footprints and c changed endpoints, plus actual journal validation; no arbitrary semantic cap on counts, checked work exhaustion no positive result.
+Separate predicate-fence0-reference selector on samueldb-mvcc default off; exactly lib.rs and conflict.rs, normal direct Resource/g1-v and Error/g1-v only (defaults off), Resource→Error/Error→none; no Core/Types, actual MVCC provider or normal g1-v feature union. Test target serializable_predicate_fences at ../../tests/fault/serializable_predicate_fences.rs from crates/samueldb-mvcc with required selector; no new files, dev/build/external dependency or extra target. Exact 18 selected source paths 2 MVCC+15 inherited+1 test, x86_64-unknown-linux-gnu host/target, edition2021, resolver2, Rust/Cargo1.97.1 proposed; default features disabled, no external/dev/build/proc-macro dependency unless exactly stated, no actual build.
+PFV-01 captured [20,30) returned zero rows or LIMIT1 at27; scope same, S=10,H=11 exact insert25 conflicts, insert30 only eligible, insert19 only eligible. Existing point15 observed absent plus later insert15 conflict. PFV-02 old19→new21 and old29→new30 both conflict; non-key update (old,new=25) conflicts. PFV-03 S10,H12 insert25 then delete25, final absence unchanged; Conflict. Missing commit11, duplicate12 or changed comparator makes Unavailable, not no-conflict; record at S excluded and must not be supplied as eligible journal, H=S empty positive when source scope sealed. PFV-04 conflicting A/B declared read sets and writes under simulated ordered validation: A reads B range and commits first marker, B later original S validates A change intersecting B footprint -> Conflict; reverse symmetric; no actual dual commit claim. PFV-05 grant exhaust after first good record, complete negative or positive never emitted; unknown durable effect handling outside model. Independent expected intersections hand-computed; actual test runs owner evaluator only, no mock/parallel validation engine. All actual Rust tests NotRun.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [serializable_predicate_fences.contract.md](../../tests/fault/serializable_predicate_fences.contract.md) · [mvcc.md](crates/mvcc.md) · [Cargo.toml.contract.md](../../crates/samueldb-mvcc/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-mvcc/src/lib.contract.md) · [conflict.contract.md](../../crates/samueldb-mvcc/src/conflict.contract.md) · [403-r062-native-concurrent-writer-profile.md](403-r062-native-concurrent-writer-profile.md).
+
+**REQ-7C414B5415C80D80BFD8-R197-01.** Predicate reference MUST compare complete original-snapshot footprints against every exact committed old/new change before returning conflict or eligible candidate, never equate that with actual serializable publication.
+
+**TEST-7C414B5415C80D80BFD8-R197-01 (NotRun; verifies REQ-7C414B5415C80D80BFD8-R197-01).** PFV-01–05: independent interval/point expected outcomes, exact ABA and missing-journal refusal, synthetic ordered write-skew validation and grant stop; actual tests NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; no wider readiness; NotRun.
+
+**Remaining gate:** Owner approval of the independent P021 exact fixture conflict evaluator/verification selector. Actual LOCAL-OCC1 multiwriter reservation, retained real journal, serialized decision, WAL/recovery and typed comparator activation remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-44A0F18DBA9E3D80087F"
 title: "Rust contract: crates/samueldb-query/src/optimizer/plan_selection.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 188
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/optimizer/plan_selection.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-44A0F18DBA9E3D80087F-813FFB0E44","REQ-44A0F18DBA9E3D80087F-6D2BA34116","REQ-44A0F18DBA9E3D80087F-R152-01","REQ-44A0F18DBA9E3D80087F-R152-02","REQ-44A0F18DBA9E3D80087F-R188-01"]
-test_ids: ["TEST-44A0F18DBA9E3D80087F-A2E94225D0","TEST-44A0F18DBA9E3D80087F-F1B43DFE62","TEST-44A0F18DBA9E3D80087F-FB90353C69","TEST-44A0F18DBA9E3D80087F-R152-01","TEST-44A0F18DBA9E3D80087F-R152-02","TEST-44A0F18DBA9E3D80087F-R188-01"]
+requirement_ids: ["REQ-44A0F18DBA9E3D80087F-813FFB0E44","REQ-44A0F18DBA9E3D80087F-6D2BA34116","REQ-44A0F18DBA9E3D80087F-R152-01","REQ-44A0F18DBA9E3D80087F-R152-02","REQ-44A0F18DBA9E3D80087F-R188-01","REQ-44A0F18DBA9E3D80087F-R193-01","REQ-44A0F18DBA9E3D80087F-R196-01","REQ-44A0F18DBA9E3D80087F-R197-01"]
+test_ids: ["TEST-44A0F18DBA9E3D80087F-A2E94225D0","TEST-44A0F18DBA9E3D80087F-F1B43DFE62","TEST-44A0F18DBA9E3D80087F-FB90353C69","TEST-44A0F18DBA9E3D80087F-R152-01","TEST-44A0F18DBA9E3D80087F-R152-02","TEST-44A0F18DBA9E3D80087F-R188-01","TEST-44A0F18DBA9E3D80087F-R193-01","TEST-44A0F18DBA9E3D80087F-R196-01","TEST-44A0F18DBA9E3D80087F-R197-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66","P099"]
 prior_document_sha256: "d5a9482cfa03b900aa35fb911fbfe9fd1d0e2f6451483e6572fba6ad6346967a"
 source_revision: "Rev145"
-coverage_status: "Q0-ORDER1 proposal; baseline unchanged"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "fcfa915a9983a1f717b98be8fe3f92e415d8abe545d51b9dc768a983c2bdc67f"
+prior_msds_document_sha256: "9bfc91a8c83610222f0cb54f9abe09db20681ecd6545ca06dd8b9c505f0617bb"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-44A0F18DBA9E3D80087F-813FFB0E44","REQ-44A0F18DBA9E3D80087F-6D2BA34116"],"dependency":["TEST-44A0F18DBA9E3D80087F-FB90353C69"],"verification":["TEST-44A0F18DBA9E3D80087F-FB90353C69"]}}
-paired_requirement_tests: [{"requirement":"REQ-44A0F18DBA9E3D80087F-R152-01","test":"TEST-44A0F18DBA9E3D80087F-R152-01","status":"NotRun"},{"requirement":"REQ-44A0F18DBA9E3D80087F-R152-02","test":"TEST-44A0F18DBA9E3D80087F-R152-02","status":"NotRun"},{"requirement":"REQ-44A0F18DBA9E3D80087F-R188-01","test":"TEST-44A0F18DBA9E3D80087F-R188-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-44A0F18DBA9E3D80087F-R152-01","test":"TEST-44A0F18DBA9E3D80087F-R152-01","status":"NotRun"},{"requirement":"REQ-44A0F18DBA9E3D80087F-R152-02","test":"TEST-44A0F18DBA9E3D80087F-R152-02","status":"NotRun"},{"requirement":"REQ-44A0F18DBA9E3D80087F-R188-01","test":"TEST-44A0F18DBA9E3D80087F-R188-01","status":"NotRun"},{"requirement":"REQ-44A0F18DBA9E3D80087F-R193-01","test":"TEST-44A0F18DBA9E3D80087F-R193-01","status":"NotRun"},{"requirement":"REQ-44A0F18DBA9E3D80087F-R196-01","test":"TEST-44A0F18DBA9E3D80087F-R196-01","status":"NotRun"},{"requirement":"REQ-44A0F18DBA9E3D80087F-R197-01","test":"TEST-44A0F18DBA9E3D80087F-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"P079 cost comparator/tie order and approved physical candidates"}
+r196_review: {"disposition":"Positive narrow typed fixture design, no actual implementation or live provider/authority","remaining_gate":"Explicit approval of exact QUERY-OPT1-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified."}
+approved_design_scopes: ["QUERY-OPT1-fixture: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-query/src/optimizer/plan_selection.rs
@@ -245,3 +248,55 @@ Controlling design references: [07-query-runtime-and-indexes.md](../../../../doc
 **REQ-44A0F18DBA9E3D80087F-R188-01.** Optimizer MUST NOT change the proposed reference route or turn refusal into success by selecting another plan.
 
 **TEST-44A0F18DBA9E3D80087F-R188-01 (NotRun; verifies REQ-44A0F18DBA9E3D80087F-R188-01).** O-26: provide a cost-favored index and later deny scratch; use only reference eligibility and preserve refusal instead of switching to index or spill.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Filter alternatives first for exactness, policy, coverage and profile eligibility. Rank only comparable cost evidence using declared tie order; fall back solely to qualified reference, never cheaper incompatible path. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [F17.md](../../../../docs/implementation/features/F17.md) · [F59.md](../../../../docs/implementation/features/F59.md) · [F62.md](../../../../docs/implementation/features/F62.md) · [F66.md](../../../../docs/implementation/features/F66.md).
+
+**REQ-44A0F18DBA9E3D80087F-R193-01.** Filter alternatives first for exactness, policy, coverage and profile eligibility; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-44A0F18DBA9E3D80087F-R193-01 (NotRun; verifies REQ-44A0F18DBA9E3D80087F-R193-01).** ANN candidate estimated cheaper than exact scan is ineligible on exact request; unknown costs do not override exact reference qualification.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** P079 cost comparator/tie order and approved physical candidates.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+QUERY-OPT1-fixture: Filter by exact semantic and authorization coverage first, choose minimum comparable Integer cost and stable canonical alternative identity tie. Only independently eligible designated reference may fallback for incomparable estimates.
+This positive reference cell accepts an explicitly constructed finite synthetic immutable typed fixture, already selected eligible fields/objects/coordinates in that fixed fixture scope. It is not a mock EnginePort or fabricated live database proof. Input is an owned/bounded private fixture and its typed descriptor plus exact immutable identity basis, predeclared allowed field-use/operation and finite work/retention grant. Only fixtures whose complete input extent is present in the supplied object can qualify; no arbitrary provider callback, cursor, network, storage, database pin, real authorization token or inferred data coverage. Synthetic fixture permission descriptor is checked before evaluation and output; no public live result, ledger/receipt or current policy claim. Preserve exact typed Value/Presence/comparator roles under original Types/model ownership; borrow immutable input, stage private output and account fallible scratch, comparison limb work, owned result copies and measured logical retained capacity before admission. Check counts/products before host conversion, no semantic precision/size cap. Cancel or inconsistent fixture/failed grant returns error with no partial artifact; dispose scratch independently, immutable input unchanged. On complete result transfer to fixture caller via existing fallible owned return path only, not Core database result release. Live engine selection, actual provider verification/final fence and runtime remain separate. No new source path/manifest or test execution.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [262-p079-explainable-optimizer.md](../../../../docs/implementation/262-p079-explainable-optimizer.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [statistics.contract.md](statistics.contract.md) · [cost.contract.md](cost.contract.md) · [rules.contract.md](rules.contract.md) · [mod.contract.md](mod.contract.md) · [explain.contract.md](../explain.contract.md).
+
+**REQ-44A0F18DBA9E3D80087F-R196-01.** This optimizer/plan_selection role MUST implement its stated exact positive fixture semantics, preserve exact typed source context and return no unqualified or partial result.
+
+**TEST-44A0F18DBA9E3D80087F-R196-01 (NotRun; verifies REQ-44A0F18DBA9E3D80087F-R196-01).** A100 exact, B20 approximate excluded, C/D30 exact choose smaller canonical C; changed cohort chooses admitted A or refusal. Actual implementation acceptance NotRun.
+
+**Design handoff disposition:** Positive narrow typed fixture design, no actual implementation or live provider/authority.
+
+**Remaining gate:** Explicit approval of exact QUERY-OPT1-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-query/src/optimizer/plan_selection.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): QUERY-OPT1-fixture. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-44A0F18DBA9E3D80087F-R197-01.** Preserve exact approved role crates/samueldb-query/src/optimizer/plan_selection.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-44A0F18DBA9E3D80087F-R197-01 (NotRun; verifies REQ-44A0F18DBA9E3D80087F-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-query/src/optimizer/plan_selection.contract.md membership and scope QUERY-OPT1-fixture with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

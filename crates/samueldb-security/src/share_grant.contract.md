@@ -3,8 +3,8 @@ document_id: "SDB-DOC-864859F7DB07F75E4EDE"
 title: "Rust contract: crates/samueldb-security/src/share_grant.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-security/src/share_grant.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-864859F7DB07F75E4EDE-813FFB0E44","REQ-864859F7DB07F75E4EDE-6D2BA34116","REQ-864859F7DB07F75E4EDE-R153-01","REQ-864859F7DB07F75E4EDE-R153-02"]
-test_ids: ["TEST-864859F7DB07F75E4EDE-A2E94225D0","TEST-864859F7DB07F75E4EDE-FEAEA5B23F","TEST-864859F7DB07F75E4EDE-8FD252933C","TEST-864859F7DB07F75E4EDE-R153-01","TEST-864859F7DB07F75E4EDE-R153-02"]
+requirement_ids: ["REQ-864859F7DB07F75E4EDE-813FFB0E44","REQ-864859F7DB07F75E4EDE-6D2BA34116","REQ-864859F7DB07F75E4EDE-R153-01","REQ-864859F7DB07F75E4EDE-R153-02","REQ-864859F7DB07F75E4EDE-R193-01","REQ-864859F7DB07F75E4EDE-R196-01","REQ-864859F7DB07F75E4EDE-R197-01"]
+test_ids: ["TEST-864859F7DB07F75E4EDE-A2E94225D0","TEST-864859F7DB07F75E4EDE-FEAEA5B23F","TEST-864859F7DB07F75E4EDE-8FD252933C","TEST-864859F7DB07F75E4EDE-R153-01","TEST-864859F7DB07F75E4EDE-R153-02","TEST-864859F7DB07F75E4EDE-R193-01","TEST-864859F7DB07F75E4EDE-R196-01","TEST-864859F7DB07F75E4EDE-R197-01"]
 referenced_requirement_ids: ["F70","SEC-A02"]
 prior_document_sha256: "23247ba985383ee27f26e278950a6d15975beb18dd7e6c5a9c213a8bae1bef61"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "6ee280d909507225534bd1509122e3825584c999b1d89729b075f6ec424722b8"
+prior_msds_document_sha256: "e72d971a8da1c7062f6758d32c9786fb71753224baf13c74b61754298e3e9f02"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-864859F7DB07F75E4EDE-813FFB0E44","REQ-864859F7DB07F75E4EDE-6D2BA34116"],"dependency":["TEST-864859F7DB07F75E4EDE-8FD252933C"],"verification":["TEST-864859F7DB07F75E4EDE-8FD252933C"]}}
-paired_requirement_tests: [{"requirement":"REQ-864859F7DB07F75E4EDE-R153-01","test":"TEST-864859F7DB07F75E4EDE-R153-01","status":"NotRun"},{"requirement":"REQ-864859F7DB07F75E4EDE-R153-02","test":"TEST-864859F7DB07F75E4EDE-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-864859F7DB07F75E4EDE-R153-01","test":"TEST-864859F7DB07F75E4EDE-R153-01","status":"NotRun"},{"requirement":"REQ-864859F7DB07F75E4EDE-R153-02","test":"TEST-864859F7DB07F75E4EDE-R153-02","status":"NotRun"},{"requirement":"REQ-864859F7DB07F75E4EDE-R193-01","test":"TEST-864859F7DB07F75E4EDE-R193-01","status":"NotRun"},{"requirement":"REQ-864859F7DB07F75E4EDE-R196-01","test":"TEST-864859F7DB07F75E4EDE-R196-01","status":"NotRun"},{"requirement":"REQ-864859F7DB07F75E4EDE-R197-01","test":"TEST-864859F7DB07F75E4EDE-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact share grant encoding and transfer/release fence, recipient proof and delivery resolution."}
+r196_review: {"disposition":"SEC1-LOCAL-CUSTODY scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
+approved_design_scopes: ["SEC1-LOCAL-CUSTODY: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-security/src/share_grant.rs
@@ -228,3 +231,54 @@ Share grants are not authority over original asset, unrelated recipient or stora
 **Open before D4:** Actual transfer publication fence, evidence encoding and release state remain unverified.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Issue a scoped derivative grant tied to recipient identity, authorized projection, exact version/cut and originating source policy; queued batches carry that binding to release gate. Grant revocation blocks future transfers without promising deletion of already-disclosed data; a replacement recipient requires new authorization.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [privacy.contract.md](privacy.contract.md) · [policy_fence.contract.md](policy_fence.contract.md).
+
+**REQ-864859F7DB07F75E4EDE-R193-01.** Equal derivative bytes do not transfer a grant to another recipient or version.
+
+**TEST-864859F7DB07F75E4EDE-R193-01 (NotRun; verifies REQ-864859F7DB07F75E4EDE-R193-01).** Batch 1 transferred to A, revoke before queued batch 2 and switch locator to B. No batch 2 or B disclosure; first completed custody remains recorded, cleanup original queue once.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact share grant encoding and transfer/release fence, recipient proof and delivery resolution..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Own local derivative batch proposal state: exact basis and next batch ordinal u64, current positive source and recipient facts. Prepare noncopy plan for exact intent/envelope and ordinal; AdvanceBatch only upon matching prior private TransferObservation and same current basis, checked ordinal+1. Record last transfer identity/sequence to prevent duplicate; scope generation change refuses subsequent batches, earlier observations historical, no actual recipient data or transport. Pin the exact expected ordinal and transfer sequence in private proposal; consume only local fence-created non-copy observation under current full positive release facts, not a caller-constructed scalar.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [policy_admin.contract.md](policy_admin.contract.md) · [policy_fence.contract.md](policy_fence.contract.md) · [privacy.contract.md](privacy.contract.md) · [retention.contract.md](retention.contract.md) · [audit.contract.md](audit.contract.md) · [lib.contract.md](lib.contract.md) · [174-auth1-live-revocation-and-publication.md](../../../docs/implementation/174-auth1-live-revocation-and-publication.md) · [172-auth1-permission-and-policy-decision.md](../../../docs/implementation/172-auth1-permission-and-policy-decision.md) · [309-governance-publication-fence-reconciliation.md](../../../docs/implementation/309-governance-publication-fence-reconciliation.md) · [286-p048-signed-audit-records.md](../../../docs/implementation/286-p048-signed-audit-records.md).
+
+**REQ-864859F7DB07F75E4EDE-R196-01.** SEC1 share planner MUST advance once only from exact matched local transfer observation, not output attempt or same bytes.
+
+**TEST-864859F7DB07F75E4EDE-R196-01 (NotRun; verifies REQ-864859F7DB07F75E4EDE-R196-01).** SEC1-S: batch0 prepare, no transfer ⇒ no advance; matching transfer metadata advances to1; replay batch0 refuses. Change recipient or generation before batch1 denies; historical batch0 unchanged.
+
+**Design handoff disposition:** SEC1-LOCAL-CUSTODY scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-security/src/share_grant.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): SEC1-LOCAL-CUSTODY. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [security.md](../../../docs/implementation/crates/security.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-864859F7DB07F75E4EDE-R197-01.** Preserve exact approved role crates/samueldb-security/src/share_grant.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-864859F7DB07F75E4EDE-R197-01 (NotRun; verifies REQ-864859F7DB07F75E4EDE-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-security/src/share_grant.contract.md membership and scope SEC1-LOCAL-CUSTODY with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

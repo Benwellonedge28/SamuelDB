@@ -3,8 +3,8 @@ document_id: "SDB-DOC-24EFA39FFA147AF2A209"
 title: "Contract: tests/integration/document_graph_authority.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/document_graph_authority.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-24EFA39FFA147AF2A209-R153-01","REQ-24EFA39FFA147AF2A209-R153-02"]
-test_ids: ["TEST-24EFA39FFA147AF2A209-440AC05233","TEST-24EFA39FFA147AF2A209-F00A41343C","TEST-24EFA39FFA147AF2A209-3F958F8C0E","TEST-24EFA39FFA147AF2A209-R153-01","TEST-24EFA39FFA147AF2A209-R153-02"]
+requirement_ids: ["REQ-24EFA39FFA147AF2A209-R153-01","REQ-24EFA39FFA147AF2A209-R153-02","REQ-24EFA39FFA147AF2A209-R193-01","REQ-24EFA39FFA147AF2A209-R196-01","REQ-24EFA39FFA147AF2A209-R197-01"]
+test_ids: ["TEST-24EFA39FFA147AF2A209-440AC05233","TEST-24EFA39FFA147AF2A209-F00A41343C","TEST-24EFA39FFA147AF2A209-3F958F8C0E","TEST-24EFA39FFA147AF2A209-R153-01","TEST-24EFA39FFA147AF2A209-R153-02","TEST-24EFA39FFA147AF2A209-R193-01","TEST-24EFA39FFA147AF2A209-R196-01","TEST-24EFA39FFA147AF2A209-R197-01"]
 referenced_requirement_ids: ["P033","P034","P035"]
 prior_document_sha256: "15693e030d3b118e0bcc39aa6ea7ca4c2d76fe380deb541e3612b6fdd0c97159"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "0cc7e58f19ed025b8de88693162fd6339eefe6590c2ce85fe59bc3021a0a7e64"
+prior_msds_document_sha256: "ed2680c52e7e1cf8db098dcbf9400cf9f43d21f1a7d12202753af482efb12a5f"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-24EFA39FFA147AF2A209-3F958F8C0E"],"verification":["TEST-24EFA39FFA147AF2A209-3F958F8C0E"]}}
-paired_requirement_tests: [{"requirement":"REQ-24EFA39FFA147AF2A209-R153-01","test":"TEST-24EFA39FFA147AF2A209-R153-01","status":"NotRun"},{"requirement":"REQ-24EFA39FFA147AF2A209-R153-02","test":"TEST-24EFA39FFA147AF2A209-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-24EFA39FFA147AF2A209-R153-01","test":"TEST-24EFA39FFA147AF2A209-R153-01","status":"NotRun"},{"requirement":"REQ-24EFA39FFA147AF2A209-R153-02","test":"TEST-24EFA39FFA147AF2A209-R153-02","status":"NotRun"},{"requirement":"REQ-24EFA39FFA147AF2A209-R193-01","test":"TEST-24EFA39FFA147AF2A209-R193-01","status":"NotRun"},{"requirement":"REQ-24EFA39FFA147AF2A209-R196-01","test":"TEST-24EFA39FFA147AF2A209-R196-01","status":"NotRun"},{"requirement":"REQ-24EFA39FFA147AF2A209-R197-01","test":"TEST-24EFA39FFA147AF2A209-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified P033–P035 document evolution, graph path, relationship integrity."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"public nested document carriers, document evolution and graph authority held."}
+approved_design_scopes: ["VERIFY-DOCUMENT_GRAPH_AUTHORITY: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/document_graph_authority.rs
@@ -205,3 +208,54 @@ No graph or document mutation authority from traversal test; each profile opt-in
 **Open before D4:** Graph profile exact supported traversal, independent complete adjacency oracle and actual registry/snapshot/resource tests NotRun.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Freeze exact document field IDs and graph endpoints under same catalog/read cut; independent fixture tracks both scopes. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [217-p033-document-schema-evolution.md](../../docs/implementation/217-p033-document-schema-evolution.md) · [218-p034-exact-multi-hop-paths.md](../../docs/implementation/218-p034-exact-multi-hop-paths.md) · [219-p035-relationship-integrity.md](../../docs/implementation/219-p035-relationship-integrity.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [421-r090-paired-interface-boundary-review.md](../../docs/implementation/421-r090-paired-interface-boundary-review.md) · [main.contract.md](../../examples/graph/src/main.contract.md) · [427-r096-negative-controls-and-acceptance.md](../../docs/implementation/427-r096-negative-controls-and-acceptance.md) · [430-r099-end-to-end-schedules-round-two.md](../../docs/implementation/430-r099-end-to-end-schedules-round-two.md).
+
+**REQ-24EFA39FFA147AF2A209-R193-01.** Schema rename MUST NOT replace persistent relationship identity or permit a denied endpoint.
+
+**TEST-24EFA39FFA147AF2A209-R193-01 (NotRun; verifies REQ-24EFA39FFA147AF2A209-R193-01).** Document D field id2 name x becomes y at epoch 8. Edge D→E keeps endpoint IDs; revoke E access before final read. Historical alias remains bound to original descriptor and no denied endpoint is exposed, with independent ID and path set oracle. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified P033–P035 document evolution, graph path, relationship integrity..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+MODEL-GRAPH1-path-pure on exact complete synthetic graph, no document mutations or relationship authorization. New independently proposed verification-only attachment: existing source tests/integration/document_graph_authority.rs as one private child module of crates/samueldb-model/src/graph/traversal.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector model-graph1-path-pure (default-off, no combined selectors). Path relative to declaring source directory ../../../../tests/integration/document_graph_authority.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-model/Cargo.toml.contract.md) · [traversal.contract.md](../../crates/samueldb-model/src/graph/traversal.contract.md).
+
+**REQ-24EFA39FFA147AF2A209-R196-01.** Exact simple directed path occurrences MUST preserve parallel edge identity and reject missing incidence, no path authority.
+
+**TEST-24EFA39FFA147AF2A209-R196-01 (NotRun; verifies REQ-24EFA39FFA147AF2A209-R196-01).** NotRun: Witness diamond A→B→D and A→C→D plus parallel e5 from B→D; depth [2,2] expected paths [e1,e3],[e1,e5],[e2,e4], no duplicate collapsing. Incorrect A,e1,B,e4,D incidence rejects. Independent adjacency oracle; no live graph read, no document authority. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** public nested document carriers, document evolution and graph authority held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/document_graph_authority.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-DOCUMENT_GRAPH_AUTHORITY. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-24EFA39FFA147AF2A209-R197-01.** Preserve exact approved role tests/integration/document_graph_authority.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-24EFA39FFA147AF2A209-R197-01 (NotRun; verifies REQ-24EFA39FFA147AF2A209-R197-01).** RV197-APPROVAL: compare exact tests/integration/document_graph_authority.contract.md membership and scope VERIFY-DOCUMENT_GRAPH_AUTHORITY with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

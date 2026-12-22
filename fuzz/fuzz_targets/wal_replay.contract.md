@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C58CE32FB43E89818187"
 title: "Rust contract: fuzz/fuzz_targets/wal_replay.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 151
+revision: 5
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "fuzz/fuzz_targets/wal_replay.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C58CE32FB43E89818187-813FFB0E44","REQ-C58CE32FB43E89818187-6D2BA34116","REQ-C58CE32FB43E89818187-R151-01","REQ-C58CE32FB43E89818187-R151-02"]
-test_ids: ["TEST-C58CE32FB43E89818187-A2E94225D0","TEST-C58CE32FB43E89818187-045C4D0ACB","TEST-C58CE32FB43E89818187-65BCA1FC25","TEST-C58CE32FB43E89818187-R151-01","TEST-C58CE32FB43E89818187-R151-02"]
+requirement_ids: ["REQ-C58CE32FB43E89818187-813FFB0E44","REQ-C58CE32FB43E89818187-6D2BA34116","REQ-C58CE32FB43E89818187-R151-01","REQ-C58CE32FB43E89818187-R151-02","REQ-C58CE32FB43E89818187-R193-01","REQ-C58CE32FB43E89818187-R197-01","REQ-C58CE32FB43E89818187-R198-01"]
+test_ids: ["TEST-C58CE32FB43E89818187-A2E94225D0","TEST-C58CE32FB43E89818187-045C4D0ACB","TEST-C58CE32FB43E89818187-65BCA1FC25","TEST-C58CE32FB43E89818187-R151-01","TEST-C58CE32FB43E89818187-R151-02","TEST-C58CE32FB43E89818187-R193-01","TEST-C58CE32FB43E89818187-R197-01","TEST-C58CE32FB43E89818187-R198-01"]
 referenced_requirement_ids: ["F02","F11","P099"]
 prior_document_sha256: "d125b9b33190e79de4b239b9ed844c6a39bd4cc42f92a8b2612fb2d6e0a0289b"
 source_revision: "Rev145"
-coverage_status: "R151 scoped semantic clarification; D4 review pending"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "099bc1f8eb951eaaccc792ce6428bac6fedf36efda858a65c1d817005f66fc22"
-paired_requirement_tests: [{"requirement":"REQ-C58CE32FB43E89818187-R151-01","test":"TEST-C58CE32FB43E89818187-R151-01","status":"NotRun"},{"requirement":"REQ-C58CE32FB43E89818187-R151-02","test":"TEST-C58CE32FB43E89818187-R151-02","status":"NotRun"}]
+prior_msds_document_sha256: "b977a3d9abe21f324b0a1b399d02081f43e4416736a172b279035728df35d21c"
+paired_requirement_tests: [{"requirement":"REQ-C58CE32FB43E89818187-R151-01","test":"TEST-C58CE32FB43E89818187-R151-01","status":"NotRun"},{"requirement":"REQ-C58CE32FB43E89818187-R151-02","test":"TEST-C58CE32FB43E89818187-R151-02","status":"NotRun"},{"requirement":"REQ-C58CE32FB43E89818187-R193-01","test":"TEST-C58CE32FB43E89818187-R193-01","status":"NotRun"},{"requirement":"REQ-C58CE32FB43E89818187-R197-01","test":"TEST-C58CE32FB43E89818187-R197-01","status":"NotRun"},{"requirement":"REQ-C58CE32FB43E89818187-R198-01","test":"TEST-C58CE32FB43E89818187-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified journal frame/replay profile with fixture codec and isolated fuzz host."}
+r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"F1 unsealed-versus-sealed history recovery classification and actual crash/replay/provider proof remain independently held; no WAL replay implementation implied."}
+approved_design_scopes: ["FUZZ-WAL-ID1-RECORD: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: fuzz/fuzz_targets/wal_replay.rs
@@ -206,3 +209,54 @@ No effect publication by fuzz target; recovery invokes permitted owner; provider
 **Open before D4:** Actual P-SAFE fuzz environment, byte-level corpus provenance and independent history oracle/coverage instrumentation remain NotRun.
 
 **Revision history:** R151 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and paths retained.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use only synthetic F1 history and an independent list of complete committed operations; parser tests cannot make live writes or declare recovery complete. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [F02.md](../../docs/implementation/features/F02.md) · [F11.md](../../docs/implementation/features/F11.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [416-r085-first-implementation-handoff.md](../../docs/implementation/416-r085-first-implementation-handoff.md) · [421-r090-paired-interface-boundary-review.md](../../docs/implementation/421-r090-paired-interface-boundary-review.md) · [crash_recovery.contract.md](../../tests/integration/crash_recovery.contract.md).
+
+**REQ-C58CE32FB43E89818187-R193-01.** An incomplete active tail MUST not produce a new replay decision or excuse required-prefix corruption.
+
+**TEST-C58CE32FB43E89818187-R193-01 (NotRun; verifies REQ-C58CE32FB43E89818187-R193-01).** Freeze one fully committed operation and one incomplete candidate. Truncate candidate at an owner-valid frame boundary then inside a frame; the oracle permits only the first committed operation. Corrupt first required frame separately; refuse recovery classification rather than skip it. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified journal frame/replay profile with fixture codec and isolated fuzz host..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+Test exact mode3 registered reservation F1 record decoder within existing WAL owner private role; no reader/writer opening or replay effect. Use independently frozen ID1-F record from Doc67 (163 bytes, SHA-256 e5e5f91fd53c04f2e3b770b3650e57b9e803cadf0f8104eac13b9a98b2446c54), originally WAL7 ordinal0, exact scoped IdentityReservationV1 for H1→H2 proposed ObjectID2. Freeze candidate format/ordinal context from admitted synthetic owner fixture, never fabricate provider barrier. Corpus original, all strict prefixes, added trailing octet, flipped recorded CRC-covered byte (retain stored CRC), wrong explicit mode2 request; owner checksum/shape checks apply before typed result. Detached structural evidence is not a durable barrier or replay operand. No alternate record scanning or live data. New private verification source proposal: exact fuzz/fuzz_targets/wal_replay.rs relative ../../../fuzz/fuzz_targets/wal_replay.rs to crates/samueldb-wal/src/record.rs as one private cfg(test)-only child under existing native d1c-id1 selected owner unit target. No standalone Cargo integration/fuzz target, dependency, production module, public export, changed previous ordinary graph or relocation. Preserve existing owner inline tests; exact independent future compiler path, owner role/feature closure, and P-SAFE unit graph must be confirmed; duplicate target or ordinary inclusion refuses. Existing fuzz package target matrix not expanded; this source is a private WAL unit child, not a new runtime or fuzz executable.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-wal/Cargo.toml.contract.md) · [record.contract.md](../../crates/samueldb-wal/src/record.contract.md) · [67-g2-durable-golden-vectors.md](../../docs/implementation/67-g2-durable-golden-vectors.md) · [65-wal-payload-and-chain-encoding.md](../../docs/implementation/65-wal-payload-and-chain-encoding.md) · [checksum.contract.md](../../crates/samueldb-encoding/src/checksum.contract.md).
+
+**REQ-C58CE32FB43E89818187-R197-01.** Selected record decoder MUST classify exact IdentityReservationV1 frame without producing terminal decision; incomplete or malformed record must never be salvaged as a shorter accepted prefix.
+
+**TEST-C58CE32FB43E89818187-R197-01 (NotRun; verifies REQ-C58CE32FB43E89818187-R197-01).** NotRun: independently frozen ID1-F ordinal0 exact reservation yields structural fields H2/ObjectID2, no Commit/Abort or changed frontier/epoch. Truncate any prefix (including last CRC byte) or append octet, fail exact single-frame acceptance; flip byte in covered payload while retaining CRC, mismatch. Old mode2 explicit selector refuses record, not fallback. Independent expected CRC32C over declared 16-byte prefix and exact payload, no durable marker. Budget stop before required inspection remains resource refusal. Track original input unchanged, private scratch disposal and zero replay/effect calls.
+
+**Design handoff disposition:** Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun.
+
+**Remaining gate:** F1 unsealed-versus-sealed history recovery classification and actual crash/replay/provider proof remain independently held; no WAL replay implementation implied..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion fuzz/fuzz_targets/wal_replay.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): FUZZ-WAL-ID1-RECORD. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-C58CE32FB43E89818187-R198-01.** Preserve exact approved role fuzz/fuzz_targets/wal_replay.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-C58CE32FB43E89818187-R198-01 (NotRun; verifies REQ-C58CE32FB43E89818187-R198-01).** RV198-APPROVAL: compare exact fuzz/fuzz_targets/wal_replay.contract.md membership and scope FUZZ-WAL-ID1-RECORD with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

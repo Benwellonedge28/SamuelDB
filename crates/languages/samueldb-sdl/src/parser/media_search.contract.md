@@ -3,8 +3,8 @@ document_id: "SDB-DOC-CD5F1362B2E845306468"
 title: "Contract: crates/languages/samueldb-sdl/src/parser/media_search.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-sdl/src/parser/media_search.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-CD5F1362B2E845306468-R153-01","REQ-CD5F1362B2E845306468-R153-02"]
-test_ids: ["TEST-CD5F1362B2E845306468-BED7DE933A","TEST-CD5F1362B2E845306468-F64E85B391","TEST-CD5F1362B2E845306468-R153-01","TEST-CD5F1362B2E845306468-R153-02"]
+requirement_ids: ["REQ-CD5F1362B2E845306468-R153-01","REQ-CD5F1362B2E845306468-R153-02","REQ-CD5F1362B2E845306468-R193-01","REQ-CD5F1362B2E845306468-R195-01","REQ-CD5F1362B2E845306468-R196-01"]
+test_ids: ["TEST-CD5F1362B2E845306468-BED7DE933A","TEST-CD5F1362B2E845306468-F64E85B391","TEST-CD5F1362B2E845306468-R153-01","TEST-CD5F1362B2E845306468-R153-02","TEST-CD5F1362B2E845306468-R193-01","TEST-CD5F1362B2E845306468-R195-01","TEST-CD5F1362B2E845306468-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "8ac00919090e7675739bf657b3168eebe618a24d653261311c1bcc35b36a7225"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "aa158721c1495581ae87b3ac35e6ac73f72c107d34094486d48599211e0530dc"
+prior_msds_document_sha256: "019a7db614cdad670134d7ea05c2522e7c8805ba6b6928aa3721ad67e1ada347"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-CD5F1362B2E845306468-F64E85B391"],"verification":["TEST-CD5F1362B2E845306468-F64E85B391"]}}
-paired_requirement_tests: [{"requirement":"REQ-CD5F1362B2E845306468-R153-01","test":"TEST-CD5F1362B2E845306468-R153-01","status":"NotRun"},{"requirement":"REQ-CD5F1362B2E845306468-R153-02","test":"TEST-CD5F1362B2E845306468-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-CD5F1362B2E845306468-R153-01","test":"TEST-CD5F1362B2E845306468-R153-01","status":"NotRun"},{"requirement":"REQ-CD5F1362B2E845306468-R153-02","test":"TEST-CD5F1362B2E845306468-R153-02","status":"NotRun"},{"requirement":"REQ-CD5F1362B2E845306468-R193-01","test":"TEST-CD5F1362B2E845306468-R193-01","status":"NotRun"},{"requirement":"REQ-CD5F1362B2E845306468-R195-01","test":"TEST-CD5F1362B2E845306468-R195-01","status":"NotRun"},{"requirement":"REQ-CD5F1362B2E845306468-R196-01","test":"TEST-CD5F1362B2E845306468-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"MEDIAQ1 exact fusion and full policy-qualified lane selection"}
+r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
+approved_design_scopes: ["SDL-MEDIAQ1-syntax: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/languages/samueldb-sdl/src/parser/media_search.rs
@@ -203,3 +206,56 @@ Restricted to the existing sdl owner contract and its selected admitted profile;
 **Open before D4:** Actual Safe Rust implementation, qualified build and execution evidence remain unavailable; no new public type or ABI is selected.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Track every lane occurrence, rejecting repeats before final AST creation; parameter tokens remain lexical references until binder checks exact domain. Unknown lane may not be omitted. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [164-sdl-mediaq1-exact-cross-modal-search.md](../../../../../docs/implementation/164-sdl-mediaq1-exact-cross-modal-search.md) · [166-mediaq1-policy-publication-and-compatibility.md](../../../../../docs/implementation/166-mediaq1-policy-publication-and-compatibility.md) · [52-safe-rust-and-contract-governance.md](../../../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../../../../docs/implementation/417-r086-optional-profile-implementation-handoff.md).
+
+**REQ-CD5F1362B2E845306468-R193-01.** Track every lane occurrence, rejecting repeats before final AST creation; parameter tokens remain lexical references until binder checks exact domain; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-CD5F1362B2E845306468-R193-01 (NotRun; verifies REQ-CD5F1362B2E845306468-R193-01).** A qualified search with a repeated lane and otherwise valid suffix yields one syntax failure and no partial search.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** MEDIAQ1 exact fusion and full policy-qualified lane selection.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+SDL-MEDIAQ1-syntax: Standalone positive inert library subcell, not a database capability. Consume explicit edition 0.1 + chosen named syntax-profile selector and one exact UTF-8 source under admitted parse/source/output/work budget. Use existing one SDL lexer/parser; accept ASCII whitespace, case folding of keywords/bare identifiers and exact doubled delimiter quoted tokens per Doc106; parameter names case-sensitive. Validate grammar and EOF, hold candidate privately until complete; no fallback to another grammar or partial prefix. Use typed discriminated syntax records, original byte spans and lexical parameter occurrences; lower to one neutral unbound request under existing language-api owner; no model values/host typed arguments bound by syntax, no descriptor, provider, policy, receipt, cursor or result authority. AST/neutral output preserves lexical kind, explicit optionality and source provenance. Separate source/token/AST/output backing and charged caller scope; checked/fallible storage, no partial output when resource/cancel/refusal; no semantic count limit. Actual selected syntax-only crate graph, source code and fixtures remain NotRun. Retain exact collection, canonical text-before-vector lane occurrence sequence and each distinct parameter slot, exact TOP and RETURN REVISIONS. At least one lane, no repeated lanes, auto-inference, unsupported selector, cross-scope source or approximate mode. Lane semantics and fusion remain downstream. Role-specific: Own selected grammar parse and EOF sealing; lower through existing shared role.
+
+Specific parser observation: return only this profile’s sealed syntax candidate after the terminal token/EOF. Verify each grammar-specific atom and original UTF-8 byte span before lowering; no typed binding performed here.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [164-sdl-mediaq1-exact-cross-modal-search.md](../../../../../docs/implementation/164-sdl-mediaq1-exact-cross-modal-search.md) · [106-sdl0-grammar-and-type-rules.md](../../../../../docs/implementation/106-sdl0-grammar-and-type-rules.md) · [105-sdl-foundation-and-workspace.md](../../../../../docs/implementation/105-sdl-foundation-and-workspace.md) · [107-sdl-universal-ir-and-authority.md](../../../../../docs/implementation/107-sdl-universal-ir-and-authority.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../samueldb-language-api/Cargo.toml.contract.md) · [media_search.contract.md](../../../samueldb-language-api/src/surface/media_search.contract.md).
+
+**REQ-CD5F1362B2E845306468-R195-01.** This role MUST produce only the complete profile-specific syntax/neutral artifact, preserving all explicit fields and independent refusal cases.
+
+**TEST-CD5F1362B2E845306468-R195-01 (NotRun; verifies REQ-CD5F1362B2E845306468-R195-01).** Parser media_search: Positive parse SEARCH MEDIA corpus VECTOR NEAREST TO $q TOP 0 RETURN REVISIONS; verify the complete neutral discriminant, ordered fields/roles/tagged atoms and full EOF provenance. Independent example SEARCH MEDIA corpus TEXT MATCH $text VECTOR NEAREST TO $vector TOP 2 RETURN REVISIONS; negative SEARCH MEDIA corpus TOP 2 RETURN REVISIONS; append another statement to positive and require no neutral result or effect. Same positive with insufficient final neutral-buffer grant yields refusal and no partial output. NotRun. Capture exactly one selected parser dispatch, original token extent/spans and complete syntax node discriminant on the positive case; illegal suffix produces zero sealed nodes.
+
+**Design handoff disposition:** Narrow positive design candidate pending explicit scope approval; no runtime activation.
+
+**Remaining gate:** Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/languages/samueldb-sdl/src/parser/media_search.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): SDL-MEDIAQ1-syntax. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [sdl.md](../../../../../docs/implementation/crates/sdl.md) · [343-r050-file-contract-readiness-gate.md](../../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-CD5F1362B2E845306468-R196-01.** Preserve exact approved role crates/languages/samueldb-sdl/src/parser/media_search.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-CD5F1362B2E845306468-R196-01 (NotRun; verifies REQ-CD5F1362B2E845306468-R196-01).** RV196-APPROVAL: compare exact crates/languages/samueldb-sdl/src/parser/media_search.contract.md membership and scope SDL-MEDIAQ1-syntax with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-68555148D57D9DF79BD5"
 title: "Contract: crates/languages/samueldb-sdl/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 169
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-sdl/src/lib.rs"
@@ -15,17 +15,19 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-68555148D57D9DF79BD5-51038F76EB","REQ-68555148D57D9DF79BD5-R153-01","REQ-68555148D57D9DF79BD5-R153-02","REQ-68555148D57D9DF79BD5-R168-01","REQ-68555148D57D9DF79BD5-R169-01"]
-test_ids: ["TEST-68555148D57D9DF79BD5-0021C35443","TEST-68555148D57D9DF79BD5-25F34F3EB6","TEST-68555148D57D9DF79BD5-78BE544D20","TEST-68555148D57D9DF79BD5-R153-01","TEST-68555148D57D9DF79BD5-R153-02","TEST-68555148D57D9DF79BD5-R168-01","TEST-68555148D57D9DF79BD5-R169-01"]
+requirement_ids: ["REQ-68555148D57D9DF79BD5-51038F76EB","REQ-68555148D57D9DF79BD5-R153-01","REQ-68555148D57D9DF79BD5-R153-02","REQ-68555148D57D9DF79BD5-R168-01","REQ-68555148D57D9DF79BD5-R169-01","REQ-68555148D57D9DF79BD5-R194-01","REQ-68555148D57D9DF79BD5-R197-01"]
+test_ids: ["TEST-68555148D57D9DF79BD5-0021C35443","TEST-68555148D57D9DF79BD5-25F34F3EB6","TEST-68555148D57D9DF79BD5-78BE544D20","TEST-68555148D57D9DF79BD5-R153-01","TEST-68555148D57D9DF79BD5-R153-02","TEST-68555148D57D9DF79BD5-R168-01","TEST-68555148D57D9DF79BD5-R169-01","TEST-68555148D57D9DF79BD5-R194-01","TEST-68555148D57D9DF79BD5-R197-01"]
 referenced_requirement_ids: ["P059"]
 prior_document_sha256: "4d298a953b3cc56961e48bc4a70a79110ca56108f240954f077e22060607fe5a"
 source_revision: "Rev145"
-coverage_status: "R169 SDL-Q0 scoped handoff and independent SQL-J1 boundaries; actual runtime NotRun"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "d8b92181e328a7ca0791abe33e00fb517e842cdc28e030a82312f4f86201e065"
+prior_msds_document_sha256: "f4c0e2372850ebd4d830b2e14552bbfa3c6ac6604614ccffe8b63db6fd9c07d9"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-68555148D57D9DF79BD5-51038F76EB","TEST-68555148D57D9DF79BD5-0021C35443"],"dependency":["TEST-68555148D57D9DF79BD5-78BE544D20"],"verification":["TEST-68555148D57D9DF79BD5-78BE544D20"]}}
-paired_requirement_tests: [{"requirement":"REQ-68555148D57D9DF79BD5-R153-01","test":"TEST-68555148D57D9DF79BD5-R153-01","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R153-02","test":"TEST-68555148D57D9DF79BD5-R153-02","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R168-01","test":"TEST-68555148D57D9DF79BD5-R168-01","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R169-01","test":"TEST-68555148D57D9DF79BD5-R169-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-68555148D57D9DF79BD5-R153-01","test":"TEST-68555148D57D9DF79BD5-R153-01","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R153-02","test":"TEST-68555148D57D9DF79BD5-R153-02","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R168-01","test":"TEST-68555148D57D9DF79BD5-R168-01","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R169-01","test":"TEST-68555148D57D9DF79BD5-R169-01","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R194-01","test":"TEST-68555148D57D9DF79BD5-R194-01","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R197-01","test":"TEST-68555148D57D9DF79BD5-R197-01","status":"NotRun"}]
+r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only."}
 ---
 
 # Contract: crates/languages/samueldb-sdl/src/lib.rs
@@ -236,3 +238,37 @@ Controlling design references: [105-sdl-foundation-and-workspace.md](../../../..
 **TEST-68555148D57D9DF79BD5-R169-01 (NotRun; verifies REQ-68555148D57D9DF79BD5-R169-01).** NotRun: Select narrow profile and submit graph READ or write request; unsupported and no declaration/callback into graph/write modules. Validate named nine paths, not generic all-features collection.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 194 — Scoped design closure
+
+Select inert K1 parse/lower entry explicitly; shared source roles do not enable formatter or other frontend capability.
+
+Controlling design references: [sdl.md](../../../../docs/implementation/crates/sdl.md) · [138-sdl-k1-exact-key-value-lookup.md](../../../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [key_lookup.contract.md](parser/key_lookup.contract.md) · [lookup.contract.md](../../samueldb-language-api/src/surface/lookup.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md).
+
+**REQ-68555148D57D9DF79BD5-R194-01.** The selected K1 role MUST enforce the stated boundary without authorizing wider execution or duplicate owner release.
+
+**TEST-68555148D57D9DF79BD5-R194-01 (NotRun; verifies REQ-68555148D57D9DF79BD5-R194-01).** FROM under K1-only entry unavailable without fallback; no provider access.
+
+**Design handoff disposition:** SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure.
+
+**Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+Expose private parser-only entry inside selected unit profile; no public procedure reexport or language registration. Existing approved façade unchanged. Scope only sdl-proc0-syntax; see existing P052 grammar and exact manifest candidate. No actual source or graph activation.
+
+Controlling design references: [sdl.md](../../../../docs/implementation/crates/sdl.md) · [Cargo.toml.contract.md](../../../../Cargo.toml.contract.md) · [BUILD.md](../../../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [sdl_bounded_procedure.contract.md](../../../../tests/integration/sdl_bounded_procedure.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [207-p052-bounded-sdl-pure-procedures.md](../../../../docs/implementation/207-p052-bounded-sdl-pure-procedures.md).
+
+**REQ-68555148D57D9DF79BD5-R197-01.** SDL root MUST keep private ProcedureFixtureSyntax inaccessible from ordinary public façade.
+
+**TEST-68555148D57D9DF79BD5-R197-01 (NotRun; verifies REQ-68555148D57D9DF79BD5-R197-01).** NotRun: selected private unit test invokes grammar; public import of ProcedureFixtureSyntax absent in all ordinary profile surfaces.
+
+**Design handoff disposition:** Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun.
+
+**Remaining gate:** Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

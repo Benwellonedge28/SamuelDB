@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D84309DEA39D6B492B33"
 title: "C1: two-slot durable subscription acknowledgement"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/129-c1-checkpoint-format-and-publication"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: []
+requirement_ids: ["REQ-D84309DEA39D6B492B33-R195-01"]
+test_ids: ["TEST-D84309DEA39D6B492B33-R195-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "551fd24ab0c648f56c5fb5fc7973f1cddbaaf5b2f4e4198df2ca56308aab49bf"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "9319787e99b0090168fe8c0eb4878e321a1d304e837b4bd10a3f195b38e17664"
+prior_msds_document_sha256: "d3b93e1a5773e077e3691b2a8aa5b8fccceb53d02f236e3686318f5998849ffb"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
+paired_requirement_tests: [{"requirement":"REQ-D84309DEA39D6B492B33-R195-01","test":"TEST-D84309DEA39D6B492B33-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 ---
 
 # C1: two-slot durable subscription acknowledgement
@@ -121,3 +123,31 @@ Open evidence-location review: interface, requirements, dependency, failure, ver
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+### Proposed C1-STRUCT0: Single-slot, read-only exact C1 fixed-record structural codec (no C1 slot authority)
+DecodeC1Structural accepts an immutable caller-held byte slice, expected fixture Scope (StoreID,TenantID,SubscriptionID,definition D32,base D32,catalog and policy epochs, initial B1 position), expected slot A/B, and current Resource work grant. Return fixed copied C1 record fields or native typed failure. No file access, allocation proportional to length, signature, hash/root derivation, archive read or durable selection. Charge extent inspection, reject exact length ≠260 (InvalidValue), then charge all 260 inspected bytes before read; validate magic SDBCDA01, 1.0 edition (other version Unsupported), slot/status/cut/reserved domain, slot name and generation parity, fields, CRC, then expected fixture scope. Field widths/offsets/LE exactly existing table. Generation 0 must be active base in A; any base cut has zero extent[32], writer[16], file u64, ordinal u64, BatchID[32]; base position equals typed expected B1 position, including nonzero. Commit cut must have nonzero extent digest; preserve exact supplied writer,file,ordinal,position,BatchID without introducing other sentinel interpretations; actual verified H1 proof not examined. SubscriptionID nonzero. For scope expected mismatch return Denied only after structural record valid, redacted. Unknown edition comes after magic, before other field interpretation. Use CRC32C reflected 0x82F63B78, init 0xffffffff, per input byte xor and 8 rounds right shift xor polynomial iff low bit was 1, final xor 0xffffffff; stored LE at 256..260. Charge each byte inspection once plus 2048 CRC bit-step units before loop; no hidden SHA, provider or external crypto. Fixed stack decoded field record, no live subscription/auth or winning-slot semantics. Validate generation 1+ retired/base variant only structurally; do not certify predecessor semantics. A separate deterministic EncodeFixtureC1 accepts same closed typed structure, checks exactly same shape/scope constraints, derives CRC32C, returns 260-byte array on success; write locally fixed array only, no output until complete; no actual provider. Include exact expected scope as input and reuse one shared validation rule, not distinct acceptance logic. Encoder uses fixed checked work grant for 260 bytes written and 2048 CRC bit steps; charge before touching private array. Fixed-format external limits not semantic limits on database history. No durable_checkpoint or cursor role selected.
+
+### Selected roles and dependency closure
+The proposed selector c1-struct0-reference is default off; exact selected cdc roles: lib.rs, checkpoint_format.rs. Normal direct edges cdc→Resource and cdc→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 17 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun.
+
+### Independent fixture acceptance
+C1S-01: base generation 0 slot A, StoreID=16 bytes 0x11,TenantID=0x22 repeated,SubscriptionID=0x33 repeated, definition D32=0x44 repeated, base D32=0x55 repeated, extent/writer/file/ordinal/BatchID zero, B1 position 41, catalog 7, policy 9. Expected exact 260 bytes, CRC32C as independently computed below; roundtrip preserves 41 and nonzero epochs. C1S-02: set base ordinal 1 and recompute CRC; invalid structural variant. C1S-03: commit cut g7 in B with extent D32=0x66 repeated, writer 0x77 repeated,file5,ordinal3,position49,batch 0x88 repeated, other scope as fixture; structural pass only. Same g7 in A with recomputed CRC invalid. C1S-04: wrong scope valid bytes -> Denied, no fields exposed. C1S-05: truncate or append one byte, corrupt CRC, or foreign version; distinct reached failures. Read header unavailable grant refuses without inner validity. C1S-06: compare CRC32C("123456789")=0xe3069283 and exact byte fixture CRC. No active checkpoint, no slot selection, receipt, retention release or persistence.
+
+No authority is transferred by this model. A positive fixture output is a deterministic expected observation or candidate transition; actual owner permission, custody, publication or proof must be independently acquired in the broader profile, not constructed from supplied booleans or hashes. Applicability limited to this selected fixture graph. Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded.
+
+Independent documentary CRC vectors: C1S-01 fixture CRC32C 0x83c7831a stored octets 1a83c783, SHA-256 9857fbd81a2ee44af8dbfed11e6004df2feacf4f821614fc3566ee3a38101280; C1S-03 CRC32C 0x5f043f14 stored octets 143f045f, SHA-256 b7dfe7520174356287d7adb9f2169c1d8326fd2141f672af689b4435f8fa9c76. These calculations checked in Python, runtime NotRun.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [cdc.md](crates/cdc.md) · [Cargo.toml.contract.md](../../crates/samueldb-cdc/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-cdc/src/lib.contract.md) · [checkpoint_format.contract.md](../../crates/samueldb-cdc/src/checkpoint_format.contract.md) · [20-format-and-wire-registries.md](20-format-and-wire-registries.md) · [128-sdl-stream2-restart-resume.md](128-sdl-stream2-restart-resume.md) · [89-d1c-safe-provider-and-fencing.md](89-d1c-safe-provider-and-fencing.md) · [admission.contract.md](../../crates/samueldb-resource/src/admission.contract.md) · [reservation.contract.md](../../crates/samueldb-resource/src/reservation.contract.md) · [error_code.contract.md](../../crates/samueldb-error/src/error_code.contract.md).
+
+**REQ-D84309DEA39D6B492B33-R195-01.** C1-STRUCT0 MUST implement precisely the selected bounded reference algorithm and preserve the separation from actual live authorities.
+
+**TEST-D84309DEA39D6B492B33-R195-01 (NotRun; verifies REQ-D84309DEA39D6B492B33-R195-01).** C1-STRUCT0: all independent fixture vectors defined above must match expected outputs and negative controls, with no forbidden owner/provider invocation.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

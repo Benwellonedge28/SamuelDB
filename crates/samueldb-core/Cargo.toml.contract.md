@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A5DB309D1B6B5B76B446"
 title: "Build contract: crates/samueldb-core/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 166
+revision: 6
+package_revision: 194
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-core/Cargo.toml"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "owner crate"
 dependencies: ["error","resource","registry"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-A5DB309D1B6B5B76B446-074848E0F6","REQ-A5DB309D1B6B5B76B446-2649C12C29","REQ-A5DB309D1B6B5B76B446-39988937F7","REQ-A5DB309D1B6B5B76B446-BBFC16FDE3","REQ-A5DB309D1B6B5B76B446-8BDBFFB283","REQ-A5DB309D1B6B5B76B446-5831A23246","REQ-A5DB309D1B6B5B76B446-FA19F47C71","REQ-A5DB309D1B6B5B76B446-R149-01","REQ-A5DB309D1B6B5B76B446-R149-02","REQ-A5DB309D1B6B5B76B446-R160-01","REQ-A5DB309D1B6B5B76B446-R166-01"]
-test_ids: ["TEST-A5DB309D1B6B5B76B446-9A8163E88B","TEST-A5DB309D1B6B5B76B446-R149-01","TEST-A5DB309D1B6B5B76B446-R149-02","TEST-A5DB309D1B6B5B76B446-R160-01","TEST-A5DB309D1B6B5B76B446-R166-01"]
+requirement_ids: ["REQ-A5DB309D1B6B5B76B446-074848E0F6","REQ-A5DB309D1B6B5B76B446-2649C12C29","REQ-A5DB309D1B6B5B76B446-39988937F7","REQ-A5DB309D1B6B5B76B446-BBFC16FDE3","REQ-A5DB309D1B6B5B76B446-8BDBFFB283","REQ-A5DB309D1B6B5B76B446-5831A23246","REQ-A5DB309D1B6B5B76B446-FA19F47C71","REQ-A5DB309D1B6B5B76B446-R149-01","REQ-A5DB309D1B6B5B76B446-R149-02","REQ-A5DB309D1B6B5B76B446-R160-01","REQ-A5DB309D1B6B5B76B446-R166-01","REQ-A5DB309D1B6B5B76B446-R194-01"]
+test_ids: ["TEST-A5DB309D1B6B5B76B446-9A8163E88B","TEST-A5DB309D1B6B5B76B446-R149-01","TEST-A5DB309D1B6B5B76B446-R149-02","TEST-A5DB309D1B6B5B76B446-R160-01","TEST-A5DB309D1B6B5B76B446-R166-01","TEST-A5DB309D1B6B5B76B446-R194-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "64fac8affc22578e9b4449ab33165ac117e84f82f8eaf24097e326548f5fae4a"
 source_revision: "Rev145"
-coverage_status: "R166 architecture and owner evidence reconciliation; scoped dispositions in register"
+coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "8c6056f5a654c37c8969a16349ab8c777013dbe78e6923d019fab0ea650c9d5f"
-paired_requirement_tests: [{"requirement":"REQ-A5DB309D1B6B5B76B446-R149-01","test":"TEST-A5DB309D1B6B5B76B446-R149-01","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R149-02","test":"TEST-A5DB309D1B6B5B76B446-R149-02","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R160-01","test":"TEST-A5DB309D1B6B5B76B446-R160-01","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R166-01","test":"TEST-A5DB309D1B6B5B76B446-R166-01","status":"NotRun"}]
+prior_msds_document_sha256: "358fbf6228b738862067e4856551d14b899ea927ace123f0453f2b014d0a69f9"
+paired_requirement_tests: [{"requirement":"REQ-A5DB309D1B6B5B76B446-R149-01","test":"TEST-A5DB309D1B6B5B76B446-R149-01","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R149-02","test":"TEST-A5DB309D1B6B5B76B446-R149-02","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R160-01","test":"TEST-A5DB309D1B6B5B76B446-R160-01","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R166-01","test":"TEST-A5DB309D1B6B5B76B446-R166-01","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R194-01","test":"TEST-A5DB309D1B6B5B76B446-R194-01","status":"NotRun"}]
+r194_review: {"disposition":"SDL-K1 local scoped design candidate; existing G1-V paths remain unchanged","remaining_gate":"Owner approval of complete separate SDL-K1-local design scope; actual implementation, resolved build graph and runtime remain NotRun."}
 ---
 
 # Ownership
@@ -196,3 +197,20 @@ Controlling design references: [database.contract.md](src/database.contract.md) 
 **TEST-A5DB309D1B6B5B76B446-R166-01 (NotRun; verifies REQ-A5DB309D1B6B5B76B446-R166-01).** NotRun: Build graph test selects Core Q0 extension alone with existing G1-V and three direct owners; inject hidden Core→Transaction feature edge, reject.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 194 — Scoped design closure
+
+Proposed default-off k1-read-extension selects existing Core q0-read-extension owner gate behavior plus the private PointAttempt discriminant in existing database.rs; no new module, normal edge, dev/build/proc-macro target or external dependency. Exact normal dependencies stay error/resource/registry as in the approved G1-V graph. It is not a selector for Q0 query execution, SQL, broader SDL, durable, network, or historic reads. A separate host composition must forward the exact Transaction and Query counterpart selectors; partial selection cannot expose an eligible point result. Actual compiled graph, toolchain lock and host qualification remain separate, not inferred.
+
+Controlling design references: [core.md](../../docs/implementation/crates/core.md) · [138-sdl-k1-exact-key-value-lookup.md](../../docs/implementation/138-sdl-k1-exact-key-value-lookup.md) · [database.contract.md](src/database.contract.md) · [Cargo.toml.contract.md](../samueldb-transaction/Cargo.toml.contract.md).
+
+**REQ-A5DB309D1B6B5B76B446-R194-01.** Core k1-read-extension MUST add only the approved candidate discriminant/entry to its existing generic owner module and not import Query or any parser or provider.
+
+**TEST-A5DB309D1B6B5B76B446-R194-01 (NotRun; verifies REQ-A5DB309D1B6B5B76B446-R194-01).** K1-B1: graph review of core default and q0-read-extension retains previous unit sets. Proposed k1-read-extension includes no additional source, package edge or automatic parser; a manifest with direct Core→Query fails admission.
+
+**Design handoff disposition:** SDL-K1 local scoped design candidate; existing G1-V paths remain unchanged.
+
+**Remaining gate:** Owner approval of complete separate SDL-K1-local design scope; actual implementation, resolved build graph and runtime remain NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.

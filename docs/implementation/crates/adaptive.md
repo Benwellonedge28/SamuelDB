@@ -3,8 +3,8 @@ document_id: "SDB-DOC-5CA8930ADAF04F4938F9"
 title: "Implementation contract: samueldb-adaptive"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 4
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "adaptive"
@@ -15,17 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["query","storage-api","governance","observability","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-5CA8930ADAF04F4938F9-R154-01","REQ-5CA8930ADAF04F4938F9-R154-02"]
-test_ids: ["TEST-5CA8930ADAF04F4938F9-EFF5EF978D","TEST-5CA8930ADAF04F4938F9-R154-01","TEST-5CA8930ADAF04F4938F9-R154-02"]
+requirement_ids: ["REQ-5CA8930ADAF04F4938F9-R154-01","REQ-5CA8930ADAF04F4938F9-R154-02","REQ-5CA8930ADAF04F4938F9-R195-01"]
+test_ids: ["TEST-5CA8930ADAF04F4938F9-EFF5EF978D","TEST-5CA8930ADAF04F4938F9-R154-01","TEST-5CA8930ADAF04F4938F9-R154-02","TEST-5CA8930ADAF04F4938F9-R195-01"]
 referenced_requirement_ids: ["F52"]
 prior_document_sha256: "c05c266873b75e4b478de46fcc9be63e6b610c084e90aec2fb2332dc5ac6a57f"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "211b478a150419d688f6fe05c3543d4010b99d075f419711e786615b711443ea"
+prior_msds_document_sha256: "9270140bec714110195c71a266ef5ac8972bd4041afd9f26468dc30a25482e16"
 coverage_review: {"role":"crate-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["TEST-5CA8930ADAF04F4938F9-EFF5EF978D"],"dependency":["TEST-5CA8930ADAF04F4938F9-EFF5EF978D"],"failure":["TEST-5CA8930ADAF04F4938F9-EFF5EF978D"],"verification":["TEST-5CA8930ADAF04F4938F9-EFF5EF978D"]}}
-paired_requirement_tests: [{"requirement":"REQ-5CA8930ADAF04F4938F9-R154-01","test":"TEST-5CA8930ADAF04F4938F9-R154-01","status":"NotRun"},{"requirement":"REQ-5CA8930ADAF04F4938F9-R154-02","test":"TEST-5CA8930ADAF04F4938F9-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-5CA8930ADAF04F4938F9-R154-01","test":"TEST-5CA8930ADAF04F4938F9-R154-01","status":"NotRun"},{"requirement":"REQ-5CA8930ADAF04F4938F9-R154-02","test":"TEST-5CA8930ADAF04F4938F9-R154-02","status":"NotRun"},{"requirement":"REQ-5CA8930ADAF04F4938F9-R195-01","test":"TEST-5CA8930ADAF04F4938F9-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"D4 candidate bounded read-only advisory-local scope; owner approval pending","remaining_gate":"Owner approval of ADVISORY-LOCAL1 exact local synthetic scope. Actual providers, durable telemetry, auth and action/rollback execution require independent owner qualifications; actual graph and Rust acceptance NotRun."}
 ---
 
 # Implementation contract: samueldb-adaptive
@@ -178,3 +179,22 @@ Optional adaptive crate; no first-build requirement. Existing profile and author
 **Open before D4:** Execute the specific paired fixtures under the named profile and retain independently verified owner/source evidence. Existing runtime acceptance and qualification remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+ADVISORY-LOCAL1 coherent first local advisory: all 15 actual existing source roles with independently specified real operations for observation sealing, workload, forecast, anomaly episodes, privacy policy, advisory construction, removal/cache/compression/tier/partition advice, canary eligibility, rollback eligibility and composition. No invented live operational effects. **ADVISORY-LOCAL1** — first bounded read-only synthetic cohort advisory, proposed default-off selector adaptive-local1. Inputs are complete immutable synthetic evidence fixtures supplied through admitted local caller, not live telemetry, query, storage, governance, registry or authorization provider jobs. Exact scope witness = (fixture source identity, tenant/purpose, metric and unit identities, profile, catalog/policy/topology/meter epochs, window/owner generation); use full identity equality, not display names. Fixture proof is non-authorizing and never substitutes for actual live owner authority. All decision inputs include original current RequestGrant, admitted purpose/current policy snapshot and immutable expected evidence set. Authority/scope/profile/current grant and stop before private inspection, no authority lookup by identifier. Input IDs fixed 16-byte opaque fixture coordinates, generation/window ordinals checked u64 in this synthetic source (exhaustion refuses, no wrap or production identity assignment). Observed count/byte/time metric values u64 only in this local typed meter representation, no imposed business or logical data size cap; source can refuse if actual measurement exceeds representation. Aggregate counts and metric sums checked u128; for this x86_64 target finite input extent is native usize, convert to u64 after proof; product of two u64 fits u128. Signed differences use i128 when both u64; aggregate signed differences only when checked. For exact ratios use (u64 numerator,u64 positive denominator), compare cross products in u128; if terms require larger representation in this cell, return ResourceExhausted or unqualified measurement, never float/truncate. No Numeric edge. Intermediate work/allocations separately charged before use; immutable borrowed inputs, explicit fallible owned copies measured backing with original RetainedTicket and ChargedBuffer; no infallible allocating Clone. Deterministic serial order by predeclared ordinal or exact fixture identity comparison. Retire partial state and settle tickets before refund; final whole advisory result rechecks granted scope/stop, no hidden callback/effect. Private output disposition classes: incomplete evidence (not false), scoped denied/unsupported via existing G1vError semantics, qualified recommendation/measurement/eligibility, never activation. Public registry, persistence, durable episodes, signed receipt, actual trial execution or rollback outside. No external wire format or private data disclosure. Synthetic fixture only.
+
+Exact selected software graph: existing Adaptive lib.rs + all 14 listed existing source roles anomaly, cache_advisor, compression_advisor, controllers, index_advisor, intelligence, observation, partition_advisor, policy, prediction, recommendation, rollback, storage_advisor, workload. Adaptive direct normal edges Resource and Error (both g1-v defaults off); Resource→Error; Error→none. No other allowed ceiling edge selected, dev/build/proc-macro/external none. Existing native x86_64-unknown-linux-gnu edition2021 lib target, private same-module unit fixtures, no new source path or actual manifest. Resource g1-v roles accounting, admission, backpressure (synchronous complete-page only), budget, estimate, lib, reservation, usage; Error g1-v roles diagnostic, error, error_category, error_code, error_context, lib, result; 15+8+7=30 exact roles. No live adapter, owner-action dispatch or consumer needed by this local design.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [adaptive.md](adaptive.md) · [Cargo.toml.contract.md](../../../crates/samueldb-adaptive/Cargo.toml.contract.md) · [326-r048-adaptive-contract.md](../326-r048-adaptive-contract.md) · [401-r059-adaptive-implementation-handoff.md](../401-r059-adaptive-implementation-handoff.md) · [reservation.contract.md](../../../crates/samueldb-resource/src/reservation.contract.md) · [error_code.contract.md](../../../crates/samueldb-error/src/error_code.contract.md) · [anomaly.contract.md](../../../crates/samueldb-adaptive/src/anomaly.contract.md) · [cache_advisor.contract.md](../../../crates/samueldb-adaptive/src/cache_advisor.contract.md) · [compression_advisor.contract.md](../../../crates/samueldb-adaptive/src/compression_advisor.contract.md) · [controllers.contract.md](../../../crates/samueldb-adaptive/src/controllers.contract.md) · [index_advisor.contract.md](../../../crates/samueldb-adaptive/src/index_advisor.contract.md) · [intelligence.contract.md](../../../crates/samueldb-adaptive/src/intelligence.contract.md) · [lib.contract.md](../../../crates/samueldb-adaptive/src/lib.contract.md) · [observation.contract.md](../../../crates/samueldb-adaptive/src/observation.contract.md) · [partition_advisor.contract.md](../../../crates/samueldb-adaptive/src/partition_advisor.contract.md) · [policy.contract.md](../../../crates/samueldb-adaptive/src/policy.contract.md) · [prediction.contract.md](../../../crates/samueldb-adaptive/src/prediction.contract.md) · [recommendation.contract.md](../../../crates/samueldb-adaptive/src/recommendation.contract.md) · [rollback.contract.md](../../../crates/samueldb-adaptive/src/rollback.contract.md) · [storage_advisor.contract.md](../../../crates/samueldb-adaptive/src/storage_advisor.contract.md) · [workload.contract.md](../../../crates/samueldb-adaptive/src/workload.contract.md).
+
+**REQ-5CA8930ADAF04F4938F9-R195-01.** One selected advisory fixture graph MUST implement all listed source-local typed transforms without provider actions or authority escalation.
+
+**TEST-5CA8930ADAF04F4938F9-R195-01 (NotRun; verifies REQ-5CA8930ADAF04F4938F9-R195-01).** AL01–15 independently test local behavior and exact 30-role closed graph; no source or provider run claimed.
+
+**Design handoff disposition:** D4 candidate bounded read-only advisory-local scope; owner approval pending.
+
+**Remaining gate:** Owner approval of ADVISORY-LOCAL1 exact local synthetic scope. Actual providers, durable telemetry, auth and action/rollback execution require independent owner qualifications; actual graph and Rust acceptance NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

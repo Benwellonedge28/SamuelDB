@@ -3,8 +3,8 @@ document_id: "SDB-DOC-997E1D9FBDDED5E53F8A"
 title: "Rust contract: crates/samueldb-model/src/timeseries/timestamp.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/timeseries/timestamp.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-997E1D9FBDDED5E53F8A-813FFB0E44","REQ-997E1D9FBDDED5E53F8A-6D2BA34116","REQ-997E1D9FBDDED5E53F8A-R153-01","REQ-997E1D9FBDDED5E53F8A-R153-02","REQ-997E1D9FBDDED5E53F8A-R165-01"]
-test_ids: ["TEST-997E1D9FBDDED5E53F8A-A2E94225D0","TEST-997E1D9FBDDED5E53F8A-E3C1872F0A","TEST-997E1D9FBDDED5E53F8A-26A923AB66","TEST-997E1D9FBDDED5E53F8A-R153-01","TEST-997E1D9FBDDED5E53F8A-R153-02","TEST-997E1D9FBDDED5E53F8A-R165-01"]
+requirement_ids: ["REQ-997E1D9FBDDED5E53F8A-813FFB0E44","REQ-997E1D9FBDDED5E53F8A-6D2BA34116","REQ-997E1D9FBDDED5E53F8A-R153-01","REQ-997E1D9FBDDED5E53F8A-R153-02","REQ-997E1D9FBDDED5E53F8A-R165-01","REQ-997E1D9FBDDED5E53F8A-R193-01","REQ-997E1D9FBDDED5E53F8A-R195-01","REQ-997E1D9FBDDED5E53F8A-R196-01"]
+test_ids: ["TEST-997E1D9FBDDED5E53F8A-A2E94225D0","TEST-997E1D9FBDDED5E53F8A-E3C1872F0A","TEST-997E1D9FBDDED5E53F8A-26A923AB66","TEST-997E1D9FBDDED5E53F8A-R153-01","TEST-997E1D9FBDDED5E53F8A-R153-02","TEST-997E1D9FBDDED5E53F8A-R165-01","TEST-997E1D9FBDDED5E53F8A-R193-01","TEST-997E1D9FBDDED5E53F8A-R195-01","TEST-997E1D9FBDDED5E53F8A-R196-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P099"]
 prior_document_sha256: "d657e28060604d09e0c38b9a99b05ff8236167a0a58aa862a3d7a1f9d2f27a33"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "70341de107edc9297f3be477726a2041f12f0df7daf12d638e961649bd47488b"
+prior_msds_document_sha256: "9e1c8c48901665af0bdc406948996fc22813cb5b5e05b273296bff41583805ce"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-997E1D9FBDDED5E53F8A-813FFB0E44","REQ-997E1D9FBDDED5E53F8A-6D2BA34116"],"dependency":["TEST-997E1D9FBDDED5E53F8A-26A923AB66"],"verification":["TEST-997E1D9FBDDED5E53F8A-26A923AB66"]}}
-paired_requirement_tests: [{"requirement":"REQ-997E1D9FBDDED5E53F8A-R153-01","test":"TEST-997E1D9FBDDED5E53F8A-R153-01","status":"NotRun"},{"requirement":"REQ-997E1D9FBDDED5E53F8A-R153-02","test":"TEST-997E1D9FBDDED5E53F8A-R153-02","status":"NotRun"},{"requirement":"REQ-997E1D9FBDDED5E53F8A-R165-01","test":"TEST-997E1D9FBDDED5E53F8A-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-997E1D9FBDDED5E53F8A-R153-01","test":"TEST-997E1D9FBDDED5E53F8A-R153-01","status":"NotRun"},{"requirement":"REQ-997E1D9FBDDED5E53F8A-R153-02","test":"TEST-997E1D9FBDDED5E53F8A-R153-02","status":"NotRun"},{"requirement":"REQ-997E1D9FBDDED5E53F8A-R165-01","test":"TEST-997E1D9FBDDED5E53F8A-R165-01","status":"NotRun"},{"requirement":"REQ-997E1D9FBDDED5E53F8A-R193-01","test":"TEST-997E1D9FBDDED5E53F8A-R193-01","status":"NotRun"},{"requirement":"REQ-997E1D9FBDDED5E53F8A-R195-01","test":"TEST-997E1D9FBDDED5E53F8A-R195-01","status":"NotRun"},{"requirement":"REQ-997E1D9FBDDED5E53F8A-R196-01","test":"TEST-997E1D9FBDDED5E53F8A-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Time context/precision conversion registry"}
+r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature."}
+approved_design_scopes: ["MODEL-TS1-window-pure: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-model/src/timeseries/timestamp.rs
@@ -251,3 +254,54 @@ Controlling design references: [141-sdl-ts1-time-series-profile.md](../../../../
 **TEST-997E1D9FBDDED5E53F8A-R165-01 (NotRun; verifies REQ-997E1D9FBDDED5E53F8A-R165-01).** NotRun: Clock repeats a local civil time and source supplied no disambiguation; reject ambiguous conversion, even when transaction recorded index is known.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Bind timestamp tick value to explicit context/version; do not infer wall clock or civil timezone from host. Checked exact conversion must preserve comparison meaning under declared mapping. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [F15.md](../../../../docs/implementation/features/F15.md) · [F16.md](../../../../docs/implementation/features/F16.md) · [F38.md](../../../../docs/implementation/features/F38.md) · [F39.md](../../../../docs/implementation/features/F39.md).
+
+**REQ-997E1D9FBDDED5E53F8A-R193-01.** Bind timestamp tick value to explicit context/version; do not infer wall clock or civil timezone from host; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-997E1D9FBDDED5E53F8A-R193-01 (NotRun; verifies REQ-997E1D9FBDDED5E53F8A-R193-01).** Equal ticks of distinct time-context versions refuse comparison absent qualified mapping.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Time context/precision conversion registry.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Validate signed exact Integer tick and stated axis context/version; no host timezone, UTC or wall-clock inference. The exact selected pure family scope, grant and no-provider constraints remain in the controlling governing document and manifest. No database runtime or source authority follows.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [142-sdl-ts1-buckets-and-exact-aggregates.md](../../../../docs/implementation/142-sdl-ts1-buckets-and-exact-aggregates.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [mod.contract.md](mod.contract.md) · [sample.contract.md](sample.contract.md) · [window.contract.md](window.contract.md).
+
+**REQ-997E1D9FBDDED5E53F8A-R195-01.** This role MUST preserve the stated positive exact typed helper semantics and owner boundary, returning no partial semantic result or unqualified provider claim.
+
+**TEST-997E1D9FBDDED5E53F8A-R195-01 (NotRun; verifies REQ-997E1D9FBDDED5E53F8A-R195-01).** Tick -1 retained as exact negative and incompatible clock descriptor refused; no auto mapping to zero. Actual verification NotRun.
+
+**Design handoff disposition:** Narrow positive design candidate pending explicit scope approval; no runtime activation.
+
+**Remaining gate:** Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-model/src/timeseries/timestamp.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): MODEL-TS1-window-pure. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-997E1D9FBDDED5E53F8A-R196-01.** Preserve exact approved role crates/samueldb-model/src/timeseries/timestamp.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-997E1D9FBDDED5E53F8A-R196-01 (NotRun; verifies REQ-997E1D9FBDDED5E53F8A-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-model/src/timeseries/timestamp.contract.md membership and scope MODEL-TS1-window-pure with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

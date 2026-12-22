@@ -3,8 +3,8 @@ document_id: "SDB-DOC-7FC8F2701208F3EE23A2"
 title: "Build contract: examples/transactions/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 150
+revision: 3
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "examples/transactions/Cargo.toml"
@@ -15,16 +15,17 @@ parent_contract: "Cargo.toml.contract.md"
 parent_basis: "workspace activation"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-7FC8F2701208F3EE23A2-074848E0F6","REQ-7FC8F2701208F3EE23A2-DEB313FDFD","REQ-7FC8F2701208F3EE23A2-5D5D127903","REQ-7FC8F2701208F3EE23A2-115803FCBB","REQ-7FC8F2701208F3EE23A2-BF4BC8F06B","REQ-7FC8F2701208F3EE23A2-8105E7E390","REQ-7FC8F2701208F3EE23A2-6B83857F5C","REQ-7FC8F2701208F3EE23A2-R150-01","REQ-7FC8F2701208F3EE23A2-R150-02"]
-test_ids: ["TEST-7FC8F2701208F3EE23A2-DFAA566E25","TEST-7FC8F2701208F3EE23A2-R150-01","TEST-7FC8F2701208F3EE23A2-R150-02"]
+requirement_ids: ["REQ-7FC8F2701208F3EE23A2-074848E0F6","REQ-7FC8F2701208F3EE23A2-DEB313FDFD","REQ-7FC8F2701208F3EE23A2-5D5D127903","REQ-7FC8F2701208F3EE23A2-115803FCBB","REQ-7FC8F2701208F3EE23A2-BF4BC8F06B","REQ-7FC8F2701208F3EE23A2-8105E7E390","REQ-7FC8F2701208F3EE23A2-6B83857F5C","REQ-7FC8F2701208F3EE23A2-R150-01","REQ-7FC8F2701208F3EE23A2-R150-02","REQ-7FC8F2701208F3EE23A2-R195-01"]
+test_ids: ["TEST-7FC8F2701208F3EE23A2-DFAA566E25","TEST-7FC8F2701208F3EE23A2-R150-01","TEST-7FC8F2701208F3EE23A2-R150-02","TEST-7FC8F2701208F3EE23A2-R195-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "a27d7f229a1523571dda4b36746876ec0c793bbcc453bdb912de6d28fe5de489"
 source_revision: "Rev145"
-coverage_status: "R150 scoped semantic clarification; D4 review pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "37017ab72f5868175830a0cf36e34de0301e1befc1883fd4cf98065d1f2191a7"
-paired_requirement_tests: [{"requirement":"REQ-7FC8F2701208F3EE23A2-R150-01","test":"TEST-7FC8F2701208F3EE23A2-R150-01","status":"NotRun"},{"requirement":"REQ-7FC8F2701208F3EE23A2-R150-02","test":"TEST-7FC8F2701208F3EE23A2-R150-02","status":"NotRun"}]
+prior_msds_document_sha256: "cdeda49fac87ac7a9178a20ffb4a97ee51f975f3e70cbc0742a3e27efbc35c82"
+paired_requirement_tests: [{"requirement":"REQ-7FC8F2701208F3EE23A2-R150-01","test":"TEST-7FC8F2701208F3EE23A2-R150-01","status":"NotRun"},{"requirement":"REQ-7FC8F2701208F3EE23A2-R150-02","test":"TEST-7FC8F2701208F3EE23A2-R150-02","status":"NotRun"},{"requirement":"REQ-7FC8F2701208F3EE23A2-R195-01","test":"TEST-7FC8F2701208F3EE23A2-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Nested transactions, savepoints, durable/outcome receipts and distributed effects remain unapproved"}
 ---
 
 # Ownership
@@ -157,3 +158,20 @@ No database commit, runtime authorization, wire format or storage ownership; roo
 **Open before D4:** Exact non-crate dependency list, feature selectors, source and activation record remain open.
 
 **Revision history:** R150 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 195 — Candidate design closure
+
+Proposed exact package samueldb-example-transactions, existing binary name transactions, path src/main.rs in examples/transactions/Cargo.toml, native x86_64-unknown-linux-gnu, edition2021, workspace resolver2, feature g1-v defaults off forwarded precisely to each selected owner. Normal direct edges core, registry, resource, error, transaction, storage-memory, types, numeric, model, schema, security; no dev, build, external or macro edges, no auto-discovery or new source path. All transitive roles inherit the already approved G1-V owner graph, no workspace feature union or testkit runtime reachability. A new example package is a distinct selected build cell, not a dependency of the existing embedded runtime.
+
+Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [main.contract.md](src/main.contract.md) · [88-g1v-acceptance-and-release-order.md](../../docs/implementation/88-g1v-acceptance-and-release-order.md) · [85-g1v-embedded-api-and-snapshots.md](../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [transaction.contract.md](../../crates/samueldb-transaction/src/transaction.contract.md).
+
+**REQ-7FC8F2701208F3EE23A2-R195-01.** Example transactions manifest MUST select only binary transactions, native G1-V, exact normal edges core, registry, resource, error, transaction, storage-memory, types, numeric, model, schema, security without independent implementation policy or fallback.
+
+**TEST-7FC8F2701208F3EE23A2-R195-01 (NotRun; verifies REQ-7FC8F2701208F3EE23A2-R195-01).** NotRun: compare samueldb-example-transactions binary transactions selected unit inventory, sole src/main.rs, normal edges core, registry, resource, error, transaction, storage-memory, types, numeric, model, schema, security, no extra dependencies; inject WAL or durable native storage edge and refuse altered qualification independently of other examples.
+
+**Design handoff disposition:** Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun.
+
+**Remaining gate:** Nested transactions, savepoints, durable/outcome receipts and distributed effects remain unapproved.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

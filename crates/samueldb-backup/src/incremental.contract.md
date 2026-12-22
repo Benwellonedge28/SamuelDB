@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BAB50C8C739FAE962342"
 title: "Rust contract: crates/samueldb-backup/src/incremental.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-backup/src/incremental.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/backup.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-BAB50C8C739FAE962342-9E73E878F3","REQ-BAB50C8C739FAE962342-53D0C7ED15","REQ-BAB50C8C739FAE962342-R154-01","REQ-BAB50C8C739FAE962342-R154-02"]
-test_ids: ["TEST-BAB50C8C739FAE962342-2B1D6194EB","TEST-BAB50C8C739FAE962342-74354F9D29","TEST-BAB50C8C739FAE962342-C887F60636","TEST-BAB50C8C739FAE962342-R154-01","TEST-BAB50C8C739FAE962342-R154-02"]
+requirement_ids: ["REQ-BAB50C8C739FAE962342-9E73E878F3","REQ-BAB50C8C739FAE962342-53D0C7ED15","REQ-BAB50C8C739FAE962342-R154-01","REQ-BAB50C8C739FAE962342-R154-02","REQ-BAB50C8C739FAE962342-R193-01","REQ-BAB50C8C739FAE962342-R196-01","REQ-BAB50C8C739FAE962342-R197-01"]
+test_ids: ["TEST-BAB50C8C739FAE962342-2B1D6194EB","TEST-BAB50C8C739FAE962342-74354F9D29","TEST-BAB50C8C739FAE962342-C887F60636","TEST-BAB50C8C739FAE962342-R154-01","TEST-BAB50C8C739FAE962342-R154-02","TEST-BAB50C8C739FAE962342-R193-01","TEST-BAB50C8C739FAE962342-R196-01","TEST-BAB50C8C739FAE962342-R197-01"]
 referenced_requirement_ids: ["F19","F58","F64","F75","P099"]
 prior_document_sha256: "c522598ade7dab120457255dbfdc47418ed5100155eb1b99353371e8fce5892a"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "264feb82918a4ddad7470e74a8de4eebe1cec8f7332cf22c1edaf54399bf388b"
+prior_msds_document_sha256: "db5cd086083403187832805ffb5e6f1f05c2abd3a6f81039a509daa9747603fd"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-BAB50C8C739FAE962342-9E73E878F3","REQ-BAB50C8C739FAE962342-53D0C7ED15"],"dependency":["TEST-BAB50C8C739FAE962342-C887F60636"],"verification":["TEST-BAB50C8C739FAE962342-C887F60636"]}}
-paired_requirement_tests: [{"requirement":"REQ-BAB50C8C739FAE962342-R154-01","test":"TEST-BAB50C8C739FAE962342-R154-01","status":"NotRun"},{"requirement":"REQ-BAB50C8C739FAE962342-R154-02","test":"TEST-BAB50C8C739FAE962342-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-BAB50C8C739FAE962342-R154-01","test":"TEST-BAB50C8C739FAE962342-R154-01","status":"NotRun"},{"requirement":"REQ-BAB50C8C739FAE962342-R154-02","test":"TEST-BAB50C8C739FAE962342-R154-02","status":"NotRun"},{"requirement":"REQ-BAB50C8C739FAE962342-R193-01","test":"TEST-BAB50C8C739FAE962342-R193-01","status":"NotRun"},{"requirement":"REQ-BAB50C8C739FAE962342-R196-01","test":"TEST-BAB50C8C739FAE962342-R196-01","status":"NotRun"},{"requirement":"REQ-BAB50C8C739FAE962342-R197-01","test":"TEST-BAB50C8C739FAE962342-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Separate incremental profile needs exact predecessor/interval and retention contract, serialization and owner approval; H1 already-selected cumulative semantics unchanged."}
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure admitted cut-plan fixture requires exact scope approval; real distributed coordinator, authenticated protected key custody, cold restore, archive layout and actual recoverability held."}
+approved_design_scopes: ["BKP-CUT-V1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-backup/src/incremental.rs
@@ -234,3 +237,56 @@ Physical format/profile scope remains controlling, not generic incremental fallb
 **Open before D4:** Retention and predecessor proof implementation remains pending.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Track predecessor artifact identity, independently verified start/end frontier and ordered coverage of the requested interval. Require gap-free admitted interval continuity before handing off a private candidate; if a predecessor at the same frontier is substituted, discard the proposal rather than rebind the chain. A cumulative H1 artifact remains one independently qualified extent and is not a delta that can fill an arbitrary hole.
+
+Where the existing selected predecessor registry represents inclusive nonnegative integral frontiers (no new serialization), use checked successor at plan admission: current contiguous end E; next supplied interval start must equal checked(E+1), with end ≥ start and ≤ requested inclusive end. Advance E only after complete qualified observation of that interval. At maximal representable E, a request for a next coordinate is unavailable, never a wrap to zero. The rule does not reinterpret an opaque frontier or H1 cumulative cut as an integer.
+
+Controlling design references: [backup.md](../../../docs/implementation/crates/backup.md) · [11-backup-migration-ops.md](../../../docs/implementation/11-backup-migration-ops.md) · [93-d1c-h1-archive-coverage.md](../../../docs/implementation/93-d1c-h1-archive-coverage.md).
+
+**REQ-BAB50C8C739FAE962342-R193-01.** An incremental candidate MUST reject any unproved coverage interval or predecessor identity substitution without claiming chain completion. For integral qualified interval mode, progress MUST be advanced by checked contiguous-end arithmetic with explicit endpoint inclusion, and reject unrepresentable successor.
+
+**TEST-BAB50C8C739FAE962342-R193-01 (NotRun; verifies REQ-BAB50C8C739FAE962342-R193-01).** Predecessor A ends at 7; required successor coverage spans 8–10. Observe 8 and 10 only; do not publish. Supply 9 from a different predecessor B with identical endpoint 7; still no completion. Exact matching A-bound evidence for all admitted intervals is required. Predecessor E=7 and requested through 10: interval [8,9] then [10,10] yields E=10; [9,10] first is a gap; duplicate [8,9] after E=9 cannot advance; maximal E cannot wrap.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Separate incremental profile needs exact predecessor/interval and retention contract, serialization and owner approval; H1 already-selected cumulative semantics unchanged..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Select exact synthetic immutable predecessor artifact B16 nonzero and same source/context, predecessor terminal u64 frontier E, requested inclusive final H≥E. Positive zero interval H=E requires exact empty observations; otherwise next starts at checked E+1 (cannot wrap). Independently verified contiguous ranges sorted ascending with exact predecessor identity and scope. Each range lo=checked(prev+1), hi≥lo, hi≤H; after complete observation set prev=hi. Complete iff prev=H and exact EOF; duplicate ranges rejected, no later suffix graft or alternate same-frontier predecessor. Retention of all required intervals and predecessor proof carried in private plan, no artifact generation or real H1 delta interpretation; output matched exact interval inventory separately charged. No generic recovery claim from counts or media.
+
+Controlling design references: [backup.md](../../../docs/implementation/crates/backup.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [11-backup-migration-ops.md](../../../docs/implementation/11-backup-migration-ops.md) · [93-d1c-h1-archive-coverage.md](../../../docs/implementation/93-d1c-h1-archive-coverage.md).
+
+**REQ-BAB50C8C739FAE962342-R196-01.** BKP-CUT-V1 incremental MUST compute exact contiguous same-predecessor interval proof including no-work equality and checked successor.
+
+**TEST-BAB50C8C739FAE962342-R196-01 (NotRun; verifies REQ-BAB50C8C739FAE962342-R196-01).** BC-03: E7,H10 ranges[8,9],[10,10] exact predecessor→Complete, [9,10] gap, duplicate range after coverage invalid; E=H=max u64 with empty list valid, any successor request refuses. NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure admitted cut-plan fixture requires exact scope approval; real distributed coordinator, authenticated protected key custody, cold restore, archive layout and actual recoverability held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-backup/src/incremental.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): BKP-CUT-V1. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [backup.md](../../../docs/implementation/crates/backup.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-BAB50C8C739FAE962342-R197-01.** Preserve exact approved role crates/samueldb-backup/src/incremental.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-BAB50C8C739FAE962342-R197-01 (NotRun; verifies REQ-BAB50C8C739FAE962342-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-backup/src/incremental.contract.md membership and scope BKP-CUT-V1 with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

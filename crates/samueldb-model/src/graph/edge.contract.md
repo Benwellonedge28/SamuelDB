@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B8FDDEAA91408EA68F9D"
 title: "Rust contract: crates/samueldb-model/src/graph/edge.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/graph/edge.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B8FDDEAA91408EA68F9D-9E73E878F3","REQ-B8FDDEAA91408EA68F9D-53D0C7ED15","REQ-B8FDDEAA91408EA68F9D-R153-01","REQ-B8FDDEAA91408EA68F9D-R153-02"]
-test_ids: ["TEST-B8FDDEAA91408EA68F9D-2B1D6194EB","TEST-B8FDDEAA91408EA68F9D-DD428E1A35","TEST-B8FDDEAA91408EA68F9D-22A07474D5","TEST-B8FDDEAA91408EA68F9D-R153-01","TEST-B8FDDEAA91408EA68F9D-R153-02"]
+requirement_ids: ["REQ-B8FDDEAA91408EA68F9D-9E73E878F3","REQ-B8FDDEAA91408EA68F9D-53D0C7ED15","REQ-B8FDDEAA91408EA68F9D-R153-01","REQ-B8FDDEAA91408EA68F9D-R153-02","REQ-B8FDDEAA91408EA68F9D-R193-01","REQ-B8FDDEAA91408EA68F9D-R195-01","REQ-B8FDDEAA91408EA68F9D-R196-01"]
+test_ids: ["TEST-B8FDDEAA91408EA68F9D-2B1D6194EB","TEST-B8FDDEAA91408EA68F9D-DD428E1A35","TEST-B8FDDEAA91408EA68F9D-22A07474D5","TEST-B8FDDEAA91408EA68F9D-R153-01","TEST-B8FDDEAA91408EA68F9D-R153-02","TEST-B8FDDEAA91408EA68F9D-R193-01","TEST-B8FDDEAA91408EA68F9D-R195-01","TEST-B8FDDEAA91408EA68F9D-R196-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P035","P099"]
 prior_document_sha256: "0cae1f31287062093b1111390d33ca9ae5780cd58477cb59db98b4e2503d5cfa"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "c9c24a510e111b921a6bdad741df13f1983baeff9b70c4529651ffee161e4790"
+prior_msds_document_sha256: "741ff60f94091d764240018677772591e5331e22a8031783e06743edf4952063"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-B8FDDEAA91408EA68F9D-9E73E878F3","REQ-B8FDDEAA91408EA68F9D-53D0C7ED15"],"dependency":["TEST-B8FDDEAA91408EA68F9D-22A07474D5"],"verification":["TEST-B8FDDEAA91408EA68F9D-22A07474D5"]}}
-paired_requirement_tests: [{"requirement":"REQ-B8FDDEAA91408EA68F9D-R153-01","test":"TEST-B8FDDEAA91408EA68F9D-R153-01","status":"NotRun"},{"requirement":"REQ-B8FDDEAA91408EA68F9D-R153-02","test":"TEST-B8FDDEAA91408EA68F9D-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B8FDDEAA91408EA68F9D-R153-01","test":"TEST-B8FDDEAA91408EA68F9D-R153-01","status":"NotRun"},{"requirement":"REQ-B8FDDEAA91408EA68F9D-R153-02","test":"TEST-B8FDDEAA91408EA68F9D-R153-02","status":"NotRun"},{"requirement":"REQ-B8FDDEAA91408EA68F9D-R193-01","test":"TEST-B8FDDEAA91408EA68F9D-R193-01","status":"NotRun"},{"requirement":"REQ-B8FDDEAA91408EA68F9D-R195-01","test":"TEST-B8FDDEAA91408EA68F9D-R195-01","status":"NotRun"},{"requirement":"REQ-B8FDDEAA91408EA68F9D-R196-01","test":"TEST-B8FDDEAA91408EA68F9D-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Graph constraint enforcement in shared transaction authority"}
+r195_review: {"disposition":"Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification","remaining_gate":"Explicit approval of exact MODEL-GRAPH1-path-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
+approved_design_scopes: ["MODEL-GRAPH1-path-pure: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-model/src/graph/edge.rs
@@ -242,3 +245,54 @@ Later SDL-G1 read; writes separately qualified. Existing capability and owner ga
 **Open before D4:** Exact paired acceptance, qualified caller/profile evidence and source conformance remain unverified. Implementation must establish directed edgeid, endpoint ids and relation descriptor under the existing owner contract; fixtures remain NotRun.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Capture exact source/target identities, orientation and endpoint version dependencies when staging. Commit-side revalidation must reject a deleted/changed endpoint under same authority, not reassign by label. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [219-p035-relationship-integrity.md](../../../../docs/implementation/219-p035-relationship-integrity.md) · [F15.md](../../../../docs/implementation/features/F15.md) · [F16.md](../../../../docs/implementation/features/F16.md) · [F38.md](../../../../docs/implementation/features/F38.md).
+
+**REQ-B8FDDEAA91408EA68F9D-R193-01.** Capture exact source/target identities, orientation and endpoint version dependencies when staging; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-B8FDDEAA91408EA68F9D-R193-01 (NotRun; verifies REQ-B8FDDEAA91408EA68F9D-R193-01).** Stage A→B while B is deleted and recreated with a new ID; old edge cannot commit against the replacement.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Graph constraint enforcement in shared transaction authority.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Require exact single graph descriptor and scoped edge ID; validate directed endpoint identities, both existing nodes and declared kinds before adjacency use. Parallel edges stay distinct. Pure finite typed fixture operation, no actual authenticated database/view, catalog discovery, storage, provider, clock access, source mutation, transaction, durable receipt or output authority. Caller supplies a fully owned immutable fixture, explicit compatible descriptor/provenance and bounded work/retention grant; any scope evidence herein identifies only fixture origin, never authenticates live data. Check exact typed identities and checked host indexing; all backing/scratch allocations fallible and charged under original Resource custody via Core; no new allocator or direct dependency. Work exhaustion or malformed input discards private result; no partial output or guessed absence. Keep immutable source intact. No serialized ABI/physical layout. Actual implementation and runtime acceptance NotRun.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [218-p034-exact-multi-hop-paths.md](../../../../docs/implementation/218-p034-exact-multi-hop-paths.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [lib.contract.md](../lib.contract.md) · [node.contract.md](node.contract.md) · [path.contract.md](path.contract.md) · [traversal.contract.md](traversal.contract.md) · [mod.contract.md](mod.contract.md) · [121-sdl-g1-identity-and-policy.md](../../../../docs/implementation/121-sdl-g1-identity-and-policy.md).
+
+**REQ-B8FDDEAA91408EA68F9D-R195-01.** This graph/edge role MUST perform its exact fixture computation and retain the stated owner boundary, not infer authorization or completeness from unrelated evidence.
+
+**TEST-B8FDDEAA91408EA68F9D-R195-01 (NotRun; verifies REQ-B8FDDEAA91408EA68F9D-R195-01).** e3 and e5 both B→D remain two distinct edges; edge to unknown Z fails before traversal, reverse source/target not silently remapped. Actual acceptance NotRun.
+
+**Design handoff disposition:** Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification.
+
+**Remaining gate:** Explicit approval of exact MODEL-GRAPH1-path-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-model/src/graph/edge.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): MODEL-GRAPH1-path-pure. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-B8FDDEAA91408EA68F9D-R196-01.** Preserve exact approved role crates/samueldb-model/src/graph/edge.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-B8FDDEAA91408EA68F9D-R196-01 (NotRun; verifies REQ-B8FDDEAA91408EA68F9D-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-model/src/graph/edge.contract.md membership and scope MODEL-GRAPH1-path-pure with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

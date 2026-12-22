@@ -3,8 +3,8 @@ document_id: "SDB-DOC-DA19B0AF2EB523FC77D1"
 title: "Rust contract: crates/samueldb-cli/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-cli/src/main.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/cli.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-DA19B0AF2EB523FC77D1-813FFB0E44","REQ-DA19B0AF2EB523FC77D1-6D2BA34116","REQ-DA19B0AF2EB523FC77D1-R154-01","REQ-DA19B0AF2EB523FC77D1-R154-02"]
-test_ids: ["TEST-DA19B0AF2EB523FC77D1-A2E94225D0","TEST-DA19B0AF2EB523FC77D1-054E306228","TEST-DA19B0AF2EB523FC77D1-FCECD3959D","TEST-DA19B0AF2EB523FC77D1-R154-01","TEST-DA19B0AF2EB523FC77D1-R154-02"]
+requirement_ids: ["REQ-DA19B0AF2EB523FC77D1-813FFB0E44","REQ-DA19B0AF2EB523FC77D1-6D2BA34116","REQ-DA19B0AF2EB523FC77D1-R154-01","REQ-DA19B0AF2EB523FC77D1-R154-02","REQ-DA19B0AF2EB523FC77D1-R193-01","REQ-DA19B0AF2EB523FC77D1-R196-01","REQ-DA19B0AF2EB523FC77D1-R197-01"]
+test_ids: ["TEST-DA19B0AF2EB523FC77D1-A2E94225D0","TEST-DA19B0AF2EB523FC77D1-054E306228","TEST-DA19B0AF2EB523FC77D1-FCECD3959D","TEST-DA19B0AF2EB523FC77D1-R154-01","TEST-DA19B0AF2EB523FC77D1-R154-02","TEST-DA19B0AF2EB523FC77D1-R193-01","TEST-DA19B0AF2EB523FC77D1-R196-01","TEST-DA19B0AF2EB523FC77D1-R197-01"]
 referenced_requirement_ids: ["F20","F26","F55","F58","P099"]
 prior_document_sha256: "7b17d8bdf919bedc28882a0bf3096ed600d46c72b718d0c1c07e8597bb3c6883"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "1eb540c74abf99cfa35588d97bf01a8ab432a969e1a5ebdbf94a6b1b22a60188"
+prior_msds_document_sha256: "58fb6d3cc208043b46b948908a8681539517dfa2ca91648337d58c885e7d99b9"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-DA19B0AF2EB523FC77D1-813FFB0E44","REQ-DA19B0AF2EB523FC77D1-6D2BA34116"],"dependency":["TEST-DA19B0AF2EB523FC77D1-FCECD3959D"],"verification":["TEST-DA19B0AF2EB523FC77D1-FCECD3959D"]}}
-paired_requirement_tests: [{"requirement":"REQ-DA19B0AF2EB523FC77D1-R154-01","test":"TEST-DA19B0AF2EB523FC77D1-R154-01","status":"NotRun"},{"requirement":"REQ-DA19B0AF2EB523FC77D1-R154-02","test":"TEST-DA19B0AF2EB523FC77D1-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DA19B0AF2EB523FC77D1-R154-01","test":"TEST-DA19B0AF2EB523FC77D1-R154-01","status":"NotRun"},{"requirement":"REQ-DA19B0AF2EB523FC77D1-R154-02","test":"TEST-DA19B0AF2EB523FC77D1-R154-02","status":"NotRun"},{"requirement":"REQ-DA19B0AF2EB523FC77D1-R193-01","test":"TEST-DA19B0AF2EB523FC77D1-R193-01","status":"NotRun"},{"requirement":"REQ-DA19B0AF2EB523FC77D1-R196-01","test":"TEST-DA19B0AF2EB523FC77D1-R196-01","status":"NotRun"},{"requirement":"REQ-DA19B0AF2EB523FC77D1-R197-01","test":"TEST-DA19B0AF2EB523FC77D1-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact arguments grammar, exit mapping, target opener interface and selected CLI build."}
+r196_review: {"disposition":"CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
+approved_design_scopes: ["CLI1-CATALOG-BIN: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-cli/src/main.rs
@@ -239,3 +242,54 @@ Only the existing cli owner scope and actually qualified profile; no extra capab
 **Open before D4:** Implementation, activated feature graph and conformance evidence remain unverified; do not infer D4 from these documentary acceptance criteria.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Normalize input, resolve authorized target and validate mode before calling dispatcher; do not open target while parsing help or syntax errors. On terminal failure return a local presentation disposition coupled to the owner outcome only when that outcome was actually observed; no guessed commit or abort.
+
+Controlling design references: [cli.md](../../../docs/implementation/crates/cli.md) · [database.contract.md](commands/database.contract.md) · [output.contract.md](output.contract.md).
+
+**REQ-DA19B0AF2EB523FC77D1-R193-01.** A parser failure must require no target handle and an output failure must not rewrite a confirmed owner disposition.
+
+**TEST-DA19B0AF2EB523FC77D1-R193-01 (NotRun; verifies REQ-DA19B0AF2EB523FC77D1-R193-01).** Malformed args use zero provider opens; then simulate valid command whose confirmed success is followed by broken output and verify no retry/rollback and a distinguishable local failure.
+
+**Design handoff disposition:** Owner-specific design refinement; D4 held; NotRun.
+
+**Remaining qualification gate:** Exact arguments grammar, exit mapping, target opener interface and selected CLI build..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Own real process catalogue entrypoint in CLI1-CATALOG-BIN. Read and qualify OS argv through bounded host contract, arity then UTF-8 then exact CLI0 catalogue grammar; use static catalogue descriptor. Output exact ASCII record fragments and LF with deterministic bounded progress, fail on zero/interrupted/error, flush once. Code 0 after successful flush, 2 typed local syntax refusal if stderr complete, 7 delivery failure. No actual DB command dispatch, mode promotion, provider or data opening, no secrets or raw argument echo. Actual streaming sink may block; not a real-time claim. Qualified native argv memory from host, no claim of fallible std allocation. See owner for exact text record and precedence.
+
+Controlling design references: [cli.md](../../../docs/implementation/crates/cli.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [lib.contract.md](lib.contract.md) · [mod.contract.md](commands/mod.contract.md) · [backup.contract.md](commands/backup.contract.md) · [cluster.contract.md](commands/cluster.contract.md) · [database.contract.md](commands/database.contract.md) · [diagnostics.contract.md](commands/diagnostics.contract.md) · [query.contract.md](commands/query.contract.md) · [restore.contract.md](commands/restore.contract.md) · [schema.contract.md](commands/schema.contract.md) · [status.contract.md](commands/status.contract.md) · [user.contract.md](commands/user.contract.md) · [output.contract.md](output.contract.md) · [295-p067-cli-machine-output.md](../../../docs/implementation/295-p067-cli-machine-output.md) · [197-scope-preserving-cli-rest.md](../../../docs/implementation/197-scope-preserving-cli-rest.md).
+
+**REQ-DA19B0AF2EB523FC77D1-R196-01.** Binary MUST preserve distinct local parsing and delivery status and never infer operational permission from descriptor.
+
+**TEST-DA19B0AF2EB523FC77D1-R196-01 (NotRun; verifies REQ-DA19B0AF2EB523FC77D1-R196-01).** CLI1-MAIN: argv ["restore","describe"] outputs catalog-v1|restore|RestoreWorkflow|Inspect,Stage,Promote,Resolve|executable=false followed by LF, code0; argv malformed no token echo, code2; interrupt after partial stdout returns7 without appending success or owner effect.
+
+**Design handoff disposition:** CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun.
+
+**Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-cli/src/main.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): CLI1-CATALOG-BIN. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [cli.md](../../../docs/implementation/crates/cli.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-DA19B0AF2EB523FC77D1-R197-01.** Preserve exact approved role crates/samueldb-cli/src/main.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-DA19B0AF2EB523FC77D1-R197-01 (NotRun; verifies REQ-DA19B0AF2EB523FC77D1-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-cli/src/main.contract.md membership and scope CLI1-CATALOG-BIN with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-90B1986025FB8AC4F03C"
 title: "Rust contract: tests/integration/security_isolation.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/security_isolation.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-90B1986025FB8AC4F03C-813FFB0E44","REQ-90B1986025FB8AC4F03C-6D2BA34116","REQ-90B1986025FB8AC4F03C-R154-01","REQ-90B1986025FB8AC4F03C-R154-02"]
-test_ids: ["TEST-90B1986025FB8AC4F03C-A2E94225D0","TEST-90B1986025FB8AC4F03C-275DA258E8","TEST-90B1986025FB8AC4F03C-5A1D7819C5","TEST-90B1986025FB8AC4F03C-R154-01","TEST-90B1986025FB8AC4F03C-R154-02"]
+requirement_ids: ["REQ-90B1986025FB8AC4F03C-813FFB0E44","REQ-90B1986025FB8AC4F03C-6D2BA34116","REQ-90B1986025FB8AC4F03C-R154-01","REQ-90B1986025FB8AC4F03C-R154-02","REQ-90B1986025FB8AC4F03C-R193-01","REQ-90B1986025FB8AC4F03C-R195-01","REQ-90B1986025FB8AC4F03C-R196-01"]
+test_ids: ["TEST-90B1986025FB8AC4F03C-A2E94225D0","TEST-90B1986025FB8AC4F03C-275DA258E8","TEST-90B1986025FB8AC4F03C-5A1D7819C5","TEST-90B1986025FB8AC4F03C-R154-01","TEST-90B1986025FB8AC4F03C-R154-02","TEST-90B1986025FB8AC4F03C-R193-01","TEST-90B1986025FB8AC4F03C-R195-01","TEST-90B1986025FB8AC4F03C-R196-01"]
 referenced_requirement_ids: ["F21","F23","F70","F82"]
 prior_document_sha256: "18b54b3879f91acf244c176f695883a859bca31c0146992a4b0b387ee13dce78"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "45c5977ad23dd6f80d3554e6bb74a45543da89095148e2a9d30698ff5df10551"
+prior_msds_document_sha256: "f145e106d3e426c36fc3a46184a4928be59650d3ecc7fc0715866ceb49900555"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-90B1986025FB8AC4F03C-813FFB0E44","REQ-90B1986025FB8AC4F03C-6D2BA34116"],"dependency":["TEST-90B1986025FB8AC4F03C-5A1D7819C5"],"verification":["TEST-90B1986025FB8AC4F03C-5A1D7819C5"]}}
-paired_requirement_tests: [{"requirement":"REQ-90B1986025FB8AC4F03C-R154-01","test":"TEST-90B1986025FB8AC4F03C-R154-01","status":"NotRun"},{"requirement":"REQ-90B1986025FB8AC4F03C-R154-02","test":"TEST-90B1986025FB8AC4F03C-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-90B1986025FB8AC4F03C-R154-01","test":"TEST-90B1986025FB8AC4F03C-R154-01","status":"NotRun"},{"requirement":"REQ-90B1986025FB8AC4F03C-R154-02","test":"TEST-90B1986025FB8AC4F03C-R154-02","status":"NotRun"},{"requirement":"REQ-90B1986025FB8AC4F03C-R193-01","test":"TEST-90B1986025FB8AC4F03C-R193-01","status":"NotRun"},{"requirement":"REQ-90B1986025FB8AC4F03C-R195-01","test":"TEST-90B1986025FB8AC4F03C-R195-01","status":"NotRun"},{"requirement":"REQ-90B1986025FB8AC4F03C-R196-01","test":"TEST-90B1986025FB8AC4F03C-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"AUTH1 and selected plan/cursor/cache/restore scope gates each independently qualified."}
+r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Other profile permission gates, cache, restore, share and hosted tenant isolation"}
+approved_design_scopes: ["VERIFY-EMBEDDED-q0-reference: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: tests/integration/security_isolation.rs
@@ -226,3 +229,54 @@ Harness exercises isolated identities, not production access.
 **Open before D4:** Actual tenant control, cursor/restore/share policy fencing unverified.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Use distinct tenant and object identities even where display names match; compare released payload and metadata separately. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [F21.md](../../docs/implementation/features/F21.md) · [F23.md](../../docs/implementation/features/F23.md) · [F70.md](../../docs/implementation/features/F70.md) · [F82.md](../../docs/implementation/features/F82.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [423-r092-paired-admission-and-retirement-review.md](../../docs/implementation/423-r092-paired-admission-and-retirement-review.md).
+
+**REQ-90B1986025FB8AC4F03C-R193-01.** A stale scope MUST not expose row data or confidential existence metadata via cursor, cache or restore.
+
+**TEST-90B1986025FB8AC4F03C-R193-01 (NotRun; verifies REQ-90B1986025FB8AC4F03C-R193-01).** Tenant A and B have displayed db same, key 7 with different values. Cache A result, then request B under A session and separately revoke A before continuation. Compare both denied observations to approved nondisclosure policy, zero unauthorized result rows and restore writer access. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** AUTH1 and selected plan/cursor/cache/restore scope gates each independently qualified..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Only Q0 local original Read and grant-field fencing. Same public host/owner adapter; request projection authorized on pinned source, distinct unrelated field excluded. No cross-tenant transport, cache hits, backup or restore in this profile. Compare exact projection and hidden metadata absence independently. New explicit verification target proposal in existing samueldb-example-embedded manifest: target security_isolation, exact relative path ../../tests/integration/security_isolation.rs, existing selector q0-reference defaults off; use only exact corresponding host normal and test graph from current root/host records (dev testkit and encoding, zero build, no extra owner edges), explicit selected test name; unrelated automatic discovery and mixed profiles excluded. Test invokes public owner and separately frozen oracle; no private-state access. Root/host manifest amendment for this exact target must be explicitly approved.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-testkit/Cargo.toml.contract.md) · [361-r053-query-implementation-handoff.md](../../docs/implementation/361-r053-query-implementation-handoff.md) · [authorization.contract.md](../../crates/samueldb-security/src/authorization.contract.md) · [policy_barrier.contract.md](../../crates/samueldb-query/src/execution/policy_barrier.contract.md).
+
+**REQ-90B1986025FB8AC4F03C-R195-01.** Q0 request MUST authorize exact relation/action, predicate and projected fields before opening scan; complete private source proves no release authority without current guard.
+
+**TEST-90B1986025FB8AC4F03C-R195-01 (NotRun; verifies REQ-90B1986025FB8AC4F03C-R195-01).** NotRun: immutable relation row key7, visible field12, hidden field99. A authorized visible field projects exact [12] from original read. Request hidden field as predicate even with visible projection and only visible grant => denied, no ordinary empty/complete result and no scan opening. Change current scope after staging visible result and before transfer => no publication. Independent field-ID list and owner counter/terminal evidence.
+
+**Design handoff disposition:** Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun.
+
+**Remaining gate:** Other profile permission gates, cache, restore, share and hosted tenant isolation.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion tests/integration/security_isolation.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): VERIFY-EMBEDDED-q0-reference. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-90B1986025FB8AC4F03C-R196-01.** Preserve exact approved role tests/integration/security_isolation.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-90B1986025FB8AC4F03C-R196-01 (NotRun; verifies REQ-90B1986025FB8AC4F03C-R196-01).** RV196-APPROVAL: compare exact tests/integration/security_isolation.contract.md membership and scope VERIFY-EMBEDDED-q0-reference with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-6E1FD1FD514F10B26941"
 title: "Contract: tests/fault/serializable_predicate_fences.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "tests/fault/serializable_predicate_fences.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-6E1FD1FD514F10B26941-R154-01","REQ-6E1FD1FD514F10B26941-R154-02"]
-test_ids: ["TEST-6E1FD1FD514F10B26941-17CB705FB6","TEST-6E1FD1FD514F10B26941-D66C8349D9","TEST-6E1FD1FD514F10B26941-6E76D776AF","TEST-6E1FD1FD514F10B26941-R154-01","TEST-6E1FD1FD514F10B26941-R154-02"]
+requirement_ids: ["REQ-6E1FD1FD514F10B26941-R154-01","REQ-6E1FD1FD514F10B26941-R154-02","REQ-6E1FD1FD514F10B26941-R193-01","REQ-6E1FD1FD514F10B26941-R197-01","REQ-6E1FD1FD514F10B26941-R198-01"]
+test_ids: ["TEST-6E1FD1FD514F10B26941-17CB705FB6","TEST-6E1FD1FD514F10B26941-D66C8349D9","TEST-6E1FD1FD514F10B26941-6E76D776AF","TEST-6E1FD1FD514F10B26941-R154-01","TEST-6E1FD1FD514F10B26941-R154-02","TEST-6E1FD1FD514F10B26941-R193-01","TEST-6E1FD1FD514F10B26941-R197-01","TEST-6E1FD1FD514F10B26941-R198-01"]
 referenced_requirement_ids: ["P021","P099"]
 prior_document_sha256: "1545ea204d90a81569956a1e3afebe91b9247f86e62cae51c4519bd3d1246780"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "a7ff1fd2f72606090611e1a495e0e1abe64b573cd187b6c2dc06e83a8339fb71"
+prior_msds_document_sha256: "2791fcd28ed2af7c8ce7f5d38f915c0483945f943901ebda33c26beaabb8efc2"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-6E1FD1FD514F10B26941-6E76D776AF"],"verification":["TEST-6E1FD1FD514F10B26941-6E76D776AF"]}}
-paired_requirement_tests: [{"requirement":"REQ-6E1FD1FD514F10B26941-R154-01","test":"TEST-6E1FD1FD514F10B26941-R154-01","status":"NotRun"},{"requirement":"REQ-6E1FD1FD514F10B26941-R154-02","test":"TEST-6E1FD1FD514F10B26941-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-6E1FD1FD514F10B26941-R154-01","test":"TEST-6E1FD1FD514F10B26941-R154-01","status":"NotRun"},{"requirement":"REQ-6E1FD1FD514F10B26941-R154-02","test":"TEST-6E1FD1FD514F10B26941-R154-02","status":"NotRun"},{"requirement":"REQ-6E1FD1FD514F10B26941-R193-01","test":"TEST-6E1FD1FD514F10B26941-R193-01","status":"NotRun"},{"requirement":"REQ-6E1FD1FD514F10B26941-R197-01","test":"TEST-6E1FD1FD514F10B26941-R197-01","status":"NotRun"},{"requirement":"REQ-6E1FD1FD514F10B26941-R198-01","test":"TEST-6E1FD1FD514F10B26941-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified serializable isolation profile, fence/comparator and history retention."}
+r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of the independent P021 exact fixture conflict evaluator/verification selector. Actual LOCAL-OCC1 multiwriter reservation, retained real journal, serialized decision, WAL/recovery and typed comparator activation remain unqualified."}
+approved_design_scopes: ["PREDICATE-FENCE0-VERIFY: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/fault/serializable_predicate_fences.rs
@@ -217,3 +220,54 @@ Reference schedule alone is not engine execution; official fence behavior needs 
 **Open before D4:** Actual phase control, retained history and loss-of-reply recovery remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Model exact predicate set and concurrent writes independently of queried rows; zero-row predicate still participates in conflict evidence. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [205-p021-serializable-predicate-conflicts.md](../../docs/implementation/205-p021-serializable-predicate-conflicts.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md) · [418-r087-portability-operations-implementation-handoff.md](../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [420-r089-paired-interface-consistency-review.md](../../docs/implementation/420-r089-paired-interface-consistency-review.md) · [online_index_cutover.contract.md](online_index_cutover.contract.md) · [425-r094-implementation-acceptance-cards.md](../../docs/implementation/425-r094-implementation-acceptance-cards.md) · [432-r101-end-to-end-schedules-round-four.md](../../docs/implementation/432-r101-end-to-end-schedules-round-four.md).
+
+**REQ-6E1FD1FD514F10B26941-R193-01.** An insertion matching a recorded empty predicate MUST not be omitted from serializability validation.
+
+**TEST-6E1FD1FD514F10B26941-R193-01 (NotRun; verifies REQ-6E1FD1FD514F10B26941-R193-01).** T1 observes empty range [10,20), T2 inserts key 15 and commits; T1 stages conflicting dependent write. Assert no pair of commits that violates stated serial ordering; compare committed history and predicate witness independently. Repeat with insertion 25 as nonintersecting control where allowed. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified serializable isolation profile, fence/comparator and history retention..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+Selected fault test invokes actual MVCC predicate-fence0-reference evaluator, not live LOCAL-OCC1 engine and not duplicated test validation logic. Construct exact original scope, sealed point/range read witness even absent/empty results or LIMIT1, complete synthetic journal and metadata markers. PFV-01–05 prove interior insert vs excluded upper endpoint, old/new movement, non-key update, ABA, exact missing history, same original comparator, checked S/H, simulated validation order write-skew and bounded work stop. Independent expected outcomes are tabular constants and small mathematical examples; report fixture eligibility only, no even one actual serializable commit or durable recovery claim. Separate predicate-fence0-reference selector on samueldb-mvcc default off; exactly lib.rs and conflict.rs, normal direct Resource/g1-v and Error/g1-v only (defaults off), Resource→Error/Error→none; no Core/Types, actual MVCC provider or normal g1-v feature union. Test target serializable_predicate_fences at ../../tests/fault/serializable_predicate_fences.rs from crates/samueldb-mvcc with required selector; no new files, dev/build/external dependency or extra target. Exact 18 selected source paths 2 MVCC+15 inherited+1 test, x86_64-unknown-linux-gnu host/target, edition2021, resolver2, Rust/Cargo1.97.1 proposed; default features disabled, no external/dev/build/proc-macro dependency unless exactly stated, no actual build.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [205-p021-serializable-predicate-conflicts.md](../../docs/implementation/205-p021-serializable-predicate-conflicts.md) · [mvcc.md](../../docs/implementation/crates/mvcc.md) · [Cargo.toml.contract.md](../../crates/samueldb-mvcc/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-mvcc/src/lib.contract.md) · [conflict.contract.md](../../crates/samueldb-mvcc/src/conflict.contract.md).
+
+**REQ-6E1FD1FD514F10B26941-R197-01.** Fault verification MUST use actual owner reference comparison and positively exercise no-conflict as well as true phantom/ABA conflicts; no assumption real OCC implementation executed.
+
+**TEST-6E1FD1FD514F10B26941-R197-01 (NotRun; verifies REQ-6E1FD1FD514F10B26941-R197-01).** PFV-01–05 all exact fixture vectors, test graph and resource negative observations; actual tests NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; no wider readiness; NotRun.
+
+**Remaining gate:** Owner approval of the independent P021 exact fixture conflict evaluator/verification selector. Actual LOCAL-OCC1 multiwriter reservation, retained real journal, serialized decision, WAL/recovery and typed comparator activation remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion tests/fault/serializable_predicate_fences.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): PREDICATE-FENCE0-VERIFY. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-6E1FD1FD514F10B26941-R198-01.** Preserve exact approved role tests/fault/serializable_predicate_fences.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-6E1FD1FD514F10B26941-R198-01 (NotRun; verifies REQ-6E1FD1FD514F10B26941-R198-01).** RV198-APPROVAL: compare exact tests/fault/serializable_predicate_fences.contract.md membership and scope PREDICATE-FENCE0-VERIFY with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

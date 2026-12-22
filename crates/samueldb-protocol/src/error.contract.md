@@ -3,8 +3,8 @@ document_id: "SDB-DOC-561AE4F71A3BF644EC82"
 title: "Rust contract: crates/samueldb-protocol/src/error.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-protocol/src/error.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/protocol.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-561AE4F71A3BF644EC82-813FFB0E44","REQ-561AE4F71A3BF644EC82-6D2BA34116","REQ-561AE4F71A3BF644EC82-R154-01","REQ-561AE4F71A3BF644EC82-R154-02"]
-test_ids: ["TEST-561AE4F71A3BF644EC82-A2E94225D0","TEST-561AE4F71A3BF644EC82-E56B962EE5","TEST-561AE4F71A3BF644EC82-D309996E76","TEST-561AE4F71A3BF644EC82-R154-01","TEST-561AE4F71A3BF644EC82-R154-02"]
+requirement_ids: ["REQ-561AE4F71A3BF644EC82-813FFB0E44","REQ-561AE4F71A3BF644EC82-6D2BA34116","REQ-561AE4F71A3BF644EC82-R154-01","REQ-561AE4F71A3BF644EC82-R154-02","REQ-561AE4F71A3BF644EC82-R193-01","REQ-561AE4F71A3BF644EC82-R194-01","REQ-561AE4F71A3BF644EC82-R195-01","REQ-561AE4F71A3BF644EC82-R196-01"]
+test_ids: ["TEST-561AE4F71A3BF644EC82-A2E94225D0","TEST-561AE4F71A3BF644EC82-E56B962EE5","TEST-561AE4F71A3BF644EC82-D309996E76","TEST-561AE4F71A3BF644EC82-R154-01","TEST-561AE4F71A3BF644EC82-R154-02","TEST-561AE4F71A3BF644EC82-R193-01","TEST-561AE4F71A3BF644EC82-R194-01","TEST-561AE4F71A3BF644EC82-R195-01","TEST-561AE4F71A3BF644EC82-R196-01"]
 referenced_requirement_ids: ["F24","F25","F54"]
 prior_document_sha256: "b4229ad0185723c4648c33cd759ae094674052757cbed7977197d2d5456eb15e"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "31a53e7bf89f025ec71e968bfbf0e37d111cd8913f97660492f973b8b4b2614d"
+prior_msds_document_sha256: "431499f2c438f252ebc5dfde6bf96e61a0eb83d941a7c2c17e6d29c72d079b37"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-561AE4F71A3BF644EC82-813FFB0E44","REQ-561AE4F71A3BF644EC82-6D2BA34116"],"dependency":["TEST-561AE4F71A3BF644EC82-D309996E76"],"verification":["TEST-561AE4F71A3BF644EC82-D309996E76"]}}
-paired_requirement_tests: [{"requirement":"REQ-561AE4F71A3BF644EC82-R154-01","test":"TEST-561AE4F71A3BF644EC82-R154-01","status":"NotRun"},{"requirement":"REQ-561AE4F71A3BF644EC82-R154-02","test":"TEST-561AE4F71A3BF644EC82-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-561AE4F71A3BF644EC82-R154-01","test":"TEST-561AE4F71A3BF644EC82-R154-01","status":"NotRun"},{"requirement":"REQ-561AE4F71A3BF644EC82-R154-02","test":"TEST-561AE4F71A3BF644EC82-R154-02","status":"NotRun"},{"requirement":"REQ-561AE4F71A3BF644EC82-R193-01","test":"TEST-561AE4F71A3BF644EC82-R193-01","status":"NotRun"},{"requirement":"REQ-561AE4F71A3BF644EC82-R194-01","test":"TEST-561AE4F71A3BF644EC82-R194-01","status":"NotRun"},{"requirement":"REQ-561AE4F71A3BF644EC82-R195-01","test":"TEST-561AE4F71A3BF644EC82-R195-01","status":"NotRun"},{"requirement":"REQ-561AE4F71A3BF644EC82-R196-01","test":"TEST-561AE4F71A3BF644EC82-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact versioned error code/schema mapping and masking policy remain open."}
+r194_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit","remaining_gate":"Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun"}
+approved_design_scopes: ["W1-INERT0: D4 scoped; runtime NotRun"]
+r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 ---
 
 # Rust contract: crates/samueldb-protocol/src/error.rs
@@ -226,3 +230,73 @@ Only the existing protocol owner scope and actually qualified profile; no extra 
 **Open before D4:** Implementation, activated feature graph and conformance evidence remain unverified; do not infer D4 from these documentary acceptance criteria.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Determine safe disposition from registered versioned owner error and known admission phase, not free-form remote text. Before authenticated session only pre-auth safe categories; after owner handoff preserve known or unknown outcome and independent disclosure. Unknown error code cannot authorize automatic retry.
+
+Readiness: targeted design refinement only. Exact versioned error code/schema mapping and masking policy remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [10-wire-sdk-and-studio.md](../../../docs/implementation/10-wire-sdk-and-studio.md) · [184-w1-capability-negotiation.md](../../../docs/implementation/184-w1-capability-negotiation.md) · [186-w1-bounded-typed-frames.md](../../../docs/implementation/186-w1-bounded-typed-frames.md).
+
+**REQ-561AE4F71A3BF644EC82-R193-01.** Protocol projection MUST preserve indeterminate outcomes without inventing known-abort or leaking received untrusted payload.
+
+**TEST-561AE4F71A3BF644EC82-R193-01 (NotRun; verifies REQ-561AE4F71A3BF644EC82-R193-01).** Inject unknown numeric error code containing confidential-looking detail after owner submitted request; peer receives only permitted refusal/unknown category, no raw detail or new retry key.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact versioned error code/schema mapping and masking policy remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+In the independent W1-INERT0 fixture cell only existing native Error owner categories are returned; no serialized W1 error registry, new numeric codes, authentication or commit advice. Structural deterministic stage order: resource grant and extent inspection step, short known extent refusal before any header hold/read, full header work charge for complete header, then magic, selected major, narrow kind, flags, exact extent, cap. InvalidValue for proved malformed magic, flags, nonexact extent or malformed fixture offer shape; Unsupported for foreign synthetic major/nonselected kind/no eligible complete typed bundle; ResourceExhausted for work or bounded payload cap after reached structural proof. No raw payload, feature tokens or caller-provided error text in diagnosis. Resource owner's preexisting admission/cancellation errors propagate with no frame-byte reads; no inferred validity or mutation outcome. No local fault overrides reached terminal owner facts elsewhere. All these outcomes belong to local in-process fixture operations only; never render an on-wire Error envelope or retry advice from this projection.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md) · [error_code.contract.md](../../samueldb-error/src/error_code.contract.md) · [framing.contract.md](framing.contract.md) · [negotiation.contract.md](negotiation.contract.md) · [admission.contract.md](../../samueldb-resource/src/admission.contract.md).
+
+**REQ-561AE4F71A3BF644EC82-R194-01.** The local fixture error projection MUST preserve reached structural/selection disposition and never interpret failure as session, transaction or wire outcome.
+
+**TEST-561AE4F71A3BF644EC82-R194-01 (NotRun; verifies REQ-561AE4F71A3BF644EC82-R194-01).** WI-03,05: wrong magic and major chooses InvalidValue, valid magic wrong major and nonzero flags chooses Unsupported, no charged header work chooses ResourceExhausted without inspecting header, and no eligible row chooses Unsupported only after complete valid scan.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit.
+
+**Remaining gate:** Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion crates/samueldb-protocol/src/error.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): W1-INERT0. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md).
+
+**REQ-561AE4F71A3BF644EC82-R195-01.** Preserve the approved role boundary for W1-INERT0; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-561AE4F71A3BF644EC82-R195-01 (NotRun; verifies REQ-561AE4F71A3BF644EC82-R195-01).** RV195-APPROVAL-error.contract.md: verify this exact role against Rev194 scope membership W1-INERT0; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Map local checked structural/field failure to existing native Error categories, Unsupported at outer edition/kind, InvalidValue for proved malformed selected Hello, ResourceExhausted at uninspected/encode work or configured caps. No serialized W1 error or retry advice.
+
+Controlling design references: [protocol.md](../../../docs/implementation/crates/protocol.md) · [187-w1-independent-qualification.md](../../../docs/implementation/187-w1-independent-qualification.md) · [20-format-and-wire-registries.md](../../../docs/implementation/20-format-and-wire-registries.md) · [codec.contract.md](codec.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md).
+
+**REQ-561AE4F71A3BF644EC82-R196-01.** Typed codec failures MUST preserve reached validation stage and never imply transaction or transport outcome.
+
+**TEST-561AE4F71A3BF644EC82-R196-01 (NotRun; verifies REQ-561AE4F71A3BF644EC82-R196-01).** HC0-04 grant denial before invalid inner field produces ResourceExhausted, complete structural invalid field InvalidValue.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation.
+
+**Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

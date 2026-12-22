@@ -3,8 +3,8 @@ document_id: "SDB-DOC-164A4C3B3CE0548195F0"
 title: "P1R1: immutable protected storage objects"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 163
+revision: 4
+package_revision: 197
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/168-p1r1-protected-object-format"
@@ -15,17 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-164A4C3B3CE0548195F0-R163-01"]
-test_ids: ["TEST-164A4C3B3CE0548195F0-R163-01"]
+requirement_ids: ["REQ-164A4C3B3CE0548195F0-R163-01","REQ-164A4C3B3CE0548195F0-R197-01"]
+test_ids: ["TEST-164A4C3B3CE0548195F0-R163-01","TEST-164A4C3B3CE0548195F0-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "445f7e7cab581dbd22e712488939d3bffffc6ce6e9cf50083e98cdb4f6d6f760"
 source_revision: "Rev145"
-coverage_status: "R163 protected security/authority candidate reconciliation; exact composition and provider gate pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "92374ecd3bc7f61b289369e1d8970a110ef28d7b83710119bd2874ab3bbfed01"
+prior_msds_document_sha256: "950e6c4507a9b7fd9bccd2ac3d4a775255e67a252a3f0c81c641b833733f24a0"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
-paired_requirement_tests: [{"requirement":"REQ-164A4C3B3CE0548195F0-R163-01","test":"TEST-164A4C3B3CE0548195F0-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-164A4C3B3CE0548195F0-R163-01","test":"TEST-164A4C3B3CE0548195F0-R163-01","status":"NotRun"},{"requirement":"REQ-164A4C3B3CE0548195F0-R197-01","test":"TEST-164A4C3B3CE0548195F0-R197-01","status":"NotRun"}]
+r197_review: {"disposition":"Scoped positive P1R1-FRAME0 structural design candidate; approval pending, actual provider/runtime NotRun","remaining_gate":"P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed."}
 ---
 
 # P1R1: immutable protected storage objects
@@ -122,3 +123,41 @@ Controlling design references: [63-g2-durable-format-profile.md](63-g2-durable-f
 **TEST-164A4C3B3CE0548195F0-R163-01 (NotRun; verifies REQ-164A4C3B3CE0548195F0-R163-01).** NotRun: Offer an ID1 mode3 synthetic reservation with a separately successful protected-context fixture from a different scope. Combined open is Unsupported; no typed payload returned, no allocation or durable effects.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 197 — Candidate design closure
+
+### P1R1-FRAME0 proposed private structural fixture subcell and independent known-answer
+This subcell verifies actual existing F1/P1R1 header/frame structure, CRC and derived exact AAD/nonce for public synthetic captured segment frame; no new bytes/format assignment, no authenticated production payload or real key access. Exact shape SDBSEG01, major1 minor0, length100, required mask0x101, optional0, suite1 extension36, expected original context; one isolated SegmentEntry frame kind2 flags0. Other protected object kinds, real source/current trusted root/key/AEAD/writer/public activation remain held. See protected_frame for exact positive algorithm, no weakening of P1R1 operational authority. Separate Encoding raw100 header SHA/CRC selector proposed; no existing profile graph transfer.
+
+Independent nonsecret inert fixture values: store incarnation 11 repeated16, object ID9, scope22 repeated16, slot33 repeated16, ordinal0. Exact 100-byte header hex:
+    5344425345473031010000006400000001010000000000000000000000000000111111111111111111111111111111110900000000000000c95b423300000000010024002222222222222222222222222222222233333333333333333333333333333333
+Header CRC32C 0x33425bc9 (stored c95b4233). Raw SHA-256 exact header bytes:
+    0e42166767e309a35d8e5232bb81be05fbbc94e79f1e9e70520b1dd1a17e3cd1
+Prefix 16 bytes:
+    02000000150000000000000000000000
+AAD76:
+    5344422d46312d50315231000e42166767e309a35d8e5232bb81be05fbbc94e79f1e9e70520b1dd1a17e3cd12222222222222222222222222222222202000000150000000000000000000000
+Nonce12:
+    000000000000000000000000
+Public fixture key (never real DEK/never reuse for live writes):
+    000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+Opaque five-byte fixture AEAD plaintext (not valid typed SegmentEntry proof):
+    0703616263
+Independently calculated standard ChaCha20-Poly1305 ciphertext||tag (21 bytes):
+    1fbb2353ce29357249a957987bb90c093015d79d00
+Complete frame 41 bytes (CRC32C 0x6a6d2aee stored ee2a6d6a):
+    020000001500000000000000000000001fbb2353ce29357249a957987bb90c093015d79d00ee2a6d6a
+Documentary oracle generated using an already present host Python cryptography 50.0.0 AEAD library and independent CRC32C/SHA calculation; verified host decrypt equality and standard CRC 123456789=0xe3069283. This host library is **not** selected for SamuelDB, not a P-SAFE candidate and this calculation is not an actual Rust implementation/acceptance test, provider authorization or confirmation of operational P1R1. Only structural header/frame/AAD output considered in P1R1-FRAME0. Future independently qualified safe provider must establish actual authenticated known-answer and official RFC8439 parity; prior P1R1 nonce/custody/uncertain writer rules unchanged. Actual safe complete provider not selected; no protected key or real source examined.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [protected_frame.contract.md](../../crates/samueldb-storage-native/src/protected_frame.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-storage-native/Cargo.toml.contract.md) · [checksum.contract.md](../../crates/samueldb-storage-native/src/checksum.contract.md) · [checksum.contract.md](../../crates/samueldb-encoding/src/checksum.contract.md) · [23-durable-file-envelope-draft.md](../design/23-durable-file-envelope-draft.md) · [20-format-and-wire-registries.md](20-format-and-wire-registries.md).
+
+**REQ-164A4C3B3CE0548195F0-R197-01.** Doc168 MUST preserve existing P1R1 format/authority while distinguishing positive private structural metadata and independent fixture oracle from actual authenticated implementation/provider.
+
+**TEST-164A4C3B3CE0548195F0-R197-01 (NotRun; verifies REQ-164A4C3B3CE0548195F0-R197-01).** PF-197-DOC: independently compare literal100-byte header,41-byte frame,76-byte AAD and 12-byte nonce; valid/recomputed CRC supplies only StructuralFramingVerified not actual authenticated payload. Actual P-SAFE provider and Rust known-answer NotRun.
+
+**Design handoff disposition:** Scoped positive P1R1-FRAME0 structural design candidate; approval pending, actual provider/runtime NotRun.
+
+**Remaining gate:** P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

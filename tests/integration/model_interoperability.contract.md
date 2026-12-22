@@ -3,8 +3,8 @@ document_id: "SDB-DOC-4637CEE3A80C27DF43D3"
 title: "Rust contract: tests/integration/model_interoperability.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 170
+revision: 7
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/model_interoperability.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-4637CEE3A80C27DF43D3-C6867AC191","REQ-4637CEE3A80C27DF43D3-7DB322AFFE","REQ-4637CEE3A80C27DF43D3-R153-01","REQ-4637CEE3A80C27DF43D3-R153-02","REQ-4637CEE3A80C27DF43D3-R170-01"]
-test_ids: ["TEST-4637CEE3A80C27DF43D3-1190F25CA0","TEST-4637CEE3A80C27DF43D3-7014960348","TEST-4637CEE3A80C27DF43D3-CA1DDABD64","TEST-4637CEE3A80C27DF43D3-R153-01","TEST-4637CEE3A80C27DF43D3-R153-02","TEST-4637CEE3A80C27DF43D3-R170-01"]
+requirement_ids: ["REQ-4637CEE3A80C27DF43D3-C6867AC191","REQ-4637CEE3A80C27DF43D3-7DB322AFFE","REQ-4637CEE3A80C27DF43D3-R153-01","REQ-4637CEE3A80C27DF43D3-R153-02","REQ-4637CEE3A80C27DF43D3-R170-01","REQ-4637CEE3A80C27DF43D3-R193-01","REQ-4637CEE3A80C27DF43D3-R194-01","REQ-4637CEE3A80C27DF43D3-R195-01"]
+test_ids: ["TEST-4637CEE3A80C27DF43D3-1190F25CA0","TEST-4637CEE3A80C27DF43D3-7014960348","TEST-4637CEE3A80C27DF43D3-CA1DDABD64","TEST-4637CEE3A80C27DF43D3-R153-01","TEST-4637CEE3A80C27DF43D3-R153-02","TEST-4637CEE3A80C27DF43D3-R170-01","TEST-4637CEE3A80C27DF43D3-R193-01","TEST-4637CEE3A80C27DF43D3-R194-01","TEST-4637CEE3A80C27DF43D3-R195-01"]
 referenced_requirement_ids: ["F15","F38","F39","F59","P099"]
 prior_document_sha256: "bf6a6e9da4366f7ab071b7682726378aea00a46a6c3abe2a5c08a8225aefadb3"
 source_revision: "Rev145"
-coverage_status: "R170 SQL-J1 local scoped design handoff; actual runtime NotRun"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "18f66d1ceb06c688671dbbabada28a47e46a97433d9ff3f6aa7b49cada570ecc"
+prior_msds_document_sha256: "77c892c8391c1d17b161a50846006a34536e87cdf119d2a6414dd17fecc429b7"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-4637CEE3A80C27DF43D3-C6867AC191","REQ-4637CEE3A80C27DF43D3-7DB322AFFE"],"dependency":["TEST-4637CEE3A80C27DF43D3-CA1DDABD64"],"verification":["TEST-4637CEE3A80C27DF43D3-CA1DDABD64"]}}
-paired_requirement_tests: [{"requirement":"REQ-4637CEE3A80C27DF43D3-R153-01","test":"TEST-4637CEE3A80C27DF43D3-R153-01","status":"NotRun"},{"requirement":"REQ-4637CEE3A80C27DF43D3-R153-02","test":"TEST-4637CEE3A80C27DF43D3-R153-02","status":"NotRun"},{"requirement":"REQ-4637CEE3A80C27DF43D3-R170-01","test":"TEST-4637CEE3A80C27DF43D3-R170-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-4637CEE3A80C27DF43D3-R153-01","test":"TEST-4637CEE3A80C27DF43D3-R153-01","status":"NotRun"},{"requirement":"REQ-4637CEE3A80C27DF43D3-R153-02","test":"TEST-4637CEE3A80C27DF43D3-R153-02","status":"NotRun"},{"requirement":"REQ-4637CEE3A80C27DF43D3-R170-01","test":"TEST-4637CEE3A80C27DF43D3-R170-01","status":"NotRun"},{"requirement":"REQ-4637CEE3A80C27DF43D3-R193-01","test":"TEST-4637CEE3A80C27DF43D3-R193-01","status":"NotRun"},{"requirement":"REQ-4637CEE3A80C27DF43D3-R194-01","test":"TEST-4637CEE3A80C27DF43D3-R194-01","status":"NotRun"},{"requirement":"REQ-4637CEE3A80C27DF43D3-R195-01","test":"TEST-4637CEE3A80C27DF43D3-R195-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified cross-model write/authority coordination; narrow SQL-J1 read does not qualify multi-model mutation."}
+r194_review: {"disposition":"D4 scoped documentary handoff for inherited SQL-J1-local exact relational join verification only; runtime NotRun","remaining_gate":"Broader roles remain outside this scoped D4: Document/graph atomic mutation and all broader SQL syntax, distributed join and heterogeneous semantics. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute."}
+approved_design_scopes: ["SQL-J1-local exact relational join verification: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: tests/integration/model_interoperability.rs
@@ -272,3 +275,54 @@ Controlling design references: [104-sqlj1-goldens-and-qualification.md](../../do
 **TEST-4637CEE3A80C27DF43D3-R170-01 (NotRun; verifies REQ-4637CEE3A80C27DF43D3-R170-01).** Proposed NotRun: LJ10 equal projected tuples from distinct qualifying pairs must retain both instances; moving ON into WHERE changes LJ03/LJ04 and is rejected. No separate graph result is inferred.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Compare common identity/cut across row, document and graph participants rather than joining display aliases. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [104-sqlj1-goldens-and-qualification.md](../../docs/implementation/104-sqlj1-goldens-and-qualification.md) · [100-sql0-goldens-and-conformance.md](../../docs/implementation/100-sql0-goldens-and-conformance.md) · [F15.md](../../docs/implementation/features/F15.md) · [F38.md](../../docs/implementation/features/F38.md) · [F39.md](../../docs/implementation/features/F39.md) · [F59.md](../../docs/implementation/features/F59.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md).
+
+**REQ-4637CEE3A80C27DF43D3-R193-01.** A failed participant mutation MUST not leave published row-only effects as cross-model success.
+
+**TEST-4637CEE3A80C27DF43D3-R193-01 (NotRun; verifies REQ-4637CEE3A80C27DF43D3-R193-01).** Stage row r7, document d8 and edge r7→d8; make d8 fail required descriptor validation. Compare original three participant states unchanged and zero commit receipt; independently check exact joined IDs/values in admitted positive case. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Qualified cross-model write/authority coordination; narrow SQL-J1 read does not qualify multi-model mutation..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+Only the independently admitted sqlj1-local selector and existing model_interoperability target; no general cross-model mutation, document/graph or foreign provider. One original parent Read cut and explicit two separately bound AS roles of the permitted local Relation, qualified equality/residual and one complete nested-loop attempt. Preserve owner fixed fixture suite LJ01–LJ10. Existing package target is samueldb-example-embedded, explicit integration name model_interoperability, manifest-relative ../../tests/integration/model_interoperability.rs. No new member, target or direct edge is introduced: reuse the exact per-feature graph in the root and host manifest, the existing verification-only dev dependencies testkit and encoding, zero build edges, no default/all-features. In this target only the named case branch is selected under its corresponding already approved profile; unrelated optional cases remain excluded or explicitly Unsupported as their controlling contracts require. Public owner API is the exercised entry; never private owner state mutation. Capture expected and observed evidence separately, record actual source/lock/target/config/feature hashes and exact graph before any future run. Missing observation is incomplete, not pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-testkit/Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [104-sqlj1-goldens-and-qualification.md](../../docs/implementation/104-sqlj1-goldens-and-qualification.md) · [361-r053-query-implementation-handoff.md](../../docs/implementation/361-r053-query-implementation-handoff.md) · [join.contract.md](../../crates/samueldb-query/src/execution/join.contract.md).
+
+**REQ-4637CEE3A80C27DF43D3-R194-01.** The scoped SQL-J1 join test MUST demonstrate matching pair multiplicity and LEFT ON semantics without reusing a production join operator as its expected pair oracle.
+
+**TEST-4637CEE3A80C27DF43D3-R194-01 (NotRun; verifies REQ-4637CEE3A80C27DF43D3-R194-01).** NotRun: under the qualified owner LJ10 fixture compare each expected pair by independently enumerating both frozen input rows, preserve equal projected tuples from distinct qualifying pairs as two occurrences. Run LJ03/LJ04 ON-versus-WHERE distinction with independent outer NULL-extension oracle; a filtered-out result cannot manufacture an unmatched left row. Wrong cut/cancel before transfer yields no final output. Distinguish complete pair collection/EOF/drain from a prefix and compare original Read identity.
+
+**Design handoff disposition:** D4 scoped documentary handoff for inherited SQL-J1-local exact relational join verification only; runtime NotRun.
+
+**Remaining gate:** Broader roles remain outside this scoped D4: Document/graph atomic mutation and all broader SQL syntax, distributed join and heterogeneous semantics. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion tests/integration/model_interoperability.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): SQL-J1-local exact relational join verification. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-4637CEE3A80C27DF43D3-R195-01.** Preserve the approved role boundary for SQL-J1-local exact relational join verification; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-4637CEE3A80C27DF43D3-R195-01 (NotRun; verifies REQ-4637CEE3A80C27DF43D3-R195-01).** RV195-APPROVAL-model_interoperability.contract.md: verify this exact role against Rev194 scope membership SQL-J1-local exact relational join verification; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

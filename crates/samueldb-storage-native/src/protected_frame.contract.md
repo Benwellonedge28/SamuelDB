@@ -3,8 +3,8 @@ document_id: "SDB-DOC-0FF73291A1B531DA820A"
 title: "Contract: crates/samueldb-storage-native/src/protected_frame.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 163
+revision: 7
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/protected_frame.rs"
@@ -15,16 +15,20 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-0FF73291A1B531DA820A-R151-01","REQ-0FF73291A1B531DA820A-R151-02","REQ-0FF73291A1B531DA820A-R163-01"]
-test_ids: ["TEST-0FF73291A1B531DA820A-C94C908085","TEST-0FF73291A1B531DA820A-ABF6A0061D","TEST-0FF73291A1B531DA820A-R151-01","TEST-0FF73291A1B531DA820A-R151-02","TEST-0FF73291A1B531DA820A-R163-01"]
+requirement_ids: ["REQ-0FF73291A1B531DA820A-R151-01","REQ-0FF73291A1B531DA820A-R151-02","REQ-0FF73291A1B531DA820A-R163-01","REQ-0FF73291A1B531DA820A-R193-01","REQ-0FF73291A1B531DA820A-R196-01","REQ-0FF73291A1B531DA820A-R197-01","REQ-0FF73291A1B531DA820A-R197-02","REQ-0FF73291A1B531DA820A-R198-01"]
+test_ids: ["TEST-0FF73291A1B531DA820A-C94C908085","TEST-0FF73291A1B531DA820A-ABF6A0061D","TEST-0FF73291A1B531DA820A-R151-01","TEST-0FF73291A1B531DA820A-R151-02","TEST-0FF73291A1B531DA820A-R163-01","TEST-0FF73291A1B531DA820A-R193-01","TEST-0FF73291A1B531DA820A-R196-01","TEST-0FF73291A1B531DA820A-R197-01","TEST-0FF73291A1B531DA820A-R197-02","TEST-0FF73291A1B531DA820A-R198-01"]
 referenced_requirement_ids: ["P099"]
 prior_document_sha256: "2d6957a3e7eeba2ab7244d2ab000d442c81c4ac943e4bd6793d259af7455a2ed"
 source_revision: "Rev145"
-coverage_status: "R163 protected security/authority candidate reconciliation; exact composition and provider gate pending"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "fe10df6e4b76e28c23ba559e8a0adfcbd8d8d5a404c1ec01f6ea5ec64c4b0a0f"
-paired_requirement_tests: [{"requirement":"REQ-0FF73291A1B531DA820A-R151-01","test":"TEST-0FF73291A1B531DA820A-R151-01","status":"NotRun"},{"requirement":"REQ-0FF73291A1B531DA820A-R151-02","test":"TEST-0FF73291A1B531DA820A-R151-02","status":"NotRun"},{"requirement":"REQ-0FF73291A1B531DA820A-R163-01","test":"TEST-0FF73291A1B531DA820A-R163-01","status":"NotRun"}]
+prior_msds_document_sha256: "b1f06ed84d5cfe0f4734328a59a0578624f08a71aac014fad7834aff8f27da33"
+paired_requirement_tests: [{"requirement":"REQ-0FF73291A1B531DA820A-R151-01","test":"TEST-0FF73291A1B531DA820A-R151-01","status":"NotRun"},{"requirement":"REQ-0FF73291A1B531DA820A-R151-02","test":"TEST-0FF73291A1B531DA820A-R151-02","status":"NotRun"},{"requirement":"REQ-0FF73291A1B531DA820A-R163-01","test":"TEST-0FF73291A1B531DA820A-R163-01","status":"NotRun"},{"requirement":"REQ-0FF73291A1B531DA820A-R193-01","test":"TEST-0FF73291A1B531DA820A-R193-01","status":"NotRun"},{"requirement":"REQ-0FF73291A1B531DA820A-R196-01","test":"TEST-0FF73291A1B531DA820A-R196-01","status":"NotRun"},{"requirement":"REQ-0FF73291A1B531DA820A-R197-01","test":"TEST-0FF73291A1B531DA820A-R197-01","status":"NotRun"},{"requirement":"REQ-0FF73291A1B531DA820A-R197-02","test":"TEST-0FF73291A1B531DA820A-R197-02","status":"NotRun"},{"requirement":"REQ-0FF73291A1B531DA820A-R198-01","test":"TEST-0FF73291A1B531DA820A-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Protected provider, selected contextual authority and qualified custody remain unselected; no new crypto or suite decisions."}
+r196_review: {"disposition":"Held — concrete adapter contract refined; no scoped D4 credit","remaining_gate":"Held: actual P1R1 safe crypto provider selection/edge/closure, external freshness and key-slot custody unavailable. No positive authenticated payload scope can honestly close from synthetic evidence alone."}
+r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"JOINT owner approval of P1R1-FRAME0 isolated structural owner scope and this exact private test attachment. Actual protected AEAD/tag authentication, key custody, freshness/root, manifest barrier, protected writer/repair and real provider selection remain held. Rust NotRun."}
+approved_design_scopes: ["P1R1-FRAME0: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-storage-native/src/protected_frame.rs
@@ -204,3 +208,109 @@ Controlling design references: [168-p1r1-protected-object-format.md](../../../do
 **TEST-0FF73291A1B531DA820A-R163-01 (NotRun; verifies REQ-0FF73291A1B531DA820A-R163-01).** NotRun: Give complete structural metadata and otherwise eligible budget but no approved provider/context. No payload is delivered to the decoder and no best-effort mode3 reader runs.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Protected frame handoff carries only completed qualified decode evidence tied to selected frame identity and independent authority. Structural validation is not authorization; missing provider or mismatched context refuses before protected payload handoff. Cleanup of private staging remains independent from validation and cannot grant unprotected fallback.
+
+Controlling design references: [storage-native.md](../../../docs/implementation/crates/storage-native.md) · [168-p1r1-protected-object-format.md](../../../docs/implementation/168-p1r1-protected-object-format.md) · [204-p011-protected-bootstrap-byte-registry.md](../../../docs/implementation/204-p011-protected-bootstrap-byte-registry.md) · [354-r052-protected-custody-evidence.md](../../../docs/implementation/354-r052-protected-custody-evidence.md).
+
+**REQ-0FF73291A1B531DA820A-R193-01.** Protected frame caller MUST NOT substitute matching structural metadata or previous authenticated evidence for the independently qualified current invocation/context.
+
+**TEST-0FF73291A1B531DA820A-R193-01 (NotRun; verifies REQ-0FF73291A1B531DA820A-R193-01).** Offer a previously successful frame observation for a different admitted context while current context is unavailable. No payload to decoder, no writer/restore token, no fallback to mode3. Account for each actual private buffer cleanup separately.
+
+**Design handoff disposition:** Held — design refined, scoped D4 not asserted.
+
+**Remaining qualification gate:** Protected provider, selected contextual authority and qualified custody remain unselected; no new crypto or suite decisions..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+### Exact next P1R1 adapter design gate
+Preserve existing normative Doc168 P1R1 header/required bits/frame prefix, nonce/AAD/tag rules and qualified suite unchanged; do not register new crypto format or import native-page-v1 fixture. Separate inputs: original immutable 100-header and exact bounded F1 prefix/stored ciphertext/tag view plus independently authenticated current root-bound Security provider/context and expected file scope/role/ordinal. Structural frame validation must complete before calling qualified provider; provider operation is an opaque Security authority interface under separately selected dependency and P-SAFE/custody policy. Candidate adapter state: Unadmitted → ContextBound → StructureVerified → ProviderSubmitted → AuthenticatedPrivatePlaintext or Refused/Unknown. Only actual qualified provider authenticated completion plus same exact original context commits private plaintext handoff; retain preheld plaintext buffer charge through actual borrower and confirmed disposal. Failed/unknown provider disposition cannot expose prefix, use unprotected fallback or retry same ordinal/key writer context. Cancellation fences downstream handoff, cleanup separate. Exact provider implementation/dependency/safety, protected key-slot/freshness issuance and independent known-answer/retention evidence remain to select; synthetic metadata parity cannot establish authenticated payload result. No new activation or technical changes to suite.
+
+Controlling design references: [storage-native.md](../../../docs/implementation/crates/storage-native.md) · [168-p1r1-protected-object-format.md](../../../docs/implementation/168-p1r1-protected-object-format.md) · [354-r052-protected-custody-evidence.md](../../../docs/implementation/354-r052-protected-custody-evidence.md).
+
+**REQ-0FF73291A1B531DA820A-R196-01.** Protected-frame next adapter MUST separate structural/context proof, qualified provider submission, authenticated private payload and cleanup without claiming positive authentication from fixture label or changing P1R1 bytes.
+
+**TEST-0FF73291A1B531DA820A-R196-01 (NotRun; verifies REQ-0FF73291A1B531DA820A-R196-01).** PF-196: exact synthetically shaped P1R1 frame with absent qualified provider remains blocked before protected payload access; future qualified provider control required for positive authenticated result, no alternate mode. Actual protected runtime NotRun.
+
+**Design handoff disposition:** Held — concrete adapter contract refined; no scoped D4 credit.
+
+**Remaining gate:** Held: actual P1R1 safe crypto provider selection/edge/closure, external freshness and key-slot custody unavailable. No positive authenticated payload scope can honestly close from synthetic evidence alone..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+### P1R1-FRAME0 positive exact structural preparation cell (private public-data fixtures only)
+Propose separate default-off P1R1-FRAME0 design target to implement the actual existing P1R1 F1 structural header/frame validation and exact AAD/nonce construction **before** any qualified cryptographic provider dispatch. It does not implement or authorize seal/open/authentication, decrypted payload, key access, nonce allocation, RNG, current root, durable ordering/visibility or P1R1+mode3. All prior protected-frame admission and no-unqualified-positive-result rules remain controlling for operational P1R1; this distinct synthetic precrypto cell returns structural metadata only, not an authenticated/operational verdict. No real path/source/provider, no new wire field/format assignment. Existing Doc168 bytes unchanged. Source captures are finite immutable public synthetic header and isolated frame byte spans, and caller independently supplies explicit selected shape, expected store incarnation/object ID/scope/DEK-slot/role/ordinal and expected complete original extent. These expected identifiers are fixture binding, not trusted live context/authentication. One private operation cannot treat matching embedded identifiers or CRC as real authority. Missing source closure or expected binding refuses; no alternate mode or key-provider fallback.
+
+### Selected exact protected-segment shape
+For first narrow structural cell select existing F1 Segment magic ASCII SDBSEG01, major1 minor0, header length100, exactly existing protected bits 0 and 8 (mask 0x101), optional mask0; no extra required bits or compression. Offsets zero-based:
+- 0..7 magic, 8..9 u16 LE major, 10..11 u16 LE minor, 12..15 u32 LE header length100; 16..23 required u64 LE; 24..31 optional u64 LE.
+- 32..47 exact expected original store incarnation B16; 48..55 exact expected object ID u64 LE, no issuance.
+- 56..59 stored CRC32C u32 LE over complete 100-byte header with only these four octets zeroed; 60..63 reserved zero.
+- 64..65 u16 LE suite1, 66..67 u16 LE extension length36, 68..83 nonzero opaque scope B16, 84..99 nonzero opaque slot B16. Compare expected exact identities independently, consume exactly100 header bytes. Do not parse inline-wrap or bit0-only P1; unknown mode/suite/required bits unsupported, malformed length/checksum/reserved fields invalid as observed.
+Header CRC fold exact original [0,56), four zero octets, [60,100), no copied/reconstructed header except zero placeholder for CRC. Header SHA-256 raw exact 100 stored octets **including actual stored CRC**, no prefix/domain or zeroing. CRC and hash implementation owned by narrow Encoding checksum subcell, storage-native checksum forwards bounded native spans. No hash over merely base64 bytes or zeroed field.
+
+For isolated expected SegmentEntry kind 0x0002 (existing F1), flags0, first or caller independently expected ordinal u64; no other kind selected, no whole segment/file proof or ordinal issue. Frame prefix 16 bytes little-endian kind u16, flags u16, stored payload length u32, ordinal u64; stored length includes exactly last 16 bytes authentication tag. First positive fixture uses nonempty ciphertext, so stored length>16; zero-length logical-body admissibility still object-kind controlled outside this limited shape, not globally revised. Check actual original isolated frame exactly 16+stored_len+4 using checked widening/addition/remaining bounds and checked host conversion; no missing/trailing bytes, no implicit frame discovery. Require exact expected original role and ordinal and independently supplied scope/header relation, never infer from same-sized input. CRC32C over exact prefix16 plus stored complete ciphertext||tag, trailer u32 LE excluded from CRC. CRC successful does not verify tag, ciphertext integrity/authenticity beyond accidental check, or a valid SegmentEntry payload; no ciphertext or decoded bytes exposed to downstream.
+
+### Exact positive metadata computation
+After complete header/frame structural checks derive the actual Doc168 AAD as fixed 76 octets: ASCII SDB-F1-P1R1 (11 bytes), zero octet, raw SHA-256(exact original100 header including CRC) (32), expected/verified header scope raw16, original stored prefix raw16. Derive fixed nonce12 as four zero octets then exact expected and verified ordinal u64 big-endian (different from LE prefix on purpose). This composes deterministic input metadata only, **not allocation or issuance of a nonce**, no actual encryption attempt. Return private copied StructuralFrameMetadata (exact admitted shape/ordinal, stored length and computed ciphertext length, checked header and frame CRC status, 32-byte header hash, fixed AAD76 and nonce12) only to same-source private test scope. No borrowed ciphertext/tag/source handle and no public raw live scope output; fixed fixture status StructuralFramingVerified or reached Refused/Invalid/Unsupported/Indeterminate. Successful result necessarily represents full admitted exact structural frame/header closure and expected metadata, not just refusal: it can verify framing and derive deterministic AAD/nonce for known-answer fixtures independently. It cannot be converted into AuthenticatedPlaintext, signature/authority, typed decode, freshness, membership, recovery or actual operational provider capability. No general public wire registration, no cross-profile D1C/ID1 fallback.
+
+### Fixed resource and error boundary
+Caller provides single private sealed original header/frame Vec byte backing with prospectively preheld Resource capacities. Checked actual measured capacities and fixed records (including unused allocation and one context ownership, checksum/hash state, AAD76/nonce12/result; no duplicate charging, no hidden copy or dynamic raw diagnostics), refuse over-return capacity/unknown backing before inspection; safely dispose candidate backing and release original tickets exactly once outside guard only after last view drained. No variable metadata table, plaintext allocation, scratch spill, host file, new grant or allocator/RSS proof. Charge actual checked bounded field/byte observations, CRC folds, SHA updates/finalization and output assembly before each reached operation; no unchecked host conversions. Reject stale context and failed structure before AAD result; unknown grant/closure yields incomplete rather than claiming unseen defect. Cancel winner suppresses private archive-derived result; no output selection before original/scratch drain; no provider call, callback, allocation or effectful drop inside one terminal move. Delivery and release independent, retained unknown cleanup remains charged. Actual source/lock/host/P-SAFE/compiled extent and Rust tests NotRun.
+
+### Authenticated operational gate retained
+P1R1 full protected frame seal/open remains held: no vetted complete Rust P-SAFE dependency graph for established ChaCha20-Poly1305 suite. Orion 0.18.1 source screening does not close cmov/fiat-crypto/subtle closure; do not select unchecked dependency or write bespoke crypto, relax unsafe prohibition, choose fallback suite or borrow fixture host library. An actual Security-owned scoped admitted provider must independently authenticate complete tag under exact same expected context before any private plaintext handoff, and actual live custody/freshness/writer proof remains independently required. Doc168 one encryption attempt per ordinal/key, already-sealed-byte retry rules, fresh objects/keys after uncertainty unchanged. Known-answer below is independent documentary host calculation, not actual selected provider or Rust fixture result.
+
+Controlling design references: [storage-native.md](../../../docs/implementation/crates/storage-native.md) · [168-p1r1-protected-object-format.md](../../../docs/implementation/168-p1r1-protected-object-format.md) · [23-durable-file-envelope-draft.md](../../../docs/design/23-durable-file-envelope-draft.md) · [20-format-and-wire-registries.md](../../../docs/implementation/20-format-and-wire-registries.md) · [checksum.contract.md](checksum.contract.md) · [lib.contract.md](lib.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [checksum.contract.md](../../samueldb-encoding/src/checksum.contract.md).
+
+**REQ-0FF73291A1B531DA820A-R197-01.** P1R1-FRAME0 MUST positively validate full exact admitted protected F1 header and frame structure, CRCs and deterministic Doc168 AAD/nonce metadata without claiming tag/authenticated plaintext, operational custody, nonce authority or provider readiness.
+
+**TEST-0FF73291A1B531DA820A-R197-01 (NotRun; verifies REQ-0FF73291A1B531DA820A-R197-01).** PF-197-01: exact 100-octet fixture header and 41-octet frame in Doc168 fragment, expected header/frame CRC values 0x33425bc9 and 0x6a6d2aee, digest 0e42166767e309a35d8e5232bb81be05fbbc94e79f1e9e70520b1dd1a17e3cd1, 76-byte AAD and 12-byte nonce all zero for ordinal0, positive StructuralFramingVerified only. PF-197-02: alter required mask, stored length, role/ordinal, scope/slot or header CRC, refuse/reject appropriate reached mismatch; truncate last CRC or payload, no metadata. PF-197-03: alter ciphertext/tag and recompute valid CRC: may pass structural but no AuthenticatedPlaintext; actual provider auth still held. PF-197-04: deny last SHA update, scratch/output capacity, or cancel before terminal selection: no complete result, exact ownership drain tracked. PF-197-05: use nonzero independently matched ordinal1 and valid rederived fixture prefix/CRC; nonce last octet01, AAD prefix ordinal LE at [68:76], no nonce issuance or encryption. All actual Rust/provider/runtime cases NotRun.
+
+**Design handoff disposition:** Scoped positive P1R1-FRAME0 structural design candidate; approval pending, actual provider/runtime NotRun.
+
+**Remaining gate:** P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+One private cfg(test)-only child of crates/samueldb-storage-native/src/protected_frame.rs under exact default-off p1r1-frame0 selected native library/unit invocation, relative path ../../../tests/fault/protected_storage.rs resolves to original tests/fault/protected_storage.rs. Preserve inline fixtures. No separate Cargo target, dependency or source relocation; no ordinary module or public reexport; verify future compiler unit graph and exact private path. Only same selected semantic role allowed, not feature-union; actual compile and Rust test NotRun. Source-local test obligations: Invoke proposed actual structural parser and exact CRC/header-SHA/AAD/nonce metadata through private child; never AEAD or plaintext.
+
+Controlling design references: [storage-native.md](../../../docs/implementation/crates/storage-native.md) · [protected_storage.contract.md](../../../tests/fault/protected_storage.contract.md) · [protected_frame.contract.md](protected_frame.contract.md).
+
+**REQ-0FF73291A1B531DA820A-R197-02.** P1R1-FRAME0 source leaf MUST bind its private child to the exact scoped semantic operation and expose no live effect.
+
+**TEST-0FF73291A1B531DA820A-R197-02 (NotRun; verifies REQ-0FF73291A1B531DA820A-R197-02).** PF-SOURCE01: Invoke proposed actual structural parser and exact CRC/header-SHA/AAD/nonce metadata through private child; never AEAD or plaintext. Actual source-local Rust invocation NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner approval pending; runtime NotRun.
+
+**Remaining gate:** JOINT owner approval of P1R1-FRAME0 isolated structural owner scope and this exact private test attachment. Actual protected AEAD/tag authentication, key custody, freshness/root, manifest barrier, protected writer/repair and real provider selection remain held. Rust NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion crates/samueldb-storage-native/src/protected_frame.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): P1R1-FRAME0. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [storage-native.md](../../../docs/implementation/crates/storage-native.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-0FF73291A1B531DA820A-R198-01.** Preserve exact approved role crates/samueldb-storage-native/src/protected_frame.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-0FF73291A1B531DA820A-R198-01 (NotRun; verifies REQ-0FF73291A1B531DA820A-R198-01).** RV198-APPROVAL: compare exact crates/samueldb-storage-native/src/protected_frame.contract.md membership and scope P1R1-FRAME0 with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

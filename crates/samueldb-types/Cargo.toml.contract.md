@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EEA71B82EA0926BF387E"
 title: "Build contract: crates/samueldb-types/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 160
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/Cargo.toml"
@@ -15,16 +15,18 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: ["core","numeric","registry","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-EEA71B82EA0926BF387E-074848E0F6","REQ-EEA71B82EA0926BF387E-2649C12C29","REQ-EEA71B82EA0926BF387E-39988937F7","REQ-EEA71B82EA0926BF387E-BBFC16FDE3","REQ-EEA71B82EA0926BF387E-8BDBFFB283","REQ-EEA71B82EA0926BF387E-5831A23246","REQ-EEA71B82EA0926BF387E-FA19F47C71","REQ-EEA71B82EA0926BF387E-R148-01","REQ-EEA71B82EA0926BF387E-R148-02","REQ-EEA71B82EA0926BF387E-R160-01"]
-test_ids: ["TEST-EEA71B82EA0926BF387E-9A8163E88B","TEST-EEA71B82EA0926BF387E-R148-01","TEST-EEA71B82EA0926BF387E-R148-02","TEST-EEA71B82EA0926BF387E-R160-01"]
+requirement_ids: ["REQ-EEA71B82EA0926BF387E-074848E0F6","REQ-EEA71B82EA0926BF387E-2649C12C29","REQ-EEA71B82EA0926BF387E-39988937F7","REQ-EEA71B82EA0926BF387E-BBFC16FDE3","REQ-EEA71B82EA0926BF387E-8BDBFFB283","REQ-EEA71B82EA0926BF387E-5831A23246","REQ-EEA71B82EA0926BF387E-FA19F47C71","REQ-EEA71B82EA0926BF387E-R148-01","REQ-EEA71B82EA0926BF387E-R148-02","REQ-EEA71B82EA0926BF387E-R160-01","REQ-EEA71B82EA0926BF387E-R195-01","REQ-EEA71B82EA0926BF387E-R196-01"]
+test_ids: ["TEST-EEA71B82EA0926BF387E-9A8163E88B","TEST-EEA71B82EA0926BF387E-R148-01","TEST-EEA71B82EA0926BF387E-R148-02","TEST-EEA71B82EA0926BF387E-R160-01","TEST-EEA71B82EA0926BF387E-R195-01","TEST-EEA71B82EA0926BF387E-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "59e359c1eb64b57f166e5c551f80f111904559c97d6952fbd2cc4c3007ab2020"
 source_revision: "Rev145"
-coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "cb69471d67708202887c0fde9074b34cec97febf8fa06d41ed188754bad406a8"
-paired_requirement_tests: [{"requirement":"REQ-EEA71B82EA0926BF387E-R148-01","test":"TEST-EEA71B82EA0926BF387E-R148-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R148-02","test":"TEST-EEA71B82EA0926BF387E-R148-02","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R160-01","test":"TEST-EEA71B82EA0926BF387E-R160-01","status":"NotRun"}]
+prior_msds_document_sha256: "0f89e9bb78de97bee414d45aeec4bec3ad1cd9d4cd1a1f40a4f9d900da5e1a3f"
+paired_requirement_tests: [{"requirement":"REQ-EEA71B82EA0926BF387E-R148-01","test":"TEST-EEA71B82EA0926BF387E-R148-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R148-02","test":"TEST-EEA71B82EA0926BF387E-R148-02","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R160-01","test":"TEST-EEA71B82EA0926BF387E-R160-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R195-01","test":"TEST-EEA71B82EA0926BF387E-R195-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R196-01","test":"TEST-EEA71B82EA0926BF387E-R196-01","status":"NotRun"}]
+r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
+r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun."}
 ---
 
 # Ownership
@@ -183,3 +185,51 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **TEST-EEA71B82EA0926BF387E-R160-01 (NotRun; verifies REQ-EEA71B82EA0926BF387E-R160-01).** Proposed NotRun: add types→storage-memory under d1c-id1 and compare the selected graph to the recorded set; reject the unexpected edge even if an owner ceiling or another profile admits it.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 195 — Candidate design closure
+
+COLLECTION-LOCAL1 selected additions array, composite, map only. Use existing native x86_64-unknown-linux-gnu and edition2021, default-off g1-v Types baseline 9 roles (lib, optional, record, scalar, type_descriptor, type_id, type_version, validation, value) plus only declared optional leaves. Types→Core, Numeric, Registry, Error; Core→Error, Resource, Registry; Registry→Error, Resource; Numeric→Resource, Error; Resource→Error; Error→none. All dependencies existing g1-v defaults off, including Numeric's exact 13 roles, Core 11, Registry 7 (discovery excluded), Resource 8 (priority excluded), Error 7. No direct Types→Resource edge: original resource-owned capabilities via Core narrow re-export. No dev/build/proc-macro/external edges, new source, actual manifest change or target. Private same-leaf unit fixtures, no public Value enum extension. Candidate selectors mutually exclusive and off by default. Actual graph/runtime NotRun. Private constructors and borrowed access; no new public Value variant, reexport, native ABI or declaration in actual manifest.
+
+Manifest contract owner: match exact default-off selector, source-target and direct/transitive closure; no actual manifest, source, install or lock change. Actual compile feature closure remains NotRun.
+
+Controlling design references: [types.md](../../docs/implementation/crates/types.md) · [array.contract.md](src/array.contract.md) · [composite.contract.md](src/composite.contract.md) · [map.contract.md](src/map.contract.md).
+
+**REQ-EEA71B82EA0926BF387E-R195-01.** Collection candidate MUST bind exact selected graph and keep unknown optional siblings excluded.
+
+**TEST-EEA71B82EA0926BF387E-R195-01 (NotRun; verifies REQ-EEA71B82EA0926BF387E-R195-01).** Review types-collection-local1 exact selected 12 Types roles and inherited 46 dependency roles (58 total), Types→Core/Numeric/Registry/Error only. Reject direct Types→Resource edge, extension/reference/temporal roles, or activated default selector. Actual graph observation NotRun.
+
+**Design handoff disposition:** D4 candidate scoped as specified; owner approval pending.
+
+**Remaining gate:** Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Manifest contract adds proposed doc1-typed separately from previous approved collection-local1 and default G1-V; all original 46 dependencies remain unchanged, no direct resource edge.
+
+DOC1-TYPED proposed default-off Types selector doc1-typed, implies existing g1-v in Types and selects exactly baseline 9 (lib,optional,record,scalar,type_descriptor,type_id,type_version,validation,value) plus array,map,composite. All other optional Types siblings excluded; no collection-local1 co-selection. Existing direct normal Types→Core,Numeric,Registry,Error; Core→Error,Resource,Registry; Registry→Error,Resource; Numeric→Resource,Error; Resource→Error; Error→none; dependency selectors g1-v defaults off, existing native x86_64-unknown-linux-gnu edition2021. 12 Types + 46 inherited dependency roles =58 exact source roles. Scope exposes only descriptor-qualified DocDescriptor, DocValue and immutable borrowed DocDescView/DocView (semantic names), distinct from baseline closed Value; Model can select exact doc1-typed dependency and own path operations, cannot activate generic public Value, CV1, persistence, schema DDL or provider. No actual source/build/manifest, no runtime test.
+
+Exact grant uses original RequestGrant/RetainedTicket/ChargedBuffer via Core narrow reexport, not direct Types→Resource. Construct under admitted owner scope/profile and descriptor edition. Check current authority/stop/grant before charged inspection; no semantic verdict on uninspected payload. Backing is native checked fallible measured Vec capacity, each independently retained key/leaf/child record charged; preserve charge through complete output transfer. Owned copy requires fresh admission, not allocating Clone. Atomic local construction and transfer; no public partial DocValue, no recursive destructor or unbounded native stack. Dispose private failed arena/child backing before refund; retain unresolved cleanup custody. Scope has arbitrary logical depth/count within actual granted work/host limits, no hardcoded semantic maxima. Serialization N/A local borrowed typed document: public nested codec, storage and external descriptor registry held.
+
+Carrier: DocDescriptor separate immutable arena of descriptor nodes (each has nullable bool, kind Scalar with existing exact scalar descriptor | Object, declared ordered list of distinct checked Text member keys, each child descriptor index and optional flag | Seq with one homogeneous child descriptor index). Object names exact raw UTF8 bytes, canonical member order ascending byte comparison, no name normalization. Descriptor node IDs internal native indices, all child indices < parent index in admitted complete postorder input, root last and every node reachable, no cycles/dangling references; sharing same descriptor subtree allowed because immutable; validate every node and required scalar role using existing owner. Scope/version identity exact, no global ID/format assignment.
+
+DocValue immutable arena separate from descriptor, root last, flat node array with child indices < parent index and exact descriptor node attachment. Value nodes Null (only if descriptor nullable), Scalar(existing immutable exact G1-V Value variant except Null), Object (ordered unique exact Text member key + child index from declared member, no undeclared field), Sequence (ordered child indices of same declared homogeneous child descriptor). Missing is absence of a declared optional member, not node; required member absent invalid. No sharing of actual value nodes within tree; each nonroot index has exactly one incoming parent occurrence, every node reachable, no dangling/cycle. This is tree value semantics with flat arena; descriptor may reuse child descriptors, value children own independent charged copies. Validate complete spans in postorder, recording parent occurrence counts under checked allocated scratch; descriptor-linked type match, scalar validation, optional/required/null checks, declared membership and child type complete before transfer. Objects sort keys by raw UTF8 with charged stable insertion, reject duplicates; sequence retains exact ordinal, not shape conversion. Use flat charged Vec<Node>, Object and Sequence children in their own charged backing; scalar bytes/numeric buffers retain own existing ticket. Drop traverses flat ownership, no recursive value destructor. No source structure mutation.
+
+Accessors: DocDescView.kind/nullable, member_decl(&CheckedText)→Option<MemberDecl {optional,bool child:DocDescView}> only for Object, and seq_child→DocDescView only for Seq; invalid kind typed refusal, undeclared name None but Model treats unknown descriptor per profile, not observed Missing. DocView.state→Null|Scalar(&Value)|Object|Seq; descriptor() exact DocDescView, member(&CheckedText)→Result<Missing|Present(DocView)> only declared exact member on present Object, Missing only when declared optional absent; seq_len returns exact nonnegative count from measured arena using checked u64 on target and exposes no internal index; seq_index(&BigInt canonical nonnegative) compares exact against length before native conversion, returns Missing when >=length else borrowed Present(DocView). Null data never returned as Missing here, wrong container refuses, required absence constructor invalid. Accessors are checked borrowed non-authorizing views, tied to original carrier lifetime. Model ensures prefix/object authorization before any allowlisted accessor, owns Null/Missing descent semantics, typed Member/Index steps and public result release. Scope proof, not key/name string, grants access. Complete clone_owned(&DocValue,admitted grant) creates new independent payload and arena by charged postorder scan preserving witness/attachment/shape, no uncharged copies. Complete constructor also accepts newly assembled private tree input with explicit matching existing descriptor, so a separately authorized Model replacement stage can use it; this does not itself design patch/update effects or permit a write.
+
+Independent default-off Types selectors types-ref-carrier1→reference only, types-ext-opaque1→extension only, types-time-resolve1→temporal_context only; not combined with DOC1-TYPED or prior flat collection. Independent default-off Types local cell selects g1-v baseline nine roles lib,optional,record,scalar,type_descriptor,type_id,type_version,validation,value plus exact named one leaf. No DOC1-TYPED or collection-local1 selector co-selection, no public Value variant. Types→Core,Numeric,Registry,Error; Core→Error,Resource,Registry; Registry→Error,Resource; Numeric→Resource,Error; Resource→Error; Error→none; inherited 46 roles, Types10=56 exact source roles. Native existing x86_64-unknown-linux-gnu edition2021 lib, no dev/build/proc-macro/external/target additions. Independently admitted immutable local synthetic fixture source/registration via Core/Registry; no live registry or public format. Existing original Resource grant via Core reexport, checked measured fallible backing and charged owned copy; scope/profile/stop/current grant before inspection, final complete local transfer recheck. Keep source unchanged, cleanup before refund, unresolved custody retained. No unsafe or mathematical cap; runtime and actual graph NotRun.
+
+Controlling design references: [types.md](../../docs/implementation/crates/types.md) · [value.contract.md](src/value.contract.md) · [array.contract.md](src/array.contract.md) · [map.contract.md](src/map.contract.md) · [composite.contract.md](src/composite.contract.md) · [type_descriptor.contract.md](src/type_descriptor.contract.md) · [137-sdl-d1-path-state-and-bounds.md](../../docs/implementation/137-sdl-d1-path-state-and-bounds.md) · [reference.contract.md](src/reference.contract.md) · [extension.contract.md](src/extension.contract.md) · [temporal_context.contract.md](src/temporal_context.contract.md).
+
+**REQ-EEA71B82EA0926BF387E-R196-01.** DOC1-TYPED graph MUST select only array/map/composite added to baseline nine with exact original four direct edges.
+
+**TEST-EEA71B82EA0926BF387E-R196-01 (NotRun; verifies REQ-EEA71B82EA0926BF387E-R196-01).** DTG01 review 58 source paths, reject reference/extension/temporal optional roles, direct Types→Resource, joint collection-local1 selector or new codec dependence. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate private exact fixture scope; owner approval pending.
+
+**Remaining gate:** Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-074825D2C387528EEF5A"
 title: "P028 · Shard split or merge cutover (DIST-RANGE1)"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/275-p028-shard-split-merge"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: ["TEST-074825D2C387528EEF5A-29125E7532"]
+requirement_ids: ["REQ-074825D2C387528EEF5A-R195-01"]
+test_ids: ["TEST-074825D2C387528EEF5A-29125E7532","TEST-074825D2C387528EEF5A-R195-01"]
 referenced_requirement_ids: ["F32","F33","P028"]
 prior_document_sha256: "781f2f394299417cb5dcd2c1b143419e5ca8fad651eea1c95c5f22de8836cba0"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "3330188a9ceddec679e962970e9f12aff1078ff7aa1e446f76dfc6aba793b3e0"
+prior_msds_document_sha256: "fe0c6505c10f4de90cd79eb0b65e80ba85fafe2556ae041761f598916c4afbd6"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements","dependency","failure"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["TEST-074825D2C387528EEF5A-29125E7532"],"verification":["TEST-074825D2C387528EEF5A-29125E7532"]}}
+paired_requirement_tests: [{"requirement":"REQ-074825D2C387528EEF5A-R195-01","test":"TEST-074825D2C387528EEF5A-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 ---
 
 # P028 · Shard split or merge cutover (DIST-RANGE1)
@@ -114,3 +116,30 @@ Open evidence-location review: requirements, dependency, failure. A missing inde
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+### Proposed DIST-CUT0: Fixture exact range reshaping phase and coherent query coverage classification
+Shape fixture signed i64 half-open boundaries and immutable operation scope/range map generation. Split requires old [lo,hi) and strict interior split m lo<m<hi; propose two adjacent ranges [lo,m),[m,hi), distinct target IDs and qualified placement markers. Merge requires same object/class/compatibility, adjacent [a,b),[b,c) with distinct sources; propose exact [a,c) and fresh target identity marker. No movement/copy. Pure phase record Planned, Copying, CatchingUp, Fenced, Published, Retired, Unknown with original plan identity D32, map epoch, per-source expected frontier and target progress entries (borrowed sorted list). Forward transitions only with exact plan/generation evidence marker; verify all expected source IDs and exact completed bounded frontiers, target caught through each final fence, old-generation enrollment drained marker, placement and committed next map marker before Published. Checked map epoch successor; prior cancellation pre-Published and definitely no publication may propose staging disposal; uncertain handoff remains Unknown/recover original, after Published no rollback (reverse new plan). Retired only all old-reader/writer cleanup and retention release markers. Distinct source frontiers not collapsed into max; missing/duplicate/mismatched evidence blocks candidate.
+Strong query coverage check consumes frozen expected participant list sorted unique IDs under same requested scope/coherent cut descriptor D32, per-participant expected cut/epoch, and returned ordered completion markers with exact matching participant, cut and authorization. Validate all IDs and contents including no duplicate, then exact merge; every participant must have complete authorized current-cut result marker. Return WholeCoverageCandidate if all match; absent/partial/other cut/refusal gives Incomplete/Gap without merged user data, hidden missing IDs, or inferred empty result. No actual query engine, result merge algorithm, global ordering, consensus or strong consistency proof; real strong query needs separately qualified coherent cut. Both reusable pure validators over exact immutable fixture records with Resource work meter and no heap. Movement phase has fixed scalar output; borrowed lists merged once after validation.
+
+### Selected roles and dependency closure
+The proposed selector dist-cut0-reference is default off; exact selected distributed roles: lib.rs, rebalance.rs, query.rs. Normal direct edges distributed→Resource and distributed→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 18 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun.
+
+### Independent fixture acceptance
+DC0-01 split [0,100) at50 -> [0,50),[50,100), key49 left/50 right under fixture range comparison; split at0 invalid. Merge adjacent verified same-object [0,50),[50,100) -> [0,100), gap refutes. DC0-02 per-source A expected40, B expected60; target evidence A40,B59 -> cannot Fenced/Published; exact A40,B60 plus all independent drain/fence/publish markers required. After Published cancel no reversal; Unknown resolves same plan. DC0-03 query expected shards A,B,C at frozen cut, A/B complete and C absent -> incomplete, no result; C different cut -> Gap; all exact complete → coverage candidate only. Work stop before full scan no positive.
+
+No authority is transferred by this model. A positive fixture output is a deterministic expected observation or candidate transition; actual owner permission, custody, publication or proof must be independently acquired in the broader profile, not constructed from supplied booleans or hashes. Applicability limited to this selected fixture graph. Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [distributed.md](crates/distributed.md) · [Cargo.toml.contract.md](../../crates/samueldb-distributed/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-distributed/src/lib.contract.md) · [rebalance.contract.md](../../crates/samueldb-distributed/src/rebalance.contract.md) · [query.contract.md](../../crates/samueldb-distributed/src/query.contract.md) · [382-r057-cross-shard-transaction-contract.md](382-r057-cross-shard-transaction-contract.md) · [42-elastic-sharding-and-distributed-query.md](42-elastic-sharding-and-distributed-query.md) · [admission.contract.md](../../crates/samueldb-resource/src/admission.contract.md) · [reservation.contract.md](../../crates/samueldb-resource/src/reservation.contract.md) · [error_code.contract.md](../../crates/samueldb-error/src/error_code.contract.md).
+
+**REQ-074825D2C387528EEF5A-R195-01.** DIST-CUT0 MUST implement precisely the selected bounded reference algorithm and preserve the separation from actual live authorities.
+
+**TEST-074825D2C387528EEF5A-R195-01 (NotRun; verifies REQ-074825D2C387528EEF5A-R195-01).** DIST-CUT0: all independent fixture vectors defined above must match expected outputs and negative controls, with no forbidden owner/provider invocation.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

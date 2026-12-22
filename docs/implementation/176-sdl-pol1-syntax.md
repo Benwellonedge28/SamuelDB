@@ -3,8 +3,8 @@ document_id: "SDB-DOC-5458B3F596A2B222A652"
 title: "SDL-POL1: native policy declarations"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 152
+revision: 3
+package_revision: 195
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/176-sdl-pol1-syntax"
@@ -15,16 +15,18 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: []
-test_ids: []
+requirement_ids: ["REQ-5458B3F596A2B222A652-R195-01"]
+test_ids: ["TEST-5458B3F596A2B222A652-R195-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "f681929e309b15906b56fd919bfa5c2be5b0c86c8fc64532db3d33a994327dd0"
 source_revision: "Rev145"
-coverage_status: "R152 specific-evidence-gaps-owner-review-pending"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "58ce8f20fd00ccf2185fbf3e18c6a423de10f1bff25c5c15350905475917bb05"
+prior_msds_document_sha256: "6b1a1f7df7ab83a6f0a69bd3592c7256e4550cc108e3c18eb00a38052e6e75ac"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
+paired_requirement_tests: [{"requirement":"REQ-5458B3F596A2B222A652-R195-01","test":"TEST-5458B3F596A2B222A652-R195-01","status":"NotRun"}]
+r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
 ---
 
 # SDL-POL1: native policy declarations
@@ -112,3 +114,42 @@ Open evidence-location review: interface, requirements, dependency, failure, ver
 Independent source review remains required to close exact interface types, lifecycle, cross-owner obligations, failure cases and acceptance criteria applicable to this file. Runtime tests remain NotRun. D4 not certified.
 
 **Revision history:** R152 indexed source-backed evidence, preserved earlier clauses and identities, and recorded specific review blockers. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+SDL-POL1-syntax: Standalone positive inert library subcell, not a database capability. Consume explicit edition 0.1 + chosen named syntax-profile selector and one exact UTF-8 source under admitted parse/source/output/work budget. Use existing one SDL lexer/parser; accept ASCII whitespace, case folding of keywords/bare identifiers and exact doubled delimiter quoted tokens per Doc106; parameter names case-sensitive. Validate grammar and EOF, hold candidate privately until complete; no fallback to another grammar or partial prefix. Use typed discriminated syntax records, original byte spans and lexical parameter occurrences; lower to one neutral unbound request under existing language-api owner; no model values/host typed arguments bound by syntax, no descriptor, provider, policy, receipt, cursor or result authority. AST/neutral output preserves lexical kind, explicit optionality and source provenance. Separate source/token/AST/output backing and charged caller scope; checked/fallible storage, no partial output when resource/cancel/refusal; no semantic count limit. Actual selected syntax-only crate graph, source code and fixtures remain NotRun.
+
+Controlling grammar production (existing edition, no new syntax):
+
+candidate = POLICY ident ON qualified "{" {rule ";"} "}" [";"] EOF
+rule      = effect action TO subject [WHEN pred]
+effect    = ALLOW | DENY
+subject   = ROLE qualified | PRINCIPAL param
+action    = DISCOVER | ROW_READ | FIELD_PROJECT | FIELD_FILTER
+          | INSERT_NEW | UPDATE_OLD | UPDATE_NEW | DELETE_OLD
+pred      = or_expr
+or_expr   = and_expr {OR and_expr}
+and_expr  = not_expr {AND not_expr}
+not_expr  = NOT not_expr | "(" pred ")" | atom
+atom      = term cmp term | EXISTS "(" ref ")" | IS_NULL "(" term ")" | TRUE | FALSE
+cmp       = "=" | "!=" | "<" | "<=" | ">" | ">="
+term      = ref | param | exact_literal
+ref       = (SUBJECT | RESOURCE | REQUEST | OLD | NEW) "." ident
+qualified = ident {"." ident}
+
+Retain candidate name, qualified target, ordered rules, effect/action/subject and typed predicate tree with exact context references. Roles/principal literals are inert. No implied trusted facts, action execution, activation or resource authority; grammar rejects unsupported context forms.
+
+Exact default-off selector sdl-pol1-syntax: SDL library lib.rs and only lib.rs, ast/mod.rs, ast/statement.rs, lexer/mod.rs, lexer/scanner.rs, parser/mod.rs, parser/expression.rs, parser/statement.rs, lowering.rs, parser/policy.rs; language-api library only diagnostics.rs, frontend.rs, lib.rs, request.rs, surface/mod.rs, surface/expression.rs, surface/policy.rs. SDL normal edges only language-api (same selected neutral variant), resource,error; neutral language-api normal error only. Same prior native library target; no Query/Core/Model/Transaction, external/dev/build edge or additional target. Shared expression/statement roles do not authorize other profiles; model-specific parser selected exactly once.
+
+Controlling design references: [ARCHITECTURE.md](../ARCHITECTURE.md) · [106-sdl0-grammar-and-type-rules.md](106-sdl0-grammar-and-type-rules.md) · [105-sdl-foundation-and-workspace.md](105-sdl-foundation-and-workspace.md) · [107-sdl-universal-ir-and-authority.md](107-sdl-universal-ir-and-authority.md) · [Cargo.toml.contract.md](../../crates/languages/samueldb-sdl/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/languages/samueldb-language-api/Cargo.toml.contract.md) · [policy.contract.md](../../crates/languages/samueldb-sdl/src/parser/policy.contract.md) · [policy.contract.md](../../crates/languages/samueldb-language-api/src/surface/policy.contract.md).
+
+**REQ-5458B3F596A2B222A652-R195-01.** Selected syntax-only cell MUST parse and lower the exact admitted grammar with preserved tags/spans, no execution authority and exact closed library roles.
+
+**TEST-5458B3F596A2B222A652-R195-01 (NotRun; verifies REQ-5458B3F596A2B222A652-R195-01).** Governing profile-level acceptance: Positive parse POLICY p ON main.items { DENY ROW_READ TO PRINCIPAL $who WHEN FALSE; }; verify the complete neutral discriminant, ordered fields/roles/tagged atoms and full EOF provenance. Independent example POLICY p ON main.items { ALLOW ROW_READ TO ROLE main.reader WHEN TRUE; }; negative POLICY p ON main.items { ALLOW EXECUTE TO ROLE main.r; }; append another statement to positive and require no neutral result or effect. Same positive with insufficient final neutral-buffer grant yields refusal and no partial output. NotRun. Verify complete family contract (positive artifact, negative controls, selected dependency roles and no broader owner effect) independently of individual leaf assertions.
+
+**Design handoff disposition:** Narrow positive design candidate pending explicit scope approval; no runtime activation.
+
+**Remaining gate:** Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2649B6376DE87BEFBCC3"
 title: "Rust contract: crates/samueldb-wal/src/record.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 163
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-wal/src/record.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/wal.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2649B6376DE87BEFBCC3-813FFB0E44","REQ-2649B6376DE87BEFBCC3-6D2BA34116","REQ-2649B6376DE87BEFBCC3-R151-01","REQ-2649B6376DE87BEFBCC3-R151-02","REQ-2649B6376DE87BEFBCC3-R159-01","REQ-2649B6376DE87BEFBCC3-R160-01","REQ-2649B6376DE87BEFBCC3-R163-01"]
-test_ids: ["TEST-2649B6376DE87BEFBCC3-A2E94225D0","TEST-2649B6376DE87BEFBCC3-045C4D0ACB","TEST-2649B6376DE87BEFBCC3-FCECD3959D","TEST-2649B6376DE87BEFBCC3-R151-01","TEST-2649B6376DE87BEFBCC3-R151-02","TEST-2649B6376DE87BEFBCC3-R159-01","TEST-2649B6376DE87BEFBCC3-R160-01","TEST-2649B6376DE87BEFBCC3-R163-01"]
+requirement_ids: ["REQ-2649B6376DE87BEFBCC3-813FFB0E44","REQ-2649B6376DE87BEFBCC3-6D2BA34116","REQ-2649B6376DE87BEFBCC3-R151-01","REQ-2649B6376DE87BEFBCC3-R151-02","REQ-2649B6376DE87BEFBCC3-R159-01","REQ-2649B6376DE87BEFBCC3-R160-01","REQ-2649B6376DE87BEFBCC3-R163-01","REQ-2649B6376DE87BEFBCC3-R197-01"]
+test_ids: ["TEST-2649B6376DE87BEFBCC3-A2E94225D0","TEST-2649B6376DE87BEFBCC3-045C4D0ACB","TEST-2649B6376DE87BEFBCC3-FCECD3959D","TEST-2649B6376DE87BEFBCC3-R151-01","TEST-2649B6376DE87BEFBCC3-R151-02","TEST-2649B6376DE87BEFBCC3-R159-01","TEST-2649B6376DE87BEFBCC3-R160-01","TEST-2649B6376DE87BEFBCC3-R163-01","TEST-2649B6376DE87BEFBCC3-R197-01"]
 referenced_requirement_ids: ["F09","F11","P099"]
 prior_document_sha256: "1b560e8cc5b6e3770805df5c92b44359efb85107725ffd1ee36b588cd35cc318"
 source_revision: "Rev145"
-coverage_status: "R163 protected security/authority candidate reconciliation; exact composition and provider gate pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "da47a6e9282098f8fe68f1f13b2f9685480e5d924e57a9029307daebab89dac7"
-paired_requirement_tests: [{"requirement":"REQ-2649B6376DE87BEFBCC3-R151-01","test":"TEST-2649B6376DE87BEFBCC3-R151-01","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R151-02","test":"TEST-2649B6376DE87BEFBCC3-R151-02","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R159-01","test":"TEST-2649B6376DE87BEFBCC3-R159-01","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R160-01","test":"TEST-2649B6376DE87BEFBCC3-R160-01","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R163-01","test":"TEST-2649B6376DE87BEFBCC3-R163-01","status":"NotRun"}]
+prior_msds_document_sha256: "fe9901c04b8a239beacf4b06253073d191c4b7bdd3d53b05877d29cde864e8bd"
+paired_requirement_tests: [{"requirement":"REQ-2649B6376DE87BEFBCC3-R151-01","test":"TEST-2649B6376DE87BEFBCC3-R151-01","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R151-02","test":"TEST-2649B6376DE87BEFBCC3-R151-02","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R159-01","test":"TEST-2649B6376DE87BEFBCC3-R159-01","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R160-01","test":"TEST-2649B6376DE87BEFBCC3-R160-01","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R163-01","test":"TEST-2649B6376DE87BEFBCC3-R163-01","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R197-01","test":"TEST-2649B6376DE87BEFBCC3-R197-01","status":"NotRun"}]
+r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"F1 unsealed-versus-sealed history recovery classification and actual crash/replay/provider proof remain independently held; no WAL replay implementation implied."}
 ---
 
 # Rust contract: crates/samueldb-wal/src/record.rs
@@ -256,3 +257,20 @@ Controlling design references: [214-p012-protected-wal-frontier.md](../../../doc
 **TEST-2649B6376DE87BEFBCC3-R163-01 (NotRun; verifies REQ-2649B6376DE87BEFBCC3-R163-01).** NotRun: The local mode3 record validates in its original fixture, then is offered under existing protected profile with no allocation admission; refuse, do not infer a registry change.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 197 — Candidate design closure
+
+New private verification source proposal: exact fuzz/fuzz_targets/wal_replay.rs relative ../../../fuzz/fuzz_targets/wal_replay.rs to crates/samueldb-wal/src/record.rs as one private cfg(test)-only child under existing native d1c-id1 selected owner unit target. No standalone Cargo integration/fuzz target, dependency, production module, public export, changed previous ordinary graph or relocation. Preserve existing owner inline tests; exact independent future compiler path, owner role/feature closure, and P-SAFE unit graph must be confirmed; duplicate target or ordinary inclusion refuses. Existing fuzz package target matrix not expanded; this source is a private WAL unit child, not a new runtime or fuzz executable.
+
+Controlling design references: [wal.md](../../../docs/implementation/crates/wal.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [BUILD.md](../../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [wal_replay.contract.md](../../../fuzz/fuzz_targets/wal_replay.contract.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md).
+
+**REQ-2649B6376DE87BEFBCC3-R197-01.** crates/samueldb-wal/src/record.contract.md MUST admit exactly one new private child only under d1c-id1 cfg(test) for the stated named scope.
+
+**TEST-2649B6376DE87BEFBCC3-R197-01 (NotRun; verifies REQ-2649B6376DE87BEFBCC3-R197-01).** NotRun: inspect crates/samueldb-wal/src/record.contract.md normal/selected test source units, verify fuzz/fuzz_targets/wal_replay.rs only as one private child. Reject duplicate external fuzz/fuzz_targets/wal_replay.rs target or ordinary inclusion.
+
+**Design handoff disposition:** Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun.
+
+**Remaining gate:** F1 unsealed-versus-sealed history recovery classification and actual crash/replay/provider proof remain independently held; no WAL replay implementation implied..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

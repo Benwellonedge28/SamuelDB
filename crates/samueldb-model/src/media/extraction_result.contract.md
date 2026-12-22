@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F93CC04E6E9DD1EE54CB"
 title: "Contract: crates/samueldb-model/src/media/extraction_result.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/media/extraction_result.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F93CC04E6E9DD1EE54CB-R153-01","REQ-F93CC04E6E9DD1EE54CB-R153-02"]
-test_ids: ["TEST-F93CC04E6E9DD1EE54CB-BED7DE933A","TEST-F93CC04E6E9DD1EE54CB-F3BC8883CC","TEST-F93CC04E6E9DD1EE54CB-R153-01","TEST-F93CC04E6E9DD1EE54CB-R153-02"]
+requirement_ids: ["REQ-F93CC04E6E9DD1EE54CB-R153-01","REQ-F93CC04E6E9DD1EE54CB-R153-02","REQ-F93CC04E6E9DD1EE54CB-R193-01","REQ-F93CC04E6E9DD1EE54CB-R196-01","REQ-F93CC04E6E9DD1EE54CB-R196-02","REQ-F93CC04E6E9DD1EE54CB-R197-01"]
+test_ids: ["TEST-F93CC04E6E9DD1EE54CB-BED7DE933A","TEST-F93CC04E6E9DD1EE54CB-F3BC8883CC","TEST-F93CC04E6E9DD1EE54CB-R153-01","TEST-F93CC04E6E9DD1EE54CB-R153-02","TEST-F93CC04E6E9DD1EE54CB-R193-01","TEST-F93CC04E6E9DD1EE54CB-R196-01","TEST-F93CC04E6E9DD1EE54CB-R196-02","TEST-F93CC04E6E9DD1EE54CB-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "1bfb543ebf6a480e314ecfd4438d84bda5c5a7bbdd387beb7c0e412428b628b8"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "e066e9aa845c075d19fe60e306a269f6d14739305bfa797ecdcb9f1334ea68ef"
+prior_msds_document_sha256: "88694d41d52c01f21557504e67c913ad95372d72d29d61b95cb98c9a5f70aa7d"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-F93CC04E6E9DD1EE54CB-F3BC8883CC"],"verification":["TEST-F93CC04E6E9DD1EE54CB-F3BC8883CC"]}}
-paired_requirement_tests: [{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R153-01","test":"TEST-F93CC04E6E9DD1EE54CB-R153-01","status":"NotRun"},{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R153-02","test":"TEST-F93CC04E6E9DD1EE54CB-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R153-01","test":"TEST-F93CC04E6E9DD1EE54CB-R153-01","status":"NotRun"},{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R153-02","test":"TEST-F93CC04E6E9DD1EE54CB-R153-02","status":"NotRun"},{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R193-01","test":"TEST-F93CC04E6E9DD1EE54CB-R193-01","status":"NotRun"},{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R196-01","test":"TEST-F93CC04E6E9DD1EE54CB-R196-01","status":"NotRun"},{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R196-02","test":"TEST-F93CC04E6E9DD1EE54CB-R196-02","status":"NotRun"},{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R197-01","test":"TEST-F93CC04E6E9DD1EE54CB-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Canonical extraction envelope, selector and coverage qualification"}
+r196_review: {"disposition":"Joint owner scope and private test attachment proposal","remaining_gate":"Actual source and test graph NotRun."}
+approved_design_scopes: ["MODEL-MEDIA-LINEAGE1-fixture: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/samueldb-model/src/media/extraction_result.rs
@@ -209,3 +212,72 @@ Later EXTRACT1. Existing capability and owner gates remain controlling.
 **Open before D4:** Exact paired acceptance, qualified caller/profile evidence and source conformance remain unverified. Implementation must establish typed ocr/transcript envelope, source/selector and coverage under the existing owner contract; fixtures remain NotRun.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Validate selector against source revision and coordinate domain before staging text/annotation coverage. Empty extracted text is not proof of original source range coverage; coverage evidence remains separate. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [160-extract1-result-envelope-and-coordinates.md](../../../../docs/implementation/160-extract1-result-envelope-and-coordinates.md) · [52-safe-rust-and-contract-governance.md](../../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [421-r090-paired-interface-boundary-review.md](../../../../docs/implementation/421-r090-paired-interface-boundary-review.md).
+
+**REQ-F93CC04E6E9DD1EE54CB-R193-01.** Validate selector against source revision and coordinate domain before staging text/annotation coverage; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-F93CC04E6E9DD1EE54CB-R193-01 (NotRun; verifies REQ-F93CC04E6E9DD1EE54CB-R193-01).** Two OCR results with identical text but one wrong source revision: wrong source refuses regardless of text equality.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Canonical extraction envelope, selector and coverage qualification.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+MODEL-MEDIA-LINEAGE1-fixture: Validate narrow one-page OCR inert fixture envelope, exact literal UTF-8 scalar spans and half-open bounded pixel regions with explicit coverage and optional typed confidence. No accepted/publication claim.
+This positive reference cell accepts an explicitly constructed finite synthetic immutable typed fixture, already selected eligible fields/objects/coordinates in that fixed fixture scope. It is not a mock EnginePort or fabricated live database proof. Input is an owned/bounded private fixture and its typed descriptor plus exact immutable identity basis, predeclared allowed field-use/operation and finite work/retention grant. Only fixtures whose complete input extent is present in the supplied object can qualify; no arbitrary provider callback, cursor, network, storage, database pin, real authorization token or inferred data coverage. Synthetic fixture permission descriptor is checked before evaluation and output; no public live result, ledger/receipt or current policy claim. Preserve exact typed Value/Presence/comparator roles under original Types/model ownership; borrow immutable input, stage private output and account fallible scratch, comparison limb work, owned result copies and measured logical retained capacity before admission. Check counts/products before host conversion, no semantic precision/size cap. Cancel or inconsistent fixture/failed grant returns error with no partial artifact; dispose scratch independently, immutable input unchanged. On complete result transfer to fixture caller via existing fallible owned return path only, not Core database result release. Live engine selection, actual provider verification/final fence and runtime remain separate. No new source path/manifest or test execution.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [160-extract1-result-envelope-and-coordinates.md](../../../../docs/implementation/160-extract1-result-envelope-and-coordinates.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [asset.contract.md](asset.contract.md) · [revision.contract.md](revision.contract.md) · [selector.contract.md](selector.contract.md) · [mod.contract.md](mod.contract.md) · [derivation.contract.md](derivation.contract.md) · [review.contract.md](review.contract.md) · [155-multimodal-selectors-and-derived-lineage.md](../../../../docs/implementation/155-multimodal-selectors-and-derived-lineage.md) · [301-p094-multimodal-review.md](../../../../docs/implementation/301-p094-multimodal-review.md).
+
+**REQ-F93CC04E6E9DD1EE54CB-R196-01.** This media/extraction_result role MUST implement its stated exact positive fixture semantics, preserve exact typed source context and return no unqualified or partial result.
+
+**TEST-F93CC04E6E9DD1EE54CB-R196-01 (NotRun; verifies REQ-F93CC04E6E9DD1EE54CB-R196-01).** Text éa exactly two scalars, span[0,1) valid, [0,3) invalid; overlapping boxes retain ordinal order, unsupported page with segments refuses. Actual implementation acceptance NotRun.
+
+**Design handoff disposition:** Positive narrow typed fixture design, no actual implementation or live provider/authority.
+
+**Remaining gate:** Explicit approval of exact MODEL-MEDIA-LINEAGE1-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Propose one private cfg(test) child attachment of tests/integration/media_extraction.rs (relative ../../../../tests/integration/media_extraction.rs) to crates/samueldb-model/src/media/extraction_result.rs only under exact named model-media-lineage1-fixture unit selector. Same Rev196 owner proposal MODEL-MEDIA-LINEAGE1-fixture and this test attachment require JOINT explicit approval; no previously approved public runtime role or graph broadened. Preserve prior owner inline fixtures. No separate Cargo target, edges, new path, public exposure, or ordinary module inclusion; reject duplicate same-path target.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [media_extraction.contract.md](../../../../tests/integration/media_extraction.contract.md).
+
+**REQ-F93CC04E6E9DD1EE54CB-R196-02.** crates/samueldb-model/src/media/extraction_result.contract.md MUST select only exact private tests/integration/media_extraction.rs source under model-media-lineage1-fixture and never export it.
+
+**TEST-F93CC04E6E9DD1EE54CB-R196-02 (NotRun; verifies REQ-F93CC04E6E9DD1EE54CB-R196-02).** NotRun: validate model-media-lineage1-fixture ordinary versus unit source graph; duplicate separate tests/integration/media_extraction.rs target or ordinary include fails.
+
+**Design handoff disposition:** Joint owner scope and private test attachment proposal.
+
+**Remaining gate:** Actual source and test graph NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-model/src/media/extraction_result.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): MODEL-MEDIA-LINEAGE1-fixture. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-F93CC04E6E9DD1EE54CB-R197-01.** Preserve exact approved role crates/samueldb-model/src/media/extraction_result.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-F93CC04E6E9DD1EE54CB-R197-01 (NotRun; verifies REQ-F93CC04E6E9DD1EE54CB-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-model/src/media/extraction_result.contract.md membership and scope MODEL-MEDIA-LINEAGE1-fixture with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

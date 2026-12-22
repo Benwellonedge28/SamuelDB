@@ -3,8 +3,8 @@ document_id: "SDB-DOC-6172AA873C6692E57A10"
 title: "Implementation contract: samueldb-mvcc"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 150
+revision: 3
+package_revision: 197
 status: "draft"
 implementation_status: "not-assessed"
 component: "mvcc"
@@ -15,16 +15,17 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "hierarchy"
 dependencies: ["core","types","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-6172AA873C6692E57A10-R150-01","REQ-6172AA873C6692E57A10-R150-02"]
-test_ids: ["TEST-6172AA873C6692E57A10-EFF5EF978D","TEST-6172AA873C6692E57A10-R150-01","TEST-6172AA873C6692E57A10-R150-02"]
+requirement_ids: ["REQ-6172AA873C6692E57A10-R150-01","REQ-6172AA873C6692E57A10-R150-02","REQ-6172AA873C6692E57A10-R197-01"]
+test_ids: ["TEST-6172AA873C6692E57A10-EFF5EF978D","TEST-6172AA873C6692E57A10-R150-01","TEST-6172AA873C6692E57A10-R150-02","TEST-6172AA873C6692E57A10-R197-01"]
 referenced_requirement_ids: ["F12","F13"]
 prior_document_sha256: "7a4d26e14305f7750844548133ec131276247cd04562deab25e2c113a01044cf"
 source_revision: "Rev145"
-coverage_status: "R150 scoped semantic clarification; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "823190ee850b3620bc1ea425960772b6c942cf7da173890eb2a05fdd3ddf6d5b"
-paired_requirement_tests: [{"requirement":"REQ-6172AA873C6692E57A10-R150-01","test":"TEST-6172AA873C6692E57A10-R150-01","status":"NotRun"},{"requirement":"REQ-6172AA873C6692E57A10-R150-02","test":"TEST-6172AA873C6692E57A10-R150-02","status":"NotRun"}]
+prior_msds_document_sha256: "4185e799d46722c60660d22fc3b1710ebe306d634c9d1dd8466fe60fc4c318e8"
+paired_requirement_tests: [{"requirement":"REQ-6172AA873C6692E57A10-R150-01","test":"TEST-6172AA873C6692E57A10-R150-01","status":"NotRun"},{"requirement":"REQ-6172AA873C6692E57A10-R150-02","test":"TEST-6172AA873C6692E57A10-R150-02","status":"NotRun"},{"requirement":"REQ-6172AA873C6692E57A10-R197-01","test":"TEST-6172AA873C6692E57A10-R197-01","status":"NotRun"}]
+r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of the independent P021 exact fixture conflict evaluator/verification selector. Actual LOCAL-OCC1 multiwriter reservation, retained real journal, serialized decision, WAL/recovery and typed comparator activation remain unqualified."}
 ---
 
 # Implementation contract: samueldb-mvcc
@@ -148,3 +149,21 @@ G1-V reference uses local immutable state and finite grants, not durable recover
 **Open before D4:** Exact Rust types and dependency graph, safe synchronization/retention counter ownership, proof interfaces and actual implementation/acceptance evidence require review. D4 not granted.
 
 **Revision history:** R150 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 197 — Candidate design closure
+
+Separate predicate-fence0-reference selector on samueldb-mvcc default off; exactly lib.rs and conflict.rs, normal direct Resource/g1-v and Error/g1-v only (defaults off), Resource→Error/Error→none; no Core/Types, actual MVCC provider or normal g1-v feature union. Test target serializable_predicate_fences at ../../tests/fault/serializable_predicate_fences.rs from crates/samueldb-mvcc with required selector; no new files, dev/build/external dependency or extra target. Exact 18 selected source paths 2 MVCC+15 inherited+1 test, x86_64-unknown-linux-gnu host/target, edition2021, resolver2, Rust/Cargo1.97.1 proposed; default features disabled, no external/dev/build/proc-macro dependency unless exactly stated, no actual build.
+Separate bounded fixture comparison only; actual single-writer G1-V and D1C/LOCAL-OCC1 admission unchanged. Conflict owner owns exact comparison; tests merely supply synthetic evidence, no engine gates.
+
+Controlling design references: [ARCHITECTURE.md](../../ARCHITECTURE.md) · [205-p021-serializable-predicate-conflicts.md](../205-p021-serializable-predicate-conflicts.md) · [Cargo.toml.contract.md](../../../crates/samueldb-mvcc/Cargo.toml.contract.md) · [lib.contract.md](../../../crates/samueldb-mvcc/src/lib.contract.md) · [conflict.contract.md](../../../crates/samueldb-mvcc/src/conflict.contract.md).
+
+**REQ-6172AA873C6692E57A10-R197-01.** MVCC reference selector MUST never activate actual concurrent writer or provider.
+
+**TEST-6172AA873C6692E57A10-R197-01 (NotRun; verifies REQ-6172AA873C6692E57A10-R197-01).** PFV-04 pair of synthetic ordered validations produces expected conflict only, not actual commit. NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; no wider readiness; NotRun.
+
+**Remaining gate:** Owner approval of the independent P021 exact fixture conflict evaluator/verification selector. Actual LOCAL-OCC1 multiwriter reservation, retained real journal, serialized decision, WAL/recovery and typed comparator activation remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2389C216480E0A8328B8"
 title: "Rust contract: crates/samueldb-model/src/tensor/dimension.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/tensor/dimension.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2389C216480E0A8328B8-813FFB0E44","REQ-2389C216480E0A8328B8-6D2BA34116","REQ-2389C216480E0A8328B8-R153-01","REQ-2389C216480E0A8328B8-R153-02","REQ-2389C216480E0A8328B8-R165-01"]
-test_ids: ["TEST-2389C216480E0A8328B8-A2E94225D0","TEST-2389C216480E0A8328B8-25FC8B2EAD","TEST-2389C216480E0A8328B8-26A923AB66","TEST-2389C216480E0A8328B8-R153-01","TEST-2389C216480E0A8328B8-R153-02","TEST-2389C216480E0A8328B8-R165-01"]
+requirement_ids: ["REQ-2389C216480E0A8328B8-813FFB0E44","REQ-2389C216480E0A8328B8-6D2BA34116","REQ-2389C216480E0A8328B8-R153-01","REQ-2389C216480E0A8328B8-R153-02","REQ-2389C216480E0A8328B8-R165-01","REQ-2389C216480E0A8328B8-R193-01","REQ-2389C216480E0A8328B8-R195-01","REQ-2389C216480E0A8328B8-R196-01"]
+test_ids: ["TEST-2389C216480E0A8328B8-A2E94225D0","TEST-2389C216480E0A8328B8-25FC8B2EAD","TEST-2389C216480E0A8328B8-26A923AB66","TEST-2389C216480E0A8328B8-R153-01","TEST-2389C216480E0A8328B8-R153-02","TEST-2389C216480E0A8328B8-R165-01","TEST-2389C216480E0A8328B8-R193-01","TEST-2389C216480E0A8328B8-R195-01","TEST-2389C216480E0A8328B8-R196-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P099"]
 prior_document_sha256: "b69b623187310f28af497256e7870e8b075e06f26d2c4ed2abd2f8f4a62760ae"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "bd70e2492af1ba88854cb9f0f790e762bc325b68ec47fb864210e6017dba2c2e"
+prior_msds_document_sha256: "223612ebaff556c52c40301d3f645f4776c0ba28bd20c19a9d5285b26c473852"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-2389C216480E0A8328B8-813FFB0E44","REQ-2389C216480E0A8328B8-6D2BA34116"],"dependency":["TEST-2389C216480E0A8328B8-26A923AB66"],"verification":["TEST-2389C216480E0A8328B8-26A923AB66"]}}
-paired_requirement_tests: [{"requirement":"REQ-2389C216480E0A8328B8-R153-01","test":"TEST-2389C216480E0A8328B8-R153-01","status":"NotRun"},{"requirement":"REQ-2389C216480E0A8328B8-R153-02","test":"TEST-2389C216480E0A8328B8-R153-02","status":"NotRun"},{"requirement":"REQ-2389C216480E0A8328B8-R165-01","test":"TEST-2389C216480E0A8328B8-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2389C216480E0A8328B8-R153-01","test":"TEST-2389C216480E0A8328B8-R153-01","status":"NotRun"},{"requirement":"REQ-2389C216480E0A8328B8-R153-02","test":"TEST-2389C216480E0A8328B8-R153-02","status":"NotRun"},{"requirement":"REQ-2389C216480E0A8328B8-R165-01","test":"TEST-2389C216480E0A8328B8-R165-01","status":"NotRun"},{"requirement":"REQ-2389C216480E0A8328B8-R193-01","test":"TEST-2389C216480E0A8328B8-R193-01","status":"NotRun"},{"requirement":"REQ-2389C216480E0A8328B8-R195-01","test":"TEST-2389C216480E0A8328B8-R195-01","status":"NotRun"},{"requirement":"REQ-2389C216480E0A8328B8-R196-01","test":"TEST-2389C216480E0A8328B8-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Tensor dimension layout/host admission profile"}
+r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature. Explicit approval of exact MODEL-COO1-lookup-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
+approved_design_scopes: ["MODEL-COO1-lookup-pure: D4 scoped; runtime NotRun","MODEL-TENSOR1-shape-pure: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-model/src/tensor/dimension.rs
@@ -251,3 +254,56 @@ Controlling design references: [149-sdl-tensor1-slice-profile.md](../../../../do
 **TEST-2389C216480E0A8328B8-R165-01 (NotRun; verifies REQ-2389C216480E0A8328B8-R165-01).** NotRun: Shape [2,3] coordinate [1,3] refuses before offset computation; [1,2] qualifies; absent axis is not zero-length.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Address axis slots by descriptor position, not label identity. Check nonnegative extent and exact type before host-size conversion; no allocation implied by successful single-axis check. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [F15.md](../../../../docs/implementation/features/F15.md) · [F16.md](../../../../docs/implementation/features/F16.md) · [F38.md](../../../../docs/implementation/features/F38.md) · [F39.md](../../../../docs/implementation/features/F39.md).
+
+**REQ-2389C216480E0A8328B8-R193-01.** Address axis slots by descriptor position, not label identity; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-2389C216480E0A8328B8-R193-01 (NotRun; verifies REQ-2389C216480E0A8328B8-R193-01).** Duplicate labels on distinct axis slots do not collapse rank; nonrepresentable host extent refuses before allocation.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Tensor dimension layout/host admission profile.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Validate exact axis extents and preserve source descriptor index order, separate labels from slots, no host-size conversion until admitted. The exact selected pure family scope, grant and no-provider constraints remain in the controlling governing document and manifest. No database runtime or source authority follows.
+
+COO accepts exact axis extent and checked nonnegative tuple coordinate under same descriptor; no need for dense total product or allocation. Pure finite typed fixture operation, no actual authenticated database/view, catalog discovery, storage, provider, clock access, source mutation, transaction, durable receipt or output authority. Caller supplies a fully owned immutable fixture, explicit compatible descriptor/provenance and bounded work/retention grant; any scope evidence herein identifies only fixture origin, never authenticates live data. Check exact typed identities and checked host indexing; all backing/scratch allocations fallible and charged under original Resource custody via Core; no new allocator or direct dependency. Work exhaustion or malformed input discards private result; no partial output or guessed absence. Keep immutable source intact. No serialized ABI/physical layout. Actual implementation and runtime acceptance NotRun.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [150-sdl-tensor1-coordinate-coverage-and-reduction.md](../../../../docs/implementation/150-sdl-tensor1-coordinate-coverage-and-reduction.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [mod.contract.md](mod.contract.md) · [shape.contract.md](shape.contract.md) · [tensor.contract.md](tensor.contract.md) · [255-p039-coo-sparse-tensor.md](../../../../docs/implementation/255-p039-coo-sparse-tensor.md) · [lib.contract.md](../lib.contract.md) · [sparsity.contract.md](sparsity.contract.md).
+
+**REQ-2389C216480E0A8328B8-R195-01.** This role MUST preserve the stated positive exact typed helper semantics and owner boundary, returning no partial semantic result or unqualified provider claim. This tensor/dimension role MUST perform its exact fixture computation and retain the stated owner boundary, not infer authorization or completeness from unrelated evidence.
+
+**TEST-2389C216480E0A8328B8-R195-01 (NotRun; verifies REQ-2389C216480E0A8328B8-R195-01).** Axes with equal labels but positions 0,1 retain both slots; zero length on index one remains zero, no collapsed rank. Actual verification NotRun. For [2,3] coordinate [1,2] valid and [2,0] outside; zero axis any coordinate invalid even with huge other dimension. Actual acceptance NotRun.
+
+**Design handoff disposition:** Narrow positive design candidate pending explicit scope approval; no runtime activation.
+
+**Remaining gate:** Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature. Explicit approval of exact MODEL-COO1-lookup-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-model/src/tensor/dimension.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): MODEL-COO1-lookup-pure; MODEL-TENSOR1-shape-pure. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-2389C216480E0A8328B8-R196-01.** Preserve exact approved role crates/samueldb-model/src/tensor/dimension.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-2389C216480E0A8328B8-R196-01 (NotRun; verifies REQ-2389C216480E0A8328B8-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-model/src/tensor/dimension.contract.md membership and scope MODEL-COO1-lookup-pure; MODEL-TENSOR1-shape-pure with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

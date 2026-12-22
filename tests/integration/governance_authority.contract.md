@@ -3,8 +3,8 @@ document_id: "SDB-DOC-5742811AC38107DDCD43"
 title: "Contract: tests/integration/governance_authority.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/governance_authority.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-5742811AC38107DDCD43-R154-01","REQ-5742811AC38107DDCD43-R154-02"]
-test_ids: ["TEST-5742811AC38107DDCD43-440AC05233","TEST-5742811AC38107DDCD43-F3BC1EB494","TEST-5742811AC38107DDCD43-F80537C58C","TEST-5742811AC38107DDCD43-R154-01","TEST-5742811AC38107DDCD43-R154-02"]
+requirement_ids: ["REQ-5742811AC38107DDCD43-R154-01","REQ-5742811AC38107DDCD43-R154-02","REQ-5742811AC38107DDCD43-R193-01","REQ-5742811AC38107DDCD43-R196-01","REQ-5742811AC38107DDCD43-R197-01"]
+test_ids: ["TEST-5742811AC38107DDCD43-440AC05233","TEST-5742811AC38107DDCD43-F3BC1EB494","TEST-5742811AC38107DDCD43-F80537C58C","TEST-5742811AC38107DDCD43-R154-01","TEST-5742811AC38107DDCD43-R154-02","TEST-5742811AC38107DDCD43-R193-01","TEST-5742811AC38107DDCD43-R196-01","TEST-5742811AC38107DDCD43-R197-01"]
 referenced_requirement_ids: ["P041","P042","P043","P044","P045","P046","P047","P048"]
 prior_document_sha256: "b6cfacff2b86a0f09b918dafc6993ab5cecc77a3a0f00770c8c4347231a01cb6"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "1b4a2b57f3e0d0e32cd8ceef89d7250582ab08e237cbedd06e45f651cbe22b1e"
+prior_msds_document_sha256: "fe9d628d66d000e072aa28e0a31c9e69f3de25b55985e3be9736cd680bb83efb"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-5742811AC38107DDCD43-F80537C58C"],"verification":["TEST-5742811AC38107DDCD43-F80537C58C"]}}
-paired_requirement_tests: [{"requirement":"REQ-5742811AC38107DDCD43-R154-01","test":"TEST-5742811AC38107DDCD43-R154-01","status":"NotRun"},{"requirement":"REQ-5742811AC38107DDCD43-R154-02","test":"TEST-5742811AC38107DDCD43-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-5742811AC38107DDCD43-R154-01","test":"TEST-5742811AC38107DDCD43-R154-01","status":"NotRun"},{"requirement":"REQ-5742811AC38107DDCD43-R154-02","test":"TEST-5742811AC38107DDCD43-R154-02","status":"NotRun"},{"requirement":"REQ-5742811AC38107DDCD43-R193-01","test":"TEST-5742811AC38107DDCD43-R193-01","status":"NotRun"},{"requirement":"REQ-5742811AC38107DDCD43-R196-01","test":"TEST-5742811AC38107DDCD43-R196-01","status":"NotRun"},{"requirement":"REQ-5742811AC38107DDCD43-R197-01","test":"TEST-5742811AC38107DDCD43-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P041–P047 identity, key, classification, masking, approval, retention and erasure policies require independent qualification."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"actual key, identity, approval, retention and erasure owners held."}
+approved_design_scopes: ["VERIFY-GOVERNANCE_AUTHORITY: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/governance_authority.rs
@@ -205,3 +208,54 @@ Evidence profiles P041–P048 remain independently qualified; harness cannot cre
 **Open before D4:** Actual restore mappings, legal policy, publication and audit evidence remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Treat identity assertion, compromised-key incident, data classification, masking, approval, hold and erasure as independent authoritative facts; compare redacted diagnostics separately. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [279-p041-federated-identity.md](../../docs/implementation/279-p041-federated-identity.md) · [280-p042-key-compromise-recovery.md](../../docs/implementation/280-p042-key-compromise-recovery.md) · [281-p043-dynamic-data-classification.md](../../docs/implementation/281-p043-dynamic-data-classification.md) · [282-p044-compound-masking.md](../../docs/implementation/282-p044-compound-masking.md) · [283-p045-separation-of-approval.md](../../docs/implementation/283-p045-separation-of-approval.md) · [284-p046-retention-and-hold.md](../../docs/implementation/284-p046-retention-and-hold.md) · [285-p047-logical-erasure-evidence.md](../../docs/implementation/285-p047-logical-erasure-evidence.md) · [286-p048-signed-audit-records.md](../../docs/implementation/286-p048-signed-audit-records.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md).
+
+**REQ-5742811AC38107DDCD43-R193-01.** Two approvals naming same principal MUST NOT substitute for a required distinct-approver policy; erasure MUST NOT bypass legal hold.
+
+**TEST-5742811AC38107DDCD43-R193-01 (NotRun; verifies REQ-5742811AC38107DDCD43-R193-01).** Synthetic object O under hold H, request approved twice by principal A under separation policy requiring A and B. Deny erasure and preserve O; even a distinct approval cannot override H without owning release. Verify zero erasure/origin mutation independently. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P041–P047 identity, key, classification, masking, approval, retention and erasure policies require independent qualification..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+GOV0-EVIDENCE private classification/retention evidence reducers only, no authorization. New independently proposed verification-only attachment: existing source tests/integration/governance_authority.rs as one private child module of crates/samueldb-governance/src/lib.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector gov0-evidence (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/integration/governance_authority.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-governance/Cargo.toml.contract.md) · [lib.contract.md](../../crates/samueldb-governance/src/lib.contract.md) · [classification.contract.md](../../crates/samueldb-governance/src/classification.contract.md).
+
+**REQ-5742811AC38107DDCD43-R196-01.** Complete classification and closure observations MUST retain provenance and hold/pin distinctions, never authorize erasure.
+
+**TEST-5742811AC38107DDCD43-R196-01 (NotRun; verifies REQ-5742811AC38107DDCD43-R196-01).** NotRun: Direct Public with inherited Restricted and Unknown => max Restricted, complete false. All Removed plus pin true => Blocked; complete nonempty removed copies hold/pin false => ObservedClosed only, empty complete list unresolved. Independent lattice/max and exact all-copy table, no erase call. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** actual key, identity, approval, retention and erasure owners held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/governance_authority.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-GOVERNANCE_AUTHORITY. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-5742811AC38107DDCD43-R197-01.** Preserve exact approved role tests/integration/governance_authority.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-5742811AC38107DDCD43-R197-01 (NotRun; verifies REQ-5742811AC38107DDCD43-R197-01).** RV197-APPROVAL: compare exact tests/integration/governance_authority.contract.md membership and scope VERIFY-GOVERNANCE_AUTHORITY with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

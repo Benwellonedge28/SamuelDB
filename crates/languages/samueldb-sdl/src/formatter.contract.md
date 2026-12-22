@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B0359267D52523BDEC73"
 title: "Contract: crates/languages/samueldb-sdl/src/formatter.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-sdl/src/formatter.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B0359267D52523BDEC73-51038F76EB","REQ-B0359267D52523BDEC73-R153-01","REQ-B0359267D52523BDEC73-R153-02","REQ-B0359267D52523BDEC73-R165-01"]
-test_ids: ["TEST-B0359267D52523BDEC73-0021C35443","TEST-B0359267D52523BDEC73-09F73F86A2","TEST-B0359267D52523BDEC73-1D05290986","TEST-B0359267D52523BDEC73-R153-01","TEST-B0359267D52523BDEC73-R153-02","TEST-B0359267D52523BDEC73-R165-01"]
+requirement_ids: ["REQ-B0359267D52523BDEC73-51038F76EB","REQ-B0359267D52523BDEC73-R153-01","REQ-B0359267D52523BDEC73-R153-02","REQ-B0359267D52523BDEC73-R165-01","REQ-B0359267D52523BDEC73-R193-01","REQ-B0359267D52523BDEC73-R195-01","REQ-B0359267D52523BDEC73-R196-01","REQ-B0359267D52523BDEC73-R196-02"]
+test_ids: ["TEST-B0359267D52523BDEC73-0021C35443","TEST-B0359267D52523BDEC73-09F73F86A2","TEST-B0359267D52523BDEC73-1D05290986","TEST-B0359267D52523BDEC73-R153-01","TEST-B0359267D52523BDEC73-R153-02","TEST-B0359267D52523BDEC73-R165-01","TEST-B0359267D52523BDEC73-R193-01","TEST-B0359267D52523BDEC73-R195-01","TEST-B0359267D52523BDEC73-R196-01","TEST-B0359267D52523BDEC73-R196-02"]
 referenced_requirement_ids: ["P058"]
 prior_document_sha256: "b9bf216defeabf1f6191073befee7e705aca2a342625fcabeb28f6031e8196e7"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "1ec781cbb19cac37ef5e4612abd04f031e6a3169492081c6294ba937eac94963"
+prior_msds_document_sha256: "fc4b92fc2faae9f0aa11f82b81c967674b6ca6f9f38e501dd43428a185b2ab0f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-B0359267D52523BDEC73-51038F76EB","TEST-B0359267D52523BDEC73-0021C35443"],"dependency":["TEST-B0359267D52523BDEC73-1D05290986"],"verification":["TEST-B0359267D52523BDEC73-1D05290986"]}}
-paired_requirement_tests: [{"requirement":"REQ-B0359267D52523BDEC73-R153-01","test":"TEST-B0359267D52523BDEC73-R153-01","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R153-02","test":"TEST-B0359267D52523BDEC73-R153-02","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R165-01","test":"TEST-B0359267D52523BDEC73-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B0359267D52523BDEC73-R153-01","test":"TEST-B0359267D52523BDEC73-R153-01","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R153-02","test":"TEST-B0359267D52523BDEC73-R153-02","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R165-01","test":"TEST-B0359267D52523BDEC73-R165-01","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R193-01","test":"TEST-B0359267D52523BDEC73-R193-01","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R195-01","test":"TEST-B0359267D52523BDEC73-R195-01","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R196-01","test":"TEST-B0359267D52523BDEC73-R196-01","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R196-02","test":"TEST-B0359267D52523BDEC73-R196-02","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"P058 qualified trivia/escaping and canonical format edition"}
+r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
+r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
+approved_design_scopes: ["SDL-FMT1-Q0-syntax: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: crates/languages/samueldb-sdl/src/formatter.rs
@@ -234,3 +238,73 @@ Controlling design references: [106-sdl0-grammar-and-type-rules.md](../../../../
 **TEST-B0359267D52523BDEC73-R165-01 (NotRun; verifies REQ-B0359267D52523BDEC73-R165-01).** NotRun: Reformat well-formed quoted UTF-8 identifier with altered whitespace and byte locations. Check text behaviour and separate span sets; no executor or scope entitlement invoked.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+A formatting pass may change only trivia and grouping in ways validated by the same grammar edition. Keep source-to-output allocation privately staged; if reparse cannot establish equivalent ordered AST/literals, return refusal rather than a misleading canonical string. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [sdl.md](../../../../docs/implementation/crates/sdl.md) · [258-p058-canonical-sdl-formatter.md](../../../../docs/implementation/258-p058-canonical-sdl-formatter.md) · [52-safe-rust-and-contract-governance.md](../../../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [423-r092-paired-admission-and-retirement-review.md](../../../../docs/implementation/423-r092-paired-admission-and-retirement-review.md).
+
+**REQ-B0359267D52523BDEC73-R193-01.** A formatting pass may change only trivia and grouping in ways validated by the same grammar edition; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-B0359267D52523BDEC73-R193-01 (NotRun; verifies REQ-B0359267D52523BDEC73-R193-01).** Format twice; compare resulting text and typed literals of reparsed AST. Invalid literal or unqualified grammar must not be silently corrected.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** P058 qualified trivia/escaping and canonical format edition.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+SDL-FMT1-Q0-syntax: A positive, scoped formatter over the already specified SDL-Q0 single-read grammar only. Select existing SDL lib + original nine source roles and formatter.rs; neutral lib original six roles; no extra dependency or target. Parse complete source once before formatting. For this no-comments/no-script grammar, place exactly one U+0020 between consecutive lexical tokens except a comma or terminal semicolon attaches to preceding token; opening parenthesis followed without space and closing parenthesis attached to preceding token; preserve every token exact original bytes including quoted literals/backticks and punctuation, and add one terminal LF. Preserve whether terminal semicolon was present. No comments, other profile, grammar recovery or source mutation. For deterministic span mapping record each token original and formatted UTF-8 byte half-open spans, in lexical order; synthetic whitespace has no original span. Check output capacity before writing each token/space; stage complete output, reparse under same Q0 grammar, compare ordered token kinds/exact token bytes and AST semantic structure excluding source positions, then return complete output and map only after budget/cancel check. If lexical token boundaries change, fail rather than add posthoc semantics. Byte-idempotence by deterministic rule; formatter never opens a database or executes AST.
+
+Formatter module owns deterministic token-span mapping and staged exact-source edit output; full scope and unchanged graph governed by P058. It never applies the returned edit or binds SQL/SDL.
+
+Controlling design references: [sdl.md](../../../../docs/implementation/crates/sdl.md) · [258-p058-canonical-sdl-formatter.md](../../../../docs/implementation/258-p058-canonical-sdl-formatter.md) · [106-sdl0-grammar-and-type-rules.md](../../../../docs/implementation/106-sdl0-grammar-and-type-rules.md) · [105-sdl-foundation-and-workspace.md](../../../../docs/implementation/105-sdl-foundation-and-workspace.md) · [107-sdl-universal-ir-and-authority.md](../../../../docs/implementation/107-sdl-universal-ir-and-authority.md).
+
+**REQ-B0359267D52523BDEC73-R195-01.** Formatter MUST preserve every lexical token, exact grammar and complete mapped output, with deterministic idempotent layout and no effects.
+
+**TEST-B0359267D52523BDEC73-R195-01 (NotRun; verifies REQ-B0359267D52523BDEC73-R195-01).** Formatter role: run positive layout fixture, compare exact output token byte spans to original spans, ensure synthetic whitespace has no source mapping, reparse and independently verify idempotence. Insufficient final output grant returns no changed text. NotRun.
+
+**Design handoff disposition:** Narrow positive design candidate pending explicit scope approval; no runtime activation.
+
+**Remaining gate:** Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/languages/samueldb-sdl/src/formatter.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): SDL-FMT1-Q0-syntax. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [sdl.md](../../../../docs/implementation/crates/sdl.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-B0359267D52523BDEC73-R196-01.** Preserve exact approved role crates/languages/samueldb-sdl/src/formatter.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-B0359267D52523BDEC73-R196-01 (NotRun; verifies REQ-B0359267D52523BDEC73-R196-01).** RV196-APPROVAL: compare exact crates/languages/samueldb-sdl/src/formatter.contract.md membership and scope SDL-FMT1-Q0-syntax with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New private unit fixture source attachment proposal, existing approved library/application semantic profiles remain unchanged. Only selected exact feature plus cfg(test) may attach the named existing repository path as a private child of this existing leaf; actual path-resolution must be independently observed during future authorized compilation. Existing inline fixtures preserved; no ordinary module or public re-export; no separate Cargo integration target, dependency or source relocation. sdl-fmt1-q0-syntax -> tests/integration/sdl_editor_and_migration_profiles.rs (relative ../../../../tests/integration/sdl_editor_and_migration_profiles.rs).
+
+Controlling design references: [sdl.md](../../../../docs/implementation/crates/sdl.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [sdl_editor_and_migration_profiles.contract.md](../../../../tests/integration/sdl_editor_and_migration_profiles.contract.md).
+
+**REQ-B0359267D52523BDEC73-R196-02.** crates/languages/samueldb-sdl/src/formatter.contract.md test graph MUST include only the explicitly named private verification child for its selected exact profile, not ordinary build or additional source role.
+
+**TEST-B0359267D52523BDEC73-R196-02 (NotRun; verifies REQ-B0359267D52523BDEC73-R196-02).** NotRun: separately inspect this leaf source graph under normal and selected unit compilation; exact private paths tests/integration/sdl_editor_and_migration_profiles.contract.md appear only in matching approved test selector; an accidental normal path or duplicate target is a failed graph admission.
+
+**Design handoff disposition:** New verification-only source attachment proposal; separate approval pending.
+
+**Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

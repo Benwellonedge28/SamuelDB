@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D49E386905BE4B5497CD"
 title: "Rust contract: crates/samueldb-adaptive/src/prediction.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-adaptive/src/prediction.rs"
@@ -15,17 +15,21 @@ parent_contract: "docs/implementation/crates/adaptive.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D49E386905BE4B5497CD-9E73E878F3","REQ-D49E386905BE4B5497CD-53D0C7ED15","REQ-D49E386905BE4B5497CD-R154-01","REQ-D49E386905BE4B5497CD-R154-02"]
-test_ids: ["TEST-D49E386905BE4B5497CD-2B1D6194EB","TEST-D49E386905BE4B5497CD-722E1AEF94","TEST-D49E386905BE4B5497CD-EB5F2AB0C0","TEST-D49E386905BE4B5497CD-R154-01","TEST-D49E386905BE4B5497CD-R154-02"]
+requirement_ids: ["REQ-D49E386905BE4B5497CD-9E73E878F3","REQ-D49E386905BE4B5497CD-53D0C7ED15","REQ-D49E386905BE4B5497CD-R154-01","REQ-D49E386905BE4B5497CD-R154-02","REQ-D49E386905BE4B5497CD-R193-01","REQ-D49E386905BE4B5497CD-R195-01","REQ-D49E386905BE4B5497CD-R196-01","REQ-D49E386905BE4B5497CD-R196-02"]
+test_ids: ["TEST-D49E386905BE4B5497CD-2B1D6194EB","TEST-D49E386905BE4B5497CD-722E1AEF94","TEST-D49E386905BE4B5497CD-EB5F2AB0C0","TEST-D49E386905BE4B5497CD-R154-01","TEST-D49E386905BE4B5497CD-R154-02","TEST-D49E386905BE4B5497CD-R193-01","TEST-D49E386905BE4B5497CD-R195-01","TEST-D49E386905BE4B5497CD-R196-01","TEST-D49E386905BE4B5497CD-R196-02"]
 referenced_requirement_ids: ["F52","F74","P078"]
 prior_document_sha256: "6455d7bf8a8983f50f221fc508d03a394e28f06695815d450183c93f8d8c3dae"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "a144de1209456c72edfe7d20441cce13c43f426911bf0c98f82d38a3ddfa733d"
+prior_msds_document_sha256: "7654412abf3de266428950995f514e061d8c9a3ec2f4588d58ac4120cdb409f1"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-D49E386905BE4B5497CD-9E73E878F3","REQ-D49E386905BE4B5497CD-53D0C7ED15"],"dependency":["TEST-D49E386905BE4B5497CD-EB5F2AB0C0"],"verification":["TEST-D49E386905BE4B5497CD-EB5F2AB0C0"]}}
-paired_requirement_tests: [{"requirement":"REQ-D49E386905BE4B5497CD-R154-01","test":"TEST-D49E386905BE4B5497CD-R154-01","status":"NotRun"},{"requirement":"REQ-D49E386905BE4B5497CD-R154-02","test":"TEST-D49E386905BE4B5497CD-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D49E386905BE4B5497CD-R154-01","test":"TEST-D49E386905BE4B5497CD-R154-01","status":"NotRun"},{"requirement":"REQ-D49E386905BE4B5497CD-R154-02","test":"TEST-D49E386905BE4B5497CD-R154-02","status":"NotRun"},{"requirement":"REQ-D49E386905BE4B5497CD-R193-01","test":"TEST-D49E386905BE4B5497CD-R193-01","status":"NotRun"},{"requirement":"REQ-D49E386905BE4B5497CD-R195-01","test":"TEST-D49E386905BE4B5497CD-R195-01","status":"NotRun"},{"requirement":"REQ-D49E386905BE4B5497CD-R196-01","test":"TEST-D49E386905BE4B5497CD-R196-01","status":"NotRun"},{"requirement":"REQ-D49E386905BE4B5497CD-R196-02","test":"TEST-D49E386905BE4B5497CD-R196-02","status":"NotRun"}]
+r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Need selected forecast method, uncertainty definition, coverage and admitted horizon domain."}
+r195_review: {"disposition":"D4 candidate bounded read-only advisory-local scope; owner approval pending","remaining_gate":"Owner approval of ADVISORY-LOCAL1 exact local synthetic scope. Actual providers, durable telemetry, auth and action/rollback execution require independent owner qualifications; actual graph and Rust acceptance NotRun."}
+r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
+approved_design_scopes: ["ADVISORY-LOCAL1: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-adaptive/src/prediction.rs
@@ -224,3 +228,75 @@ Later observation-only forecast. Existing profile and authority gates remain con
 **Open before D4:** Execute the specific paired fixtures under the named profile and retain independently verified owner/source evidence. Existing runtime acceptance and qualification remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+The forecast producer receives a sealed comparable history, explicit target metric, method/version, horizon and uncertainty contract. Require the method to use only data at or before the declared cut and emit forecast provenance. Distinguish a qualified estimate from observation; unsupported horizons or incomplete comparable basis yield Unknown. Predictions cannot change actual counters, resource quota, or plan eligibility.
+
+Controlling design references: [adaptive.md](../../../docs/implementation/crates/adaptive.md) · [398-r059-forecast-and-anomaly-contract.md](../../../docs/implementation/398-r059-forecast-and-anomaly-contract.md) · [326-r048-adaptive-contract.md](../../../docs/implementation/326-r048-adaptive-contract.md) · [401-r059-adaptive-implementation-handoff.md](../../../docs/implementation/401-r059-adaptive-implementation-handoff.md).
+
+**REQ-D49E386905BE4B5497CD-R193-01.** Prediction MUST reject evidence after the declared training cut and never relabel observed incomplete history as a complete training window.
+
+**TEST-D49E386905BE4B5497CD-R193-01 (NotRun; verifies REQ-D49E386905BE4B5497CD-R193-01).** At cut 5 the sealed observations are [10,20] and a third sample scheduled missing. A value 30 observed at cut 6 is not a replacement; if the declared required coverage is complete, no estimate. A forecast at cut 6 with complete separately sealed history is a new result.
+
+**Design handoff disposition:** Substantive design amendment; scoped D4 pending.
+
+**Remaining qualification gate:** Need selected forecast method, uncertainty definition, coverage and admitted horizon domain..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Forecast(history,cut,step,horizon,minResiduals,qL,qU,grant)→EstimateOrUnknown. Select explicit local last-observed-value method only (horizon one qualified positive step; unsupported larger horizon until separate profile). Require at least one contiguous fully observed comparable closed bucket through cut in same scope/meter/version. Point = final metric (u64 labelled estimate). For each independently completed walk-forward residual of this method on preceding adjacent buckets only, residual actual-current minus prior bucket point as signed i128; do not include later cut. Each origin learned exclusively from previous sample. Require minResiduals≥1 and residual count≥minResiduals and positive percentile numerators≤denominator, qL≤qU. Sort signed exact residuals via budgeted deterministic insertion; nearest rank ceil(q*n) using checked exact product and division (rank in 1..n, checked native). Interval endpoints point + chosen residuals checked i128, no clamp to zero inventing certainty (forecast interval is uncertainty not physical allocation). Sparse or incomplete history gives Unknown; qualified point may lack interval and explicitly report unavailable.
+
+**ADVISORY-LOCAL1** — first bounded read-only synthetic cohort advisory, proposed default-off selector adaptive-local1. Inputs are complete immutable synthetic evidence fixtures supplied through admitted local caller, not live telemetry, query, storage, governance, registry or authorization provider jobs. Exact scope witness = (fixture source identity, tenant/purpose, metric and unit identities, profile, catalog/policy/topology/meter epochs, window/owner generation); use full identity equality, not display names. Fixture proof is non-authorizing and never substitutes for actual live owner authority. All decision inputs include original current RequestGrant, admitted purpose/current policy snapshot and immutable expected evidence set. Authority/scope/profile/current grant and stop before private inspection, no authority lookup by identifier. Input IDs fixed 16-byte opaque fixture coordinates, generation/window ordinals checked u64 in this synthetic source (exhaustion refuses, no wrap or production identity assignment). Observed count/byte/time metric values u64 only in this local typed meter representation, no imposed business or logical data size cap; source can refuse if actual measurement exceeds representation. Aggregate counts and metric sums checked u128; for this x86_64 target finite input extent is native usize, convert to u64 after proof; product of two u64 fits u128. Signed differences use i128 when both u64; aggregate signed differences only when checked. For exact ratios use (u64 numerator,u64 positive denominator), compare cross products in u128; if terms require larger representation in this cell, return ResourceExhausted or unqualified measurement, never float/truncate. No Numeric edge. Intermediate work/allocations separately charged before use; immutable borrowed inputs, explicit fallible owned copies measured backing with original RetainedTicket and ChargedBuffer; no infallible allocating Clone. Deterministic serial order by predeclared ordinal or exact fixture identity comparison. Retire partial state and settle tickets before refund; final whole advisory result rechecks granted scope/stop, no hidden callback/effect. Private output disposition classes: incomplete evidence (not false), scoped denied/unsupported via existing G1vError semantics, qualified recommendation/measurement/eligibility, never activation. Public registry, persistence, durable episodes, signed receipt, actual trial execution or rollback outside. No external wire format or private data disclosure. Synthetic fixture only.
+
+Exact selected software graph: existing Adaptive lib.rs + all 14 listed existing source roles anomaly, cache_advisor, compression_advisor, controllers, index_advisor, intelligence, observation, partition_advisor, policy, prediction, recommendation, rollback, storage_advisor, workload. Adaptive direct normal edges Resource and Error (both g1-v defaults off); Resource→Error; Error→none. No other allowed ceiling edge selected, dev/build/proc-macro/external none. Existing native x86_64-unknown-linux-gnu edition2021 lib target, private same-module unit fixtures, no new source path or actual manifest. Resource g1-v roles accounting, admission, backpressure (synchronous complete-page only), budget, estimate, lib, reservation, usage; Error g1-v roles diagnostic, error, error_category, error_code, error_context, lib, result; 15+8+7=30 exact roles. No live adapter, owner-action dispatch or consumer needed by this local design.
+
+Controlling design references: [adaptive.md](../../../docs/implementation/crates/adaptive.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [326-r048-adaptive-contract.md](../../../docs/implementation/326-r048-adaptive-contract.md) · [401-r059-adaptive-implementation-handoff.md](../../../docs/implementation/401-r059-adaptive-implementation-handoff.md) · [reservation.contract.md](../../samueldb-resource/src/reservation.contract.md) · [error_code.contract.md](../../samueldb-error/src/error_code.contract.md) · [398-r059-forecast-and-anomaly-contract.md](../../../docs/implementation/398-r059-forecast-and-anomaly-contract.md) · [workload.contract.md](workload.contract.md).
+
+**REQ-D49E386905BE4B5497CD-R195-01.** Forecast MUST use only complete comparable preceding buckets and exact nearest-rank residuals, never label estimate as an actual observation.
+
+**TEST-D49E386905BE4B5497CD-R195-01 (NotRun; verifies REQ-D49E386905BE4B5497CD-R195-01).** AL03: observed buckets [10,8,7,11,20] through cut, residuals [−2,−1,4,9], one-step point20, qL=1/4,qU=3/4 => interval [18,24]; after-cut bucket30 ignored. Missing bucket inside declared contiguous history returns Unknown. Rust NotRun.
+
+**Design handoff disposition:** D4 candidate bounded read-only advisory-local scope; owner approval pending.
+
+**Remaining gate:** Owner approval of ADVISORY-LOCAL1 exact local synthetic scope. Actual providers, durable telemetry, auth and action/rollback execution require independent owner qualifications; actual graph and Rust acceptance NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-adaptive/src/prediction.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): ADVISORY-LOCAL1. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [adaptive.md](../../../docs/implementation/crates/adaptive.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-D49E386905BE4B5497CD-R196-01.** Preserve exact approved role crates/samueldb-adaptive/src/prediction.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-D49E386905BE4B5497CD-R196-01 (NotRun; verifies REQ-D49E386905BE4B5497CD-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-adaptive/src/prediction.contract.md membership and scope ADVISORY-LOCAL1 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New private unit fixture source attachment proposal, existing approved library/application semantic profiles remain unchanged. Only selected exact feature plus cfg(test) may attach the named existing repository path as a private child of this existing leaf; actual path-resolution must be independently observed during future authorized compilation. Existing inline fixtures preserved; no ordinary module or public re-export; no separate Cargo integration target, dependency or source relocation. adaptive-local1 -> tests/integration/forecast_explain_rebuild.rs (relative ../../../tests/integration/forecast_explain_rebuild.rs).
+
+Controlling design references: [adaptive.md](../../../docs/implementation/crates/adaptive.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [forecast_explain_rebuild.contract.md](../../../tests/integration/forecast_explain_rebuild.contract.md).
+
+**REQ-D49E386905BE4B5497CD-R196-02.** crates/samueldb-adaptive/src/prediction.contract.md test graph MUST include only the explicitly named private verification child for its selected exact profile, not ordinary build or additional source role.
+
+**TEST-D49E386905BE4B5497CD-R196-02 (NotRun; verifies REQ-D49E386905BE4B5497CD-R196-02).** NotRun: separately inspect this leaf source graph under normal and selected unit compilation; exact private paths tests/integration/forecast_explain_rebuild.contract.md appear only in matching approved test selector; an accidental normal path or duplicate target is a failed graph admission.
+
+**Design handoff disposition:** New verification-only source attachment proposal; separate approval pending.
+
+**Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

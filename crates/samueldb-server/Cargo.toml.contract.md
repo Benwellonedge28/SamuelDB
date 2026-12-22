@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BF85979A54104D1C2B8A"
 title: "Build contract: crates/samueldb-server/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-server/Cargo.toml"
@@ -15,17 +15,19 @@ parent_contract: "docs/implementation/crates/server.md"
 parent_basis: "owner crate"
 dependencies: ["core","config","protocol","query","transaction","recovery","security","platform","observability","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-BF85979A54104D1C2B8A-074848E0F6","REQ-BF85979A54104D1C2B8A-2649C12C29","REQ-BF85979A54104D1C2B8A-39988937F7","REQ-BF85979A54104D1C2B8A-BBFC16FDE3","REQ-BF85979A54104D1C2B8A-8BDBFFB283","REQ-BF85979A54104D1C2B8A-5831A23246","REQ-BF85979A54104D1C2B8A-FA19F47C71","REQ-BF85979A54104D1C2B8A-R154-01","REQ-BF85979A54104D1C2B8A-R154-02"]
-test_ids: ["TEST-BF85979A54104D1C2B8A-9A8163E88B","TEST-BF85979A54104D1C2B8A-R154-01","TEST-BF85979A54104D1C2B8A-R154-02"]
+requirement_ids: ["REQ-BF85979A54104D1C2B8A-074848E0F6","REQ-BF85979A54104D1C2B8A-2649C12C29","REQ-BF85979A54104D1C2B8A-39988937F7","REQ-BF85979A54104D1C2B8A-BBFC16FDE3","REQ-BF85979A54104D1C2B8A-8BDBFFB283","REQ-BF85979A54104D1C2B8A-5831A23246","REQ-BF85979A54104D1C2B8A-FA19F47C71","REQ-BF85979A54104D1C2B8A-R154-01","REQ-BF85979A54104D1C2B8A-R154-02","REQ-BF85979A54104D1C2B8A-R195-01","REQ-BF85979A54104D1C2B8A-R196-01"]
+test_ids: ["TEST-BF85979A54104D1C2B8A-9A8163E88B","TEST-BF85979A54104D1C2B8A-R154-01","TEST-BF85979A54104D1C2B8A-R154-02","TEST-BF85979A54104D1C2B8A-R195-01","TEST-BF85979A54104D1C2B8A-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "c86bb75a10e717f46384957b3304652378a9aef18ac65e823cb007c8b3edd92c"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "be72a8dff1c82531492c95857a7fa8b86531989a87166a99d86268fe6201a8db"
+prior_msds_document_sha256: "047cf7d27cc0d9ab3b76907ad78a246409c54761f3ad802c08efd6e0dbd6fb72"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-BF85979A54104D1C2B8A-074848E0F6","REQ-BF85979A54104D1C2B8A-2649C12C29"],"requirements":["REQ-BF85979A54104D1C2B8A-39988937F7","REQ-BF85979A54104D1C2B8A-BBFC16FDE3"],"dependency":["REQ-BF85979A54104D1C2B8A-074848E0F6","REQ-BF85979A54104D1C2B8A-2649C12C29"],"failure":["REQ-BF85979A54104D1C2B8A-5831A23246","REQ-BF85979A54104D1C2B8A-FA19F47C71"],"verification":["TEST-BF85979A54104D1C2B8A-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-BF85979A54104D1C2B8A-R154-01","test":"TEST-BF85979A54104D1C2B8A-R154-01","status":"NotRun"},{"requirement":"REQ-BF85979A54104D1C2B8A-R154-02","test":"TEST-BF85979A54104D1C2B8A-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-BF85979A54104D1C2B8A-R154-01","test":"TEST-BF85979A54104D1C2B8A-R154-01","status":"NotRun"},{"requirement":"REQ-BF85979A54104D1C2B8A-R154-02","test":"TEST-BF85979A54104D1C2B8A-R154-02","status":"NotRun"},{"requirement":"REQ-BF85979A54104D1C2B8A-R195-01","test":"TEST-BF85979A54104D1C2B8A-R195-01","status":"NotRun"},{"requirement":"REQ-BF85979A54104D1C2B8A-R196-01","test":"TEST-BF85979A54104D1C2B8A-R196-01","status":"NotRun"}]
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun."}
 ---
 
 # Ownership
@@ -183,3 +185,37 @@ Only the existing server owner scope and actually qualified profile; no extra ca
 **Open before D4:** Implementation, activated feature graph and conformance evidence remain unverified; do not infer D4 from these documentary acceptance criteria.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+SERVER-LIFE0 proposed package activation design only: The proposed selector server-life0-reference is default off; exact selected server roles: lib.rs, server.rs, listener.rs, connection.rs, session.rs, session_manager.rs, admission.rs, request.rs, shutdown.rs. Zero direct normal/dev/build/external/proc-macro dependencies or executable targets; no new source role. Use native x86_64-unknown-linux-gnu, edition2021 resolver2, proposed Rust/Cargo1.97.1. The cell is a fixed-size scalar transition/reference model accepting a by-value fixture record and one event (or two fixed-size comparison records), no heap, variable-length sequence, clock, I/O, callback, synchronization, credential, actual grant or owner/provider. Constant work per invocation; caller owns test iteration and bounds. Domain-local fixture statuses are not public error codes and never replace Error owner in real deployment. Actual selected normal/test unit graph and P-SAFE/runtime evidence remain NotRun. The existing allowed edges remain a ceiling, not implicit activation. Inline tests in existing selected files only; no active Cargo manifest or lock/source change. Do not combine this selector with broader profiles by default.
+
+Controlling design references: [server.md](../../docs/implementation/crates/server.md) · [363-r054-connection-lifecycle-contract.md](../../docs/implementation/363-r054-connection-lifecycle-contract.md) · [lib.contract.md](src/lib.contract.md) · [server.contract.md](src/server.contract.md) · [listener.contract.md](src/listener.contract.md) · [connection.contract.md](src/connection.contract.md) · [session.contract.md](src/session.contract.md) · [session_manager.contract.md](src/session_manager.contract.md) · [admission.contract.md](src/admission.contract.md) · [request.contract.md](src/request.contract.md) · [shutdown.contract.md](src/shutdown.contract.md).
+
+**REQ-BF85979A54104D1C2B8A-R195-01.** SERVER-LIFE0 selector MUST be default-off with exact planned source/edge closure only.
+
+**TEST-BF85979A54104D1C2B8A-R195-01 (NotRun; verifies REQ-BF85979A54104D1C2B8A-R195-01).** SERVER-LIFE0: test selecting any excluded module/edge or broader public capability in this selected cell; must fail design closure. Actual cargo checks NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+SERVER-LOCAL1 is a separate proposed default-off actual local service composition on existing apps/samueldb-server/src/main.rs binary target samueldb-server, package proposed samueldb-server-app (distinct from owner library samueldb-server). Explicit compile selector server-local1-reference only; no automatic feature union with server-life0-reference, W1-HELLO-CODEC0, W1-INERT0, W1-HSSTEP0, TLS, G2/ID1, Q0 or protected runtime. App direct normal edges exactly server (server-local1-reference), core, registry, resource, error, transaction, storage-memory, types, numeric, model, schema, security (each g1-v defaults off), identical approved host-owner factory basis as existing embedded example plus explicit Server edge. Core/registry/resource/error serve vetted admission/scope/budget, transaction/storage-memory provide actual injected owner adapter/provider, types/numeric/model/schema provide actual exact declaration/key/value/read carriers, security provides approved synthetic local principal/policy. App has no direct encoding, platform, WAL, protocol, query or other storage edge. Server library selects exactly lib.rs, server.rs, admission.rs, request.rs, shutdown.rs, only Core/g1-v and Error/g1-v direct normal edges within existing owner ceiling. Core supplies existing Resource RequestGrant identity via Core re-export; no new Resource edge or duplicate authority. Included Server branch statically receives already admitted core generic DatabaseHandle, delegates read End and close, does not import concrete types, transaction, security, storage or listener. All inherited sixteen G1-V native owner packages use exactly Rev156 graph + Rev157 selected source roles (135 normal library roles, excluding 9 verification-only testkit); no direct dev/external/build/proc-macro dependencies; normal/test private same-source tests only. Native x86_64-unknown-linux-gnu, Rust/Cargo1.97.1 proposed, edition2021/resolver2; exact source closure 135+5+1=141 roles. No embedded example, no executable transport, no paths, no actual build. Existing host and prior selector preserved, no active manifest/lock/runtime.
+
+Controlling design references: [server.md](../../docs/implementation/crates/server.md) · [368-r054-first-server-handoff.md](../../docs/implementation/368-r054-first-server-handoff.md) · [database.contract.md](../samueldb-core/src/database.contract.md) · [lib.contract.md](src/lib.contract.md) · [server.contract.md](src/server.contract.md) · [admission.contract.md](src/admission.contract.md) · [request.contract.md](src/request.contract.md) · [shutdown.contract.md](src/shutdown.contract.md).
+
+**REQ-BF85979A54104D1C2B8A-R196-01.** Server local service selected graph MUST restrict library to five existing roles/Core+Error g1-v, no default or broader feature union.
+
+**TEST-BF85979A54104D1C2B8A-R196-01 (NotRun; verifies REQ-BF85979A54104D1C2B8A-R196-01).** SL1-05 reject listener/Protocol/Query/other unrelated edge or default union, actual selected build NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation.
+
+**Remaining gate:** Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-7E4D0788284E83FA82FC"
 title: "Rust contract: tests/integration/crash_recovery.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 160
+revision: 6
+package_revision: 195
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/crash_recovery.rs"
@@ -15,16 +15,19 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-7E4D0788284E83FA82FC-9E73E878F3","REQ-7E4D0788284E83FA82FC-53D0C7ED15","REQ-7E4D0788284E83FA82FC-R151-01","REQ-7E4D0788284E83FA82FC-R151-02","REQ-7E4D0788284E83FA82FC-R160-01"]
-test_ids: ["TEST-7E4D0788284E83FA82FC-2B1D6194EB","TEST-7E4D0788284E83FA82FC-1E152B39DD","TEST-7E4D0788284E83FA82FC-D8BB04BFBD","TEST-7E4D0788284E83FA82FC-R151-01","TEST-7E4D0788284E83FA82FC-R151-02","TEST-7E4D0788284E83FA82FC-R160-01"]
+requirement_ids: ["REQ-7E4D0788284E83FA82FC-9E73E878F3","REQ-7E4D0788284E83FA82FC-53D0C7ED15","REQ-7E4D0788284E83FA82FC-R151-01","REQ-7E4D0788284E83FA82FC-R151-02","REQ-7E4D0788284E83FA82FC-R160-01","REQ-7E4D0788284E83FA82FC-R193-01","REQ-7E4D0788284E83FA82FC-R194-01","REQ-7E4D0788284E83FA82FC-R195-01"]
+test_ids: ["TEST-7E4D0788284E83FA82FC-2B1D6194EB","TEST-7E4D0788284E83FA82FC-1E152B39DD","TEST-7E4D0788284E83FA82FC-D8BB04BFBD","TEST-7E4D0788284E83FA82FC-R151-01","TEST-7E4D0788284E83FA82FC-R151-02","TEST-7E4D0788284E83FA82FC-R160-01","TEST-7E4D0788284E83FA82FC-R193-01","TEST-7E4D0788284E83FA82FC-R194-01","TEST-7E4D0788284E83FA82FC-R195-01"]
 referenced_requirement_ids: ["F09","F11","F13","P099"]
 prior_document_sha256: "e73625aa40b312be153d119fddc5bef163ae997ec3ff099749932729a0529f32"
 source_revision: "Rev145"
-coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
+coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "87942831e371cc1f2731649ad91b56d481f38ca4620cf075a321782ea9c2f113"
-paired_requirement_tests: [{"requirement":"REQ-7E4D0788284E83FA82FC-R151-01","test":"TEST-7E4D0788284E83FA82FC-R151-01","status":"NotRun"},{"requirement":"REQ-7E4D0788284E83FA82FC-R151-02","test":"TEST-7E4D0788284E83FA82FC-R151-02","status":"NotRun"},{"requirement":"REQ-7E4D0788284E83FA82FC-R160-01","test":"TEST-7E4D0788284E83FA82FC-R160-01","status":"NotRun"}]
+prior_msds_document_sha256: "81d62786be45fdbe70eab8a4b86aa9f1d10b726cb14263b84c065e367f97cb80"
+paired_requirement_tests: [{"requirement":"REQ-7E4D0788284E83FA82FC-R151-01","test":"TEST-7E4D0788284E83FA82FC-R151-01","status":"NotRun"},{"requirement":"REQ-7E4D0788284E83FA82FC-R151-02","test":"TEST-7E4D0788284E83FA82FC-R151-02","status":"NotRun"},{"requirement":"REQ-7E4D0788284E83FA82FC-R160-01","test":"TEST-7E4D0788284E83FA82FC-R160-01","status":"NotRun"},{"requirement":"REQ-7E4D0788284E83FA82FC-R193-01","test":"TEST-7E4D0788284E83FA82FC-R193-01","status":"NotRun"},{"requirement":"REQ-7E4D0788284E83FA82FC-R194-01","test":"TEST-7E4D0788284E83FA82FC-R194-01","status":"NotRun"},{"requirement":"REQ-7E4D0788284E83FA82FC-R195-01","test":"TEST-7E4D0788284E83FA82FC-R195-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"D1C exact recovery and writer qualification, independent crash harness."}
+r194_review: {"disposition":"D4 scoped documentary handoff for inherited D1C-ID1 reserve-only recovery verification only; runtime NotRun","remaining_gate":"Broader roles remain outside this scoped D4: Wider host crash/provider qualification, B1/H1 recovery, mode1/2 and unsupported formats. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute."}
+approved_design_scopes: ["D1C-ID1 reserve-only recovery verification: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: tests/integration/crash_recovery.rs
@@ -245,3 +248,54 @@ Controlling design references: [67-g2-durable-golden-vectors.md](../../docs/impl
 **TEST-7E4D0788284E83FA82FC-R160-01 (NotRun; verifies REQ-7E4D0788284E83FA82FC-R160-01).** NotRun: cut after exact reservation barrier, before terminal; recover H2 with empty catalog and unknown original attempt. Missing entry or partial active frame fences no writable readiness; no inferred abort.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Independent history records terminal committed prefix, root and receipt identity rather than relying on recovery's own scan output. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [75-d1c-implementation-gates.md](../../docs/implementation/75-d1c-implementation-gates.md) · [F09.md](../../docs/implementation/features/F09.md) · [F11.md](../../docs/implementation/features/F11.md) · [F13.md](../../docs/implementation/features/F13.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md).
+
+**REQ-7E4D0788284E83FA82FC-R193-01.** Replay of one exact committed prefix MUST be idempotent, not redispatch effects.
+
+**TEST-7E4D0788284E83FA82FC-R193-01 (NotRun; verifies REQ-7E4D0788284E83FA82FC-R193-01).** Fixture root r0, terminal committed write x=7, uncommitted stage y=9; recover twice from same sealed prefix. Independent oracle root has x=7 only and same original receipt; count one logical effect, not two. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** D1C exact recovery and writer qualification, independent crash harness..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 194 — Scoped design closure
+
+Select only the explicitly declared crash_recovery mode3 target with d1c-id1 defaults off, root R161 exact encoding-owned digest source; no G1-V/F1 public profile mixture or direct digest edge. Use actual qualified barriers in future, never a synthetic response as proof of persistence. Independent original operation/ledger/high-water/cut oracle frozen before interrupt. Existing package target is samueldb-example-embedded, explicit integration name crash_recovery, manifest-relative ../../tests/integration/crash_recovery.rs. No new member, target or direct edge is introduced: reuse the exact per-feature graph in the root and host manifest, the existing verification-only dev dependencies testkit and encoding, zero build edges, no default/all-features. In this target only the named case branch is selected under its corresponding already approved profile; unrelated optional cases remain excluded or explicitly Unsupported as their controlling contracts require. Public owner API is the exercised entry; never private owner state mutation. Capture expected and observed evidence separately, record actual source/lock/target/config/feature hashes and exact graph before any future run. Missing observation is incomplete, not pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../examples/embedded/Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-testkit/Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [75-d1c-implementation-gates.md](../../docs/implementation/75-d1c-implementation-gates.md) · [91-d1c-crash-evidence-matrix.md](../../docs/implementation/91-d1c-crash-evidence-matrix.md) · [92-d1c-provider-qualification-dossier.md](../../docs/implementation/92-d1c-provider-qualification-dossier.md) · [replay.contract.md](../../crates/samueldb-recovery/src/replay.contract.md).
+
+**REQ-7E4D0788284E83FA82FC-R194-01.** Reserve-only recovery MUST preserve the original burned ID and unknown original attempt without guessing terminal decision or publishing catalog effect.
+
+**TEST-7E4D0788284E83FA82FC-R194-01 (NotRun; verifies REQ-7E4D0788284E83FA82FC-R194-01).** NotRun: start H1/F0/E0, issue ID2 only after verified reservation barrier; interrupt before terminal. Reopen same StoreID using represented mode3 requirement, verify H2/F0/E0, empty catalog, original attempt unresolved, no ID2 reuse. Remove reserved ledger entry or truncate required frame in separate sealed fault fixture, require no writer-ready result and no inferred abort. Capture observed barrier and exact authenticated original identity independently.
+
+**Design handoff disposition:** D4 scoped documentary handoff for inherited D1C-ID1 reserve-only recovery verification only; runtime NotRun.
+
+**Remaining gate:** Broader roles remain outside this scoped D4: Wider host crash/provider qualification, B1/H1 recovery, mode1/2 and unsupported formats. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 195 — Approved Rev194 design scope
+
+Source companion tests/integration/crash_recovery.contract.md is now approved as an implementation-ready design role (D4 scoped) only in the following Rev194 cell(s): D1C-ID1 reserve-only recovery verification. The role-specific Rev194 interface, algorithms, authority, resource and acceptance clauses continue to govern. No broad maturity change, new manifestation of a type, enabling any feature, actual source or build/test permission follows. Earlier independent profile contracts and excluded behavior remain unchanged. A future verification result must identify exact selected scope and actual target/units; all runtime and acceptance observations NotRun.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-7E4D0788284E83FA82FC-R195-01.** Preserve the approved role boundary for D1C-ID1 reserve-only recovery verification; do not use its documented handoff to widen the component or assert execution.
+
+**TEST-7E4D0788284E83FA82FC-R195-01 (NotRun; verifies REQ-7E4D0788284E83FA82FC-R195-01).** RV195-APPROVAL-crash_recovery.contract.md: verify this exact role against Rev194 scope membership D1C-ID1 reserve-only recovery verification; candidate narrower approved design distinct from all other modes and actual runtime. No evidence claim from approval.
+
+**Design handoff disposition:** Owner-approved Rev194 scoped design-only handoff; runtime NotRun.
+
+**Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-197A3FC37CCF40E7FF0B"
 title: "Contract: tests/integration/outbox_interchange_and_federation.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/outbox_interchange_and_federation.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-197A3FC37CCF40E7FF0B-R154-01","REQ-197A3FC37CCF40E7FF0B-R154-02"]
-test_ids: ["TEST-197A3FC37CCF40E7FF0B-440AC05233","TEST-197A3FC37CCF40E7FF0B-A171155531","TEST-197A3FC37CCF40E7FF0B-3F958F8C0E","TEST-197A3FC37CCF40E7FF0B-R154-01","TEST-197A3FC37CCF40E7FF0B-R154-02"]
+requirement_ids: ["REQ-197A3FC37CCF40E7FF0B-R154-01","REQ-197A3FC37CCF40E7FF0B-R154-02","REQ-197A3FC37CCF40E7FF0B-R193-01","REQ-197A3FC37CCF40E7FF0B-R196-01","REQ-197A3FC37CCF40E7FF0B-R197-01"]
+test_ids: ["TEST-197A3FC37CCF40E7FF0B-440AC05233","TEST-197A3FC37CCF40E7FF0B-A171155531","TEST-197A3FC37CCF40E7FF0B-3F958F8C0E","TEST-197A3FC37CCF40E7FF0B-R154-01","TEST-197A3FC37CCF40E7FF0B-R154-02","TEST-197A3FC37CCF40E7FF0B-R193-01","TEST-197A3FC37CCF40E7FF0B-R196-01","TEST-197A3FC37CCF40E7FF0B-R197-01"]
 referenced_requirement_ids: ["P085","P086","P087"]
 prior_document_sha256: "b055d3287e9bc067a3cd9dd0defb06c02b2d18a5f066a441bcd9ab387ca2cfad"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "3cb58db36977891ce097111b250e8574104f6f79241830524b350769ab883a50"
+prior_msds_document_sha256: "6ba0db5b549b3da2a8d5120455fff5e99c8422e793d42ac1366bb53923f251ab"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-197A3FC37CCF40E7FF0B-3F958F8C0E"],"verification":["TEST-197A3FC37CCF40E7FF0B-3F958F8C0E"]}}
-paired_requirement_tests: [{"requirement":"REQ-197A3FC37CCF40E7FF0B-R154-01","test":"TEST-197A3FC37CCF40E7FF0B-R154-01","status":"NotRun"},{"requirement":"REQ-197A3FC37CCF40E7FF0B-R154-02","test":"TEST-197A3FC37CCF40E7FF0B-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-197A3FC37CCF40E7FF0B-R154-01","test":"TEST-197A3FC37CCF40E7FF0B-R154-01","status":"NotRun"},{"requirement":"REQ-197A3FC37CCF40E7FF0B-R154-02","test":"TEST-197A3FC37CCF40E7FF0B-R154-02","status":"NotRun"},{"requirement":"REQ-197A3FC37CCF40E7FF0B-R193-01","test":"TEST-197A3FC37CCF40E7FF0B-R193-01","status":"NotRun"},{"requirement":"REQ-197A3FC37CCF40E7FF0B-R196-01","test":"TEST-197A3FC37CCF40E7FF0B-R196-01","status":"NotRun"},{"requirement":"REQ-197A3FC37CCF40E7FF0B-R197-01","test":"TEST-197A3FC37CCF40E7FF0B-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P085–P087 outbox retention, interchange codec and federated pushdown."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"actual outbox, interchange and remote federation held."}
+approved_design_scopes: ["VERIFY-OUTBOX_INTERCHANGE_AND_FEDERATION: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/outbox_interchange_and_federation.rs
@@ -205,3 +208,54 @@ Typed portability and predicate pushdown retain separate feature gates; syntheti
 **Open before D4:** Actual cross-provider receipt/route evidence and typed interchange remain untested.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Carry original effect identity, exact interchange version and remote predicate proof separately. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [245-p085-outbox-recovery-retention.md](../../docs/implementation/245-p085-outbox-recovery-retention.md) · [246-p086-versioned-interchange.md](../../docs/implementation/246-p086-versioned-interchange.md) · [247-p087-federated-predicate-pushdown.md](../../docs/implementation/247-p087-federated-predicate-pushdown.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [418-r087-portability-operations-implementation-handoff.md](../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [420-r089-paired-interface-consistency-review.md](../../docs/implementation/420-r089-paired-interface-consistency-review.md) · [offline_reconnect_disposition.contract.md](../fault/offline_reconnect_disposition.contract.md) · [428-r097-complete-acceptance-inventory.md](../../docs/implementation/428-r097-complete-acceptance-inventory.md) · [431-r100-end-to-end-schedules-round-three.md](../../docs/implementation/431-r100-end-to-end-schedules-round-three.md).
+
+**REQ-197A3FC37CCF40E7FF0B-R193-01.** Outbox retry MUST NOT fabricate a new owner commit; pushed predicate semantics must match the declared local exact oracle.
+
+**TEST-197A3FC37CCF40E7FF0B-R193-01 (NotRun; verifies REQ-197A3FC37CCF40E7FF0B-R193-01).** Two source rows 1 and 2, predicate >1; expected [2]. Retry original outbox effect with lost acknowledgement, verify one owner receipt; unsupported version or non-equivalent remote predicate yields refusal/no completeness claim. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P085–P087 outbox retention, interchange codec and federated pushdown..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+CLIENT-EXCHANGE0 exact independent source page fixture, no outbox or interchange claim. New independently proposed verification-only attachment: existing source tests/integration/outbox_interchange_and_federation.rs as one private child module of crates/samueldb-client/src/foreign_source.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector client-exchange0-reference (default-off, no combined selectors). Path relative to declaring source directory ../../../tests/integration/outbox_interchange_and_federation.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-client/Cargo.toml.contract.md) · [foreign_source.contract.md](../../crates/samueldb-client/src/foreign_source.contract.md) · [353-r052-durable-client-compatibility.md](../../docs/implementation/353-r052-durable-client-compatibility.md).
+
+**REQ-197A3FC37CCF40E7FF0B-R196-01.** Matching source scope and exact ordinal/terminal marker MUST remain independent of real delivered rows and externally committed effect.
+
+**TEST-197A3FC37CCF40E7FF0B-R196-01 (NotRun; verifies REQ-197A3FC37CCF40E7FF0B-R196-01).** NotRun: CE0-05 complete C p0 then C p1 with complete marker produces candidate complete boundary. Swap projection digest on p1 or omit final complete marker; no complete result, same original C candidate close disposition. Independent tuple/expected ordinal and marker table, zero effect dispatch. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** actual outbox, interchange and remote federation held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/outbox_interchange_and_federation.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-OUTBOX_INTERCHANGE_AND_FEDERATION. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-197A3FC37CCF40E7FF0B-R197-01.** Preserve exact approved role tests/integration/outbox_interchange_and_federation.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-197A3FC37CCF40E7FF0B-R197-01 (NotRun; verifies REQ-197A3FC37CCF40E7FF0B-R197-01).** RV197-APPROVAL: compare exact tests/integration/outbox_interchange_and_federation.contract.md membership and scope VERIFY-OUTBOX_INTERCHANGE_AND_FEDERATION with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-44FF266F45B59D9BF562"
 title: "Rust contract: crates/samueldb-model/src/relational/view.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 165
+revision: 7
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/relational/view.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-44FF266F45B59D9BF562-813FFB0E44","REQ-44FF266F45B59D9BF562-6D2BA34116","REQ-44FF266F45B59D9BF562-R153-01","REQ-44FF266F45B59D9BF562-R153-02","REQ-44FF266F45B59D9BF562-R165-01"]
-test_ids: ["TEST-44FF266F45B59D9BF562-A2E94225D0","TEST-44FF266F45B59D9BF562-25FC8B2EAD","TEST-44FF266F45B59D9BF562-D7459C4D65","TEST-44FF266F45B59D9BF562-R153-01","TEST-44FF266F45B59D9BF562-R153-02","TEST-44FF266F45B59D9BF562-R165-01"]
+requirement_ids: ["REQ-44FF266F45B59D9BF562-813FFB0E44","REQ-44FF266F45B59D9BF562-6D2BA34116","REQ-44FF266F45B59D9BF562-R153-01","REQ-44FF266F45B59D9BF562-R153-02","REQ-44FF266F45B59D9BF562-R165-01","REQ-44FF266F45B59D9BF562-R193-01","REQ-44FF266F45B59D9BF562-R196-01","REQ-44FF266F45B59D9BF562-R197-01"]
+test_ids: ["TEST-44FF266F45B59D9BF562-A2E94225D0","TEST-44FF266F45B59D9BF562-25FC8B2EAD","TEST-44FF266F45B59D9BF562-D7459C4D65","TEST-44FF266F45B59D9BF562-R153-01","TEST-44FF266F45B59D9BF562-R153-02","TEST-44FF266F45B59D9BF562-R165-01","TEST-44FF266F45B59D9BF562-R193-01","TEST-44FF266F45B59D9BF562-R196-01","TEST-44FF266F45B59D9BF562-R197-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P099"]
 prior_document_sha256: "98c71bb446ed92c0c12b45fdcbabc7b80abcd52b4097efcb5cb1a5e3db5129b6"
 source_revision: "Rev145"
-coverage_status: "R165 remaining owner-contract review; scoped readiness dispositions in register"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "7d1251ff68310579bbcaad37ec545755287132fb3fd9209342739b4bbda016f6"
+prior_msds_document_sha256: "e24d9d90af7223bf7af50a6a7d3a726b72c709d14fdfef526b702a7d69d084d4"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-44FF266F45B59D9BF562-813FFB0E44","REQ-44FF266F45B59D9BF562-6D2BA34116"],"dependency":["TEST-44FF266F45B59D9BF562-D7459C4D65"],"verification":["TEST-44FF266F45B59D9BF562-D7459C4D65"]}}
-paired_requirement_tests: [{"requirement":"REQ-44FF266F45B59D9BF562-R153-01","test":"TEST-44FF266F45B59D9BF562-R153-01","status":"NotRun"},{"requirement":"REQ-44FF266F45B59D9BF562-R153-02","test":"TEST-44FF266F45B59D9BF562-R153-02","status":"NotRun"},{"requirement":"REQ-44FF266F45B59D9BF562-R165-01","test":"TEST-44FF266F45B59D9BF562-R165-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-44FF266F45B59D9BF562-R153-01","test":"TEST-44FF266F45B59D9BF562-R153-01","status":"NotRun"},{"requirement":"REQ-44FF266F45B59D9BF562-R153-02","test":"TEST-44FF266F45B59D9BF562-R153-02","status":"NotRun"},{"requirement":"REQ-44FF266F45B59D9BF562-R165-01","test":"TEST-44FF266F45B59D9BF562-R165-01","status":"NotRun"},{"requirement":"REQ-44FF266F45B59D9BF562-R193-01","test":"TEST-44FF266F45B59D9BF562-R193-01","status":"NotRun"},{"requirement":"REQ-44FF266F45B59D9BF562-R196-01","test":"TEST-44FF266F45B59D9BF562-R196-01","status":"NotRun"},{"requirement":"REQ-44FF266F45B59D9BF562-R197-01","test":"TEST-44FF266F45B59D9BF562-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Incremental-view eligibility, atomic frontier publication and repair profile"}
+r196_review: {"disposition":"Positive narrow typed fixture design, no actual implementation or live provider/authority","remaining_gate":"Explicit approval of exact QUERY-VIEW1-delta-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified."}
+approved_design_scopes: ["QUERY-VIEW1-delta-fixture: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-model/src/relational/view.rs
@@ -245,3 +248,55 @@ Controlling design references: [06-catalog-schema-and-constraints.md](../../../.
 **TEST-44FF266F45B59D9BF562-R165-01 (NotRun; verifies REQ-44FF266F45B59D9BF562-R165-01).** NotRun: Reapply committed D8 and then deliver D10 without D9; result remains at D8 and freshness is unproved, no duplicate rows or count advancement.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Bind each staged derived revision to complete baseline and next contiguous delta frontier. Do not publish derived rows before joint row/frontier decision; missing delta cannot be repaired by treating it as empty. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [F15.md](../../../../docs/implementation/features/F15.md) · [F16.md](../../../../docs/implementation/features/F16.md) · [F38.md](../../../../docs/implementation/features/F38.md) · [F39.md](../../../../docs/implementation/features/F39.md).
+
+**REQ-44FF266F45B59D9BF562-R193-01.** Bind each staged derived revision to complete baseline and next contiguous delta frontier; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-44FF266F45B59D9BF562-R193-01 (NotRun; verifies REQ-44FF266F45B59D9BF562-R193-01).** Apply deltas at 8 and 10 but not 9; retain old visible state marked non-current rather than publish frontier 10.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Incremental-view eligibility, atomic frontier publication and repair profile.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+QUERY-VIEW1-delta-fixture: Validate immutable supplied baseline descriptor/aggregate and contiguous exact proposed frontier, retain prior original view and stage exact replacement only. No authority to publish current report or mark commit.
+This positive reference cell accepts an explicitly constructed finite synthetic immutable typed fixture, already selected eligible fields/objects/coordinates in that fixed fixture scope. It is not a mock EnginePort or fabricated live database proof. Input is an owned/bounded private fixture and its typed descriptor plus exact immutable identity basis, predeclared allowed field-use/operation and finite work/retention grant. Only fixtures whose complete input extent is present in the supplied object can qualify; no arbitrary provider callback, cursor, network, storage, database pin, real authorization token or inferred data coverage. Synthetic fixture permission descriptor is checked before evaluation and output; no public live result, ledger/receipt or current policy claim. Preserve exact typed Value/Presence/comparator roles under original Types/model ownership; borrow immutable input, stage private output and account fallible scratch, comparison limb work, owned result copies and measured logical retained capacity before admission. Check counts/products before host conversion, no semantic precision/size cap. Cancel or inconsistent fixture/failed grant returns error with no partial artifact; dispose scratch independently, immutable input unchanged. On complete result transfer to fixture caller via existing fallible owned return path only, not Core database result release. Live engine selection, actual provider verification/final fence and runtime remain separate. No new source path/manifest or test execution.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [32-incremental-exact-views.md](../../../../docs/implementation/32-incremental-exact-views.md) · [Cargo.toml.contract.md](../../../samueldb-query/Cargo.toml.contract.md) · [incremental_view.contract.md](../../../samueldb-query/src/execution/incremental_view.contract.md).
+
+**REQ-44FF266F45B59D9BF562-R196-01.** This relational/view role MUST implement its stated exact positive fixture semantics, preserve exact typed source context and return no unqualified or partial result.
+
+**TEST-44FF266F45B59D9BF562-R196-01 (NotRun; verifies REQ-44FF266F45B59D9BF562-R196-01).** New synthetic F9 proposal and prior F8 baseline distinct; failed/gapped delta leaves old baseline marked unchanged, never Ready@F9 authority. Actual implementation acceptance NotRun.
+
+**Design handoff disposition:** Positive narrow typed fixture design, no actual implementation or live provider/authority.
+
+**Remaining gate:** Explicit approval of exact QUERY-VIEW1-delta-fixture typed fixture scope; existing owner profiles and selected graph must match. Live provider, scope authorization, durable result/final release and actual runtime remain unqualified..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion crates/samueldb-model/src/relational/view.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): QUERY-VIEW1-delta-fixture. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [model.md](../../../../docs/implementation/crates/model.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-44FF266F45B59D9BF562-R197-01.** Preserve exact approved role crates/samueldb-model/src/relational/view.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-44FF266F45B59D9BF562-R197-01 (NotRun; verifies REQ-44FF266F45B59D9BF562-R197-01).** RV197-APPROVAL: compare exact crates/samueldb-model/src/relational/view.contract.md membership and scope QUERY-VIEW1-delta-fixture with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

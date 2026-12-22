@@ -3,8 +3,8 @@ document_id: "SDB-DOC-59832AEE238FAADD2EC0"
 title: "Contract: tests/integration/sparse_views_and_ocr_exports.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/sparse_views_and_ocr_exports.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-59832AEE238FAADD2EC0-R154-01","REQ-59832AEE238FAADD2EC0-R154-02"]
-test_ids: ["TEST-59832AEE238FAADD2EC0-440AC05233","TEST-59832AEE238FAADD2EC0-134CFBC260","TEST-59832AEE238FAADD2EC0-6053FC4EE0","TEST-59832AEE238FAADD2EC0-R154-01","TEST-59832AEE238FAADD2EC0-R154-02"]
+requirement_ids: ["REQ-59832AEE238FAADD2EC0-R154-01","REQ-59832AEE238FAADD2EC0-R154-02","REQ-59832AEE238FAADD2EC0-R193-01","REQ-59832AEE238FAADD2EC0-R196-01","REQ-59832AEE238FAADD2EC0-R197-01"]
+test_ids: ["TEST-59832AEE238FAADD2EC0-440AC05233","TEST-59832AEE238FAADD2EC0-134CFBC260","TEST-59832AEE238FAADD2EC0-6053FC4EE0","TEST-59832AEE238FAADD2EC0-R154-01","TEST-59832AEE238FAADD2EC0-R154-02","TEST-59832AEE238FAADD2EC0-R193-01","TEST-59832AEE238FAADD2EC0-R196-01","TEST-59832AEE238FAADD2EC0-R197-01"]
 referenced_requirement_ids: ["P039","P040","P091","P099"]
 prior_document_sha256: "50a84492b2270b94f2039b4450edc6c827f82068ea51c75cd966da0776907838"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "bdbbd56cb4a8505faaad75ea10be79965476a804fd999ce4c5067db62ebc3baf"
+prior_msds_document_sha256: "806504623fc29325b5624dc355b84e4cefd174d4c22eecd1bf0dae914ee71046"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-59832AEE238FAADD2EC0-6053FC4EE0"],"verification":["TEST-59832AEE238FAADD2EC0-6053FC4EE0"]}}
-paired_requirement_tests: [{"requirement":"REQ-59832AEE238FAADD2EC0-R154-01","test":"TEST-59832AEE238FAADD2EC0-R154-01","status":"NotRun"},{"requirement":"REQ-59832AEE238FAADD2EC0-R154-02","test":"TEST-59832AEE238FAADD2EC0-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-59832AEE238FAADD2EC0-R154-01","test":"TEST-59832AEE238FAADD2EC0-R154-01","status":"NotRun"},{"requirement":"REQ-59832AEE238FAADD2EC0-R154-02","test":"TEST-59832AEE238FAADD2EC0-R154-02","status":"NotRun"},{"requirement":"REQ-59832AEE238FAADD2EC0-R193-01","test":"TEST-59832AEE238FAADD2EC0-R193-01","status":"NotRun"},{"requirement":"REQ-59832AEE238FAADD2EC0-R196-01","test":"TEST-59832AEE238FAADD2EC0-R196-01","status":"NotRun"},{"requirement":"REQ-59832AEE238FAADD2EC0-R197-01","test":"TEST-59832AEE238FAADD2EC0-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P039/P040/P091 sparse tensor, materialized view and OCR export evidence."}
+r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"columnar materialized views and OCR export evidence held."}
+approved_design_scopes: ["VERIFY-SPARSE_VIEWS_AND_OCR_EXPORTS: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/sparse_views_and_ocr_exports.rs
@@ -215,3 +218,54 @@ P039/P040/P091 qualification remains separate and synthetic.
 **Open before D4:** Actual sparse format, exact view retention and OCR verification remain NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Each oracle uses frozen source, dimensions or view inputs; projected metadata cannot authorize publication. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [255-p039-coo-sparse-tensor.md](../../docs/implementation/255-p039-coo-sparse-tensor.md) · [256-p040-columnar-materialized-views.md](../../docs/implementation/256-p040-columnar-materialized-views.md) · [257-p091-ocr-export-evidence.md](../../docs/implementation/257-p091-ocr-export-evidence.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [415-r084-master-authority-and-boundary-audit.md](../../docs/implementation/415-r084-master-authority-and-boundary-audit.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md).
+
+**REQ-59832AEE238FAADD2EC0-R193-01.** Unsupported sparse shape or corrupted provenance MUST not be silently repaired to a valid-looking output.
+
+**TEST-59832AEE238FAADD2EC0-R193-01 (NotRun; verifies REQ-59832AEE238FAADD2EC0-R193-01).** Shape (2,2), entries (0,1)=3; out-of-shape (2,0) refused. Independent view sum 2+3 then retract 2 ->3. OCR span [0,3) for abc cannot be exported as source-bound if page/asset identity differs. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** P039/P040/P091 sparse tensor, materialized view and OCR export evidence..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+MODEL-COO1-lookup-pure exact supplied sparse tensor coordinate lookup only. New independently proposed verification-only attachment: existing source tests/integration/sparse_views_and_ocr_exports.rs as one private child module of crates/samueldb-model/src/tensor/sparsity.rs only in its native existing selected library/unit test invocation under cfg(test) and exact named selector model-coo1-lookup-pure (default-off, no combined selectors). Path relative to declaring source directory ../../../../tests/integration/sparse_views_and_ocr_exports.rs; confirm actual compiler source path resolves exactly to existing repository path, no relocation. Existing approved owner semantic cell, selected normal/dev/build transitive graph and inline unit fixtures unchanged; this is exactly one additional source path ONLY in private test compilation. Not an independent Cargo integration target despite directory name, never ordinary runtime façade/export, no new package/edge/target or public/private-to-public bypass. The test child uses owner-approved existing private or public interface, fixtures and scoped resource inputs, not production calls or duplicate owner algorithm. Exact scope selection checked before execution; for graph changed or missing observer return incomplete rather than assume pass.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../../crates/samueldb-model/Cargo.toml.contract.md) · [sparsity.contract.md](../../crates/samueldb-model/src/tensor/sparsity.contract.md).
+
+**REQ-59832AEE238FAADD2EC0-R196-01.** Canonical sparse lookup MUST distinguish exact stored value and declared fill, reject duplicate/out-of-shape entries.
+
+**TEST-59832AEE238FAADD2EC0-R196-01 (NotRun; verifies REQ-59832AEE238FAADD2EC0-R196-01).** NotRun: Owner R195 fixture entries [([0,1],9),([1,2],-1)] fill7: [1,0] returns7, [0,1] returns9; duplicate or stored fill7 rejects. Independent coordinate map and dimension bounds; no dense allocation or view/asset output. Preserve independently prepared expected observation and actual selected unit identity; no provider or runtime result claim.
+
+**Design handoff disposition:** Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun.
+
+**Remaining gate:** columnar materialized views and OCR export evidence held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/sparse_views_and_ocr_exports.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-SPARSE_VIEWS_AND_OCR_EXPORTS. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-59832AEE238FAADD2EC0-R197-01.** Preserve exact approved role tests/integration/sparse_views_and_ocr_exports.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-59832AEE238FAADD2EC0-R197-01 (NotRun; verifies REQ-59832AEE238FAADD2EC0-R197-01).** RV197-APPROVAL: compare exact tests/integration/sparse_views_and_ocr_exports.contract.md membership and scope VERIFY-SPARSE_VIEWS_AND_OCR_EXPORTS with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

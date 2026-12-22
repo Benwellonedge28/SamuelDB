@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3EEA8A2A7BF92BFB9B34"
 title: "Rust contract: crates/samueldb-query/src/execution/distributed.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 198
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/execution/distributed.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3EEA8A2A7BF92BFB9B34-813FFB0E44","REQ-3EEA8A2A7BF92BFB9B34-6D2BA34116","REQ-3EEA8A2A7BF92BFB9B34-R153-01","REQ-3EEA8A2A7BF92BFB9B34-R153-02"]
-test_ids: ["TEST-3EEA8A2A7BF92BFB9B34-A2E94225D0","TEST-3EEA8A2A7BF92BFB9B34-FEAEA5B23F","TEST-3EEA8A2A7BF92BFB9B34-765BC025D7","TEST-3EEA8A2A7BF92BFB9B34-R153-01","TEST-3EEA8A2A7BF92BFB9B34-R153-02"]
+requirement_ids: ["REQ-3EEA8A2A7BF92BFB9B34-813FFB0E44","REQ-3EEA8A2A7BF92BFB9B34-6D2BA34116","REQ-3EEA8A2A7BF92BFB9B34-R153-01","REQ-3EEA8A2A7BF92BFB9B34-R153-02","REQ-3EEA8A2A7BF92BFB9B34-R193-01","REQ-3EEA8A2A7BF92BFB9B34-R197-01","REQ-3EEA8A2A7BF92BFB9B34-R198-01"]
+test_ids: ["TEST-3EEA8A2A7BF92BFB9B34-A2E94225D0","TEST-3EEA8A2A7BF92BFB9B34-FEAEA5B23F","TEST-3EEA8A2A7BF92BFB9B34-765BC025D7","TEST-3EEA8A2A7BF92BFB9B34-R153-01","TEST-3EEA8A2A7BF92BFB9B34-R153-02","TEST-3EEA8A2A7BF92BFB9B34-R193-01","TEST-3EEA8A2A7BF92BFB9B34-R197-01","TEST-3EEA8A2A7BF92BFB9B34-R198-01"]
 referenced_requirement_ids: ["F77"]
 prior_document_sha256: "c24b6f2cecbce09f4cfd8793f175ce2a47e4cfaad84cf5b301154c2680557ae5"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "Rev197 owner-approved scoped design; actual implementation and runtime evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "25d7c91ac90b6d6a7ba6d1f22f5dd77201ef7f8f45f3c8d1e2157d5926aa9b3d"
+prior_msds_document_sha256: "b9cb2b44eb1e4501273d40c0625858b9c98e6a1eaec10194188aefb40d8d0600"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-3EEA8A2A7BF92BFB9B34-813FFB0E44","REQ-3EEA8A2A7BF92BFB9B34-6D2BA34116"],"dependency":["TEST-3EEA8A2A7BF92BFB9B34-765BC025D7"],"verification":["TEST-3EEA8A2A7BF92BFB9B34-765BC025D7"]}}
-paired_requirement_tests: [{"requirement":"REQ-3EEA8A2A7BF92BFB9B34-R153-01","test":"TEST-3EEA8A2A7BF92BFB9B34-R153-01","status":"NotRun"},{"requirement":"REQ-3EEA8A2A7BF92BFB9B34-R153-02","test":"TEST-3EEA8A2A7BF92BFB9B34-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3EEA8A2A7BF92BFB9B34-R153-01","test":"TEST-3EEA8A2A7BF92BFB9B34-R153-01","status":"NotRun"},{"requirement":"REQ-3EEA8A2A7BF92BFB9B34-R153-02","test":"TEST-3EEA8A2A7BF92BFB9B34-R153-02","status":"NotRun"},{"requirement":"REQ-3EEA8A2A7BF92BFB9B34-R193-01","test":"TEST-3EEA8A2A7BF92BFB9B34-R193-01","status":"NotRun"},{"requirement":"REQ-3EEA8A2A7BF92BFB9B34-R197-01","test":"TEST-3EEA8A2A7BF92BFB9B34-R197-01","status":"NotRun"},{"requirement":"REQ-3EEA8A2A7BF92BFB9B34-R198-01","test":"TEST-3EEA8A2A7BF92BFB9B34-R198-01","status":"NotRun"}]
+r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Qualified distributed fragment/cut protocol and merge proof"}
+r197_review: {"disposition":"Positive exact narrowly scoped private design candidate, not live authority or build evidence","remaining_gate":"Owner approval of exact QUERY-DIST1-fragment-merge-fixture private positive typed fixture role; Actual participant cut authority, transport/fanout, verified real fragment coverage and synchronized policy/result publication remain separately held; DIST-CUT0 fixture cannot certify them. Actual source/build/runtime NotRun."}
+approved_design_scopes: ["QUERY-DIST1-fragment-merge-fixture: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-query/src/execution/distributed.rs
@@ -222,3 +225,58 @@ Optional distributed profile only; no shard ownership, topology activation or cr
 **Open before D4:** Fragment completeness/provenance integration remains unexecuted.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Track expected source fragment identities/ranges for one attempt and cut; reject gaps, overlaps or duplicate evidence unless exact protocol retry resolution. Merge only complete authoritative coverage under current policy. This is a design clarification of the named role, not a new runtime capability.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [49-audit-work-packages.md](../../../../docs/implementation/49-audit-work-packages.md) · [F77.md](../../../../docs/implementation/features/F77.md) · [RUST-CONTRACT-INDEX.md](../../../../docs/implementation/RUST-CONTRACT-INDEX.md) · [52-safe-rust-and-contract-governance.md](../../../../docs/implementation/52-safe-rust-and-contract-governance.md).
+
+**REQ-3EEA8A2A7BF92BFB9B34-R193-01.** Track expected source fragment identities/ranges for one attempt and cut; reject gaps, overlaps or duplicate evidence unless exact protocol retry resolution; preserve the declared owner boundary and do not publish an unqualified result.
+
+**TEST-3EEA8A2A7BF92BFB9B34-R193-01 (NotRun; verifies REQ-3EEA8A2A7BF92BFB9B34-R193-01).** Receive both fragments from source A and none from B; result stays incomplete even when total row count matches expected estimate.
+
+**Design handoff disposition:** Substantive role-level reconciliation; D4 scoped closure pending.
+
+**Remaining qualification gate:** Qualified distributed fragment/cut protocol and merge proof.
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+QUERY-DIST1-fragment-merge-fixture: Validate exact frozen synthetic shard role map and independently expected unique keys/span/comparator/descriptor, accept each complete immutable fragment once by strict typed context and equality and append sorted disjoint spans into one charged result. Distinct completeness from row count and absence; no live dispatch or global commitment.
+
+This narrow positive role is a real deterministic private typed operation on an admitted complete synthetic fixture; not mocked EnginePort, actual network, history archive, live source, provider proof, policy grant, clock, receipt or publicly authorized database result. Fixture authority freezes expected identity/type/use context independently of arrived material. Hold original input immutable until complete semantic result or refusal; use original admitted Resource-owned grant, RetainedTicket and ChargedBuffer for exact logical backing, checked host conversions only after extent admission, measured fallible allocation, prepay output/copy/scratch and exact comparison/numeric limb work. No implicit fallback, partial success, provider activation, I/O or secret disclosure. Candidate/result remains fixture-owned and local. Actual implementation, selected build graph and runtime NotRun; live authority independently held.
+
+Controlling exact interface and algorithm is the governing profile above; existing broader runtime gates unchanged.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [42-elastic-sharding-and-distributed-query.md](../../../../docs/implementation/42-elastic-sharding-and-distributed-query.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [lib.contract.md](../lib.contract.md) · [361-r053-query-implementation-handoff.md](../../../../docs/implementation/361-r053-query-implementation-handoff.md) · [query.contract.md](../../../samueldb-distributed/src/query.contract.md) · [358-r053-model-depth-contract.md](../../../../docs/implementation/358-r053-model-depth-contract.md) · [382-r057-cross-shard-transaction-contract.md](../../../../docs/implementation/382-r057-cross-shard-transaction-contract.md).
+
+**REQ-3EEA8A2A7BF92BFB9B34-R197-01.** This execution/distributed MUST produce the exact complete private typed operation result only after independent expected context/input coverage and ownership check.
+
+**TEST-3EEA8A2A7BF92BFB9B34-R197-01 (NotRun; verifies REQ-3EEA8A2A7BF92BFB9B34-R197-01).** Input A [0,10) keys1,8 and B [10,20) key11 in B,A order produces 1,8,11; exact A replay not double counted, missing B yields incomplete, stale B fails. Valid expected empty B must provide complete/drained marker. No source/backend call. Actual implementation acceptance NotRun.
+
+**Design handoff disposition:** Positive exact narrowly scoped private design candidate, not live authority or build evidence.
+
+**Remaining gate:** Owner approval of exact QUERY-DIST1-fragment-merge-fixture private positive typed fixture role; Actual participant cut authority, transport/fanout, verified real fragment coverage and synchronized policy/result publication remain separately held; DIST-CUT0 fixture cannot certify them. Actual source/build/runtime NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 198 — Approved Rev197 design scope
+
+Source companion crates/samueldb-query/src/execution/distributed.contract.md is owner-approved as scoped D4 only for the exact Rev197 cell(s): QUERY-DIST1-fragment-merge-fixture. Apply the existing Rev197 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [query.md](../../../../docs/implementation/crates/query.md) · [343-r050-file-contract-readiness-gate.md](../../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-3EEA8A2A7BF92BFB9B34-R198-01.** Preserve exact approved role crates/samueldb-query/src/execution/distributed.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-3EEA8A2A7BF92BFB9B34-R198-01 (NotRun; verifies REQ-3EEA8A2A7BF92BFB9B34-R198-01).** RV198-APPROVAL: compare exact crates/samueldb-query/src/execution/distributed.contract.md membership and scope QUERY-DIST1-fragment-merge-fixture with pinned Rev197 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev197 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

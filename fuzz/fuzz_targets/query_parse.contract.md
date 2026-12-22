@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D0B0C56F4D79CD89FF57"
 title: "Rust contract: fuzz/fuzz_targets/query_parse.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 153
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "fuzz/fuzz_targets/query_parse.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D0B0C56F4D79CD89FF57-813FFB0E44","REQ-D0B0C56F4D79CD89FF57-6D2BA34116","REQ-D0B0C56F4D79CD89FF57-R153-01","REQ-D0B0C56F4D79CD89FF57-R153-02"]
-test_ids: ["TEST-D0B0C56F4D79CD89FF57-A2E94225D0","TEST-D0B0C56F4D79CD89FF57-DCB9B47944","TEST-D0B0C56F4D79CD89FF57-C887F60636","TEST-D0B0C56F4D79CD89FF57-R153-01","TEST-D0B0C56F4D79CD89FF57-R153-02"]
+requirement_ids: ["REQ-D0B0C56F4D79CD89FF57-813FFB0E44","REQ-D0B0C56F4D79CD89FF57-6D2BA34116","REQ-D0B0C56F4D79CD89FF57-R153-01","REQ-D0B0C56F4D79CD89FF57-R153-02","REQ-D0B0C56F4D79CD89FF57-R193-01","REQ-D0B0C56F4D79CD89FF57-R195-01","REQ-D0B0C56F4D79CD89FF57-R196-01"]
+test_ids: ["TEST-D0B0C56F4D79CD89FF57-A2E94225D0","TEST-D0B0C56F4D79CD89FF57-DCB9B47944","TEST-D0B0C56F4D79CD89FF57-C887F60636","TEST-D0B0C56F4D79CD89FF57-R153-01","TEST-D0B0C56F4D79CD89FF57-R153-02","TEST-D0B0C56F4D79CD89FF57-R193-01","TEST-D0B0C56F4D79CD89FF57-R195-01","TEST-D0B0C56F4D79CD89FF57-R196-01"]
 referenced_requirement_ids: ["F02","F17","P099"]
 prior_document_sha256: "8697e8bbd22c2812ba9d35bad1b0286cbd78551655eee69175b3227acb6ff07f"
 source_revision: "Rev145"
-coverage_status: "R153 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "f715774582e90d8e8806dba37c71c6f21ee574c646e91abad8a45d0f88763d3d"
+prior_msds_document_sha256: "cbbafb6d2839359bc40e435720286027f2c3e688fe7ae7c07f0d91b92fb71b61"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-D0B0C56F4D79CD89FF57-813FFB0E44","REQ-D0B0C56F4D79CD89FF57-6D2BA34116"],"dependency":["TEST-D0B0C56F4D79CD89FF57-C887F60636"],"verification":["TEST-D0B0C56F4D79CD89FF57-C887F60636"]}}
-paired_requirement_tests: [{"requirement":"REQ-D0B0C56F4D79CD89FF57-R153-01","test":"TEST-D0B0C56F4D79CD89FF57-R153-01","status":"NotRun"},{"requirement":"REQ-D0B0C56F4D79CD89FF57-R153-02","test":"TEST-D0B0C56F4D79CD89FF57-R153-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D0B0C56F4D79CD89FF57-R153-01","test":"TEST-D0B0C56F4D79CD89FF57-R153-01","status":"NotRun"},{"requirement":"REQ-D0B0C56F4D79CD89FF57-R153-02","test":"TEST-D0B0C56F4D79CD89FF57-R153-02","status":"NotRun"},{"requirement":"REQ-D0B0C56F4D79CD89FF57-R193-01","test":"TEST-D0B0C56F4D79CD89FF57-R193-01","status":"NotRun"},{"requirement":"REQ-D0B0C56F4D79CD89FF57-R195-01","test":"TEST-D0B0C56F4D79CD89FF57-R195-01","status":"NotRun"},{"requirement":"REQ-D0B0C56F4D79CD89FF57-R196-01","test":"TEST-D0B0C56F4D79CD89FF57-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Selected SDL parser grammar and fuzz profile per R127; SQL and execution separately qualified."}
+r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"other SQL/SDL grammar branches and runtime execution stay excluded"}
+approved_design_scopes: ["FUZZ-QUERY_PARSE: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: fuzz/fuzz_targets/query_parse.rs
@@ -234,3 +237,54 @@ No SQL/SDL baseline execution, external parser service or query authority in har
 **Open before D4:** Actual reviewed parser/fuzz build, grammar digest, independent token oracle and scope/resource instrumentation NotRun.
 
 **Revision history:** R153 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+A parser-only harness owns syntax evidence, not execution, schema lookup, or capability activation. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [F02.md](../../docs/implementation/features/F02.md) · [F17.md](../../docs/implementation/features/F17.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [414-r083-master-clause-contract-audit.md](../../docs/implementation/414-r083-master-clause-contract-audit.md) · [418-r087-portability-operations-implementation-handoff.md](../../docs/implementation/418-r087-portability-operations-implementation-handoff.md) · [423-r092-paired-admission-and-retirement-review.md](../../docs/implementation/423-r092-paired-admission-and-retirement-review.md) · [sdl_editor_and_migration_profiles.contract.md](../../tests/integration/sdl_editor_and_migration_profiles.contract.md) · [statement.contract.md](../../crates/languages/samueldb-sdl/src/parser/statement.contract.md).
+
+**REQ-D0B0C56F4D79CD89FF57-R193-01.** A malformed parameter or statement suffix MUST NOT be accepted as an earlier valid query prefix.
+
+**TEST-D0B0C56F4D79CD89FF57-R193-01 (NotRun; verifies REQ-D0B0C56F4D79CD89FF57-R193-01).** Use the existing SDL S05 owner-admitted parser fixture then append a syntactically invalid trailing token and compare whole-input consumption; separately cap input byte grant below full spelling. No executable request or catalog mutation occurs in either case. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** Selected SDL parser grammar and fuzz profile per R127; SQL and execution separately qualified..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Use only SDL0 public neutral inert lowering, selected exact grammar and typed diagnostic return; no Query or provider edge. Freeze owner-recognized syntactic fixture from SDL0 registry (explicit named $Key and $key repeats), compare independent expected neutral named-slot list and full EOF, not execute AST. Apply only syntactically classified controls and deterministic characters; unknown syntax never earns semantics credit. Exact proposed isolated standard test target query_parse at fuzz_targets/query_parse.rs in samueldb-reference-fuzz; feature fuzz-sdl0 only, normal optional edges sdl, language-api, resource, error with sdl0-q0 on SDL, neutral-sdl0-q0 on language-api; g1-v on Resource/Error; zero dev/build/external and no product reachability. Use bounded synthetic deterministic seed/mutation corpus, actual owner public entry and independent oracle. No full-mode execution or live data. Source, defined seed iteration order, budget and selected graph immutable in one evidence run.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [361-r053-query-implementation-handoff.md](../../docs/implementation/361-r053-query-implementation-handoff.md) · [lib.contract.md](../../crates/languages/samueldb-sdl/src/lib.contract.md) · [statement.contract.md](../../crates/languages/samueldb-sdl/src/parser/statement.contract.md) · [sdl_conformance.contract.md](../../tests/integration/sdl_conformance.contract.md) · [110-sdl-reference-cases.md](../../docs/implementation/110-sdl-reference-cases.md).
+
+**REQ-D0B0C56F4D79CD89FF57-R195-01.** Admitted SDL0 parse/lower MUST bind full source and preserve exact case-sensitive first lexical occurrence map, without parser fallback or execution.
+
+**TEST-D0B0C56F4D79CD89FF57-R195-01 (NotRun; verifies REQ-D0B0C56F4D79CD89FF57-R195-01).** NotRun: freeze approved SQ-SDL02 literal FROM items WHERE id = $Key OR id = $key OR id = $Key SELECT id (62 bytes); references at [22,26), [35,39), [48,52), oracle [1,2,1]. Reverse supplied declaration order key=Integer(2), Key=Integer(9007199254740993); this pure parser/lowering target compares inert input shape and named slots, not execution. Append extra statement/trailing invalid token; no complete inert request. Under reduced lexical byte grant no verdict about uninspected tail. Compare inert request, consumed EOF, exact redacted diagnostic and zero provider/owner dispatch (not actual query evaluation).
+
+**Design handoff disposition:** Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun.
+
+**Remaining gate:** other SQL/SDL grammar branches and runtime execution stay excluded.
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion fuzz/fuzz_targets/query_parse.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): FUZZ-QUERY_PARSE. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-D0B0C56F4D79CD89FF57-R196-01.** Preserve exact approved role fuzz/fuzz_targets/query_parse.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-D0B0C56F4D79CD89FF57-R196-01 (NotRun; verifies REQ-D0B0C56F4D79CD89FF57-R196-01).** RV196-APPROVAL: compare exact fuzz/fuzz_targets/query_parse.contract.md membership and scope FUZZ-QUERY_PARSE with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

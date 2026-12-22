@@ -3,8 +3,8 @@ document_id: "SDB-DOC-AF97EE88174756010420"
 title: "Rust contract: crates/samueldb-stream/src/publisher.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-stream/src/publisher.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/stream.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-AF97EE88174756010420-9E73E878F3","REQ-AF97EE88174756010420-53D0C7ED15","REQ-AF97EE88174756010420-R154-01","REQ-AF97EE88174756010420-R154-02"]
-test_ids: ["TEST-AF97EE88174756010420-2B1D6194EB","TEST-AF97EE88174756010420-722E1AEF94","TEST-AF97EE88174756010420-97D40E00E0","TEST-AF97EE88174756010420-R154-01","TEST-AF97EE88174756010420-R154-02"]
+requirement_ids: ["REQ-AF97EE88174756010420-9E73E878F3","REQ-AF97EE88174756010420-53D0C7ED15","REQ-AF97EE88174756010420-R154-01","REQ-AF97EE88174756010420-R154-02","REQ-AF97EE88174756010420-R193-01","REQ-AF97EE88174756010420-R195-01","REQ-AF97EE88174756010420-R196-01"]
+test_ids: ["TEST-AF97EE88174756010420-2B1D6194EB","TEST-AF97EE88174756010420-722E1AEF94","TEST-AF97EE88174756010420-97D40E00E0","TEST-AF97EE88174756010420-R154-01","TEST-AF97EE88174756010420-R154-02","TEST-AF97EE88174756010420-R193-01","TEST-AF97EE88174756010420-R195-01","TEST-AF97EE88174756010420-R196-01"]
 referenced_requirement_ids: ["F07","F24","F34","F40","P090"]
 prior_document_sha256: "16f35c4e4aa4e97b9e3634582d891e3b1a7871d904e4977d08d4d78b78d0f57d"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "1da205bbb8cbf1e345b423d606edfc8dfcf1ede8a083cbdb1905920b905c4c5a"
+prior_msds_document_sha256: "f90d9bac530a095bdf9bb9669a89ab5e0c22dcc1664cc8f3c6b96ff4ead619ef"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-AF97EE88174756010420-9E73E878F3","REQ-AF97EE88174756010420-53D0C7ED15"],"dependency":["TEST-AF97EE88174756010420-97D40E00E0"],"verification":["TEST-AF97EE88174756010420-97D40E00E0"]}}
-paired_requirement_tests: [{"requirement":"REQ-AF97EE88174756010420-R154-01","test":"TEST-AF97EE88174756010420-R154-01","status":"NotRun"},{"requirement":"REQ-AF97EE88174756010420-R154-02","test":"TEST-AF97EE88174756010420-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-AF97EE88174756010420-R154-01","test":"TEST-AF97EE88174756010420-R154-01","status":"NotRun"},{"requirement":"REQ-AF97EE88174756010420-R154-02","test":"TEST-AF97EE88174756010420-R154-02","status":"NotRun"},{"requirement":"REQ-AF97EE88174756010420-R193-01","test":"TEST-AF97EE88174756010420-R193-01","status":"NotRun"},{"requirement":"REQ-AF97EE88174756010420-R195-01","test":"TEST-AF97EE88174756010420-R195-01","status":"NotRun"},{"requirement":"REQ-AF97EE88174756010420-R196-01","test":"TEST-AF97EE88174756010420-R196-01","status":"NotRun"}]
+r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact credit counter representation and output transfer/cancel synchronization remain open."}
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+approved_design_scopes: ["STREAM1-STEP0: D4 scoped; runtime NotRun"]
 ---
 
 # Rust contract: crates/samueldb-stream/src/publisher.rs
@@ -224,3 +227,58 @@ Publisher controls transport only, not commit, source retention or external proc
 **Open before D4:** Actual credit arithmetic and revocation-race evidence remains NotRun.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Prepare one authorized frame privately, obtain both current grants and frozen session identity, then revalidate authorization and transfer once. Grant replenishment checked against admitted bound with no wrap; charge actual admitted wire octets and batch. Do not hold owner gate while executing arbitrary sink callback.
+
+Readiness: targeted design refinement only. Exact credit counter representation and output transfer/cancel synchronization remain open. No activation or implementation conformance is claimed.
+
+Controlling design references: [stream.md](../../../docs/implementation/crates/stream.md) · [186-w1-bounded-typed-frames.md](../../../docs/implementation/186-w1-bounded-typed-frames.md) · [128-sdl-stream2-restart-resume.md](../../../docs/implementation/128-sdl-stream2-restart-resume.md) · [129-c1-checkpoint-format-and-publication.md](../../../docs/implementation/129-c1-checkpoint-format-and-publication.md).
+
+**REQ-AF97EE88174756010420-R193-01.** Publisher MUST not send data after credit overflow or scope revocation wins before frame transfer.
+
+**TEST-AF97EE88174756010420-R193-01 (NotRun; verifies REQ-AF97EE88174756010420-R193-01).** At byte grant upper admitted bound request extra 1, then separately revoke during prepared-frame wait. Neither failure publishes frame or consumes fresh credit; private custody settles once.
+
+**Design handoff disposition:** Refined; outside approved D4 scopes; NotRun.
+
+**Remaining qualification gate:** Exact credit counter representation and output transfer/cancel synchronization remain open..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 195 — Candidate design closure
+
+Check exact scope/generation, predecessor, one outstanding and both credits before whole batch debit; no partial delivery or overflow.
+
+Scoped only to STREAM1-STEP0; refer to anchor for exact interface/validation, role closure and input restrictions. No real owner permission or implementation evidence.
+
+Controlling design references: [stream.md](../../../docs/implementation/crates/stream.md) · [126-sdl-stream1-credit-resume-and-gaps.md](../../../docs/implementation/126-sdl-stream1-credit-resume-and-gaps.md) · [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [124-sdl-stream1-profile.md](../../../docs/implementation/124-sdl-stream1-profile.md) · [125-sdl-stream1-change-semantics.md](../../../docs/implementation/125-sdl-stream1-change-semantics.md) · [128-sdl-stream2-restart-resume.md](../../../docs/implementation/128-sdl-stream2-restart-resume.md).
+
+**REQ-AF97EE88174756010420-R195-01.** Publisher reference MUST atomically debit only one complete admitted batch.
+
+**TEST-AF97EE88174756010420-R195-01 (NotRun; verifies REQ-AF97EE88174756010420-R195-01).** ST0-01 71 pauses at credit70/1, 60 succeeds with 10/0.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Approved Rev195 design scope
+
+Source companion crates/samueldb-stream/src/publisher.contract.md is owner-approved as scoped D4 only for the exact Rev195 cell(s): STREAM1-STEP0. Apply the existing Rev195 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [stream.md](../../../docs/implementation/crates/stream.md) · [343-r050-file-contract-readiness-gate.md](../../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-AF97EE88174756010420-R196-01.** Preserve exact approved role crates/samueldb-stream/src/publisher.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-AF97EE88174756010420-R196-01 (NotRun; verifies REQ-AF97EE88174756010420-R196-01).** RV196-APPROVAL: compare exact crates/samueldb-stream/src/publisher.contract.md membership and scope STREAM1-STEP0 with pinned Rev195 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev195 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

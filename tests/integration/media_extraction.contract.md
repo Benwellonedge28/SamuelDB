@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1130920CEF8885EEA9F3"
 title: "Contract: tests/integration/media_extraction.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/media_extraction.rs"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1130920CEF8885EEA9F3-R154-01","REQ-1130920CEF8885EEA9F3-R154-02"]
-test_ids: ["TEST-1130920CEF8885EEA9F3-5396811B67","TEST-1130920CEF8885EEA9F3-0DE88809FB","TEST-1130920CEF8885EEA9F3-R154-01","TEST-1130920CEF8885EEA9F3-R154-02"]
+requirement_ids: ["REQ-1130920CEF8885EEA9F3-R154-01","REQ-1130920CEF8885EEA9F3-R154-02","REQ-1130920CEF8885EEA9F3-R193-01","REQ-1130920CEF8885EEA9F3-R196-01","REQ-1130920CEF8885EEA9F3-R197-01"]
+test_ids: ["TEST-1130920CEF8885EEA9F3-5396811B67","TEST-1130920CEF8885EEA9F3-0DE88809FB","TEST-1130920CEF8885EEA9F3-R154-01","TEST-1130920CEF8885EEA9F3-R154-02","TEST-1130920CEF8885EEA9F3-R193-01","TEST-1130920CEF8885EEA9F3-R196-01","TEST-1130920CEF8885EEA9F3-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "baeceb2d8a98439b482ced9aec058a2314e85f9f142815e37f25ab7a439fe3f2"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "74ae3e82825de4864b7a209e8d0a6ef75d2e0ac936b3fe3101520a1d23b6f80f"
+prior_msds_document_sha256: "623479d4c6c461d5eee3cffbde4b6d90130017ccf529f99a922a60dadb3ce135"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-1130920CEF8885EEA9F3-0DE88809FB"],"verification":["TEST-1130920CEF8885EEA9F3-0DE88809FB"]}}
-paired_requirement_tests: [{"requirement":"REQ-1130920CEF8885EEA9F3-R154-01","test":"TEST-1130920CEF8885EEA9F3-R154-01","status":"NotRun"},{"requirement":"REQ-1130920CEF8885EEA9F3-R154-02","test":"TEST-1130920CEF8885EEA9F3-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1130920CEF8885EEA9F3-R154-01","test":"TEST-1130920CEF8885EEA9F3-R154-01","status":"NotRun"},{"requirement":"REQ-1130920CEF8885EEA9F3-R154-02","test":"TEST-1130920CEF8885EEA9F3-R154-02","status":"NotRun"},{"requirement":"REQ-1130920CEF8885EEA9F3-R193-01","test":"TEST-1130920CEF8885EEA9F3-R193-01","status":"NotRun"},{"requirement":"REQ-1130920CEF8885EEA9F3-R196-01","test":"TEST-1130920CEF8885EEA9F3-R196-01","status":"NotRun"},{"requirement":"REQ-1130920CEF8885EEA9F3-R197-01","test":"TEST-1130920CEF8885EEA9F3-R197-01","status":"NotRun"}]
+r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"EXTRACT1 processor and source/provenance/policy qualification; synthetic reply no real processor validation."}
+r196_review: {"disposition":"Positive narrow candidate with joint pending Rev196 owner scope and private test-source approval; runtime NotRun","remaining_gate":"Actual EXTRACT1 worker, authorized extraction publication and source read provider remain held."}
+approved_design_scopes: ["VERIFY-MEDIA_EXTRACTION: D4 scoped; runtime NotRun"]
 ---
 
 # Contract: tests/integration/media_extraction.rs
@@ -203,3 +206,54 @@ Synthetic worker doubles cannot qualify real external processors.
 **Open before D4:** Real EXTRACT1 processor and crash behavior remain unexecuted.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 193 — Remaining source-companion contract reconciliation
+
+Bind synthetic worker evidence to exact source revision and processor descriptor, never claim OCR text proves business data. This verification contract owns fixture construction, expected observations and evidence discrimination only; no capability activation. A result from the same implementation under test is not the sole expected oracle.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [162-extract1-acceptance-and-file-plan.md](../../docs/implementation/162-extract1-acceptance-and-file-plan.md) · [52-safe-rust-and-contract-governance.md](../../docs/implementation/52-safe-rust-and-contract-governance.md) · [417-r086-optional-profile-implementation-handoff.md](../../docs/implementation/417-r086-optional-profile-implementation-handoff.md) · [420-r089-paired-interface-consistency-review.md](../../docs/implementation/420-r089-paired-interface-consistency-review.md) · [media_search.contract.md](media_search.contract.md) · [427-r096-negative-controls-and-acceptance.md](../../docs/implementation/427-r096-negative-controls-and-acceptance.md) · [429-r098-end-to-end-implementation-schedules.md](../../docs/implementation/429-r098-end-to-end-implementation-schedules.md) · [multimodal_assets.contract.md](multimodal_assets.contract.md).
+
+**REQ-1130920CEF8885EEA9F3-R193-01.** Worker result arriving for superseded asset revision MUST NOT publish into replacement revision.
+
+**TEST-1130920CEF8885EEA9F3-R193-01 (NotRun; verifies REQ-1130920CEF8885EEA9F3-R193-01).** Asset v1 digest d1; stage extraction, replace asset with v2 d2 before reply. A v1 result may only be bound to permitted v1, never v2; revoked v1 read publishes nothing. Count processor replies and authority writes independently. NotRun; capture the named independent observations, and reject qualification when an observation is missing rather than treating that absence as passing.
+
+**Design handoff disposition:** Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun.
+
+**Remaining qualification gate:** EXTRACT1 processor and source/provenance/policy qualification; synthetic reply no real processor validation..
+
+This amendment is a design obligation, not actual source, build, activation, test or scoped D4 approval. Preserve all earlier approved scopes and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+Exact typed synthetic derived result provenance and scalar-span validation; no processor execution. Propose one private cfg(test) child attachment of tests/integration/media_extraction.rs (relative ../../../../tests/integration/media_extraction.rs) to crates/samueldb-model/src/media/extraction_result.rs only under exact named model-media-lineage1-fixture unit selector. Same Rev196 owner proposal MODEL-MEDIA-LINEAGE1-fixture and this test attachment require JOINT explicit approval; no previously approved public runtime role or graph broadened. Preserve prior owner inline fixtures. No separate Cargo target, edges, new path, public exposure, or ordinary module inclusion; reject duplicate same-path target.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [extraction_result.contract.md](../../crates/samueldb-model/src/media/extraction_result.contract.md) · [Cargo.toml.contract.md](../../crates/samueldb-model/Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-1130920CEF8885EEA9F3-R196-01.** A supplied exact extraction result MUST keep source revision and typed scalar span, never retarget or convert unsupported page representation.
+
+**TEST-1130920CEF8885EEA9F3-R196-01 (NotRun; verifies REQ-1130920CEF8885EEA9F3-R196-01).** NotRun: text éa exactly two Unicode scalars; [0,1) valid, [0,3) invalid. Overlapping boxes preserve ordinal order; unsupported page with segments refuses. Synthetic R1-derived result stays R1 when R2 supplied, no processor call.
+
+**Design handoff disposition:** Positive narrow candidate with joint pending Rev196 owner scope and private test-source approval; runtime NotRun.
+
+**Remaining gate:** Actual EXTRACT1 worker, authorized extraction publication and source read provider remain held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Approved Rev196 design scope
+
+Source companion tests/integration/media_extraction.contract.md is owner-approved as scoped D4 only for the exact Rev196 cell(s): VERIFY-MEDIA_EXTRACTION. Apply the existing Rev196 role-specific contract, positive algorithm/interface obligations, selected graph and acceptance evidence. Scope approval does not create actual implementation status, runtime capability, build evidence, release, or a broader feature/architecture authorization. All previous excluded behaviors remain excluded.
+
+Controlling design references: [testkit.md](../../docs/implementation/crates/testkit.md) · [343-r050-file-contract-readiness-gate.md](../../docs/implementation/343-r050-file-contract-readiness-gate.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md).
+
+**REQ-1130920CEF8885EEA9F3-R197-01.** Preserve exact approved role tests/integration/media_extraction.contract.md and its listed narrow scopes; reject scope substitution or invented conformance.
+
+**TEST-1130920CEF8885EEA9F3-R197-01 (NotRun; verifies REQ-1130920CEF8885EEA9F3-R197-01).** RV197-APPROVAL: compare exact tests/integration/media_extraction.contract.md membership and scope VERIFY-MEDIA_EXTRACTION with pinned Rev196 role register; assert no new scope, runtime evidence or activation follows.
+
+**Design handoff disposition:** Owner-approved Rev196 scoped design-only handoff; actual evidence NotRun.
+
+**Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

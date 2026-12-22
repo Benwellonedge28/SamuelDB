@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1D21BAC53404BD2ACF29"
 title: "Build contract: crates/samueldb-wal/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 162
+revision: 6
+package_revision: 197
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-wal/Cargo.toml"
@@ -15,16 +15,18 @@ parent_contract: "docs/implementation/crates/wal.md"
 parent_basis: "owner crate"
 dependencies: ["storage-api","encoding","platform","core","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-1D21BAC53404BD2ACF29-074848E0F6","REQ-1D21BAC53404BD2ACF29-2649C12C29","REQ-1D21BAC53404BD2ACF29-39988937F7","REQ-1D21BAC53404BD2ACF29-BBFC16FDE3","REQ-1D21BAC53404BD2ACF29-8BDBFFB283","REQ-1D21BAC53404BD2ACF29-5831A23246","REQ-1D21BAC53404BD2ACF29-FA19F47C71","REQ-1D21BAC53404BD2ACF29-R151-01","REQ-1D21BAC53404BD2ACF29-R151-02","REQ-1D21BAC53404BD2ACF29-R160-01","REQ-1D21BAC53404BD2ACF29-R162-01"]
-test_ids: ["TEST-1D21BAC53404BD2ACF29-9A8163E88B","TEST-1D21BAC53404BD2ACF29-R151-01","TEST-1D21BAC53404BD2ACF29-R151-02","TEST-1D21BAC53404BD2ACF29-R160-01","TEST-1D21BAC53404BD2ACF29-R162-01"]
+requirement_ids: ["REQ-1D21BAC53404BD2ACF29-074848E0F6","REQ-1D21BAC53404BD2ACF29-2649C12C29","REQ-1D21BAC53404BD2ACF29-39988937F7","REQ-1D21BAC53404BD2ACF29-BBFC16FDE3","REQ-1D21BAC53404BD2ACF29-8BDBFFB283","REQ-1D21BAC53404BD2ACF29-5831A23246","REQ-1D21BAC53404BD2ACF29-FA19F47C71","REQ-1D21BAC53404BD2ACF29-R151-01","REQ-1D21BAC53404BD2ACF29-R151-02","REQ-1D21BAC53404BD2ACF29-R160-01","REQ-1D21BAC53404BD2ACF29-R162-01","REQ-1D21BAC53404BD2ACF29-R196-01","REQ-1D21BAC53404BD2ACF29-R197-01"]
+test_ids: ["TEST-1D21BAC53404BD2ACF29-9A8163E88B","TEST-1D21BAC53404BD2ACF29-R151-01","TEST-1D21BAC53404BD2ACF29-R151-02","TEST-1D21BAC53404BD2ACF29-R160-01","TEST-1D21BAC53404BD2ACF29-R162-01","TEST-1D21BAC53404BD2ACF29-R196-01","TEST-1D21BAC53404BD2ACF29-R197-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "34fb8b26516c4da1dba8f1cfebea67eea3c0f7a4801d4a34c4bf591e10483316"
 source_revision: "Rev145"
-coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped D4 disposition recorded separately"
+coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "a5f2190682ba36b1510fd2fc211f6d9424b6ae88b5150393b35e2fdbd46e872b"
-paired_requirement_tests: [{"requirement":"REQ-1D21BAC53404BD2ACF29-R151-01","test":"TEST-1D21BAC53404BD2ACF29-R151-01","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R151-02","test":"TEST-1D21BAC53404BD2ACF29-R151-02","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R160-01","test":"TEST-1D21BAC53404BD2ACF29-R160-01","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R162-01","test":"TEST-1D21BAC53404BD2ACF29-R162-01","status":"NotRun"}]
+prior_msds_document_sha256: "353b5a2b3ba81471a2e2de4887d8fa25385fbb2db455791310683684c346ee58"
+paired_requirement_tests: [{"requirement":"REQ-1D21BAC53404BD2ACF29-R151-01","test":"TEST-1D21BAC53404BD2ACF29-R151-01","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R151-02","test":"TEST-1D21BAC53404BD2ACF29-R151-02","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R160-01","test":"TEST-1D21BAC53404BD2ACF29-R160-01","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R162-01","test":"TEST-1D21BAC53404BD2ACF29-R162-01","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R196-01","test":"TEST-1D21BAC53404BD2ACF29-R196-01","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R197-01","test":"TEST-1D21BAC53404BD2ACF29-R197-01","status":"NotRun"}]
+r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure WAL diagnostic projection scope approval pending; real sink, operational field classification, WAL append/replay/decision authority remain unchanged."}
+r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"F1 unsealed-versus-sealed history recovery classification and actual crash/replay/provider proof remain independently held; no WAL replay implementation implied."}
 ---
 
 # Ownership
@@ -185,3 +187,38 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **TEST-1D21BAC53404BD2ACF29-R162-01 (NotRun; verifies REQ-1D21BAC53404BD2ACF29-R162-01).** Proposed NotRun: Compare same F extent with later reserve locator: keep sealed order and refuse terminal selector substitution. Add an unselected archive-format or migration dependency and reject altered graph.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 196 — Candidate design closure
+
+### Proposed isolated wal-diag-v1
+Select only existing lib.rs, log.rs rooted at lib.rs; explicit default-off wal-diag-v1; direct normal edges Resource and Error, within existing allowlist, no other package/dev/build/native/proc-macro or target. Resource→Error if selected; Error→none. Existing qualified baseline scopes untouched. No unreviewed opaque authority transfer; independent owner context and safe fallible measured allocation/checks controlling. Native proposed x86_64-unknown-linux-gnu/Rust1.97.1/edition2021/resolver2 baseline, overflow checks, no actual source/build or manifest. No storage/Encoding/Platform/Core edge, diagnostic-only pure fixture; approved native WAL selector unchanged.
+
+Controlling design references: [wal.md](../../docs/implementation/crates/wal.md) · [lib.contract.md](src/lib.contract.md) · [log.contract.md](src/log.contract.md).
+
+**REQ-1D21BAC53404BD2ACF29-R196-01.** wal-diag-v1 MUST select exact named roles and explicitly reviewed normal graph only; broader operational profiles remain separately held.
+
+**TEST-1D21BAC53404BD2ACF29-R196-01 (NotRun; verifies REQ-1D21BAC53404BD2ACF29-R196-01).** wal-diag-v1 graph control: add an unselected owner/runtime edge to actual target; reject selected tuple even if synthetic result matches. Actual graph and tests NotRun.
+
+**Design handoff disposition:** Exact scoped design candidate; owner review pending, runtime NotRun.
+
+**Remaining gate:** Pure WAL diagnostic projection scope approval pending; real sink, operational field classification, WAL append/replay/decision authority remain unchanged..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 197 — Candidate design closure
+
+New private verification source proposal: exact fuzz/fuzz_targets/wal_replay.rs relative ../../../fuzz/fuzz_targets/wal_replay.rs to crates/samueldb-wal/src/record.rs as one private cfg(test)-only child under existing native d1c-id1 selected owner unit target. No standalone Cargo integration/fuzz target, dependency, production module, public export, changed previous ordinary graph or relocation. Preserve existing owner inline tests; exact independent future compiler path, owner role/feature closure, and P-SAFE unit graph must be confirmed; duplicate target or ordinary inclusion refuses. Existing fuzz package target matrix not expanded; this source is a private WAL unit child, not a new runtime or fuzz executable. Ordinary mode3 WAL retains exact seven roles flush, lib, reader, record, sequence, validation, writer; direct normal Storage API, Encoding, Core, Resource, Error under d1c-id1 default-off, zero dev/build and no direct hash/external edge. Keep log/archive omitted. Unit source child adds no owner authority.
+
+Controlling design references: [wal.md](../../docs/implementation/crates/wal.md) · [Cargo.toml.contract.md](../../Cargo.toml.contract.md) · [BUILD.md](../../docs/ci-cd/BUILD.md) · [327-r048-workspace-activation-and-authority.md](../../docs/implementation/327-r048-workspace-activation-and-authority.md) · [wal_replay.contract.md](../../fuzz/fuzz_targets/wal_replay.contract.md) · [record.contract.md](src/record.contract.md).
+
+**REQ-1D21BAC53404BD2ACF29-R197-01.** crates/samueldb-wal/Cargo.toml.contract.md MUST preserve exact previous d1c-id1 ordinary role/edge closure and add only this private test source in matching unit compilation.
+
+**TEST-1D21BAC53404BD2ACF29-R197-01 (NotRun; verifies REQ-1D21BAC53404BD2ACF29-R197-01).** NotRun: compare selected d1c-id1 ordinary graph versus unit graph with source fuzz/fuzz_targets/wal_replay.rs, existing manifest crates/samueldb-wal/Cargo.toml.contract.md; inject separate matching test target or unrelated dependency and reject.
+
+**Design handoff disposition:** Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun.
+
+**Remaining gate:** F1 unsealed-versus-sealed history recovery classification and actual crash/replay/provider proof remain independently held; no WAL replay implementation implied..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.

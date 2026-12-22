@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BB052957C3A7D7B38F30"
 title: "Build contract: crates/samueldb-cluster/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 154
+revision: 5
+package_revision: 196
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-cluster/Cargo.toml"
@@ -15,17 +15,19 @@ parent_contract: "docs/implementation/crates/cluster.md"
 parent_basis: "owner crate"
 dependencies: ["core","platform","protocol","security","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-BB052957C3A7D7B38F30-074848E0F6","REQ-BB052957C3A7D7B38F30-2649C12C29","REQ-BB052957C3A7D7B38F30-39988937F7","REQ-BB052957C3A7D7B38F30-BBFC16FDE3","REQ-BB052957C3A7D7B38F30-8BDBFFB283","REQ-BB052957C3A7D7B38F30-5831A23246","REQ-BB052957C3A7D7B38F30-FA19F47C71","REQ-BB052957C3A7D7B38F30-R154-01","REQ-BB052957C3A7D7B38F30-R154-02"]
-test_ids: ["TEST-BB052957C3A7D7B38F30-9A8163E88B","TEST-BB052957C3A7D7B38F30-R154-01","TEST-BB052957C3A7D7B38F30-R154-02"]
+requirement_ids: ["REQ-BB052957C3A7D7B38F30-074848E0F6","REQ-BB052957C3A7D7B38F30-2649C12C29","REQ-BB052957C3A7D7B38F30-39988937F7","REQ-BB052957C3A7D7B38F30-BBFC16FDE3","REQ-BB052957C3A7D7B38F30-8BDBFFB283","REQ-BB052957C3A7D7B38F30-5831A23246","REQ-BB052957C3A7D7B38F30-FA19F47C71","REQ-BB052957C3A7D7B38F30-R154-01","REQ-BB052957C3A7D7B38F30-R154-02","REQ-BB052957C3A7D7B38F30-R195-01","REQ-BB052957C3A7D7B38F30-R196-01"]
+test_ids: ["TEST-BB052957C3A7D7B38F30-9A8163E88B","TEST-BB052957C3A7D7B38F30-R154-01","TEST-BB052957C3A7D7B38F30-R154-02","TEST-BB052957C3A7D7B38F30-R195-01","TEST-BB052957C3A7D7B38F30-R196-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "539c6e46871e469f3d30b642289dba8b098641eb7cfaf47276bceefb4fbf36c2"
 source_revision: "Rev145"
-coverage_status: "R154 scoped substantive semantic reconciliation; D4 review pending"
+coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "2709b1cbb7dd28796161a628a5ecaf69465a4da368199ff04a7413e26d7611f3"
+prior_msds_document_sha256: "2cf2151ab4877d28dc5cf0a069e5e80876aa33f836ac390efcd2971325b0ea6b"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-BB052957C3A7D7B38F30-074848E0F6","REQ-BB052957C3A7D7B38F30-2649C12C29"],"requirements":["REQ-BB052957C3A7D7B38F30-39988937F7","REQ-BB052957C3A7D7B38F30-BBFC16FDE3"],"dependency":["REQ-BB052957C3A7D7B38F30-074848E0F6","REQ-BB052957C3A7D7B38F30-2649C12C29"],"failure":["REQ-BB052957C3A7D7B38F30-5831A23246","REQ-BB052957C3A7D7B38F30-FA19F47C71"],"verification":["TEST-BB052957C3A7D7B38F30-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-BB052957C3A7D7B38F30-R154-01","test":"TEST-BB052957C3A7D7B38F30-R154-01","status":"NotRun"},{"requirement":"REQ-BB052957C3A7D7B38F30-R154-02","test":"TEST-BB052957C3A7D7B38F30-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-BB052957C3A7D7B38F30-R154-01","test":"TEST-BB052957C3A7D7B38F30-R154-01","status":"NotRun"},{"requirement":"REQ-BB052957C3A7D7B38F30-R154-02","test":"TEST-BB052957C3A7D7B38F30-R154-02","status":"NotRun"},{"requirement":"REQ-BB052957C3A7D7B38F30-R195-01","test":"TEST-BB052957C3A7D7B38F30-R195-01","status":"NotRun"},{"requirement":"REQ-BB052957C3A7D7B38F30-R196-01","test":"TEST-BB052957C3A7D7B38F30-R196-01","status":"NotRun"}]
+r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun. Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
+r196_review: {"disposition":"New verification-only unit composition proposal; separate approval pending","remaining_gate":"Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun."}
 ---
 
 # Ownership
@@ -183,3 +185,39 @@ Only the named separately qualified candidate profile and current authorization 
 **Open before D4:** Concrete source interface, approved activation, and independent runtime evidence remain to be established. No maturity claim.
 
 **Revision history:** R154 adds two scoped mandatory requirements and their paired future acceptance cases. No runtime or design maturity promotion.
+
+
+## Revision 195 — Candidate design closure
+
+JOINT-COUNT0 proposed package activation design only: The proposed selector joint-count0-reference is default off; exact selected cluster roles: lib.rs, membership.rs, node.rs, topology.rs. Normal direct edges cluster→Resource and cluster→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 19 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun. The existing allowed edges remain a ceiling, not implicit activation. Inline tests in existing selected files only; no active Cargo manifest or lock/source change. Do not combine this selector with broader profiles by default.
+
+PLACE-FIX0 proposed package activation design only: The proposed selector place-fix0-reference is default off; exact selected cluster roles: lib.rs, discovery.rs, health.rs, placement.rs, rebalancing.rs. Normal direct edges cluster→Resource and cluster→Error, both existing g1-v selectors defaults off; Resource→Error, Error→none. Full inherited Resource roles accounting, admission, backpressure, budget, estimate, lib, reservation, usage (not priority); Error roles diagnostic, error, error_category, error_code, error_context, lib, result. Exact closure 20 roles; no new path, external, dev/build/proc-macro dependency or executable target. Native x86_64-unknown-linux-gnu, edition2021 resolver2, Rust/Cargo1.97.1 proposed independently of installed build. No broad g1-v feature union, owner-qualified live attempt RequestGrant reborrow for each inspected sequence; no payload/provider callbacks, no allocation in reducer itself, caller retains original admitted backing. Charge one checked logical work step before each list length/element access and each comparison, and before output candidate creation; exhaustion propagates ResourceExhausted with no success even if a preceding prefix qualifies. Counters/positions checked; pinned immutable input references and fixed scalar output, no dynamic growth. Owner admission/cancellation checked on grant before observation; no new Resource authority. Native Error identities only for actual Resource/validation failure, domain-local fixture statuses are not new public error codes. Separately record actual selected unit graph and P-SAFE/runtime evidence; all NotRun. The existing allowed edges remain a ceiling, not implicit activation. Inline tests in existing selected files only; no active Cargo manifest or lock/source change. Do not combine this selector with broader profiles by default.
+
+Controlling design references: [cluster.md](../../docs/implementation/crates/cluster.md) · [216-p023-prepared-membership-takeover.md](../../docs/implementation/216-p023-prepared-membership-takeover.md) · [lib.contract.md](src/lib.contract.md) · [membership.contract.md](src/membership.contract.md) · [node.contract.md](src/node.contract.md) · [topology.contract.md](src/topology.contract.md) · [276-p029-geo-placement-enforcement.md](../../docs/implementation/276-p029-geo-placement-enforcement.md) · [discovery.contract.md](src/discovery.contract.md) · [health.contract.md](src/health.contract.md) · [placement.contract.md](src/placement.contract.md) · [rebalancing.contract.md](src/rebalancing.contract.md).
+
+**REQ-BB052957C3A7D7B38F30-R195-01.** JOINT-COUNT0 selector MUST be default-off with exact planned source/edge closure only. Additionally: PLACE-FIX0 selector MUST be default-off with exact planned source/edge closure only.
+
+**TEST-BB052957C3A7D7B38F30-R195-01 (NotRun; verifies REQ-BB052957C3A7D7B38F30-R195-01).** JOINT-COUNT0: test selecting any excluded module/edge or broader public capability in this selected cell; must fail design closure. Actual cargo checks NotRun. Additionally: PLACE-FIX0: test selecting any excluded module/edge or broader public capability in this selected cell; must fail design closure. Actual cargo checks NotRun.
+
+**Design handoff disposition:** Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit.
+
+**Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun. Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
+
+No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 196 — Candidate design closure
+
+New independent private unit source inclusion records, no new Cargo target or dependency; exact owner graph for each previously approved selected semantic feature as in this manifest is preserved in ordinary builds. Each explicit selected unit profile adds only named existing private child test source and retains original inline test fixtures. joint-count0-reference: tests/fault/network_partition.rs from crates/samueldb-cluster/src/lib.rs; joint-count0-reference: tests/integration/frontier_and_membership.rs from crates/samueldb-cluster/src/membership.rs. Never select unrelated features, duplicate same path as separate integration target, or create public export. Actual source/compiler path/cfg role inventory remains separate.
+
+Controlling design references: [cluster.md](../../docs/implementation/crates/cluster.md) · [lib.contract.md](src/lib.contract.md) · [membership.contract.md](src/membership.contract.md) · [network_partition.contract.md](../../tests/fault/network_partition.contract.md) · [frontier_and_membership.contract.md](../../tests/integration/frontier_and_membership.contract.md).
+
+**REQ-BB052957C3A7D7B38F30-R196-01.** crates/samueldb-cluster/Cargo.toml.contract.md MUST compare exact selected owner unit graph plus the named private child paths, with no normal reachability or new target/edge.
+
+**TEST-BB052957C3A7D7B38F30-R196-01 (NotRun; verifies REQ-BB052957C3A7D7B38F30-R196-01).** NotRun: select crates/samueldb-cluster's original ordinary graph for each named selector in the above attachment register; unit-only source(s) tests/fault/network_partition.rs, tests/integration/frontier_and_membership.rs appear only as child module(s) of crates/samueldb-cluster/src/lib.rs, crates/samueldb-cluster/src/membership.rs. Add tests/fault/network_partition.rs as a separate external integration target in that same selector and reject duplicate inclusion before running the fixture.
+
+**Design handoff disposition:** New verification-only unit composition proposal; separate approval pending.
+
+**Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
+
+Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
