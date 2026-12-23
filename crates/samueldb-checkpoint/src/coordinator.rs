@@ -192,6 +192,94 @@ impl<'s, 'b, 'a> MaterializedCutProof<'s, 'b, 'a> {
             .chain(core::iter::once(self.observation.active));
         crate::validation::selected_mixed_history(self.checkpoint.manifest().store(), scans, g, c)
     }
+    /// Replay complete retained genesis ancestry through a checked nonempty
+    /// B1 materialization, then its exact newly sealed continuation. The base
+    /// active observation MUST contain only the original header; no skipped
+    /// covered records or caller-provided seed state. No authority implied.
+    #[cfg(feature = "archive-typed-fixture")]
+    pub fn verify_sealed_continuation_fixture(
+        &self,
+        suffix: &samueldb_wal::SealedHistory<'b, 'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<crate::SealedGenesisFixtureHistory<'b, 'a>> {
+        step(g, c, 1)?;
+        let active = self.observation.active;
+        let manifest = self.checkpoint.manifest();
+        let outcome = self.checkpoint.outcome().ok_or_else(invalid)?;
+        let anchor = suffix.anchor();
+        if !self.same_ledger(g)
+            || !suffix.same_ledger(g)
+            || !self.checkpoint.mixed_read_only
+            || manifest.policy_epoch() != 0
+            || self.observation.sealed.is_empty()
+            || active.bytes().len() != 64
+            || !active.records().is_empty()
+            || active.has_open_batch()
+            || !active.complete()
+            || active.sealed()
+            || active.context() != anchor.context
+            || active.bytes() != anchor.active_header
+            || anchor.context.previous_commit != manifest.position()
+            || anchor.prior_sealed_objects.len() != self.observation.sealed.len()
+            || suffix.members().is_empty()
+        {
+            return Err(invalid());
+        }
+        step(g, c, 64)?;
+        for (scan, object) in self
+            .observation
+            .sealed
+            .iter()
+            .zip(anchor.prior_sealed_objects)
+        {
+            step(g, c, 1)?;
+            if scan.context().object != *object {
+                return Err(invalid());
+            }
+        }
+        for member in suffix.members() {
+            step(g, c, 1)?;
+            if !member.complete() || !member.sealed() || member.has_open_batch() {
+                return Err(invalid());
+            }
+        }
+        // Revalidate the exact original prefix, including all outcomes and
+        // allocations, before any extension can contribute evidence.
+        self.checkpoint
+            .revalidate_recovery_prefix(self.observation.sealed, active, g, c)?;
+        let base = self.verify_selected_mixed_history(g, c)?;
+        let base_ok = base.frontier() == manifest.position()
+            && base.catalog_epoch() == manifest.catalog_epoch()
+            && base.high_water() == outcome.highwater()
+            && base.physical() == Some(outcome.coverage());
+        base.release_checked()?;
+        if !base_ok {
+            return Err(invalid());
+        }
+
+        // One owner reducer over complete base ancestry + newly sealed suffix.
+        // The header-only placeholder is omitted, not reapplied.
+        let semantic = crate::validation::selected_mixed_history(
+            manifest.store(),
+            self.observation
+                .sealed
+                .iter()
+                .copied()
+                .chain(suffix.members().iter()),
+            g,
+            c,
+        )?;
+        if semantic.frontier() != suffix.frontier() {
+            semantic.release_checked()?;
+            return Err(invalid());
+        }
+        if let Err(e) = step(g, c, 0) {
+            semantic.release_checked()?;
+            return Err(e);
+        }
+        Ok(crate::SealedGenesisFixtureHistory { semantic })
+    }
     /// Compare the whole retained provider materialization to the original
     /// independently parsed proof, with live owner rechecks before and after.
     /// Public trait implementers are not qualified authority; this remains

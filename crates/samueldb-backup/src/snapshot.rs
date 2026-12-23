@@ -273,6 +273,9 @@ pub struct TypedReopenedSnapshot<'s, 'p, 'b, 'a, S> {
     facts: TypedB1Facts,
 }
 impl<'s, 'p, 'b, 'a, S: ReopenedMaterialization> TypedReopenedSnapshot<'s, 'p, 'b, 'a, S> {
+    pub(crate) fn archive(&self) -> &'s B1Archive<'s, 'a> {
+        self.archive
+    }
     pub fn facts(&self) -> TypedB1Facts {
         self.facts
     }

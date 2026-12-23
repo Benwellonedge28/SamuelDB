@@ -3172,6 +3172,175 @@ mod durable_tests {
         assert!(db.read((), grant(&ledger)).is_err());
         assert_eq!(db.close().unwrap(), DrainObservation::Closed);
     }
+    // Actual Core owner and adopted Registry lease; the adapter is the
+    // existing synthetic D1C owner, not a qualified historical provider.
+    #[cfg(feature = "d1c-historical-release-fixture")]
+    #[test]
+    fn historical_fixture_bound_to_actual_core_host_and_lease() {
+        use crate::lifecycle::historical_release_fixture::host_bound_probe;
+        fn probe<'a>(
+            database: &DurableDatabase<'_, 'a, Owner>,
+            original: &DurableIdentity<'_, 'a>,
+            host: &samueldb_registry::RegistryView<'_, 'a>,
+            grant: &mut RequestGrant<'a>,
+        ) -> Result<()> {
+            database.gate.ready()?;
+            database.with_port(|lease| {
+                // The exact lease comes from this database's private original
+                // ownership field, never from caller-provided coordinates.
+                if lease.instance_sequence() != database.identity.incarnation()
+                    || lease.generation() != database.identity.generation()
+                    || lease.scope() != database.identity.scope()
+                    || lease.descriptor().provider_qualification() != database.identity.provider()
+                    || !lease.same_ledger(grant)?
+                {
+                    return Err(denied());
+                }
+                lease.adapter_after_live_validation()?;
+                Ok(())
+            })?;
+            host_bound_probe(original, database.identity(), host, grant)
+        }
+
+        let ledger = ResourceLedger::new(budget(1_000_000));
+        let foreign_ledger = ResourceLedger::new(budget(1_000_000));
+        let mut registry = Registry::new(grant(&ledger), 4).unwrap();
+        let mut foreign_registry = Registry::new(grant(&ledger), 4).unwrap();
+        let mut authority = registry.bootstrap().unwrap();
+        let mut foreign_authority = foreign_registry.bootstrap().unwrap();
+        let before_binding_view = authority.view().unwrap();
+        let owner = Owner {
+            ready: Cell::new(true),
+            drain: Cell::new(true),
+            reserve_unresolved: Cell::new(false),
+            resolves: Cell::new(0),
+            session_fault: Cell::new(0),
+            commits: Cell::new(0),
+            writer_active: Cell::new(false),
+        };
+        let d = Descriptor::local_d1c_id1([2; 32], [3; 32], [4; 32]);
+        let local = LocalScope::from_reviewed_label([1; 16]);
+        let facts = D1cConformanceEvidence {
+            provider_qualification: [4; 32],
+            exact_identity: true,
+            fenced_writer: true,
+            recovery: true,
+            durable_barrier: true,
+            exact_cleanup: true,
+        };
+        let approved = authority
+            .prepare_d1c_static(
+                &owner,
+                d,
+                local,
+                ReviewedD1cStaticRecord::new(&owner, d, local, facts),
+            )
+            .unwrap();
+        let binding = authority.bind_approved_static(approved, 0).unwrap();
+        let foreign_approved = foreign_authority
+            .prepare_d1c_static(
+                &owner,
+                d,
+                local,
+                ReviewedD1cStaticRecord::new(&owner, d, local, facts),
+            )
+            .unwrap();
+        let foreign_binding = foreign_authority
+            .bind_approved_static(foreign_approved, 0)
+            .unwrap();
+        let request = DurableOpenRequest {
+            descriptor: d,
+            expected_store: StoreId::new([8; 16]).unwrap(),
+            scope: DurableScope::new([1; 16], [2; 16], 1).unwrap(),
+            local_scope: local,
+            version: DurableVersion::mode3(),
+            ceiling: budget(10000),
+            child_capacity: 2,
+        };
+        let mut g = grant(&ledger);
+        let ctx = DurableOpenContext::validate(authority.view().unwrap(), request, &mut g).unwrap();
+        let lease = binding
+            .acquire(
+                ctx.view(),
+                ctx.offer(),
+                Role::LocalDurableEnginePort,
+                local,
+                grant(&ledger),
+            )
+            .unwrap();
+        let db = open_durable(ctx, lease, g).unwrap();
+        let mut foreign_grant = grant(&ledger);
+        let ctx = DurableOpenContext::validate(
+            foreign_authority.view().unwrap(),
+            request,
+            &mut foreign_grant,
+        )
+        .unwrap();
+        let lease = foreign_binding
+            .acquire(
+                ctx.view(),
+                ctx.offer(),
+                Role::LocalDurableEnginePort,
+                local,
+                grant(&ledger),
+            )
+            .unwrap();
+        let other = open_durable(ctx, lease, foreign_grant).unwrap();
+        assert_eq!(db.identity.incarnation(), other.identity.incarnation());
+        assert_eq!(db.identity.store_id(), other.identity.store_id());
+        let mut g = grant(&ledger);
+        let view = authority.view().unwrap();
+        let foreign_view = foreign_authority.view().unwrap();
+        assert!(probe(&db, other.identity(), &view, &mut g).is_err());
+        assert!(probe(&db, db.identity(), &foreign_view, &mut g).is_err());
+        assert!(probe(&db, db.identity(), &before_binding_view, &mut g).is_err());
+        let mut wrong = grant(&foreign_ledger);
+        assert!(probe(&db, db.identity(), &view, &mut wrong).is_err());
+        wrong.release_checked().unwrap();
+        probe(&db, db.identity(), &view, &mut g).unwrap();
+        // Preserve exact original inert identity (not an active grant) while
+        // closing the original and creating a new non-reusable lease.
+        let old_identity = db.identity.project_same_instance();
+        assert_eq!(other.close().unwrap(), DrainObservation::Closed);
+        // Borrow old identity from independently retained same-root observation
+        // by projecting its actual coordinates onto the original host view.
+        let old = DurableIdentity::new(
+            old_identity.instance().project_for_host(&view).unwrap(),
+            old_identity.store_id(),
+            old_identity.provider(),
+            old_identity.generation(),
+        );
+        assert_eq!(db.close().unwrap(), DrainObservation::Closed);
+        assert!(probe(&db, &old, &view, &mut g).is_err());
+        let mut next_g = grant(&ledger);
+        let ctx =
+            DurableOpenContext::validate(authority.view().unwrap(), request, &mut next_g).unwrap();
+        let lease = binding
+            .acquire(
+                ctx.view(),
+                ctx.offer(),
+                Role::LocalDurableEnginePort,
+                local,
+                grant(&ledger),
+            )
+            .unwrap();
+        let next = open_durable(ctx, lease, next_g).unwrap();
+        assert_ne!(next.identity.incarnation(), old.incarnation());
+        assert!(probe(&next, &old, &view, &mut g).is_err());
+        probe(&next, next.identity(), &view, &mut g).unwrap();
+        assert_eq!(next.close().unwrap(), DrainObservation::Closed);
+        g.release_checked().unwrap();
+        drop(next);
+        drop(db);
+        drop(other);
+        assert_eq!(authority.usage().unwrap().adopted, 0);
+        assert_eq!(foreign_authority.usage().unwrap().adopted, 0);
+        drop(registry);
+        drop(foreign_registry);
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        assert_eq!(foreign_ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
     #[test]
     fn actual_consuming_durable_sessions_and_exact_original_debt() {
         let foreign_ledger = ResourceLedger::new(budget(10000));

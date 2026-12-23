@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D2E17E107B28BCA9FFE6"
 title: "Rust contract: crates/samueldb-checkpoint/src/validation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 12
-package_revision: 240
+revision: 13
+package_revision: 242
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-checkpoint/src/validation.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/checkpoint.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D2E17E107B28BCA9FFE6-813FFB0E44","REQ-D2E17E107B28BCA9FFE6-6D2BA34116","REQ-D2E17E107B28BCA9FFE6-R151-01","REQ-D2E17E107B28BCA9FFE6-R151-02","REQ-D2E17E107B28BCA9FFE6-R159-01","REQ-D2E17E107B28BCA9FFE6-R160-01","REQ-D2E17E107B28BCA9FFE6-R162-01","REQ-D2E17E107B28BCA9FFE6-R163-01","REQ-D2E17E107B28BCA9FFE6-R224-CKP-01","REQ-D2E17E107B28BCA9FFE6-R225-CKP-01","REQ-D2E17E107B28BCA9FFE6-R228-TYPED-HISTORY-01","REQ-D2E17E107B28BCA9FFE6-R240-01","REQ-D2E17E107B28BCA9FFE6-R240-02"]
-test_ids: ["TEST-D2E17E107B28BCA9FFE6-A2E94225D0","TEST-D2E17E107B28BCA9FFE6-8DBAC4B228","TEST-D2E17E107B28BCA9FFE6-36E14C9B42","TEST-D2E17E107B28BCA9FFE6-R151-01","TEST-D2E17E107B28BCA9FFE6-R151-02","TEST-D2E17E107B28BCA9FFE6-R159-01","TEST-D2E17E107B28BCA9FFE6-R160-01","TEST-D2E17E107B28BCA9FFE6-R162-01","TEST-D2E17E107B28BCA9FFE6-R163-01","TEST-D2E17E107B28BCA9FFE6-R224-CKP-01","TEST-D2E17E107B28BCA9FFE6-R225-CKP-01","TEST-D2E17E107B28BCA9FFE6-R228-TYPED-HISTORY-01","TEST-D2E17E107B28BCA9FFE6-R240-01","TEST-D2E17E107B28BCA9FFE6-R240-02"]
+requirement_ids: ["REQ-D2E17E107B28BCA9FFE6-813FFB0E44","REQ-D2E17E107B28BCA9FFE6-6D2BA34116","REQ-D2E17E107B28BCA9FFE6-R151-01","REQ-D2E17E107B28BCA9FFE6-R151-02","REQ-D2E17E107B28BCA9FFE6-R159-01","REQ-D2E17E107B28BCA9FFE6-R160-01","REQ-D2E17E107B28BCA9FFE6-R162-01","REQ-D2E17E107B28BCA9FFE6-R163-01","REQ-D2E17E107B28BCA9FFE6-R224-CKP-01","REQ-D2E17E107B28BCA9FFE6-R225-CKP-01","REQ-D2E17E107B28BCA9FFE6-R228-TYPED-HISTORY-01","REQ-D2E17E107B28BCA9FFE6-R240-01","REQ-D2E17E107B28BCA9FFE6-R240-02","REQ-D2E17E107B28BCA9FFE6-R242-01"]
+test_ids: ["TEST-D2E17E107B28BCA9FFE6-A2E94225D0","TEST-D2E17E107B28BCA9FFE6-8DBAC4B228","TEST-D2E17E107B28BCA9FFE6-36E14C9B42","TEST-D2E17E107B28BCA9FFE6-R151-01","TEST-D2E17E107B28BCA9FFE6-R151-02","TEST-D2E17E107B28BCA9FFE6-R159-01","TEST-D2E17E107B28BCA9FFE6-R160-01","TEST-D2E17E107B28BCA9FFE6-R162-01","TEST-D2E17E107B28BCA9FFE6-R163-01","TEST-D2E17E107B28BCA9FFE6-R224-CKP-01","TEST-D2E17E107B28BCA9FFE6-R225-CKP-01","TEST-D2E17E107B28BCA9FFE6-R228-TYPED-HISTORY-01","TEST-D2E17E107B28BCA9FFE6-R240-01","TEST-D2E17E107B28BCA9FFE6-R240-02","TEST-D2E17E107B28BCA9FFE6-R242-01"]
 referenced_requirement_ids: ["F11","F19","P099"]
 prior_document_sha256: "c489be7ca2d26e767614038038aa0631f74ccfe2d12fcd3a738943ddcec8e83d"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "d9be5b8ebcfbaa644ddd888555aa873dc00b412122e199f2e68586ee6116cfcd"
-paired_requirement_tests: [{"requirement":"REQ-D2E17E107B28BCA9FFE6-R151-01","test":"TEST-D2E17E107B28BCA9FFE6-R151-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R151-02","test":"TEST-D2E17E107B28BCA9FFE6-R151-02","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R159-01","test":"TEST-D2E17E107B28BCA9FFE6-R159-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R160-01","test":"TEST-D2E17E107B28BCA9FFE6-R160-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R162-01","test":"TEST-D2E17E107B28BCA9FFE6-R162-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R163-01","test":"TEST-D2E17E107B28BCA9FFE6-R163-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R224-CKP-01","test":"TEST-D2E17E107B28BCA9FFE6-R224-CKP-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R225-CKP-01","test":"TEST-D2E17E107B28BCA9FFE6-R225-CKP-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R228-TYPED-HISTORY-01","test":"TEST-D2E17E107B28BCA9FFE6-R228-TYPED-HISTORY-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R240-01","test":"TEST-D2E17E107B28BCA9FFE6-R240-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R240-02","test":"TEST-D2E17E107B28BCA9FFE6-R240-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D2E17E107B28BCA9FFE6-R151-01","test":"TEST-D2E17E107B28BCA9FFE6-R151-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R151-02","test":"TEST-D2E17E107B28BCA9FFE6-R151-02","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R159-01","test":"TEST-D2E17E107B28BCA9FFE6-R159-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R160-01","test":"TEST-D2E17E107B28BCA9FFE6-R160-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R162-01","test":"TEST-D2E17E107B28BCA9FFE6-R162-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R163-01","test":"TEST-D2E17E107B28BCA9FFE6-R163-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R224-CKP-01","test":"TEST-D2E17E107B28BCA9FFE6-R224-CKP-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R225-CKP-01","test":"TEST-D2E17E107B28BCA9FFE6-R225-CKP-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R228-TYPED-HISTORY-01","test":"TEST-D2E17E107B28BCA9FFE6-R228-TYPED-HISTORY-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R240-01","test":"TEST-D2E17E107B28BCA9FFE6-R240-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R240-02","test":"TEST-D2E17E107B28BCA9FFE6-R240-02","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R242-01","test":"TEST-D2E17E107B28BCA9FFE6-R242-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-checkpoint/src/validation.rs
@@ -348,3 +348,10 @@ Descriptor-view and binding scratch plus initial mixed history envelopes are ind
 REQ-D2E17E107B28BCA9FFE6-R240-02: Independently validate every complete sealed scan in the nonforgeable existing WAL SealedHistory, require empty genesis ancestry (F0, zero predecessor, no prior sealed object), same resource ledger, no open batch and no generic scan injection. Reuse existing mixed semantic owner: immutable descriptor identities/epoch, original request digest, distinct exact operation keys, latest live old-position and full batch precommit validation. Preserve original window, digest and first physical origin in each operation only in this fixture selector; derive typed history into separate private-field fixture envelope. This is not a B1 publication or a materialized-cut proof.
 
 TEST-D2E17E107B28BCA9FFE6-R240-02 (NotRun documentary obligation): Actual independently linked three-sealed-member typed Create, reserve/Abort, two multi-row commits and later pending reservation, verify seven exact independently expected cuts, scoped original outcomes, retained row values/deletion and no future exposure. Require exact member/target/provenance mismatch, stale old-version despite canonical original request, changed later payload with recomputed framing, foreign grant, cancellation and full checked release. Existing d1c-id1 regression and compile-failure proof isolation; no source/provider enrollment or destination materialization/production qualification. Actual local fixture evidence separate; proposed fixture selector does not activate broader H1 or Query graph.
+
+
+## Revision 242 — Private retained complete-history reducer
+
+**REQ-D2E17E107B28BCA9FFE6-R242-01.** The existing complete mixed-history reducer remains the single semantic authority for both exact base and continuation. Its construction of SealedGenesisFixtureHistory is owner-private at crate scope; record-local validation cannot prove a valid continuation without prior descriptors, row effects, terminal ledger and unknown allocations. No independent public seed or alternate parser.
+
+**TEST-D2E17E107B28BCA9FFE6-R242-01 (NotRun in design; verifies REQ-D2E17E107B28BCA9FFE6-R242-01).** Verify original base rows retained at historical version, new version exact, stale old-position and duplicate original refused; check charged release on all failure paths. Scoped actual evidence recorded separately.

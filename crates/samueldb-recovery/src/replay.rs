@@ -1112,15 +1112,16 @@ pub struct ArchiveFixtureExpected<'p> {
 #[cfg(feature = "archive-typed-fixture")]
 pub struct ArchiveTypedFixture<'s, 'b, 'a> {
     sealed: &'s samueldb_wal::SealedHistory<'b, 'a>,
+    base: Option<&'s samueldb_checkpoint::MaterializedCutProof<'s, 'b, 'a>>,
     semantic: samueldb_checkpoint::SealedGenesisFixtureHistory<'b, 'a>,
 }
 #[cfg(feature = "archive-typed-fixture")]
-pub fn replay_archive_genesis_fixture<'s, 'b, 'a>(
-    sealed: &'s samueldb_wal::SealedHistory<'b, 'a>,
+fn check_archive_expectation<'b, 'a>(
+    sealed: &samueldb_wal::SealedHistory<'b, 'a>,
     expected: ArchiveFixtureExpected<'_>,
     g: &mut RequestGrant<'a>,
     c: &AtomicBool,
-) -> Result<ArchiveTypedFixture<'s, 'b, 'a>> {
+) -> Result<()> {
     step(g, c)?;
     let anchor = sealed.anchor();
     g.consume_work(64)?;
@@ -1128,9 +1129,6 @@ pub fn replay_archive_genesis_fixture<'s, 'b, 'a>(
         || expected.context != anchor.context
         || expected.active_header != anchor.active_header
         || expected.members.len() != sealed.members().len()
-        || anchor.context.previous_commit != 0
-        || anchor.context.preceding_sealed_digest != [0; 32]
-        || !anchor.prior_sealed_objects.is_empty()
     {
         return Err(denied());
     }
@@ -1144,12 +1142,55 @@ pub fn replay_archive_genesis_fixture<'s, 'b, 'a>(
             return Err(denied());
         }
     }
+    step(g, c)
+}
+#[cfg(feature = "archive-typed-fixture")]
+pub fn replay_archive_genesis_fixture<'s, 'b, 'a>(
+    sealed: &'s samueldb_wal::SealedHistory<'b, 'a>,
+    expected: ArchiveFixtureExpected<'_>,
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+) -> Result<ArchiveTypedFixture<'s, 'b, 'a>> {
+    check_archive_expectation(sealed, expected, g, c)?;
+    let anchor = sealed.anchor();
+    if anchor.context.previous_commit != 0
+        || anchor.context.preceding_sealed_digest != [0; 32]
+        || !anchor.prior_sealed_objects.is_empty()
+    {
+        return Err(denied());
+    }
     let semantic = samueldb_checkpoint::verify_sealed_genesis_fixture(sealed, g, c)?;
     if let Err(e) = step(g, c) {
         semantic.release_checked()?;
         return Err(e);
     }
-    Ok(ArchiveTypedFixture { sealed, semantic })
+    Ok(ArchiveTypedFixture {
+        sealed,
+        base: None,
+        semantic,
+    })
+}
+/// Nonempty B1-to-H1 continuation with original full typed base evidence.
+/// No seed from H/F/E alone; no source authorization or destination state.
+#[cfg(feature = "archive-typed-fixture")]
+pub fn replay_archive_continuation_fixture<'s, 'b, 'a>(
+    base: &'s samueldb_checkpoint::MaterializedCutProof<'s, 'b, 'a>,
+    suffix: &'s samueldb_wal::SealedHistory<'b, 'a>,
+    expected: ArchiveFixtureExpected<'_>,
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+) -> Result<ArchiveTypedFixture<'s, 'b, 'a>> {
+    check_archive_expectation(suffix, expected, g, c)?;
+    let semantic = base.verify_sealed_continuation_fixture(suffix, g, c)?;
+    if let Err(e) = step(g, c) {
+        semantic.release_checked()?;
+        return Err(e);
+    }
+    Ok(ArchiveTypedFixture {
+        sealed: suffix,
+        base: Some(base),
+        semantic,
+    })
 }
 #[cfg(feature = "archive-typed-fixture")]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -1191,7 +1232,10 @@ pub enum ArchiveFixtureOutcome {
 #[cfg(feature = "archive-typed-fixture")]
 impl<'s, 'b, 'a> ArchiveTypedFixture<'s, 'b, 'a> {
     fn check(&self, g: &mut RequestGrant<'a>, c: &AtomicBool) -> Result<()> {
-        if !self.sealed.same_ledger(g) || !self.semantic.same_ledger(g) {
+        if !self.sealed.same_ledger(g)
+            || !self.semantic.same_ledger(g)
+            || self.base.is_some_and(|b| !b.same_ledger(g))
+        {
             return Err(denied());
         }
         step(g, c)

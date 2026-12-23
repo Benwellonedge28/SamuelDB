@@ -763,3 +763,302 @@ fn actual_reserve_only_boundary_recovers_original_candidate_not_receipt() {
     assert!(!path.join("CURRENT.B").exists());
     drop(cleanup);
 }
+
+mod current_security_root_fixture {
+    // Independent external owner fixture, using actual selected Registry/Core/Security
+    // but synthetic EnginePort proof. NO provider, historical data, or committed read.
+    use core::cell::{Cell, RefCell};
+    use samueldb_core::{
+        context::*,
+        database_builder::{DurableOpenContext, DurableOpenRequest},
+        database_id::{HostRootIdentity, StoreId},
+        version::DurableVersion,
+        *,
+    };
+    use samueldb_error::{ErrorCode, G1vError, OperationPhase, Result};
+    use samueldb_registry::{
+        D1cConformanceEvidence, Descriptor, LocalScope, Registry, ReviewedD1cStaticRecord, Role,
+    };
+    use samueldb_resource::{Dimension, Estimate, Quantities, RequestGrant, ResourceLedger};
+    use samueldb_security::{
+        DurableAction, DurableActionSet, DurablePolicy, DurablePrincipal, ObjectScope,
+    };
+
+    fn denied() -> G1vError {
+        G1vError::refusal(ErrorCode::Denied, OperationPhase::Scope)
+    }
+    fn budget(n: u64) -> Quantities {
+        Quantities::ZERO
+            .with(Dimension::MemoryBytes, n)
+            .with(Dimension::RetainedBytes, n)
+            .with(Dimension::WorkUnits, n)
+            .with(Dimension::InputBytes, n)
+            .with(Dimension::OutputBytes, n)
+            .with(Dimension::BufferedRows, n)
+            .with(Dimension::DurationTicks, n)
+    }
+    fn grant(l: &ResourceLedger) -> RequestGrant<'_> {
+        l.admit(Estimate::known(budget(10000))).unwrap()
+    }
+
+    struct Owner<'h, 'a, 's> {
+        host: HostRootIdentity<'h, 'a>,
+        ledger: &'a ResourceLedger,
+        policy: &'s DurablePolicy<'s>,
+        principal: RefCell<Option<DurablePrincipal<'h, 'a, 's>>>,
+        checked: Cell<u32>,
+        foreign: Option<&'h RefCell<Option<DurablePrincipal<'h, 'a, 's>>>>,
+    }
+    impl<'h, 'a: 'h, 's> DurableEnginePort<'a> for Owner<'h, 'a, 's> {
+        type InstanceToken = u64;
+        type RecoveryProof = u64;
+        type ReadRequest = ();
+        type ReadResult = ();
+        type WriteRequest = ();
+        type WriteResult = ();
+        type ReservationRequest = ();
+        type ReservationResult = ();
+        type ResolveResult = ();
+        fn initialize<'p>(
+            &self,
+            p: &'p DurableOpenPermit<'p, 'a>,
+            mut g: RequestGrant<'a>,
+        ) -> Result<(u64, DurableOpenObservation<'p, 'a, u64>)> {
+            let current = DurablePrincipal::bind_open(self.policy, p, &self.host, &mut g)?;
+            *self.principal.borrow_mut() = Some(current);
+            let seq = p.identity().incarnation();
+            g.release_checked()?;
+            Ok((seq, DurableOpenObservation::from_owner(p, 0, 0, seq)))
+        }
+        fn verify_recovered(
+            &self,
+            p: &DurableOpenPermit<'_, 'a>,
+            i: &u64,
+            o: &DurableOpenObservation<'_, 'a, u64>,
+        ) -> Result<()> {
+            if *i != p.identity().incarnation() || o.allocation() != i {
+                return Err(denied());
+            }
+            Ok(())
+        }
+        fn read<'p>(
+            &self,
+            p: &'p DurableAttempt<'p, 'a>,
+            i: &u64,
+            _: (),
+            mut g: RequestGrant<'a>,
+        ) -> Result<DurableObservation<'p, 'a, ()>> {
+            assert_eq!(*i, p.identity().incarnation());
+            let borrowed = self.principal.borrow();
+            let principal = borrowed.as_ref().unwrap();
+            let a = principal.authorize_lookup(p, DurableAction::Get, "items", &mut g)?;
+            a.check_object(p, "items", 2u128.to_be_bytes(), &mut g)?;
+            assert_eq!(
+                a.check_object(p, "other", 2u128.to_be_bytes(), &mut g),
+                Err(denied())
+            );
+            assert_eq!(
+                principal
+                    .authorize_lookup(p, DurableAction::Scan, "items", &mut g)
+                    .err(),
+                Some(denied())
+            );
+            let mut unrelated = grant(self.ledger);
+            assert_eq!(a.revalidate(p, &unrelated), Err(denied()));
+            assert_eq!(
+                principal
+                    .authorize_lookup(p, DurableAction::Get, "items", &mut unrelated)
+                    .err(),
+                Some(denied())
+            );
+            unrelated.release_checked()?;
+            if let Some(foreign) = self.foreign {
+                let held = foreign.borrow();
+                let other = held.as_ref().unwrap();
+                // Same store, scope, principal label, generation and incarnation;
+                // only original actual Registry root identity distinguishes them.
+                assert_eq!(
+                    other
+                        .authorize_lookup(p, DurableAction::Get, "items", &mut g)
+                        .err(),
+                    Some(denied())
+                );
+            }
+            self.policy.revoke();
+            assert_eq!(a.revalidate(p, &g), Err(denied()));
+            assert_eq!(
+                principal
+                    .authorize_lookup(p, DurableAction::Get, "items", &mut g)
+                    .err(),
+                Some(denied())
+            );
+            self.checked.set(self.checked.get() + 1);
+            g.release_checked()?;
+            Ok(DurableObservation::from_owner(
+                p,
+                DurableDisposition::Refused(denied()),
+            ))
+        }
+        fn write<'p>(
+            &self,
+            p: &'p DurableAttempt<'p, 'a>,
+            _: &u64,
+            _: (),
+            g: RequestGrant<'a>,
+        ) -> Result<DurableObservation<'p, 'a, ()>> {
+            g.release_checked()?;
+            Ok(DurableObservation::from_owner(
+                p,
+                DurableDisposition::Refused(denied()),
+            ))
+        }
+        fn reserve<'p>(
+            &self,
+            p: &'p DurableAttempt<'p, 'a>,
+            _: &u64,
+            _: (),
+            g: RequestGrant<'a>,
+        ) -> Result<DurableObservation<'p, 'a, ()>> {
+            g.release_checked()?;
+            Ok(DurableObservation::from_owner(
+                p,
+                DurableDisposition::Refused(denied()),
+            ))
+        }
+        fn resolve<'p>(
+            &self,
+            p: &'p DurableAttempt<'p, 'a>,
+            _: &u64,
+            g: RequestGrant<'a>,
+        ) -> Result<DurableObservation<'p, 'a, DurableResolveResult<()>>> {
+            g.release_checked()?;
+            Ok(DurableObservation::from_owner(
+                p,
+                DurableDisposition::Refused(denied()),
+            ))
+        }
+        fn failed_initialize_drain<'p>(
+            &self,
+            p: &'p DurableCleanupPermit<'p, 'a>,
+        ) -> Result<DurableDrainObservation<'p, 'a>> {
+            Ok(DurableDrainObservation::from_owner(p, true))
+        }
+        fn close_admission(&self, _: &DurableCleanupPermit<'_, 'a>, _: &u64) -> Result<()> {
+            Ok(())
+        }
+        fn retire<'p>(
+            &self,
+            p: &'p DurableCleanupPermit<'p, 'a>,
+            _: &u64,
+        ) -> Result<DurableDrainObservation<'p, 'a>> {
+            Ok(DurableDrainObservation::from_owner(p, true))
+        }
+    }
+
+    #[test]
+    fn actual_distinct_core_roots_current_security_identity_not_historical_authority() {
+        let ledger = ResourceLedger::new(budget(2_000_000));
+        let mut reg_a = Registry::new(grant(&ledger), 4).unwrap();
+        let mut reg_b = Registry::new(grant(&ledger), 4).unwrap();
+        let mut a = reg_a.bootstrap().unwrap();
+        let mut b = reg_b.bootstrap().unwrap();
+        let store = StoreId::new([1; 16]).unwrap();
+        let scope = DurableScope::new([2; 16], [3; 16], 1).unwrap();
+        let actions = DurableActionSet::empty()
+            .with(DurableAction::Open)
+            .with(DurableAction::Get);
+        let policy_a =
+            DurablePolicy::new(store, scope, [4; 16], actions, ObjectScope::AllMain).unwrap();
+        let policy_b =
+            DurablePolicy::new(store, scope, [4; 16], actions, ObjectScope::AllMain).unwrap();
+        let d = Descriptor::local_d1c_id1([2; 32], [3; 32], [4; 32]);
+        let local = LocalScope::from_reviewed_label([1; 16]);
+        let facts = D1cConformanceEvidence {
+            provider_qualification: [4; 32],
+            exact_identity: true,
+            fenced_writer: true,
+            recovery: true,
+            durable_barrier: true,
+            exact_cleanup: true,
+        };
+        let request = DurableOpenRequest {
+            descriptor: d,
+            expected_store: store,
+            scope,
+            local_scope: local,
+            version: DurableVersion::mode3(),
+            ceiling: budget(10000),
+            child_capacity: 4,
+        };
+        let own_a = Owner {
+            host: HostRootIdentity::from_registry_view(&a.view().unwrap()),
+            ledger: &ledger,
+            policy: &policy_a,
+            principal: RefCell::new(None),
+            checked: Cell::new(0),
+            foreign: None,
+        };
+        let approved = a
+            .prepare_d1c_static(
+                &own_a,
+                d,
+                local,
+                ReviewedD1cStaticRecord::new(&own_a, d, local, facts),
+            )
+            .unwrap();
+        let binding = a.bind_approved_static(approved, 0).unwrap();
+        let mut g = grant(&ledger);
+        let ctx = DurableOpenContext::validate(a.view().unwrap(), request, &mut g).unwrap();
+        let port = binding
+            .acquire(
+                ctx.view(),
+                ctx.offer(),
+                Role::LocalDurableEnginePort,
+                local,
+                grant(&ledger),
+            )
+            .unwrap();
+        let mut db_a = open_durable(ctx, port, g).unwrap();
+        let own_b = Owner {
+            host: HostRootIdentity::from_registry_view(&b.view().unwrap()),
+            ledger: &ledger,
+            policy: &policy_b,
+            principal: RefCell::new(None),
+            checked: Cell::new(0),
+            foreign: Some(&own_a.principal),
+        };
+        let approved = b
+            .prepare_d1c_static(
+                &own_b,
+                d,
+                local,
+                ReviewedD1cStaticRecord::new(&own_b, d, local, facts),
+            )
+            .unwrap();
+        let binding = b.bind_approved_static(approved, 0).unwrap();
+        let mut g = grant(&ledger);
+        let ctx = DurableOpenContext::validate(b.view().unwrap(), request, &mut g).unwrap();
+        let port = binding
+            .acquire(
+                ctx.view(),
+                ctx.offer(),
+                Role::LocalDurableEnginePort,
+                local,
+                grant(&ledger),
+            )
+            .unwrap();
+        let mut db_b = open_durable(ctx, port, g).unwrap();
+        assert!(matches!(
+            db_b.read((), grant(&ledger)).unwrap(),
+            DurableDisposition::Refused(_)
+        ));
+        assert_eq!(own_b.checked.get(), 1);
+        assert!(matches!(
+            db_a.read((), grant(&ledger)).unwrap(),
+            DurableDisposition::Refused(_)
+        ));
+        assert_eq!(own_a.checked.get(), 1);
+        assert!(matches!(db_a.close().unwrap(), DrainObservation::Closed));
+        assert!(matches!(db_b.close().unwrap(), DrainObservation::Closed));
+    }
+}

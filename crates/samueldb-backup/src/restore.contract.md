@@ -3,8 +3,8 @@ document_id: "SDB-DOC-89187BE3EDC7F65001B5"
 title: "Rust contract: crates/samueldb-backup/src/restore.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 173
+revision: 7
+package_revision: 242
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-backup/src/restore.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/backup.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-89187BE3EDC7F65001B5-9E73E878F3","REQ-89187BE3EDC7F65001B5-53D0C7ED15","REQ-89187BE3EDC7F65001B5-R152-01","REQ-89187BE3EDC7F65001B5-R152-02","REQ-89187BE3EDC7F65001B5-R160-01","REQ-89187BE3EDC7F65001B5-R162-01","REQ-89187BE3EDC7F65001B5-R163-01","REQ-89187BE3EDC7F65001B5-R173-01"]
-test_ids: ["TEST-89187BE3EDC7F65001B5-2B1D6194EB","TEST-89187BE3EDC7F65001B5-0D13250ACB","TEST-89187BE3EDC7F65001B5-85D3849F55","TEST-89187BE3EDC7F65001B5-R152-01","TEST-89187BE3EDC7F65001B5-R152-02","TEST-89187BE3EDC7F65001B5-R160-01","TEST-89187BE3EDC7F65001B5-R162-01","TEST-89187BE3EDC7F65001B5-R163-01","TEST-89187BE3EDC7F65001B5-R173-01"]
+requirement_ids: ["REQ-89187BE3EDC7F65001B5-9E73E878F3","REQ-89187BE3EDC7F65001B5-53D0C7ED15","REQ-89187BE3EDC7F65001B5-R152-01","REQ-89187BE3EDC7F65001B5-R152-02","REQ-89187BE3EDC7F65001B5-R160-01","REQ-89187BE3EDC7F65001B5-R162-01","REQ-89187BE3EDC7F65001B5-R163-01","REQ-89187BE3EDC7F65001B5-R173-01","REQ-89187BE3EDC7F65001B5-R242-01"]
+test_ids: ["TEST-89187BE3EDC7F65001B5-2B1D6194EB","TEST-89187BE3EDC7F65001B5-0D13250ACB","TEST-89187BE3EDC7F65001B5-85D3849F55","TEST-89187BE3EDC7F65001B5-R152-01","TEST-89187BE3EDC7F65001B5-R152-02","TEST-89187BE3EDC7F65001B5-R160-01","TEST-89187BE3EDC7F65001B5-R162-01","TEST-89187BE3EDC7F65001B5-R163-01","TEST-89187BE3EDC7F65001B5-R173-01","TEST-89187BE3EDC7F65001B5-R242-01"]
 referenced_requirement_ids: ["F19","F58","F64","F75","P018"]
 prior_document_sha256: "d4276e64d369139c9680e2f90aa776cc908862b2fe01e5f72ff4727c88e276ae"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "96430aee051cf15855abedde3ec36c7ee738bc3a10fdf31d99b43c8e4e801832"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-89187BE3EDC7F65001B5-9E73E878F3","REQ-89187BE3EDC7F65001B5-53D0C7ED15"],"dependency":["TEST-89187BE3EDC7F65001B5-85D3849F55"],"verification":["TEST-89187BE3EDC7F65001B5-85D3849F55"]}}
-paired_requirement_tests: [{"requirement":"REQ-89187BE3EDC7F65001B5-R152-01","test":"TEST-89187BE3EDC7F65001B5-R152-01","status":"NotRun"},{"requirement":"REQ-89187BE3EDC7F65001B5-R152-02","test":"TEST-89187BE3EDC7F65001B5-R152-02","status":"NotRun"},{"requirement":"REQ-89187BE3EDC7F65001B5-R160-01","test":"TEST-89187BE3EDC7F65001B5-R160-01","status":"NotRun"},{"requirement":"REQ-89187BE3EDC7F65001B5-R162-01","test":"TEST-89187BE3EDC7F65001B5-R162-01","status":"NotRun"},{"requirement":"REQ-89187BE3EDC7F65001B5-R163-01","test":"TEST-89187BE3EDC7F65001B5-R163-01","status":"NotRun"},{"requirement":"REQ-89187BE3EDC7F65001B5-R173-01","test":"TEST-89187BE3EDC7F65001B5-R173-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-89187BE3EDC7F65001B5-R152-01","test":"TEST-89187BE3EDC7F65001B5-R152-01","status":"NotRun"},{"requirement":"REQ-89187BE3EDC7F65001B5-R152-02","test":"TEST-89187BE3EDC7F65001B5-R152-02","status":"NotRun"},{"requirement":"REQ-89187BE3EDC7F65001B5-R160-01","test":"TEST-89187BE3EDC7F65001B5-R160-01","status":"NotRun"},{"requirement":"REQ-89187BE3EDC7F65001B5-R162-01","test":"TEST-89187BE3EDC7F65001B5-R162-01","status":"NotRun"},{"requirement":"REQ-89187BE3EDC7F65001B5-R163-01","test":"TEST-89187BE3EDC7F65001B5-R163-01","status":"NotRun"},{"requirement":"REQ-89187BE3EDC7F65001B5-R173-01","test":"TEST-89187BE3EDC7F65001B5-R173-01","status":"NotRun"},{"requirement":"REQ-89187BE3EDC7F65001B5-R242-01","test":"TEST-89187BE3EDC7F65001B5-R242-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-backup/src/restore.rs
@@ -300,3 +300,12 @@ The owner explicitly approved the isolated durable verification scope after revi
 `TypedH1Fixture` retains borrowed original immutable archive objects and the original Recovery owner, cannot be assembled by callers, and transfers no writable or disclosure authority. `select` compares independently expected physical locator/kind/F/H/footer/store and exact typed F/E/H/kind/abort-count cut. It enforces structural versus semantic equality of F/H/writer/object/ordinal/kind. Allocation and abort are distinct; allocation cut may exclude matching later terminal and no row read advances logical position. Exact original `SealedHistory` borrow identity is checked by Recovery before and after selected binding, not equality of independently reparsed bytes. All operations refuse wrong resource ledger, cancellation and insufficient budget. Typed point, catalog and inventory return only the selected bounded owner view, with checked release for failed final verification; no arbitrary later selection is exposed by the selected view. No new encoding: B1 and H1 wire unchanged, existing canonical owner parser remains sole owner, outputs are inert local fixture facts, not live receipts or data privileges.
 
 Acceptance: linked actual B1+H1 canonical bytes, exact older and later cut, mixed Create+Write row/descriptor observations, reserve-only before terminal, equal frontier distinct abort, wrong independent footer/writer/member digest/cut and wrong ledger/cancellation/resource exhaustion; independently rehashed structurally valid later wrong request and stale-version extents MUST refuse typed replay. Individually reparsed equal history must refuse pointer identity qualification. Existing structural/reserve-only and BKP-CUT-V1 remain unchanged. Nonempty prior typed B1 delta continuation remains held without exact Recovery owner handoff across the real prior history.
+
+
+## Revision 242 — Concrete retained typed H1 point fixture observation
+
+**REQ-89187BE3EDC7F65001B5-R242-01.** TypedH1Selection::observe_point_fixture borrows exact original selection and canonical request key for returned fact lifetime. Independently expected fixture labels compare exact retained source/base/extent cut, selected CommitThrough kind and current Resource attempt lineage before catalog or point lookup. This does not authorize historical data access. Recheck complete original checked owner source, use actual owner catalog at that cut, locate only exact immutable object and settle catalog allocation on every path. Begin neutral typed fixture from actual descriptor bytes and creation coordinate; canonical key validated before actual owner point observation. Forward actual row identity, exact key, version and row bytes or owner-reported missing/tombstone, never raw caller claims. Descriptor absence or inconsistency refuses; incomplete/unavailable history must not map to absence. Recheck exact owner source and fixture original lineage again before returning. Local fact and completion cannot outlive selection, cannot qualify a current lease, provider drain, policy, authorization, Security or Core witness, and do not prove ordinary release. Real current historical policy proof and original live source enrollment remain unavailable from the test-private Core/Security fixtures; no fallback to live Get/Scan, old policy or boolean. Separate approved host review needed for actual binding and final authority.
+
+**TEST-89187BE3EDC7F65001B5-R242-01 (NotRun in design; verifies REQ-89187BE3EDC7F65001B5-R242-01).** Actual detached complete genesis B1/H1 source selection returns typed relation descriptor and exact wide-Integer/Decimal row at commits F3/F4/F6, F1 reported missing, F5 tombstone. Wrong base/extent/commit, foreign lineage, malformed key, absent descriptor, cancellation, and physical Abort target refuse; fresh selected observation still matches. Rehashed invalid future suffix remains refused before selection. Compile-negative result cannot leave original selected source borrow. Check all original custody settled. No actual authority claimed.
+
+Actual scoped fixture evidence is recorded separately. No historical publication or production qualification.

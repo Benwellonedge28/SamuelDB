@@ -36,8 +36,32 @@ pub fn inspect_h1<'b, 'a>(
     c: &AtomicBool,
 ) -> Result<H1Archive<'b, 'a>> {
     let archive = base.archive();
-    let cut = archive.cut();
     if !archive.same_ledger(g) || !base.empty_state_checked() {
+        return Err(error(ErrorCode::Denied));
+    }
+    inspect_h1_bound(
+        archive,
+        base.high_water(),
+        anchor,
+        bytes,
+        expected_footer,
+        g,
+        c,
+    )
+}
+
+// Sole H1 wire verifier, reached only via verified empty or typed base.
+fn inspect_h1_bound<'b, 'a>(
+    archive: &B1Archive<'_, 'a>,
+    initial_high: u128,
+    anchor: ArchiveAnchor<'b>,
+    bytes: &'b [u8],
+    expected_footer: [u8; 32],
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+) -> Result<H1Archive<'b, 'a>> {
+    let cut = archive.cut();
+    if !archive.same_ledger(g) {
         return Err(error(ErrorCode::Denied));
     }
     g.check_input_bytes(n(bytes.len())?)?;
@@ -144,7 +168,7 @@ pub fn inspect_h1<'b, 'a>(
         }
     };
     let checked = (|| {
-        let mut full_h = base.high_water();
+        let mut full_h = initial_high;
         for (p, m) in prefixes.as_slice().iter().zip(history.members()) {
             step(g, c, 112)?;
             let ctx = m.context();
@@ -187,7 +211,7 @@ pub fn inspect_h1<'b, 'a>(
         base_footer: archive.footer(),
         footer,
         store: cut.store,
-        high_water: base.high_water(),
+        high_water: initial_high,
     })
 }
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -269,6 +293,23 @@ pub fn assemble_h1<'b, 'a>(
     g: &mut RequestGrant<'a>,
     c: &AtomicBool,
 ) -> Result<ChargedBuffer<'a, Vec<u8>>> {
+    if !base.empty_state_checked() {
+        return Err(error(ErrorCode::Denied));
+    }
+    assemble_h1_bound(base.archive(), base.high_water(), anchor, members, g, c)
+}
+
+fn assemble_h1_bound<'b, 'a>(
+    archive: &B1Archive<'_, 'a>,
+    initial_high: u128,
+    anchor: ArchiveAnchor<'b>,
+    members: &[&'b [u8]],
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+) -> Result<ChargedBuffer<'a, Vec<u8>>> {
+    if !archive.same_ledger(g) {
+        return Err(error(ErrorCode::Denied));
+    }
     let h = verify_sealed_history(anchor, members, g, c)?;
     let result = (|| {
         let count = u32::try_from(h.members().len()).map_err(|_| shortage())?;
@@ -285,8 +326,8 @@ pub fn assemble_h1<'b, 'a>(
             head[8..10].copy_from_slice(&1u16.to_le_bytes());
             head[10..12].copy_from_slice(&1u16.to_le_bytes());
             head[12..16].copy_from_slice(&1u32.to_le_bytes());
-            head[16..32].copy_from_slice(&base.archive().cut().store);
-            head[32..64].copy_from_slice(&base.archive().footer());
+            head[16..32].copy_from_slice(&archive.cut().store);
+            head[32..64].copy_from_slice(&archive.footer());
             head[64..96].copy_from_slice(&hash(
                 DigestPurpose::H1BaseActive,
                 anchor.active_header,
@@ -335,7 +376,8 @@ pub fn assemble_h1<'b, 'a>(
             append(&mut out, &footer, g, c)?;
             // This private output is structurally checked; its generated footer is
             // not independent authority. The caller must independently pin it.
-            let checked = inspect_h1(base, anchor, out.as_slice(), footer, g, c)?;
+            let checked =
+                inspect_h1_bound(archive, initial_high, anchor, out.as_slice(), footer, g, c)?;
             checked.release_checked()
         })();
         if let Err(e) = written {
@@ -346,4 +388,113 @@ pub fn assemble_h1<'b, 'a>(
     })();
     h.release_checked()?;
     result
+}
+
+use samueldb_storage_api::ReopenedMaterialization;
+
+/// A nonempty typed B1 owner paired with an exact immutable structural H1
+/// suffix. The base remains borrowed for subsequent recheck. No typed suffix
+/// result, live source pin, restore handle, authorization or receipt.
+pub struct TypedBaseH1<'t, 's, 'p, 'b, 'w, 'a, S> {
+    base: &'t TypedReopenedSnapshot<'s, 'p, 'b, 'a, S>,
+    extent: H1Archive<'w, 'a>,
+}
+impl<'t, 's, 'p, 'b, 'w, 'a, S: ReopenedMaterialization> TypedBaseH1<'t, 's, 'p, 'b, 'w, 'a, S> {
+    pub fn footer(&self) -> [u8; 32] {
+        self.extent.footer()
+    }
+    pub fn base_footer(&self) -> [u8; 32] {
+        self.extent.base_footer()
+    }
+    /// Observed structural history, not independently sufficient for logical
+    /// replay or read authority. Refuse stale original physical observation.
+    pub fn checked_history(
+        &self,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<&SealedHistory<'w, 'a>> {
+        self.base.recheck(g, c)?;
+        if !self.extent.history().same_ledger(g)
+            || self.extent.base_footer() != self.base.archive().footer()
+            || self.extent.store != self.base.archive().cut().store
+            || self.extent.high_water != self.base.facts().high_water
+        {
+            return Err(error(ErrorCode::Denied));
+        }
+        step(g, c, 1)?;
+        Ok(self.extent.history())
+    }
+    pub fn select(
+        &self,
+        target: StructuralTarget,
+        expected: StructuralCut,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<StructuralCut> {
+        self.checked_history(g, c)?;
+        let actual = select_structural_cut(&self.extent, target, g, c)?;
+        if actual != expected {
+            return Err(error(ErrorCode::Denied));
+        }
+        self.checked_history(g, c)?;
+        Ok(actual)
+    }
+    pub fn release_checked(self) -> Result<()> {
+        self.extent.release_checked()
+    }
+}
+
+/// Validate structural suffix against an already owner-qualified typed B1.
+/// Never accepts a plain caller-supplied high-water value or nonempty
+/// BoundSnapshot. Footer expectation remains independent of generated bytes.
+pub fn inspect_typed_base_h1<'t, 's, 'p, 'b, 'w, 'a, S: ReopenedMaterialization>(
+    base: &'t TypedReopenedSnapshot<'s, 'p, 'b, 'a, S>,
+    anchor: ArchiveAnchor<'w>,
+    bytes: &'w [u8],
+    expected_footer: [u8; 32],
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+) -> Result<TypedBaseH1<'t, 's, 'p, 'b, 'w, 'a, S>> {
+    base.recheck(g, c)?;
+    let extent = inspect_h1_bound(
+        base.archive(),
+        base.facts().high_water,
+        anchor,
+        bytes,
+        expected_footer,
+        g,
+        c,
+    )?;
+    let paired = TypedBaseH1 { base, extent };
+    if let Err(e) = paired.checked_history(g, c) {
+        paired.release_checked()?;
+        return Err(e);
+    }
+    Ok(paired)
+}
+
+/// Detached structural assembly over original nonempty typed B1 and complete
+/// later owner-checked WAL members. Recheck retained source before and after;
+/// generated footer is not independent acceptance evidence.
+pub fn assemble_typed_base_h1<'w, 'a, S: ReopenedMaterialization>(
+    base: &TypedReopenedSnapshot<'_, '_, '_, 'a, S>,
+    anchor: ArchiveAnchor<'w>,
+    members: &[&'w [u8]],
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+) -> Result<ChargedBuffer<'a, Vec<u8>>> {
+    base.recheck(g, c)?;
+    let out = assemble_h1_bound(
+        base.archive(),
+        base.facts().high_water,
+        anchor,
+        members,
+        g,
+        c,
+    )?;
+    if let Err(e) = base.recheck(g, c) {
+        out.release_checked()?;
+        return Err(e);
+    }
+    Ok(out)
 }

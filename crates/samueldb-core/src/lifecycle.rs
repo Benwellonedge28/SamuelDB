@@ -2326,7 +2326,7 @@ mod q0_gate_tests {
 // Deliberately unit-test-only: linked historical Security/source authority
 // installation is not admitted.
 #[cfg(all(test, feature = "d1c-historical-release-fixture"))]
-mod historical_release_fixture {
+pub(crate) mod historical_release_fixture {
     use super::*;
     use samueldb_resource::{AttemptLineage, BufferCustody, Estimate, ResourceLedger};
 
@@ -2645,6 +2645,40 @@ mod historical_release_fixture {
             }
         }
     }
+    // Diagnostic bridge used only by the existing Core owner's real Registry
+    // lease fixture. Identity comparisons are not authorization or a source
+    // witness. The caller is crate-private test code, not an external adapter.
+    pub(crate) fn host_bound_probe<'a>(
+        original: &crate::database_id::DurableIdentity<'_, 'a>,
+        current: &crate::database_id::DurableIdentity<'_, 'a>,
+        host: &samueldb_registry::RegistryView<'_, 'a>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if !original.same_instance(current)
+            || current.generation() != host.generation()
+            || !current
+                .instance()
+                .project_for_host(host)?
+                .same_instance(current.instance())
+        {
+            return Err(denied());
+        }
+        let descriptor = ExactPoint {
+            // This is inert identity labeling, not a real point/descriptor.
+            scope: current.store_id().bytes(),
+            ..point()
+        };
+        let gate = HistoricalGate::fixture(descriptor, grant)?;
+        let (prepared, witness) = gate.register(grant)?.prepare()?;
+        let result = prepared.finish(witness)?;
+        if result.as_slice() != descriptor.cutoff.to_be_bytes() {
+            result.release_checked()?;
+            return Err(unavailable());
+        }
+        result.release_checked()?;
+        gate.anchor.release_checked()
+    }
+
     fn point() -> ExactPoint {
         ExactPoint {
             scope: [7; 16],

@@ -62,7 +62,7 @@ compile_error!("select REC-BOOT-STRUCT1 independently");
 
 #[cfg(feature = "archive-typed-fixture")]
 pub use replay::{
-    replay_archive_genesis_fixture, ArchiveFixtureCut, ArchiveFixtureExpected,
-    ArchiveFixtureMember, ArchiveFixtureOutcome, ArchiveFixtureSelection, ArchiveFixtureTarget,
-    ArchiveTypedFixture,
+    replay_archive_continuation_fixture, replay_archive_genesis_fixture, ArchiveFixtureCut,
+    ArchiveFixtureExpected, ArchiveFixtureMember, ArchiveFixtureOutcome, ArchiveFixtureSelection,
+    ArchiveFixtureTarget, ArchiveTypedFixture,
 };

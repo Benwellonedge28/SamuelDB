@@ -1708,7 +1708,7 @@ pub(crate) fn selected_mixed_history<'s, 'b: 's, 'a: 's>(
 /// MaterializedCutProof or any selected live source evidence.
 #[cfg(feature = "archive-typed-fixture")]
 pub struct SealedGenesisFixtureHistory<'b, 'a> {
-    semantic: SelectedMixedHistory<'b, 'a>,
+    pub(crate) semantic: SelectedMixedHistory<'b, 'a>,
 }
 #[cfg(feature = "archive-typed-fixture")]
 impl<'b, 'a> SealedGenesisFixtureHistory<'b, 'a> {

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-CC5F5A344E61B7122F9B"
 title: "Rust contract: crates/samueldb-security/src/policy.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 240
+revision: 9
+package_revision: 242
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-security/src/policy.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-CC5F5A344E61B7122F9B-9E73E878F3","REQ-CC5F5A344E61B7122F9B-53D0C7ED15","REQ-CC5F5A344E61B7122F9B-R153-01","REQ-CC5F5A344E61B7122F9B-R153-02","REQ-CC5F5A344E61B7122F9B-R158-01","REQ-CC5F5A344E61B7122F9B-R161-01","REQ-CC5F5A344E61B7122F9B-R215-01","REQ-CC5F5A344E61B7122F9B-R225-01","REQ-CC5F5A344E61B7122F9B-R240-01"]
-test_ids: ["TEST-CC5F5A344E61B7122F9B-2B1D6194EB","TEST-CC5F5A344E61B7122F9B-1D8A8BD5B9","TEST-CC5F5A344E61B7122F9B-616AA0FBA3","TEST-CC5F5A344E61B7122F9B-R153-01","TEST-CC5F5A344E61B7122F9B-R153-02","TEST-CC5F5A344E61B7122F9B-R158-01","TEST-CC5F5A344E61B7122F9B-R161-01","TEST-CC5F5A344E61B7122F9B-R215-01","TEST-CC5F5A344E61B7122F9B-R225-01","TEST-CC5F5A344E61B7122F9B-R240-01"]
+requirement_ids: ["REQ-CC5F5A344E61B7122F9B-9E73E878F3","REQ-CC5F5A344E61B7122F9B-53D0C7ED15","REQ-CC5F5A344E61B7122F9B-R153-01","REQ-CC5F5A344E61B7122F9B-R153-02","REQ-CC5F5A344E61B7122F9B-R158-01","REQ-CC5F5A344E61B7122F9B-R161-01","REQ-CC5F5A344E61B7122F9B-R215-01","REQ-CC5F5A344E61B7122F9B-R225-01","REQ-CC5F5A344E61B7122F9B-R240-01","REQ-CC5F5A344E61B7122F9B-R242-01"]
+test_ids: ["TEST-CC5F5A344E61B7122F9B-2B1D6194EB","TEST-CC5F5A344E61B7122F9B-1D8A8BD5B9","TEST-CC5F5A344E61B7122F9B-616AA0FBA3","TEST-CC5F5A344E61B7122F9B-R153-01","TEST-CC5F5A344E61B7122F9B-R153-02","TEST-CC5F5A344E61B7122F9B-R158-01","TEST-CC5F5A344E61B7122F9B-R161-01","TEST-CC5F5A344E61B7122F9B-R215-01","TEST-CC5F5A344E61B7122F9B-R225-01","TEST-CC5F5A344E61B7122F9B-R240-01","TEST-CC5F5A344E61B7122F9B-R242-01"]
 referenced_requirement_ids: ["F21","F22","F23","F70"]
 prior_document_sha256: "bfe250d48c4141496710577c5d3c70d25a689eb31fc55b66043f573e238a68bf"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "dd3a021354bbb941eeb3e99df528191df9078b3ef84fa9fef8e4e3208a4fd3a8"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-CC5F5A344E61B7122F9B-9E73E878F3","REQ-CC5F5A344E61B7122F9B-53D0C7ED15"],"dependency":["TEST-CC5F5A344E61B7122F9B-616AA0FBA3"],"verification":["TEST-CC5F5A344E61B7122F9B-616AA0FBA3"]}}
-paired_requirement_tests: [{"requirement":"REQ-CC5F5A344E61B7122F9B-R153-01","test":"TEST-CC5F5A344E61B7122F9B-R153-01","status":"NotRun"},{"requirement":"REQ-CC5F5A344E61B7122F9B-R153-02","test":"TEST-CC5F5A344E61B7122F9B-R153-02","status":"NotRun"},{"requirement":"REQ-CC5F5A344E61B7122F9B-R158-01","test":"TEST-CC5F5A344E61B7122F9B-R158-01","status":"NotRun"},{"requirement":"REQ-CC5F5A344E61B7122F9B-R161-01","test":"TEST-CC5F5A344E61B7122F9B-R161-01","status":"NotRun"},{"requirement":"REQ-CC5F5A344E61B7122F9B-R215-01","test":"TEST-CC5F5A344E61B7122F9B-R215-01","status":"NotRun"},{"requirement":"REQ-CC5F5A344E61B7122F9B-R225-01","test":"TEST-CC5F5A344E61B7122F9B-R225-01","status":"NotRun"},{"requirement":"REQ-CC5F5A344E61B7122F9B-R240-01","test":"TEST-CC5F5A344E61B7122F9B-R240-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-CC5F5A344E61B7122F9B-R153-01","test":"TEST-CC5F5A344E61B7122F9B-R153-01","status":"NotRun"},{"requirement":"REQ-CC5F5A344E61B7122F9B-R153-02","test":"TEST-CC5F5A344E61B7122F9B-R153-02","status":"NotRun"},{"requirement":"REQ-CC5F5A344E61B7122F9B-R158-01","test":"TEST-CC5F5A344E61B7122F9B-R158-01","status":"NotRun"},{"requirement":"REQ-CC5F5A344E61B7122F9B-R161-01","test":"TEST-CC5F5A344E61B7122F9B-R161-01","status":"NotRun"},{"requirement":"REQ-CC5F5A344E61B7122F9B-R215-01","test":"TEST-CC5F5A344E61B7122F9B-R215-01","status":"NotRun"},{"requirement":"REQ-CC5F5A344E61B7122F9B-R225-01","test":"TEST-CC5F5A344E61B7122F9B-R225-01","status":"NotRun"},{"requirement":"REQ-CC5F5A344E61B7122F9B-R240-01","test":"TEST-CC5F5A344E61B7122F9B-R240-01","status":"NotRun"},{"requirement":"REQ-CC5F5A344E61B7122F9B-R242-01","test":"TEST-CC5F5A344E61B7122F9B-R242-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-security/src/policy.rs
@@ -275,3 +275,12 @@ TEST-CC5F5A344E61B7122F9B-R225-01: Exercise selected profile and prior independe
 **TEST-CC5F5A344E61B7122F9B-R240-01 (NotRun; verifies REQ-CC5F5A344E61B7122F9B-R240-01).** Deterministic revoke-before-transfer vs transfer-before-revoke, old generation cannot reuse permit; independently current policy root/source/tenant/principal must match; no later revoke undoes transferred result.
 
 Controlling proposal: [Temporal master](../../samueldb-temporal/SAMUELDB-TEMPORAL.md). No actual source/feature/API approval, no runtime qualification or D4; earlier contracts preserved.
+
+
+## Revision 242 — Historical shared revocation gate design (held)
+
+**REQ-CC5F5A344E61B7122F9B-R242-01.** The existing DurablePolicy revoked AtomicBool is specific to the current mode3 policy. Do not use its check-then-release or archived policy snapshot as historical release authority. Historical policy enrollment must bind immutable after-base-commit scope, immutable object/field rights, exact current Security owner/principal and Core policy slot generation. History-source access, key use, point presence and each field projection are independently default-denied; current Get/Scan grants nothing. HistoricalPrincipal::revoke(&self) is proposed to submit the original noncloneable typed Core HistoryPolicySlot to Core::revoke_historical_policy(&HistoryPolicySlot) -> Result<()>. Core alone checks same gate/root and current generation and serializes one-way revocation, attempt cancellation, lifecycle close, source invalidation and final transfer in its common ordered gate. No Security-owned AtomicBool can independently grant or override this decision. Revocation-first ends pending authorization and refuses transfer; transfer-first preserves the already-owned result but later access requires a new current attempt/slot; stale or foreign slot does not mutate the original gate. Overflow or failed gate/custody qualification fences affected owner and cannot permit output. Ordinary DurablePolicy::revoke retains existing scope; it is not a history revocation operation. If policy ownership intentionally shares an epoch with ordinary current policy in a future adapter, explicit common gate mediation before any positive admission is mandatory; do not silently attach historical rights or rely on two unrelated flags.
+
+**TEST-CC5F5A344E61B7122F9B-R242-01 (NotRun documentary obligation; verifies REQ-CC5F5A344E61B7122F9B-R242-01).** Independent current policy revocation test confirms actual current borrowed authorization refuses after revoke. Future integrated gate test revoke-first vs transfer-first, stale/foreign slot, overflow/poison/fenced retention, no result authorization from old DurablePolicy.
+
+Earlier contract body preserved. Actual local verification evidence is separate; historical integration and production qualifications remain held.

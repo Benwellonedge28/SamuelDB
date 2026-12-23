@@ -250,3 +250,133 @@ impl<'v, 's, 'b, 'a> TypedH1Selection<'v, 's, 'b, 'a> {
         Ok(inventory)
     }
 }
+
+/// Concrete detached fixture-only adapter of the already selected exact
+/// retained typed H1 owner. No actual source enrollment, live lease,
+/// current policy permit, provider drain or ordinary result authority.
+///
+/// The original selection remains borrowed across the returned fact.
+/// ```compile_fail
+/// use samueldb_backup::TypedH1Selection;
+/// use samueldb_storage_api::{HistoricalFixtureBinding, HistoricalPointFactFixture};
+/// use samueldb_resource::{AttemptLineage,RequestGrant};
+/// use std::sync::atomic::AtomicBool;
+/// fn detach<'v,'s,'b,'a>(selected: TypedH1Selection<'v,'s,'b,'a>,
+///     expected:HistoricalFixtureBinding, key:&'b[u8], lineage:AttemptLineage<'a>,
+///     g:&mut RequestGrant<'a>,c:&AtomicBool)->HistoricalPointFactFixture<'b,'a> {
+///     selected.observe_point_fixture(expected,[2;16],key,lineage,g,c).unwrap()
+/// }
+/// ```
+#[cfg(feature = "archive-history-point-fixture")]
+impl<'v, 's, 'b, 'a> TypedH1Selection<'v, 's, 'b, 'a> {
+    /// The host supplies separately expected fixture labels and exact key;
+    /// the retained owner supplies the actual descriptor, point and selected
+    /// coordinate. All comparisons are inert: even a successful result is
+    /// not an owner-authorized or publicly releasable historical read.
+    pub fn observe_point_fixture<'p>(
+        &'p self,
+        expected: samueldb_storage_api::HistoricalFixtureBinding,
+        object: [u8; 16],
+        canonical_key: &'p [u8],
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<samueldb_storage_api::HistoricalPointFactFixture<'p, 'a>> {
+        use samueldb_storage_api::{
+            HistoricalFixtureBinding, HistoricalReadFixture, HistoryDescriptorInput,
+            HistoryPointInput, HistoryReportedPoint,
+        };
+        if !lineage.matches_grant(g) {
+            return Err(error(ErrorCode::Denied));
+        }
+        step(g, c, 1)?;
+        let selected = self.typed_cut();
+        let structural = self.structural_cut();
+        let actual = HistoricalFixtureBinding {
+            store: structural.store,
+            source_digest: structural.base_footer,
+            extent_digest: structural.extent_footer,
+            base_frontier: self.owner.base.cut().position,
+            commit: selected.cut.frontier,
+            catalog_epoch: selected.cut.catalog_epoch,
+        };
+        if actual != expected
+            || u128::from_be_bytes(object) < 2
+            || selected.kind != ArchiveRecordKind::Commit
+            || structural.physical.kind != ArchiveRecordKind::Commit
+            || actual.commit <= actual.base_frontier
+        {
+            return Err(error(ErrorCode::Denied));
+        }
+        self.selected_fixture(g, c)?;
+        // Existing Recovery owner produces the complete original catalog at
+        // the selected cut. Copying the inert descriptor view does not detach
+        // its underlying original bytes. Explicitly settle the outer catalog
+        // allocation before checking the exact point.
+        let catalog = self.catalog(g, c)?;
+        let descriptor = (|| {
+            let mut found = None;
+            for entry in catalog.descriptors() {
+                step(g, c, 1)?;
+                if entry.object == object {
+                    if found.is_some() {
+                        return Err(invalid());
+                    }
+                    found = Some(*entry);
+                }
+            }
+            found.ok_or_else(|| error(ErrorCode::Denied))
+        })();
+        catalog.release_checked()?;
+        let descriptor = descriptor?;
+        let read = HistoricalReadFixture::begin(
+            expected,
+            object,
+            canonical_key,
+            HistoryDescriptorInput {
+                binding: actual,
+                object: descriptor.object,
+                created_at: descriptor.created_at,
+                bytes: descriptor.bytes,
+            },
+            lineage,
+            g,
+            c,
+        )?;
+        let observed = self.point(object, canonical_key, g, c)?;
+        let (observed_object, observed_key, point) = match observed {
+            HistoricalPoint::DescriptorAbsent => return Err(invalid()),
+            HistoricalPoint::RowAbsent => (object, canonical_key, HistoryReportedPoint::Absent),
+            HistoricalPoint::Tombstone(row) => (
+                row.object,
+                row.key,
+                HistoryReportedPoint::Tombstone {
+                    position: row.position,
+                },
+            ),
+            HistoricalPoint::Live(row) => (
+                row.object,
+                row.key,
+                HistoryReportedPoint::Live {
+                    position: row.position,
+                    row: row.value.ok_or_else(invalid)?,
+                },
+            ),
+        };
+        let fact = read.observe(
+            HistoryPointInput {
+                binding: actual,
+                object: observed_object,
+                descriptor_created_at: descriptor.created_at,
+                descriptor_bytes: descriptor.bytes,
+                key: observed_key,
+                point,
+            },
+            g,
+            c,
+        )?;
+        self.selected_fixture(g, c)?;
+        fact.check_original(g, c)?;
+        Ok(fact)
+    }
+}
