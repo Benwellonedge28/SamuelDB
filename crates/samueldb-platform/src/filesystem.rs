@@ -2202,7 +2202,7 @@ pub struct LocalRestoreStage<'s, 'r, 'p, 'a> {
     lineage: AttemptLineage<'a>,
     expected_members: u64,
     members: ChargedBuffer<'a, Vec<StagedRestoreMember<'s>>>,
-    failed: bool,
+    failed: AtomicBool,
 }
 struct StagedRestoreMember<'s> {
     file: File,
@@ -2314,7 +2314,7 @@ impl<'r, 'p> Fence<'r, 'p> {
                 lineage,
                 expected_members,
                 members,
-                failed: false,
+                failed: AtomicBool::new(false),
             }),
             Err(e) => {
                 members.release_checked()?;
@@ -2324,9 +2324,9 @@ impl<'r, 'p> Fence<'r, 'p> {
     }
 }
 
-impl<'s, 'a> LocalRestoreStage<'s, '_, '_, 'a> {
+impl<'s, 'r, 'p, 'a> LocalRestoreStage<'s, 'r, 'p, 'a> {
     fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
-        if self.failed || !self.lineage.matches_grant(g) {
+        if self.failed.load(Ordering::Acquire) || !self.lineage.matches_grant(g) {
             return Err(denied());
         }
         self.source.recheck_read_retained(self.witness, g)?;
@@ -2423,7 +2423,7 @@ impl<'s, 'a> LocalRestoreStage<'s, '_, '_, 'a> {
             Ok(())
         })();
         if result.is_err() {
-            self.failed = true;
+            self.failed.store(true, Ordering::Release);
         }
         if submitted && result.is_err() {
             Err(unresolved())
@@ -2469,11 +2469,14 @@ impl<'s, 'a> LocalRestoreStage<'s, '_, '_, 'a> {
             Ok(out)
         })();
         if result.is_err() {
-            self.failed = true;
+            self.failed.store(true, Ordering::Release);
         }
         result
     }
     pub fn verify_complete(&mut self, g: &mut RequestGrant<'a>) -> Result<()> {
+        self.check_complete(g)
+    }
+    fn check_complete(&self, g: &mut RequestGrant<'a>) -> Result<()> {
         if !self.lineage.matches_grant(g) {
             return Err(denied());
         }
@@ -2500,13 +2503,68 @@ impl<'s, 'a> LocalRestoreStage<'s, '_, '_, 'a> {
             self.recheck(g)
         })();
         if result.is_err() {
-            self.failed = true;
+            self.failed.store(true, Ordering::Release);
         }
         result
     }
+    /// Capture actual fresh charged readbacks for every exact destination
+    /// member. The move-only token borrows this stage until semantic replay
+    /// disposes all views and performs checked final local verification.
+    pub fn capture_readback<'v>(
+        &'v mut self,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<LocalRestoreReadback<'v, 's, 'r, 'p, 'a>> {
+        self.verify_complete(g)?;
+        let mut readbacks = g.try_retained_vector(self.expected_members)?;
+        let result = (|| {
+            for index in 0..self.expected_members {
+                let member = self.read_member(index, g)?;
+                if let Err(member) = readbacks.try_push_owned(member) {
+                    member.into_charged().release_checked()?;
+                    return Err(overflow());
+                }
+            }
+            self.verify_complete(g)
+        })();
+        if let Err(e) = result {
+            self.failed.store(true, Ordering::Release);
+            settle_restore_readbacks(readbacks)?;
+            return Err(e);
+        }
+        Ok(LocalRestoreReadback {
+            stage: self,
+            readbacks: Some(readbacks),
+        })
+    }
+    /// Nonmatching original grant returns the exact still-held stage intact.
+    /// A matching grant consumes the stage, whether verification succeeds or
+    /// fails; the inner Result reports that actual terminal local disposition.
+    #[allow(clippy::result_large_err)] // preserve original owner; no hidden heap box
+    pub fn try_release_checked(
+        self,
+        g: &mut RequestGrant<'a>,
+    ) -> core::result::Result<Result<()>, Self> {
+        if !self.lineage.matches_grant(g) {
+            return Err(self);
+        }
+        Ok(self.release_original(g))
+    }
     /// Known local disposal only; any incomplete or failed target remains
     /// inert on disk for inspection. Never delete, adopt, or promote it.
-    pub fn release_checked(mut self, g: &mut RequestGrant<'a>) -> Result<()> {
+    /// Legacy consuming foreign refusal forfeits the original owner. It
+    /// cannot successfully settle the original obligation: retain accounting
+    /// unresolved, and let local handles fall out of scope without a checked
+    /// unlock claim. Use try_release_checked for recoverable foreign refusal.
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        match self.try_release_checked(g) {
+            Ok(result) => result,
+            Err(mut original) => {
+                original.members.retain_unresolved();
+                Err(denied())
+            }
+        }
+    }
+    fn release_original(mut self, g: &mut RequestGrant<'a>) -> Result<()> {
         let result = self.verify_complete(g);
         let settlement = self.members.release_checked();
         let unlock = self.directory.unlock().map_err(io);
@@ -2514,6 +2572,108 @@ impl<'s, 'a> LocalRestoreStage<'s, '_, '_, 'a> {
     }
 }
 
+fn settle_restore_readbacks(mut readbacks: ChargedBuffer<'_, Vec<ByteBuffer<'_>>>) -> Result<()> {
+    let mut observed = Ok(());
+    while let Some(member) = readbacks.swap_remove_owned(0) {
+        observed = observed.and(member.into_charged().release_checked());
+    }
+    observed.and(readbacks.release_checked())
+}
+
+/// Concrete, immutable destination readbacks borrowed from one exact
+/// stage. No raw buffer transfer, writable open or authority conversion.
+/// Failure or abandonment prevents positive later stage verification.
+/// A stage cannot be released while an actual readback is still borrowed.
+/// ```compile_fail
+/// use samueldb_platform::LocalRestoreStage;
+/// use samueldb_resource::RequestGrant;
+/// fn early<'s, 'r, 'p, 'a>(mut stage: LocalRestoreStage<'s, 'r, 'p, 'a>, g: &mut RequestGrant<'a>) {
+///     let readback = stage.capture_readback(g).unwrap();
+///     stage.release_checked(g).unwrap();
+///     assert_eq!(readback.member_count(), 1);
+/// }
+/// ```
+/// Borrowed member bytes cannot survive checked disposal.
+/// ```compile_fail
+/// use samueldb_platform::LocalRestoreReadback;
+/// use samueldb_resource::RequestGrant;
+/// fn early<'v, 's, 'r, 'p, 'a>(readback: LocalRestoreReadback<'v, 's, 'r, 'p, 'a>, g: &mut RequestGrant<'a>) {
+///     let bytes = readback.member(0).unwrap();
+///     readback.finish_checked(g).unwrap();
+///     assert!(!bytes.is_empty());
+/// }
+/// ```
+pub struct LocalRestoreReadback<'v, 's, 'r, 'p, 'a> {
+    stage: &'v mut LocalRestoreStage<'s, 'r, 'p, 'a>,
+    readbacks: Option<ChargedBuffer<'a, Vec<ByteBuffer<'a>>>>,
+}
+impl<'a> LocalRestoreReadback<'_, '_, '_, '_, 'a> {
+    pub fn member_count(&self) -> u64 {
+        self.stage.expected_members
+    }
+    pub fn member(&self, index: u64) -> Option<&[u8]> {
+        self.readbacks
+            .as_ref()?
+            .as_slice()
+            .get(usize::try_from(index).ok()?)
+            .map(ByteBuffer::as_slice)
+    }
+    /// Independent full actual identity, namespace and byte observation while
+    /// all original readback slices and the cooperative locks remain retained.
+    pub fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
+        self.stage.check_complete(g)
+    }
+    /// Semantic owner must independently validate before this local disposal.
+    /// No positive authority, application result or provider-wide drain.
+    #[allow(clippy::result_large_err)] // return exact owner without boxing
+    pub fn try_finish_checked(
+        self,
+        g: &mut RequestGrant<'a>,
+    ) -> core::result::Result<Result<()>, Self> {
+        if !self.stage.lineage.matches_grant(g) {
+            return Err(self);
+        }
+        Ok(self.finish_original(g))
+    }
+    pub fn finish_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        match self.try_finish_checked(g) {
+            Ok(result) => result,
+            Err(mut original) => {
+                original.stage.failed.store(true, Ordering::Release);
+                if let Some(mut readbacks) = original.readbacks.take() {
+                    while let Some(member) = readbacks.swap_remove_owned(0) {
+                        let mut charged = member.into_charged();
+                        charged.retain_unresolved();
+                    }
+                    readbacks.retain_unresolved();
+                }
+                Err(denied())
+            }
+        }
+    }
+    fn finish_original(mut self, g: &mut RequestGrant<'a>) -> Result<()> {
+        let result = self.recheck(g);
+        let settle = settle_restore_readbacks(self.readbacks.take().ok_or_else(denied)?);
+        let complete = result.and(settle);
+        if complete.is_err() {
+            self.stage.failed.store(true, Ordering::Release);
+        }
+        complete
+    }
+    /// Explicit known local cleanup on semantic verification refusal/cancel.
+    /// Prevents later positive stage verification; no rollback or deletion.
+    pub fn discard_checked(mut self) -> Result<()> {
+        self.stage.failed.store(true, Ordering::Release);
+        settle_restore_readbacks(self.readbacks.take().ok_or_else(denied)?)
+    }
+}
+impl Drop for LocalRestoreReadback<'_, '_, '_, '_, '_> {
+    fn drop(&mut self) {
+        if self.readbacks.is_some() {
+            self.stage.failed.store(true, Ordering::Release);
+        }
+    }
+}
 impl Drop for Fence<'_, '_> {
     fn drop(&mut self) {
         if self.pending_append.is_some() {
@@ -3373,6 +3533,238 @@ mod tests {
         assert!(partial_or_unbarriered);
     }
 
+    #[test]
+    fn restore_readback_holds_both_actual_locks_and_all_exact_member_views() {
+        let src = TestPath::new();
+        let dest = TestPath::new();
+        let ledger = ResourceLedger::new(bounds());
+        let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+        let mut root = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+        let fence = root.acquire(&mut owner).unwrap();
+        let witness = fence.root_witness();
+        let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+        let mut stage = fence
+            .stage_fresh_destination(&dest.0, 2, lineage, &mut g)
+            .unwrap();
+        stage.write_member(0, b"first", &mut g).unwrap();
+        stage.write_member(1, b"second", &mut g).unwrap();
+        let source_contender = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(src.0.join("lock"))
+            .unwrap();
+        let destination_contender = File::open(&dest.0).unwrap();
+        for _ in 0..2 {
+            let readback = stage.capture_readback(&mut g).unwrap();
+            assert_eq!(readback.member_count(), 2);
+            let first = readback.member(0).unwrap();
+            let second = readback.member(1).unwrap();
+            assert!(readback.member(2).is_none());
+            assert_eq!(first, b"first");
+            assert_eq!(second, b"second");
+            readback.recheck(&mut g).unwrap();
+            assert_eq!(first, b"first");
+            assert_eq!(second, b"second");
+            assert!(matches!(
+                source_contender.try_lock(),
+                Err(TryLockError::WouldBlock)
+            ));
+            assert!(matches!(
+                destination_contender.try_lock(),
+                Err(TryLockError::WouldBlock)
+            ));
+            readback.finish_checked(&mut g).unwrap();
+        }
+        stage.release_checked(&mut g).unwrap();
+        destination_contender.try_lock().unwrap();
+        destination_contender.unlock().unwrap();
+        assert!(matches!(
+            source_contender.try_lock(),
+            Err(TryLockError::WouldBlock)
+        ));
+        fence.release_read_checked(witness, &mut g).unwrap();
+        source_contender.try_lock().unwrap();
+        source_contender.unlock().unwrap();
+        g.release_checked().unwrap();
+        owner.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn restore_readback_detects_replay_time_changes_and_refuses_unchecked_disposition() {
+        for mode in 0..5 {
+            let src = TestPath::new();
+            let dest = TestPath::new();
+            let renamed = TestPath::new();
+            let ledger = ResourceLedger::new(bounds());
+            let foreign_ledger = ResourceLedger::new(bounds());
+            let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+            let mut root = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let fence = root.acquire(&mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let mut stage = fence
+                .stage_fresh_destination(&dest.0, 1, lineage, &mut g)
+                .unwrap();
+            stage.write_member(0, b"exact", &mut g).unwrap();
+            let readback = stage.capture_readback(&mut g).unwrap();
+            let member_path = dest.0.join("member-00000000000000000000");
+            match mode {
+                0 => {
+                    fs::write(&member_path, b"wrong").unwrap();
+                    assert_eq!(readback.member(0), Some(b"exact".as_slice()));
+                    assert!(readback.recheck(&mut g).is_err());
+                    fs::write(&member_path, b"exact").unwrap();
+                    assert!(readback.recheck(&mut g).is_err());
+                    assert!(readback.finish_checked(&mut g).is_err());
+                }
+                1 => {
+                    fs::rename(&dest.0, &renamed.0).unwrap();
+                    fs::create_dir(&dest.0).unwrap();
+                    fs::write(&member_path, b"exact").unwrap();
+                    assert!(readback.recheck(&mut g).is_err());
+                    assert!(readback.finish_checked(&mut g).is_err());
+                }
+                2 => {
+                    readback.discard_checked().unwrap();
+                }
+                3 => {
+                    drop(readback);
+                }
+                _ => {
+                    let mut foreign = foreign_ledger.admit(Estimate::known(bounds())).unwrap();
+                    assert!(readback.recheck(&mut foreign).is_err());
+                    foreign.release_checked().unwrap();
+                    readback.recheck(&mut g).unwrap();
+                    readback.finish_checked(&mut g).unwrap();
+                }
+            }
+            if mode == 4 {
+                stage.release_checked(&mut g).unwrap();
+            } else {
+                assert!(stage.release_checked(&mut g).is_err());
+            }
+            drop(fence);
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[test]
+    fn restore_readback_and_stage_foreign_disposition_preserves_original_token_or_fences() {
+        for mode in 0..3 {
+            let src = TestPath::new();
+            let dest = TestPath::new();
+            let ledger = ResourceLedger::new(bounds());
+            let foreign_ledger = ResourceLedger::new(bounds());
+            let mut foreign = foreign_ledger.admit(Estimate::known(bounds())).unwrap();
+            let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+            let mut root = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let fence = root.acquire(&mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let mut stage = fence
+                .stage_fresh_destination(&dest.0, 1, lineage, &mut g)
+                .unwrap();
+            stage.write_member(0, b"exact", &mut g).unwrap();
+            let contender = File::open(&dest.0).unwrap();
+            if mode == 0 {
+                let readback = stage.capture_readback(&mut g).unwrap();
+                let readback = match readback.try_finish_checked(&mut foreign) {
+                    Err(original) => original,
+                    Ok(_) => panic!("foreign consumed exact readback"),
+                };
+                assert_eq!(readback.member(0), Some(b"exact".as_slice()));
+                assert!(matches!(
+                    contender.try_lock(),
+                    Err(TryLockError::WouldBlock)
+                ));
+                readback.finish_checked(&mut g).unwrap();
+                let stage = match stage.try_release_checked(&mut foreign) {
+                    Err(original) => original,
+                    Ok(_) => panic!("foreign consumed exact stage"),
+                };
+                assert!(matches!(
+                    contender.try_lock(),
+                    Err(TryLockError::WouldBlock)
+                ));
+                stage.release_checked(&mut g).unwrap();
+                g.release_checked().unwrap();
+                owner.release_checked().unwrap();
+                assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+            } else {
+                if mode == 1 {
+                    assert!(stage.release_checked(&mut foreign).is_err());
+                } else {
+                    let readback = stage.capture_readback(&mut g).unwrap();
+                    assert!(readback.finish_checked(&mut foreign).is_err());
+                    assert!(stage.release_checked(&mut g).is_err());
+                }
+                assert!(ledger.snapshot().is_err());
+                assert!(ledger.admit(Estimate::known(Quantities::ZERO)).is_err());
+                let _ = g.release_checked();
+                let _ = owner.release_checked();
+            }
+            contender.try_lock().unwrap();
+            contender.unlock().unwrap();
+            foreign.release_checked().unwrap();
+            assert_eq!(foreign_ledger.snapshot().unwrap().held(), Quantities::ZERO);
+            assert_eq!(
+                fs::read(dest.0.join("member-00000000000000000000")).unwrap(),
+                b"exact"
+            );
+        }
+    }
+
+    #[test]
+    fn restore_readback_refused_capture_settles_partial_member_buffers() {
+        let first = [b'a'; 256];
+        let second = [b'b'; 512];
+        let mut saw_refusal = false;
+        let mut saw_success = false;
+        for work in (1000..18500).step_by(500) {
+            let src = TestPath::new();
+            let dest = TestPath::new();
+            let ledger = ResourceLedger::new(bounds());
+            let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+            let mut root = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let fence = root.acquire(&mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let mut stage = fence
+                .stage_fresh_destination(&dest.0, 2, lineage, &mut g)
+                .unwrap();
+            stage.write_member(0, &first, &mut g).unwrap();
+            stage.write_member(1, &second, &mut g).unwrap();
+            let mut limited = g
+                .split(
+                    Quantities::ZERO
+                        .with(Dimension::MemoryBytes, 5000)
+                        .with(Dimension::RetainedBytes, 5000)
+                        .with(
+                            Dimension::OutputBytes,
+                            if work == 18000 { 256 } else { 1000 },
+                        )
+                        .with(Dimension::WorkUnits, work),
+                )
+                .unwrap();
+            match stage.capture_readback(&mut limited) {
+                Ok(readback) => {
+                    assert_ne!(work, 18000);
+                    saw_success = true;
+                    assert_eq!(readback.member(0), Some(first.as_slice()));
+                    assert_eq!(readback.member(1), Some(second.as_slice()));
+                    readback.finish_checked(&mut g).unwrap();
+                }
+                Err(_) => saw_refusal = true,
+            }
+            limited.release_checked().unwrap();
+            let _ = stage.release_checked(&mut g);
+            drop(fence);
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+        assert!(saw_refusal && saw_success);
+    }
     #[test]
     fn checked_read_refusals_settle_owned_buffers() {
         // Fresh exact root for each work limit: no retry of a fenced source.

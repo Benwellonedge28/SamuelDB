@@ -280,6 +280,91 @@ impl<'s, 'b, 'a> MaterializedCutProof<'s, 'b, 'a> {
         }
         Ok(crate::SealedGenesisFixtureHistory { semantic })
     }
+    /// Verify an independent, complete byte readback of the original selected
+    /// mixed materialization, then replay its freshly parsed WAL scans. This
+    /// does not attest destination identity or provider custody.
+    pub fn verify_mixed_readback<'d>(
+        &self,
+        observed: ObservedMaterialization<'_, 'd, 'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<crate::SelectedMixedHistory<'d, 'a>> {
+        step(g, c, 1)?;
+        if !self.same_ledger(g)
+            || !self.checkpoint.mixed_read_only
+            || self.checkpoint.manifest.policy_epoch() != 0
+            || observed.cut != self.observation.cut
+            || observed.sealed.len() != self.observation.sealed.len()
+            || !observed.active.same_ledger(g)
+            || !observed.active.complete()
+            || observed.active.sealed()
+        {
+            return Err(invalid());
+        }
+        exact_bytes(
+            self.observation.selected_manifest,
+            observed.selected_manifest,
+            g,
+            c,
+        )?;
+        match (self.observation.selected_outcome, observed.selected_outcome) {
+            (None, None) => {}
+            (Some(a), Some(b)) => exact_bytes(a, b, g, c)?,
+            _ => return Err(invalid()),
+        }
+        for (old, new) in self.scans().zip(
+            observed
+                .sealed
+                .iter()
+                .copied()
+                .chain(core::iter::once(observed.active)),
+        ) {
+            step(g, c, 1)?;
+            if !new.same_ledger(g)
+                || !new.complete()
+                || old.sealed() != new.sealed()
+                || old.context() != new.context()
+                || core::ptr::eq(old.bytes(), new.bytes())
+            {
+                return Err(invalid());
+            }
+            exact_bytes(old.bytes(), new.bytes(), g, c)?;
+        }
+        if self.observation.objects.len() != observed.objects.len() {
+            return Err(invalid());
+        }
+        for old in self.observation.objects {
+            let mut matched = None;
+            for new in observed.objects {
+                step(g, c, 1)?;
+                if old.pair == new.pair && matched.replace(new.bytes).is_some() {
+                    return Err(invalid());
+                }
+            }
+            exact_bytes(old.bytes, matched.ok_or_else(invalid)?, g, c)?;
+        }
+        self.checkpoint.revalidate_materialized_cut(
+            observed.cut,
+            observed.sealed,
+            observed.active,
+            observed.objects,
+            g,
+            c,
+        )?;
+        crate::validation::selected_mixed_history(
+            self.checkpoint.manifest().store(),
+            observed
+                .sealed
+                .iter()
+                .copied()
+                .chain(core::iter::once(observed.active)),
+            g,
+            c,
+        )
+    }
+    pub fn original_cut(&self) -> CoherentCut {
+        self.observation.cut
+    }
     /// Compare the whole retained provider materialization to the original
     /// independently parsed proof, with live owner rechecks before and after.
     /// Public trait implementers are not qualified authority; this remains

@@ -276,3 +276,7 @@ The original privately constructed `TypedReopenedSnapshot` retains its exact reo
 
 ## Rev243 — exact original proof borrow for typed continuation
 Only within the existing `archive-typed-fixture` selector, the typed snapshot owner exposes its exact retained Checkpoint proof to the crate-private H1 continuation owner. No public raw proof replacement or detached seed. The original snapshot remains borrowed, so a continuation cannot substitute a separately reconstructed, byte-equal proof. Physical source recheck remains mandatory; this accessor is not a live pin, grant or independent authority.
+
+## Revision 248 — original proof borrow for archive-ID1 staged readback
+
+The existing crate-private original proof accessor is available to the ordinary archive-id1 fixture as well as the archive-typed-fixture continuation. It binds destination readback to the exact original independently verified typed snapshot. Backup obtains fresh sealed and active scans from staged report bytes and asks Checkpoint to repeat exact materialized comparison and full mixed replay. It does not reinterpret original cached typed facts as destination evidence, expose a public proof replacement or expand production authority. Other source recheck requirements remain.

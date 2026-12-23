@@ -3076,6 +3076,85 @@ impl<'s, 'p, 'a> HistoryFixtureComparisonSide<'s, 'p, 'a> {
                 .is_some_and(|c| self.prepared.custody.matches(c) && r.lineage.matches_buffer(c))
     }
 }
+/// One exact role for an explicitly known paired diagnostic refusal.
+/// The gate independently verifies whether a prepared candidate or retained
+/// charge is actually owed. Omitting one never proves it drained.
+#[cfg(feature = "d1c-historical-release-fixture")]
+pub struct HistoryFixtureComparisonRefusalSide<'s, 'p, 'a> {
+    registration: &'s HistoricalFixtureRegistration<'p, 'a>,
+    prepared: Option<HistoryFixturePrepared<'s, 'p, 'a>>,
+    retention: Option<(
+        &'s HistoryFixtureRetentionWork<'s, 'p, 'a>,
+        &'s samueldb_resource::DiagnosticDrainCharge<'a>,
+    )>,
+    grant: &'s mut RequestGrant<'a>,
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl<'s, 'p, 'a> HistoryFixtureComparisonRefusalSide<'s, 'p, 'a> {
+    pub fn prepared(side: HistoryFixtureComparisonSide<'s, 'p, 'a>) -> Self {
+        Self {
+            registration: side.prepared.registration,
+            prepared: Some(side.prepared),
+            retention: Some((side.retention, side.charge)),
+            grant: side.grant,
+        }
+    }
+    pub fn unprepared(
+        registration: &'s HistoricalFixtureRegistration<'p, 'a>,
+        retention: Option<(
+            &'s HistoryFixtureRetentionWork<'s, 'p, 'a>,
+            &'s samueldb_resource::DiagnosticDrainCharge<'a>,
+        )>,
+        grant: &'s mut RequestGrant<'a>,
+    ) -> Self {
+        Self {
+            registration,
+            prepared: None,
+            retention,
+            grant,
+        }
+    }
+    fn matches(&self, gate: &Gate<'a>, id: ChildId) -> bool {
+        let r = self.registration;
+        core::ptr::eq(r.gate, gate)
+            && r.id == id
+            && r.lineage.matches_grant(self.grant)
+            && self.prepared.as_ref().is_none_or(|p| {
+                core::ptr::eq(p.registration, r)
+                    && p.candidate
+                        .as_ref()
+                        .is_some_and(|c| p.custody.matches(c) && r.lineage.matches_buffer(c))
+            })
+            && self.retention.is_none_or(|(work, charge)| {
+                core::ptr::eq(work.registration, r)
+                    && work
+                        .expectation
+                        .as_ref()
+                        .is_some_and(|expected| expected.matches_charge(charge))
+                    && charge.matches_attempt(self.grant)
+            })
+    }
+    fn known(&self, h: &HistoryRecord, key: HistoryComparisonKey) -> bool {
+        let stage = match h.phase {
+            HistoryPhase::Registered | HistoryPhase::Attempted => self.prepared.is_none(),
+            HistoryPhase::Prepared => self.prepared.is_some(),
+            _ => false,
+        };
+        let retained = match h.retention_work {
+            HistoryRetentionDiagnosticWork::NotStarted => self.retention.is_none(),
+            HistoryRetentionDiagnosticWork::Held => {
+                self.retention.is_some()
+                    && h.provider_work == HistoryProviderDiagnosticWork::ResourceSettled
+            }
+            _ => false,
+        };
+        h.comparison == Some(key)
+            && stage
+            && retained
+            && h.local_source != HistoryLocalSourceWork::Pending
+            && h.provider_work != HistoryProviderDiagnosticWork::Pending
+    }
+}
 #[cfg(feature = "d1c-historical-release-fixture")]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum HistoryFixtureDisposition {
@@ -3268,6 +3347,72 @@ impl<'p, 'a> HistoryFixtureComparison<'p, 'a> {
             }
         }
     }
+    /// Consume an explicitly known refusal of the original pair. Both roles
+    /// must independently have no outstanding local/provider diagnostic work;
+    /// a staged candidate must be supplied, and enrolled retention must still
+    /// be exactly held. Revocation, cancellation and close never imply drain.
+    pub fn refuse_known(
+        mut self,
+        mut left: HistoryFixtureComparisonRefusalSide<'_, 'p, 'a>,
+        mut right: HistoryFixtureComparisonRefusalSide<'_, 'p, 'a>,
+    ) -> Result<HistoryFixtureDisposition> {
+        if !left.matches(self.gate, self.key.left)
+            || !right.matches(self.gate, self.key.right)
+            || left.grant.consume_work(0).is_err()
+            || right.grant.consume_work(0).is_err()
+        {
+            return Err(denied());
+        }
+        let (mut lc, mut rc) = {
+            let mut s = self.gate.lock()?;
+            // A refusal may be known after current admission closed, but no
+            // unknown child or pending owner obligation may be discarded.
+            for id in [self.key.left, self.key.right] {
+                if Gate::child(&s, id)?.state != ChildState::Active {
+                    return Err(unavailable());
+                }
+            }
+            let (l, r) = Gate::history_pair_mut(&mut s, self.key)?;
+            if !left.known(l, self.key) || !right.known(r, self.key) {
+                return Err(unavailable());
+            }
+            l.phase = HistoryPhase::Terminal;
+            r.phase = HistoryPhase::Terminal;
+            // Move only pre-owned optional candidates; no fallible work,
+            // callbacks, allocator, Resource lock or destructor in gate.
+            (
+                left.prepared.as_mut().and_then(|p| p.candidate.take()),
+                right.prepared.as_mut().and_then(|p| p.candidate.take()),
+            )
+        };
+        if left.prepared.is_some() != lc.is_some()
+            || right.prepared.is_some() != rc.is_some()
+            || left.grant.consume_work(0).is_err()
+            || right.grant.consume_work(0).is_err()
+        {
+            if let Some(c) = &mut lc {
+                c.retain_unresolved();
+            }
+            if let Some(c) = &mut rc {
+                c.retain_unresolved();
+            }
+            return Err(unavailable());
+        }
+        if let Some(c) = lc {
+            if c.release_checked().is_err() {
+                if let Some(c) = &mut rc {
+                    c.retain_unresolved();
+                }
+                return Err(unavailable());
+            }
+        }
+        if let Some(c) = rc {
+            c.release_checked()?;
+        }
+        self.pending = false;
+        Ok(HistoryFixtureDisposition::Refused)
+    }
+
     pub fn finish(
         mut self,
         mut left: HistoryFixtureComparisonSide<'_, 'p, 'a>,
@@ -4448,7 +4593,7 @@ fn linked_comparison_bypass_swapped_or_lost_pair_preserves_both_obligations() {
         .with(Dimension::RetainedBytes, 30000)
         .with(Dimension::InputBytes, 3000)
         .with(Dimension::WorkUnits, 3000);
-    for mode in [0, 1, 2, 3] {
+    for mode in [0, 1, 2, 3, 4, 5] {
         let owner = ResourceLedger::new(bounds);
         let mut outer = owner.admit(Estimate::known(bounds)).unwrap();
         let registry_bound = Quantities::ZERO
@@ -4524,6 +4669,36 @@ fn linked_comparison_bypass_swapped_or_lost_pair_preserves_both_obligations() {
                 drop(lc);
                 drop(rr);
                 drop(rc);
+            }
+            4 => {
+                let (_policy, source) = right.slots().unwrap();
+                let attempt = right.attempt(&rg).unwrap();
+                let work = source.begin_local_work(&attempt, &rg).unwrap();
+                core::mem::forget(work);
+                assert!(pair
+                    .refuse_known(
+                        HistoryFixtureComparisonRefusalSide::unprepared(&left, None, &mut lg),
+                        HistoryFixtureComparisonRefusalSide::unprepared(&right, None, &mut rg),
+                    )
+                    .is_err());
+            }
+            5 => {
+                let (p, r, c) = stage(&left, &mut lg);
+                // Omission of a still-owned prepared candidate cannot assert
+                // known refusal, even with the correct retained charge.
+                assert!(pair
+                    .refuse_known(
+                        HistoryFixtureComparisonRefusalSide::unprepared(
+                            &left,
+                            Some((&r, &c)),
+                            &mut lg
+                        ),
+                        HistoryFixtureComparisonRefusalSide::unprepared(&right, None, &mut rg),
+                    )
+                    .is_err());
+                drop(p);
+                drop(r);
+                drop(c);
             }
             _ => {
                 // One role staged, second role never proved complete. Losing

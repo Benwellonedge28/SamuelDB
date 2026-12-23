@@ -273,6 +273,14 @@ pub struct ReopenInspection<'r, 'p, 'a> {
     active: samueldb_platform::ExistingMember<'a>,
     active_pair: crate::FilePair,
     active_scan: PhysicalScan,
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    h1_archive: Option<FixtureH1Member<'a>>,
+}
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+struct FixtureH1Member<'a> {
+    member: samueldb_platform::ExistingMember<'a>,
+    raw_digest: [u8; 32],
+    length: u64,
 }
 /// Inert, non-forgeable identity of one retained concrete Native inspection.
 /// Its Resource ticket distinguishes separately acquired or identically
@@ -282,6 +290,8 @@ pub struct NativeReadDrainIdentity<'a> {
     custody: samueldb_resource::BufferCustody<'a>,
     media: samueldb_storage_api::MediaTuple,
     selected: crate::CurrentDescriptor,
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    h1_identity: Option<([u8; 32], u64)>,
 }
 /// Evidence of one local checked disposal sequence, not an OS close status,
 /// restored root, write permission, production drain, or receipt. Move-only.
@@ -630,6 +640,8 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
                         active,
                         active_pair,
                         active_scan,
+                        #[cfg(feature = "historical-diagnostic-drain-fixture")]
+                        h1_archive: None,
                     }),
                     (selected_manifest, required, active) => {
                         InspectionStage {
@@ -702,7 +714,91 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
         for m in self.required.as_slice() {
             self.platform.recheck_existing(m, g)?
         }
-        self.platform.recheck_existing(&self.active, g)
+        self.platform.recheck_existing(&self.active, g)?;
+        #[cfg(feature = "historical-diagnostic-drain-fixture")]
+        if let Some(archive) = &self.h1_archive {
+            self.platform.recheck_existing(&archive.member, g)?;
+        }
+        Ok(())
+    }
+    /// Create exactly one fixed private fixture archive member under the
+    /// retained original cooperative fence, never adopting an existing
+    /// path. Actual bytes and read handle become part of this inspection.
+    /// The independent Backup owner must still validate H1 and its B1 binding.
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    pub fn enroll_h1_archive_fixture(
+        &mut self,
+        original_bytes: &[u8],
+        expected_raw: [u8; 32],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.recheck(g)?;
+        if self.h1_archive.is_some() || original_bytes.is_empty() {
+            return Err(crate::refused());
+        }
+        let length = u64::try_from(original_bytes.len()).map_err(|_| crate::overflow())?;
+        if crate::checksum::digest(samueldb_encoding::DigestPurpose::Raw, original_bytes, g)?
+            != expected_raw
+        {
+            return Err(crate::refused());
+        }
+        let name = samueldb_platform::Name::immutable(
+            samueldb_platform::Parent::Data,
+            "fixture-h1-archive",
+        )?;
+        // Existing source material is never admitted simply because equal
+        // bytes exist at the fixed name; a new exclusive creation is required.
+        if let Some(existing) = self.platform.inspect_existing(name, g)? {
+            existing.release_checked()?;
+            return Err(crate::refused());
+        }
+        let mut member = None;
+        let checked = (|| {
+            let receipt = self.platform.create_immutable(name, original_bytes, g)?;
+            self.platform.observe(&receipt, g)?;
+            member = Some(required_member(&mut self.platform, name, g)?);
+            let held = member.as_ref().ok_or_else(crate::indeterminate)?;
+            let actual = held.bytes();
+            g.consume_work(length)?;
+            if actual != original_bytes
+                || u64::try_from(actual.len()).map_err(|_| crate::overflow())? != length
+                || crate::checksum::digest(samueldb_encoding::DigestPurpose::Raw, actual, g)?
+                    != expected_raw
+            {
+                return Err(crate::refused());
+            }
+            self.recheck(g)?;
+            self.platform.recheck_existing(held, g)
+        })();
+        if let Err(e) = checked {
+            self.platform.fence_unresolved();
+            if let Some(member) = member {
+                member.release_checked()?;
+            }
+            return Err(e);
+        }
+        let Some(member) = member else {
+            self.platform.fence_unresolved();
+            return Err(crate::indeterminate());
+        };
+        self.h1_archive = Some(FixtureH1Member {
+            member,
+            raw_digest: expected_raw,
+            length,
+        });
+        Ok(())
+    }
+    /// Borrow the exact retained physical fixture member only after original
+    /// full source recheck. No archive semantic evidence is minted here.
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    pub fn h1_archive_bytes(&self, g: &mut RequestGrant<'a>) -> Result<&[u8]> {
+        self.recheck(g)?;
+        Ok(self
+            .h1_archive
+            .as_ref()
+            .ok_or_else(crate::indeterminate)?
+            .member
+            .bytes())
     }
     /// Narrow fixture-only forwarding to the actual original Platform fence.
     /// The isolated destination stage borrows this exact inspection; it cannot
@@ -732,6 +828,8 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
             custody: self.required.custody(),
             media: self.media,
             selected: self.selected,
+            #[cfg(feature = "historical-diagnostic-drain-fixture")]
+            h1_identity: self.h1_archive.as_ref().map(|x| (x.raw_digest, x.length)),
         })
     }
     fn check_drain_identity(
@@ -739,6 +837,10 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
         original: &NativeReadDrainIdentity<'a>,
         g: &mut RequestGrant<'a>,
     ) -> Result<()> {
+        #[cfg(feature = "historical-diagnostic-drain-fixture")]
+        if original.h1_identity != self.h1_archive.as_ref().map(|x| (x.raw_digest, x.length)) {
+            return Err(crate::refused());
+        }
         if original.root != self.platform.root_witness()
             || original.media != self.media
             || original.selected != self.selected
@@ -760,6 +862,8 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
             selected_manifest,
             required,
             active,
+            #[cfg(feature = "historical-diagnostic-drain-fixture")]
+            h1_archive,
             ..
         } = self;
         let mut drained = meta_member.release_checked();
@@ -772,6 +876,10 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
         drained = drained.and(selected_manifest.release_checked());
         drained = drained.and(active.release_checked());
         drained = drained.and(drain_members(required));
+        #[cfg(feature = "historical-diagnostic-drain-fixture")]
+        if let Some(archive) = h1_archive {
+            drained = drained.and(archive.member.release_checked());
+        }
         (platform, drained)
     }
     /// Consume the exact original retained inspection, settling every nested
@@ -877,6 +985,10 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
         let mut stage = RotationReadStage::default();
         let checked = (|| {
             self.recheck(g)?;
+            #[cfg(feature = "historical-diagnostic-drain-fixture")]
+            if self.h1_archive.is_some() {
+                return Err(crate::refused());
+            }
             if self.selected.generation.checked_add(1) != Some(descriptor.generation)
                 || descriptor.store != self.meta.store
                 || descriptor.manifest == self.selected.manifest
@@ -1703,6 +1815,247 @@ mod reopen_tests {
         work.release_checked().unwrap();
         g.release_checked().unwrap();
         assert!(ledger.snapshot().is_err());
+    }
+
+    #[test]
+    fn equal_logical_reopened_roots_cannot_substitute_physical_drain_identity() {
+        let lpath = Temp::new();
+        let rpath = Temp::new();
+        let ledger = ResourceLedger::new(q());
+        let mut g = ledger.admit(Estimate::known(q())).unwrap();
+        let (mut lroot, ld, _, _) = setup(&lpath, &mut g, false);
+        let (mut rroot, rd, _, _) = setup(&rpath, &mut g, false);
+        assert_eq!(ld, rd);
+        // Identical logical media metadata is intentional. Native identity
+        // MUST compare actual original root witness and unique retained ticket.
+        let left =
+            ReopenInspection::inspect(lroot.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                .unwrap();
+        let right =
+            ReopenInspection::inspect(rroot.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                .unwrap();
+        assert_eq!(left.media(), right.media());
+        assert_eq!(left.manifest_bytes(), right.manifest_bytes());
+        assert_eq!(left.active_bytes(), right.active_bytes());
+        let li = left.capture_drain_identity(&mut g).unwrap();
+        let ri = right.capture_drain_identity(&mut g).unwrap();
+        let contender = |p: &Temp| {
+            std::fs::OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(p.0.join("lock"))
+                .unwrap()
+        };
+        let lc = contender(&lpath);
+        let rc = contender(&rpath);
+        assert!(matches!(
+            lc.try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+        assert!(matches!(
+            rc.try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+        assert!(left.finish_read_checked(&ri, &mut g).is_err());
+        // Wrong-root disposal does not release the right original owner.
+        lc.try_lock().unwrap();
+        lc.unlock().unwrap();
+        assert!(matches!(
+            rc.try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+        right.recheck(&mut g).unwrap();
+        let drained = right.finish_read_checked(&ri, &mut g).unwrap();
+        assert!(drained.matches(&ri));
+        assert!(!drained.matches(&li));
+        rc.try_lock().unwrap();
+        rc.unlock().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    #[test]
+    fn paired_independent_native_roots_keep_both_locks_after_member_drain() {
+        let lpath = Temp::new();
+        let rpath = Temp::new();
+        let ledger = ResourceLedger::new(q());
+        let mut g = ledger.admit(Estimate::known(q())).unwrap();
+        let (mut lroot, _, _, _) = setup(&lpath, &mut g, false);
+        let (mut rroot, _, _, _) = setup(&rpath, &mut g, false);
+        let left =
+            ReopenInspection::inspect(lroot.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                .unwrap();
+        let right =
+            ReopenInspection::inspect(rroot.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                .unwrap();
+        let li = left.capture_drain_identity(&mut g).unwrap();
+        let ri = right.capture_drain_identity(&mut g).unwrap();
+        let bound = Quantities::ZERO
+            .with(Dimension::MemoryBytes, 10000)
+            .with(Dimension::RetainedBytes, 10000)
+            .with(Dimension::InputBytes, 10000)
+            .with(Dimension::WorkUnits, 100000);
+        let (mut left_work, _) = g.split_attempt(bound).unwrap();
+        let (mut right_work, _) = g.split_attempt(bound).unwrap();
+        let (lp, lpe) = left_work.diagnostic_drain_charge().unwrap();
+        let (lr, _) = left_work.diagnostic_drain_charge().unwrap();
+        let (rp, rpe) = right_work.diagnostic_drain_charge().unwrap();
+        let (rr, _) = right_work.diagnostic_drain_charge().unwrap();
+        let (left, ld) = left
+            .drain_members_retaining_read(&li, &mut left_work, lp, lr)
+            .unwrap();
+        let (right, rd) = right
+            .drain_members_retaining_read(&ri, &mut right_work, rp, rr)
+            .unwrap();
+        assert!(lpe.matches(&ld) && rpe.matches(&rd));
+        assert!(!lpe.matches(&rd) && !rpe.matches(&ld));
+        assert!(left.retention_charge().matches_attempt(&left_work));
+        assert!(!left.retention_charge().matches_attempt(&right_work));
+        assert!(right.retention_charge().matches_attempt(&right_work));
+        assert!(!right.retention_charge().matches_attempt(&left_work));
+        left.recheck(&li, &mut left_work).unwrap();
+        right.recheck(&ri, &mut right_work).unwrap();
+        assert!(left.recheck(&ri, &mut left_work).is_err());
+        assert!(right.recheck(&li, &mut right_work).is_err());
+        assert!(left.recheck(&li, &mut right_work).is_err());
+        assert!(right.recheck(&ri, &mut left_work).is_err());
+        let contender = |p: &Temp| {
+            std::fs::OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(p.0.join("lock"))
+                .unwrap()
+        };
+        let lc = contender(&lpath);
+        let rc = contender(&rpath);
+        assert!(matches!(
+            lc.try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+        assert!(matches!(
+            rc.try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+        // No fake Core terminal permit: explicitly test unqualified
+        // abandonment, not positive paired release. Original right lock
+        // remains held although the shared Resource ledger is now fenced.
+        drop(left);
+        lc.try_lock().unwrap();
+        lc.unlock().unwrap();
+        assert!(matches!(
+            rc.try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+        drop(right);
+        rc.try_lock().unwrap();
+        rc.unlock().unwrap();
+        let observer = ResourceLedger::new(q());
+        let mut o = observer.admit(Estimate::known(q())).unwrap();
+        assert!(lroot.acquire(&mut o).is_err());
+        assert!(rroot.acquire(&mut o).is_err());
+        o.release_checked().unwrap();
+        left_work.release_checked().unwrap();
+        right_work.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert!(ledger.snapshot().is_err());
+    }
+
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    #[test]
+    fn fixed_h1_fixture_enrollment_retains_actual_original_bytes_and_refuses_adoption() {
+        // Native verifies opaque fixture bytes only; Backup separately owns
+        // archive semantics. Independent raw digest is pinned below.
+        let payload = b"fixture H1 physical member";
+        let raw = [
+            0x35, 0x28, 0x47, 0xa6, 0xa2, 0x90, 0xb4, 0xf4, 0x0d, 0xdb, 0x2b, 0xc7, 0x5a, 0xaa,
+            0x15, 0x5d, 0xa3, 0x5a, 0xfb, 0xfb, 0xf9, 0x38, 0xbf, 0x85, 0x6c, 0x29, 0xbc, 0xb9,
+            0x6d, 0x19, 0x20, 0x5d,
+        ];
+        let p = Temp::new();
+        let ledger = ResourceLedger::new(q());
+        let mut g = ledger.admit(Estimate::known(q())).unwrap();
+        let (mut root, _, _, _) = setup(&p, &mut g, false);
+        let mut inspected =
+            ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                .unwrap();
+        let before = inspected.capture_drain_identity(&mut g).unwrap();
+        let path = p.0.join("data").join("fixture-h1-archive");
+        assert!(inspected.h1_archive_bytes(&mut g).is_err());
+        assert!(inspected
+            .enroll_h1_archive_fixture(payload, [0; 32], &mut g)
+            .is_err());
+        assert!(!path.exists());
+        let foreign = ResourceLedger::new(q());
+        let mut f = foreign.admit(Estimate::known(q())).unwrap();
+        assert!(inspected
+            .enroll_h1_archive_fixture(payload, raw, &mut f)
+            .is_err());
+        assert!(!path.exists());
+        inspected
+            .enroll_h1_archive_fixture(payload, raw, &mut g)
+            .unwrap();
+        assert_eq!(inspected.h1_archive_bytes(&mut g).unwrap(), payload);
+        assert_eq!(std::fs::read(&path).unwrap(), payload);
+        assert!(inspected.h1_archive_bytes(&mut f).is_err());
+        assert!(inspected
+            .enroll_h1_archive_fixture(payload, raw, &mut g)
+            .is_err());
+        assert!(inspected.check_drain_identity(&before, &mut g).is_err());
+        let after = inspected.capture_drain_identity(&mut g).unwrap();
+        let completed = inspected.finish_read_checked(&after, &mut g).unwrap();
+        assert!(completed.matches(&after));
+        assert!(!completed.matches(&before));
+        let mut reopened =
+            ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(3), meta(), &mut g)
+                .unwrap();
+        assert!(reopened.h1_archive_bytes(&mut g).is_err());
+        // Existing identical bytes are not provider enrollment under this
+        // independently acquired owner. No automatic orphan adoption.
+        assert!(reopened
+            .enroll_h1_archive_fixture(payload, raw, &mut g)
+            .is_err());
+        reopened.release_checked().unwrap();
+        assert_eq!(std::fs::read(path).unwrap(), payload);
+        f.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        assert_eq!(foreign.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    #[test]
+    fn actual_enrolled_h1_member_mutation_refuses_original_drain_marker() {
+        let payload = b"fixture H1 physical member";
+        let p = Temp::new();
+        let ledger = ResourceLedger::new(q());
+        let mut g = ledger.admit(Estimate::known(q())).unwrap();
+        let (mut root, _, _, _) = setup(&p, &mut g, false);
+        let mut inspected =
+            ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                .unwrap();
+        let raw = crate::checksum::digest(DigestPurpose::Raw, payload, &mut g).unwrap();
+        inspected
+            .enroll_h1_archive_fixture(payload, raw, &mut g)
+            .unwrap();
+        let identity = inspected.capture_drain_identity(&mut g).unwrap();
+        let path = p.0.join("data").join("fixture-h1-archive");
+        let mut changed = payload.to_vec();
+        changed[0] ^= 1;
+        std::fs::write(&path, &changed).unwrap();
+        assert!(inspected.h1_archive_bytes(&mut g).is_err());
+        assert!(inspected.recheck(&mut g).is_err());
+        assert!(inspected.finish_read_checked(&identity, &mut g).is_err());
+        assert_eq!(std::fs::read(path).unwrap(), changed);
+        let contender = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(p.0.join("lock"))
+            .unwrap();
+        contender.try_lock().unwrap();
+        contender.unlock().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
     }
 
     #[test]

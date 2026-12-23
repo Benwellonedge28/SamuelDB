@@ -51,8 +51,9 @@ mod filesystem;
 #[cfg(feature = "d1c-id1")]
 pub use filesystem::{
     ActiveWal, AppendBarrier, AppendProgress, ConfirmedAppend, ExistingMember, Fence, FixtureRoot,
-    FixtureScope, LocalRestoreStage, MechanicsEvidence, Name, OperationReceipt, Parent,
-    PreparedReplace, ReadOutcome, ReadRetention, RetiredWal, RootWitness, Slot, WalWitness,
+    FixtureScope, LocalRestoreReadback, LocalRestoreStage, MechanicsEvidence, Name,
+    OperationReceipt, Parent, PreparedReplace, ReadOutcome, ReadRetention, RetiredWal, RootWitness,
+    Slot, WalWitness,
 };
 
 #[cfg(feature = "d1c-process-crash-verify")]

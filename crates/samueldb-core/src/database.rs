@@ -3669,6 +3669,84 @@ mod durable_tests {
             left.settle(lg).unwrap();
             right.settle(rg).unwrap();
         }
+        // Explicitly known paired refusal when one original source denied
+        // before preparation. Both independent retained obligations still
+        // require terminal release; no comparison result is produced.
+        use crate::HistoryFixtureComparisonRefusalSide;
+        {
+            let (pair, (left, mut lg), (right, mut rg)) = db
+                .historical_fixture_comparison(point, later, grant(&ledger), grant(&ledger))
+                .unwrap();
+            let (_lp, ls) = left.slots().unwrap();
+            let (rp, rs) = right.slots().unwrap();
+            let la = left.attempt(&lg).unwrap();
+            let ra = right.attempt(&rg).unwrap();
+            let (lv, lvc) = ls.begin_provider_work(&la, &mut lg).unwrap();
+            let (rv, rvc) = rs.begin_provider_work(&ra, &mut rg).unwrap();
+            let (lr, lrc) = ls.begin_retention_work(&la, &mut lg).unwrap();
+            let (rr, rrc) = rs.begin_retention_work(&ra, &mut rg).unwrap();
+            ls.begin_local_work(&la, &lg)
+                .unwrap()
+                .finish_local(&mut lg)
+                .unwrap();
+            rs.begin_local_work(&ra, &rg)
+                .unwrap()
+                .finish_local(&mut rg)
+                .unwrap();
+            lv.finish_local(lvc.finish_local().unwrap(), &mut lg)
+                .unwrap();
+            rv.finish_local(rvc.finish_local().unwrap(), &mut rg)
+                .unwrap();
+            let mut lc = lg.try_retained_vector::<u8>(1).unwrap();
+            lc.try_push(1).unwrap();
+            let mut rc = rg.try_retained_vector::<u8>(1).unwrap();
+            rc.try_push(2).unwrap();
+            let lp = la.prepare_diagnostic(lc, &lg).unwrap();
+            rp.revoke().unwrap();
+            assert!(ra.prepare_diagnostic(rc, &rg).is_err());
+            assert_eq!(
+                pair.refuse_known(
+                    HistoryFixtureComparisonRefusalSide::prepared(
+                        HistoryFixtureComparisonSide::new(lp, &lr, &lrc, &mut lg)
+                    ),
+                    HistoryFixtureComparisonRefusalSide::unprepared(
+                        &right,
+                        Some((&rr, &rrc)),
+                        &mut rg
+                    ),
+                )
+                .unwrap(),
+                HistoryFixtureDisposition::Refused
+            );
+            let mut lpermit = lr.postterminal_release(&lg).unwrap();
+            let mut rpermit = rr.postterminal_release(&rg).unwrap();
+            lpermit.validate_charge(&lrc, &lg).unwrap();
+            rpermit.validate_charge(&rrc, &rg).unwrap();
+            lpermit
+                .finish_local(lrc.finish_local().unwrap(), &mut lg)
+                .unwrap();
+            rpermit
+                .finish_local(rrc.finish_local().unwrap(), &mut rg)
+                .unwrap();
+            left.settle(lg).unwrap();
+            right.settle(rg).unwrap();
+        }
+        // Pair refusal before either owner starts is also known.
+        {
+            let (pair, (left, mut lg), (right, mut rg)) = db
+                .historical_fixture_comparison(point, later, grant(&ledger), grant(&ledger))
+                .unwrap();
+            assert_eq!(
+                pair.refuse_known(
+                    HistoryFixtureComparisonRefusalSide::unprepared(&left, None, &mut lg),
+                    HistoryFixtureComparisonRefusalSide::unprepared(&right, None, &mut rg),
+                )
+                .unwrap(),
+                HistoryFixtureDisposition::Refused
+            );
+            left.settle(lg).unwrap();
+            right.settle(rg).unwrap();
+        }
         // Same raw point labels on two original DB instances are not the same
         // counted fixture registration.
         {

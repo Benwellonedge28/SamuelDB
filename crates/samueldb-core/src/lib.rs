@@ -67,8 +67,9 @@ pub use database::{
 #[cfg(feature = "d1c-historical-release-fixture")]
 pub use lifecycle::{
     HistoricalFixtureRegistration, HistoryFixtureAttempt, HistoryFixtureCancel,
-    HistoryFixtureComparison, HistoryFixtureComparisonAdmission, HistoryFixtureComparisonSide,
-    HistoryFixtureDisposition, HistoryFixturePoint, HistoryFixturePolicySlot,
-    HistoryFixturePrepared, HistoryFixtureProviderWork, HistoryFixtureRetentionRelease,
-    HistoryFixtureRetentionWork, HistoryFixtureSourceSlot, HistoryFixtureSourceWork,
+    HistoryFixtureComparison, HistoryFixtureComparisonAdmission,
+    HistoryFixtureComparisonRefusalSide, HistoryFixtureComparisonSide, HistoryFixtureDisposition,
+    HistoryFixturePoint, HistoryFixturePolicySlot, HistoryFixturePrepared,
+    HistoryFixtureProviderWork, HistoryFixtureRetentionRelease, HistoryFixtureRetentionWork,
+    HistoryFixtureSourceSlot, HistoryFixtureSourceWork,
 };
