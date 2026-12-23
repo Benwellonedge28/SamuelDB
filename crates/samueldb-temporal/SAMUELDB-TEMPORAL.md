@@ -1,12 +1,56 @@
-Worked for 36s
+---
+document_id: "SDB-DOC-27D04641D5B55A4C53A2"
+title: "SamuelDB — Temporal crate design proposal"
+document_type: "crate-contract"
+schema_version: "1.0.0"
+revision: 1
+status: "draft"
+implementation_status: "not-started"
+component: "samueldb-temporal"
+contract_level: 2
+design_path: "crates/samueldb-temporal/SAMUELDB-TEMPORAL.md"
+implementation_path: null
+parent_contract: "docs/ARCHITECTURE.md"
+parent_basis: "existing crate ownership and architectural hierarchy"
+dependencies: []
+dependency_status: "proposed architecture only; exact dependency edges and source inventory require independent review"
+requirement_ids: ["REQ-27D04641D5B55A4C53A2-001","REQ-27D04641D5B55A4C53A2-002","REQ-27D04641D5B55A4C53A2-003","REQ-27D04641D5B55A4C53A2-004"]
+test_ids: ["TEST-27D04641D5B55A4C53A2-001","TEST-27D04641D5B55A4C53A2-002","TEST-27D04641D5B55A4C53A2-003","TEST-27D04641D5B55A4C53A2-004"]
+runtime_evidence: "NotRun"
+maturity: "unassessed"
+prior_document_sha256: "2693ef7bfd6f6aaff93efbbbdec7f7d2781062ba51ff5acb34ab1650bdbe519b"
+paired_requirement_tests: [{"requirement":"REQ-27D04641D5B55A4C53A2-001","test":"TEST-27D04641D5B55A4C53A2-001","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-002","test":"TEST-27D04641D5B55A4C53A2-002","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-003","test":"TEST-27D04641D5B55A4C53A2-003","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-004","test":"TEST-27D04641D5B55A4C53A2-004","status":"NotRun"}]
+---
 
-### SamuelDB — Temporal crate design
+# SamuelDB — Temporal crate design
+
+## MSDS admission and scope
+
+This document is an architectural proposal only. The D0 documentation check verifies document identity, metadata, existing parent references and inventory; it does not certify D4 or activate a crate. Existing temporal type, Model, MVCC, Transaction, Storage, Query, Recovery, Security and Governance authorities remain in their current owners. No Cargo member, dependency edge, source inventory, runtime evidence, or release policy is added by this proposal.
+
+**REQ-27D04641D5B55A4C53A2-001.** Temporal orchestration MUST reuse existing owners rather than duplicate temporal types, version visibility, transaction, storage, security, governance or recovery.
+
+**TEST-27D04641D5B55A4C53A2-001 (NotRun; verifies REQ-27D04641D5B55A4C53A2-001).** Reconcile proposed public interfaces and direct dependency graph against the original owner contracts; detect overlapping ownership or new circular dependencies. See section 5.
+
+**REQ-27D04641D5B55A4C53A2-002.** Recorded, valid and external clock coordinates MUST remain distinct; historical absence MUST NOT be inferred from unavailable retained history.
+
+**TEST-27D04641D5B55A4C53A2-002 (NotRun; verifies REQ-27D04641D5B55A4C53A2-002).** Verify separately pinned historical and wall-clock boundary cases and explicit unavailable-history refusal. See sections 7, 13–14 and 18.
+
+**REQ-27D04641D5B55A4C53A2-003.** Temporal mutation and branch/correction candidates MUST preserve existing transaction authorization, atomic publication, version retention and recoverability.
+
+**TEST-27D04641D5B55A4C53A2-003 (NotRun; verifies REQ-27D04641D5B55A4C53A2-003).** Verify correction across multiple intervals, rejected stale/unauthorized reads, interruption and recovery without lost original versions. See sections 12–20.
+
+**REQ-27D04641D5B55A4C53A2-004.** Every future source role MUST have a colocated implementation contract, validated ownership and reviewed dependency/acceptance obligations before claiming D4.
+
+**TEST-27D04641D5B55A4C53A2-004 (NotRun; verifies REQ-27D04641D5B55A4C53A2-004).** Inventory planned roles against existing contracts, verify stable requirement-to-test traceability and no unsupported readiness claim. See sections 22–25.
+
+
 
 Repository: [Benwellonedge28/SamuelDB](https://github.com/Benwellonedge28/SamuelDB?utm_source=chatgpt.com) Verified commit: `d3de7b6c6cfb957e89754830b65f8f7ee61f54c1` Design status: Proposed architectural expansion Implementation language: Native, safe Rust
 
 ### 1\. Repository findings
 
-I accessed the actual SamuelDB repository through the Mukandara Repository Manager. The pinned repository tree contains 1,863 entries.
+The design is based on the pinned SamuelDB repository inventory (1,863 entries at the reviewed snapshot).
 
 There is currently no standalone `samueldb-temporal` crate in the inspected tree. However, SamuelDB already contains temporal design contracts distributed across its existing architecture.
 
@@ -1074,7 +1118,7 @@ Security, recovery, performance, compatibility and formal evidence.
 
 Exact commit-based historical operations should precede wall-clock time travel. This preserves the existing SDL-T1 boundary.
 
-### 22\. Mandatory per-file design structure
+### 22. Per-file design contracts and applicable coverage
 
 Every implementation file shall have a corresponding design contract in its own implementation directory.
 
@@ -1086,7 +1130,7 @@ src/bitemporal/correction/
 └── partition_plan.contract.md
 ```
 
-Every contract shall contain:
+The following are applicable coverage topics, not a fixed heading count or a maximum. Each contract MUST address the obligations relevant to that component and may add or reorganize topics as needed. Inapplicability must be explained; generic placeholders do not establish readiness:
 
 ```text
 1. Metadata
@@ -1125,7 +1169,7 @@ This module
 Consumer
 ```
 
-No contract shall be considered implementation-ready solely because it contains the required headings.
+No contract shall be considered implementation-ready solely because it contains headings.
 
 ### 23\. Implementation readiness criteria
 
@@ -1200,7 +1244,7 @@ Its purpose is to make time a fundamental dimension of SamuelDB while preserving
 | Individual file design contracts                  | Pending       |
 | Cargo dependency graph verification               | Pending       |
 | D4 certification                                  | Pending       |
-| Repository modification                           | Not performed |
+| Repository modification                           | Draft design document only; implementation not performed |
 
-The proposed directory structure is a new architectural expansion based on the repository inventory and relevant contract excerpts. I have not yet read every related contract in full, so non-duplication at individual interface and file level still requires verification.
+The proposed directory structure is a new architectural expansion based on the repository inventory and relevant contract excerpts. Complete reconciliation at individual owner, interface and file level still requires verification.
 
