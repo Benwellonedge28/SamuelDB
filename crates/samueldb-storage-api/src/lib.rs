@@ -96,7 +96,7 @@ pub use samueldb_encoding::{
 
 #[cfg(feature = "history-point-fixture")]
 pub use engine::{
-    HistoricalFixtureBinding, HistoricalFixtureCompletion, HistoricalPointFactFixture,
-    HistoricalReadFixture, HistoryDescriptorFixture, HistoryDescriptorInput, HistoryPointInput,
-    HistoryPointKind, HistoryReportedPoint,
+    HistoricalFixtureBinding, HistoricalFixtureCompletion, HistoricalFixtureOrigin,
+    HistoricalPointFactFixture, HistoricalReadFixture, HistoryDescriptorFixture,
+    HistoryDescriptorInput, HistoryPointInput, HistoryPointKind, HistoryReportedPoint,
 };

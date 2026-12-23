@@ -400,6 +400,14 @@ pub struct TypedBaseH1<'t, 's, 'p, 'b, 'w, 'a, S> {
     extent: H1Archive<'w, 'a>,
 }
 impl<'t, 's, 'p, 'b, 'w, 'a, S: ReopenedMaterialization> TypedBaseH1<'t, 's, 'p, 'b, 'w, 'a, S> {
+    #[cfg(feature = "archive-typed-fixture")]
+    pub(crate) fn proof(&self) -> &'p samueldb_checkpoint::MaterializedCutProof<'p, 'b, 'a> {
+        self.base.proof()
+    }
+    #[cfg(feature = "archive-typed-fixture")]
+    pub(crate) fn original_cut(&self) -> B1Cut {
+        self.base.archive().cut()
+    }
     pub fn footer(&self) -> [u8; 32] {
         self.extent.footer()
     }

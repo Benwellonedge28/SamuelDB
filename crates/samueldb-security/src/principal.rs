@@ -207,3 +207,25 @@ impl<'h, 'a, 's> DurablePrincipal<'h, 'a, 's> {
             .name_constraint(name, grant)
     }
 }
+
+#[cfg(feature = "historical-point-policy-fixture")]
+impl<'a> DurablePrincipal<'_, 'a, '_> {
+    // Exact original instance, not the copied labels alone. Ordinary
+    // DurableAction bits are deliberately not projected into history rights.
+    pub(crate) fn check_historical_fixture_identity(
+        &self,
+        identity: &samueldb_core::database_id::DurableIdentity<'_, 'a>,
+        scope: samueldb_core::context::DurableScope,
+    ) -> Result<()> {
+        self.policy.current()?;
+        if !self.identity.same_instance(identity.instance())
+            || self.provider != identity.provider()
+            || self.generation != identity.generation()
+            || self.policy.store() != identity.store_id()
+            || self.policy.scope() != scope
+        {
+            return Err(denied());
+        }
+        Ok(())
+    }
+}

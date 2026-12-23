@@ -276,6 +276,10 @@ impl<'s, 'p, 'b, 'a, S: ReopenedMaterialization> TypedReopenedSnapshot<'s, 'p, '
     pub(crate) fn archive(&self) -> &'s B1Archive<'s, 'a> {
         self.archive
     }
+    #[cfg(feature = "archive-typed-fixture")]
+    pub(crate) fn proof(&self) -> &'p samueldb_checkpoint::MaterializedCutProof<'p, 'b, 'a> {
+        self.proof
+    }
     pub fn facts(&self) -> TypedB1Facts {
         self.facts
     }

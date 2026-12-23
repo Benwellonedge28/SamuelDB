@@ -18,6 +18,7 @@ d1c-id1=["dep:samueldb-error","samueldb-error/d1c-id1","dep:samueldb-resource","
 archive-id1=["d1c-id1","samueldb-storage-api/archive-id1","samueldb-wal/archive-id1"]
 archive-typed-fixture=["archive-id1","samueldb-recovery/archive-typed-fixture"]
 archive-history-point-fixture=["archive-typed-fixture","samueldb-storage-api/history-point-fixture"]
+archive-history-source-fixture=["archive-history-point-fixture","samueldb-core/d1c-historical-release-fixture","samueldb-security/historical-point-policy-fixture"]
 [dependencies]
 samueldb-storage-api={path="../samueldb-storage-api",default-features=false,optional=true}
 samueldb-checkpoint={path="../samueldb-checkpoint",default-features=false,optional=true}

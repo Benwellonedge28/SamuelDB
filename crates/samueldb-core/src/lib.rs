@@ -63,3 +63,10 @@ pub use database::{
     DurableAbortObservation, DurableChildCleanupPermit, DurableChildDrainObservation,
     DurableReadTxn, DurableSessionPort, DurableStageDisposition, DurableWriteTxn,
 };
+
+#[cfg(feature = "d1c-historical-release-fixture")]
+pub use lifecycle::{
+    HistoricalFixtureRegistration, HistoryFixtureAttempt, HistoryFixtureCancel,
+    HistoryFixtureDisposition, HistoryFixturePoint, HistoryFixturePolicySlot,
+    HistoryFixturePrepared, HistoryFixtureSourceSlot,
+};

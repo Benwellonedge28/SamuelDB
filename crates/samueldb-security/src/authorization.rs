@@ -1862,14 +1862,6 @@ mod historical_policy_fixture {
     }
     #[derive(Clone, Copy)]
     struct Rights(u8);
-    impl Rights {
-        const HISTORY: u8 = 1;
-        const KEY: u8 = 2;
-        const PRESENCE: u8 = 4;
-        fn all(self) -> bool {
-            self.0 == Self::HISTORY | Self::KEY | Self::PRESENCE
-        }
-    }
     struct Policy<'s> {
         source: &'s Source,
         epoch: u64,
@@ -1919,41 +1911,24 @@ mod historical_policy_fixture {
         ) -> Result<Permit<'s, 'a>> {
             self.current(policy, g)?;
             let r = self.request;
-            if !policy.rights.all()
-                || u128::from_be_bytes(r.object) < 2
-                || !(self.source.base < r.cut && r.cut <= self.source.end)
-                || !(policy.first <= r.cut && r.cut <= policy.last)
-                || r.canonical_key.is_empty()
-                || r.projection.is_empty()
-            {
+            if !(self.source.base < r.cut && r.cut <= self.source.end) {
                 return Err(denied());
             }
-            let input = units(r.projection.len())?
-                .checked_mul(16)
-                .and_then(|n| n.checked_add(units(r.canonical_key.len()).ok()?))
-                .ok_or_else(denied)?;
-            g.check_input_bytes(input)?;
-            g.consume_work(units(r.canonical_key.len())?)?;
-            let mut allowed = policy.object == r.object;
-            // Complete comparison at equal work for hidden and absent. No
-            // provider, descriptor, key decoder or result permission here.
-            for (i, requested) in r.projection.iter().enumerate() {
-                let mut matched = false;
-                for field in policy.fields {
-                    g.consume_work(1)?;
-                    matched |= field == requested;
-                }
-                let mut duplicate = false;
-                for prior in &r.projection[..i] {
-                    g.consume_work(1)?;
-                    duplicate |= prior == requested;
-                }
-                allowed &= matched && !duplicate && *requested != [0; 16];
-            }
+            check_fixture_point_policy(
+                HistoricalFixturePolicy {
+                    object: policy.object,
+                    first: policy.first,
+                    last: policy.last,
+                    rights: HistoricalFixtureRights(policy.rights.0),
+                    fields: policy.fields,
+                },
+                r.cut,
+                r.object,
+                r.canonical_key,
+                r.projection,
+                g,
+            )?;
             self.current(policy, g)?;
-            if !allowed {
-                return Err(denied());
-            }
             Ok(Permit { attempt: self })
         }
     }
@@ -2180,5 +2155,206 @@ mod historical_policy_fixture {
             s.invalidated.store(true, Ordering::Release);
             assert_eq!(permit.revalidate(&a, g), Err(denied()));
         });
+    }
+}
+
+// These fixture policy values are inert; they confer no current permission.
+#[cfg(feature = "historical-point-policy-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum HistoricalFixtureRight {
+    Source,
+    KeyUse,
+    Presence,
+}
+#[cfg(feature = "historical-point-policy-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct HistoricalFixtureRights(u8);
+#[cfg(feature = "historical-point-policy-fixture")]
+impl HistoricalFixtureRights {
+    const fn bit(r: HistoricalFixtureRight) -> u8 {
+        match r {
+            HistoricalFixtureRight::Source => 1,
+            HistoricalFixtureRight::KeyUse => 2,
+            HistoricalFixtureRight::Presence => 4,
+        }
+    }
+    pub const fn empty() -> Self {
+        Self(0)
+    }
+    pub const fn with(self, r: HistoricalFixtureRight) -> Self {
+        Self(self.0 | Self::bit(r))
+    }
+    fn complete(self) -> bool {
+        self.0 == 7
+    }
+}
+#[cfg(feature = "historical-point-policy-fixture")]
+#[derive(Clone, Copy)]
+pub struct HistoricalFixturePolicy<'s> {
+    pub object: [u8; 16],
+    pub first: u64,
+    pub last: u64,
+    pub rights: HistoricalFixtureRights,
+    pub fields: &'s [[u8; 16]],
+}
+
+/// Single inert declarative field-policy evaluator used by both the local
+/// fixture oracle and actual counted fixture precheck. No provider lookup.
+#[cfg(feature = "historical-point-policy-fixture")]
+fn check_fixture_point_policy(
+    policy: HistoricalFixturePolicy<'_>,
+    commit: u64,
+    object: [u8; 16],
+    key: &[u8],
+    projection: &[[u8; 16]],
+    g: &mut RequestGrant<'_>,
+) -> Result<()> {
+    if !policy.rights.complete()
+        || commit < policy.first
+        || commit > policy.last
+        || u128::from_be_bytes(object) < 2
+        || key.is_empty()
+        || projection.is_empty()
+    {
+        return Err(denied());
+    }
+    let input = units(projection.len())?
+        .checked_mul(16)
+        .and_then(|n| n.checked_add(units(key.len()).ok()?))
+        .ok_or_else(denied)?;
+    g.check_input_bytes(input)?;
+    g.consume_work(units(key.len())?)?;
+    let mut allowed = policy.object == object;
+    // Policy and request lists are checked at complete finite extent;
+    // failed matching does not change work based on hidden/absent data.
+    for (i, f) in policy.fields.iter().enumerate() {
+        let mut duplicate = false;
+        for prior in &policy.fields[..i] {
+            g.consume_work(1)?;
+            duplicate |= prior == f;
+        }
+        allowed &= !duplicate && *f != [0; 16];
+    }
+    for (i, f) in projection.iter().enumerate() {
+        let mut matched = false;
+        for granted in policy.fields {
+            g.consume_work(1)?;
+            matched |= granted == f;
+        }
+        let mut duplicate = false;
+        for prior in &projection[..i] {
+            g.consume_work(1)?;
+            duplicate |= prior == f;
+        }
+        allowed &= matched && !duplicate && *f != [0; 16];
+    }
+    if !allowed {
+        return Err(denied());
+    }
+    Ok(())
+}
+
+/// Diagnostic historical policy authority only. It consumes the exact original
+/// Core fixture policy slot; it never qualifies an actual history provider,
+/// live policy, current Core Ready history operation or ordinary result.
+/// A live DurablePrincipal supplies only its original identity binding.
+/// ```compile_fail
+/// use samueldb_security::HistoricalPointFixtureAuthority;
+/// let _ = HistoricalPointFixtureAuthority { principal: unreachable!(), slot: unreachable!(), policy: unreachable!() };
+/// ```
+#[cfg(feature = "historical-point-policy-fixture")]
+#[must_use]
+pub struct HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a, 's> {
+    principal: &'o crate::DurablePrincipal<'h, 'a, 's>,
+    slot: samueldb_core::HistoryFixturePolicySlot<'r, 'p, 'a>,
+    policy: HistoricalFixturePolicy<'o>,
+}
+#[cfg(feature = "historical-point-policy-fixture")]
+impl<'o, 'r, 'p, 'h, 'a, 's> HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a, 's> {
+    pub fn bind(
+        principal: &'o crate::DurablePrincipal<'h, 'a, 's>,
+        slot: samueldb_core::HistoryFixturePolicySlot<'r, 'p, 'a>,
+        policy: HistoricalFixturePolicy<'o>,
+    ) -> Result<Self> {
+        principal.check_historical_fixture_identity(slot.identity(), slot.scope())?;
+        slot.validate_current()?;
+        if u128::from_be_bytes(policy.object) < 2 || policy.first == 0 || policy.first > policy.last
+        {
+            return Err(denied());
+        }
+        Ok(Self {
+            principal,
+            slot,
+            policy,
+        })
+    }
+
+    fn current(
+        &self,
+        attempt: &samueldb_core::HistoryFixtureAttempt<'_, '_, 'a>,
+        g: &RequestGrant<'a>,
+    ) -> Result<()> {
+        if !attempt.matches_policy_slot(&self.slot) {
+            return Err(denied());
+        }
+        self.principal
+            .check_historical_fixture_identity(attempt.identity(), attempt.scope())?;
+        self.slot.validate_current()?;
+        attempt.validate_current(g)
+    }
+
+    /// Independent complete history-source, key-use, presence and ordered
+    /// field projection precheck on the original immutable Core fixture point.
+    /// This makes no provider call and cannot mint a Core release witness.
+    pub fn authorize<'u>(
+        &'u self,
+        attempt: &'u samueldb_core::HistoryFixtureAttempt<'r, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<HistoricalPointFixturePermit<'u, 'o, 'r, 'p, 'h, 'a, 's>> {
+        self.current(attempt, g)?;
+        let p = attempt.point();
+        if p.base_frontier >= p.commit {
+            return Err(denied());
+        }
+        check_fixture_point_policy(self.policy, p.commit, p.object, p.key, p.projection, g)?;
+        self.current(attempt, g)?;
+        Ok(HistoricalPointFixturePermit {
+            authority: self,
+            attempt,
+        })
+    }
+
+    /// Original history fixture slot only; linearizes under the same Core
+    /// gate. Existing DurablePolicy::revoke is not this operation.
+    pub fn revoke(&self) -> Result<()> {
+        self.slot.revoke()
+    }
+}
+
+/// Noncloneable diagnostic permission proof for the same counted fixture
+/// attempt; it never licenses live source access or an ordinary result.
+/// ```compile_fail
+/// use samueldb_security::HistoricalPointFixturePermit;
+/// fn clone(p: HistoricalPointFixturePermit<'_, '_, '_, '_, '_, '_, '_>) {
+///     let _ = p.clone();
+/// }
+/// ```
+#[cfg(feature = "historical-point-policy-fixture")]
+#[must_use]
+pub struct HistoricalPointFixturePermit<'u, 'o, 'r, 'p, 'h, 'a, 's> {
+    authority: &'u HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a, 's>,
+    attempt: &'u samueldb_core::HistoryFixtureAttempt<'r, 'p, 'a>,
+}
+#[cfg(feature = "historical-point-policy-fixture")]
+impl<'a> HistoricalPointFixturePermit<'_, '_, '_, '_, '_, 'a, '_> {
+    pub fn revalidate(
+        &self,
+        attempt: &samueldb_core::HistoryFixtureAttempt<'_, '_, 'a>,
+        g: &RequestGrant<'a>,
+    ) -> Result<()> {
+        if !core::ptr::eq(self.attempt, attempt) {
+            return Err(denied());
+        }
+        self.authority.current(attempt, g)
     }
 }

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-046EE5B2C082AB25F41C"
 title: "Rust contract: crates/samueldb-storage-api/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 12
-package_revision: 241
+revision: 13
+package_revision: 243
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-api/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-046EE5B2C082AB25F41C-813FFB0E44","REQ-046EE5B2C082AB25F41C-6D2BA34116","REQ-046EE5B2C082AB25F41C-R150-01","REQ-046EE5B2C082AB25F41C-R150-02","REQ-046EE5B2C082AB25F41C-R162-01","REQ-046EE5B2C082AB25F41C-R223-01","REQ-046EE5B2C082AB25F41C-R224-01","REQ-046EE5B2C082AB25F41C-R226-01","REQ-046EE5B2C082AB25F41C-R227-01","REQ-046EE5B2C082AB25F41C-R227-02","REQ-046EE5B2C082AB25F41C-R227-REOPEN-01","REQ-046EE5B2C082AB25F41C-R228-01","REQ-046EE5B2C082AB25F41C-R229-01","REQ-046EE5B2C082AB25F41C-R241-01"]
-test_ids: ["TEST-046EE5B2C082AB25F41C-A2E94225D0","TEST-046EE5B2C082AB25F41C-1559B87472","TEST-046EE5B2C082AB25F41C-988B5DEC8E","TEST-046EE5B2C082AB25F41C-R150-01","TEST-046EE5B2C082AB25F41C-R150-02","TEST-046EE5B2C082AB25F41C-R162-01","TEST-046EE5B2C082AB25F41C-R223-01","TEST-046EE5B2C082AB25F41C-R224-01","TEST-046EE5B2C082AB25F41C-R226-01","TEST-046EE5B2C082AB25F41C-R227-01","TEST-046EE5B2C082AB25F41C-R227-02","TEST-046EE5B2C082AB25F41C-R227-REOPEN-01","TEST-046EE5B2C082AB25F41C-R228-01","TEST-046EE5B2C082AB25F41C-R229-01","TEST-046EE5B2C082AB25F41C-R241-01"]
+requirement_ids: ["REQ-046EE5B2C082AB25F41C-813FFB0E44","REQ-046EE5B2C082AB25F41C-6D2BA34116","REQ-046EE5B2C082AB25F41C-R150-01","REQ-046EE5B2C082AB25F41C-R150-02","REQ-046EE5B2C082AB25F41C-R162-01","REQ-046EE5B2C082AB25F41C-R223-01","REQ-046EE5B2C082AB25F41C-R224-01","REQ-046EE5B2C082AB25F41C-R226-01","REQ-046EE5B2C082AB25F41C-R227-01","REQ-046EE5B2C082AB25F41C-R227-02","REQ-046EE5B2C082AB25F41C-R227-REOPEN-01","REQ-046EE5B2C082AB25F41C-R228-01","REQ-046EE5B2C082AB25F41C-R229-01","REQ-046EE5B2C082AB25F41C-R241-01","REQ-046EE5B2C082AB25F41C-R243-HISTORY-01"]
+test_ids: ["TEST-046EE5B2C082AB25F41C-A2E94225D0","TEST-046EE5B2C082AB25F41C-1559B87472","TEST-046EE5B2C082AB25F41C-988B5DEC8E","TEST-046EE5B2C082AB25F41C-R150-01","TEST-046EE5B2C082AB25F41C-R150-02","TEST-046EE5B2C082AB25F41C-R162-01","TEST-046EE5B2C082AB25F41C-R223-01","TEST-046EE5B2C082AB25F41C-R224-01","TEST-046EE5B2C082AB25F41C-R226-01","TEST-046EE5B2C082AB25F41C-R227-01","TEST-046EE5B2C082AB25F41C-R227-02","TEST-046EE5B2C082AB25F41C-R227-REOPEN-01","TEST-046EE5B2C082AB25F41C-R228-01","TEST-046EE5B2C082AB25F41C-R229-01","TEST-046EE5B2C082AB25F41C-R241-01","TEST-046EE5B2C082AB25F41C-R243-HISTORY-01"]
 referenced_requirement_ids: ["F03","F09","F49","F79","P099"]
 prior_document_sha256: "5a81a4cceb13368dab178354284952cf57a786bfe8ebe75cad5283d182ef6886"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped 
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "553b579ca9650aa17fc0e47a7732f0319ccb3890485387a0b723d172107cc1ae"
-paired_requirement_tests: [{"requirement":"REQ-046EE5B2C082AB25F41C-R150-01","test":"TEST-046EE5B2C082AB25F41C-R150-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R150-02","test":"TEST-046EE5B2C082AB25F41C-R150-02","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R162-01","test":"TEST-046EE5B2C082AB25F41C-R162-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R223-01","test":"TEST-046EE5B2C082AB25F41C-R223-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R224-01","test":"TEST-046EE5B2C082AB25F41C-R224-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R226-01","test":"TEST-046EE5B2C082AB25F41C-R226-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R227-01","test":"TEST-046EE5B2C082AB25F41C-R227-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R227-02","test":"TEST-046EE5B2C082AB25F41C-R227-02","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R227-REOPEN-01","test":"TEST-046EE5B2C082AB25F41C-R227-REOPEN-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R228-01","test":"TEST-046EE5B2C082AB25F41C-R228-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R229-01","test":"TEST-046EE5B2C082AB25F41C-R229-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R241-01","test":"TEST-046EE5B2C082AB25F41C-R241-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-046EE5B2C082AB25F41C-R150-01","test":"TEST-046EE5B2C082AB25F41C-R150-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R150-02","test":"TEST-046EE5B2C082AB25F41C-R150-02","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R162-01","test":"TEST-046EE5B2C082AB25F41C-R162-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R223-01","test":"TEST-046EE5B2C082AB25F41C-R223-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R224-01","test":"TEST-046EE5B2C082AB25F41C-R224-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R226-01","test":"TEST-046EE5B2C082AB25F41C-R226-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R227-01","test":"TEST-046EE5B2C082AB25F41C-R227-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R227-02","test":"TEST-046EE5B2C082AB25F41C-R227-02","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R227-REOPEN-01","test":"TEST-046EE5B2C082AB25F41C-R227-REOPEN-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R228-01","test":"TEST-046EE5B2C082AB25F41C-R228-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R229-01","test":"TEST-046EE5B2C082AB25F41C-R229-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R241-01","test":"TEST-046EE5B2C082AB25F41C-R241-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R243-HISTORY-01","test":"TEST-046EE5B2C082AB25F41C-R243-HISTORY-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-api/src/lib.rs
@@ -310,3 +310,12 @@ The exact selected D1C structural CV1 atom helpers are also forwarded from Encod
 **TEST-046EE5B2C082AB25F41C-R241-01 (NotRun in design; verifies REQ-046EE5B2C082AB25F41C-R241-01).** Selected tests verify private constructors, moved fact and directly borrowed view lifetime rejection; ordinary builds do not export these fixture names. The host can compare original actual Recovery projected facts from independently checked genesis B1/H1 only inside a separately selected detached fixture; no authority transfer.
 
 Actual selected local evidence is maintained separately; production historical qualification and CI admission remain held.
+
+
+## Revision 243 — Neutral original marker export
+
+**REQ-046EE5B2C082AB25F41C-R243-HISTORY-01.** Export HistoricalFixtureOrigin only under existing history-point-fixture; inert marker with no authority or proof conversion. Concrete source owner keeps marker private; an independent caller can construct its own fixture marker, never impersonate retained source. No new edge.
+
+**TEST-046EE5B2C082AB25F41C-R243-HISTORY-01 (NotRun as full design evidence; verifies REQ-046EE5B2C082AB25F41C-R243-HISTORY-01).** Exact selected build, tests and compile-negative private constructor. Prior profile compatibility retains older unbound diagnostics.
+
+Actual selected diagnostic evidence is separate; production source, policy and release qualification remain held.

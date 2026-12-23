@@ -199,3 +199,9 @@ mod key_registry;
 pub use key_management::*;
 #[cfg(feature = "key0-metadata")]
 pub use key_registry::*;
+
+#[cfg(feature = "historical-point-policy-fixture")]
+pub use authorization::{
+    HistoricalFixturePolicy, HistoricalFixtureRight, HistoricalFixtureRights,
+    HistoricalPointFixtureAuthority, HistoricalPointFixturePermit,
+};

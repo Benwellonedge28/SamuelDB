@@ -2476,6 +2476,29 @@ impl<'h, 'a, P: DurableEnginePort<'a>> DurableDatabase<'h, 'a, P> {
         self.with_port(|p| p.same_ledger(grant))
     }
 
+    /// Selected diagnostic fixture only. Actual original adopted D1C lease
+    /// and Core counted child; never a production historical source claim.
+    #[cfg(feature = "d1c-historical-release-fixture")]
+    pub fn historical_fixture_registration<'p>(
+        &'p self,
+        point: crate::lifecycle::HistoryFixturePoint<'p>,
+        grant: RequestGrant<'a>,
+    ) -> Result<(
+        crate::lifecycle::HistoricalFixtureRegistration<'p, 'a>,
+        RequestGrant<'a>,
+    )> {
+        self.gate.ready()?;
+        if !self.same_ledger(&grant)? || !grant.held().fits(self.context.ceiling) {
+            return Err(denied());
+        }
+        self.adapter_live()?;
+        self.gate.register_history_fixture(
+            self.identity.project_same_instance(),
+            self.context.scope,
+            point,
+            grant,
+        )
+    }
     pub const fn identity(&self) -> &DurableIdentity<'h, 'a> {
         &self.identity
     }
@@ -3298,6 +3321,96 @@ mod durable_tests {
         assert!(probe(&db, db.identity(), &view, &mut wrong).is_err());
         wrong.release_checked().unwrap();
         probe(&db, db.identity(), &view, &mut g).unwrap();
+        use crate::{HistoryFixtureDisposition, HistoryFixturePoint};
+        let point = HistoryFixturePoint {
+            store: db.identity().store_id().bytes(),
+            source_digest: [4; 32],
+            extent_digest: [5; 32],
+            base_frontier: 0,
+            commit: 4,
+            catalog_epoch: 3,
+            object: [2; 16],
+            key: b"fixture-key",
+            projection: &[[3; 16]],
+        };
+        for event in 0..4 {
+            let (reg, mut owned) = db
+                .historical_fixture_registration(point, grant(&ledger))
+                .unwrap();
+            let (policy, source) = reg.slots().unwrap();
+            assert!(reg.slots().is_err());
+            let attempt = reg.attempt(&owned).unwrap();
+            assert!(reg.attempt(&owned).is_err());
+            assert!(attempt.matches_policy_slot(&policy));
+            assert!(attempt.matches_source_slot(&source));
+            let cancel = attempt.cancellation();
+            let mut candidate = owned.try_retained_vector::<u8>(1).unwrap();
+            candidate.try_push(7).unwrap();
+            let prepared = attempt.prepare_diagnostic(candidate, &owned).unwrap();
+            let barrier = std::sync::Barrier::new(2);
+            if event == 3 {
+                assert_eq!(
+                    prepared.finish(&mut owned).unwrap(),
+                    HistoryFixtureDisposition::TransferredDiagnostic
+                );
+                policy.revoke().unwrap();
+                source.invalidate().unwrap();
+                cancel.cancel().unwrap();
+            } else {
+                std::thread::scope(|s| {
+                    s.spawn(|| {
+                        match event {
+                            0 => policy.revoke().unwrap(),
+                            1 => source.invalidate().unwrap(),
+                            _ => cancel.cancel().unwrap(),
+                        }
+                        barrier.wait();
+                    });
+                    barrier.wait();
+                    assert_eq!(
+                        prepared.finish(&mut owned).unwrap(),
+                        HistoryFixtureDisposition::Refused
+                    );
+                });
+            }
+            reg.settle(owned).unwrap();
+        }
+        // Same raw point labels on two original DB instances are not the same
+        // counted fixture registration.
+        {
+            let (reg, owned) = db
+                .historical_fixture_registration(point, grant(&ledger))
+                .unwrap();
+            let (foreign_reg, foreign_owned) = other
+                .historical_fixture_registration(point, grant(&ledger))
+                .unwrap();
+            let (policy, source) = reg.slots().unwrap();
+            let (foreign_policy, foreign_source) = foreign_reg.slots().unwrap();
+            assert!(reg.attempt(&foreign_owned).is_err());
+            let attempt = reg.attempt(&owned).unwrap();
+            assert!(!attempt.matches_policy_slot(&foreign_policy));
+            assert!(!attempt.matches_source_slot(&foreign_source));
+            assert!(attempt.matches_policy_slot(&policy));
+            assert!(attempt.matches_source_slot(&source));
+            reg.settle(owned).unwrap();
+            foreign_reg.settle(foreign_owned).unwrap();
+        }
+        // Actual existing Core close shares the exact final transfer gate:
+        // the counted fixture child keeps the original lease alive.
+        let (reg, mut owned) = db
+            .historical_fixture_registration(point, grant(&ledger))
+            .unwrap();
+        let (_policy, _source) = reg.slots().unwrap();
+        let attempt = reg.attempt(&owned).unwrap();
+        let mut candidate = owned.try_retained_vector::<u8>(1).unwrap();
+        candidate.try_push(7).unwrap();
+        let prepared = attempt.prepare_diagnostic(candidate, &owned).unwrap();
+        assert_eq!(db.close().unwrap(), DrainObservation::DrainIncomplete);
+        assert_eq!(
+            prepared.finish(&mut owned).unwrap(),
+            HistoryFixtureDisposition::Refused
+        );
+        reg.settle(owned).unwrap();
         // Preserve exact original inert identity (not an active grant) while
         // closing the original and creating a new non-reusable lease.
         let old_identity = db.identity.project_same_instance();

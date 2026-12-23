@@ -1254,6 +1254,24 @@ impl<'s, 'b, 'a> ArchiveTypedFixture<'s, 'b, 'a> {
         }
         self.check(g, c)
     }
+    /// Compare the exact retained nonempty base-owner proof. A separately
+    /// qualified proof over identical bytes is not this fixture's base.
+    /// Genesis fixtures have no base proof and refuse this comparison.
+    pub fn check_exact_base(
+        &self,
+        base: &samueldb_checkpoint::MaterializedCutProof<'_, 'b, 'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<()> {
+        self.check(g, c)?;
+        if !self
+            .base
+            .is_some_and(|retained| core::ptr::eq(retained, base))
+        {
+            return Err(denied());
+        }
+        self.check(g, c)
+    }
     pub fn release_checked(self) -> Result<()> {
         self.semantic.release_checked()
     }
@@ -1400,6 +1418,15 @@ impl<'v, 's, 'b, 'a> ArchiveFixtureSelection<'v, 's, 'b, 'a> {
         c: &AtomicBool,
     ) -> Result<()> {
         self.fixture.check_exact_history(history, g, c)
+    }
+    /// Bind this selected cut to the same original retained nonempty base.
+    pub fn check_exact_base(
+        &self,
+        base: &samueldb_checkpoint::MaterializedCutProof<'_, 'b, 'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<()> {
+        self.fixture.check_exact_base(base, g, c)
     }
     pub fn cut(&self) -> ArchiveFixtureCut {
         self.cut

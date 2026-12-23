@@ -200,6 +200,12 @@ impl<'a> AttemptLineage<'a> {
         core::ptr::eq(self.ledger, grant.ledger) && grant.attempt_root == Some(self.root)
     }
 
+    /// Exact original attempt-root grant identity, not any descendant.
+    /// This does not attest that separately retained descendants have drained.
+    pub fn matches_root_grant(self, grant: &RequestGrant<'a>) -> bool {
+        self.matches_grant(grant) && grant.id == self.root
+    }
+
     pub fn matches_buffer<T>(self, buffer: &ChargedBuffer<'a, T>) -> bool {
         self.matches_grant(&buffer.ticket.grant)
     }
@@ -661,6 +667,23 @@ mod tests {
 mod attempt_tests {
     use super::*;
     use crate::Estimate;
+
+    #[test]
+    fn original_attempt_root_is_not_a_descendant() {
+        let bound = Quantities::ZERO.with(Dimension::RetainedBytes, 16);
+        let ledger = ResourceLedger::new(bound);
+        let mut parent = ledger.admit(Estimate::known(bound)).unwrap();
+        let (mut root, lineage) = parent.split_attempt(bound).unwrap();
+        let descendant = root.split(Quantities::ZERO).unwrap();
+        assert!(lineage.matches_grant(&descendant));
+        assert!(!lineage.matches_root_grant(&descendant));
+        assert!(lineage.matches_root_grant(&root));
+        assert!(!lineage.matches_root_grant(&parent));
+        descendant.release_checked().unwrap();
+        root.release_checked().unwrap();
+        parent.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
 
     #[test]
     fn unique_attempt_lineage_survives_descendants_but_not_siblings() {

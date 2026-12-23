@@ -605,6 +605,7 @@ impl<'b, 'a> HistoricalReadFixture<'b, 'a> {
         Ok(HistoricalPointFactFixture {
             original: self,
             kind,
+            origin: None,
         })
     }
 }
@@ -638,6 +639,7 @@ pub enum HistoryPointKind<'b> {
 pub struct HistoricalPointFactFixture<'b, 'a> {
     original: HistoricalReadFixture<'b, 'a>,
     kind: HistoryPointKind<'b>,
+    origin: Option<&'b HistoricalFixtureOrigin>,
 }
 #[cfg(feature = "history-point-fixture")]
 impl<'b, 'a> HistoricalPointFactFixture<'b, 'a> {
@@ -658,6 +660,21 @@ impl<'b, 'a> HistoricalPointFactFixture<'b, 'a> {
     ) -> crate::Result<()> {
         history_fixture_check(self.original.lineage, g, c)
     }
+    /// Attach one original fixture owner marker (the concrete owner keeps
+    /// its specific marker private). No marker qualifies provider authority.
+    pub fn bind_fixture_origin(
+        mut self,
+        origin: &'b HistoricalFixtureOrigin,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &std::sync::atomic::AtomicBool,
+    ) -> crate::Result<Self> {
+        self.check_original(g, c)?;
+        if self.origin.is_some() {
+            return Err(crate::error::denied());
+        }
+        self.origin = Some(origin);
+        Ok(self)
+    }
     /// Consume local typestate after ending directly borrowed fact views.
     /// Callers already owning original bytes may retain those independently.
     /// No provider open, source lease or external cleanup is certified.
@@ -670,6 +687,37 @@ impl<'b, 'a> HistoricalPointFactFixture<'b, 'a> {
         Ok(HistoricalFixtureCompletion { fact: self })
     }
 }
+/// Non-copyable, nonzero-sized local marker. Independent equal-valued
+/// instances never compare as the same original borrow. The concrete caller
+/// must retain its particular marker privately. This marker has no source,
+/// permission or native drain authority; any fixture may create its own.
+#[cfg(feature = "history-point-fixture")]
+pub struct HistoricalFixtureOrigin {
+    _identity: u8,
+}
+#[cfg(feature = "history-point-fixture")]
+impl HistoricalFixtureOrigin {
+    pub fn fixture_marker() -> Self {
+        Self { _identity: 1 }
+    }
+    pub fn check_completion<'a>(
+        &self,
+        completion: &HistoricalFixtureCompletion<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &std::sync::atomic::AtomicBool,
+    ) -> crate::Result<()> {
+        completion.fact.check_original(g, c)?;
+        if !completion
+            .fact
+            .origin
+            .is_some_and(|origin| core::ptr::eq(origin, self))
+        {
+            return Err(crate::error::denied());
+        }
+        Ok(())
+    }
+}
+
 /// Diagnostic completion only, not a HistoryDrainWitness or release witness.
 ///
 /// ```compile_fail
@@ -920,6 +968,105 @@ mod historical_fixture_tests {
         assert!(fact.finish(&mut other, &c).is_err());
         descriptor.release_checked().unwrap();
         other.release_checked().unwrap();
+        g.release_checked().unwrap();
+        parent.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+}
+
+#[cfg(all(test, feature = "history-point-fixture"))]
+mod historical_origin_tests {
+    use super::*;
+    use samueldb_resource::{Dimension, Estimate, Quantities, ResourceLedger};
+    use std::sync::atomic::AtomicBool;
+    #[test]
+    fn exact_marker_not_public_label_and_no_rebind() {
+        let q = Quantities::ZERO
+            .with(Dimension::MemoryBytes, 10000)
+            .with(Dimension::RetainedBytes, 10000)
+            .with(Dimension::InputBytes, 10000)
+            .with(Dimension::OutputBytes, 10000)
+            .with(Dimension::NestingDepth, 8)
+            .with(Dimension::WorkUnits, 100000);
+        let ledger = ResourceLedger::new(q);
+        let mut parent = ledger.admit(Estimate::known(q)).unwrap();
+        let (mut g, lineage) = parent.split_attempt(q).unwrap();
+        let c = AtomicBool::new(false);
+        let fields = [crate::D1cField {
+            id: 1u128.to_be_bytes(),
+            name: "id",
+            type_code: 1,
+            nullable: false,
+        }];
+        let desc = crate::encode_d1c_descriptor(
+            1,
+            "source",
+            crate::D1cDescriptorShape::Relation {
+                primary: fields[0].id,
+                fields: &fields,
+            },
+            &mut g,
+            &c,
+        )
+        .unwrap();
+        let key = &[3, 2, 1, 7];
+        let binding = HistoricalFixtureBinding {
+            store: [1; 16],
+            source_digest: [2; 32],
+            extent_digest: [3; 32],
+            base_frontier: 0,
+            commit: 2,
+            catalog_epoch: 1,
+        };
+        let object = 2u128.to_be_bytes();
+        macro_rules! build {
+            ($g:expr) => {{
+                HistoricalReadFixture::begin(
+                    binding,
+                    object,
+                    key,
+                    HistoryDescriptorInput {
+                        binding,
+                        object,
+                        created_at: 1,
+                        bytes: desc.as_slice(),
+                    },
+                    lineage,
+                    $g,
+                    &c,
+                )
+                .unwrap()
+                .observe(
+                    HistoryPointInput {
+                        binding,
+                        object,
+                        descriptor_created_at: 1,
+                        descriptor_bytes: desc.as_slice(),
+                        key,
+                        point: HistoryReportedPoint::Absent,
+                    },
+                    $g,
+                    &c,
+                )
+                .unwrap()
+            }};
+        }
+        let owner = HistoricalFixtureOrigin::fixture_marker();
+        let foreign = HistoricalFixtureOrigin::fixture_marker();
+        let unbound = build!(&mut g).finish(&mut g, &c).unwrap();
+        assert!(owner.check_completion(&unbound, &mut g, &c).is_err());
+        let fact = build!(&mut g)
+            .bind_fixture_origin(&owner, &mut g, &c)
+            .unwrap();
+        assert!(fact.bind_fixture_origin(&foreign, &mut g, &c).is_err());
+        let completion = build!(&mut g)
+            .bind_fixture_origin(&owner, &mut g, &c)
+            .unwrap()
+            .finish(&mut g, &c)
+            .unwrap();
+        assert!(foreign.check_completion(&completion, &mut g, &c).is_err());
+        owner.check_completion(&completion, &mut g, &c).unwrap();
+        desc.release_checked().unwrap();
         g.release_checked().unwrap();
         parent.release_checked().unwrap();
         assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);

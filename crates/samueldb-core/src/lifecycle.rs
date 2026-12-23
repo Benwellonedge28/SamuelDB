@@ -43,6 +43,8 @@ struct Child<'a> {
     id: ChildId,
     state: ChildState,
     grant: RequestGrant<'a>,
+    #[cfg(feature = "d1c-historical-release-fixture")]
+    history: Option<HistoryRecord>,
     #[cfg(feature = "q0-read-extension")]
     attempt: Option<Q0AttemptRecord<'a>>,
     #[cfg(feature = "q0-read-extension")]
@@ -142,6 +144,8 @@ impl<'a> Gate<'a> {
             id,
             state: ChildState::Pending,
             grant: hold,
+            #[cfg(feature = "d1c-historical-release-fixture")]
+            history: None,
             #[cfg(feature = "q0-read-extension")]
             attempt: None,
             #[cfg(feature = "q0-read-extension")]
@@ -210,6 +214,10 @@ impl<'a> Gate<'a> {
         let child = {
             let mut s = self.lock()?;
             Self::child(&s, id)?;
+            #[cfg(feature = "d1c-historical-release-fixture")]
+            if Self::child(&s, id)?.history.is_some() {
+                return Err(unavailable());
+            }
             #[cfg(feature = "q0-read-extension")]
             if Self::child(&s, id)?.attempt.is_some() {
                 // Losing a parent wrapper never proves attempt cleanup.
@@ -298,6 +306,10 @@ impl<'a> Gate<'a> {
     }
     pub(crate) fn active_children(&self) -> Result<bool> {
         Ok(self.lock()?.book.as_slice().iter().flatten().any(|c| {
+            #[cfg(feature = "d1c-historical-release-fixture")]
+            if c.history.is_some() {
+                return true;
+            }
             #[cfg(feature = "q0-read-extension")]
             if c.attempt.is_some() {
                 return true;
@@ -315,6 +327,15 @@ impl<'a> Gate<'a> {
                     .iter()
                     .flatten()
                     .any(|c| c.state != ChildState::Unresolved)
+                {
+                    return Err(unavailable());
+                }
+                #[cfg(feature = "d1c-historical-release-fixture")]
+                if s.book
+                    .as_slice()
+                    .iter()
+                    .flatten()
+                    .any(|c| c.history.is_some())
                 {
                     return Err(unavailable());
                 }
@@ -2832,5 +2853,508 @@ pub(crate) mod historical_release_fixture {
         assert!(gate.register(&mut grant).is_err());
         let _ = grant.release_checked();
         assert!(ledger.snapshot().is_err());
+    }
+}
+
+// Explicitly selected linked diagnostic fixture. These types cannot return an
+// ordinary row, qualify a historical source or mint an authentication proof.
+#[cfg(feature = "d1c-historical-release-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct HistoryFixturePoint<'r> {
+    pub store: [u8; 16],
+    pub source_digest: [u8; 32],
+    pub extent_digest: [u8; 32],
+    pub base_frontier: u64,
+    pub commit: u64,
+    pub catalog_epoch: u64,
+    pub object: [u8; 16],
+    pub key: &'r [u8],
+    pub projection: &'r [[u8; 16]],
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+enum HistoryPhase {
+    Registered,
+    Attempted,
+    Prepared,
+    Terminal,
+    Unresolved,
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+struct HistoryRecord {
+    phase: HistoryPhase,
+    slots: bool,
+    policy_revoked: bool,
+    source_invalid: bool,
+    cancelled: bool,
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+pub struct HistoricalFixtureRegistration<'p, 'a> {
+    gate: &'p Gate<'a>,
+    id: ChildId,
+    identity: crate::database_id::DurableIdentity<'p, 'a>,
+    scope: crate::context::DurableScope,
+    point: HistoryFixturePoint<'p>,
+    lineage: samueldb_resource::AttemptLineage<'a>,
+    pin: Option<RequestGrant<'a>>,
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+pub struct HistoryFixturePolicySlot<'s, 'p, 'a> {
+    registration: &'s HistoricalFixtureRegistration<'p, 'a>,
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+pub struct HistoryFixtureSourceSlot<'s, 'p, 'a> {
+    registration: &'s HistoricalFixtureRegistration<'p, 'a>,
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+pub struct HistoryFixtureAttempt<'s, 'p, 'a> {
+    registration: &'s HistoricalFixtureRegistration<'p, 'a>,
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+pub struct HistoryFixtureCancel<'s, 'p, 'a> {
+    registration: &'s HistoricalFixtureRegistration<'p, 'a>,
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl HistoryFixtureCancel<'_, '_, '_> {
+    pub fn cancel(&self) -> Result<()> {
+        self.registration.change(2)
+    }
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+pub struct HistoryFixturePrepared<'s, 'p, 'a> {
+    registration: &'s HistoricalFixtureRegistration<'p, 'a>,
+    custody: samueldb_resource::BufferCustody<'a>,
+    candidate: Option<ChargedBuffer<'a, Vec<u8>>>,
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum HistoryFixtureDisposition {
+    TransferredDiagnostic,
+    Refused,
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl<'a> Gate<'a> {
+    fn history<'s>(s: &'s mut State<'a>, id: ChildId) -> Result<&'s mut HistoryRecord> {
+        Self::child(s, id)?;
+        s.book.as_mut_slice()[id.slot]
+            .as_mut()
+            .and_then(|c| c.history.as_mut())
+            .ok_or_else(denied)
+    }
+    fn history_current(s: &State<'a>, id: ChildId) -> Result<()> {
+        let c = Self::child(s, id)?;
+        let h = c.history.as_ref().ok_or_else(denied)?;
+        if s.state != LifecycleState::Ready
+            || id.generation != s.generation
+            || c.state != ChildState::Active
+            || h.cancelled
+            || h.policy_revoked
+            || h.source_invalid
+            || matches!(h.phase, HistoryPhase::Terminal | HistoryPhase::Unresolved)
+        {
+            return Err(denied());
+        }
+        Ok(())
+    }
+    pub(crate) fn register_history_fixture<'p>(
+        &'p self,
+        identity: crate::database_id::DurableIdentity<'p, 'a>,
+        scope: crate::context::DurableScope,
+        point: HistoryFixturePoint<'p>,
+        mut parent: RequestGrant<'a>,
+    ) -> Result<(HistoricalFixtureRegistration<'p, 'a>, RequestGrant<'a>)> {
+        let input = u64::try_from(point.key.len())
+            .map_err(|_| overflow())?
+            .checked_add(
+                u64::try_from(point.projection.len())
+                    .map_err(|_| overflow())?
+                    .checked_mul(16)
+                    .ok_or_else(overflow)?,
+            )
+            .ok_or_else(overflow)?;
+        parent.check_input_bytes(input)?;
+        if point.store != identity.store_id().bytes()
+            || point.source_digest == [0; 32]
+            || point.extent_digest == [0; 32]
+            || point.base_frontier >= point.commit
+            || point.catalog_epoch > point.commit
+            || u128::from_be_bytes(point.object) < 2
+            || point.key.is_empty()
+            || point.projection.is_empty()
+        {
+            return Err(denied());
+        }
+        let id = self.reserve_child(&mut parent)?;
+        let prepared = (|| {
+            self.activate(id)?;
+            let (mut grant, lineage) = parent.split_attempt(parent.held())?;
+            let pin = grant.split(Quantities::ZERO.with(Dimension::RetainedBytes, 32))?;
+            let mut s = self.lock()?;
+            if s.state != LifecycleState::Ready || s.generation != id.generation {
+                return Err(unavailable());
+            }
+            Self::child(&s, id)?;
+            s.book.as_mut_slice()[id.slot]
+                .as_mut()
+                .ok_or_else(denied)?
+                .history = Some(HistoryRecord {
+                phase: HistoryPhase::Registered,
+                slots: false,
+                policy_revoked: false,
+                source_invalid: false,
+                cancelled: false,
+            });
+            Ok((grant, lineage, pin))
+        })();
+        let (grant, lineage, pin) = match prepared {
+            Ok(x) => x,
+            Err(e) => {
+                self.finish_child(id)?;
+                return Err(e);
+            }
+        };
+        if parent.release_checked().is_err() {
+            let mut grant = grant;
+            let mut pin = pin;
+            grant.retain_unresolved();
+            pin.retain_unresolved();
+            self.unresolved(id);
+            return Err(unavailable());
+        }
+        Ok((
+            HistoricalFixtureRegistration {
+                gate: self,
+                id,
+                identity,
+                scope,
+                point,
+                lineage,
+                pin: Some(pin),
+            },
+            grant,
+        ))
+    }
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl<'p, 'a> HistoricalFixtureRegistration<'p, 'a> {
+    pub fn slots(
+        &self,
+    ) -> Result<(
+        HistoryFixturePolicySlot<'_, 'p, 'a>,
+        HistoryFixtureSourceSlot<'_, 'p, 'a>,
+    )> {
+        let mut s = self.gate.lock()?;
+        Gate::history_current(&s, self.id)?;
+        let h = Gate::history(&mut s, self.id)?;
+        if h.slots || h.phase != HistoryPhase::Registered {
+            return Err(denied());
+        }
+        h.slots = true;
+        Ok((
+            HistoryFixturePolicySlot { registration: self },
+            HistoryFixtureSourceSlot { registration: self },
+        ))
+    }
+    pub fn attempt(&self, grant: &RequestGrant<'a>) -> Result<HistoryFixtureAttempt<'_, 'p, 'a>> {
+        if !self.lineage.matches_grant(grant) {
+            return Err(denied());
+        }
+        let mut s = self.gate.lock()?;
+        Gate::history_current(&s, self.id)?;
+        let h = Gate::history(&mut s, self.id)?;
+        if !h.slots || h.phase != HistoryPhase::Registered {
+            return Err(denied());
+        }
+        h.phase = HistoryPhase::Attempted;
+        Ok(HistoryFixtureAttempt { registration: self })
+    }
+    fn current(&self) -> Result<()> {
+        Gate::history_current(&*self.gate.lock()?, self.id)
+    }
+    fn change(&self, event: u8) -> Result<()> {
+        let mut s = self.gate.lock()?;
+        let h = Gate::history(&mut s, self.id)?;
+        match event {
+            0 => h.policy_revoked = true,
+            1 => h.source_invalid = true,
+            _ => h.cancelled = true,
+        }
+        Ok(())
+    }
+    fn unknown(&self) {
+        self.gate.unresolved(self.id);
+        if let Ok(mut s) = self.gate.lock() {
+            if let Ok(h) = Gate::history(&mut s, self.id) {
+                h.phase = HistoryPhase::Unresolved;
+            }
+        }
+    }
+    pub fn settle(mut self, grant: RequestGrant<'a>) -> Result<()> {
+        if !self.lineage.matches_root_grant(&grant) {
+            return Err(denied());
+        }
+        let known = {
+            let mut s = self.gate.lock()?;
+            let h = Gate::history(&mut s, self.id)?;
+            // Registered/Attempted with no prepared custody can explicitly
+            // drain as diagnostic refusal. Prepared requires its consuming finish.
+            !matches!(h.phase, HistoryPhase::Prepared | HistoryPhase::Unresolved)
+        };
+        if !known {
+            return Err(unavailable());
+        }
+        let pin = self.pin.take().ok_or_else(unavailable)?;
+        let pin_release = pin.release_checked();
+        let grant_release = grant.release_checked();
+        if pin_release.is_err() || grant_release.is_err() {
+            self.unknown();
+            return Err(unavailable());
+        }
+        // Keep the original history obligation counted until both owner
+        // charges settle. The outer durable provider's retirement cannot
+        // attest this fixture's unresolved accounting.
+        {
+            let mut s = self.gate.lock()?;
+            Gate::history(&mut s, self.id)?;
+            s.book.as_mut_slice()[self.id.slot]
+                .as_mut()
+                .ok_or_else(denied)?
+                .history = None;
+        }
+        self.gate.finish_child(self.id)
+    }
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl Drop for HistoricalFixtureRegistration<'_, '_> {
+    fn drop(&mut self) {
+        if let Some(mut pin) = self.pin.take() {
+            self.unknown();
+            pin.retain_unresolved();
+        }
+    }
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+macro_rules! history_slot_access {
+    () => {
+        pub fn identity(&self) -> &crate::database_id::DurableIdentity<'p, 'a> {
+            &self.registration.identity
+        }
+        pub fn scope(&self) -> crate::context::DurableScope {
+            self.registration.scope
+        }
+        pub fn point(&self) -> &HistoryFixturePoint<'p> {
+            &self.registration.point
+        }
+        pub fn validate_current(&self) -> Result<()> {
+            self.registration.current()
+        }
+    };
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl<'p, 'a> HistoryFixturePolicySlot<'_, 'p, 'a> {
+    history_slot_access!();
+    pub fn revoke(&self) -> Result<()> {
+        self.registration.change(0)
+    }
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl<'p, 'a> HistoryFixtureSourceSlot<'_, 'p, 'a> {
+    history_slot_access!();
+    pub fn invalidate(&self) -> Result<()> {
+        self.registration.change(1)
+    }
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl<'s, 'p, 'a> HistoryFixtureAttempt<'s, 'p, 'a> {
+    pub fn identity(&self) -> &crate::database_id::DurableIdentity<'p, 'a> {
+        &self.registration.identity
+    }
+    pub fn scope(&self) -> crate::context::DurableScope {
+        self.registration.scope
+    }
+    pub fn point(&self) -> &HistoryFixturePoint<'p> {
+        &self.registration.point
+    }
+    pub fn lineage(&self) -> samueldb_resource::AttemptLineage<'a> {
+        self.registration.lineage
+    }
+    pub fn validate_current(&self, grant: &RequestGrant<'a>) -> Result<()> {
+        if !self.lineage().matches_grant(grant) {
+            return Err(denied());
+        }
+        self.registration.current()
+    }
+    pub fn matches_policy_slot(&self, slot: &HistoryFixturePolicySlot<'_, 'p, 'a>) -> bool {
+        core::ptr::eq(self.registration, slot.registration)
+    }
+    pub fn matches_source_slot(&self, slot: &HistoryFixtureSourceSlot<'_, 'p, 'a>) -> bool {
+        core::ptr::eq(self.registration, slot.registration)
+    }
+    pub fn cancel(&self) -> Result<()> {
+        self.registration.change(2)
+    }
+    pub fn cancellation(&self) -> HistoryFixtureCancel<'s, 'p, 'a> {
+        HistoryFixtureCancel {
+            registration: self.registration,
+        }
+    }
+    pub fn prepare_diagnostic(
+        self,
+        candidate: ChargedBuffer<'a, Vec<u8>>,
+        grant: &RequestGrant<'a>,
+    ) -> Result<HistoryFixturePrepared<'s, 'p, 'a>> {
+        let checked = (|| {
+            self.validate_current(grant)?;
+            if !self.lineage().matches_buffer(&candidate) {
+                return Err(denied());
+            }
+            let r = self.registration;
+            let mut s = r.gate.lock()?;
+            Gate::history_current(&s, r.id)?;
+            let h = Gate::history(&mut s, r.id)?;
+            if h.phase != HistoryPhase::Attempted {
+                return Err(denied());
+            }
+            h.phase = HistoryPhase::Prepared;
+            Ok(())
+        })();
+        if let Err(e) = checked {
+            if candidate.release_checked().is_err() {
+                self.registration.unknown();
+                return Err(unavailable());
+            }
+            return Err(e);
+        }
+        Ok(HistoryFixturePrepared {
+            registration: self.registration,
+            custody: candidate.custody(),
+            candidate: Some(candidate),
+        })
+    }
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl<'a> HistoryFixturePrepared<'_, '_, 'a> {
+    pub fn finish(mut self, grant: &mut RequestGrant<'a>) -> Result<HistoryFixtureDisposition> {
+        let r = self.registration;
+        if !r.lineage.matches_grant(grant) || grant.consume_work(0).is_err() {
+            return Err(denied());
+        }
+        let candidate_matches = self
+            .candidate
+            .as_ref()
+            .is_some_and(|c| self.custody.matches(c) && r.lineage.matches_buffer(c));
+        let moved = {
+            let mut s = r.gate.lock()?;
+            let eligible = Gate::history_current(&s, r.id).is_ok() && candidate_matches;
+            let h = Gate::history(&mut s, r.id)?;
+            if h.phase != HistoryPhase::Prepared {
+                return Err(unavailable());
+            }
+            h.phase = HistoryPhase::Terminal;
+            if eligible {
+                self.candidate.take()
+            } else {
+                None
+            }
+        };
+        let accepted = moved.is_some();
+        let mut candidate = moved
+            .or_else(|| self.candidate.take())
+            .ok_or_else(unavailable)?;
+        if grant.consume_work(0).is_err() {
+            candidate.retain_unresolved();
+            r.unknown();
+            return Err(unavailable());
+        }
+        if candidate.release_checked().is_err() {
+            r.unknown();
+            return Err(unavailable());
+        }
+        Ok(if accepted {
+            HistoryFixtureDisposition::TransferredDiagnostic
+        } else {
+            HistoryFixtureDisposition::Refused
+        })
+    }
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl Drop for HistoryFixturePrepared<'_, '_, '_> {
+    fn drop(&mut self) {
+        if let Some(candidate) = &mut self.candidate {
+            self.registration.unknown();
+            candidate.retain_unresolved();
+        }
+    }
+}
+
+#[cfg(all(test, feature = "d1c-historical-release-fixture"))]
+#[test]
+fn linked_fixture_unknown_and_wrong_root_preserve_original_gate_debt() {
+    use crate::database_id::{DatabaseId, DurableIdentity, InstanceIdentity, StoreId};
+    use samueldb_registry::{LocalScope, Registry};
+    use samueldb_resource::{Estimate, ResourceLedger};
+    let bounds = Quantities::ZERO
+        .with(Dimension::MemoryBytes, 10000)
+        .with(Dimension::RetainedBytes, 10000)
+        .with(Dimension::InputBytes, 1000)
+        .with(Dimension::WorkUnits, 1000);
+    for wrong_root in [true, false] {
+        let owner = ResourceLedger::new(bounds);
+        let mut outer = owner.admit(Estimate::known(bounds)).unwrap();
+        let reg_bound = Quantities::ZERO
+            .with(
+                Dimension::MemoryBytes,
+                Registry::required_book_bytes(1).unwrap(),
+            )
+            .with(Dimension::WorkUnits, 1);
+        let registry = Registry::new(outer.split(reg_bound).unwrap(), 1).unwrap();
+        let gate = Gate::new(&mut outer, 1).unwrap();
+        // This low-level negative uses an inert synthetic identity only;
+        // original real adopted lease is tested separately in database.rs.
+        let view = registry.view().unwrap();
+        let identity = DurableIdentity::new(
+            InstanceIdentity::new(
+                &view,
+                DatabaseId::from_lease_sequence(1),
+                LocalScope::from_reviewed_label([1; 16]),
+            ),
+            StoreId::new([2; 16]).unwrap(),
+            [3; 32],
+            view.generation(),
+        );
+        let scope = crate::context::DurableScope::new([4; 16], [5; 16], 1).unwrap();
+        let point = HistoryFixturePoint {
+            store: [2; 16],
+            source_digest: [6; 32],
+            extent_digest: [7; 32],
+            base_frontier: 0,
+            commit: 4,
+            catalog_epoch: 3,
+            object: [8; 16],
+            key: b"k",
+            projection: &[[9; 16]],
+        };
+        let parent = outer.split(outer.held()).unwrap();
+        let (registration, mut grant) = gate
+            .register_history_fixture(identity, scope, point, parent)
+            .unwrap();
+        if wrong_root {
+            let child = grant.split(Quantities::ZERO).unwrap();
+            assert!(registration.settle(child).is_err());
+            let _ = grant.release_checked();
+        } else {
+            let (_policy, _source) = registration.slots().unwrap();
+            let attempt = registration.attempt(&grant).unwrap();
+            let mut candidate = grant.try_retained_vector::<u8>(1).unwrap();
+            candidate.try_push(3).unwrap();
+            let prepared = attempt.prepare_diagnostic(candidate, &grant).unwrap();
+            // Dropped prepared custody is never implicit drain.
+            drop(prepared);
+            assert!(registration.settle(grant).is_err());
+        }
+        assert_eq!(gate.state(), LifecycleState::Unavailable);
+        assert!(gate.active_children().unwrap());
+        assert!(gate.release_resolved_children().is_err());
+        assert!(owner.snapshot().is_err());
     }
 }
