@@ -248,3 +248,8 @@ Actual selected local evidence in separate register. No operational StorageNativ
 **REQ-804E670C120D40CDA797-R227-REOPEN-01.** Read-only ReopenedMaterialization port borrows selected manifest, all ordered required immutable bytes and active bytes with media and actual owner recheck. Open Rust trait implementation is untrusted and never proof of qualified provider, durable slot publication, or logical outcome. Consumers independently match exact complete bytes and preserve source borrow and fence; failures forbid readiness.
 
 **TEST-804E670C120D40CDA797-R227-REOPEN-01 (NotRun in design; verifies REQ-804E670C120D40CDA797-R227-REOPEN-01).** Real Native ReopenInspection implements port, full actual historical file readback, wrong order even with delegated real recheck, stale slot and media mismatch refused. Scoped runtime evidence archived separately.
+
+
+## Revision 239 — Exact retained-source archive observation
+
+Rev239 additive default-absent original retained Store.meta and selected CURRENT exact-byte observations on existing ReopenedMaterialization trait. None means unavailable, never constructed metadata, current authority or empty bootstrap. Actual concrete owner reinspection supplies exact retained bytes, not reconstructed selected descriptor; old implementations preserve existing behavior and cannot satisfy the new Backup observation with absent fields. No graph or write capability changes.

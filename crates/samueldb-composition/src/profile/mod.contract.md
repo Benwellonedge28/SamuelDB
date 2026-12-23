@@ -3,10 +3,10 @@ document_id: "SDB-DOC-065486E69A534985B72F"
 title: "Contract: crates/samueldb-composition/src/profile/mod.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 160
+revision: 5
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-composition/src/profile/mod.rs"
 contract_level: 4
 design_path: "crates/samueldb-composition/src/profile/mod.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/composition.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-065486E69A534985B72F-R153-01","REQ-065486E69A534985B72F-R153-02","REQ-065486E69A534985B72F-R160-01"]
-test_ids: ["TEST-065486E69A534985B72F-88F5CC3D8B","TEST-065486E69A534985B72F-EE18F1FF61","TEST-065486E69A534985B72F-R153-01","TEST-065486E69A534985B72F-R153-02","TEST-065486E69A534985B72F-R160-01"]
+requirement_ids: ["REQ-065486E69A534985B72F-R153-01","REQ-065486E69A534985B72F-R153-02","REQ-065486E69A534985B72F-R160-01","REQ-065486E69A534985B72F-R235-01"]
+test_ids: ["TEST-065486E69A534985B72F-88F5CC3D8B","TEST-065486E69A534985B72F-EE18F1FF61","TEST-065486E69A534985B72F-R153-01","TEST-065486E69A534985B72F-R153-02","TEST-065486E69A534985B72F-R160-01","TEST-065486E69A534985B72F-R235-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "8dec08276f40d4e128a33a4dd7c76750d8ac19b107ac63ede80fec74d9717aa5"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "09abdaa1a7575be45fefb7a8ddc105d8d4246b2b902522260e1764f045964e9a"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-065486E69A534985B72F-EE18F1FF61"],"verification":["TEST-065486E69A534985B72F-EE18F1FF61"]}}
-paired_requirement_tests: [{"requirement":"REQ-065486E69A534985B72F-R153-01","test":"TEST-065486E69A534985B72F-R153-01","status":"NotRun"},{"requirement":"REQ-065486E69A534985B72F-R153-02","test":"TEST-065486E69A534985B72F-R153-02","status":"NotRun"},{"requirement":"REQ-065486E69A534985B72F-R160-01","test":"TEST-065486E69A534985B72F-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-065486E69A534985B72F-R153-01","test":"TEST-065486E69A534985B72F-R153-01","status":"NotRun"},{"requirement":"REQ-065486E69A534985B72F-R153-02","test":"TEST-065486E69A534985B72F-R153-02","status":"NotRun"},{"requirement":"REQ-065486E69A534985B72F-R160-01","test":"TEST-065486E69A534985B72F-R160-01","status":"NotRun"},{"requirement":"REQ-065486E69A534985B72F-R235-01","test":"TEST-065486E69A534985B72F-R235-01","status":"NotRun"}]
 ---
 
 # Contract: crates/samueldb-composition/src/profile/mod.rs
@@ -219,3 +219,11 @@ Controlling design references: [negotiation.contract.md](negotiation.contract.md
 **TEST-065486E69A534985B72F-R160-01 (NotRun; verifies REQ-065486E69A534985B72F-R160-01).** Proposed NotRun: create mode-2 and mode-3 profile descriptors with equal display labels; their profile identities remain distinct and neither activates.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+## Revision 235 — Exact requested profile and config generation
+
+**REQ-065486E69A534985B72F-R235-01.** ProfileRequest contains exact existing Core durable request and config revision, not grants. Compare full descriptor/store/scope/version/ceiling/child capacity/profile/config generation during consume; no required capability reduction.
+
+**TEST-065486E69A534985B72F-R235-01 (NotRun; verifies REQ-065486E69A534985B72F-R235-01).** Changed config generation or unsupported requested profile fails before context delivery.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

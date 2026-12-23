@@ -288,3 +288,10 @@ Controlling design references: [sync.md](../../../docs/implementation/crates/syn
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered isolated synthetic reference
+
+**REQ-556C349EF477FFAFD386-R235-01.** Nonfinancial grow-only add-only exact original proof and same live stable field shape; checked sorted union count/nth with duplicate labels once, no mutable output list. No actual transport, storage mutation, durable receipt or deployment authority.
+
+**TEST-556C349EF477FFAFD386-R235-01 (NotRun in design; verifies REQ-556C349EF477FFAFD386-R235-01).** Exact selected graph and independent local positive and negative fixture controls; actual local runtime evidence separately recorded.

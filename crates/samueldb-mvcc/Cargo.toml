@@ -13,6 +13,7 @@ build = false
 path = "src/lib.rs"
 [features]
 default = []
+predicate-fence0-reference = ["dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
 mvcc-plan-v1 = ["dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
 g1-v = ["dep:samueldb-core", "samueldb-core/g1-v", "dep:samueldb-types", "samueldb-types/g1-v", "dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
 d1c-id1 = ["dep:samueldb-core", "samueldb-core/d1c-id1", "dep:samueldb-types", "samueldb-types/d1c-id1", "dep:samueldb-resource", "samueldb-resource/d1c-id1", "dep:samueldb-error", "samueldb-error/d1c-id1"]
@@ -23,3 +24,8 @@ samueldb-resource = { path = "../samueldb-resource", default-features = false, o
 samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }
 [lints]
 workspace = true
+
+[[test]]
+name = "serializable_predicate_fences"
+path = "../../tests/fault/serializable_predicate_fences.rs"
+required-features = ["predicate-fence0-reference"]

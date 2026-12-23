@@ -131,23 +131,6 @@ pub(crate) fn exact_quotient<'a>(
     }
     Ok(q)
 }
-pub(crate) fn div_small<'a>(
-    a: &BigInt<'_>,
-    divisor: u32,
-    g: &mut RequestGrant<'a>,
-) -> Result<(BigInt<'a>, u32)> {
-    if divisor == 0 {
-        return Err(precision::division_zero());
-    }
-    if a.is_zero() {
-        return Ok((BigInt::zero(), 0));
-    }
-    let mut out = limb::allocate(g, a.limbs().len())?;
-    precision::work(g, a.limbs().len())?;
-    out.as_mut_slice().copy_from_slice(a.limbs());
-    let remainder = limb::div_small(out.as_mut_slice(), divisor, g)?;
-    Ok((BigInt::from_private(a.sign(), out, g)?, remainder))
-}
 pub(crate) fn mul_small<'a>(
     a: &BigInt<'_>,
     factor: u32,

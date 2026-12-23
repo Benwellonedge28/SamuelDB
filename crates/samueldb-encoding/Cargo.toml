@@ -12,10 +12,14 @@ build = false
 [lib]
 path = "src/lib.rs"
 [features]
+archive-id1 = ["d1c-id1"]
 default = []
 d1c-id1 = ["dep:samueldb-types", "samueldb-types/d1c-id1", "dep:samueldb-numeric", "samueldb-numeric/d1c-id1", "dep:samueldb-resource", "samueldb-resource/d1c-id1", "dep:samueldb-platform", "samueldb-platform/d1c-id1", "dep:samueldb-error", "samueldb-error/d1c-id1", "dep:compute-sha256"]
 cv1-map-local1 = ["g1-v"]
 g1-v = ["dep:samueldb-types", "samueldb-types/g1-v", "dep:samueldb-numeric", "samueldb-numeric/g1-v", "dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-platform", "samueldb-platform/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
+cv1-hello-map0-reference = ["dep:samueldb-error","dep:samueldb-resource","samueldb-error/g1-v","samueldb-resource/g1-v"]
+ap1-s1-stored-digest=["dep:samueldb-resource","samueldb-resource/g1-v","dep:samueldb-error","samueldb-error/g1-v","dep:compute-sha256"]
+p1r1-frame-digest0=["dep:samueldb-resource","samueldb-resource/g1-v","dep:samueldb-error","samueldb-error/g1-v","dep:compute-sha256"]
 [dependencies]
 compute-sha256 = { version = "=0.0.4", default-features = false, optional = true }
 samueldb-types = { path = "../samueldb-types", default-features = false, optional = true }

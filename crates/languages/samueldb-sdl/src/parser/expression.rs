@@ -1,16 +1,46 @@
 //! Iterative charged predicate parser, lexical tag checks only.
+#[cfg(any(
+    feature = "sdl0-q0",
+    feature = "sdl-fmt1-q0-syntax",
+    feature = "sdl-k1-local",
+    feature = "sdl-v1-syntax",
+    feature = "sdl-sp1-syntax",
+    feature = "sdl-t1-syntax",
+    feature = "sdl-stream1-syntax",
+    feature = "sdl-ts1-syntax",
+    feature = "sdl-g1-syntax",
+    feature = "sdl-d1-syntax",
+    feature = "sdl-pol1-syntax",
+    feature = "sdl-w1-syntax"
+))]
 pub(super) fn signed_digits(s: &str) -> bool {
     let b = s.strip_prefix('-').unwrap_or(s);
     !b.is_empty() && b.bytes().all(|b| b.is_ascii_digit())
 }
 
-#[cfg(feature = "sdl0-q0")]
+#[cfg(any(
+    feature = "sdl0-q0",
+    feature = "sdl-fmt1-q0-syntax",
+    feature = "sdl-v1-syntax",
+    feature = "sdl-sp1-syntax",
+    feature = "sdl-t1-syntax",
+    feature = "sdl-stream1-syntax",
+    feature = "sdl-ts1-syntax",
+    feature = "sdl-g1-syntax",
+    feature = "sdl-d1-syntax",
+    feature = "sdl-pol1-syntax",
+    feature = "sdl-w1-syntax"
+))]
 mod relation {
     use super::super::{overflow, resource, Parser, Result};
     use crate::lexer::Kind;
-    use samueldb_language_api::{
-        Atom, AtomKind, Compare, Diagnostic, Expr, ExprKind, Name, SourceRange,
-    };
+    #[cfg(not(any(
+        feature = "sdl-g1-syntax",
+        feature = "sdl-d1-syntax",
+        feature = "sdl-pol1-syntax"
+    )))]
+    use samueldb_language_api::Name;
+    use samueldb_language_api::{Atom, AtomKind, Compare, Diagnostic, Expr, ExprKind, SourceRange};
     use samueldb_resource::ChargedBuffer;
     #[derive(Clone, Copy, Eq, PartialEq)]
     enum Op {
@@ -60,9 +90,24 @@ mod relation {
         }
     }
     impl<'s, 'g> Parser<'s, '_, 'g> {
-        fn atom(&mut self) -> Result<'s, Atom<'s>> {
+        pub(in crate::parser) fn atom(&mut self) -> Result<'s, Atom<'s>> {
             let t = self.token;
             let (kind, span, body) = match t.kind {
+                #[cfg(feature = "sdl-g1-syntax")]
+                Kind::Identifier(_) => {
+                    let f = self.graph_field()?;
+                    (AtomKind::GraphField(f), f.span, None)
+                }
+                #[cfg(feature = "sdl-d1-syntax")]
+                Kind::Identifier(_) => {
+                    let f = self.document_path()?;
+                    (AtomKind::DocumentPath(f), f.span, None)
+                }
+                #[cfg(not(any(
+                    feature = "sdl-g1-syntax",
+                    feature = "sdl-d1-syntax",
+                    feature = "sdl-pol1-syntax"
+                )))]
                 Kind::Identifier(quoted) => {
                     self.advance()?;
                     (
@@ -73,6 +118,11 @@ mod relation {
                         t.span,
                         None,
                     )
+                }
+                #[cfg(feature = "sdl-pol1-syntax")]
+                Kind::ProfileKeyword => {
+                    let f = self.context_ref()?;
+                    (AtomKind::Context(f), f.span, None)
                 }
                 Kind::Parameter => {
                     self.advance()?;
@@ -127,6 +177,28 @@ mod relation {
             Ok(Atom { kind, span, body })
         }
         fn leaf(&mut self, i: usize) -> Result<'s, Expr<'s>> {
+            #[cfg(feature = "sdl-pol1-syntax")]
+            {
+                let exists = self.keyword_is("EXISTS")?;
+                if exists || self.keyword_is("IS_NULL")? {
+                    let start = self.advance()?.span;
+                    self.expect(Kind::Open)?;
+                    let a = self.atom()?;
+                    if exists && !matches!(a.kind, AtomKind::Context(_)) {
+                        return Err(self.syntax());
+                    }
+                    let end = self.expect(Kind::Close)?.span;
+                    return Ok(Expr {
+                        kind: if exists {
+                            ExprKind::Exists(a)
+                        } else {
+                            ExprKind::IsNull(a, false)
+                        },
+                        span: start.through(end).ok_or_else(|| self.syntax())?,
+                        first: i,
+                    });
+                }
+            }
             let a = self.atom()?;
             let compare = match self.token.kind {
                 Kind::Eq => Some(Compare::Eq),
@@ -141,11 +213,32 @@ mod relation {
                 self.advance()?;
                 let b = self.atom()?;
                 (ExprKind::Compare(op, a, b), b.span)
-            } else if self.take(Kind::Is)?.is_some() {
+            } else if !cfg!(feature = "sdl-pol1-syntax") && self.take(Kind::Is)?.is_some() {
                 let neg = self.take(Kind::Not)?.is_some();
+                #[cfg(any(feature = "sdl-g1-syntax", feature = "sdl-d1-syntax"))]
+                if self.keyword_is("MISSING")? {
+                    let end = self.keyword("MISSING")?;
+                    #[cfg(feature = "sdl-g1-syntax")]
+                    if !matches!(a.kind, AtomKind::GraphField(_)) {
+                        return Err(self.syntax());
+                    }
+                    #[cfg(feature = "sdl-d1-syntax")]
+                    if !matches!(a.kind, AtomKind::DocumentPath(_)) {
+                        return Err(self.syntax());
+                    }
+                    return Ok(Expr {
+                        kind: ExprKind::IsMissing(a, neg),
+                        span: a.span.through(end).ok_or_else(|| self.syntax())?,
+                        first: i,
+                    });
+                }
                 let end = self.expect(Kind::Null)?.span;
                 (ExprKind::IsNull(a, neg), end)
             } else {
+                #[cfg(feature = "sdl-pol1-syntax")]
+                if !matches!(a.kind, AtomKind::True | AtomKind::False) {
+                    return Err(self.syntax());
+                }
                 (ExprKind::Bool(a), a.span)
             };
             Ok(Expr {
@@ -197,6 +290,22 @@ mod relation {
             out: &mut ChargedBuffer<'g, Vec<Expr<'s>>>,
             count: u64,
         ) -> Result<'s, ()> {
+            self.predicate_mode(out, count, false)
+        }
+        #[cfg(any(feature = "sdl-sp1-syntax", feature = "sdl-w1-syntax"))]
+        pub(in crate::parser) fn predicate_until_close(
+            &mut self,
+            out: &mut ChargedBuffer<'g, Vec<Expr<'s>>>,
+            count: u64,
+        ) -> Result<'s, ()> {
+            self.predicate_mode(out, count, true)
+        }
+        fn predicate_mode(
+            &mut self,
+            out: &mut ChargedBuffer<'g, Vec<Expr<'s>>>,
+            count: u64,
+            until_close: bool,
+        ) -> Result<'s, ()> {
             let mut ops = self
                 .grant
                 .try_retained_vector::<Pending<'s>>(count)
@@ -206,6 +315,7 @@ mod relation {
                 .try_retained_vector::<Node>(count)
                 .map_err(resource)?;
             let mut atom = true;
+            let mut open_depth = 0u64;
             loop {
                 if atom {
                     self.depth(
@@ -221,6 +331,7 @@ mod relation {
                         })
                         .map_err(resource)?
                     } else if let Some(t) = self.take(Kind::Open)? {
+                        open_depth = open_depth.checked_add(1).ok_or_else(overflow)?;
                         ops.try_push(Pending {
                             op: Op::Open,
                             span: t.span,
@@ -247,6 +358,9 @@ mod relation {
                         .map_err(resource)?;
                     atom = true;
                 } else if self.at(Kind::Close) {
+                    if until_close && open_depth == 0 {
+                        break;
+                    }
                     let mut opening = None;
                     while let Some(p) = pop(&mut ops) {
                         if p.op == Op::Open {
@@ -256,6 +370,7 @@ mod relation {
                         self.reduce(p, &mut nodes, out)?
                     }
                     let opening = opening.ok_or_else(|| self.syntax())?;
+                    open_depth = open_depth.checked_sub(1).ok_or_else(|| self.syntax())?;
                     let end = self.advance()?.span;
                     let index = nodes.as_slice().last().ok_or_else(|| self.syntax())?.index;
                     out.as_mut_slice()[index].span =

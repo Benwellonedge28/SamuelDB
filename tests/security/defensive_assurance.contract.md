@@ -3,10 +3,10 @@ document_id: "SDB-DOC-1C6F20C23E0F8A3692A5"
 title: "Rust contract: tests/security/defensive_assurance.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 8
+package_revision: 233
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "tests/security/defensive_assurance.rs"
 contract_level: 5
 design_path: "tests/security/defensive_assurance.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1C6F20C23E0F8A3692A5-813FFB0E44","REQ-1C6F20C23E0F8A3692A5-6D2BA34116","REQ-1C6F20C23E0F8A3692A5-R154-01","REQ-1C6F20C23E0F8A3692A5-R154-02","REQ-1C6F20C23E0F8A3692A5-R163-01","REQ-1C6F20C23E0F8A3692A5-R193-01","REQ-1C6F20C23E0F8A3692A5-R196-01","REQ-1C6F20C23E0F8A3692A5-R197-01"]
-test_ids: ["TEST-1C6F20C23E0F8A3692A5-A2E94225D0","TEST-1C6F20C23E0F8A3692A5-E2DCB101A1","TEST-1C6F20C23E0F8A3692A5-73CFC5ACB1","TEST-1C6F20C23E0F8A3692A5-R154-01","TEST-1C6F20C23E0F8A3692A5-R154-02","TEST-1C6F20C23E0F8A3692A5-R163-01","TEST-1C6F20C23E0F8A3692A5-R193-01","TEST-1C6F20C23E0F8A3692A5-R196-01","TEST-1C6F20C23E0F8A3692A5-R197-01"]
+requirement_ids: ["REQ-1C6F20C23E0F8A3692A5-813FFB0E44","REQ-1C6F20C23E0F8A3692A5-6D2BA34116","REQ-1C6F20C23E0F8A3692A5-R154-01","REQ-1C6F20C23E0F8A3692A5-R154-02","REQ-1C6F20C23E0F8A3692A5-R163-01","REQ-1C6F20C23E0F8A3692A5-R193-01","REQ-1C6F20C23E0F8A3692A5-R196-01","REQ-1C6F20C23E0F8A3692A5-R197-01","REQ-1C6F20C23E0F8A3692A5-R233-01"]
+test_ids: ["TEST-1C6F20C23E0F8A3692A5-A2E94225D0","TEST-1C6F20C23E0F8A3692A5-E2DCB101A1","TEST-1C6F20C23E0F8A3692A5-73CFC5ACB1","TEST-1C6F20C23E0F8A3692A5-R154-01","TEST-1C6F20C23E0F8A3692A5-R154-02","TEST-1C6F20C23E0F8A3692A5-R163-01","TEST-1C6F20C23E0F8A3692A5-R193-01","TEST-1C6F20C23E0F8A3692A5-R196-01","TEST-1C6F20C23E0F8A3692A5-R197-01","TEST-1C6F20C23E0F8A3692A5-R233-01"]
 referenced_requirement_ids: ["F02","F21","F53","F56","F82","P099"]
 prior_document_sha256: "81946bc8563cf34ff6f95af3de4605606cc12d55b0ed504d76fd3d80f589544d"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f90effa1a6871adb3e495aa151267ee878ddc13f1d5aec1d1f91c953c97167cf"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-1C6F20C23E0F8A3692A5-813FFB0E44","REQ-1C6F20C23E0F8A3692A5-6D2BA34116"],"dependency":["TEST-1C6F20C23E0F8A3692A5-73CFC5ACB1"],"verification":["TEST-1C6F20C23E0F8A3692A5-73CFC5ACB1"]}}
-paired_requirement_tests: [{"requirement":"REQ-1C6F20C23E0F8A3692A5-R154-01","test":"TEST-1C6F20C23E0F8A3692A5-R154-01","status":"NotRun"},{"requirement":"REQ-1C6F20C23E0F8A3692A5-R154-02","test":"TEST-1C6F20C23E0F8A3692A5-R154-02","status":"NotRun"},{"requirement":"REQ-1C6F20C23E0F8A3692A5-R163-01","test":"TEST-1C6F20C23E0F8A3692A5-R163-01","status":"NotRun"},{"requirement":"REQ-1C6F20C23E0F8A3692A5-R193-01","test":"TEST-1C6F20C23E0F8A3692A5-R193-01","status":"NotRun"},{"requirement":"REQ-1C6F20C23E0F8A3692A5-R196-01","test":"TEST-1C6F20C23E0F8A3692A5-R196-01","status":"NotRun"},{"requirement":"REQ-1C6F20C23E0F8A3692A5-R197-01","test":"TEST-1C6F20C23E0F8A3692A5-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1C6F20C23E0F8A3692A5-R154-01","test":"TEST-1C6F20C23E0F8A3692A5-R154-01","status":"NotRun"},{"requirement":"REQ-1C6F20C23E0F8A3692A5-R154-02","test":"TEST-1C6F20C23E0F8A3692A5-R154-02","status":"NotRun"},{"requirement":"REQ-1C6F20C23E0F8A3692A5-R163-01","test":"TEST-1C6F20C23E0F8A3692A5-R163-01","status":"NotRun"},{"requirement":"REQ-1C6F20C23E0F8A3692A5-R193-01","test":"TEST-1C6F20C23E0F8A3692A5-R193-01","status":"NotRun"},{"requirement":"REQ-1C6F20C23E0F8A3692A5-R196-01","test":"TEST-1C6F20C23E0F8A3692A5-R196-01","status":"NotRun"},{"requirement":"REQ-1C6F20C23E0F8A3692A5-R197-01","test":"TEST-1C6F20C23E0F8A3692A5-R197-01","status":"NotRun"},{"requirement":"REQ-1C6F20C23E0F8A3692A5-R233-01","test":"TEST-1C6F20C23E0F8A3692A5-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified artifact/dependency attestation and isolated assurance harness."}
 r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"cryptographic attestation, actual locked graph and provider assurance remain held."}
 approved_design_scopes: ["VERIFY-DEFENSIVE_ASSURANCE: D4 scoped; runtime NotRun"]
@@ -301,3 +301,11 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 233 — Approved private EXT0 defensive descriptor attachment
+
+**REQ-1C6F20C23E0F8A3692A5-R233-01.** Exact existing test path is a private manifest child only in selected EXT0 unit. Test positive matching inert descriptor, lengths and effect/version boundary; not production defense/security claim.
+
+**TEST-1C6F20C23E0F8A3692A5-R233-01 (NotRun; verifies REQ-1C6F20C23E0F8A3692A5-R233-01).** Matching 1/1 shape accepted; declared4/actual3 invalid; effectful and version mismatch before budgets/graph. Exact selected test-only path; no external provider.
+
+Prior approved design body preserved. Local selected test evidence is tracked separately from design traceability; no production profile, registry, deployment or repository build activation follows.

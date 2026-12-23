@@ -277,3 +277,10 @@ Controlling design references: [query.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev236 — exact selected fixture source
+
+**REQ-EF880E4DD39FBB7F6C46-R236-01.** Compile-only finite synthetic OPT1 role facade over complete typed descriptors; no live optimizer or provider. Existing actual provider, authorization and release scopes held independently.
+
+**TEST-EF880E4DD39FBB7F6C46-R236-01 (NotRun in design; verifies REQ-EF880E4DD39FBB7F6C46-R236-01).** Selected local graph and complete positive/negative fixture controls with native work/resource evidence separately recorded; no hosted or live runtime qualification.

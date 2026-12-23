@@ -3,8 +3,8 @@ document_id: "SDB-DOC-680300A1F458C2955364"
 title: "Rust contract: apps/samueldb-server/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "apps/samueldb-server/src/main.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/server.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-680300A1F458C2955364-813FFB0E44","REQ-680300A1F458C2955364-6D2BA34116","REQ-680300A1F458C2955364-R154-01","REQ-680300A1F458C2955364-R154-02","REQ-680300A1F458C2955364-R193-01","REQ-680300A1F458C2955364-R196-01","REQ-680300A1F458C2955364-R197-01"]
-test_ids: ["TEST-680300A1F458C2955364-A2E94225D0","TEST-680300A1F458C2955364-8B424E012D","TEST-680300A1F458C2955364-462CB555EF","TEST-680300A1F458C2955364-R154-01","TEST-680300A1F458C2955364-R154-02","TEST-680300A1F458C2955364-R193-01","TEST-680300A1F458C2955364-R196-01","TEST-680300A1F458C2955364-R197-01"]
+requirement_ids: ["REQ-680300A1F458C2955364-813FFB0E44","REQ-680300A1F458C2955364-6D2BA34116","REQ-680300A1F458C2955364-R154-01","REQ-680300A1F458C2955364-R154-02","REQ-680300A1F458C2955364-R193-01","REQ-680300A1F458C2955364-R196-01","REQ-680300A1F458C2955364-R197-01","REQ-680300A1F458C2955364-R237-01"]
+test_ids: ["TEST-680300A1F458C2955364-A2E94225D0","TEST-680300A1F458C2955364-8B424E012D","TEST-680300A1F458C2955364-462CB555EF","TEST-680300A1F458C2955364-R154-01","TEST-680300A1F458C2955364-R154-02","TEST-680300A1F458C2955364-R193-01","TEST-680300A1F458C2955364-R196-01","TEST-680300A1F458C2955364-R197-01","TEST-680300A1F458C2955364-R237-01"]
 referenced_requirement_ids: ["F01","F24","F26","P099"]
 prior_document_sha256: "3b2c838e27cac7125703c15066290fbf7939d62f4efa22b3f24ce6656206acca"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "81a2ee70f4f834fc40b9abee6cbed432e3cbdb5e6a0360a2f2f44f1e25efd535"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-680300A1F458C2955364-813FFB0E44","REQ-680300A1F458C2955364-6D2BA34116"],"dependency":["TEST-680300A1F458C2955364-462CB555EF"],"verification":["TEST-680300A1F458C2955364-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-680300A1F458C2955364-R154-01","test":"TEST-680300A1F458C2955364-R154-01","status":"NotRun"},{"requirement":"REQ-680300A1F458C2955364-R154-02","test":"TEST-680300A1F458C2955364-R154-02","status":"NotRun"},{"requirement":"REQ-680300A1F458C2955364-R193-01","test":"TEST-680300A1F458C2955364-R193-01","status":"NotRun"},{"requirement":"REQ-680300A1F458C2955364-R196-01","test":"TEST-680300A1F458C2955364-R196-01","status":"NotRun"},{"requirement":"REQ-680300A1F458C2955364-R197-01","test":"TEST-680300A1F458C2955364-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-680300A1F458C2955364-R154-01","test":"TEST-680300A1F458C2955364-R154-01","status":"NotRun"},{"requirement":"REQ-680300A1F458C2955364-R154-02","test":"TEST-680300A1F458C2955364-R154-02","status":"NotRun"},{"requirement":"REQ-680300A1F458C2955364-R193-01","test":"TEST-680300A1F458C2955364-R193-01","status":"NotRun"},{"requirement":"REQ-680300A1F458C2955364-R196-01","test":"TEST-680300A1F458C2955364-R196-01","status":"NotRun"},{"requirement":"REQ-680300A1F458C2955364-R197-01","test":"TEST-680300A1F458C2955364-R197-01","status":"NotRun"},{"requirement":"REQ-680300A1F458C2955364-R237-01","test":"TEST-680300A1F458C2955364-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact qualified startup provider/endpoint bundle and cleanup completion contract remain to be selected."}
 r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun."}
 approved_design_scopes: ["SERVER-LOCAL1: D4 scoped; runtime NotRun"]
@@ -284,3 +284,12 @@ Controlling design references: [server.md](../../../docs/implementation/crates/s
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Approved minimal local fixture host graph and selected implementation
+
+Native --local-reference input only, reject other argv before owner allocation; actual approved Core/Registry/Platform/StorageApi/Memory/Transaction factory; typed create service_fixture and put key7 wide integer 9007199254740993, original volatile F1/F2, genuine LocalService start/read/End/close, authorized key8 absence, known retired owner only emits static completion; checked stdout write/flush, no provider fallback or server socket.
+
+**REQ-680300A1F458C2955364-R237-01.** Preserve exact owner-approved local fixture scope, first-party host-only dependency correction, and fail-closed runtime boundary.
+
+**TEST-680300A1F458C2955364-R237-01 (NotRun contract register; verifies REQ-680300A1F458C2955364-R237-01).** Independently reproduce the exact native selected fixture and graph checks; local evidence is recorded separately. No production or hosted activation follows.

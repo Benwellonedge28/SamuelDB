@@ -298,3 +298,10 @@ Controlling design references: [stream.md](../../../docs/implementation/crates/s
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered isolated synthetic reference
+
+**REQ-5487496C662FAE375A35-R235-01.** Default-off exact STREAM1-STEP0 facade and two registered private unit children; no actual session or source. No actual transport, storage mutation, durable receipt or deployment authority.
+
+**TEST-5487496C662FAE375A35-R235-01 (NotRun in design; verifies REQ-5487496C662FAE375A35-R235-01).** Exact selected graph and independent local positive and negative fixture controls; actual local runtime evidence separately recorded.

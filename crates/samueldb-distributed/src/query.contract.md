@@ -292,3 +292,10 @@ Controlling design references: [distributed.md](../../../docs/implementation/cra
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered isolated synthetic reference source
+
+**REQ-1F2B23C0EB2A8C2142E5-R235-01.** Exact complete sorted unique coherent cut expected and observed tuples, ordered merge, missing incomplete or changed cut gap; no user results. No live consensus, durable transaction, routing, network or production capability follows.
+
+**TEST-1F2B23C0EB2A8C2142E5-R235-01 (NotRun in design; verifies REQ-1F2B23C0EB2A8C2142E5-R235-01).** Exact selected graph and bounded independent local fixture outcomes and refusal controls; actual execution evidence retained separately.

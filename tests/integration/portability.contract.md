@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E00A3CF6FC7656B5456D"
 title: "Rust contract: tests/integration/portability.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 197
+revision: 9
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/portability.rs"
@@ -314,3 +314,8 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 — Selected private unit attachment
+
+Exact independent documentary 627-byte AP1-S1 manifest and stored companion fixture, wrong scope/digest, missing/incomplete source and denied context refuse. Selected private AP1-S1 child only, not same-version independent decoder. Actual local test and selected unit source evidence recorded separately.

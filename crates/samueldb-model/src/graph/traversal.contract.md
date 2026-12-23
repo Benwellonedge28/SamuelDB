@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A6B3C9B519B3079D835A"
 title: "Rust contract: crates/samueldb-model/src/graph/traversal.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/graph/traversal.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A6B3C9B519B3079D835A-F7DBDA700C","REQ-A6B3C9B519B3079D835A-DBDCF8E3CB","REQ-A6B3C9B519B3079D835A-R152-01","REQ-A6B3C9B519B3079D835A-R152-02","REQ-A6B3C9B519B3079D835A-R165-01","REQ-A6B3C9B519B3079D835A-R193-01","REQ-A6B3C9B519B3079D835A-R195-01","REQ-A6B3C9B519B3079D835A-R196-01","REQ-A6B3C9B519B3079D835A-R196-02"]
-test_ids: ["TEST-A6B3C9B519B3079D835A-14F7D18269","TEST-A6B3C9B519B3079D835A-DC9504B2F7","TEST-A6B3C9B519B3079D835A-B42D054B72","TEST-A6B3C9B519B3079D835A-R152-01","TEST-A6B3C9B519B3079D835A-R152-02","TEST-A6B3C9B519B3079D835A-R165-01","TEST-A6B3C9B519B3079D835A-R193-01","TEST-A6B3C9B519B3079D835A-R195-01","TEST-A6B3C9B519B3079D835A-R196-01","TEST-A6B3C9B519B3079D835A-R196-02"]
+requirement_ids: ["REQ-A6B3C9B519B3079D835A-F7DBDA700C","REQ-A6B3C9B519B3079D835A-DBDCF8E3CB","REQ-A6B3C9B519B3079D835A-R152-01","REQ-A6B3C9B519B3079D835A-R152-02","REQ-A6B3C9B519B3079D835A-R165-01","REQ-A6B3C9B519B3079D835A-R193-01","REQ-A6B3C9B519B3079D835A-R195-01","REQ-A6B3C9B519B3079D835A-R196-01","REQ-A6B3C9B519B3079D835A-R196-02","REQ-A6B3C9B519B3079D835A-R234-01"]
+test_ids: ["TEST-A6B3C9B519B3079D835A-14F7D18269","TEST-A6B3C9B519B3079D835A-DC9504B2F7","TEST-A6B3C9B519B3079D835A-B42D054B72","TEST-A6B3C9B519B3079D835A-R152-01","TEST-A6B3C9B519B3079D835A-R152-02","TEST-A6B3C9B519B3079D835A-R165-01","TEST-A6B3C9B519B3079D835A-R193-01","TEST-A6B3C9B519B3079D835A-R195-01","TEST-A6B3C9B519B3079D835A-R196-01","TEST-A6B3C9B519B3079D835A-R196-02","TEST-A6B3C9B519B3079D835A-R234-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P034","P057","P099"]
 prior_document_sha256: "88b90b7c934725d1379c67f4c9de8e5f23efe38786eb03c68d40589a8081c9ba"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a0ab330494bf9abb5607dd001e7dad721105c907041ac8e926468230997de0d4"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-A6B3C9B519B3079D835A-F7DBDA700C","REQ-A6B3C9B519B3079D835A-DBDCF8E3CB"],"dependency":["TEST-A6B3C9B519B3079D835A-B42D054B72"],"verification":["TEST-A6B3C9B519B3079D835A-B42D054B72"]}}
-paired_requirement_tests: [{"requirement":"REQ-A6B3C9B519B3079D835A-R152-01","test":"TEST-A6B3C9B519B3079D835A-R152-01","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R152-02","test":"TEST-A6B3C9B519B3079D835A-R152-02","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R165-01","test":"TEST-A6B3C9B519B3079D835A-R165-01","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R193-01","test":"TEST-A6B3C9B519B3079D835A-R193-01","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R195-01","test":"TEST-A6B3C9B519B3079D835A-R195-01","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R196-01","test":"TEST-A6B3C9B519B3079D835A-R196-01","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R196-02","test":"TEST-A6B3C9B519B3079D835A-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A6B3C9B519B3079D835A-R152-01","test":"TEST-A6B3C9B519B3079D835A-R152-01","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R152-02","test":"TEST-A6B3C9B519B3079D835A-R152-02","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R165-01","test":"TEST-A6B3C9B519B3079D835A-R165-01","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R193-01","test":"TEST-A6B3C9B519B3079D835A-R193-01","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R195-01","test":"TEST-A6B3C9B519B3079D835A-R195-01","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R196-01","test":"TEST-A6B3C9B519B3079D835A-R196-01","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R196-02","test":"TEST-A6B3C9B519B3079D835A-R196-02","status":"NotRun"},{"requirement":"REQ-A6B3C9B519B3079D835A-R234-01","test":"TEST-A6B3C9B519B3079D835A-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Admitted traversal termination/deduplication and exact graph-view profile"}
 r195_review: {"disposition":"Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification","remaining_gate":"Explicit approval of exact MODEL-GRAPH1-path-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
 r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
@@ -319,3 +319,16 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R234 isolated pure Model source candidate
+
+**REQ-A6B3C9B519B3079D835A-R234-01.** Iterative deterministic directed simple path DFS with sorted edge/endpoint order, checked finite depth from actual fixture cardinality, count then prepaid exact path collection; cancellation and failure settle staging, never partial path list. Resource custody stays original through existing Core reexports; no direct Numeric/Resource, live provider, public data release or new default feature. Candidate root/manifest changes are isolated verification evidence, not active source handoff. Earlier scope exclusions remain unchanged.
+
+**TEST-A6B3C9B519B3079D835A-R234-01 (NotRun in documentary register; separate actual external host fixture evidence).** Actual three edge sequences and 399 bounded-work trials, verify all unsuccessful trials return refusal and successful ones whole list; original ledger settles. External host supplies exact owner Resource and typed value constructors without adding Model dev/normal dependency. Private unit child attachment remains separately held where its owner fixture cannot be supplied within the selected unchanged graph.
+
+
+## Revision 237 — approved fixture-only graph correction
+
+Attach exactly existing tests/integration/document_graph_authority.rs only as private cfg(test) child under model-graph1-path-pure + explicit model-fixture-verification; ordinary graph and public exports unchanged.
+
+The explicit owner-approved verification graph is separate from ordinary and default selections. Local execution evidence remains separate from release qualification (NotRun). No live authority, unsupported scope or new production capability.

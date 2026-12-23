@@ -13,8 +13,10 @@ build = false
 path = "src/lib.rs"
 [features]
 default = []
+plat0-qualified-metadata = []
 g1-v = ["dep:samueldb-error", "samueldb-error/g1-v", "dep:samueldb-resource", "samueldb-resource/g1-v"]
 d1c-id1 = ["dep:samueldb-error", "samueldb-error/d1c-id1", "dep:samueldb-resource", "samueldb-resource/d1c-id1"]
+d1c-process-crash-verify = ["d1c-id1"]
 [dependencies]
 samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }
 samueldb-resource = { path = "../samueldb-resource", default-features = false, optional = true }

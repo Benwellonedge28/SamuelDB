@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2EC7701570BB14FB5957"
 title: "Rust contract: crates/samueldb-migration/src/compatibility.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-migration/src/compatibility.rs"
@@ -276,3 +276,10 @@ Controlling design references: [migration.md](../../../docs/implementation/crate
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Scoped synthetic implementation
+
+**REQ-2EC7701570BB14FB5957-R234-FIXTURE-01.** Exact independently supplied complete fixture/target schema scope, nonzero ordered inventories with distinct stable field identities and nullable i128 only; no implicit target type or schema change. Existing broader roles remain held; no repository Cargo/lock activation, actual effect, graph expansion, or release.
+
+**TEST-2EC7701570BB14FB5957-R234-FIXTURE-01 (NotRun in design; verifies REQ-2EC7701570BB14FB5957-R234-FIXTURE-01).** Execute the exact previously approved private owner fixture acceptance in isolated selected graph, exercising positive complete scope, mismatch, cancellation/resource and cleanup where applicable. Measured compiler and runtime evidence is archived separately, not inferred from this design.

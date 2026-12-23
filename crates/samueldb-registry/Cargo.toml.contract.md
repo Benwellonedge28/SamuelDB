@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3D396D0CE541A54F3B47"
 title: "Build contract: crates/samueldb-registry/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 223
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-registry/Cargo.toml"
@@ -208,3 +208,8 @@ Design only: no source, build, deployment or runtime authority. Preserve previou
 **REQ-3D396D0CE541A54F3B47-R223-01.** Select d1c-id1 explicitly default-off with exact normal Error/Resource edges and matching d1c-id1 features only. D1C and G1-V mixed selection refuses; no added package, edge, target or runtime discovery.
 
 **TEST-3D396D0CE541A54F3B47-R223-01 (verifies REQ-3D396D0CE541A54F3B47-R223-01).** Check locked native d1c-id1, g1-v, default-off; verify exact metadata/dep-info and mixed-profile compile refusal. Independent final evidence is recorded separately; real provider qualification, actual durable recovery, runtime and hosted activation remain NotRun.
+
+
+## Revision 235 — Local workspace integration
+
+The previously tested exact reg0-observation owner cell now has an explicit, default-off manifest selector and private module selection in the local workspace candidate. It provides passive observation normalization only; incompatible D1C/G1-V unions refuse (schema-draft1 explicitly inherits the approved G1-V base). Existing runtime/default scope and dependency edges unchanged; no public capability, runtime/provider activation, new dependency or production qualification. Exact graph and tests recorded in the separate verification register.

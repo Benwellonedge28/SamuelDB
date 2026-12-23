@@ -743,6 +743,8 @@ pub struct DurableCatalogCandidate<'h, 'a> {
     frontier: u64,
     epoch: u64,
     high_water: u128,
+    // Negative-only fence, independent of any resource-ledger observation.
+    unresolved: bool,
 }
 /// Immutable borrowed historical candidate, not a committed descriptor.
 #[cfg(feature = "d1c-id1")]
@@ -808,6 +810,9 @@ impl<'h, 'a> DurableCatalogAppend<'_, 'h, 'a> {
     /// with no coordinate change. Neither branch reports a logical commit.
     #[allow(clippy::result_large_err)] // Preserve exact prepaid ownership, no Box allocation.
     pub fn install_private(self) -> core::result::Result<(), DurablePreparedCreate<'h, 'a>> {
+        if self.root.unresolved {
+            return Err(self.prepared);
+        }
         self.root.entries.try_push_owned(self.prepared)?;
         self.root.frontier = self.frontier;
         self.root.epoch = self.epoch;
@@ -832,6 +837,7 @@ impl<'h, 'a> DurableCatalogCandidate<'h, 'a> {
             frontier: 0,
             epoch: 0,
             high_water: 1,
+            unresolved: false,
         })
     }
     /// Closed-create planned F/E/H; no reservation or commit evidence.
@@ -841,6 +847,9 @@ impl<'h, 'a> DurableCatalogCandidate<'h, 'a> {
         attempt: &samueldb_core::context::DurableAttempt<'_, 'a>,
         g: &RequestGrant<'a>,
     ) -> Result<()> {
+        if self.unresolved {
+            return Err(crate::error(ErrorCode::Denied));
+        }
         self.binding.revalidate(attempt, g)?;
         if !self.entries.same_ledger(g) {
             return Err(crate::error(ErrorCode::Denied));
@@ -910,10 +919,7 @@ impl<'h, 'a> DurableCatalogCandidate<'h, 'a> {
         (samueldb_error::G1vError, DurablePreparedCreate<'h, 'a>),
     > {
         let check = (|| -> Result<(u64, u64, u128)> {
-            self.binding.revalidate(attempt, g)?;
-            if !self.entries.same_ledger(g) {
-                return Err(crate::error(ErrorCode::Denied));
-            }
+            self.validate_private(attempt, g)?;
             if prepared.child == attempt.sequence()
                 && prepared.dispatch == attempt.dispatch_sequence()
             {
@@ -972,13 +978,41 @@ impl<'h, 'a> DurableCatalogCandidate<'h, 'a> {
         id: [u8; 16],
         g: &mut RequestGrant<'a>,
     ) -> Result<Option<DurableHistoricalCandidate<'v, 'h, 'a>>> {
-        self.binding.revalidate(attempt, g)?;
-        if !self.entries.same_ledger(g) || cut > self.frontier || u128::from_be_bytes(id) < 2 {
+        self.candidate_at_checked(attempt, cut, id, g, None)
+    }
+    /// Same exact scoped private lookup, with cancellation checkpoints before,
+    /// during and after the retained descriptor walk. No public read authority.
+    pub fn candidate_at_with_cancel<'v>(
+        &'v self,
+        attempt: &'v samueldb_core::context::DurableAttempt<'_, 'a>,
+        cut: u64,
+        id: [u8; 16],
+        g: &mut RequestGrant<'a>,
+        cancel: &core::sync::atomic::AtomicBool,
+    ) -> Result<Option<DurableHistoricalCandidate<'v, 'h, 'a>>> {
+        self.candidate_at_checked(attempt, cut, id, g, Some(cancel))
+    }
+    fn candidate_at_checked<'v>(
+        &'v self,
+        attempt: &'v samueldb_core::context::DurableAttempt<'_, 'a>,
+        cut: u64,
+        id: [u8; 16],
+        g: &mut RequestGrant<'a>,
+        cancel: Option<&core::sync::atomic::AtomicBool>,
+    ) -> Result<Option<DurableHistoricalCandidate<'v, 'h, 'a>>> {
+        let current = |g: &RequestGrant<'a>| -> Result<()> {
+            if cancel.is_some_and(|c| c.load(core::sync::atomic::Ordering::Acquire)) {
+                return Err(crate::error(ErrorCode::Cancelled));
+            }
+            self.validate_private(attempt, g)
+        };
+        current(g)?;
+        if cut > self.frontier || u128::from_be_bytes(id) < 2 {
             return Err(crate::error(ErrorCode::Denied));
         }
         let mut found = None;
         for entry in self.entries.as_slice() {
-            attempt.validate_current()?;
+            current(g)?;
             g.consume_work(1)?;
             if entry.prior_frontier < cut && entry.candidate_id() == id {
                 if found.is_some() {
@@ -987,11 +1021,12 @@ impl<'h, 'a> DurableCatalogCandidate<'h, 'a> {
                 found = Some(DurableHistoricalCandidate { prepared: entry });
             }
         }
-        self.binding.revalidate(attempt, g)?;
+        current(g)?;
         Ok(found)
     }
     /// Fence the original candidate inventory and all nested retained charges.
     pub fn retain_unresolved(&mut self) {
+        self.unresolved = true;
         for entry in self.entries.as_mut_slice() {
             entry.retain_unresolved();
         }

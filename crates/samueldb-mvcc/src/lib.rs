@@ -19,7 +19,11 @@
 //! Native local vocabulary only; no wire, physical format or restart identity.
 #![forbid(unsafe_code)]
 
-#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+#[cfg(any(
+    feature = "g1-v",
+    feature = "d1c-id1",
+    feature = "predicate-fence0-reference"
+))]
 mod conflict;
 #[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 mod retention;
@@ -108,3 +112,14 @@ pub use garbage_collection::{
 
 #[cfg(feature = "d1c-id1")]
 pub use version::{DurableCoordinates, DurableTransition};
+
+#[cfg(feature = "predicate-fence0-reference")]
+pub use conflict::{
+    evaluate_predicate_fences, ChangedRow, JournalCommit, PredicateCandidate, PredicateScope,
+    ReadFootprint, SealedFootprints,
+};
+#[cfg(all(
+    feature = "predicate-fence0-reference",
+    any(feature = "g1-v", feature = "d1c-id1", feature = "mvcc-plan-v1")
+))]
+compile_error!("Select predicate-fence0-reference independently");

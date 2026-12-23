@@ -3,10 +3,10 @@ document_id: "SDB-DOC-8233BBF1CF4B2F3668D1"
 title: "Rust contract: crates/samueldb-cli/src/commands/restore.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 8
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-cli/src/commands/restore.rs"
 contract_level: 4
 design_path: "crates/samueldb-cli/src/commands/restore.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/cli.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8233BBF1CF4B2F3668D1-813FFB0E44","REQ-8233BBF1CF4B2F3668D1-6D2BA34116","REQ-8233BBF1CF4B2F3668D1-R154-01","REQ-8233BBF1CF4B2F3668D1-R154-02","REQ-8233BBF1CF4B2F3668D1-R165-01","REQ-8233BBF1CF4B2F3668D1-R193-01","REQ-8233BBF1CF4B2F3668D1-R195-01","REQ-8233BBF1CF4B2F3668D1-R196-01","REQ-8233BBF1CF4B2F3668D1-R196-02"]
-test_ids: ["TEST-8233BBF1CF4B2F3668D1-A2E94225D0","TEST-8233BBF1CF4B2F3668D1-4F0E64211D","TEST-8233BBF1CF4B2F3668D1-66BC268FF8","TEST-8233BBF1CF4B2F3668D1-R154-01","TEST-8233BBF1CF4B2F3668D1-R154-02","TEST-8233BBF1CF4B2F3668D1-R165-01","TEST-8233BBF1CF4B2F3668D1-R193-01","TEST-8233BBF1CF4B2F3668D1-R195-01","TEST-8233BBF1CF4B2F3668D1-R196-01","TEST-8233BBF1CF4B2F3668D1-R196-02"]
+requirement_ids: ["REQ-8233BBF1CF4B2F3668D1-813FFB0E44","REQ-8233BBF1CF4B2F3668D1-6D2BA34116","REQ-8233BBF1CF4B2F3668D1-R154-01","REQ-8233BBF1CF4B2F3668D1-R154-02","REQ-8233BBF1CF4B2F3668D1-R165-01","REQ-8233BBF1CF4B2F3668D1-R193-01","REQ-8233BBF1CF4B2F3668D1-R195-01","REQ-8233BBF1CF4B2F3668D1-R196-01","REQ-8233BBF1CF4B2F3668D1-R196-02","REQ-8233BBF1CF4B2F3668D1-R235-01"]
+test_ids: ["TEST-8233BBF1CF4B2F3668D1-A2E94225D0","TEST-8233BBF1CF4B2F3668D1-4F0E64211D","TEST-8233BBF1CF4B2F3668D1-66BC268FF8","TEST-8233BBF1CF4B2F3668D1-R154-01","TEST-8233BBF1CF4B2F3668D1-R154-02","TEST-8233BBF1CF4B2F3668D1-R165-01","TEST-8233BBF1CF4B2F3668D1-R193-01","TEST-8233BBF1CF4B2F3668D1-R195-01","TEST-8233BBF1CF4B2F3668D1-R196-01","TEST-8233BBF1CF4B2F3668D1-R196-02","TEST-8233BBF1CF4B2F3668D1-R235-01"]
 referenced_requirement_ids: ["F20","F26","F55","F58"]
 prior_document_sha256: "0d3e08cf92067ec4104934a8c5ddcc8c9e9a3fed59c2482d14cc2261dd7d7df4"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "8ceb536064074eb3948bb325262294cd05e82ea67b41dd4bcdb4a90891c1776f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-8233BBF1CF4B2F3668D1-813FFB0E44","REQ-8233BBF1CF4B2F3668D1-6D2BA34116"],"dependency":["TEST-8233BBF1CF4B2F3668D1-66BC268FF8"],"verification":["TEST-8233BBF1CF4B2F3668D1-66BC268FF8"]}}
-paired_requirement_tests: [{"requirement":"REQ-8233BBF1CF4B2F3668D1-R154-01","test":"TEST-8233BBF1CF4B2F3668D1-R154-01","status":"NotRun"},{"requirement":"REQ-8233BBF1CF4B2F3668D1-R154-02","test":"TEST-8233BBF1CF4B2F3668D1-R154-02","status":"NotRun"},{"requirement":"REQ-8233BBF1CF4B2F3668D1-R165-01","test":"TEST-8233BBF1CF4B2F3668D1-R165-01","status":"NotRun"},{"requirement":"REQ-8233BBF1CF4B2F3668D1-R193-01","test":"TEST-8233BBF1CF4B2F3668D1-R193-01","status":"NotRun"},{"requirement":"REQ-8233BBF1CF4B2F3668D1-R195-01","test":"TEST-8233BBF1CF4B2F3668D1-R195-01","status":"NotRun"},{"requirement":"REQ-8233BBF1CF4B2F3668D1-R196-01","test":"TEST-8233BBF1CF4B2F3668D1-R196-01","status":"NotRun"},{"requirement":"REQ-8233BBF1CF4B2F3668D1-R196-02","test":"TEST-8233BBF1CF4B2F3668D1-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8233BBF1CF4B2F3668D1-R154-01","test":"TEST-8233BBF1CF4B2F3668D1-R154-01","status":"NotRun"},{"requirement":"REQ-8233BBF1CF4B2F3668D1-R154-02","test":"TEST-8233BBF1CF4B2F3668D1-R154-02","status":"NotRun"},{"requirement":"REQ-8233BBF1CF4B2F3668D1-R165-01","test":"TEST-8233BBF1CF4B2F3668D1-R165-01","status":"NotRun"},{"requirement":"REQ-8233BBF1CF4B2F3668D1-R193-01","test":"TEST-8233BBF1CF4B2F3668D1-R193-01","status":"NotRun"},{"requirement":"REQ-8233BBF1CF4B2F3668D1-R195-01","test":"TEST-8233BBF1CF4B2F3668D1-R195-01","status":"NotRun"},{"requirement":"REQ-8233BBF1CF4B2F3668D1-R196-01","test":"TEST-8233BBF1CF4B2F3668D1-R196-01","status":"NotRun"},{"requirement":"REQ-8233BBF1CF4B2F3668D1-R196-02","test":"TEST-8233BBF1CF4B2F3668D1-R196-02","status":"NotRun"},{"requirement":"REQ-8233BBF1CF4B2F3668D1-R235-01","test":"TEST-8233BBF1CF4B2F3668D1-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Qualified stage/promotion owner adapter and exact invocation/receipt schema."}
 r195_review: {"disposition":"CLI0-CATALOG scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 r196_review: {"disposition":"CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
@@ -309,3 +309,11 @@ Controlling design references: [cli.md](../../../../docs/implementation/crates/c
 **Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 235 — Exact static restore catalogue descriptor
+
+**REQ-8233BBF1CF4B2F3668D1-R235-01.** Only the selected closed restore group maps to RestoreWorkflow and exact ordered Inspect/Stage/Promote/Resolve mode slice. The descriptor is immutable, executable=false, never a real operation or grant; no provider or raw caller input.
+
+**TEST-8233BBF1CF4B2F3668D1-R235-01 (NotRun; verifies REQ-8233BBF1CF4B2F3668D1-R235-01).** All nine native selected catalogue groups are compared to exact group/category/mode order including restore, no executable path.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

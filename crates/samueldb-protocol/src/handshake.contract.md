@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A079F9DBB3DA57B99C28"
 title: "Rust contract: crates/samueldb-protocol/src/handshake.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 233
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-protocol/src/handshake.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/protocol.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A079F9DBB3DA57B99C28-813FFB0E44","REQ-A079F9DBB3DA57B99C28-6D2BA34116","REQ-A079F9DBB3DA57B99C28-R154-01","REQ-A079F9DBB3DA57B99C28-R154-02","REQ-A079F9DBB3DA57B99C28-R193-01","REQ-A079F9DBB3DA57B99C28-R195-01","REQ-A079F9DBB3DA57B99C28-R196-01"]
-test_ids: ["TEST-A079F9DBB3DA57B99C28-A2E94225D0","TEST-A079F9DBB3DA57B99C28-53324E2052","TEST-A079F9DBB3DA57B99C28-F6E841C861","TEST-A079F9DBB3DA57B99C28-R154-01","TEST-A079F9DBB3DA57B99C28-R154-02","TEST-A079F9DBB3DA57B99C28-R193-01","TEST-A079F9DBB3DA57B99C28-R195-01","TEST-A079F9DBB3DA57B99C28-R196-01"]
+requirement_ids: ["REQ-A079F9DBB3DA57B99C28-813FFB0E44","REQ-A079F9DBB3DA57B99C28-6D2BA34116","REQ-A079F9DBB3DA57B99C28-R154-01","REQ-A079F9DBB3DA57B99C28-R154-02","REQ-A079F9DBB3DA57B99C28-R193-01","REQ-A079F9DBB3DA57B99C28-R195-01","REQ-A079F9DBB3DA57B99C28-R196-01","REQ-A079F9DBB3DA57B99C28-R233-01"]
+test_ids: ["TEST-A079F9DBB3DA57B99C28-A2E94225D0","TEST-A079F9DBB3DA57B99C28-53324E2052","TEST-A079F9DBB3DA57B99C28-F6E841C861","TEST-A079F9DBB3DA57B99C28-R154-01","TEST-A079F9DBB3DA57B99C28-R154-02","TEST-A079F9DBB3DA57B99C28-R193-01","TEST-A079F9DBB3DA57B99C28-R195-01","TEST-A079F9DBB3DA57B99C28-R196-01","TEST-A079F9DBB3DA57B99C28-R233-01"]
 referenced_requirement_ids: ["F24","F25","F54"]
 prior_document_sha256: "2433c36f7c963e621a9841eb2e8a4aa6dc5b1c2c9615a4624512264e9e3bcc55"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "4e2d69b2632cbd6ede56ac843a677f4bfface32a950b9e70a217cee035b9b49c"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-A079F9DBB3DA57B99C28-813FFB0E44","REQ-A079F9DBB3DA57B99C28-6D2BA34116"],"dependency":["TEST-A079F9DBB3DA57B99C28-F6E841C861"],"verification":["TEST-A079F9DBB3DA57B99C28-F6E841C861"]}}
-paired_requirement_tests: [{"requirement":"REQ-A079F9DBB3DA57B99C28-R154-01","test":"TEST-A079F9DBB3DA57B99C28-R154-01","status":"NotRun"},{"requirement":"REQ-A079F9DBB3DA57B99C28-R154-02","test":"TEST-A079F9DBB3DA57B99C28-R154-02","status":"NotRun"},{"requirement":"REQ-A079F9DBB3DA57B99C28-R193-01","test":"TEST-A079F9DBB3DA57B99C28-R193-01","status":"NotRun"},{"requirement":"REQ-A079F9DBB3DA57B99C28-R195-01","test":"TEST-A079F9DBB3DA57B99C28-R195-01","status":"NotRun"},{"requirement":"REQ-A079F9DBB3DA57B99C28-R196-01","test":"TEST-A079F9DBB3DA57B99C28-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A079F9DBB3DA57B99C28-R154-01","test":"TEST-A079F9DBB3DA57B99C28-R154-01","status":"NotRun"},{"requirement":"REQ-A079F9DBB3DA57B99C28-R154-02","test":"TEST-A079F9DBB3DA57B99C28-R154-02","status":"NotRun"},{"requirement":"REQ-A079F9DBB3DA57B99C28-R193-01","test":"TEST-A079F9DBB3DA57B99C28-R193-01","status":"NotRun"},{"requirement":"REQ-A079F9DBB3DA57B99C28-R195-01","test":"TEST-A079F9DBB3DA57B99C28-R195-01","status":"NotRun"},{"requirement":"REQ-A079F9DBB3DA57B99C28-R196-01","test":"TEST-A079F9DBB3DA57B99C28-R196-01","status":"NotRun"},{"requirement":"REQ-A079F9DBB3DA57B99C28-R233-01","test":"TEST-A079F9DBB3DA57B99C28-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact channel binding, identity result carrier and approved transport adapter remain open."}
 r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 approved_design_scopes: ["W1-HSSTEP0: D4 scoped; runtime NotRun"]
@@ -284,3 +284,10 @@ Controlling design references: [protocol.md](../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 233 selected local implementation candidate
+
+REQ-A079F9DBB3DA57B99C28-R233-01: Separate pure immutable state machine, exact generation/binding/transcript/nonce/tenant/principal/policy and synthetic verifier marker; closing/closed cannot reopen. No credential/session/operation/transport authority, exact work before comparisons and before output.
+
+TEST-A079F9DBB3DA57B99C28-R233-01: HS0-01–04 exact synthetic transition, duplicate/foreign/unknown/negative auth, late result/close completion/cancel and exhaustion; compile-negative direct phase mutation. Exact local native test and graph outputs are recorded separately; no hosted, real network or broader protocol capability claimed. W1-HELLO-CODEC0 remains held pending its own exact Encoding helper graph.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A948EC1E4B8796320E4B"
 title: "Contract: crates/languages/samueldb-language-api/src/surface/tensor_slice.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 236
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-language-api/src/surface/tensor_slice.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/language-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A948EC1E4B8796320E4B-R153-01","REQ-A948EC1E4B8796320E4B-R153-02","REQ-A948EC1E4B8796320E4B-R193-01","REQ-A948EC1E4B8796320E4B-R195-01","REQ-A948EC1E4B8796320E4B-R196-01"]
-test_ids: ["TEST-A948EC1E4B8796320E4B-BE183EDA05","TEST-A948EC1E4B8796320E4B-ABF6A0061D","TEST-A948EC1E4B8796320E4B-R153-01","TEST-A948EC1E4B8796320E4B-R153-02","TEST-A948EC1E4B8796320E4B-R193-01","TEST-A948EC1E4B8796320E4B-R195-01","TEST-A948EC1E4B8796320E4B-R196-01"]
+requirement_ids: ["REQ-A948EC1E4B8796320E4B-R153-01","REQ-A948EC1E4B8796320E4B-R153-02","REQ-A948EC1E4B8796320E4B-R193-01","REQ-A948EC1E4B8796320E4B-R195-01","REQ-A948EC1E4B8796320E4B-R196-01","REQ-A948EC1E4B8796320E4B-R236-01"]
+test_ids: ["TEST-A948EC1E4B8796320E4B-BE183EDA05","TEST-A948EC1E4B8796320E4B-ABF6A0061D","TEST-A948EC1E4B8796320E4B-R153-01","TEST-A948EC1E4B8796320E4B-R153-02","TEST-A948EC1E4B8796320E4B-R193-01","TEST-A948EC1E4B8796320E4B-R195-01","TEST-A948EC1E4B8796320E4B-R196-01","TEST-A948EC1E4B8796320E4B-R236-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "6f5e5c0d9831e671d20567b5364c993d13786ef809c612b48a862ae63d6e7867"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a497b8f3dcb49f74f6f63891dc5fdd1fc6aeb7588d277ea3fdf5fc11703c7f1c"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-A948EC1E4B8796320E4B-ABF6A0061D"],"verification":["TEST-A948EC1E4B8796320E4B-ABF6A0061D"]}}
-paired_requirement_tests: [{"requirement":"REQ-A948EC1E4B8796320E4B-R153-01","test":"TEST-A948EC1E4B8796320E4B-R153-01","status":"NotRun"},{"requirement":"REQ-A948EC1E4B8796320E4B-R153-02","test":"TEST-A948EC1E4B8796320E4B-R153-02","status":"NotRun"},{"requirement":"REQ-A948EC1E4B8796320E4B-R193-01","test":"TEST-A948EC1E4B8796320E4B-R193-01","status":"NotRun"},{"requirement":"REQ-A948EC1E4B8796320E4B-R195-01","test":"TEST-A948EC1E4B8796320E4B-R195-01","status":"NotRun"},{"requirement":"REQ-A948EC1E4B8796320E4B-R196-01","test":"TEST-A948EC1E4B8796320E4B-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A948EC1E4B8796320E4B-R153-01","test":"TEST-A948EC1E4B8796320E4B-R153-01","status":"NotRun"},{"requirement":"REQ-A948EC1E4B8796320E4B-R153-02","test":"TEST-A948EC1E4B8796320E4B-R153-02","status":"NotRun"},{"requirement":"REQ-A948EC1E4B8796320E4B-R193-01","test":"TEST-A948EC1E4B8796320E4B-R193-01","status":"NotRun"},{"requirement":"REQ-A948EC1E4B8796320E4B-R195-01","test":"TEST-A948EC1E4B8796320E4B-R195-01","status":"NotRun"},{"requirement":"REQ-A948EC1E4B8796320E4B-R196-01","test":"TEST-A948EC1E4B8796320E4B-R196-01","status":"NotRun"},{"requirement":"REQ-A948EC1E4B8796320E4B-R236-01","test":"TEST-A948EC1E4B8796320E4B-R236-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"TENSOR1 typed immutable shape/coverage and reducer rights"}
 r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
 approved_design_scopes: ["SDL-TENSOR1-syntax: D4 scoped; runtime NotRun"]
@@ -269,3 +269,10 @@ Controlling design references: [language-api.md](../../../../../docs/implementat
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 independently selected syntax-only candidate
+
+REQ-A948EC1E4B8796320E4B-R236-01: This role MUST preserve explicit rank-axis slice descriptors, minimal coordinate and stride tokens, retained source spans; no tensor loading or slicing execution. It MUST use the approved syntax-only selector, exact source identity and existing owner boundaries; no semantic model resolution, execution, provider, persistence or host authority follows from this candidate. Resource and error obligations remain unchanged.
+
+TEST-A948EC1E4B8796320E4B-R236-01: Independently select the relevant syntax cell and verify the exact registered source graph, native positive/negative syntax fixture, original-source spans, foreign-grant refusal, resource-exhaustion refusal and settled custody. Prior SDL0 and K1 must remain isolated and unchanged in observable behaviour; mixed new selectors must refuse at compile time. Actual run results belong in the external evidence register; contract evidence remains NotRun until independently reconciled.

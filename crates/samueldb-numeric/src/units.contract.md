@@ -3,8 +3,8 @@ document_id: "SDB-DOC-33A84ED21AEE3CAE62DC"
 title: "Rust contract: crates/samueldb-numeric/src/units.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/units.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-33A84ED21AEE3CAE62DC-C6867AC191","REQ-33A84ED21AEE3CAE62DC-7DB322AFFE","REQ-33A84ED21AEE3CAE62DC-R148-01","REQ-33A84ED21AEE3CAE62DC-R148-02","REQ-33A84ED21AEE3CAE62DC-R193-01","REQ-33A84ED21AEE3CAE62DC-R195-01","REQ-33A84ED21AEE3CAE62DC-R196-01","REQ-33A84ED21AEE3CAE62DC-R196-02"]
-test_ids: ["TEST-33A84ED21AEE3CAE62DC-1190F25CA0","TEST-33A84ED21AEE3CAE62DC-9F652EF53E","TEST-33A84ED21AEE3CAE62DC-C62C5C0C20","TEST-33A84ED21AEE3CAE62DC-R148-01","TEST-33A84ED21AEE3CAE62DC-R148-02","TEST-33A84ED21AEE3CAE62DC-R193-01","TEST-33A84ED21AEE3CAE62DC-R195-01","TEST-33A84ED21AEE3CAE62DC-R196-01","TEST-33A84ED21AEE3CAE62DC-R196-02"]
+requirement_ids: ["REQ-33A84ED21AEE3CAE62DC-C6867AC191","REQ-33A84ED21AEE3CAE62DC-7DB322AFFE","REQ-33A84ED21AEE3CAE62DC-R148-01","REQ-33A84ED21AEE3CAE62DC-R148-02","REQ-33A84ED21AEE3CAE62DC-R193-01","REQ-33A84ED21AEE3CAE62DC-R195-01","REQ-33A84ED21AEE3CAE62DC-R196-01","REQ-33A84ED21AEE3CAE62DC-R196-02","REQ-33A84ED21AEE3CAE62DC-R234-01"]
+test_ids: ["TEST-33A84ED21AEE3CAE62DC-1190F25CA0","TEST-33A84ED21AEE3CAE62DC-9F652EF53E","TEST-33A84ED21AEE3CAE62DC-C62C5C0C20","TEST-33A84ED21AEE3CAE62DC-R148-01","TEST-33A84ED21AEE3CAE62DC-R148-02","TEST-33A84ED21AEE3CAE62DC-R193-01","TEST-33A84ED21AEE3CAE62DC-R195-01","TEST-33A84ED21AEE3CAE62DC-R196-01","TEST-33A84ED21AEE3CAE62DC-R196-02","TEST-33A84ED21AEE3CAE62DC-R234-01"]
 referenced_requirement_ids: ["F45","F68","P007","P099"]
 prior_document_sha256: "50d3523d24183e6b32bdea7343ffa834999be73320164e8c5798aa2ec9b9821d"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "933f9a903ba95511bfd1984af8f875281dd145dfc7f2ae7ac57e33128c779590"
-paired_requirement_tests: [{"requirement":"REQ-33A84ED21AEE3CAE62DC-R148-01","test":"TEST-33A84ED21AEE3CAE62DC-R148-01","status":"NotRun"},{"requirement":"REQ-33A84ED21AEE3CAE62DC-R148-02","test":"TEST-33A84ED21AEE3CAE62DC-R148-02","status":"NotRun"},{"requirement":"REQ-33A84ED21AEE3CAE62DC-R193-01","test":"TEST-33A84ED21AEE3CAE62DC-R193-01","status":"NotRun"},{"requirement":"REQ-33A84ED21AEE3CAE62DC-R195-01","test":"TEST-33A84ED21AEE3CAE62DC-R195-01","status":"NotRun"},{"requirement":"REQ-33A84ED21AEE3CAE62DC-R196-01","test":"TEST-33A84ED21AEE3CAE62DC-R196-01","status":"NotRun"},{"requirement":"REQ-33A84ED21AEE3CAE62DC-R196-02","test":"TEST-33A84ED21AEE3CAE62DC-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-33A84ED21AEE3CAE62DC-R148-01","test":"TEST-33A84ED21AEE3CAE62DC-R148-01","status":"NotRun"},{"requirement":"REQ-33A84ED21AEE3CAE62DC-R148-02","test":"TEST-33A84ED21AEE3CAE62DC-R148-02","status":"NotRun"},{"requirement":"REQ-33A84ED21AEE3CAE62DC-R193-01","test":"TEST-33A84ED21AEE3CAE62DC-R193-01","status":"NotRun"},{"requirement":"REQ-33A84ED21AEE3CAE62DC-R195-01","test":"TEST-33A84ED21AEE3CAE62DC-R195-01","status":"NotRun"},{"requirement":"REQ-33A84ED21AEE3CAE62DC-R196-01","test":"TEST-33A84ED21AEE3CAE62DC-R196-01","status":"NotRun"},{"requirement":"REQ-33A84ED21AEE3CAE62DC-R196-02","test":"TEST-33A84ED21AEE3CAE62DC-R196-02","status":"NotRun"},{"requirement":"REQ-33A84ED21AEE3CAE62DC-R234-01","test":"TEST-33A84ED21AEE3CAE62DC-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Select descriptor/operation matrix and exact role/edition registry, plus scope-specific representation."}
 r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
 r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
@@ -301,3 +301,10 @@ Controlling design references: [numeric.md](../../../docs/implementation/crates/
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R234 actual private selected candidate boundary
+
+Implemented UNIT-MEAS-LOCAL1 private positive affine unit kernel. The immutable caller-admitted descriptor bundle retains complete scope/reference/basis identity and revision, UnitID/version, ordered exact BigInt dimensions, positive rational scale and role-checked offset. Enforce complete inventory uniqueness and compatible exact basis/revision/dimensions; caller supplies original admitted basis extent and checkpoint, not a trusted external registry. Convert uses exact point or displacement formulas, with offsets only for Point; Point−Point uses explicitly selected Linear displacement target, Point+Displacement explicitly selected Point target, Point+Point refuses. Results preserve borrowed exact descriptor identities under original witness lifetime, not display or byte identity. No new public type, automatic unit algebra, format or repository selector. U01 checks 9/2 and 6, difference15 and addition11/2, mismatched reference/role refusal; private R197 fixture verified.
+
+REQ-33A84ED21AEE3CAE62DC-R234-01 / TEST-33A84ED21AEE3CAE62DC-R234-01 — runtime observation remains separate from this contract.

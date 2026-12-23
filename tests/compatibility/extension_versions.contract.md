@@ -3,10 +3,10 @@ document_id: "SDB-DOC-DA915A4D8845CE95F8E2"
 title: "Rust contract: tests/compatibility/extension_versions.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 233
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "tests/compatibility/extension_versions.rs"
 contract_level: 5
 design_path: "tests/compatibility/extension_versions.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-DA915A4D8845CE95F8E2-813FFB0E44","REQ-DA915A4D8845CE95F8E2-6D2BA34116","REQ-DA915A4D8845CE95F8E2-R154-01","REQ-DA915A4D8845CE95F8E2-R154-02","REQ-DA915A4D8845CE95F8E2-R193-01","REQ-DA915A4D8845CE95F8E2-R196-01","REQ-DA915A4D8845CE95F8E2-R197-01"]
-test_ids: ["TEST-DA915A4D8845CE95F8E2-A2E94225D0","TEST-DA915A4D8845CE95F8E2-045C4D0ACB","TEST-DA915A4D8845CE95F8E2-65BCA1FC25","TEST-DA915A4D8845CE95F8E2-R154-01","TEST-DA915A4D8845CE95F8E2-R154-02","TEST-DA915A4D8845CE95F8E2-R193-01","TEST-DA915A4D8845CE95F8E2-R196-01","TEST-DA915A4D8845CE95F8E2-R197-01"]
+requirement_ids: ["REQ-DA915A4D8845CE95F8E2-813FFB0E44","REQ-DA915A4D8845CE95F8E2-6D2BA34116","REQ-DA915A4D8845CE95F8E2-R154-01","REQ-DA915A4D8845CE95F8E2-R154-02","REQ-DA915A4D8845CE95F8E2-R193-01","REQ-DA915A4D8845CE95F8E2-R196-01","REQ-DA915A4D8845CE95F8E2-R197-01","REQ-DA915A4D8845CE95F8E2-R233-01"]
+test_ids: ["TEST-DA915A4D8845CE95F8E2-A2E94225D0","TEST-DA915A4D8845CE95F8E2-045C4D0ACB","TEST-DA915A4D8845CE95F8E2-65BCA1FC25","TEST-DA915A4D8845CE95F8E2-R154-01","TEST-DA915A4D8845CE95F8E2-R154-02","TEST-DA915A4D8845CE95F8E2-R193-01","TEST-DA915A4D8845CE95F8E2-R196-01","TEST-DA915A4D8845CE95F8E2-R197-01","TEST-DA915A4D8845CE95F8E2-R233-01"]
 referenced_requirement_ids: ["F53","F63","P099"]
 prior_document_sha256: "bad6988c279932ffcd099e6346c54b250f239208ae327e3e05863d1579f08382"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "90cabd0f6c51fc52299204a2dc1716f460ed866bc45d56def00491a944878f3f"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-DA915A4D8845CE95F8E2-813FFB0E44","REQ-DA915A4D8845CE95F8E2-6D2BA34116"],"dependency":["TEST-DA915A4D8845CE95F8E2-65BCA1FC25"],"verification":["TEST-DA915A4D8845CE95F8E2-65BCA1FC25"]}}
-paired_requirement_tests: [{"requirement":"REQ-DA915A4D8845CE95F8E2-R154-01","test":"TEST-DA915A4D8845CE95F8E2-R154-01","status":"NotRun"},{"requirement":"REQ-DA915A4D8845CE95F8E2-R154-02","test":"TEST-DA915A4D8845CE95F8E2-R154-02","status":"NotRun"},{"requirement":"REQ-DA915A4D8845CE95F8E2-R193-01","test":"TEST-DA915A4D8845CE95F8E2-R193-01","status":"NotRun"},{"requirement":"REQ-DA915A4D8845CE95F8E2-R196-01","test":"TEST-DA915A4D8845CE95F8E2-R196-01","status":"NotRun"},{"requirement":"REQ-DA915A4D8845CE95F8E2-R197-01","test":"TEST-DA915A4D8845CE95F8E2-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DA915A4D8845CE95F8E2-R154-01","test":"TEST-DA915A4D8845CE95F8E2-R154-01","status":"NotRun"},{"requirement":"REQ-DA915A4D8845CE95F8E2-R154-02","test":"TEST-DA915A4D8845CE95F8E2-R154-02","status":"NotRun"},{"requirement":"REQ-DA915A4D8845CE95F8E2-R193-01","test":"TEST-DA915A4D8845CE95F8E2-R193-01","status":"NotRun"},{"requirement":"REQ-DA915A4D8845CE95F8E2-R196-01","test":"TEST-DA915A4D8845CE95F8E2-R196-01","status":"NotRun"},{"requirement":"REQ-DA915A4D8845CE95F8E2-R197-01","test":"TEST-DA915A4D8845CE95F8E2-R197-01","status":"NotRun"},{"requirement":"REQ-DA915A4D8845CE95F8E2-R233-01","test":"TEST-DA915A4D8845CE95F8E2-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified artifact registry, extension host/provider and generation leases."}
 r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"broader artifact version activation remains unapproved."}
 approved_design_scopes: ["VERIFY-EXTENSION_VERSIONS: D4 scoped; runtime NotRun"]
@@ -282,3 +282,11 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 233 — Approved private EXT0 compatibility attachment
+
+**REQ-DA915A4D8845CE95F8E2-R233-01.** Exact existing test path is a private compatibility child only in selected EXT0 unit. Compare descriptor scope and actual differing scalar outputs independently; no program/registry identity claim.
+
+**TEST-DA915A4D8845CE95F8E2-R233-01 (NotRun; verifies REQ-DA915A4D8845CE95F8E2-R233-01).** SameScope for false/true graph; arity mismatch incompatible; effect and version mismatches refuse. Confirm compiler-selected test path absent in ordinary graph.
+
+Prior approved design body preserved. Local selected test evidence is tracked separately from design traceability; no production profile, registry, deployment or repository build activation follows.

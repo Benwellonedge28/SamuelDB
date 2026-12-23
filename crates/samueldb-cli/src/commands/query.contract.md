@@ -3,10 +3,10 @@ document_id: "SDB-DOC-E7DE66A8B6EA680234CA"
 title: "Rust contract: crates/samueldb-cli/src/commands/query.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-cli/src/commands/query.rs"
 contract_level: 4
 design_path: "crates/samueldb-cli/src/commands/query.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/cli.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E7DE66A8B6EA680234CA-813FFB0E44","REQ-E7DE66A8B6EA680234CA-6D2BA34116","REQ-E7DE66A8B6EA680234CA-R154-01","REQ-E7DE66A8B6EA680234CA-R154-02","REQ-E7DE66A8B6EA680234CA-R193-01","REQ-E7DE66A8B6EA680234CA-R195-01","REQ-E7DE66A8B6EA680234CA-R196-01","REQ-E7DE66A8B6EA680234CA-R196-02"]
-test_ids: ["TEST-E7DE66A8B6EA680234CA-A2E94225D0","TEST-E7DE66A8B6EA680234CA-054E306228","TEST-E7DE66A8B6EA680234CA-462CB555EF","TEST-E7DE66A8B6EA680234CA-R154-01","TEST-E7DE66A8B6EA680234CA-R154-02","TEST-E7DE66A8B6EA680234CA-R193-01","TEST-E7DE66A8B6EA680234CA-R195-01","TEST-E7DE66A8B6EA680234CA-R196-01","TEST-E7DE66A8B6EA680234CA-R196-02"]
+requirement_ids: ["REQ-E7DE66A8B6EA680234CA-813FFB0E44","REQ-E7DE66A8B6EA680234CA-6D2BA34116","REQ-E7DE66A8B6EA680234CA-R154-01","REQ-E7DE66A8B6EA680234CA-R154-02","REQ-E7DE66A8B6EA680234CA-R193-01","REQ-E7DE66A8B6EA680234CA-R195-01","REQ-E7DE66A8B6EA680234CA-R196-01","REQ-E7DE66A8B6EA680234CA-R196-02","REQ-E7DE66A8B6EA680234CA-R235-01"]
+test_ids: ["TEST-E7DE66A8B6EA680234CA-A2E94225D0","TEST-E7DE66A8B6EA680234CA-054E306228","TEST-E7DE66A8B6EA680234CA-462CB555EF","TEST-E7DE66A8B6EA680234CA-R154-01","TEST-E7DE66A8B6EA680234CA-R154-02","TEST-E7DE66A8B6EA680234CA-R193-01","TEST-E7DE66A8B6EA680234CA-R195-01","TEST-E7DE66A8B6EA680234CA-R196-01","TEST-E7DE66A8B6EA680234CA-R196-02","TEST-E7DE66A8B6EA680234CA-R235-01"]
 referenced_requirement_ids: ["F20","F26","F55","F58","P099"]
 prior_document_sha256: "d64b497689a61639b121ed43d4da01f77437aefbad39de19fae03f6b2fb91bda"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "65195af5d68ff5851293b071de2b26b074a00dd5352babd2bc8c11c5d538ebbe"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-E7DE66A8B6EA680234CA-813FFB0E44","REQ-E7DE66A8B6EA680234CA-6D2BA34116"],"dependency":["TEST-E7DE66A8B6EA680234CA-462CB555EF"],"verification":["TEST-E7DE66A8B6EA680234CA-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-E7DE66A8B6EA680234CA-R154-01","test":"TEST-E7DE66A8B6EA680234CA-R154-01","status":"NotRun"},{"requirement":"REQ-E7DE66A8B6EA680234CA-R154-02","test":"TEST-E7DE66A8B6EA680234CA-R154-02","status":"NotRun"},{"requirement":"REQ-E7DE66A8B6EA680234CA-R193-01","test":"TEST-E7DE66A8B6EA680234CA-R193-01","status":"NotRun"},{"requirement":"REQ-E7DE66A8B6EA680234CA-R195-01","test":"TEST-E7DE66A8B6EA680234CA-R195-01","status":"NotRun"},{"requirement":"REQ-E7DE66A8B6EA680234CA-R196-01","test":"TEST-E7DE66A8B6EA680234CA-R196-01","status":"NotRun"},{"requirement":"REQ-E7DE66A8B6EA680234CA-R196-02","test":"TEST-E7DE66A8B6EA680234CA-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E7DE66A8B6EA680234CA-R154-01","test":"TEST-E7DE66A8B6EA680234CA-R154-01","status":"NotRun"},{"requirement":"REQ-E7DE66A8B6EA680234CA-R154-02","test":"TEST-E7DE66A8B6EA680234CA-R154-02","status":"NotRun"},{"requirement":"REQ-E7DE66A8B6EA680234CA-R193-01","test":"TEST-E7DE66A8B6EA680234CA-R193-01","status":"NotRun"},{"requirement":"REQ-E7DE66A8B6EA680234CA-R195-01","test":"TEST-E7DE66A8B6EA680234CA-R195-01","status":"NotRun"},{"requirement":"REQ-E7DE66A8B6EA680234CA-R196-01","test":"TEST-E7DE66A8B6EA680234CA-R196-01","status":"NotRun"},{"requirement":"REQ-E7DE66A8B6EA680234CA-R196-02","test":"TEST-E7DE66A8B6EA680234CA-R196-02","status":"NotRun"},{"requirement":"REQ-E7DE66A8B6EA680234CA-R235-01","test":"TEST-E7DE66A8B6EA680234CA-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Command lowering grammar, selected query adapter/profile qualification and bounded result delivery format."}
 r195_review: {"disposition":"CLI0-CATALOG scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 r196_review: {"disposition":"CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
@@ -313,3 +313,11 @@ Controlling design references: [cli.md](../../../../docs/implementation/crates/c
 **Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 235 — Exact static query catalogue descriptor
+
+**REQ-E7DE66A8B6EA680234CA-R235-01.** Only the selected closed query group maps to QueryExecution and exact ordered Preview/Execute mode slice. The descriptor is immutable, executable=false, never a real operation or grant; no provider or raw caller input.
+
+**TEST-E7DE66A8B6EA680234CA-R235-01 (NotRun; verifies REQ-E7DE66A8B6EA680234CA-R235-01).** All nine native selected catalogue groups are compared to exact group/category/mode order including query, no executable path.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

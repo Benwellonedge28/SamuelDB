@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F76AD264369BFC74C753"
 title: "Rust contract: crates/samueldb-cdc/src/change_record.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-cdc/src/change_record.rs"
@@ -284,3 +284,10 @@ Controlling design references: [cdc.md](../../../docs/implementation/crates/cdc.
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Exact scoped inert reference source
+
+**REQ-F76AD264369BFC74C753-R234-CDC-01.** Exact four-case synthetic admitted membership table, Truth Unknown nonmember, Missing or incomplete Gap; denied or mismatched scope Refused. Identical visible values still Update; no raw field or live event. Existing broader operational profiles and source ownership remain held. No active workspace/lock or provider activation.
+
+**TEST-F76AD264369BFC74C753-R234-CDC-01 (NotRun in design; verifies REQ-F76AD264369BFC74C753-R234-CDC-01).** Independently execute named CF0 or C1S fixture obligations under exact isolated selected graph, positive and malformed scope/bytes/coverage/grant controls. Compiler, selected graph and actual runtime evidence recorded separately from the design.

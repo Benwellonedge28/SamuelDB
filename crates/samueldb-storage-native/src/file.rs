@@ -5,7 +5,7 @@ use samueldb_error::Result;
 use samueldb_platform::{ActiveWal, Fence, Name, OperationReceipt, Slot};
 use samueldb_resource::{Dimension, RequestGrant};
 use samueldb_storage_api::MediaTuple;
-use std::sync::atomic::AtomicBool;
+use std::{cell::Cell, sync::atomic::AtomicBool};
 fn le<const N: usize>(b: &[u8], at: usize) -> Result<[u8; N]> {
     b.get(at..at.checked_add(N).ok_or_else(crate::overflow)?)
         .ok_or_else(crate::invalid)?
@@ -193,6 +193,8 @@ pub struct NativeFence<'r, 'p, 'a> {
     pub(crate) pending: Option<crate::io::Pending<'a>>,
     pub(crate) last_successful: Option<crate::io::Origin<'a>>,
     pub(crate) last_possible: Option<crate::io::Origin<'a>>,
+    // Inert digest from the successful original complete written-prefix check.
+    pub(crate) confirmed_prefix_digest: Cell<Option<[u8; 32]>>,
     pub(crate) last_sequence: u64,
     pub(crate) bound: bool,
 }
@@ -229,6 +231,7 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
             pending: None,
             last_successful: None,
             last_possible: None,
+            confirmed_prefix_digest: Cell::new(None),
             last_sequence: 0,
             bound: false,
         })
@@ -297,34 +300,66 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
         if self.retired || self.active != Some(object.id) || !self.platform.owns_wal(&object.wal) {
             return Err(crate::refused());
         }
+        // Once the exact owner handle is accepted, close the admission cell
+        // before fallible verification. The retained active ID is internal
+        // only during this exclusive borrow for the final anchor observation.
         self.retired = true;
+        let result = (|| {
+            if self.pending.is_some() {
+                return Err(crate::indeterminate());
+            }
+            let length = u64::try_from(exact.len()).map_err(|_| crate::overflow())?;
+            let digest =
+                crate::checksum::digest(samueldb_encoding::DigestPurpose::WalObject, exact, g)?;
+            if self.last_sequence == 0 {
+                // Only the exact never-submitted fixed header is eligible for
+                // structural retirement. Caller bytes cannot invent appends.
+                if length != 64 || self.last_possible.is_some() || self.last_successful.is_some() {
+                    return Err(crate::refused());
+                }
+            } else {
+                // A later retirement call must not bless a new valid same-size
+                // byte stream substituted after the actual original barrier.
+                if !self.last_successful.is_some_and(|origin| {
+                    origin.matches_retirement(self.media, &object, self.last_sequence, length)
+                }) || !self.last_possible.is_some_and(|origin| {
+                    origin.matches_retirement(self.media, &object, self.last_sequence, length)
+                }) || self.confirmed_prefix_digest.get() != Some(digest)
+                {
+                    return Err(crate::indeterminate());
+                }
+                self.check_genesis_anchor(&object, g)?;
+            }
+            let scan = crate::scan_physical(FileKind::Wal, exact, g)?;
+            if !matches!(scan, crate::PhysicalScan::Complete { .. }) {
+                return Err(crate::indeterminate());
+            }
+            let header = samueldb_encoding::verify_f1_header(
+                FileKind::Wal,
+                exact.get(..64).ok_or_else(crate::invalid)?,
+                g,
+                &AtomicBool::new(false),
+            )?;
+            if header.writer != object.pair.writer || header.object != object.pair.object {
+                return Err(crate::refused());
+            }
+            let member = self.platform.retire_wal(object.wal, exact, g)?;
+            Ok(RetiredNativeWal {
+                member,
+                pair: object.pair,
+                media: self.media,
+                digest,
+            })
+        })();
         self.active = None;
-        if self.pending.is_some() {
+        self.last_successful = None;
+        self.confirmed_prefix_digest.set(None);
+        if result.is_err() {
+            // Failure consumed the actual original capability. A subsequent
+            // attempt cannot promote uncertain bytes to positive observation.
             self.platform.fence_unresolved();
-            return Err(crate::indeterminate());
         }
-        let scan = crate::scan_physical(FileKind::Wal, exact, g)?;
-        if !matches!(scan, crate::PhysicalScan::Complete { .. }) {
-            return Err(crate::indeterminate());
-        }
-        let header = samueldb_encoding::verify_f1_header(
-            FileKind::Wal,
-            &exact[..64],
-            g,
-            &AtomicBool::new(false),
-        )?;
-        if header.writer != object.pair.writer || header.object != object.pair.object {
-            return Err(crate::refused());
-        }
-        let digest =
-            crate::checksum::digest(samueldb_encoding::DigestPurpose::WalObject, exact, g)?;
-        let member = self.platform.retire_wal(object.wal, exact, g)?;
-        Ok(RetiredNativeWal {
-            member,
-            pair: object.pair,
-            media: self.media,
-            digest,
-        })
+        result
     }
     pub fn recheck_retired_wal(
         &self,

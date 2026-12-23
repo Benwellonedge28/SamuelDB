@@ -219,3 +219,10 @@ Controlling design references: [stream.md](../../docs/implementation/crates/stre
 **Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered isolated synthetic reference
+
+**REQ-1674410B0BEB7D494FD8-R235-01.** Concrete default-off exact approved process-local synthetic profile manifest, Resource/Error only, no automatic integration target or external dependency; exact private registered child attachments. No actual transport, storage mutation, durable receipt or deployment authority.
+
+**TEST-1674410B0BEB7D494FD8-R235-01 (NotRun in design; verifies REQ-1674410B0BEB7D494FD8-R235-01).** Exact selected graph and independent local positive and negative fixture controls; actual local runtime evidence separately recorded.

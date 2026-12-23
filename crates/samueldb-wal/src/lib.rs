@@ -79,3 +79,8 @@ fn exhausted() -> samueldb_error::G1vError {
 fn n(x: usize) -> samueldb_error::Result<u64> {
     u64::try_from(x).map_err(|_| exhausted())
 }
+
+#[cfg(feature = "archive-id1")]
+mod archive;
+#[cfg(feature = "archive-id1")]
+pub use archive::*;

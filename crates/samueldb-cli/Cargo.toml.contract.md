@@ -3,10 +3,10 @@ document_id: "SDB-DOC-F7369EC95E80F45998FF"
 title: "Build contract: crates/samueldb-cli/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-cli/Cargo.toml"
 contract_level: 4
 design_path: "crates/samueldb-cli/Cargo.toml.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/cli.md"
 parent_basis: "owner crate"
 dependencies: ["client","core","config","backup","migration","observability","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-F7369EC95E80F45998FF-074848E0F6","REQ-F7369EC95E80F45998FF-2649C12C29","REQ-F7369EC95E80F45998FF-39988937F7","REQ-F7369EC95E80F45998FF-BBFC16FDE3","REQ-F7369EC95E80F45998FF-8BDBFFB283","REQ-F7369EC95E80F45998FF-5831A23246","REQ-F7369EC95E80F45998FF-FA19F47C71","REQ-F7369EC95E80F45998FF-R154-01","REQ-F7369EC95E80F45998FF-R154-02","REQ-F7369EC95E80F45998FF-R195-01","REQ-F7369EC95E80F45998FF-R196-01"]
-test_ids: ["TEST-F7369EC95E80F45998FF-9A8163E88B","TEST-F7369EC95E80F45998FF-R154-01","TEST-F7369EC95E80F45998FF-R154-02","TEST-F7369EC95E80F45998FF-R195-01","TEST-F7369EC95E80F45998FF-R196-01"]
+requirement_ids: ["REQ-F7369EC95E80F45998FF-074848E0F6","REQ-F7369EC95E80F45998FF-2649C12C29","REQ-F7369EC95E80F45998FF-39988937F7","REQ-F7369EC95E80F45998FF-BBFC16FDE3","REQ-F7369EC95E80F45998FF-8BDBFFB283","REQ-F7369EC95E80F45998FF-5831A23246","REQ-F7369EC95E80F45998FF-FA19F47C71","REQ-F7369EC95E80F45998FF-R154-01","REQ-F7369EC95E80F45998FF-R154-02","REQ-F7369EC95E80F45998FF-R195-01","REQ-F7369EC95E80F45998FF-R196-01","REQ-F7369EC95E80F45998FF-R235-01"]
+test_ids: ["TEST-F7369EC95E80F45998FF-9A8163E88B","TEST-F7369EC95E80F45998FF-R154-01","TEST-F7369EC95E80F45998FF-R154-02","TEST-F7369EC95E80F45998FF-R195-01","TEST-F7369EC95E80F45998FF-R196-01","TEST-F7369EC95E80F45998FF-R235-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "c4109ee4d1c68b6c17073cce1ae48360312ad4fdfaa3262c638fe84404d5d2d2"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "88d1b91b263c7ca8ef095de71495118817691bae72ec0b7be342154ae9796c71"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-F7369EC95E80F45998FF-074848E0F6","REQ-F7369EC95E80F45998FF-2649C12C29"],"requirements":["REQ-F7369EC95E80F45998FF-39988937F7","REQ-F7369EC95E80F45998FF-BBFC16FDE3"],"dependency":["REQ-F7369EC95E80F45998FF-074848E0F6","REQ-F7369EC95E80F45998FF-2649C12C29"],"failure":["REQ-F7369EC95E80F45998FF-5831A23246","REQ-F7369EC95E80F45998FF-FA19F47C71"],"verification":["TEST-F7369EC95E80F45998FF-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-F7369EC95E80F45998FF-R154-01","test":"TEST-F7369EC95E80F45998FF-R154-01","status":"NotRun"},{"requirement":"REQ-F7369EC95E80F45998FF-R154-02","test":"TEST-F7369EC95E80F45998FF-R154-02","status":"NotRun"},{"requirement":"REQ-F7369EC95E80F45998FF-R195-01","test":"TEST-F7369EC95E80F45998FF-R195-01","status":"NotRun"},{"requirement":"REQ-F7369EC95E80F45998FF-R196-01","test":"TEST-F7369EC95E80F45998FF-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F7369EC95E80F45998FF-R154-01","test":"TEST-F7369EC95E80F45998FF-R154-01","status":"NotRun"},{"requirement":"REQ-F7369EC95E80F45998FF-R154-02","test":"TEST-F7369EC95E80F45998FF-R154-02","status":"NotRun"},{"requirement":"REQ-F7369EC95E80F45998FF-R195-01","test":"TEST-F7369EC95E80F45998FF-R195-01","status":"NotRun"},{"requirement":"REQ-F7369EC95E80F45998FF-R196-01","test":"TEST-F7369EC95E80F45998FF-R196-01","status":"NotRun"},{"requirement":"REQ-F7369EC95E80F45998FF-R235-01","test":"TEST-F7369EC95E80F45998FF-R235-01","status":"NotRun"}]
 r195_review: {"disposition":"CLI0-CATALOG scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 r196_review: {"disposition":"CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
@@ -219,3 +219,11 @@ Controlling design references: [cli.md](../../docs/implementation/crates/cli.md)
 **Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 235 — Actual default-off cli crate manifest
+
+**REQ-F7369EC95E80F45998FF-R235-01.** Integrate the exact prior selected source and approved feature/edge graph into the repository manifest, default features empty, no implicit all-features union or new activation. Select cli0-catalog and cli1-catalog-bin (explicit bin requires CLI0, no dependency); preserve root governance, exact edition/toolchain, no extra dev/build dependency or automatic target.
+
+**TEST-F7369EC95E80F45998FF-R235-01 (NotRun; verifies REQ-F7369EC95E80F45998FF-R235-01).** Build/test selected actual crate from workspace with locked offline graph and strict Clippy; default-off remains inactive, no production release.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

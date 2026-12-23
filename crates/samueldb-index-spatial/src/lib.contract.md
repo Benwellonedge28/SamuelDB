@@ -3,8 +3,8 @@ document_id: "SDB-DOC-88DCC4F16034EFFD18B2"
 title: "Rust contract: crates/samueldb-index-spatial/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-index-spatial/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/index-spatial.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-88DCC4F16034EFFD18B2-9E73E878F3","REQ-88DCC4F16034EFFD18B2-53D0C7ED15","REQ-88DCC4F16034EFFD18B2-R153-01","REQ-88DCC4F16034EFFD18B2-R153-02","REQ-88DCC4F16034EFFD18B2-R193-01","REQ-88DCC4F16034EFFD18B2-R196-01","REQ-88DCC4F16034EFFD18B2-R197-01"]
-test_ids: ["TEST-88DCC4F16034EFFD18B2-2B1D6194EB","TEST-88DCC4F16034EFFD18B2-82B97136A0","TEST-88DCC4F16034EFFD18B2-AB7845C4C1","TEST-88DCC4F16034EFFD18B2-R153-01","TEST-88DCC4F16034EFFD18B2-R153-02","TEST-88DCC4F16034EFFD18B2-R193-01","TEST-88DCC4F16034EFFD18B2-R196-01","TEST-88DCC4F16034EFFD18B2-R197-01"]
+requirement_ids: ["REQ-88DCC4F16034EFFD18B2-9E73E878F3","REQ-88DCC4F16034EFFD18B2-53D0C7ED15","REQ-88DCC4F16034EFFD18B2-R153-01","REQ-88DCC4F16034EFFD18B2-R153-02","REQ-88DCC4F16034EFFD18B2-R193-01","REQ-88DCC4F16034EFFD18B2-R196-01","REQ-88DCC4F16034EFFD18B2-R197-01","REQ-88DCC4F16034EFFD18B2-R234-01"]
+test_ids: ["TEST-88DCC4F16034EFFD18B2-2B1D6194EB","TEST-88DCC4F16034EFFD18B2-82B97136A0","TEST-88DCC4F16034EFFD18B2-AB7845C4C1","TEST-88DCC4F16034EFFD18B2-R153-01","TEST-88DCC4F16034EFFD18B2-R153-02","TEST-88DCC4F16034EFFD18B2-R193-01","TEST-88DCC4F16034EFFD18B2-R196-01","TEST-88DCC4F16034EFFD18B2-R197-01","TEST-88DCC4F16034EFFD18B2-R234-01"]
 referenced_requirement_ids: ["F41"]
 prior_document_sha256: "6194e4e10cb53a659165960b8c2bca89b069247436f3212fe5e85177323c8727"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "89e3923b0b71088a42c115d312a2a8542ac3124638c992c781d16c9180fca40d"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-88DCC4F16034EFFD18B2-9E73E878F3","REQ-88DCC4F16034EFFD18B2-53D0C7ED15"],"dependency":["TEST-88DCC4F16034EFFD18B2-AB7845C4C1"],"verification":["TEST-88DCC4F16034EFFD18B2-AB7845C4C1"]}}
-paired_requirement_tests: [{"requirement":"REQ-88DCC4F16034EFFD18B2-R153-01","test":"TEST-88DCC4F16034EFFD18B2-R153-01","status":"NotRun"},{"requirement":"REQ-88DCC4F16034EFFD18B2-R153-02","test":"TEST-88DCC4F16034EFFD18B2-R153-02","status":"NotRun"},{"requirement":"REQ-88DCC4F16034EFFD18B2-R193-01","test":"TEST-88DCC4F16034EFFD18B2-R193-01","status":"NotRun"},{"requirement":"REQ-88DCC4F16034EFFD18B2-R196-01","test":"TEST-88DCC4F16034EFFD18B2-R196-01","status":"NotRun"},{"requirement":"REQ-88DCC4F16034EFFD18B2-R197-01","test":"TEST-88DCC4F16034EFFD18B2-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-88DCC4F16034EFFD18B2-R153-01","test":"TEST-88DCC4F16034EFFD18B2-R153-01","status":"NotRun"},{"requirement":"REQ-88DCC4F16034EFFD18B2-R153-02","test":"TEST-88DCC4F16034EFFD18B2-R153-02","status":"NotRun"},{"requirement":"REQ-88DCC4F16034EFFD18B2-R193-01","test":"TEST-88DCC4F16034EFFD18B2-R193-01","status":"NotRun"},{"requirement":"REQ-88DCC4F16034EFFD18B2-R196-01","test":"TEST-88DCC4F16034EFFD18B2-R196-01","status":"NotRun"},{"requirement":"REQ-88DCC4F16034EFFD18B2-R197-01","test":"TEST-88DCC4F16034EFFD18B2-R197-01","status":"NotRun"},{"requirement":"REQ-88DCC4F16034EFFD18B2-R234-01","test":"TEST-88DCC4F16034EFFD18B2-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Select exact spatial model extent representation, conservative bounds and qualified CRS/axis comparator."}
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
 approved_design_scopes: ["IX-SPATIAL-F1: D4 scoped; runtime NotRun"]
@@ -290,3 +290,10 @@ Controlling design references: [index-spatial.md](../../../docs/implementation/c
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 selected immutable fixture source candidate
+
+REQ-88DCC4F16034EFFD18B2-R234-01: Exact Rational closed bounding box table via shared original inventory; stable row ID order, exact four Numeric overlap comparisons, boundary inclusion and degenerate extents. No geometry predicate claim.
+
+TEST-88DCC4F16034EFFD18B2-R234-01: IS01 boundary point, disjoint and degenerate extents, wrong CRS and original charged disposal. Local independently selected build evidence is separate. No live provider, public query result, new external dependency, workspace activation, persistence or cutover claim.

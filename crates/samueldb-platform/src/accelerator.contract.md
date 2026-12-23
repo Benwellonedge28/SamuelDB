@@ -3,8 +3,8 @@ document_id: "SDB-DOC-7D2D8EF21E24A8B8EA29"
 title: "Rust contract: crates/samueldb-platform/src/accelerator.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-platform/src/accelerator.rs"
@@ -284,3 +284,10 @@ Controlling design references: [platform.md](../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Selected isolated implementation candidate
+
+PLAT0 compares independently supplied qualified current outcomes under full original reference/device contexts with shared operator semantics. Exact bytes or stable failure code/typed argument bytes after checked allowance; mismatch yields inert quarantine proposal and only an already-computed candidate when optional and exact current reference release basis matches. Fixed context retained inline without unadmitted allocation, not execution/release. Two selected actual tests and strict Clippy passed.
+
+Actual candidate evidence is recorded separately. All earlier approved roles and full production NotRun status are preserved. The scratch selector and build evidence remain separately recorded, not active workspace or runtime admission.

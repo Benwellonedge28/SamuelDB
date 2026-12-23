@@ -13,6 +13,7 @@ build = false
 path = "src/lib.rs"
 [features]
 default = []
+d1c-recovery-fixture = ["dep:samueldb-core", "samueldb-core/d1c-id1", "dep:samueldb-platform", "samueldb-platform/d1c-id1", "dep:samueldb-resource", "samueldb-resource/d1c-id1", "dep:samueldb-types", "samueldb-types/d1c-id1", "dep:samueldb-numeric", "samueldb-numeric/d1c-id1", "dep:samueldb-error", "samueldb-error/d1c-id1"]
 g1-v = ["dep:samueldb-core", "samueldb-core/g1-v", "dep:samueldb-platform", "samueldb-platform/g1-v", "dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-storage-memory", "samueldb-storage-memory/g1-v", "dep:samueldb-types", "samueldb-types/g1-v", "dep:samueldb-numeric", "samueldb-numeric/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
 [dependencies]
 samueldb-core = { path = "../samueldb-core", default-features = false, optional = true }

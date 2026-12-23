@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E38FC9E6A2A0C50867EB"
 title: "Contract: crates/languages/samueldb-language-api/src/request.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 9
-package_revision: 221
+revision: 11
+package_revision: 237
 status: "draft"
 implementation_status: "local-scoped-candidate"
 component: "crates/languages/samueldb-language-api/src/request.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/language-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E38FC9E6A2A0C50867EB-7F3E86DD5E","REQ-E38FC9E6A2A0C50867EB-R152-01","REQ-E38FC9E6A2A0C50867EB-R152-02","REQ-E38FC9E6A2A0C50867EB-R165-01","REQ-E38FC9E6A2A0C50867EB-R167-01","REQ-E38FC9E6A2A0C50867EB-R168-01","REQ-E38FC9E6A2A0C50867EB-R169-01","REQ-E38FC9E6A2A0C50867EB-R194-01","REQ-E38FC9E6A2A0C50867EB-R219-01","REQ-E38FC9E6A2A0C50867EB-R221-01"]
-test_ids: ["TEST-E38FC9E6A2A0C50867EB-822A5B4516","TEST-E38FC9E6A2A0C50867EB-E2D51FA9E8","TEST-E38FC9E6A2A0C50867EB-9F9797D6C9","TEST-E38FC9E6A2A0C50867EB-R152-01","TEST-E38FC9E6A2A0C50867EB-R152-02","TEST-E38FC9E6A2A0C50867EB-R165-01","TEST-E38FC9E6A2A0C50867EB-R167-01","TEST-E38FC9E6A2A0C50867EB-R168-01","TEST-E38FC9E6A2A0C50867EB-R169-01","TEST-E38FC9E6A2A0C50867EB-R194-01","TEST-E38FC9E6A2A0C50867EB-R219-01","TEST-E38FC9E6A2A0C50867EB-R221-01"]
+requirement_ids: ["REQ-E38FC9E6A2A0C50867EB-7F3E86DD5E","REQ-E38FC9E6A2A0C50867EB-R152-01","REQ-E38FC9E6A2A0C50867EB-R152-02","REQ-E38FC9E6A2A0C50867EB-R165-01","REQ-E38FC9E6A2A0C50867EB-R167-01","REQ-E38FC9E6A2A0C50867EB-R168-01","REQ-E38FC9E6A2A0C50867EB-R169-01","REQ-E38FC9E6A2A0C50867EB-R194-01","REQ-E38FC9E6A2A0C50867EB-R219-01","REQ-E38FC9E6A2A0C50867EB-R221-01","REQ-E38FC9E6A2A0C50867EB-R236-01","REQ-E38FC9E6A2A0C50867EB-R237-01"]
+test_ids: ["TEST-E38FC9E6A2A0C50867EB-822A5B4516","TEST-E38FC9E6A2A0C50867EB-E2D51FA9E8","TEST-E38FC9E6A2A0C50867EB-9F9797D6C9","TEST-E38FC9E6A2A0C50867EB-R152-01","TEST-E38FC9E6A2A0C50867EB-R152-02","TEST-E38FC9E6A2A0C50867EB-R165-01","TEST-E38FC9E6A2A0C50867EB-R167-01","TEST-E38FC9E6A2A0C50867EB-R168-01","TEST-E38FC9E6A2A0C50867EB-R169-01","TEST-E38FC9E6A2A0C50867EB-R194-01","TEST-E38FC9E6A2A0C50867EB-R219-01","TEST-E38FC9E6A2A0C50867EB-R221-01","TEST-E38FC9E6A2A0C50867EB-R236-01","TEST-E38FC9E6A2A0C50867EB-R237-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "88aa7e0f552d1be1b8666bf65f3d153a6ec37f761f11a2a2bf1ae3850ec1e8e7"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "d098cac72621c01e08db84b0a0b8c1778ef0f2b5cf292813fded8a3f72435ce3"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-E38FC9E6A2A0C50867EB-7F3E86DD5E","TEST-E38FC9E6A2A0C50867EB-822A5B4516"],"dependency":["TEST-E38FC9E6A2A0C50867EB-9F9797D6C9"],"verification":["TEST-E38FC9E6A2A0C50867EB-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-E38FC9E6A2A0C50867EB-R152-01","test":"TEST-E38FC9E6A2A0C50867EB-R152-01","status":"NotRun"},{"requirement":"REQ-E38FC9E6A2A0C50867EB-R152-02","test":"TEST-E38FC9E6A2A0C50867EB-R152-02","status":"NotRun"},{"requirement":"REQ-E38FC9E6A2A0C50867EB-R165-01","test":"TEST-E38FC9E6A2A0C50867EB-R165-01","status":"NotRun"},{"requirement":"REQ-E38FC9E6A2A0C50867EB-R167-01","test":"TEST-E38FC9E6A2A0C50867EB-R167-01","status":"NotRun"},{"requirement":"REQ-E38FC9E6A2A0C50867EB-R168-01","test":"TEST-E38FC9E6A2A0C50867EB-R168-01","status":"NotRun"},{"requirement":"REQ-E38FC9E6A2A0C50867EB-R169-01","test":"TEST-E38FC9E6A2A0C50867EB-R169-01","status":"NotRun"},{"requirement":"REQ-E38FC9E6A2A0C50867EB-R194-01","test":"TEST-E38FC9E6A2A0C50867EB-R194-01","status":"NotRun"},{"requirement":"REQ-E38FC9E6A2A0C50867EB-R219-01","test":"TEST-E38FC9E6A2A0C50867EB-R219-01","status":"Pass"},{"requirement":"REQ-E38FC9E6A2A0C50867EB-R221-01","test":"TEST-E38FC9E6A2A0C50867EB-R221-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E38FC9E6A2A0C50867EB-R152-01","test":"TEST-E38FC9E6A2A0C50867EB-R152-01","status":"NotRun"},{"requirement":"REQ-E38FC9E6A2A0C50867EB-R152-02","test":"TEST-E38FC9E6A2A0C50867EB-R152-02","status":"NotRun"},{"requirement":"REQ-E38FC9E6A2A0C50867EB-R165-01","test":"TEST-E38FC9E6A2A0C50867EB-R165-01","status":"NotRun"},{"requirement":"REQ-E38FC9E6A2A0C50867EB-R167-01","test":"TEST-E38FC9E6A2A0C50867EB-R167-01","status":"NotRun"},{"requirement":"REQ-E38FC9E6A2A0C50867EB-R168-01","test":"TEST-E38FC9E6A2A0C50867EB-R168-01","status":"NotRun"},{"requirement":"REQ-E38FC9E6A2A0C50867EB-R169-01","test":"TEST-E38FC9E6A2A0C50867EB-R169-01","status":"NotRun"},{"requirement":"REQ-E38FC9E6A2A0C50867EB-R194-01","test":"TEST-E38FC9E6A2A0C50867EB-R194-01","status":"NotRun"},{"requirement":"REQ-E38FC9E6A2A0C50867EB-R219-01","test":"TEST-E38FC9E6A2A0C50867EB-R219-01","status":"Pass"},{"requirement":"REQ-E38FC9E6A2A0C50867EB-R221-01","test":"TEST-E38FC9E6A2A0C50867EB-R221-01","status":"NotRun"},{"requirement":"REQ-E38FC9E6A2A0C50867EB-R236-01","test":"TEST-E38FC9E6A2A0C50867EB-R236-01","status":"NotRun"},{"requirement":"REQ-E38FC9E6A2A0C50867EB-R237-01","test":"TEST-E38FC9E6A2A0C50867EB-R237-01","status":"NotRun"}]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 ---
 
@@ -284,3 +284,17 @@ Existing parent contracts and historical statuses remain unchanged. Public inert
 **REQ-E38FC9E6A2A0C50867EB-R221-01.** Route K1 to the inert fixed LocalLookup carrier without widening existing relation request shape. Existing SDL0 LocalRead and test names stay independently gated; no Resource or execution dependency.
 
 **TEST-E38FC9E6A2A0C50867EB-R221-01 (NotRun for full acceptance; executed scoped evidence recorded separately).** Exact fixed local K1 source checks, independent original SDL0 regression and selected host point outcome tests are individually recorded in separate evidence. No hosted CI, broader grammar, runtime profile or unobserved point-failure claims.
+
+
+## Revision 236 independently selected syntax-only candidate
+
+REQ-E38FC9E6A2A0C50867EB-R236-01: This role MUST preserve shared borrowed syntax carrier exposes only source-validated shape/projection/predicate and exact extra spans; no execution request. It MUST use the approved syntax-only selector, exact source identity and existing owner boundaries; no semantic model resolution, execution, provider, persistence or host authority follows from this candidate. Resource and error obligations remain unchanged.
+
+TEST-E38FC9E6A2A0C50867EB-R236-01: Independently select the relevant syntax cell and verify the exact registered source graph, native positive/negative syntax fixture, original-source spans, foreign-grant refusal, resource-exhaustion refusal and settled custody. Prior SDL0 and K1 must remain isolated and unchanged in observable behaviour; mixed new selectors must refuse at compile time. Actual run results belong in the external evidence register; contract evidence remains NotRun until independently reconciled.
+
+
+## Revision 237 — scoped native candidate
+
+REQ-E38FC9E6A2A0C50867EB-R237-01: This role MUST preserve neutral exact-source structural validation for profile-specific atoms and predicates; syntax does not grant typed data or authority. It MUST remain within the exact approved syntax selector and preexisting owner obligations. The output is inert and cannot establish query, model, storage, transaction, security or provider authority. Keep checked, grant-backed custody and preserve original UTF-8 spans and explicit errors.
+
+TEST-E38FC9E6A2A0C50867EB-R237-01: Run the exact independently selected native fixture for the role, including the governing complete-source positive and applicable malformed/trailing or unbound negative controls. Verify selected ordinary and test source membership, default-off isolation, original lexemes and settled resource custody; existing prior profiles must continue to pass. Actual evidence is collected separately; this documentary obligation remains NotRun.

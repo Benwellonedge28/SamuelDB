@@ -1,10 +1,13 @@
 //! Fixed inert SDL-K1 syntax view. Never a descriptor, key, or authority.
+#[cfg(feature = "neutral-sdl-k1-local")]
 use crate::{Atom, AtomKind, Edition, Name, Source};
+#[cfg(feature = "neutral-sdl-k1-local")]
 pub struct LocalLookup<'s> {
     source: Source<'s>,
     namespace: Name<'s>,
     key: Atom<'s>,
 }
+#[cfg(feature = "neutral-sdl-k1-local")]
 impl<'s> LocalLookup<'s> {
     /// Structural shape only; Query checks whole grammar and exact source
     /// before dispatch. No public owner token or typed key is constructible.
@@ -46,7 +49,7 @@ impl<'s> LocalLookup<'s> {
         self.key
     }
 }
-#[cfg(test)]
+#[cfg(all(test, feature = "neutral-sdl-k1-local"))]
 mod tests {
     use super::*;
     #[test]
@@ -84,5 +87,70 @@ mod tests {
             }
         )
         .is_none());
+    }
+}
+
+#[cfg(feature = "neutral-sdl-d1-syntax")]
+use crate::{Name, Source, SourceBound, SourceRange};
+#[cfg(feature = "neutral-sdl-d1-syntax")]
+#[derive(Clone, Copy)]
+pub struct DocumentRead<'s> {
+    pub collection: Name<'s>,
+    pub root: Name<'s>,
+    pub limit: Option<SourceRange<'s>>,
+}
+#[cfg(feature = "neutral-sdl-d1-syntax")]
+#[derive(Clone, Copy)]
+pub struct DocumentPath<'s> {
+    pub root: Name<'s>,
+    pub span: SourceRange<'s>,
+    pub first: usize,
+    pub count: usize,
+}
+#[cfg(feature = "neutral-sdl-d1-syntax")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum PathStepKind {
+    Member,
+    Index,
+}
+#[cfg(feature = "neutral-sdl-d1-syntax")]
+#[derive(Clone, Copy)]
+pub struct PathStep<'s> {
+    pub kind: PathStepKind,
+    pub span: SourceRange<'s>,
+}
+#[cfg(feature = "neutral-sdl-d1-syntax")]
+#[derive(Clone, Copy)]
+pub enum DocumentExtra<'s> {
+    Step(PathStep<'s>),
+    Projection {
+        path: DocumentPath<'s>,
+        alias: Name<'s>,
+    },
+}
+#[cfg(feature = "neutral-sdl-d1-syntax")]
+impl<'s> SourceBound<'s> for DocumentRead<'s> {
+    fn source_matches(&self, s: Source<'s>) -> bool {
+        self.collection.source_matches(s)
+            && self.root.source_matches(s)
+            && self.limit.is_none_or(|x| x.source_matches(s))
+    }
+}
+#[cfg(feature = "neutral-sdl-d1-syntax")]
+impl<'s> SourceBound<'s> for DocumentPath<'s> {
+    fn source_matches(&self, s: Source<'s>) -> bool {
+        self.root.source_matches(s)
+            && self.span.source_matches(s)
+            && self.count > 0
+            && self.first.checked_add(self.count).is_some()
+    }
+}
+#[cfg(feature = "neutral-sdl-d1-syntax")]
+impl<'s> SourceBound<'s> for DocumentExtra<'s> {
+    fn source_matches(&self, s: Source<'s>) -> bool {
+        match self {
+            Self::Step(x) => x.span.source_matches(s),
+            Self::Projection { path, alias } => path.source_matches(s) && alias.source_matches(s),
+        }
     }
 }

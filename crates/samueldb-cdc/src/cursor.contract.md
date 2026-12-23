@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3CD14033DDB83BCB7B1C"
 title: "Rust contract: crates/samueldb-cdc/src/cursor.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 8
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-cdc/src/cursor.rs"
@@ -297,3 +297,10 @@ Controlling design references: [cdc.md](../../../docs/implementation/crates/cdc.
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Exact scoped inert reference source
+
+**REQ-3CD14033DDB83BCB7B1C-R234-CDC-01.** Separate private scan from acknowledged candidate, exact current scoped lease, predecessor and affirmative continuous committed span required; matching complete current receipt only advances acknowledged value, repeated exact original receipt existing, no numeric inference, actual ACK/provider held. Existing broader operational profiles and source ownership remain held. No active workspace/lock or provider activation.
+
+**TEST-3CD14033DDB83BCB7B1C-R234-CDC-01 (NotRun in design; verifies REQ-3CD14033DDB83BCB7B1C-R234-CDC-01).** Independently execute named CF0 or C1S fixture obligations under exact isolated selected graph, positive and malformed scope/bytes/coverage/grant controls. Compiler, selected graph and actual runtime evidence recorded separately from the design.

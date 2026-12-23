@@ -3,10 +3,10 @@ document_id: "SDB-DOC-AA7D958442ACEE20DFD6"
 title: "Build contract: crates/samueldb-adaptive/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-adaptive/Cargo.toml"
 contract_level: 4
 design_path: "crates/samueldb-adaptive/Cargo.toml.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/adaptive.md"
 parent_basis: "owner crate"
 dependencies: ["query","storage-api","governance","observability","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-AA7D958442ACEE20DFD6-074848E0F6","REQ-AA7D958442ACEE20DFD6-2649C12C29","REQ-AA7D958442ACEE20DFD6-39988937F7","REQ-AA7D958442ACEE20DFD6-BBFC16FDE3","REQ-AA7D958442ACEE20DFD6-8BDBFFB283","REQ-AA7D958442ACEE20DFD6-5831A23246","REQ-AA7D958442ACEE20DFD6-FA19F47C71","REQ-AA7D958442ACEE20DFD6-R154-01","REQ-AA7D958442ACEE20DFD6-R154-02","REQ-AA7D958442ACEE20DFD6-R195-01","REQ-AA7D958442ACEE20DFD6-R196-01"]
-test_ids: ["TEST-AA7D958442ACEE20DFD6-9A8163E88B","TEST-AA7D958442ACEE20DFD6-R154-01","TEST-AA7D958442ACEE20DFD6-R154-02","TEST-AA7D958442ACEE20DFD6-R195-01","TEST-AA7D958442ACEE20DFD6-R196-01"]
+requirement_ids: ["REQ-AA7D958442ACEE20DFD6-074848E0F6","REQ-AA7D958442ACEE20DFD6-2649C12C29","REQ-AA7D958442ACEE20DFD6-39988937F7","REQ-AA7D958442ACEE20DFD6-BBFC16FDE3","REQ-AA7D958442ACEE20DFD6-8BDBFFB283","REQ-AA7D958442ACEE20DFD6-5831A23246","REQ-AA7D958442ACEE20DFD6-FA19F47C71","REQ-AA7D958442ACEE20DFD6-R154-01","REQ-AA7D958442ACEE20DFD6-R154-02","REQ-AA7D958442ACEE20DFD6-R195-01","REQ-AA7D958442ACEE20DFD6-R196-01","REQ-AA7D958442ACEE20DFD6-R235-01"]
+test_ids: ["TEST-AA7D958442ACEE20DFD6-9A8163E88B","TEST-AA7D958442ACEE20DFD6-R154-01","TEST-AA7D958442ACEE20DFD6-R154-02","TEST-AA7D958442ACEE20DFD6-R195-01","TEST-AA7D958442ACEE20DFD6-R196-01","TEST-AA7D958442ACEE20DFD6-R235-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "8fdfcc459911938a2c326f7fd6190b2e522a04e014c793055b731cfee07e3cd2"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "90664df82bfc6f52a3fe3b2cbd6b7e76b135afe8aa79486d9503e06d2c1d9a41"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-AA7D958442ACEE20DFD6-074848E0F6","REQ-AA7D958442ACEE20DFD6-2649C12C29"],"requirements":["REQ-AA7D958442ACEE20DFD6-39988937F7","REQ-AA7D958442ACEE20DFD6-BBFC16FDE3"],"dependency":["REQ-AA7D958442ACEE20DFD6-074848E0F6","REQ-AA7D958442ACEE20DFD6-2649C12C29"],"failure":["REQ-AA7D958442ACEE20DFD6-5831A23246","REQ-AA7D958442ACEE20DFD6-FA19F47C71"],"verification":["TEST-AA7D958442ACEE20DFD6-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-AA7D958442ACEE20DFD6-R154-01","test":"TEST-AA7D958442ACEE20DFD6-R154-01","status":"NotRun"},{"requirement":"REQ-AA7D958442ACEE20DFD6-R154-02","test":"TEST-AA7D958442ACEE20DFD6-R154-02","status":"NotRun"},{"requirement":"REQ-AA7D958442ACEE20DFD6-R195-01","test":"TEST-AA7D958442ACEE20DFD6-R195-01","status":"NotRun"},{"requirement":"REQ-AA7D958442ACEE20DFD6-R196-01","test":"TEST-AA7D958442ACEE20DFD6-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-AA7D958442ACEE20DFD6-R154-01","test":"TEST-AA7D958442ACEE20DFD6-R154-01","status":"NotRun"},{"requirement":"REQ-AA7D958442ACEE20DFD6-R154-02","test":"TEST-AA7D958442ACEE20DFD6-R154-02","status":"NotRun"},{"requirement":"REQ-AA7D958442ACEE20DFD6-R195-01","test":"TEST-AA7D958442ACEE20DFD6-R195-01","status":"NotRun"},{"requirement":"REQ-AA7D958442ACEE20DFD6-R196-01","test":"TEST-AA7D958442ACEE20DFD6-R196-01","status":"NotRun"},{"requirement":"REQ-AA7D958442ACEE20DFD6-R235-01","test":"TEST-AA7D958442ACEE20DFD6-R235-01","status":"NotRun"}]
 r195_review: {"disposition":"D4 candidate bounded read-only advisory-local scope; owner approval pending","remaining_gate":"Owner approval of ADVISORY-LOCAL1 exact local synthetic scope. Actual providers, durable telemetry, auth and action/rollback execution require independent owner qualifications; actual graph and Rust acceptance NotRun."}
 r196_review: {"disposition":"New verification-only unit composition proposal; separate approval pending","remaining_gate":"Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun."}
 ---
@@ -221,3 +221,11 @@ Controlling design references: [adaptive.md](../../docs/implementation/crates/ad
 **Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 235 — Actual default-off adaptive crate manifest
+
+**REQ-AA7D958442ACEE20DFD6-R235-01.** Integrate the exact prior selected source and approved feature/edge graph into the repository manifest, default features empty, no implicit all-features union or new activation. Select adaptive-local1 (exact Error and Resource owner edges); preserve root governance, exact edition/toolchain, no extra dev/build dependency or automatic target.
+
+**TEST-AA7D958442ACEE20DFD6-R235-01 (NotRun; verifies REQ-AA7D958442ACEE20DFD6-R235-01).** Build/test selected actual crate from workspace with locked offline graph and strict Clippy; default-off remains inactive, no production release.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BE5857AB4B07ABE5DC83"
 title: "Rust contract: crates/samueldb-model/src/spatial/topology.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/spatial/topology.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-BE5857AB4B07ABE5DC83-C6867AC191","REQ-BE5857AB4B07ABE5DC83-7DB322AFFE","REQ-BE5857AB4B07ABE5DC83-R153-01","REQ-BE5857AB4B07ABE5DC83-R153-02","REQ-BE5857AB4B07ABE5DC83-R193-01","REQ-BE5857AB4B07ABE5DC83-R196-01","REQ-BE5857AB4B07ABE5DC83-R197-01"]
-test_ids: ["TEST-BE5857AB4B07ABE5DC83-1190F25CA0","TEST-BE5857AB4B07ABE5DC83-E56B962EE5","TEST-BE5857AB4B07ABE5DC83-28E4535CA7","TEST-BE5857AB4B07ABE5DC83-R153-01","TEST-BE5857AB4B07ABE5DC83-R153-02","TEST-BE5857AB4B07ABE5DC83-R193-01","TEST-BE5857AB4B07ABE5DC83-R196-01","TEST-BE5857AB4B07ABE5DC83-R197-01"]
+requirement_ids: ["REQ-BE5857AB4B07ABE5DC83-C6867AC191","REQ-BE5857AB4B07ABE5DC83-7DB322AFFE","REQ-BE5857AB4B07ABE5DC83-R153-01","REQ-BE5857AB4B07ABE5DC83-R153-02","REQ-BE5857AB4B07ABE5DC83-R193-01","REQ-BE5857AB4B07ABE5DC83-R196-01","REQ-BE5857AB4B07ABE5DC83-R197-01","REQ-BE5857AB4B07ABE5DC83-R235-01"]
+test_ids: ["TEST-BE5857AB4B07ABE5DC83-1190F25CA0","TEST-BE5857AB4B07ABE5DC83-E56B962EE5","TEST-BE5857AB4B07ABE5DC83-28E4535CA7","TEST-BE5857AB4B07ABE5DC83-R153-01","TEST-BE5857AB4B07ABE5DC83-R153-02","TEST-BE5857AB4B07ABE5DC83-R193-01","TEST-BE5857AB4B07ABE5DC83-R196-01","TEST-BE5857AB4B07ABE5DC83-R197-01","TEST-BE5857AB4B07ABE5DC83-R235-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","F78","P038"]
 prior_document_sha256: "b624b03e7c1d052c01065932d7fa22d47a41e3bb85b9bdaf6717f740f1381e19"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "7201753a99f1ec14096d52ab3bbf978711a174daacb14cdadf71a1b3c0c98a30"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-BE5857AB4B07ABE5DC83-C6867AC191","REQ-BE5857AB4B07ABE5DC83-7DB322AFFE"],"dependency":["TEST-BE5857AB4B07ABE5DC83-28E4535CA7"],"verification":["TEST-BE5857AB4B07ABE5DC83-28E4535CA7"]}}
-paired_requirement_tests: [{"requirement":"REQ-BE5857AB4B07ABE5DC83-R153-01","test":"TEST-BE5857AB4B07ABE5DC83-R153-01","status":"NotRun"},{"requirement":"REQ-BE5857AB4B07ABE5DC83-R153-02","test":"TEST-BE5857AB4B07ABE5DC83-R153-02","status":"NotRun"},{"requirement":"REQ-BE5857AB4B07ABE5DC83-R193-01","test":"TEST-BE5857AB4B07ABE5DC83-R193-01","status":"NotRun"},{"requirement":"REQ-BE5857AB4B07ABE5DC83-R196-01","test":"TEST-BE5857AB4B07ABE5DC83-R196-01","status":"NotRun"},{"requirement":"REQ-BE5857AB4B07ABE5DC83-R197-01","test":"TEST-BE5857AB4B07ABE5DC83-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-BE5857AB4B07ABE5DC83-R153-01","test":"TEST-BE5857AB4B07ABE5DC83-R153-01","status":"NotRun"},{"requirement":"REQ-BE5857AB4B07ABE5DC83-R153-02","test":"TEST-BE5857AB4B07ABE5DC83-R153-02","status":"NotRun"},{"requirement":"REQ-BE5857AB4B07ABE5DC83-R193-01","test":"TEST-BE5857AB4B07ABE5DC83-R193-01","status":"NotRun"},{"requirement":"REQ-BE5857AB4B07ABE5DC83-R196-01","test":"TEST-BE5857AB4B07ABE5DC83-R196-01","status":"NotRun"},{"requirement":"REQ-BE5857AB4B07ABE5DC83-R197-01","test":"TEST-BE5857AB4B07ABE5DC83-R197-01","status":"NotRun"},{"requirement":"REQ-BE5857AB4B07ABE5DC83-R235-01","test":"TEST-BE5857AB4B07ABE5DC83-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Qualified topology predicates and same-space refinement evidence"}
 r196_review: {"disposition":"Positive narrow typed synthetic scope candidate; no live authority","remaining_gate":"Owner approval of exact MODEL-SP-NODE1-split-proposal-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded."}
 approved_design_scopes: ["MODEL-SP-NODE1-split-proposal-pure: D4 scoped; runtime NotRun"]
@@ -280,3 +280,9 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R235 integrated isolated Model fixture candidate
+
+**REQ-BE5857AB4B07ABE5DC83-R235-01.** Exact same-context axis-aligned strict interior split, complete supplied closed face basis and unique shared-edge occurrence, fresh nonalias fixture IDs; inert witness. Maintain original exact Model normal edges and no live provider authority, durable claim or source mutation. Original contract and prior scope remain controlling.
+
+**TEST-BE5857AB4B07ABE5DC83-R235-01 (NotRun in documentary register; separate local evidence).** Actual A0→C4 B2, endpoint/stale face refusal. External owner supplies exact typed inputs and original Resource custody without Model dev/build edge. Unavailable source roles and private unit children remain separately held.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EFE4C5831C2FA2BDF5FB"
 title: "Contract: tests/compatibility/w1_scoped_sessions.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "tests/compatibility/w1_scoped_sessions.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-EFE4C5831C2FA2BDF5FB-R154-01","REQ-EFE4C5831C2FA2BDF5FB-R154-02","REQ-EFE4C5831C2FA2BDF5FB-R193-01","REQ-EFE4C5831C2FA2BDF5FB-R195-01","REQ-EFE4C5831C2FA2BDF5FB-R196-01"]
-test_ids: ["TEST-EFE4C5831C2FA2BDF5FB-F7A86C685F","TEST-EFE4C5831C2FA2BDF5FB-521A5466F5","TEST-EFE4C5831C2FA2BDF5FB-F64E85B391","TEST-EFE4C5831C2FA2BDF5FB-R154-01","TEST-EFE4C5831C2FA2BDF5FB-R154-02","TEST-EFE4C5831C2FA2BDF5FB-R193-01","TEST-EFE4C5831C2FA2BDF5FB-R195-01","TEST-EFE4C5831C2FA2BDF5FB-R196-01"]
+requirement_ids: ["REQ-EFE4C5831C2FA2BDF5FB-R154-01","REQ-EFE4C5831C2FA2BDF5FB-R154-02","REQ-EFE4C5831C2FA2BDF5FB-R193-01","REQ-EFE4C5831C2FA2BDF5FB-R195-01","REQ-EFE4C5831C2FA2BDF5FB-R196-01","REQ-EFE4C5831C2FA2BDF5FB-R237-01"]
+test_ids: ["TEST-EFE4C5831C2FA2BDF5FB-F7A86C685F","TEST-EFE4C5831C2FA2BDF5FB-521A5466F5","TEST-EFE4C5831C2FA2BDF5FB-F64E85B391","TEST-EFE4C5831C2FA2BDF5FB-R154-01","TEST-EFE4C5831C2FA2BDF5FB-R154-02","TEST-EFE4C5831C2FA2BDF5FB-R193-01","TEST-EFE4C5831C2FA2BDF5FB-R195-01","TEST-EFE4C5831C2FA2BDF5FB-R196-01","TEST-EFE4C5831C2FA2BDF5FB-R237-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "7c38a53985316e0cf3b595fb77acf29aaae2f1fa6aa043da98de5fa0d6e7c9fb"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "605203f958795a6fe4cd0c2339be43c91c7fc306dcc26bbecfde07d34de44689"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-EFE4C5831C2FA2BDF5FB-F64E85B391"],"verification":["TEST-EFE4C5831C2FA2BDF5FB-F64E85B391"]}}
-paired_requirement_tests: [{"requirement":"REQ-EFE4C5831C2FA2BDF5FB-R154-01","test":"TEST-EFE4C5831C2FA2BDF5FB-R154-01","status":"NotRun"},{"requirement":"REQ-EFE4C5831C2FA2BDF5FB-R154-02","test":"TEST-EFE4C5831C2FA2BDF5FB-R154-02","status":"NotRun"},{"requirement":"REQ-EFE4C5831C2FA2BDF5FB-R193-01","test":"TEST-EFE4C5831C2FA2BDF5FB-R193-01","status":"NotRun"},{"requirement":"REQ-EFE4C5831C2FA2BDF5FB-R195-01","test":"TEST-EFE4C5831C2FA2BDF5FB-R195-01","status":"NotRun"},{"requirement":"REQ-EFE4C5831C2FA2BDF5FB-R196-01","test":"TEST-EFE4C5831C2FA2BDF5FB-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-EFE4C5831C2FA2BDF5FB-R154-01","test":"TEST-EFE4C5831C2FA2BDF5FB-R154-01","status":"NotRun"},{"requirement":"REQ-EFE4C5831C2FA2BDF5FB-R154-02","test":"TEST-EFE4C5831C2FA2BDF5FB-R154-02","status":"NotRun"},{"requirement":"REQ-EFE4C5831C2FA2BDF5FB-R193-01","test":"TEST-EFE4C5831C2FA2BDF5FB-R193-01","status":"NotRun"},{"requirement":"REQ-EFE4C5831C2FA2BDF5FB-R195-01","test":"TEST-EFE4C5831C2FA2BDF5FB-R195-01","status":"NotRun"},{"requirement":"REQ-EFE4C5831C2FA2BDF5FB-R196-01","test":"TEST-EFE4C5831C2FA2BDF5FB-R196-01","status":"NotRun"},{"requirement":"REQ-EFE4C5831C2FA2BDF5FB-R237-01","test":"TEST-EFE4C5831C2FA2BDF5FB-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Complete W1 byte/session and resource credit qualification."}
 r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Actual W1 scoped session authentication, transport/reconnect and incremental frame delivery remain unapproved"}
 approved_design_scopes: ["W1-INERT0-VERIFY-W1_SCOPED_SESSIONS: D4 scoped; runtime NotRun"]
@@ -258,3 +258,10 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Selected inert verification attachment
+
+**REQ-EFE4C5831C2FA2BDF5FB-R237-01.** Exercise actual public inspect_exact_frame with fixed WI-01 and WI-02 independent bytes; exact borrowed payload pointer, kind, version, fixed correlation, all strict prefixes, added trailer, payload cap and partial-work refusal. These are only inert structural frame shapes with zero session/authentication/dispatch capability.
+
+**TEST-EFE4C5831C2FA2BDF5FB-R237-01 (NotRun in design; verifies REQ-EFE4C5831C2FA2BDF5FB-R237-01).** Compile the exact approved native selected unit graph and execute the fixed positive/refusal fixtures with independent expected values and measured resource settlement. Actual selected local evidence is indexed separately; no production qualification.

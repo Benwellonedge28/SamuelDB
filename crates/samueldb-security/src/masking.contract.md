@@ -3,10 +3,10 @@ document_id: "SDB-DOC-69295411FD625D5F6D09"
 title: "Rust contract: crates/samueldb-security/src/masking.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 234
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-security/src/masking.rs"
 contract_level: 4
 design_path: "crates/samueldb-security/src/masking.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-69295411FD625D5F6D09-C6867AC191","REQ-69295411FD625D5F6D09-7DB322AFFE","REQ-69295411FD625D5F6D09-R153-01","REQ-69295411FD625D5F6D09-R153-02","REQ-69295411FD625D5F6D09-R193-01","REQ-69295411FD625D5F6D09-R195-01","REQ-69295411FD625D5F6D09-R196-01"]
-test_ids: ["TEST-69295411FD625D5F6D09-1190F25CA0","TEST-69295411FD625D5F6D09-E3C1872F0A","TEST-69295411FD625D5F6D09-26A923AB66","TEST-69295411FD625D5F6D09-R153-01","TEST-69295411FD625D5F6D09-R153-02","TEST-69295411FD625D5F6D09-R193-01","TEST-69295411FD625D5F6D09-R195-01","TEST-69295411FD625D5F6D09-R196-01"]
+requirement_ids: ["REQ-69295411FD625D5F6D09-C6867AC191","REQ-69295411FD625D5F6D09-7DB322AFFE","REQ-69295411FD625D5F6D09-R153-01","REQ-69295411FD625D5F6D09-R153-02","REQ-69295411FD625D5F6D09-R193-01","REQ-69295411FD625D5F6D09-R195-01","REQ-69295411FD625D5F6D09-R196-01","REQ-69295411FD625D5F6D09-R234-01"]
+test_ids: ["TEST-69295411FD625D5F6D09-1190F25CA0","TEST-69295411FD625D5F6D09-E3C1872F0A","TEST-69295411FD625D5F6D09-26A923AB66","TEST-69295411FD625D5F6D09-R153-01","TEST-69295411FD625D5F6D09-R153-02","TEST-69295411FD625D5F6D09-R193-01","TEST-69295411FD625D5F6D09-R195-01","TEST-69295411FD625D5F6D09-R196-01","TEST-69295411FD625D5F6D09-R234-01"]
 referenced_requirement_ids: ["F21","F22","F23","F70","P044","P099"]
 prior_document_sha256: "295c8bab51c69594202960e606646187c4688724d5fe8c893accc6168ad73678"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "2fc31609c4b60da334619c21ccb5597485688cbe38f0100b0ff6c8e9104b72d3"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-69295411FD625D5F6D09-C6867AC191","REQ-69295411FD625D5F6D09-7DB322AFFE"],"dependency":["TEST-69295411FD625D5F6D09-26A923AB66"],"verification":["TEST-69295411FD625D5F6D09-26A923AB66"]}}
-paired_requirement_tests: [{"requirement":"REQ-69295411FD625D5F6D09-R153-01","test":"TEST-69295411FD625D5F6D09-R153-01","status":"NotRun"},{"requirement":"REQ-69295411FD625D5F6D09-R153-02","test":"TEST-69295411FD625D5F6D09-R153-02","status":"NotRun"},{"requirement":"REQ-69295411FD625D5F6D09-R193-01","test":"TEST-69295411FD625D5F6D09-R193-01","status":"NotRun"},{"requirement":"REQ-69295411FD625D5F6D09-R195-01","test":"TEST-69295411FD625D5F6D09-R195-01","status":"NotRun"},{"requirement":"REQ-69295411FD625D5F6D09-R196-01","test":"TEST-69295411FD625D5F6D09-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-69295411FD625D5F6D09-R153-01","test":"TEST-69295411FD625D5F6D09-R153-01","status":"NotRun"},{"requirement":"REQ-69295411FD625D5F6D09-R153-02","test":"TEST-69295411FD625D5F6D09-R153-02","status":"NotRun"},{"requirement":"REQ-69295411FD625D5F6D09-R193-01","test":"TEST-69295411FD625D5F6D09-R193-01","status":"NotRun"},{"requirement":"REQ-69295411FD625D5F6D09-R195-01","test":"TEST-69295411FD625D5F6D09-R195-01","status":"NotRun"},{"requirement":"REQ-69295411FD625D5F6D09-R196-01","test":"TEST-69295411FD625D5F6D09-R196-01","status":"NotRun"},{"requirement":"REQ-69295411FD625D5F6D09-R234-01","test":"TEST-69295411FD625D5F6D09-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact mask registry, output shape/type representation and cross-sink publication policy."}
 r195_review: {"disposition":"SEC0-FACT-PROJECTION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 approved_design_scopes: ["SEC0-FACT-PROJECTION: D4 scoped; runtime NotRun"]
@@ -288,3 +288,11 @@ Controlling design references: [security.md](../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 234 — Bound protected two-field local projection
+
+**REQ-69295411FD625D5F6D09-R234-01.** Require exact basis and CandidateEligible handling for selected protected field before copying either value. Unselected Omitted without inspecting raw field, selected Absent/Null/Unsigned including zero remain distinct. No data output authority or debug payload.
+
+**TEST-69295411FD625D5F6D09-R234-01 (NotRun; verifies REQ-69295411FD625D5F6D09-R234-01).** 128 scope/label combinations and foreign basis refusal; no partial result on selected denied protected field.
+
+Source candidate and selected local test evidence are distinct from production qualification. Prior body is preserved; no root Cargo/lock or existing Security selector activation in this overlay.

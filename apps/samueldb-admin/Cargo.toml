@@ -1,0 +1,20 @@
+[package]
+name = "samueldb-admin"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+[features]
+default = []
+adm0-workflow-plan = []
+[[bin]]
+name = "samueldb-admin"
+path = "src/main.rs"
+required-features = ["adm0-workflow-plan"]
+[lints]
+workspace = true

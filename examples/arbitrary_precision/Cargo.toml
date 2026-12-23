@@ -1,0 +1,28 @@
+[package]
+name = "samueldb-example-arbitrary-precision"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+
+[[bin]]
+name = "arbitrary_precision"
+path = "src/main.rs"
+required-features = ["g1-v"]
+
+[features]
+default = []
+g1-v = ["dep:samueldb-error", "dep:samueldb-numeric", "dep:samueldb-resource", "samueldb-error/g1-v", "samueldb-numeric/g1-v", "samueldb-resource/g1-v"]
+
+[dependencies]
+samueldb-error = { path = "../../crates/samueldb-error", default-features = false, optional = true }
+samueldb-numeric = { path = "../../crates/samueldb-numeric", default-features = false, optional = true }
+samueldb-resource = { path = "../../crates/samueldb-resource", default-features = false, optional = true }
+
+[lints]
+workspace = true

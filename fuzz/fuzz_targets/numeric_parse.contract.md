@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C5A6166FAEAAD37D50E2"
 title: "Rust contract: fuzz/fuzz_targets/numeric_parse.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "fuzz/fuzz_targets/numeric_parse.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C5A6166FAEAAD37D50E2-813FFB0E44","REQ-C5A6166FAEAAD37D50E2-6D2BA34116","REQ-C5A6166FAEAAD37D50E2-R148-01","REQ-C5A6166FAEAAD37D50E2-R148-02","REQ-C5A6166FAEAAD37D50E2-R193-01","REQ-C5A6166FAEAAD37D50E2-R195-01","REQ-C5A6166FAEAAD37D50E2-R196-01"]
-test_ids: ["TEST-C5A6166FAEAAD37D50E2-A2E94225D0","TEST-C5A6166FAEAAD37D50E2-1559B87472","TEST-C5A6166FAEAAD37D50E2-988B5DEC8E","TEST-C5A6166FAEAAD37D50E2-R148-01","TEST-C5A6166FAEAAD37D50E2-R148-02","TEST-C5A6166FAEAAD37D50E2-R193-01","TEST-C5A6166FAEAAD37D50E2-R195-01","TEST-C5A6166FAEAAD37D50E2-R196-01"]
+requirement_ids: ["REQ-C5A6166FAEAAD37D50E2-813FFB0E44","REQ-C5A6166FAEAAD37D50E2-6D2BA34116","REQ-C5A6166FAEAAD37D50E2-R148-01","REQ-C5A6166FAEAAD37D50E2-R148-02","REQ-C5A6166FAEAAD37D50E2-R193-01","REQ-C5A6166FAEAAD37D50E2-R195-01","REQ-C5A6166FAEAAD37D50E2-R196-01","REQ-C5A6166FAEAAD37D50E2-R237-01"]
+test_ids: ["TEST-C5A6166FAEAAD37D50E2-A2E94225D0","TEST-C5A6166FAEAAD37D50E2-1559B87472","TEST-C5A6166FAEAAD37D50E2-988B5DEC8E","TEST-C5A6166FAEAAD37D50E2-R148-01","TEST-C5A6166FAEAAD37D50E2-R148-02","TEST-C5A6166FAEAAD37D50E2-R193-01","TEST-C5A6166FAEAAD37D50E2-R195-01","TEST-C5A6166FAEAAD37D50E2-R196-01","TEST-C5A6166FAEAAD37D50E2-R237-01"]
 referenced_requirement_ids: ["F02","F05","F06","F07","P099"]
 prior_document_sha256: "785e33c0aa4d619691a81bacd4d420fbe276bb9e28846aca5cc3a897e7f5f0d2"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "b6b12ef9f7bce4e362a634e9664f0cb3091efc7a3b293c2ed80ad3ae13c2a019"
-paired_requirement_tests: [{"requirement":"REQ-C5A6166FAEAAD37D50E2-R148-01","test":"TEST-C5A6166FAEAAD37D50E2-R148-01","status":"NotRun"},{"requirement":"REQ-C5A6166FAEAAD37D50E2-R148-02","test":"TEST-C5A6166FAEAAD37D50E2-R148-02","status":"NotRun"},{"requirement":"REQ-C5A6166FAEAAD37D50E2-R193-01","test":"TEST-C5A6166FAEAAD37D50E2-R193-01","status":"NotRun"},{"requirement":"REQ-C5A6166FAEAAD37D50E2-R195-01","test":"TEST-C5A6166FAEAAD37D50E2-R195-01","status":"NotRun"},{"requirement":"REQ-C5A6166FAEAAD37D50E2-R196-01","test":"TEST-C5A6166FAEAAD37D50E2-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C5A6166FAEAAD37D50E2-R148-01","test":"TEST-C5A6166FAEAAD37D50E2-R148-01","status":"NotRun"},{"requirement":"REQ-C5A6166FAEAAD37D50E2-R148-02","test":"TEST-C5A6166FAEAAD37D50E2-R148-02","status":"NotRun"},{"requirement":"REQ-C5A6166FAEAAD37D50E2-R193-01","test":"TEST-C5A6166FAEAAD37D50E2-R193-01","status":"NotRun"},{"requirement":"REQ-C5A6166FAEAAD37D50E2-R195-01","test":"TEST-C5A6166FAEAAD37D50E2-R195-01","status":"NotRun"},{"requirement":"REQ-C5A6166FAEAAD37D50E2-R196-01","test":"TEST-C5A6166FAEAAD37D50E2-R196-01","status":"NotRun"},{"requirement":"REQ-C5A6166FAEAAD37D50E2-R237-01","test":"TEST-C5A6166FAEAAD37D50E2-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified numeric parser, grammar/lexical policy, bounded host and fuzz runner."}
 r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"NUMTEXT1, decimal/rational textual grammar and private rounded/complex/interval cells"}
 approved_design_scopes: ["FUZZ-NUMERIC_PARSE: D4 scoped; runtime NotRun"]
@@ -271,3 +271,15 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 — Local selected verification source
+
+A finite native test target now executes strict ASCII G1-V parser through the exact Numeric/Resource/Error graph. exhaustive_259_small_tokens independently evaluates the approved 259 short spellings via checked base-ten arithmetic; exact sign and limbs, including canonical -0, are compared. wide_exact_and_resource_precedence compares the literal 4*2^128+123 limb oracle and malformed leading zero/Unicode minus/invalid suffix, and proves an uninspected suffix returns ResourceExhausted. Every attempt releases its owner grant and retained value; fixed verification extent and independent generation/oracle work are bounded. Both tests and strict Clippy passed locally. No general numeric-grammar, fuzzer, provider, or production claim.
+
+
+## Revision 237 — Exact CV1 verification graph
+
+**REQ-C5A6166FAEAAD37D50E2-R237-01.** Extend existing selected-test compile refusal to reject activation together with the newly approved fuzz-g1v-cv1 selector. Existing finite parser oracle unchanged.
+
+**TEST-C5A6166FAEAAD37D50E2-R237-01 (NotRun in design; verifies REQ-C5A6166FAEAAD37D50E2-R237-01).** Selected native compiler graph, independent fixtures and budgets, negative feature composition, no runtime authority. Actual local evidence indexed separately.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8DABCEE9C49419F98DD3"
 title: "Contract: tests/integration/typed_language_effects.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 198
+revision: 7
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/typed_language_effects.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8DABCEE9C49419F98DD3-R154-01","REQ-8DABCEE9C49419F98DD3-R154-02","REQ-8DABCEE9C49419F98DD3-R193-01","REQ-8DABCEE9C49419F98DD3-R197-01","REQ-8DABCEE9C49419F98DD3-R198-01"]
-test_ids: ["TEST-8DABCEE9C49419F98DD3-440AC05233","TEST-8DABCEE9C49419F98DD3-C1C70FE99F","TEST-8DABCEE9C49419F98DD3-EE18F1FF61","TEST-8DABCEE9C49419F98DD3-R154-01","TEST-8DABCEE9C49419F98DD3-R154-02","TEST-8DABCEE9C49419F98DD3-R193-01","TEST-8DABCEE9C49419F98DD3-R197-01","TEST-8DABCEE9C49419F98DD3-R198-01"]
+requirement_ids: ["REQ-8DABCEE9C49419F98DD3-R154-01","REQ-8DABCEE9C49419F98DD3-R154-02","REQ-8DABCEE9C49419F98DD3-R193-01","REQ-8DABCEE9C49419F98DD3-R197-01","REQ-8DABCEE9C49419F98DD3-R198-01","REQ-8DABCEE9C49419F98DD3-R237-01"]
+test_ids: ["TEST-8DABCEE9C49419F98DD3-440AC05233","TEST-8DABCEE9C49419F98DD3-C1C70FE99F","TEST-8DABCEE9C49419F98DD3-EE18F1FF61","TEST-8DABCEE9C49419F98DD3-R154-01","TEST-8DABCEE9C49419F98DD3-R154-02","TEST-8DABCEE9C49419F98DD3-R193-01","TEST-8DABCEE9C49419F98DD3-R197-01","TEST-8DABCEE9C49419F98DD3-R198-01","TEST-8DABCEE9C49419F98DD3-R237-01"]
 referenced_requirement_ids: ["P051","P053","P054","P099"]
 prior_document_sha256: "dfea756c06309fc54629e618b9e8abc73adf3f9c2af50ac2e2cfc601b706f057"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "c99aed8ff14491188e14b17fe7f0fa6ad607013b0ae5172626d1dd12825dac9b"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-8DABCEE9C49419F98DD3-EE18F1FF61"],"verification":["TEST-8DABCEE9C49419F98DD3-EE18F1FF61"]}}
-paired_requirement_tests: [{"requirement":"REQ-8DABCEE9C49419F98DD3-R154-01","test":"TEST-8DABCEE9C49419F98DD3-R154-01","status":"NotRun"},{"requirement":"REQ-8DABCEE9C49419F98DD3-R154-02","test":"TEST-8DABCEE9C49419F98DD3-R154-02","status":"NotRun"},{"requirement":"REQ-8DABCEE9C49419F98DD3-R193-01","test":"TEST-8DABCEE9C49419F98DD3-R193-01","status":"NotRun"},{"requirement":"REQ-8DABCEE9C49419F98DD3-R197-01","test":"TEST-8DABCEE9C49419F98DD3-R197-01","status":"NotRun"},{"requirement":"REQ-8DABCEE9C49419F98DD3-R198-01","test":"TEST-8DABCEE9C49419F98DD3-R198-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8DABCEE9C49419F98DD3-R154-01","test":"TEST-8DABCEE9C49419F98DD3-R154-01","status":"NotRun"},{"requirement":"REQ-8DABCEE9C49419F98DD3-R154-02","test":"TEST-8DABCEE9C49419F98DD3-R154-02","status":"NotRun"},{"requirement":"REQ-8DABCEE9C49419F98DD3-R193-01","test":"TEST-8DABCEE9C49419F98DD3-R193-01","status":"NotRun"},{"requirement":"REQ-8DABCEE9C49419F98DD3-R197-01","test":"TEST-8DABCEE9C49419F98DD3-R197-01","status":"NotRun"},{"requirement":"REQ-8DABCEE9C49419F98DD3-R198-01","test":"TEST-8DABCEE9C49419F98DD3-R198-01","status":"NotRun"},{"requirement":"REQ-8DABCEE9C49419F98DD3-R237-01","test":"TEST-8DABCEE9C49419F98DD3-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P051/P053/P054 independently qualified lowering, DML and grouping profiles."}
 r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Actual SDL conditional KV, SQL DML constraints/grouping language profile, transactions and policy effect authority remain held."}
 approved_design_scopes: ["VERIFY-SDL-W1-NEUTRAL-EFFECT-SYNTAX: D4 scoped; runtime NotRun"]
@@ -261,3 +261,12 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Selected inert SDL W1 syntax verification
+
+Private test of actual parser and lowering, exact original source identity, complete point Delete transaction, exact tagged INT span/body and names, no guard, complete ordered Create relation declaration with integer primary/nonnullable text fields. No bound FieldIDs or mutation, no host callback or provider path. Incomplete block and concatenated trailing statements refuse whole-input syntax. Explicit charge settlement.
+
+**REQ-8DABCEE9C49419F98DD3-R237-01.** Preserve exact source spans and independent whole-input operation shape while withholding semantic execution authority.
+
+**TEST-8DABCEE9C49419F98DD3-R237-01 (NotRun contractual register; verifies REQ-8DABCEE9C49419F98DD3-R237-01).** Reproduce listed exact positive/negative parser and lowering observations under selected private test attachment, retain separately recorded actual local evidence. No runtime mutation or host capability claim.

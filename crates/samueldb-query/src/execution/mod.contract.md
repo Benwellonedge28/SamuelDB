@@ -363,3 +363,19 @@ No wider ordering capability, durable/remote provider, hosted CI or repository p
 **TEST-8376544A4CF5AF4F07C7-R221-JOIN-01 (Pass; verifies REQ-8376544A4CF5AF4F07C7-R221-JOIN-01; local scope).** Actual Rust dependency info exactly 22 Query source files vs 15 Q0, added six SQL roles and one join.rs. Separate base Q0/SQL0/SDL0/AGG0/GROUP0/ORDER1 regression units pass.
 
 Broader SQL-J1 ORDER/LIMIT, cross model, remote/durable, optimizer, partial outputs and hosted publication/CI remain separately gated.
+
+
+## Rev236 — exact selected fixture source
+
+**REQ-8376544A4CF5AF4F07C7-R236-01.** Select only exact approved fixture roles under separate default-off features, preserve existing Q0 and optional execution graph. Existing actual provider, authorization and release scopes held independently.
+
+**TEST-8376544A4CF5AF4F07C7-R236-01 (NotRun in design; verifies REQ-8376544A4CF5AF4F07C7-R236-01).** Selected local graph and complete positive/negative fixture controls with native work/resource evidence separately recorded; no hosted or live runtime qualification.
+
+
+## Revision 237 — Selected native reference candidate
+
+Select remaining eight independent exact fixture profiles; no new ordinary source paths outside the authorized role sets. Existing owner types, direct approved graph, immutable fixture scope and grant custody remain authoritative. No live provider, EnginePort route, deployment, durability, or production qualification.
+
+**REQ-8376544A4CF5AF4F07C7-R237-01.** The role MUST preserve its Revision 196/197 selected fixture scope and reject inconsistent original inputs rather than publish partial output.
+
+**TEST-8376544A4CF5AF4F07C7-R237-01 (NotRun in contract; actual local evidence separately retained).** Independently exercise the exact selected profile and its original positive and refusal controls, compare ordinary selected source graph and run strict Clippy.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-030A0EC766312257B713"
 title: "Build contract: examples/backup_restore/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 162
+revision: 5
+package_revision: 238
 status: "draft"
 implementation_status: "not-started"
 component: "examples/backup_restore/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "Cargo.toml.contract.md"
 parent_basis: "workspace activation"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-030A0EC766312257B713-074848E0F6","REQ-030A0EC766312257B713-DEB313FDFD","REQ-030A0EC766312257B713-5D5D127903","REQ-030A0EC766312257B713-115803FCBB","REQ-030A0EC766312257B713-BF4BC8F06B","REQ-030A0EC766312257B713-8105E7E390","REQ-030A0EC766312257B713-6B83857F5C","REQ-030A0EC766312257B713-R154-01","REQ-030A0EC766312257B713-R154-02","REQ-030A0EC766312257B713-R162-01"]
-test_ids: ["TEST-030A0EC766312257B713-DFAA566E25","TEST-030A0EC766312257B713-R154-01","TEST-030A0EC766312257B713-R154-02","TEST-030A0EC766312257B713-R162-01"]
+requirement_ids: ["REQ-030A0EC766312257B713-074848E0F6","REQ-030A0EC766312257B713-DEB313FDFD","REQ-030A0EC766312257B713-5D5D127903","REQ-030A0EC766312257B713-115803FCBB","REQ-030A0EC766312257B713-BF4BC8F06B","REQ-030A0EC766312257B713-8105E7E390","REQ-030A0EC766312257B713-6B83857F5C","REQ-030A0EC766312257B713-R154-01","REQ-030A0EC766312257B713-R154-02","REQ-030A0EC766312257B713-R162-01","REQ-030A0EC766312257B713-R238-01"]
+test_ids: ["TEST-030A0EC766312257B713-DFAA566E25","TEST-030A0EC766312257B713-R154-01","TEST-030A0EC766312257B713-R154-02","TEST-030A0EC766312257B713-R162-01","TEST-030A0EC766312257B713-R238-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "70ca3c3e2680b6017ddaa6a9e212ac542c96bf2206a4fc5f1546ffdd41cdd83a"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "9476d4d19260f3546ebe4153409fb849fe7b087c0425c76278828593dd5cf58c"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-030A0EC766312257B713-074848E0F6","REQ-030A0EC766312257B713-DEB313FDFD"],"requirements":["REQ-030A0EC766312257B713-5D5D127903","REQ-030A0EC766312257B713-115803FCBB"],"dependency":["REQ-030A0EC766312257B713-074848E0F6","REQ-030A0EC766312257B713-DEB313FDFD"],"failure":["REQ-030A0EC766312257B713-8105E7E390","REQ-030A0EC766312257B713-6B83857F5C"],"verification":["TEST-030A0EC766312257B713-DFAA566E25"]}}
-paired_requirement_tests: [{"requirement":"REQ-030A0EC766312257B713-R154-01","test":"TEST-030A0EC766312257B713-R154-01","status":"NotRun"},{"requirement":"REQ-030A0EC766312257B713-R154-02","test":"TEST-030A0EC766312257B713-R154-02","status":"NotRun"},{"requirement":"REQ-030A0EC766312257B713-R162-01","test":"TEST-030A0EC766312257B713-R162-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-030A0EC766312257B713-R154-01","test":"TEST-030A0EC766312257B713-R154-01","status":"NotRun"},{"requirement":"REQ-030A0EC766312257B713-R154-02","test":"TEST-030A0EC766312257B713-R154-02","status":"NotRun"},{"requirement":"REQ-030A0EC766312257B713-R162-01","test":"TEST-030A0EC766312257B713-R162-01","status":"NotRun"},{"requirement":"REQ-030A0EC766312257B713-R238-01","test":"TEST-030A0EC766312257B713-R238-01","status":"NotRun"}]
 ---
 
 # Ownership
@@ -196,3 +196,15 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **TEST-030A0EC766312257B713-R162-01 (NotRun; verifies REQ-030A0EC766312257B713-R162-01).** Proposed NotRun: request all targets or declare embedded crash_recovery again under archive host; reject target matrix without changing prior embedded declarations.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 238 — independently narrowed synthetic fixture build proposal
+
+REQ-030A0EC766312257B713-R238-01: The separate proposed default-off host selector `archive-id1-fixture` MUST admit only actual synthetic byte, archive and replay fixture dependencies: Backup, WAL, Transaction, Storage API, Resource, Error. The exact existing `backup_restore` binary and `backup_restore` named integration target share these six direct normal edges, zero direct dev or build edges and no new external dependency. Select D1C-ID1 on each, archive-id1 additionally on Backup, WAL and Storage API; the owner transitive graph remains independently qualified. The existing broader `archive-id1` host contract (including native provider, testkit/encoding and destination custody evidence) is not activated, superseded or claimed by this fixture selector. It MUST report structural proof and no qualified destination materialization. Explicit scoped owner approval remains pending; local candidate compilation alone does not amend the broader admitted design graph.
+
+TEST-030A0EC766312257B713-R238-01 (NotRun documentary obligation): Independently inspect exact Cargo graph and target/dep-info membership, run both named target and actual binary under locked offline native fixture selection, strict all-target Clippy and fmt; require default-off no target. No broad profile selection, production provider publication, restore/vault, writer readiness or deployment. Record actual fixture evidence separately from approval and broader profile completion.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.

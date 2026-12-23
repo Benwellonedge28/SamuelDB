@@ -119,3 +119,8 @@ mod tests {
         ));
     }
 }
+
+#[cfg(feature = "d1c-recovery-fixture")]
+pub mod recovery;
+#[cfg(all(feature = "d1c-recovery-fixture", feature = "g1-v"))]
+compile_error!("Select D1C recovery fixture independently of G1-V");

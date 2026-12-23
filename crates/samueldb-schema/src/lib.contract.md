@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BF30D4ED37B03773E165"
 title: "Rust contract: crates/samueldb-schema/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 223
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-schema/src/lib.rs"
@@ -247,3 +247,8 @@ Design only: no source, build, deployment or runtime authority. Preserve previou
 **REQ-BF30D4ED37B03773E165-R223-01.** Expose only the exact existing R160 source role set through the new distinct selector. Shared native structural algorithms reuse existing source; volatile-specific methods require original volatile owner permits which must not be issued by the mode3 cell, and neither the compiled module set nor those methods establish mode3 durable authority. The new mode3-only owner interfaces are scoped structural/proposal roles, not recovered root admission.
 
 **TEST-BF30D4ED37B03773E165-R223-01 (verifies REQ-BF30D4ED37B03773E165-R223-01).** Independent d1c-id1 and original G1-V build/test, exact compiled role audit; real mode3 logical mutation, provider and recovery remain NotRun. Actual integrated evidence is recorded separately.
+
+
+## Revision 235 — Local workspace integration
+
+The previously tested exact schema-draft1 owner cell now has an explicit, default-off manifest selector and private module selection in the local workspace candidate. It provides private schema draft and recipe only; incompatible D1C/G1-V unions refuse (schema-draft1 explicitly inherits the approved G1-V base). Existing runtime/default scope and dependency edges unchanged; no public capability, runtime/provider activation, new dependency or production qualification. Exact graph and tests recorded in the separate verification register.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F300D79BF969F3AB2977"
 title: "Rust contract: crates/samueldb-resource/src/priority.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-resource/src/priority.rs"
@@ -272,3 +272,10 @@ Controlling design references: [resource.md](../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Selected isolated implementation candidate
+
+RES0-RANK selected local immutable lane rank prechecks exact checked n+n(n−1)/2 work before entry reads. Cancelled, ineligible, stale or foreign scope/lane members are filtered. Eligible nonzero IDs and unique enqueue sequence protect deterministic highest rank/earliest sequence. No reservation, actual queue, starvation or scheduler effect. Two executed scoped tests include 2,000 independent order/eligibility comparisons and duplicate/one-short controls; zero edges, strict Clippy and incompatible selection refusal.
+
+Actual candidate evidence is recorded separately. All earlier approved roles and full production NotRun status are preserved. The scratch selector and build evidence remain separately recorded, not active workspace or runtime admission.

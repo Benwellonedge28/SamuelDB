@@ -292,3 +292,19 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 238 — exact local verification implementation
+
+Actual NativeFence original bootstrap and immutable genesis publication followed by ReopenInspection under freshly acquired existing owner; frozen Doc67 mode3 header/manifest/CURRENT/WAL compared byte-for-byte, independent actual WAL replay candidate H1/F0/E0 with empty facts. Exact Doc74 V1 mode2 is deliberately installed only in exclusive disposable fixture, rejected by StoreMeta and owner read-only inspection; original bytes and other members unchanged. Foreign identity rejected. No public writable reopen, provider certification, or mode conversion.
+
+**REQ-R238-STORAGE_FORMATS-01.** Preserve exact original fixture owner, checked byte and resource observations, and separate physical barrier evidence, replay candidate and live authority.
+
+**TEST-R238-STORAGE_FORMATS-01 (NotRun pending independent release qualification).** Run each named actual selected native test using fresh disposable closed fixture scope; compare independent literal bytes, candidate cut and refusal. Local execution evidence is separate from released qualification status.
+
+The mode2 mismatch path explicitly settles the original read-only retained bootstrap custody after refusal, with an independent zero-held-resource observation; unchanged bytes alone would not prove this.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.

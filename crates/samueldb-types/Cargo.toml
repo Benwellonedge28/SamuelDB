@@ -15,6 +15,12 @@ path = "src/lib.rs"
 default = []
 g1-v = ["dep:samueldb-core", "dep:samueldb-numeric", "dep:samueldb-registry", "dep:samueldb-error", "samueldb-core/g1-v", "samueldb-numeric/g1-v", "samueldb-registry/g1-v", "samueldb-error/g1-v"]
 d1c-id1 = ["dep:samueldb-core", "dep:samueldb-numeric", "dep:samueldb-registry", "dep:samueldb-error", "samueldb-core/d1c-id1", "samueldb-numeric/d1c-id1", "samueldb-registry/d1c-id1", "samueldb-error/d1c-id1"]
+types-collection-local1 = ["g1-v"]
+types-ref-carrier1 = ["g1-v"]
+types-ext-opaque1 = ["g1-v"]
+types-time-resolve1 = ["g1-v"]
+doc1-typed = ["g1-v"]
+model-exact-arithmetic = ["g1-v"]
 [dependencies]
 samueldb-core = { path = "../samueldb-core", default-features = false, optional = true }
 samueldb-numeric = { path = "../samueldb-numeric", default-features = false, optional = true }

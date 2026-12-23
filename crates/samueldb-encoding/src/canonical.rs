@@ -3,33 +3,51 @@
 //! storage or key ordering. R156/R157: scan the observed prefix even after its
 //! value exceeds the actual span; never impose a fixed wire digit ceiling.
 use samueldb_error::{ErrorCode, G1vError, OperationPhase, Result};
-use samueldb_resource::{ChargedBuffer, Dimension, RequestGrant};
+use samueldb_resource::RequestGrant;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+use samueldb_resource::{ChargedBuffer, Dimension};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(crate) enum FrameRole {
+    #[cfg(feature = "cv1-hello-map0-reference")]
+    Hello(Option<u8>),
+    #[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
     Scalar,
     #[cfg(feature = "d1c-id1")]
     D1cEnvelope(Option<u8>),
+    #[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
     Row,
+    #[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
     Integer,
+    #[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
     Exact(u8),
+    #[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
     Nullable(u8),
-    Bool {
-        nullable: bool,
-    },
+    #[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+    Bool { nullable: bool },
 }
 impl FrameRole {
     fn accepts(self, tag: u8) -> bool {
         match self {
+            #[cfg(feature = "cv1-hello-map0-reference")]
+            Self::Hello(expected) => {
+                matches!(tag, 3 | 6 | 8 | 9) && expected.is_none_or(|e| tag == e)
+            }
+            #[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
             Self::Scalar => tag <= 7,
             #[cfg(feature = "d1c-id1")]
             Self::D1cEnvelope(expected) => tag <= 9 && expected.is_none_or(|e| e == tag),
+            #[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
             Self::Row => tag == 8,
+            #[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
             Self::Integer => tag == 3,
+            #[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
             Self::Exact(expected) => Self::Scalar.accepts(expected) && expected == tag,
+            #[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
             Self::Nullable(expected) => {
                 Self::Scalar.accepts(expected) && (expected == tag || tag == 0)
             }
+            #[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
             Self::Bool { nullable } => matches!(tag, 1 | 2) || (nullable && tag == 0),
         }
     }
@@ -46,6 +64,7 @@ pub(crate) fn invalid() -> G1vError {
 fn bound() -> G1vError {
     G1vError::checked_bound_overflow(OperationPhase::Admission)
 }
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 fn exhausted() -> G1vError {
     G1vError::budget_exceeded(OperationPhase::Admission)
 }
@@ -158,10 +177,17 @@ pub(crate) fn frame_len(payload: usize) -> Result<usize> {
         .and_then(|n| n.checked_add(1))
         .ok_or_else(bound)
 }
+// This pure arithmetic is used only after exact checked frame length and
+// aggregate destination proofs over the same immutable descriptors.
+#[cfg(feature = "cv1-hello-map0-reference")]
+pub(crate) fn prechecked_frame_len(payload: usize) -> usize {
+    payload + prefix_len(payload) + 1
+}
 /// The full declared frame, including body, must fit the already measured
 /// private output buffer and its own OutputBytes ticket. Work is charged
 /// before mutation. Caller charges actual payload copies and transfers only
 /// complete owner-validated output.
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 pub(crate) fn write_header(
     tag: u8,
     length: usize,
@@ -191,7 +217,7 @@ pub(crate) fn write_header(
     Ok(())
 }
 
-#[cfg(test)]
+#[cfg(all(test, any(feature = "g1-v", feature = "d1c-id1")))]
 mod tests {
     use super::*;
     use samueldb_resource::{Estimate, Quantities, ResourceLedger};
@@ -1106,7 +1132,13 @@ mod d1c_structure {
                 .checked_add(crate::decoder::tag_depth(frame.tag))
                 .ok_or_else(bound)?,
         )?;
-        let value = crate::type_encoding::decode_scalar_shape(frame, declared, nullable, g)?;
+        let value = crate::type_encoding::decode_scalar_shape_checked(
+            frame,
+            declared,
+            nullable,
+            g,
+            &mut || check(c),
+        )?;
         if let Err(e) = check(c) {
             value.release_checked()?;
             return Err(e);
@@ -1205,6 +1237,10 @@ mod d1c_structure {
         g: &mut RequestGrant<'_>,
         c: &AtomicBool,
     ) -> Result<()> {
+        // A point record has one admitted aggregate original input extent,
+        // not one reusable maximum for each constituent canonical frame.
+        check(c)?;
+        g.check_input_bytes(host_u64(add(key.len(), value.len())?)?)?;
         validate_d1c_key(view, key, g, c)?;
         match view.shape() {
             D1cDecodedShape::Kv { value_type, .. } => {
@@ -1408,6 +1444,8 @@ mod d1c_structure {
         else {
             return Err(invalid());
         };
+        check(c)?;
+        g.check_input_bytes(host_u64(add(key.len(), value.len())?)?)?;
         validate_d1c_key(view, key, g, c)?;
         let mut count = 0u64;
         // Exact known field count from already verified descriptor; no arbitrary
@@ -2719,6 +2757,351 @@ mod d1c_typed_bridge_tests {
         key.release_checked().unwrap();
         g.release_checked().unwrap();
         assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn primary_last_multirow_and_late_nested_custody() {
+        let q = budget();
+        let owner = ResourceLedger::new(q);
+        let mut g = owner.admit(Estimate::known(q)).unwrap();
+        let c = AtomicBool::new(false);
+        let id = 2u128.to_be_bytes();
+        let fields = [
+            D1cField {
+                id: 1u128.to_be_bytes(),
+                name: "amount",
+                type_code: 2,
+                nullable: false,
+            },
+            D1cField {
+                id: 2u128.to_be_bytes(),
+                name: "id",
+                type_code: 4,
+                nullable: false,
+            },
+        ];
+        let descriptor_bytes = encode_d1c_descriptor(
+            1,
+            "ordered",
+            D1cDescriptorShape::Relation {
+                primary: fields[1].id,
+                fields: &fields,
+            },
+            &mut g,
+            &c,
+        )
+        .unwrap();
+        let view = decode_d1c_descriptor(descriptor_bytes.as_slice(), &mut g, &c).unwrap();
+        let keys: [&[u8]; 2] = [&[6, 1, b'a'], &[6, 2, b'a', b'a']];
+        let rows: [&[u8]; 2] = [
+            &[8, 13, 4, 8, 3, 2, 1, 123, 3, 2, 2, 1, 6, 1, b'a'],
+            &[8, 14, 4, 8, 3, 2, 1, 123, 3, 2, 2, 1, 6, 2, b'a', b'a'],
+        ];
+        let binding = [D1cObjectDescriptor {
+            object_id: id,
+            descriptor: &view,
+        }];
+        let batch = [
+            D1cRowMutation {
+                object_id: id,
+                key: keys[0],
+                old_position: None,
+                effect: D1cRowEffect::Put(rows[0]),
+            },
+            D1cRowMutation {
+                object_id: id,
+                key: keys[1],
+                old_position: Some(9),
+                effect: D1cRowEffect::Put(rows[1]),
+            },
+        ];
+        let store = [1; 16];
+        let request =
+            encode_d1c_write_request(store, store, 1, &batch, &binding, &mut g, &c).unwrap();
+        let checked = decode_d1c_write_request(request.as_slice(), &binding, &mut g, &c).unwrap();
+        let mut iter = checked.mutations();
+        // Retain two independently owned nested records at once; round-trip
+        // each using the exact descriptor creation order, not primary-first.
+        let dec0 = decode_d1c_row(&view, keys[0], rows[0], &mut g, &c).unwrap();
+        let dec1 = decode_d1c_row(&view, keys[1], rows[1], &mut g, &c).unwrap();
+        for (index, dec) in [dec0, dec1].into_iter().enumerate() {
+            let mutation = iter.next(&mut g, &c).unwrap().unwrap();
+            assert_eq!(mutation.key, keys[index]);
+            assert_eq!(mutation.old_position, batch[index].old_position);
+            assert!(matches!(mutation.effect, D1cRowEffect::Put(v) if v == rows[index]));
+            let projected = [
+                D1cTypedField {
+                    id: dec.fields()[0].id(),
+                    value: dec.fields()[0].value(),
+                },
+                D1cTypedField {
+                    id: dec.fields()[1].id(),
+                    value: dec.fields()[1].value(),
+                },
+            ];
+            let again =
+                encode_d1c_row(&view, dec.fields()[1].value(), &projected, &mut g, &c).unwrap();
+            assert_eq!(again.as_slice(), rows[index]);
+            again.release_checked().unwrap();
+            dec.release_checked().unwrap();
+        }
+        iter.finish().unwrap();
+        let repeated = [
+            batch[0],
+            D1cRowMutation {
+                old_position: Some(10),
+                effect: D1cRowEffect::Delete,
+                ..batch[0]
+            },
+        ];
+        assert!(
+            encode_d1c_write_request(store, store, 1, &repeated, &binding, &mut g, &c).is_err()
+        );
+        // Valid outer lengths but primary mismatch only after both nested
+        // values have been retained, or invalid second numeric child.
+        let malformed = [8, 13, 4, 8, 3, 2, 1, 123, 3, 2, 2, 0, 6, 1, b'a'];
+        let wrong_primary = [8, 13, 4, 8, 3, 2, 1, 123, 3, 2, 2, 1, 6, 1, b'b'];
+        for rejected in [&malformed[..], &wrong_primary[..]] {
+            let fresh = ResourceLedger::new(q);
+            let mut grant = fresh.admit(Estimate::known(q)).unwrap();
+            assert!(decode_d1c_row(&view, keys[0], rejected, &mut grant, &c).is_err());
+            assert_eq!(fresh.snapshot().unwrap().held(), grant.held());
+            grant.release_checked().unwrap();
+            assert_eq!(fresh.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+        // Alter only a late row's raw primary octet while maintaining every
+        // enclosing frame extent. The independent receive path must refuse.
+        let mut corrupted = request.as_slice().to_vec();
+        let last = corrupted.last_mut().unwrap();
+        *last = b'b';
+        let fresh = ResourceLedger::new(q);
+        let mut grant = fresh.admit(Estimate::known(q)).unwrap();
+        assert!(decode_d1c_write_request(&corrupted, &binding, &mut grant, &c).is_err());
+        assert_eq!(fresh.snapshot().unwrap().held(), grant.held());
+        grant.release_checked().unwrap();
+        request.release_checked().unwrap();
+        descriptor_bytes.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn historical_point_key_identity_and_semantic_order_oracles() {
+        use core::cmp::Ordering;
+        let q = budget();
+        let ledger = ResourceLedger::new(q);
+        let foreign = ResourceLedger::new(q);
+        let mut fg = foreign.admit(Estimate::known(q)).unwrap();
+        let mut g = ledger.admit(Estimate::known(q)).unwrap();
+        let c = AtomicBool::new(false);
+        // Independently spelled complete CV1 packets: the physical bytes
+        // differ in order from mathematical order for signed wide integers.
+        let integer_keys: [&[u8]; 5] = [
+            &[3, 10, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+            &[3, 2, 2, 1],
+            &[3, 1, 0],
+            &[3, 2, 1, 1],
+            &[3, 10, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+        ];
+        let descriptor = encode_d1c_descriptor(
+            1,
+            "integers",
+            D1cDescriptorShape::Kv {
+                key_type: 1,
+                value_type: 6,
+            },
+            &mut g,
+            &c,
+        )
+        .unwrap();
+        let view = decode_d1c_descriptor(descriptor.as_slice(), &mut g, &c).unwrap();
+        assert!(integer_keys[0] > integer_keys[1]); // not numeric order
+        let mut prior: Option<Value<'_>> = None;
+        for raw in integer_keys {
+            let current = decode_d1c_key(&view, raw, &mut g, &c).unwrap();
+            let encoded = encode_d1c_key(&view, &current, &mut g, &c).unwrap();
+            assert_eq!(encoded.as_slice(), raw);
+            encoded.release_checked().unwrap();
+            let same = decode_d1c_key(&view, raw, &mut g, &c).unwrap();
+            let (Value::Integer(a), Value::Integer(b)) = (&current, &same) else {
+                panic!("exact Integer")
+            };
+            assert_eq!(integer_cmp(a, b, &mut g).unwrap(), Ordering::Equal);
+            same.release_checked().unwrap();
+            if let Some(previous) = prior.take() {
+                let (Value::Integer(a), Value::Integer(b)) = (&previous, &current) else {
+                    panic!("exact Integer")
+                };
+                assert_eq!(integer_cmp(a, b, &mut g).unwrap(), Ordering::Less);
+                previous.release_checked().unwrap();
+            }
+            prior = Some(current);
+        }
+        prior.take().unwrap().release_checked().unwrap();
+        for raw in [
+            &[0, 0][..],
+            &[3, 2, 1, 0][..],
+            &[3, 3, 2, 0, 1][..],
+            &[3, 0][..],
+            &[3, 1, 0, 0][..],
+            &[3, 0x81, 0, 0][..],
+        ] {
+            assert!(decode_d1c_key(&view, raw, &mut g, &c).is_err());
+        }
+        assert!(encode_d1c_key(&view, &Value::Null, &mut g, &c).is_err());
+        descriptor.release_checked().unwrap();
+
+        for (domain, tag) in [(4, 6u8), (5, 7u8)] {
+            let descriptor = encode_d1c_descriptor(
+                1,
+                "octets",
+                D1cDescriptorShape::Kv {
+                    key_type: domain,
+                    value_type: 2,
+                },
+                &mut g,
+                &c,
+            )
+            .unwrap();
+            let view = decode_d1c_descriptor(descriptor.as_slice(), &mut g, &c).unwrap();
+            let short = [tag, 1, b'z'];
+            let long = [tag, 2, b'a', b'a'];
+            assert!(short.as_slice() < long.as_slice());
+            let a = decode_d1c_key(&view, &long, &mut g, &c).unwrap();
+            let b = decode_d1c_key(&view, &short, &mut g, &c).unwrap();
+            match (&a, &b) {
+                (Value::Text(x), Value::Text(y)) => assert!(x.as_bytes() < y.as_bytes()),
+                (Value::Bytes(x), Value::Bytes(y)) => assert!(x.as_bytes() < y.as_bytes()),
+                _ => panic!("key domain substitution"),
+            }
+            let ea = encode_d1c_key(&view, &a, &mut g, &c).unwrap();
+            let eb = encode_d1c_key(&view, &b, &mut g, &c).unwrap();
+            assert_eq!(ea.as_slice(), &long);
+            assert_eq!(eb.as_slice(), &short);
+            ea.release_checked().unwrap();
+            eb.release_checked().unwrap();
+            a.release_checked().unwrap();
+            b.release_checked().unwrap();
+            let changed = [if tag == 6 { 7 } else { 6 }, 1, b'a'];
+            assert!(decode_d1c_key(&view, &changed, &mut g, &c).is_err());
+            let retained = decode_d1c_key(&view, &long, &mut fg, &c).unwrap();
+            assert_eq!(
+                encode_d1c_key(&view, &retained, &mut g, &c)
+                    .err()
+                    .unwrap()
+                    .code(),
+                ErrorCode::Denied
+            );
+            retained.release_checked().unwrap();
+            assert_eq!(foreign.snapshot().unwrap().held(), fg.held());
+            descriptor.release_checked().unwrap();
+        }
+        fg.release_checked().unwrap();
+        assert_eq!(foreign.snapshot().unwrap().held(), Quantities::ZERO);
+        c.store(true, core::sync::atomic::Ordering::Release);
+        assert_eq!(
+            decode_d1c_descriptor(B, &mut g, &c).err().unwrap().code(),
+            ErrorCode::Cancelled
+        );
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn historical_record_aggregate_input_preflight_and_settlement() {
+        let q = budget();
+        let owner = ResourceLedger::new(q);
+        let mut g = owner.admit(Estimate::known(q)).unwrap();
+        let c = AtomicBool::new(false);
+        let field = [D1cField {
+            id: 1u128.to_be_bytes(),
+            name: "id",
+            type_code: 4,
+            nullable: false,
+        }];
+        let descriptor = encode_d1c_descriptor(
+            1,
+            "history",
+            D1cDescriptorShape::Relation {
+                primary: field[0].id,
+                fields: &field,
+            },
+            &mut g,
+            &c,
+        )
+        .unwrap();
+        let view = decode_d1c_descriptor(descriptor.as_slice(), &mut g, &c).unwrap();
+        // Independent exact Text key of 130 octets, sequence containing it.
+        let mut key = vec![6, 0x82, 1];
+        key.extend([b'a'; 130]);
+        let mut row = vec![8, 0x85, 1];
+        row.extend_from_slice(&key);
+        let extent = u64::try_from(key.len() + row.len()).unwrap();
+        for limit in [extent - 1, extent] {
+            let bounded = q.with(Dimension::InputBytes, limit);
+            let ledger = ResourceLedger::new(bounded);
+            let mut grant = ledger.admit(Estimate::known(bounded)).unwrap();
+            if limit < extent {
+                let before = grant.held();
+                assert_eq!(
+                    validate_d1c_record(&view, &key, &row, &mut grant, &c)
+                        .unwrap_err()
+                        .code(),
+                    ErrorCode::ResourceExhausted
+                );
+                assert_eq!(grant.held(), before);
+                assert_eq!(
+                    decode_d1c_row(&view, &key, &row, &mut grant, &c)
+                        .err()
+                        .unwrap()
+                        .code(),
+                    ErrorCode::ResourceExhausted
+                );
+                assert_eq!(grant.held(), before);
+            } else {
+                validate_d1c_record(&view, &key, &row, &mut grant, &c).unwrap();
+                let result = decode_d1c_row(&view, &key, &row, &mut grant, &c).unwrap();
+                let Value::Text(t) = result.fields()[0].value() else {
+                    panic!("Text")
+                };
+                assert_eq!(t.as_bytes(), &[b'a'; 130]);
+                result.release_checked().unwrap();
+            }
+            assert_eq!(ledger.snapshot().unwrap().held(), grant.held());
+            grant.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+        // Discover the exact bounded work required for one complete receive,
+        // then refuse one unit less. No output survives this late failure.
+        let measured = ResourceLedger::new(q);
+        let mut measured_grant = measured.admit(Estimate::known(q)).unwrap();
+        let decoded = decode_d1c_row(&view, &key, &row, &mut measured_grant, &c).unwrap();
+        let consumed =
+            q.get(Dimension::WorkUnits) - measured_grant.held().get(Dimension::WorkUnits);
+        decoded.release_checked().unwrap();
+        measured_grant.release_checked().unwrap();
+        let bounded_work = q.with(Dimension::WorkUnits, consumed - 1);
+        let work_ledger = ResourceLedger::new(bounded_work);
+        let mut work_grant = work_ledger.admit(Estimate::known(bounded_work)).unwrap();
+        assert!(decode_d1c_row(&view, &key, &row, &mut work_grant, &c).is_err());
+        assert_eq!(work_ledger.snapshot().unwrap().held(), work_grant.held());
+        work_grant.release_checked().unwrap();
+        assert_eq!(work_ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        let bounded = q.with(Dimension::InputBytes, extent - 1);
+        let ledger = ResourceLedger::new(bounded);
+        let mut grant = ledger.admit(Estimate::known(bounded)).unwrap();
+        c.store(true, Ordering::Release);
+        assert_eq!(
+            decode_d1c_row(&view, &key, &row, &mut grant, &c)
+                .err()
+                .unwrap()
+                .code(),
+            ErrorCode::Cancelled
+        );
+        grant.release_checked().unwrap();
+        descriptor.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);
     }
 
     #[test]

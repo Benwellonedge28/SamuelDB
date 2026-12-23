@@ -14,7 +14,9 @@ build = false
 path = "src/lib.rs"
 
 [features]
+archive-typed-fixture=["d1c-id1","samueldb-wal/archive-id1","samueldb-checkpoint/archive-typed-fixture"]
 default = []
+rec-boot-struct1 = ["dep:samueldb-error", "samueldb-error/g1-v"]
 rec-evidence-v1 = ["dep:samueldb-error", "samueldb-error/g1-v"]
 
 d1c-id1 = ["dep:samueldb-checkpoint", "dep:samueldb-wal", "dep:samueldb-transaction", "dep:samueldb-storage-api", "dep:samueldb-catalog", "dep:samueldb-core", "dep:samueldb-error", "samueldb-checkpoint/d1c-id1", "samueldb-wal/d1c-id1", "samueldb-transaction/d1c-id1", "samueldb-storage-api/d1c-id1", "samueldb-catalog/d1c-id1", "samueldb-core/d1c-id1", "samueldb-error/d1c-id1"]

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8A6136556351317D737B"
 title: "Contract: tests/integration/adaptive_shadow_and_rollback.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 233
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/adaptive_shadow_and_rollback.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8A6136556351317D737B-R154-01","REQ-8A6136556351317D737B-R154-02","REQ-8A6136556351317D737B-R193-01","REQ-8A6136556351317D737B-R196-01","REQ-8A6136556351317D737B-R197-01"]
-test_ids: ["TEST-8A6136556351317D737B-C0E03918EF","TEST-8A6136556351317D737B-FCD0BF21F5","TEST-8A6136556351317D737B-88B49A6CAB","TEST-8A6136556351317D737B-R154-01","TEST-8A6136556351317D737B-R154-02","TEST-8A6136556351317D737B-R193-01","TEST-8A6136556351317D737B-R196-01","TEST-8A6136556351317D737B-R197-01"]
+requirement_ids: ["REQ-8A6136556351317D737B-R154-01","REQ-8A6136556351317D737B-R154-02","REQ-8A6136556351317D737B-R193-01","REQ-8A6136556351317D737B-R196-01","REQ-8A6136556351317D737B-R197-01","REQ-8A6136556351317D737B-R233-01"]
+test_ids: ["TEST-8A6136556351317D737B-C0E03918EF","TEST-8A6136556351317D737B-FCD0BF21F5","TEST-8A6136556351317D737B-88B49A6CAB","TEST-8A6136556351317D737B-R154-01","TEST-8A6136556351317D737B-R154-02","TEST-8A6136556351317D737B-R193-01","TEST-8A6136556351317D737B-R196-01","TEST-8A6136556351317D737B-R197-01","TEST-8A6136556351317D737B-R233-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "e85526332a736800d64bf4cd99e60544f26fcffa3ef917ccbd483dbc2e708dc1"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "4cd169a19ee7f01f01317bcab8414c878ee7448b066061be66a8c21fff3d60d8"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-8A6136556351317D737B-88B49A6CAB"],"verification":["TEST-8A6136556351317D737B-88B49A6CAB"]}}
-paired_requirement_tests: [{"requirement":"REQ-8A6136556351317D737B-R154-01","test":"TEST-8A6136556351317D737B-R154-01","status":"NotRun"},{"requirement":"REQ-8A6136556351317D737B-R154-02","test":"TEST-8A6136556351317D737B-R154-02","status":"NotRun"},{"requirement":"REQ-8A6136556351317D737B-R193-01","test":"TEST-8A6136556351317D737B-R193-01","status":"NotRun"},{"requirement":"REQ-8A6136556351317D737B-R196-01","test":"TEST-8A6136556351317D737B-R196-01","status":"NotRun"},{"requirement":"REQ-8A6136556351317D737B-R197-01","test":"TEST-8A6136556351317D737B-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8A6136556351317D737B-R154-01","test":"TEST-8A6136556351317D737B-R154-01","status":"NotRun"},{"requirement":"REQ-8A6136556351317D737B-R154-02","test":"TEST-8A6136556351317D737B-R154-02","status":"NotRun"},{"requirement":"REQ-8A6136556351317D737B-R193-01","test":"TEST-8A6136556351317D737B-R193-01","status":"NotRun"},{"requirement":"REQ-8A6136556351317D737B-R196-01","test":"TEST-8A6136556351317D737B-R196-01","status":"NotRun"},{"requirement":"REQ-8A6136556351317D737B-R197-01","test":"TEST-8A6136556351317D737B-R197-01","status":"NotRun"},{"requirement":"REQ-8A6136556351317D737B-R233-01","test":"TEST-8A6136556351317D737B-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified adaptive plan evidence and promotion/rollback authority, not Q0 reference scope alone."}
 r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"actual adaptive effect, shadow execution, rollback held."}
 approved_design_scopes: ["VERIFY-ADAPTIVE_SHADOW_AND_ROLLBACK: D4 scoped; runtime NotRun"]
@@ -255,3 +255,9 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R233 exact private ADVISORY-LOCAL1 implementation candidate
+
+**REQ-8A6136556351317D737B-R233-01.** Private lib child references actual controllers and rollback owner routines; no external target/provider calls. All applicable operations remain original-scope synthetic evidence only, with admitted resource work/backing and cancellation/refusal, no live provider authority or physical outcome. Earlier design text and profile exclusions are preserved.
+
+**TEST-8A6136556351317D737B-R233-01 (NotRun in this documentary register; separate local execution evidence).** AL12 independent sorted p95 oracle and AL13 inverse decision table. Verify selected actual source and default-off graph separately, no production qualification.

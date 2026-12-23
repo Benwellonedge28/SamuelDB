@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C11035803D848008A4AA"
 title: "Rust contract: crates/samueldb-schema/src/evolution.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-schema/src/evolution.rs"
@@ -267,3 +267,10 @@ Controlling design references: [schema.md](../../../docs/implementation/crates/s
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Selected isolated implementation candidate
+
+SCHEMA-DRAFT1 isolated typed descriptor classification uses existing FieldDeclaration/FieldId/DeclaredType owners, charged aggregate input/work, full uniqueness and primary check, exact independently supplied complete consumer roster/ordered target mappings and same-ID legacy alias. Strongest transition class, old-order removals and complete target-ordered retained/added bindings are charged, cancellation/refusal checked. Actual separate host supplies original Resource grant; SE01 positive rename+nullable and wrong alias/comparator/stale/cancel/short-grant negatives passed, strict selected Clippy and previous Schema tests passed. Scope is synthetic draft, no live catalog/DDL/consumer enrollment.
+
+Actual candidate evidence is recorded separately. All earlier approved roles and full production NotRun status are preserved. The scratch selector and build evidence remain separately recorded, not active workspace or runtime admission.

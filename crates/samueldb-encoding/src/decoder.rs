@@ -1,22 +1,33 @@
 //! Strict bounded exact single-frame CV1. No cursor beyond caller extent,
 //! fabricated field identity, repair or scalar/row fallback.
 
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 use crate::canonical::{parse_exact, FrameRole};
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 use crate::composite_encoding::decode_row_payload;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 use crate::encoder::check_depth;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 use crate::format_version::{CodecRequest, Direction};
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 use crate::type_encoding::{decode_scalar, scalar_role};
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 use crate::validation::AdmittedCodec;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 use samueldb_error::Result;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 use samueldb_resource::RequestGrant;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 use samueldb_types::{Record, RecordLayout, TypeDescriptor, Value};
 
 /// Inert exact whole-frame evidence with a complete owned typed value.
 /// Neither value nor length constitutes proof of permission/transaction.
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 pub struct Decoded<T> {
     value: T,
     consumed: usize,
 }
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 impl<T> Decoded<T> {
     pub const fn value(&self) -> &T {
         &self.value
@@ -29,7 +40,9 @@ impl<T> Decoded<T> {
     }
 }
 
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 pub struct G1vTypedDecoder;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 impl G1vTypedDecoder {
     pub fn decode_scalar<'a>(
         admission: &AdmittedCodec,
@@ -67,6 +80,7 @@ impl G1vTypedDecoder {
     }
 }
 
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 pub(crate) fn tag_depth(tag: u8) -> u64 {
     if matches!(tag, 4 | 5) {
         2
@@ -77,4 +91,13 @@ pub(crate) fn tag_depth(tag: u8) -> u64 {
 
 #[cfg(all(test, feature = "d1c-id1"))]
 #[path = "../../../fuzz/fuzz_targets/schema_parse.rs"]
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 mod schema_parse;
+
+#[cfg(feature = "cv1-hello-map0-reference")]
+pub fn decode_hello_map<'b>(
+    payload: &'b [u8],
+    g: &mut samueldb_resource::RequestGrant<'_>,
+) -> samueldb_error::Result<crate::MetadataMapView<'b>> {
+    crate::MetadataMapView::decode(payload, g)
+}

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F9C0271C29E4060FB62A"
 title: "Rust contract: crates/samueldb-platform/src/processor.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-platform/src/processor.rs"
@@ -282,3 +282,10 @@ Controlling design references: [platform.md](../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Selected isolated implementation candidate
+
+PLAT0 processor uses exact scope/operator/version/domain/numeric context/resource profile plus build/device/driver/capability qualification identity. All caller-supplied paths are precharged and scanned; only one current qualified requested kind exact match yields an inert index. Changed context, duplicates, stale or reference-as-accelerated fallback refuse. Selected strict Clippy and one exact test passed; no actual processor or provider call.
+
+Actual candidate evidence is recorded separately. All earlier approved roles and full production NotRun status are preserved. The scratch selector and build evidence remain separately recorded, not active workspace or runtime admission.

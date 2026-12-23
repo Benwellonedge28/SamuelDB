@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1168436CDFC53669E4DF"
 title: "Rust contract: crates/samueldb-resource/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 10
-package_revision: 223
+revision: 11
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-resource/src/lib.rs"
@@ -294,3 +294,8 @@ This candidate retains all previous contract text and leaves broader maturity, r
 **REQ-1168436CDFC53669E4DF-R223-01.** Both independently selected native contexts use exact existing checked ledger, grants, reservation and charged buffer; only D1C exposes prospective durable append/evidence preflight and move-only submission/evidence custody. This is independent from operation authorization, checkpoint or ID issuance.
 
 **TEST-1168436CDFC53669E4DF-R223-01 (verifies REQ-1168436CDFC53669E4DF-R223-01).** Build selected and default-off/old G1V; prove failed retained admission does not partially reserve. Runtime/host qualification and actual durable transaction acceptance remain NotRun.
+
+
+## Revision 235 — Local workspace integration
+
+The previously tested exact res0-rank owner cell now has an explicit, default-off manifest selector and private module selection in the local workspace candidate. It provides private immutable priority ranking only; incompatible D1C/G1-V unions refuse (schema-draft1 explicitly inherits the approved G1-V base). Existing runtime/default scope and dependency edges unchanged; no public capability, runtime/provider activation, new dependency or production qualification. Exact graph and tests recorded in the separate verification register.

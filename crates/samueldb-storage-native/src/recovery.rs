@@ -61,6 +61,203 @@ pub fn scan_physical(
     })
 }
 
+/// Expected known genesis namespace member identities captured before the
+/// original exclusive writer dies. No bytes, synchronization, or recovered
+/// authority are inferred from these read-only descriptors.
+#[cfg(feature = "d1c-process-crash-verify")]
+pub struct ReadOnlyGenesisCapture<'c, 'r, 'p, 'a> {
+    expected_active: crate::FilePair,
+    targets: [samueldb_platform::FixtureReadTarget<'c, 'r, 'p, 'a>; 5],
+}
+#[cfg(feature = "d1c-process-crash-verify")]
+impl<'c, 'r, 'p, 'a> ReadOnlyGenesisCapture<'c, 'r, 'p, 'a> {
+    pub fn capture(
+        source: &'c samueldb_platform::CapturedFixtureRead<'r, 'p>,
+        expected_active: crate::FilePair,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Self> {
+        use samueldb_platform::{Name, Slot};
+        let mut stage = core::array::from_fn::<_, 5, _>(|_| None);
+        let captured = (|| {
+            stage[0] = Some(source.capture_target(Name::store_meta(), g)?);
+            stage[1] = Some(source.capture_slot(Slot::A, g)?);
+            stage[2] = Some(source.capture_slot(Slot::B, g)?);
+            let manifest = crate::PhysicalName::manifest(0);
+            stage[3] = Some(source.capture_target(manifest.name()?, g)?);
+            let active = crate::PhysicalName::wal(expected_active)?;
+            stage[4] = Some(source.capture_target(active.name()?, g)?);
+            for (idx, target) in stage.iter().enumerate() {
+                if target.as_ref().ok_or_else(crate::indeterminate)?.present() != (idx != 2) {
+                    return Err(crate::refused());
+                }
+            }
+            Ok(())
+        })();
+        if let Err(e) = captured {
+            let mut cleanup = Ok(());
+            for target in stage.into_iter().flatten() {
+                cleanup = cleanup.and(target.release_checked());
+            }
+            cleanup?;
+            return Err(e);
+        }
+        let [Some(meta), Some(a), Some(b), Some(manifest), Some(active)] = stage else {
+            let mut cleanup = Ok(());
+            for target in stage.into_iter().flatten() {
+                cleanup = cleanup.and(target.release_checked());
+            }
+            cleanup?;
+            return Err(crate::indeterminate());
+        };
+        Ok(Self {
+            expected_active,
+            targets: [meta, a, b, manifest, active],
+        })
+    }
+    pub fn release_checked(self) -> Result<()> {
+        let mut cleanup = Ok(());
+        for target in self.targets {
+            cleanup = cleanup.and(target.release_checked());
+        }
+        cleanup
+    }
+}
+/// Selected private post-process-death inspection of the unchanged genesis
+/// namespace only. It owns actual independently captured shared-lock readback,
+/// not synchronized media evidence, a MediaTuple, ReopenedMaterialization,
+/// writable Fence, staging/rotation, or recovery authority.
+#[cfg(feature = "d1c-process-crash-verify")]
+pub struct ReadOnlyGenesisInspection<'c, 'r, 'p, 'a> {
+    platform: samueldb_platform::FixtureReadInspection<'c, 'r, 'p>,
+    captured: ReadOnlyGenesisCapture<'c, 'r, 'p, 'a>,
+    members: [samueldb_platform::FixtureReadMember<'c, 'r, 'p, 'a>; 4],
+    active_scan: PhysicalScan,
+}
+#[cfg(feature = "d1c-process-crash-verify")]
+impl<'c, 'r, 'p, 'a> ReadOnlyGenesisInspection<'c, 'r, 'p, 'a> {
+    pub fn inspect(
+        platform: samueldb_platform::FixtureReadInspection<'c, 'r, 'p>,
+        captured: ReadOnlyGenesisCapture<'c, 'r, 'p, 'a>,
+        expected: crate::StoreMeta,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Self> {
+        if !platform.fixture_provider_matches(expected.provider16) {
+            captured.release_checked()?;
+            return Err(crate::refused());
+        }
+        use samueldb_platform::Slot;
+        let mut stage = core::array::from_fn::<_, 4, _>(|_| None);
+        let result = (|| {
+            stage[0] = platform.read_captured(&captured.targets[0], g)?;
+            crate::StoreMeta::verify(
+                expected,
+                stage[0].as_ref().ok_or_else(crate::indeterminate)?.bytes(),
+                g,
+            )?;
+            stage[1] = platform.read_captured(&captured.targets[1], g)?;
+            let descriptor = crate::CurrentDescriptor::verify(
+                expected.store,
+                Slot::A,
+                stage[1].as_ref().ok_or_else(crate::indeterminate)?.bytes(),
+                g,
+            )?;
+            if descriptor.generation != 0 {
+                return Err(crate::refused());
+            }
+            platform.recheck_target(&captured.targets[2], g)?;
+            stage[2] = platform.read_captured(&captured.targets[3], g)?;
+            let manifest = crate::verify_manifest(
+                descriptor,
+                stage[2].as_ref().ok_or_else(crate::indeterminate)?.bytes(),
+                g,
+            )?;
+            if !manifest.clean_genesis_shape() {
+                return Err(crate::refused());
+            }
+            let pair = manifest.active();
+            if pair != captured.expected_active {
+                return Err(crate::refused());
+            }
+            stage[3] = platform.read_captured(&captured.targets[4], g)?;
+            let wal = stage[3].as_ref().ok_or_else(crate::indeterminate)?.bytes();
+            let header = samueldb_encoding::verify_f1_header(
+                FileKind::Wal,
+                wal.get(..64).ok_or_else(crate::indeterminate)?,
+                g,
+                &AtomicBool::new(false),
+            )?;
+            if header.writer != pair.writer || header.object != pair.object {
+                return Err(crate::refused());
+            }
+            let scan = scan_physical(FileKind::Wal, wal, g)?;
+            for m in &stage {
+                platform.recheck(m.as_ref().ok_or_else(crate::indeterminate)?, g)?;
+            }
+            platform.recheck_target(&captured.targets[2], g)?;
+            Ok(scan)
+        })();
+        let active_scan = match result {
+            Ok(v) => v,
+            Err(e) => {
+                let mut cleanup = Ok(());
+                for m in stage.into_iter().flatten() {
+                    cleanup = cleanup.and(m.release_checked());
+                }
+                cleanup.and(captured.release_checked())?;
+                return Err(e);
+            }
+        };
+        // Exact success fills each stage member. Handle impossible incomplete
+        // state without relying on panic/drop to settle charged observations.
+        let [Some(meta), Some(current), Some(manifest), Some(active)] = stage else {
+            let mut cleanup = Ok(());
+            for m in stage.into_iter().flatten() {
+                cleanup = cleanup.and(m.release_checked());
+            }
+            cleanup.and(captured.release_checked())?;
+            return Err(crate::indeterminate());
+        };
+        Ok(Self {
+            platform,
+            captured,
+            members: [meta, current, manifest, active],
+            active_scan,
+        })
+    }
+    pub fn store_meta_bytes(&self) -> &[u8] {
+        self.members[0].bytes()
+    }
+    pub fn current_descriptor_bytes(&self) -> &[u8] {
+        self.members[1].bytes()
+    }
+    pub fn manifest_bytes(&self) -> &[u8] {
+        self.members[2].bytes()
+    }
+    pub fn active_bytes(&self) -> &[u8] {
+        self.members[3].bytes()
+    }
+    pub const fn active_scan(&self) -> PhysicalScan {
+        self.active_scan
+    }
+    pub fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
+        for member in &self.members {
+            self.platform.recheck(member, g)?;
+        }
+        self.platform.recheck_target(&self.captured.targets[2], g)
+    }
+    pub fn release_checked(self) -> Result<()> {
+        let mut cleanup = Ok(());
+        for member in self.members {
+            cleanup = cleanup.and(member.release_checked());
+        }
+        // Keep the shared original anchor lock until all member ownership has
+        // been independently disposed, including earlier cleanup failures.
+        let cleanup = cleanup.and(self.captured.release_checked());
+        drop(self.platform);
+        cleanup
+    }
+}
+
 /// Retained concrete physical observation of the exact selected fixture root.
 /// No conversion to NativeFence, Core readiness, recovery or write admission.
 pub struct ReopenInspection<'r, 'p, 'a> {
@@ -135,9 +332,43 @@ fn manifest_member<'a>(
 ) -> Result<samueldb_platform::ExistingMember<'a>> {
     let n = crate::PhysicalName::manifest(d.generation);
     let m = required_member(platform, n.name()?, g)?;
-    crate::verify_manifest(d, m.bytes(), g)?;
+    if let Err(e) = crate::verify_manifest(d, m.bytes(), g) {
+        m.release_checked()?;
+        return Err(e);
+    }
     Ok(m)
 }
+// Read-only stage custody. A failed validation is not unresolved physical
+// write custody. Dispose each independent retained member explicitly, even
+// when an earlier accounting release fails; report the cleanup failure.
+type Member<'a> = samueldb_platform::ExistingMember<'a>;
+type Members<'a> = samueldb_resource::ChargedBuffer<'a, Vec<Member<'a>>>;
+struct InspectionStage<'a> {
+    meta_member: Member<'a>,
+    slots: [Option<Member<'a>>; 2],
+    older_manifest: Option<Member<'a>>,
+    selected_manifest: Option<Member<'a>>,
+    required: Option<Members<'a>>,
+    active: Option<Member<'a>>,
+}
+impl InspectionStage<'_> {
+    fn release_checked(self) -> Result<()> {
+        let mut r = self.meta_member.release_checked();
+        for m in self
+            .slots
+            .into_iter()
+            .chain([self.older_manifest, self.selected_manifest, self.active])
+            .flatten()
+        {
+            r = r.and(m.release_checked());
+        }
+        if let Some(m) = self.required {
+            r = r.and(drain_members(m));
+        }
+        r
+    }
+}
+
 impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
     /// Only a previously provisioned closed fixture owner can supply this
     /// freshly acquired fence. Reads existing names only, no overwrite or scan
@@ -156,94 +387,154 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
             return Err(crate::refused());
         }
         let meta_member = required_member(&mut platform, samueldb_platform::Name::store_meta(), g)?;
-        crate::StoreMeta::verify(meta, meta_member.bytes(), g)?;
-        let a = platform.inspect_slot(samueldb_platform::Slot::A, g)?;
-        let b = platform.inspect_slot(samueldb_platform::Slot::B, g)?;
-        let da = checked_descriptor(meta, samueldb_platform::Slot::A, &a, g)?;
-        let db = checked_descriptor(meta, samueldb_platform::Slot::B, &b, g)?;
-        let (selected, older) = match (da, db) {
-            (Some(a), Some(b)) => {
-                let (new, old) = if a.generation > b.generation {
-                    (a, b)
-                } else {
-                    (b, a)
-                };
-                if old.generation.checked_add(1) != Some(new.generation) {
+        if let Err(e) = crate::StoreMeta::verify(meta, meta_member.bytes(), g) {
+            // This is a proved read-only bootstrap refusal: no writer or
+            // unresolved write was admitted. Dispose exact retained input.
+            meta_member.release_checked()?;
+            return Err(e);
+        }
+        let mut stage = InspectionStage {
+            meta_member,
+            slots: [None, None],
+            older_manifest: None,
+            selected_manifest: None,
+            required: None,
+            active: None,
+        };
+        let checked = (|| {
+            stage.slots[0] = platform.inspect_slot(samueldb_platform::Slot::A, g)?;
+            stage.slots[1] = platform.inspect_slot(samueldb_platform::Slot::B, g)?;
+            let da = checked_descriptor(meta, samueldb_platform::Slot::A, &stage.slots[0], g)?;
+            let db = checked_descriptor(meta, samueldb_platform::Slot::B, &stage.slots[1], g)?;
+            let (selected, older) = match (da, db) {
+                (Some(a), Some(b)) => {
+                    let (new, old) = if a.generation > b.generation {
+                        (a, b)
+                    } else {
+                        (b, a)
+                    };
+                    if old.generation.checked_add(1) != Some(new.generation) {
+                        return Err(crate::refused());
+                    }
+                    (new, Some(old))
+                }
+                (Some(a), None) if a.generation == 0 => (a, None),
+                _ => return Err(crate::refused()),
+            };
+            stage.older_manifest = older
+                .map(|d| manifest_member(&mut platform, d, g))
+                .transpose()?;
+            stage.selected_manifest = Some(manifest_member(&mut platform, selected, g)?);
+            let selected_member = stage
+                .selected_manifest
+                .as_ref()
+                .ok_or_else(crate::indeterminate)?;
+            let view = crate::verify_manifest(selected, selected_member.bytes(), g)?;
+            if let Some(old) = older {
+                if view.parent_digest() != old.digest {
                     return Err(crate::refused());
                 }
-                (new, Some(old))
             }
-            (Some(a), None) if a.generation == 0 => (a, None),
-            _ => return Err(crate::refused()),
-        };
-        let older_manifest = older
-            .map(|d| manifest_member(&mut platform, d, g))
-            .transpose()?;
-        let selected_manifest = manifest_member(&mut platform, selected, g)?;
-        let view = crate::verify_manifest(selected, selected_manifest.bytes(), g)?;
-        if let Some(old) = older {
-            if view.parent_digest() != old.digest {
+            stage.required = Some(g.try_retained_vector(
+                u64::try_from(view.object_count()).map_err(|_| crate::overflow())?,
+            )?);
+            let required = stage.required.as_mut().ok_or_else(crate::indeterminate)?;
+            for obj in view.objects() {
+                g.consume_work(1)?;
+                let n = member_name(obj)?;
+                let m = required_member(&mut platform, n.name()?, g)?;
+                if let Err(e) = crate::verify_immutable(obj, m.bytes(), g) {
+                    m.release_checked()?;
+                    return Err(e);
+                }
+                if let Err(m) = required.try_push_owned(m) {
+                    m.release_checked()?;
+                    return Err(crate::overflow());
+                }
+            }
+            let active_pair = view.active();
+            let n = crate::PhysicalName::wal(active_pair)?;
+            stage.active = Some(required_member(&mut platform, n.name()?, g)?);
+            let active = stage.active.as_ref().ok_or_else(crate::indeterminate)?;
+            let h = samueldb_encoding::verify_f1_header(
+                FileKind::Wal,
+                active.bytes().get(..64).ok_or_else(crate::indeterminate)?,
+                g,
+                &AtomicBool::new(false),
+            )?;
+            if h.writer != active_pair.writer || h.object != active_pair.object {
                 return Err(crate::refused());
             }
-        }
-        let mut required = g.try_retained_vector(
-            u64::try_from(view.object_count()).map_err(|_| crate::overflow())?,
-        )?;
-        for obj in view.objects() {
-            g.consume_work(1)?;
-            let n = member_name(obj)?;
-            let m = required_member(&mut platform, n.name()?, g)?;
-            crate::verify_immutable(obj, m.bytes(), g)?;
-            required.try_push_owned(m).map_err(|_| crate::overflow())?;
-        }
-        let active_pair = view.active();
-        let n = crate::PhysicalName::wal(active_pair)?;
-        let active = required_member(&mut platform, n.name()?, g)?;
-        let h = samueldb_encoding::verify_f1_header(
-            FileKind::Wal,
-            active.bytes().get(..64).ok_or_else(crate::indeterminate)?,
-            g,
-            &AtomicBool::new(false),
-        )?;
-        if h.writer != active_pair.writer || h.object != active_pair.object {
-            return Err(crate::refused());
-        }
-        let active_scan = scan_physical(FileKind::Wal, active.bytes(), g)?;
-        // Re-establish the original membership under the same retained fixture
-        // after all observations, never substitute matching length/digest alone.
-        platform.recheck_existing(&meta_member, g)?;
-        for (slot, member) in [samueldb_platform::Slot::A, samueldb_platform::Slot::B]
-            .into_iter()
-            .zip([&a, &b])
-        {
-            if let Some(m) = member {
+            let active_scan = scan_physical(FileKind::Wal, active.bytes(), g)?;
+            // Re-establish exact original membership under the retained fence.
+            platform.recheck_existing(&stage.meta_member, g)?;
+            for (slot, member) in [samueldb_platform::Slot::A, samueldb_platform::Slot::B]
+                .into_iter()
+                .zip(&stage.slots)
+            {
+                if let Some(m) = member {
+                    platform.recheck_existing(m, g)?;
+                } else {
+                    platform.recheck_absent_slot(slot, g)?;
+                }
+            }
+            if let Some(m) = &stage.older_manifest {
                 platform.recheck_existing(m, g)?;
-            } else {
-                platform.recheck_absent_slot(slot, g)?;
+            }
+            platform.recheck_existing(selected_member, g)?;
+            for m in required.as_slice() {
+                platform.recheck_existing(m, g)?;
+            }
+            platform.recheck_existing(active, g)?;
+            Ok((selected, active_pair, active_scan))
+        })();
+        match checked {
+            Err(e) => {
+                stage.release_checked()?;
+                Err(e)
+            }
+            Ok((selected, active_pair, active_scan)) => {
+                let InspectionStage {
+                    meta_member,
+                    slots,
+                    older_manifest,
+                    selected_manifest,
+                    required,
+                    active,
+                } = stage;
+                // A complete successful stage necessarily has all three
+                // initialized. Defensive missing-state refusal still settles
+                // every available independent observation.
+                match (selected_manifest, required, active) {
+                    (Some(selected_manifest), Some(required), Some(active)) => Ok(Self {
+                        platform,
+                        media,
+                        meta,
+                        selected,
+                        meta_member,
+                        slots,
+                        older_manifest,
+                        selected_manifest,
+                        required,
+                        active,
+                        active_pair,
+                        active_scan,
+                    }),
+                    (selected_manifest, required, active) => {
+                        InspectionStage {
+                            meta_member,
+                            slots,
+                            older_manifest,
+                            selected_manifest,
+                            required,
+                            active,
+                        }
+                        .release_checked()?;
+                        Err(crate::indeterminate())
+                    }
+                }
             }
         }
-        if let Some(m) = &older_manifest {
-            platform.recheck_existing(m, g)?
-        }
-        platform.recheck_existing(&selected_manifest, g)?;
-        for m in required.as_slice() {
-            platform.recheck_existing(m, g)?
-        }
-        platform.recheck_existing(&active, g)?;
-        Ok(Self {
-            platform,
-            media,
-            meta,
-            selected,
-            meta_member,
-            slots: [a, b],
-            older_manifest,
-            selected_manifest,
-            required,
-            active,
-            active_pair,
-            active_scan,
-        })
     }
     pub const fn selected(&self) -> crate::CurrentDescriptor {
         self.selected
@@ -536,6 +827,17 @@ impl samueldb_storage_api::ReopenedMaterialization for ReopenInspection<'_, '_, 
     }
     fn selected_manifest(&self) -> &[u8] {
         self.manifest_bytes()
+    }
+    fn store_meta_bytes(&self) -> Option<&[u8]> {
+        Some(self.meta_member.bytes())
+    }
+    fn current_descriptor_bytes(&self) -> Option<&[u8]> {
+        let index = if self.selected.slot() == samueldb_platform::Slot::A {
+            0
+        } else {
+            1
+        };
+        self.slots[index].as_ref().map(|m| m.bytes())
     }
     fn required_count(&self) -> usize {
         ReopenInspection::required_count(self)
@@ -882,6 +1184,140 @@ mod reopen_tests {
         );
         g.release_checked().unwrap();
         assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn reopened_read_only_admission_releases_each_failed_observation() {
+        use samueldb_storage_api::ReopenedMaterialization;
+        let p = Temp::new();
+        let ledger = ResourceLedger::new(q().with(Dimension::WorkUnits, 20_000_000));
+        let mut g = ledger.admit(Estimate::known(q())).unwrap();
+        let (mut root, descriptor, active, manifest) = setup(&p, &mut g, true);
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        let meta_path = p.0.join("Store.meta");
+        let current_path = p.0.join("CURRENT.A");
+        let manifest_path = p.0.join("manifests").join(PhysicalName::manifest(0).text());
+        let active_path =
+            p.0.join("wal")
+                .join(PhysicalName::wal(active).unwrap().text());
+        let original = [
+            std::fs::read(&meta_path).unwrap(),
+            std::fs::read(&current_path).unwrap(),
+            manifest,
+            std::fs::read(&active_path).unwrap(),
+        ];
+        let paths = [&meta_path, &current_path, &manifest_path, &active_path];
+        let mut generation = 2;
+        for (index, path) in paths.iter().enumerate() {
+            let mut bytes = original[index].clone();
+            let last = bytes.len() - 1;
+            bytes[last] ^= 1;
+            std::fs::write(path, &bytes).unwrap();
+            let mut grant = ledger.admit(Estimate::known(q())).unwrap();
+            let actual = ReopenInspection::inspect(
+                root.acquire(&mut grant).unwrap(),
+                media(generation),
+                meta(),
+                &mut grant,
+            );
+            assert!(actual.is_err(), "malformed member {index} must fail");
+            drop(actual);
+            grant.release_checked().unwrap();
+            assert_eq!(
+                ledger.snapshot().unwrap().held(),
+                Quantities::ZERO,
+                "member refusal {index}"
+            );
+            assert_eq!(std::fs::read(path).unwrap(), bytes);
+            std::fs::write(path, &original[index]).unwrap();
+            generation += 1;
+        }
+        let mut grant = ledger.admit(Estimate::known(q())).unwrap();
+        let inspected = ReopenInspection::inspect(
+            root.acquire(&mut grant).unwrap(),
+            media(generation),
+            meta(),
+            &mut grant,
+        )
+        .unwrap();
+        assert_eq!(inspected.selected(), descriptor);
+        assert_eq!(inspected.store_meta_bytes(), Some(original[0].as_slice()));
+        assert_eq!(
+            inspected.current_descriptor_bytes(),
+            Some(original[1].as_slice())
+        );
+        assert_eq!(inspected.manifest_bytes(), original[2]);
+        assert_eq!(inspected.active_bytes(), original[3]);
+        assert!(!inspected.writable_admitted());
+        inspected.release_checked().unwrap();
+        grant.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn reopened_budget_refusals_settle_and_never_change_original_members() {
+        let mut success = 0;
+        let mut refused = 0;
+        // Varied admitted work and retention budgets force pre-read, member,
+        // later manifest/active and final recheck outcomes on actual file IO.
+        for (work, memory) in [
+            (0, 100000),
+            (100, 100000),
+            (500, 100000),
+            (1200, 100000),
+            (2500, 100000),
+            (5000, 100000),
+            (20000, 100000),
+            (20000, 0),
+            (20000, 100),
+            (20000, 350),
+            (20000, 1000),
+        ]
+        .into_iter()
+        {
+            let p = Temp::new();
+            let setup_ledger = ResourceLedger::new(q());
+            let mut setup_grant = setup_ledger.admit(Estimate::known(q())).unwrap();
+            let (mut root, descriptor, active, manifest) = setup(&p, &mut setup_grant, true);
+            setup_grant.release_checked().unwrap();
+            assert_eq!(setup_ledger.snapshot().unwrap().held(), Quantities::ZERO);
+            let active_path =
+                p.0.join("wal")
+                    .join(PhysicalName::wal(active).unwrap().text());
+            let exact = std::fs::read(&active_path).unwrap();
+            let current = std::fs::read(p.0.join("CURRENT.A")).unwrap();
+            let ledger = ResourceLedger::new(q().with(Dimension::WorkUnits, 4_000_000));
+            let mut acquisition = ledger.admit(Estimate::known(q())).unwrap();
+            let platform = root.acquire(&mut acquisition).unwrap();
+            acquisition.release_checked().unwrap();
+            let mut grant = ledger
+                .admit(Estimate::known(
+                    q().with(Dimension::WorkUnits, work)
+                        .with(Dimension::MemoryBytes, memory)
+                        .with(Dimension::RetainedBytes, memory),
+                ))
+                .unwrap();
+            match ReopenInspection::inspect(platform, media(2), meta(), &mut grant) {
+                Ok(inspection) => {
+                    assert_eq!(inspection.selected(), descriptor);
+                    assert_eq!(inspection.manifest_bytes(), manifest);
+                    assert_eq!(inspection.active_bytes(), exact);
+                    assert!(!inspection.writable_admitted());
+                    inspection.release_checked().unwrap();
+                    success += 1;
+                }
+                Err(_) => refused += 1,
+            }
+            grant.release_checked().unwrap();
+            assert_eq!(
+                ledger.snapshot().unwrap().held(),
+                Quantities::ZERO,
+                "{work} work/{memory} memory"
+            );
+            assert_eq!(std::fs::read(&active_path).unwrap(), exact);
+            assert_eq!(std::fs::read(p.0.join("CURRENT.A")).unwrap(), current);
+        }
+        assert!(success > 0 && refused > 0);
     }
     #[test]
     fn actual_header_only_rotation_stages_but_does_not_publish() {

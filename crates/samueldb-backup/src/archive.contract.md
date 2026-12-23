@@ -267,3 +267,18 @@ Controlling design references: [25-independent-archive-reader.md](../../../docs/
 **TEST-F1619E4FC4D194882A14-R173-01 (NotRun; verifies REQ-F1619E4FC4D194882A14-R173-01).** NotRun: A closed AP1 fixture has complete files but no authoritative source checkpoint or destination publication evidence. Archive report does not mark backup successful or qualified for recovery.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 238 — Detached B1/H1 exact reference fixture
+
+B1-ID1 136-byte header, exact selected 1.1 flags1, 68-byte ordered member prefixes, exact legal kind/pair roles, mandatory singleton closure, no duplicate pair, nonempty bounded payload, exact registered StorageApi-forwarded B1Member/B1Bundle hashes and EOF. Detached archive view only. Independent Doc67/80 2009-byte literal actual local parser and private assembly roundtrip pass; byte tamper refusal. Publication barriers and actual destination authority not provided.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.
+
+
+## Revision 239 — Exact retained-source archive observation
+
+Rev239 legacy/default-absent source regression exercises missing bootstrap under independently named media/cut and verifies no manifest/roster/active read occurs before typed refusal. Existing independent literal B1 reserve-only test preserved. Native exact source comparison independently tested by local scratch fixture; its concrete Native dependency is not added to Backup or active host graph. All archive proof remains detached and read-only.

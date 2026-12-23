@@ -3,8 +3,8 @@ document_id: "SDB-DOC-79051BD1F6E4510C2B9B"
 title: "Rust contract: crates/samueldb-server/src/server.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 8
+package_revision: 236
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-server/src/server.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/server.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-79051BD1F6E4510C2B9B-813FFB0E44","REQ-79051BD1F6E4510C2B9B-6D2BA34116","REQ-79051BD1F6E4510C2B9B-R154-01","REQ-79051BD1F6E4510C2B9B-R154-02","REQ-79051BD1F6E4510C2B9B-R193-01","REQ-79051BD1F6E4510C2B9B-R195-01","REQ-79051BD1F6E4510C2B9B-R196-01","REQ-79051BD1F6E4510C2B9B-R196-02"]
-test_ids: ["TEST-79051BD1F6E4510C2B9B-A2E94225D0","TEST-79051BD1F6E4510C2B9B-55116AEEF9","TEST-79051BD1F6E4510C2B9B-66BC268FF8","TEST-79051BD1F6E4510C2B9B-R154-01","TEST-79051BD1F6E4510C2B9B-R154-02","TEST-79051BD1F6E4510C2B9B-R193-01","TEST-79051BD1F6E4510C2B9B-R195-01","TEST-79051BD1F6E4510C2B9B-R196-01","TEST-79051BD1F6E4510C2B9B-R196-02"]
+requirement_ids: ["REQ-79051BD1F6E4510C2B9B-813FFB0E44","REQ-79051BD1F6E4510C2B9B-6D2BA34116","REQ-79051BD1F6E4510C2B9B-R154-01","REQ-79051BD1F6E4510C2B9B-R154-02","REQ-79051BD1F6E4510C2B9B-R193-01","REQ-79051BD1F6E4510C2B9B-R195-01","REQ-79051BD1F6E4510C2B9B-R196-01","REQ-79051BD1F6E4510C2B9B-R196-02","REQ-79051BD1F6E4510C2B9B-R235-01","REQ-79051BD1F6E4510C2B9B-R236-01"]
+test_ids: ["TEST-79051BD1F6E4510C2B9B-A2E94225D0","TEST-79051BD1F6E4510C2B9B-55116AEEF9","TEST-79051BD1F6E4510C2B9B-66BC268FF8","TEST-79051BD1F6E4510C2B9B-R154-01","TEST-79051BD1F6E4510C2B9B-R154-02","TEST-79051BD1F6E4510C2B9B-R193-01","TEST-79051BD1F6E4510C2B9B-R195-01","TEST-79051BD1F6E4510C2B9B-R196-01","TEST-79051BD1F6E4510C2B9B-R196-02","TEST-79051BD1F6E4510C2B9B-R235-01","TEST-79051BD1F6E4510C2B9B-R236-01"]
 referenced_requirement_ids: ["F21","F24","F25","F26"]
 prior_document_sha256: "b60f800f1234dee02d598e1d7e318943d84fb0703d09086dac1cd8518480429e"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "0c0d9fbff9257a1748010d40ea1e4dd26f8907b3c67a66f36424e259120b4262"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-79051BD1F6E4510C2B9B-813FFB0E44","REQ-79051BD1F6E4510C2B9B-6D2BA34116"],"dependency":["TEST-79051BD1F6E4510C2B9B-66BC268FF8"],"verification":["TEST-79051BD1F6E4510C2B9B-66BC268FF8"]}}
-paired_requirement_tests: [{"requirement":"REQ-79051BD1F6E4510C2B9B-R154-01","test":"TEST-79051BD1F6E4510C2B9B-R154-01","status":"NotRun"},{"requirement":"REQ-79051BD1F6E4510C2B9B-R154-02","test":"TEST-79051BD1F6E4510C2B9B-R154-02","status":"NotRun"},{"requirement":"REQ-79051BD1F6E4510C2B9B-R193-01","test":"TEST-79051BD1F6E4510C2B9B-R193-01","status":"NotRun"},{"requirement":"REQ-79051BD1F6E4510C2B9B-R195-01","test":"TEST-79051BD1F6E4510C2B9B-R195-01","status":"NotRun"},{"requirement":"REQ-79051BD1F6E4510C2B9B-R196-01","test":"TEST-79051BD1F6E4510C2B9B-R196-01","status":"NotRun"},{"requirement":"REQ-79051BD1F6E4510C2B9B-R196-02","test":"TEST-79051BD1F6E4510C2B9B-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-79051BD1F6E4510C2B9B-R154-01","test":"TEST-79051BD1F6E4510C2B9B-R154-01","status":"NotRun"},{"requirement":"REQ-79051BD1F6E4510C2B9B-R154-02","test":"TEST-79051BD1F6E4510C2B9B-R154-02","status":"NotRun"},{"requirement":"REQ-79051BD1F6E4510C2B9B-R193-01","test":"TEST-79051BD1F6E4510C2B9B-R193-01","status":"NotRun"},{"requirement":"REQ-79051BD1F6E4510C2B9B-R195-01","test":"TEST-79051BD1F6E4510C2B9B-R195-01","status":"NotRun"},{"requirement":"REQ-79051BD1F6E4510C2B9B-R196-01","test":"TEST-79051BD1F6E4510C2B9B-R196-01","status":"NotRun"},{"requirement":"REQ-79051BD1F6E4510C2B9B-R196-02","test":"TEST-79051BD1F6E4510C2B9B-R196-02","status":"NotRun"},{"requirement":"REQ-79051BD1F6E4510C2B9B-R235-01","test":"TEST-79051BD1F6E4510C2B9B-R235-01","status":"NotRun"},{"requirement":"REQ-79051BD1F6E4510C2B9B-R236-01","test":"TEST-79051BD1F6E4510C2B9B-R236-01","status":"NotRun"}]
 r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact lifecycle state synchronization and selected owner-provider bundle remain open."}
 r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun."}
@@ -298,3 +298,19 @@ Controlling design references: [server.md](../../../docs/implementation/crates/s
 **Remaining gate:** Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 local fixture source and selected workspace candidate
+
+REQ-79051BD1F6E4510C2B9B-R235-01: Fixed two endpoint startup generation, readiness barriers, active exact connection/session/exchange and shutdown lifecycle. Wrong generation or identity cannot affect replacement; known decision separate from output.
+
+TEST-79051BD1F6E4510C2B9B-R235-01: SL0-01–04 failed startup, same-generation readiness, scope narrowing, no dispatch, unknown/known terminal and drain refusal/settlement. Separate exact actual local build/graph/test register; no hosted CI, live network, public authority or deployment evidence.
+
+
+## Revision 236 — Selected local implementation
+
+LocalService consumes genuine Ready ordinary G1-V Core owner, begins and ends actual snapshot using original grant before ReadyLocal. Private result custody withheld slot, phase follows owner lifecycle and never represents network startup. No factory or pointer extraction.
+
+**REQ-79051BD1F6E4510C2B9B-R236-01.** Preserve the original approved scoped owner path and fail closed outside its selected contract.
+
+**TEST-79051BD1F6E4510C2B9B-R236-01 (NotRun contractual register; verifies REQ-79051BD1F6E4510C2B9B-R236-01).** Reproduce the exact selected and negative observations above against actual owners. Local execution evidence is recorded separately; this amendment makes no production/hosted readiness assertion.

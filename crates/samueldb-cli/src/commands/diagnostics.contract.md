@@ -3,10 +3,10 @@ document_id: "SDB-DOC-9D2E9E70BDF59D0E14D6"
 title: "Rust contract: crates/samueldb-cli/src/commands/diagnostics.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-cli/src/commands/diagnostics.rs"
 contract_level: 4
 design_path: "crates/samueldb-cli/src/commands/diagnostics.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/cli.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-9D2E9E70BDF59D0E14D6-813FFB0E44","REQ-9D2E9E70BDF59D0E14D6-6D2BA34116","REQ-9D2E9E70BDF59D0E14D6-R154-01","REQ-9D2E9E70BDF59D0E14D6-R154-02","REQ-9D2E9E70BDF59D0E14D6-R193-01","REQ-9D2E9E70BDF59D0E14D6-R195-01","REQ-9D2E9E70BDF59D0E14D6-R196-01","REQ-9D2E9E70BDF59D0E14D6-R196-02"]
-test_ids: ["TEST-9D2E9E70BDF59D0E14D6-A2E94225D0","TEST-9D2E9E70BDF59D0E14D6-1559B87472","TEST-9D2E9E70BDF59D0E14D6-462CB555EF","TEST-9D2E9E70BDF59D0E14D6-R154-01","TEST-9D2E9E70BDF59D0E14D6-R154-02","TEST-9D2E9E70BDF59D0E14D6-R193-01","TEST-9D2E9E70BDF59D0E14D6-R195-01","TEST-9D2E9E70BDF59D0E14D6-R196-01","TEST-9D2E9E70BDF59D0E14D6-R196-02"]
+requirement_ids: ["REQ-9D2E9E70BDF59D0E14D6-813FFB0E44","REQ-9D2E9E70BDF59D0E14D6-6D2BA34116","REQ-9D2E9E70BDF59D0E14D6-R154-01","REQ-9D2E9E70BDF59D0E14D6-R154-02","REQ-9D2E9E70BDF59D0E14D6-R193-01","REQ-9D2E9E70BDF59D0E14D6-R195-01","REQ-9D2E9E70BDF59D0E14D6-R196-01","REQ-9D2E9E70BDF59D0E14D6-R196-02","REQ-9D2E9E70BDF59D0E14D6-R235-01"]
+test_ids: ["TEST-9D2E9E70BDF59D0E14D6-A2E94225D0","TEST-9D2E9E70BDF59D0E14D6-1559B87472","TEST-9D2E9E70BDF59D0E14D6-462CB555EF","TEST-9D2E9E70BDF59D0E14D6-R154-01","TEST-9D2E9E70BDF59D0E14D6-R154-02","TEST-9D2E9E70BDF59D0E14D6-R193-01","TEST-9D2E9E70BDF59D0E14D6-R195-01","TEST-9D2E9E70BDF59D0E14D6-R196-01","TEST-9D2E9E70BDF59D0E14D6-R196-02","TEST-9D2E9E70BDF59D0E14D6-R235-01"]
 referenced_requirement_ids: ["F20","F26","F55","F58","P099"]
 prior_document_sha256: "9e41be797f6094f241f78b295d987c70eff11141fdcd300e918d1b525e07af83"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "c4ad545dd40f7e198fc84b7d4f1b86647831724941470a89349ec4da7e9999e5"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-9D2E9E70BDF59D0E14D6-813FFB0E44","REQ-9D2E9E70BDF59D0E14D6-6D2BA34116"],"dependency":["TEST-9D2E9E70BDF59D0E14D6-462CB555EF"],"verification":["TEST-9D2E9E70BDF59D0E14D6-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R154-01","test":"TEST-9D2E9E70BDF59D0E14D6-R154-01","status":"NotRun"},{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R154-02","test":"TEST-9D2E9E70BDF59D0E14D6-R154-02","status":"NotRun"},{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R193-01","test":"TEST-9D2E9E70BDF59D0E14D6-R193-01","status":"NotRun"},{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R195-01","test":"TEST-9D2E9E70BDF59D0E14D6-R195-01","status":"NotRun"},{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R196-01","test":"TEST-9D2E9E70BDF59D0E14D6-R196-01","status":"NotRun"},{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R196-02","test":"TEST-9D2E9E70BDF59D0E14D6-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R154-01","test":"TEST-9D2E9E70BDF59D0E14D6-R154-01","status":"NotRun"},{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R154-02","test":"TEST-9D2E9E70BDF59D0E14D6-R154-02","status":"NotRun"},{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R193-01","test":"TEST-9D2E9E70BDF59D0E14D6-R193-01","status":"NotRun"},{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R195-01","test":"TEST-9D2E9E70BDF59D0E14D6-R195-01","status":"NotRun"},{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R196-01","test":"TEST-9D2E9E70BDF59D0E14D6-R196-01","status":"NotRun"},{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R196-02","test":"TEST-9D2E9E70BDF59D0E14D6-R196-02","status":"NotRun"},{"requirement":"REQ-9D2E9E70BDF59D0E14D6-R235-01","test":"TEST-9D2E9E70BDF59D0E14D6-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact CLI diagnostic schema and audience/cardinality policy."}
 r195_review: {"disposition":"CLI0-CATALOG scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 r196_review: {"disposition":"CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
@@ -302,3 +302,11 @@ Controlling design references: [cli.md](../../../../docs/implementation/crates/c
 **Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 235 — Exact static diagnostics catalogue descriptor
+
+**REQ-9D2E9E70BDF59D0E14D6-R235-01.** Only the selected closed diagnostics group maps to ScopedDiagnostics and exact ordered Inspect mode slice. The descriptor is immutable, executable=false, never a real operation or grant; no provider or raw caller input.
+
+**TEST-9D2E9E70BDF59D0E14D6-R235-01 (NotRun; verifies REQ-9D2E9E70BDF59D0E14D6-R235-01).** All nine native selected catalogue groups are compared to exact group/category/mode order including diagnostics, no executable path.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

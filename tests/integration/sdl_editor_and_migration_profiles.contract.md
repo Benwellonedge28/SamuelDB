@@ -3,8 +3,8 @@ document_id: "SDB-DOC-88EAE4D9D34369246C06"
 title: "Contract: tests/integration/sdl_editor_and_migration_profiles.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/sdl_editor_and_migration_profiles.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-88EAE4D9D34369246C06-R154-01","REQ-88EAE4D9D34369246C06-R154-02","REQ-88EAE4D9D34369246C06-R193-01","REQ-88EAE4D9D34369246C06-R196-01","REQ-88EAE4D9D34369246C06-R197-01"]
-test_ids: ["TEST-88EAE4D9D34369246C06-440AC05233","TEST-88EAE4D9D34369246C06-C1C70FE99F","TEST-88EAE4D9D34369246C06-EE18F1FF61","TEST-88EAE4D9D34369246C06-R154-01","TEST-88EAE4D9D34369246C06-R154-02","TEST-88EAE4D9D34369246C06-R193-01","TEST-88EAE4D9D34369246C06-R196-01","TEST-88EAE4D9D34369246C06-R197-01"]
+requirement_ids: ["REQ-88EAE4D9D34369246C06-R154-01","REQ-88EAE4D9D34369246C06-R154-02","REQ-88EAE4D9D34369246C06-R193-01","REQ-88EAE4D9D34369246C06-R196-01","REQ-88EAE4D9D34369246C06-R197-01","REQ-88EAE4D9D34369246C06-R237-01"]
+test_ids: ["TEST-88EAE4D9D34369246C06-440AC05233","TEST-88EAE4D9D34369246C06-C1C70FE99F","TEST-88EAE4D9D34369246C06-EE18F1FF61","TEST-88EAE4D9D34369246C06-R154-01","TEST-88EAE4D9D34369246C06-R154-02","TEST-88EAE4D9D34369246C06-R193-01","TEST-88EAE4D9D34369246C06-R196-01","TEST-88EAE4D9D34369246C06-R197-01","TEST-88EAE4D9D34369246C06-R237-01"]
 referenced_requirement_ids: ["P058","P059","P060","P099"]
 prior_document_sha256: "aeeab48c537d7e7cb57f0389b1f0fbf176f0886e78a596760d0b8ca79c5cce3a"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "e5b9b1453643c8a76eb6e51e8bda253662759a9b667552f494e0a9c2c90ba89c"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-88EAE4D9D34369246C06-EE18F1FF61"],"verification":["TEST-88EAE4D9D34369246C06-EE18F1FF61"]}}
-paired_requirement_tests: [{"requirement":"REQ-88EAE4D9D34369246C06-R154-01","test":"TEST-88EAE4D9D34369246C06-R154-01","status":"NotRun"},{"requirement":"REQ-88EAE4D9D34369246C06-R154-02","test":"TEST-88EAE4D9D34369246C06-R154-02","status":"NotRun"},{"requirement":"REQ-88EAE4D9D34369246C06-R193-01","test":"TEST-88EAE4D9D34369246C06-R193-01","status":"NotRun"},{"requirement":"REQ-88EAE4D9D34369246C06-R196-01","test":"TEST-88EAE4D9D34369246C06-R196-01","status":"NotRun"},{"requirement":"REQ-88EAE4D9D34369246C06-R197-01","test":"TEST-88EAE4D9D34369246C06-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-88EAE4D9D34369246C06-R154-01","test":"TEST-88EAE4D9D34369246C06-R154-01","status":"NotRun"},{"requirement":"REQ-88EAE4D9D34369246C06-R154-02","test":"TEST-88EAE4D9D34369246C06-R154-02","status":"NotRun"},{"requirement":"REQ-88EAE4D9D34369246C06-R193-01","test":"TEST-88EAE4D9D34369246C06-R193-01","status":"NotRun"},{"requirement":"REQ-88EAE4D9D34369246C06-R196-01","test":"TEST-88EAE4D9D34369246C06-R196-01","status":"NotRun"},{"requirement":"REQ-88EAE4D9D34369246C06-R197-01","test":"TEST-88EAE4D9D34369246C06-R197-01","status":"NotRun"},{"requirement":"REQ-88EAE4D9D34369246C06-R237-01","test":"TEST-88EAE4D9D34369246C06-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P058–P060 qualified formatter, editor host and migration DSL owner."}
 r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"language server and migration DSL effect profile held."}
 approved_design_scopes: ["VERIFY-SDL_EDITOR_AND_MIGRATION_PROFILES: D4 scoped; runtime NotRun"]
@@ -261,3 +261,10 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — scoped native candidate
+
+REQ-88EAE4D9D34369246C06-R237-01: This role MUST preserve private selected formatter test, literal decimal spelling, field order, source identity, token map, byte-idempotence and undergrant refusal. It MUST remain within the exact approved syntax selector and preexisting owner obligations. The output is inert and cannot establish query, model, storage, transaction, security or provider authority. Keep checked, grant-backed custody and preserve original UTF-8 spans and explicit errors.
+
+TEST-88EAE4D9D34369246C06-R237-01: Run the exact independently selected native fixture for the role, including the governing complete-source positive and applicable malformed/trailing or unbound negative controls. Verify selected ordinary and test source membership, default-off isolation, original lexemes and settled resource custody; existing prior profiles must continue to pass. Actual evidence is collected separately; this documentary obligation remains NotRun.

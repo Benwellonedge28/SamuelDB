@@ -3,8 +3,8 @@ document_id: "SDB-DOC-68336CB6957D9AB61E2E"
 title: "Rust contract: crates/samueldb-protocol/src/framing.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 8
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-protocol/src/framing.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/protocol.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-68336CB6957D9AB61E2E-9E73E878F3","REQ-68336CB6957D9AB61E2E-53D0C7ED15","REQ-68336CB6957D9AB61E2E-R152-01","REQ-68336CB6957D9AB61E2E-R152-02","REQ-68336CB6957D9AB61E2E-R193-01","REQ-68336CB6957D9AB61E2E-R194-01","REQ-68336CB6957D9AB61E2E-R195-01","REQ-68336CB6957D9AB61E2E-R196-01"]
-test_ids: ["TEST-68336CB6957D9AB61E2E-2B1D6194EB","TEST-68336CB6957D9AB61E2E-6637840178","TEST-68336CB6957D9AB61E2E-616AA0FBA3","TEST-68336CB6957D9AB61E2E-R152-01","TEST-68336CB6957D9AB61E2E-R152-02","TEST-68336CB6957D9AB61E2E-R193-01","TEST-68336CB6957D9AB61E2E-R194-01","TEST-68336CB6957D9AB61E2E-R195-01","TEST-68336CB6957D9AB61E2E-R196-01"]
+requirement_ids: ["REQ-68336CB6957D9AB61E2E-9E73E878F3","REQ-68336CB6957D9AB61E2E-53D0C7ED15","REQ-68336CB6957D9AB61E2E-R152-01","REQ-68336CB6957D9AB61E2E-R152-02","REQ-68336CB6957D9AB61E2E-R193-01","REQ-68336CB6957D9AB61E2E-R194-01","REQ-68336CB6957D9AB61E2E-R195-01","REQ-68336CB6957D9AB61E2E-R196-01","REQ-68336CB6957D9AB61E2E-R233-01","REQ-68336CB6957D9AB61E2E-R235-01"]
+test_ids: ["TEST-68336CB6957D9AB61E2E-2B1D6194EB","TEST-68336CB6957D9AB61E2E-6637840178","TEST-68336CB6957D9AB61E2E-616AA0FBA3","TEST-68336CB6957D9AB61E2E-R152-01","TEST-68336CB6957D9AB61E2E-R152-02","TEST-68336CB6957D9AB61E2E-R193-01","TEST-68336CB6957D9AB61E2E-R194-01","TEST-68336CB6957D9AB61E2E-R195-01","TEST-68336CB6957D9AB61E2E-R196-01","TEST-68336CB6957D9AB61E2E-R233-01","TEST-68336CB6957D9AB61E2E-R235-01"]
 referenced_requirement_ids: ["F24","F25","F54"]
 prior_document_sha256: "1de4c099138c54bb3b73c6b80ad05b5a1fd811a92f7ea0eafcb2addff6be4b39"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "84d63bf9b3eb773838a09b414706174a4faf84f675e625af64dcd421a9c376f9"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-68336CB6957D9AB61E2E-9E73E878F3","REQ-68336CB6957D9AB61E2E-53D0C7ED15"],"dependency":["TEST-68336CB6957D9AB61E2E-616AA0FBA3"],"verification":["TEST-68336CB6957D9AB61E2E-616AA0FBA3"]}}
-paired_requirement_tests: [{"requirement":"REQ-68336CB6957D9AB61E2E-R152-01","test":"TEST-68336CB6957D9AB61E2E-R152-01","status":"NotRun"},{"requirement":"REQ-68336CB6957D9AB61E2E-R152-02","test":"TEST-68336CB6957D9AB61E2E-R152-02","status":"NotRun"},{"requirement":"REQ-68336CB6957D9AB61E2E-R193-01","test":"TEST-68336CB6957D9AB61E2E-R193-01","status":"NotRun"},{"requirement":"REQ-68336CB6957D9AB61E2E-R194-01","test":"TEST-68336CB6957D9AB61E2E-R194-01","status":"NotRun"},{"requirement":"REQ-68336CB6957D9AB61E2E-R195-01","test":"TEST-68336CB6957D9AB61E2E-R195-01","status":"NotRun"},{"requirement":"REQ-68336CB6957D9AB61E2E-R196-01","test":"TEST-68336CB6957D9AB61E2E-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-68336CB6957D9AB61E2E-R152-01","test":"TEST-68336CB6957D9AB61E2E-R152-01","status":"NotRun"},{"requirement":"REQ-68336CB6957D9AB61E2E-R152-02","test":"TEST-68336CB6957D9AB61E2E-R152-02","status":"NotRun"},{"requirement":"REQ-68336CB6957D9AB61E2E-R193-01","test":"TEST-68336CB6957D9AB61E2E-R193-01","status":"NotRun"},{"requirement":"REQ-68336CB6957D9AB61E2E-R194-01","test":"TEST-68336CB6957D9AB61E2E-R194-01","status":"NotRun"},{"requirement":"REQ-68336CB6957D9AB61E2E-R195-01","test":"TEST-68336CB6957D9AB61E2E-R195-01","status":"NotRun"},{"requirement":"REQ-68336CB6957D9AB61E2E-R196-01","test":"TEST-68336CB6957D9AB61E2E-R196-01","status":"NotRun"},{"requirement":"REQ-68336CB6957D9AB61E2E-R233-01","test":"TEST-68336CB6957D9AB61E2E-R233-01","status":"NotRun"},{"requirement":"REQ-68336CB6957D9AB61E2E-R235-01","test":"TEST-68336CB6957D9AB61E2E-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact selected wire codec/message registry, grant-accounting type and transport-fragment qualification remain open."}
 r194_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit","remaining_gate":"Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun"}
 approved_design_scopes: ["W1-INERT0: D4 scoped; runtime NotRun"]
@@ -299,3 +299,17 @@ Controlling design references: [protocol.md](../../../docs/implementation/crates
 **Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 233 selected local implementation candidate
+
+REQ-68336CB6957D9AB61E2E-R233-01: Check 1 extent unit then all 20 header bytes before reading; magic, major, kind, flags, checked exact total length then cap. No payload observation or allocation.
+
+TEST-68336CB6957D9AB61E2E-R233-01: WI-01/02/03/06: golden 21-work borrowed input, malformed prefix precedence, truncation/trailing, cap/undergrant and maximum u32 length. Exact local native test and graph outputs are recorded separately; no hosted, real network or broader protocol capability claimed. W1-HELLO-CODEC0 remains held pending its own exact Encoding helper graph.
+
+
+## Revision 235 local fixture source and selected workspace candidate
+
+REQ-68336CB6957D9AB61E2E-R235-01: Shared outer extent checker with narrow Hello-only kind route preserving earliest magic/version/kind/flags/length/cap failure. Header fixed infallible fill after complete preflight under codec; original INERT two kinds unchanged.
+
+TEST-68336CB6957D9AB61E2E-R235-01: HC0 unknown kind precedence and exact full golden; WI-01–06 prior profiles separately rerun. Separate exact actual local build/graph/test register; no hosted CI, live network, public authority or deployment evidence.

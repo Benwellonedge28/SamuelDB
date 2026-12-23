@@ -295,3 +295,21 @@ This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158
 **REQ-08C7E2C275D0C9F7828D-R228-01.** Under the same current retained closed fixture root, a receipt may retain a second handle to exactly the original observed file; cloning the file descriptor does not reissue a barrier, identity, generation or role. Read receipt bytes independently under a charged grant and check current original name, identity and length before/after. Initial fixed-length WAL header comparison permits greater extent without inferring completeness, verifies stable physical identity and extent under same fence. No arbitrary-root or external concurrent writer qualification.
 
 **TEST-08C7E2C275D0C9F7828D-R228-01 (NotRun in design; verifies REQ-08C7E2C275D0C9F7828D-R228-01).** Actual Native genesis fixture detects changed same-length metadata, manifest, CURRENT and unexpected B slot; readback resource custody and prior exact-prefix/retirement tests. Actual execution evidence is separate.
+
+
+## Revision 239 — Real write-loop process interruption
+
+Under the specifically admitted d1c-process-crash-verify selector, the original active-file append path admits a strictly positive partial prefix cutoff strictly below the original full payload length. It runs the existing actual write_at loop on the exact original offset/object/fence, then preserves original submission uncertainty by poisoning the root. No post-write truncation, simulated byte image, complete append, file sync, positive barrier or new writer is introduced. Zero/full/out-of-range cut requests refuse before write. Ordinary append_wal path remains unchanged.
+
+**REQ-08C7E2C275D0C9F7828D-R239-01.** Preserve the stated isolated original process verification boundaries and refuse unqualified runtime or receipt promotion.
+
+**TEST-08C7E2C275D0C9F7828D-R239-01 (NotRun in contract; actual local verification recorded separately).** Observe exact prefix and incomplete frame in actual disposable child fixture; negative invalid cutoff refuses, ordinary original write/barrier and cleanup regressions remain independently verified.
+
+
+## Revision 240 — Selected non-adopting captured read-only fixture
+
+Only the existing default-off d1c-process-crash-verify adjunct exposes DisposableReadParent. It exclusively creates a fresh 0700 disposable parent; an arbitrary existing path cannot be bound or adopted. The fixed private store child, root/manifests/data/wal directory and lock descriptor identities (dev/inode, owned uid, exact private permissions and hardlink refusal) are captured while an actual exclusive writer makes the independent shared-lock probe Busy. Each explicitly named original target captures its read-only descriptor identity or exact absence with independent writer-Busy checks before and after; no bytes or sync at capture. After the process ends, the same captured descriptors permit a genuine shared anchor lock only. Changed parent/root/member/anchor, hardlinks/aliases, newly present absent slot and unqualified path races refuse. Reading is restricted to the captured named targets, and retains exact charged name and payload plus original file descriptor. All current names, held identities, byte contents and lengths are independently rechecked under shared lock; no file sync, write, truncate, repair, Fence, RootWitness or ExistingMember conversion follows. Errors explicitly dispose independently known charge envelopes; unresolved accounting remains a failure. This remains the earlier admitted cooperative/stable-mount disposable fixture assumption, not adversarial OS confinement or ordinary provider authority.
+
+**REQ-08C7E2C275D0C9F7828D-R240-01.** Preserve the stated exact non-adopting selected read-only fixture boundary, refuse unqualified identity/content changes and confer no production provider or writable authority.
+
+**TEST-08C7E2C275D0C9F7828D-R240-01 (NotRun in contract; actual local evidence recorded separately).** Capture during live writer then require Busy before actual SIGKILL; acquire shared read and exclude competing exclusive lock; exact original held member identity and bytes, reject replaced anchor/root/byte-identical first-read member, changed bytes/hardlink/absent-slot appearance, prove independent charge settlement. Late capture without original live writer refuses.

@@ -117,6 +117,7 @@ impl<'h, 'a: 'h> Q0Evaluator<'h, 'a> for Q0ReferenceExecutor {
         'h: 'q,
         'a: 'q,
     {
+        crate::no_live_fixture()?;
         #[cfg(feature = "sql0-q0")]
         if let Some(parsed) = req.sql {
             parsed
@@ -167,6 +168,7 @@ impl<'h, 'a: 'h> Q0Evaluator<'h, 'a> for Q0ReferenceExecutor {
         'h: 'q,
         'a: 'q,
     {
+        crate::no_live_fixture()?;
         #[cfg(feature = "sql0-q0")]
         if let Some(parsed) = req.sql {
             use crate::language::sql::validation::ResolvedNames;
@@ -224,6 +226,7 @@ impl<'h, 'a: 'h> Q0Evaluator<'h, 'a> for Q0ReferenceExecutor {
         'h: 'q,
         'a: 'q,
     {
+        crate::no_live_fixture()?;
         #[cfg(feature = "sql0-q0")]
         if let Some(names) = &resolved.sql {
             return crate::language::sql::validation::with_typed(
@@ -262,6 +265,7 @@ impl<'h, 'a: 'h> Q0Evaluator<'h, 'a> for Q0ReferenceExecutor {
         'h: 'q,
         'a: 'q,
     {
+        crate::no_live_fixture()?;
         #[cfg(feature = "sql0-q0")]
         if let Some(names) = &resolved.sql {
             return crate::language::sql::validation::with_typed(

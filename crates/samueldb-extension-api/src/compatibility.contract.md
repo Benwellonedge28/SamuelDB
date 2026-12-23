@@ -3,10 +3,10 @@ document_id: "SDB-DOC-174AC6C6BDA2F8B1B3CF"
 title: "Rust contract: crates/samueldb-extension-api/src/compatibility.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 8
+package_revision: 233
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-extension-api/src/compatibility.rs"
 contract_level: 4
 design_path: "crates/samueldb-extension-api/src/compatibility.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/extension-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-174AC6C6BDA2F8B1B3CF-813FFB0E44","REQ-174AC6C6BDA2F8B1B3CF-6D2BA34116","REQ-174AC6C6BDA2F8B1B3CF-R153-01","REQ-174AC6C6BDA2F8B1B3CF-R153-02","REQ-174AC6C6BDA2F8B1B3CF-R165-01","REQ-174AC6C6BDA2F8B1B3CF-R193-01","REQ-174AC6C6BDA2F8B1B3CF-R195-01","REQ-174AC6C6BDA2F8B1B3CF-R196-01","REQ-174AC6C6BDA2F8B1B3CF-R196-02"]
-test_ids: ["TEST-174AC6C6BDA2F8B1B3CF-A2E94225D0","TEST-174AC6C6BDA2F8B1B3CF-FAA3E4B4D5","TEST-174AC6C6BDA2F8B1B3CF-D7459C4D65","TEST-174AC6C6BDA2F8B1B3CF-R153-01","TEST-174AC6C6BDA2F8B1B3CF-R153-02","TEST-174AC6C6BDA2F8B1B3CF-R165-01","TEST-174AC6C6BDA2F8B1B3CF-R193-01","TEST-174AC6C6BDA2F8B1B3CF-R195-01","TEST-174AC6C6BDA2F8B1B3CF-R196-01","TEST-174AC6C6BDA2F8B1B3CF-R196-02"]
+requirement_ids: ["REQ-174AC6C6BDA2F8B1B3CF-813FFB0E44","REQ-174AC6C6BDA2F8B1B3CF-6D2BA34116","REQ-174AC6C6BDA2F8B1B3CF-R153-01","REQ-174AC6C6BDA2F8B1B3CF-R153-02","REQ-174AC6C6BDA2F8B1B3CF-R165-01","REQ-174AC6C6BDA2F8B1B3CF-R193-01","REQ-174AC6C6BDA2F8B1B3CF-R195-01","REQ-174AC6C6BDA2F8B1B3CF-R196-01","REQ-174AC6C6BDA2F8B1B3CF-R196-02","REQ-174AC6C6BDA2F8B1B3CF-R233-01"]
+test_ids: ["TEST-174AC6C6BDA2F8B1B3CF-A2E94225D0","TEST-174AC6C6BDA2F8B1B3CF-FAA3E4B4D5","TEST-174AC6C6BDA2F8B1B3CF-D7459C4D65","TEST-174AC6C6BDA2F8B1B3CF-R153-01","TEST-174AC6C6BDA2F8B1B3CF-R153-02","TEST-174AC6C6BDA2F8B1B3CF-R165-01","TEST-174AC6C6BDA2F8B1B3CF-R193-01","TEST-174AC6C6BDA2F8B1B3CF-R195-01","TEST-174AC6C6BDA2F8B1B3CF-R196-01","TEST-174AC6C6BDA2F8B1B3CF-R196-02","TEST-174AC6C6BDA2F8B1B3CF-R233-01"]
 referenced_requirement_ids: ["F53","F63","P099"]
 prior_document_sha256: "4d0637909c082afb6165bd941611ed67a45cab02cf58bc64b94400a668efffe1"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "3b649525c227d5458c99fefe27a1e9c6309e5f3f0267197371385a874d798f57"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-174AC6C6BDA2F8B1B3CF-813FFB0E44","REQ-174AC6C6BDA2F8B1B3CF-6D2BA34116"],"dependency":["TEST-174AC6C6BDA2F8B1B3CF-D7459C4D65"],"verification":["TEST-174AC6C6BDA2F8B1B3CF-D7459C4D65"]}}
-paired_requirement_tests: [{"requirement":"REQ-174AC6C6BDA2F8B1B3CF-R153-01","test":"TEST-174AC6C6BDA2F8B1B3CF-R153-01","status":"NotRun"},{"requirement":"REQ-174AC6C6BDA2F8B1B3CF-R153-02","test":"TEST-174AC6C6BDA2F8B1B3CF-R153-02","status":"NotRun"},{"requirement":"REQ-174AC6C6BDA2F8B1B3CF-R165-01","test":"TEST-174AC6C6BDA2F8B1B3CF-R165-01","status":"NotRun"},{"requirement":"REQ-174AC6C6BDA2F8B1B3CF-R193-01","test":"TEST-174AC6C6BDA2F8B1B3CF-R193-01","status":"NotRun"},{"requirement":"REQ-174AC6C6BDA2F8B1B3CF-R195-01","test":"TEST-174AC6C6BDA2F8B1B3CF-R195-01","status":"NotRun"},{"requirement":"REQ-174AC6C6BDA2F8B1B3CF-R196-01","test":"TEST-174AC6C6BDA2F8B1B3CF-R196-01","status":"NotRun"},{"requirement":"REQ-174AC6C6BDA2F8B1B3CF-R196-02","test":"TEST-174AC6C6BDA2F8B1B3CF-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-174AC6C6BDA2F8B1B3CF-R153-01","test":"TEST-174AC6C6BDA2F8B1B3CF-R153-01","status":"NotRun"},{"requirement":"REQ-174AC6C6BDA2F8B1B3CF-R153-02","test":"TEST-174AC6C6BDA2F8B1B3CF-R153-02","status":"NotRun"},{"requirement":"REQ-174AC6C6BDA2F8B1B3CF-R165-01","test":"TEST-174AC6C6BDA2F8B1B3CF-R165-01","status":"NotRun"},{"requirement":"REQ-174AC6C6BDA2F8B1B3CF-R193-01","test":"TEST-174AC6C6BDA2F8B1B3CF-R193-01","status":"NotRun"},{"requirement":"REQ-174AC6C6BDA2F8B1B3CF-R195-01","test":"TEST-174AC6C6BDA2F8B1B3CF-R195-01","status":"NotRun"},{"requirement":"REQ-174AC6C6BDA2F8B1B3CF-R196-01","test":"TEST-174AC6C6BDA2F8B1B3CF-R196-01","status":"NotRun"},{"requirement":"REQ-174AC6C6BDA2F8B1B3CF-R196-02","test":"TEST-174AC6C6BDA2F8B1B3CF-R196-02","status":"NotRun"},{"requirement":"REQ-174AC6C6BDA2F8B1B3CF-R233-01","test":"TEST-174AC6C6BDA2F8B1B3CF-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact artifact tuple registry, representation comparison witness types and retention coverage."}
 r195_review: {"disposition":"EXT0-BOOL-DESC scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
@@ -319,3 +319,11 @@ Controlling design references: [extension-api.md](../../../docs/implementation/c
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 233 — Complete descriptor-scope comparison
+
+**REQ-174AC6C6BDA2F8B1B3CF-R233-01.** Validate eligible version, effects and nonempty descriptor shape; compare complete inert tuple/counts only. SameScope is not code identity or callable compatibility and cannot approve migration or activation.
+
+**TEST-174AC6C6BDA2F8B1B3CF-R233-01 (NotRun; verifies REQ-174AC6C6BDA2F8B1B3CF-R233-01).** Two single-node Const(false/true) programs have same descriptor scope but distinct results. Different arity incompatible; version/effect mismatch refuses. Only private exact attachment under EXT0 tests.
+
+Prior approved design body preserved. Local selected test evidence is tracked separately from design traceability; no production profile, registry, deployment or repository build activation follows.

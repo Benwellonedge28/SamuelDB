@@ -251,6 +251,27 @@ pub trait DurableStorePort<'a> {
         Err(crate::error::unsupported())
     }
 
+    /// Read-side comparison of one complete, already-confirmed original
+    /// physical prefix. The provider must retain its own successful exact
+    /// postbarrier byte digest and use the new live Read attempt, not reuse
+    /// the earlier writer permit. Neither this read nor caller-supplied bytes
+    /// confer logical commit, read authorization or terminal evidence.
+    #[allow(clippy::too_many_arguments)]
+    fn check_confirmed_read_prefix(
+        &self,
+        _instance: &Self::Instance,
+        _object: &Self::ReachableObject,
+        _fence: &Self::Fence,
+        _attempt: &crate::DurableAttempt<'_, 'a>,
+        _writer: [u8; 16],
+        _object_number: u64,
+        _sequence: u64,
+        _prefix: &[u8],
+        _grant: &mut samueldb_resource::RequestGrant<'a>,
+    ) -> crate::Result<()> {
+        Err(crate::error::unsupported())
+    }
+
     /// Preserve an exact original possible submission as unresolved and stop
     /// further physical admission at that actual retained provider fence.
     /// A stale/foreign scope may not fence a successor; unknown support refuses.

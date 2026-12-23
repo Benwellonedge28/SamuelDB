@@ -89,19 +89,33 @@ impl<'a> BigInt<'a> {
         magnitude: ChargedBuffer<'a, Vec<u32>>,
         grant: &mut RequestGrant<'a>,
     ) -> Result<Self> {
-        if !magnitude.same_ledger(grant) {
-            return Err(precision::invalid());
-        }
-        precision::work(grant, magnitude.as_slice().len())?;
-        if magnitude.as_slice().is_empty() {
-            return if sign == Sign::Zero {
-                Ok(Self::zero())
-            } else {
-                Err(precision::invalid())
-            };
-        }
-        if sign == Sign::Zero || magnitude.as_slice().last() == Some(&0) {
-            return Err(precision::invalid());
+        let checked = (|| {
+            if !magnitude.same_ledger(grant) {
+                return Err(precision::invalid());
+            }
+            precision::work(grant, magnitude.as_slice().len())?;
+            if magnitude.as_slice().is_empty() {
+                return if sign == Sign::Zero {
+                    Ok(false)
+                } else {
+                    Err(precision::invalid())
+                };
+            }
+            if sign == Sign::Zero || magnitude.as_slice().last() == Some(&0) {
+                return Err(precision::invalid());
+            }
+            Ok(true)
+        })();
+        match checked {
+            Ok(true) => {}
+            Ok(false) => {
+                magnitude.release_checked()?;
+                return Ok(Self::zero());
+            }
+            Err(e) => {
+                magnitude.release_checked()?;
+                return Err(e);
+            }
         }
         Ok(Self {
             sign,
@@ -169,13 +183,21 @@ impl<'a> BigInt<'a> {
         mut magnitude: LimbBuffer<'a>,
         grant: &mut RequestGrant<'a>,
     ) -> Result<Self> {
-        let n = limb::significant_len(magnitude.as_slice(), grant)?;
-        if n == 0 {
-            return Ok(Self::zero());
-        }
-        if sign == Sign::Zero {
-            return Err(precision::corrupt());
-        }
+        let n = match limb::significant_len(magnitude.as_slice(), grant) {
+            Ok(0) => {
+                magnitude.release_checked()?;
+                return Ok(Self::zero());
+            }
+            Ok(n) if sign != Sign::Zero => n,
+            Ok(_) => {
+                magnitude.release_checked()?;
+                return Err(precision::corrupt());
+            }
+            Err(e) => {
+                magnitude.release_checked()?;
+                return Err(e);
+            }
+        };
         magnitude.truncate(n);
         Ok(Self {
             sign,
@@ -240,12 +262,20 @@ mod strict_wire_tests {
         let mut limbs = other.try_retained_vector::<u32>(1).unwrap();
         limbs.try_push(17).unwrap();
         assert!(BigInt::from_admitted_limbs(Sign::Positive, limbs, &mut grant).is_err());
+        assert_eq!(foreign.snapshot().unwrap().held(), other.held());
+        value.release_checked().unwrap();
         let mut limbs = grant.try_retained_vector::<u32>(1).unwrap();
         limbs.try_push(0).unwrap();
         assert!(BigInt::from_admitted_limbs(Sign::Negative, limbs, &mut grant).is_err());
+        assert_eq!(ledger.snapshot().unwrap().held(), grant.held());
         let empty = grant.try_retained_vector::<u32>(0).unwrap();
         assert!(BigInt::from_admitted_limbs(Sign::Zero, empty, &mut grant)
             .unwrap()
             .is_zero());
+        assert_eq!(ledger.snapshot().unwrap().held(), grant.held());
+        grant.release_checked().unwrap();
+        other.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        assert_eq!(foreign.snapshot().unwrap().held(), Quantities::ZERO);
     }
 }

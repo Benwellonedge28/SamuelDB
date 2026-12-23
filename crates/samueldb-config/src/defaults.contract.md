@@ -3,8 +3,8 @@ document_id: "SDB-DOC-CD1B59D8ECB6649516CD"
 title: "Rust contract: crates/samueldb-config/src/defaults.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 195
+revision: 8
+package_revision: 233
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-config/src/defaults.rs"
@@ -309,3 +309,10 @@ Controlling design references: [config.md](../../../docs/implementation/crates/c
 **Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 233 — Fixed local fixture seeds
+
+**REQ-CD1B59D8ECB6649516CD-R233-CFG-01.** Only exact EmbeddedDev with Cfg0BudgetR1 yields fixed 64MiB/16MiB seed; unsupported selector refuses before inspection of any other inputs. No runtime registry, environment, fallback, secret, or dynamic profile. CFG1 empty source leaves seed ownership here. Scope remains the previously approved CFG0-BUDGET-INSPECT and/or CFG1-FIXTURE-TRANSITION exact local candidate only. No actual repository Cargo activation or deployment qualification.
+
+**TEST-CD1B59D8ECB6649516CD-R233-CFG-01 (NotRun in design; verifies REQ-CD1B59D8ECB6649516CD-R233-CFG-01).** Exact seed bytes, both unsupported selectors refuse, zero preserved and no other profiles. Standalone isolated exact source and feature build evidence recorded separately from this design.

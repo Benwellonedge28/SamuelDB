@@ -267,3 +267,8 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Owner-approved actual Btree fixture verification
+
+Actual selected verification exercises independent finite W4/W5/W6 fixture truth, contiguous complete terminals, same exact prior version/key, explicit no-effect W6, equal replay idempotence and divergent/missing terminal refusal. Genuine independent typed fixture values supplied to two separate immutable actual owner stages; W4 range R1/R2/R3, equality R1/R2; W6 range R3/R1, equality b empty and c R3. Exact candidate cut/generation, old stage survives, wrong generation, stale stage, missing row inventory and cancellation refuse. Checked stage/candidate/value releases and empty retained ledger. No live pin, provider delta ingestion, physical page mutation or catalog CAS/publish qualification.

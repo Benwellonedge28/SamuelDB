@@ -284,3 +284,10 @@ Controlling design references: [observability.md](../../../docs/implementation/c
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev233 — isolated registered synthetic source roles
+
+**REQ-E18A8626802B75B289F1-R233-01.** Preserve fixed independently supplied Terminal, latency Option<u64> and Delivery with no raw text. The facade validates work before copying, no live observation. Source selected only in independent scratch graph; ordinary workspace activation is held.
+
+**TEST-E18A8626802B75B289F1-R233-01 (NotRun in design; verifies REQ-E18A8626802B75B289F1-R233-01).** Exercise matching selected local fixture and negative feature/custody controls; retain actual separate execution evidence. No hosted or production qualification.

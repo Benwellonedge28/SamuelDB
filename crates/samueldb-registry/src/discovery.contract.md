@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8EFCD39D48104631579A"
 title: "Rust contract: crates/samueldb-registry/src/discovery.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 197
+revision: 6
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-registry/src/discovery.rs"
@@ -254,3 +254,10 @@ Controlling design references: [registry.md](../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Selected isolated implementation candidate
+
+REG0 passive normalization validates nonzero identities and exact scope/issuer/generation, independently supplied origin fact and inclusive observed/current/valid_through interval. Distinct candidate at reused locator remains distinct. Two selected tests including 216 exact interval cases, strict Clippy, zero edges and mixed-selector refusal passed. No origin verification, connection, provider descriptor registration or membership.
+
+Actual candidate evidence is recorded separately. All earlier approved roles and full production NotRun status are preserved. The scratch selector and build evidence remain separately recorded, not active workspace or runtime admission.

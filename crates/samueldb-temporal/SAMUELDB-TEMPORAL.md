@@ -3,7 +3,8 @@ document_id: "SDB-DOC-27D04641D5B55A4C53A2"
 title: "SamuelDB — Temporal crate design proposal"
 document_type: "crate-contract"
 schema_version: "1.0.0"
-revision: 1
+revision: 4
+package_revision: 240
 status: "draft"
 implementation_status: "not-started"
 component: "samueldb-temporal"
@@ -14,12 +15,12 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "existing crate ownership and architectural hierarchy"
 dependencies: []
 dependency_status: "proposed architecture only; exact dependency edges and source inventory require independent review"
-requirement_ids: ["REQ-27D04641D5B55A4C53A2-001","REQ-27D04641D5B55A4C53A2-002","REQ-27D04641D5B55A4C53A2-003","REQ-27D04641D5B55A4C53A2-004"]
-test_ids: ["TEST-27D04641D5B55A4C53A2-001","TEST-27D04641D5B55A4C53A2-002","TEST-27D04641D5B55A4C53A2-003","TEST-27D04641D5B55A4C53A2-004"]
+requirement_ids: ["REQ-27D04641D5B55A4C53A2-001","REQ-27D04641D5B55A4C53A2-002","REQ-27D04641D5B55A4C53A2-003","REQ-27D04641D5B55A4C53A2-004","REQ-27D04641D5B55A4C53A2-R230-01","REQ-27D04641D5B55A4C53A2-R230-02","REQ-27D04641D5B55A4C53A2-R230-03","REQ-27D04641D5B55A4C53A2-R230-04","REQ-27D04641D5B55A4C53A2-R239-01","REQ-27D04641D5B55A4C53A2-R239-02","REQ-27D04641D5B55A4C53A2-R239-03","REQ-27D04641D5B55A4C53A2-R240-01","REQ-27D04641D5B55A4C53A2-R240-02","REQ-27D04641D5B55A4C53A2-R240-03","REQ-27D04641D5B55A4C53A2-R240-04","REQ-27D04641D5B55A4C53A2-R240-05"]
+test_ids: ["TEST-27D04641D5B55A4C53A2-001","TEST-27D04641D5B55A4C53A2-002","TEST-27D04641D5B55A4C53A2-003","TEST-27D04641D5B55A4C53A2-004","TEST-27D04641D5B55A4C53A2-R230-01","TEST-27D04641D5B55A4C53A2-R230-02","TEST-27D04641D5B55A4C53A2-R230-03","TEST-27D04641D5B55A4C53A2-R230-04","TEST-27D04641D5B55A4C53A2-R239-01","TEST-27D04641D5B55A4C53A2-R239-02","TEST-27D04641D5B55A4C53A2-R239-03","TEST-27D04641D5B55A4C53A2-R240-01","TEST-27D04641D5B55A4C53A2-R240-02","TEST-27D04641D5B55A4C53A2-R240-03","TEST-27D04641D5B55A4C53A2-R240-04","TEST-27D04641D5B55A4C53A2-R240-05"]
 runtime_evidence: "NotRun"
 maturity: "unassessed"
 prior_document_sha256: "2693ef7bfd6f6aaff93efbbbdec7f7d2781062ba51ff5acb34ab1650bdbe519b"
-paired_requirement_tests: [{"requirement":"REQ-27D04641D5B55A4C53A2-001","test":"TEST-27D04641D5B55A4C53A2-001","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-002","test":"TEST-27D04641D5B55A4C53A2-002","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-003","test":"TEST-27D04641D5B55A4C53A2-003","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-004","test":"TEST-27D04641D5B55A4C53A2-004","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-27D04641D5B55A4C53A2-001","test":"TEST-27D04641D5B55A4C53A2-001","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-002","test":"TEST-27D04641D5B55A4C53A2-002","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-003","test":"TEST-27D04641D5B55A4C53A2-003","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-004","test":"TEST-27D04641D5B55A4C53A2-004","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-R230-01","test":"TEST-27D04641D5B55A4C53A2-R230-01","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-R230-02","test":"TEST-27D04641D5B55A4C53A2-R230-02","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-R230-03","test":"TEST-27D04641D5B55A4C53A2-R230-03","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-R230-04","test":"TEST-27D04641D5B55A4C53A2-R230-04","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-R239-01","test":"TEST-27D04641D5B55A4C53A2-R239-01","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-R239-02","test":"TEST-27D04641D5B55A4C53A2-R239-02","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-R239-03","test":"TEST-27D04641D5B55A4C53A2-R239-03","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-R240-01","test":"TEST-27D04641D5B55A4C53A2-R240-01","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-R240-02","test":"TEST-27D04641D5B55A4C53A2-R240-02","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-R240-03","test":"TEST-27D04641D5B55A4C53A2-R240-03","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-R240-04","test":"TEST-27D04641D5B55A4C53A2-R240-04","status":"NotRun"},{"requirement":"REQ-27D04641D5B55A4C53A2-R240-05","test":"TEST-27D04641D5B55A4C53A2-R240-05","status":"NotRun"}]
 ---
 
 # SamuelDB — Temporal crate design
@@ -1248,3 +1249,521 @@ Its purpose is to make time a fundamental dimension of SamuelDB while preserving
 
 The proposed directory structure is a new architectural expansion based on the repository inventory and relevant contract excerpts. Complete reconciliation at individual owner, interface and file level still requires verification.
 
+
+## Revision 230 — repository-backed exact-commit scope and proposed inventory reconciliation
+
+Reviewed exact repository base `6eb79efe6896623d58d5473c4e8f37fce8b217b3`, tree `a3e807996b2a27837a441c560f291e130e1618a3`. This appendix reconciles the original expansion proposal without deleting any feature or earlier wording. It is a draft design refinement, not D4 certification or a workspace activation. It specializes the Phase 1 sequence: implement and independently verify the narrow exact-commit coordination contract before widening to other axes, interval operations, branch or distributed semantics. A standalone Temporal crate remains a proposed coordination boundary, not a second query, archive, MVCC or transaction engine.
+
+### Controlling owner crosswalk
+
+| Existing authority | Exact binding to preserve |
+|---|---|
+| [SDL-T1 exact historical read](../../docs/implementation/116-sdl-t1-historical-query-profile.md) and [authorized binding](../../docs/implementation/117-sdl-t1-authorized-snapshot-binding.md) | Existing parser/language-api owns BASE, COMMIT and TERMINAL syntax; proposed Temporal exact-commit cell does not change grammar, add timestamp or cursor, or turn syntax into authority. |
+| [H1 archives](../../docs/implementation/93-d1c-h1-archive-coverage.md), [exact target restore](../../docs/implementation/95-d1c-h1-exact-target-restore.md), [Backup point-in-time](../samueldb-backup/src/point_in_time.contract.md) and [Recovery replay](../samueldb-recovery/src/replay.contract.md) | Owner verifies full named accepted B1/H1 extent, exact StoreID/lineage and coverage including later corruption, resolves exact terminal/cut and builds isolated historical view. CommitThrough(n) strictly after base; BASE separately, TERMINAL separately; mode3 H1-ID1 AllocationThrough is distinct archive-owner behavior, never a temporal COMMIT or SDL parser expansion. |
+| [Temporal types](../samueldb-types/src/temporal_context.contract.md), [clock/bitemporal evolution](../../docs/implementation/118-sdl-bitemporal-and-clock-boundary.md) | Typed coordinates, time domains, precision, interval semantics and explicit ambiguity belong to Types and model owner. Recorded commit is a local ordered u64 coordinate in a qualified D1C history lineage, not global time or arbitrary-precision clock. Earlier arbitrary-precision goals remain separate domain capabilities. |
+| [MVCC snapshot](../samueldb-mvcc/src/snapshot.contract.md), [visibility](../samueldb-mvcc/src/visibility.contract.md), [retention](../samueldb-mvcc/src/retention.contract.md) | Exact coherent cut/descriptor and counted dependency pins, owner-controlled expiration/drain. Qualified absence/tombstone distinct from unavailable history; no raw token creates a pin. |
+| [Query historical execution](../samueldb-query/src/execution/historical.contract.md), [Query policy barrier](../samueldb-query/src/execution/policy_barrier.contract.md), [Catalog metadata](../samueldb-catalog/src/metadata.contract.md) | Query executes over injected sealed typed read-only history view; old descriptor binds by immutable identity at exact cut; current Security/Query release gate separately owns field/predicate/projection/order rights, no latest fallback. |
+| [Storage API engine](../samueldb-storage-api/src/engine.contract.md), [Native recovery](../samueldb-storage-native/src/recovery.contract.md), [Security authorization](../samueldb-security/src/authorization.contract.md), [Governance retention](../samueldb-governance/src/retention.contract.md) | Physical readback, stored bytes, structural candidate and current authorization are distinct. Erased history is not reconstructed; no writable promotion or current-open recovery from historical view. |
+| [P036 bitemporal mutation](../../docs/implementation/236-p036-bitemporal-mutations.md), [Model temporal relationships](../samueldb-model/src/temporal_relationship.contract.md) | Correction proposals are not actual mutation; Transaction atomic operation and Model constraints remain controlling. Held outside Phase1. |
+
+### Narrow phase-1 behavior (only an exact after-base CommitThrough request)
+
+1. Current authorized host independently selects one accepted immutable B1 base and matching H1 extent of a specifically reviewed profile. No raw StoreID, filename, URL, digest or caller-provided list establishes trust. First validate current access before exposing source/cut existence.
+2. Temporal request keeps the owner-provided typed source/context and requested positive existing u64 D1C commit n. Require n strictly after base. n equal to base is BASE, not silently equivalent; target zero, before base, unknown profile, incomparable lineage or foreign extent refuse. H1 mode2 and H1-ID1 mode3 are separate; initial owner interface and exact profile remain unapproved. Temporal does not implement another cutoff walker.
+3. Ask existing Backup/Recovery owner to resolve the exact target and independently validate full extent and all required structural, typed schema/key/policy/cut evidence (including corrupt later units). Require a unique verified exact Commit record n within that verified extent. Range containment alone is insufficient. No latest, nearest, inferred timestamp, unsealed tail, live frontier fallback or auto-selection of newer archive.
+4. Compare owner response against the original exact request/source, opaque lineage and scope, effective frontier and terminal identity, historical schema/catalog/policy context and coverage. Example: base5 → commit6 → later abort at F6 → commit7. CommitThrough(6) ends at commit6; later abort/commit7 excluded even if data equals. Mode3 AllocationThrough changes H only in its separate archive-owner design; never counts as a Commit or Terminal selection. Unknown/unavailable coverage does not imply data absence.
+5. Actual owner pin/custody must persist across construction/execution and drain. Query alone binds historical descriptors and executes a budgeted typed read, rechecking current access at final publication; Temporal candidate cannot publish rows, writer or receipts. Current authorization cannot be inferred from historical rights. Missing dependency, lease expiry, resource denial, cancellation, revoked rights, corruption or erasure returns explicit gated refusal rather than partial/nearest/current output. Do not disclose protected history existence or unselected terminal details.
+
+**REQ-27D04641D5B55A4C53A2-R230-01.** Proposed Phase1 MUST map only exact after-base CommitThrough to existing Backup/Recovery cutoff authority, preserving accepted profile and lineage; row and physical terminal coverage stay distinct.
+**TEST-27D04641D5B55A4C53A2-R230-01 (NotRun; verifies REQ-27D04641D5B55A4C53A2-R230-01).** Base5, commit6, abortA at F6, commit7; require exact selected commit6, no abortA/7. Wrong lineage/mode, missing/duplicated exact commit, before/equal base, corrupt later unit refuse rather than another cut.
+
+**REQ-27D04641D5B55A4C53A2-R230-02.** Historical admission and disclosure MUST use current independent Security/Query and exact MVCC/owner pin custody. Never substitute archived permissions, raw source claims, unavailable evidence, equal row values or copied old receipts for those authorities.
+**TEST-27D04641D5B55A4C53A2-R230-02 (NotRun; verifies REQ-27D04641D5B55A4C53A2-R230-02).** Revoke after selection before release; wrong schema generation, expired pin, scope-masked existence, erasure and resource/cancellation failure each yield no data or data-dependent refusal detail; original admitted custody drains independently.
+
+### Exact proposed source-role reconciliation
+
+The original section 9 contains **331 distinct proposed Rust roles**: 300 library source positions, 26 test positions, 5 benchmark positions. Count derived by parsing all section-9 directory trees and preserving exact nested paths; no planned source file is present in the merged Temporal crate. This revision supplies **11 colocated draft contracts** for distinct Phase1 roles only, not registered sources. The following inventory is a review crosswalk; aliases mean no separate Temporal implementation at this boundary unless later narrow nonduplicative coordination is independently justified. Deferred rows remain fully tracked, not dropped.
+
+| Disposition | Count |
+|---|---:|
+| Deferred P2 | 32 |
+| Deferred P3 | 28 |
+| Deferred P4 | 48 |
+| Deferred P5 | 22 |
+| Deferred P6 | 38 |
+| Deferred P7 | 16 |
+| Fold into proposed P1 | 29 |
+| Owner alias | 107 |
+| P1 draft contract | 11 |
+
+| Proposed path (relative to crates/samueldb-temporal) | Reconciliation disposition | Canonical owner or remaining qualification |
+|---|---|---|
+| `src/lib.rs` | P1 draft contract | `src/lib.contract.md` |
+| `src/prelude.rs` | Fold into proposed P1 | `src/lib.contract.md` |
+| `src/api/mod.rs` | P1 draft contract | `src/api/mod.contract.md` |
+| `src/api/request.rs` | P1 draft contract | `src/api/request.contract.md` |
+| `src/api/response.rs` | Fold into proposed P1 | `src/api/evidence.contract.md` |
+| `src/api/context.rs` | Fold into proposed P1 | `src/api/request.contract.md` |
+| `src/api/capability.rs` | Owner alias | `crates/samueldb-core/src/capability.contract.md` |
+| `src/api/operation.rs` | Fold into proposed P1 | `src/selection/mod.contract.md` |
+| `src/api/evidence.rs` | P1 draft contract | `src/api/evidence.contract.md` |
+| `src/boundary/mod.rs` | Fold into proposed P1 | `src/lib.contract.md` |
+| `src/boundary/types.rs` | Owner alias | `crates/samueldb-types/src/temporal_context.contract.md` |
+| `src/boundary/model.rs` | Owner alias | `crates/samueldb-model/src/temporal_relationship.contract.md` |
+| `src/boundary/transaction.rs` | Owner alias | `crates/samueldb-transaction/src/transaction.contract.md` |
+| `src/boundary/visibility.rs` | Owner alias | `crates/samueldb-mvcc/src/visibility.contract.md` |
+| `src/boundary/storage.rs` | Owner alias | `crates/samueldb-storage-api/src/engine.contract.md` |
+| `src/boundary/catalog.rs` | Owner alias | `crates/samueldb-catalog/src/metadata.contract.md` |
+| `src/boundary/query.rs` | Owner alias | `crates/samueldb-query/src/execution/historical.contract.md` |
+| `src/boundary/governance.rs` | Owner alias | `crates/samueldb-governance/src/retention.contract.md` |
+| `src/boundary/security.rs` | Owner alias | `crates/samueldb-security/src/authorization.contract.md` |
+| `src/boundary/recovery.rs` | Owner alias | `crates/samueldb-recovery/src/replay.contract.md` |
+| `src/boundary/distributed.rs` | Owner alias | `crates/samueldb-distributed/src/coordinator.contract.md` |
+| `src/boundary/resource.rs` | Owner alias | `crates/samueldb-resource/src/admission.contract.md` |
+| `src/capability/mod.rs` | Owner alias | `crates/samueldb-core/src/capability.contract.md` |
+| `src/capability/profile.rs` | Owner alias | `crates/samueldb-core/src/capability.contract.md` |
+| `src/capability/negotiation.rs` | Owner alias | `crates/samueldb-core/src/capability.contract.md` |
+| `src/capability/qualification.rs` | Owner alias | `crates/samueldb-core/src/capability.contract.md` |
+| `src/capability/availability.rs` | Owner alias | `crates/samueldb-core/src/capability.contract.md` |
+| `src/dimensions/mod.rs` | Owner alias | `crates/samueldb-types/src/temporal_context.contract.md` |
+| `src/dimensions/descriptor.rs` | Owner alias | `crates/samueldb-types/src/temporal_context.contract.md` |
+| `src/dimensions/recorded.rs` | Owner alias | `crates/samueldb-types/src/temporal_context.contract.md` |
+| `src/dimensions/valid.rs` | Owner alias | `crates/samueldb-types/src/temporal_context.contract.md` |
+| `src/dimensions/event.rs` | Owner alias | `crates/samueldb-types/src/temporal_context.contract.md` |
+| `src/dimensions/observation.rs` | Owner alias | `crates/samueldb-types/src/temporal_context.contract.md` |
+| `src/dimensions/effective.rs` | Owner alias | `crates/samueldb-types/src/temporal_context.contract.md` |
+| `src/dimensions/simulation.rs` | Owner alias | `crates/samueldb-types/src/temporal_context.contract.md` |
+| `src/dimensions/custom.rs` | Owner alias | `crates/samueldb-types/src/temporal_context.contract.md` |
+| `src/dimensions/alignment.rs` | Deferred P6 | `Distinct domain-qualified alignment semantics with Types/Model owners` |
+| `src/chronology/mod.rs` | P1 draft contract | `src/chronology/mod.contract.md` |
+| `src/chronology/ordering.rs` | Fold into proposed P1 | `src/chronology/comparability.contract.md` |
+| `src/chronology/comparability.rs` | P1 draft contract | `src/chronology/comparability.contract.md` |
+| `src/chronology/partial_order.rs` | Deferred P5 | `Independent distributed causal/partial ordering under Distributed and Types authorities` |
+| `src/chronology/causal_relation.rs` | Deferred P5 | `Independent distributed causal/partial ordering under Distributed and Types authorities` |
+| `src/chronology/lineage_scope.rs` | Fold into proposed P1 | `src/chronology/comparability.contract.md` |
+| `src/clock_mapping/mod.rs` | Deferred P6 | `Qualified wall-clock/time-scale mapping, precision, discontinuity and explicit ambiguity; no existing H1 clock guarantee` |
+| `src/clock_mapping/qualification.rs` | Deferred P6 | `Qualified wall-clock/time-scale mapping, precision, discontinuity and explicit ambiguity; no existing H1 clock guarantee` |
+| `src/clock_mapping/commit_mapping.rs` | Deferred P6 | `Qualified wall-clock/time-scale mapping, precision, discontinuity and explicit ambiguity; no existing H1 clock guarantee` |
+| `src/clock_mapping/selection_policy.rs` | Deferred P6 | `Qualified wall-clock/time-scale mapping, precision, discontinuity and explicit ambiguity; no existing H1 clock guarantee` |
+| `src/clock_mapping/uncertainty.rs` | Deferred P6 | `Qualified wall-clock/time-scale mapping, precision, discontinuity and explicit ambiguity; no existing H1 clock guarantee` |
+| `src/clock_mapping/discontinuity.rs` | Deferred P6 | `Qualified wall-clock/time-scale mapping, precision, discontinuity and explicit ambiguity; no existing H1 clock guarantee` |
+| `src/clock_mapping/coverage.rs` | Deferred P6 | `Qualified wall-clock/time-scale mapping, precision, discontinuity and explicit ambiguity; no existing H1 clock guarantee` |
+| `src/interval/mod.rs` | Owner alias | `crates/samueldb-types/src/temporal_context.contract.md` |
+| `src/interval/semantics.rs` | Owner alias | `crates/samueldb-types/src/temporal_context.contract.md` |
+| `src/interval/containment.rs` | Owner alias | `crates/samueldb-types/src/temporal_context.contract.md` |
+| `src/interval/overlap.rs` | Owner alias | `crates/samueldb-types/src/temporal_context.contract.md` |
+| `src/interval/intersection.rs` | Owner alias | `crates/samueldb-types/src/temporal_context.contract.md` |
+| `src/interval/partition.rs` | Deferred P2 | `Temporal correction partition proposal (bitemporal/correction/partition_plan.rs canonical after owner review)` |
+| `src/interval/adjacency.rs` | Owner alias | `crates/samueldb-types/src/temporal_context.contract.md` |
+| `src/interval/normalization.rs` | Owner alias | `crates/samueldb-types/src/temporal_context.contract.md` |
+| `src/selection/mod.rs` | P1 draft contract | `src/selection/mod.contract.md` |
+| `src/selection/selector.rs` | Fold into proposed P1 | `src/api/request.contract.md` |
+| `src/selection/exact_commit.rs` | P1 draft contract | `src/selection/exact_commit.contract.md` |
+| `src/selection/recorded_through.rs` | Deferred P2 | `Bitemporal independent recorded/valid axes; not an alias for exact CommitThrough` |
+| `src/selection/valid_at.rs` | Deferred P2 | `Other temporal-axis/interval selection design held; no new target syntax` |
+| `src/selection/time_range.rs` | Deferred P2 | `Other temporal-axis/interval selection design held; no new target syntax` |
+| `src/selection/wall_time.rs` | Deferred P6 | `Qualified wall-clock anchor and selection policy; no nearest/latest fallback` |
+| `src/selection/relative_time.rs` | Deferred P6 | `Qualified wall-clock anchor and selection policy; no nearest/latest fallback` |
+| `src/selection/named_snapshot.rs` | Deferred P3 | `Named historical snapshot lookup by Catalog/Backup owner` |
+| `src/selection/resolution/mod.rs` | Fold into proposed P1 | `src/selection/mod.contract.md` |
+| `src/selection/resolution/scope.rs` | Fold into proposed P1 | `src/chronology/comparability.contract.md` |
+| `src/selection/resolution/ambiguity.rs` | Fold into proposed P1 | `src/selection/exact_commit.contract.md` |
+| `src/selection/resolution/frontier.rs` | Fold into proposed P1 | `src/selection/exact_commit.contract.md` |
+| `src/selection/resolution/evidence.rs` | Fold into proposed P1 | `src/api/evidence.contract.md` |
+| `src/history/mod.rs` | P1 draft contract | `src/history/mod.contract.md` |
+| `src/history/request.rs` | Fold into proposed P1 | `src/api/request.contract.md` |
+| `src/history/coverage.rs` | P1 draft contract | `src/history/coverage.contract.md` |
+| `src/history/availability.rs` | Fold into proposed P1 | `src/history/coverage.contract.md` |
+| `src/history/discontinuity.rs` | Fold into proposed P1 | `src/history/coverage.contract.md` |
+| `src/history/version_range.rs` | Owner alias | `crates/samueldb-mvcc/src/version.contract.md` |
+| `src/history/supersession.rs` | Owner alias | `crates/samueldb-mvcc/src/visibility.contract.md` |
+| `src/history/change_sequence.rs` | Deferred P3 | `CDC/typed history owner integration; not independent log sequence` |
+| `src/history/pagination.rs` | Deferred P3 | `Query owns result iteration; exact historical continuation interface pending` |
+| `src/snapshot/mod.rs` | Owner alias | `crates/samueldb-mvcc/src/snapshot.contract.md` |
+| `src/snapshot/descriptor.rs` | Owner alias | `crates/samueldb-mvcc/src/snapshot.contract.md` |
+| `src/snapshot/qualification.rs` | Owner alias | `crates/samueldb-mvcc/src/snapshot.contract.md` |
+| `src/snapshot/coherent_scope.rs` | Owner alias | `crates/samueldb-mvcc/src/snapshot.contract.md` |
+| `src/snapshot/lease_binding.rs` | Owner alias | `crates/samueldb-mvcc/src/snapshot.contract.md` |
+| `src/snapshot/dependency_binding.rs` | Owner alias | `crates/samueldb-mvcc/src/retention.contract.md` |
+| `src/snapshot/release.rs` | Owner alias | `crates/samueldb-mvcc/src/snapshot.contract.md` |
+| `src/bitemporal/mod.rs` | Deferred P2 | `Existing P036 atomic correction/supersession and explicit recorded/valid domain interfaces; Transaction and Model own effects` |
+| `src/bitemporal/context.rs` | Deferred P2 | `Existing P036 atomic correction/supersession and explicit recorded/valid domain interfaces; Transaction and Model own effects` |
+| `src/bitemporal/selection.rs` | Deferred P2 | `Existing P036 atomic correction/supersession and explicit recorded/valid domain interfaces; Transaction and Model own effects` |
+| `src/bitemporal/predicate.rs` | Deferred P2 | `Existing P036 atomic correction/supersession and explicit recorded/valid domain interfaces; Transaction and Model own effects` |
+| `src/bitemporal/correction/mod.rs` | Deferred P2 | `Existing P036 atomic correction/supersession and explicit recorded/valid domain interfaces; Transaction and Model own effects` |
+| `src/bitemporal/correction/request.rs` | Deferred P2 | `Existing P036 atomic correction/supersession and explicit recorded/valid domain interfaces; Transaction and Model own effects` |
+| `src/bitemporal/correction/partition_plan.rs` | Deferred P2 | `Existing P036 atomic correction/supersession and explicit recorded/valid domain interfaces; Transaction and Model own effects` |
+| `src/bitemporal/correction/supersession_plan.rs` | Deferred P2 | `Existing P036 atomic correction/supersession and explicit recorded/valid domain interfaces; Transaction and Model own effects` |
+| `src/bitemporal/correction/retraction_plan.rs` | Deferred P2 | `Existing P036 atomic correction/supersession and explicit recorded/valid domain interfaces; Transaction and Model own effects` |
+| `src/bitemporal/correction/validation.rs` | Deferred P2 | `Existing P036 atomic correction/supersession and explicit recorded/valid domain interfaces; Transaction and Model own effects` |
+| `src/bitemporal/correction/transaction_proposal.rs` | Deferred P2 | `Existing P036 atomic correction/supersession and explicit recorded/valid domain interfaces; Transaction and Model own effects` |
+| `src/bitemporal/consistency/mod.rs` | Deferred P2 | `Existing P036 atomic correction/supersession and explicit recorded/valid domain interfaces; Transaction and Model own effects` |
+| `src/bitemporal/consistency/overlap_policy.rs` | Deferred P2 | `Existing P036 atomic correction/supersession and explicit recorded/valid domain interfaces; Transaction and Model own effects` |
+| `src/bitemporal/consistency/frontier_binding.rs` | Deferred P2 | `Existing P036 atomic correction/supersession and explicit recorded/valid domain interfaces; Transaction and Model own effects` |
+| `src/bitemporal/consistency/revision_check.rs` | Deferred P2 | `Existing P036 atomic correction/supersession and explicit recorded/valid domain interfaces; Transaction and Model own effects` |
+| `src/multitemporal/mod.rs` | Deferred P6 | `Independent typed axes and alignment semantics; Types/Model own data` |
+| `src/multitemporal/dimension_set.rs` | Deferred P6 | `Independent typed axes and alignment semantics; Types/Model own data` |
+| `src/multitemporal/coordinate_binding.rs` | Deferred P6 | `Independent typed axes and alignment semantics; Types/Model own data` |
+| `src/multitemporal/predicate.rs` | Deferred P6 | `Independent typed axes and alignment semantics; Types/Model own data` |
+| `src/multitemporal/projection.rs` | Deferred P6 | `Independent typed axes and alignment semantics; Types/Model own data` |
+| `src/multitemporal/alignment.rs` | Deferred P6 | `Independent typed axes and alignment semantics; Types/Model own data` |
+| `src/multitemporal/intersection.rs` | Deferred P6 | `Independent typed axes and alignment semantics; Types/Model own data` |
+| `src/multitemporal/validation.rs` | Deferred P6 | `Independent typed axes and alignment semantics; Types/Model own data` |
+| `src/timeline/mod.rs` | Deferred P4 | `Catalog/MVCC own timeline identity, ancestry and lifecycle; proposed temporal relationship requirements need owner crosswalk` |
+| `src/timeline/descriptor.rs` | Deferred P4 | `Catalog/MVCC own timeline identity, ancestry and lifecycle; proposed temporal relationship requirements need owner crosswalk` |
+| `src/timeline/lineage.rs` | Deferred P4 | `Catalog/MVCC own timeline identity, ancestry and lifecycle; proposed temporal relationship requirements need owner crosswalk` |
+| `src/timeline/ancestry.rs` | Deferred P4 | `Catalog/MVCC own timeline identity, ancestry and lifecycle; proposed temporal relationship requirements need owner crosswalk` |
+| `src/timeline/relationship.rs` | Deferred P4 | `Catalog/MVCC own timeline identity, ancestry and lifecycle; proposed temporal relationship requirements need owner crosswalk` |
+| `src/timeline/lifecycle.rs` | Deferred P4 | `Catalog/MVCC own timeline identity, ancestry and lifecycle; proposed temporal relationship requirements need owner crosswalk` |
+| `src/timeline/isolation.rs` | Deferred P4 | `Catalog/MVCC own timeline identity, ancestry and lifecycle; proposed temporal relationship requirements need owner crosswalk` |
+| `src/timeline/reference.rs` | Deferred P4 | `Catalog/MVCC own timeline identity, ancestry and lifecycle; proposed temporal relationship requirements need owner crosswalk` |
+| `src/branching/mod.rs` | Deferred P4 | `Existing MVCC branch_base and Storage ownership; isolate temporal branching proposal before adoption` |
+| `src/branching/request.rs` | Deferred P4 | `Existing MVCC branch_base and Storage ownership; isolate temporal branching proposal before adoption` |
+| `src/branching/base_selection.rs` | Deferred P4 | `Existing MVCC branch_base and Storage ownership; isolate temporal branching proposal before adoption` |
+| `src/branching/fork_plan.rs` | Deferred P4 | `Existing MVCC branch_base and Storage ownership; isolate temporal branching proposal before adoption` |
+| `src/branching/dependency_capture.rs` | Deferred P4 | `Existing MVCC branch_base and Storage ownership; isolate temporal branching proposal before adoption` |
+| `src/branching/isolation_plan.rs` | Deferred P4 | `Existing MVCC branch_base and Storage ownership; isolate temporal branching proposal before adoption` |
+| `src/branching/qualification.rs` | Deferred P4 | `Existing MVCC branch_base and Storage ownership; isolate temporal branching proposal before adoption` |
+| `src/merging/mod.rs` | Deferred P4 | `Owner-verified ancestry, model/schema conflict semantics and Transaction atomic merge; never auto-resolve` |
+| `src/merging/request.rs` | Deferred P4 | `Owner-verified ancestry, model/schema conflict semantics and Transaction atomic merge; never auto-resolve` |
+| `src/merging/common_ancestor.rs` | Deferred P4 | `Owner-verified ancestry, model/schema conflict semantics and Transaction atomic merge; never auto-resolve` |
+| `src/merging/three_way/mod.rs` | Deferred P4 | `Owner-verified ancestry, model/schema conflict semantics and Transaction atomic merge; never auto-resolve` |
+| `src/merging/three_way/base.rs` | Deferred P4 | `Owner-verified ancestry, model/schema conflict semantics and Transaction atomic merge; never auto-resolve` |
+| `src/merging/three_way/source.rs` | Deferred P4 | `Owner-verified ancestry, model/schema conflict semantics and Transaction atomic merge; never auto-resolve` |
+| `src/merging/three_way/target.rs` | Deferred P4 | `Owner-verified ancestry, model/schema conflict semantics and Transaction atomic merge; never auto-resolve` |
+| `src/merging/three_way/comparison.rs` | Deferred P4 | `Owner-verified ancestry, model/schema conflict semantics and Transaction atomic merge; never auto-resolve` |
+| `src/merging/conflict/mod.rs` | Deferred P4 | `Owner-verified ancestry, model/schema conflict semantics and Transaction atomic merge; never auto-resolve` |
+| `src/merging/conflict/classification.rs` | Deferred P4 | `Owner-verified ancestry, model/schema conflict semantics and Transaction atomic merge; never auto-resolve` |
+| `src/merging/conflict/interval_conflict.rs` | Deferred P4 | `Owner-verified ancestry, model/schema conflict semantics and Transaction atomic merge; never auto-resolve` |
+| `src/merging/conflict/schema_conflict.rs` | Deferred P4 | `Owner-verified ancestry, model/schema conflict semantics and Transaction atomic merge; never auto-resolve` |
+| `src/merging/conflict/deletion_conflict.rs` | Deferred P4 | `Owner-verified ancestry, model/schema conflict semantics and Transaction atomic merge; never auto-resolve` |
+| `src/merging/conflict/resolution_request.rs` | Deferred P4 | `Owner-verified ancestry, model/schema conflict semantics and Transaction atomic merge; never auto-resolve` |
+| `src/merging/merge_plan.rs` | Deferred P4 | `Owner-verified ancestry, model/schema conflict semantics and Transaction atomic merge; never auto-resolve` |
+| `src/merging/preconditions.rs` | Deferred P4 | `Owner-verified ancestry, model/schema conflict semantics and Transaction atomic merge; never auto-resolve` |
+| `src/merging/transaction_proposal.rs` | Deferred P4 | `Owner-verified ancestry, model/schema conflict semantics and Transaction atomic merge; never auto-resolve` |
+| `src/merging/merge_evidence.rs` | Deferred P4 | `Owner-verified ancestry, model/schema conflict semantics and Transaction atomic merge; never auto-resolve` |
+| `src/comparison/mod.rs` | Deferred P4 | `Exact independently qualified historical views and Query/Model comparison semantics` |
+| `src/comparison/request.rs` | Deferred P4 | `Exact independently qualified historical views and Query/Model comparison semantics` |
+| `src/comparison/state_difference.rs` | Deferred P4 | `Exact independently qualified historical views and Query/Model comparison semantics` |
+| `src/comparison/interval_difference.rs` | Deferred P4 | `Exact independently qualified historical views and Query/Model comparison semantics` |
+| `src/comparison/lineage_difference.rs` | Deferred P4 | `Exact independently qualified historical views and Query/Model comparison semantics` |
+| `src/comparison/semantic_difference.rs` | Deferred P4 | `Exact independently qualified historical views and Query/Model comparison semantics` |
+| `src/comparison/result.rs` | Deferred P4 | `Exact independently qualified historical views and Query/Model comparison semantics` |
+| `src/simulation/mod.rs` | Deferred P6 | `Hypothetical isolated effect proposal; no scheduler, storage branch issuance or production side effects` |
+| `src/simulation/scenario.rs` | Deferred P6 | `Hypothetical isolated effect proposal; no scheduler, storage branch issuance or production side effects` |
+| `src/simulation/assumptions.rs` | Deferred P6 | `Hypothetical isolated effect proposal; no scheduler, storage branch issuance or production side effects` |
+| `src/simulation/base_state.rs` | Deferred P6 | `Hypothetical isolated effect proposal; no scheduler, storage branch issuance or production side effects` |
+| `src/simulation/virtual_time.rs` | Deferred P6 | `Hypothetical isolated effect proposal; no scheduler, storage branch issuance or production side effects` |
+| `src/simulation/scenario_branch.rs` | Deferred P6 | `Hypothetical isolated effect proposal; no scheduler, storage branch issuance or production side effects` |
+| `src/simulation/hypothetical_change.rs` | Deferred P6 | `Hypothetical isolated effect proposal; no scheduler, storage branch issuance or production side effects` |
+| `src/simulation/reproducibility.rs` | Deferred P6 | `Hypothetical isolated effect proposal; no scheduler, storage branch issuance or production side effects` |
+| `src/simulation/result_classification.rs` | Deferred P6 | `Hypothetical isolated effect proposal; no scheduler, storage branch issuance or production side effects` |
+| `src/simulation/promotion_proposal.rs` | Deferred P6 | `Hypothetical isolated effect proposal; no scheduler, storage branch issuance or production side effects` |
+| `src/future/mod.rs` | Deferred P6 | `Future-effective fact semantics only; scheduling, activation and transaction owner separate` |
+| `src/future/effective_interval.rs` | Deferred P6 | `Future-effective fact semantics only; scheduling, activation and transaction owner separate` |
+| `src/future/scheduled_fact.rs` | Deferred P6 | `Future-effective fact semantics only; scheduling, activation and transaction owner separate` |
+| `src/future/future_selection.rs` | Deferred P6 | `Future-effective fact semantics only; scheduling, activation and transaction owner separate` |
+| `src/future/cancellation_semantics.rs` | Deferred P6 | `Future-effective fact semantics only; scheduling, activation and transaction owner separate` |
+| `src/future/activation_evidence.rs` | Deferred P6 | `Future-effective fact semantics only; scheduling, activation and transaction owner separate` |
+| `src/query_semantics/mod.rs` | Deferred P3 | `Approved Query/Model historical join/aggregation/field rights semantics must be reconciled; no duplicate execution` |
+| `src/query_semantics/temporal_context.rs` | Fold into proposed P1 | `src/api/request.contract.md` |
+| `src/query_semantics/predicate_descriptor.rs` | Deferred P3 | `Approved Query/Model historical join/aggregation/field rights semantics must be reconciled; no duplicate execution` |
+| `src/query_semantics/historical_scope.rs` | Fold into proposed P1 | `src/api/request.contract.md` |
+| `src/query_semantics/axis_alignment.rs` | Deferred P3 | `Approved Query/Model historical join/aggregation/field rights semantics must be reconciled; no duplicate execution` |
+| `src/query_semantics/join/mod.rs` | Deferred P3 | `Approved Query/Model historical join/aggregation/field rights semantics must be reconciled; no duplicate execution` |
+| `src/query_semantics/join/as_of.rs` | Deferred P3 | `Approved Query/Model historical join/aggregation/field rights semantics must be reconciled; no duplicate execution` |
+| `src/query_semantics/join/overlap.rs` | Deferred P3 | `Approved Query/Model historical join/aggregation/field rights semantics must be reconciled; no duplicate execution` |
+| `src/query_semantics/join/containment.rs` | Deferred P3 | `Approved Query/Model historical join/aggregation/field rights semantics must be reconciled; no duplicate execution` |
+| `src/query_semantics/join/intersection.rs` | Deferred P3 | `Approved Query/Model historical join/aggregation/field rights semantics must be reconciled; no duplicate execution` |
+| `src/query_semantics/join/coherence.rs` | Deferred P3 | `Approved Query/Model historical join/aggregation/field rights semantics must be reconciled; no duplicate execution` |
+| `src/query_semantics/aggregation/mod.rs` | Deferred P3 | `Approved Query/Model historical join/aggregation/field rights semantics must be reconciled; no duplicate execution` |
+| `src/query_semantics/aggregation/window_semantics.rs` | Deferred P3 | `Approved Query/Model historical join/aggregation/field rights semantics must be reconciled; no duplicate execution` |
+| `src/query_semantics/aggregation/duration_weighting.rs` | Deferred P3 | `Approved Query/Model historical join/aggregation/field rights semantics must be reconciled; no duplicate execution` |
+| `src/query_semantics/aggregation/boundary_rules.rs` | Deferred P3 | `Approved Query/Model historical join/aggregation/field rights semantics must be reconciled; no duplicate execution` |
+| `src/query_semantics/result/mod.rs` | Deferred P3 | `Approved Query/Model historical join/aggregation/field rights semantics must be reconciled; no duplicate execution` |
+| `src/query_semantics/result/historical_metadata.rs` | Fold into proposed P1 | `src/api/evidence.contract.md` |
+| `src/query_semantics/result/completeness.rs` | Fold into proposed P1 | `src/history/coverage.contract.md` |
+| `src/query_semantics/result/reproducibility.rs` | Deferred P3 | `Approved Query/Model historical join/aggregation/field rights semantics must be reconciled; no duplicate execution` |
+| `src/constraints/mod.rs` | Deferred P2 | `Model and Schema constraint authorities; bitemporal policy refinement pending` |
+| `src/constraints/temporal_uniqueness.rs` | Deferred P2 | `Model and Schema constraint authorities; bitemporal policy refinement pending` |
+| `src/constraints/non_overlap.rs` | Deferred P2 | `Model and Schema constraint authorities; bitemporal policy refinement pending` |
+| `src/constraints/continuity.rs` | Deferred P2 | `Model and Schema constraint authorities; bitemporal policy refinement pending` |
+| `src/constraints/temporal_reference.rs` | Deferred P2 | `Model and Schema constraint authorities; bitemporal policy refinement pending` |
+| `src/constraints/validity_policy.rs` | Deferred P2 | `Model and Schema constraint authorities; bitemporal policy refinement pending` |
+| `src/constraints/validation_request.rs` | Deferred P2 | `Model and Schema constraint authorities; bitemporal policy refinement pending` |
+| `src/schema_binding/mod.rs` | Owner alias | `crates/samueldb-schema/src/schema.contract.md` |
+| `src/schema_binding/historical_descriptor.rs` | Owner alias | `crates/samueldb-schema/src/schema_version.contract.md` |
+| `src/schema_binding/version_selection.rs` | Owner alias | `crates/samueldb-schema/src/schema_version.contract.md` |
+| `src/schema_binding/interpretation.rs` | Owner alias | `crates/samueldb-schema/src/schema.contract.md` |
+| `src/schema_binding/compatibility.rs` | Owner alias | `crates/samueldb-schema/src/compatibility.contract.md` |
+| `src/schema_binding/migration_boundary.rs` | Owner alias | `crates/samueldb-schema/src/migration.contract.md` |
+| `src/metadata_binding/mod.rs` | Owner alias | `crates/samueldb-catalog/src/metadata.contract.md` |
+| `src/metadata_binding/catalog_frontier.rs` | Owner alias | `crates/samueldb-catalog/src/metadata.contract.md` |
+| `src/metadata_binding/dependency_version.rs` | Owner alias | `crates/samueldb-catalog/src/dependency.contract.md` |
+| `src/metadata_binding/historical_context.rs` | Owner alias | `crates/samueldb-catalog/src/metadata.contract.md` |
+| `src/index_requirements/mod.rs` | Owner alias | `crates/samueldb-index-api/src/index.contract.md` |
+| `src/index_requirements/historical_coverage.rs` | Owner alias | `crates/samueldb-index-api/src/index_scan.contract.md` |
+| `src/index_requirements/interval_capability.rs` | Owner alias | `crates/samueldb-index-api/src/index_descriptor.contract.md` |
+| `src/index_requirements/version_qualification.rs` | Owner alias | `crates/samueldb-index-api/src/index_descriptor.contract.md` |
+| `src/index_requirements/completeness.rs` | Owner alias | `crates/samueldb-index-api/src/index_scan.contract.md` |
+| `src/index_requirements/fallback_requirement.rs` | Owner alias | `crates/samueldb-index-api/src/index_scan.contract.md` |
+| `src/recovery_target/mod.rs` | Owner alias | `crates/samueldb-backup/src/restore.contract.md` |
+| `src/recovery_target/request.rs` | Owner alias | `crates/samueldb-backup/src/point_in_time.contract.md` |
+| `src/recovery_target/target_resolution.rs` | Owner alias | `crates/samueldb-backup/src/point_in_time.contract.md` |
+| `src/recovery_target/consistency_requirement.rs` | Owner alias | `crates/samueldb-backup/src/restore.contract.md` |
+| `src/recovery_target/dependency_coverage.rs` | Owner alias | `crates/samueldb-backup/src/restore.contract.md` |
+| `src/recovery_target/restore_proposal.rs` | Owner alias | `crates/samueldb-backup/src/restore.contract.md` |
+| `src/recovery_target/qualification.rs` | Owner alias | `crates/samueldb-backup/src/point_in_time.contract.md` |
+| `src/replay/mod.rs` | Owner alias | `crates/samueldb-recovery/src/replay.contract.md` |
+| `src/replay/request.rs` | Owner alias | `crates/samueldb-recovery/src/replay.contract.md` |
+| `src/replay/range.rs` | Owner alias | `crates/samueldb-recovery/src/replay.contract.md` |
+| `src/replay/ordering_requirement.rs` | Owner alias | `crates/samueldb-recovery/src/replay.contract.md` |
+| `src/replay/dependency_manifest.rs` | Owner alias | `crates/samueldb-recovery/src/replay.contract.md` |
+| `src/replay/reproducibility.rs` | Owner alias | `crates/samueldb-recovery/src/replay.contract.md` |
+| `src/replay/result_verification.rs` | Owner alias | `crates/samueldb-recovery/src/replay.contract.md` |
+| `src/distributed/mod.rs` | Deferred P5 | `Distributed/Replication owner vector scope, coherent frontier and partition evidence; no consensus` |
+| `src/distributed/frontier/mod.rs` | Deferred P5 | `Distributed/Replication owner vector scope, coherent frontier and partition evidence; no consensus` |
+| `src/distributed/frontier/descriptor.rs` | Deferred P5 | `Distributed/Replication owner vector scope, coherent frontier and partition evidence; no consensus` |
+| `src/distributed/frontier/coherence.rs` | Deferred P5 | `Distributed/Replication owner vector scope, coherent frontier and partition evidence; no consensus` |
+| `src/distributed/frontier/coverage.rs` | Deferred P5 | `Distributed/Replication owner vector scope, coherent frontier and partition evidence; no consensus` |
+| `src/distributed/frontier/qualification.rs` | Deferred P5 | `Distributed/Replication owner vector scope, coherent frontier and partition evidence; no consensus` |
+| `src/distributed/causal_context.rs` | Deferred P5 | `Distributed/Replication owner vector scope, coherent frontier and partition evidence; no consensus` |
+| `src/distributed/clock_uncertainty.rs` | Deferred P5 | `Distributed/Replication owner vector scope, coherent frontier and partition evidence; no consensus` |
+| `src/distributed/partition_semantics.rs` | Deferred P5 | `Distributed/Replication owner vector scope, coherent frontier and partition evidence; no consensus` |
+| `src/distributed/cross_shard_scope.rs` | Deferred P5 | `Distributed/Replication owner vector scope, coherent frontier and partition evidence; no consensus` |
+| `src/distributed/federation_scope.rs` | Deferred P5 | `Distributed/Replication owner vector scope, coherent frontier and partition evidence; no consensus` |
+| `src/offline/mod.rs` | Deferred P5 | `Sync and Distributed owner reconciliation and disconnected lineage authority` |
+| `src/offline/local_lineage.rs` | Deferred P5 | `Sync and Distributed owner reconciliation and disconnected lineage authority` |
+| `src/offline/disconnected_history.rs` | Deferred P5 | `Sync and Distributed owner reconciliation and disconnected lineage authority` |
+| `src/offline/reconciliation_plan.rs` | Deferred P5 | `Sync and Distributed owner reconciliation and disconnected lineage authority` |
+| `src/offline/concurrent_history.rs` | Deferred P5 | `Sync and Distributed owner reconciliation and disconnected lineage authority` |
+| `src/offline/conflict_evidence.rs` | Deferred P5 | `Sync and Distributed owner reconciliation and disconnected lineage authority` |
+| `src/offline/authority_transition.rs` | Deferred P5 | `Sync and Distributed owner reconciliation and disconnected lineage authority` |
+| `src/retention/mod.rs` | Owner alias | `crates/samueldb-governance/src/retention.contract.md` |
+| `src/retention/history_requirement.rs` | Owner alias | `crates/samueldb-mvcc/src/retention.contract.md` |
+| `src/retention/retention_binding.rs` | Owner alias | `crates/samueldb-governance/src/retention.contract.md` |
+| `src/retention/protected_frontier.rs` | Owner alias | `crates/samueldb-mvcc/src/retention.contract.md` |
+| `src/retention/legal_hold_binding.rs` | Owner alias | `crates/samueldb-governance/src/retention.contract.md` |
+| `src/retention/dependency_analysis.rs` | Owner alias | `crates/samueldb-mvcc/src/retention.contract.md` |
+| `src/retention/release_proposal.rs` | Owner alias | `crates/samueldb-governance/src/retention.contract.md` |
+| `src/erasure/mod.rs` | Owner alias | `crates/samueldb-governance/src/retention.contract.md` |
+| `src/erasure/historical_scope.rs` | Owner alias | `crates/samueldb-governance/src/retention.contract.md` |
+| `src/erasure/branch_impact.rs` | Owner alias | `crates/samueldb-security/src/privacy.contract.md` |
+| `src/erasure/reconstruction_prevention.rs` | Owner alias | `crates/samueldb-security/src/privacy.contract.md` |
+| `src/erasure/evidence_boundary.rs` | Owner alias | `crates/samueldb-security/src/privacy.contract.md` |
+| `src/erasure/availability_update.rs` | Owner alias | `crates/samueldb-governance/src/retention.contract.md` |
+| `src/archive/mod.rs` | Owner alias | `crates/samueldb-backup/src/archive.contract.md` |
+| `src/archive/historical_locator.rs` | Owner alias | `crates/samueldb-backup/src/archive.contract.md` |
+| `src/archive/coverage_manifest.rs` | Owner alias | `crates/samueldb-backup/src/archive.contract.md` |
+| `src/archive/retrieval_requirement.rs` | Owner alias | `crates/samueldb-backup/src/archive.contract.md` |
+| `src/archive/compatibility.rs` | Owner alias | `crates/samueldb-backup/src/archive.contract.md` |
+| `src/archive/qualification.rs` | Owner alias | `crates/samueldb-backup/src/verification.contract.md` |
+| `src/provenance/mod.rs` | Deferred P7 | `Governance provenance/lineage/evidence_scope and existing owner references must qualify disclosure` |
+| `src/provenance/historical_origin.rs` | Deferred P7 | `Governance provenance/lineage/evidence_scope and existing owner references must qualify disclosure` |
+| `src/provenance/lineage_reference.rs` | Deferred P7 | `Governance provenance/lineage/evidence_scope and existing owner references must qualify disclosure` |
+| `src/provenance/correction_reference.rs` | Deferred P7 | `Governance provenance/lineage/evidence_scope and existing owner references must qualify disclosure` |
+| `src/provenance/branch_reference.rs` | Deferred P7 | `Governance provenance/lineage/evidence_scope and existing owner references must qualify disclosure` |
+| `src/provenance/merge_reference.rs` | Deferred P7 | `Governance provenance/lineage/evidence_scope and existing owner references must qualify disclosure` |
+| `src/provenance/dependency_reference.rs` | Deferred P7 | `Governance provenance/lineage/evidence_scope and existing owner references must qualify disclosure` |
+| `src/verification/mod.rs` | Fold into proposed P1 | `src/lib.contract.md` |
+| `src/verification/history_coverage.rs` | Fold into proposed P1 | `src/history/coverage.contract.md` |
+| `src/verification/frontier_evidence.rs` | Fold into proposed P1 | `src/api/evidence.contract.md` |
+| `src/verification/lineage_integrity.rs` | Fold into proposed P1 | `src/chronology/comparability.contract.md` |
+| `src/verification/interval_consistency.rs` | Deferred P2 | `Interval consistency proof owner review, not independent authority` |
+| `src/verification/proof_requirement.rs` | Fold into proposed P1 | `src/history/coverage.contract.md` |
+| `src/verification/verification_result.rs` | Fold into proposed P1 | `src/api/evidence.contract.md` |
+| `src/subscription/mod.rs` | Deferred P3 | `CDC and Stream owner starting cursor, correction and historical subscription integration held` |
+| `src/subscription/temporal_filter.rs` | Deferred P3 | `CDC and Stream owner starting cursor, correction and historical subscription integration held` |
+| `src/subscription/historical_start.rs` | Deferred P3 | `CDC and Stream owner starting cursor, correction and historical subscription integration held` |
+| `src/subscription/correction_semantics.rs` | Deferred P3 | `CDC and Stream owner starting cursor, correction and historical subscription integration held` |
+| `src/subscription/frontier_progress.rs` | Deferred P3 | `CDC and Stream owner starting cursor, correction and historical subscription integration held` |
+| `src/subscription/resume_context.rs` | Deferred P3 | `CDC and Stream owner starting cursor, correction and historical subscription integration held` |
+| `src/policy_binding/mod.rs` | Deferred P4 | `Branch/simulation current Security and Governance authority not inferred` |
+| `src/policy_binding/historical_access.rs` | Owner alias | `crates/samueldb-security/src/authorization.contract.md` |
+| `src/policy_binding/branch_access.rs` | Deferred P4 | `Branch/simulation current Security and Governance authority not inferred` |
+| `src/policy_binding/simulation_access.rs` | Deferred P4 | `Branch/simulation current Security and Governance authority not inferred` |
+| `src/policy_binding/policy_epoch.rs` | Owner alias | `crates/samueldb-security/src/policy.contract.md` |
+| `src/resource/mod.rs` | Deferred P3 | `Existing Resource/Query exact continuation ownership; scope-specific historical quota pending` |
+| `src/resource/work_estimate.rs` | Owner alias | `crates/samueldb-resource/src/estimate.contract.md` |
+| `src/resource/budget_binding.rs` | Owner alias | `crates/samueldb-resource/src/budget.contract.md` |
+| `src/resource/cancellation.rs` | Owner alias | `crates/samueldb-query/src/cancellation.contract.md` |
+| `src/resource/continuation.rs` | Deferred P3 | `Existing Resource/Query exact continuation ownership; scope-specific historical quota pending` |
+| `src/serialization/mod.rs` | Owner alias | `crates/samueldb-encoding/src/canonical.contract.md` |
+| `src/serialization/descriptor.rs` | Owner alias | `crates/samueldb-encoding/src/canonical.contract.md` |
+| `src/serialization/canonical_mapping.rs` | Owner alias | `crates/samueldb-encoding/src/canonical.contract.md` |
+| `src/serialization/version.rs` | Owner alias | `crates/samueldb-encoding/src/format_version.contract.md` |
+| `src/serialization/compatibility.rs` | Owner alias | `crates/samueldb-encoding/src/compatibility.contract.md` |
+| `src/diagnostics/mod.rs` | Owner alias | `crates/samueldb-error/src/diagnostic.contract.md` |
+| `src/diagnostics/operation_context.rs` | Owner alias | `crates/samueldb-error/src/error_context.contract.md` |
+| `src/diagnostics/refusal_reason.rs` | Owner alias | `crates/samueldb-error/src/diagnostic.contract.md` |
+| `src/diagnostics/evidence_summary.rs` | Owner alias | `crates/samueldb-error/src/diagnostic.contract.md` |
+| `src/error.rs` | Owner alias | `crates/samueldb-error/src/error.contract.md` |
+| `tests/historical_selection.rs` | P1 draft contract | `tests/historical_selection.contract.md` |
+| `tests/temporal_dimensions.rs` | Deferred P6 | `Typed axis or simulation/future-effective profile qualification` |
+| `tests/bitemporal_correction.rs` | Deferred P2 | `Correction/interval/atomicity scoped verification after actual approved owner implementation` |
+| `tests/bitemporal_retraction.rs` | Deferred P2 | `Correction/interval/atomicity scoped verification after actual approved owner implementation` |
+| `tests/multitemporal_selection.rs` | Deferred P6 | `Typed axis or simulation/future-effective profile qualification` |
+| `tests/interval_boundaries.rs` | Deferred P2 | `Correction/interval/atomicity scoped verification after actual approved owner implementation` |
+| `tests/temporal_join_semantics.rs` | Deferred P3 | `Existing Query/Historical schema or cross-model profile acceptance` |
+| `tests/timeline_lineage.rs` | Deferred P4 | `Timeline/branch/merge scoped verification after owner approval` |
+| `tests/branch_isolation.rs` | Deferred P4 | `Timeline/branch/merge scoped verification after owner approval` |
+| `tests/merge_conflicts.rs` | Deferred P4 | `Timeline/branch/merge scoped verification after owner approval` |
+| `tests/simulation_isolation.rs` | Deferred P6 | `Typed axis or simulation/future-effective profile qualification` |
+| `tests/future_effective.rs` | Deferred P6 | `Typed axis or simulation/future-effective profile qualification` |
+| `tests/historical_schema.rs` | Deferred P3 | `Existing Query/Historical schema or cross-model profile acceptance` |
+| `tests/historical_coverage.rs` | Fold into proposed P1 | `tests/historical_selection.contract.md` |
+| `tests/distributed_frontier.rs` | Deferred P5 | `Distributed/sync profile qualification` |
+| `tests/offline_reconciliation.rs` | Deferred P5 | `Distributed/sync profile qualification` |
+| `tests/retention_boundary.rs` | Deferred P7 | `Retention/governance/compatibility/recovery owner integration` |
+| `tests/erasure_boundary.rs` | Deferred P7 | `Retention/governance/compatibility/recovery owner integration` |
+| `tests/authorization_boundary.rs` | Fold into proposed P1 | `tests/historical_selection.contract.md` |
+| `tests/deterministic_replay.rs` | Deferred P7 | `Retention/governance/compatibility/recovery owner integration` |
+| `tests/serialization_compatibility.rs` | Deferred P7 | `Retention/governance/compatibility/recovery owner integration` |
+| `tests/resource_exhaustion.rs` | Fold into proposed P1 | `tests/historical_selection.contract.md` |
+| `tests/property/interval_algebra.rs` | Deferred P2 | `Correction/interval/atomicity scoped verification after actual approved owner implementation` |
+| `tests/property/lineage_ordering.rs` | Deferred P4 | `Timeline/branch/merge scoped verification after owner approval` |
+| `tests/property/correction_preservation.rs` | Deferred P2 | `Correction/interval/atomicity scoped verification after actual approved owner implementation` |
+| `tests/property/merge_determinism.rs` | Deferred P4 | `Timeline/branch/merge scoped verification after owner approval` |
+| `benches/historical_selection.rs` | Deferred P7 | `Performance evidence only after actual selected owner execution and graph qualification` |
+| `benches/interval_operations.rs` | Deferred P7 | `Performance evidence only after actual selected owner execution and graph qualification` |
+| `benches/timeline_comparison.rs` | Deferred P7 | `Performance evidence only after actual selected owner execution and graph qualification` |
+| `benches/correction_planning.rs` | Deferred P7 | `Performance evidence only after actual selected owner execution and graph qualification` |
+| `benches/frontier_qualification.rs` | Deferred P7 | `Performance evidence only after actual selected owner execution and graph qualification` |
+
+Original root proposal artifacts: `SAMUELDB-TEMPORAL-DESIGN.md`, `TEMPORAL-CONTRACT.md`, `TEMPORAL-REQUIREMENTS.md`, `TEMPORAL-INVARIANTS.md`, `TEMPORAL-DEPENDENCIES.md`, `TEMPORAL-TRACEABILITY.md`, and `TEMPORAL-IMPLEMENTATION-PLAN.md` remain fulfilled as sections of this canonical proposal until a distinct substantial document is needed; do not create duplicate master contracts. README and Cargo.toml plus its companion remain pending separate active crate graph approval. Section-9.15 fixture directories are prospective data organization only, no empty directories or fixtures minted.
+
+### Complete capability backlog (all original TMP-001 through TMP-040 retained)
+
+| Capability IDs | Status / authoritative next scope |
+|---|---|
+| TMP-001, TMP-010, TMP-023, TMP-024, TMP-037, TMP-038, TMP-039, TMP-040 | P1 exact-commit comparative design only. Exact historical operational qualification, snapshot/descriptor ownership, evidence and capability admission remain held. |
+| TMP-002, TMP-003, TMP-004, TMP-009, TMP-011, TMP-012, TMP-013, TMP-016 | P2 recorded+valid typed dimensions and P036 interval/correction semantics; Types, Model, Transaction owner interfaces. |
+| TMP-014, TMP-015, TMP-025, TMP-035, TMP-036 | P3 cross-model historical Query/Model, index and subscription integration; CDC/Stream owners. |
+| TMP-017, TMP-018, TMP-019, TMP-020 | P4 timeline identity, branch, merge and comparisons; Catalog/MVCC/Storage/Transaction authorities. |
+| TMP-028, TMP-029 | P5 independent Distributed/Replication/Sync frontier and offline history qualification. |
+| TMP-005, TMP-006, TMP-007, TMP-008, TMP-021, TMP-022 | P6 multitemporal/event/observation/wall-clock/simulation/future-effective semantics; no shortcut to exact commit or hypothetical promotion. |
+| TMP-026, TMP-027, TMP-030, TMP-031, TMP-032, TMP-033, TMP-034 | P7 independently verified replay/recovery targets, provenance/integrity, retention/erasure/archive and production qualification. Existing owners unchanged. |
+
+**REQ-27D04641D5B55A4C53A2-R230-03.** All 331 proposed Rust roles MUST retain explicit inventory disposition. Phase1 draft contracts alone do not register source roles, create Cargo/dependency edges, claim build or D4 maturity or erase future functionality.
+**TEST-27D04641D5B55A4C53A2-R230-03 (NotRun; verifies REQ-27D04641D5B55A4C53A2-R230-03).** Validate original section-9 distinct exact paths vs this reconciliation, presence/nonduplication of 11 proposed contracts, exact owner alias references, preserved proposal body, all TMP-001..040 accounted, zero implementation/manifest/feature/CI policy changes.
+
+### Decision holds before implementation or D4
+
+- **T230-H1:** Independent owner-approved sealed/injected historical source interface and exact static profile. Existing SDL-T1 syntax-only and B1/H1 owner profiles do not activate actual historical execution. Decide exact initial B1/H1 mode2 or B1-ID1/H1-ID1 mode3 integration; no mode equivalence or expansion to AllocationThrough.
+- **T230-H2:** Exact owner interface and lifetime for selected source identity/lineage, complete coverage/cut result, original current authorization, opaque historical pin and Query final publication/release. No raw Boolean or returned structural digest grants data/writer authority. Reconcile with Backup/Recovery, MVCC, Query, Catalog, Security, Governance and Resource before implementation.
+- **T230-H3:** Reviewed dependency graph/source inventory and static composition activation policy. New drafts intentionally set `implementation_path:null` with exact `proposed_implementation_path` so protected D0 source-companion registry remains unchanged. Register source/companion and Cargo target only via separately reviewed protected policy change, never by padding numbers or implicit direct dependencies.
+- **T230-H4:** Exact supported current rights and nondisclosure, retention/erasure, failure/cancel and cleanup evidence; no actual runtime or production qualification. Prove actual source, independently verified archive and typed Query execution through owner end-to-end tests; no hosted/production claim.
+- All deferred phase families remain queued per the inventory. Existing MVP/D1C implementation progress is not historical read capability. The design may reach D4 only after these dependencies and interfaces, approval, implementation plan and acceptance are independently reconciled; actual test evidence remains separate.
+
+**REQ-27D04641D5B55A4C53A2-R230-04.** Every distinct proposed phase-1 source MUST have colocated stable metadata and requirement-to-test contract, while unresolved decisions block registration/readiness. Existing protected inventory and source capability are unchanged.
+**TEST-27D04641D5B55A4C53A2-R230-04 (NotRun; verifies REQ-27D04641D5B55A4C53A2-R230-04).** Check exact doc/requirement/test ID ownership and parent references; review each T230-H1..H4 owner interface and profile decision with actual dependency and admission evidence before changing any runtime/source inventory. No D4 from schema validation.
+
+### Verification state
+Documentary inventory and exact path/alias checks are executed in separate review register; all proposed implementation/acceptance tests remain NotRun. No new Rust file, Cargo manifest, Cargo feature, active workspace edge, runtime activation, production release or source publication was performed by this reconciliation.
+
+
+## Revision 239 — Exact owner reconciliation and bounded integration
+
+**REQ-27D04641D5B55A4C53A2-R239-01.** Frozen repository evidence: Rev238 exact tree `8509b499916d3fce97f094cdd290a1c2e5ba593e`, commit `402166d53a5106515525158f1ec5d22dffec0246`. Preserve all 331 proposed source roles, 40 TMP capabilities and 11 draft Phase1 contracts. Existing selected owner cells MUST remain distinct:
+
+| Actual owner entry | Available result | Excluded interpretation |
+|---|---|---|
+| Backup archive-ID1 inspect_b1(bytes, g, c) → B1Archive; caller independently compares archive.footer() with accepted expected B1 footer; compare_snapshot(&B1Archive, SnapshotExpectation, g, c) → BoundSnapshot | Exact framing and self-consistency footer; original expected cut/member inventory; separate independent footer binding confirmed by host; narrow empty-state check | Arbitrary nonempty typed state; source grant |
+| Backup inspect_h1(&BoundSnapshot, ArchiveAnchor, bytes, expected_footer, g, c) → H1Archive | Exact linked B1/H1 v1.1 flag1, original active header, manifest predecessor/prior sealed inventory, complete sealed chain and full allocation continuity; same ledger and empty_state_checked required (F=0/E=0, no segment, no terminal/fence entries; selected B1 parser requires policy epoch 0) | Semantic replay; source enrollment or current permission |
+| Backup inspect_exact_target(&H1Archive, StructuralTarget::CommitThrough(n), expected StructuralCut, g,c) → StructuralInspection | Complete expected store/base footer/extent footer/physical writer,file,ordinal,kind/F/H match | Catalog/policy epochs, typed rows, actual receipt or live historical pin |
+| WAL verify_sealed_history / SealedHistory::find_commit | Complete original checked scans, full predecessor chain including reserve-only/abort-only members, exact post-base Commit, distinct physical selector | Source authority, semantic replay, archive provenance |
+| Recovery MixedReopenedCandidate::historical_scope / select_historical(HistoricalScope, HistoricalTarget::CommitThrough(n),g,c) | Retained-genesis reopened source only; Selected(HistoricalSelection), Unavailable, Incomparable; read-only descriptor/catalog/point/live inventory after source recheck | Arbitrary B1/H1 archive proof, authorized query or live MVCC pin |
+| Query query-t1-base-fixture, historical::select | BASE-only synthetic typed projection; Commit and Terminal refused; synthetic current_allowed/order_allowed flags | Actual history executor, current Security authorization or final T1 release |
+| Rev238 backup_restore host | Independent linked 909/1308-byte B1/H1 structural allocation cursor F1/H3 excluding later abort, reserve-only 2009-byte B1 F0/E0/H2, corrupt suffix refused | Destination materialization; host explicitly reports isolated read-only target inspection HELD |
+
+The two exact-cut types are NOT interchangeable. Recovery HistoricalScope uses MediaTuple(store,incarnation,provider,generation,fence,namespace), manifest digest, active digest; no B1/H1 footer pair. Recovery HistoricalCut embeds RecoveryCut(F,E,H,physical), kind, commits, aborts; no policy epoch or archive footer. Backup StructuralCut contains exact footers and F/H but no typed catalog/rows/receipts or policy epoch. Neither may create common trusted proof via copied fields, StoreID or numeric equality.
+
+**TEST-27D04641D5B55A4C53A2-R239-01 (NotRun; verifies REQ-27D04641D5B55A4C53A2-R239-01).** Inspect actual declarations and selected feature manifests at frozen tree; all prior role/TMP identities preserved. Future negative controls: same StoreID/F/H different MediaTuple or footer, BASE-only Query with Commit, nonempty unqualified B1 or fabricated StructuralCut. Refuse without rows or current-store fallback.
+
+**REQ-27D04641D5B55A4C53A2-R239-02.** Proposed Phase1 gating order (design only): current independent scope authorization before any protected lookup; select original admitted immutable B1-ID1/H1-ID1 context (B1 parser checks its own footer; owner must independently compare B1Archive.footer() against accepted expected footer before compare_snapshot/inspect_h1); positive u64 n strictly after B1.position; Backup exact target structural match (expected cut independently prepared by owner, not derived from result); keep original source pins, bytes and grant through independent full validation. Require a future Recovery-owned archive-specific read-only semantic adapter to validate all required typed base inventory, schema/key/old-version, allocations, original scoped receipts and later contradictory units (even beyond selection). Bind original B1/H1 opaque provenance and exact selected Commit coordinate, F/E/H/historical policy and full checked extent. No conversion from retained-genesis HistoricalScope. This adapter does not exist at Rev238. Independently qualify current Security and owner-held retention; Query binds exact historical descriptors and permitted fields/predicates/order/cardinality under final release, then drains original custody. Query BASE-only synthetic fixture is not the needed runtime. Temporal owns comparative orchestration only, never replay/query/publication. Same-frontier later abort, later allocation and later commit excluded from selected state despite checking entire required extent. No fallback or row on any failure.
+
+**TEST-27D04641D5B55A4C53A2-R239-02 (NotRun; verifies REQ-27D04641D5B55A4C53A2-R239-02).** Independent base F0/E0/H1 → Commit1 → later reservation H3/abort at F1 → Commit2; target Commit1 includes only its selected terminal and H at that record. Corrupt later semantic unit, wrong footer, stale rights, expired pin, missing E/policy/historical catalog, u64::MAX uncovered: refuse ordinary output and drain original custody. Nonempty base F5 positive test remains held until typed state qualification.
+
+**REQ-27D04641D5B55A4C53A2-R239-03.** Decision register, still open: T239-A recommend mode3 B1-ID1/H1-ID1 only, no mode2/clock/BASE/physical selector or implied nonempty typed base. T239-B approve Recovery-owned archive semantic adapter, actual opaque source/lease and full extent/replay proof, source provenance and recheck. T239-C approve concrete Security historical authorization and exact Query Commit-only typed execution/final release, distinct from Q0 and BASE fixture. T239-D after B/C decide whether standalone Temporal is needed; if only alias of Backup/Recovery/Query, retain owner and defer proposed role. If genuine comparative coordination remains, propose only actual owner interface(s), Resource/Error d1c-id1 where local work requires, no direct WAL/Encoding/Native/Model/Transaction/Registry/provider convenience edge. Exact concrete signatures/lifetimes, static feature, normal/dev/build and acyclic graph, 11 proposed roles, Cargo and protected inventory changes need explicit review/approval. T239-E qualify independent source enrollment/retention/erasure/release and fault matrix. All former T230-H1..H4 open and refined, not removed. Existing design-only metadata dependencies stay empty and implementation_path null. No workspace/lock/source registry change.
+
+**TEST-27D04641D5B55A4C53A2-R239-03 (NotRun; verifies REQ-27D04641D5B55A4C53A2-R239-03).** Review decisions against actual owner signatures and graph. Inventory remains exactly 331 planned roles/11 companion proposals; no new Rust/Cargo/CI policy. No scope certified D4 from structural checks or user design approval.
+
+Source observations: [crates/samueldb-backup/src/archive.rs](../samueldb-backup/src/archive.rs) · [crates/samueldb-backup/src/snapshot.rs](../samueldb-backup/src/snapshot.rs) · [crates/samueldb-backup/src/point_in_time.rs](../samueldb-backup/src/point_in_time.rs) · [crates/samueldb-backup/src/restore.rs](../samueldb-backup/src/restore.rs) · [crates/samueldb-wal/src/archive.rs](../samueldb-wal/src/archive.rs) · [crates/samueldb-recovery/src/replay.rs](../samueldb-recovery/src/replay.rs) · [crates/samueldb-query/src/execution/historical.rs](../samueldb-query/src/execution/historical.rs) · [crates/samueldb-security/src/authorization.rs](../samueldb-security/src/authorization.rs) · [examples/backup_restore/src/main.rs](../../examples/backup_restore/src/main.rs).
+
+No newly registered dependencies, implementation source, runtime qualification or D4 promotion. Proposed implementation_path remains null; all Temporal tests remain NotRun.
+
+
+## Revision 240 — Proposed exact historical point authorization and release boundary
+
+**REQ-27D04641D5B55A4C53A2-R240-01.** Review base exact Rev239 tree `a5bc79bcce369faee6d103cb69d8c1024b713b46`. Resolve T239-A *as design recommendation* to first mode3 B1-ID1/H1-ID1 v1.1 required flag1, structurally and semantically verified base, initial only empty genesis/reserve-only state F0/E0/policy0 because current H1 extension still requires the narrow empty-state BoundSnapshot; Rev240 nonempty B1 typed verification is a separate selected owner prerequisite, not a qualified nonempty H1 extension. Exact after-base CommitThrough(n) only, n>base F. One immutable relation ObjectID, one complete typed primary key, nonempty ordered projection of distinct immutable FieldIDs. No name resolution, scan, predicate, order/range, SQL/SDL syntax, KV projection, receipt or writer, BASE/terminal/allocation selector, mode2 substitution or clock. Do not remove any later capability or change existing parser. The first point read is a narrower typed local history cell, not complete SDL-T1.
+
+Temporal does not own a new algorithm in this cell: Backup already selects exact detached structural cut, Recovery must own actual semantic historical source and cutoff, Security owns authorization, Query owns point decoding/projection/private candidate, Core controls counted admission and final release. Recommend **no standalone Temporal package, manifest, feature/edge or Rust role now** (T239-D). Retain all 331 planned role dispositions and 11 proposed companions; aliased phase1 roles are planned/evaluated only, not deleted or counted as implemented. Future independently justified coordination across comparable qualified axes/source domains may justify a crate; require new scope/dependency approval then.
+
+**TEST-27D04641D5B55A4C53A2-R240-01 (NotRun; verifies REQ-27D04641D5B55A4C53A2-R240-01).** Check no Temporal package, no new source/manifest/lock/CI policy and unchanged 331/40/11 inventory. Exact mode3 point fixture with immutable relation+key+projection succeeds only once all owner gates below exist. Reject mixed old mode, BASE, equal-base, terminal/allocation, scan/order/range/SQL and no fallback.
+
+**REQ-27D04641D5B55A4C53A2-R240-02.** T239-C exact current authority proposal: observed Security DurableAuthorization borrows original DurablePrincipal and Core DurableAttempt, validates same instance/provider/generation/store/scope/ledger, action phase and current policy; Get/Scan limited to Read/Stage, object check name/id, no archived source identity, historical action, field rights or shared release fence. Existing DurablePolicy revoke uses AtomicBool, which is a current check, not a common linearization with result transfer. Existing Query T1 fixture uses synthetic booleans and only BASE, q0-reference G1-V; cannot be used by selecting D1C in same graph.
+
+Propose **distinct Core-issued historical point attempt** (names below are proposed, not actual declarations). Existing Core static trusted host + Registry review must approve one concrete owner adapter, exact mode3 source identity, incarnation, immutable original base/extent provenance, current principal and independent retained-source lease. Do not mint from a copied tuple or public generic constructor. Resource and cancellation borrow original attempt. Public-to-approved-owner view only:
+
+```text
+Core::HistoryCommitAttempt<'p,'a>  // opaque, !Clone, private construction
+  scope(&self) -> &HistoryBinding<'p,'a> // opaque original root/source/epoch binding
+  validate_current(&self, g: &RequestGrant<'a>) -> Result<()>
+  lineage(&self) -> AttemptLineage<'a>
+Security::HistoricalPointPermit<'p,'a>  // original policy + exact Core attempt borrowed
+  authorize_point<'p,'a>(
+    authority: &'p HistoricalReadAuthority<'p,'a>,
+    attempt: &'p HistoryCommitAttempt<'p,'a>,
+    request: &'p HistoryPointRequest<'a>,
+    g: &mut RequestGrant<'a>
+  ) -> Result<HistoricalPointPermit<'p,'a>>
+  revalidate(&self, attempt: &HistoryCommitAttempt<'_, 'a>, g: &RequestGrant<'a>) -> Result<()>
+```
+
+HistoricalReadAuthority is a proposed Security opaque host-qualified current policy projection bound to exactly the same Core root/source. No public constructor from a raw policy, bool, digest or source lookup; static host registration/review obtains it before exposing source existence. The authority validates independently selected source scope, tenant/principal, exact source/incarnation/policy generation, allowed after-base commit scope and explicit immutable object/field rights. Independent permissions default false: history-source existence/access, exact key use, point presence disclosure and each requested field projection. Key-use does not grant projecting primary field; presence does not grant key or projection; ordinary live Get/Scan, historical policy, receipt grant and arbitrary current-name rights cannot substitute. Preauthorize requested IDs, key use and presence before any source or descriptor lookup; wrong/unknown grant emits nondisclosing Denied, zero backend calls. Once descriptor obtained at exact cutoff, require relation and each requested historical FieldID within exact descriptor/type context; lacking mapping or descriptor about which caller lacks rights returns same nondisclosing response. No field/predicate/order side channel. Current grant revalidated independent of historical policy. No raw access Boolean or stale token.
+
+**TEST-27D04641D5B55A4C53A2-R240-02 (NotRun; verifies REQ-27D04641D5B55A4C53A2-R240-02).** Independent hidden-vs-absent pairs: no history grant, key-use denied, presence denied, one projected field denied, foreign same-label source/root or stale policy generation all Denied with identical outward class and zero source lookup; live Get/Scan alone does not qualify. Reject projection key without its field permission, unknown/unmappable immutable IDs. Compile-negative forged/moved or foreign permit, wrong ledger; no rows.
+
+**REQ-27D04641D5B55A4C53A2-R240-03.** T239-B/C proposed owner-neutral proof port and concrete point flow; signatures pending owner review and need no new crate. StorageApi existing engine role is the neutral injected read-only port, Query never imports Backup/Recovery/WAL/Encoding/Native. Host registers *concrete* reviewed Recovery adapter with its original scoped immutable cut/source lease; a freely implementable trait or a digest never qualifies an adapter or grants Query authority. Rev240 parallel owner evidence (separate candidate overlays, not part of this design-only change): Backup verify_reopened_typed_b1(archive, source: &S where S: ReopenedMaterialization, proof: &MaterializedCutProof, expected: TypedSnapshotExpectation, g,c) returns TypedReopenedSnapshot borrowing original source/proof/archive; its facts() / recheck() verify actual selected B1 typed state F6/E2/H4 from independently expected media/cut/high_water/coverage. Local native fixture four tests passed, including missing member, stale old row and original digest mismatch. This is B1-only evidence, not nonempty H1 extension or live authorization. Recovery’s independent archive-typed-fixture selector now implements replay_archive_genesis_fixture(&SealedHistory, ArchiveFixtureExpected{context,active_header,members},g,c) -> ArchiveTypedFixture, using Checkpoint verify_sealed_genesis_fixture; select(ArchiveFixtureTarget::CommitThrough(n) or PhysicalThrough, independent ArchiveFixtureCut{cut,kind,aborts},g,c) -> ArchiveFixtureSelection with inert point/catalog/original outcome observations. Full semantic fixture replay and local exact selected tests passed (2 unit and 9 compile-fail proofs). It accepts genesis sealed chain only (base F0, zero predecessor and no prior sealed objects, matching original full member identities/digests); it cannot establish actual B1/H1 provenance, current access, qualified destination or source lease. These separate typed fixture owners materially advance T239-B prerequisites but do not create the integrated semantic archive adapter or current-authorized historical query. Neither fixture may become this port or owner permit by construction. Source semantic proof must independently bind full verified B1/H1 extent including later contradictory units and exact selected Commit cut, no retained-genesis HistoricalScope substitution. Lifetimes: 'p is original counted request/source/permit lifetime; 'b is original retained immutable archive/verified owner bytes with 'b:'p, 'a original resource ledger lifetime. Borrow source/pin until full read/drain or refusal. Proposed neutral surface:
+
+```text
+HistoryPointRequest<'a> {
+    commit: NonZeroU64, object: [u8;16],
+    key: Value<'a>, projection: charged ordered field IDs
+}
+StorageApi::HistoricalPointPort<'a>  // reviewed concrete static adapter only
+  descriptor<'p>(&'p self, attempt: &HistoryCommitAttempt<'p,'a>,
+    object:[u8;16], g:&mut RequestGrant<'a>, c:&AtomicBool)
+    -> Result<Option<HistoryDescriptor<'p>>>
+  point<'p>(&'p self, attempt:&HistoryCommitAttempt<'p,'a>,
+    descriptor:&HistoryDescriptor<'p>, canonical_key:&[u8],
+    g:&mut RequestGrant<'a>, c:&AtomicBool) -> Result<HistoricalPointFact<'p>>
+  finish_read(&self, attempt:&HistoryCommitAttempt<'_,'a>,
+    g:&mut RequestGrant<'a>, c:&AtomicBool) -> Result<HistoryDrainWitness>
+```
+
+HistoryDescriptor and HistoricalPointFact are neutral owner-bound borrowed facts, not public authority constructors; exact owner-adapter binding and opaque same-attempt witness must be checked at each stage, not only Eq on copy fields. Fact distinguishes exact live canonical relation row/row version, known missing/tombstone after *complete* retained verified source, incomplete/unavailable separately. Descriptor includes exact owned identity/creation version and original canonical bytes; no raw caller schema. Source drain witness must certify completed original exact point observation and no outstanding provider/page borrow/uncertain cleanup, not a Boolean. Core validates original static binding to prevent synthetic adapter substitution. Query historical point algorithm (only after Security precheck) decodes descriptor via actual StorageApi decode_d1c_descriptor; requires Relation; encodes caller's charged typed key via encode_d1c_key, validates same ledger and owner type; asks exact point; complete live row uses actual decode_d1c_row(view,key_bytes,row_bytes,g,c), enforcing complete descriptor order and exact primary key identity. Retain only requested field values in caller order with each nested owner grant settled; never copy unselected values or publish raw row/descriptor. Absent and Tombstone can map to one authorized PointAbsent only where descriptor and presence authorization proved; unknown/corrupt/erased history never maps to absent, hidden descriptor vs denied nondisclosing. Output is private pending candidate until Core gate. Only scoped requested F and permitted projection (or authorized absence) may be returned; no H, archive footers, physical locators, receipts, later allocation/abort or raw descriptor disclosure.
+
+**TEST-27D04641D5B55A4C53A2-R240-03 (NotRun; verifies REQ-27D04641D5B55A4C53A2-R240-03).** Independent exact Integer key 9007199254740993, relation field values wide Decimal/Rational, text/bytes, nullable value: project exact requested ordered IDs; primary field may be omitted, no other data. Check key wrong type/foreign ledger, row primary mismatch, malformed/trailing row, undeclared/duplicate/empty projection, wrong descriptor creation/cut, hidden-vs-absent, tombstone vs unavailable, foreign adapter and injected partial/uncertain drain. Verify late malformed suffix blocks any prior point success, separate from point attempt.
+
+**REQ-27D04641D5B55A4C53A2-R240-04.** T239-C/E proposed shared final gate and lifetime. Use existing Core Q0 staged custody protocol as precedent only, not reuse its G1-V attempt or release witness. Core historical attempt state counted Registered → Prepared → Transferred → Settled (or Refusing/Draining → Settled; uncertain cleanup fences). Security owner policy generation/revocation and source pin generation/invalidations, cancellation, lifecycle close and final transfer must serialize on one Core-owned historical release gate; policy-owner revocation is a typed original generation operation submitted to that gate, never merely an atomic flag checked before transfer. Preparation outside gate: full semantic source proof and current auth recheck, original point completion/drain witness, validate exact selected cut/descriptor/request IDs and original candidate charged buffer lineage/custody, no fallible callback after movement. Proposed
+```text
+Core::finish_historical_point(
+  attempt: HistoryCommitAttempt<'p,'a>,
+  prepared: HistoryPrepared<'p,'a,T>,
+  authorization: HistoryReleaseWitness<'p,'a>,
+  dispose: impl FnOnce(ChargedBuffer<'a,T>) -> Result<()>
+) -> Result<ChargedBuffer<'a,T>>
+```
+Core must mint its own release witness from an original policy slot installed by approved host Security binding; Security supplies only checked rights evidence under that slot and invokes shared gate revocation. No public arbitrary slot/witness registration; precise sealed host installation is an explicit interface-review prerequisite, not a raw Security callback. Witness and prepared ticket opaque, single-use, same original Core gate/key/owner/policy epoch/source epoch, typed selected completion and exact retained candidate. Generic T is *private trusted adapter output only*; no public arbitrary output/witness construction. Gate uses preallocated escrow/result discriminant, no callbacks, heap allocation, IO or destructor under lock. On winning revoke/cancel/close/retention change before transfer, refuse and dispose private candidate outside lock; result-first winner retains transferred result and later revocation prevents new attempts, not retroactive retraction. Source pin held through original known drain and transfer; losing release cannot release another owner pin. Unknown drain/poison/accounting failure fences, retains unresolved original custody, zero ordinary output. No check-then-release race, no second attempt, no serialization of permit/lease. Existing Q0 release and old DurablePolicy::revoke unchanged; new gate/typed Security revocation interface requires review.
+
+**TEST-27D04641D5B55A4C53A2-R240-04 (NotRun; verifies REQ-27D04641D5B55A4C53A2-R240-04).** Use deterministic race barrier before gate acquisition: revoke-first, cancel-first, erase/invalidate-first, close-first, same-label foreign witness and old generation must produce no transferred row; transfer-first has exactly one owned result and later revoke cannot revoke it. No callback or drop while gate locked. Fail injected cleanup/drain: retained original unresolved charge and fence, never success; after failure reattempt requires new authorized request. Resource zero after known cleanup, no backdoor release.
+
+**REQ-27D04641D5B55A4C53A2-R240-05.** T239-D exact **proposed** selected graph (not approved). Independent default-off proposed selector `history-commit-point1`, mode3 D1C only, not existing G1-V q0-reference/query-t1-base-fixture, no AP1, protected/encryption, network, write or public syntax activation. No Temporal crate. Query direct normal edges for this cell only: Core (new review required), StorageApi (new review required), Security, Types, Resource, Error, all corresponding D1C selected owner features; no Numeric direct dependency (use existing Encoding reexport through StorageApi and Types Value); exclude Catalog/Model/Transaction/language-api for the narrow immutable-ID point, no Backup/Recovery/WAL direct edge. Core existing edges Registry/Resource/Error only, never StorageApi/Recovery/Security; Registry stays existing Resource/Error. Security existing Core/Types/Resource/Platform/Error only. StorageApi existing Core/Encoding/Resource/Error only. Recovery existing Checkpoint/WAL/Transaction/StorageApi/Catalog/Core/Error; host binds Backup structural and future Recovery semantic proof without Reverse Recovery→Backup or Query→Recovery, no new graph edge until exact owner interface/adapter approval. Backup retains existing graph. Host alone composes concrete reviewed owner binding, original source lease/current policy, and static query driver; ordinary live Core Ready not silently extended.
+Existing source positions proposed for review (not new roles): Core context/lifecycle/database/capability/lib and Registry registration/registry/descriptor/lib as necessary to qualify separate binding; Security permission/policy/principal/authorization/lib; StorageApi engine/lib; Recovery replay/lib (separate B owner design); Query lib/execution/mod/historical/policy_barrier. Exact source/dependency build units and any host target registration reviewed after concrete typed ABI and kernel/lifetime qualification; no dev/build/external edges proposed. Keep original feature exclusivity and default-off. Mixed historical and volatile profiles fail compile. Existing unregistered 331 Temporal inventory remains unchanged; docs not claim active implementation. D4 not asserted: T239-B semantic archive adapter + source enrollment lease, exact A/C gate approval, D graph and E fault evidence independently required.
+
+**TEST-27D04641D5B55A4C53A2-R240-05 (NotRun; verifies REQ-27D04641D5B55A4C53A2-R240-05).** Review exact candidate graph for no reverse owner cycles and no new direct edge without explicit approval. Build separately mode3 point cell after selected source roles admitted; actual old D1C, G1-V, Query T1 BASE and Q0 regression unchanged, new mixed feature refused, all selected actual entry and compile-negative source/authority controls. Do not certify runtime from design or fixture.
+
+Source/contract references: [crates/samueldb-backup/src/restore.rs](../samueldb-backup/src/restore.rs) · [crates/samueldb-recovery/src/replay.rs](../samueldb-recovery/src/replay.rs) · [crates/samueldb-core/src/context.rs](../samueldb-core/src/context.rs) · [crates/samueldb-core/src/lifecycle.rs](../samueldb-core/src/lifecycle.rs) · [crates/samueldb-security/src/authorization.rs](../samueldb-security/src/authorization.rs) · [crates/samueldb-security/src/permission.rs](../samueldb-security/src/permission.rs) · [crates/samueldb-security/src/policy.rs](../samueldb-security/src/policy.rs) · [crates/samueldb-query/src/execution/historical.rs](../samueldb-query/src/execution/historical.rs) · [crates/samueldb-storage-api/src/lib.rs](../samueldb-storage-api/src/lib.rs) · [crates/samueldb-encoding/src/canonical.rs](../samueldb-encoding/src/canonical.rs).
+
+This is a concrete design proposal, not owner API, Cargo, feature, runtime qualification, release or D4 approval. Existing owner/source roles and prior requirements remain unchanged; tests NotRun.

@@ -119,6 +119,16 @@ pub(crate) fn decode_scalar_shape<'a>(
     nullable: bool,
     g: &mut RequestGrant<'a>,
 ) -> Result<Value<'a>> {
+    decode_scalar_shape_checked(frame, declared, nullable, g, &mut || Ok(()))
+}
+pub(crate) fn decode_scalar_shape_checked<'a>(
+    frame: Frame<'_>,
+    declared: DeclaredType,
+    nullable: bool,
+    g: &mut RequestGrant<'a>,
+    checkpoint: &mut impl FnMut() -> Result<()>,
+) -> Result<Value<'a>> {
+    checkpoint()?;
     // Check declared role before any body interpretation. Also called after
     // framed-parser role validation; keep this private handoff independently strict.
     let matches = match frame.tag {
@@ -145,12 +155,16 @@ pub(crate) fn decode_scalar_shape<'a>(
                 _ => Value::Boolean(true),
             }
         }
-        3 => Value::Integer(numeric::decode_integer(frame, g)?),
-        4 => Value::Decimal(numeric::decode_decimal(frame, g)?),
-        5 => Value::Rational(numeric::decode_rational(frame, g)?),
+        3 => Value::Integer(numeric::decode_integer_checked(frame, g, checkpoint)?),
+        4 => Value::Decimal(numeric::decode_decimal_checked(frame, g, checkpoint)?),
+        5 => Value::Rational(numeric::decode_rational_checked(frame, g, checkpoint)?),
         6 | 7 => decode_octets(frame.tag, frame.payload, g)?,
         _ => return Err(invalid()),
     };
+    if let Err(e) = checkpoint() {
+        value.release_checked()?;
+        return Err(e);
+    }
     Ok(value)
 }
 

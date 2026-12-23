@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B85AD9EA503673CA220F"
 title: "Build contract: crates/samueldb-resource/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 223
+revision: 8
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-resource/Cargo.toml"
@@ -224,3 +224,8 @@ No runtime, build, actual source, manifest or deployment authorization follows f
 **REQ-B85AD9EA503673CA220F-R223-01.** Default-off d1c-id1 explicitly forwards sole existing Error edge at d1c-id1, selects only eight reviewed source roles; never activates g1-v or priority scheduler.
 
 **TEST-B85AD9EA503673CA220F-R223-01 (verifies REQ-B85AD9EA503673CA220F-R223-01).** Compare exact direct normal closure and old independent feature selection. Runtime/host qualification and actual durable transaction acceptance remain NotRun.
+
+
+## Revision 235 — Local workspace integration
+
+The previously tested exact res0-rank owner cell now has an explicit, default-off manifest selector and private module selection in the local workspace candidate. It provides private immutable priority ranking only; incompatible D1C/G1-V unions refuse (schema-draft1 explicitly inherits the approved G1-V base). Existing runtime/default scope and dependency edges unchanged; no public capability, runtime/provider activation, new dependency or production qualification. Exact graph and tests recorded in the separate verification register.

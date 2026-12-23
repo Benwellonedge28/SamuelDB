@@ -249,3 +249,23 @@ Controlling design references: [170-p1r1-authority-backup-and-restore.md](../../
 **TEST-903842C51B14339ADA5E-R163-01 (NotRun; verifies REQ-903842C51B14339ADA5E-R163-01).** Synthetic scope has one reserve-only allocation and zero new rows; omitted allocation witness cannot pass completeness, regardless of equal row counts.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 238 — Detached B1/H1 exact reference fixture
+
+Compare exact separately supplied expected B1 cut and complete ordered original member bytes with retained archive owner. Parse immutable current/meta/manifest/outcome and original member identities, compute exact F0/E0 empty catalog/rows/terminal state plus all original reserve-only WAL allocation evidence and H. BoundSnapshot is private-constructed detached structural binding, never provider pin or source authorization. For other state profiles explicitly report empty_state_checked=false; no claim typed logical state. Actual Doc80 reserve-only H2/F0/E0 positive, missing expected member refuses.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.
+
+
+## Revision 239 — Exact retained-source archive observation
+
+Rev239 exact reopened source observation compares independently supplied media/cut and current immutable native view before and after. Manifest-selected objects mapped to B1 kinds, complete canonical roster with original Store.meta and selected CURRENT bytes and exact header-only active WAL; absent bootstrap, omitted/foreign/corrupt bytes, later active suffix, wrong media/cut or recheck failure refuses. Charged finite roster; exact source borrow retained in ReopenedSnapshot; recheck compares full original archive again. Require fully recomputed F0/E0 empty/allocated-only state; typed nonempty state held. No positive native authority created by trait, source publication, independent writer or provider qualification.
+
+
+## Revision 240 — Exact typed B1 state observation
+
+Rev240 verify_reopened_typed_b1 binds the same exact retained source, archive, Checkpoint MaterializedCutProof, independently expected media/cut/H/physical coverage; checks source before/after, complete canonical B1 member bytes and exact checked mixed history with all original terminals known. TypedReopenedSnapshot stores private facts and original borrowed proof/source/archive; recheck repeats matching, including typed state digest. Nonempty typed result not available from structural-only facade or raw caller claims. Wrong expectation, stale actual same-path CURRENT mutation, inadequate work and unqualified owner history refuse. Local separately composed actual native fixture only, no live read/pin/receipt authority.

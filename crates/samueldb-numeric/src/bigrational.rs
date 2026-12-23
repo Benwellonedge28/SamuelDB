@@ -39,22 +39,33 @@ impl<'a> BigRational<'a> {
         denominator: BigInt<'a>,
         g: &mut RequestGrant<'a>,
     ) -> Result<Self> {
-        if !numerator.same_ledger(g) || !denominator.same_ledger(g) {
-            return Err(precision::invalid());
-        }
-        precision::work(g, 1)?;
-        if denominator.sign() != Sign::Positive {
-            return Err(precision::invalid());
-        }
-        if numerator.is_zero() {
-            if denominator.limbs() != [1] {
+        let checked = (|| {
+            if !numerator.same_ledger(g) || !denominator.same_ledger(g) {
                 return Err(precision::invalid());
             }
-        } else {
-            let divisor = arithmetic::gcd(&numerator, &denominator, g)?;
-            if divisor.limbs() != [1] {
+            precision::work(g, 1)?;
+            if denominator.sign() != Sign::Positive {
                 return Err(precision::invalid());
             }
+            if numerator.is_zero() {
+                if denominator.limbs() != [1] {
+                    return Err(precision::invalid());
+                }
+            } else {
+                let divisor = arithmetic::gcd(&numerator, &denominator, g)?;
+                let canonical = divisor.limbs() == [1];
+                divisor.release_checked()?;
+                if !canonical {
+                    return Err(precision::invalid());
+                }
+            }
+            Ok(())
+        })();
+        if let Err(e) = checked {
+            numerator
+                .release_checked()
+                .and(denominator.release_checked())?;
+            return Err(e);
         }
         Ok(Self {
             numerator,
@@ -219,10 +230,13 @@ mod strict_wire_tests {
             let n = BigInt::from_i64(a, &mut g).unwrap();
             let d = BigInt::from_i64(b, &mut g).unwrap();
             assert!(BigRational::from_canonical_parts(n, d, &mut g).is_err());
+            assert_eq!(ledger.snapshot().unwrap().held(), g.held());
         }
         let n = BigInt::from_i64(1, &mut foreign).unwrap();
         let d = BigInt::from_i64(3, &mut g).unwrap();
         assert!(BigRational::from_canonical_parts(n, d, &mut g).is_err());
+        assert_eq!(ledger.snapshot().unwrap().held(), g.held());
+        assert_eq!(other.snapshot().unwrap().held(), foreign.held());
         let n = BigInt::from_i64(-1, &mut g).unwrap();
         let d = BigInt::from_i64(3, &mut g).unwrap();
         let value = BigRational::from_canonical_parts(n, d, &mut g).unwrap();

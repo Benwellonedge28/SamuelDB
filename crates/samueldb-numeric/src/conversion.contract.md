@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8392ACC49D5F011211CD"
 title: "Rust contract: crates/samueldb-numeric/src/conversion.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 214
+revision: 4
+package_revision: 232
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/conversion.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8392ACC49D5F011211CD-813FFB0E44","REQ-8392ACC49D5F011211CD-6D2BA34116","REQ-8392ACC49D5F011211CD-R148-01","REQ-8392ACC49D5F011211CD-R148-02","REQ-8392ACC49D5F011211CD-R214-01"]
-test_ids: ["TEST-8392ACC49D5F011211CD-A2E94225D0","TEST-8392ACC49D5F011211CD-8DBAC4B228","TEST-8392ACC49D5F011211CD-36E14C9B42","TEST-8392ACC49D5F011211CD-R148-01","TEST-8392ACC49D5F011211CD-R148-02","TEST-8392ACC49D5F011211CD-R214-01"]
+requirement_ids: ["REQ-8392ACC49D5F011211CD-813FFB0E44","REQ-8392ACC49D5F011211CD-6D2BA34116","REQ-8392ACC49D5F011211CD-R148-01","REQ-8392ACC49D5F011211CD-R148-02","REQ-8392ACC49D5F011211CD-R214-01","REQ-8392ACC49D5F011211CD-R232-01"]
+test_ids: ["TEST-8392ACC49D5F011211CD-A2E94225D0","TEST-8392ACC49D5F011211CD-8DBAC4B228","TEST-8392ACC49D5F011211CD-36E14C9B42","TEST-8392ACC49D5F011211CD-R148-01","TEST-8392ACC49D5F011211CD-R148-02","TEST-8392ACC49D5F011211CD-R214-01","TEST-8392ACC49D5F011211CD-R232-01"]
 referenced_requirement_ids: ["F05","F06","F07","F44","P099"]
 prior_document_sha256: "50391d6beb3162d614be0b71a7c9fb99ece1b1a8ad4268345579f5c98aeed9cc"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R148 scoped semantic clarification; D4 review pending"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "ce91b8d7e75fc8f27e33fe2cf4eb2feddc041f167bad783aaf0f2abad11ae950"
-paired_requirement_tests: [{"requirement":"REQ-8392ACC49D5F011211CD-R148-01","test":"TEST-8392ACC49D5F011211CD-R148-01","status":"NotRun"},{"requirement":"REQ-8392ACC49D5F011211CD-R148-02","test":"TEST-8392ACC49D5F011211CD-R148-02","status":"NotRun"},{"requirement":"REQ-8392ACC49D5F011211CD-R214-01","test":"TEST-8392ACC49D5F011211CD-R214-01","status":"Pass"}]
+paired_requirement_tests: [{"requirement":"REQ-8392ACC49D5F011211CD-R148-01","test":"TEST-8392ACC49D5F011211CD-R148-01","status":"NotRun"},{"requirement":"REQ-8392ACC49D5F011211CD-R148-02","test":"TEST-8392ACC49D5F011211CD-R148-02","status":"NotRun"},{"requirement":"REQ-8392ACC49D5F011211CD-R214-01","test":"TEST-8392ACC49D5F011211CD-R214-01","status":"Pass"},{"requirement":"REQ-8392ACC49D5F011211CD-R232-01","test":"TEST-8392ACC49D5F011211CD-R232-01","status":"NotRun"}]
 r214_evidence: {"scope":"G1-V N10 explicit HalfEven refusal only","status":"Pass","positive_rounded_profile":"NotRun","broader_maturity":"unchanged"}
 ---
 
@@ -252,3 +252,10 @@ Numeric returns a candidate exact result; types/schema/binder own cast permissio
 **TEST-8392ACC49D5F011211CD-R214-01 (Pass; verifies REQ-8392ACC49D5F011211CD-R214-01).** Observed numeric unit n10_named_half_even_refused_before_payload_or_resource_work: 2.5, 3.5, -2.5, -3.5, 2.4 and -2.6 at exact quantum zero under sufficient and zero work/output grant each return Unsupported, Scope, NoNewPublication and no reason. Compare full ledger and original grant snapshots before/after plus original signed coefficient/exponent and quantum. Existing exact decimal tie and Rational conversion tests remain separate.
 
 Full-document historical statuses remain independent of this scoped native observation. No positive quantization or rounded status is qualified.
+
+
+## R232 exact bounded factorization and custody
+
+Exact Rational→Decimal MUST remove factors of two then five from one privately charged denominator scratch until complete factor proof. A non-unit remainder gives NonTerminating only after work proves the bounded complete reduction; an interrupted check returns resource refusal. Independently settle this scratch before scaling. With p,q counts and s=max(p,q), allocate one checked enclosing magnitude for n×2^(s−p)×5^(s−q): upper bound extra bits=(s−p)+3×(s−q), convert only after checked representational calculations. Charge every in-place multiplication, normalize sign and exponent without truncation, and transfer only the complete exact value. Reduced fractions with s>0 cannot contain another factor ten in the scaled coefficient, so use strict canonical moved admission; s=0 may be an integer with trailing decimal zeros and must invoke Decimal normalization. No rounding, semantic width cap, widened public type or profile. Acceptance: exact −1/2^256→(−5^256,−256) compared with independent exact Python limbs under 160-byte memory/retained budget; one work unit short and a too-small output grant refuse with no residual retained result. A 3×2^256 denominator yields NonTerminating only under sufficient factor work; source remains unchanged. All prior exact/domain and N10 refusal fixtures retain their meaning.
+
+REQ-8392ACC49D5F011211CD-R232-01 / TEST-8392ACC49D5F011211CD-R232-01 — runtime observation remains separate from this contract.

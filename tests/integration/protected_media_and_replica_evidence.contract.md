@@ -3,8 +3,8 @@ document_id: "SDB-DOC-CD3286F65B9A58CE948A"
 title: "Contract: tests/integration/protected_media_and_replica_evidence.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 198
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/protected_media_and_replica_evidence.rs"
@@ -257,3 +257,8 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 — Selected private unit attachment
+
+Exact independently supplied cold destination fixture compares wrapper/member inventory and wrong epoch/missing evidence refuses. Private selected BKP-CUT-V1 child only. Actual local test and selected unit source evidence recorded separately.

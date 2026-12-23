@@ -78,3 +78,120 @@ pub use permission::{DurableAction, DurableActionSet};
 pub use policy::DurablePolicy;
 #[cfg(feature = "d1c-id1")]
 pub use principal::DurablePrincipal;
+
+// Separately planned default-off fixture selectors. No activated owner edges.
+#[cfg(any(
+    all(
+        feature = "sec0-fact-projection",
+        any(
+            feature = "sec1-local-custody",
+            feature = "key0-metadata",
+            feature = "g1-v",
+            feature = "d1c-id1"
+        )
+    ),
+    all(
+        feature = "sec1-local-custody",
+        any(feature = "key0-metadata", feature = "g1-v", feature = "d1c-id1")
+    ),
+    all(feature = "key0-metadata", any(feature = "g1-v", feature = "d1c-id1"))
+))]
+compile_error!("Select one independent Security metadata candidate");
+
+#[cfg(feature = "sec0-fact-projection")]
+mod classification;
+#[cfg(feature = "sec0-fact-projection")]
+mod masking;
+#[cfg(feature = "sec0-fact-projection")]
+mod policy_expression;
+#[cfg(feature = "sec0-fact-projection")]
+pub use classification::*;
+#[cfg(feature = "sec0-fact-projection")]
+pub use masking::*;
+#[cfg(feature = "sec0-fact-projection")]
+pub use policy_expression::*;
+
+#[cfg(feature = "sec1-local-custody")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct CustodyBasis {
+    pub instance: u128,
+    pub tenant: u128,
+    pub generation: u64,
+    pub principal: u128,
+    pub scope: u128,
+    pub purpose: u64,
+    pub recipient: u128,
+    pub resource: u128,
+    pub version: u64,
+    pub cut: u64,
+}
+#[cfg(feature = "sec1-local-custody")]
+impl CustodyBasis {
+    pub(crate) fn valid(self) -> bool {
+        self.instance != 0
+            && self.tenant != 0
+            && self.principal != 0
+            && self.scope != 0
+            && self.recipient != 0
+            && self.resource != 0
+    }
+}
+#[cfg(feature = "sec1-local-custody")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum VerifiedFact {
+    Unknown,
+    Observed { basis: CustodyBasis, eligible: bool },
+}
+#[cfg(feature = "sec1-local-custody")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum CustodyError {
+    Stale,
+    Unavailable,
+    Denied,
+    Invalid,
+    Exhausted,
+    Conflict,
+}
+#[cfg(feature = "sec1-local-custody")]
+pub(crate) fn check_fact(basis: CustodyBasis, fact: VerifiedFact) -> Result<(), CustodyError> {
+    match fact {
+        VerifiedFact::Unknown => Err(CustodyError::Unavailable),
+        VerifiedFact::Observed { basis: got, .. } if got != basis => Err(CustodyError::Stale),
+        VerifiedFact::Observed {
+            eligible: false, ..
+        } => Err(CustodyError::Denied),
+        _ => Ok(()),
+    }
+}
+#[cfg(feature = "sec1-local-custody")]
+mod audit;
+#[cfg(feature = "sec1-local-custody")]
+mod policy_admin;
+#[cfg(feature = "sec1-local-custody")]
+mod policy_fence;
+#[cfg(feature = "sec1-local-custody")]
+mod privacy;
+#[cfg(feature = "sec1-local-custody")]
+mod retention;
+#[cfg(feature = "sec1-local-custody")]
+mod share_grant;
+#[cfg(feature = "sec1-local-custody")]
+pub use audit::*;
+#[cfg(feature = "sec1-local-custody")]
+pub use policy_admin::*;
+#[cfg(feature = "sec1-local-custody")]
+pub use policy_fence::*;
+#[cfg(feature = "sec1-local-custody")]
+pub use privacy::*;
+#[cfg(feature = "sec1-local-custody")]
+pub use retention::*;
+#[cfg(feature = "sec1-local-custody")]
+pub use share_grant::*;
+#[cfg(feature = "key0-metadata")]
+mod key_management;
+#[cfg(feature = "key0-metadata")]
+mod key_registry;
+#[cfg(feature = "key0-metadata")]
+pub use key_management::*;
+#[cfg(feature = "key0-metadata")]
+pub use key_registry::*;

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E3D3D493629951F35009"
 title: "Rust contract: crates/samueldb-config/src/config.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 195
+revision: 7
+package_revision: 233
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-config/src/config.rs"
@@ -296,3 +296,10 @@ Controlling design references: [config.md](../../../docs/implementation/crates/c
 **Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 233 — Fixed typed composition
+
+**REQ-E3D3D493629951F35009-R233-CFG-01.** The seed, deployment, independent host caps, session and operation phases preserve exact latest explicit provenance and host-phase strict reduction, compare data before operation, then independently enforce operation <= data after each phase. Refuse wider explicit requests, never clamp or salvage; fixed return pair only after all checks. CFG1 feeds canonical complete deployment entries into unchanged CFG0 composer. Scope remains the previously approved CFG0-BUDGET-INSPECT and/or CFG1-FIXTURE-TRANSITION exact local candidate only. No actual repository Cargo activation or deployment qualification.
+
+**TEST-E3D3D493629951F35009-R233-CFG-01 (NotRun in design; verifies REQ-E3D3D493629951F35009-R233-CFG-01).** Exact data32/op8, cap24/op8, session16/op8, explicit zeros preserve cap/flag; widening >host and invalid intermediate relation refuse without partial facts. Standalone isolated exact source and feature build evidence recorded separately from this design.

@@ -67,6 +67,15 @@ impl BarrierFact {
 pub trait ReopenedMaterialization {
     fn media(&self) -> MediaTuple;
     fn selected_manifest(&self) -> &[u8];
+    /// Original retained Store.meta bytes, if this observation owner exposes them.
+    /// Absence is not proof of an empty or valid bootstrap; never synthesize.
+    fn store_meta_bytes(&self) -> Option<&[u8]> {
+        None
+    }
+    /// Original retained selected CURRENT parity slot bytes, not a reconstructed descriptor.
+    fn current_descriptor_bytes(&self) -> Option<&[u8]> {
+        None
+    }
     /// Members in exact selected manifest descriptor order, including
     /// outcome and sealed WAL objects, excluding manifest and active WAL.
     fn required_count(&self) -> usize;

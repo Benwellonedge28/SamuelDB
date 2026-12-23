@@ -3,8 +3,8 @@ document_id: "SDB-DOC-20BDE873548F24BD1098"
 title: "Build contract: crates/samueldb-index-hash/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 196
+revision: 5
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-index-hash/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/index-hash.md"
 parent_basis: "owner crate"
 dependencies: ["index-api","types","encoding","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-20BDE873548F24BD1098-074848E0F6","REQ-20BDE873548F24BD1098-2649C12C29","REQ-20BDE873548F24BD1098-39988937F7","REQ-20BDE873548F24BD1098-BBFC16FDE3","REQ-20BDE873548F24BD1098-8BDBFFB283","REQ-20BDE873548F24BD1098-5831A23246","REQ-20BDE873548F24BD1098-FA19F47C71","REQ-20BDE873548F24BD1098-R153-01","REQ-20BDE873548F24BD1098-R153-02","REQ-20BDE873548F24BD1098-R196-01"]
-test_ids: ["TEST-20BDE873548F24BD1098-9A8163E88B","TEST-20BDE873548F24BD1098-R153-01","TEST-20BDE873548F24BD1098-R153-02","TEST-20BDE873548F24BD1098-R196-01"]
+requirement_ids: ["REQ-20BDE873548F24BD1098-074848E0F6","REQ-20BDE873548F24BD1098-2649C12C29","REQ-20BDE873548F24BD1098-39988937F7","REQ-20BDE873548F24BD1098-BBFC16FDE3","REQ-20BDE873548F24BD1098-8BDBFFB283","REQ-20BDE873548F24BD1098-5831A23246","REQ-20BDE873548F24BD1098-FA19F47C71","REQ-20BDE873548F24BD1098-R153-01","REQ-20BDE873548F24BD1098-R153-02","REQ-20BDE873548F24BD1098-R196-01","REQ-20BDE873548F24BD1098-R235-01"]
+test_ids: ["TEST-20BDE873548F24BD1098-9A8163E88B","TEST-20BDE873548F24BD1098-R153-01","TEST-20BDE873548F24BD1098-R153-02","TEST-20BDE873548F24BD1098-R196-01","TEST-20BDE873548F24BD1098-R235-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "bbfbb03c893e5845cb394f535533586fa7feac62cc0313b9253be43f87d3975d"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "60e74127eef55911c189a37b5514e2aa8059d5fbd2b401f3c39351618a4ed0f1"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-20BDE873548F24BD1098-074848E0F6","REQ-20BDE873548F24BD1098-2649C12C29"],"requirements":["REQ-20BDE873548F24BD1098-39988937F7","REQ-20BDE873548F24BD1098-BBFC16FDE3"],"dependency":["REQ-20BDE873548F24BD1098-074848E0F6","REQ-20BDE873548F24BD1098-2649C12C29"],"failure":["REQ-20BDE873548F24BD1098-5831A23246","REQ-20BDE873548F24BD1098-FA19F47C71"],"verification":["TEST-20BDE873548F24BD1098-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-20BDE873548F24BD1098-R153-01","test":"TEST-20BDE873548F24BD1098-R153-01","status":"NotRun"},{"requirement":"REQ-20BDE873548F24BD1098-R153-02","test":"TEST-20BDE873548F24BD1098-R153-02","status":"NotRun"},{"requirement":"REQ-20BDE873548F24BD1098-R196-01","test":"TEST-20BDE873548F24BD1098-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-20BDE873548F24BD1098-R153-01","test":"TEST-20BDE873548F24BD1098-R153-01","status":"NotRun"},{"requirement":"REQ-20BDE873548F24BD1098-R153-02","test":"TEST-20BDE873548F24BD1098-R153-02","status":"NotRun"},{"requirement":"REQ-20BDE873548F24BD1098-R196-01","test":"TEST-20BDE873548F24BD1098-R196-01","status":"NotRun"},{"requirement":"REQ-20BDE873548F24BD1098-R235-01","test":"TEST-20BDE873548F24BD1098-R235-01","status":"NotRun"}]
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
 ---
 
@@ -205,3 +205,10 @@ Controlling design references: [index-hash.md](../../docs/implementation/crates/
 **Remaining gate:** Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 local fixture source and selected workspace candidate
+
+REQ-20BDE873548F24BD1098-R235-01: Materialize the exact approved existing local fixture package candidate as non-default workspace member under its selected default-off feature and explicit single library root. Root admission separately reconciles all internal lock identities; no automatic targets, external/dev/build/proc-macro additions or runtime profile activation. Preserve the exact earlier named role and dependency ceilings.
+
+TEST-20BDE873548F24BD1098-R235-01: Independently inspect selected package Cargo tree, source dep-info, default-off and exact feature test/Clippy. For multi-cell Protocol reject mixed selectors; index family evidence retains prior external host fixtures where direct Platform/Registry edges excluded. Separate exact actual local build/graph/test register; no hosted CI, live network, public authority or deployment evidence.

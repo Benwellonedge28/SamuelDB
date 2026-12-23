@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8AC07EEF422619F54C1F"
 title: "Rust contract: crates/samueldb-config/src/loader.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 233
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-config/src/loader.rs"
@@ -280,3 +280,10 @@ Controlling design references: [config.md](../../../docs/implementation/crates/c
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 233 — Strict complete fixture byte decoder
+
+**REQ-8AC07EEF422619F54C1F-R233-CFG-01.** Reject noncomplete synthetic terminal first, verify u64 extent before reading bytes; single forward line consumption and fixed prefixes for exact canonical decimal LF records only. No heap or file reads. Invalid digit or leading zero precedes numerical overflow; duplicate recognized key before interpreting its literal, excess lines refuse; fixed two-slot entries returned only after exact input completion. Source terminal is not actual EOF proof. Scope remains the previously approved CFG0-BUDGET-INSPECT and/or CFG1-FIXTURE-TRANSITION exact local candidate only. No actual repository Cargo activation or deployment qualification.
+
+**TEST-8AC07EEF422619F54C1F-R233-CFG-01 (NotRun in design; verifies REQ-8AC07EEF422619F54C1F-R233-CFG-01).** Complete empty and zeros, maximum u64, overflow and malformed decimal, duplicate, unknown, too many lines, interrupted and read error, one-short byte allowance. Standalone isolated exact source and feature build evidence recorded separately from this design.

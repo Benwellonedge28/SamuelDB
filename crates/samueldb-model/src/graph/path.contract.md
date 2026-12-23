@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3660960CB8A7E004E64A"
 title: "Rust contract: crates/samueldb-model/src/graph/path.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 8
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/graph/path.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3660960CB8A7E004E64A-813FFB0E44","REQ-3660960CB8A7E004E64A-6D2BA34116","REQ-3660960CB8A7E004E64A-R153-01","REQ-3660960CB8A7E004E64A-R153-02","REQ-3660960CB8A7E004E64A-R165-01","REQ-3660960CB8A7E004E64A-R193-01","REQ-3660960CB8A7E004E64A-R195-01","REQ-3660960CB8A7E004E64A-R196-01"]
-test_ids: ["TEST-3660960CB8A7E004E64A-A2E94225D0","TEST-3660960CB8A7E004E64A-FAA3E4B4D5","TEST-3660960CB8A7E004E64A-D7459C4D65","TEST-3660960CB8A7E004E64A-R153-01","TEST-3660960CB8A7E004E64A-R153-02","TEST-3660960CB8A7E004E64A-R165-01","TEST-3660960CB8A7E004E64A-R193-01","TEST-3660960CB8A7E004E64A-R195-01","TEST-3660960CB8A7E004E64A-R196-01"]
+requirement_ids: ["REQ-3660960CB8A7E004E64A-813FFB0E44","REQ-3660960CB8A7E004E64A-6D2BA34116","REQ-3660960CB8A7E004E64A-R153-01","REQ-3660960CB8A7E004E64A-R153-02","REQ-3660960CB8A7E004E64A-R165-01","REQ-3660960CB8A7E004E64A-R193-01","REQ-3660960CB8A7E004E64A-R195-01","REQ-3660960CB8A7E004E64A-R196-01","REQ-3660960CB8A7E004E64A-R234-01"]
+test_ids: ["TEST-3660960CB8A7E004E64A-A2E94225D0","TEST-3660960CB8A7E004E64A-FAA3E4B4D5","TEST-3660960CB8A7E004E64A-D7459C4D65","TEST-3660960CB8A7E004E64A-R153-01","TEST-3660960CB8A7E004E64A-R153-02","TEST-3660960CB8A7E004E64A-R165-01","TEST-3660960CB8A7E004E64A-R193-01","TEST-3660960CB8A7E004E64A-R195-01","TEST-3660960CB8A7E004E64A-R196-01","TEST-3660960CB8A7E004E64A-R234-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P099"]
 prior_document_sha256: "e6f70173de95c6f4f88479d0b8128f88304476c53f64d01ef22b5fa27bf1c792"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "259b1746f3f834b81b4cccc94a569946de8e276c789926465a7994d8134d0ac8"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-3660960CB8A7E004E64A-813FFB0E44","REQ-3660960CB8A7E004E64A-6D2BA34116"],"dependency":["TEST-3660960CB8A7E004E64A-D7459C4D65"],"verification":["TEST-3660960CB8A7E004E64A-D7459C4D65"]}}
-paired_requirement_tests: [{"requirement":"REQ-3660960CB8A7E004E64A-R153-01","test":"TEST-3660960CB8A7E004E64A-R153-01","status":"NotRun"},{"requirement":"REQ-3660960CB8A7E004E64A-R153-02","test":"TEST-3660960CB8A7E004E64A-R153-02","status":"NotRun"},{"requirement":"REQ-3660960CB8A7E004E64A-R165-01","test":"TEST-3660960CB8A7E004E64A-R165-01","status":"NotRun"},{"requirement":"REQ-3660960CB8A7E004E64A-R193-01","test":"TEST-3660960CB8A7E004E64A-R193-01","status":"NotRun"},{"requirement":"REQ-3660960CB8A7E004E64A-R195-01","test":"TEST-3660960CB8A7E004E64A-R195-01","status":"NotRun"},{"requirement":"REQ-3660960CB8A7E004E64A-R196-01","test":"TEST-3660960CB8A7E004E64A-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3660960CB8A7E004E64A-R153-01","test":"TEST-3660960CB8A7E004E64A-R153-01","status":"NotRun"},{"requirement":"REQ-3660960CB8A7E004E64A-R153-02","test":"TEST-3660960CB8A7E004E64A-R153-02","status":"NotRun"},{"requirement":"REQ-3660960CB8A7E004E64A-R165-01","test":"TEST-3660960CB8A7E004E64A-R165-01","status":"NotRun"},{"requirement":"REQ-3660960CB8A7E004E64A-R193-01","test":"TEST-3660960CB8A7E004E64A-R193-01","status":"NotRun"},{"requirement":"REQ-3660960CB8A7E004E64A-R195-01","test":"TEST-3660960CB8A7E004E64A-R195-01","status":"NotRun"},{"requirement":"REQ-3660960CB8A7E004E64A-R196-01","test":"TEST-3660960CB8A7E004E64A-R196-01","status":"NotRun"},{"requirement":"REQ-3660960CB8A7E004E64A-R234-01","test":"TEST-3660960CB8A7E004E64A-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Graph path kind, topology evidence and visibility rules"}
 r195_review: {"disposition":"Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification","remaining_gate":"Explicit approval of exact MODEL-GRAPH1-path-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
 approved_design_scopes: ["MODEL-GRAPH1-path-pure: D4 scoped; runtime NotRun"]
@@ -305,3 +305,9 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R234 isolated pure Model source candidate
+
+**REQ-3660960CB8A7E004E64A-R234-01.** Validate explicit exact edge sequence and incidence with charged path-local node membership; refuse repeated nodes, preserve exact node and edge sequence. Resource custody stays original through existing Core reexports; no direct Numeric/Resource, live provider, public data release or new default feature. Candidate root/manifest changes are isolated verification evidence, not active source handoff. Earlier scope exclusions remain unchanged.
+
+**TEST-3660960CB8A7E004E64A-R234-01 (NotRun in documentary register; separate actual external host fixture evidence).** Actual A e1 B e3 D qualifies, incompatible edge incidence and self-cycle refuse. External host supplies exact owner Resource and typed value constructors without adding Model dev/normal dependency. Private unit child attachment remains separately held where its owner fixture cannot be supplied within the selected unchanged graph.

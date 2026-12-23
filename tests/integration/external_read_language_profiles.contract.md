@@ -3,8 +3,8 @@ document_id: "SDB-DOC-AFF01EEB6001C6B3AE08"
 title: "Contract: tests/integration/external_read_language_profiles.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 198
+revision: 7
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/external_read_language_profiles.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-AFF01EEB6001C6B3AE08-R153-01","REQ-AFF01EEB6001C6B3AE08-R153-02","REQ-AFF01EEB6001C6B3AE08-R193-01","REQ-AFF01EEB6001C6B3AE08-R197-01","REQ-AFF01EEB6001C6B3AE08-R198-01"]
-test_ids: ["TEST-AFF01EEB6001C6B3AE08-440AC05233","TEST-AFF01EEB6001C6B3AE08-9A4EC0A2BE","TEST-AFF01EEB6001C6B3AE08-E92D4DB7BD","TEST-AFF01EEB6001C6B3AE08-R153-01","TEST-AFF01EEB6001C6B3AE08-R153-02","TEST-AFF01EEB6001C6B3AE08-R193-01","TEST-AFF01EEB6001C6B3AE08-R197-01","TEST-AFF01EEB6001C6B3AE08-R198-01"]
+requirement_ids: ["REQ-AFF01EEB6001C6B3AE08-R153-01","REQ-AFF01EEB6001C6B3AE08-R153-02","REQ-AFF01EEB6001C6B3AE08-R193-01","REQ-AFF01EEB6001C6B3AE08-R197-01","REQ-AFF01EEB6001C6B3AE08-R198-01","REQ-AFF01EEB6001C6B3AE08-R237-01"]
+test_ids: ["TEST-AFF01EEB6001C6B3AE08-440AC05233","TEST-AFF01EEB6001C6B3AE08-9A4EC0A2BE","TEST-AFF01EEB6001C6B3AE08-E92D4DB7BD","TEST-AFF01EEB6001C6B3AE08-R153-01","TEST-AFF01EEB6001C6B3AE08-R153-02","TEST-AFF01EEB6001C6B3AE08-R193-01","TEST-AFF01EEB6001C6B3AE08-R197-01","TEST-AFF01EEB6001C6B3AE08-R198-01","TEST-AFF01EEB6001C6B3AE08-R237-01"]
 referenced_requirement_ids: ["P055","P056","P057"]
 prior_document_sha256: "1148142537df30c06640499d5afe895ccecf7fe1f58432cf0a7a81f7da10024d"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "ef7a7d2326125db5925882828f3a92953678f0b2e54ffecde61048dc9d1668f3"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-AFF01EEB6001C6B3AE08-E92D4DB7BD"],"verification":["TEST-AFF01EEB6001C6B3AE08-E92D4DB7BD"]}}
-paired_requirement_tests: [{"requirement":"REQ-AFF01EEB6001C6B3AE08-R153-01","test":"TEST-AFF01EEB6001C6B3AE08-R153-01","status":"NotRun"},{"requirement":"REQ-AFF01EEB6001C6B3AE08-R153-02","test":"TEST-AFF01EEB6001C6B3AE08-R153-02","status":"NotRun"},{"requirement":"REQ-AFF01EEB6001C6B3AE08-R193-01","test":"TEST-AFF01EEB6001C6B3AE08-R193-01","status":"NotRun"},{"requirement":"REQ-AFF01EEB6001C6B3AE08-R197-01","test":"TEST-AFF01EEB6001C6B3AE08-R197-01","status":"NotRun"},{"requirement":"REQ-AFF01EEB6001C6B3AE08-R198-01","test":"TEST-AFF01EEB6001C6B3AE08-R198-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-AFF01EEB6001C6B3AE08-R153-01","test":"TEST-AFF01EEB6001C6B3AE08-R153-01","status":"NotRun"},{"requirement":"REQ-AFF01EEB6001C6B3AE08-R153-02","test":"TEST-AFF01EEB6001C6B3AE08-R153-02","status":"NotRun"},{"requirement":"REQ-AFF01EEB6001C6B3AE08-R193-01","test":"TEST-AFF01EEB6001C6B3AE08-R193-01","status":"NotRun"},{"requirement":"REQ-AFF01EEB6001C6B3AE08-R197-01","test":"TEST-AFF01EEB6001C6B3AE08-R197-01","status":"NotRun"},{"requirement":"REQ-AFF01EEB6001C6B3AE08-R198-01","test":"TEST-AFF01EEB6001C6B3AE08-R198-01","status":"NotRun"},{"requirement":"REQ-AFF01EEB6001C6B3AE08-R237-01","test":"TEST-AFF01EEB6001C6B3AE08-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Independent P055 GraphQL, P056 SPARQL and P057 Cypher selected grammars and read authority."}
 r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of the explicit external SQL0-Q0 read compatibility branch using already approved exact SQL0 owner path; P055 GraphQL, P056 SPARQL and P057 Cypher remaining actual frontends/graph providers and neutral lowering not selected or qualified."}
 approved_design_scopes: ["EXTERNAL-READ-SQL0-VERIFY: D4 scoped; runtime NotRun"]
@@ -259,3 +259,12 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Selected owner-scoped implementation
+
+Actual authorized SQL0-Q0 and equivalent direct Q0 on one original Read with exact independent row (2,9007199254740993), authorized absent row empty, prior explicit distinct committed input rows. Denied total projection remains Denied for present or absent key, wrong relation refused, order/limit/star refused before dispatch, trailing statement exact syntax refusal, foreign language source refuses selected SQL parser without fallback. Core releases exact typed rows, no separate empty-result descriptor carrier in this selected Q0 profile. Tests do not claim other external language adapters, independently observed call count, or wire metadata protocol.
+
+**REQ-AFF01EEB6001C6B3AE08-R237-01.** Preserve the exact approved scope, ownership and fail-closed selector.
+
+**TEST-AFF01EEB6001C6B3AE08-R237-01 (NotRun contract register; verifies REQ-AFF01EEB6001C6B3AE08-R237-01).** Reproduce the actual scoped positive and negative observations listed above; record separately collected local evidence without production or hosted readiness claims.

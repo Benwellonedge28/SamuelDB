@@ -15,6 +15,7 @@ path = "src/lib.rs"
 
 [features]
 default = []
+res0-rank = []
 d1c-id1 = ["dep:samueldb-error", "samueldb-error/d1c-id1"]
 g1-v = ["dep:samueldb-error", "samueldb-error/g1-v"]
 

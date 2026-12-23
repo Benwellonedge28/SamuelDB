@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F12E29F7C503CBB1C107"
 title: "Rust contract: crates/samueldb-client/src/pool.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-client/src/pool.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/client.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F12E29F7C503CBB1C107-813FFB0E44","REQ-F12E29F7C503CBB1C107-6D2BA34116","REQ-F12E29F7C503CBB1C107-R152-01","REQ-F12E29F7C503CBB1C107-R152-02","REQ-F12E29F7C503CBB1C107-R193-01","REQ-F12E29F7C503CBB1C107-R195-01","REQ-F12E29F7C503CBB1C107-R196-01"]
-test_ids: ["TEST-F12E29F7C503CBB1C107-A2E94225D0","TEST-F12E29F7C503CBB1C107-FEAEA5B23F","TEST-F12E29F7C503CBB1C107-765BC025D7","TEST-F12E29F7C503CBB1C107-R152-01","TEST-F12E29F7C503CBB1C107-R152-02","TEST-F12E29F7C503CBB1C107-R193-01","TEST-F12E29F7C503CBB1C107-R195-01","TEST-F12E29F7C503CBB1C107-R196-01"]
+requirement_ids: ["REQ-F12E29F7C503CBB1C107-813FFB0E44","REQ-F12E29F7C503CBB1C107-6D2BA34116","REQ-F12E29F7C503CBB1C107-R152-01","REQ-F12E29F7C503CBB1C107-R152-02","REQ-F12E29F7C503CBB1C107-R193-01","REQ-F12E29F7C503CBB1C107-R195-01","REQ-F12E29F7C503CBB1C107-R196-01","REQ-F12E29F7C503CBB1C107-R235-01"]
+test_ids: ["TEST-F12E29F7C503CBB1C107-A2E94225D0","TEST-F12E29F7C503CBB1C107-FEAEA5B23F","TEST-F12E29F7C503CBB1C107-765BC025D7","TEST-F12E29F7C503CBB1C107-R152-01","TEST-F12E29F7C503CBB1C107-R152-02","TEST-F12E29F7C503CBB1C107-R193-01","TEST-F12E29F7C503CBB1C107-R195-01","TEST-F12E29F7C503CBB1C107-R196-01","TEST-F12E29F7C503CBB1C107-R235-01"]
 referenced_requirement_ids: ["F24","F25","F54"]
 prior_document_sha256: "0cf099c648528edd23b8f23cf629d341c8698d159737b45ec83c3a8a740f0a61"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "e25b09e80cfac3617bdb23e42207d5fde81c596c8830c63808fd87ab29c4f264"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-F12E29F7C503CBB1C107-813FFB0E44","REQ-F12E29F7C503CBB1C107-6D2BA34116"],"dependency":["TEST-F12E29F7C503CBB1C107-765BC025D7"],"verification":["TEST-F12E29F7C503CBB1C107-765BC025D7"]}}
-paired_requirement_tests: [{"requirement":"REQ-F12E29F7C503CBB1C107-R152-01","test":"TEST-F12E29F7C503CBB1C107-R152-01","status":"NotRun"},{"requirement":"REQ-F12E29F7C503CBB1C107-R152-02","test":"TEST-F12E29F7C503CBB1C107-R152-02","status":"NotRun"},{"requirement":"REQ-F12E29F7C503CBB1C107-R193-01","test":"TEST-F12E29F7C503CBB1C107-R193-01","status":"NotRun"},{"requirement":"REQ-F12E29F7C503CBB1C107-R195-01","test":"TEST-F12E29F7C503CBB1C107-R195-01","status":"NotRun"},{"requirement":"REQ-F12E29F7C503CBB1C107-R196-01","test":"TEST-F12E29F7C503CBB1C107-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F12E29F7C503CBB1C107-R152-01","test":"TEST-F12E29F7C503CBB1C107-R152-01","status":"NotRun"},{"requirement":"REQ-F12E29F7C503CBB1C107-R152-02","test":"TEST-F12E29F7C503CBB1C107-R152-02","status":"NotRun"},{"requirement":"REQ-F12E29F7C503CBB1C107-R193-01","test":"TEST-F12E29F7C503CBB1C107-R193-01","status":"NotRun"},{"requirement":"REQ-F12E29F7C503CBB1C107-R195-01","test":"TEST-F12E29F7C503CBB1C107-R195-01","status":"NotRun"},{"requirement":"REQ-F12E29F7C503CBB1C107-R196-01","test":"TEST-F12E29F7C503CBB1C107-R196-01","status":"NotRun"},{"requirement":"REQ-F12E29F7C503CBB1C107-R235-01","test":"TEST-F12E29F7C503CBB1C107-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Actual lease implementation, bounded pool policy, transport-drain evidence and authority context types remain open."}
 r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 approved_design_scopes: ["CLIENT-EXCHANGE0: D4 scoped; runtime NotRun"]
@@ -270,3 +270,10 @@ Controlling design references: [client.md](../../../docs/implementation/crates/c
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 local fixture source and selected workspace candidate
+
+REQ-F12E29F7C503CBB1C107-R235-01: Exact lease and generation before return; pending or unconfirmed drain quarantine, no pending + exact drain allows idle; no original decision manufactured.
+
+TEST-F12E29F7C503CBB1C107-R235-01: CE0-03 wrong generation, quarantine, late exact clean drain. Separate exact actual local build/graph/test register; no hosted CI, live network, public authority or deployment evidence.

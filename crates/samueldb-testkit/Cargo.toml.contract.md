@@ -3,8 +3,8 @@ document_id: "SDB-DOC-574281A18BC743CD3710"
 title: "Build contract: crates/samueldb-testkit/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 162
+revision: 7
+package_revision: 238
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-testkit/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "owner crate"
 dependencies: ["core","platform","resource","storage-memory","types","numeric","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-574281A18BC743CD3710-074848E0F6","REQ-574281A18BC743CD3710-2649C12C29","REQ-574281A18BC743CD3710-39988937F7","REQ-574281A18BC743CD3710-BBFC16FDE3","REQ-574281A18BC743CD3710-8BDBFFB283","REQ-574281A18BC743CD3710-5831A23246","REQ-574281A18BC743CD3710-FA19F47C71","REQ-574281A18BC743CD3710-R154-01","REQ-574281A18BC743CD3710-R154-02","REQ-574281A18BC743CD3710-R160-01","REQ-574281A18BC743CD3710-R162-01"]
-test_ids: ["TEST-574281A18BC743CD3710-9A8163E88B","TEST-574281A18BC743CD3710-R154-01","TEST-574281A18BC743CD3710-R154-02","TEST-574281A18BC743CD3710-R160-01","TEST-574281A18BC743CD3710-R162-01"]
+requirement_ids: ["REQ-574281A18BC743CD3710-074848E0F6","REQ-574281A18BC743CD3710-2649C12C29","REQ-574281A18BC743CD3710-39988937F7","REQ-574281A18BC743CD3710-BBFC16FDE3","REQ-574281A18BC743CD3710-8BDBFFB283","REQ-574281A18BC743CD3710-5831A23246","REQ-574281A18BC743CD3710-FA19F47C71","REQ-574281A18BC743CD3710-R154-01","REQ-574281A18BC743CD3710-R154-02","REQ-574281A18BC743CD3710-R160-01","REQ-574281A18BC743CD3710-R162-01","REQ-574281A18BC743CD3710-R238-01"]
+test_ids: ["TEST-574281A18BC743CD3710-9A8163E88B","TEST-574281A18BC743CD3710-R154-01","TEST-574281A18BC743CD3710-R154-02","TEST-574281A18BC743CD3710-R160-01","TEST-574281A18BC743CD3710-R162-01","TEST-574281A18BC743CD3710-R238-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "6872a4ca7d55f57e620bea154e61f9ba97bbcf2588eed5b295ed573cbe50cef4"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "d3787746c9190e8e1e8e610040aca31f76b8428d01c47bc042d2f8d37c0cbe48"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-574281A18BC743CD3710-074848E0F6","REQ-574281A18BC743CD3710-2649C12C29"],"requirements":["REQ-574281A18BC743CD3710-39988937F7","REQ-574281A18BC743CD3710-BBFC16FDE3"],"dependency":["REQ-574281A18BC743CD3710-074848E0F6","REQ-574281A18BC743CD3710-2649C12C29"],"failure":["REQ-574281A18BC743CD3710-5831A23246","REQ-574281A18BC743CD3710-FA19F47C71"],"verification":["TEST-574281A18BC743CD3710-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-574281A18BC743CD3710-R154-01","test":"TEST-574281A18BC743CD3710-R154-01","status":"NotRun"},{"requirement":"REQ-574281A18BC743CD3710-R154-02","test":"TEST-574281A18BC743CD3710-R154-02","status":"NotRun"},{"requirement":"REQ-574281A18BC743CD3710-R160-01","test":"TEST-574281A18BC743CD3710-R160-01","status":"NotRun"},{"requirement":"REQ-574281A18BC743CD3710-R162-01","test":"TEST-574281A18BC743CD3710-R162-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-574281A18BC743CD3710-R154-01","test":"TEST-574281A18BC743CD3710-R154-01","status":"NotRun"},{"requirement":"REQ-574281A18BC743CD3710-R154-02","test":"TEST-574281A18BC743CD3710-R154-02","status":"NotRun"},{"requirement":"REQ-574281A18BC743CD3710-R160-01","test":"TEST-574281A18BC743CD3710-R160-01","status":"NotRun"},{"requirement":"REQ-574281A18BC743CD3710-R162-01","test":"TEST-574281A18BC743CD3710-R162-01","status":"NotRun"},{"requirement":"REQ-574281A18BC743CD3710-R238-01","test":"TEST-574281A18BC743CD3710-R238-01","status":"NotRun"}]
 ---
 
 # Ownership
@@ -220,3 +220,17 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **TEST-574281A18BC743CD3710-R162-01 (NotRun; verifies REQ-574281A18BC743CD3710-R162-01).** Proposed NotRun: Feed matching row counts but missing allocation entry in fixture; independent expected evidence refuses qualification. Add an unselected archive-format or migration dependency and reject altered graph.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 238 — Proposed private D1C verification fixture (pending grouped approval)
+
+Proposed pending grouped owner approval: default-off d1c-recovery-fixture with exact R160 six first-party edges Core, Platform, Resource, Types, Numeric, Error all d1c-id1, no StorageMemory. Only lib/recovery selected; prior ten-role broad D1C testkit closure remains unqualified; owner-only G1V selection unchanged. No public provider or runtime host edge.
+
+**REQ-574281A18BC743CD3710-R238-01.** Preserve the exact scoped independent fixture and withheld public authority; no approval follows from tested draft.
+
+**TEST-574281A18BC743CD3710-R238-01 (NotRun contractual register; verifies REQ-574281A18BC743CD3710-R238-01).** Reproduce the named selected actual owner/private observations and independent negative cases; separately record local draft tests. No production or hosted readiness follows.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.

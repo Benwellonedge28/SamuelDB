@@ -287,3 +287,17 @@ This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-
 **REQ-D37FBCC788F7CB96E063-R229-01.** NativeFence retains exact last possible original submission coordinates independently of last successful barrier, clearing last-possible on known no-submission after checked disposal only. It records last possible before synchronous possible submission. Provider uncertainty disposal irrevocably fences same original closed fixture root, invalidates positive latest barrier authority and retains pending original information rather than treating unknown as absence. No retry or successor authority.
 
 **TEST-D37FBCC788F7CB96E063-R229-01 (NotRun in design; verifies REQ-D37FBCC788F7CB96E063-R229-01).** Actual selected Native fixture invokes uncertainty fence after real append and original file barrier, denies repeated active/read/another sequence and re-acquire; prior native genesis/retirement profiles unchanged. Actual execution evidence is separate.
+
+
+## Rev231 — exact live read-side confirmed prefix
+
+**REQ-D37FBCC788F7CB96E063-R231-01.** The retained private native fence stores an inert complete WAL-object digest from the exact original successful written-prefix comparison, only after actual original file barrier and current original reinspection. It MUST clear this digest before possible subsequent submission and uncertainty fencing; a repeat original comparison MUST NOT replace it with different bytes. This witness has no logical status, carries no new allocation, and MUST NOT survive root/fence retirement or actual namespace failure as positive evidence.
+
+**TEST-D37FBCC788F7CB96E063-R231-01 (NotRun in design; verifies REQ-D37FBCC788F7CB96E063-R231-01).** Actual retained-root readback after an original append compares original digest and exact extent; same-length replacement bytes cannot refresh the prior digest. Prior fixture uncertainty controls remain. Actual execution evidence is recorded separately.
+
+
+## Rev232 — original-confirmed physical retirement
+
+**REQ-D37FBCC788F7CB96E063-R232-01.** For the exact never-submitted original cell, only the 64-byte actual original header may be structurally retired. Once any native append sequence is used, retirement requires the retained original successful barrier coordinates, matching last possible original sequence, exact currently retained media/physical object/witness/extent and complete prior verified WAL-object digest, plus current original genesis anchor. A caller-supplied complete framing or recomputed digest after possible byte substitution is insufficient. Accepting the original handle irreversibly closes admission before remaining fallible validation. Clear active capability and positive digest on every consumed outcome. A failure fences the original physical root instead of producing false positive retirement; no semantic End or successor publication follows.
+
+**TEST-D37FBCC788F7CB96E063-R232-01 (NotRun in design; verifies REQ-D37FBCC788F7CB96E063-R232-01).** Actual closed native fixture retires exact original confirmed append; rejects substituted same-length physically valid frame (CRC recomputed), barrier without original full written-prefix check, external never-submitted extension and newly occupied original absent parity. Every failure consumes local append cell and prevents same-root reacquisition; original bytes and CURRENT remain unmodified by retirement. Actual execution evidence is separate.

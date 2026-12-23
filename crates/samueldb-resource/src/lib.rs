@@ -59,3 +59,10 @@ fn overflow() -> samueldb_error::G1vError {
 pub use backpressure::admit_durable_reservation;
 #[cfg(feature = "d1c-id1")]
 pub use reservation::{DurableEvidenceHold, PreparedDurableReservation};
+
+#[cfg(all(feature = "res0-rank", any(feature = "g1-v", feature = "d1c-id1")))]
+compile_error!("select exactly one private owner cell");
+
+#[cfg(feature = "res0-rank")]
+#[allow(dead_code)]
+mod priority;

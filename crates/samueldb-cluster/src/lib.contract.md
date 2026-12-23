@@ -302,3 +302,15 @@ Controlling design references: [cluster.md](../../../docs/implementation/crates/
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev234 — isolated registered Cluster reference
+
+**REQ-EAD2A9C44A2EBF5EF3BB-R234-01.** Independent default-off selected Cluster pure reference cells, union refusal, no live membership/placement authority. Exact Resource/Error graph only. Checked Resource work and stop before observations, no allocation or actual authority.
+
+**TEST-EAD2A9C44A2EBF5EF3BB-R234-01 (NotRun in design; verifies REQ-EAD2A9C44A2EBF5EF3BB-R234-01).** Selected isolated fixture positive and negative work/identity controls; actual local execution evidence separately recorded. No hosted/runtime/consensus qualification.
+
+
+## Revision 237 — Selected local implementation evidence
+
+Under exact joint-count0-reference test-only compilation attach existing registered ../../../tests/fault/network_partition.rs; no ordinary source or dependency change. Actual 3 selected tests and strict Clippy pass.

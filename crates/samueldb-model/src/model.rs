@@ -446,11 +446,36 @@ impl<'a> DurableHistoricalRow<'_, 'a> {
     pub fn position(&self) -> u64 {
         self.0.position
     }
+    pub fn key(&self) -> &Value<'a> {
+        &self.0.key
+    }
     pub fn old_position(&self) -> Option<u64> {
         self.0.old
     }
     pub fn row(&self) -> Option<&DurablePrivateRow<'a>> {
         self.0.row.as_ref()
+    }
+}
+
+/// A bounded ordered private selection of actual live versions at one cut.
+/// All borrowed rows remain tied to the exact owner history and operation.
+/// This is not a public result, a pin or an opaque authenticated cursor.
+#[cfg(feature = "d1c-id1")]
+pub struct DurablePrivateRange<'v, 'a> {
+    rows: ChargedBuffer<'a, Vec<DurableHistoricalRow<'v, 'a>>>,
+    has_more: bool,
+}
+#[cfg(feature = "d1c-id1")]
+impl<'v, 'a> DurablePrivateRange<'v, 'a> {
+    pub fn rows(&self) -> &[DurableHistoricalRow<'v, 'a>] {
+        self.rows.as_slice()
+    }
+    pub const fn has_more(&self) -> bool {
+        self.has_more
+    }
+    /// Settle the outer borrowed-reference buffer; row backing stays Model-owned.
+    pub fn release_checked(self) -> Result<()> {
+        self.rows.release_checked()
     }
 }
 
@@ -464,6 +489,8 @@ pub struct DurableModelHistory<'h, 'a> {
     catalog: samueldb_catalog::DurableCatalogCandidate<'h, 'a>,
     base: u64,
     frontier: u64,
+    // Negative-only local fence: uncertain custody can never reopen this candidate.
+    unresolved: bool,
     rows: ChargedBuffer<'a, Vec<DurablePrivateVersion<'a>>>,
 }
 /// Prepaid private row append, borrowing the exact history and current attempt.
@@ -485,6 +512,10 @@ impl<'a> DurableRowAppend<'_, '_, '_, 'a> {
     /// Only private installation with a prepaid slot. There was no physical
     /// submission; on a refusal return the exact error and settle custody.
     pub fn install_private(self) -> Result<()> {
+        if self.root.unresolved {
+            self.entry.release_checked()?;
+            return Err(crate::denied());
+        }
         if let Err(e) = self.attempt.validate_current() {
             self.entry.release_checked()?;
             return Err(e);
@@ -641,6 +672,7 @@ impl<'h, 'a> DurableModelHistory<'h, 'a> {
                 catalog,
                 base,
                 frontier: base,
+                unresolved: false,
                 rows,
             }),
             Err(e) => Err((e, catalog)),
@@ -654,22 +686,37 @@ impl<'h, 'a> DurableModelHistory<'h, 'a> {
         attempt: &samueldb_core::context::DurableAttempt<'_, 'a>,
         g: &RequestGrant<'a>,
     ) -> Result<()> {
+        if self.unresolved {
+            return Err(crate::denied());
+        }
         self.catalog.validate_private(attempt, g)?;
         if !self.rows.same_ledger(g) {
             return Err(crate::denied());
         }
         Ok(())
     }
+    fn check_cancel(cancel: Option<&core::sync::atomic::AtomicBool>) -> Result<()> {
+        if cancel.is_some_and(|c| c.load(core::sync::atomic::Ordering::Acquire)) {
+            return Err(samueldb_error::G1vError::refusal(
+                samueldb_error::ErrorCode::Cancelled,
+                samueldb_error::OperationPhase::Validation,
+            ));
+        }
+        Ok(())
+    }
     fn key_domain(
         shape: &samueldb_catalog::DurablePreparedShape<'_>,
         g: &mut RequestGrant<'a>,
+        cancel: Option<&core::sync::atomic::AtomicBool>,
     ) -> Result<DeclaredType> {
+        Self::check_cancel(cancel)?;
         use samueldb_catalog::DurablePreparedShape;
         match shape {
             DurablePreparedShape::Kv { key, .. } => Ok(*key),
             DurablePreparedShape::Relation(fields) => {
                 let mut primary = None;
                 for field in fields.as_slice() {
+                    Self::check_cancel(cancel)?;
                     g.consume_work(1)?;
                     let spec = field.spec();
                     if spec.primary() {
@@ -679,6 +726,7 @@ impl<'h, 'a> DurableModelHistory<'h, 'a> {
                         primary = Some(spec.declared());
                     }
                 }
+                Self::check_cancel(cancel)?;
                 primary.ok_or_else(crate::invalid)
             }
         }
@@ -690,20 +738,26 @@ impl<'h, 'a> DurableModelHistory<'h, 'a> {
         id: [u8; 16],
         key: &Value<'a>,
         g: &mut RequestGrant<'a>,
+        cancel: Option<&core::sync::atomic::AtomicBool>,
     ) -> Result<Option<&'v DurablePrivateVersion<'a>>> {
         use samueldb_types::compare_retained_durable_key;
-        let mut found = None;
-        for entry in self.rows.as_slice() {
+        // Atomic private installs append in increasing position order, and
+        // each batch forbids duplicate object+key. First reverse match is the
+        // exact latest member; no older key comparison or allocation needed.
+        for entry in self.rows.as_slice().iter().rev() {
+            Self::check_cancel(cancel)?;
             descriptor.revalidate(g)?;
             g.consume_work(1)?;
             if entry.object == id
                 && entry.position <= cut
                 && compare_retained_durable_key(descriptor, &entry.key, key, g)? == Ordering::Equal
             {
-                found = Some(entry);
+                Self::check_cancel(cancel)?;
+                return Ok(Some(entry));
             }
         }
-        Ok(found)
+        Self::check_cancel(cancel)?;
+        Ok(None)
     }
     /// Read an exact historical version (including its tombstone, if any).
     /// No stale/future/foreign cut or object proof is inferred from numbers.
@@ -716,27 +770,237 @@ impl<'h, 'a> DurableModelHistory<'h, 'a> {
         key: &Value<'a>,
         g: &mut RequestGrant<'a>,
     ) -> Result<Option<DurableHistoricalRow<'v, 'a>>> {
+        self.candidate_at_checked(attempt, cut, id, key, g, None)
+    }
+    /// Cancellable private exact point lookup. The selected descriptor and
+    /// retained key walk both check cancellation. Not public result release.
+    pub fn candidate_at_with_cancel<'v>(
+        &'v self,
+        attempt: &'v samueldb_core::context::DurableAttempt<'_, 'a>,
+        cut: u64,
+        id: [u8; 16],
+        key: &Value<'a>,
+        g: &mut RequestGrant<'a>,
+        cancel: &core::sync::atomic::AtomicBool,
+    ) -> Result<Option<DurableHistoricalRow<'v, 'a>>> {
+        self.candidate_at_checked(attempt, cut, id, key, g, Some(cancel))
+    }
+    fn candidate_at_checked<'v>(
+        &'v self,
+        attempt: &'v samueldb_core::context::DurableAttempt<'_, 'a>,
+        cut: u64,
+        id: [u8; 16],
+        key: &Value<'a>,
+        g: &mut RequestGrant<'a>,
+        cancel: Option<&core::sync::atomic::AtomicBool>,
+    ) -> Result<Option<DurableHistoricalRow<'v, 'a>>> {
+        Self::check_cancel(cancel)?;
         self.validate_private(attempt, g)?;
         if cut < self.base || cut > self.frontier {
             return Err(crate::denied());
         }
-        let object = self
-            .catalog
-            .candidate_at(attempt, self.base, id, g)?
-            .ok_or_else(crate::denied)?;
+        let object = match cancel {
+            Some(c) => self
+                .catalog
+                .candidate_at_with_cancel(attempt, self.base, id, g, c)?,
+            None => self.catalog.candidate_at(attempt, self.base, id, g)?,
+        }
+        .ok_or_else(crate::denied)?;
         object.validate_private(attempt, g)?;
         let kd = samueldb_types::DurableTypeDescriptor::bind(
             attempt,
-            Self::key_domain(object.shape(), g)?,
+            Self::key_domain(object.shape(), g, cancel)?,
             samueldb_types::TypeRole::Key,
         )?;
         samueldb_types::validate_durable_key(&kd, key, g)?;
         let result = self
-            .lookup_version(&kd, cut, id, key, g)?
+            .lookup_version(&kd, cut, id, key, g, cancel)?
             .map(DurableHistoricalRow);
+        Self::check_cancel(cancel)?;
         self.validate_private(attempt, g)?;
         Ok(result)
     }
+    /// Select up to the requested positive page size in exact declared key
+    /// order from one immutable owner-local cut. Lower is inclusive, upper
+    /// exclusive, and `after` strictly exclusive. `after` is a caller-checked
+    /// continuation input, not an issued or validated cursor. No allocation
+    /// sized by all historical keys and no public read authority are inferred.
+    #[allow(clippy::too_many_arguments)]
+    pub fn range_private<'v>(
+        &'v self,
+        attempt: &'v samueldb_core::context::DurableAttempt<'_, 'a>,
+        cut: u64,
+        id: [u8; 16],
+        lower: Option<&Value<'a>>,
+        upper: Option<&Value<'a>>,
+        after: Option<&Value<'a>>,
+        page_size: u64,
+        g: &mut RequestGrant<'a>,
+        cancel: &core::sync::atomic::AtomicBool,
+    ) -> Result<DurablePrivateRange<'v, 'a>> {
+        use samueldb_types::{
+            compare_durable_keys, compare_retained_durable_key, compare_retained_durable_keys,
+            validate_durable_key, DurableTypeDescriptor, TypeRole,
+        };
+        let current = |grant: &RequestGrant<'a>| -> Result<()> {
+            Self::check_cancel(Some(cancel))?;
+            self.validate_private(attempt, grant)
+        };
+        current(g)?;
+        if cut < self.base || cut > self.frontier {
+            return Err(crate::denied());
+        }
+        if page_size == 0 {
+            return Err(crate::invalid());
+        }
+        // A page need never retain more references than actual history
+        // members. This is an allocation bound, not a semantic row limit.
+        let history_count =
+            u64::try_from(self.rows.as_slice().len()).map_err(|_| crate::exhausted())?;
+        let capacity = page_size.min(history_count);
+        let page = usize::try_from(capacity).map_err(|_| crate::exhausted())?;
+        let object = self
+            .catalog
+            .candidate_at_with_cancel(attempt, self.base, id, g, cancel)?
+            .ok_or_else(crate::denied)?;
+        object.validate_private(attempt, g)?;
+        let kd = DurableTypeDescriptor::bind(
+            attempt,
+            Self::key_domain(object.shape(), g, Some(cancel))?,
+            TypeRole::Key,
+        )?;
+        for bound in [lower, upper, after].into_iter().flatten() {
+            current(g)?;
+            validate_durable_key(&kd, bound, g)?;
+        }
+        let equal_range = match (lower, upper) {
+            (Some(lo), Some(hi)) => match compare_durable_keys(&kd, lo, hi, g)? {
+                Ordering::Greater => return Err(crate::invalid()),
+                Ordering::Equal => true,
+                Ordering::Less => false,
+            },
+            _ => false,
+        };
+        if let Some(last) = after {
+            if let Some(lo) = lower {
+                if compare_durable_keys(&kd, last, lo, g)? == Ordering::Less {
+                    return Err(crate::invalid());
+                }
+            }
+            if let Some(hi) = upper {
+                if compare_durable_keys(&kd, last, hi, g)? != Ordering::Less {
+                    return Err(crate::invalid());
+                }
+            }
+        }
+        // Only the requested page can be retained; for equality no backing
+        // member is needed. Allocation is prepaid and fallible, not a limit.
+        let capacity = if equal_range { 0 } else { capacity };
+        let mut rows: ChargedBuffer<'a, Vec<DurableHistoricalRow<'v, 'a>>> =
+            g.try_retained_vector(capacity)?;
+        let mut has_more = false;
+        let result = (|| -> Result<()> {
+            if equal_range {
+                return current(g);
+            }
+            let all = self.rows.as_slice();
+            for (index, entry) in all.iter().enumerate() {
+                current(g)?;
+                g.consume_work(1)?;
+                // All positions are monotonically appended. Once past this
+                // cut no later member can contribute to this page.
+                if entry.position > cut {
+                    break;
+                }
+                if entry.object != id || entry.row.is_none() {
+                    continue;
+                }
+                if let Some(lo) = lower {
+                    if compare_retained_durable_key(&kd, &entry.key, lo, g)? == Ordering::Less {
+                        continue;
+                    }
+                }
+                if let Some(hi) = upper {
+                    if compare_retained_durable_key(&kd, &entry.key, hi, g)? != Ordering::Less {
+                        continue;
+                    }
+                }
+                if let Some(last) = after {
+                    if compare_retained_durable_key(&kd, &entry.key, last, g)? != Ordering::Greater
+                    {
+                        continue;
+                    }
+                }
+                // Latest at cut wins even for a tombstone. Later physical
+                // positions past the selected cut cannot suppress an old row.
+                let mut superseded = false;
+                for newer in &all[index + 1..] {
+                    current(g)?;
+                    g.consume_work(1)?;
+                    if newer.position > cut {
+                        break;
+                    }
+                    if newer.object == id
+                        && compare_retained_durable_keys(&kd, &entry.key, &newer.key, g)?
+                            == Ordering::Equal
+                    {
+                        superseded = true;
+                        break;
+                    }
+                }
+                if superseded {
+                    continue;
+                }
+                // Determine insertion point before any movement. Retain only
+                // the smallest P actual visible keys, recording omitted live
+                // members to prove whether the private range is exhausted.
+                let mut low = 0;
+                let mut high = rows.as_slice().len();
+                while low < high {
+                    current(g)?;
+                    g.consume_work(1)?;
+                    let mid = low + (high - low) / 2;
+                    match compare_retained_durable_keys(
+                        &kd,
+                        &entry.key,
+                        rows.as_slice()[mid].key(),
+                        g,
+                    )? {
+                        Ordering::Less => high = mid,
+                        Ordering::Equal => return Err(crate::invalid()),
+                        Ordering::Greater => low = mid + 1,
+                    }
+                }
+                let insertion = low;
+                let len = rows.as_slice().len();
+                if len == page {
+                    has_more = true;
+                    if insertion == page {
+                        continue;
+                    }
+                    let moves = u64::try_from(len - insertion).map_err(|_| crate::exhausted())?;
+                    g.consume_work(moves)?;
+                    current(g)?;
+                    rows.as_mut_slice()[page - 1] = DurableHistoricalRow(entry);
+                    rows.as_mut_slice()[insertion..].rotate_right(1);
+                } else {
+                    let moves = u64::try_from(len - insertion).map_err(|_| crate::exhausted())?;
+                    g.consume_work(moves)?;
+                    current(g)?;
+                    rows.try_push_owned(DurableHistoricalRow(entry))
+                        .map_err(|_| crate::exhausted())?;
+                    rows.as_mut_slice()[insertion..].rotate_right(1);
+                }
+            }
+            current(g)
+        })();
+        if let Err(e) = result {
+            rows.release_checked()?;
+            return Err(e);
+        }
+        Ok(DurablePrivateRange { rows, has_more })
+    }
+
     /// Current open owner and checked capacity before any candidate copying.
     fn preflight_batch(
         &self,
@@ -812,7 +1076,7 @@ impl<'h, 'a> DurableModelHistory<'h, 'a> {
                     .ok_or_else(crate::denied)?;
                 let desc = samueldb_types::DurableTypeDescriptor::bind(
                     attempt,
-                    Self::key_domain(object.shape(), g)?,
+                    Self::key_domain(object.shape(), g, None)?,
                     samueldb_types::TypeRole::Key,
                 )?;
                 for old in &mutations[..index] {
@@ -882,12 +1146,12 @@ impl<'h, 'a> DurableModelHistory<'h, 'a> {
         }
         let key_descriptor = DurableTypeDescriptor::bind(
             attempt,
-            Self::key_domain(object.shape(), g)?,
+            Self::key_domain(object.shape(), g, None)?,
             TypeRole::Key,
         )?;
         validate_durable_key(&key_descriptor, key, g)?;
         let visible = self
-            .lookup_version(&key_descriptor, self.frontier, id, key, g)?
+            .lookup_version(&key_descriptor, self.frontier, id, key, g, None)?
             .filter(|v| v.row.is_some());
         let visible_position = visible.map(|v| v.position);
         if visible_position != expected_old || (input.is_none() && visible_position.is_none()) {
@@ -968,11 +1232,11 @@ impl<'h, 'a> DurableModelHistory<'h, 'a> {
                         }
                     };
                     if let Err(owned) = retained.try_push_owned(owned) {
-                        owned.release_checked()?;
-                        while let Some(old) = retained.swap_remove_owned(0) {
-                            old.release_checked()?;
-                        }
-                        retained.release_checked()?;
+                        // Drain every initialized retained cell, including when
+                        // settlement of the refused incoming cell fails.
+                        owned
+                            .release_checked()
+                            .and(DurablePrivateRow::Relation(retained).release_checked())?;
                         return Err(crate::exhausted());
                     }
                 }
@@ -1004,6 +1268,7 @@ impl<'h, 'a> DurableModelHistory<'h, 'a> {
     }
     /// Preserve this exact pending private root after unknown owner custody.
     pub fn retain_unresolved(&mut self) {
+        self.unresolved = true;
         self.catalog.retain_unresolved();
         for entry in self.rows.as_mut_slice() {
             entry.retain_unresolved();

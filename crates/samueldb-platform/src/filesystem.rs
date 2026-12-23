@@ -336,6 +336,639 @@ impl<'p> FixtureRoot<'p> {
         })
     }
 }
+/// Selected process verification only. The parent is exclusively created by
+/// this constructor, never bound to an arbitrary pre-existing database path.
+/// The only capturable child is its fixed private "store" fixture directory.
+#[cfg(feature = "d1c-process-crash-verify")]
+pub struct DisposableReadParent<'p> {
+    path: &'p Path,
+    directory: File,
+    id: FileId,
+    uid: u32,
+    scope: FixtureScope,
+}
+#[cfg(feature = "d1c-process-crash-verify")]
+fn private_dir(
+    path: &Path,
+    expected: Option<FileId>,
+    uid: u32,
+    dev: u64,
+) -> Result<(File, FileId)> {
+    let m = fs::symlink_metadata(path).map_err(io)?;
+    let id = FileId::from(&m);
+    if !m.file_type().is_dir()
+        || m.uid() != uid
+        || id.dev != dev
+        || m.mode() & 0o777 != 0o700
+        || expected.is_some_and(|old| old != id)
+    {
+        return Err(denied());
+    }
+    let file = check_dir(path, id)?;
+    let actual = file.metadata().map_err(io)?;
+    if actual.uid() != uid || actual.mode() & 0o777 != 0o700 {
+        return Err(denied());
+    }
+    Ok((file, id))
+}
+#[cfg(feature = "d1c-process-crash-verify")]
+fn private_anchor(
+    path: &Path,
+    expected: Option<FileId>,
+    uid: u32,
+    dev: u64,
+) -> Result<(File, FileId)> {
+    let (file, id) = checked_file(path, false)?;
+    let m = file.metadata().map_err(io)?;
+    if id.dev != dev
+        || m.uid() != uid
+        || m.mode() & 0o777 != 0o600
+        || expected.is_some_and(|old| old != id)
+    {
+        return Err(denied());
+    }
+    Ok((file, id))
+}
+#[cfg(feature = "d1c-process-crash-verify")]
+impl<'p> DisposableReadParent<'p> {
+    pub fn create(path: &'p Path, scope: FixtureScope, g: &mut RequestGrant<'_>) -> Result<Self> {
+        scope.validate()?;
+        if !path.is_absolute()
+            || path.components().any(|c| {
+                matches!(
+                    c,
+                    std::path::Component::ParentDir | std::path::Component::CurDir
+                )
+            })
+        {
+            return Err(denied());
+        }
+        let parent = path.parent().ok_or_else(denied)?;
+        let m = fs::symlink_metadata(parent).map_err(io)?;
+        if !m.file_type().is_dir() {
+            return Err(denied());
+        }
+        let parent_id = FileId::from(&m);
+        let held_parent = check_dir(parent, parent_id)?;
+        g.consume_work(units(path.as_os_str().as_bytes().len())?)?;
+        let mut builder = DirBuilder::new();
+        builder.mode(0o700);
+        builder.create(path).map_err(io)?;
+        let created = fs::symlink_metadata(path).map_err(io)?;
+        let (directory, id) = private_dir(
+            path,
+            Some(FileId::from(&created)),
+            created.uid(),
+            parent_id.dev,
+        )?;
+        check_dir(parent, parent_id)?;
+        drop(held_parent);
+        Ok(Self {
+            path,
+            directory,
+            id,
+            uid: created.uid(),
+            scope,
+        })
+    }
+    fn validate(&self, g: &mut RequestGrant<'_>) -> Result<()> {
+        self.scope.validate()?;
+        g.consume_work(1)?;
+        let m = self.directory.metadata().map_err(io)?;
+        if FileId::from(&m) != self.id || m.uid() != self.uid || m.mode() & 0o777 != 0o700 {
+            return Err(denied());
+        }
+        private_dir(self.path, Some(self.id), self.uid, self.id.dev)?;
+        Ok(())
+    }
+    /// Capture actual descriptor identities while the original cooperative
+    /// writer holds its exclusive anchor lock. A free/shared-only anchor
+    /// refuses capture, as does any pre-existing parent adoption.
+    pub fn capture_live<'r>(
+        &'r self,
+        g: &mut RequestGrant<'_>,
+    ) -> Result<CapturedFixtureRead<'r, 'p>> {
+        self.validate(g)?;
+        let captured = path_call(self.path, Parent::Root, Some("store"), g, |root, g| {
+            let (root_file, root_id) = private_dir(root, None, self.uid, self.id.dev)?;
+            let mut read_dir = |role| {
+                path_call(root, role, None, g, |p, _| {
+                    private_dir(p, None, self.uid, self.id.dev)
+                })
+            };
+            let (manifests, man_id) = read_dir(Parent::Manifests)?;
+            let (data, data_id) = read_dir(Parent::Data)?;
+            let (wal, wal_id) = read_dir(Parent::Wal)?;
+            let (anchor, anchor_id) = path_call(root, Parent::Root, Some("lock"), g, |p, _| {
+                private_anchor(p, None, self.uid, self.id.dev)
+            })?;
+            match anchor.try_lock_shared() {
+                Err(TryLockError::WouldBlock) => {}
+                Err(TryLockError::Error(e)) => return Err(io(e)),
+                Ok(()) => return Err(denied()),
+            };
+            Ok(CapturedFixtureRead {
+                parent: self,
+                directories: [root_file, manifests, data, wal],
+                ids: [root_id, man_id, data_id, wal_id],
+                anchor,
+                anchor_id,
+            })
+        })?;
+        captured.validate(g)?;
+        Ok(captured)
+    }
+}
+/// Move-only original read-only descriptors captured during the known writer
+/// lifetime. This is not a RootWitness or a root adoption capability.
+#[cfg(feature = "d1c-process-crash-verify")]
+pub struct CapturedFixtureRead<'r, 'p> {
+    parent: &'r DisposableReadParent<'p>,
+    directories: [File; 4],
+    ids: [FileId; 4],
+    anchor: File,
+    anchor_id: FileId,
+}
+#[cfg(feature = "d1c-process-crash-verify")]
+impl<'r, 'p> CapturedFixtureRead<'r, 'p> {
+    fn validate(&self, g: &mut RequestGrant<'_>) -> Result<()> {
+        self.parent.validate(g)?;
+        for (directory, expected) in self.directories.iter().zip(self.ids) {
+            g.consume_work(1)?;
+            let m = directory.metadata().map_err(io)?;
+            if FileId::from(&m) != expected
+                || m.uid() != self.parent.uid
+                || m.mode() & 0o777 != 0o700
+            {
+                return Err(denied());
+            }
+        }
+        let held = self.anchor.metadata().map_err(io)?;
+        if FileId::from(&held) != self.anchor_id
+            || held.nlink() != 1
+            || held.uid() != self.parent.uid
+            || held.mode() & 0o777 != 0o600
+        {
+            return Err(denied());
+        }
+        path_call(
+            self.parent.path,
+            Parent::Root,
+            Some("store"),
+            g,
+            |root, g| {
+                private_dir(root, Some(self.ids[0]), self.parent.uid, self.parent.id.dev)?;
+                for role in [Parent::Manifests, Parent::Data, Parent::Wal] {
+                    path_call(root, role, None, g, |p, _| {
+                        private_dir(
+                            p,
+                            Some(self.ids[role.index()]),
+                            self.parent.uid,
+                            self.parent.id.dev,
+                        )
+                        .map(|_| ())
+                    })?;
+                }
+                path_call(root, Parent::Root, Some("lock"), g, |p, _| {
+                    private_anchor(p, Some(self.anchor_id), self.parent.uid, self.parent.id.dev)
+                        .map(|_| ())
+                })
+            },
+        )?;
+        self.parent.validate(g)
+    }
+    /// Obtain only a genuine shared read lock on the same captured anchor.
+    /// Busy while the former writer remains live; no exclusive/writer lock
+    /// or Fence can be constructed from these descriptors.
+    pub fn acquire_read<'c>(
+        &'c self,
+        g: &mut RequestGrant<'_>,
+    ) -> Result<FixtureReadInspection<'c, 'r, 'p>> {
+        self.validate(g)?;
+        let lock = path_call(
+            self.parent.path,
+            Parent::Root,
+            Some("store"),
+            g,
+            |root, g| {
+                path_call(root, Parent::Root, Some("lock"), g, |p, _| {
+                    let (lock, _) = private_anchor(
+                        p,
+                        Some(self.anchor_id),
+                        self.parent.uid,
+                        self.parent.id.dev,
+                    )?;
+                    match lock.try_lock_shared() {
+                        Ok(()) => Ok(lock),
+                        Err(TryLockError::WouldBlock) => {
+                            Err(err(ErrorCode::Busy, OperationPhase::Admission))
+                        }
+                        Err(TryLockError::Error(e)) => Err(io(e)),
+                    }
+                })
+            },
+        )?;
+        let inspection = FixtureReadInspection {
+            captured: self,
+            lock,
+        };
+        inspection.validate(g)?;
+        Ok(inspection)
+    }
+}
+/// Exact named original member presence/identity captured while the original
+/// writer still holds the exclusive anchor. No bytes are read at capture and
+/// the file descriptor is kept to prevent inode reuse until disposal.
+#[cfg(feature = "d1c-process-crash-verify")]
+pub struct FixtureReadTarget<'c, 'r, 'p, 'a> {
+    captured: &'c CapturedFixtureRead<'r, 'p>,
+    parent: Parent,
+    name: ByteBuffer<'a>,
+    original: Option<(File, FileId)>,
+}
+#[cfg(feature = "d1c-process-crash-verify")]
+impl FixtureReadTarget<'_, '_, '_, '_> {
+    pub fn present(&self) -> bool {
+        self.original.is_some()
+    }
+    fn name(&self) -> Result<Name<'_>> {
+        Ok(Name {
+            parent: self.parent,
+            text: core::str::from_utf8(self.name.as_slice()).map_err(|_| invalid())?,
+        })
+    }
+    pub fn release_checked(self) -> Result<()> {
+        drop(self.original);
+        self.name.into_charged().release_checked()
+    }
+}
+#[cfg(feature = "d1c-process-crash-verify")]
+impl<'r, 'p> CapturedFixtureRead<'r, 'p> {
+    pub fn capture_target<'c, 'a>(
+        &'c self,
+        name: Name<'_>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<FixtureReadTarget<'c, 'r, 'p, 'a>> {
+        self.validate(g)?;
+        let original = path_call(
+            self.parent.path,
+            Parent::Root,
+            Some("store"),
+            g,
+            |root, g| {
+                // Reconfirm live exclusive writer both before and after capturing
+                // the member identity, using a separate read-only anchor handle.
+                let busy = |g: &mut RequestGrant<'a>| {
+                    path_call(root, Parent::Root, Some("lock"), g, |p, _| {
+                        let (anchor, _) = private_anchor(
+                            p,
+                            Some(self.anchor_id),
+                            self.parent.uid,
+                            self.parent.id.dev,
+                        )?;
+                        match anchor.try_lock_shared() {
+                            Err(TryLockError::WouldBlock) => Ok(()),
+                            Err(TryLockError::Error(e)) => Err(io(e)),
+                            Ok(()) => Err(denied()),
+                        }
+                    })
+                };
+                busy(g)?;
+                let observe = |g: &mut RequestGrant<'a>| {
+                    path_call(root, name.parent, Some(name.text), g, |p, _| {
+                        match fs::symlink_metadata(p) {
+                            Err(e) if e.kind() == ErrorKind::NotFound => return Ok(None),
+                            Err(e) => return Err(io(e)),
+                            Ok(_) => {}
+                        }
+                        let (file, id) = checked_file(p, false)?;
+                        let m = file.metadata().map_err(io)?;
+                        if id.dev != self.parent.id.dev
+                            || m.uid() != self.parent.uid
+                            || m.mode() & 0o777 != 0o600
+                        {
+                            return Err(denied());
+                        }
+                        Ok(Some((file, id)))
+                    })
+                };
+                let original = observe(g)?;
+                let recheck = observe(g)?;
+                if original.as_ref().map(|(_, id)| *id) != recheck.as_ref().map(|(_, id)| *id) {
+                    return Err(denied());
+                }
+                busy(g)?;
+                Ok(original)
+            },
+        )?;
+        self.validate(g)?;
+        g.consume_work(units(name.text.len())?)?;
+        let mut retained_name = ByteBuffer::allocate(g, units(name.text.len())?, false)?;
+        if let Err(e) = retained_name.try_extend_from_slice(name.text.as_bytes()) {
+            retained_name.into_charged().release_checked()?;
+            return Err(e);
+        }
+        Ok(FixtureReadTarget {
+            captured: self,
+            parent: name.parent,
+            name: retained_name,
+            original,
+        })
+    }
+    pub fn capture_slot<'c, 'a>(
+        &'c self,
+        slot: Slot,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<FixtureReadTarget<'c, 'r, 'p, 'a>> {
+        self.capture_target(slot.name(), g)
+    }
+}
+/// Selected process-only retained shared-lock inspection. No conversion into
+/// a FixtureRoot, Fence, RootWitness, existing synchronized member, or
+/// production provider.
+#[cfg(feature = "d1c-process-crash-verify")]
+pub struct FixtureReadInspection<'c, 'r, 'p> {
+    captured: &'c CapturedFixtureRead<'r, 'p>,
+    lock: File,
+}
+/// Charged read-only member on the original captured root. Deliberately
+/// distinct from ExistingMember (which claims newly established sync).
+#[cfg(feature = "d1c-process-crash-verify")]
+pub struct FixtureReadMember<'c, 'r, 'p, 'a> {
+    captured: &'c CapturedFixtureRead<'r, 'p>,
+    parent: Parent,
+    id: FileId,
+    file: File,
+    name: ByteBuffer<'a>,
+    bytes: ByteBuffer<'a>,
+}
+#[cfg(feature = "d1c-process-crash-verify")]
+impl FixtureReadMember<'_, '_, '_, '_> {
+    pub fn bytes(&self) -> &[u8] {
+        self.bytes.as_slice()
+    }
+    pub fn release_checked(self) -> Result<()> {
+        drop(self.file);
+        self.bytes
+            .into_charged()
+            .release_checked()
+            .and(self.name.into_charged().release_checked())
+    }
+}
+#[cfg(feature = "d1c-process-crash-verify")]
+impl<'c, 'r, 'p> FixtureReadInspection<'c, 'r, 'p> {
+    /// Compare only the explicitly captured synthetic fixture provider label.
+    /// This does not certify a media/provider tuple or writable authority.
+    pub fn fixture_provider_matches(&self, expected_provider: [u8; 16]) -> bool {
+        self.captured.parent.scope.provider == expected_provider
+    }
+    fn validate(&self, g: &mut RequestGrant<'_>) -> Result<()> {
+        self.captured.validate(g)?;
+        let m = self.lock.metadata().map_err(io)?;
+        if FileId::from(&m) != self.captured.anchor_id
+            || m.nlink() != 1
+            || m.uid() != self.captured.parent.uid
+            || m.mode() & 0o777 != 0o600
+        {
+            return Err(denied());
+        }
+        Ok(())
+    }
+    fn member_path<'a, T>(
+        &self,
+        name: Name<'_>,
+        g: &mut RequestGrant<'a>,
+        f: impl FnOnce(&Path, &mut RequestGrant<'a>) -> Result<T>,
+    ) -> Result<T> {
+        path_call(
+            self.captured.parent.path,
+            Parent::Root,
+            Some("store"),
+            g,
+            |root, g| path_call(root, name.parent, Some(name.text), g, f),
+        )
+    }
+    fn member_file(&self, path: &Path) -> Result<(File, FileId)> {
+        let (file, id) = checked_file(path, false)?;
+        let m = file.metadata().map_err(io)?;
+        if id.dev != self.captured.parent.id.dev
+            || m.uid() != self.captured.parent.uid
+            || m.mode() & 0o777 != 0o600
+        {
+            return Err(denied());
+        }
+        Ok((file, id))
+    }
+    /// Inspect only the exact current named member; no discovery or sync.
+    fn read_member<'a>(
+        &self,
+        name: Name<'_>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Option<FixtureReadMember<'c, 'r, 'p, 'a>>> {
+        self.validate(g)?;
+        let result = self.member_path(name, g, |path, g| {
+            match fs::symlink_metadata(path) {
+                Err(e) if e.kind() == ErrorKind::NotFound => return Ok(None),
+                Err(e) => return Err(io(e)),
+                Ok(_) => {}
+            }
+            let (file, id) = self.member_file(path)?;
+            let length = file.metadata().map_err(io)?.len();
+            g.check_input_bytes(length)?;
+            g.consume_work(length)?;
+            let mut bytes = ByteBuffer::allocate(g, length, false)?;
+            let read = (|| {
+                for _ in 0..length {
+                    bytes.try_push(0)?;
+                }
+                let mut at = 0usize;
+                while at < bytes.len() {
+                    g.consume_work(1)?;
+                    match file.read_at(&mut bytes.as_mut_slice()[at..], units(at)?) {
+                        Ok(0) => return Err(unresolved()),
+                        Ok(n) => at = at.checked_add(n).ok_or_else(overflow)?,
+                        Err(e) if e.kind() == ErrorKind::Interrupted => {}
+                        Err(e) => return Err(io(e)),
+                    }
+                }
+                let (current, current_id) = self.member_file(path)?;
+                if current_id != id || current.metadata().map_err(io)?.len() != length {
+                    return Err(denied());
+                }
+                g.consume_work(units(name.text.len())?)?;
+                let mut retained_name = ByteBuffer::allocate(g, units(name.text.len())?, false)?;
+                if let Err(e) = retained_name.try_extend_from_slice(name.text.as_bytes()) {
+                    retained_name.into_charged().release_checked()?;
+                    return Err(e);
+                }
+                Ok(retained_name)
+            })();
+            let retained_name = match read {
+                Ok(n) => n,
+                Err(e) => {
+                    bytes.into_charged().release_checked()?;
+                    return Err(e);
+                }
+            };
+            Ok(Some(FixtureReadMember {
+                captured: self.captured,
+                parent: name.parent,
+                id,
+                file,
+                name: retained_name,
+                bytes,
+            }))
+        })?;
+        if let Err(e) = self.validate(g) {
+            if let Some(member) = result {
+                member.release_checked()?;
+            }
+            return Err(e);
+        }
+        match result {
+            Some(member) => {
+                if let Err(e) = self.recheck(&member, g) {
+                    member.release_checked()?;
+                    return Err(e);
+                }
+                Ok(Some(member))
+            }
+            None => {
+                self.recheck_absent(name, g)?;
+                Ok(None)
+            }
+        }
+    }
+    /// Read only a target identity/absence captured while the exclusive
+    /// original writer remained live. A byte-identical replacement before
+    /// first read is refused, not silently accepted as the same member.
+    pub fn read_captured<'a>(
+        &self,
+        target: &FixtureReadTarget<'c, 'r, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Option<FixtureReadMember<'c, 'r, 'p, 'a>>> {
+        self.recheck_target(target, g)?;
+        let result = self.read_member(target.name()?, g)?;
+        let matches = match (&target.original, &result) {
+            (None, None) => true,
+            (Some((_, id)), Some(m)) => *id == m.id,
+            _ => false,
+        };
+        if !matches {
+            if let Some(member) = result {
+                member.release_checked()?;
+            }
+            return Err(denied());
+        }
+        if let Err(e) = self.recheck_target(target, g) {
+            if let Some(member) = result {
+                member.release_checked()?;
+            }
+            return Err(e);
+        }
+        Ok(result)
+    }
+    pub fn recheck_target<'a>(
+        &self,
+        target: &FixtureReadTarget<'c, 'r, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.validate(g)?;
+        if !core::ptr::eq(self.captured, target.captured) || !target.name.same_ledger(g) {
+            return Err(denied());
+        }
+        let name = target.name()?;
+        if let Some((original, id)) = &target.original {
+            let original_meta = original.metadata().map_err(io)?;
+            if FileId::from(&original_meta) != *id
+                || original_meta.nlink() != 1
+                || original_meta.uid() != self.captured.parent.uid
+                || original_meta.mode() & 0o777 != 0o600
+            {
+                return Err(denied());
+            }
+            self.member_path(name, g, |p, _| {
+                let (_, current_id) = self.member_file(p)?;
+                if current_id != *id {
+                    return Err(denied());
+                }
+                Ok(())
+            })?;
+            self.validate(g)
+        } else {
+            self.recheck_absent(name, g)
+        }
+    }
+    fn recheck_absent(&self, name: Name<'_>, g: &mut RequestGrant<'_>) -> Result<()> {
+        self.validate(g)?;
+        self.member_path(name, g, |p, _| match fs::symlink_metadata(p) {
+            Err(e) if e.kind() == ErrorKind::NotFound => Ok(()),
+            _ => Err(denied()),
+        })?;
+        self.validate(g)
+    }
+    pub fn recheck<'a>(
+        &self,
+        member: &FixtureReadMember<'_, '_, '_, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.validate(g)?;
+        if !core::ptr::eq(self.captured, member.captured)
+            || !member.name.same_ledger(g)
+            || !member.bytes.same_ledger(g)
+        {
+            return Err(denied());
+        }
+        let n = units(member.bytes.len())?;
+        let original = member.file.metadata().map_err(io)?;
+        if FileId::from(&original) != member.id
+            || original.nlink() != 1
+            || original.len() != n
+            || original.uid() != self.captured.parent.uid
+            || original.mode() & 0o777 != 0o600
+        {
+            return Err(denied());
+        }
+        let text = core::str::from_utf8(member.name.as_slice()).map_err(|_| invalid())?;
+        let name = Name {
+            parent: member.parent,
+            text,
+        };
+        self.member_path(name, g, |path, g| {
+            let (file, id) = self.member_file(path)?;
+            if id != member.id || file.metadata().map_err(io)?.len() != n {
+                return Err(denied());
+            }
+            g.check_input_bytes(n)?;
+            g.consume_work(n)?;
+            let mut scratch = [0u8; 4096];
+            let mut at = 0usize;
+            while at < member.bytes.len() {
+                g.consume_work(1)?;
+                let want = (member.bytes.len() - at).min(scratch.len());
+                match file.read_at(&mut scratch[..want], units(at)?) {
+                    Ok(0) => return Err(unresolved()),
+                    Ok(n) => {
+                        let end = at.checked_add(n).ok_or_else(overflow)?;
+                        if scratch[..n] != member.bytes.as_slice()[at..end] {
+                            return Err(denied());
+                        }
+                        at = end;
+                    }
+                    Err(e) if e.kind() == ErrorKind::Interrupted => {}
+                    Err(e) => return Err(io(e)),
+                }
+            }
+            let (current, current_id) = self.member_file(path)?;
+            if current_id != member.id || current.metadata().map_err(io)?.len() != n {
+                return Err(denied());
+            }
+            Ok(())
+        })?;
+        self.validate(g)
+    }
+}
+
 fn lock(f: &File) -> Result<()> {
     match f.try_lock() {
         Ok(()) => Ok(()),
@@ -913,6 +1546,25 @@ impl Fence<'_, '_> {
     ) -> Result<AppendProgress> {
         self.append_inner(wal, offset, bytes, g, None)
     }
+    /// Explicit isolated process fixture cut on this exact original append.
+    /// Execute the same real write_at loop, stopping after a strictly positive
+    /// incomplete prefix. This can return only actual uncertainty/no-submission,
+    /// never a completed append or barrier. Not present in ordinary D1C.
+    #[cfg(feature = "d1c-process-crash-verify")]
+    pub fn append_wal_interrupted_fixture(
+        &mut self,
+        wal: &ActiveWal<'_>,
+        offset: u64,
+        bytes: &[u8],
+        prefix_bytes: usize,
+        g: &mut RequestGrant<'_>,
+    ) -> Result<AppendProgress> {
+        if prefix_bytes == 0 || prefix_bytes >= bytes.len() {
+            return Err(invalid());
+        }
+        self.append_inner(wal, offset, bytes, g, Some(prefix_bytes))
+    }
+
     fn append_inner(
         &mut self,
         wal: &ActiveWal<'_>,
@@ -1596,6 +2248,36 @@ mod tests {
         drop(fence);
         assert!(root.acquire(&mut g).is_err());
         g.release_checked().unwrap();
+    }
+    #[cfg(feature = "d1c-process-crash-verify")]
+    #[test]
+    fn selected_process_cut_rejects_invalid_prefix_before_submission() {
+        let p = TestPath::new();
+        let ledger = ResourceLedger::new(bounds());
+        let mut g = ledger.admit(Estimate::known(bounds())).unwrap();
+        let mut root = FixtureRoot::provision(&p.0, scope(), &mut g).unwrap();
+        let mut fence = root.acquire(&mut g).unwrap();
+        let name = Name::immutable(Parent::Wal, "process-cut").unwrap();
+        let wal = fence.create_active_wal(name, b"header", &mut g).unwrap();
+        for cutoff in [0, 4, 5] {
+            assert!(fence
+                .append_wal_interrupted_fixture(&wal, 6, b"abcd", cutoff, &mut g)
+                .is_err());
+            assert!(fence.owns_wal(&wal));
+            assert_eq!(fs::read(p.0.join("wal/process-cut")).unwrap(), b"header");
+        }
+        assert!(matches!(
+            fence
+                .append_wal_interrupted_fixture(&wal, 6, b"abcd", 2, &mut g)
+                .unwrap(),
+            AppendProgress::Unknown { confirmed_end: 8 }
+        ));
+        assert_eq!(fs::read(p.0.join("wal/process-cut")).unwrap(), b"headerab");
+        assert!(!fence.owns_wal(&wal));
+        drop(fence);
+        assert!(root.acquire(&mut g).is_err());
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
     }
     #[test]
     fn exact_original_prefix_and_reacquired_member_are_distinct() {

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-0CC884B91FDB82034948"
 title: "Rust contract: crates/samueldb-client/src/client.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-client/src/client.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/client.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-0CC884B91FDB82034948-9E73E878F3","REQ-0CC884B91FDB82034948-53D0C7ED15","REQ-0CC884B91FDB82034948-R154-01","REQ-0CC884B91FDB82034948-R154-02","REQ-0CC884B91FDB82034948-R193-01","REQ-0CC884B91FDB82034948-R195-01","REQ-0CC884B91FDB82034948-R196-01"]
-test_ids: ["TEST-0CC884B91FDB82034948-2B1D6194EB","TEST-0CC884B91FDB82034948-0D13250ACB","TEST-0CC884B91FDB82034948-E5D679EA71","TEST-0CC884B91FDB82034948-R154-01","TEST-0CC884B91FDB82034948-R154-02","TEST-0CC884B91FDB82034948-R193-01","TEST-0CC884B91FDB82034948-R195-01","TEST-0CC884B91FDB82034948-R196-01"]
+requirement_ids: ["REQ-0CC884B91FDB82034948-9E73E878F3","REQ-0CC884B91FDB82034948-53D0C7ED15","REQ-0CC884B91FDB82034948-R154-01","REQ-0CC884B91FDB82034948-R154-02","REQ-0CC884B91FDB82034948-R193-01","REQ-0CC884B91FDB82034948-R195-01","REQ-0CC884B91FDB82034948-R196-01","REQ-0CC884B91FDB82034948-R235-01"]
+test_ids: ["TEST-0CC884B91FDB82034948-2B1D6194EB","TEST-0CC884B91FDB82034948-0D13250ACB","TEST-0CC884B91FDB82034948-E5D679EA71","TEST-0CC884B91FDB82034948-R154-01","TEST-0CC884B91FDB82034948-R154-02","TEST-0CC884B91FDB82034948-R193-01","TEST-0CC884B91FDB82034948-R195-01","TEST-0CC884B91FDB82034948-R196-01","TEST-0CC884B91FDB82034948-R235-01"]
 referenced_requirement_ids: ["F24","F25","F54","P061","P099"]
 prior_document_sha256: "ebce9e4c55cd54e27f9cc74a94a2f71a92bb0dfbe9df0c7a25f9b48a8fb4320a"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "5e53067039a4440b48348cf4997d943809920e72685d7d876e6f3dd514e71f98"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-0CC884B91FDB82034948-9E73E878F3","REQ-0CC884B91FDB82034948-53D0C7ED15"],"dependency":["TEST-0CC884B91FDB82034948-E5D679EA71"],"verification":["TEST-0CC884B91FDB82034948-E5D679EA71"]}}
-paired_requirement_tests: [{"requirement":"REQ-0CC884B91FDB82034948-R154-01","test":"TEST-0CC884B91FDB82034948-R154-01","status":"NotRun"},{"requirement":"REQ-0CC884B91FDB82034948-R154-02","test":"TEST-0CC884B91FDB82034948-R154-02","status":"NotRun"},{"requirement":"REQ-0CC884B91FDB82034948-R193-01","test":"TEST-0CC884B91FDB82034948-R193-01","status":"NotRun"},{"requirement":"REQ-0CC884B91FDB82034948-R195-01","test":"TEST-0CC884B91FDB82034948-R195-01","status":"NotRun"},{"requirement":"REQ-0CC884B91FDB82034948-R196-01","test":"TEST-0CC884B91FDB82034948-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-0CC884B91FDB82034948-R154-01","test":"TEST-0CC884B91FDB82034948-R154-01","status":"NotRun"},{"requirement":"REQ-0CC884B91FDB82034948-R154-02","test":"TEST-0CC884B91FDB82034948-R154-02","status":"NotRun"},{"requirement":"REQ-0CC884B91FDB82034948-R193-01","test":"TEST-0CC884B91FDB82034948-R193-01","status":"NotRun"},{"requirement":"REQ-0CC884B91FDB82034948-R195-01","test":"TEST-0CC884B91FDB82034948-R195-01","status":"NotRun"},{"requirement":"REQ-0CC884B91FDB82034948-R196-01","test":"TEST-0CC884B91FDB82034948-R196-01","status":"NotRun"},{"requirement":"REQ-0CC884B91FDB82034948-R235-01","test":"TEST-0CC884B91FDB82034948-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact public route selector and local/remote supported profile closure remain open."}
 r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 approved_design_scopes: ["CLIENT-EXCHANGE0: D4 scoped; runtime NotRun"]
@@ -309,3 +309,10 @@ Controlling design references: [client.md](../../../docs/implementation/crates/c
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 local fixture source and selected workspace candidate
+
+REQ-0CC884B91FDB82034948-R235-01: Match exact explicit Direct/Remote route, profile, target scope and endpoint against permitted fixture; never network fallback.
+
+TEST-0CC884B91FDB82034948-R235-01: CE0-01 Direct vs Remote exact selection. Separate exact actual local build/graph/test register; no hosted CI, live network, public authority or deployment evidence.

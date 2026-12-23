@@ -287,3 +287,10 @@ Controlling design references: [core.md](../../../docs/implementation/crates/cor
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — approved fixture-only graph correction
+
+Actual reviewed host context and original typed vector pair API for wide Integer L2=17, exact literal score, shape/provenance mismatch and cancellation refusal; release checked owned values. No ANN or provider.
+
+The explicit owner-approved verification graph is separate from ordinary and default selections. Local execution evidence remains separate from release qualification (NotRun). No live authority, unsupported scope or new production capability.

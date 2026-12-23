@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1A30D7D2A672A1AEDF65"
 title: "Build contract: Cargo.lock"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 15
-package_revision: 224
+revision: 16
+package_revision: 235
 status: "draft"
 implementation_status: "local-scoped-candidate"
 component: "Cargo.lock"
@@ -308,3 +308,30 @@ Existing broad maturity and historical evidence remain unchanged.
 **REQ-1A30D7D2A672A1AEDF65-R224-01.** Offline lock regeneration adds only planned internal Checkpoint record and new R160 internal optional edges in WAL, Recovery, Transaction and StorageNative. Existing approved compute-sha256 0.0.4 exact checksum and all other lock records unchanged. No hosted CI admission change.
 
 **TEST-1A30D7D2A672A1AEDF65-R224-01 (NotRun in design; verifies REQ-1A30D7D2A672A1AEDF65-R224-01).** Compare parsed lock before/after, exact package/dependency differences only; no changed version/source/external package. Selected locked offline tests. Actual local verification separate; full production durability remains unqualified.
+
+
+## Revision 235 — Consolidated local workspace integration
+
+Offline regenerate the single consolidated root lock from exact local candidate manifests. Every prior package remains; the external package records are exactly unchanged (compute-sha256=0.0.4 and original checksum). Only selected internal package membership/dependency records are reconciled. No hidden dependency resolution or hosted approval. Internal additions: samueldb-adaptive, samueldb-admin, samueldb-archive-format, samueldb-backup, samueldb-cdc, samueldb-cli, samueldb-client, samueldb-cluster, samueldb-composition, samueldb-config, samueldb-distributed, samueldb-example-arbitrary-precision, samueldb-extension-api, samueldb-governance, samueldb-index-api, samueldb-index-btree, samueldb-index-hash, samueldb-index-inverted, samueldb-index-spatial, samueldb-index-vector, samueldb-ingestion, samueldb-migration, samueldb-observability, samueldb-protocol, samueldb-replication, samueldb-server, samueldb-storage-btree, samueldb-storage-columnar, samueldb-storage-lsm, samueldb-stream, samueldb-sync.
+
+This is explicit default-off local implementation candidate admission only; no hosted CI qualification, release, deployment, public provider or encryption activation. Actual execution and graph evidence are separately recorded.
+
+
+## Revision 236 — Integrated local selected workspace
+
+Local offline lock reconciliation adds internal package entries only for the actual new workspace members; no new external package or pin. Existing compute-sha256 0.0.4 artifact identity remains unchanged; narrow structural digest use in the separate P1R1 fixture is not encryption or authority. This candidate lock remains unadmitted by the trusted D0 policy; local evidence does not satisfy hosted CI admission.
+
+
+## Revision 237 — Integrated local workspace and approved fixture graphs
+
+Offline lock reconciliation preserves the single exact approved external compute-sha256 0.0.4 version and SHA checksum; changes are internal workspace memberships and owner-approved optional fixture/host direct edges. No new external package, encryption or hosted D0/CI-1 admission. Trusted D0 intentionally remains blocked on unadmitted Cargo.lock.
+
+
+## Revision 238 — Proposed isolated durable reference and verification candidate
+
+Proposed isolated fixture-only candidate pending owner scope decision; offline lock internal owner graphs and one new local verification-only example package only. Sole pinned compute-sha256 0.0.4 source/checksum unchanged, no new external dependency. D0 candidate remains blocked on unadmitted implementation/control file Cargo.lock; no remote change.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.

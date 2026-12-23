@@ -12,6 +12,7 @@ build=false
 [lib]
 path="src/lib.rs"
 [features]
+archive-typed-fixture=["d1c-id1","samueldb-wal/archive-id1"]
 default=[]
 d1c-id1=["dep:samueldb-storage-api","samueldb-storage-api/d1c-id1","dep:samueldb-wal","samueldb-wal/d1c-id1","dep:samueldb-mvcc","samueldb-mvcc/d1c-id1","dep:samueldb-catalog","samueldb-catalog/d1c-id1","dep:samueldb-core","samueldb-core/d1c-id1","dep:samueldb-resource","samueldb-resource/d1c-id1","dep:samueldb-error","samueldb-error/d1c-id1"]
 [dependencies]

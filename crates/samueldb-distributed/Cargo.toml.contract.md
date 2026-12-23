@@ -221,3 +221,10 @@ Controlling design references: [distributed.md](../../docs/implementation/crates
 **Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered isolated synthetic reference source
+
+**REQ-6C3F2F87D9DE505A2073-R235-01.** Concrete default-off exact approved synthetic package manifest, no auto-discovered targets or features; only approved dependency graph, private unit attachments and existing inherited workspace fields. No live consensus, durable transaction, routing, network or production capability follows.
+
+**TEST-6C3F2F87D9DE505A2073-R235-01 (NotRun in design; verifies REQ-6C3F2F87D9DE505A2073-R235-01).** Exact selected graph and bounded independent local fixture outcomes and refusal controls; actual execution evidence retained separately.

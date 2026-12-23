@@ -263,3 +263,10 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev233 — isolated registered synthetic source roles
+
+**REQ-D852749778FBF5B5A3A2-R233-01.** Exact private REC-SLO-F1 only synthetic attachment; complete RPO interior gap and RTO earliest stable run, thresholds, duplicate/missing/foreign and incomplete evidence, overflow, scope/edition, work and stop controls. No accelerator or actual backup/restore test. Source selected only in independent scratch graph; ordinary workspace activation is held.
+
+**TEST-D852749778FBF5B5A3A2-R233-01 (NotRun in design; verifies REQ-D852749778FBF5B5A3A2-R233-01).** Exercise matching selected local fixture and negative feature/custody controls; retain actual separate execution evidence. No hosted or production qualification.

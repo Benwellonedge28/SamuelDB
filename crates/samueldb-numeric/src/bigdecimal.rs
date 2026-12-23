@@ -28,21 +28,37 @@ impl<'a> BigDecimal<'a> {
         if coefficient.is_zero() {
             return Ok(Self::zero());
         }
-        let mut c = coefficient.copy_charged(g)?;
-        let mut removed = 0_u64;
-        while limb::rem_small(c.limbs(), 10, g)? == 0 {
-            let (q, r) = arithmetic::div_small(&c, 10, g)?;
-            if r != 0 {
-                return Err(precision::corrupt());
+        let limbs = coefficient.limbs();
+        let mut scratch = limb::allocate(g, limbs.len())?;
+        let count = (|| {
+            precision::work(g, limbs.len())?;
+            scratch.as_mut_slice().copy_from_slice(limbs);
+            limb::strip_factors(&mut scratch, 10, g)
+        })();
+        let removed = match count {
+            Ok(n) => n,
+            Err(e) => {
+                scratch.release_checked()?;
+                return Err(e);
             }
-            c = q;
-            removed = removed.checked_add(1).ok_or_else(precision::overflow)?;
-        }
-        let e = if removed == 0 {
-            exponent.copy_charged(g)?
-        } else {
-            let count = BigInt::from_u64(removed, g)?;
-            arithmetic::integer_add(exponent, &count, g)?
+        };
+        let c = BigInt::from_private(coefficient.sign(), scratch, g)?;
+        let e = (|| {
+            if removed == 0 {
+                exponent.copy_charged(g)
+            } else {
+                let count = BigInt::from_u64(removed, g)?;
+                let result = arithmetic::integer_add(exponent, &count, g);
+                count.release_checked()?;
+                result
+            }
+        })();
+        let e = match e {
+            Ok(e) => e,
+            Err(e) => {
+                c.release_checked()?;
+                return Err(e);
+            }
         };
         Ok(Self {
             coefficient: c,
@@ -55,16 +71,25 @@ impl<'a> BigDecimal<'a> {
         exponent: BigInt<'a>,
         g: &mut RequestGrant<'a>,
     ) -> Result<Self> {
-        if !coefficient.same_ledger(g) || !exponent.same_ledger(g) {
-            return Err(precision::invalid());
-        }
-        precision::work(g, 1)?;
-        if coefficient.is_zero() {
-            if !exponent.is_zero() {
+        let checked = (|| {
+            if !coefficient.same_ledger(g) || !exponent.same_ledger(g) {
                 return Err(precision::invalid());
             }
-        } else if limb::rem_small(coefficient.limbs(), 10, g)? == 0 {
-            return Err(precision::invalid());
+            precision::work(g, 1)?;
+            if coefficient.is_zero() {
+                if !exponent.is_zero() {
+                    return Err(precision::invalid());
+                }
+            } else if limb::rem_small(coefficient.limbs(), 10, g)? == 0 {
+                return Err(precision::invalid());
+            }
+            Ok(())
+        })();
+        if let Err(e) = checked {
+            coefficient
+                .release_checked()
+                .and(exponent.release_checked())?;
+            return Err(e);
         }
         Ok(Self {
             coefficient,
@@ -207,6 +232,47 @@ mod strict_wire_tests {
     use super::*;
     use samueldb_resource::{Estimate, Quantities, ResourceLedger};
     #[test]
+    fn normalization_reuses_private_magnitude_for_many_decimal_factors() {
+        use crate::parse_integer;
+        use samueldb_resource::Dimension;
+        let source_bounds = Quantities::ZERO
+            .with(Dimension::MemoryBytes, 100000)
+            .with(Dimension::RetainedBytes, 100000)
+            .with(Dimension::InputBytes, 1000)
+            .with(Dimension::WorkUnits, 1000000);
+        let source = ResourceLedger::new(source_bounds);
+        let mut g = source.admit(Estimate::known(source_bounds)).unwrap();
+        let c=parse_integer(b"-1230000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",&mut g).unwrap();
+        let e = BigInt::from_i64(-3, &mut g).unwrap();
+        let b = source_bounds
+            .with(Dimension::MemoryBytes, 64)
+            .with(Dimension::RetainedBytes, 64);
+        let output = ResourceLedger::new(b);
+        let mut grant = output.admit(Estimate::known(b)).unwrap();
+        let result = BigDecimal::new(&c, &e, &mut grant).unwrap();
+        assert_eq!(result.coefficient().sign(), Sign::Negative);
+        assert_eq!(result.coefficient().limbs(), &[123]);
+        assert_eq!(result.exponent().sign(), Sign::Positive);
+        assert_eq!(result.exponent().limbs(), &[97]);
+        let used = b.get(Dimension::WorkUnits) - grant.held().get(Dimension::WorkUnits);
+        result.release_checked().unwrap();
+        assert_eq!(output.snapshot().unwrap().held(), grant.held());
+        grant.release_checked().unwrap();
+        assert_eq!(output.snapshot().unwrap().held(), Quantities::ZERO);
+        let restricted = b.with(Dimension::WorkUnits, used - 1);
+        let limited = ResourceLedger::new(restricted);
+        let mut work = limited.admit(Estimate::known(restricted)).unwrap();
+        assert!(BigDecimal::new(&c, &e, &mut work).is_err());
+        assert_eq!(limited.snapshot().unwrap().held(), work.held());
+        work.release_checked().unwrap();
+        assert_eq!(limited.snapshot().unwrap().held(), Quantities::ZERO);
+        assert_eq!(e.limbs(), &[3]);
+        c.release_checked().unwrap();
+        e.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(source.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
     fn explicit_decimal_cleanup_releases_each_exact_member() {
         let bounds = Quantities::ZERO
             .with(Dimension::MemoryBytes, 1024)
@@ -243,10 +309,13 @@ mod strict_wire_tests {
         let mut foreign = other.admit(Estimate::known(bounds)).unwrap();
         let ten = BigInt::from_u64(10, &mut g).unwrap();
         assert!(BigDecimal::from_canonical_parts(ten, BigInt::zero(), &mut g).is_err());
+        assert_eq!(ledger.snapshot().unwrap().held(), g.held());
         let exp = BigInt::from_i64(-1, &mut g).unwrap();
         assert!(BigDecimal::from_canonical_parts(BigInt::zero(), exp, &mut g).is_err());
+        assert_eq!(ledger.snapshot().unwrap().held(), g.held());
         let c = BigInt::from_u64(17, &mut foreign).unwrap();
         assert!(BigDecimal::from_canonical_parts(c, BigInt::zero(), &mut g).is_err());
+        assert_eq!(other.snapshot().unwrap().held(), foreign.held());
         let c = BigInt::from_u64(17, &mut g).unwrap();
         let e = BigInt::from_i64(-2, &mut g).unwrap();
         let value = BigDecimal::from_canonical_parts(c, e, &mut g).unwrap();

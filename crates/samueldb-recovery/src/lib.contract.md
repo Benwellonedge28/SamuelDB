@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D88103E17B71DB249997"
 title: "Rust contract: crates/samueldb-recovery/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 14
-package_revision: 229
+revision: 16
+package_revision: 240
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-recovery/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/recovery.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D88103E17B71DB249997-813FFB0E44","REQ-D88103E17B71DB249997-6D2BA34116","REQ-D88103E17B71DB249997-R151-01","REQ-D88103E17B71DB249997-R151-02","REQ-D88103E17B71DB249997-R159-01","REQ-D88103E17B71DB249997-R162-01","REQ-D88103E17B71DB249997-R196-01","REQ-D88103E17B71DB249997-R197-01","REQ-D88103E17B71DB249997-R222-01","REQ-D88103E17B71DB249997-R224-01","REQ-D88103E17B71DB249997-R225-01","REQ-D88103E17B71DB249997-R226-01","REQ-D88103E17B71DB249997-R227-REOPEN-01","REQ-D88103E17B71DB249997-R228-TYPED-HISTORY-01"]
-test_ids: ["TEST-D88103E17B71DB249997-A2E94225D0","TEST-D88103E17B71DB249997-E3641F06A0","TEST-D88103E17B71DB249997-765BC025D7","TEST-D88103E17B71DB249997-R151-01","TEST-D88103E17B71DB249997-R151-02","TEST-D88103E17B71DB249997-R159-01","TEST-D88103E17B71DB249997-R162-01","TEST-D88103E17B71DB249997-R196-01","TEST-D88103E17B71DB249997-R197-01","TEST-D88103E17B71DB249997-R222-01","TEST-D88103E17B71DB249997-R224-01","TEST-D88103E17B71DB249997-R225-01","TEST-D88103E17B71DB249997-R226-01","TEST-D88103E17B71DB249997-R227-REOPEN-01","TEST-D88103E17B71DB249997-R228-TYPED-HISTORY-01"]
+requirement_ids: ["REQ-D88103E17B71DB249997-813FFB0E44","REQ-D88103E17B71DB249997-6D2BA34116","REQ-D88103E17B71DB249997-R151-01","REQ-D88103E17B71DB249997-R151-02","REQ-D88103E17B71DB249997-R159-01","REQ-D88103E17B71DB249997-R162-01","REQ-D88103E17B71DB249997-R196-01","REQ-D88103E17B71DB249997-R197-01","REQ-D88103E17B71DB249997-R222-01","REQ-D88103E17B71DB249997-R224-01","REQ-D88103E17B71DB249997-R225-01","REQ-D88103E17B71DB249997-R226-01","REQ-D88103E17B71DB249997-R227-REOPEN-01","REQ-D88103E17B71DB249997-R228-TYPED-HISTORY-01","REQ-D88103E17B71DB249997-R240-01"]
+test_ids: ["TEST-D88103E17B71DB249997-A2E94225D0","TEST-D88103E17B71DB249997-E3641F06A0","TEST-D88103E17B71DB249997-765BC025D7","TEST-D88103E17B71DB249997-R151-01","TEST-D88103E17B71DB249997-R151-02","TEST-D88103E17B71DB249997-R159-01","TEST-D88103E17B71DB249997-R162-01","TEST-D88103E17B71DB249997-R196-01","TEST-D88103E17B71DB249997-R197-01","TEST-D88103E17B71DB249997-R222-01","TEST-D88103E17B71DB249997-R224-01","TEST-D88103E17B71DB249997-R225-01","TEST-D88103E17B71DB249997-R226-01","TEST-D88103E17B71DB249997-R227-REOPEN-01","TEST-D88103E17B71DB249997-R228-TYPED-HISTORY-01","TEST-D88103E17B71DB249997-R240-01"]
 referenced_requirement_ids: ["F11","F19","F75"]
 prior_document_sha256: "fd0b0b455d2ac7d2680722c2fd7c29eaf8fa41e1fadf4089415d835f8e5db20a"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "b4102080328168439ed4dd3ee804ab9eb84eb3113d0075a3f84e8109bbc1c928"
-paired_requirement_tests: [{"requirement":"REQ-D88103E17B71DB249997-R151-01","test":"TEST-D88103E17B71DB249997-R151-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R151-02","test":"TEST-D88103E17B71DB249997-R151-02","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R159-01","test":"TEST-D88103E17B71DB249997-R159-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R162-01","test":"TEST-D88103E17B71DB249997-R162-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R196-01","test":"TEST-D88103E17B71DB249997-R196-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R197-01","test":"TEST-D88103E17B71DB249997-R197-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R222-01","test":"TEST-D88103E17B71DB249997-R222-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R224-01","test":"TEST-D88103E17B71DB249997-R224-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R226-01","test":"TEST-D88103E17B71DB249997-R226-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R227-REOPEN-01","test":"TEST-D88103E17B71DB249997-R227-REOPEN-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R228-TYPED-HISTORY-01","test":"TEST-D88103E17B71DB249997-R228-TYPED-HISTORY-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D88103E17B71DB249997-R151-01","test":"TEST-D88103E17B71DB249997-R151-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R151-02","test":"TEST-D88103E17B71DB249997-R151-02","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R159-01","test":"TEST-D88103E17B71DB249997-R159-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R162-01","test":"TEST-D88103E17B71DB249997-R162-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R196-01","test":"TEST-D88103E17B71DB249997-R196-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R197-01","test":"TEST-D88103E17B71DB249997-R197-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R222-01","test":"TEST-D88103E17B71DB249997-R222-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R224-01","test":"TEST-D88103E17B71DB249997-R224-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R226-01","test":"TEST-D88103E17B71DB249997-R226-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R227-REOPEN-01","test":"TEST-D88103E17B71DB249997-R227-REOPEN-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R228-TYPED-HISTORY-01","test":"TEST-D88103E17B71DB249997-R228-TYPED-HISTORY-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R240-01","test":"TEST-D88103E17B71DB249997-R240-01","status":"NotRun"}]
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure evidence reconciliation/scrub fixture scope approval pending; real key, authentication, external freshness, provider/root activation, repair and actual recovered authority remain held."}
 r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"Owner approval exact provider-independent P011 structural parser/match and private test scope. Real P1R1 cipher, detached authenticated root/current freshness provider, key custody, live open and restore remain held; actual source/runtime NotRun."}
 ---
@@ -324,3 +324,22 @@ Design only: no source, build, deployment or runtime authority. Preserve previou
 **REQ-D88103E17B71DB249997-R229-MIXED-01.** Expose distinct private-constructed read-only mixed candidate, never RecoveryState writer or publication capability. Preserve default-off and prior profiles. References: implementation/56 terminal evidence, 72 transaction execution and 73 typed keys and rows. Complete-retention slice continues to require exact historical version objects including tombstones, not compaction. Actual native fixture setup is non-production, no publication or receipt authority.
 
 **TEST-D88103E17B71DB249997-R229-MIXED-01 (NotRun in design; verifies REQ-D88103E17B71DB249997-R229-MIXED-01).** Linked actual retained Native fixture with two typed creates, one allocated abort, four exact row commits including put/update/delete/reinsert and one independent standalone row abort. Check H4/F6/E2, eight terminal identities, three allocation records, complete row history including tombstone, and checked resource cleanup. Independently reconstructed stale old-version and original digest substitution must refuse typed comparison. Legacy create-only checkpoint selection remains separate. Scoped measured evidence archived separately.
+
+
+## Revision 231 — Exact retained historical selection exports
+
+**REQ-D88103E17B71DB249997-R231-HISTCUT-01.** Expose separate inert scope/target metadata, historical terminal kind, cut, distinct absence states and private constructed historical selection only. No new Cargo edge, active Temporal source, query binding, provider qualification, receipt or writer. Preserve existing mixed and prior diagnostic exports.
+
+**TEST-D88103E17B71DB249997-R231-HISTCUT-01 (NotRun in design; verifies REQ-D88103E17B71DB249997-R231-HISTCUT-01).** Actual retained Native fixture with exact two distinct create descriptors and allocated abort, four two-model row batches, and standalone row abort. CommitThrough(1) at ordinal3 H2/F1/E1 excludes allocated abort at ordinal5 H3/F1/E1; CommitThrough(2) selects actual later descriptor; CommitThrough(6) excludes standalone abort at unchanged F6. Verify earlier absent object, row absence, typed live and tombstone evidence; wrong terminal kind/End/future position/foreign coordinate unavailable; changed scope incomparable; malformed key refuses; after actual selected CURRENT change original historical handle refuses new projections and reselection. Compiled private handle construction refusal. No B1/H1/SDL/Temporal or production qualification claimed; measured evidence delivered separately.
+
+
+## Revision 237 — Actual isolated P011 structural fixture evidence
+
+Actual selected rec-boot-struct1 compiles only root and protected_authority structural metadata branch. No public bootstrap view/API, live provider or writer capability export. Original pure synthetic evidence reports and D1C selectors retain separate reachability. Private cfg(test) child only exactly protected_bootstrap_metadata.rs.
+
+
+## Revision 240 — separate synthetic typed archive genesis fixture candidate
+
+REQ-D88103E17B71DB249997-R240-01: Expose typed archive synthetic fixture and private selection only under its own default-off selector. Existing materialized checks and other profiles retain separate ownership.
+
+TEST-D88103E17B71DB249997-R240-01 (NotRun documentary obligation): Actual independently linked three-sealed-member typed Create, reserve/Abort, two multi-row commits and later pending reservation, verify seven exact independently expected cuts, scoped original outcomes, retained row values/deletion and no future exposure. Require exact member/target/provenance mismatch, stale old-version despite canonical original request, changed later payload with recomputed framing, foreign grant, cancellation and full checked release. Existing d1c-id1 regression and compile-failure proof isolation; no source/provider enrollment or destination materialization/production qualification. Actual local fixture evidence separate; proposed fixture selector does not activate broader H1 or Query graph.

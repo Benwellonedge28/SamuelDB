@@ -259,3 +259,8 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Selected local implementation evidence
+
+Implemented exact private child. actual exact_projection_and_complete_terminal_are_both_required compares scope, ordinal, projection, complete terminal, closed continuation; local selected evidence passed; no outbox or effect dispatch.

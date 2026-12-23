@@ -1,0 +1,55 @@
+[package]
+name = "samueldb-reference-fuzz"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+
+[features]
+default = []
+fuzz-g1v-numeric = ["dep:samueldb-numeric", "dep:samueldb-resource", "dep:samueldb-error"]
+fuzz-w1-inert = ["dep:samueldb-protocol", "dep:samueldb-resource", "dep:samueldb-error"]
+fuzz-sdl0 = ["dep:samueldb-sdl", "dep:samueldb-language-api", "dep:samueldb-resource", "dep:samueldb-error"]
+
+fuzz-g1v-cv1 = ["dep:samueldb-encoding", "dep:samueldb-types", "dep:samueldb-numeric", "dep:samueldb-resource", "dep:samueldb-error", "dep:samueldb-core", "dep:samueldb-registry"]
+
+[dependencies]
+samueldb-encoding = { path = "../crates/samueldb-encoding", default-features = false, features = ["g1-v"], optional = true }
+samueldb-types = { path = "../crates/samueldb-types", default-features = false, features = ["g1-v"], optional = true }
+samueldb-core = { path = "../crates/samueldb-core", default-features = false, features = ["g1-v"], optional = true }
+samueldb-registry = { path = "../crates/samueldb-registry", default-features = false, features = ["g1-v"], optional = true }
+samueldb-numeric = { path = "../crates/samueldb-numeric", default-features = false, features = ["g1-v"], optional = true }
+samueldb-resource = { path = "../crates/samueldb-resource", default-features = false, features = ["g1-v"], optional = true }
+samueldb-error = { path = "../crates/samueldb-error", default-features = false, features = ["g1-v"], optional = true }
+samueldb-protocol = { path = "../crates/samueldb-protocol", default-features = false, features = ["w1-inert-reference"], optional = true }
+samueldb-sdl = { path = "../crates/languages/samueldb-sdl", default-features = false, features = ["sdl0-q0"], optional = true }
+samueldb-language-api = { path = "../crates/languages/samueldb-language-api", default-features = false, features = ["neutral-sdl0-q0"], optional = true }
+
+[[test]]
+name = "numeric_parse"
+path = "fuzz_targets/numeric_parse.rs"
+required-features = ["fuzz-g1v-numeric"]
+
+[[test]]
+name = "protocol_decode"
+path = "fuzz_targets/protocol_decode.rs"
+required-features = ["fuzz-w1-inert"]
+
+[[test]]
+name = "query_parse"
+path = "fuzz_targets/query_parse.rs"
+required-features = ["fuzz-sdl0"]
+
+[[test]]
+name = "encoding_decode"
+path = "fuzz_targets/encoding_decode.rs"
+required-features = ["fuzz-g1v-cv1"]
+
+[lints]
+workspace = true

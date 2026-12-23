@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F801630D54F40DAD4578"
 title: "Rust contract: crates/samueldb-catalog/src/transaction.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 11
-package_revision: 228
+revision: 12
+package_revision: 232
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-catalog/src/transaction.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/catalog.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F801630D54F40DAD4578-9E73E878F3","REQ-F801630D54F40DAD4578-53D0C7ED15","REQ-F801630D54F40DAD4578-R149-01","REQ-F801630D54F40DAD4578-R149-02","REQ-F801630D54F40DAD4578-R156-01","REQ-F801630D54F40DAD4578-R159-01","REQ-F801630D54F40DAD4578-R160-01","REQ-F801630D54F40DAD4578-R223-01","REQ-F801630D54F40DAD4578-R225-01","REQ-F801630D54F40DAD4578-R226-01","REQ-F801630D54F40DAD4578-R227-01","REQ-F801630D54F40DAD4578-R228-01"]
-test_ids: ["TEST-F801630D54F40DAD4578-2B1D6194EB","TEST-F801630D54F40DAD4578-9F652EF53E","TEST-F801630D54F40DAD4578-36E14C9B42","TEST-F801630D54F40DAD4578-R149-01","TEST-F801630D54F40DAD4578-R149-02","TEST-F801630D54F40DAD4578-R156-01","TEST-F801630D54F40DAD4578-R159-01","TEST-F801630D54F40DAD4578-R160-01","TEST-F801630D54F40DAD4578-R223-01","TEST-F801630D54F40DAD4578-R225-01","TEST-F801630D54F40DAD4578-R226-01","TEST-F801630D54F40DAD4578-R227-01","TEST-F801630D54F40DAD4578-R228-01"]
+requirement_ids: ["REQ-F801630D54F40DAD4578-9E73E878F3","REQ-F801630D54F40DAD4578-53D0C7ED15","REQ-F801630D54F40DAD4578-R149-01","REQ-F801630D54F40DAD4578-R149-02","REQ-F801630D54F40DAD4578-R156-01","REQ-F801630D54F40DAD4578-R159-01","REQ-F801630D54F40DAD4578-R160-01","REQ-F801630D54F40DAD4578-R223-01","REQ-F801630D54F40DAD4578-R225-01","REQ-F801630D54F40DAD4578-R226-01","REQ-F801630D54F40DAD4578-R227-01","REQ-F801630D54F40DAD4578-R228-01","REQ-F801630D54F40DAD4578-R232-01"]
+test_ids: ["TEST-F801630D54F40DAD4578-2B1D6194EB","TEST-F801630D54F40DAD4578-9F652EF53E","TEST-F801630D54F40DAD4578-36E14C9B42","TEST-F801630D54F40DAD4578-R149-01","TEST-F801630D54F40DAD4578-R149-02","TEST-F801630D54F40DAD4578-R156-01","TEST-F801630D54F40DAD4578-R159-01","TEST-F801630D54F40DAD4578-R160-01","TEST-F801630D54F40DAD4578-R223-01","TEST-F801630D54F40DAD4578-R225-01","TEST-F801630D54F40DAD4578-R226-01","TEST-F801630D54F40DAD4578-R227-01","TEST-F801630D54F40DAD4578-R228-01","TEST-F801630D54F40DAD4578-R232-01"]
 referenced_requirement_ids: ["F14","F73"]
 prior_document_sha256: "dd9a6081d20c27becd71c023bcf590f3f73143ed6bb0082691e36b804c69f55d"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 externa
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "3c5ed33052453c04cd470ce97ec6ddad114fddde17643191638b29f21f30fa09"
-paired_requirement_tests: [{"requirement":"REQ-F801630D54F40DAD4578-R149-01","test":"TEST-F801630D54F40DAD4578-R149-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R149-02","test":"TEST-F801630D54F40DAD4578-R149-02","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R156-01","test":"TEST-F801630D54F40DAD4578-R156-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R159-01","test":"TEST-F801630D54F40DAD4578-R159-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R160-01","test":"TEST-F801630D54F40DAD4578-R160-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R223-01","test":"TEST-F801630D54F40DAD4578-R223-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R225-01","test":"TEST-F801630D54F40DAD4578-R225-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R226-01","test":"TEST-F801630D54F40DAD4578-R226-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R227-01","test":"TEST-F801630D54F40DAD4578-R227-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R228-01","test":"TEST-F801630D54F40DAD4578-R228-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F801630D54F40DAD4578-R149-01","test":"TEST-F801630D54F40DAD4578-R149-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R149-02","test":"TEST-F801630D54F40DAD4578-R149-02","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R156-01","test":"TEST-F801630D54F40DAD4578-R156-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R159-01","test":"TEST-F801630D54F40DAD4578-R159-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R160-01","test":"TEST-F801630D54F40DAD4578-R160-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R223-01","test":"TEST-F801630D54F40DAD4578-R223-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R225-01","test":"TEST-F801630D54F40DAD4578-R225-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R226-01","test":"TEST-F801630D54F40DAD4578-R226-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R227-01","test":"TEST-F801630D54F40DAD4578-R227-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R228-01","test":"TEST-F801630D54F40DAD4578-R228-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R232-01","test":"TEST-F801630D54F40DAD4578-R232-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-catalog/src/transaction.rs
@@ -300,3 +300,9 @@ TEST-F801630D54F40DAD4578-R225-01: Exercise selected profile and prior independe
 **REQ-F801630D54F40DAD4578-R228-01.** MUST derive next private create name inventory from every actual retained candidate entry under exact owner and ledger, with charged borrowed exact UTF-8 names, exact ID and creation epoch. Independent prepaid capacity refusal before possible reserve; recheck append slot. Every failed inventory walk after allocation explicitly settles its exact temporary retained backing. Historical private descriptor validates exact originating owner and ledger; no fabricated durable installed authority.
 
 **TEST-F801630D54F40DAD4578-R228-01 (NotRun in design; verifies REQ-F801630D54F40DAD4578-R228-01).** Actual Core fixture checks successive privately installed relation and KV from scoped inventory, old root historical discipline, capacity precheck, exact names, and short-work refusal after allocation with successful explicit cleanup. Actual multi-create durable transaction owner evidence separately registered. Actual scoped local evidence separately registered.
+
+## R232 cancellable owner-private descriptor lookup and terminal negative fence
+
+REQ-F801630D54F40DAD4578-R232-01: `DurableCatalogCandidate::candidate_at_with_cancel` MUST preserve the original exact instance, provider, tenant/client scope, original resource ledger, cut and logical ID checks of the private historical lookup. Cancellation is polled before, during and after its charged inventory walk; cancelled or stale scope cannot return absence or an object. The candidate MUST enter a one-way negative-only unresolved latch before fencing nested entries and outer retained backing. All candidate lookup, inventory, capacity and preparation entry points must reject unresolved custody even if the retained inventory is empty and no descriptor iteration would have touched Resource accounting. Private append refuses unresolved state and returns original prepared custody unchanged. The latch is not an authorization fact or public durable evidence; raw coordinates remain inert diagnostics. No new package, type, dependency or mode.
+
+TEST-F801630D54F40DAD4578-R232-01 (NotRun): Actual live Core owner creates an empty prepaid Catalog, observes ordinary exact absence, fences it, and attempts same-original point (both entry points), name inventory and capacity. Every attempted use refuses and ledger release/admission/snapshot cannot attest cleanup. Cancellation refuses a live exact pre-authorized descriptor walk. Verify earlier committed candidate lookup and rows remain unchanged on ordinary successful path. Distinguish narrow private inventory from durably recovered/public Catalog authority.

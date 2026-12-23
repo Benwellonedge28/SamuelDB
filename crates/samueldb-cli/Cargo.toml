@@ -1,0 +1,25 @@
+[package]
+name = "samueldb-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+[lib]
+path = "src/lib.rs"
+[features]
+default = []
+cli0-catalog = []
+cli1-catalog-bin = ["cli0-catalog"]
+
+[[bin]]
+name = "samueldb-cli"
+path = "src/main.rs"
+required-features = ["cli1-catalog-bin"]
+
+[lints]
+workspace = true

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-FD5AE0EE334129353763"
 title: "Build contract: crates/samueldb-backup/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-backup/Cargo.toml"
@@ -233,3 +233,20 @@ Controlling design references: [backup.md](../../docs/implementation/crates/back
 **Remaining gate:** Owner approval exact verification-only attachment to approved BKP-CUT-V1. Actual protected restore, physical replica repair, media extraction, cryptographic digest/tag/key custody and real reader adoption remain unqualified. Rust NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 — Exact default-off package declaration
+
+**REQ-FD5AE0EE334129353763-R235-MANIFEST-01.** Local default-off package manifest binds only the previously selected exact fixture profiles bkp-cut-v1 and declared normal dependency edges error, resource; g1-v selectors only and dependency defaults disabled. Root workspace membership and lock are separately reconciled, not release or live capability authority. No build/dev/native/external edge or extra Cargo target. Preserve private selected test children only.
+
+**TEST-FD5AE0EE334129353763-R235-MANIFEST-01 (NotRun in design; verifies REQ-FD5AE0EE334129353763-R235-MANIFEST-01).** Verify actual member metadata, separate selected graphs, resource and error feature closure, default-off build, strict Clippy and scoped tests; rejection of forbidden union where applicable. Actual measured evidence archived separately.
+
+
+## Revision 238 — Detached B1/H1 exact reference fixture
+
+Rev238 exact explicit default-off archive-id1 over d1c-id1, using already registered StorageApi/archive-id1 and WAL/archive-id1 forwarding, Checkpoint, Recovery, Security, Core, Resource and Error d1c-id1 normal edges only. No provider/direct Encoding/Native/Platform or dev/build edges, no unrelated feature union; original BKP-CUT-V1 preserved. Real local selected graph and tests separately recorded. No host deployment, encryption or publication authority.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.

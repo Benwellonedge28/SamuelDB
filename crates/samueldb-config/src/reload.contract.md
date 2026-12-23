@@ -3,8 +3,8 @@ document_id: "SDB-DOC-646B7F04C9137AE13EC5"
 title: "Rust contract: crates/samueldb-config/src/reload.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 233
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-config/src/reload.rs"
@@ -274,3 +274,10 @@ Controlling design references: [config.md](../../../docs/implementation/crates/c
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 233 — One-shot sterile transition
+
+**REQ-646B7F04C9137AE13EC5-R233-CFG-01.** Initialize only from checked complete Both fixture inspection, no partial projected report. Private state retains borrowed nonzero-sized marker established by exclusive constructor lifetime; privately planned immutable new report and exact predecessor report/generation, marker equality uses safe core::ptr::eq. Apply consumes original plan, checks marker and predecessor and checked successor before replacing scalar report once. No generation or runtime authority. Scope remains the previously approved CFG0-BUDGET-INSPECT and/or CFG1-FIXTURE-TRANSITION exact local candidate only. No actual repository Cargo activation or deployment qualification.
+
+**TEST-646B7F04C9137AE13EC5-R233-CFG-01 (NotRun in design; verifies REQ-646B7F04C9137AE13EC5-R233-CFG-01).** Same-valued distinct state marker refusal, stale two plans, prior immutable copied report, overflow and missing cap/bad syntax unchanged, compile-negative forge/duplicate borrow/reuse and incomplete initial projection refusal. Standalone isolated exact source and feature build evidence recorded separately from this design.

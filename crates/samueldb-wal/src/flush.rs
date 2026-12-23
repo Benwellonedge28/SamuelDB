@@ -48,6 +48,16 @@ fn exact_key(
     cancel: &AtomicBool,
 ) -> Result<bool> {
     let original = binding.attempt().original().ok_or_else(invalid)?;
+    original_key_matches(original, key, window, digest, g, cancel)
+}
+fn original_key_matches(
+    original: samueldb_core::context::OriginalOperation<'_>,
+    key: crate::OperationKey<'_>,
+    window: u64,
+    digest: [u8; 32],
+    g: &mut RequestGrant<'_>,
+    cancel: &AtomicBool,
+) -> Result<bool> {
     let original_key = crate::OperationKey {
         tenant: original.scope().tenant(),
         kind: original.kind(),
@@ -311,9 +321,12 @@ impl<'p, 'a> PreparedWalWrite<'p, 'a> {
             cancel,
         )
     }
-    /// Exact selected row-only batch, independently typed against verified
-    /// prior catalog descriptors in this same active genesis segment. No
-    /// allocation burn, Intent, row version authority or logical receipt.
+    /// Exact selected nonempty row-only batch, independently typed against
+    /// verified prior KV or relation descriptors in this active genesis
+    /// segment. One canonical physical key per effect, in complete
+    /// object-ID/key byte order, including mixed objects. One frontier advance
+    /// for the batch; no allocation burn, epoch advance, Intent, row version
+    /// authority or logical receipt.
     pub fn prepare_row_batch(
         binding: &'p PhysicalBinding<'p, 'a>,
         scan: &crate::SegmentScan<'_, 'a>,
@@ -807,7 +820,7 @@ fn settle_before_submission<'p, 'a>(
     write_settled.and(prefix_settled)
 }
 
-/// The selected genesis-segment catalog-only cut. Not a logical owner
+/// The selected genesis-segment mixed create/row cut. Not a logical owner
 /// publication or physical authority. A closed checkpoint anchor is held.
 #[derive(Clone, Copy)]
 struct CatalogCut {
@@ -830,6 +843,7 @@ struct HistoricalDescriptor<'b> {
 }
 struct MixedHistory<'b, 'a> {
     cut: CatalogCut,
+    selected: Option<CatalogCut>,
     descriptors: ChargedBuffer<'a, Vec<HistoricalDescriptor<'b>>>,
 }
 impl<'b, 'a> MixedHistory<'b, 'a> {
@@ -882,6 +896,17 @@ fn check_mixed_history<'b, 'a>(
     cancel: &AtomicBool,
 ) -> Result<MixedHistory<'b, 'a>> {
     complete_catalog_scan(scan, g)?;
+    reconstruct_mixed_history(scan, prefix_records, None, g, cancel)
+}
+/// Caller must qualify complete selected genesis geometry first. A selected
+/// cut can only be captured at the end of a fully validated commit group.
+fn reconstruct_mixed_history<'b, 'a>(
+    scan: &crate::SegmentScan<'b, 'a>,
+    prefix_records: usize,
+    requested_end: Option<usize>,
+    g: &mut RequestGrant<'a>,
+    cancel: &AtomicBool,
+) -> Result<MixedHistory<'b, 'a>> {
     let prefix = scan.records().get(..prefix_records).ok_or_else(invalid)?;
     let capacity = prefix.iter().try_fold(0u64, |n, r| {
         crate::step(g, cancel, 1)?;
@@ -897,6 +922,7 @@ fn check_mixed_history<'b, 'a>(
             frontier: 0,
             epoch: 0,
         },
+        selected: None,
         descriptors: g.try_retained_vector(capacity)?,
     };
     let result = (|| {
@@ -950,6 +976,15 @@ fn check_mixed_history<'b, 'a>(
                 }
                 _ => return Err(invalid()),
             }
+            let processed = prefix_records
+                .checked_sub(remaining.len())
+                .ok_or_else(invalid)?;
+            if requested_end == Some(processed) {
+                history.selected = Some(history.cut);
+            }
+        }
+        if requested_end.is_some() && history.selected.is_none() {
+            return Err(invalid());
         }
         crate::check_cancel(cancel)
     })();
@@ -959,6 +994,237 @@ fn check_mixed_history<'b, 'a>(
     }
     Ok(history)
 }
+/// Structural observation of one exact selected mixed-history commit cut.
+/// This private construction is not a reachable-file proof, a native seal,
+/// a verified row-version ledger, authorization or logical receipt.
+///
+/// ```compile_fail
+/// fn rewrite(cut: &mut samueldb_wal::SelectedWalCut<'_, '_>) {
+///     cut.commit.position = 999;
+/// }
+/// ```
+pub struct SelectedWalCut<'b, 'a> {
+    context: crate::WalContext,
+    observed_digest: [u8; 32],
+    sealed_digest: Option<[u8; 32]>,
+    locator: WalLocator,
+    commit: crate::Commit,
+    cut: CatalogCut,
+    history: MixedHistory<'b, 'a>,
+}
+impl<'b, 'a> SelectedWalCut<'b, 'a> {
+    pub fn context(&self) -> crate::WalContext {
+        self.context
+    }
+    pub fn observed_digest(&self) -> [u8; 32] {
+        self.observed_digest
+    }
+    /// A structural End digest only, not physical retirement.
+    pub fn sealed_digest(&self) -> Option<[u8; 32]> {
+        self.sealed_digest
+    }
+    pub fn locator(&self) -> WalLocator {
+        self.locator
+    }
+    pub fn commit(&self) -> crate::Commit {
+        self.commit
+    }
+    pub fn high_water(&self) -> u128 {
+        self.cut.high
+    }
+    pub fn frontier(&self) -> u64 {
+        self.cut.frontier
+    }
+    pub fn catalog_epoch(&self) -> u64 {
+        self.cut.epoch
+    }
+    /// Only a previously created exact descriptor at this requested cut;
+    /// a later descriptor must never authorize or retype an earlier row.
+    /// A missing descriptor refuses rather than implying absent row.
+    pub fn descriptor_at_cut(
+        &self,
+        object: [u8; 16],
+        g: &mut RequestGrant<'a>,
+        cancel: &AtomicBool,
+    ) -> Result<&samueldb_encoding::D1cDescriptorView<'b>> {
+        if !self.history.descriptors.same_ledger(g) || u128::from_be_bytes(object) > self.cut.high {
+            return Err(invalid());
+        }
+        for d in self.history.descriptors.as_slice() {
+            crate::step(g, cancel, 1)?;
+            if d.id == object && d.view.epoch() <= self.cut.epoch {
+                crate::check_cancel(cancel)?;
+                return Ok(&d.view);
+            }
+        }
+        Err(invalid())
+    }
+    pub fn release_checked(self) -> Result<()> {
+        self.history.release_checked()
+    }
+}
+
+/// Exact requested terminal in a complete selected mixed genesis scan. All
+/// semantic groups in the full observed extent (including the later suffix)
+/// must verify. A checked final structural End may be present; neither it
+/// nor this observation physically retires the segment. Cross-segment,
+/// unmatched reservation, abort, open batch and unqualified anchors refuse.
+/// The checkpoint/outcome owner still verifies exact previous row versions
+/// and the native provider still qualifies the exact physical object.
+pub fn verify_selected_genesis_commit<'b, 'a>(
+    scan: &crate::SegmentScan<'b, 'a>,
+    locator: WalLocator,
+    position: u64,
+    g: &mut RequestGrant<'a>,
+    cancel: &AtomicBool,
+) -> Result<SelectedWalCut<'b, 'a>> {
+    if !scan.same_ledger(g)
+        || !scan.complete()
+        || scan.has_open_batch()
+        || scan.context().previous_commit != 0
+        || scan.context().preceding_sealed_digest != [0; 32]
+        || locator.object != scan.context().object
+        || position == 0
+        || position > scan.last_commit()
+    {
+        return Err(invalid());
+    }
+    let ix = usize::try_from(locator.ordinal).map_err(|_| crate::exhausted())?;
+    let record = scan.records().get(ix).ok_or_else(invalid)?;
+    let Record::Commit(commit) = record.record() else {
+        return Err(invalid());
+    };
+    if record.ordinal() != locator.ordinal || commit.position != position {
+        return Err(invalid());
+    }
+    let selected_end = ix.checked_add(1).ok_or_else(crate::exhausted)?;
+    let end = if scan.sealed() {
+        let (seal, preceding) = scan.records().split_last().ok_or_else(invalid)?;
+        if !matches!(seal.record(), Record::End(_)) {
+            return Err(invalid());
+        }
+        preceding.len()
+    } else {
+        scan.records().len()
+    };
+    if selected_end > end {
+        return Err(invalid());
+    }
+    let history = reconstruct_mixed_history(scan, end, Some(selected_end), g, cancel)?;
+    let Some(cut) = history.selected else {
+        history.release_checked()?;
+        return Err(invalid());
+    };
+    if cut.frontier != position || history.cut.frontier != scan.last_commit() {
+        history.release_checked()?;
+        return Err(invalid());
+    }
+    Ok(SelectedWalCut {
+        context: scan.context(),
+        observed_digest: scan.observed_digest(),
+        sealed_digest: scan.sealed_digest(),
+        locator,
+        commit,
+        cut,
+        history,
+    })
+}
+
+/// Inert independently supplied comparison facts for a particular original
+/// Commit in one complete currently observed genesis segment. Neither these
+/// values nor scope revision certify current authorization or reachability.
+#[derive(Clone, Copy)]
+pub struct SelectedOriginalExpectation<'p> {
+    pub context: crate::WalContext,
+    pub observed_digest: [u8; 32],
+    pub locator: WalLocator,
+    pub position: u64,
+    pub tx: [u8; 16],
+    pub original: samueldb_core::context::OriginalOperation<'p>,
+}
+
+/// Structural original-scoped match kept distinct from a generic cut. This
+/// private constructor does not make a durable decision, disclose a receipt,
+/// prove scope revision, or permit a replacement submission.
+///
+/// ```compile_fail
+/// fn substitute<'b,'a>(cut: samueldb_wal::SelectedWalCut<'b,'a>, begin: samueldb_wal::Begin<'b>) {
+///     let _ = samueldb_wal::SelectedOriginalCommit { cut, begin };
+/// }
+/// ```
+pub struct SelectedOriginalCommit<'b, 'a> {
+    cut: SelectedWalCut<'b, 'a>,
+    begin: crate::Begin<'b>,
+}
+impl<'b, 'a> SelectedOriginalCommit<'b, 'a> {
+    pub fn cut(&self) -> &SelectedWalCut<'b, 'a> {
+        &self.cut
+    }
+    /// Exact physical original fields only. The current policy and typed
+    /// logical outcome belong to their independent owners.
+    pub fn begin(&self) -> crate::Begin<'b> {
+        self.begin
+    }
+    pub fn release_checked(self) -> Result<()> {
+        self.cut.release_checked()
+    }
+}
+
+/// Verify exact context, observed whole-object digest, scoped original
+/// operation, expected TxID and terminal at its named position. The complete
+/// typed mixed prefix and later suffix must validate before returning a
+/// privately constructed match. The original request digest is not
+/// regenerated at the current catalog epoch. No search, latest fallback,
+/// inferred NotAdmitted/Abort or physical/authorization proof.
+pub fn verify_selected_original_commit<'b, 'a>(
+    scan: &crate::SegmentScan<'b, 'a>,
+    expected: SelectedOriginalExpectation<'_>,
+    g: &mut RequestGrant<'a>,
+    cancel: &AtomicBool,
+) -> Result<SelectedOriginalCommit<'b, 'a>> {
+    if !scan.same_ledger(g) {
+        return Err(invalid());
+    }
+    crate::step(g, cancel, 1)?;
+    if !scan.complete()
+        || expected.context != scan.context()
+        || expected.observed_digest != scan.observed_digest()
+        || expected.original.store_id().bytes() != expected.context.store
+        || expected.locator.object != expected.context.object
+    {
+        return Err(invalid());
+    }
+    let ix = usize::try_from(expected.locator.ordinal).map_err(|_| crate::exhausted())?;
+    let record = scan.records().get(ix).ok_or_else(invalid)?;
+    let Record::Commit(commit) = record.record() else {
+        return Err(invalid());
+    };
+    let start = usize::try_from(commit.first).map_err(|_| crate::exhausted())?;
+    let begin_record = scan.records().get(start).ok_or_else(invalid)?;
+    let Record::Begin(begin) = begin_record.record() else {
+        return Err(invalid());
+    };
+    if record.ordinal() != expected.locator.ordinal
+        || begin_record.ordinal() != commit.first
+        || commit.position != expected.position
+        || commit.tx != expected.tx
+        || begin.tx != expected.tx
+        || commit.digest != begin.digest
+        || !original_key_matches(
+            expected.original,
+            begin.key.ok_or_else(invalid)?,
+            begin.window,
+            begin.digest,
+            g,
+            cancel,
+        )?
+    {
+        return Err(invalid());
+    }
+    let cut = verify_selected_genesis_commit(scan, expected.locator, expected.position, g, cancel)?;
+    Ok(SelectedOriginalCommit { cut, begin })
+}
+
 fn check_catalog_history<'a>(
     scan: &crate::SegmentScan<'_, 'a>,
     prefix_records: usize,
@@ -1835,6 +2101,7 @@ mod tests {
         )
         .unwrap();
         let digest = crate::request_digest(req.as_slice(), &mut g, &cancel).unwrap();
+        let create_digest = digest;
         let create_key = crate::OperationKey {
             tenant: context.store,
             kind: "d1c.create",
@@ -2087,39 +2354,746 @@ mod tests {
                 x.release_checked().unwrap();
             }
         }
-        // A subsequent distinct Create allocation is H3, not F+1; the three
-        // row terminals did not advance catalog epoch or allocation watermark.
+        // A subsequent distinct Create allocation is H3 rather than F+1.
+        // Add a relation after three KV row commits; then verify one mixed
+        // batch with several effects and independently typed relation values.
+        let relation = 3u128.to_be_bytes();
+        let fields = [
+            samueldb_encoding::D1cField {
+                id: 1u128.to_be_bytes(),
+                name: "id",
+                type_code: 1,
+                nullable: false,
+            },
+            samueldb_encoding::D1cField {
+                id: 2u128.to_be_bytes(),
+                name: "score",
+                type_code: 1,
+                nullable: true,
+            },
+        ];
+        let relation_desc = encode_d1c_descriptor(
+            2,
+            "items",
+            D1cDescriptorShape::Relation {
+                primary: 1u128.to_be_bytes(),
+                fields: &fields,
+            },
+            &mut g,
+            &cancel,
+        )
+        .unwrap();
+        let request = encode_d1c_create_request(
+            context.store,
+            context.store,
+            1,
+            relation,
+            relation_desc.as_slice(),
+            &mut g,
+            &cancel,
+        )
+        .unwrap();
+        let digest = crate::request_digest(request.as_slice(), &mut g, &cancel).unwrap();
+        let tx = [42; 16];
+        let op = crate::OperationKey {
+            tenant: context.store,
+            kind: "d1c.create",
+            client: [9; 16],
+            key: b"another",
+        };
         let next = crate::encode_reservation(
             &crate::Reservation {
                 store: context.store,
-                tx: [42; 16],
-                object: 3u128.to_be_bytes(),
+                tx,
+                object: relation,
                 window: 1,
-                key: crate::OperationKey {
-                    tenant: context.store,
-                    kind: "d1c.create",
-                    client: [9; 16],
-                    key: b"another",
-                },
-                digest: [9; 32],
+                key: op,
+                digest,
             },
             13,
             &mut g,
             &cancel,
         )
         .unwrap();
-        let candidate = [prefix.as_slice(), next.as_slice()].concat();
-        let scan = crate::scan_segment(&candidate, context, &mut g, &cancel).unwrap();
+        prefix.extend_from_slice(next.as_slice());
+        let scan = crate::scan_segment(&prefix, context, &mut g, &cancel).unwrap();
         assert_eq!(
             check_reservation_prefix(&scan, &mut g, &cancel)
                 .unwrap()
                 .1
                 .object,
-            3u128.to_be_bytes()
+            relation
         );
         scan.release_checked().unwrap();
-        next.release_checked().unwrap();
-        for x in [key, value, alternate, descriptor] {
+        let b = crate::encode_begin(
+            &crate::Begin {
+                tx,
+                snapshot: 4,
+                catalog_epoch: 1,
+                policy_epoch: 0,
+                window: 1,
+                digest,
+                key: Some(op),
+            },
+            14,
+            &mut g,
+            &cancel,
+        )
+        .unwrap();
+        let cat_key = samueldb_encoding::encode_cv1_atom(7, &relation, &mut g, &cancel).unwrap();
+        let m = crate::encode_mutation(
+            &crate::Mutation {
+                tx,
+                object: 1u128.to_be_bytes(),
+                kind: 1,
+                key: cat_key.as_slice(),
+                old_position: None,
+                value_kind: 1,
+                value: relation_desc.as_slice(),
+            },
+            15,
+            &mut g,
+            &cancel,
+        )
+        .unwrap();
+        let hash = crate::batch_digest(&header, &[b.as_slice(), m.as_slice()], 14, &mut g, &cancel)
+            .unwrap();
+        let t = crate::encode_commit(
+            &crate::Commit {
+                tx,
+                position: 5,
+                first: 14,
+                last: 15,
+                count: 2,
+                digest,
+                batch_digest: hash,
+            },
+            16,
+            &mut g,
+            &cancel,
+        )
+        .unwrap();
+        for frame in [&b, &m, &t] {
+            prefix.extend_from_slice(frame.as_slice());
+        }
+        for x in [request, next, b, cat_key, m, t] {
+            x.release_checked().unwrap();
+        }
+
+        let relation_view =
+            decode_d1c_descriptor(relation_desc.as_slice(), &mut g, &cancel).unwrap();
+        let all = [
+            D1cObjectDescriptor {
+                object_id: object,
+                descriptor: &view,
+            },
+            D1cObjectDescriptor {
+                object_id: relation,
+                descriptor: &relation_view,
+            },
+        ];
+        let row = samueldb_encoding::encode_cv1_sequence(
+            &[key.as_slice(), value.as_slice()],
+            &mut g,
+            &cancel,
+        )
+        .unwrap();
+        let wrong_row = samueldb_encoding::encode_cv1_sequence(
+            &[alternate.as_slice(), value.as_slice()],
+            &mut g,
+            &cancel,
+        )
+        .unwrap();
+        // Distinct canonical physical keys across two descriptors. Old version
+        // equality itself belongs to the outcome owner, not WAL.
+        let rows = [
+            D1cRowMutation {
+                object_id: object,
+                key: key.as_slice(),
+                old_position: None,
+                effect: D1cRowEffect::Put(value.as_slice()),
+            },
+            D1cRowMutation {
+                object_id: object,
+                key: alternate.as_slice(),
+                old_position: Some(4),
+                effect: D1cRowEffect::Delete,
+            },
+            D1cRowMutation {
+                object_id: relation,
+                key: key.as_slice(),
+                old_position: None,
+                effect: D1cRowEffect::Put(row.as_slice()),
+            },
+        ];
+        let request = encode_d1c_write_request(
+            context.store,
+            context.store,
+            2,
+            &rows,
+            &all,
+            &mut g,
+            &cancel,
+        )
+        .unwrap();
+        let digest = crate::request_digest(request.as_slice(), &mut g, &cancel).unwrap();
+        let tx = [43; 16];
+        let op = crate::OperationKey {
+            tenant: context.store,
+            kind: "d1c.write",
+            client: [9; 16],
+            key: b"mixed",
+        };
+        // Exercise fully rehashed candidate frames, not merely corrupt bytes.
+        // Structural validation may already reject a duplicate; semantic
+        // validation must reject all otherwise scanner-accepted variants.
+        let wrong = D1cRowMutation {
+            effect: D1cRowEffect::Put(wrong_row.as_slice()),
+            ..rows[2]
+        };
+        let future = D1cRowMutation {
+            old_position: Some(6),
+            ..rows[1]
+        };
+        let variants = [
+            rows,
+            [rows[0], rows[1], wrong],
+            [rows[0], rows[0], rows[2]],
+            [rows[1], rows[0], rows[2]],
+            [rows[0], future, rows[2]],
+            [rows[0], rows[1], rows[2]],
+            [rows[0], rows[1], rows[2]],
+            rows,
+            rows,
+        ];
+        for (case, effects) in variants.iter().enumerate() {
+            let original_digest = if case == 5 { [99; 32] } else { digest };
+            let snapshot = if case == 6 { 4 } else { 5 };
+            let epoch = if case == 8 { 1 } else { 2 };
+            let original_op = if case == 7 {
+                crate::OperationKey { key: &[20], ..op }
+            } else {
+                op
+            };
+            let b = crate::encode_begin(
+                &crate::Begin {
+                    tx,
+                    snapshot,
+                    catalog_epoch: epoch,
+                    policy_epoch: 0,
+                    window: 1,
+                    digest: original_digest,
+                    key: Some(original_op),
+                },
+                17,
+                &mut g,
+                &cancel,
+            )
+            .unwrap();
+            let mut frames = vec![b];
+            for (i, effect) in effects.iter().enumerate() {
+                let (kind, value_kind, value) = match effect.effect {
+                    D1cRowEffect::Put(value) => (1, 1, value),
+                    D1cRowEffect::Delete => (2, 0, &[][..]),
+                };
+                frames.push(
+                    crate::encode_mutation(
+                        &crate::Mutation {
+                            tx,
+                            object: effect.object_id,
+                            kind,
+                            key: effect.key,
+                            old_position: effect.old_position,
+                            value_kind,
+                            value,
+                        },
+                        18 + i as u64,
+                        &mut g,
+                        &cancel,
+                    )
+                    .unwrap(),
+                );
+            }
+            let refs: Vec<_> = frames.iter().map(|f| f.as_slice()).collect();
+            let hash = crate::batch_digest(&header, &refs, 17, &mut g, &cancel).unwrap();
+            frames.push(
+                crate::encode_commit(
+                    &crate::Commit {
+                        tx,
+                        position: 6,
+                        first: 17,
+                        last: 20,
+                        count: 4,
+                        digest: original_digest,
+                        batch_digest: hash,
+                    },
+                    21,
+                    &mut g,
+                    &cancel,
+                )
+                .unwrap(),
+            );
+            let mut candidate = prefix.clone();
+            for f in &frames {
+                candidate.extend_from_slice(f.as_slice());
+            }
+            match crate::scan_segment(&candidate, context, &mut g, &cancel) {
+                Ok(scan) => {
+                    let result = check_row_prefix(&scan, 17, request.as_slice(), &mut g, &cancel);
+                    if case == 0 {
+                        assert_eq!(result.unwrap().1.position, 6);
+                        use samueldb_core::{
+                            context::{DurableScope, OriginalOperation},
+                            database_id::StoreId,
+                        };
+                        let store = StoreId::new(context.store).unwrap();
+                        let scope = DurableScope::new(context.store, [9; 16], 9).unwrap();
+                        let original =
+                            OriginalOperation::new(store, scope, 1, "d1c.write", b"mixed", digest)
+                                .unwrap();
+                        let expectation = SelectedOriginalExpectation {
+                            context,
+                            observed_digest: scan.observed_digest(),
+                            locator: WalLocator {
+                                object: 7,
+                                ordinal: 21,
+                            },
+                            position: 6,
+                            tx,
+                            original,
+                        };
+                        let same =
+                            verify_selected_original_commit(&scan, expectation, &mut g, &cancel)
+                                .unwrap();
+                        assert_eq!(same.cut().frontier(), 6);
+                        assert_eq!(
+                            (same.cut().high_water(), same.cut().catalog_epoch()),
+                            (3, 2)
+                        );
+                        assert_eq!(same.begin().catalog_epoch, 2);
+                        assert_eq!(same.begin().digest, digest);
+                        same.release_checked().unwrap();
+                        // Original CREATE still resolves structurally against its
+                        // exact original digest and epoch, not the later catalog.
+                        let prior = OriginalOperation::new(
+                            store,
+                            scope,
+                            1,
+                            "d1c.create",
+                            b"create",
+                            create_digest,
+                        )
+                        .unwrap();
+                        let historical = SelectedOriginalExpectation {
+                            original: prior,
+                            locator: WalLocator {
+                                object: 7,
+                                ordinal: 3,
+                            },
+                            position: 1,
+                            tx: [3; 16],
+                            ..expectation
+                        };
+                        let selected =
+                            verify_selected_original_commit(&scan, historical, &mut g, &cancel)
+                                .unwrap();
+                        assert_eq!(
+                            (
+                                selected.cut().high_water(),
+                                selected.cut().frontier(),
+                                selected.cut().catalog_epoch()
+                            ),
+                            (2, 1, 1)
+                        );
+                        assert_eq!(selected.begin().catalog_epoch, 0);
+                        selected.release_checked().unwrap();
+                        let earlier_extent = samueldb_encoding::structural_digest(
+                            samueldb_encoding::DigestPurpose::WalObject,
+                            prefix.len() as u64,
+                            &[prefix.as_slice()],
+                            &mut g,
+                            &cancel,
+                        )
+                        .unwrap();
+                        assert!(verify_selected_original_commit(
+                            &scan,
+                            SelectedOriginalExpectation {
+                                observed_digest: earlier_extent,
+                                ..historical
+                            },
+                            &mut g,
+                            &cancel
+                        )
+                        .is_err());
+
+                        for wrong in [
+                            OriginalOperation::new(store, scope, 2, "d1c.write", b"mixed", digest)
+                                .unwrap(),
+                            OriginalOperation::new(store, scope, 1, "d1c.create", b"mixed", digest)
+                                .unwrap(),
+                            OriginalOperation::new(store, scope, 1, "d1c.write", b"other", digest)
+                                .unwrap(),
+                            OriginalOperation::new(
+                                store,
+                                scope,
+                                1,
+                                "d1c.write",
+                                b"mixed",
+                                [99; 32],
+                            )
+                            .unwrap(),
+                            OriginalOperation::new(
+                                StoreId::new([7; 16]).unwrap(),
+                                scope,
+                                1,
+                                "d1c.write",
+                                b"mixed",
+                                digest,
+                            )
+                            .unwrap(),
+                            OriginalOperation::new(
+                                store,
+                                DurableScope::new([7; 16], [9; 16], 9).unwrap(),
+                                1,
+                                "d1c.write",
+                                b"mixed",
+                                digest,
+                            )
+                            .unwrap(),
+                            OriginalOperation::new(
+                                store,
+                                DurableScope::new(context.store, [8; 16], 9).unwrap(),
+                                1,
+                                "d1c.write",
+                                b"mixed",
+                                digest,
+                            )
+                            .unwrap(),
+                            prior,
+                        ] {
+                            assert!(verify_selected_original_commit(
+                                &scan,
+                                SelectedOriginalExpectation {
+                                    original: wrong,
+                                    ..expectation
+                                },
+                                &mut g,
+                                &cancel
+                            )
+                            .is_err());
+                        }
+                        for wrong in [
+                            SelectedOriginalExpectation {
+                                observed_digest: [0; 32],
+                                ..expectation
+                            },
+                            SelectedOriginalExpectation {
+                                context: crate::WalContext {
+                                    writer: [7; 16],
+                                    ..context
+                                },
+                                ..expectation
+                            },
+                            SelectedOriginalExpectation {
+                                tx: [7; 16],
+                                ..expectation
+                            },
+                            SelectedOriginalExpectation {
+                                position: 5,
+                                ..expectation
+                            },
+                            SelectedOriginalExpectation {
+                                locator: WalLocator {
+                                    object: 7,
+                                    ordinal: 20,
+                                },
+                                ..expectation
+                            },
+                            SelectedOriginalExpectation {
+                                locator: WalLocator {
+                                    object: 8,
+                                    ordinal: 21,
+                                },
+                                ..expectation
+                            },
+                        ] {
+                            assert!(
+                                verify_selected_original_commit(&scan, wrong, &mut g, &cancel)
+                                    .is_err()
+                            );
+                        }
+                        // An equal-labeled foreign resource ledger cannot
+                        // qualify observations charged to the original one.
+                        let foreign = ResourceLedger::new(q);
+                        let mut fg = foreign.admit(Estimate::known(q)).unwrap();
+                        assert!(verify_selected_original_commit(
+                            &scan,
+                            expectation,
+                            &mut fg,
+                            &cancel
+                        )
+                        .is_err());
+                        fg.release_checked().unwrap();
+                        assert_eq!(foreign.snapshot().unwrap().held(), Quantities::ZERO);
+                        cancel.store(true, core::sync::atomic::Ordering::Release);
+                        assert!(
+                            matches!(verify_selected_original_commit(&scan, expectation, &mut g, &cancel), Err(e) if e.code() == samueldb_error::ErrorCode::Cancelled)
+                        );
+                        cancel.store(false, core::sync::atomic::Ordering::Release);
+                        assert!(check_row_prefix(&scan, 17, &[0], &mut g, &cancel).is_err());
+                        assert!(verify_historical_row(&scan, 21, &all, &mut g, &cancel).is_ok());
+                        assert!(
+                            verify_historical_row(&scan, 21, &all[..1], &mut g, &cancel).is_err()
+                        );
+                        let cut =
+                            check_catalog_history(&scan, scan.records().len(), &mut g, &cancel)
+                                .unwrap();
+                        assert_eq!((cut.high, cut.frontier, cut.epoch), (3, 6, 2));
+                        for (ordinal, position, high, epoch) in [
+                            (3, 1, 2, 1),
+                            (6, 2, 2, 1),
+                            (12, 4, 2, 1),
+                            (16, 5, 3, 2),
+                            (21, 6, 3, 2),
+                        ] {
+                            let loc = WalLocator { object: 7, ordinal };
+                            let exact = verify_selected_genesis_commit(
+                                &scan, loc, position, &mut g, &cancel,
+                            )
+                            .unwrap();
+                            assert_eq!(
+                                (exact.high_water(), exact.frontier(), exact.catalog_epoch()),
+                                (high, position, epoch)
+                            );
+                            assert_eq!(exact.locator(), loc);
+                            assert_eq!(exact.commit().position, position);
+                            assert_eq!(exact.observed_digest(), scan.observed_digest());
+                            assert_eq!(exact.context(), context);
+                            assert!(exact.sealed_digest().is_none());
+                            assert_eq!(
+                                exact
+                                    .descriptor_at_cut(object, &mut g, &cancel)
+                                    .unwrap()
+                                    .epoch(),
+                                1
+                            );
+                            if epoch == 1 {
+                                assert!(exact
+                                    .descriptor_at_cut(relation, &mut g, &cancel)
+                                    .is_err());
+                            } else {
+                                assert_eq!(
+                                    exact
+                                        .descriptor_at_cut(relation, &mut g, &cancel)
+                                        .unwrap()
+                                        .epoch(),
+                                    2
+                                );
+                            }
+                            assert!(exact.descriptor_at_cut([0; 16], &mut g, &cancel).is_err());
+                            exact.release_checked().unwrap();
+                        }
+                        for (loc, pos) in [
+                            (
+                                WalLocator {
+                                    object: 7,
+                                    ordinal: 3,
+                                },
+                                6,
+                            ),
+                            (
+                                WalLocator {
+                                    object: 7,
+                                    ordinal: 21,
+                                },
+                                5,
+                            ),
+                            (
+                                WalLocator {
+                                    object: 7,
+                                    ordinal: 18,
+                                },
+                                6,
+                            ),
+                            (
+                                WalLocator {
+                                    object: 8,
+                                    ordinal: 21,
+                                },
+                                6,
+                            ),
+                            (
+                                WalLocator {
+                                    object: 7,
+                                    ordinal: 22,
+                                },
+                                7,
+                            ),
+                            (
+                                WalLocator {
+                                    object: 7,
+                                    ordinal: 0,
+                                },
+                                0,
+                            ),
+                        ] {
+                            assert!(verify_selected_genesis_commit(
+                                &scan, loc, pos, &mut g, &cancel
+                            )
+                            .is_err());
+                        }
+                    } else {
+                        assert!(result.is_err(), "case {case} accepted");
+                        let original = samueldb_core::context::OriginalOperation::new(
+                            samueldb_core::database_id::StoreId::new(context.store).unwrap(),
+                            samueldb_core::context::DurableScope::new(context.store, [9; 16], 9)
+                                .unwrap(),
+                            1,
+                            "d1c.create",
+                            b"create",
+                            create_digest,
+                        )
+                        .unwrap();
+                        let exact_prior = SelectedOriginalExpectation {
+                            context,
+                            observed_digest: scan.observed_digest(),
+                            locator: WalLocator {
+                                object: 7,
+                                ordinal: 3,
+                            },
+                            position: 1,
+                            tx: [3; 16],
+                            original,
+                        };
+                        assert!(verify_selected_original_commit(
+                            &scan,
+                            exact_prior,
+                            &mut g,
+                            &cancel
+                        )
+                        .is_err());
+                        // A semantically invalid later group cannot be omitted
+                        // to establish an earlier selected terminal.
+                        assert!(verify_selected_genesis_commit(
+                            &scan,
+                            WalLocator {
+                                object: 7,
+                                ordinal: 3
+                            },
+                            1,
+                            &mut g,
+                            &cancel
+                        )
+                        .is_err());
+                    }
+                    scan.release_checked().unwrap();
+                }
+                Err(_) => assert_ne!(case, 0),
+            }
+            if case == 0 {
+                let digest = samueldb_encoding::structural_digest(
+                    samueldb_encoding::DigestPurpose::WalPrefix,
+                    candidate.len() as u64,
+                    &[&candidate],
+                    &mut g,
+                    &cancel,
+                )
+                .unwrap();
+                let end = crate::encode_end(
+                    crate::End {
+                        last_ordinal: 21,
+                        last_commit: 6,
+                        preceding_sealed_digest: [0; 32],
+                        prefix_digest: digest,
+                    },
+                    22,
+                    &mut g,
+                    &cancel,
+                )
+                .unwrap();
+                let sealed = [candidate.as_slice(), end.as_slice()].concat();
+                let scan = crate::scan_segment(&sealed, context, &mut g, &cancel).unwrap();
+                assert!(scan.sealed());
+                let early = verify_selected_genesis_commit(
+                    &scan,
+                    WalLocator {
+                        object: 7,
+                        ordinal: 6,
+                    },
+                    2,
+                    &mut g,
+                    &cancel,
+                )
+                .unwrap();
+                assert_eq!(
+                    (early.high_water(), early.frontier(), early.catalog_epoch()),
+                    (2, 2, 1)
+                );
+                assert_eq!(early.sealed_digest(), scan.sealed_digest());
+                assert!(early.descriptor_at_cut(relation, &mut g, &cancel).is_err());
+                early.release_checked().unwrap();
+                assert!(verify_selected_genesis_commit(
+                    &scan,
+                    WalLocator {
+                        object: 7,
+                        ordinal: 22
+                    },
+                    6,
+                    &mut g,
+                    &cancel
+                )
+                .is_err());
+                scan.release_checked().unwrap();
+                let absent_member = [
+                    prefix.as_slice(),
+                    frames[0].as_slice(),
+                    frames[1].as_slice(),
+                    frames[3].as_slice(),
+                    frames[4].as_slice(),
+                ]
+                .concat();
+                assert!(crate::scan_segment(&absent_member, context, &mut g, &cancel).is_err());
+                // Torn terminal and torn End cannot be treated as a valid
+                // earlier commit with omitted suffix.
+                for bytes in [
+                    &candidate[..candidate.len() - 1],
+                    &sealed[..sealed.len() - 1],
+                ] {
+                    let torn = crate::scan_segment(bytes, context, &mut g, &cancel).unwrap();
+                    assert!(!torn.complete());
+                    assert!(verify_selected_genesis_commit(
+                        &torn,
+                        WalLocator {
+                            object: 7,
+                            ordinal: 3
+                        },
+                        1,
+                        &mut g,
+                        &cancel
+                    )
+                    .is_err());
+                    torn.release_checked().unwrap();
+                }
+                let mut corrupt = sealed.clone();
+                let last = corrupt.last_mut().unwrap();
+                *last ^= 1;
+                assert!(crate::scan_segment(&corrupt, context, &mut g, &cancel).is_err());
+                end.release_checked().unwrap();
+            }
+            for f in frames {
+                f.release_checked().unwrap();
+            }
+        }
+        for x in [
+            request,
+            row,
+            wrong_row,
+            relation_desc,
+            key,
+            value,
+            alternate,
+            descriptor,
+        ] {
             x.release_checked().unwrap();
         }
         g.release_checked().unwrap();

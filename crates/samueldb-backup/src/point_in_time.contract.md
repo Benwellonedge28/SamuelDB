@@ -247,3 +247,13 @@ Controlling design references: [93-d1c-h1-archive-coverage.md](../../../docs/imp
 **TEST-A6178336836DED38903D-R162-01 (NotRun; verifies REQ-A6178336836DED38903D-R162-01).** NotRun: Range contains reserve R2, commit C1, abort A, reserve R3; AllocationThrough(R2), CommitThrough(C1), TerminalThrough(A), and BaseCheckpoint report distinct exact cuts and do not expose R3.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 238 — Detached B1/H1 exact reference fixture
+
+Actual H1-ID1 exact 104-byte header, 112-byte prefixes and independent expected footer; require fully recomputed empty/allocated-only B1 base, exact base active header, manifest ancestry and prior sealed IDs, complete actual selected WAL-owner sealed scans, predecessor/first-last bounds and global reserve H monotonicity including later suffix. Structural CommitThrough or exact physical allocation/commit/abort locator only, no approximate selection. Actual private assembler writes verified sealed original member extents into charged bytes, self-checking structure only; independent footer required to bind inspection. Does not provide catalog/row old-version/receipt replay or target authority.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.

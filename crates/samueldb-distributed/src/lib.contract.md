@@ -302,3 +302,10 @@ Controlling design references: [distributed.md](../../../docs/implementation/cra
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered isolated synthetic reference source
+
+**REQ-6CE839B303160F2AE398-R235-01.** Default-off disjoint DT1-LEDGER0 and DIST-CUT0 exact source selectors and private registered unit attachments; union refused. No live consensus, durable transaction, routing, network or production capability follows.
+
+**TEST-6CE839B303160F2AE398-R235-01 (NotRun in design; verifies REQ-6CE839B303160F2AE398-R235-01).** Exact selected graph and bounded independent local fixture outcomes and refusal controls; actual execution evidence retained separately.

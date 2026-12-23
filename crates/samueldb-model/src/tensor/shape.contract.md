@@ -3,8 +3,8 @@ document_id: "SDB-DOC-837E3DD1D4E21AC7669C"
 title: "Rust contract: crates/samueldb-model/src/tensor/shape.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/tensor/shape.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-837E3DD1D4E21AC7669C-9E73E878F3","REQ-837E3DD1D4E21AC7669C-53D0C7ED15","REQ-837E3DD1D4E21AC7669C-R153-01","REQ-837E3DD1D4E21AC7669C-R153-02","REQ-837E3DD1D4E21AC7669C-R193-01","REQ-837E3DD1D4E21AC7669C-R195-01","REQ-837E3DD1D4E21AC7669C-R196-01"]
-test_ids: ["TEST-837E3DD1D4E21AC7669C-2B1D6194EB","TEST-837E3DD1D4E21AC7669C-DCB9B47944","TEST-837E3DD1D4E21AC7669C-C887F60636","TEST-837E3DD1D4E21AC7669C-R153-01","TEST-837E3DD1D4E21AC7669C-R153-02","TEST-837E3DD1D4E21AC7669C-R193-01","TEST-837E3DD1D4E21AC7669C-R195-01","TEST-837E3DD1D4E21AC7669C-R196-01"]
+requirement_ids: ["REQ-837E3DD1D4E21AC7669C-9E73E878F3","REQ-837E3DD1D4E21AC7669C-53D0C7ED15","REQ-837E3DD1D4E21AC7669C-R153-01","REQ-837E3DD1D4E21AC7669C-R153-02","REQ-837E3DD1D4E21AC7669C-R193-01","REQ-837E3DD1D4E21AC7669C-R195-01","REQ-837E3DD1D4E21AC7669C-R196-01","REQ-837E3DD1D4E21AC7669C-R234-01"]
+test_ids: ["TEST-837E3DD1D4E21AC7669C-2B1D6194EB","TEST-837E3DD1D4E21AC7669C-DCB9B47944","TEST-837E3DD1D4E21AC7669C-C887F60636","TEST-837E3DD1D4E21AC7669C-R153-01","TEST-837E3DD1D4E21AC7669C-R153-02","TEST-837E3DD1D4E21AC7669C-R193-01","TEST-837E3DD1D4E21AC7669C-R195-01","TEST-837E3DD1D4E21AC7669C-R196-01","TEST-837E3DD1D4E21AC7669C-R234-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P099"]
 prior_document_sha256: "99f0e5c40ac4bf2152bd7dae704bd5b14b2482f4a51dbdb206c33d37d1e0a084"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "3c67fe892e5653dc48fb74fdbcb77a8ee2e6f8307e7bd493915b8ff634e22b02"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-837E3DD1D4E21AC7669C-9E73E878F3","REQ-837E3DD1D4E21AC7669C-53D0C7ED15"],"dependency":["TEST-837E3DD1D4E21AC7669C-C887F60636"],"verification":["TEST-837E3DD1D4E21AC7669C-C887F60636"]}}
-paired_requirement_tests: [{"requirement":"REQ-837E3DD1D4E21AC7669C-R153-01","test":"TEST-837E3DD1D4E21AC7669C-R153-01","status":"NotRun"},{"requirement":"REQ-837E3DD1D4E21AC7669C-R153-02","test":"TEST-837E3DD1D4E21AC7669C-R153-02","status":"NotRun"},{"requirement":"REQ-837E3DD1D4E21AC7669C-R193-01","test":"TEST-837E3DD1D4E21AC7669C-R193-01","status":"NotRun"},{"requirement":"REQ-837E3DD1D4E21AC7669C-R195-01","test":"TEST-837E3DD1D4E21AC7669C-R195-01","status":"NotRun"},{"requirement":"REQ-837E3DD1D4E21AC7669C-R196-01","test":"TEST-837E3DD1D4E21AC7669C-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-837E3DD1D4E21AC7669C-R153-01","test":"TEST-837E3DD1D4E21AC7669C-R153-01","status":"NotRun"},{"requirement":"REQ-837E3DD1D4E21AC7669C-R153-02","test":"TEST-837E3DD1D4E21AC7669C-R153-02","status":"NotRun"},{"requirement":"REQ-837E3DD1D4E21AC7669C-R193-01","test":"TEST-837E3DD1D4E21AC7669C-R193-01","status":"NotRun"},{"requirement":"REQ-837E3DD1D4E21AC7669C-R195-01","test":"TEST-837E3DD1D4E21AC7669C-R195-01","status":"NotRun"},{"requirement":"REQ-837E3DD1D4E21AC7669C-R196-01","test":"TEST-837E3DD1D4E21AC7669C-R196-01","status":"NotRun"},{"requirement":"REQ-837E3DD1D4E21AC7669C-R234-01","test":"TEST-837E3DD1D4E21AC7669C-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Tensor shape layout, checked host backing and dense qualification"}
 r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature. Explicit approval of exact MODEL-COO1-lookup-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
 approved_design_scopes: ["MODEL-COO1-lookup-pure: D4 scoped; runtime NotRun","MODEL-TENSOR1-shape-pure: D4 scoped; runtime NotRun"]
@@ -297,3 +297,9 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R234 isolated pure Model source candidate
+
+**REQ-837E3DD1D4E21AC7669C-R234-01.** Validate all dense slice axes before zero-product shortcut; rank zero cardinality one, positive zero extent zero; checked product and native conversion only for admitted retained material. Exact COO shape validates all arbitrary owner Integer coordinates against axis and zero without dense cardinality. Resource custody stays original through existing Core reexports; no direct Numeric/Resource, live provider, public data release or new default feature. Candidate root/manifest changes are isolated verification evidence, not active source handoff. Earlier scope exclusions remain unchanged.
+
+**TEST-837E3DD1D4E21AC7669C-R234-01 (NotRun in documentary register; separate actual external host fixture evidence).** Actual [2,3] slice counts [2,2]; u128::MAX×0 empty preserves labels; invalid later axis refuses; >128-bit COO axes and out-of-range tuple. External host supplies exact owner Resource and typed value constructors without adding Model dev/normal dependency. Private unit child attachment remains separately held where its owner fixture cannot be supplied within the selected unchanged graph.

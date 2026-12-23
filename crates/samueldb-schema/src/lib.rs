@@ -73,3 +73,12 @@ fn units(size: usize) -> samueldb_error::Result<u64> {
         samueldb_error::G1vError::checked_bound_overflow(samueldb_error::OperationPhase::Admission)
     })
 }
+
+#[cfg(all(feature = "schema-draft1", feature = "d1c-id1"))]
+compile_error!("select exactly one Schema cell");
+#[cfg(feature = "schema-draft1")]
+#[allow(dead_code)]
+mod evolution;
+#[cfg(feature = "schema-draft1")]
+#[allow(dead_code)]
+mod migration;

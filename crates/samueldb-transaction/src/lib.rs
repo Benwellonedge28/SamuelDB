@@ -483,8 +483,8 @@ pub use retry::{
 pub use state::{RecoveredStateCandidate, RecoveredStateSource};
 #[cfg(feature = "d1c-id1")]
 pub use transaction::{
-    DurableCreateStage, LocalCreateCoordinator, LocalCreateProgress, LocalRowCoordinator,
-    LocalWalTarget,
+    DurableCreateStage, LocalCreateCoordinator, LocalCreateProgress, LocalPointResult,
+    LocalRowCoordinator, LocalScanResult, LocalScanRow, LocalWalTarget,
 };
 #[cfg(feature = "d1c-id1")]
 pub use transaction_id::ReplayTxId;

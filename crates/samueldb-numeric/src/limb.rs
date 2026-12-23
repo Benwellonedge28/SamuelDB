@@ -116,6 +116,30 @@ pub(crate) fn div_small(a: &mut [u32], d: u32, g: &mut RequestGrant<'_>) -> Resu
     }
     Ok(r as u32)
 }
+/// Remove complete exact factors from one private, nonzero magnitude. The
+/// caller owns this scratch even if a charged division is interrupted.
+pub(crate) fn strip_factors(
+    a: &mut LimbBuffer<'_>,
+    factor: u32,
+    g: &mut RequestGrant<'_>,
+) -> Result<u64> {
+    if factor < 2 || a.as_slice().is_empty() {
+        return Err(precision::corrupt());
+    }
+    let mut count = 0u64;
+    while rem_small(a.as_slice(), factor, g)? == 0 {
+        if div_small(a.as_mut_slice(), factor, g)? != 0 {
+            return Err(precision::corrupt());
+        }
+        let n = significant_len(a.as_slice(), g)?;
+        if n == 0 {
+            return Err(precision::corrupt());
+        }
+        a.truncate(n);
+        count = count.checked_add(1).ok_or_else(precision::overflow)?;
+    }
+    Ok(count)
+}
 pub(crate) fn mul_small_in_place(
     a: &mut [u32],
     factor: u32,

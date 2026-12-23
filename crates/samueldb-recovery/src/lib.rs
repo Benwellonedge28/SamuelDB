@@ -11,7 +11,7 @@
 //!   outcome:Comparison::Match };
 //! ```
 #![forbid(unsafe_code)]
-#[cfg(feature = "rec-evidence-v1")]
+#[cfg(any(feature = "rec-evidence-v1", feature = "rec-boot-struct1"))]
 mod protected_authority;
 #[cfg(feature = "rec-evidence-v1")]
 mod scrub;
@@ -45,10 +45,24 @@ pub use recovery_state::{RecoveryState, RecoveryStatus, TerminalInventory};
 #[cfg(feature = "d1c-id1")]
 pub use replay::{
     replay_candidate, replay_materialized_candidate, replay_reopened_candidate,
-    replay_reopened_mixed_candidate, replay_reopened_typed_candidate, MaterializedRecoveryProof,
-    MixedReopenedCandidate, ObservedSegment, RecoveryInput, ReopenedRecoveryCandidate,
-    TypedReopenedCandidate,
+    replay_reopened_mixed_candidate, replay_reopened_typed_candidate, HistoricalCut,
+    HistoricalPoint, HistoricalScope, HistoricalSelection, HistoricalSelectionResult,
+    HistoricalTarget, HistoricalTerminalKind, MaterializedRecoveryProof, MixedReopenedCandidate,
+    ObservedSegment, RecoveryInput, ReopenedRecoveryCandidate, TypedReopenedCandidate,
 };
 
 #[cfg(feature = "d1c-id1")]
 pub use validation::PhysicalCoordinate;
+
+#[cfg(all(
+    feature = "rec-boot-struct1",
+    any(feature = "rec-evidence-v1", feature = "d1c-id1")
+))]
+compile_error!("select REC-BOOT-STRUCT1 independently");
+
+#[cfg(feature = "archive-typed-fixture")]
+pub use replay::{
+    replay_archive_genesis_fixture, ArchiveFixtureCut, ArchiveFixtureExpected,
+    ArchiveFixtureMember, ArchiveFixtureOutcome, ArchiveFixtureSelection, ArchiveFixtureTarget,
+    ArchiveTypedFixture,
+};

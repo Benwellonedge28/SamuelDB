@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2188C811D302A3C7FAB8"
 title: "Build contract: examples/relational/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 195
+revision: 5
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "examples/relational/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "Cargo.toml.contract.md"
 parent_basis: "workspace activation"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2188C811D302A3C7FAB8-074848E0F6","REQ-2188C811D302A3C7FAB8-DEB313FDFD","REQ-2188C811D302A3C7FAB8-5D5D127903","REQ-2188C811D302A3C7FAB8-115803FCBB","REQ-2188C811D302A3C7FAB8-BF4BC8F06B","REQ-2188C811D302A3C7FAB8-8105E7E390","REQ-2188C811D302A3C7FAB8-6B83857F5C","REQ-2188C811D302A3C7FAB8-R154-01","REQ-2188C811D302A3C7FAB8-R154-02","REQ-2188C811D302A3C7FAB8-R195-01"]
-test_ids: ["TEST-2188C811D302A3C7FAB8-DFAA566E25","TEST-2188C811D302A3C7FAB8-R154-01","TEST-2188C811D302A3C7FAB8-R154-02","TEST-2188C811D302A3C7FAB8-R195-01"]
+requirement_ids: ["REQ-2188C811D302A3C7FAB8-074848E0F6","REQ-2188C811D302A3C7FAB8-DEB313FDFD","REQ-2188C811D302A3C7FAB8-5D5D127903","REQ-2188C811D302A3C7FAB8-115803FCBB","REQ-2188C811D302A3C7FAB8-BF4BC8F06B","REQ-2188C811D302A3C7FAB8-8105E7E390","REQ-2188C811D302A3C7FAB8-6B83857F5C","REQ-2188C811D302A3C7FAB8-R154-01","REQ-2188C811D302A3C7FAB8-R154-02","REQ-2188C811D302A3C7FAB8-R195-01","REQ-2188C811D302A3C7FAB8-R237-01"]
+test_ids: ["TEST-2188C811D302A3C7FAB8-DFAA566E25","TEST-2188C811D302A3C7FAB8-R154-01","TEST-2188C811D302A3C7FAB8-R154-02","TEST-2188C811D302A3C7FAB8-R195-01","TEST-2188C811D302A3C7FAB8-R237-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "33d6a397bef0cf5ac4cfe93bcd8e3909daf42ad82f0635f2de4f5e3ad59294db"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "9e71779d3d4e9ebf3bd17d172156cc42bf98c5e3e3651d8eaf64d3fe5841a60f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-2188C811D302A3C7FAB8-074848E0F6","REQ-2188C811D302A3C7FAB8-DEB313FDFD"],"requirements":["REQ-2188C811D302A3C7FAB8-5D5D127903","REQ-2188C811D302A3C7FAB8-115803FCBB"],"dependency":["REQ-2188C811D302A3C7FAB8-074848E0F6","REQ-2188C811D302A3C7FAB8-DEB313FDFD"],"failure":["REQ-2188C811D302A3C7FAB8-8105E7E390","REQ-2188C811D302A3C7FAB8-6B83857F5C"],"verification":["TEST-2188C811D302A3C7FAB8-DFAA566E25"]}}
-paired_requirement_tests: [{"requirement":"REQ-2188C811D302A3C7FAB8-R154-01","test":"TEST-2188C811D302A3C7FAB8-R154-01","status":"NotRun"},{"requirement":"REQ-2188C811D302A3C7FAB8-R154-02","test":"TEST-2188C811D302A3C7FAB8-R154-02","status":"NotRun"},{"requirement":"REQ-2188C811D302A3C7FAB8-R195-01","test":"TEST-2188C811D302A3C7FAB8-R195-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2188C811D302A3C7FAB8-R154-01","test":"TEST-2188C811D302A3C7FAB8-R154-01","status":"NotRun"},{"requirement":"REQ-2188C811D302A3C7FAB8-R154-02","test":"TEST-2188C811D302A3C7FAB8-R154-02","status":"NotRun"},{"requirement":"REQ-2188C811D302A3C7FAB8-R195-01","test":"TEST-2188C811D302A3C7FAB8-R195-01","status":"NotRun"},{"requirement":"REQ-2188C811D302A3C7FAB8-R237-01","test":"TEST-2188C811D302A3C7FAB8-R237-01","status":"NotRun"}]
 r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Insert-only duplicate-PK, foreign-key and multi-model mutation capabilities remain unapproved"}
 ---
 
@@ -197,3 +197,12 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **Remaining gate:** Insert-only duplicate-PK, foreign-key and multi-model mutation capabilities remain unapproved.
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 237 — Approved minimal local fixture host graph and selected implementation
+
+Owner-approved Rev237 minimal fixture correction adds optional normal Platform/g1-v and StorageApi/g1-v direct first-party edges to existing G1-V host graph; already transitively inherited, necessary to qualify exact native Memory and encoder. Default-off explicit relational binary, no new external/dev/build or networking.
+
+**REQ-2188C811D302A3C7FAB8-R237-01.** Preserve exact owner-approved local fixture scope, first-party host-only dependency correction, and fail-closed runtime boundary.
+
+**TEST-2188C811D302A3C7FAB8-R237-01 (NotRun contract register; verifies REQ-2188C811D302A3C7FAB8-R237-01).** Independently reproduce the exact native selected fixture and graph checks; local evidence is recorded separately. No production or hosted activation follows.

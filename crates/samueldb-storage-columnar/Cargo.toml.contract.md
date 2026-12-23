@@ -202,3 +202,10 @@ Controlling design references: [storage-columnar.md](../../docs/implementation/c
 **Remaining gate:** Candidate narrow pure reference scope pending exact owner review; real provider/transaction activation and persisted format qualification are separate, not claimed..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Rev235 — registered default-off package manifest
+
+**REQ-DF266891DD885DBA7FD5-R235-01.** Concrete manifest selects only independently approved synthetic reference profiles (col-v1), default-off, inherited exact workspace package/lints, no auto-discovered executable, external integration target or build script; only approved Resource/Error optional normal edges with g1-v defaults off. Existing gated source role and private unit attachments preserved. No native provider, live runtime or production authority.
+
+**TEST-DF266891DD885DBA7FD5-R235-01 (NotRun in design; verifies REQ-DF266891DD885DBA7FD5-R235-01).** Check exact selected compiler role graph and dependency closure, neutral inert package and strict profile execution; separate actual local evidence.

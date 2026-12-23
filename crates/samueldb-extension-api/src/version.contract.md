@@ -3,10 +3,10 @@ document_id: "SDB-DOC-1E0C0EC046FCFDC10664"
 title: "Rust contract: crates/samueldb-extension-api/src/version.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 233
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-extension-api/src/version.rs"
 contract_level: 4
 design_path: "crates/samueldb-extension-api/src/version.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/extension-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1E0C0EC046FCFDC10664-813FFB0E44","REQ-1E0C0EC046FCFDC10664-6D2BA34116","REQ-1E0C0EC046FCFDC10664-R153-01","REQ-1E0C0EC046FCFDC10664-R153-02","REQ-1E0C0EC046FCFDC10664-R193-01","REQ-1E0C0EC046FCFDC10664-R195-01","REQ-1E0C0EC046FCFDC10664-R196-01"]
-test_ids: ["TEST-1E0C0EC046FCFDC10664-A2E94225D0","TEST-1E0C0EC046FCFDC10664-CC6A21A591","TEST-1E0C0EC046FCFDC10664-B42D054B72","TEST-1E0C0EC046FCFDC10664-R153-01","TEST-1E0C0EC046FCFDC10664-R153-02","TEST-1E0C0EC046FCFDC10664-R193-01","TEST-1E0C0EC046FCFDC10664-R195-01","TEST-1E0C0EC046FCFDC10664-R196-01"]
+requirement_ids: ["REQ-1E0C0EC046FCFDC10664-813FFB0E44","REQ-1E0C0EC046FCFDC10664-6D2BA34116","REQ-1E0C0EC046FCFDC10664-R153-01","REQ-1E0C0EC046FCFDC10664-R153-02","REQ-1E0C0EC046FCFDC10664-R193-01","REQ-1E0C0EC046FCFDC10664-R195-01","REQ-1E0C0EC046FCFDC10664-R196-01","REQ-1E0C0EC046FCFDC10664-R233-01"]
+test_ids: ["TEST-1E0C0EC046FCFDC10664-A2E94225D0","TEST-1E0C0EC046FCFDC10664-CC6A21A591","TEST-1E0C0EC046FCFDC10664-B42D054B72","TEST-1E0C0EC046FCFDC10664-R153-01","TEST-1E0C0EC046FCFDC10664-R153-02","TEST-1E0C0EC046FCFDC10664-R193-01","TEST-1E0C0EC046FCFDC10664-R195-01","TEST-1E0C0EC046FCFDC10664-R196-01","TEST-1E0C0EC046FCFDC10664-R233-01"]
 referenced_requirement_ids: ["F53","F63","P099"]
 prior_document_sha256: "1d9ba817a09e97fca530e141def7291ca69d10f9a274112122ac2a2989298f26"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a5ecfd877ecdfae234fa6afabf3fc4065957c3a3f2f98d8403d3dfe2dafe1e89"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-1E0C0EC046FCFDC10664-813FFB0E44","REQ-1E0C0EC046FCFDC10664-6D2BA34116"],"dependency":["TEST-1E0C0EC046FCFDC10664-B42D054B72"],"verification":["TEST-1E0C0EC046FCFDC10664-B42D054B72"]}}
-paired_requirement_tests: [{"requirement":"REQ-1E0C0EC046FCFDC10664-R153-01","test":"TEST-1E0C0EC046FCFDC10664-R153-01","status":"NotRun"},{"requirement":"REQ-1E0C0EC046FCFDC10664-R153-02","test":"TEST-1E0C0EC046FCFDC10664-R153-02","status":"NotRun"},{"requirement":"REQ-1E0C0EC046FCFDC10664-R193-01","test":"TEST-1E0C0EC046FCFDC10664-R193-01","status":"NotRun"},{"requirement":"REQ-1E0C0EC046FCFDC10664-R195-01","test":"TEST-1E0C0EC046FCFDC10664-R195-01","status":"NotRun"},{"requirement":"REQ-1E0C0EC046FCFDC10664-R196-01","test":"TEST-1E0C0EC046FCFDC10664-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1E0C0EC046FCFDC10664-R153-01","test":"TEST-1E0C0EC046FCFDC10664-R153-01","status":"NotRun"},{"requirement":"REQ-1E0C0EC046FCFDC10664-R153-02","test":"TEST-1E0C0EC046FCFDC10664-R153-02","status":"NotRun"},{"requirement":"REQ-1E0C0EC046FCFDC10664-R193-01","test":"TEST-1E0C0EC046FCFDC10664-R193-01","status":"NotRun"},{"requirement":"REQ-1E0C0EC046FCFDC10664-R195-01","test":"TEST-1E0C0EC046FCFDC10664-R195-01","status":"NotRun"},{"requirement":"REQ-1E0C0EC046FCFDC10664-R196-01","test":"TEST-1E0C0EC046FCFDC10664-R196-01","status":"NotRun"},{"requirement":"REQ-1E0C0EC046FCFDC10664-R233-01","test":"TEST-1E0C0EC046FCFDC10664-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact tuple ordering/registry and compatibility evolution policy."}
 r195_review: {"disposition":"EXT0-BOOL-DESC scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 approved_design_scopes: ["EXT0-BOOL-DESC: D4 scoped; runtime NotRun"]
@@ -294,3 +294,11 @@ Controlling design references: [extension-api.md](../../../docs/implementation/c
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 233 — Exact local version tuple selector
+
+**REQ-1E0C0EC046FCFDC10664-R233-01.** Compare the complete typed local Bool/graph-v1/cost-v1 tuple before graph processing. Any mismatch returns UnsupportedVersion without consuming validation or evaluation allowance. No assigned wire version, independent component maxima or fallback.
+
+**TEST-1E0C0EC046FCFDC10664-R233-01 (NotRun; verifies REQ-1E0C0EC046FCFDC10664-R233-01).** Verify cost v2 rejects before either budget changes; exact v1 can proceed to descriptor shape validation.
+
+Prior approved design body preserved. Local selected test evidence is tracked separately from design traceability; no production profile, registry, deployment or repository build activation follows.

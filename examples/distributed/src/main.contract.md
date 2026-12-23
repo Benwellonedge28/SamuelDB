@@ -280,3 +280,8 @@ Controlling design references: [core.md](../../../docs/implementation/crates/cor
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Approved fixture dependency correction and selected implementation
+
+Implemented named DT1 fixture binary with genuine Resource owner grant, explicit owner-approved host-only Resource edge. Incomplete original subset, complete matching prepare candidate, original synthetic terminal, missing prepare refusal, original complete application coverage, exact replay and changed/conflicting event refusal, released custody and independent fixture arithmetic. No network, real consensus, transaction or durable read authority.

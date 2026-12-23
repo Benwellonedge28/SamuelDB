@@ -3,10 +3,10 @@ document_id: "SDB-DOC-271B7A7F9AA92DE5E97C"
 title: "Rust contract: tests/integration/portable_functions.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 233
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "tests/integration/portable_functions.rs"
 contract_level: 5
 design_path: "tests/integration/portable_functions.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-271B7A7F9AA92DE5E97C-813FFB0E44","REQ-271B7A7F9AA92DE5E97C-6D2BA34116","REQ-271B7A7F9AA92DE5E97C-R154-01","REQ-271B7A7F9AA92DE5E97C-R154-02","REQ-271B7A7F9AA92DE5E97C-R193-01","REQ-271B7A7F9AA92DE5E97C-R196-01","REQ-271B7A7F9AA92DE5E97C-R197-01"]
-test_ids: ["TEST-271B7A7F9AA92DE5E97C-A2E94225D0","TEST-271B7A7F9AA92DE5E97C-BD8C88C062","TEST-271B7A7F9AA92DE5E97C-83E15902D6","TEST-271B7A7F9AA92DE5E97C-R154-01","TEST-271B7A7F9AA92DE5E97C-R154-02","TEST-271B7A7F9AA92DE5E97C-R193-01","TEST-271B7A7F9AA92DE5E97C-R196-01","TEST-271B7A7F9AA92DE5E97C-R197-01"]
+requirement_ids: ["REQ-271B7A7F9AA92DE5E97C-813FFB0E44","REQ-271B7A7F9AA92DE5E97C-6D2BA34116","REQ-271B7A7F9AA92DE5E97C-R154-01","REQ-271B7A7F9AA92DE5E97C-R154-02","REQ-271B7A7F9AA92DE5E97C-R193-01","REQ-271B7A7F9AA92DE5E97C-R196-01","REQ-271B7A7F9AA92DE5E97C-R197-01","REQ-271B7A7F9AA92DE5E97C-R233-01"]
+test_ids: ["TEST-271B7A7F9AA92DE5E97C-A2E94225D0","TEST-271B7A7F9AA92DE5E97C-BD8C88C062","TEST-271B7A7F9AA92DE5E97C-83E15902D6","TEST-271B7A7F9AA92DE5E97C-R154-01","TEST-271B7A7F9AA92DE5E97C-R154-02","TEST-271B7A7F9AA92DE5E97C-R193-01","TEST-271B7A7F9AA92DE5E97C-R196-01","TEST-271B7A7F9AA92DE5E97C-R197-01","TEST-271B7A7F9AA92DE5E97C-R233-01"]
 referenced_requirement_ids: ["F53","F63"]
 prior_document_sha256: "9eb78f865c4f3e94a003e3c7876dc5280ddd6d4379322ca68befa4e6f7e6d201"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "e0aa48542b1f5f2fb6adaa686c0aa1bdf1362b40b837bf3f42271bb7934492c0"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-271B7A7F9AA92DE5E97C-813FFB0E44","REQ-271B7A7F9AA92DE5E97C-6D2BA34116"],"dependency":["TEST-271B7A7F9AA92DE5E97C-83E15902D6"],"verification":["TEST-271B7A7F9AA92DE5E97C-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-271B7A7F9AA92DE5E97C-R154-01","test":"TEST-271B7A7F9AA92DE5E97C-R154-01","status":"NotRun"},{"requirement":"REQ-271B7A7F9AA92DE5E97C-R154-02","test":"TEST-271B7A7F9AA92DE5E97C-R154-02","status":"NotRun"},{"requirement":"REQ-271B7A7F9AA92DE5E97C-R193-01","test":"TEST-271B7A7F9AA92DE5E97C-R193-01","status":"NotRun"},{"requirement":"REQ-271B7A7F9AA92DE5E97C-R196-01","test":"TEST-271B7A7F9AA92DE5E97C-R196-01","status":"NotRun"},{"requirement":"REQ-271B7A7F9AA92DE5E97C-R197-01","test":"TEST-271B7A7F9AA92DE5E97C-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-271B7A7F9AA92DE5E97C-R154-01","test":"TEST-271B7A7F9AA92DE5E97C-R154-01","status":"NotRun"},{"requirement":"REQ-271B7A7F9AA92DE5E97C-R154-02","test":"TEST-271B7A7F9AA92DE5E97C-R154-02","status":"NotRun"},{"requirement":"REQ-271B7A7F9AA92DE5E97C-R193-01","test":"TEST-271B7A7F9AA92DE5E97C-R193-01","status":"NotRun"},{"requirement":"REQ-271B7A7F9AA92DE5E97C-R196-01","test":"TEST-271B7A7F9AA92DE5E97C-R196-01","status":"NotRun"},{"requirement":"REQ-271B7A7F9AA92DE5E97C-R197-01","test":"TEST-271B7A7F9AA92DE5E97C-R197-01","status":"NotRun"},{"requirement":"REQ-271B7A7F9AA92DE5E97C-R233-01","test":"TEST-271B7A7F9AA92DE5E97C-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified pure function artifact/host and declared execution capability."}
 r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"PEX1, actual artifact/signer/trust provider and external calls held."}
 approved_design_scopes: ["VERIFY-PORTABLE_FUNCTIONS: D4 scoped; runtime NotRun"]
@@ -276,3 +276,11 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 233 — Approved private EXT0 portable function attachment
+
+**REQ-271B7A7F9AA92DE5E97C-R233-01.** Exact existing test path is a private portable_function child only in selected EXT0 unit; exercise actual local adapter with exact arity and fuel, never artifact loading.
+
+**TEST-271B7A7F9AA92DE5E97C-R233-01 (NotRun; verifies REQ-271B7A7F9AA92DE5E97C-R233-01).** Argument(0) false and true with fuel1; empty args refuses before budget. Verify compiler path appears in selected test graph only.
+
+Prior approved design body preserved. Local selected test evidence is tracked separately from design traceability; no production profile, registry, deployment or repository build activation follows.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-5855264EC6C9AD52C8DA"
 title: "Rust contract: crates/samueldb-model/src/tensor/mod.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/tensor/mod.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-5855264EC6C9AD52C8DA-813FFB0E44","REQ-5855264EC6C9AD52C8DA-6D2BA34116","REQ-5855264EC6C9AD52C8DA-R153-01","REQ-5855264EC6C9AD52C8DA-R153-02","REQ-5855264EC6C9AD52C8DA-R193-01","REQ-5855264EC6C9AD52C8DA-R195-01","REQ-5855264EC6C9AD52C8DA-R196-01"]
-test_ids: ["TEST-5855264EC6C9AD52C8DA-A2E94225D0","TEST-5855264EC6C9AD52C8DA-275DA258E8","TEST-5855264EC6C9AD52C8DA-5A1D7819C5","TEST-5855264EC6C9AD52C8DA-R153-01","TEST-5855264EC6C9AD52C8DA-R153-02","TEST-5855264EC6C9AD52C8DA-R193-01","TEST-5855264EC6C9AD52C8DA-R195-01","TEST-5855264EC6C9AD52C8DA-R196-01"]
+requirement_ids: ["REQ-5855264EC6C9AD52C8DA-813FFB0E44","REQ-5855264EC6C9AD52C8DA-6D2BA34116","REQ-5855264EC6C9AD52C8DA-R153-01","REQ-5855264EC6C9AD52C8DA-R153-02","REQ-5855264EC6C9AD52C8DA-R193-01","REQ-5855264EC6C9AD52C8DA-R195-01","REQ-5855264EC6C9AD52C8DA-R196-01","REQ-5855264EC6C9AD52C8DA-R234-01"]
+test_ids: ["TEST-5855264EC6C9AD52C8DA-A2E94225D0","TEST-5855264EC6C9AD52C8DA-275DA258E8","TEST-5855264EC6C9AD52C8DA-5A1D7819C5","TEST-5855264EC6C9AD52C8DA-R153-01","TEST-5855264EC6C9AD52C8DA-R153-02","TEST-5855264EC6C9AD52C8DA-R193-01","TEST-5855264EC6C9AD52C8DA-R195-01","TEST-5855264EC6C9AD52C8DA-R196-01","TEST-5855264EC6C9AD52C8DA-R234-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39"]
 prior_document_sha256: "037d3882df78e8dbf111b444cc6198cfc9c26380a5590bdadff42540eb215af2"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "c6d14602039d452c01ebbc00f6df87d820dba73c3531927202745e7daea1a548"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-5855264EC6C9AD52C8DA-813FFB0E44","REQ-5855264EC6C9AD52C8DA-6D2BA34116"],"dependency":["TEST-5855264EC6C9AD52C8DA-5A1D7819C5"],"verification":["TEST-5855264EC6C9AD52C8DA-5A1D7819C5"]}}
-paired_requirement_tests: [{"requirement":"REQ-5855264EC6C9AD52C8DA-R153-01","test":"TEST-5855264EC6C9AD52C8DA-R153-01","status":"NotRun"},{"requirement":"REQ-5855264EC6C9AD52C8DA-R153-02","test":"TEST-5855264EC6C9AD52C8DA-R153-02","status":"NotRun"},{"requirement":"REQ-5855264EC6C9AD52C8DA-R193-01","test":"TEST-5855264EC6C9AD52C8DA-R193-01","status":"NotRun"},{"requirement":"REQ-5855264EC6C9AD52C8DA-R195-01","test":"TEST-5855264EC6C9AD52C8DA-R195-01","status":"NotRun"},{"requirement":"REQ-5855264EC6C9AD52C8DA-R196-01","test":"TEST-5855264EC6C9AD52C8DA-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-5855264EC6C9AD52C8DA-R153-01","test":"TEST-5855264EC6C9AD52C8DA-R153-01","status":"NotRun"},{"requirement":"REQ-5855264EC6C9AD52C8DA-R153-02","test":"TEST-5855264EC6C9AD52C8DA-R153-02","status":"NotRun"},{"requirement":"REQ-5855264EC6C9AD52C8DA-R193-01","test":"TEST-5855264EC6C9AD52C8DA-R193-01","status":"NotRun"},{"requirement":"REQ-5855264EC6C9AD52C8DA-R195-01","test":"TEST-5855264EC6C9AD52C8DA-R195-01","status":"NotRun"},{"requirement":"REQ-5855264EC6C9AD52C8DA-R196-01","test":"TEST-5855264EC6C9AD52C8DA-R196-01","status":"NotRun"},{"requirement":"REQ-5855264EC6C9AD52C8DA-R234-01","test":"TEST-5855264EC6C9AD52C8DA-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Selected tensor module roles and dense/sparse profile boundary"}
 r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature. Explicit approval of exact MODEL-COO1-lookup-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
 approved_design_scopes: ["MODEL-COO1-lookup-pure: D4 scoped; runtime NotRun","MODEL-TENSOR1-shape-pure: D4 scoped; runtime NotRun"]
@@ -282,3 +282,9 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R234 isolated pure Model source candidate
+
+**REQ-5855264EC6C9AD52C8DA-R234-01.** Separate isolated dense finite native shape and arbitrary owner-typed sparse COO lookup selectors; no sparse expansion or provider. Resource custody stays original through existing Core reexports; no direct Numeric/Resource, live provider, public data release or new default feature. Candidate root/manifest changes are isolated verification evidence, not active source handoff. Earlier scope exclusions remain unchanged.
+
+**TEST-5855264EC6C9AD52C8DA-R234-01 (NotRun in documentary register; separate actual external host fixture evidence).** Actual dense slice and sparse fill/explicit independently selected; ordinary graph remains separate. External host supplies exact owner Resource and typed value constructors without adding Model dev/normal dependency. Private unit child attachment remains separately held where its owner fixture cannot be supplied within the selected unchanged graph.

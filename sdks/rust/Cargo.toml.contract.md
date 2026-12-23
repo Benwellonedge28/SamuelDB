@@ -3,8 +3,8 @@ document_id: "SDB-DOC-832DFD8F6754D04F70CC"
 title: "Build contract: sdks/rust/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 197
+revision: 7
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "sdks/rust/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "Cargo.toml.contract.md"
 parent_basis: "workspace activation"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-832DFD8F6754D04F70CC-074848E0F6","REQ-832DFD8F6754D04F70CC-DEB313FDFD","REQ-832DFD8F6754D04F70CC-5D5D127903","REQ-832DFD8F6754D04F70CC-115803FCBB","REQ-832DFD8F6754D04F70CC-BF4BC8F06B","REQ-832DFD8F6754D04F70CC-8105E7E390","REQ-832DFD8F6754D04F70CC-6B83857F5C","REQ-832DFD8F6754D04F70CC-R154-01","REQ-832DFD8F6754D04F70CC-R154-02","REQ-832DFD8F6754D04F70CC-R166-01","REQ-832DFD8F6754D04F70CC-R197-01"]
-test_ids: ["TEST-832DFD8F6754D04F70CC-DFAA566E25","TEST-832DFD8F6754D04F70CC-R154-01","TEST-832DFD8F6754D04F70CC-R154-02","TEST-832DFD8F6754D04F70CC-R166-01","TEST-832DFD8F6754D04F70CC-R197-01"]
+requirement_ids: ["REQ-832DFD8F6754D04F70CC-074848E0F6","REQ-832DFD8F6754D04F70CC-DEB313FDFD","REQ-832DFD8F6754D04F70CC-5D5D127903","REQ-832DFD8F6754D04F70CC-115803FCBB","REQ-832DFD8F6754D04F70CC-BF4BC8F06B","REQ-832DFD8F6754D04F70CC-8105E7E390","REQ-832DFD8F6754D04F70CC-6B83857F5C","REQ-832DFD8F6754D04F70CC-R154-01","REQ-832DFD8F6754D04F70CC-R154-02","REQ-832DFD8F6754D04F70CC-R166-01","REQ-832DFD8F6754D04F70CC-R197-01","REQ-832DFD8F6754D04F70CC-R236-01","REQ-832DFD8F6754D04F70CC-R237-01"]
+test_ids: ["TEST-832DFD8F6754D04F70CC-DFAA566E25","TEST-832DFD8F6754D04F70CC-R154-01","TEST-832DFD8F6754D04F70CC-R154-02","TEST-832DFD8F6754D04F70CC-R166-01","TEST-832DFD8F6754D04F70CC-R197-01","TEST-832DFD8F6754D04F70CC-R236-01","TEST-832DFD8F6754D04F70CC-R237-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "154d2efec07c74921053304996ce86729d658bc4b2b0285217f0c4664a73ea36"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "30ebc1b21f42f36a0a84e5827edabeb4111f2eb1c5987b848e059cc1db958334"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-832DFD8F6754D04F70CC-074848E0F6","REQ-832DFD8F6754D04F70CC-DEB313FDFD"],"requirements":["REQ-832DFD8F6754D04F70CC-5D5D127903","REQ-832DFD8F6754D04F70CC-115803FCBB"],"dependency":["REQ-832DFD8F6754D04F70CC-074848E0F6","REQ-832DFD8F6754D04F70CC-DEB313FDFD"],"failure":["REQ-832DFD8F6754D04F70CC-8105E7E390","REQ-832DFD8F6754D04F70CC-6B83857F5C"],"verification":["TEST-832DFD8F6754D04F70CC-DFAA566E25"]}}
-paired_requirement_tests: [{"requirement":"REQ-832DFD8F6754D04F70CC-R154-01","test":"TEST-832DFD8F6754D04F70CC-R154-01","status":"NotRun"},{"requirement":"REQ-832DFD8F6754D04F70CC-R154-02","test":"TEST-832DFD8F6754D04F70CC-R154-02","status":"NotRun"},{"requirement":"REQ-832DFD8F6754D04F70CC-R166-01","test":"TEST-832DFD8F6754D04F70CC-R166-01","status":"NotRun"},{"requirement":"REQ-832DFD8F6754D04F70CC-R197-01","test":"TEST-832DFD8F6754D04F70CC-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-832DFD8F6754D04F70CC-R154-01","test":"TEST-832DFD8F6754D04F70CC-R154-01","status":"NotRun"},{"requirement":"REQ-832DFD8F6754D04F70CC-R154-02","test":"TEST-832DFD8F6754D04F70CC-R154-02","status":"NotRun"},{"requirement":"REQ-832DFD8F6754D04F70CC-R166-01","test":"TEST-832DFD8F6754D04F70CC-R166-01","status":"NotRun"},{"requirement":"REQ-832DFD8F6754D04F70CC-R197-01","test":"TEST-832DFD8F6754D04F70CC-R197-01","status":"NotRun"},{"requirement":"REQ-832DFD8F6754D04F70CC-R236-01","test":"TEST-832DFD8F6754D04F70CC-R236-01","status":"NotRun"},{"requirement":"REQ-832DFD8F6754D04F70CC-R237-01","test":"TEST-832DFD8F6754D04F70CC-R237-01","status":"NotRun"}]
 r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of exact native local Rust SDK public wrapper and separately selected same-owner compatibility verification target; no remote/W1/durable/cross-language SDK claim."}
 ---
 
@@ -211,3 +211,21 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **Remaining gate:** Owner approval of exact native local Rust SDK public wrapper and separately selected same-owner compatibility verification target; no remote/W1/durable/cross-language SDK claim..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 — Selected local implementation
+
+Actual default-off rsdk-local1 selects only optional Core/g1-v and Error/g1-v. Auto-discovery/build scripts disabled. SDK compatibility target and dev edges are not admitted: existing host construction additionally requires Platform and StorageApi direct host edges absent from approved R197 graph.
+
+**REQ-832DFD8F6754D04F70CC-R236-01.** Preserve the original approved scoped owner path and fail closed outside its selected contract.
+
+**TEST-832DFD8F6754D04F70CC-R236-01 (NotRun contractual register; verifies REQ-832DFD8F6754D04F70CC-R236-01).** Reproduce the exact selected and negative observations above against actual owners. Local execution evidence is recorded separately; this amendment makes no production/hosted readiness assertion.
+
+
+## Revision 237 — Approved minimal local fixture host graph and selected implementation
+
+Owner-approved Rev237 minimum correction: SDK normal graph remains two optional Core/Error edges. Explicit sdk-local-verify selects registered sdk_compatibility target (also requires rsdk-local1). Exact prior nine verification host edges plus Platform and StorageApi are optional adjunct edges activated only by sdk-local-verify (Cargo has no optional dev-dependencies). Library source never imports them; default-off and rsdk-local1 normal SDK graph remain untouched. This preserves approved test-only use and prevents unconditional dev feature leakage into unrelated workspace tests. No external/build/new provider or implicit target.
+
+**REQ-832DFD8F6754D04F70CC-R237-01.** Preserve exact owner-approved local fixture scope, first-party host-only dependency correction, and fail-closed runtime boundary.
+
+**TEST-832DFD8F6754D04F70CC-R237-01 (NotRun contract register; verifies REQ-832DFD8F6754D04F70CC-R237-01).** Independently reproduce the exact native selected fixture and graph checks; local evidence is recorded separately. No production or hosted activation follows.

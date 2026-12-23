@@ -3,10 +3,10 @@ document_id: "SDB-DOC-2E63EAE526B7D8AFB01E"
 title: "Rust contract: crates/samueldb-cli/src/commands/mod.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-cli/src/commands/mod.rs"
 contract_level: 4
 design_path: "crates/samueldb-cli/src/commands/mod.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/cli.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2E63EAE526B7D8AFB01E-813FFB0E44","REQ-2E63EAE526B7D8AFB01E-6D2BA34116","REQ-2E63EAE526B7D8AFB01E-R154-01","REQ-2E63EAE526B7D8AFB01E-R154-02","REQ-2E63EAE526B7D8AFB01E-R193-01","REQ-2E63EAE526B7D8AFB01E-R195-01","REQ-2E63EAE526B7D8AFB01E-R196-01","REQ-2E63EAE526B7D8AFB01E-R196-02"]
-test_ids: ["TEST-2E63EAE526B7D8AFB01E-A2E94225D0","TEST-2E63EAE526B7D8AFB01E-1559B87472","TEST-2E63EAE526B7D8AFB01E-988B5DEC8E","TEST-2E63EAE526B7D8AFB01E-R154-01","TEST-2E63EAE526B7D8AFB01E-R154-02","TEST-2E63EAE526B7D8AFB01E-R193-01","TEST-2E63EAE526B7D8AFB01E-R195-01","TEST-2E63EAE526B7D8AFB01E-R196-01","TEST-2E63EAE526B7D8AFB01E-R196-02"]
+requirement_ids: ["REQ-2E63EAE526B7D8AFB01E-813FFB0E44","REQ-2E63EAE526B7D8AFB01E-6D2BA34116","REQ-2E63EAE526B7D8AFB01E-R154-01","REQ-2E63EAE526B7D8AFB01E-R154-02","REQ-2E63EAE526B7D8AFB01E-R193-01","REQ-2E63EAE526B7D8AFB01E-R195-01","REQ-2E63EAE526B7D8AFB01E-R196-01","REQ-2E63EAE526B7D8AFB01E-R196-02","REQ-2E63EAE526B7D8AFB01E-R235-01"]
+test_ids: ["TEST-2E63EAE526B7D8AFB01E-A2E94225D0","TEST-2E63EAE526B7D8AFB01E-1559B87472","TEST-2E63EAE526B7D8AFB01E-988B5DEC8E","TEST-2E63EAE526B7D8AFB01E-R154-01","TEST-2E63EAE526B7D8AFB01E-R154-02","TEST-2E63EAE526B7D8AFB01E-R193-01","TEST-2E63EAE526B7D8AFB01E-R195-01","TEST-2E63EAE526B7D8AFB01E-R196-01","TEST-2E63EAE526B7D8AFB01E-R196-02","TEST-2E63EAE526B7D8AFB01E-R235-01"]
 referenced_requirement_ids: ["F20","F26","F55","F58","P099"]
 prior_document_sha256: "e6224c471f68f647359db1905440ff65b15a08888e77df3ff9889d80300df8dc"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "c2f3a99b0cf200f7ba8903a80e1e6be4f90cec45f9a46b7ede4e70ecd7cad33a"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-2E63EAE526B7D8AFB01E-813FFB0E44","REQ-2E63EAE526B7D8AFB01E-6D2BA34116"],"dependency":["TEST-2E63EAE526B7D8AFB01E-988B5DEC8E"],"verification":["TEST-2E63EAE526B7D8AFB01E-988B5DEC8E"]}}
-paired_requirement_tests: [{"requirement":"REQ-2E63EAE526B7D8AFB01E-R154-01","test":"TEST-2E63EAE526B7D8AFB01E-R154-01","status":"NotRun"},{"requirement":"REQ-2E63EAE526B7D8AFB01E-R154-02","test":"TEST-2E63EAE526B7D8AFB01E-R154-02","status":"NotRun"},{"requirement":"REQ-2E63EAE526B7D8AFB01E-R193-01","test":"TEST-2E63EAE526B7D8AFB01E-R193-01","status":"NotRun"},{"requirement":"REQ-2E63EAE526B7D8AFB01E-R195-01","test":"TEST-2E63EAE526B7D8AFB01E-R195-01","status":"NotRun"},{"requirement":"REQ-2E63EAE526B7D8AFB01E-R196-01","test":"TEST-2E63EAE526B7D8AFB01E-R196-01","status":"NotRun"},{"requirement":"REQ-2E63EAE526B7D8AFB01E-R196-02","test":"TEST-2E63EAE526B7D8AFB01E-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2E63EAE526B7D8AFB01E-R154-01","test":"TEST-2E63EAE526B7D8AFB01E-R154-01","status":"NotRun"},{"requirement":"REQ-2E63EAE526B7D8AFB01E-R154-02","test":"TEST-2E63EAE526B7D8AFB01E-R154-02","status":"NotRun"},{"requirement":"REQ-2E63EAE526B7D8AFB01E-R193-01","test":"TEST-2E63EAE526B7D8AFB01E-R193-01","status":"NotRun"},{"requirement":"REQ-2E63EAE526B7D8AFB01E-R195-01","test":"TEST-2E63EAE526B7D8AFB01E-R195-01","status":"NotRun"},{"requirement":"REQ-2E63EAE526B7D8AFB01E-R196-01","test":"TEST-2E63EAE526B7D8AFB01E-R196-01","status":"NotRun"},{"requirement":"REQ-2E63EAE526B7D8AFB01E-R196-02","test":"TEST-2E63EAE526B7D8AFB01E-R196-02","status":"NotRun"},{"requirement":"REQ-2E63EAE526B7D8AFB01E-R235-01","test":"TEST-2E63EAE526B7D8AFB01E-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact per-profile command grammar and feature-to-group table."}
 r195_review: {"disposition":"CLI0-CATALOG scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 r196_review: {"disposition":"CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
@@ -302,3 +302,11 @@ Controlling design references: [cli.md](../../../../docs/implementation/crates/c
 **Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 235 — Closed two-token exact catalogue routing
+
+**REQ-2E63EAE526B7D8AFB01E-R235-01.** Validate arity first; first token exact lowercase group, max registry byte length, then exact describe verb byte length; refuse unknown group before verb. Exhaustively dispatch only static leaf descriptor. No aliases, paths, callbacks or operation.
+
+**TEST-2E63EAE526B7D8AFB01E-R235-01 (NotRun; verifies REQ-2E63EAE526B7D8AFB01E-R235-01).** Wrong arity outranks unknown group; unknown group outranks verb; case mismatch and apply refuse.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

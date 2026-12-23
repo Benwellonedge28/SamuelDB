@@ -282,3 +282,13 @@ Controlling design references: [25-independent-archive-reader.md](../../../docs/
 **TEST-89187BE3EDC7F65001B5-R173-01 (NotRun; verifies REQ-89187BE3EDC7F65001B5-R173-01).** NotRun: A closed AP1 object contains D1C-like row bytes and a locally labeled checkpoint. Restore does not open source or destination, issue a write handle, or qualify typed equivalence; inspection stays inert.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 238 — Detached B1/H1 exact reference fixture
+
+Exact expected structural cut comparison selects original scoped footer/store/physical record identity and independently accumulated F/H; result private-constructed inert structural inspection. No destination staging root, typed rows or historical authorization, receipt, restored writer, promotion or publication. Fully typed exact historical replay and actual isolated target proof remain separate qualification gates.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.

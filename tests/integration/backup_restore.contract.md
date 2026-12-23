@@ -3,8 +3,8 @@ document_id: "SDB-DOC-DB7C4A7514DE29868B93"
 title: "Rust contract: tests/integration/backup_restore.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 195
+revision: 8
+package_revision: 238
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/backup_restore.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-DB7C4A7514DE29868B93-C6867AC191","REQ-DB7C4A7514DE29868B93-7DB322AFFE","REQ-DB7C4A7514DE29868B93-R154-01","REQ-DB7C4A7514DE29868B93-R154-02","REQ-DB7C4A7514DE29868B93-R162-01","REQ-DB7C4A7514DE29868B93-R193-01","REQ-DB7C4A7514DE29868B93-R194-01","REQ-DB7C4A7514DE29868B93-R195-01"]
-test_ids: ["TEST-DB7C4A7514DE29868B93-1190F25CA0","TEST-DB7C4A7514DE29868B93-50092DDE3D","TEST-DB7C4A7514DE29868B93-A8A25295C7","TEST-DB7C4A7514DE29868B93-R154-01","TEST-DB7C4A7514DE29868B93-R154-02","TEST-DB7C4A7514DE29868B93-R162-01","TEST-DB7C4A7514DE29868B93-R193-01","TEST-DB7C4A7514DE29868B93-R194-01","TEST-DB7C4A7514DE29868B93-R195-01"]
+requirement_ids: ["REQ-DB7C4A7514DE29868B93-C6867AC191","REQ-DB7C4A7514DE29868B93-7DB322AFFE","REQ-DB7C4A7514DE29868B93-R154-01","REQ-DB7C4A7514DE29868B93-R154-02","REQ-DB7C4A7514DE29868B93-R162-01","REQ-DB7C4A7514DE29868B93-R193-01","REQ-DB7C4A7514DE29868B93-R194-01","REQ-DB7C4A7514DE29868B93-R195-01","REQ-DB7C4A7514DE29868B93-R238-01"]
+test_ids: ["TEST-DB7C4A7514DE29868B93-1190F25CA0","TEST-DB7C4A7514DE29868B93-50092DDE3D","TEST-DB7C4A7514DE29868B93-A8A25295C7","TEST-DB7C4A7514DE29868B93-R154-01","TEST-DB7C4A7514DE29868B93-R154-02","TEST-DB7C4A7514DE29868B93-R162-01","TEST-DB7C4A7514DE29868B93-R193-01","TEST-DB7C4A7514DE29868B93-R194-01","TEST-DB7C4A7514DE29868B93-R195-01","TEST-DB7C4A7514DE29868B93-R238-01"]
 referenced_requirement_ids: ["F19","F58","F75","P099"]
 prior_document_sha256: "55ef813b795801a3fc1c7efc54059ee392eaa3704b68434d784ddc743aa6bc5f"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "c41017c985c0265260092bebfa9a9c7bb68b40d17f493c6f29eef2cb09ebb4ee"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-DB7C4A7514DE29868B93-C6867AC191","REQ-DB7C4A7514DE29868B93-7DB322AFFE"],"dependency":["TEST-DB7C4A7514DE29868B93-A8A25295C7"],"verification":["TEST-DB7C4A7514DE29868B93-A8A25295C7"]}}
-paired_requirement_tests: [{"requirement":"REQ-DB7C4A7514DE29868B93-R154-01","test":"TEST-DB7C4A7514DE29868B93-R154-01","status":"NotRun"},{"requirement":"REQ-DB7C4A7514DE29868B93-R154-02","test":"TEST-DB7C4A7514DE29868B93-R154-02","status":"NotRun"},{"requirement":"REQ-DB7C4A7514DE29868B93-R162-01","test":"TEST-DB7C4A7514DE29868B93-R162-01","status":"NotRun"},{"requirement":"REQ-DB7C4A7514DE29868B93-R193-01","test":"TEST-DB7C4A7514DE29868B93-R193-01","status":"NotRun"},{"requirement":"REQ-DB7C4A7514DE29868B93-R194-01","test":"TEST-DB7C4A7514DE29868B93-R194-01","status":"NotRun"},{"requirement":"REQ-DB7C4A7514DE29868B93-R195-01","test":"TEST-DB7C4A7514DE29868B93-R195-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DB7C4A7514DE29868B93-R154-01","test":"TEST-DB7C4A7514DE29868B93-R154-01","status":"NotRun"},{"requirement":"REQ-DB7C4A7514DE29868B93-R154-02","test":"TEST-DB7C4A7514DE29868B93-R154-02","status":"NotRun"},{"requirement":"REQ-DB7C4A7514DE29868B93-R162-01","test":"TEST-DB7C4A7514DE29868B93-R162-01","status":"NotRun"},{"requirement":"REQ-DB7C4A7514DE29868B93-R193-01","test":"TEST-DB7C4A7514DE29868B93-R193-01","status":"NotRun"},{"requirement":"REQ-DB7C4A7514DE29868B93-R194-01","test":"TEST-DB7C4A7514DE29868B93-R194-01","status":"NotRun"},{"requirement":"REQ-DB7C4A7514DE29868B93-R195-01","test":"TEST-DB7C4A7514DE29868B93-R195-01","status":"NotRun"},{"requirement":"REQ-DB7C4A7514DE29868B93-R238-01","test":"TEST-DB7C4A7514DE29868B93-R238-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified B1/H1 or other selected exact backup/restore profile, not mixed formats."}
 r194_review: {"disposition":"D4 scoped documentary handoff for inherited archive-id1 B1/H1 read-only verification only; runtime NotRun","remaining_gate":"Broader roles remain outside this scoped D4: Typed AP1, signatures, protected backup and writable destination adoption. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute."}
 approved_design_scopes: ["archive-id1 B1/H1 read-only verification: D4 scoped; runtime NotRun"]
@@ -321,3 +321,17 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 238 — synthetic archive fixture implementation candidate
+
+REQ-DB7C4A7514DE29868B93-R238-01: The named fixture MUST invoke the actual binary and independently verify Doc67 sealed reserve-only literal through public archive owner APIs, check F0 and exact ID2/ordinal0, wrong operation kind and WriterID refusal, absent commit, omitted/truncated/rehashed suffix refusal and absence of prior-object reuse. A synthetic linked H1 selected result MUST remain distinguishable from destination read-only materialization or writable adoption.
+
+TEST-DB7C4A7514DE29868B93-R238-01 (NotRun documentary obligation): Execute actual integration target backup_restore against separately selected fixture binary; assert complete structural cut report and held target status; run the independently sourced reserve-only literal and named negative controls under original grant; verify resource custody returns to zero. Do not qualify full physical/native target graph or writer readiness from this result.
+
+Earlier full host graph and destination evidence requirements remain controlling and separate.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.

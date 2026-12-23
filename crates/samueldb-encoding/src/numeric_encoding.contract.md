@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E943956CB73E1254E32C"
 title: "Rust contract: crates/samueldb-encoding/src/numeric_encoding.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 229
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/numeric_encoding.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E943956CB73E1254E32C-813FFB0E44","REQ-E943956CB73E1254E32C-6D2BA34116","REQ-E943956CB73E1254E32C-R148-01","REQ-E943956CB73E1254E32C-R148-02","REQ-E943956CB73E1254E32C-R161-01","REQ-E943956CB73E1254E32C-R196-01","REQ-E943956CB73E1254E32C-R229-01"]
-test_ids: ["TEST-E943956CB73E1254E32C-A2E94225D0","TEST-E943956CB73E1254E32C-1865E8E7DD","TEST-E943956CB73E1254E32C-7D0995E982","TEST-E943956CB73E1254E32C-R148-01","TEST-E943956CB73E1254E32C-R148-02","TEST-E943956CB73E1254E32C-R161-01","TEST-E943956CB73E1254E32C-R196-01","TEST-E943956CB73E1254E32C-R229-01"]
+requirement_ids: ["REQ-E943956CB73E1254E32C-813FFB0E44","REQ-E943956CB73E1254E32C-6D2BA34116","REQ-E943956CB73E1254E32C-R148-01","REQ-E943956CB73E1254E32C-R148-02","REQ-E943956CB73E1254E32C-R161-01","REQ-E943956CB73E1254E32C-R196-01","REQ-E943956CB73E1254E32C-R229-01","REQ-E943956CB73E1254E32C-R230-01","REQ-E943956CB73E1254E32C-R235-01"]
+test_ids: ["TEST-E943956CB73E1254E32C-A2E94225D0","TEST-E943956CB73E1254E32C-1865E8E7DD","TEST-E943956CB73E1254E32C-7D0995E982","TEST-E943956CB73E1254E32C-R148-01","TEST-E943956CB73E1254E32C-R148-02","TEST-E943956CB73E1254E32C-R161-01","TEST-E943956CB73E1254E32C-R196-01","TEST-E943956CB73E1254E32C-R229-01","TEST-E943956CB73E1254E32C-R230-01","TEST-E943956CB73E1254E32C-R235-01"]
 referenced_requirement_ids: ["F08","F09","F61","F64","P099"]
 prior_document_sha256: "08b31d17f371c7fd26aea07945aa5cfa0333ebea914d581df76b072e5bbd72f6"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a3b34e5bfa79579ba5b52f029c526ea759238675df2263ce9b475f5388eaac55"
-paired_requirement_tests: [{"requirement":"REQ-E943956CB73E1254E32C-R148-01","test":"TEST-E943956CB73E1254E32C-R148-01","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R148-02","test":"TEST-E943956CB73E1254E32C-R148-02","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R161-01","test":"TEST-E943956CB73E1254E32C-R161-01","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R196-01","test":"TEST-E943956CB73E1254E32C-R196-01","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R229-01","test":"TEST-E943956CB73E1254E32C-R229-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E943956CB73E1254E32C-R148-01","test":"TEST-E943956CB73E1254E32C-R148-01","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R148-02","test":"TEST-E943956CB73E1254E32C-R148-02","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R161-01","test":"TEST-E943956CB73E1254E32C-R161-01","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R196-01","test":"TEST-E943956CB73E1254E32C-R196-01","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R229-01","test":"TEST-E943956CB73E1254E32C-R229-01","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R230-01","test":"TEST-E943956CB73E1254E32C-R230-01","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R235-01","test":"TEST-E943956CB73E1254E32C-R235-01","status":"NotRun"}]
 r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 ---
 
@@ -266,3 +266,19 @@ Design only: no source, build, deployment or runtime authority. Preserve previou
 **REQ-E943956CB73E1254E32C-R229-01.** Use the one canonical Integer/Decimal/Rational minimal writer with checked callback before limb copies and around pair children. Preserve original Native Numeric owner representation, exact canonical signs and minimal magnitude, checked work and measured complete output; no new precision domain, rounding or arbitrary digit cap. Legacy synchronous caller retains previous bytes via no-op checkpoint.
 
 **TEST-E943956CB73E1254E32C-R229-01 (NotRun in design; verifies REQ-E943956CB73E1254E32C-R229-01).** Verify exact wide signed values and prior numeric fixtures, independent mid-payload cancellation control in shared scalar writer, no complete new output returned on refusal. Actual scoped local evidence in separate register. No production qualification.
+
+
+## R230 selected typed receive and retained settlement
+
+The canonical Integer receive path MUST check cancellation before reading numeric body, during conversion per native limb and after conversion. A refused in-progress converted magnitude MUST be explicitly disposed. When the second child of a Decimal/Rational pair refuses, including a cancelled receive, the first retained child MUST be explicitly settled before returning refusal. Existing synchronous G1-V continues using the same receive logic with its no-op checkpoint; Numeric owns canonical construction and normalization, never a normalization repair of received wire. Cancellation within Numeric-owned arithmetic (e.g. gcd validation) is not claimed; the selected scalar caller checks again after the owner returns.
+
+Acceptance: deterministic injected failure at each of nine pair checkpoints spans two native limbs per child and late cancellation after first child retention. Assert no residual retained accounting after each failure, not just when all grants drop. Verify malformed second child, all prior exact vectors and unchanged G1-V behavior.
+
+REQ-E943956CB73E1254E32C-R230-01 / TEST-E943956CB73E1254E32C-R230-01 — runtime observation remains separate from this contract.
+
+
+## R235 actual selected local owner integration
+
+Selected metadata UInt uses strict CV1 sign zero/minimal unsigned big-endian magnitude, bounded to u32 for this approved structural role only. Negative sign, leading zero, empty or out-of-role width refuses; exact zero one-byte payload. Shared baseline arbitrary Integer/Decimal/Rational codecs remain excluded from Hello, unchanged elsewhere. Independent u32 max and malformed sign/width tests.
+
+REQ-E943956CB73E1254E32C-R235-01 / TEST-E943956CB73E1254E32C-R235-01 — runtime observation remains separate from this contract.

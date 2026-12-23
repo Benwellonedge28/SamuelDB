@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2713A3667824DB071B41"
 title: "Contract: crates/samueldb-archive-format/src/ap1/verify/coverage.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 13
-package_revision: 197
+revision: 14
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-archive-format/src/ap1/verify/coverage.rs"
@@ -360,3 +360,10 @@ Controlling design references: [archive-format.md](../../../../../docs/implement
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 — Exact selected inert fixture implementation
+
+**REQ-2713A3667824DB071B41-R235-FIXTURE-01.** First compare complete independently expected context/roles, closed regular namespace exact bijection and descriptors, then verify each exact original payload framing/digest, no partial result. Prior broader runtime and protected cryptographic activation remain held.
+
+**TEST-2713A3667824DB071B41-R235-FIXTURE-01 (NotRun in design; verifies REQ-2713A3667824DB071B41-R235-FIXTURE-01).** Execute selected approved fixture positive and exact mismatch/coverage/scope controls, check charged cleanup and no partial result. Actual selected graph and runtime evidence recorded separately.

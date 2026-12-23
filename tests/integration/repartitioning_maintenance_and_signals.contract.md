@@ -3,8 +3,8 @@ document_id: "SDB-DOC-7ED55178AD1D55501476"
 title: "Contract: tests/integration/repartitioning_maintenance_and_signals.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 233
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/repartitioning_maintenance_and_signals.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-7ED55178AD1D55501476-R154-01","REQ-7ED55178AD1D55501476-R154-02","REQ-7ED55178AD1D55501476-R193-01","REQ-7ED55178AD1D55501476-R196-01","REQ-7ED55178AD1D55501476-R197-01"]
-test_ids: ["TEST-7ED55178AD1D55501476-440AC05233","TEST-7ED55178AD1D55501476-C0A1699B44","TEST-7ED55178AD1D55501476-E92D4DB7BD","TEST-7ED55178AD1D55501476-R154-01","TEST-7ED55178AD1D55501476-R154-02","TEST-7ED55178AD1D55501476-R193-01","TEST-7ED55178AD1D55501476-R196-01","TEST-7ED55178AD1D55501476-R197-01"]
+requirement_ids: ["REQ-7ED55178AD1D55501476-R154-01","REQ-7ED55178AD1D55501476-R154-02","REQ-7ED55178AD1D55501476-R193-01","REQ-7ED55178AD1D55501476-R196-01","REQ-7ED55178AD1D55501476-R197-01","REQ-7ED55178AD1D55501476-R233-01"]
+test_ids: ["TEST-7ED55178AD1D55501476-440AC05233","TEST-7ED55178AD1D55501476-C0A1699B44","TEST-7ED55178AD1D55501476-E92D4DB7BD","TEST-7ED55178AD1D55501476-R154-01","TEST-7ED55178AD1D55501476-R154-02","TEST-7ED55178AD1D55501476-R193-01","TEST-7ED55178AD1D55501476-R196-01","TEST-7ED55178AD1D55501476-R197-01","TEST-7ED55178AD1D55501476-R233-01"]
 referenced_requirement_ids: ["P075","P076","P077"]
 prior_document_sha256: "ed15febbc7b8d581e2577f67b13896fa5ce0263e234556243e47accdc7028133"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "0f52f8645d4af7a6dae344d6e9812731c1eea3aebd625f83c07b997b6d792655"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-7ED55178AD1D55501476-E92D4DB7BD"],"verification":["TEST-7ED55178AD1D55501476-E92D4DB7BD"]}}
-paired_requirement_tests: [{"requirement":"REQ-7ED55178AD1D55501476-R154-01","test":"TEST-7ED55178AD1D55501476-R154-01","status":"NotRun"},{"requirement":"REQ-7ED55178AD1D55501476-R154-02","test":"TEST-7ED55178AD1D55501476-R154-02","status":"NotRun"},{"requirement":"REQ-7ED55178AD1D55501476-R193-01","test":"TEST-7ED55178AD1D55501476-R193-01","status":"NotRun"},{"requirement":"REQ-7ED55178AD1D55501476-R196-01","test":"TEST-7ED55178AD1D55501476-R196-01","status":"NotRun"},{"requirement":"REQ-7ED55178AD1D55501476-R197-01","test":"TEST-7ED55178AD1D55501476-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-7ED55178AD1D55501476-R154-01","test":"TEST-7ED55178AD1D55501476-R154-01","status":"NotRun"},{"requirement":"REQ-7ED55178AD1D55501476-R154-02","test":"TEST-7ED55178AD1D55501476-R154-02","status":"NotRun"},{"requirement":"REQ-7ED55178AD1D55501476-R193-01","test":"TEST-7ED55178AD1D55501476-R193-01","status":"NotRun"},{"requirement":"REQ-7ED55178AD1D55501476-R196-01","test":"TEST-7ED55178AD1D55501476-R196-01","status":"NotRun"},{"requirement":"REQ-7ED55178AD1D55501476-R197-01","test":"TEST-7ED55178AD1D55501476-R197-01","status":"NotRun"},{"requirement":"REQ-7ED55178AD1D55501476-R233-01","test":"TEST-7ED55178AD1D55501476-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P075–P077 qualified placement/repartition, signals and maintenance controllers."}
 r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"actual repartitioning/placement/maintenance held."}
 approved_design_scopes: ["VERIFY-REPARTITIONING_MAINTENANCE_AND_SIGNALS: D4 scoped; runtime NotRun"]
@@ -255,3 +255,9 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R233 exact private ADVISORY-LOCAL1 implementation candidate
+
+**REQ-7ED55178AD1D55501476-R233-01.** Private lib child invokes actual partition and joint capacity owner transforms; no route/maintenance action. All applicable operations remain original-scope synthetic evidence only, with admitted resource work/backing and cancellation/refusal, no live provider authority or physical outcome. Earlier design text and profile exclusions are preserved.
+
+**TEST-7ED55178AD1D55501476-R233-01 (NotRun in this documentary register; separate local execution evidence).** AL11 gap/overlap/residency veto and AL14 private combined peak/duplicate controls. Verify selected actual source and default-off graph separately, no production qualification.

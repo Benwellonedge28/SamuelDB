@@ -243,3 +243,10 @@ Controlling design references: [observability.md](../../docs/implementation/crat
 **Remaining gate:** Owner approval of exact isolated REC-SLO-F1 local reducer and verification source. Real P010 accelerator/device parity, P019 signed/authenticated time-to-cut restore, actual P020 observer-clock/availability/SLO deployment qualification remain independent; Rust NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered default-off package manifest
+
+**REQ-B64D79F68310D05777B6-R235-01.** Concrete manifest selects only independently approved synthetic reference profiles (obs0-scalar, rec-slo-f1), default-off, inherited exact workspace package/lints, no auto-discovered executable, external integration target or build script; zero dependency edges. Existing gated source role and private unit attachments preserved. No native provider, live runtime or production authority.
+
+**TEST-B64D79F68310D05777B6-R235-01 (NotRun in design; verifies REQ-B64D79F68310D05777B6-R235-01).** Check exact selected compiler role graph and dependency closure, neutral inert package and strict profile execution; separate actual local evidence.

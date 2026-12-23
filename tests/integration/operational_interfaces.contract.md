@@ -261,3 +261,10 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev233 — isolated registered synthetic source roles
+
+**REQ-EDB5D49837C4442C68B4-R233-01.** Exact private OBS0-SCALAR only test attachment; exercises counted signal duplicate/stale/redaction, latency None vs zero, independent committed/delivery and current health states, close dedup and None validation. Source selected only in independent scratch graph; ordinary workspace activation is held.
+
+**TEST-EDB5D49837C4442C68B4-R233-01 (NotRun in design; verifies REQ-EDB5D49837C4442C68B4-R233-01).** Exercise matching selected local fixture and negative feature/custody controls; retain actual separate execution evidence. No hosted or production qualification.

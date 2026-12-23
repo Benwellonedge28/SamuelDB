@@ -55,5 +55,29 @@ pub use filesystem::{
     RetiredWal, RootWitness, Slot, WalWitness,
 };
 
+#[cfg(feature = "d1c-process-crash-verify")]
+pub use filesystem::{
+    CapturedFixtureRead, DisposableReadParent, FixtureReadInspection, FixtureReadMember,
+    FixtureReadTarget,
+};
+
 #[cfg(feature = "d1c-id1")]
 pub use capabilities::Mode3Requirements;
+
+#[cfg(all(
+    feature = "plat0-qualified-metadata",
+    any(feature = "g1-v", feature = "d1c-id1")
+))]
+compile_error!("select exactly one private owner cell");
+
+#[cfg(feature = "plat0-qualified-metadata")]
+#[allow(dead_code)]
+mod processor;
+
+#[cfg(feature = "plat0-qualified-metadata")]
+#[allow(dead_code)]
+mod accelerator;
+
+#[cfg(feature = "plat0-qualified-metadata")]
+#[allow(dead_code)]
+mod network;

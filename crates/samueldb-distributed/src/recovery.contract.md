@@ -295,3 +295,10 @@ Controlling design references: [distributed.md](../../../docs/implementation/cra
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered isolated synthetic reference source
+
+**REQ-1E5E448A28B8672E1C41-R235-01.** Unavailable/mismatched original home stays unresolved; wrong digest against original TxID is integrity fault, exact original terminal fixture comparison only. No live consensus, durable transaction, routing, network or production capability follows.
+
+**TEST-1E5E448A28B8672E1C41-R235-01 (NotRun in design; verifies REQ-1E5E448A28B8672E1C41-R235-01).** Exact selected graph and bounded independent local fixture outcomes and refusal controls; actual execution evidence retained separately.

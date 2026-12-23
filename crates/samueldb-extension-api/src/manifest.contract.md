@@ -3,10 +3,10 @@ document_id: "SDB-DOC-1E9BC408B943A63CA1C9"
 title: "Rust contract: crates/samueldb-extension-api/src/manifest.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 233
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-extension-api/src/manifest.rs"
 contract_level: 4
 design_path: "crates/samueldb-extension-api/src/manifest.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/extension-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1E9BC408B943A63CA1C9-813FFB0E44","REQ-1E9BC408B943A63CA1C9-6D2BA34116","REQ-1E9BC408B943A63CA1C9-R153-01","REQ-1E9BC408B943A63CA1C9-R153-02","REQ-1E9BC408B943A63CA1C9-R193-01","REQ-1E9BC408B943A63CA1C9-R195-01","REQ-1E9BC408B943A63CA1C9-R196-01","REQ-1E9BC408B943A63CA1C9-R196-02"]
-test_ids: ["TEST-1E9BC408B943A63CA1C9-A2E94225D0","TEST-1E9BC408B943A63CA1C9-74354F9D29","TEST-1E9BC408B943A63CA1C9-374CE85C3B","TEST-1E9BC408B943A63CA1C9-R153-01","TEST-1E9BC408B943A63CA1C9-R153-02","TEST-1E9BC408B943A63CA1C9-R193-01","TEST-1E9BC408B943A63CA1C9-R195-01","TEST-1E9BC408B943A63CA1C9-R196-01","TEST-1E9BC408B943A63CA1C9-R196-02"]
+requirement_ids: ["REQ-1E9BC408B943A63CA1C9-813FFB0E44","REQ-1E9BC408B943A63CA1C9-6D2BA34116","REQ-1E9BC408B943A63CA1C9-R153-01","REQ-1E9BC408B943A63CA1C9-R153-02","REQ-1E9BC408B943A63CA1C9-R193-01","REQ-1E9BC408B943A63CA1C9-R195-01","REQ-1E9BC408B943A63CA1C9-R196-01","REQ-1E9BC408B943A63CA1C9-R196-02","REQ-1E9BC408B943A63CA1C9-R233-01"]
+test_ids: ["TEST-1E9BC408B943A63CA1C9-A2E94225D0","TEST-1E9BC408B943A63CA1C9-74354F9D29","TEST-1E9BC408B943A63CA1C9-374CE85C3B","TEST-1E9BC408B943A63CA1C9-R153-01","TEST-1E9BC408B943A63CA1C9-R153-02","TEST-1E9BC408B943A63CA1C9-R193-01","TEST-1E9BC408B943A63CA1C9-R195-01","TEST-1E9BC408B943A63CA1C9-R196-01","TEST-1E9BC408B943A63CA1C9-R196-02","TEST-1E9BC408B943A63CA1C9-R233-01"]
 referenced_requirement_ids: ["F53","F63","P099"]
 prior_document_sha256: "63f786ab43866e99e11b790700d405cab0e88b6daa7383697ab793b5532ea498"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "ef280f372d1a34b6df679f8d3a22484684a0a8b6f5557d63530ff6b48fae78fc"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-1E9BC408B943A63CA1C9-813FFB0E44","REQ-1E9BC408B943A63CA1C9-6D2BA34116"],"dependency":["TEST-1E9BC408B943A63CA1C9-374CE85C3B"],"verification":["TEST-1E9BC408B943A63CA1C9-374CE85C3B"]}}
-paired_requirement_tests: [{"requirement":"REQ-1E9BC408B943A63CA1C9-R153-01","test":"TEST-1E9BC408B943A63CA1C9-R153-01","status":"NotRun"},{"requirement":"REQ-1E9BC408B943A63CA1C9-R153-02","test":"TEST-1E9BC408B943A63CA1C9-R153-02","status":"NotRun"},{"requirement":"REQ-1E9BC408B943A63CA1C9-R193-01","test":"TEST-1E9BC408B943A63CA1C9-R193-01","status":"NotRun"},{"requirement":"REQ-1E9BC408B943A63CA1C9-R195-01","test":"TEST-1E9BC408B943A63CA1C9-R195-01","status":"NotRun"},{"requirement":"REQ-1E9BC408B943A63CA1C9-R196-01","test":"TEST-1E9BC408B943A63CA1C9-R196-01","status":"NotRun"},{"requirement":"REQ-1E9BC408B943A63CA1C9-R196-02","test":"TEST-1E9BC408B943A63CA1C9-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1E9BC408B943A63CA1C9-R153-01","test":"TEST-1E9BC408B943A63CA1C9-R153-01","status":"NotRun"},{"requirement":"REQ-1E9BC408B943A63CA1C9-R153-02","test":"TEST-1E9BC408B943A63CA1C9-R153-02","status":"NotRun"},{"requirement":"REQ-1E9BC408B943A63CA1C9-R193-01","test":"TEST-1E9BC408B943A63CA1C9-R193-01","status":"NotRun"},{"requirement":"REQ-1E9BC408B943A63CA1C9-R195-01","test":"TEST-1E9BC408B943A63CA1C9-R195-01","status":"NotRun"},{"requirement":"REQ-1E9BC408B943A63CA1C9-R196-01","test":"TEST-1E9BC408B943A63CA1C9-R196-01","status":"NotRun"},{"requirement":"REQ-1E9BC408B943A63CA1C9-R196-02","test":"TEST-1E9BC408B943A63CA1C9-R196-02","status":"NotRun"},{"requirement":"REQ-1E9BC408B943A63CA1C9-R233-01","test":"TEST-1E9BC408B943A63CA1C9-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact manifest grammar, version registry and qualified trust/effect representation."}
 r195_review: {"disposition":"EXT0-BOOL-DESC scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
@@ -308,3 +308,11 @@ Controlling design references: [extension-api.md](../../../docs/implementation/c
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 233 — Effect-free inert descriptor admission
+
+**REQ-1E9BC408B943A63CA1C9-R233-01.** ExtBoolDescR1 retains only exact local version, argument/node counts and declared effects. First match version and None effect; checked actual counts must match and graph nonempty before a structural pass. No signature, hashing or active registry. A private None-effect marker borrows the exact descriptor.
+
+**TEST-1E9BC408B943A63CA1C9-R233-01 (NotRun; verifies REQ-1E9BC408B943A63CA1C9-R233-01).** Verify exact one-node positive shape, declared4/actual3 InvalidShape, unsupported effect/version refusal without touching evaluator fuel; actual private defensive attachment on exact EXT0 selected unit.
+
+Prior approved design body preserved. Local selected test evidence is tracked separately from design traceability; no production profile, registry, deployment or repository build activation follows.

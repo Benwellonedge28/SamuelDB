@@ -363,3 +363,8 @@ Controlling design references: [archive-format.md](../../docs/implementation/cra
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 — Independent local U1-F implementation evidence
+
+Private child of reader.rs only under u1-f test unit. Five executed local test functions use the exact independent 432-byte literal Rev174 manifest, exact object bytes and independent scope/role, P01–P06, digest/length/scope role/admission/incomplete source, duplicate closure, metadata denial, single terminal winner, cancel and sink outcome; all pass, grant held zero on completed fixtures. Not cross-version parity with AP1-S1 (different wire profiles). Remaining scheduled fine-grained faults and actual host qualification NotRun.

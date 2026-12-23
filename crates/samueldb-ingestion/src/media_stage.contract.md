@@ -3,8 +3,8 @@ document_id: "SDB-DOC-9A735B0B01812402AE8F"
 title: "Contract: crates/samueldb-ingestion/src/media_stage.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-ingestion/src/media_stage.rs"
@@ -257,3 +257,10 @@ Controlling design references: [ingestion.md](../../../docs/implementation/crate
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Scoped synthetic implementation
+
+**REQ-9A735B0B01812402AE8F-R234-FIXTURE-01.** Reconstruct exact original opaque source spans, contiguous positive extent and pointer plus byte equality, precharged complete owned output, reject foreign equal bytes, gap/overlap/short image. No content trust/execution. Existing broader roles remain held; no repository Cargo/lock activation, actual effect, graph expansion, or release.
+
+**TEST-9A735B0B01812402AE8F-R234-FIXTURE-01 (NotRun in design; verifies REQ-9A735B0B01812402AE8F-R234-FIXTURE-01).** Execute the exact previously approved private owner fixture acceptance in isolated selected graph, exercising positive complete scope, mismatch, cancellation/resource and cleanup where applicable. Measured compiler and runtime evidence is archived separately, not inferred from this design.

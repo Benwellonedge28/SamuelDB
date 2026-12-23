@@ -3,8 +3,8 @@ document_id: "SDB-DOC-085C3F70C6928651452C"
 title: "Build contract: crates/samueldb-platform/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 223
+revision: 8
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-platform/Cargo.toml"
@@ -232,3 +232,17 @@ Design only: no source, build, deployment or runtime authority. Preserve previou
 **REQ-085C3F70C6928651452C-R223-01.** Independently selected default-off d1c-id1 forwards only existing Error and Resource d1c-id1 features; no G1-V union, package, dev, build, syscall dependency or runtime target added. Native x86_64 Linux GNU target is required; existing G1-V bytes and dependency selection retained.
 
 **TEST-085C3F70C6928651452C-R223-01 (verifies REQ-085C3F70C6928651452C-R223-01).** Locked offline native selected graph, strict Clippy, default-off and G1-V control; mixed features refuse. The actual scoped observations are recorded in the separate verification register; production durability, hosted CI and D1C activation remain NotRun.
+
+
+## Revision 235 — Local workspace integration
+
+The previously tested exact plat0-qualified-metadata owner cell now has an explicit, default-off manifest selector and private module selection in the local workspace candidate. It provides inert exact path/parity/credit facts only; incompatible D1C/G1-V unions refuse (schema-draft1 explicitly inherits the approved G1-V base). Existing runtime/default scope and dependency edges unchanged; no public capability, runtime/provider activation, new dependency or production qualification. Exact graph and tests recorded in the separate verification register.
+
+
+## Revision 239 — Selected existing real partial-write fixture
+
+The default-off d1c-process-crash-verify selector inherits only the exact already selected d1c-id1 Platform graph. It introduces no dependency declaration, external package, new source path or ordinary runtime capability. The existing filesystem role alone exposes the narrowly gated partial submission control.
+
+**REQ-085C3F70C6928651452C-R239-01.** Preserve the stated isolated original process verification boundaries and refuse unqualified runtime or receipt promotion.
+
+**TEST-085C3F70C6928651452C-R239-01 (NotRun in contract; actual local verification recorded separately).** Select ordinary d1c-id1 with no interruption entry, then the exact process verification adjunct and compare source/dependency units; verify mixed G1-V/D1C remains refused.

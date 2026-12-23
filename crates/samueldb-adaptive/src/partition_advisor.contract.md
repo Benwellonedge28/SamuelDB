@@ -3,8 +3,8 @@ document_id: "SDB-DOC-DF4F749DC6BFBA35352B"
 title: "Rust contract: crates/samueldb-adaptive/src/partition_advisor.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 233
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-adaptive/src/partition_advisor.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/adaptive.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-DF4F749DC6BFBA35352B-9E73E878F3","REQ-DF4F749DC6BFBA35352B-53D0C7ED15","REQ-DF4F749DC6BFBA35352B-R154-01","REQ-DF4F749DC6BFBA35352B-R154-02","REQ-DF4F749DC6BFBA35352B-R193-01","REQ-DF4F749DC6BFBA35352B-R195-01","REQ-DF4F749DC6BFBA35352B-R196-01"]
-test_ids: ["TEST-DF4F749DC6BFBA35352B-2B1D6194EB","TEST-DF4F749DC6BFBA35352B-82B97136A0","TEST-DF4F749DC6BFBA35352B-CC7556B990","TEST-DF4F749DC6BFBA35352B-R154-01","TEST-DF4F749DC6BFBA35352B-R154-02","TEST-DF4F749DC6BFBA35352B-R193-01","TEST-DF4F749DC6BFBA35352B-R195-01","TEST-DF4F749DC6BFBA35352B-R196-01"]
+requirement_ids: ["REQ-DF4F749DC6BFBA35352B-9E73E878F3","REQ-DF4F749DC6BFBA35352B-53D0C7ED15","REQ-DF4F749DC6BFBA35352B-R154-01","REQ-DF4F749DC6BFBA35352B-R154-02","REQ-DF4F749DC6BFBA35352B-R193-01","REQ-DF4F749DC6BFBA35352B-R195-01","REQ-DF4F749DC6BFBA35352B-R196-01","REQ-DF4F749DC6BFBA35352B-R233-01"]
+test_ids: ["TEST-DF4F749DC6BFBA35352B-2B1D6194EB","TEST-DF4F749DC6BFBA35352B-82B97136A0","TEST-DF4F749DC6BFBA35352B-CC7556B990","TEST-DF4F749DC6BFBA35352B-R154-01","TEST-DF4F749DC6BFBA35352B-R154-02","TEST-DF4F749DC6BFBA35352B-R193-01","TEST-DF4F749DC6BFBA35352B-R195-01","TEST-DF4F749DC6BFBA35352B-R196-01","TEST-DF4F749DC6BFBA35352B-R233-01"]
 referenced_requirement_ids: ["F52","F74","P075","P099"]
 prior_document_sha256: "dff245b26114086d89310fb7684db25a80ad655de9dcbc43ac72f7ed442f4afc"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "12bef0c4f352b20c914a0e10a265b87f545f1302e3660bf0fcbf5848dff027ac"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-DF4F749DC6BFBA35352B-9E73E878F3","REQ-DF4F749DC6BFBA35352B-53D0C7ED15"],"dependency":["TEST-DF4F749DC6BFBA35352B-CC7556B990"],"verification":["TEST-DF4F749DC6BFBA35352B-CC7556B990"]}}
-paired_requirement_tests: [{"requirement":"REQ-DF4F749DC6BFBA35352B-R154-01","test":"TEST-DF4F749DC6BFBA35352B-R154-01","status":"NotRun"},{"requirement":"REQ-DF4F749DC6BFBA35352B-R154-02","test":"TEST-DF4F749DC6BFBA35352B-R154-02","status":"NotRun"},{"requirement":"REQ-DF4F749DC6BFBA35352B-R193-01","test":"TEST-DF4F749DC6BFBA35352B-R193-01","status":"NotRun"},{"requirement":"REQ-DF4F749DC6BFBA35352B-R195-01","test":"TEST-DF4F749DC6BFBA35352B-R195-01","status":"NotRun"},{"requirement":"REQ-DF4F749DC6BFBA35352B-R196-01","test":"TEST-DF4F749DC6BFBA35352B-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DF4F749DC6BFBA35352B-R154-01","test":"TEST-DF4F749DC6BFBA35352B-R154-01","status":"NotRun"},{"requirement":"REQ-DF4F749DC6BFBA35352B-R154-02","test":"TEST-DF4F749DC6BFBA35352B-R154-02","status":"NotRun"},{"requirement":"REQ-DF4F749DC6BFBA35352B-R193-01","test":"TEST-DF4F749DC6BFBA35352B-R193-01","status":"NotRun"},{"requirement":"REQ-DF4F749DC6BFBA35352B-R195-01","test":"TEST-DF4F749DC6BFBA35352B-R195-01","status":"NotRun"},{"requirement":"REQ-DF4F749DC6BFBA35352B-R196-01","test":"TEST-DF4F749DC6BFBA35352B-R196-01","status":"NotRun"},{"requirement":"REQ-DF4F749DC6BFBA35352B-R233-01","test":"TEST-DF4F749DC6BFBA35352B-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Need qualified comparator/range descriptor and owner-controlled placement/concurrency contract."}
 r195_review: {"disposition":"D4 candidate bounded read-only advisory-local scope; owner approval pending","remaining_gate":"Owner approval of ADVISORY-LOCAL1 exact local synthetic scope. Actual providers, durable telemetry, auth and action/rollback execution require independent owner qualifications; actual graph and Rust acceptance NotRun."}
 approved_design_scopes: ["ADVISORY-LOCAL1: D4 scoped; runtime NotRun"]
@@ -288,3 +288,9 @@ Controlling design references: [adaptive.md](../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R233 exact private ADVISORY-LOCAL1 implementation candidate
+
+**REQ-DF4F749DC6BFBA35352B-R233-01.** Complete ordered half-open synthetic ordinal extent coverage, exact comparator and owner evidence, placement constraints and checked total peak while original layout stays private. All applicable operations remain original-scope synthetic evidence only, with admitted resource work/backing and cancellation/refusal, no live provider authority or physical outcome. Earlier design text and profile exclusions are preserved.
+
+**TEST-DF4F749DC6BFBA35352B-R233-01 (NotRun in this documentary register; separate local execution evidence).** AL11 [0,10) complete [0,4),[4,10) eligible; gap, overlap and residency denial veto. Verify selected actual source and default-off graph separately, no production qualification.

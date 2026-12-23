@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D635E4D174769373BAE0"
 title: "Rust contract: crates/samueldb-numeric/src/bigfloat.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/bigfloat.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D635E4D174769373BAE0-9E73E878F3","REQ-D635E4D174769373BAE0-53D0C7ED15","REQ-D635E4D174769373BAE0-R148-01","REQ-D635E4D174769373BAE0-R148-02","REQ-D635E4D174769373BAE0-R193-01","REQ-D635E4D174769373BAE0-R195-01","REQ-D635E4D174769373BAE0-R196-01"]
-test_ids: ["TEST-D635E4D174769373BAE0-2B1D6194EB","TEST-D635E4D174769373BAE0-74354F9D29","TEST-D635E4D174769373BAE0-C887F60636","TEST-D635E4D174769373BAE0-R148-01","TEST-D635E4D174769373BAE0-R148-02","TEST-D635E4D174769373BAE0-R193-01","TEST-D635E4D174769373BAE0-R195-01","TEST-D635E4D174769373BAE0-R196-01"]
+requirement_ids: ["REQ-D635E4D174769373BAE0-9E73E878F3","REQ-D635E4D174769373BAE0-53D0C7ED15","REQ-D635E4D174769373BAE0-R148-01","REQ-D635E4D174769373BAE0-R148-02","REQ-D635E4D174769373BAE0-R193-01","REQ-D635E4D174769373BAE0-R195-01","REQ-D635E4D174769373BAE0-R196-01","REQ-D635E4D174769373BAE0-R234-01"]
+test_ids: ["TEST-D635E4D174769373BAE0-2B1D6194EB","TEST-D635E4D174769373BAE0-74354F9D29","TEST-D635E4D174769373BAE0-C887F60636","TEST-D635E4D174769373BAE0-R148-01","TEST-D635E4D174769373BAE0-R148-02","TEST-D635E4D174769373BAE0-R193-01","TEST-D635E4D174769373BAE0-R195-01","TEST-D635E4D174769373BAE0-R196-01","TEST-D635E4D174769373BAE0-R234-01"]
 referenced_requirement_ids: ["F44","P003","P099"]
 prior_document_sha256: "c7fbf99108fccf90d1d885095300e37a71d6c67880c5b7d6ef6e85d4605c5487"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "4c8ece1fa91723ba24c2860307d74417d04e38d8e5d435f1a588ce9405856ae3"
-paired_requirement_tests: [{"requirement":"REQ-D635E4D174769373BAE0-R148-01","test":"TEST-D635E4D174769373BAE0-R148-01","status":"NotRun"},{"requirement":"REQ-D635E4D174769373BAE0-R148-02","test":"TEST-D635E4D174769373BAE0-R148-02","status":"NotRun"},{"requirement":"REQ-D635E4D174769373BAE0-R193-01","test":"TEST-D635E4D174769373BAE0-R193-01","status":"NotRun"},{"requirement":"REQ-D635E4D174769373BAE0-R195-01","test":"TEST-D635E4D174769373BAE0-R195-01","status":"NotRun"},{"requirement":"REQ-D635E4D174769373BAE0-R196-01","test":"TEST-D635E4D174769373BAE0-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D635E4D174769373BAE0-R148-01","test":"TEST-D635E4D174769373BAE0-R148-01","status":"NotRun"},{"requirement":"REQ-D635E4D174769373BAE0-R148-02","test":"TEST-D635E4D174769373BAE0-R148-02","status":"NotRun"},{"requirement":"REQ-D635E4D174769373BAE0-R193-01","test":"TEST-D635E4D174769373BAE0-R193-01","status":"NotRun"},{"requirement":"REQ-D635E4D174769373BAE0-R195-01","test":"TEST-D635E4D174769373BAE0-R195-01","status":"NotRun"},{"requirement":"REQ-D635E4D174769373BAE0-R196-01","test":"TEST-D635E4D174769373BAE0-R196-01","status":"NotRun"},{"requirement":"REQ-D635E4D174769373BAE0-R234-01","test":"TEST-D635E4D174769373BAE0-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Approve finite P003 range status and optional profile/codec/resource qualification before D4."}
 r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
 approved_design_scopes: ["BF-LOCAL1: D4 scoped; runtime NotRun"]
@@ -281,3 +281,10 @@ Controlling design references: [numeric.md](../../../docs/implementation/crates/
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R234 actual private selected candidate boundary
+
+Implemented approved finite BF-LOCAL1 selector candidate. Context p/min/max/mode validated, whole result bound to the original immutable local context object; rejects different context, no new public identity. Exact ratio top exponent by checked comparison to power-of-two-shift; bounded grant-dependent dyadic capacity checked before native conversion; exact scaled DivRem and existing private RND-Q1 midpoint decision, one rounding only. Factor trailing binary zeros into exact exponent; check precision, normalized positive odd significand and top exponent before complete result/status transfer. Exact arithmetic converts both same-context values to exact Rationals and rounds once; zero divisor, below-min and postcarry-overmax refuse, no subnormal, NaN, infinity, external P003 or live optional mode. BF01 independent p3 ties, negative directed modes, exact add/sub/div, multiply tie, pre/post range, different context and late cancellation. Scratch selected integration requires only existing RND-Q1 decision/mode/result fields pub(super), unchanged public quantization Unsupported.
+
+REQ-D635E4D174769373BAE0-R234-01 / TEST-D635E4D174769373BAE0-R234-01 — runtime observation remains separate from this contract.

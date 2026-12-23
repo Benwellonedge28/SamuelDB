@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E4619AFC28BE5A6305F6"
 title: "Rust contract: crates/samueldb-security/src/principal.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 10
-package_revision: 225
+revision: 11
+package_revision: 240
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-security/src/principal.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E4619AFC28BE5A6305F6-813FFB0E44","REQ-E4619AFC28BE5A6305F6-6D2BA34116","REQ-E4619AFC28BE5A6305F6-R153-01","REQ-E4619AFC28BE5A6305F6-R153-02","REQ-E4619AFC28BE5A6305F6-R155-01","REQ-E4619AFC28BE5A6305F6-R156-01","REQ-E4619AFC28BE5A6305F6-R157-01","REQ-E4619AFC28BE5A6305F6-R157-02","REQ-E4619AFC28BE5A6305F6-R161-01","REQ-E4619AFC28BE5A6305F6-R163-01","REQ-E4619AFC28BE5A6305F6-R215-01","REQ-E4619AFC28BE5A6305F6-R225-01"]
-test_ids: ["TEST-E4619AFC28BE5A6305F6-A2E94225D0","TEST-E4619AFC28BE5A6305F6-55116AEEF9","TEST-E4619AFC28BE5A6305F6-3C46EDE415","TEST-E4619AFC28BE5A6305F6-R153-01","TEST-E4619AFC28BE5A6305F6-R153-02","TEST-E4619AFC28BE5A6305F6-R155-01","TEST-E4619AFC28BE5A6305F6-R156-01","TEST-E4619AFC28BE5A6305F6-R157-01","TEST-E4619AFC28BE5A6305F6-R157-02","TEST-E4619AFC28BE5A6305F6-R161-01","TEST-E4619AFC28BE5A6305F6-R163-01","TEST-E4619AFC28BE5A6305F6-R215-01","TEST-E4619AFC28BE5A6305F6-R225-01"]
+requirement_ids: ["REQ-E4619AFC28BE5A6305F6-813FFB0E44","REQ-E4619AFC28BE5A6305F6-6D2BA34116","REQ-E4619AFC28BE5A6305F6-R153-01","REQ-E4619AFC28BE5A6305F6-R153-02","REQ-E4619AFC28BE5A6305F6-R155-01","REQ-E4619AFC28BE5A6305F6-R156-01","REQ-E4619AFC28BE5A6305F6-R157-01","REQ-E4619AFC28BE5A6305F6-R157-02","REQ-E4619AFC28BE5A6305F6-R161-01","REQ-E4619AFC28BE5A6305F6-R163-01","REQ-E4619AFC28BE5A6305F6-R215-01","REQ-E4619AFC28BE5A6305F6-R225-01","REQ-E4619AFC28BE5A6305F6-R240-01"]
+test_ids: ["TEST-E4619AFC28BE5A6305F6-A2E94225D0","TEST-E4619AFC28BE5A6305F6-55116AEEF9","TEST-E4619AFC28BE5A6305F6-3C46EDE415","TEST-E4619AFC28BE5A6305F6-R153-01","TEST-E4619AFC28BE5A6305F6-R153-02","TEST-E4619AFC28BE5A6305F6-R155-01","TEST-E4619AFC28BE5A6305F6-R156-01","TEST-E4619AFC28BE5A6305F6-R157-01","TEST-E4619AFC28BE5A6305F6-R157-02","TEST-E4619AFC28BE5A6305F6-R161-01","TEST-E4619AFC28BE5A6305F6-R163-01","TEST-E4619AFC28BE5A6305F6-R215-01","TEST-E4619AFC28BE5A6305F6-R225-01","TEST-E4619AFC28BE5A6305F6-R240-01"]
 referenced_requirement_ids: ["F21","F22","F23","F70"]
 prior_document_sha256: "dd17634613d623436ed874498945dd2adc4253ed7b2451ec22487663b31c4fc1"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "94111631ea910c764beb960d20ddb95b61cc393a1984868d6d616d98a60e3a2b"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-E4619AFC28BE5A6305F6-813FFB0E44","REQ-E4619AFC28BE5A6305F6-6D2BA34116"],"dependency":["TEST-E4619AFC28BE5A6305F6-3C46EDE415"],"verification":["TEST-E4619AFC28BE5A6305F6-3C46EDE415"]}}
-paired_requirement_tests: [{"requirement":"REQ-E4619AFC28BE5A6305F6-R153-01","test":"TEST-E4619AFC28BE5A6305F6-R153-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R153-02","test":"TEST-E4619AFC28BE5A6305F6-R153-02","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R155-01","test":"TEST-E4619AFC28BE5A6305F6-R155-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R156-01","test":"TEST-E4619AFC28BE5A6305F6-R156-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R157-01","test":"TEST-E4619AFC28BE5A6305F6-R157-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R157-02","test":"TEST-E4619AFC28BE5A6305F6-R157-02","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R161-01","test":"TEST-E4619AFC28BE5A6305F6-R161-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R163-01","test":"TEST-E4619AFC28BE5A6305F6-R163-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R215-01","test":"TEST-E4619AFC28BE5A6305F6-R215-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R225-01","test":"TEST-E4619AFC28BE5A6305F6-R225-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E4619AFC28BE5A6305F6-R153-01","test":"TEST-E4619AFC28BE5A6305F6-R153-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R153-02","test":"TEST-E4619AFC28BE5A6305F6-R153-02","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R155-01","test":"TEST-E4619AFC28BE5A6305F6-R155-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R156-01","test":"TEST-E4619AFC28BE5A6305F6-R156-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R157-01","test":"TEST-E4619AFC28BE5A6305F6-R157-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R157-02","test":"TEST-E4619AFC28BE5A6305F6-R157-02","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R161-01","test":"TEST-E4619AFC28BE5A6305F6-R161-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R163-01","test":"TEST-E4619AFC28BE5A6305F6-R163-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R215-01","test":"TEST-E4619AFC28BE5A6305F6-R215-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R225-01","test":"TEST-E4619AFC28BE5A6305F6-R225-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R240-01","test":"TEST-E4619AFC28BE5A6305F6-R240-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-security/src/principal.rs
@@ -313,3 +313,12 @@ This scoped local implementation candidate does not qualify the complete Q0 prof
 REQ-E4619AFC28BE5A6305F6-R225-01: Bind the selected policy only under the original admitted open projection and valid request ledger, with exact host-root/instance, store, scope, provider generation and Open permission. Each subsequent attempt revalidates current durable scope, original instance and live authorization; wrong tenant, incarnation, policy revocation or ledger is refused.
 
 TEST-E4619AFC28BE5A6305F6-R225-01: Exercise selected profile and prior independent profiles, including scope mismatch and incomplete/invalid observation controls applicable to this owner. Exact local run evidence is retained separately; full durable integration and physical recovery acceptance remain NotRun.
+
+
+## Revision 240 — Narrow historical point design boundary
+
+**REQ-E4619AFC28BE5A6305F6-R240-01.** Do not turn existing DurablePrincipal bound to live OpenPermit into archive principal. Proposed opaque HistoricalReadAuthority obtained from separately approved static host source binding and original current policy; no same-label/same StoreID substitution, no caller-constructed authority. Current rights precheck before protected origin/descriptor lookup; lifetime tied to original Core attempt/lease.
+
+**TEST-E4619AFC28BE5A6305F6-R240-01 (NotRun; verifies REQ-E4619AFC28BE5A6305F6-R240-01).** Wrong live/open permit, foreign root/provider/incarnation/tenant, copied policy tuple or expired pin refuse even equal archive bytes.
+
+Controlling proposal: [Temporal master](../../samueldb-temporal/SAMUELDB-TEMPORAL.md). No actual source/feature/API approval, no runtime qualification or D4; earlier contracts preserved.

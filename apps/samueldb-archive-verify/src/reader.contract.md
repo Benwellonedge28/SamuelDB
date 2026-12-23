@@ -515,3 +515,8 @@ Controlling design references: [migration.md](../../../docs/implementation/crate
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 — Independent local U1-F implementation evidence
+
+Independent Safe Rust U1-F fixture reader owns sealed charged original slot/name/payload vectors, independent role copy and deterministic bounded parser. Shallow closure precedes foreign selectors, then selected exact 12 keys, seven-field descriptors, original scope/schema/order and duplicate digest, capability and independent scope/roles, closed namespace and exact frame/byte digest. No ArchiveFormat or Encoding edge and no shared AP1-S1 implementation; digest provider pinned direct. Explicit drain before terminal selection, redacted fixture verdict and independent sink delivery. Local evidence golden Rev174 literal, P01–P06 byte precedence, closed/interrupted duplicate, source metadata denial, cancellation and sink refusal. Full scripted fine-grained event/cancellation/allocator and host qualification, parity with a future same-version production counterpart remain held. No public archive trust or recovery.

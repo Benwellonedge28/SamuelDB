@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D6BFB3809996E98BF7E4"
 title: "Build contract: crates/samueldb-archive-format/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-archive-format/Cargo.toml"
@@ -232,3 +232,10 @@ Controlling design references: [archive-format.md](../../docs/implementation/cra
 **Remaining gate:** Actual source/build and fixture evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 — Exact default-off manifest
+
+**REQ-D6BFB3809996E98BF7E4-R235-MANIFEST-01.** AP1-S1 local default-off manifest selects only exact seven registered source roles and approved private test child, Encoding ap1-s1-stored-digest, Resource/Error g1-v defaults off. No other owner, public wire or executable target. Independent same-version reader remains held.
+
+**TEST-D6BFB3809996E98BF7E4-R235-MANIFEST-01 (NotRun in design; verifies REQ-D6BFB3809996E98BF7E4-R235-MANIFEST-01).** Independently inspect the actual selected source/normal unit graph, locked build and private child, no default capability or extra runtime edge. Actual measured evidence separate.

@@ -1,12 +1,20 @@
 //! R160/R161 ID1 unkeyed structural hash and exact F1 envelopes only.
 //! CRC/SHA and syntax verification are not authentication, semantic payload
 //! verification, provider qualification, durable publication or receipt proof.
+#[cfg(any(feature = "d1c-id1", feature = "p1r1-frame-digest0"))]
 use compute_sha256::Sha256;
+#[cfg(any(feature = "d1c-id1", feature = "p1r1-frame-digest0"))]
 use samueldb_error::{ErrorCode, G1vError, OperationPhase, Result};
-use samueldb_resource::{ChargedBuffer, Dimension, RequestGrant};
+#[cfg(feature = "d1c-id1")]
+use samueldb_resource::ChargedBuffer;
+#[cfg(any(feature = "d1c-id1", feature = "p1r1-frame-digest0"))]
+use samueldb_resource::{Dimension, RequestGrant};
+#[cfg(any(feature = "d1c-id1", feature = "p1r1-frame-digest0"))]
 use std::sync::atomic::{AtomicBool, Ordering};
 
+#[cfg(feature = "d1c-id1")]
 const MAX_HASH_BYTES: u64 = u64::MAX / 8;
+#[cfg(any(feature = "d1c-id1", feature = "p1r1-frame-digest0"))]
 fn err(code: ErrorCode) -> G1vError {
     G1vError::refusal(
         code,
@@ -16,9 +24,11 @@ fn err(code: ErrorCode) -> G1vError {
         },
     )
 }
+#[cfg(any(feature = "d1c-id1", feature = "p1r1-frame-digest0"))]
 fn len(n: usize) -> Result<u64> {
     u64::try_from(n).map_err(|_| err(ErrorCode::ResourceExhausted))
 }
+#[cfg(any(feature = "d1c-id1", feature = "p1r1-frame-digest0"))]
 fn checked_cancel(cancel: &AtomicBool) -> Result<()> {
     if cancel.load(Ordering::Acquire) {
         Err(err(ErrorCode::Cancelled))
@@ -26,11 +36,13 @@ fn checked_cancel(cancel: &AtomicBool) -> Result<()> {
         Ok(())
     }
 }
+#[cfg(any(feature = "d1c-id1", feature = "p1r1-frame-digest0"))]
 fn admit_input(n: u64, g: &mut RequestGrant<'_>, cancel: &AtomicBool) -> Result<()> {
     checked_cancel(cancel)?;
     g.check_input_bytes(n)?;
     g.consume_work(n)
 }
+#[cfg(feature = "d1c-id1")]
 fn admit_output(n: u64, g: &RequestGrant<'_>) -> Result<()> {
     if g.held().get(Dimension::OutputBytes) < n {
         return Err(err(ErrorCode::ResourceExhausted));
@@ -38,6 +50,7 @@ fn admit_output(n: u64, g: &RequestGrant<'_>) -> Result<()> {
     Ok(())
 }
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[cfg(feature = "d1c-id1")]
 pub enum DigestPurpose {
     Raw,
     Request,
@@ -49,7 +62,26 @@ pub enum DigestPurpose {
     Chunk,
     OutcomeObject,
     ChunkLogical,
+    #[cfg(feature = "archive-id1")]
+    B1Member,
+    #[cfg(feature = "archive-id1")]
+    B1Bundle,
+    #[cfg(feature = "archive-id1")]
+    B1Catalog,
+    #[cfg(feature = "archive-id1")]
+    B1Rows,
+    #[cfg(feature = "archive-id1")]
+    B1Outcomes,
+    #[cfg(feature = "archive-id1")]
+    B1Id1Allocation,
+    #[cfg(feature = "archive-id1")]
+    B1Id1State,
+    #[cfg(feature = "archive-id1")]
+    H1BaseActive,
+    #[cfg(feature = "archive-id1")]
+    H1Extent,
 }
+#[cfg(feature = "d1c-id1")]
 impl DigestPurpose {
     const fn domain(self) -> &'static [u8] {
         match self {
@@ -63,9 +95,28 @@ impl DigestPurpose {
             Self::Chunk => b"SDB1/chunk\0",
             Self::OutcomeObject => b"SDB1/outcome-object\0",
             Self::ChunkLogical => b"SDB1/chunk-logical\0",
+            #[cfg(feature = "archive-id1")]
+            Self::B1Member => b"SDB1/b1-member\0",
+            #[cfg(feature = "archive-id1")]
+            Self::B1Bundle => b"SDB1/b1-bundle\0",
+            #[cfg(feature = "archive-id1")]
+            Self::B1Catalog => b"SDB1/b1-catalog\0",
+            #[cfg(feature = "archive-id1")]
+            Self::B1Rows => b"SDB1/b1-rows\0",
+            #[cfg(feature = "archive-id1")]
+            Self::B1Outcomes => b"SDB1/b1-outcomes\0",
+            #[cfg(feature = "archive-id1")]
+            Self::B1Id1Allocation => b"SDB1/b1-id1-allocation\0",
+            #[cfg(feature = "archive-id1")]
+            Self::B1Id1State => b"SDB1/b1-id1-state\0",
+            #[cfg(feature = "archive-id1")]
+            Self::H1BaseActive => b"SDB1/h1-base-active\0",
+            #[cfg(feature = "archive-id1")]
+            Self::H1Extent => b"SDB1/h1-extent\0",
         }
     }
 }
+#[cfg(feature = "d1c-id1")]
 fn add_hash_len(previous: u64, add: u64) -> Result<u64> {
     let n = previous
         .checked_add(add)
@@ -78,6 +129,7 @@ fn add_hash_len(previous: u64, add: u64) -> Result<u64> {
 /// Validate full declared extent from borrowed chunk lengths before hashing.
 /// Domain bytes count against exact FIPS input extent. State is local and
 /// inaccessible on every refusal; no partial digest or reusable continuation.
+#[cfg(feature = "d1c-id1")]
 pub fn structural_digest(
     purpose: DigestPurpose,
     declared_extent: u64,
@@ -120,6 +172,7 @@ pub fn structural_digest(
 }
 
 /// CRC32C reflected polynomial from the F1 format, not a cryptographic proof.
+#[cfg(any(feature = "d1c-id1", feature = "p1r1-frame-digest0"))]
 fn crc_update(mut crc: u32, bytes: &[u8], cancel: &AtomicBool) -> Result<u32> {
     for chunk in bytes.chunks(64) {
         checked_cancel(cancel)?;
@@ -132,6 +185,7 @@ fn crc_update(mut crc: u32, bytes: &[u8], cancel: &AtomicBool) -> Result<u32> {
     }
     Ok(crc)
 }
+#[cfg(feature = "d1c-id1")]
 pub fn crc32c(bytes: &[u8], g: &mut RequestGrant<'_>, cancel: &AtomicBool) -> Result<u32> {
     admit_input(len(bytes.len())?, g, cancel)?;
     let result = !crc_update(u32::MAX, bytes, cancel)?;
@@ -140,6 +194,7 @@ pub fn crc32c(bytes: &[u8], g: &mut RequestGrant<'_>, cancel: &AtomicBool) -> Re
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[cfg(feature = "d1c-id1")]
 pub enum FileKind {
     Wal,
     Manifest,
@@ -147,6 +202,7 @@ pub enum FileKind {
     Segment,
     Chunk,
 }
+#[cfg(feature = "d1c-id1")]
 impl FileKind {
     const fn magic(self) -> [u8; 8] {
         match self {
@@ -181,11 +237,13 @@ impl FileKind {
     }
 }
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[cfg(feature = "d1c-id1")]
 pub struct F1Header {
     pub kind: FileKind,
     pub writer: [u8; 16],
     pub object: u64,
 }
+#[cfg(feature = "d1c-id1")]
 fn validate_header(h: F1Header) -> Result<()> {
     if h.writer == [0; 16] || h.object == 0 {
         return Err(err(ErrorCode::InvalidValue));
@@ -193,6 +251,7 @@ fn validate_header(h: F1Header) -> Result<()> {
     Ok(())
 }
 /// Make the canonical fixed ID1 header. No caller-controlled flags or modes.
+#[cfg(feature = "d1c-id1")]
 pub fn encode_f1_header(
     h: F1Header,
     g: &mut RequestGrant<'_>,
@@ -216,6 +275,7 @@ pub fn encode_f1_header(
 }
 /// Only verifies one exact F1 header of separately selected kind; never
 /// auto-detect old or protected modes or imply store/bootstrap/writer authority.
+#[cfg(feature = "d1c-id1")]
 pub fn verify_f1_header(
     expected: FileKind,
     bytes: &[u8],
@@ -259,11 +319,13 @@ pub fn verify_f1_header(
 }
 /// Checked structural exact frame; borrowed payload only. Actual sequence,
 /// complete file coverage and typed payloads remain the respective owners.
+#[cfg(feature = "d1c-id1")]
 pub struct F1Frame<'a> {
     kind: u16,
     ordinal: u64,
     payload: &'a [u8],
 }
+#[cfg(feature = "d1c-id1")]
 impl<'a> F1Frame<'a> {
     pub fn kind(&self) -> u16 {
         self.kind
@@ -275,6 +337,7 @@ impl<'a> F1Frame<'a> {
         self.payload
     }
 }
+#[cfg(feature = "d1c-id1")]
 pub fn verify_f1_frame<'a>(
     file: FileKind,
     expected_ordinal: u64,
@@ -321,6 +384,7 @@ pub fn verify_f1_frame<'a>(
     })
 }
 /// Complete exact canonical frame; failure releases candidate backing only.
+#[cfg(feature = "d1c-id1")]
 pub fn encode_f1_frame<'a>(
     file: FileKind,
     kind: u16,
@@ -360,6 +424,7 @@ pub fn encode_f1_frame<'a>(
 }
 
 #[cfg(test)]
+#[cfg(feature = "d1c-id1")]
 mod tests {
     use super::*;
     use samueldb_resource::{Estimate, Quantities, ResourceLedger};
@@ -544,6 +609,337 @@ mod tests {
             encode_f1_frame(FileKind::Wal, 0x16, 0, &[], &mut g, &c)
                 .err()
                 .unwrap()
+                .code(),
+            ErrorCode::Cancelled
+        );
+        g.release_checked().unwrap();
+        assert_eq!(l.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+}
+
+#[cfg(feature = "ap1-s1-stored-digest")]
+mod stored {
+    use compute_sha256::Sha256;
+    use core::sync::atomic::{AtomicBool, Ordering};
+    use samueldb_error::{ErrorCode, G1vError, OperationPhase, Result};
+    use samueldb_resource::{Dimension, Quantities, RequestGrant};
+    fn failure(code: ErrorCode) -> G1vError {
+        G1vError::refusal(code, OperationPhase::Admission)
+    }
+    fn check(c: &AtomicBool) -> Result<()> {
+        if c.load(Ordering::Acquire) {
+            Err(failure(ErrorCode::Cancelled))
+        } else {
+            Ok(())
+        }
+    }
+    /// Separate raw stored-byte digest state; retains original immutable bytes
+    /// and original admitted grant. No hash snapshot or reset on refusal.
+    pub struct StoredByteDigest<'s, 'g, 'a> {
+        original: &'s [u8],
+        consumed: usize,
+        state: Sha256,
+        grant: &'g mut RequestGrant<'a>,
+        scratch: RequestGrant<'a>,
+        poisoned: bool,
+    }
+    impl<'s, 'g, 'a> StoredByteDigest<'s, 'g, 'a> {
+        pub fn new(
+            original: &'s [u8],
+            declared: u64,
+            grant: &'g mut RequestGrant<'a>,
+            c: &AtomicBool,
+        ) -> Result<Self> {
+            check(c)?;
+            if declared > u64::MAX / 8
+                || u64::try_from(original.len())
+                    .map_err(|_| failure(ErrorCode::ResourceExhausted))?
+                    != declared
+            {
+                return Err(failure(ErrorCode::InvalidValue));
+            }
+            grant.check_input_bytes(declared)?;
+            grant.consume_work(1)?;
+            let size = u64::try_from(core::mem::size_of::<Sha256>())
+                .map_err(|_| failure(ErrorCode::ResourceExhausted))?;
+            let scratch = grant.split(
+                Quantities::ZERO
+                    .with(Dimension::MemoryBytes, size)
+                    .with(Dimension::RetainedBytes, size),
+            )?;
+            Ok(Self {
+                original,
+                consumed: 0,
+                state: Sha256::new(),
+                grant,
+                scratch,
+                poisoned: false,
+            })
+        }
+        pub fn update(&mut self, piece: &[u8], c: &AtomicBool) -> Result<()> {
+            let result = (|| {
+                check(c)?;
+                if self.poisoned || piece.is_empty() {
+                    return Err(failure(ErrorCode::InvalidValue));
+                }
+                let end = self
+                    .consumed
+                    .checked_add(piece.len())
+                    .ok_or_else(|| failure(ErrorCode::ResourceExhausted))?;
+                if !core::ptr::eq(
+                    self.original
+                        .get(self.consumed..end)
+                        .ok_or_else(|| failure(ErrorCode::InvalidValue))?,
+                    piece,
+                ) {
+                    return Err(failure(ErrorCode::InvalidValue));
+                }
+                let n = u64::try_from(piece.len())
+                    .map_err(|_| failure(ErrorCode::ResourceExhausted))?;
+                self.grant.consume_work(
+                    n.checked_add(1)
+                        .ok_or_else(|| failure(ErrorCode::ResourceExhausted))?,
+                )?;
+                check(c)?;
+                self.state.update(piece);
+                self.consumed = end;
+                Ok(())
+            })();
+            if result.is_err() {
+                self.poisoned = true;
+            }
+            result
+        }
+        pub fn finish(self, exact_original_eof: bool, c: &AtomicBool) -> Result<[u8; 32]> {
+            let result = (|| {
+                check(c)?;
+                if self.poisoned || !exact_original_eof || self.consumed != self.original.len() {
+                    return Err(failure(ErrorCode::Unavailable));
+                }
+                self.grant.consume_work(1)?;
+                let value = self.state.finish();
+                check(c)?;
+                Ok(value)
+            })();
+            self.scratch.release_checked()?;
+            result
+        }
+    }
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+        use samueldb_resource::{Estimate, ResourceLedger};
+        #[test]
+        fn exact_original_extent_digest_and_refusal() {
+            let q = Quantities::ZERO
+                .with(Dimension::MemoryBytes, 10000)
+                .with(Dimension::RetainedBytes, 10000)
+                .with(Dimension::InputBytes, 1000)
+                .with(Dimension::WorkUnits, 1000);
+            let ledger = ResourceLedger::new(q);
+            let mut g = ledger.admit(Estimate::known(q)).unwrap();
+            let c = AtomicBool::new(false);
+            let original = [7, 3, 97, 98, 99];
+            let mut h = StoredByteDigest::new(&original, 5, &mut g, &c).unwrap();
+            for byte in original.chunks(1) {
+                h.update(byte, &c).unwrap();
+            }
+            let digest = h.finish(true, &c).unwrap();
+            let expected = [
+                0xb4, 0x5d, 0x50, 0x63, 0xc1, 0x1f, 0x1c, 0x7e, 0x73, 0xf4, 0x53, 0x09, 0xb1, 0xe7,
+                0x5d, 0x31, 0x95, 0xee, 0xa5, 0xd0, 0x7e, 0xa2, 0xb4, 0x53, 0x6f, 0x01, 0x2a, 0x04,
+                0x0e, 0xb7, 0x19, 0xf6,
+            ];
+            assert_eq!(digest, expected);
+            let mut h = StoredByteDigest::new(&original, 5, &mut g, &c).unwrap();
+            assert!(h.update(&[7], &c).is_err());
+            assert!(h.finish(true, &c).is_err());
+            let mut h = StoredByteDigest::new(&original, 5, &mut g, &c).unwrap();
+            h.update(&original[..4], &c).unwrap();
+            assert!(h.finish(true, &c).is_err());
+            let mut h = StoredByteDigest::new(&original, 5, &mut g, &c).unwrap();
+            h.update(&original, &c).unwrap();
+            c.store(true, Ordering::Release);
+            assert!(h.finish(true, &c).is_err());
+            g.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+}
+#[cfg(feature = "ap1-s1-stored-digest")]
+pub use stored::StoredByteDigest;
+
+/// Exact structural header checksum, four stored checksum octets zeroed.
+#[cfg(feature = "p1r1-frame-digest0")]
+pub fn p1r1_header_crc(
+    header: &[u8; 100],
+    g: &mut RequestGrant<'_>,
+    c: &AtomicBool,
+) -> Result<u32> {
+    admit_input(100, g, c)?;
+    let mut crc = u32::MAX;
+    for span in [&header[..56], &[0; 4], &header[60..]] {
+        for byte in span {
+            checked_cancel(c)?;
+            g.consume_work(1)?;
+            crc = crc_update(crc, std::slice::from_ref(byte), c)?;
+        }
+    }
+    checked_cancel(c)?;
+    Ok(!crc)
+}
+/// Original frame extent including trailer. CRC excludes only final four octets.
+#[cfg(feature = "p1r1-frame-digest0")]
+pub fn p1r1_frame_crc(frame: &[u8], g: &mut RequestGrant<'_>, c: &AtomicBool) -> Result<u32> {
+    let n = frame
+        .len()
+        .checked_sub(4)
+        .ok_or_else(|| err(ErrorCode::InvalidValue))?;
+    if n < 16 {
+        return Err(err(ErrorCode::InvalidValue));
+    }
+    admit_input(len(frame.len())?, g, c)?;
+    let mut crc = u32::MAX;
+    for byte in &frame[..n] {
+        checked_cancel(c)?;
+        g.consume_work(1)?;
+        crc = crc_update(crc, std::slice::from_ref(byte), c)?;
+    }
+    checked_cancel(c)?;
+    Ok(!crc)
+}
+/// Raw stored header including actual CRC. No nonce, key, tag or authentication.
+#[cfg(feature = "p1r1-frame-digest0")]
+pub fn p1r1_header_sha(
+    header: &[u8; 100],
+    g: &mut RequestGrant<'_>,
+    c: &AtomicBool,
+) -> Result<[u8; 32]> {
+    admit_input(100, g, c)?;
+    let fixed = len(core::mem::size_of::<Sha256>() + 32)?;
+    let hold = g.split(
+        samueldb_resource::Quantities::ZERO
+            .with(Dimension::MemoryBytes, fixed)
+            .with(Dimension::RetainedBytes, fixed),
+    )?;
+    let out = (|| {
+        let mut hash = Sha256::new();
+        for byte in header {
+            checked_cancel(c)?;
+            g.consume_work(2)?;
+            hash.update(std::slice::from_ref(byte));
+        }
+        checked_cancel(c)?;
+        g.consume_work(1)?;
+        let result = hash.finish();
+        checked_cancel(c)?;
+        Ok(result)
+    })();
+    hold.release_checked()?;
+    out
+}
+
+#[cfg(all(test, feature = "archive-id1"))]
+mod archive_digests {
+    use super::*;
+    use samueldb_resource::{Dimension, Estimate, Quantities, ResourceLedger};
+    #[test]
+    fn archive_exact_nine_distinct_domains_and_refusals() {
+        let q = Quantities::ZERO
+            .with(Dimension::InputBytes, 128)
+            .with(Dimension::WorkUnits, 1024);
+        let l = ResourceLedger::new(q);
+        let mut g = l.admit(Estimate::known(q)).unwrap();
+        let cancel = AtomicBool::new(false);
+        for (purpose, expect) in [
+            (
+                DigestPurpose::B1Member,
+                [
+                    0x8, 0x33, 0x4c, 0x1e, 0x78, 0x8e, 0xec, 0x5b, 0xce, 0xbc, 0x47, 0x8c, 0xad,
+                    0x4e, 0x80, 0x82, 0xff, 0x3, 0xa9, 0x58, 0x7b, 0x8d, 0x51, 0x99, 0x77, 0x4e,
+                    0x2f, 0xcc, 0x3, 0x3c, 0x6d, 0x4,
+                ],
+            ),
+            (
+                DigestPurpose::B1Bundle,
+                [
+                    0x3f, 0x1c, 0x5a, 0x2e, 0x1a, 0x70, 0xe6, 0x82, 0xb1, 0x61, 0xa4, 0x65, 0xf3,
+                    0x13, 0xdb, 0x7f, 0x54, 0xf4, 0x88, 0xa2, 0xf3, 0xa, 0x8c, 0xf, 0x28, 0xdd,
+                    0xd, 0x9, 0x7d, 0x90, 0xcb, 0x3c,
+                ],
+            ),
+            (
+                DigestPurpose::B1Catalog,
+                [
+                    0xbf, 0xaa, 0x99, 0x57, 0xc, 0x61, 0x4c, 0xd8, 0xd3, 0x3d, 0x8f, 0x17, 0xf7,
+                    0x46, 0xba, 0xd1, 0x38, 0x38, 0x4a, 0x5c, 0xbb, 0x9c, 0xb3, 0x3b, 0x8e, 0x72,
+                    0x78, 0xdd, 0x2f, 0x18, 0xc7, 0xf3,
+                ],
+            ),
+            (
+                DigestPurpose::B1Rows,
+                [
+                    0x42, 0xf4, 0xdc, 0xd3, 0x4b, 0xd7, 0x33, 0x72, 0xc1, 0xa8, 0xb, 0xb1, 0xfa,
+                    0xdc, 0x6e, 0x3c, 0x3e, 0xa0, 0x6d, 0xaa, 0xc, 0x6a, 0x9d, 0x9e, 0x43, 0x7f,
+                    0xd3, 0x3d, 0xb4, 0xc6, 0x54, 0x11,
+                ],
+            ),
+            (
+                DigestPurpose::B1Outcomes,
+                [
+                    0x79, 0xdc, 0xf7, 0x74, 0x16, 0x2b, 0x1a, 0xe9, 0xf7, 0x21, 0x8c, 0xef, 0xb2,
+                    0x86, 0xa6, 0x25, 0xf8, 0xcd, 0x1b, 0xa5, 0x81, 0x43, 0xb8, 0x78, 0xae, 0xf4,
+                    0xbe, 0xfb, 0xf2, 0xdb, 0xaf, 0x60,
+                ],
+            ),
+            (
+                DigestPurpose::B1Id1Allocation,
+                [
+                    0x3f, 0x5e, 0xb5, 0x5b, 0xd8, 0xad, 0x76, 0x8d, 0x53, 0x5f, 0x81, 0x55, 0x86,
+                    0xa1, 0x4e, 0x36, 0x4a, 0xd4, 0x44, 0x53, 0xf, 0x4a, 0x53, 0x49, 0x42, 0xbd,
+                    0x1, 0x17, 0x4e, 0x5e, 0x23, 0x14,
+                ],
+            ),
+            (
+                DigestPurpose::B1Id1State,
+                [
+                    0x75, 0x7, 0x34, 0x3a, 0xa9, 0x5c, 0xe7, 0x66, 0x2d, 0x7c, 0x70, 0x90, 0x90,
+                    0x68, 0xe8, 0xef, 0x15, 0xc, 0xad, 0x5a, 0x89, 0xbc, 0x71, 0x9c, 0xbb, 0x44,
+                    0xc8, 0x16, 0xa2, 0xff, 0xff, 0x83,
+                ],
+            ),
+            (
+                DigestPurpose::H1BaseActive,
+                [
+                    0x13, 0xa8, 0xf4, 0x82, 0x4a, 0x6, 0xba, 0xf6, 0x90, 0xd7, 0xa3, 0x30, 0x63,
+                    0xf1, 0xba, 0xd8, 0x71, 0xe0, 0xeb, 0x37, 0x21, 0xa5, 0xa1, 0xc5, 0x7f, 0x62,
+                    0x10, 0xba, 0x21, 0x5d, 0x36, 0xa9,
+                ],
+            ),
+            (
+                DigestPurpose::H1Extent,
+                [
+                    0x5e, 0xce, 0xb9, 0xa9, 0xf9, 0xc1, 0x4f, 0xa8, 0x12, 0xf0, 0xd5, 0xef, 0xb1,
+                    0xb8, 0x80, 0x0, 0x28, 0x8a, 0xa5, 0x72, 0xea, 0x9c, 0x22, 0x98, 0x86, 0x8d,
+                    0x66, 0x20, 0x2a, 0xcc, 0xb0, 0x32,
+                ],
+            ),
+        ] {
+            assert_eq!(
+                structural_digest(purpose, 3, &[b"a", b"bc"], &mut g, &cancel).unwrap(),
+                expect
+            );
+        }
+        assert_eq!(
+            structural_digest(DigestPurpose::B1Member, 2, &[b"abc"], &mut g, &cancel)
+                .unwrap_err()
+                .code(),
+            ErrorCode::InvalidValue
+        );
+        cancel.store(true, core::sync::atomic::Ordering::Release);
+        assert_eq!(
+            structural_digest(DigestPurpose::H1Extent, 3, &[b"abc"], &mut g, &cancel)
+                .unwrap_err()
                 .code(),
             ErrorCode::Cancelled
         );

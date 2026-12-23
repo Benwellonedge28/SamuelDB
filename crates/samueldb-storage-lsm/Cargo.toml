@@ -1,0 +1,25 @@
+[package]
+name = "samueldb-storage-lsm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+default = []
+lsm-v1 = ["dep:samueldb-resource", "dep:samueldb-error"]
+
+[dependencies]
+samueldb-resource = { path = "../samueldb-resource", default-features = false, features = ["g1-v"], optional = true }
+samueldb-error = { path = "../samueldb-error", default-features = false, features = ["g1-v"], optional = true }
+
+[lints]
+workspace = true

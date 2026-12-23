@@ -261,3 +261,10 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev234 — exact LSM-V1 private verification child
+
+**REQ-3D0E3094DD91566774B1-R234-01.** Attach this existing registered source position only as private selected LSM-V1 unit module in compaction.rs. Verify actual complete immutable run compaction, exact retained-floor visibility, conflict and canonical frame controls; no live reclamation or publisher.
+
+**TEST-3D0E3094DD91566774B1-R234-01 (NotRun in design; verifies REQ-3D0E3094DD91566774B1-R234-01).** Exact visible boundary sequence and same-run Bloom/duplicate controls, checked resource settlement; actual execution evidence separate.

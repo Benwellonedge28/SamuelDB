@@ -3,8 +3,8 @@ document_id: "SDB-DOC-73591FED2FF5960A2A97"
 title: "Rust contract: crates/samueldb-model/src/event/event.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 8
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/event/event.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-73591FED2FF5960A2A97-813FFB0E44","REQ-73591FED2FF5960A2A97-6D2BA34116","REQ-73591FED2FF5960A2A97-R153-01","REQ-73591FED2FF5960A2A97-R153-02","REQ-73591FED2FF5960A2A97-R165-01","REQ-73591FED2FF5960A2A97-R193-01","REQ-73591FED2FF5960A2A97-R195-01","REQ-73591FED2FF5960A2A97-R196-01"]
-test_ids: ["TEST-73591FED2FF5960A2A97-A2E94225D0","TEST-73591FED2FF5960A2A97-054E306228","TEST-73591FED2FF5960A2A97-988B5DEC8E","TEST-73591FED2FF5960A2A97-R153-01","TEST-73591FED2FF5960A2A97-R153-02","TEST-73591FED2FF5960A2A97-R165-01","TEST-73591FED2FF5960A2A97-R193-01","TEST-73591FED2FF5960A2A97-R195-01","TEST-73591FED2FF5960A2A97-R196-01"]
+requirement_ids: ["REQ-73591FED2FF5960A2A97-813FFB0E44","REQ-73591FED2FF5960A2A97-6D2BA34116","REQ-73591FED2FF5960A2A97-R153-01","REQ-73591FED2FF5960A2A97-R153-02","REQ-73591FED2FF5960A2A97-R165-01","REQ-73591FED2FF5960A2A97-R193-01","REQ-73591FED2FF5960A2A97-R195-01","REQ-73591FED2FF5960A2A97-R196-01","REQ-73591FED2FF5960A2A97-R235-01"]
+test_ids: ["TEST-73591FED2FF5960A2A97-A2E94225D0","TEST-73591FED2FF5960A2A97-054E306228","TEST-73591FED2FF5960A2A97-988B5DEC8E","TEST-73591FED2FF5960A2A97-R153-01","TEST-73591FED2FF5960A2A97-R153-02","TEST-73591FED2FF5960A2A97-R165-01","TEST-73591FED2FF5960A2A97-R193-01","TEST-73591FED2FF5960A2A97-R195-01","TEST-73591FED2FF5960A2A97-R196-01","TEST-73591FED2FF5960A2A97-R235-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","F80"]
 prior_document_sha256: "ed5ec819a17f79c97ee9a9816c52480cf578b026f06cd5ad7f787f88abd8b0f4"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "d8ce5e610b57abb85cd01d1f4f5754076c79982f73dc26debe5f60181498b708"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-73591FED2FF5960A2A97-813FFB0E44","REQ-73591FED2FF5960A2A97-6D2BA34116"],"dependency":["TEST-73591FED2FF5960A2A97-988B5DEC8E"],"verification":["TEST-73591FED2FF5960A2A97-988B5DEC8E"]}}
-paired_requirement_tests: [{"requirement":"REQ-73591FED2FF5960A2A97-R153-01","test":"TEST-73591FED2FF5960A2A97-R153-01","status":"NotRun"},{"requirement":"REQ-73591FED2FF5960A2A97-R153-02","test":"TEST-73591FED2FF5960A2A97-R153-02","status":"NotRun"},{"requirement":"REQ-73591FED2FF5960A2A97-R165-01","test":"TEST-73591FED2FF5960A2A97-R165-01","status":"NotRun"},{"requirement":"REQ-73591FED2FF5960A2A97-R193-01","test":"TEST-73591FED2FF5960A2A97-R193-01","status":"NotRun"},{"requirement":"REQ-73591FED2FF5960A2A97-R195-01","test":"TEST-73591FED2FF5960A2A97-R195-01","status":"NotRun"},{"requirement":"REQ-73591FED2FF5960A2A97-R196-01","test":"TEST-73591FED2FF5960A2A97-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-73591FED2FF5960A2A97-R153-01","test":"TEST-73591FED2FF5960A2A97-R153-01","status":"NotRun"},{"requirement":"REQ-73591FED2FF5960A2A97-R153-02","test":"TEST-73591FED2FF5960A2A97-R153-02","status":"NotRun"},{"requirement":"REQ-73591FED2FF5960A2A97-R165-01","test":"TEST-73591FED2FF5960A2A97-R165-01","status":"NotRun"},{"requirement":"REQ-73591FED2FF5960A2A97-R193-01","test":"TEST-73591FED2FF5960A2A97-R193-01","status":"NotRun"},{"requirement":"REQ-73591FED2FF5960A2A97-R195-01","test":"TEST-73591FED2FF5960A2A97-R195-01","status":"NotRun"},{"requirement":"REQ-73591FED2FF5960A2A97-R196-01","test":"TEST-73591FED2FF5960A2A97-R196-01","status":"NotRun"},{"requirement":"REQ-73591FED2FF5960A2A97-R235-01","test":"TEST-73591FED2FF5960A2A97-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Event transaction receipt and replay identity qualification"}
 r195_review: {"disposition":"Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification","remaining_gate":"Explicit approval of exact MODEL-EVENT1-candidate-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
 approved_design_scopes: ["MODEL-EVENT1-candidate-pure: D4 scoped; runtime NotRun"]
@@ -295,3 +295,9 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R235 integrated isolated Model fixture candidate
+
+**REQ-73591FED2FF5960A2A97-R235-01.** Immutable stream/aggregate/event identity, descriptor version and payload; expected revision unchanged. Maintain original exact Model normal edges and no live provider authority, durable claim or source mutation. Original contract and prior scope remain controlling.
+
+**TEST-73591FED2FF5960A2A97-R235-01 (NotRun in documentary register; separate local evidence).** Actual revision9 Integer23 v2 qualifies, wrong version refuses. External owner supplies exact typed inputs and original Resource custody without Model dev/build edge. Unavailable source roles and private unit children remain separately held.

@@ -280,3 +280,8 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Selected local implementation evidence
+
+Implemented private CLIENT-EXCHANGE0 selected child. Actual foreign_cut_never_splices_complete_candidate verifies original source and candidate final boundary vs changed source cut, gap and closed continuation; no remote provider or payload rows. Local selected evidence passed.

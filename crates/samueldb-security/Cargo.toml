@@ -13,6 +13,9 @@ build = false
 path = "src/lib.rs"
 [features]
 default = []
+sec0-fact-projection = []
+sec1-local-custody = []
+key0-metadata = []
 q0-read-extension = ["g1-v", "samueldb-core/q0-read-extension"]
 g1-v = ["dep:samueldb-core", "samueldb-core/g1-v", "dep:samueldb-types", "samueldb-types/g1-v", "dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-platform", "samueldb-platform/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
 d1c-id1 = ["dep:samueldb-core", "samueldb-core/d1c-id1", "dep:samueldb-types", "samueldb-types/d1c-id1", "dep:samueldb-resource", "samueldb-resource/d1c-id1", "dep:samueldb-platform", "samueldb-platform/d1c-id1", "dep:samueldb-error", "samueldb-error/d1c-id1"]

@@ -283,3 +283,10 @@ Controlling design references: [observability.md](../../../docs/implementation/c
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev233 — isolated registered synthetic source roles
+
+**REQ-4302FD7D93538A397CDE-R233-01.** Projection None returns omission only after all selected route validations, preserving zero as actual Some fact and excluding all identifiers. Source selected only in independent scratch graph; ordinary workspace activation is held.
+
+**TEST-4302FD7D93538A397CDE-R233-01 (NotRun in design; verifies REQ-4302FD7D93538A397CDE-R233-01).** Exercise matching selected local fixture and negative feature/custody controls; retain actual separate execution evidence. No hosted or production qualification.

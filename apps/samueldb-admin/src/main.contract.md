@@ -3,10 +3,10 @@ document_id: "SDB-DOC-2765BD6A03842E28F15C"
 title: "Rust contract: apps/samueldb-admin/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 8
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "apps/samueldb-admin/src/main.rs"
 contract_level: 4
 design_path: "apps/samueldb-admin/src/main.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/cli.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2765BD6A03842E28F15C-813FFB0E44","REQ-2765BD6A03842E28F15C-6D2BA34116","REQ-2765BD6A03842E28F15C-R154-01","REQ-2765BD6A03842E28F15C-R154-02","REQ-2765BD6A03842E28F15C-R165-01","REQ-2765BD6A03842E28F15C-R193-01","REQ-2765BD6A03842E28F15C-R196-01","REQ-2765BD6A03842E28F15C-R197-01"]
-test_ids: ["TEST-2765BD6A03842E28F15C-A2E94225D0","TEST-2765BD6A03842E28F15C-8B424E012D","TEST-2765BD6A03842E28F15C-462CB555EF","TEST-2765BD6A03842E28F15C-R154-01","TEST-2765BD6A03842E28F15C-R154-02","TEST-2765BD6A03842E28F15C-R165-01","TEST-2765BD6A03842E28F15C-R193-01","TEST-2765BD6A03842E28F15C-R196-01","TEST-2765BD6A03842E28F15C-R197-01"]
+requirement_ids: ["REQ-2765BD6A03842E28F15C-813FFB0E44","REQ-2765BD6A03842E28F15C-6D2BA34116","REQ-2765BD6A03842E28F15C-R154-01","REQ-2765BD6A03842E28F15C-R154-02","REQ-2765BD6A03842E28F15C-R165-01","REQ-2765BD6A03842E28F15C-R193-01","REQ-2765BD6A03842E28F15C-R196-01","REQ-2765BD6A03842E28F15C-R197-01","REQ-2765BD6A03842E28F15C-R235-01"]
+test_ids: ["TEST-2765BD6A03842E28F15C-A2E94225D0","TEST-2765BD6A03842E28F15C-8B424E012D","TEST-2765BD6A03842E28F15C-462CB555EF","TEST-2765BD6A03842E28F15C-R154-01","TEST-2765BD6A03842E28F15C-R154-02","TEST-2765BD6A03842E28F15C-R165-01","TEST-2765BD6A03842E28F15C-R193-01","TEST-2765BD6A03842E28F15C-R196-01","TEST-2765BD6A03842E28F15C-R197-01","TEST-2765BD6A03842E28F15C-R235-01"]
 referenced_requirement_ids: ["F26","F58","P099"]
 prior_document_sha256: "23d5b14873356784d177a54299265b4f9b83e5a7a063857ff87e4891f9d1dd03"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "b3c6e7483bf2f85d8893a0ef6566d29654a12edfeb82119f4f5069d9c3fdc3d8"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-2765BD6A03842E28F15C-813FFB0E44","REQ-2765BD6A03842E28F15C-6D2BA34116"],"dependency":["TEST-2765BD6A03842E28F15C-462CB555EF"],"verification":["TEST-2765BD6A03842E28F15C-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-2765BD6A03842E28F15C-R154-01","test":"TEST-2765BD6A03842E28F15C-R154-01","status":"NotRun"},{"requirement":"REQ-2765BD6A03842E28F15C-R154-02","test":"TEST-2765BD6A03842E28F15C-R154-02","status":"NotRun"},{"requirement":"REQ-2765BD6A03842E28F15C-R165-01","test":"TEST-2765BD6A03842E28F15C-R165-01","status":"NotRun"},{"requirement":"REQ-2765BD6A03842E28F15C-R193-01","test":"TEST-2765BD6A03842E28F15C-R193-01","status":"NotRun"},{"requirement":"REQ-2765BD6A03842E28F15C-R196-01","test":"TEST-2765BD6A03842E28F15C-R196-01","status":"NotRun"},{"requirement":"REQ-2765BD6A03842E28F15C-R197-01","test":"TEST-2765BD6A03842E28F15C-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2765BD6A03842E28F15C-R154-01","test":"TEST-2765BD6A03842E28F15C-R154-01","status":"NotRun"},{"requirement":"REQ-2765BD6A03842E28F15C-R154-02","test":"TEST-2765BD6A03842E28F15C-R154-02","status":"NotRun"},{"requirement":"REQ-2765BD6A03842E28F15C-R165-01","test":"TEST-2765BD6A03842E28F15C-R165-01","status":"NotRun"},{"requirement":"REQ-2765BD6A03842E28F15C-R193-01","test":"TEST-2765BD6A03842E28F15C-R193-01","status":"NotRun"},{"requirement":"REQ-2765BD6A03842E28F15C-R196-01","test":"TEST-2765BD6A03842E28F15C-R196-01","status":"NotRun"},{"requirement":"REQ-2765BD6A03842E28F15C-R197-01","test":"TEST-2765BD6A03842E28F15C-R197-01","status":"NotRun"},{"requirement":"REQ-2765BD6A03842E28F15C-R235-01","test":"TEST-2765BD6A03842E28F15C-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact command descriptor and owner-receipt adapter types, command selection and CLI profile closure."}
 r196_review: {"disposition":"ADM0-WORKFLOW-PLAN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 approved_design_scopes: ["ADM0-WORKFLOW-PLAN: D4 scoped; runtime NotRun"]
@@ -295,3 +295,11 @@ Controlling design references: [cli.md](../../../docs/implementation/crates/cli.
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 235 — Native unverified offline preview front door
+
+**REQ-2765BD6A03842E28F15C-R235-01.** Explicit default-off ADM0 bin only. Exactly ten OS args, preview verb, eight checked canonical unsigned decimal fields with nonzero IDs and cursor may zero; effect exact enum. Arity before conversion, no echo. Static workflow-preview-v1|UNVERIFIED_INPUT|outcome LF, valid planning refusal delivered code0; syntax2; zero/interrupted/error or failing flush7. Host argv admission separate from std internal allocation. No actual workflow effects.
+
+**TEST-2765BD6A03842E28F15C-R235-01 (NotRun; verifies REQ-2765BD6A03842E28F15C-R235-01).** Actual native committed/unknown/stale lease and invalid ID/effect diagnostics, decimal overflow and leading-zero rejection; failing flush code7.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

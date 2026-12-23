@@ -1140,3 +1140,96 @@ mod tests {
         assert_eq!(dparts(&a.mul(&b, &mut g).unwrap()), (6, 0));
     }
 }
+
+#[cfg(all(feature = "numeric-rnd-q1", feature = "numeric-crat-local1"))]
+compile_error!("exclusive private Numeric cells");
+#[cfg(all(feature = "numeric-rnd-q1", feature = "numeric-irat-local1"))]
+compile_error!("exclusive private Numeric cells");
+#[cfg(all(feature = "numeric-crat-local1", feature = "numeric-irat-local1"))]
+compile_error!("exclusive private Numeric cells");
+#[cfg(all(
+    feature = "d1c-id1",
+    any(
+        feature = "numeric-rnd-q1",
+        feature = "numeric-crat-local1",
+        feature = "numeric-irat-local1"
+    )
+))]
+compile_error!("exclusive private Numeric cells");
+#[cfg(feature = "numeric-crat-local1")]
+#[allow(dead_code)] // Private source cell; no public caller admitted.
+mod complex;
+#[cfg(any(feature = "numeric-irat-local1", feature = "numeric-unit-meas-local1"))]
+#[allow(dead_code)] // Private source cell; no public caller admitted.
+mod interval;
+#[cfg(any(feature = "numeric-rnd-q1", feature = "numeric-bf-local1"))]
+#[allow(dead_code)] // Private source cell; no public caller admitted.
+mod rounding;
+
+#[cfg(all(feature = "numeric-rnd-q1", feature = "numeric-unit-meas-local1"))]
+compile_error!("exclusive private Numeric cells");
+
+#[cfg(all(feature = "numeric-rnd-q1", feature = "numeric-dag-ad-local1"))]
+compile_error!("exclusive private Numeric cells");
+
+#[cfg(all(feature = "numeric-rnd-q1", feature = "numeric-bf-local1"))]
+compile_error!("exclusive private Numeric cells");
+
+#[cfg(all(feature = "numeric-crat-local1", feature = "numeric-unit-meas-local1"))]
+compile_error!("exclusive private Numeric cells");
+
+#[cfg(all(feature = "numeric-crat-local1", feature = "numeric-dag-ad-local1"))]
+compile_error!("exclusive private Numeric cells");
+
+#[cfg(all(feature = "numeric-crat-local1", feature = "numeric-bf-local1"))]
+compile_error!("exclusive private Numeric cells");
+
+#[cfg(all(feature = "numeric-irat-local1", feature = "numeric-unit-meas-local1"))]
+compile_error!("exclusive private Numeric cells");
+
+#[cfg(all(feature = "numeric-irat-local1", feature = "numeric-dag-ad-local1"))]
+compile_error!("exclusive private Numeric cells");
+
+#[cfg(all(feature = "numeric-irat-local1", feature = "numeric-bf-local1"))]
+compile_error!("exclusive private Numeric cells");
+
+#[cfg(all(
+    feature = "numeric-unit-meas-local1",
+    feature = "numeric-dag-ad-local1"
+))]
+compile_error!("exclusive private Numeric cells");
+
+#[cfg(all(feature = "numeric-unit-meas-local1", feature = "numeric-bf-local1"))]
+compile_error!("exclusive private Numeric cells");
+
+#[cfg(all(feature = "numeric-unit-meas-local1", feature = "d1c-id1"))]
+compile_error!("exclusive private Numeric cells");
+
+#[cfg(all(feature = "numeric-dag-ad-local1", feature = "numeric-bf-local1"))]
+compile_error!("exclusive private Numeric cells");
+
+#[cfg(all(feature = "numeric-dag-ad-local1", feature = "d1c-id1"))]
+compile_error!("exclusive private Numeric cells");
+
+#[cfg(all(feature = "numeric-bf-local1", feature = "d1c-id1"))]
+compile_error!("exclusive private Numeric cells");
+
+#[cfg(feature = "numeric-unit-meas-local1")]
+#[allow(dead_code)] // Private selected candidate, no admitted public caller.
+mod units;
+
+#[cfg(feature = "numeric-unit-meas-local1")]
+#[allow(dead_code)] // Private selected candidate, no admitted public caller.
+mod measurement_context;
+
+#[cfg(feature = "numeric-dag-ad-local1")]
+#[allow(dead_code)] // Private selected candidate, no admitted public caller.
+mod symbolic;
+
+#[cfg(feature = "numeric-dag-ad-local1")]
+#[allow(dead_code)] // Private selected candidate, no admitted public caller.
+mod expression;
+
+#[cfg(feature = "numeric-bf-local1")]
+#[allow(dead_code)] // Private selected candidate, no admitted public caller.
+mod bigfloat;

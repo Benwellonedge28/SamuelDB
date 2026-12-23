@@ -321,3 +321,19 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 — selected native fixture implementation
+
+Validate all ordered existing scalar Set operations including overwritten invalid values, coalesce only by opaque original node identity, and delegate complete immutable typed rebuild to Types. No root reset, insertion, growth, removal or public writer authority.
+
+**REQ-R236-SRC-DOCUMENT-UPDATE-RS-01.** Preserve the exact selected private fixture obligation above using approved owner interfaces and explicit checked grant custody; no live authority follows.
+
+**TEST-R236-SRC-DOCUMENT-UPDATE-RS-01 (NotRun pending independent release qualification).** Compare exact selected native graph, strict Clippy and direct fixture outcomes; verify refused scope, shape or malformed input retains no partial authoritative result. Local independent execution evidence is tracked separately; prior design and qualification states are preserved.
+
+
+## Revision 237 — approved fixture-only graph correction
+
+Attach exactly existing tests/integration/typed_document_patch.rs only as private cfg(test) child under model-doc1-set-proposal + explicit model-fixture-verification; ordinary graph and public exports unchanged.
+
+The explicit owner-approved verification graph is separate from ordinary and default selections. Local execution evidence remains separate from release qualification (NotRun). No live authority, unsupported scope or new production capability.

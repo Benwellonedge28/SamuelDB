@@ -17,6 +17,12 @@ required-features = ["g1-v"]
 
 [features]
 default = []
+d1c-id1 = ["dep:samueldb-core", "samueldb-core/d1c-id1", "dep:samueldb-registry", "samueldb-registry/d1c-id1", "dep:samueldb-resource", "samueldb-resource/d1c-id1", "dep:samueldb-error", "samueldb-error/d1c-id1", "dep:samueldb-transaction", "samueldb-transaction/d1c-id1", "dep:samueldb-storage-native", "samueldb-storage-native/d1c-id1", "dep:samueldb-types", "samueldb-types/d1c-id1", "dep:samueldb-numeric", "samueldb-numeric/d1c-id1", "dep:samueldb-model", "samueldb-model/d1c-id1", "dep:samueldb-schema", "samueldb-schema/d1c-id1", "dep:samueldb-security", "samueldb-security/d1c-id1", "dep:samueldb-storage-api", "samueldb-storage-api/d1c-id1", "dep:samueldb-wal", "samueldb-wal/d1c-id1", "dep:samueldb-checkpoint", "samueldb-checkpoint/d1c-id1", "dep:samueldb-recovery", "samueldb-recovery/d1c-id1", "dep:samueldb-composition", "samueldb-composition/d1c-id1", "dep:samueldb-platform", "samueldb-platform/d1c-id1", "dep:samueldb-catalog", "samueldb-catalog/d1c-id1"]
+d1c-fixture-verify = ["d1c-id1", "dep:samueldb-testkit", "samueldb-testkit/d1c-recovery-fixture", "dep:samueldb-encoding", "samueldb-encoding/d1c-id1"]
+d1c-crash-recovery-verify = ["d1c-fixture-verify"]
+d1c-process-crash-verify = ["d1c-fixture-verify", "samueldb-storage-native/d1c-process-crash-verify"]
+g1-v-verify = ["g1-v", "dep:samueldb-testkit", "samueldb-testkit/g1-v", "dep:samueldb-encoding", "samueldb-encoding/g1-v"]
+
 g1-v = ["dep:samueldb-core", "samueldb-core/g1-v", "dep:samueldb-registry", "samueldb-registry/g1-v", "dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-error", "samueldb-error/g1-v", "dep:samueldb-transaction", "samueldb-transaction/g1-v", "dep:samueldb-storage-memory", "samueldb-storage-memory/g1-v", "dep:samueldb-types", "samueldb-types/g1-v", "dep:samueldb-numeric", "samueldb-numeric/g1-v", "dep:samueldb-model", "samueldb-model/g1-v", "dep:samueldb-schema", "samueldb-schema/g1-v", "dep:samueldb-security", "samueldb-security/g1-v", "dep:samueldb-platform", "samueldb-platform/g1-v", "dep:samueldb-storage-api", "samueldb-storage-api/g1-v"]
 
 q0-reference = ["g1-v", "samueldb-core/q0-read-extension", "samueldb-transaction/q0-read-extension", "dep:samueldb-query", "samueldb-query/q0-reference"]
@@ -48,14 +54,20 @@ samueldb-query = { path = "../../crates/samueldb-query", default-features = fals
 
 samueldb-sdl = { path = "../../crates/languages/samueldb-sdl", default-features = false, optional = true }
 
-[dev-dependencies]
-samueldb-testkit = { path = "../../crates/samueldb-testkit", default-features = false, features = ["g1-v"] }
-samueldb-encoding = { path = "../../crates/samueldb-encoding", default-features = false, features = ["g1-v"] }
+samueldb-testkit = { path = "../../crates/samueldb-testkit", default-features = false, optional = true }
+samueldb-encoding = { path = "../../crates/samueldb-encoding", default-features = false, optional = true }
+
+samueldb-storage-native = { path = "../../crates/samueldb-storage-native", default-features = false, optional = true }
+samueldb-wal = { path = "../../crates/samueldb-wal", default-features = false, optional = true }
+samueldb-checkpoint = { path = "../../crates/samueldb-checkpoint", default-features = false, optional = true }
+samueldb-recovery = { path = "../../crates/samueldb-recovery", default-features = false, optional = true }
+samueldb-composition = { path = "../../crates/samueldb-composition", default-features = false, optional = true }
+samueldb-catalog = { path = "../../crates/samueldb-catalog", default-features = false, optional = true }
 
 [[test]]
 name = "numeric_roundtrip"
 path = "../../tests/integration/numeric_roundtrip.rs"
-required-features = ["g1-v"]
+required-features = ["g1-v-verify"]
 
 [[test]]
 name = "database_lifecycle"
@@ -75,7 +87,7 @@ required-features = ["g1-v"]
 [[test]]
 name = "resource_isolation"
 path = "../../tests/integration/resource_isolation.rs"
-required-features = ["g1-v"]
+required-features = ["g1-v-verify"]
 
 [[test]]
 name = "security_isolation"
@@ -99,3 +111,63 @@ required-features = ["q0-order1"]
 
 [lints]
 workspace = true
+
+[[test]]
+name = "malformed_inputs"
+path = "../../tests/security/malformed_inputs.rs"
+required-features = ["g1-v-verify"]
+
+[[test]]
+name = "schema_versions"
+path = "../../tests/compatibility/schema_versions.rs"
+required-features = ["g1-v"]
+
+[[test]]
+name = "kv_cas_and_pinned_range"
+path = "../../tests/integration/kv_cas_and_pinned_range.rs"
+required-features = ["g1-v"]
+
+[[test]]
+name = "authorization"
+path = "../../tests/security/authorization.rs"
+required-features = ["g1-v"]
+
+[[test]]
+name = "tenant_isolation"
+path = "../../tests/security/tenant_isolation.rs"
+required-features = ["g1-v"]
+
+[[test]]
+name = "external_read_language_profiles"
+path = "../../tests/integration/external_read_language_profiles.rs"
+required-features = ["sql0-q0"]
+
+[[test]]
+name = "model_interoperability"
+path = "../../tests/integration/model_interoperability.rs"
+required-features = ["sqlj1-local"]
+
+[[test]]
+name = "transaction_boundaries"
+path = "../../tests/integration/transaction_boundaries.rs"
+required-features = ["d1c-id1", "d1c-fixture-verify"]
+
+[[test]]
+name = "crash_recovery"
+path = "../../tests/integration/crash_recovery.rs"
+required-features = ["d1c-crash-recovery-verify"]
+
+[[test]]
+name = "process_crash"
+path = "../../tests/fault/process_crash.rs"
+required-features = ["d1c-process-crash-verify"]
+
+[[test]]
+name = "storage_formats"
+path = "../../tests/compatibility/storage_formats.rs"
+required-features = ["d1c-id1", "d1c-fixture-verify"]
+
+[[test]]
+name = "storage_failure"
+path = "../../tests/fault/storage_failure.rs"
+required-features = ["d1c-id1", "d1c-fixture-verify"]

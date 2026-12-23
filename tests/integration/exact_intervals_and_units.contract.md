@@ -3,8 +3,8 @@ document_id: "SDB-DOC-6F824860B1E6CA78A539"
 title: "Contract: tests/integration/exact_intervals_and_units.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/exact_intervals_and_units.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-6F824860B1E6CA78A539-R154-01","REQ-6F824860B1E6CA78A539-R154-02","REQ-6F824860B1E6CA78A539-R193-01","REQ-6F824860B1E6CA78A539-R196-01","REQ-6F824860B1E6CA78A539-R197-01"]
-test_ids: ["TEST-6F824860B1E6CA78A539-C0E03918EF","TEST-6F824860B1E6CA78A539-F00A41343C","TEST-6F824860B1E6CA78A539-F80537C58C","TEST-6F824860B1E6CA78A539-R154-01","TEST-6F824860B1E6CA78A539-R154-02","TEST-6F824860B1E6CA78A539-R193-01","TEST-6F824860B1E6CA78A539-R196-01","TEST-6F824860B1E6CA78A539-R197-01"]
+requirement_ids: ["REQ-6F824860B1E6CA78A539-R154-01","REQ-6F824860B1E6CA78A539-R154-02","REQ-6F824860B1E6CA78A539-R193-01","REQ-6F824860B1E6CA78A539-R196-01","REQ-6F824860B1E6CA78A539-R197-01","REQ-6F824860B1E6CA78A539-R234-01"]
+test_ids: ["TEST-6F824860B1E6CA78A539-C0E03918EF","TEST-6F824860B1E6CA78A539-F00A41343C","TEST-6F824860B1E6CA78A539-F80537C58C","TEST-6F824860B1E6CA78A539-R154-01","TEST-6F824860B1E6CA78A539-R154-02","TEST-6F824860B1E6CA78A539-R193-01","TEST-6F824860B1E6CA78A539-R196-01","TEST-6F824860B1E6CA78A539-R197-01","TEST-6F824860B1E6CA78A539-R234-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "db39bfa629b8d944b174e9d7cbca8e8da4a04aa2c6be0049f5d64d60296cf284"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "6bb863e112aad6a061f5c4d71e2fe2fc5354eb77e3fa17bef24ad8bff2439c98"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-6F824860B1E6CA78A539-F80537C58C"],"verification":["TEST-6F824860B1E6CA78A539-F80537C58C"]}}
-paired_requirement_tests: [{"requirement":"REQ-6F824860B1E6CA78A539-R154-01","test":"TEST-6F824860B1E6CA78A539-R154-01","status":"NotRun"},{"requirement":"REQ-6F824860B1E6CA78A539-R154-02","test":"TEST-6F824860B1E6CA78A539-R154-02","status":"NotRun"},{"requirement":"REQ-6F824860B1E6CA78A539-R193-01","test":"TEST-6F824860B1E6CA78A539-R193-01","status":"NotRun"},{"requirement":"REQ-6F824860B1E6CA78A539-R196-01","test":"TEST-6F824860B1E6CA78A539-R196-01","status":"NotRun"},{"requirement":"REQ-6F824860B1E6CA78A539-R197-01","test":"TEST-6F824860B1E6CA78A539-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-6F824860B1E6CA78A539-R154-01","test":"TEST-6F824860B1E6CA78A539-R154-01","status":"NotRun"},{"requirement":"REQ-6F824860B1E6CA78A539-R154-02","test":"TEST-6F824860B1E6CA78A539-R154-02","status":"NotRun"},{"requirement":"REQ-6F824860B1E6CA78A539-R193-01","test":"TEST-6F824860B1E6CA78A539-R193-01","status":"NotRun"},{"requirement":"REQ-6F824860B1E6CA78A539-R196-01","test":"TEST-6F824860B1E6CA78A539-R196-01","status":"NotRun"},{"requirement":"REQ-6F824860B1E6CA78A539-R197-01","test":"TEST-6F824860B1E6CA78A539-R197-01","status":"NotRun"},{"requirement":"REQ-6F824860B1E6CA78A539-R234-01","test":"TEST-6F824860B1E6CA78A539-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Exact interval and approved affine unit profile; unit registry and conversion semantics separate."}
 r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"external public unit/interval codecs held."}
 approved_design_scopes: ["VERIFY-EXACT_INTERVALS_AND_UNITS: D4 scoped; runtime NotRun"]
@@ -270,3 +270,10 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R234 actual private selected candidate boundary
+
+Implemented approved private U02 fixture at exact registered path. Selected only measurement_context.rs cfg(test) child under UNIT-MEAS-LOCAL1 scratch graph; checks complete positive affine point and absolute endpoints, radius, Unknown, exclusion and late cancellation. No independent integration target or runtime dispatch.
+
+REQ-6F824860B1E6CA78A539-R234-01 / TEST-6F824860B1E6CA78A539-R234-01 — runtime observation remains separate from this contract.

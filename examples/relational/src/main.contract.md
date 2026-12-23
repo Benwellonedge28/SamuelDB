@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C91067412FBA15D6C70D"
 title: "Rust contract: examples/relational/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "examples/relational/src/main.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C91067412FBA15D6C70D-813FFB0E44","REQ-C91067412FBA15D6C70D-6D2BA34116","REQ-C91067412FBA15D6C70D-R154-01","REQ-C91067412FBA15D6C70D-R154-02","REQ-C91067412FBA15D6C70D-R193-01","REQ-C91067412FBA15D6C70D-R195-01","REQ-C91067412FBA15D6C70D-R196-01"]
-test_ids: ["TEST-C91067412FBA15D6C70D-A2E94225D0","TEST-C91067412FBA15D6C70D-FEAEA5B23F","TEST-C91067412FBA15D6C70D-3C46EDE415","TEST-C91067412FBA15D6C70D-R154-01","TEST-C91067412FBA15D6C70D-R154-02","TEST-C91067412FBA15D6C70D-R193-01","TEST-C91067412FBA15D6C70D-R195-01","TEST-C91067412FBA15D6C70D-R196-01"]
+requirement_ids: ["REQ-C91067412FBA15D6C70D-813FFB0E44","REQ-C91067412FBA15D6C70D-6D2BA34116","REQ-C91067412FBA15D6C70D-R154-01","REQ-C91067412FBA15D6C70D-R154-02","REQ-C91067412FBA15D6C70D-R193-01","REQ-C91067412FBA15D6C70D-R195-01","REQ-C91067412FBA15D6C70D-R196-01","REQ-C91067412FBA15D6C70D-R237-01"]
+test_ids: ["TEST-C91067412FBA15D6C70D-A2E94225D0","TEST-C91067412FBA15D6C70D-FEAEA5B23F","TEST-C91067412FBA15D6C70D-3C46EDE415","TEST-C91067412FBA15D6C70D-R154-01","TEST-C91067412FBA15D6C70D-R154-02","TEST-C91067412FBA15D6C70D-R193-01","TEST-C91067412FBA15D6C70D-R195-01","TEST-C91067412FBA15D6C70D-R196-01","TEST-C91067412FBA15D6C70D-R237-01"]
 referenced_requirement_ids: ["F14","F15","F17"]
 prior_document_sha256: "84b11d1de0de792598876d243d79945b54f20cf7502cf76e31ab7e73f93e18d9"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "32854b2cd49f60232a87b0367d26c3e43c7d7f6632b65ea180b200ccb2bd71c0"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-C91067412FBA15D6C70D-813FFB0E44","REQ-C91067412FBA15D6C70D-6D2BA34116"],"dependency":["TEST-C91067412FBA15D6C70D-3C46EDE415"],"verification":["TEST-C91067412FBA15D6C70D-3C46EDE415"]}}
-paired_requirement_tests: [{"requirement":"REQ-C91067412FBA15D6C70D-R154-01","test":"TEST-C91067412FBA15D6C70D-R154-01","status":"NotRun"},{"requirement":"REQ-C91067412FBA15D6C70D-R154-02","test":"TEST-C91067412FBA15D6C70D-R154-02","status":"NotRun"},{"requirement":"REQ-C91067412FBA15D6C70D-R193-01","test":"TEST-C91067412FBA15D6C70D-R193-01","status":"NotRun"},{"requirement":"REQ-C91067412FBA15D6C70D-R195-01","test":"TEST-C91067412FBA15D6C70D-R195-01","status":"NotRun"},{"requirement":"REQ-C91067412FBA15D6C70D-R196-01","test":"TEST-C91067412FBA15D6C70D-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C91067412FBA15D6C70D-R154-01","test":"TEST-C91067412FBA15D6C70D-R154-01","status":"NotRun"},{"requirement":"REQ-C91067412FBA15D6C70D-R154-02","test":"TEST-C91067412FBA15D6C70D-R154-02","status":"NotRun"},{"requirement":"REQ-C91067412FBA15D6C70D-R193-01","test":"TEST-C91067412FBA15D6C70D-R193-01","status":"NotRun"},{"requirement":"REQ-C91067412FBA15D6C70D-R195-01","test":"TEST-C91067412FBA15D6C70D-R195-01","status":"NotRun"},{"requirement":"REQ-C91067412FBA15D6C70D-R196-01","test":"TEST-C91067412FBA15D6C70D-R196-01","status":"NotRun"},{"requirement":"REQ-C91067412FBA15D6C70D-R237-01","test":"TEST-C91067412FBA15D6C70D-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified exact mutation and uniqueness enforcement; ordered example composition and any foreign-key scope separately qualified."}
 r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Insert-only duplicate-PK, foreign-key and multi-model mutation capabilities remain unapproved"}
 approved_design_scopes: ["EXAMPLE-RELATIONAL-G1V: D4 scoped; runtime NotRun"]
@@ -287,3 +287,12 @@ Controlling design references: [core.md](../../../docs/implementation/crates/cor
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Approved minimal local fixture host graph and selected implementation
+
+Actual synthetic local relation id/amount exact integer nonnullable, genesis read empty, F1/E1 create, (7,12) committed F2/E1, private mismatch row PK8 for requested key7 refused and writer abort; prior pinned cut absent, final exact one complete row and current owner close. Default-off local fixture only; no SQL, nullable fallback, foreign keys, durable outcome.
+
+**REQ-C91067412FBA15D6C70D-R237-01.** Preserve exact owner-approved local fixture scope, first-party host-only dependency correction, and fail-closed runtime boundary.
+
+**TEST-C91067412FBA15D6C70D-R237-01 (NotRun contract register; verifies REQ-C91067412FBA15D6C70D-R237-01).** Independently reproduce the exact native selected fixture and graph checks; local evidence is recorded separately. No production or hosted activation follows.

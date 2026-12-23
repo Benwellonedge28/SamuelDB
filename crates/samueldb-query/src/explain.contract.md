@@ -279,3 +279,10 @@ Controlling design references: [query.md](../../../docs/implementation/crates/qu
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev236 — exact selected fixture source
+
+**REQ-188CC131BDC1DBC497E1-R236-01.** Complete checked immutable preorder plan, approved operator/reason labels and separately projected estimate/observation labels, no protected field or count output. Existing actual provider, authorization and release scopes held independently.
+
+**TEST-188CC131BDC1DBC497E1-R236-01 (NotRun in design; verifies REQ-188CC131BDC1DBC497E1-R236-01).** Selected local graph and complete positive/negative fixture controls with native work/resource evidence separately recorded; no hosted or live runtime qualification.

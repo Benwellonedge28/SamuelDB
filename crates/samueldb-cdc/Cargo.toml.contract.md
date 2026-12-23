@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B95632EB5F3729D9FE13"
 title: "Build contract: crates/samueldb-cdc/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 195
+revision: 5
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-cdc/Cargo.toml"
@@ -203,3 +203,10 @@ Controlling design references: [cdc.md](../../docs/implementation/crates/cdc.md)
 **Remaining gate:** Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun. Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 235 — Exact default-off package declaration
+
+**REQ-B95632EB5F3729D9FE13-R235-MANIFEST-01.** Local default-off package manifest binds only the previously selected exact fixture profiles cdc-frontier0-reference, c1-struct0-reference and declared normal dependency edges error, resource; g1-v selectors only and dependency defaults disabled. Root workspace membership and lock are separately reconciled, not release or live capability authority. No build/dev/native/external edge or extra Cargo target. Preserve private selected test children only.
+
+**TEST-B95632EB5F3729D9FE13-R235-MANIFEST-01 (NotRun in design; verifies REQ-B95632EB5F3729D9FE13-R235-MANIFEST-01).** Verify actual member metadata, separate selected graphs, resource and error feature closure, default-off build, strict Clippy and scoped tests; rejection of forbidden union where applicable. Actual measured evidence archived separately.

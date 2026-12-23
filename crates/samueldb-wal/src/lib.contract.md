@@ -3,8 +3,8 @@ document_id: "SDB-DOC-99694CEC9F6D60576BE8"
 title: "Rust contract: crates/samueldb-wal/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 224
+revision: 9
+package_revision: 238
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-wal/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/wal.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-99694CEC9F6D60576BE8-813FFB0E44","REQ-99694CEC9F6D60576BE8-6D2BA34116","REQ-99694CEC9F6D60576BE8-R151-01","REQ-99694CEC9F6D60576BE8-R151-02","REQ-99694CEC9F6D60576BE8-R159-01","REQ-99694CEC9F6D60576BE8-R162-01","REQ-99694CEC9F6D60576BE8-R196-01","REQ-99694CEC9F6D60576BE8-R222-01","REQ-99694CEC9F6D60576BE8-R224-01"]
-test_ids: ["TEST-99694CEC9F6D60576BE8-A2E94225D0","TEST-99694CEC9F6D60576BE8-E3641F06A0","TEST-99694CEC9F6D60576BE8-765BC025D7","TEST-99694CEC9F6D60576BE8-R151-01","TEST-99694CEC9F6D60576BE8-R151-02","TEST-99694CEC9F6D60576BE8-R159-01","TEST-99694CEC9F6D60576BE8-R162-01","TEST-99694CEC9F6D60576BE8-R196-01","TEST-99694CEC9F6D60576BE8-R222-01","TEST-99694CEC9F6D60576BE8-R224-01"]
+requirement_ids: ["REQ-99694CEC9F6D60576BE8-813FFB0E44","REQ-99694CEC9F6D60576BE8-6D2BA34116","REQ-99694CEC9F6D60576BE8-R151-01","REQ-99694CEC9F6D60576BE8-R151-02","REQ-99694CEC9F6D60576BE8-R159-01","REQ-99694CEC9F6D60576BE8-R162-01","REQ-99694CEC9F6D60576BE8-R196-01","REQ-99694CEC9F6D60576BE8-R222-01","REQ-99694CEC9F6D60576BE8-R224-01","REQ-99694CEC9F6D60576BE8-R238-01"]
+test_ids: ["TEST-99694CEC9F6D60576BE8-A2E94225D0","TEST-99694CEC9F6D60576BE8-E3641F06A0","TEST-99694CEC9F6D60576BE8-765BC025D7","TEST-99694CEC9F6D60576BE8-R151-01","TEST-99694CEC9F6D60576BE8-R151-02","TEST-99694CEC9F6D60576BE8-R159-01","TEST-99694CEC9F6D60576BE8-R162-01","TEST-99694CEC9F6D60576BE8-R196-01","TEST-99694CEC9F6D60576BE8-R222-01","TEST-99694CEC9F6D60576BE8-R224-01","TEST-99694CEC9F6D60576BE8-R238-01"]
 referenced_requirement_ids: ["F09","F11"]
 prior_document_sha256: "e3dbf3594215309b10b762251626951408299523ea0ad2695a895032fa8b0b29"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "22e8203d42c97b71572d09530071c10ffacba66a756a57087a944b30b746a15c"
-paired_requirement_tests: [{"requirement":"REQ-99694CEC9F6D60576BE8-R151-01","test":"TEST-99694CEC9F6D60576BE8-R151-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R151-02","test":"TEST-99694CEC9F6D60576BE8-R151-02","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R159-01","test":"TEST-99694CEC9F6D60576BE8-R159-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R162-01","test":"TEST-99694CEC9F6D60576BE8-R162-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R196-01","test":"TEST-99694CEC9F6D60576BE8-R196-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R222-01","test":"TEST-99694CEC9F6D60576BE8-R222-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R224-01","test":"TEST-99694CEC9F6D60576BE8-R224-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-99694CEC9F6D60576BE8-R151-01","test":"TEST-99694CEC9F6D60576BE8-R151-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R151-02","test":"TEST-99694CEC9F6D60576BE8-R151-02","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R159-01","test":"TEST-99694CEC9F6D60576BE8-R159-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R162-01","test":"TEST-99694CEC9F6D60576BE8-R162-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R196-01","test":"TEST-99694CEC9F6D60576BE8-R196-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R222-01","test":"TEST-99694CEC9F6D60576BE8-R222-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R224-01","test":"TEST-99694CEC9F6D60576BE8-R224-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R238-01","test":"TEST-99694CEC9F6D60576BE8-R238-01","status":"NotRun"}]
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure WAL diagnostic projection scope approval pending; real sink, operational field classification, WAL append/replay/decision authority remain unchanged."}
 ---
 
@@ -272,3 +272,15 @@ Design only: no source, build, deployment or runtime authority. Preserve previou
 **REQ-99694CEC9F6D60576BE8-R224-01.** Exact mode3 roles record, sequence, reader, validation, writer, flush and lib only. Export inert record, candidate segment, physical stage and original-context interfaces, no archive, replay/transaction authority, dynamic provider or production format claim. wal-diag-v1 keeps existing private log source independent.
 
 **TEST-99694CEC9F6D60576BE8-R224-01 (verifies REQ-99694CEC9F6D60576BE8-R224-01).** Check actual compiler roles and selected public facade tests. Final exact local evidence is separate; full runtime, provider crash/restart qualification and stable public format approval remain NotRun.
+
+
+## Revision 238 — Exact archive-id1 structural owner
+
+**REQ-99694CEC9F6D60576BE8-R238-01.** Select and expose only existing archive source role under archive-id1. Borrowed exact sealed history and typed physical/commit record selection are structural evidence, not source/cut/receipt or provider authority. Ordinary d1c-id1 graph excludes archive module.
+
+**TEST-99694CEC9F6D60576BE8-R238-01 (NotRun in design; verifies REQ-99694CEC9F6D60576BE8-R238-01).** Native selected owner tests and independently computed literal sealed digest/chain fixtures; missing middle reservation member, wrong original header, existing base object reuse, truncation and corrupt later seal, wrong record kind or structural end locator, resource refusal/cancellation and measured grant settlement. Verify actual selected graph and ordinary d1c-id1 regression. Local evidence indexed separately; actual source enrollment/pins, B1/H1 complete semantic replay and publication remain independent.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.

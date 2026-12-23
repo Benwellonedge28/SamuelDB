@@ -257,3 +257,12 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Selected private test implementation
+
+Private cfg(test) child of Query media search only, checks exact literal segment boundaries and canonical pair ranking; no ordinary integration target or dependency.
+
+**REQ-832EC1BF7FE4C76F292C-R237-01.** Keep this source only inside the existing approved private media fixture test branch.
+
+**TEST-832EC1BF7FE4C76F292C-R237-01 (NotRun in contract).** Independent exact text ranking and malformed extent refusal; actual local evidence separate.

@@ -314,3 +314,8 @@ Controlling design references: [storage-native.md](../../../docs/implementation/
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 — Isolated P1R1 structural fixture implementation
+
+Actual private public-data synthetic StructuralFrameMetadata computed only after expected exact store/object/scope/slot/ordinal and complete input shape, header and frame checksums and exact raw header SHA. AAD76 and ordinal nonce12 are inert deterministic metadata, not issuance. Charged original capture and fixed record holds drained, final cancel checked before result. Known-answer original and changed opaque tag/CRC both structurally accepted; no auth interpretation. Foreign context, malformed extent, CRC mutations, denied fixed backing/work, cancellation refuse. All live provider/key/AEAD, protected root/data handoff and full fault/host qualification remain held.

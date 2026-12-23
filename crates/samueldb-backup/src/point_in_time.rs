@@ -1,0 +1,349 @@
+//! Exact H1-ID1 sealed extent binding, no logical replay or publication.
+use crate::*;
+use samueldb_storage_api::DigestPurpose;
+use samueldb_wal::{
+    verify_sealed_history, ArchiveAnchor, ArchivePhysicalLocator, ArchiveRecordKind, Record,
+    SealedHistory,
+};
+pub struct H1Archive<'b, 'a> {
+    history: SealedHistory<'b, 'a>,
+    base_footer: [u8; 32],
+    footer: [u8; 32],
+    store: [u8; 16],
+    high_water: u128,
+}
+impl<'b, 'a> H1Archive<'b, 'a> {
+    pub fn footer(&self) -> [u8; 32] {
+        self.footer
+    }
+    pub fn base_footer(&self) -> [u8; 32] {
+        self.base_footer
+    }
+    pub fn history(&self) -> &SealedHistory<'b, 'a> {
+        &self.history
+    }
+    pub fn release_checked(self) -> Result<()> {
+        self.history.release_checked()
+    }
+}
+/// Expected prior context comes from independent B1 expectation, not H1 fields.
+pub fn inspect_h1<'b, 'a>(
+    base: &BoundSnapshot<'_, 'b, 'a>,
+    anchor: ArchiveAnchor<'b>,
+    bytes: &'b [u8],
+    expected_footer: [u8; 32],
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+) -> Result<H1Archive<'b, 'a>> {
+    let archive = base.archive();
+    let cut = archive.cut();
+    if !archive.same_ledger(g) || !base.empty_state_checked() {
+        return Err(error(ErrorCode::Denied));
+    }
+    g.check_input_bytes(n(bytes.len())?)?;
+    step(g, c, 104)?;
+    let hdr = bytes.get(..104).ok_or_else(invalid)?;
+    if &hdr[..8] != b"SDBHST01"
+        || u16at(hdr, 8)? != 1
+        || u16at(hdr, 10)? != 1
+        || u32at(hdr, 12)? != 1
+    {
+        return Err(error(ErrorCode::Unsupported));
+    }
+    if hdr[16..32] != cut.store || hdr[32..64] != archive.footer() || u32at(hdr, 100)? != 0 {
+        return Err(invalid());
+    }
+    let actual_active = archive
+        .members()
+        .iter()
+        .find(|m| m.kind == 7)
+        .ok_or_else(invalid)?;
+    if actual_active.bytes != anchor.active_header
+        || actual_active.writer != anchor.context.writer
+        || actual_active.object != anchor.context.object
+        || anchor.context.store != cut.store
+        || anchor.context.previous_commit != cut.position
+    {
+        return Err(invalid());
+    }
+    if hash(DigestPurpose::H1BaseActive, actual_active.bytes, g, c)? != array(hdr, 64)? {
+        return Err(invalid());
+    }
+    let manifest = samueldb_checkpoint::parse_manifest(
+        archive
+            .members()
+            .iter()
+            .find(|m| m.kind == 3)
+            .ok_or_else(invalid)?
+            .bytes,
+        g,
+        c,
+    )?;
+    let anchor_ok = (|| {
+        if manifest.active().predecessor != anchor.context.preceding_sealed_digest
+            || anchor.prior_sealed_objects.len() != manifest.sealed().len()
+        {
+            return Err(invalid());
+        }
+        for (old, want) in manifest.sealed().iter().zip(anchor.prior_sealed_objects) {
+            step(g, c, 1)?;
+            if old.descriptor.pair.object != *want {
+                return Err(invalid());
+            }
+        }
+        Ok(())
+    })();
+    manifest.release_checked()?;
+    anchor_ok?;
+    let count = u64::from(u32at(hdr, 96)?);
+    let end = bytes.len().checked_sub(32).ok_or_else(invalid)?;
+    let body = bytes.get(..end).ok_or_else(invalid)?;
+    if end < 104 || count == 0 || count > n((end - 104) / 176)? {
+        return Err(invalid());
+    }
+    let footer = array(bytes, end)?;
+    if footer != expected_footer || hash(DigestPurpose::H1Extent, body, g, c)? != footer {
+        return Err(error(ErrorCode::Corrupt));
+    }
+    let mut members = g.try_retained_vector(count)?;
+    let mut prefixes = match g.try_retained_vector(count) {
+        Ok(v) => v,
+        Err(e) => {
+            members.release_checked()?;
+            return Err(e);
+        }
+    };
+    let built = (|| {
+        let mut at = 104usize;
+        for _ in 0..count {
+            step(g, c, 112)?;
+            let p = body
+                .get(at..at.checked_add(112).ok_or_else(shortage)?)
+                .ok_or_else(invalid)?;
+            at += 112;
+            let len = usize::try_from(u64at(p, 24)?).map_err(|_| shortage())?;
+            if len < 64 {
+                return Err(invalid());
+            }
+            let end = at.checked_add(len).ok_or_else(shortage)?;
+            let wal = body.get(at..end).ok_or_else(invalid)?;
+            at = end;
+            push(&mut members, wal)?;
+            push(&mut prefixes, p)?;
+        }
+        if at != body.len() {
+            return Err(invalid());
+        }
+        verify_sealed_history(anchor, members.as_slice(), g, c)
+    })();
+    let history = match built {
+        Ok(h) => h,
+        Err(e) => {
+            members.release_checked().and(prefixes.release_checked())?;
+            return Err(e);
+        }
+    };
+    let checked = (|| {
+        let mut full_h = base.high_water();
+        for (p, m) in prefixes.as_slice().iter().zip(history.members()) {
+            step(g, c, 112)?;
+            let ctx = m.context();
+            let mut first = 0;
+            let mut last = 0;
+            for record in m.records() {
+                step(g, c, 1)?;
+                if let Record::Reservation(x) = record.record() {
+                    full_h = full_h.checked_add(1).ok_or_else(shortage)?;
+                    if u128::from_be_bytes(x.object) != full_h {
+                        return Err(invalid());
+                    }
+                }
+                if let Record::Commit(x) = record.record() {
+                    if first == 0 {
+                        first = x.position
+                    }
+                    last = x.position
+                }
+            }
+            if p[..16] != ctx.writer
+                || u64at(p, 16)? != ctx.object
+                || array::<32>(p, 32)? != ctx.preceding_sealed_digest
+                || Some(array(p, 64)?) != m.sealed_digest()
+                || u64at(p, 96)? != first
+                || u64at(p, 104)? != last
+            {
+                return Err(invalid());
+            }
+        }
+        step(g, c, 1)
+    })();
+    let drain = members.release_checked().and(prefixes.release_checked());
+    if let Err(e) = checked.and(drain) {
+        history.release_checked()?;
+        return Err(e);
+    }
+    Ok(H1Archive {
+        history,
+        base_footer: archive.footer(),
+        footer,
+        store: cut.store,
+        high_water: base.high_water(),
+    })
+}
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum StructuralTarget {
+    CommitThrough(u64),
+    PhysicalThrough(ArchivePhysicalLocator),
+}
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct StructuralCut {
+    pub store: [u8; 16],
+    pub base_footer: [u8; 32],
+    pub extent_footer: [u8; 32],
+    pub physical: ArchivePhysicalLocator,
+    pub frontier: u64,
+    pub high_water: u128,
+}
+/// Only physical prefix disposition; catalog/policy/row/outcome replay not established.
+pub fn select_structural_cut<'a>(
+    h: &H1Archive<'_, 'a>,
+    target: StructuralTarget,
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+) -> Result<StructuralCut> {
+    let found = match target {
+        StructuralTarget::CommitThrough(pos) => h.history.find_commit(pos, g, c)?,
+        StructuralTarget::PhysicalThrough(loc) => h.history.find_physical(loc, g, c)?,
+    };
+    let mut frontier = h.history.anchor().context.previous_commit;
+    let mut high_water = h.high_water;
+    for s in h.history.members() {
+        for r in s.records() {
+            step(g, c, 1)?;
+            match r.record() {
+                Record::Reservation(v) => {
+                    let id = u128::from_be_bytes(v.object);
+                    if id != high_water.checked_add(1).ok_or_else(shortage)? {
+                        return Err(invalid());
+                    }
+                    high_water = id
+                }
+                Record::Commit(v) => frontier = v.position,
+                _ => {}
+            }
+            if core::ptr::eq(found, r) {
+                let kind = match r.record() {
+                    Record::Commit(_) => ArchiveRecordKind::Commit,
+                    Record::Abort(_) => ArchiveRecordKind::Abort,
+                    Record::Reservation(_) => ArchiveRecordKind::Allocation,
+                    _ => return Err(invalid()),
+                };
+                let physical = ArchivePhysicalLocator {
+                    writer: s.context().writer,
+                    locator: samueldb_wal::WalLocator {
+                        object: s.context().object,
+                        ordinal: r.ordinal(),
+                    },
+                    kind,
+                };
+                return Ok(StructuralCut {
+                    store: h.store,
+                    base_footer: h.base_footer,
+                    extent_footer: h.footer,
+                    physical,
+                    frontier,
+                    high_water,
+                });
+            }
+        }
+    }
+    Err(unavailable())
+}
+
+/// Private fixture extent assembly over complete actual owner-checked scans.
+/// No external destination or publication. Caller separately pins expected footer.
+pub fn assemble_h1<'b, 'a>(
+    base: &BoundSnapshot<'_, 'b, 'a>,
+    anchor: ArchiveAnchor<'b>,
+    members: &[&'b [u8]],
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+) -> Result<ChargedBuffer<'a, Vec<u8>>> {
+    let h = verify_sealed_history(anchor, members, g, c)?;
+    let result = (|| {
+        let count = u32::try_from(h.members().len()).map_err(|_| shortage())?;
+        let total = h.members().iter().try_fold(136u64, |n_, m| {
+            n_.checked_add(112)
+                .and_then(|x| x.checked_add(u64::try_from(m.bytes().len()).ok()?))
+                .ok_or_else(shortage)
+        })?;
+        g.check_input_bytes(total)?;
+        let mut out = g.try_retained_vector(total)?;
+        let written = (|| {
+            let mut head = [0; 104];
+            head[..8].copy_from_slice(b"SDBHST01");
+            head[8..10].copy_from_slice(&1u16.to_le_bytes());
+            head[10..12].copy_from_slice(&1u16.to_le_bytes());
+            head[12..16].copy_from_slice(&1u32.to_le_bytes());
+            head[16..32].copy_from_slice(&base.archive().cut().store);
+            head[32..64].copy_from_slice(&base.archive().footer());
+            head[64..96].copy_from_slice(&hash(
+                DigestPurpose::H1BaseActive,
+                anchor.active_header,
+                g,
+                c,
+            )?);
+            head[96..100].copy_from_slice(&count.to_le_bytes());
+            fn append(
+                out: &mut ChargedBuffer<'_, Vec<u8>>,
+                bytes: &[u8],
+                g: &mut RequestGrant<'_>,
+                c: &AtomicBool,
+            ) -> Result<()> {
+                for x in bytes {
+                    step(g, c, 1)?;
+                    push(out, *x)?
+                }
+                Ok(())
+            }
+            append(&mut out, &head, g, c)?;
+            for s in h.members() {
+                let mut prefix = [0; 112];
+                let ctx = s.context();
+                prefix[..16].copy_from_slice(&ctx.writer);
+                prefix[16..24].copy_from_slice(&ctx.object.to_le_bytes());
+                prefix[24..32].copy_from_slice(&n(s.bytes().len())?.to_le_bytes());
+                prefix[32..64].copy_from_slice(&ctx.preceding_sealed_digest);
+                prefix[64..96].copy_from_slice(&s.sealed_digest().ok_or_else(invalid)?);
+                let mut first = 0u64;
+                let mut last = 0u64;
+                for r in s.records() {
+                    step(g, c, 1)?;
+                    if let Record::Commit(x) = r.record() {
+                        if first == 0 {
+                            first = x.position
+                        }
+                        last = x.position
+                    }
+                }
+                prefix[96..104].copy_from_slice(&first.to_le_bytes());
+                prefix[104..112].copy_from_slice(&last.to_le_bytes());
+                append(&mut out, &prefix, g, c)?;
+                append(&mut out, s.bytes(), g, c)?;
+            }
+            let footer = hash(DigestPurpose::H1Extent, out.as_slice(), g, c)?;
+            append(&mut out, &footer, g, c)?;
+            // This private output is structurally checked; its generated footer is
+            // not independent authority. The caller must independently pin it.
+            let checked = inspect_h1(base, anchor, out.as_slice(), footer, g, c)?;
+            checked.release_checked()
+        })();
+        if let Err(e) = written {
+            out.release_checked()?;
+            return Err(e);
+        }
+        Ok(out)
+    })();
+    h.release_checked()?;
+    result
+}

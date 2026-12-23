@@ -277,3 +277,10 @@ Controlling design references: [storage-columnar.md](../../../docs/implementatio
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev234 — isolated registered structural source
+
+**REQ-19374D2788BEFBC30CBA-R234-01.** CLV1 exact header, independent row identity and bounds, charged immutable byte frame, complete validation before view. Scope remains isolated pure reference only; no active provider, durable format, general logical transaction, physical reorganization or root-workspace activation.
+
+**TEST-19374D2788BEFBC30CBA-R234-01 (NotRun in design; verifies REQ-19374D2788BEFBC30CBA-R234-01).** Selected exact scoped owner fixtures verify valid candidate and refusal; preserve local execution, source graph, budget and cleanup evidence separately. No production/hosted qualification.

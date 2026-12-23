@@ -3,8 +3,8 @@ document_id: "SDB-DOC-DC7CFC26633DC8BAC086"
 title: "Build contract: crates/samueldb-schema/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 223
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-schema/Cargo.toml"
@@ -208,3 +208,8 @@ Design only: no source, build, deployment or runtime authority. Preserve previou
 **REQ-DC7CFC26633DC8BAC086-R223-01.** Select explicit default-off d1c-id1 using the existing R160 direct normal edge set, forwarding only d1c-id1 to each direct dependency. No new package edge, dev/build dependency, external/native linkage, or provider activation. G1-V selection unchanged.
 
 **TEST-DC7CFC26633DC8BAC086-R223-01 (verifies REQ-DC7CFC26633DC8BAC086-R223-01).** Locked offline graph, default-off and both independently selected crate test and strict Clippy checks. Actual whole durable storage/provider conformance remains held. Actual integrated evidence is recorded separately.
+
+
+## Revision 235 — Local workspace integration
+
+The previously tested exact schema-draft1 owner cell now has an explicit, default-off manifest selector and private module selection in the local workspace candidate. It provides private schema draft and recipe only; incompatible D1C/G1-V unions refuse (schema-draft1 explicitly inherits the approved G1-V base). Existing runtime/default scope and dependency edges unchanged; no public capability, runtime/provider activation, new dependency or production qualification. Exact graph and tests recorded in the separate verification register.

@@ -272,3 +272,17 @@ Design only: no source, build, deployment or runtime authority. Preserve previou
 **REQ-518C3ABE7706A62CABEC-R224-01.** D1C-ID1 selects exact StorageApi, Encoding, Platform, Resource and Error direct normal edges with explicit d1c-id1 only; both previously approved isolated native-page and native-extent feature scopes remain separate and union refuses. No new target/dependency package, no protected/native runtime qualification follows.
 
 **TEST-518C3ABE7706A62CABEC-R224-01 (verifies REQ-518C3ABE7706A62CABEC-R224-01).** Actual locked offline selected graph and strict native tests; prior pure cells regression, default-off and mixed refusal. Observed scoped local evidence is separately recorded. Production/host qualification, generic reopen/rotation and hosted CI remain NotRun.
+
+
+## Revision 236 — Isolated P1R1 structural fixture implementation
+
+Actual p1r1-frame0 default-off isolated selector adds only Encoding/p1r1-frame-digest0 and Resource/Error g1-v. No I/O, storage API, Platform, Security/provider, AEAD or extra build/dev dependency. Mutually exclusive with D1C and native pure selectors; real selected graph and seven union refusal controls exercised locally.
+
+
+## Revision 239 — Selected real process interruption hooks
+
+The default-off d1c-process-crash-verify adjunct selects only already admitted d1c-id1 Native owner and forwards the exact separately selected Platform adjunct across the existing dependency. No new manifest dependency, source unit or production profile. Normal D1C-ID1 alone cannot name the fixture-only selector constructor/type.
+
+**REQ-518C3ABE7706A62CABEC-R239-01.** Preserve the stated isolated original process verification boundaries and refuse unqualified runtime or receipt promotion.
+
+**TEST-518C3ABE7706A62CABEC-R239-01 (NotRun in contract; actual local verification recorded separately).** Compile and lint default-off, ordinary d1c-id1 and explicit process fixture independently, compare same-package graph and reject an unselected ordinary API attempt.

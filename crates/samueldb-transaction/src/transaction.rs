@@ -4354,8 +4354,432 @@ impl<'h, 'a, P: samueldb_storage_api::DurableStorePort<'a>> LocalCreateCoordinat
     }
 }
 
+/// Transient, fully charged typed values for one final row effect. The
+/// immutable canonical request remains the independent physical truth.
+#[cfg(feature = "d1c-id1")]
+struct LocalDecodedRow<'a> {
+    object: [u8; 16],
+    old: Option<u64>,
+    key: samueldb_model::Value<'a>,
+    value: Option<samueldb_model::DurablePrivateRow<'a>>,
+}
+#[cfg(feature = "d1c-id1")]
+fn release_local_values<'a>(
+    mut values: samueldb_resource::ChargedBuffer<'a, Vec<samueldb_model::Value<'a>>>,
+) -> samueldb_error::Result<()> {
+    let mut result = Ok(());
+    while let Some(value) = values.swap_remove_owned(0) {
+        result = result.and(value.release_checked());
+    }
+    result.and(values.release_checked())
+}
+#[cfg(feature = "d1c-id1")]
+impl<'a> LocalDecodedRow<'a> {
+    fn release_checked(self) -> samueldb_error::Result<()> {
+        let result = self.key.release_checked();
+        result.and(match self.value {
+            Some(samueldb_model::DurablePrivateRow::Kv(v)) => v.release_checked(),
+            Some(samueldb_model::DurablePrivateRow::Relation(v)) => release_local_values(v),
+            None => Ok(()),
+        })
+    }
+    fn mutation(&self) -> samueldb_model::DurableRowMutation<'_, 'a> {
+        samueldb_model::DurableRowMutation {
+            object: self.object,
+            key: &self.key,
+            expected_old: self.old,
+            input: match &self.value {
+                Some(samueldb_model::DurablePrivateRow::Kv(v)) => {
+                    Some(samueldb_model::DurableRowInput::Kv(v))
+                }
+                Some(samueldb_model::DurablePrivateRow::Relation(v)) => {
+                    Some(samueldb_model::DurableRowInput::Relation(v.as_slice()))
+                }
+                None => None,
+            },
+        }
+    }
+}
+#[cfg(feature = "d1c-id1")]
+fn release_local_rows<'a>(
+    mut rows: samueldb_resource::ChargedBuffer<'a, Vec<LocalDecodedRow<'a>>>,
+) -> samueldb_error::Result<()> {
+    let mut result = Ok(());
+    while let Some(row) = rows.swap_remove_owned(0) {
+        result = result.and(row.release_checked());
+    }
+    result.and(rows.release_checked())
+}
+/// Validate the supplied canonical descriptor against the exact retained
+/// owner before decoding values; relation identities include all fields and
+/// the primary role, not merely the positional value domains.
+#[cfg(feature = "d1c-id1")]
+fn check_local_row_descriptor(
+    owner: &samueldb_catalog::DurableHistoricalCandidate<'_, '_, '_>,
+    descriptor: &samueldb_storage_api::D1cDescriptorView<'_>,
+    g: &mut samueldb_resource::RequestGrant<'_>,
+    cancel: &core::sync::atomic::AtomicBool,
+) -> samueldb_error::Result<()> {
+    use samueldb_catalog::DurablePreparedShape;
+    use samueldb_storage_api::D1cDecodedShape;
+    if owner.candidate_epoch() != descriptor.epoch() {
+        return Err(crate::replay_denied());
+    }
+    match (owner.shape(), descriptor.shape()) {
+        (
+            DurablePreparedShape::Kv { key, value },
+            D1cDecodedShape::Kv {
+                key_type,
+                value_type,
+            },
+        ) if u64::from(key.code()) == key_type && u64::from(value.code()) == value_type => Ok(()),
+        (
+            DurablePreparedShape::Relation(owner_fields),
+            D1cDecodedShape::Relation {
+                primary,
+                mut fields,
+            },
+        ) => {
+            let mut saw_primary = false;
+            for owner_field in owner_fields.as_slice() {
+                let field = fields.next(g, cancel)?.ok_or_else(crate::replay_denied)?;
+                let spec = owner_field.spec();
+                g.consume_work(
+                    u64::try_from(field.name.len()).map_err(|_| crate::replay_exhausted())?,
+                )?;
+                if spec.field_id() != field.id
+                    || owner_field.name_bytes() != field.name.as_bytes()
+                    || u64::from(spec.declared().code()) != field.type_code
+                    || spec.nullable() != field.nullable
+                    || spec.primary() != (field.id == primary)
+                {
+                    return Err(crate::replay_denied());
+                }
+                if spec.primary() {
+                    if saw_primary {
+                        return Err(crate::replay_corrupt());
+                    }
+                    saw_primary = true;
+                }
+            }
+            fields.finish()?;
+            if !saw_primary {
+                return Err(crate::replay_corrupt());
+            }
+            Ok(())
+        }
+        _ => Err(crate::replay_denied()),
+    }
+}
+#[cfg(feature = "d1c-id1")]
+fn decode_local_row<'a>(
+    descriptor: &samueldb_storage_api::D1cDescriptorView<'_>,
+    mutation: samueldb_storage_api::D1cRowMutation<'_>,
+    g: &mut samueldb_resource::RequestGrant<'a>,
+    cancel: &core::sync::atomic::AtomicBool,
+) -> samueldb_error::Result<LocalDecodedRow<'a>> {
+    use samueldb_model::DurablePrivateRow;
+    use samueldb_storage_api::{
+        decode_d1c_key, decode_d1c_kv_value, decode_d1c_row, D1cDecodedShape, D1cRowEffect,
+    };
+    let key = decode_d1c_key(descriptor, mutation.key, g, cancel)?;
+    let value = (|| {
+        match (mutation.effect, descriptor.shape()) {
+            (D1cRowEffect::Delete, _) => Ok(None),
+            (D1cRowEffect::Put(v), D1cDecodedShape::Kv { .. }) => Ok(Some(DurablePrivateRow::Kv(
+                decode_d1c_kv_value(descriptor, v, g, cancel)?,
+            ))),
+            (D1cRowEffect::Put(v), D1cDecodedShape::Relation { .. }) => {
+                let decoded = decode_d1c_row(descriptor, mutation.key, v, g, cancel)?;
+                let count =
+                    u64::try_from(decoded.fields().len()).map_err(|_| crate::replay_exhausted());
+                let mut values = match count.and_then(|n| g.try_retained_vector(n)) {
+                    Ok(values) => values,
+                    Err(e) => {
+                        decoded.release_checked()?;
+                        return Err(e);
+                    }
+                };
+                let mut fields = decoded.into_fields();
+                // Move in reverse, then reverse the exact charged slice once.
+                // The decoder already validated stable field IDs/ordering.
+                let transfer = (|| {
+                    while !fields.as_slice().is_empty() {
+                        if cancel.load(core::sync::atomic::Ordering::Acquire) {
+                            return Err(crate::replay_error(samueldb_error::ErrorCode::Cancelled));
+                        }
+                        // One charged move and a later reverse per cell.
+                        g.consume_work(2)?;
+                        let field = fields
+                            .swap_remove_owned(fields.as_slice().len() - 1)
+                            .ok_or_else(crate::replay_corrupt)?;
+                        let (_, value) = field.into_parts();
+                        if let Err(value) = values.try_push_owned(value) {
+                            value.release_checked()?;
+                            return Err(crate::replay_exhausted());
+                        }
+                    }
+                    Ok(())
+                })();
+                if let Err(e) = transfer {
+                    let mut cleanup = release_local_values(values);
+                    while let Some(field) = fields.swap_remove_owned(0) {
+                        cleanup = cleanup.and(field.into_parts().1.release_checked());
+                    }
+                    cleanup.and(fields.release_checked())?;
+                    return Err(e);
+                }
+                if let Err(e) = fields.release_checked() {
+                    release_local_values(values)?;
+                    return Err(e);
+                }
+                values.as_mut_slice().reverse();
+                Ok(Some(DurablePrivateRow::Relation(values)))
+            }
+        }
+    })();
+    match value {
+        Ok(value) => Ok(LocalDecodedRow {
+            object: mutation.object_id,
+            old: mutation.old_position,
+            key,
+            value,
+        }),
+        Err(e) => {
+            key.release_checked()?;
+            Err(e)
+        }
+    }
+}
+
+/// Exact owner-private point result at the current confirmed cut. It is
+/// neither a public query result nor evidence of public serving authority.
+/// Only the live coordinator constructs it after current scoped authorization
+/// and native prefix checks, and the receiver must settle its charged copy.
+/// ```compile_fail
+/// use samueldb_transaction::LocalPointResult;
+/// let _ = LocalPointResult { frontier: 0, found: None };
+/// ```
+#[cfg(feature = "d1c-id1")]
+#[must_use = "Owner-private typed point results require explicit checked disposal"]
+pub struct LocalPointResult<'a> {
+    frontier: u64,
+    found: Option<(u64, samueldb_model::DurablePrivateRow<'a>)>,
+}
+#[cfg(feature = "d1c-id1")]
+impl<'a> LocalPointResult<'a> {
+    pub fn frontier(&self) -> u64 {
+        self.frontier
+    }
+    pub fn position(&self) -> Option<u64> {
+        self.found.as_ref().map(|(position, _)| *position)
+    }
+    pub fn row(&self) -> Option<&samueldb_model::DurablePrivateRow<'a>> {
+        self.found.as_ref().map(|(_, row)| row)
+    }
+    pub fn release_checked(self) -> samueldb_error::Result<()> {
+        match self.found {
+            Some((_, samueldb_model::DurablePrivateRow::Kv(value))) => value.release_checked(),
+            Some((_, samueldb_model::DurablePrivateRow::Relation(values))) => {
+                release_local_values(values)
+            }
+            None => Ok(()),
+        }
+    }
+}
+#[cfg(feature = "d1c-id1")]
+fn local_read_checkpoint(cancel: &core::sync::atomic::AtomicBool) -> samueldb_error::Result<()> {
+    if cancel.load(core::sync::atomic::Ordering::Acquire) {
+        Err(crate::replay_error(samueldb_error::ErrorCode::Cancelled))
+    } else {
+        Ok(())
+    }
+}
+/// Copy one immutable typed owner row into a new charged result; the original
+/// history backing is never transferred or mutated. If cancelled or malformed,
+/// explicitly settle every copied nested scalar and its envelope.
+#[cfg(feature = "d1c-id1")]
+fn copy_local_owner_row<'a>(
+    row: &samueldb_model::DurablePrivateRow<'a>,
+    g: &mut samueldb_resource::RequestGrant<'a>,
+    cancel: &core::sync::atomic::AtomicBool,
+) -> samueldb_error::Result<samueldb_model::DurablePrivateRow<'a>> {
+    use samueldb_model::DurablePrivateRow;
+    local_read_checkpoint(cancel)?;
+    match row {
+        DurablePrivateRow::Kv(value) => {
+            if !value.same_ledger(g) {
+                return Err(crate::replay_denied());
+            }
+            let copy = value.copy_charged(g)?;
+            if let Err(e) = local_read_checkpoint(cancel) {
+                copy.release_checked()?;
+                return Err(e);
+            }
+            Ok(DurablePrivateRow::Kv(copy))
+        }
+        DurablePrivateRow::Relation(values) => {
+            if !values.same_ledger(g) {
+                return Err(crate::replay_denied());
+            }
+            let len =
+                u64::try_from(values.as_slice().len()).map_err(|_| crate::replay_exhausted())?;
+            let mut copy = g.try_retained_vector(len)?;
+            let loaded = (|| {
+                for value in values.as_slice() {
+                    local_read_checkpoint(cancel)?;
+                    if !value.same_ledger(g) {
+                        return Err(crate::replay_denied());
+                    }
+                    let value = value.copy_charged(g)?;
+                    if let Err(value) = copy.try_push_owned(value) {
+                        value.release_checked()?;
+                        return Err(crate::replay_exhausted());
+                    }
+                }
+                local_read_checkpoint(cancel)
+            })();
+            if let Err(e) = loaded {
+                release_local_values(copy)?;
+                return Err(e);
+            }
+            Ok(DurablePrivateRow::Relation(copy))
+        }
+    }
+}
+
+/// One owner-private live row at its original visible committed position.
+#[cfg(feature = "d1c-id1")]
+pub struct LocalScanRow<'a> {
+    key: samueldb_model::Value<'a>,
+    position: u64,
+    row: samueldb_model::DurablePrivateRow<'a>,
+}
+#[cfg(feature = "d1c-id1")]
+impl<'a> LocalScanRow<'a> {
+    pub fn key(&self) -> &samueldb_model::Value<'a> {
+        &self.key
+    }
+    pub fn position(&self) -> u64 {
+        self.position
+    }
+    pub fn row(&self) -> &samueldb_model::DurablePrivateRow<'a> {
+        &self.row
+    }
+    fn release_checked(self) -> samueldb_error::Result<()> {
+        self.key.release_checked().and(match self.row {
+            samueldb_model::DurablePrivateRow::Kv(v) => v.release_checked(),
+            samueldb_model::DurablePrivateRow::Relation(v) => release_local_values(v),
+        })
+    }
+}
+/// One exact owner-private first page at the current confirmed cut. A
+/// has-more flag proves truncation only; it cannot authorize a continuation.
+/// No public cursor, pin, serving result, or raw row construction.
+/// ```compile_fail
+/// use samueldb_transaction::LocalScanResult;
+/// let _ = LocalScanResult { frontier: 0, rows: unreachable!(), has_more: false };
+/// ```
+#[cfg(feature = "d1c-id1")]
+#[must_use = "Owner-private scan pages require explicit checked disposal"]
+pub struct LocalScanResult<'a> {
+    frontier: u64,
+    rows: samueldb_resource::ChargedBuffer<'a, Vec<LocalScanRow<'a>>>,
+    has_more: bool,
+}
+#[cfg(feature = "d1c-id1")]
+impl<'a> LocalScanResult<'a> {
+    pub fn frontier(&self) -> u64 {
+        self.frontier
+    }
+    pub fn rows(&self) -> &[LocalScanRow<'a>] {
+        self.rows.as_slice()
+    }
+    pub fn has_more(&self) -> bool {
+        self.has_more
+    }
+    pub fn release_checked(self) -> samueldb_error::Result<()> {
+        release_local_scan_rows(self.rows)
+    }
+}
+#[cfg(feature = "d1c-id1")]
+fn release_local_scan_rows<'a>(
+    mut rows: samueldb_resource::ChargedBuffer<'a, Vec<LocalScanRow<'a>>>,
+) -> samueldb_error::Result<()> {
+    let mut result = Ok(());
+    while let Some(row) = rows.swap_remove_owned(0) {
+        result = result.and(row.release_checked());
+    }
+    result.and(rows.release_checked())
+}
+/// Copy each Model-verified live member in exact declared-key order into a
+/// prepaid private result. The borrowed Model range remains exact owner
+/// custody until its explicit disposition, even on late failure/cancellation.
+#[cfg(feature = "d1c-id1")]
+fn copy_local_range<'a>(
+    range: samueldb_model::DurablePrivateRange<'_, 'a>,
+    frontier: u64,
+    page_size: u64,
+    g: &mut samueldb_resource::RequestGrant<'a>,
+    cancel: &core::sync::atomic::AtomicBool,
+) -> samueldb_error::Result<LocalScanResult<'a>> {
+    let count = u64::try_from(range.rows().len()).map_err(|_| crate::replay_exhausted());
+    let mut rows = match count.and_then(|count| {
+        if page_size == 0 || count > page_size || (range.has_more() && count != page_size) {
+            return Err(crate::replay_corrupt());
+        }
+        g.try_retained_vector(count)
+    }) {
+        Ok(rows) => rows,
+        Err(e) => {
+            range.release_checked()?;
+            return Err(e);
+        }
+    };
+    let has_more = range.has_more();
+    let copied = (|| {
+        for version in range.rows() {
+            local_read_checkpoint(cancel)?;
+            if version.position() == 0
+                || version.position() > frontier
+                || !version.key().same_ledger(g)
+            {
+                return Err(crate::replay_corrupt());
+            }
+            let value = version.row().ok_or_else(crate::replay_corrupt)?;
+            let key = version.key().copy_charged(g)?;
+            let row = match copy_local_owner_row(value, g, cancel) {
+                Ok(row) => row,
+                Err(e) => {
+                    key.release_checked()?;
+                    return Err(e);
+                }
+            };
+            if let Err(row) = rows.try_push_owned(LocalScanRow {
+                key,
+                position: version.position(),
+                row,
+            }) {
+                row.release_checked()?;
+                return Err(crate::replay_exhausted());
+            }
+        }
+        local_read_checkpoint(cancel)
+    })();
+    let disposal = range.release_checked();
+    if let Err(e) = copied.and(disposal) {
+        release_local_scan_rows(rows)?;
+        return Err(e);
+    }
+    Ok(LocalScanResult {
+        frontier,
+        rows,
+        has_more,
+    })
+}
+
 /// Native owner retained from the verified closed create-only lane. Current
-/// scope is one final typed KV effect per row transaction; no catalog changes,
+/// scope is a nonempty atomic batch of final typed KV/relation row effects; no catalog changes,
 /// public receipt, re-opened write adoption, row abort submit or readiness.
 #[cfg(feature = "d1c-id1")]
 pub struct LocalRowCoordinator<'h, 'a, P: samueldb_storage_api::DurableStorePort<'a>> {
@@ -4390,6 +4814,261 @@ impl<'h, 'a, P: samueldb_storage_api::DurableStorePort<'a>> LocalRowCoordinator<
     pub fn create_outcome_candidate(&self) -> Option<&crate::ReplayState<'a>> {
         (!self.uncertain).then_some(&self.creates)
     }
+    fn private_read_frontier(
+        &self,
+        attempt: &samueldb_core::context::DurableAttempt<'_, 'a>,
+        g: &samueldb_resource::RequestGrant<'a>,
+        cancel: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<u64> {
+        let (frontier, epoch, h) = self.ledger.coordinates();
+        local_read_checkpoint(cancel)?;
+        if self.uncertain
+            || self.ledger.is_blocked()
+            || self.model.candidate_frontier() != frontier
+            || self.model.catalog().coordinates().1 != epoch
+            || self.model.catalog().coordinates().2 != h
+            || !matches!(attempt.phase(), samueldb_core::context::DurablePhase::Read)
+            || attempt.original().is_some()
+            || !attempt.same_ledger(g)
+        {
+            return Err(crate::replay_denied());
+        }
+        Ok(frontier)
+    }
+    /// Actual provider prefix proof is independent of the logical Model and
+    /// reuses the exact last committed native coordinate, never caller facts.
+    fn verify_private_read_prefix(
+        &self,
+        attempt: &samueldb_core::context::DurableAttempt<'_, 'a>,
+        frontier: u64,
+        confirmed_prefix: &[u8],
+        fence: &P::Fence,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        cancel: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<()> {
+        local_read_checkpoint(cancel)?;
+        let prior = self.committed;
+        if confirmed_prefix.len() != prior.prefix_len {
+            return Err(crate::replay_denied());
+        }
+        let scan = samueldb_wal::scan_segment(confirmed_prefix, prior.context, g, cancel)?;
+        let exact = scan.complete()
+            && !scan.sealed()
+            && !scan.has_open_batch()
+            && scan.observed_digest() == prior.prefix_digest
+            && scan.last_commit() == frontier
+            && scan
+                .records()
+                .last()
+                .is_some_and(|r| r.ordinal() == prior.ordinal);
+        scan.release_checked()?;
+        if !exact {
+            return Err(crate::replay_denied());
+        }
+        self.port.check_confirmed_read_prefix(
+            &self.instance,
+            &self.object,
+            fence,
+            attempt,
+            prior.context.writer,
+            prior.context.object,
+            prior.sequence,
+            confirmed_prefix,
+            g,
+        )?;
+        local_read_checkpoint(cancel)
+    }
+    /// Current-cut owner-private D1C point GET. No historic selector, no
+    /// public receipt/result gate and no recovered read/write adoption.
+    /// Native and Model checks are independently current and exact.
+    #[allow(clippy::too_many_arguments)]
+    pub fn get_private(
+        &self,
+        principal: &samueldb_security::DurablePrincipal<'h, 'a, '_>,
+        attempt: &samueldb_core::context::DurableAttempt<'_, 'a>,
+        object_id: [u8; 16],
+        descriptor: &samueldb_storage_api::D1cDescriptorView<'_>,
+        key_bytes: &[u8],
+        confirmed_prefix: &[u8],
+        fence: &P::Fence,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        cancel: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<LocalPointResult<'a>> {
+        use samueldb_security::DurableAction;
+        let frontier = self.private_read_frontier(attempt, g, cancel)?;
+        // Pre-authorize requested name before any target lookup, key decode
+        // or disclosure of current confirmed prefix status.
+        let authorization =
+            principal.authorize_lookup(attempt, DurableAction::Get, descriptor.name(), g)?;
+        let owner = self
+            .model
+            .catalog()
+            .candidate_at_with_cancel(
+                attempt,
+                self.model.catalog().coordinates().0,
+                object_id,
+                g,
+                cancel,
+            )?
+            .ok_or_else(crate::replay_denied)?;
+        owner.validate_private(attempt, g)?;
+        let actual_name =
+            core::str::from_utf8(owner.name_bytes()).map_err(|_| crate::replay_corrupt())?;
+        authorization.check_object(attempt, actual_name, owner.candidate_id(), g)?;
+        check_local_row_descriptor(&owner, descriptor, g, cancel)?;
+        let verify_prefix = |g: &mut samueldb_resource::RequestGrant<'a>| {
+            self.verify_private_read_prefix(attempt, frontier, confirmed_prefix, fence, g, cancel)
+        };
+        verify_prefix(g)?;
+        authorization.revalidate(attempt, g)?;
+        let key = samueldb_storage_api::decode_d1c_key(descriptor, key_bytes, g, cancel)?;
+        let found = (|| {
+            let visible = self
+                .model
+                .candidate_at_with_cancel(attempt, frontier, object_id, &key, g, cancel)?;
+            match visible {
+                Some(version) => match version.row() {
+                    Some(row) => {
+                        if version.position() == 0 || version.position() > frontier {
+                            return Err(crate::replay_corrupt());
+                        }
+                        Ok(Some((
+                            version.position(),
+                            copy_local_owner_row(row, g, cancel)?,
+                        )))
+                    }
+                    None => Ok(None), // Exact authorized tombstone means absent, never a fabricated Null value.
+                },
+                None => Ok(None),
+            }
+        })();
+        let key_disposal = key.release_checked();
+        let result = match found {
+            Ok(found) => {
+                let result = LocalPointResult { frontier, found };
+                if let Err(e) = key_disposal {
+                    result.release_checked()?;
+                    return Err(e);
+                }
+                result
+            }
+            Err(e) => {
+                key_disposal?;
+                return Err(e);
+            }
+        };
+        // No candidate becomes visible to the caller after revocation,
+        // cancellation or an independently changed native prefix.
+        if let Err(e) = authorization
+            .revalidate(attempt, g)
+            .and_then(|_| verify_prefix(g))
+            .and_then(|_| authorization.revalidate(attempt, g))
+            .and_then(|_| local_read_checkpoint(cancel))
+        {
+            result.release_checked()?;
+            return Err(e);
+        }
+        Ok(result)
+    }
+    /// Current-cut owner-private first Scan page under independent Scan
+    /// permission. No opaque continuation authority has been qualified.
+    /// Bounds are complete typed key atoms, lower inclusive and upper exclusive.
+    #[allow(clippy::too_many_arguments)]
+    pub fn scan_private(
+        &self,
+        principal: &samueldb_security::DurablePrincipal<'h, 'a, '_>,
+        attempt: &samueldb_core::context::DurableAttempt<'_, 'a>,
+        object_id: [u8; 16],
+        descriptor: &samueldb_storage_api::D1cDescriptorView<'_>,
+        lower: Option<&[u8]>,
+        upper: Option<&[u8]>,
+        page_size: u64,
+        confirmed_prefix: &[u8],
+        fence: &P::Fence,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        cancel: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<LocalScanResult<'a>> {
+        use samueldb_security::DurableAction;
+        let frontier = self.private_read_frontier(attempt, g, cancel)?;
+        // Separate Scan right, not implied by point Get or Commit.
+        let authorization =
+            principal.authorize_lookup(attempt, DurableAction::Scan, descriptor.name(), g)?;
+        let owner = self
+            .model
+            .catalog()
+            .candidate_at_with_cancel(
+                attempt,
+                self.model.catalog().coordinates().0,
+                object_id,
+                g,
+                cancel,
+            )?
+            .ok_or_else(crate::replay_denied)?;
+        owner.validate_private(attempt, g)?;
+        let actual_name =
+            core::str::from_utf8(owner.name_bytes()).map_err(|_| crate::replay_corrupt())?;
+        authorization.check_object(attempt, actual_name, owner.candidate_id(), g)?;
+        check_local_row_descriptor(&owner, descriptor, g, cancel)?;
+        let verify_prefix = |g: &mut samueldb_resource::RequestGrant<'a>| {
+            self.verify_private_read_prefix(attempt, frontier, confirmed_prefix, fence, g, cancel)
+        };
+        verify_prefix(g)?;
+        authorization.revalidate(attempt, g)?;
+        let lo = lower
+            .map(|bytes| samueldb_storage_api::decode_d1c_key(descriptor, bytes, g, cancel))
+            .transpose()?;
+        let hi = match upper
+            .map(|bytes| samueldb_storage_api::decode_d1c_key(descriptor, bytes, g, cancel))
+            .transpose()
+        {
+            Ok(hi) => hi,
+            Err(e) => {
+                lo.map_or(Ok(()), |key| key.release_checked())?;
+                return Err(e);
+            }
+        };
+        let selection = (|| {
+            // No unauthenticated raw after bound: only first page at current F.
+            let range = self.model.range_private(
+                attempt,
+                frontier,
+                object_id,
+                lo.as_ref(),
+                hi.as_ref(),
+                None,
+                page_size,
+                g,
+                cancel,
+            )?;
+            copy_local_range(range, frontier, page_size, g, cancel)
+        })();
+        let bounds = lo
+            .map_or(Ok(()), |key| key.release_checked())
+            .and(hi.map_or(Ok(()), |key| key.release_checked()));
+        let result = match selection {
+            Ok(result) => {
+                if let Err(e) = bounds {
+                    result.release_checked()?;
+                    return Err(e);
+                }
+                result
+            }
+            Err(e) => {
+                bounds?;
+                return Err(e);
+            }
+        };
+        if let Err(e) = authorization
+            .revalidate(attempt, g)
+            .and_then(|_| verify_prefix(g))
+            .and_then(|_| authorization.revalidate(attempt, g))
+            .and_then(|_| local_read_checkpoint(cancel))
+        {
+            result.release_checked()?;
+            return Err(e);
+        }
+        Ok(result)
+    }
     #[allow(clippy::too_many_arguments)]
     pub fn commit_row(
         &mut self,
@@ -4406,10 +5085,7 @@ impl<'h, 'a, P: samueldb_storage_api::DurableStorePort<'a>> LocalRowCoordinator<
         use crate::TerminalCandidateProgress;
         use samueldb_core::context::DurablePhase;
         use samueldb_security::DurableAction;
-        use samueldb_storage_api::{
-            decode_d1c_key, decode_d1c_kv_value, decode_d1c_write_request, D1cDecodedShape,
-            D1cRowEffect,
-        };
+        use samueldb_storage_api::{decode_d1c_write_request, D1cRowEffect};
         let prior = self.committed;
         let (frontier, epoch, h) = self.ledger.coordinates();
         if self.uncertain
@@ -4445,121 +5121,156 @@ impl<'h, 'a, P: samueldb_storage_api::DurableStorePort<'a>> LocalRowCoordinator<
         {
             return Err(crate::replay_denied());
         }
+        // Count exact verified final effects; only the resource grant limits
+        // backing. The physical order is the canonical request order.
+        let mut count = 0u64;
         let mut mutations = decoded.mutations();
-        let mutation = mutations
-            .next(g, cancel)?
-            .ok_or_else(crate::replay_denied)?;
-        mutations.finish()?; // selected single effect, refuse additional ones.
-        let descriptor = descriptors
-            .iter()
-            .find(|d| d.object_id == mutation.object_id)
-            .ok_or_else(crate::replay_denied)?
-            .descriptor;
-        if !matches!(descriptor.shape(), D1cDecodedShape::Kv { .. }) {
+        while mutations.next(g, cancel)?.is_some() {
+            count = count.checked_add(1).ok_or_else(crate::replay_exhausted)?;
+        }
+        mutations.finish()?;
+        if count == 0 {
             return Err(crate::replay_denied());
         }
-        let action = match mutation.effect {
-            D1cRowEffect::Put(_) => DurableAction::Put,
-            D1cRowEffect::Delete => DurableAction::Delete,
+        let mut typed = g.try_retained_vector(count)?;
+        let mut authorizations = match g.try_retained_vector(count) {
+            Ok(v) => v,
+            Err(e) => {
+                typed.release_checked()?;
+                return Err(e);
+            }
         };
-        let authorization =
-            principal.authorize_lookup(target.attempt, action, descriptor.name(), g)?;
-        let owner = self
-            .model
-            .catalog()
-            .candidate_at(
-                target.attempt,
-                self.model.catalog().coordinates().0,
-                mutation.object_id,
-                g,
-            )?
-            .ok_or_else(crate::replay_denied)?;
-        owner.validate_private(target.attempt, g)?;
-        let actual_name =
-            core::str::from_utf8(owner.name_bytes()).map_err(|_| crate::replay_corrupt())?;
-        authorization.check_object(target.attempt, actual_name, owner.candidate_id(), g)?;
-        match (owner.shape(), descriptor.shape()) {
-            (
-                samueldb_catalog::DurablePreparedShape::Kv { key, value },
-                D1cDecodedShape::Kv {
-                    key_type,
-                    value_type,
-                },
-            ) if u64::from(key.code()) == key_type
-                && u64::from(value.code()) == value_type
-                && owner.candidate_epoch() == descriptor.epoch() => {}
-            _ => return Err(crate::replay_denied()),
+        let loaded = (|| {
+            let mut cursor = decoded.mutations();
+            while let Some(mutation) = cursor.next(g, cancel)? {
+                // The request decoder validates exactly one matching
+                // descriptor; account for this explicit owner selection.
+                let mut descriptor = None;
+                for d in descriptors {
+                    g.consume_work(1)?;
+                    if d.object_id == mutation.object_id {
+                        descriptor = Some(d.descriptor);
+                        break;
+                    }
+                }
+                let descriptor = descriptor.ok_or_else(crate::replay_denied)?;
+                let action = match mutation.effect {
+                    D1cRowEffect::Put(_) => DurableAction::Put,
+                    D1cRowEffect::Delete => DurableAction::Delete,
+                };
+                let authorization =
+                    principal.authorize_lookup(target.attempt, action, descriptor.name(), g)?;
+                let owner = self
+                    .model
+                    .catalog()
+                    .candidate_at(
+                        target.attempt,
+                        self.model.catalog().coordinates().0,
+                        mutation.object_id,
+                        g,
+                    )?
+                    .ok_or_else(crate::replay_denied)?;
+                owner.validate_private(target.attempt, g)?;
+                let actual_name = core::str::from_utf8(owner.name_bytes())
+                    .map_err(|_| crate::replay_corrupt())?;
+                authorization.check_object(target.attempt, actual_name, owner.candidate_id(), g)?;
+                check_local_row_descriptor(&owner, descriptor, g, cancel)?;
+                let row = decode_local_row(descriptor, mutation, g, cancel)?;
+                if let Err(row) = typed.try_push_owned(row) {
+                    row.release_checked()?;
+                    return Err(crate::replay_exhausted());
+                }
+                authorizations
+                    .try_push_owned(authorization)
+                    .map_err(|_| crate::replay_exhausted())?;
+            }
+            cursor.finish()?;
+            Ok(())
+        })();
+        if let Err(e) = loaded {
+            release_local_rows(typed).and(authorizations.release_checked())?;
+            return Err(e);
         }
-        let prefix = candidate
-            .get(..prior.prefix_len)
-            .ok_or_else(crate::replay_denied)?;
-        let prefix_scan = samueldb_wal::scan_segment(prefix, target.context, g, cancel)?;
-        let exact = prefix_scan.complete()
-            && !prefix_scan.sealed()
-            && !prefix_scan.has_open_batch()
-            && prefix_scan.observed_digest() == prior.prefix_digest
-            && prefix_scan.last_commit() == frontier
-            && prefix_scan
-                .records()
-                .last()
-                .is_some_and(|r| r.ordinal() == prior.ordinal);
-        prefix_scan.release_checked()?;
-        if !exact {
-            return Err(crate::replay_denied());
-        }
-        let physical = target.checked_binding(prior.prefix_len, candidate.len(), g)?;
-        if physical.media() != prior.media {
-            return Err(crate::replay_denied());
-        }
-        let scan = samueldb_wal::scan_segment(candidate, target.context, g, cancel)?;
-        let first = prior
-            .ordinal
-            .checked_add(1)
-            .ok_or_else(crate::replay_exhausted)?;
-        let terminal = scan
-            .records()
-            .last()
-            .ok_or_else(crate::replay_corrupt)?
-            .ordinal();
+        // The exact request's authorized owner identities are verified before
+        // exposing even private prefix validation. If geometry or candidate
+        // parsing refuses, settle all transient row and authorization backing.
+        let checked_scan = (|| {
+            let prefix = candidate
+                .get(..prior.prefix_len)
+                .ok_or_else(crate::replay_denied)?;
+            let prefix_scan = samueldb_wal::scan_segment(prefix, target.context, g, cancel)?;
+            let exact = prefix_scan.complete()
+                && !prefix_scan.sealed()
+                && !prefix_scan.has_open_batch()
+                && prefix_scan.observed_digest() == prior.prefix_digest
+                && prefix_scan.last_commit() == frontier
+                && prefix_scan
+                    .records()
+                    .last()
+                    .is_some_and(|r| r.ordinal() == prior.ordinal);
+            prefix_scan.release_checked()?;
+            if !exact {
+                return Err(crate::replay_denied());
+            }
+            let physical = target.checked_binding(prior.prefix_len, candidate.len(), g)?;
+            if physical.media() != prior.media {
+                return Err(crate::replay_denied());
+            }
+            let first = prior
+                .ordinal
+                .checked_add(1)
+                .ok_or_else(crate::replay_exhausted)?;
+            let scan = samueldb_wal::scan_segment(candidate, target.context, g, cancel)?;
+            let terminal = match scan.records().last() {
+                Some(record) => record.ordinal(),
+                None => {
+                    scan.release_checked()?;
+                    return Err(crate::replay_corrupt());
+                }
+            };
+            Ok((physical, scan, first, terminal))
+        })();
+        let (physical, scan, first, terminal) = match checked_scan {
+            Ok(v) => v,
+            Err(e) => {
+                release_local_rows(typed).and(authorizations.release_checked())?;
+                return Err(e);
+            }
+        };
         let result = (|| {
             // Finish every logical/authorization preflight before creating a
             // physical write token. Its retained original custody cannot be
-            // abandoned on an ordinary stale, no-op, or scope refusal.
-            let key = decode_d1c_key(descriptor, mutation.key, g, cancel)?;
-            let value = match mutation.effect {
-                D1cRowEffect::Put(v) => match decode_d1c_kv_value(descriptor, v, g, cancel) {
-                    Ok(v) => Some(v),
-                    Err(e) => {
-                        key.release_checked()?;
-                        return Err(e);
-                    }
-                },
-                D1cRowEffect::Delete => None,
+            // abandoned on an ordinary stale/no-op/scope refusal.
+            let mut refs = match g.try_retained_vector(count) {
+                Ok(v) => v,
+                Err(e) => {
+                    release_local_rows(typed).and(authorizations.release_checked())?;
+                    return Err(e);
+                }
             };
-            let prepared = self.model.prepare_batch(
-                target.attempt,
-                frontier,
-                &[samueldb_model::DurableRowMutation {
-                    object: mutation.object_id,
-                    key: &key,
-                    expected_old: mutation.old_position,
-                    input: value.as_ref().map(samueldb_model::DurableRowInput::Kv),
-                }],
-                g,
-            );
-            let release = key
-                .release_checked()
-                .and(value.map_or(Ok(()), |v| v.release_checked()));
+            for row in typed.as_slice() {
+                if refs.try_push_owned(row.mutation()).is_err() {
+                    refs.release_checked()
+                        .and(release_local_rows(typed))
+                        .and(authorizations.release_checked())?;
+                    return Err(crate::replay_exhausted());
+                }
+            }
+            let prepared = self
+                .model
+                .prepare_batch(target.attempt, frontier, refs.as_slice(), g);
+            let release = refs.release_checked().and(release_local_rows(typed));
             let append = match prepared {
                 Ok(a) => {
                     if let Err(e) = release {
-                        a.discard_before_submission()?;
+                        a.discard_before_submission()
+                            .and(authorizations.release_checked())?;
                         return Err(e);
                     }
                     a
                 }
                 Err(e) => {
-                    release?;
+                    release.and(authorizations.release_checked())?;
                     return Err(e);
                 }
             };
@@ -4574,17 +5285,25 @@ impl<'h, 'a, P: samueldb_storage_api::DurableStorePort<'a>> LocalRowCoordinator<
             ) {
                 Ok(o) => o,
                 Err(e) => {
-                    append.discard_before_submission()?;
+                    append
+                        .discard_before_submission()
+                        .and(authorizations.release_checked())?;
                     return Err(e);
                 }
             };
-            if let Err(e) = commit_auth
-                .revalidate(target.attempt, g)
-                .and_then(|_| authorization.revalidate(target.attempt, g))
-            {
+            let revalidate = |g: &mut samueldb_resource::RequestGrant<'a>| {
+                commit_auth.revalidate(target.attempt, g)?;
+                for authorization in authorizations.as_slice() {
+                    g.consume_work(1)?;
+                    authorization.revalidate(target.attempt, g)?;
+                }
+                Ok(())
+            };
+            if let Err(e) = revalidate(g) {
                 outcome
                     .discard_before_submission()
-                    .and(append.discard_before_submission())?;
+                    .and(append.discard_before_submission())
+                    .and(authorizations.release_checked())?;
                 return Err(e);
             }
             let write = match samueldb_wal::PreparedWalWrite::prepare_row_batch(
@@ -4594,16 +5313,15 @@ impl<'h, 'a, P: samueldb_storage_api::DurableStorePort<'a>> LocalRowCoordinator<
                 Err(e) => {
                     outcome
                         .discard_before_submission()
-                        .and(append.discard_before_submission())?;
+                        .and(append.discard_before_submission())
+                        .and(authorizations.release_checked())?;
                     return Err(e);
                 }
             };
             // Revalidate the original policy after the expensive physical
             // candidate preparation as well, immediately before submission.
-            if let Err(e) = commit_auth
-                .revalidate(target.attempt, g)
-                .and_then(|_| authorization.revalidate(target.attempt, g))
-            {
+            let final_auth = revalidate(g).and(authorizations.release_checked());
+            if let Err(e) = final_auth {
                 write
                     .discard_before_submission()
                     .and(outcome.discard_before_submission())
@@ -4738,5 +5456,249 @@ impl<'h, 'a, P: samueldb_storage_api::DurableStorePort<'a>> LocalRowCoordinator<
             .release_checked()
             .and(self.ledger.release_checked())
             .and(self.creates.release_checked())
+    }
+}
+
+#[cfg(all(test, feature = "d1c-id1"))]
+mod local_row_decode_tests {
+    use super::*;
+    use core::sync::atomic::{AtomicBool, Ordering};
+    use samueldb_resource::{Dimension, Estimate, Quantities, ResourceLedger};
+    use samueldb_storage_api::{
+        decode_d1c_descriptor, encode_cv1_sequence, encode_d1c_descriptor, D1cDescriptorShape,
+        D1cField, D1cRowEffect, D1cRowMutation,
+    };
+    #[test]
+    fn relation_decode_retains_ordered_exact_cells_and_settles() {
+        let q = Quantities::ZERO
+            .with(Dimension::MemoryBytes, 200_000)
+            .with(Dimension::RetainedBytes, 200_000)
+            .with(Dimension::InputBytes, 200_000)
+            .with(Dimension::OutputBytes, 200_000)
+            .with(Dimension::WorkUnits, 1_000_000)
+            .with(Dimension::NestingDepth, 8);
+        let owner = ResourceLedger::new(q);
+        let mut g = owner.admit(Estimate::known(q)).unwrap();
+        let c = AtomicBool::new(false);
+        let fields = [
+            D1cField {
+                id: 1u128.to_be_bytes(),
+                name: "id",
+                type_code: 1,
+                nullable: false,
+            },
+            D1cField {
+                id: 2u128.to_be_bytes(),
+                name: "value",
+                type_code: 2,
+                nullable: true,
+            },
+            D1cField {
+                id: 3u128.to_be_bytes(),
+                name: "info",
+                type_code: 4,
+                nullable: true,
+            },
+        ];
+        let bytes = encode_d1c_descriptor(
+            1,
+            "relation",
+            D1cDescriptorShape::Relation {
+                primary: fields[0].id,
+                fields: &fields,
+            },
+            &mut g,
+            &c,
+        )
+        .unwrap();
+        let descriptor = decode_d1c_descriptor(bytes.as_slice(), &mut g, &c).unwrap();
+        let key = [3, 8, 1, 0x20, 0, 0, 0, 0, 0, 1];
+        let decimal = [4, 8, 3, 2, 1, 123, 3, 2, 2, 1];
+        let text = [6, 2, 0xc3, 0xa9];
+        let row = encode_cv1_sequence(&[&key, &decimal, &text], &mut g, &c).unwrap();
+        let effect = D1cRowMutation {
+            object_id: 2u128.to_be_bytes(),
+            key: &key,
+            old_position: None,
+            effect: D1cRowEffect::Put(row.as_slice()),
+        };
+        let candidate = decode_local_row(&descriptor, effect, &mut g, &c).unwrap();
+        let mutation = candidate.mutation();
+        assert_eq!(mutation.object, effect.object_id);
+        assert!(matches!(mutation.key, samueldb_model::Value::Integer(_)));
+        let Some(samueldb_model::DurableRowInput::Relation(values)) = mutation.input else {
+            panic!("relation expected");
+        };
+        assert!(matches!(
+            values,
+            [
+                samueldb_model::Value::Integer(_),
+                samueldb_model::Value::Decimal(_),
+                samueldb_model::Value::Text(_)
+            ]
+        ));
+        candidate.release_checked().unwrap();
+        let deleted = decode_local_row(
+            &descriptor,
+            D1cRowMutation {
+                effect: D1cRowEffect::Delete,
+                old_position: Some(1),
+                ..effect
+            },
+            &mut g,
+            &c,
+        )
+        .unwrap();
+        assert!(deleted.mutation().input.is_none());
+        deleted.release_checked().unwrap();
+        let wrong = encode_cv1_sequence(&[&key, &text, &decimal], &mut g, &c).unwrap();
+        assert!(decode_local_row(
+            &descriptor,
+            D1cRowMutation {
+                effect: D1cRowEffect::Put(wrong.as_slice()),
+                ..effect
+            },
+            &mut g,
+            &c
+        )
+        .is_err());
+        c.store(true, Ordering::Release);
+        assert!(decode_local_row(&descriptor, effect, &mut g, &c).is_err());
+        wrong.release_checked().unwrap();
+        row.release_checked().unwrap();
+        bytes.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn private_point_copy_preserves_exact_owner_cells_and_distinct_absence() {
+        use samueldb_model::{DurablePrivateRow, Value};
+        use samueldb_storage_api::{encode_d1c_row, D1cTypedField};
+        let q = Quantities::ZERO
+            .with(Dimension::MemoryBytes, 200_000)
+            .with(Dimension::RetainedBytes, 200_000)
+            .with(Dimension::InputBytes, 200_000)
+            .with(Dimension::OutputBytes, 200_000)
+            .with(Dimension::WorkUnits, 1_000_000)
+            .with(Dimension::NestingDepth, 8);
+        let owner = ResourceLedger::new(q);
+        let mut g = owner.admit(Estimate::known(q)).unwrap();
+        let c = AtomicBool::new(false);
+        let ids = [
+            1u128.to_be_bytes(),
+            2u128.to_be_bytes(),
+            3u128.to_be_bytes(),
+        ];
+        let fields = [
+            D1cField {
+                id: ids[0],
+                name: "id",
+                type_code: 1,
+                nullable: false,
+            },
+            D1cField {
+                id: ids[1],
+                name: "decimal",
+                type_code: 2,
+                nullable: true,
+            },
+            D1cField {
+                id: ids[2],
+                name: "nullable",
+                type_code: 4,
+                nullable: true,
+            },
+        ];
+        let bytes = encode_d1c_descriptor(
+            1,
+            "row",
+            D1cDescriptorShape::Relation {
+                primary: ids[0],
+                fields: &fields,
+            },
+            &mut g,
+            &c,
+        )
+        .unwrap();
+        let descriptor = decode_d1c_descriptor(bytes.as_slice(), &mut g, &c).unwrap();
+        let key = [3, 8, 1, 0x20, 0, 0, 0, 0, 0, 1];
+        let decimal = [4, 8, 3, 2, 1, 123, 3, 2, 2, 1];
+        let row = encode_cv1_sequence(&[&key, &decimal, &[0, 0]], &mut g, &c).unwrap();
+        let source = decode_local_row(
+            &descriptor,
+            D1cRowMutation {
+                object_id: 2u128.to_be_bytes(),
+                key: &key,
+                old_position: None,
+                effect: D1cRowEffect::Put(row.as_slice()),
+            },
+            &mut g,
+            &c,
+        )
+        .unwrap();
+        let original = source.value.as_ref().unwrap();
+        let copy = copy_local_owner_row(original, &mut g, &c).unwrap();
+        let result = LocalPointResult {
+            frontier: 7,
+            found: Some((5, copy)),
+        };
+        assert_eq!(result.frontier(), 7);
+        assert_eq!(result.position(), Some(5));
+        let Some(DurablePrivateRow::Relation(values)) = result.row() else {
+            panic!("found relation");
+        };
+        let values = values.as_slice();
+        assert!(matches!(
+            values,
+            [Value::Integer(_), Value::Decimal(_), Value::Null]
+        ));
+        let restored = encode_d1c_row(
+            &descriptor,
+            &values[0],
+            &[
+                D1cTypedField {
+                    id: ids[0],
+                    value: &values[0],
+                },
+                D1cTypedField {
+                    id: ids[1],
+                    value: &values[1],
+                },
+                D1cTypedField {
+                    id: ids[2],
+                    value: &values[2],
+                },
+            ],
+            &mut g,
+            &c,
+        )
+        .unwrap();
+        assert_eq!(restored.as_slice(), row.as_slice());
+        restored.release_checked().unwrap();
+        result.release_checked().unwrap();
+        // Disposing a private result cannot consume the retained owner row.
+        assert!(
+            matches!(source.value.as_ref(),Some(DurablePrivateRow::Relation(v)) if v.as_slice().len()==3)
+        );
+        let foreign = ResourceLedger::new(q);
+        let mut other = foreign.admit(Estimate::known(q)).unwrap();
+        assert!(copy_local_owner_row(original, &mut other, &c).is_err());
+        other.release_checked().unwrap();
+        assert_eq!(foreign.snapshot().unwrap().held(), Quantities::ZERO);
+        c.store(true, Ordering::Release);
+        assert!(copy_local_owner_row(original, &mut g, &c).is_err());
+        let absent = LocalPointResult {
+            frontier: 7,
+            found: None,
+        };
+        assert_eq!(absent.frontier(), 7);
+        assert_eq!(absent.position(), None);
+        assert!(absent.row().is_none());
+        absent.release_checked().unwrap();
+        source.release_checked().unwrap();
+        row.release_checked().unwrap();
+        bytes.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);
     }
 }

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2B85DCB93306A2882821"
 title: "Rust contract: crates/samueldb-numeric/src/arithmetic.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 194
+revision: 5
+package_revision: 232
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/arithmetic.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2B85DCB93306A2882821-813FFB0E44","REQ-2B85DCB93306A2882821-6D2BA34116","REQ-2B85DCB93306A2882821-R148-01","REQ-2B85DCB93306A2882821-R148-02","REQ-2B85DCB93306A2882821-R158-01","REQ-2B85DCB93306A2882821-R194-01"]
-test_ids: ["TEST-2B85DCB93306A2882821-A2E94225D0","TEST-2B85DCB93306A2882821-880BE89DB8","TEST-2B85DCB93306A2882821-B707C7B799","TEST-2B85DCB93306A2882821-R148-01","TEST-2B85DCB93306A2882821-R148-02","TEST-2B85DCB93306A2882821-R158-01","TEST-2B85DCB93306A2882821-R194-01"]
+requirement_ids: ["REQ-2B85DCB93306A2882821-813FFB0E44","REQ-2B85DCB93306A2882821-6D2BA34116","REQ-2B85DCB93306A2882821-R148-01","REQ-2B85DCB93306A2882821-R148-02","REQ-2B85DCB93306A2882821-R158-01","REQ-2B85DCB93306A2882821-R194-01","REQ-2B85DCB93306A2882821-R232-01"]
+test_ids: ["TEST-2B85DCB93306A2882821-A2E94225D0","TEST-2B85DCB93306A2882821-880BE89DB8","TEST-2B85DCB93306A2882821-B707C7B799","TEST-2B85DCB93306A2882821-R148-01","TEST-2B85DCB93306A2882821-R148-02","TEST-2B85DCB93306A2882821-R158-01","TEST-2B85DCB93306A2882821-R194-01","TEST-2B85DCB93306A2882821-R232-01"]
 referenced_requirement_ids: ["F05","F06","F07","F44","P006","P099"]
 prior_document_sha256: "37b9a7a8c763803cafa5506c5ab38a2f3fa9f3a5526219ff3ac69a5f8aeab59c"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R194 bounded design closure candidate; approval and runtime se
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "d67ed9cdd8c8bfc838e2cb564c00c50de82003961099fc63a5e9ec9619a3895c"
-paired_requirement_tests: [{"requirement":"REQ-2B85DCB93306A2882821-R148-01","test":"TEST-2B85DCB93306A2882821-R148-01","status":"NotRun"},{"requirement":"REQ-2B85DCB93306A2882821-R148-02","test":"TEST-2B85DCB93306A2882821-R148-02","status":"NotRun"},{"requirement":"REQ-2B85DCB93306A2882821-R158-01","test":"TEST-2B85DCB93306A2882821-R158-01","status":"NotRun"},{"requirement":"REQ-2B85DCB93306A2882821-R194-01","test":"TEST-2B85DCB93306A2882821-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2B85DCB93306A2882821-R148-01","test":"TEST-2B85DCB93306A2882821-R148-01","status":"NotRun"},{"requirement":"REQ-2B85DCB93306A2882821-R148-02","test":"TEST-2B85DCB93306A2882821-R148-02","status":"NotRun"},{"requirement":"REQ-2B85DCB93306A2882821-R158-01","test":"TEST-2B85DCB93306A2882821-R158-01","status":"NotRun"},{"requirement":"REQ-2B85DCB93306A2882821-R194-01","test":"TEST-2B85DCB93306A2882821-R194-01","status":"NotRun"},{"requirement":"REQ-2B85DCB93306A2882821-R232-01","test":"TEST-2B85DCB93306A2882821-R232-01","status":"NotRun"}]
 r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 ---
 
@@ -269,3 +269,10 @@ Controlling design references: [numeric.md](../../../docs/implementation/crates/
 **Remaining gate:** Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## R232 exact bounded factorization and custody
+
+Exact small-factor stripping no longer allocates an owning quotient on each iteration. The retired private arithmetic div_small owning wrapper has no remaining selected callers; unsigned small division remains the limb-owned primitive, shared with private digit grouping and bounded factorization. No change to signed Integer DivRem, exact quotient, existing multiplication or GCD interface or semantics. Acceptance: run all existing signed arithmetic/independent wide Python oracle, rational reduction and conversion controls against the unchanged registered profiles.
+
+REQ-2B85DCB93306A2882821-R232-01 / TEST-2B85DCB93306A2882821-R232-01 — runtime observation remains separate from this contract.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-165F4CE905AF5D976A56"
 title: "Contract: crates/samueldb-query/src/execution/historical.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 198
+revision: 7
+package_revision: 240
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/execution/historical.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-165F4CE905AF5D976A56-R153-01","REQ-165F4CE905AF5D976A56-R153-02","REQ-165F4CE905AF5D976A56-R193-01","REQ-165F4CE905AF5D976A56-R197-01","REQ-165F4CE905AF5D976A56-R198-01"]
-test_ids: ["TEST-165F4CE905AF5D976A56-F7A86C685F","TEST-165F4CE905AF5D976A56-5396811B67","TEST-165F4CE905AF5D976A56-0DE88809FB","TEST-165F4CE905AF5D976A56-R153-01","TEST-165F4CE905AF5D976A56-R153-02","TEST-165F4CE905AF5D976A56-R193-01","TEST-165F4CE905AF5D976A56-R197-01","TEST-165F4CE905AF5D976A56-R198-01"]
+requirement_ids: ["REQ-165F4CE905AF5D976A56-R153-01","REQ-165F4CE905AF5D976A56-R153-02","REQ-165F4CE905AF5D976A56-R193-01","REQ-165F4CE905AF5D976A56-R197-01","REQ-165F4CE905AF5D976A56-R198-01","REQ-165F4CE905AF5D976A56-R240-01"]
+test_ids: ["TEST-165F4CE905AF5D976A56-F7A86C685F","TEST-165F4CE905AF5D976A56-5396811B67","TEST-165F4CE905AF5D976A56-0DE88809FB","TEST-165F4CE905AF5D976A56-R153-01","TEST-165F4CE905AF5D976A56-R153-02","TEST-165F4CE905AF5D976A56-R193-01","TEST-165F4CE905AF5D976A56-R197-01","TEST-165F4CE905AF5D976A56-R198-01","TEST-165F4CE905AF5D976A56-R240-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "ab4de2c9adb30b7c25c4b802a2979b4f52a466e8d1e2226702c786fafeecc24d"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "3e851d1f29b7dc40b21dac05e2f193e3c948bb4b86343f9aa9314bf4f4619e2c"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-165F4CE905AF5D976A56-0DE88809FB"],"verification":["TEST-165F4CE905AF5D976A56-0DE88809FB"]}}
-paired_requirement_tests: [{"requirement":"REQ-165F4CE905AF5D976A56-R153-01","test":"TEST-165F4CE905AF5D976A56-R153-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R153-02","test":"TEST-165F4CE905AF5D976A56-R153-02","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R193-01","test":"TEST-165F4CE905AF5D976A56-R193-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R197-01","test":"TEST-165F4CE905AF5D976A56-R197-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R198-01","test":"TEST-165F4CE905AF5D976A56-R198-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-165F4CE905AF5D976A56-R153-01","test":"TEST-165F4CE905AF5D976A56-R153-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R153-02","test":"TEST-165F4CE905AF5D976A56-R153-02","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R193-01","test":"TEST-165F4CE905AF5D976A56-R193-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R197-01","test":"TEST-165F4CE905AF5D976A56-R197-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R198-01","test":"TEST-165F4CE905AF5D976A56-R198-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R240-01","test":"TEST-165F4CE905AF5D976A56-R240-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"T1 verified history source, current policy fence and immutable historical catalog"}
 r197_review: {"disposition":"Positive exact narrowly scoped private design candidate, not live authority or build evidence","remaining_gate":"Owner approval of exact QUERY-T1-base-fixture private positive typed fixture role; Actual sealed typed HistorySource, independently verified B1/H1 source/cut/catalog/lease and real current-policy release remain held; physical archive verification must not be mistaken for typed historical execution. Actual source/build/runtime NotRun."}
 approved_design_scopes: ["QUERY-T1-base-fixture: D4 scoped; runtime NotRun"]
@@ -262,3 +262,19 @@ Controlling design references: [query.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev236 — exact selected fixture source
+
+**REQ-165F4CE905AF5D976A56-R236-01.** Exact independently supplied BASE identity and historical descriptor/cut/catalog binding, no COMMIT/TERMINAL or latest fallback; complete original expected row keys, synthetic current permission and scalar equality filter/projection. Existing actual provider, authorization and release scopes held independently.
+
+**TEST-165F4CE905AF5D976A56-R236-01 (NotRun in design; verifies REQ-165F4CE905AF5D976A56-R236-01).** Selected local graph and complete positive/negative fixture controls with native work/resource evidence separately recorded; no hosted or live runtime qualification.
+
+
+## Revision 240 — Narrow historical point design boundary
+
+**REQ-165F4CE905AF5D976A56-R240-01.** Retain existing query-t1-base-fixture BASE only; no D1C/G1V feature union. Proposed history-commit-point1 exact after-base mode3 single immutable relation ObjectID, one typed key, ordered distinct nonempty field projection, no predicate/order/scan/KV/SDL/SQL. Use proposed static StorageApi HistoryPointPort and original Core/Security current permit. After preauthorization decode actual original historical descriptor via decode_d1c_descriptor, encode key via encode_d1c_key, exact owner point and decode_d1c_row; preserve original typed primary/key and layout, return only projected values. Tombstone/missing map to authorized absent only after complete verified source and presence rights, unavailable/corrupt never absent. Move charged nested values into private result and settle unprojected; Core shared gate final release only. No direct Backup/Recovery/WAL/Encoding/provider graph. Exact design signatures in Temporal master.
+
+**TEST-165F4CE905AF5D976A56-R240-01 (NotRun; verifies REQ-165F4CE905AF5D976A56-R240-01).** Wide Integer key 9007199254740993, arbitrary precision Rational/Decimal, nullable field and selected ordered IDs; wrong primary, malformed trailing bytes, bad descriptor/types, hidden-vs-absent, denied field/key/presence, corrupt later verified scope/unknown drain refuse. Actual current source/release not yet approved.
+
+Controlling proposal: [Temporal master](../../../samueldb-temporal/SAMUELDB-TEMPORAL.md). No actual source/feature/API approval, no runtime qualification or D4; earlier contracts preserved.

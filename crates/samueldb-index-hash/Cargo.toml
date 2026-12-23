@@ -1,0 +1,24 @@
+[package]
+name = "samueldb-index-hash"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+[lib]
+path = "src/lib.rs"
+[features]
+default = []
+ix-hash-f1 = ["dep:samueldb-index-api", "samueldb-index-api/local-fixture", "dep:samueldb-types", "samueldb-types/g1-v", "dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-error", "samueldb-error/g1-v", "dep:samueldb-encoding", "samueldb-encoding/g1-v"]
+[dependencies]
+samueldb-index-api = { path = "../samueldb-index-api", default-features = false, optional = true }
+samueldb-types = { path = "../samueldb-types", default-features = false, optional = true }
+samueldb-resource = { path = "../samueldb-resource", default-features = false, optional = true }
+samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }
+samueldb-encoding = { path = "../samueldb-encoding", default-features = false, optional = true }
+[lints]
+workspace = true

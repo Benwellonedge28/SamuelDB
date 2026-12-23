@@ -3,10 +3,10 @@ document_id: "SDB-DOC-D62E3764017CDA6077D7"
 title: "Rust contract: crates/samueldb-governance/src/private_releases.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 234
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-governance/src/private_releases.rs"
 contract_level: 4
 design_path: "crates/samueldb-governance/src/private_releases.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/governance.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D62E3764017CDA6077D7-813FFB0E44","REQ-D62E3764017CDA6077D7-6D2BA34116","REQ-D62E3764017CDA6077D7-R153-01","REQ-D62E3764017CDA6077D7-R153-02","REQ-D62E3764017CDA6077D7-R193-01","REQ-D62E3764017CDA6077D7-R196-01","REQ-D62E3764017CDA6077D7-R197-01"]
-test_ids: ["TEST-D62E3764017CDA6077D7-A2E94225D0","TEST-D62E3764017CDA6077D7-FEAEA5B23F","TEST-D62E3764017CDA6077D7-765BC025D7","TEST-D62E3764017CDA6077D7-R153-01","TEST-D62E3764017CDA6077D7-R153-02","TEST-D62E3764017CDA6077D7-R193-01","TEST-D62E3764017CDA6077D7-R196-01","TEST-D62E3764017CDA6077D7-R197-01"]
+requirement_ids: ["REQ-D62E3764017CDA6077D7-813FFB0E44","REQ-D62E3764017CDA6077D7-6D2BA34116","REQ-D62E3764017CDA6077D7-R153-01","REQ-D62E3764017CDA6077D7-R153-02","REQ-D62E3764017CDA6077D7-R193-01","REQ-D62E3764017CDA6077D7-R196-01","REQ-D62E3764017CDA6077D7-R197-01","REQ-D62E3764017CDA6077D7-R234-01"]
+test_ids: ["TEST-D62E3764017CDA6077D7-A2E94225D0","TEST-D62E3764017CDA6077D7-FEAEA5B23F","TEST-D62E3764017CDA6077D7-765BC025D7","TEST-D62E3764017CDA6077D7-R153-01","TEST-D62E3764017CDA6077D7-R153-02","TEST-D62E3764017CDA6077D7-R193-01","TEST-D62E3764017CDA6077D7-R196-01","TEST-D62E3764017CDA6077D7-R197-01","TEST-D62E3764017CDA6077D7-R234-01"]
 referenced_requirement_ids: ["F71"]
 prior_document_sha256: "9616f054c9bd81aa255fc0932a5f0c4243ec3e0fa19c3d901231192a0818d35f"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "56362c17f266f274847eedda8d0bad94bb96aacc8d397152e52ffde34ea58e6f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-D62E3764017CDA6077D7-813FFB0E44","REQ-D62E3764017CDA6077D7-6D2BA34116"],"dependency":["TEST-D62E3764017CDA6077D7-765BC025D7"],"verification":["TEST-D62E3764017CDA6077D7-765BC025D7"]}}
-paired_requirement_tests: [{"requirement":"REQ-D62E3764017CDA6077D7-R153-01","test":"TEST-D62E3764017CDA6077D7-R153-01","status":"NotRun"},{"requirement":"REQ-D62E3764017CDA6077D7-R153-02","test":"TEST-D62E3764017CDA6077D7-R153-02","status":"NotRun"},{"requirement":"REQ-D62E3764017CDA6077D7-R193-01","test":"TEST-D62E3764017CDA6077D7-R193-01","status":"NotRun"},{"requirement":"REQ-D62E3764017CDA6077D7-R196-01","test":"TEST-D62E3764017CDA6077D7-R196-01","status":"NotRun"},{"requirement":"REQ-D62E3764017CDA6077D7-R197-01","test":"TEST-D62E3764017CDA6077D7-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D62E3764017CDA6077D7-R153-01","test":"TEST-D62E3764017CDA6077D7-R153-01","status":"NotRun"},{"requirement":"REQ-D62E3764017CDA6077D7-R153-02","test":"TEST-D62E3764017CDA6077D7-R153-02","status":"NotRun"},{"requirement":"REQ-D62E3764017CDA6077D7-R193-01","test":"TEST-D62E3764017CDA6077D7-R193-01","status":"NotRun"},{"requirement":"REQ-D62E3764017CDA6077D7-R196-01","test":"TEST-D62E3764017CDA6077D7-R196-01","status":"NotRun"},{"requirement":"REQ-D62E3764017CDA6077D7-R197-01","test":"TEST-D62E3764017CDA6077D7-R197-01","status":"NotRun"},{"requirement":"REQ-D62E3764017CDA6077D7-R234-01","test":"TEST-D62E3764017CDA6077D7-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Privacy mechanism and budget policy, exact release-intent and atomic owner publication protocol."}
 r196_review: {"disposition":"GOV1-RELEASE-RESOLVE scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 approved_design_scopes: ["GOV1-RELEASE-RESOLVE: D4 scoped; runtime NotRun"]
@@ -276,3 +276,11 @@ Controlling design references: [governance.md](../../../docs/implementation/crat
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 234 — Original private release-intent resolver
+
+**REQ-D62E3764017CDA6077D7-R234-01.** Compare complete prior intent before any fresh reservation proposal; changed original conflict. Unavailable unresolved; matching pending preserves opaque reservation, known committed/aborted exposes only private references under current exact eligible scope, no replay or sampling. Only true Missing with independent matching qualified mechanism, composition and budget authority facts yields opaque original plan. No actual spend, privacy or publication.
+
+**TEST-D62E3764017CDA6077D7-R234-01 (NotRun; verifies REQ-D62E3764017CDA6077D7-R234-01).** Exact pending, changed group digest, unavailable, known committed/aborted, missing/qualified only; compile-negative reserve proposal.
+
+Source candidate and selected local test evidence are distinct from production qualification. Prior body is preserved; no root Cargo/lock or existing Security selector activation in this overlay.

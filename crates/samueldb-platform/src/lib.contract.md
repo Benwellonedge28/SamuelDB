@@ -3,8 +3,8 @@ document_id: "SDB-DOC-327FCE96BFB73EF300DF"
 title: "Rust contract: crates/samueldb-platform/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 10
-package_revision: 226
+revision: 11
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-platform/src/lib.rs"
@@ -290,3 +290,17 @@ Design only: no source, build, deployment or runtime authority. Preserve previou
 **REQ-327FCE96BFB73EF300DF-R226-01.** Selected D1C-only RetiredWal export is opaque read-only physical evidence; no logical proof or append resurrection authority. Existing volatile exports/feature graph unchanged.
 
 **TEST-327FCE96BFB73EF300DF-R226-01 (NotRun in design; verifies REQ-327FCE96BFB73EF300DF-R226-01).** Selected and G1-V independent build, test, strict Clippy; private proof compile-negative. Actual execution evidence is held separately.
+
+
+## Revision 235 — Local workspace integration
+
+The previously tested exact plat0-qualified-metadata owner cell now has an explicit, default-off manifest selector and private module selection in the local workspace candidate. It provides inert exact path/parity/credit facts only; incompatible D1C/G1-V unions refuse (schema-draft1 explicitly inherits the approved G1-V base). Existing runtime/default scope and dependency edges unchanged; no public capability, runtime/provider activation, new dependency or production qualification. Exact graph and tests recorded in the separate verification register.
+
+
+## Revision 240 — Selected fixture read-only type surface
+
+Only d1c-process-crash-verify exports DisposableReadParent, CapturedFixtureRead, FixtureReadTarget, FixtureReadInspection and FixtureReadMember from the existing filesystem owner. No projection into writable FixtureRoot/Fence, provider or synchronization evidence. Parent exclusively creates new disposable namespace, target capture is live-writer-bound and readback shared-lock-only. Ordinary D1C remains unchanged.
+
+**REQ-327FCE96BFB73EF300DF-R240-01.** Preserve the stated exact non-adopting selected read-only fixture boundary, refuse unqualified identity/content changes and confer no production provider or writable authority.
+
+**TEST-327FCE96BFB73EF300DF-R240-01 (NotRun in contract; actual local evidence recorded separately).** Selected exact private process target compiles; normal/default-off cannot import captured read-only exports or construct writer authority from selected observation.

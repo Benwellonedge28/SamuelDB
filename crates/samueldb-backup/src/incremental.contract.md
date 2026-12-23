@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BAB50C8C739FAE962342"
 title: "Rust contract: crates/samueldb-backup/src/incremental.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-backup/src/incremental.rs"
@@ -290,3 +290,10 @@ Controlling design references: [backup.md](../../../docs/implementation/crates/b
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 — Exact selected inert fixture implementation
+
+**REQ-BAB50C8C739FAE962342-R235-FIXTURE-01.** Exact independently admitted original predecessor interval chain, checked successors including zero extent at u64 max, complete retained ranges only, no artifact. Prior broader runtime and protected cryptographic activation remain held.
+
+**TEST-BAB50C8C739FAE962342-R235-FIXTURE-01 (NotRun in design; verifies REQ-BAB50C8C739FAE962342-R235-FIXTURE-01).** Execute selected approved fixture positive and exact mismatch/coverage/scope controls, check charged cleanup and no partial result. Actual selected graph and runtime evidence recorded separately.

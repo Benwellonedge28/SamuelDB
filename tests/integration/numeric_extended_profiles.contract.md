@@ -3,8 +3,8 @@ document_id: "SDB-DOC-422AB9BD980A58441169"
 title: "Contract: tests/integration/numeric_extended_profiles.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 197
+revision: 6
+package_revision: 233
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/numeric_extended_profiles.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-422AB9BD980A58441169-R148-01","REQ-422AB9BD980A58441169-R148-02","REQ-422AB9BD980A58441169-R193-01","REQ-422AB9BD980A58441169-R196-01","REQ-422AB9BD980A58441169-R197-01"]
-test_ids: ["TEST-422AB9BD980A58441169-440AC05233","TEST-422AB9BD980A58441169-760654B77B","TEST-422AB9BD980A58441169-02A73CB9E1","TEST-422AB9BD980A58441169-R148-01","TEST-422AB9BD980A58441169-R148-02","TEST-422AB9BD980A58441169-R193-01","TEST-422AB9BD980A58441169-R196-01","TEST-422AB9BD980A58441169-R197-01"]
+requirement_ids: ["REQ-422AB9BD980A58441169-R148-01","REQ-422AB9BD980A58441169-R148-02","REQ-422AB9BD980A58441169-R193-01","REQ-422AB9BD980A58441169-R196-01","REQ-422AB9BD980A58441169-R197-01","REQ-422AB9BD980A58441169-R233-01"]
+test_ids: ["TEST-422AB9BD980A58441169-440AC05233","TEST-422AB9BD980A58441169-760654B77B","TEST-422AB9BD980A58441169-02A73CB9E1","TEST-422AB9BD980A58441169-R148-01","TEST-422AB9BD980A58441169-R148-02","TEST-422AB9BD980A58441169-R193-01","TEST-422AB9BD980A58441169-R196-01","TEST-422AB9BD980A58441169-R197-01","TEST-422AB9BD980A58441169-R233-01"]
 referenced_requirement_ids: ["P001","P002","P003","P004","P099"]
 prior_document_sha256: "8816e9d6518786e06fbf661ac05be8048db5cc809d71c5896bc5fe335f312904"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "8f6f2dbb3645e1d5d545519aaae00fe7423f633e0986d67c4cbac7488e1f079d"
-paired_requirement_tests: [{"requirement":"REQ-422AB9BD980A58441169-R148-01","test":"TEST-422AB9BD980A58441169-R148-01","status":"NotRun"},{"requirement":"REQ-422AB9BD980A58441169-R148-02","test":"TEST-422AB9BD980A58441169-R148-02","status":"NotRun"},{"requirement":"REQ-422AB9BD980A58441169-R193-01","test":"TEST-422AB9BD980A58441169-R193-01","status":"NotRun"},{"requirement":"REQ-422AB9BD980A58441169-R196-01","test":"TEST-422AB9BD980A58441169-R196-01","status":"NotRun"},{"requirement":"REQ-422AB9BD980A58441169-R197-01","test":"TEST-422AB9BD980A58441169-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-422AB9BD980A58441169-R148-01","test":"TEST-422AB9BD980A58441169-R148-01","status":"NotRun"},{"requirement":"REQ-422AB9BD980A58441169-R148-02","test":"TEST-422AB9BD980A58441169-R148-02","status":"NotRun"},{"requirement":"REQ-422AB9BD980A58441169-R193-01","test":"TEST-422AB9BD980A58441169-R193-01","status":"NotRun"},{"requirement":"REQ-422AB9BD980A58441169-R196-01","test":"TEST-422AB9BD980A58441169-R196-01","status":"NotRun"},{"requirement":"REQ-422AB9BD980A58441169-R197-01","test":"TEST-422AB9BD980A58441169-R197-01","status":"NotRun"},{"requirement":"REQ-422AB9BD980A58441169-R233-01","test":"TEST-422AB9BD980A58441169-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P001/P002/P004 individually qualified canonical types, codecs and arithmetic."}
 r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"public type/codec and unbounded/disjoint interval sets held."}
 approved_design_scopes: ["VERIFY-NUMERIC_EXTENDED_PROFILES: D4 scoped; runtime NotRun"]
@@ -254,3 +254,10 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R233 actual private candidate implementation boundary
+
+Approved CRAT-LOCAL1 private verification child is implemented at the exact registered existing planned source position and attached only through the selected candidate leaf under cfg(test). Actual local selector compilation resolves the path to this file; ordinary candidate and baseline dependency-info must exclude it. No independent integration target, dependency or runtime caller. Fixtures compare independently enumerated rational Cartesian outputs, embedded/narrowed values, norm, conjugation, zero-divisor and non-real refusal, late cancellation and constrained second-component resource settlement. Actual selected unit and negative graph evidence remains separate from this contract.
+
+REQ-422AB9BD980A58441169-R233-01 / TEST-422AB9BD980A58441169-R233-01 — runtime observation remains separate from this contract.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-419659C2EB885D4FF830"
 title: "Rust contract: crates/samueldb-model/src/spatial/geometry.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 8
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/spatial/geometry.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-419659C2EB885D4FF830-9E73E878F3","REQ-419659C2EB885D4FF830-53D0C7ED15","REQ-419659C2EB885D4FF830-R153-01","REQ-419659C2EB885D4FF830-R153-02","REQ-419659C2EB885D4FF830-R165-01","REQ-419659C2EB885D4FF830-R193-01","REQ-419659C2EB885D4FF830-R195-01","REQ-419659C2EB885D4FF830-R196-01","REQ-419659C2EB885D4FF830-R196-02"]
-test_ids: ["TEST-419659C2EB885D4FF830-2B1D6194EB","TEST-419659C2EB885D4FF830-722E1AEF94","TEST-419659C2EB885D4FF830-616AA0FBA3","TEST-419659C2EB885D4FF830-R153-01","TEST-419659C2EB885D4FF830-R153-02","TEST-419659C2EB885D4FF830-R165-01","TEST-419659C2EB885D4FF830-R193-01","TEST-419659C2EB885D4FF830-R195-01","TEST-419659C2EB885D4FF830-R196-01","TEST-419659C2EB885D4FF830-R196-02"]
+requirement_ids: ["REQ-419659C2EB885D4FF830-9E73E878F3","REQ-419659C2EB885D4FF830-53D0C7ED15","REQ-419659C2EB885D4FF830-R153-01","REQ-419659C2EB885D4FF830-R153-02","REQ-419659C2EB885D4FF830-R165-01","REQ-419659C2EB885D4FF830-R193-01","REQ-419659C2EB885D4FF830-R195-01","REQ-419659C2EB885D4FF830-R196-01","REQ-419659C2EB885D4FF830-R196-02","REQ-419659C2EB885D4FF830-R234-01"]
+test_ids: ["TEST-419659C2EB885D4FF830-2B1D6194EB","TEST-419659C2EB885D4FF830-722E1AEF94","TEST-419659C2EB885D4FF830-616AA0FBA3","TEST-419659C2EB885D4FF830-R153-01","TEST-419659C2EB885D4FF830-R153-02","TEST-419659C2EB885D4FF830-R165-01","TEST-419659C2EB885D4FF830-R193-01","TEST-419659C2EB885D4FF830-R195-01","TEST-419659C2EB885D4FF830-R196-01","TEST-419659C2EB885D4FF830-R196-02","TEST-419659C2EB885D4FF830-R234-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39"]
 prior_document_sha256: "2e8faafba5eeb7f2cabb1aae3e953aa7d196d459d09b69c2f5a4147cf1efac3d"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "ebf5a125ebcbe886a6cf1808df07fd422d6fdd67a30daebb9bdc45e80017d5ba"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-419659C2EB885D4FF830-9E73E878F3","REQ-419659C2EB885D4FF830-53D0C7ED15"],"dependency":["TEST-419659C2EB885D4FF830-616AA0FBA3"],"verification":["TEST-419659C2EB885D4FF830-616AA0FBA3"]}}
-paired_requirement_tests: [{"requirement":"REQ-419659C2EB885D4FF830-R153-01","test":"TEST-419659C2EB885D4FF830-R153-01","status":"NotRun"},{"requirement":"REQ-419659C2EB885D4FF830-R153-02","test":"TEST-419659C2EB885D4FF830-R153-02","status":"NotRun"},{"requirement":"REQ-419659C2EB885D4FF830-R165-01","test":"TEST-419659C2EB885D4FF830-R165-01","status":"NotRun"},{"requirement":"REQ-419659C2EB885D4FF830-R193-01","test":"TEST-419659C2EB885D4FF830-R193-01","status":"NotRun"},{"requirement":"REQ-419659C2EB885D4FF830-R195-01","test":"TEST-419659C2EB885D4FF830-R195-01","status":"NotRun"},{"requirement":"REQ-419659C2EB885D4FF830-R196-01","test":"TEST-419659C2EB885D4FF830-R196-01","status":"NotRun"},{"requirement":"REQ-419659C2EB885D4FF830-R196-02","test":"TEST-419659C2EB885D4FF830-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-419659C2EB885D4FF830-R153-01","test":"TEST-419659C2EB885D4FF830-R153-01","status":"NotRun"},{"requirement":"REQ-419659C2EB885D4FF830-R153-02","test":"TEST-419659C2EB885D4FF830-R153-02","status":"NotRun"},{"requirement":"REQ-419659C2EB885D4FF830-R165-01","test":"TEST-419659C2EB885D4FF830-R165-01","status":"NotRun"},{"requirement":"REQ-419659C2EB885D4FF830-R193-01","test":"TEST-419659C2EB885D4FF830-R193-01","status":"NotRun"},{"requirement":"REQ-419659C2EB885D4FF830-R195-01","test":"TEST-419659C2EB885D4FF830-R195-01","status":"NotRun"},{"requirement":"REQ-419659C2EB885D4FF830-R196-01","test":"TEST-419659C2EB885D4FF830-R196-01","status":"NotRun"},{"requirement":"REQ-419659C2EB885D4FF830-R196-02","test":"TEST-419659C2EB885D4FF830-R196-02","status":"NotRun"},{"requirement":"REQ-419659C2EB885D4FF830-R234-01","test":"TEST-419659C2EB885D4FF830-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"SP1 descriptor and exact planar geometry profile"}
 r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature."}
 r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
@@ -317,3 +317,25 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R234 isolated pure Model source candidate
+
+**REQ-419659C2EB885D4FF830-R234-01.** Strict valid lower<upper on both rectangle axes; exact Types comparator, inclusive intersection and containment with independent cancellation and no inferred false from invalid input. Resource custody stays original through existing Core reexports; no direct Numeric/Resource, live provider, public data release or new default feature. Candidate root/manifest changes are isolated verification evidence, not active source handoff. Earlier scope exclusions remain unchanged.
+
+**TEST-419659C2EB885D4FF830-R234-01 (NotRun in documentary register; separate actual external host fixture evidence).** Actual tangent rectangles intersect, not contained; point boundary contained; outside false; degenerate rectangle invalid. External host supplies exact owner Resource and typed value constructors without adding Model dev/normal dependency. Private unit child attachment remains separately held where its owner fixture cannot be supplied within the selected unchanged graph.
+
+
+## Revision 237 — exact selected native implementation handoff
+
+Validate exact complete supplied shapes before matching; owner closed pair intersection for point-point, point-rectangle in either orientation, and rectangle-rectangle. No direct Query arithmetic duplication or provider.
+
+**REQ-R237-CRATES-SAMUELDB-MODEL-SRC-SPATIAL-GEOMETRY-RS-01.** Preserve the scoped owner obligation above, fail closed on mismatched supplied identity or graph, and do not promote fixture evidence to live authority.
+
+**TEST-R237-CRATES-SAMUELDB-MODEL-SRC-SPATIAL-GEOMETRY-RS-01 (NotRun pending independent release qualification).** Validate exact selected graph and real local scoped fixture output; verify incompatible selection or input refuses without authoritative result. Actual selected native execution evidence is tracked separately from design status.
+
+
+## Revision 237 — approved fixture-only graph correction
+
+Attach exactly existing tests/integration/temporal_and_spatial_profiles.rs only as private cfg(test) child under model-sp1-box-pure + explicit model-fixture-verification; ordinary graph and public exports unchanged.
+
+The explicit owner-approved verification graph is separate from ordinary and default selections. Local execution evidence remains separate from release qualification (NotRun). No live authority, unsupported scope or new production capability.

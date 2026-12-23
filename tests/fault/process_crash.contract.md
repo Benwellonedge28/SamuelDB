@@ -302,3 +302,44 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 238 — Actual process interruption candidate
+
+Select `d1c-process-crash-verify` independently and only as the declared process_crash integration target. Its one private test-only fixture attachment is the existing registered `../integration/crash_recovery.rs` helper. The helper's separately selected recovery tests are absent; process/recovery selector union is refused. No ordinary runtime source, new owner edge or provider authority is introduced. The child entry is explicitly ignored in ordinary test enumeration and invoked only by the parent with the exact private fixture path and named cut.
+
+The parent provisions three independently isolated disposable fixture parents. A child using the existing actual private Core/Native/WAL coordinator reaches the named boundary before reserve, after checked original reserve barrier, or after checked private terminal commit before public reply. It marks that boundary and waits. The parent kills the still-live child, requires actual signal 9, rereads exact original selected bytes independently, compares frozen Store.meta/CURRENT.A/manifest and verifies exact typed allocation and terminal history twice. H1/F0/E0 means no reservation submitted; H2/F0/E0 confirms the precise original ID2 burned with unknown disposition; H2/F1/E1 confirms one private exact typed commit and no duplicate effect. No branch publishes or guesses a public original-operation receipt.
+
+Actual process readback uses independently read original file bytes and exact selected history checks because the Platform fixture root cannot currently be safely reconstructed across separate process lifetimes as an inspection-only owner. This is process-death and structural read-only recovery evidence only, not actual cross-process Native fence re-adoption, ordinary writer qualification, new operation permission or physical power-loss durability.
+
+**REQ-5DC56B71087C481E97C8-R238-01.** Parent MUST observe actual termination and exact original selected bytes at the three explicitly implemented interruption boundaries, with no fabricated terminal receipt or power-loss claim.
+
+**TEST-5DC56B71087C481E97C8-R238-01 (NotRun in contract; actual execution evidence recorded separately).** Require a real child killed after each independently named reachable owner boundary; validate signal, unchanged selected bytes, original identity and history twice, no duplicate committed effect. Verify private child entry is excluded from normal execution and only the parent explicitly schedules it.
+
+Remaining gate: two additional original Doc91 schedules (during partial submission and after readable reserve but lost barrier) require an independently reviewed real owner interruption hook; the separate disposable byte-truncation controls are not those schedules. Fresh cross-process Native inspection-only root reconstruction, actual public resolution and receipt, continued writer fencing and physical power-loss qualification remain held.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.
+
+
+## Revision 239 — All five actual process interruption boundaries executed by selected controller
+
+The exact controller now observes five independently provisioned original child invocations: before reserve; during an original Platform write loop after 80 of 163 required reservation bytes; full 163 readable original bytes with file sync not yet invoked; checked reserve barrier; checked terminal barrier before public reply. Partial and lost-barrier children park inside their original provider invocation, and the parent verifies actual SIGKILL then independently rereads exact selected namespace bytes and compares expected original bytes/history twice. Partial is torn/incomplete and cannot certify H1/H2, abort, ID reuse or current authority. For full readable prebarrier, structural history is ID2 unknown but prior barrier/burn acknowledgement remains unproved. Callback-return controls must leave original uncertain, no adopted root and no catalog/terminal result. This completes the local five-schedule process controller but NOT fresh cross-process Native re-adoption, true media/power-loss evidence, public receipt/resolve or writable recovery.
+
+**REQ-5DC56B71087C481E97C8-R239-01.** Preserve the stated isolated original process verification boundaries and refuse unqualified runtime or receipt promotion.
+
+**TEST-5DC56B71087C481E97C8-R239-01 (NotRun in contract; actual local verification recorded separately).** Run all five actual child process schedules and assert signal 9 plus exact independent readback; actual partial bytes and missing barrier cannot qualify an ordinary result, full fixture history checked twice, original callback-return failure fences root and retained custody. Keep one ignored child entry invoked explicitly by controller only.
+
+### Integrated regression correction
+
+The five subprocess schedules and same-process callback-return checks MUST share a test-only parent-process gate. The integrated default-thread test run observed advisory-lock Busy during initial acquisition while another test was spawning a child. Serialize only these independent fixture operations to prevent transient fork inheritance of an open lock description before exec; never retry, ignore or weaken an actual Native lock refusal. The ignored child entry does not acquire this parent gate. Subsequent evidence must include repeated normal-thread selected Cargo test runs. No production lock behavior or authority changes.
+
+
+## Revision 240 — Actual cross-process original shared-lock read-only observation
+
+All five actual SIGKILL schedules now acquire an independent descriptor-backed read-only capture of the exclusive disposable namespace while the original live child writer still holds the anchor. Record exact member identities/absence before killing the still-live original child, require Busy before termination, verify actual signal 9, acquire shared lock on captured anchor only after death, and reject late capture with no live original. Verify shared lock excludes a competing exclusive lock probe until all retained observations are released. Actual Native genesis-only readback checks independently known expected Store.meta/CURRENT/man/active bytes and owner structural history twice. Partial submission remains incomplete and no current H1/H2 inferred; readable no-barrier remains structural ID2 unknown, not a durable acknowledgment. Actual disposable negative cases: replaced anchor and root, byte-identical member replacement before first read, newly present formerly absent CURRENT.B, hardlink, wrong expected Store.meta and same-inode changed active content after capture/read. No synchronized readback, MediaTuple, provider-qualified re-open or writer admission. General post-crash current authority, ordinary public resolution, durable receipt, cross-process writable adoption, actual power-loss/unsupported media remain held. The parent exclusively owns and cleans its private fixture; temporary bytes are charged and independent accounting ends with zero held.
+
+**REQ-5DC56B71087C481E97C8-R240-01.** Preserve the stated exact non-adopting selected read-only fixture boundary, refuse unqualified identity/content changes and confer no production provider or writable authority.
+
+**TEST-5DC56B71087C481E97C8-R240-01 (NotRun in contract; actual local evidence recorded separately).** Run the five actual process cuts plus callback-return and all seven retained identity/content negatives; verify before-death Busy, after-death shared-lock exclusion and release, exact bytes/history and zero independent held charge, ordinary recovery tests unchanged.

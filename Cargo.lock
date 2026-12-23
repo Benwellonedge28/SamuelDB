@@ -9,6 +9,50 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b61a6ec7f387e73e3960874e627d5fdd75ad60427c3216a6d044bab717751775"
 
 [[package]]
+name = "samueldb-adaptive"
+version = "0.1.0"
+dependencies = [
+ "samueldb-error",
+ "samueldb-resource",
+]
+
+[[package]]
+name = "samueldb-admin"
+version = "0.1.0"
+
+[[package]]
+name = "samueldb-archive-format"
+version = "0.1.0"
+dependencies = [
+ "samueldb-encoding",
+ "samueldb-error",
+ "samueldb-resource",
+]
+
+[[package]]
+name = "samueldb-archive-verify"
+version = "0.1.0"
+dependencies = [
+ "compute-sha256",
+ "samueldb-error",
+ "samueldb-resource",
+]
+
+[[package]]
+name = "samueldb-backup"
+version = "0.1.0"
+dependencies = [
+ "samueldb-checkpoint",
+ "samueldb-core",
+ "samueldb-error",
+ "samueldb-recovery",
+ "samueldb-resource",
+ "samueldb-security",
+ "samueldb-storage-api",
+ "samueldb-wal",
+]
+
+[[package]]
 name = "samueldb-catalog"
 version = "0.1.0"
 dependencies = [
@@ -16,6 +60,14 @@ dependencies = [
  "samueldb-error",
  "samueldb-schema",
  "samueldb-types",
+]
+
+[[package]]
+name = "samueldb-cdc"
+version = "0.1.0"
+dependencies = [
+ "samueldb-error",
+ "samueldb-resource",
 ]
 
 [[package]]
@@ -32,11 +84,56 @@ dependencies = [
 ]
 
 [[package]]
+name = "samueldb-cli"
+version = "0.1.0"
+
+[[package]]
+name = "samueldb-client"
+version = "0.1.0"
+dependencies = [
+ "samueldb-error",
+ "samueldb-resource",
+]
+
+[[package]]
+name = "samueldb-cluster"
+version = "0.1.0"
+dependencies = [
+ "samueldb-error",
+ "samueldb-resource",
+]
+
+[[package]]
+name = "samueldb-composition"
+version = "0.1.0"
+dependencies = [
+ "samueldb-core",
+ "samueldb-error",
+ "samueldb-platform",
+ "samueldb-registry",
+ "samueldb-resource",
+ "samueldb-security",
+ "samueldb-storage-api",
+]
+
+[[package]]
+name = "samueldb-config"
+version = "0.1.0"
+
+[[package]]
 name = "samueldb-core"
 version = "0.1.0"
 dependencies = [
  "samueldb-error",
  "samueldb-registry",
+ "samueldb-resource",
+]
+
+[[package]]
+name = "samueldb-distributed"
+version = "0.1.0"
+dependencies = [
+ "samueldb-error",
  "samueldb-resource",
 ]
 
@@ -57,9 +154,53 @@ name = "samueldb-error"
 version = "0.1.0"
 
 [[package]]
+name = "samueldb-example-arbitrary-precision"
+version = "0.1.0"
+dependencies = [
+ "samueldb-error",
+ "samueldb-numeric",
+ "samueldb-resource",
+]
+
+[[package]]
+name = "samueldb-example-backup-restore"
+version = "0.1.0"
+dependencies = [
+ "samueldb-backup",
+ "samueldb-error",
+ "samueldb-resource",
+ "samueldb-storage-api",
+ "samueldb-transaction",
+ "samueldb-wal",
+]
+
+[[package]]
+name = "samueldb-example-distributed"
+version = "0.1.0"
+dependencies = [
+ "samueldb-distributed",
+ "samueldb-resource",
+]
+
+[[package]]
+name = "samueldb-example-document"
+version = "0.1.0"
+dependencies = [
+ "samueldb-core",
+ "samueldb-error",
+ "samueldb-numeric",
+ "samueldb-registry",
+ "samueldb-resource",
+ "samueldb-types",
+]
+
+[[package]]
 name = "samueldb-example-embedded"
 version = "0.1.0"
 dependencies = [
+ "samueldb-catalog",
+ "samueldb-checkpoint",
+ "samueldb-composition",
  "samueldb-core",
  "samueldb-encoding",
  "samueldb-error",
@@ -67,6 +208,7 @@ dependencies = [
  "samueldb-numeric",
  "samueldb-platform",
  "samueldb-query",
+ "samueldb-recovery",
  "samueldb-registry",
  "samueldb-resource",
  "samueldb-schema",
@@ -74,13 +216,165 @@ dependencies = [
  "samueldb-security",
  "samueldb-storage-api",
  "samueldb-storage-memory",
+ "samueldb-storage-native",
  "samueldb-testkit",
+ "samueldb-transaction",
+ "samueldb-types",
+ "samueldb-wal",
+]
+
+[[package]]
+name = "samueldb-example-graph"
+version = "0.1.0"
+dependencies = [
+ "samueldb-error",
+ "samueldb-model",
+ "samueldb-resource",
+]
+
+[[package]]
+name = "samueldb-example-relational"
+version = "0.1.0"
+dependencies = [
+ "samueldb-core",
+ "samueldb-error",
+ "samueldb-model",
+ "samueldb-numeric",
+ "samueldb-platform",
+ "samueldb-registry",
+ "samueldb-resource",
+ "samueldb-schema",
+ "samueldb-security",
+ "samueldb-storage-api",
+ "samueldb-storage-memory",
  "samueldb-transaction",
  "samueldb-types",
 ]
 
 [[package]]
+name = "samueldb-example-transactions"
+version = "0.1.0"
+dependencies = [
+ "samueldb-core",
+ "samueldb-error",
+ "samueldb-model",
+ "samueldb-numeric",
+ "samueldb-platform",
+ "samueldb-registry",
+ "samueldb-resource",
+ "samueldb-schema",
+ "samueldb-security",
+ "samueldb-storage-api",
+ "samueldb-storage-memory",
+ "samueldb-transaction",
+ "samueldb-types",
+]
+
+[[package]]
+name = "samueldb-example-vector"
+version = "0.1.0"
+dependencies = [
+ "samueldb-core",
+ "samueldb-error",
+ "samueldb-model",
+ "samueldb-numeric",
+ "samueldb-registry",
+ "samueldb-resource",
+ "samueldb-types",
+]
+
+[[package]]
+name = "samueldb-extension-api"
+version = "0.1.0"
+
+[[package]]
+name = "samueldb-governance"
+version = "0.1.0"
+
+[[package]]
+name = "samueldb-index-api"
+version = "0.1.0"
+dependencies = [
+ "samueldb-core",
+ "samueldb-error",
+ "samueldb-resource",
+ "samueldb-types",
+]
+
+[[package]]
+name = "samueldb-index-btree"
+version = "0.1.0"
+dependencies = [
+ "samueldb-core",
+ "samueldb-encoding",
+ "samueldb-error",
+ "samueldb-index-api",
+ "samueldb-platform",
+ "samueldb-registry",
+ "samueldb-resource",
+ "samueldb-types",
+]
+
+[[package]]
+name = "samueldb-index-hash"
+version = "0.1.0"
+dependencies = [
+ "samueldb-encoding",
+ "samueldb-error",
+ "samueldb-index-api",
+ "samueldb-resource",
+ "samueldb-types",
+]
+
+[[package]]
+name = "samueldb-index-inverted"
+version = "0.1.0"
+dependencies = [
+ "samueldb-error",
+ "samueldb-index-api",
+ "samueldb-resource",
+ "samueldb-types",
+]
+
+[[package]]
+name = "samueldb-index-spatial"
+version = "0.1.0"
+dependencies = [
+ "samueldb-error",
+ "samueldb-index-api",
+ "samueldb-numeric",
+ "samueldb-resource",
+ "samueldb-types",
+]
+
+[[package]]
+name = "samueldb-index-vector"
+version = "0.1.0"
+dependencies = [
+ "samueldb-error",
+ "samueldb-index-api",
+ "samueldb-numeric",
+ "samueldb-resource",
+ "samueldb-types",
+]
+
+[[package]]
+name = "samueldb-ingestion"
+version = "0.1.0"
+dependencies = [
+ "samueldb-error",
+ "samueldb-resource",
+]
+
+[[package]]
 name = "samueldb-language-api"
+version = "0.1.0"
+dependencies = [
+ "samueldb-error",
+]
+
+[[package]]
+name = "samueldb-migration"
 version = "0.1.0"
 dependencies = [
  "samueldb-error",
@@ -93,6 +387,9 @@ dependencies = [
  "samueldb-catalog",
  "samueldb-core",
  "samueldb-error",
+ "samueldb-numeric",
+ "samueldb-registry",
+ "samueldb-resource",
  "samueldb-schema",
  "samueldb-types",
 ]
@@ -116,9 +413,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "samueldb-observability"
+version = "0.1.0"
+
+[[package]]
 name = "samueldb-platform"
 version = "0.1.0"
 dependencies = [
+ "samueldb-error",
+ "samueldb-resource",
+]
+
+[[package]]
+name = "samueldb-protocol"
+version = "0.1.0"
+dependencies = [
+ "samueldb-encoding",
  "samueldb-error",
  "samueldb-resource",
 ]
@@ -152,12 +462,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "samueldb-reference-fuzz"
+version = "0.1.0"
+dependencies = [
+ "samueldb-core",
+ "samueldb-encoding",
+ "samueldb-error",
+ "samueldb-language-api",
+ "samueldb-numeric",
+ "samueldb-protocol",
+ "samueldb-registry",
+ "samueldb-resource",
+ "samueldb-sdl",
+ "samueldb-types",
+]
+
+[[package]]
 name = "samueldb-registry"
 version = "0.1.0"
 dependencies = [
  "samueldb-error",
  "samueldb-resource",
 ]
+
+[[package]]
+name = "samueldb-replication"
+version = "0.1.0"
 
 [[package]]
 name = "samueldb-resource"
@@ -172,6 +502,25 @@ version = "0.1.0"
 dependencies = [
  "samueldb-core",
  "samueldb-error",
+ "samueldb-types",
+]
+
+[[package]]
+name = "samueldb-sdk-rust"
+version = "0.1.0"
+dependencies = [
+ "samueldb-core",
+ "samueldb-error",
+ "samueldb-model",
+ "samueldb-numeric",
+ "samueldb-platform",
+ "samueldb-registry",
+ "samueldb-resource",
+ "samueldb-schema",
+ "samueldb-security",
+ "samueldb-storage-api",
+ "samueldb-storage-memory",
+ "samueldb-transaction",
  "samueldb-types",
 ]
 
@@ -196,11 +545,63 @@ dependencies = [
 ]
 
 [[package]]
+name = "samueldb-server"
+version = "0.1.0"
+dependencies = [
+ "samueldb-core",
+ "samueldb-error",
+]
+
+[[package]]
+name = "samueldb-server-app"
+version = "0.1.0"
+dependencies = [
+ "samueldb-core",
+ "samueldb-error",
+ "samueldb-model",
+ "samueldb-numeric",
+ "samueldb-platform",
+ "samueldb-registry",
+ "samueldb-resource",
+ "samueldb-schema",
+ "samueldb-security",
+ "samueldb-server",
+ "samueldb-storage-api",
+ "samueldb-storage-memory",
+ "samueldb-transaction",
+ "samueldb-types",
+]
+
+[[package]]
 name = "samueldb-storage-api"
 version = "0.1.0"
 dependencies = [
  "samueldb-core",
  "samueldb-encoding",
+ "samueldb-error",
+ "samueldb-resource",
+]
+
+[[package]]
+name = "samueldb-storage-btree"
+version = "0.1.0"
+dependencies = [
+ "samueldb-error",
+ "samueldb-resource",
+]
+
+[[package]]
+name = "samueldb-storage-columnar"
+version = "0.1.0"
+dependencies = [
+ "samueldb-error",
+ "samueldb-resource",
+]
+
+[[package]]
+name = "samueldb-storage-lsm"
+version = "0.1.0"
+dependencies = [
  "samueldb-error",
  "samueldb-resource",
 ]
@@ -224,6 +625,22 @@ dependencies = [
  "samueldb-platform",
  "samueldb-resource",
  "samueldb-storage-api",
+]
+
+[[package]]
+name = "samueldb-stream"
+version = "0.1.0"
+dependencies = [
+ "samueldb-error",
+ "samueldb-resource",
+]
+
+[[package]]
+name = "samueldb-sync"
+version = "0.1.0"
+dependencies = [
+ "samueldb-error",
+ "samueldb-resource",
 ]
 
 [[package]]

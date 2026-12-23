@@ -3,8 +3,8 @@ document_id: "SDB-DOC-DDB54EB619CB2D44DDDD"
 title: "Rust contract: crates/samueldb-encoding/src/composite_encoding.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/composite_encoding.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-DDB54EB619CB2D44DDDD-813FFB0E44","REQ-DDB54EB619CB2D44DDDD-6D2BA34116","REQ-DDB54EB619CB2D44DDDD-R148-01","REQ-DDB54EB619CB2D44DDDD-R148-02","REQ-DDB54EB619CB2D44DDDD-R155-01","REQ-DDB54EB619CB2D44DDDD-R158-01","REQ-DDB54EB619CB2D44DDDD-R160-01","REQ-DDB54EB619CB2D44DDDD-R196-01"]
-test_ids: ["TEST-DDB54EB619CB2D44DDDD-A2E94225D0","TEST-DDB54EB619CB2D44DDDD-BD8C88C062","TEST-DDB54EB619CB2D44DDDD-3C46EDE415","TEST-DDB54EB619CB2D44DDDD-R148-01","TEST-DDB54EB619CB2D44DDDD-R148-02","TEST-DDB54EB619CB2D44DDDD-R155-01","TEST-DDB54EB619CB2D44DDDD-R158-01","TEST-DDB54EB619CB2D44DDDD-R160-01","TEST-DDB54EB619CB2D44DDDD-R196-01"]
+requirement_ids: ["REQ-DDB54EB619CB2D44DDDD-813FFB0E44","REQ-DDB54EB619CB2D44DDDD-6D2BA34116","REQ-DDB54EB619CB2D44DDDD-R148-01","REQ-DDB54EB619CB2D44DDDD-R148-02","REQ-DDB54EB619CB2D44DDDD-R155-01","REQ-DDB54EB619CB2D44DDDD-R158-01","REQ-DDB54EB619CB2D44DDDD-R160-01","REQ-DDB54EB619CB2D44DDDD-R196-01","REQ-DDB54EB619CB2D44DDDD-R235-01"]
+test_ids: ["TEST-DDB54EB619CB2D44DDDD-A2E94225D0","TEST-DDB54EB619CB2D44DDDD-BD8C88C062","TEST-DDB54EB619CB2D44DDDD-3C46EDE415","TEST-DDB54EB619CB2D44DDDD-R148-01","TEST-DDB54EB619CB2D44DDDD-R148-02","TEST-DDB54EB619CB2D44DDDD-R155-01","TEST-DDB54EB619CB2D44DDDD-R158-01","TEST-DDB54EB619CB2D44DDDD-R160-01","TEST-DDB54EB619CB2D44DDDD-R196-01","TEST-DDB54EB619CB2D44DDDD-R235-01"]
 referenced_requirement_ids: ["F08","F09","F61","F64"]
 prior_document_sha256: "9f12a0b0839165bff48cdcb684c50c037aec182cf3748c1bdcfbcb5fc4b78709"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "1dca0e8308f2e6d826f940855b5aab3662bdc983d35b425bfad3593f005661b0"
-paired_requirement_tests: [{"requirement":"REQ-DDB54EB619CB2D44DDDD-R148-01","test":"TEST-DDB54EB619CB2D44DDDD-R148-01","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R148-02","test":"TEST-DDB54EB619CB2D44DDDD-R148-02","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R155-01","test":"TEST-DDB54EB619CB2D44DDDD-R155-01","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R158-01","test":"TEST-DDB54EB619CB2D44DDDD-R158-01","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R160-01","test":"TEST-DDB54EB619CB2D44DDDD-R160-01","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R196-01","test":"TEST-DDB54EB619CB2D44DDDD-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DDB54EB619CB2D44DDDD-R148-01","test":"TEST-DDB54EB619CB2D44DDDD-R148-01","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R148-02","test":"TEST-DDB54EB619CB2D44DDDD-R148-02","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R155-01","test":"TEST-DDB54EB619CB2D44DDDD-R155-01","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R158-01","test":"TEST-DDB54EB619CB2D44DDDD-R158-01","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R160-01","test":"TEST-DDB54EB619CB2D44DDDD-R160-01","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R196-01","test":"TEST-DDB54EB619CB2D44DDDD-R196-01","status":"NotRun"},{"requirement":"REQ-DDB54EB619CB2D44DDDD-R235-01","test":"TEST-DDB54EB619CB2D44DDDD-R235-01","status":"NotRun"}]
 r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 ---
 
@@ -275,3 +275,10 @@ Controlling design references: [encoding.md](../../../docs/implementation/crates
 **Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R235 actual selected local owner integration
+
+Selected MetadataMapView validates ordered unique raw-UTF8 key/value pairs, exact enclosing frame, only UInt(u32), UTF8 Text and homogeneous shallow primitive sequence; no additional arbitrary nesting. Iterators are private-state original-borrow cursors, charge each pass and current complete remaining input extent, preserve positions on failure and expose no unchecked construction. Empty sequence has no inferred kind. Invalid/unsupported tags refuse; Protocol owns required field, version, list and semantic admission.
+
+REQ-DDB54EB619CB2D44DDDD-R235-01 / TEST-DDB54EB619CB2D44DDDD-R235-01 — runtime observation remains separate from this contract.

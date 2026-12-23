@@ -852,15 +852,47 @@ pub enum MixedOutcome<'b> {
 pub struct MixedOperation<'b> {
     tx: [u8; 16],
     key: OperationKey<'b>,
+    #[cfg(feature = "archive-typed-fixture")]
+    window: u64,
+    #[cfg(feature = "archive-typed-fixture")]
+    original_digest: [u8; 32],
+    #[cfg(feature = "archive-typed-fixture")]
+    origin: WalCoordinate,
     object: Option<[u8; 16]>,
     outcome: MixedOutcome<'b>,
+    terminal: Option<WalCoordinate>,
+    row_start: usize,
+    row_end: usize,
 }
 impl<'b> MixedOperation<'b> {
+    #[cfg(feature = "archive-typed-fixture")]
+    pub fn tx(&self) -> [u8; 16] {
+        self.tx
+    }
+    #[cfg(feature = "archive-typed-fixture")]
+    pub fn original_key(&self) -> OperationKey<'b> {
+        self.key
+    }
+    #[cfg(feature = "archive-typed-fixture")]
+    pub fn original_digest(&self) -> [u8; 32] {
+        self.original_digest
+    }
+    #[cfg(feature = "archive-typed-fixture")]
+    pub fn window(&self) -> u64 {
+        self.window
+    }
+    #[cfg(feature = "archive-typed-fixture")]
+    pub fn origin(&self) -> WalCoordinate {
+        self.origin
+    }
     pub fn object(&self) -> Option<[u8; 16]> {
         self.object
     }
     pub fn outcome(&self) -> MixedOutcome<'b> {
         self.outcome
+    }
+    pub fn terminal(&self) -> Option<WalCoordinate> {
+        self.terminal
     }
     pub fn is_create(&self) -> bool {
         self.object.is_some()
@@ -874,6 +906,53 @@ pub struct HistoricalRow<'b> {
     pub position: u64,
     pub value: Option<&'b [u8]>,
 }
+/// Original checked committed descriptor at a historical data cut.
+#[derive(Clone, Copy)]
+pub struct HistoricalDescriptor<'b> {
+    pub object: [u8; 16],
+    pub created_at: u64,
+    pub epoch: u64,
+    pub terminal: WalCoordinate,
+    pub bytes: &'b [u8],
+}
+/// Complete present catalog descriptors at the selected data cut, in original
+/// monotonic object-creation order. No installed catalog or query authority.
+pub struct HistoricalCatalog<'b, 'a> {
+    rows: samueldb_resource::ChargedBuffer<'a, Vec<HistoricalDescriptor<'b>>>,
+    epoch: u64,
+}
+impl<'b, 'a> HistoricalCatalog<'b, 'a> {
+    pub fn descriptors(&self) -> &[HistoricalDescriptor<'b>] {
+        self.rows.as_slice()
+    }
+    pub fn epoch(&self) -> u64 {
+        self.epoch
+    }
+    pub fn release_checked(self) -> Result<()> {
+        self.rows.release_checked()
+    }
+}
+/// Live-only complete historical members in canonical physical key-byte order.
+/// This is deliberately not a logically ordered typed query range.
+pub struct HistoricalInventory<'b, 'a> {
+    descriptor: HistoricalDescriptor<'b>,
+    frontier: u64,
+    rows: samueldb_resource::ChargedBuffer<'a, Vec<HistoricalRow<'b>>>,
+}
+impl<'b, 'a> HistoricalInventory<'b, 'a> {
+    pub fn descriptor(&self) -> HistoricalDescriptor<'b> {
+        self.descriptor
+    }
+    pub fn frontier(&self) -> u64 {
+        self.frontier
+    }
+    pub fn members(&self) -> &[HistoricalRow<'b>] {
+        self.rows.as_slice()
+    }
+    pub fn release_checked(self) -> Result<()> {
+        self.rows.release_checked()
+    }
+}
 pub struct SelectedMixedHistory<'b, 'a> {
     operations: samueldb_resource::ChargedBuffer<'a, Vec<MixedOperation<'b>>>,
     rows: samueldb_resource::ChargedBuffer<'a, Vec<HistoricalRow<'b>>>,
@@ -883,11 +962,279 @@ pub struct SelectedMixedHistory<'b, 'a> {
     physical: Option<WalCoordinate>,
 }
 impl<'b, 'a> SelectedMixedHistory<'b, 'a> {
+    #[cfg(feature = "archive-typed-fixture")]
+    pub fn same_ledger(&self, g: &RequestGrant<'a>) -> bool {
+        self.operations.same_ledger(g) && self.rows.same_ledger(g)
+    }
     pub fn operations(&self) -> &[MixedOperation<'b>] {
         self.operations.as_slice()
     }
     pub fn rows(&self) -> &[HistoricalRow<'b>] {
         self.rows.as_slice()
+    }
+    /// Whole selected row batch at the operation's exact terminal; no
+    /// intermediate mutation state is exposed. Non-row outcomes own no rows.
+    pub fn rows_for_operation(&self, index: usize) -> Option<&[HistoricalRow<'b>]> {
+        let op = self.operations.as_slice().get(index)?;
+        self.rows.as_slice().get(op.row_start..op.row_end)
+    }
+    /// Select the descriptor only from earlier committed create history.
+    /// This profile has immutable create-only catalog descriptors; no
+    /// schema rewrite, drop, current-catalog substitution or retention inference.
+    pub fn descriptor_at(
+        &self,
+        object: [u8; 16],
+        frontier: u64,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<Option<HistoricalDescriptor<'b>>> {
+        if !self.operations.same_ledger(g)
+            || !self.rows.same_ledger(g)
+            || frontier > self.frontier
+            || u128::from_be_bytes(object) < 2
+        {
+            return Err(invalid());
+        }
+        let mut found = None;
+        for op in self.operations.as_slice() {
+            step(g, c, 1)?;
+            if op.object == Some(object) {
+                if let MixedOutcome::Created {
+                    position,
+                    descriptor,
+                } = op.outcome
+                {
+                    if position <= frontier {
+                        if found.is_some() {
+                            return Err(invalid());
+                        }
+                        let view = samueldb_storage_api::decode_d1c_descriptor(descriptor, g, c)?;
+                        found = Some(HistoricalDescriptor {
+                            object,
+                            created_at: position,
+                            epoch: view.epoch(),
+                            terminal: op.terminal.ok_or_else(invalid)?,
+                            bytes: descriptor,
+                        });
+                    }
+                }
+            }
+        }
+        step(g, c, 0)?;
+        Ok(found)
+    }
+    /// Complete immutable catalog prefix with independent epoch check.
+    pub fn catalog_at(
+        &self,
+        frontier: u64,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<HistoricalCatalog<'b, 'a>> {
+        if !self.operations.same_ledger(g) || !self.rows.same_ledger(g) || frontier > self.frontier
+        {
+            return Err(invalid());
+        }
+        let mut rows = g.try_retained_vector(n64(self.operations.as_slice().len())?)?;
+        let result = (|| {
+            let mut epoch = 0u64;
+            for op in self.operations.as_slice() {
+                step(g, c, 1)?;
+                if let (
+                    Some(object),
+                    MixedOutcome::Created {
+                        position,
+                        descriptor,
+                    },
+                ) = (op.object, op.outcome)
+                {
+                    if position > frontier {
+                        continue;
+                    }
+                    epoch = epoch.checked_add(1).ok_or_else(invalid)?;
+                    let view = samueldb_storage_api::decode_d1c_descriptor(descriptor, g, c)?;
+                    if view.epoch() != epoch {
+                        return Err(invalid());
+                    }
+                    crate::push(
+                        &mut rows,
+                        HistoricalDescriptor {
+                            object,
+                            created_at: position,
+                            epoch,
+                            terminal: op.terminal.ok_or_else(invalid)?,
+                            bytes: descriptor,
+                        },
+                    )?;
+                }
+            }
+            step(g, c, 0)?;
+            Ok(epoch)
+        })();
+        match result {
+            Ok(epoch) => Ok(HistoricalCatalog { rows, epoch }),
+            Err(e) => {
+                rows.release_checked()?;
+                Err(e)
+            }
+        }
+    }
+    /// Match one exact historical descriptor name as stored, without
+    /// normalization, fallback, or inspection of future names.
+    pub fn descriptor_named_at(
+        &self,
+        name: &str,
+        frontier: u64,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<Option<HistoricalDescriptor<'b>>> {
+        if name.is_empty() {
+            return Err(invalid());
+        }
+        g.check_input_bytes(n64(name.len())?)?;
+        let catalog = self.catalog_at(frontier, g, c)?;
+        let result = (|| {
+            let mut found = None;
+            for descriptor in catalog.descriptors() {
+                step(g, c, 1)?;
+                let view = samueldb_storage_api::decode_d1c_descriptor(descriptor.bytes, g, c)?;
+                step(
+                    g,
+                    c,
+                    n64(name.len())?
+                        .checked_add(n64(view.name().len())?)
+                        .ok_or_else(invalid)?,
+                )?;
+                if view.name() == name && found.replace(*descriptor).is_some() {
+                    return Err(invalid());
+                }
+            }
+            step(g, c, 0)?;
+            Ok(found)
+        })();
+        catalog.release_checked()?;
+        result
+    }
+    /// Complete latest live version inventory. Tombstones hide earlier values;
+    /// future versions do not affect visible membership. Output only inert
+    /// borrowed bytes under the same charged grant, physically sorted.
+    pub fn live_inventory_at(
+        &self,
+        object: [u8; 16],
+        frontier: u64,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<Option<HistoricalInventory<'b, 'a>>> {
+        let Some(descriptor) = self.descriptor_at(object, frontier, g, c)? else {
+            return Ok(None);
+        };
+        let view = samueldb_storage_api::decode_d1c_descriptor(descriptor.bytes, g, c)?;
+        let history = self.rows.as_slice();
+        let mut rows = g.try_retained_vector(n64(history.len())?)?;
+        let result = (|| {
+            for (i, row) in history.iter().enumerate() {
+                step(g, c, 1)?;
+                if row.object != object || row.position > frontier || row.value.is_none() {
+                    continue;
+                }
+                let mut latest = true;
+                let next = i.checked_add(1).ok_or_else(invalid)?;
+                for later in history.get(next..).ok_or_else(invalid)? {
+                    step(g, c, 1)?;
+                    if later.object == object && later.position <= frontier {
+                        step(
+                            g,
+                            c,
+                            n64(later.key.len())?
+                                .checked_add(n64(row.key.len())?)
+                                .ok_or_else(invalid)?,
+                        )?;
+                        if later.key == row.key {
+                            latest = false;
+                            break;
+                        }
+                    }
+                }
+                if !latest {
+                    continue;
+                }
+                samueldb_storage_api::validate_d1c_record(
+                    &view,
+                    row.key,
+                    row.value.ok_or_else(invalid)?,
+                    g,
+                    c,
+                )?;
+                crate::push(&mut rows, *row)?;
+                let mut at = rows.as_slice().len().checked_sub(1).ok_or_else(invalid)?;
+                while at > 0 {
+                    let previous = at - 1;
+                    let prior = rows.as_slice()[previous].key;
+                    let key = rows.as_slice()[at].key;
+                    step(
+                        g,
+                        c,
+                        n64(prior.len())?
+                            .checked_add(n64(key.len())?)
+                            .ok_or_else(invalid)?,
+                    )?;
+                    match prior.cmp(key) {
+                        core::cmp::Ordering::Less => break,
+                        core::cmp::Ordering::Equal => return Err(invalid()),
+                        core::cmp::Ordering::Greater => {
+                            rows.as_mut_slice().swap(previous, at);
+                            at = previous;
+                        }
+                    }
+                }
+            }
+            step(g, c, 0)?;
+            Ok(())
+        })();
+        match result {
+            Ok(()) => Ok(Some(HistoricalInventory {
+                descriptor,
+                frontier,
+                rows,
+            })),
+            Err(e) => {
+                rows.release_checked()?;
+                Err(e)
+            }
+        }
+    }
+    /// Inert exact historical projection; NotCreated/unqualified key/cut is
+    /// refusal, never false absence. Some(row) may be a retained tombstone.
+    pub fn row_at(
+        &self,
+        object: [u8; 16],
+        key: &[u8],
+        frontier: u64,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<Option<HistoricalRow<'b>>> {
+        let descriptor = self
+            .descriptor_at(object, frontier, g, c)?
+            .ok_or_else(invalid)?;
+        let view = samueldb_storage_api::decode_d1c_descriptor(descriptor.bytes, g, c)?;
+        samueldb_storage_api::validate_d1c_key(&view, key, g, c)?;
+        for row in self.rows.as_slice().iter().rev() {
+            step(g, c, 1)?;
+            if row.object == object && row.position <= frontier {
+                step(
+                    g,
+                    c,
+                    n64(row.key.len())?
+                        .checked_add(n64(key.len())?)
+                        .ok_or_else(invalid)?,
+                )?;
+                if row.key == key {
+                    step(g, c, 0)?;
+                    return Ok(Some(*row));
+                }
+            }
+        }
+        step(g, c, 0)?;
+        Ok(None)
     }
     pub fn high_water(&self) -> u128 {
         self.high_water
@@ -943,26 +1290,40 @@ fn check_row_commit<'b, 'a>(
 ) -> Result<samueldb_wal::Commit> {
     use samueldb_storage_api::{decode_d1c_descriptor, D1cObjectDescriptor};
     let mut views = g.try_retained_vector(n64(ops.as_slice().len())?)?;
-    for op in ops.as_slice() {
-        step(g, c, 1)?;
-        if let (Some(id), MixedOutcome::Created { descriptor, .. }) = (op.object, op.outcome) {
-            crate::push(&mut views, (id, decode_d1c_descriptor(descriptor, g, c)?))?;
+    let filled = (|| {
+        for op in ops.as_slice() {
+            step(g, c, 1)?;
+            if let (Some(id), MixedOutcome::Created { descriptor, .. }) = (op.object, op.outcome) {
+                crate::push(&mut views, (id, decode_d1c_descriptor(descriptor, g, c)?))?;
+            }
         }
+        Ok(())
+    })();
+    if let Err(e) = filled {
+        views.release_checked()?;
+        return Err(e);
     }
-    let mut bindings = g.try_retained_vector(n64(views.as_slice().len())?)?;
-    for (id, view) in views.as_slice() {
-        crate::push(
-            &mut bindings,
-            D1cObjectDescriptor {
-                object_id: *id,
-                descriptor: view,
-            },
-        )?;
-    }
-    let result =
-        samueldb_wal::verify_historical_row(scan, terminal.ordinal(), bindings.as_slice(), g, c);
-    bindings.release_checked()?;
-    views.release_checked()?;
+    let mut bindings = match g.try_retained_vector(n64(views.as_slice().len())?) {
+        Ok(v) => v,
+        Err(e) => {
+            views.release_checked()?;
+            return Err(e);
+        }
+    };
+    let result = (|| {
+        for (id, view) in views.as_slice() {
+            step(g, c, 1)?;
+            crate::push(
+                &mut bindings,
+                D1cObjectDescriptor {
+                    object_id: *id,
+                    descriptor: view,
+                },
+            )?;
+        }
+        samueldb_wal::verify_historical_row(scan, terminal.ordinal(), bindings.as_slice(), g, c)
+    })();
+    bindings.release_checked().and(views.release_checked())?;
     let (original, commit) = result?;
     if original != begin
         || begin.snapshot != frontier
@@ -974,12 +1335,20 @@ fn check_row_commit<'b, 'a>(
     let first =
         usize::try_from(commit.first.checked_add(1).ok_or_else(invalid)?).map_err(|_| invalid())?;
     let last = usize::try_from(commit.last).map_err(|_| invalid())?;
-    for rec in scan.records().get(first..=last).ok_or_else(invalid)? {
+    let batch = scan.records().get(first..=last).ok_or_else(invalid)?;
+    if n64(batch.len())? != u64::from(commit.count).checked_sub(1).ok_or_else(invalid)? {
+        return Err(invalid());
+    }
+    // The entire batch must validate against the same pre-commit row root.
+    // The history is private and discarded on any failure, including push
+    // or cancellation in the second pass.
+    for rec in batch {
         step(g, c, 1)?;
         let Record::Mutation(m) = rec.record() else {
             return Err(invalid());
         };
         let mut expected = None;
+        let mut previous_value = None;
         for prior in rows.as_slice().iter().rev() {
             step(g, c, 1)?;
             if prior.object == m.object && prior.position <= frontier {
@@ -992,6 +1361,7 @@ fn check_row_commit<'b, 'a>(
                 )?;
                 if prior.key == m.key {
                     expected = prior.value.map(|_| prior.position);
+                    previous_value = prior.value;
                     break;
                 }
             }
@@ -999,6 +1369,33 @@ fn check_row_commit<'b, 'a>(
         if m.old_position != expected {
             return Err(invalid());
         }
+        // Both the prior retained row and new Put have already passed the
+        // same immutable descriptor owner and canonical encoding checks.
+        // Exact canonical bytes therefore identify the same typed row.
+        // Doc72 requires no-effect entries to be omitted before a commit;
+        // recovery cannot silently accept an impossible live mutation.
+        match (m.kind, m.value_kind, previous_value) {
+            (1, 1, Some(previous)) => {
+                step(
+                    g,
+                    c,
+                    n64(previous.len())?
+                        .checked_add(n64(m.value.len())?)
+                        .ok_or_else(invalid)?,
+                )?;
+                if previous == m.value {
+                    return Err(invalid());
+                }
+            }
+            (2, 0, None) => return Err(invalid()),
+            _ => {}
+        }
+    }
+    for rec in batch {
+        step(g, c, 1)?;
+        let Record::Mutation(m) = rec.record() else {
+            return Err(invalid());
+        };
         let value = match (m.kind, m.value_kind) {
             (1, 1) => Some(m.value),
             (2, 0) if m.value.is_empty() => None,
@@ -1029,9 +1426,17 @@ pub(crate) fn selected_mixed_history<'s, 'b: 's, 'a: 's>(
             .checked_add(n64(scan.records().len())?)
             .ok_or_else(invalid)?;
     }
+    let operations = g.try_retained_vector(upper)?;
+    let rows = match g.try_retained_vector(upper) {
+        Ok(v) => v,
+        Err(e) => {
+            operations.release_checked()?;
+            return Err(e);
+        }
+    };
     let mut history = SelectedMixedHistory {
-        operations: g.try_retained_vector(upper)?,
-        rows: g.try_retained_vector(upper)?,
+        operations,
+        rows,
         high_water: 1,
         frontier: 0,
         epoch: 0,
@@ -1053,7 +1458,8 @@ pub(crate) fn selected_mixed_history<'s, 'b: 's, 'a: 's>(
                 step(g, c, 1)?;
                 let record = &records[at];
                 let next = at.checked_add(1).ok_or_else(invalid)?;
-                let (op, last) = match record.record() {
+                let row_start = history.rows.as_slice().len();
+                let (mut op, last) = match record.record() {
                     Record::End(_) if scan.sealed() && next == records.len() => {
                         history.physical = Some(WalCoordinate {
                             pair: pair(scan),
@@ -1157,9 +1563,21 @@ pub(crate) fn selected_mixed_history<'s, 'b: 's, 'a: 's>(
                         (
                             MixedOperation {
                                 tx: res.tx,
+                                #[cfg(feature = "archive-typed-fixture")]
+                                window: res.window,
+                                #[cfg(feature = "archive-typed-fixture")]
+                                original_digest: res.digest,
+                                #[cfg(feature = "archive-typed-fixture")]
+                                origin: WalCoordinate {
+                                    pair: pair(scan),
+                                    ordinal: record.ordinal(),
+                                },
                                 key: res.key,
                                 object: Some(res.object),
                                 outcome,
+                                terminal: None,
+                                row_start,
+                                row_end: row_start,
                             },
                             last,
                         )
@@ -1202,11 +1620,23 @@ pub(crate) fn selected_mixed_history<'s, 'b: 's, 'a: 's>(
                         (
                             MixedOperation {
                                 tx: begin.tx,
+                                #[cfg(feature = "archive-typed-fixture")]
+                                window: begin.window,
+                                #[cfg(feature = "archive-typed-fixture")]
+                                original_digest: begin.digest,
+                                #[cfg(feature = "archive-typed-fixture")]
+                                origin: WalCoordinate {
+                                    pair: pair(scan),
+                                    ordinal: record.ordinal(),
+                                },
                                 key,
                                 object: None,
                                 outcome: MixedOutcome::Written {
                                     position: commit.position,
                                 },
+                                terminal: None,
+                                row_start,
+                                row_end: row_start,
                             },
                             index,
                         )
@@ -1227,9 +1657,21 @@ pub(crate) fn selected_mixed_history<'s, 'b: 's, 'a: 's>(
                         (
                             MixedOperation {
                                 tx: a.tx,
+                                #[cfg(feature = "archive-typed-fixture")]
+                                window: a.window,
+                                #[cfg(feature = "archive-typed-fixture")]
+                                original_digest: a.digest,
+                                #[cfg(feature = "archive-typed-fixture")]
+                                origin: WalCoordinate {
+                                    pair: pair(scan),
+                                    ordinal: record.ordinal(),
+                                },
                                 key: a.key,
                                 object: None,
                                 outcome: MixedOutcome::Aborted { reason: a.reason },
+                                terminal: None,
+                                row_start,
+                                row_end: row_start,
                             },
                             at,
                         )
@@ -1240,6 +1682,12 @@ pub(crate) fn selected_mixed_history<'s, 'b: 's, 'a: 's>(
                     pair: pair(scan),
                     ordinal: records[last].ordinal(),
                 });
+                op.row_end = history.rows.as_slice().len();
+                op.terminal = if matches!(op.outcome, MixedOutcome::Unknown) {
+                    None
+                } else {
+                    history.physical
+                };
                 crate::push(&mut history.operations, op)?;
                 at = last.checked_add(1).ok_or_else(invalid)?;
             }
@@ -1254,4 +1702,93 @@ pub(crate) fn selected_mixed_history<'s, 'b: 's, 'a: 's>(
         return Err(e);
     }
     Ok(history)
+}
+
+/// Separate fixture-only semantic backing. It cannot be substituted for
+/// MaterializedCutProof or any selected live source evidence.
+#[cfg(feature = "archive-typed-fixture")]
+pub struct SealedGenesisFixtureHistory<'b, 'a> {
+    semantic: SelectedMixedHistory<'b, 'a>,
+}
+#[cfg(feature = "archive-typed-fixture")]
+impl<'b, 'a> SealedGenesisFixtureHistory<'b, 'a> {
+    pub fn same_ledger(&self, g: &RequestGrant<'a>) -> bool {
+        self.semantic.same_ledger(g)
+    }
+    pub fn operations(&self) -> &[MixedOperation<'b>] {
+        self.semantic.operations()
+    }
+    pub fn descriptor_at(
+        &self,
+        object: [u8; 16],
+        frontier: u64,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<Option<HistoricalDescriptor<'b>>> {
+        self.semantic.descriptor_at(object, frontier, g, c)
+    }
+    pub fn row_at(
+        &self,
+        object: [u8; 16],
+        key: &[u8],
+        frontier: u64,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<Option<HistoricalRow<'b>>> {
+        self.semantic.row_at(object, key, frontier, g, c)
+    }
+    pub fn catalog_at(
+        &self,
+        frontier: u64,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<HistoricalCatalog<'b, 'a>> {
+        self.semantic.catalog_at(frontier, g, c)
+    }
+    pub fn live_inventory_at(
+        &self,
+        object: [u8; 16],
+        frontier: u64,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<Option<HistoricalInventory<'b, 'a>>> {
+        self.semantic.live_inventory_at(object, frontier, g, c)
+    }
+    pub fn release_checked(self) -> Result<()> {
+        self.semantic.release_checked()
+    }
+}
+
+/// Independently selected synthetic genesis archive semantics; the source is
+/// the nonforgeable structurally checked sealed chain, never arbitrary scans.
+/// Only empty genesis ancestry is admitted. This does not attest actual B1
+/// publication, authoritative source ancestry or any restored target.
+#[cfg(feature = "archive-typed-fixture")]
+pub fn verify_sealed_genesis_fixture<'b, 'a>(
+    sealed: &samueldb_wal::SealedHistory<'b, 'a>,
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+) -> Result<SealedGenesisFixtureHistory<'b, 'a>> {
+    let anchor = sealed.anchor();
+    step(g, c, 1)?;
+    if !sealed.same_ledger(g)
+        || anchor.context.previous_commit != 0
+        || anchor.context.preceding_sealed_digest != [0; 32]
+        || !anchor.prior_sealed_objects.is_empty()
+        || sealed.members().is_empty()
+    {
+        return Err(invalid());
+    }
+    for member in sealed.members() {
+        step(g, c, 1)?;
+        if !member.complete() || !member.sealed() || member.has_open_batch() {
+            return Err(invalid());
+        }
+    }
+    let semantic = selected_mixed_history(anchor.context.store, sealed.members().iter(), g, c)?;
+    if semantic.frontier() != sealed.frontier() {
+        semantic.release_checked()?;
+        return Err(invalid());
+    }
+    Ok(SealedGenesisFixtureHistory { semantic })
 }

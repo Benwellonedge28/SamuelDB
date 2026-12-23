@@ -3,8 +3,8 @@ document_id: "SDB-DOC-94DF7FEE5F6389EF6137"
 title: "Rust contract: crates/samueldb-testkit/src/recovery.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 163
+revision: 6
+package_revision: 238
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-testkit/src/recovery.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-94DF7FEE5F6389EF6137-813FFB0E44","REQ-94DF7FEE5F6389EF6137-6D2BA34116","REQ-94DF7FEE5F6389EF6137-R154-01","REQ-94DF7FEE5F6389EF6137-R154-02","REQ-94DF7FEE5F6389EF6137-R161-01","REQ-94DF7FEE5F6389EF6137-R163-01"]
-test_ids: ["TEST-94DF7FEE5F6389EF6137-A2E94225D0","TEST-94DF7FEE5F6389EF6137-FEAEA5B23F","TEST-94DF7FEE5F6389EF6137-3C46EDE415","TEST-94DF7FEE5F6389EF6137-R154-01","TEST-94DF7FEE5F6389EF6137-R154-02","TEST-94DF7FEE5F6389EF6137-R161-01","TEST-94DF7FEE5F6389EF6137-R163-01"]
+requirement_ids: ["REQ-94DF7FEE5F6389EF6137-813FFB0E44","REQ-94DF7FEE5F6389EF6137-6D2BA34116","REQ-94DF7FEE5F6389EF6137-R154-01","REQ-94DF7FEE5F6389EF6137-R154-02","REQ-94DF7FEE5F6389EF6137-R161-01","REQ-94DF7FEE5F6389EF6137-R163-01","REQ-94DF7FEE5F6389EF6137-R238-01"]
+test_ids: ["TEST-94DF7FEE5F6389EF6137-A2E94225D0","TEST-94DF7FEE5F6389EF6137-FEAEA5B23F","TEST-94DF7FEE5F6389EF6137-3C46EDE415","TEST-94DF7FEE5F6389EF6137-R154-01","TEST-94DF7FEE5F6389EF6137-R154-02","TEST-94DF7FEE5F6389EF6137-R161-01","TEST-94DF7FEE5F6389EF6137-R163-01","TEST-94DF7FEE5F6389EF6137-R238-01"]
 referenced_requirement_ids: ["F56","F82"]
 prior_document_sha256: "46b67e88984961dea1def7d290f8903014a52fc79e7b0b342751f78c9dfdb253"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "1fc762bb06d83218797bfc812262d3bfb4e81646b25a7844f4563193a9a8550c"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-94DF7FEE5F6389EF6137-813FFB0E44","REQ-94DF7FEE5F6389EF6137-6D2BA34116"],"dependency":["TEST-94DF7FEE5F6389EF6137-3C46EDE415"],"verification":["TEST-94DF7FEE5F6389EF6137-3C46EDE415"]}}
-paired_requirement_tests: [{"requirement":"REQ-94DF7FEE5F6389EF6137-R154-01","test":"TEST-94DF7FEE5F6389EF6137-R154-01","status":"NotRun"},{"requirement":"REQ-94DF7FEE5F6389EF6137-R154-02","test":"TEST-94DF7FEE5F6389EF6137-R154-02","status":"NotRun"},{"requirement":"REQ-94DF7FEE5F6389EF6137-R161-01","test":"TEST-94DF7FEE5F6389EF6137-R161-01","status":"NotRun"},{"requirement":"REQ-94DF7FEE5F6389EF6137-R163-01","test":"TEST-94DF7FEE5F6389EF6137-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-94DF7FEE5F6389EF6137-R154-01","test":"TEST-94DF7FEE5F6389EF6137-R154-01","status":"NotRun"},{"requirement":"REQ-94DF7FEE5F6389EF6137-R154-02","test":"TEST-94DF7FEE5F6389EF6137-R154-02","status":"NotRun"},{"requirement":"REQ-94DF7FEE5F6389EF6137-R161-01","test":"TEST-94DF7FEE5F6389EF6137-R161-01","status":"NotRun"},{"requirement":"REQ-94DF7FEE5F6389EF6137-R163-01","test":"TEST-94DF7FEE5F6389EF6137-R163-01","status":"NotRun"},{"requirement":"REQ-94DF7FEE5F6389EF6137-R238-01","test":"TEST-94DF7FEE5F6389EF6137-R238-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-testkit/src/recovery.rs
@@ -248,3 +248,17 @@ Controlling design references: [170-p1r1-authority-backup-and-restore.md](../../
 **TEST-94DF7FEE5F6389EF6137-R163-01 (NotRun; verifies REQ-94DF7FEE5F6389EF6137-R163-01).** Proposed NotRun: fixture contains expected reserve-only witness absent from reported restored prefix, while rows and terminal set match; recovery result fails exact qualification, no new writer/ID result.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 238 — Proposed private D1C verification fixture (pending grouped approval)
+
+Independent expected scope and exact allocation inventory audit for private mode3 fixture, not recovery engine. Check H-1 contiguous allocation IDs, unique original key+tenant+client+window and tx, exact reservation and terminal positions under required physical coverage, unique terminal locations/positions, committed count equals epoch. Compare expected cut, complete exact logical fixture bytes and ordered allocation entries including key and digest. Missing evidence -> Incomplete, mismatched cut/coverage -> Wrong, ordinary ready or reclaim -> Wrong, exact match only MatchedCandidate (no public authority). Work charged for all rows/key bytes and pair uniqueness checks; no allocation. Equal logical bytes cannot hide missing reserve-only evidence. Selected d1c-recovery-fixture remains pending grouped owner approval.
+
+**REQ-94DF7FEE5F6389EF6137-R238-01.** Preserve the exact scoped independent fixture and withheld public authority; no approval follows from tested draft.
+
+**TEST-94DF7FEE5F6389EF6137-R238-01 (NotRun contractual register; verifies REQ-94DF7FEE5F6389EF6137-R238-01).** Reproduce the named selected actual owner/private observations and independent negative cases; separately record local draft tests. No production or hosted readiness follows.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.

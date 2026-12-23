@@ -3,8 +3,8 @@ document_id: "SDB-DOC-42F8BF40BA9BB76E4669"
 title: "Build contract: Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 30
-package_revision: 224
+revision: 31
+package_revision: 235
 status: "draft"
 implementation_status: "local-scoped-candidate"
 component: "Cargo.toml"
@@ -675,3 +675,62 @@ Existing broad maturity and historical evidence remain unchanged.
 **REQ-42F8BF40BA9BB76E4669-R224-01.** Rev224 adds only the existing planned Checkpoint crate as an explicit default-off member (25 total, previous 16 defaults unchanged). Mode3 selected WAL/storage-native/checkpoint/transaction/recovery edges exactly R160, no new external dependency beyond previously approved Encoding SHA-256 edge. D1C selected private fixture library graph remains distinct from ordinary volatile/Query and synthetic lanes; no new public runtime host or production activation.
 
 **TEST-42F8BF40BA9BB76E4669-R224-01 (NotRun in design; verifies REQ-42F8BF40BA9BB76E4669-R224-01).** Compare exact normal/build/dev graph and compiler source sets for D1C; previous profile active edges and defaults unchanged, no compute-sha256 selection in previous G1-V. Actual local verification separate; full production durability remains unqualified.
+
+
+## Revision 235 — Consolidated local workspace integration
+
+The existing 25 members and 16 default members are retained; add exactly 31 independently selected local packages. Each newly admitted package has its exact approved colocated manifest, explicit selector and test inventory. Default feature sets remain empty, incompatible cell unions still refused. New package members:
+
+- `apps/samueldb-admin`
+- `crates/samueldb-adaptive`
+- `crates/samueldb-archive-format`
+- `crates/samueldb-backup`
+- `crates/samueldb-cdc`
+- `crates/samueldb-cli`
+- `crates/samueldb-client`
+- `crates/samueldb-cluster`
+- `crates/samueldb-composition`
+- `crates/samueldb-config`
+- `crates/samueldb-distributed`
+- `crates/samueldb-extension-api`
+- `crates/samueldb-governance`
+- `crates/samueldb-index-api`
+- `crates/samueldb-index-btree`
+- `crates/samueldb-index-hash`
+- `crates/samueldb-index-inverted`
+- `crates/samueldb-index-spatial`
+- `crates/samueldb-index-vector`
+- `crates/samueldb-ingestion`
+- `crates/samueldb-migration`
+- `crates/samueldb-observability`
+- `crates/samueldb-protocol`
+- `crates/samueldb-replication`
+- `crates/samueldb-server`
+- `crates/samueldb-storage-btree`
+- `crates/samueldb-storage-columnar`
+- `crates/samueldb-storage-lsm`
+- `crates/samueldb-stream`
+- `crates/samueldb-sync`
+- `examples/arbitrary_precision`
+
+This is explicit default-off local implementation candidate admission only; no hosted CI qualification, release, deployment, public provider or encryption activation. Actual execution and graph evidence are separately recorded.
+
+
+## Revision 236 — Integrated local selected workspace
+
+The local integrated workspace now includes the three new actual verification and owner package members apps/samueldb-archive-verify, fuzz, and sdks/rust. The exact prior 16 default members are unchanged. New selected profiles remain explicit and mutually exclusive where required; no provider activation or blanket all-features union. All final selected build/test evidence is recorded separately for this frozen candidate. The verification-only fuzz package admits only the three implemented source targets; its unqualified standalone CV1 target remains held. No production release or CI policy change.
+
+
+## Revision 237 — Integrated local workspace and approved fixture graphs
+
+Actual integrated local workspace expands from 59 to 66 members: native Server app and six examples (distributed, document, graph, relational, transactions, vector). Prior 16 defaults remain byte-equivalent. Owner-approved 2026-12-23 minimal fixture dependency corrections attach optional first-party dependencies only to explicit local host/example and verification selectors. No additional default or production provider authority, network or encryption. Model verification adjunct must accompany exactly one named semantic reference selector; SDK verification adjunct leaves normal SDK Core/Error-only.
+
+
+## Revision 238 — Proposed isolated durable reference and verification candidate
+
+Proposed isolated Rev238 fixture-only workspace candidate pending grouped owner decision. Add only examples/backup_restore member, original 16 defaults unchanged. Existing mode3 archive-id1 owner selection and separate archive-id1-fixture host, D1C test-host explicit fixture selectors, and G1-V verification adjunct are local verification scope only. Former unconditional dev-only Testkit/Encoding G1-V activation is replaced by explicit g1-v-verify host-only optional edges so D1C tests do not unify G1-V. All old named tests must still run under original feature selections with this verification adjunct. No live durable writer, restore publication, actual key, receipt or hosted CI admission.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.

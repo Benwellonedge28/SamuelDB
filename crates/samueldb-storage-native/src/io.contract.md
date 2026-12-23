@@ -288,3 +288,26 @@ This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-
 **REQ-25AF52E8F0F83DC3B413-R229-01.** Implement exact original uncertainty disposal through existing StorageApi edge. Require NativeInstance exact same retained host root and scope, full media/object and original live cell, private last possible original provider sequence and attempt/dispatch/lineage match. Native must not require a still-live append permit solely for original disposal because cancellation or prior poison may retire it. No false absence proof; repeat same origin is idempotent poison only, stale/foreign or known-absent cannot poison successor. Clear last successful barrier and mark actual retained root unresolved; prevent another physical workflow from proceeding, preserve original pending evidence.
 
 **TEST-25AF52E8F0F83DC3B413-R229-01 (NotRun in design; verifies REQ-25AF52E8F0F83DC3B413-R229-01).** Actual two private filesystem cases: possible complete append then independent genesis parity loss before barrier; actual barrier then failed complete readback; exact same original unknown poison repeated; wrong sequence must refuse without poisoning healthy original; direct physical bytes remain after closure with no reacquisition. State is physical only. Actual execution evidence is separate.
+
+
+## Rev231 — exact live read-side confirmed prefix
+
+**REQ-25AF52E8F0F83DC3B413-R231-01.** Implement fresh-read exact confirmed-prefix observation using the current nonconstructible Core Read permit and matching resource lineage, no borrowed earlier writer permit, independent exact stable native instance and scope/media/root/coordinate checks, sole current complete prior postbarrier digest and original sequence. Charge existing Encoding structural digest over caller bytes; compare private original digest, recheck actual genesis anchors and exact full WAL bytes with no suffix, then repeat current Core and native identity/provenance checks. No logical commit interpretation, snapshot pin, terminal receipt, namespace publication or writable reopen.
+
+**TEST-25AF52E8F0F83DC3B413-R231-01 (NotRun in design; verifies REQ-25AF52E8F0F83DC3B413-R231-01).** Actual current Read dispatch confirms original physical bytes and refuses changed byte, wrong pair, sequence, shorter prefix, wrong grant, no confirmed prior barrier, external suffix and unexpected parity. No production or hosted evidence. Actual execution evidence is recorded separately.
+
+
+## Rev232 — exact retained retirement origin
+
+**REQ-25AF52E8F0F83DC3B413-R232-01.** Private Origin supplies immutable comparison for a consumed retirement candidate against the retained physical media, actual object and platform WAL witness, latest physical sequence and complete extent end. Both original last possible and successful barrier coordinates must agree. This is an internal inert comparison used with the exact retained digest and actual current filesystem proof; it cannot extend or manufacture logical authorization or terminal status.
+
+**TEST-25AF52E8F0F83DC3B413-R232-01 (NotRun in design; verifies REQ-25AF52E8F0F83DC3B413-R232-01).** Independent cross-linked exact completed original append retirement and barrier-only refusal, valid-but-substituted bytes, external extension and original parity loss controls. Actual execution evidence is recorded separately.
+
+
+## Revision 239 — Exact original provider interruption boundaries
+
+The selected process verification constructor accepts one narrowly typed private first-reserve cut (partial append with positive subextent, or full submitted append before file barrier) and a marker/pause callback without provider, object, grant or receipt access. Admit only actual original checked fresh genesis, first sequence, Reserve phase and exact bound head64. Partial: call actual Platform limited write loop; pause only on UnknownPossibleSubmission at precisely the requested physical cutoff, while the original provider invocation and its resource ownership are live. Lost-barrier: require exact original retained pending append and live binding; fence it unresolved and pause before file sync. No positive barrier or ordinary writer authority. If either pause returns, preserve original uncertainty, known eligible scratch cleanup, no confirmed prefix or new append admission. Existing NativePort::new remains ordinary even within selected test build.
+
+**REQ-25AF52E8F0F83DC3B413-R239-01.** Preserve the stated isolated original process verification boundaries and refuse unqualified runtime or receipt promotion.
+
+**TEST-25AF52E8F0F83DC3B413-R239-01 (NotRun in contract; actual local verification recorded separately).** Actual SIGKILL while each original call is paused; parent exact 80/163 bytes or complete 163 readable bytes and no claimed completed barrier, callback-return control proves unresolved transaction/resource and refused root reacquire, ordinary owner regressions.

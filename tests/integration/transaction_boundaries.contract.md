@@ -3,8 +3,8 @@ document_id: "SDB-DOC-003FF73F6F083160300F"
 title: "Contract: tests/integration/transaction_boundaries.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 195
+revision: 7
+package_revision: 238
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/transaction_boundaries.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-003FF73F6F083160300F-R150-01","REQ-003FF73F6F083160300F-R150-02","REQ-003FF73F6F083160300F-R160-01","REQ-003FF73F6F083160300F-R193-01","REQ-003FF73F6F083160300F-R194-01","REQ-003FF73F6F083160300F-R195-01"]
-test_ids: ["TEST-003FF73F6F083160300F-440AC05233","TEST-003FF73F6F083160300F-CCFBFB2E27","TEST-003FF73F6F083160300F-22E2D81215","TEST-003FF73F6F083160300F-R150-01","TEST-003FF73F6F083160300F-R150-02","TEST-003FF73F6F083160300F-R160-01","TEST-003FF73F6F083160300F-R193-01","TEST-003FF73F6F083160300F-R194-01","TEST-003FF73F6F083160300F-R195-01"]
+requirement_ids: ["REQ-003FF73F6F083160300F-R150-01","REQ-003FF73F6F083160300F-R150-02","REQ-003FF73F6F083160300F-R160-01","REQ-003FF73F6F083160300F-R193-01","REQ-003FF73F6F083160300F-R194-01","REQ-003FF73F6F083160300F-R195-01","REQ-003FF73F6F083160300F-R238-01"]
+test_ids: ["TEST-003FF73F6F083160300F-440AC05233","TEST-003FF73F6F083160300F-CCFBFB2E27","TEST-003FF73F6F083160300F-22E2D81215","TEST-003FF73F6F083160300F-R150-01","TEST-003FF73F6F083160300F-R150-02","TEST-003FF73F6F083160300F-R160-01","TEST-003FF73F6F083160300F-R193-01","TEST-003FF73F6F083160300F-R194-01","TEST-003FF73F6F083160300F-R195-01","TEST-003FF73F6F083160300F-R238-01"]
 referenced_requirement_ids: ["P024","P025","P031","P099"]
 prior_document_sha256: "692599b8e2cf7af8d14d2d169d36730427bead07a21bb4a3201ade82ec17b3ad"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R195 approved prior scope and/or candidate design closure; act
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "4fad130e5881d1a1110d5053df3c09bd34070e2a73edd93b39e168e2b049e88d"
-paired_requirement_tests: [{"requirement":"REQ-003FF73F6F083160300F-R150-01","test":"TEST-003FF73F6F083160300F-R150-01","status":"NotRun"},{"requirement":"REQ-003FF73F6F083160300F-R150-02","test":"TEST-003FF73F6F083160300F-R150-02","status":"NotRun"},{"requirement":"REQ-003FF73F6F083160300F-R160-01","test":"TEST-003FF73F6F083160300F-R160-01","status":"NotRun"},{"requirement":"REQ-003FF73F6F083160300F-R193-01","test":"TEST-003FF73F6F083160300F-R193-01","status":"NotRun"},{"requirement":"REQ-003FF73F6F083160300F-R194-01","test":"TEST-003FF73F6F083160300F-R194-01","status":"NotRun"},{"requirement":"REQ-003FF73F6F083160300F-R195-01","test":"TEST-003FF73F6F083160300F-R195-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-003FF73F6F083160300F-R150-01","test":"TEST-003FF73F6F083160300F-R150-01","status":"NotRun"},{"requirement":"REQ-003FF73F6F083160300F-R150-02","test":"TEST-003FF73F6F083160300F-R150-02","status":"NotRun"},{"requirement":"REQ-003FF73F6F083160300F-R160-01","test":"TEST-003FF73F6F083160300F-R160-01","status":"NotRun"},{"requirement":"REQ-003FF73F6F083160300F-R193-01","test":"TEST-003FF73F6F083160300F-R193-01","status":"NotRun"},{"requirement":"REQ-003FF73F6F083160300F-R194-01","test":"TEST-003FF73F6F083160300F-R194-01","status":"NotRun"},{"requirement":"REQ-003FF73F6F083160300F-R195-01","test":"TEST-003FF73F6F083160300F-R195-01","status":"NotRun"},{"requirement":"REQ-003FF73F6F083160300F-R238-01","test":"TEST-003FF73F6F083160300F-R238-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P024/P025/P031 savepoint, deadlock and conditional-batch profiles."}
 r194_review: {"disposition":"D4 scoped documentary handoff for inherited D1C-ID1 allocation and original-resolution verification only; runtime NotRun","remaining_gate":"Broader roles remain outside this scoped D4: P024/P025/P031 broader transaction semantics and unrelated profile combinations. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute."}
 approved_design_scopes: ["D1C-ID1 allocation and original-resolution verification: D4 scoped; runtime NotRun"]
@@ -266,3 +266,17 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 238 — Proposed private D1C verification fixture (pending grouped approval)
+
+Proposed pending grouped owner approval: actual private native mode3 original allocation fixture. Fresh qualified native genesis with retained actual owner physical receipt (no existing recovered root), wrong digest Stage refused leaving exact Doc67 header, correct private Stage and Reserve writes exact golden reservation ID2, no terminal or public Resolve. Drop original private scope, independent read-only reopened native bytes, exact owner ReplayState observes scanned original ReserveOnly; matched original remains unknown, changed digest Conflict, foreign Store denied, same key cannot propose allocation; distinct original key may propose ID3 only. Testkit compares full expected independent H/F/E, allocation original and required prefix, missing reservation despite identical logical empty state fails. Actual reopened recovery rejects unknown terminal; CURRENT.A and original reservation remain, no writer readiness, public receipt, reuse, recovery activation or process crash claim.
+
+**REQ-003FF73F6F083160300F-R238-01.** Preserve the exact scoped independent fixture and withheld public authority; no approval follows from tested draft.
+
+**TEST-003FF73F6F083160300F-R238-01 (NotRun contractual register; verifies REQ-003FF73F6F083160300F-R238-01).** Reproduce the named selected actual owner/private observations and independent negative cases; separately record local draft tests. No production or hosted readiness follows.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.

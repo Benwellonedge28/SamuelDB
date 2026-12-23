@@ -3,8 +3,8 @@ document_id: "SDB-DOC-6CC81002B574417E9521"
 title: "Rust contract: tests/security/authorization.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 8
+package_revision: 236
 status: "draft"
 implementation_status: "not-started"
 component: "tests/security/authorization.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-6CC81002B574417E9521-813FFB0E44","REQ-6CC81002B574417E9521-6D2BA34116","REQ-6CC81002B574417E9521-R153-01","REQ-6CC81002B574417E9521-R153-02","REQ-6CC81002B574417E9521-R163-01","REQ-6CC81002B574417E9521-R193-01","REQ-6CC81002B574417E9521-R195-01","REQ-6CC81002B574417E9521-R196-01"]
-test_ids: ["TEST-6CC81002B574417E9521-A2E94225D0","TEST-6CC81002B574417E9521-9FC8F8A341","TEST-6CC81002B574417E9521-462CB555EF","TEST-6CC81002B574417E9521-R153-01","TEST-6CC81002B574417E9521-R153-02","TEST-6CC81002B574417E9521-R163-01","TEST-6CC81002B574417E9521-R193-01","TEST-6CC81002B574417E9521-R195-01","TEST-6CC81002B574417E9521-R196-01"]
+requirement_ids: ["REQ-6CC81002B574417E9521-813FFB0E44","REQ-6CC81002B574417E9521-6D2BA34116","REQ-6CC81002B574417E9521-R153-01","REQ-6CC81002B574417E9521-R153-02","REQ-6CC81002B574417E9521-R163-01","REQ-6CC81002B574417E9521-R193-01","REQ-6CC81002B574417E9521-R195-01","REQ-6CC81002B574417E9521-R196-01","REQ-6CC81002B574417E9521-R236-01"]
+test_ids: ["TEST-6CC81002B574417E9521-A2E94225D0","TEST-6CC81002B574417E9521-9FC8F8A341","TEST-6CC81002B574417E9521-462CB555EF","TEST-6CC81002B574417E9521-R153-01","TEST-6CC81002B574417E9521-R153-02","TEST-6CC81002B574417E9521-R163-01","TEST-6CC81002B574417E9521-R193-01","TEST-6CC81002B574417E9521-R195-01","TEST-6CC81002B574417E9521-R196-01","TEST-6CC81002B574417E9521-R236-01"]
 referenced_requirement_ids: ["F21","F23","F82","P099"]
 prior_document_sha256: "f39b6a41e6340d4e720a8f6db9436f2ce0dc61906729f6087343fcfaf024813f"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "64ce1774ca50445a21f9118d445a0418f1399c363ae1fbefafaeffab52c8835b"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-6CC81002B574417E9521-813FFB0E44","REQ-6CC81002B574417E9521-6D2BA34116"],"dependency":["TEST-6CC81002B574417E9521-462CB555EF"],"verification":["TEST-6CC81002B574417E9521-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-6CC81002B574417E9521-R153-01","test":"TEST-6CC81002B574417E9521-R153-01","status":"NotRun"},{"requirement":"REQ-6CC81002B574417E9521-R153-02","test":"TEST-6CC81002B574417E9521-R153-02","status":"NotRun"},{"requirement":"REQ-6CC81002B574417E9521-R163-01","test":"TEST-6CC81002B574417E9521-R163-01","status":"NotRun"},{"requirement":"REQ-6CC81002B574417E9521-R193-01","test":"TEST-6CC81002B574417E9521-R193-01","status":"NotRun"},{"requirement":"REQ-6CC81002B574417E9521-R195-01","test":"TEST-6CC81002B574417E9521-R195-01","status":"NotRun"},{"requirement":"REQ-6CC81002B574417E9521-R196-01","test":"TEST-6CC81002B574417E9521-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-6CC81002B574417E9521-R153-01","test":"TEST-6CC81002B574417E9521-R153-01","status":"NotRun"},{"requirement":"REQ-6CC81002B574417E9521-R153-02","test":"TEST-6CC81002B574417E9521-R153-02","status":"NotRun"},{"requirement":"REQ-6CC81002B574417E9521-R163-01","test":"TEST-6CC81002B574417E9521-R163-01","status":"NotRun"},{"requirement":"REQ-6CC81002B574417E9521-R193-01","test":"TEST-6CC81002B574417E9521-R193-01","status":"NotRun"},{"requirement":"REQ-6CC81002B574417E9521-R195-01","test":"TEST-6CC81002B574417E9521-R195-01","status":"NotRun"},{"requirement":"REQ-6CC81002B574417E9521-R196-01","test":"TEST-6CC81002B574417E9521-R196-01","status":"NotRun"},{"requirement":"REQ-6CC81002B574417E9521-R236-01","test":"TEST-6CC81002B574417E9521-R236-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified authorization policy and actual final publication gate."}
 r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Wider AUTH1, RBAC/ABAC extensions and policy administration"}
 approved_design_scopes: ["VERIFY-EMBEDDED-g1-v: D4 scoped; runtime NotRun"]
@@ -295,3 +295,12 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 — Selected local implementation
+
+Actual relation id=7/amount=12 in independent A and B owner instances, A authorized Get returns exact row, B lacks Get and hidden/missing labels produce equal Denied, independently read-only actor refuses BeginWrite. Uses original scoped synthetic host grants and actual Core/Transaction policy. No external actor/token or provider. No standalone owner call counter claimed.
+
+**REQ-6CC81002B574417E9521-R236-01.** Preserve the original approved scoped owner path and fail closed outside its selected contract.
+
+**TEST-6CC81002B574417E9521-R236-01 (NotRun contractual register; verifies REQ-6CC81002B574417E9521-R236-01).** Reproduce the exact selected and negative observations above against actual owners. Local execution evidence is recorded separately; this amendment makes no production/hosted readiness assertion.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E525FD828E4E501EBC64"
 title: "Contract: crates/languages/samueldb-sdl/src/ast/mod.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 221
+revision: 9
+package_revision: 237
 status: "draft"
 implementation_status: "local-scoped-candidate"
 component: "crates/languages/samueldb-sdl/src/ast/mod.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E525FD828E4E501EBC64-7F3E86DD5E","REQ-E525FD828E4E501EBC64-R153-01","REQ-E525FD828E4E501EBC64-R153-02","REQ-E525FD828E4E501EBC64-R194-01","REQ-E525FD828E4E501EBC64-R197-01","REQ-E525FD828E4E501EBC64-R219-01","REQ-E525FD828E4E501EBC64-R221-01"]
-test_ids: ["TEST-E525FD828E4E501EBC64-822A5B4516","TEST-E525FD828E4E501EBC64-88F5CC3D8B","TEST-E525FD828E4E501EBC64-9F9797D6C9","TEST-E525FD828E4E501EBC64-R153-01","TEST-E525FD828E4E501EBC64-R153-02","TEST-E525FD828E4E501EBC64-R194-01","TEST-E525FD828E4E501EBC64-R197-01","TEST-E525FD828E4E501EBC64-R219-01","TEST-E525FD828E4E501EBC64-R221-01"]
+requirement_ids: ["REQ-E525FD828E4E501EBC64-7F3E86DD5E","REQ-E525FD828E4E501EBC64-R153-01","REQ-E525FD828E4E501EBC64-R153-02","REQ-E525FD828E4E501EBC64-R194-01","REQ-E525FD828E4E501EBC64-R197-01","REQ-E525FD828E4E501EBC64-R219-01","REQ-E525FD828E4E501EBC64-R221-01","REQ-E525FD828E4E501EBC64-R236-01","REQ-E525FD828E4E501EBC64-R237-01"]
+test_ids: ["TEST-E525FD828E4E501EBC64-822A5B4516","TEST-E525FD828E4E501EBC64-88F5CC3D8B","TEST-E525FD828E4E501EBC64-9F9797D6C9","TEST-E525FD828E4E501EBC64-R153-01","TEST-E525FD828E4E501EBC64-R153-02","TEST-E525FD828E4E501EBC64-R194-01","TEST-E525FD828E4E501EBC64-R197-01","TEST-E525FD828E4E501EBC64-R219-01","TEST-E525FD828E4E501EBC64-R221-01","TEST-E525FD828E4E501EBC64-R236-01","TEST-E525FD828E4E501EBC64-R237-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "eea5c841666b47643f9f65cae24396c806439e6f807fa8cd98bea2982eff0957"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "8bce24888a091b1fbe56b89a9f3d6acd0d510720650843b020f041e0d7ae2cb7"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-E525FD828E4E501EBC64-7F3E86DD5E","TEST-E525FD828E4E501EBC64-822A5B4516"],"dependency":["TEST-E525FD828E4E501EBC64-9F9797D6C9"],"verification":["TEST-E525FD828E4E501EBC64-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-E525FD828E4E501EBC64-R153-01","test":"TEST-E525FD828E4E501EBC64-R153-01","status":"NotRun"},{"requirement":"REQ-E525FD828E4E501EBC64-R153-02","test":"TEST-E525FD828E4E501EBC64-R153-02","status":"NotRun"},{"requirement":"REQ-E525FD828E4E501EBC64-R194-01","test":"TEST-E525FD828E4E501EBC64-R194-01","status":"NotRun"},{"requirement":"REQ-E525FD828E4E501EBC64-R197-01","test":"TEST-E525FD828E4E501EBC64-R197-01","status":"NotRun"},{"requirement":"REQ-E525FD828E4E501EBC64-R219-01","test":"TEST-E525FD828E4E501EBC64-R219-01","status":"Pass"},{"requirement":"REQ-E525FD828E4E501EBC64-R221-01","test":"TEST-E525FD828E4E501EBC64-R221-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E525FD828E4E501EBC64-R153-01","test":"TEST-E525FD828E4E501EBC64-R153-01","status":"NotRun"},{"requirement":"REQ-E525FD828E4E501EBC64-R153-02","test":"TEST-E525FD828E4E501EBC64-R153-02","status":"NotRun"},{"requirement":"REQ-E525FD828E4E501EBC64-R194-01","test":"TEST-E525FD828E4E501EBC64-R194-01","status":"NotRun"},{"requirement":"REQ-E525FD828E4E501EBC64-R197-01","test":"TEST-E525FD828E4E501EBC64-R197-01","status":"NotRun"},{"requirement":"REQ-E525FD828E4E501EBC64-R219-01","test":"TEST-E525FD828E4E501EBC64-R219-01","status":"Pass"},{"requirement":"REQ-E525FD828E4E501EBC64-R221-01","test":"TEST-E525FD828E4E501EBC64-R221-01","status":"NotRun"},{"requirement":"REQ-E525FD828E4E501EBC64-R236-01","test":"TEST-E525FD828E4E501EBC64-R236-01","status":"NotRun"},{"requirement":"REQ-E525FD828E4E501EBC64-R237-01","test":"TEST-E525FD828E4E501EBC64-R237-01","status":"NotRun"}]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only."}
 ---
@@ -271,3 +271,17 @@ Existing parent contracts and historical statuses remain unchanged. Public inert
 **REQ-E525FD828E4E501EBC64-R221-01.** Expose separate fixed ParsedK1 shape under K1 with shared AST ownership in existing statement file; existing SDL0 Parsed relation syntax remains independently selected.
 
 **TEST-E525FD828E4E501EBC64-R221-01 (NotRun for full acceptance; executed scoped evidence recorded separately).** Exact fixed local K1 source checks, independent original SDL0 regression and selected host point outcome tests are individually recorded in separate evidence. No hosted CI, broader grammar, runtime profile or unobserved point-failure claims.
+
+
+## Revision 236 independently selected syntax-only candidate
+
+REQ-E525FD828E4E501EBC64-R236-01: This role MUST preserve selector-controlled module registration, no unconditional admission of other profiles. It MUST use the approved syntax-only selector, exact source identity and existing owner boundaries; no semantic model resolution, execution, provider, persistence or host authority follows from this candidate. Resource and error obligations remain unchanged.
+
+TEST-E525FD828E4E501EBC64-R236-01: Independently select the relevant syntax cell and verify the exact registered source graph, native positive/negative syntax fixture, original-source spans, foreign-grant refusal, resource-exhaustion refusal and settled custody. Prior SDL0 and K1 must remain isolated and unchanged in observable behaviour; mixed new selectors must refuse at compile time. Actual run results belong in the external evidence register; contract evidence remains NotRun until independently reconciled.
+
+
+## Revision 237 — scoped native candidate
+
+REQ-E525FD828E4E501EBC64-R237-01: This role MUST preserve conditional role registration and one source graph per selected cell; no extra ordinary or test target. It MUST remain within the exact approved syntax selector and preexisting owner obligations. The output is inert and cannot establish query, model, storage, transaction, security or provider authority. Keep checked, grant-backed custody and preserve original UTF-8 spans and explicit errors.
+
+TEST-E525FD828E4E501EBC64-R237-01: Run the exact independently selected native fixture for the role, including the governing complete-source positive and applicable malformed/trailing or unbound negative controls. Verify selected ordinary and test source membership, default-off isolation, original lexemes and settled resource custody; existing prior profiles must continue to pass. Actual evidence is collected separately; this documentary obligation remains NotRun.

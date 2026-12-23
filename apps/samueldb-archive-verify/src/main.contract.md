@@ -442,3 +442,8 @@ Controlling design references: [migration.md](../../../docs/implementation/crate
 **Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 236 — Independent local U1-F implementation evidence
+
+Ordinary entry ignores inputs and emits one bounded refusal, never opens a path or selects private reader. Actual binary without arguments and with path-looking input returned identical refusal. Private u1-f implementation is compiled only in selected test units; terminal decisions and sink simulation are private. No production, public archive reader or live path activation.

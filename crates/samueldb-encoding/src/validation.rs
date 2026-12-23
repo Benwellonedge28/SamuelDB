@@ -1,11 +1,15 @@
 //! Exact inert codec route and caller-supplied scope/checkpoint validation.
 //! No access to a database, principal minting, or security grant issuance.
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 use crate::format_version::{select, unsupported, CodecRequest, Direction, SelectedFormat};
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 use samueldb_error::{ErrorCode, G1vError, OperationPhase, Result};
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 use samueldb_resource::{AdmissionCheckpoint, ClockState, Deadlines};
 /// Inert upstream observation for pure processing of caller-owned bytes.
 /// This does not grant access to protected data.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 pub enum ScopeStatus {
     Admitted,
     Denied,
@@ -13,9 +17,11 @@ pub enum ScopeStatus {
 /// Checked non-authority codec role. Actual authorization/liveness and
 /// evolving stop evidence remain the caller's obligation at each invocation.
 #[derive(Debug)]
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 pub struct AdmittedCodec {
     selected: SelectedFormat,
 }
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 impl AdmittedCodec {
     pub fn require(&self, request: CodecRequest, direction: Direction) -> Result<()> {
         if self.selected.request() != request || self.selected.direction() != direction {
@@ -24,6 +30,7 @@ impl AdmittedCodec {
         Ok(())
     }
 }
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 fn require_scope(scope: ScopeStatus) -> Result<()> {
     if scope != ScopeStatus::Admitted {
         return Err(G1vError::refusal(ErrorCode::Denied, OperationPhase::Scope));
@@ -31,6 +38,7 @@ fn require_scope(scope: ScopeStatus) -> Result<()> {
     Ok(())
 }
 /// Pure route selection; no content is inspected, no provider initialized.
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 pub fn admit(
     scope: ScopeStatus,
     request: CodecRequest,
@@ -43,6 +51,7 @@ pub fn admit(
 }
 /// Real Resource-owner checkpoint over injected observations. No ambient
 /// clock; earlier successful observation is not continuously live permission.
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 pub fn admit_with_checkpoint(
     scope: ScopeStatus,
     request: CodecRequest,
@@ -60,6 +69,7 @@ pub fn admit_with_checkpoint(
     Ok(route)
 }
 #[cfg(test)]
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 mod tests {
     use super::*;
     #[test]
@@ -148,4 +158,39 @@ mod tests {
             ErrorCode::Expired
         );
     }
+}
+
+#[cfg(feature = "cv1-hello-map0-reference")]
+pub(crate) fn hello_units(n: usize) -> samueldb_error::Result<u64> {
+    u64::try_from(n).map_err(|_| {
+        samueldb_error::G1vError::checked_bound_overflow(samueldb_error::OperationPhase::Admission)
+    })
+}
+#[cfg(feature = "cv1-hello-map0-reference")]
+pub(crate) fn hello_add(a: usize, b: usize) -> samueldb_error::Result<usize> {
+    a.checked_add(b).ok_or_else(|| {
+        samueldb_error::G1vError::checked_bound_overflow(samueldb_error::OperationPhase::Admission)
+    })
+}
+#[cfg(feature = "cv1-hello-map0-reference")]
+pub(crate) fn hello_text<'b>(
+    bytes: &'b [u8],
+    g: &mut samueldb_resource::RequestGrant<'_>,
+) -> samueldb_error::Result<&'b str> {
+    g.consume_work(hello_units(bytes.len())?)?;
+    core::str::from_utf8(bytes).map_err(|_| crate::canonical::invalid())
+}
+#[cfg(feature = "cv1-hello-map0-reference")]
+pub(crate) fn hello_key_order(
+    previous: Option<&str>,
+    current: &str,
+    g: &mut samueldb_resource::RequestGrant<'_>,
+) -> samueldb_error::Result<()> {
+    if let Some(previous) = previous {
+        g.consume_work(hello_units(previous.len().min(current.len()))?)?;
+        if previous.as_bytes() >= current.as_bytes() {
+            return Err(crate::canonical::invalid());
+        }
+    }
+    Ok(())
 }

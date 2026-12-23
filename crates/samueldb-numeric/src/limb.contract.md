@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A05F6BAE4B102BB5A9AE"
 title: "Rust contract: crates/samueldb-numeric/src/limb.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 194
+revision: 5
+package_revision: 232
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/limb.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A05F6BAE4B102BB5A9AE-813FFB0E44","REQ-A05F6BAE4B102BB5A9AE-6D2BA34116","REQ-A05F6BAE4B102BB5A9AE-R148-01","REQ-A05F6BAE4B102BB5A9AE-R148-02","REQ-A05F6BAE4B102BB5A9AE-R158-01","REQ-A05F6BAE4B102BB5A9AE-R194-01"]
-test_ids: ["TEST-A05F6BAE4B102BB5A9AE-A2E94225D0","TEST-A05F6BAE4B102BB5A9AE-8B424E012D","TEST-A05F6BAE4B102BB5A9AE-FCECD3959D","TEST-A05F6BAE4B102BB5A9AE-R148-01","TEST-A05F6BAE4B102BB5A9AE-R148-02","TEST-A05F6BAE4B102BB5A9AE-R158-01","TEST-A05F6BAE4B102BB5A9AE-R194-01"]
+requirement_ids: ["REQ-A05F6BAE4B102BB5A9AE-813FFB0E44","REQ-A05F6BAE4B102BB5A9AE-6D2BA34116","REQ-A05F6BAE4B102BB5A9AE-R148-01","REQ-A05F6BAE4B102BB5A9AE-R148-02","REQ-A05F6BAE4B102BB5A9AE-R158-01","REQ-A05F6BAE4B102BB5A9AE-R194-01","REQ-A05F6BAE4B102BB5A9AE-R232-01"]
+test_ids: ["TEST-A05F6BAE4B102BB5A9AE-A2E94225D0","TEST-A05F6BAE4B102BB5A9AE-8B424E012D","TEST-A05F6BAE4B102BB5A9AE-FCECD3959D","TEST-A05F6BAE4B102BB5A9AE-R148-01","TEST-A05F6BAE4B102BB5A9AE-R148-02","TEST-A05F6BAE4B102BB5A9AE-R158-01","TEST-A05F6BAE4B102BB5A9AE-R194-01","TEST-A05F6BAE4B102BB5A9AE-R232-01"]
 referenced_requirement_ids: ["F05","P099"]
 prior_document_sha256: "0ab99b5eeecb7fa79bff48e94f4782bc8cd776a0d29e8f9d35415ad1f96573d4"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R194 bounded design closure candidate; approval and runtime se
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "26c714aed17b934a67a14ae9b825974f2862965e8b18f3ab4d0bc58d0aebde0b"
-paired_requirement_tests: [{"requirement":"REQ-A05F6BAE4B102BB5A9AE-R148-01","test":"TEST-A05F6BAE4B102BB5A9AE-R148-01","status":"NotRun"},{"requirement":"REQ-A05F6BAE4B102BB5A9AE-R148-02","test":"TEST-A05F6BAE4B102BB5A9AE-R148-02","status":"NotRun"},{"requirement":"REQ-A05F6BAE4B102BB5A9AE-R158-01","test":"TEST-A05F6BAE4B102BB5A9AE-R158-01","status":"NotRun"},{"requirement":"REQ-A05F6BAE4B102BB5A9AE-R194-01","test":"TEST-A05F6BAE4B102BB5A9AE-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A05F6BAE4B102BB5A9AE-R148-01","test":"TEST-A05F6BAE4B102BB5A9AE-R148-01","status":"NotRun"},{"requirement":"REQ-A05F6BAE4B102BB5A9AE-R148-02","test":"TEST-A05F6BAE4B102BB5A9AE-R148-02","status":"NotRun"},{"requirement":"REQ-A05F6BAE4B102BB5A9AE-R158-01","test":"TEST-A05F6BAE4B102BB5A9AE-R158-01","status":"NotRun"},{"requirement":"REQ-A05F6BAE4B102BB5A9AE-R194-01","test":"TEST-A05F6BAE4B102BB5A9AE-R194-01","status":"NotRun"},{"requirement":"REQ-A05F6BAE4B102BB5A9AE-R232-01","test":"TEST-A05F6BAE4B102BB5A9AE-R232-01","status":"NotRun"}]
 r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 ---
 
@@ -257,3 +257,10 @@ Controlling design references: [numeric.md](../../../docs/implementation/crates/
 **Remaining gate:** Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## R232 exact bounded factorization and custody
+
+Provide a single private charged exact factor-removal helper over an already-owned nonzero magnitude: check small factor >=2, verify remainder zero before each in-place division, remove only proven trailing high zero limbs while retaining original allocated capacity, and increment checked factor count only on completed division. Nonzero input can never normalize to empty during exact factor stripping. On resource/refusal the caller retains custody of potentially partially modified scratch and must dispose; no mutated borrowed input or partial mathematical value escapes. Shared by Decimal and Rational-to-Decimal private normalization. Acceptance: independently verify long decimal normalization and power-of-two denominator reduction under bounded single backing; refuse incomplete factor proof rather than reporting nontermination.
+
+REQ-A05F6BAE4B102BB5A9AE-R232-01 / TEST-A05F6BAE4B102BB5A9AE-R232-01 — runtime observation remains separate from this contract.

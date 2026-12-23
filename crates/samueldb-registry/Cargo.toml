@@ -13,6 +13,7 @@ build = false
 path = "src/lib.rs"
 [features]
 default = []
+reg0-observation = []
 g1-v = ["dep:samueldb-error", "dep:samueldb-resource", "samueldb-error/g1-v", "samueldb-resource/g1-v"]
 d1c-id1 = ["dep:samueldb-error", "dep:samueldb-resource", "samueldb-error/d1c-id1", "samueldb-resource/d1c-id1"]
 [dependencies]

@@ -3,10 +3,10 @@ document_id: "SDB-DOC-2B3DD80B170B0FC3E25A"
 title: "Rust contract: crates/samueldb-governance/src/provenance.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 8
+package_revision: 234
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-governance/src/provenance.rs"
 contract_level: 4
 design_path: "crates/samueldb-governance/src/provenance.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/governance.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2B3DD80B170B0FC3E25A-813FFB0E44","REQ-2B3DD80B170B0FC3E25A-6D2BA34116","REQ-2B3DD80B170B0FC3E25A-R153-01","REQ-2B3DD80B170B0FC3E25A-R153-02","REQ-2B3DD80B170B0FC3E25A-R173-01","REQ-2B3DD80B170B0FC3E25A-R193-01","REQ-2B3DD80B170B0FC3E25A-R195-01","REQ-2B3DD80B170B0FC3E25A-R196-01"]
-test_ids: ["TEST-2B3DD80B170B0FC3E25A-A2E94225D0","TEST-2B3DD80B170B0FC3E25A-CC6A21A591","TEST-2B3DD80B170B0FC3E25A-B42D054B72","TEST-2B3DD80B170B0FC3E25A-R153-01","TEST-2B3DD80B170B0FC3E25A-R153-02","TEST-2B3DD80B170B0FC3E25A-R173-01","TEST-2B3DD80B170B0FC3E25A-R193-01","TEST-2B3DD80B170B0FC3E25A-R195-01","TEST-2B3DD80B170B0FC3E25A-R196-01"]
+requirement_ids: ["REQ-2B3DD80B170B0FC3E25A-813FFB0E44","REQ-2B3DD80B170B0FC3E25A-6D2BA34116","REQ-2B3DD80B170B0FC3E25A-R153-01","REQ-2B3DD80B170B0FC3E25A-R153-02","REQ-2B3DD80B170B0FC3E25A-R173-01","REQ-2B3DD80B170B0FC3E25A-R193-01","REQ-2B3DD80B170B0FC3E25A-R195-01","REQ-2B3DD80B170B0FC3E25A-R196-01","REQ-2B3DD80B170B0FC3E25A-R234-01"]
+test_ids: ["TEST-2B3DD80B170B0FC3E25A-A2E94225D0","TEST-2B3DD80B170B0FC3E25A-CC6A21A591","TEST-2B3DD80B170B0FC3E25A-B42D054B72","TEST-2B3DD80B170B0FC3E25A-R153-01","TEST-2B3DD80B170B0FC3E25A-R153-02","TEST-2B3DD80B170B0FC3E25A-R173-01","TEST-2B3DD80B170B0FC3E25A-R193-01","TEST-2B3DD80B170B0FC3E25A-R195-01","TEST-2B3DD80B170B0FC3E25A-R196-01","TEST-2B3DD80B170B0FC3E25A-R234-01"]
 referenced_requirement_ids: ["F28","F51","F70","F71","P099"]
 prior_document_sha256: "74cfaa4571babef772107cf637647a1cb01d068ce9de8fc6c9b7407b3571755d"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "c4f6b876317e178e7d42326b3b2e9eb54bd18e39014fa90cdec9f9f3f569de3f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-2B3DD80B170B0FC3E25A-813FFB0E44","REQ-2B3DD80B170B0FC3E25A-6D2BA34116"],"dependency":["TEST-2B3DD80B170B0FC3E25A-B42D054B72"],"verification":["TEST-2B3DD80B170B0FC3E25A-B42D054B72"]}}
-paired_requirement_tests: [{"requirement":"REQ-2B3DD80B170B0FC3E25A-R153-01","test":"TEST-2B3DD80B170B0FC3E25A-R153-01","status":"NotRun"},{"requirement":"REQ-2B3DD80B170B0FC3E25A-R153-02","test":"TEST-2B3DD80B170B0FC3E25A-R153-02","status":"NotRun"},{"requirement":"REQ-2B3DD80B170B0FC3E25A-R173-01","test":"TEST-2B3DD80B170B0FC3E25A-R173-01","status":"NotRun"},{"requirement":"REQ-2B3DD80B170B0FC3E25A-R193-01","test":"TEST-2B3DD80B170B0FC3E25A-R193-01","status":"NotRun"},{"requirement":"REQ-2B3DD80B170B0FC3E25A-R195-01","test":"TEST-2B3DD80B170B0FC3E25A-R195-01","status":"NotRun"},{"requirement":"REQ-2B3DD80B170B0FC3E25A-R196-01","test":"TEST-2B3DD80B170B0FC3E25A-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2B3DD80B170B0FC3E25A-R153-01","test":"TEST-2B3DD80B170B0FC3E25A-R153-01","status":"NotRun"},{"requirement":"REQ-2B3DD80B170B0FC3E25A-R153-02","test":"TEST-2B3DD80B170B0FC3E25A-R153-02","status":"NotRun"},{"requirement":"REQ-2B3DD80B170B0FC3E25A-R173-01","test":"TEST-2B3DD80B170B0FC3E25A-R173-01","status":"NotRun"},{"requirement":"REQ-2B3DD80B170B0FC3E25A-R193-01","test":"TEST-2B3DD80B170B0FC3E25A-R193-01","status":"NotRun"},{"requirement":"REQ-2B3DD80B170B0FC3E25A-R195-01","test":"TEST-2B3DD80B170B0FC3E25A-R195-01","status":"NotRun"},{"requirement":"REQ-2B3DD80B170B0FC3E25A-R196-01","test":"TEST-2B3DD80B170B0FC3E25A-R196-01","status":"NotRun"},{"requirement":"REQ-2B3DD80B170B0FC3E25A-R234-01","test":"TEST-2B3DD80B170B0FC3E25A-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact provenance proof representation and source authentication interface."}
 r195_review: {"disposition":"GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 approved_design_scopes: ["GOV0-EVIDENCE: D4 scoped; runtime NotRun"]
@@ -313,3 +313,11 @@ Controlling design references: [governance.md](../../../docs/implementation/crat
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 234 — Exact independently observed tuple comparison
+
+**REQ-2B3DD80B170B0FC3E25A-R234-01.** Match expected basis before inspection; verified witness with full matching identity tuple yields Verified, verified mismatch Mismatch, missing/unverified Unverified. No real signature, digest algorithm or self-provenance.
+
+**TEST-2B3DD80B170B0FC3E25A-R234-01 (NotRun; verifies REQ-2B3DD80B170B0FC3E25A-R234-01).** Equal digest but changed origin mismatch; no witness unverified.
+
+Source candidate and selected local test evidence are distinct from production qualification. Prior body is preserved; no root Cargo/lock or existing Security selector activation in this overlay.

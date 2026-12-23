@@ -60,7 +60,7 @@ fn overflow() -> G1vError {
 compile_error!("select exactly one Native Storage cell");
 #[cfg(feature = "d1c-id1")]
 mod allocator;
-#[cfg(feature = "d1c-id1")]
+#[cfg(any(feature = "d1c-id1", feature = "p1r1-frame0"))]
 mod checksum;
 #[cfg(feature = "d1c-id1")]
 mod file;
@@ -76,11 +76,28 @@ mod segment;
 pub use allocator::{FilePair, PhysicalName};
 #[cfg(feature = "d1c-id1")]
 pub use file::{CurrentDescriptor, NativeFence, NativeObject, RetiredNativeWal, StoreMeta};
+#[cfg(feature = "d1c-process-crash-verify")]
+pub use io::ProcessCrashFixtureCut;
 #[cfg(feature = "d1c-id1")]
 pub use io::{NativeInstance, NativeObservation, NativePort};
 #[cfg(feature = "d1c-id1")]
 pub use manifest::{verify_manifest, ManifestView, ObjectDescriptor, SealedDescriptor};
 #[cfg(feature = "d1c-id1")]
 pub use recovery::{scan_physical, PhysicalScan, ReopenInspection, StagedInput, StagedRotation};
+#[cfg(feature = "d1c-process-crash-verify")]
+pub use recovery::{ReadOnlyGenesisCapture, ReadOnlyGenesisInspection};
 #[cfg(feature = "d1c-id1")]
 pub use segment::verify_immutable;
+
+#[cfg(all(
+    feature = "p1r1-frame0",
+    any(
+        feature = "d1c-id1",
+        feature = "native-page-v1",
+        feature = "native-extent-v1"
+    )
+))]
+compile_error!("Select P1R1 structural framing independently");
+#[cfg(feature = "p1r1-frame0")]
+#[cfg_attr(not(test), allow(dead_code))]
+mod protected_frame;

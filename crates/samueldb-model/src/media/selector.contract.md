@@ -3,8 +3,8 @@ document_id: "SDB-DOC-34BD70B866E119D19B8D"
 title: "Contract: crates/samueldb-model/src/media/selector.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 8
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/media/selector.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-34BD70B866E119D19B8D-R153-01","REQ-34BD70B866E119D19B8D-R153-02","REQ-34BD70B866E119D19B8D-R165-01","REQ-34BD70B866E119D19B8D-R193-01","REQ-34BD70B866E119D19B8D-R195-01","REQ-34BD70B866E119D19B8D-R196-01","REQ-34BD70B866E119D19B8D-R196-02"]
-test_ids: ["TEST-34BD70B866E119D19B8D-A54EFB93EB","TEST-34BD70B866E119D19B8D-9D3DC7617C","TEST-34BD70B866E119D19B8D-R153-01","TEST-34BD70B866E119D19B8D-R153-02","TEST-34BD70B866E119D19B8D-R165-01","TEST-34BD70B866E119D19B8D-R193-01","TEST-34BD70B866E119D19B8D-R195-01","TEST-34BD70B866E119D19B8D-R196-01","TEST-34BD70B866E119D19B8D-R196-02"]
+requirement_ids: ["REQ-34BD70B866E119D19B8D-R153-01","REQ-34BD70B866E119D19B8D-R153-02","REQ-34BD70B866E119D19B8D-R165-01","REQ-34BD70B866E119D19B8D-R193-01","REQ-34BD70B866E119D19B8D-R195-01","REQ-34BD70B866E119D19B8D-R196-01","REQ-34BD70B866E119D19B8D-R196-02","REQ-34BD70B866E119D19B8D-R235-01"]
+test_ids: ["TEST-34BD70B866E119D19B8D-A54EFB93EB","TEST-34BD70B866E119D19B8D-9D3DC7617C","TEST-34BD70B866E119D19B8D-R153-01","TEST-34BD70B866E119D19B8D-R153-02","TEST-34BD70B866E119D19B8D-R165-01","TEST-34BD70B866E119D19B8D-R193-01","TEST-34BD70B866E119D19B8D-R195-01","TEST-34BD70B866E119D19B8D-R196-01","TEST-34BD70B866E119D19B8D-R196-02","TEST-34BD70B866E119D19B8D-R235-01"]
 referenced_requirement_ids: ["P092"]
 prior_document_sha256: "d50156eb4d032a42e54e58126c406faddbd5b53e798cd014e291081ae7b8ecad"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "99ddeef46f08e409586333b1b5fa0ddff44580b12283096001fc612b59fde3b2"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-34BD70B866E119D19B8D-9D3DC7617C"],"verification":["TEST-34BD70B866E119D19B8D-9D3DC7617C"]}}
-paired_requirement_tests: [{"requirement":"REQ-34BD70B866E119D19B8D-R153-01","test":"TEST-34BD70B866E119D19B8D-R153-01","status":"NotRun"},{"requirement":"REQ-34BD70B866E119D19B8D-R153-02","test":"TEST-34BD70B866E119D19B8D-R153-02","status":"NotRun"},{"requirement":"REQ-34BD70B866E119D19B8D-R165-01","test":"TEST-34BD70B866E119D19B8D-R165-01","status":"NotRun"},{"requirement":"REQ-34BD70B866E119D19B8D-R193-01","test":"TEST-34BD70B866E119D19B8D-R193-01","status":"NotRun"},{"requirement":"REQ-34BD70B866E119D19B8D-R195-01","test":"TEST-34BD70B866E119D19B8D-R195-01","status":"NotRun"},{"requirement":"REQ-34BD70B866E119D19B8D-R196-01","test":"TEST-34BD70B866E119D19B8D-R196-01","status":"NotRun"},{"requirement":"REQ-34BD70B866E119D19B8D-R196-02","test":"TEST-34BD70B866E119D19B8D-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-34BD70B866E119D19B8D-R153-01","test":"TEST-34BD70B866E119D19B8D-R153-01","status":"NotRun"},{"requirement":"REQ-34BD70B866E119D19B8D-R153-02","test":"TEST-34BD70B866E119D19B8D-R153-02","status":"NotRun"},{"requirement":"REQ-34BD70B866E119D19B8D-R165-01","test":"TEST-34BD70B866E119D19B8D-R165-01","status":"NotRun"},{"requirement":"REQ-34BD70B866E119D19B8D-R193-01","test":"TEST-34BD70B866E119D19B8D-R193-01","status":"NotRun"},{"requirement":"REQ-34BD70B866E119D19B8D-R195-01","test":"TEST-34BD70B866E119D19B8D-R195-01","status":"NotRun"},{"requirement":"REQ-34BD70B866E119D19B8D-R196-01","test":"TEST-34BD70B866E119D19B8D-R196-01","status":"NotRun"},{"requirement":"REQ-34BD70B866E119D19B8D-R196-02","test":"TEST-34BD70B866E119D19B8D-R196-02","status":"NotRun"},{"requirement":"REQ-34BD70B866E119D19B8D-R235-01","test":"TEST-34BD70B866E119D19B8D-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Qualified coordinate mapping, bounds and revision provider"}
 r195_review: {"disposition":"Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification","remaining_gate":"Explicit approval of exact MODEL-MEDIA1-range-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
 r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
@@ -301,3 +301,16 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R235 integrated isolated Model fixture candidate
+
+**REQ-34BD70B866E119D19B8D-R235-01.** Explicit original revision/coordinate half-open native bounds checked before subtraction; empty legal. Maintain original exact Model normal edges and no live provider authority, durable claim or source mutation. Original contract and prior scope remain controlling.
+
+**TEST-34BD70B866E119D19B8D-R235-01 (NotRun in documentary register; separate local evidence).** Actual [1,4) length3, empty, overrun and substituted revision refusal. External owner supplies exact typed inputs and original Resource custody without Model dev/build edge. Unavailable source roles and private unit children remain separately held.
+
+
+## Revision 237 — approved fixture-only graph correction
+
+Attach exactly existing tests/integration/multimodal_assets.rs only as private cfg(test) child under model-media1-range-pure + explicit model-fixture-verification; ordinary graph and public exports unchanged.
+
+The explicit owner-approved verification graph is separate from ordinary and default selections. Local execution evidence remains separate from release qualification (NotRun). No live authority, unsupported scope or new production capability.

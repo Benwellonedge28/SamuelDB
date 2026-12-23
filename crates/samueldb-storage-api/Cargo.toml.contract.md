@@ -3,8 +3,8 @@ document_id: "SDB-DOC-4F254235D074DB894567"
 title: "Build contract: crates/samueldb-storage-api/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 223
+revision: 7
+package_revision: 238
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-api/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-api.md"
 parent_basis: "owner crate"
 dependencies: ["core","encoding","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-4F254235D074DB894567-074848E0F6","REQ-4F254235D074DB894567-2649C12C29","REQ-4F254235D074DB894567-39988937F7","REQ-4F254235D074DB894567-BBFC16FDE3","REQ-4F254235D074DB894567-8BDBFFB283","REQ-4F254235D074DB894567-5831A23246","REQ-4F254235D074DB894567-FA19F47C71","REQ-4F254235D074DB894567-R150-01","REQ-4F254235D074DB894567-R150-02","REQ-4F254235D074DB894567-R160-01","REQ-4F254235D074DB894567-R162-01","REQ-4F254235D074DB894567-R223-01"]
-test_ids: ["TEST-4F254235D074DB894567-9A8163E88B","TEST-4F254235D074DB894567-R150-01","TEST-4F254235D074DB894567-R150-02","TEST-4F254235D074DB894567-R160-01","TEST-4F254235D074DB894567-R162-01","TEST-4F254235D074DB894567-R223-01"]
+requirement_ids: ["REQ-4F254235D074DB894567-074848E0F6","REQ-4F254235D074DB894567-2649C12C29","REQ-4F254235D074DB894567-39988937F7","REQ-4F254235D074DB894567-BBFC16FDE3","REQ-4F254235D074DB894567-8BDBFFB283","REQ-4F254235D074DB894567-5831A23246","REQ-4F254235D074DB894567-FA19F47C71","REQ-4F254235D074DB894567-R150-01","REQ-4F254235D074DB894567-R150-02","REQ-4F254235D074DB894567-R160-01","REQ-4F254235D074DB894567-R162-01","REQ-4F254235D074DB894567-R223-01","REQ-4F254235D074DB894567-R238-01"]
+test_ids: ["TEST-4F254235D074DB894567-9A8163E88B","TEST-4F254235D074DB894567-R150-01","TEST-4F254235D074DB894567-R150-02","TEST-4F254235D074DB894567-R160-01","TEST-4F254235D074DB894567-R162-01","TEST-4F254235D074DB894567-R223-01","TEST-4F254235D074DB894567-R238-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "dc98ac60f5502a7d1f55e1b5c553cb4b99595a74d4cc3b8bae8102cedcdbab16"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped 
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "1ab57bb050779b8179f5039ff7d7d29d2b6d854e5533959655625f0da12fda53"
-paired_requirement_tests: [{"requirement":"REQ-4F254235D074DB894567-R150-01","test":"TEST-4F254235D074DB894567-R150-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R150-02","test":"TEST-4F254235D074DB894567-R150-02","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R160-01","test":"TEST-4F254235D074DB894567-R160-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R162-01","test":"TEST-4F254235D074DB894567-R162-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R223-01","test":"TEST-4F254235D074DB894567-R223-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-4F254235D074DB894567-R150-01","test":"TEST-4F254235D074DB894567-R150-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R150-02","test":"TEST-4F254235D074DB894567-R150-02","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R160-01","test":"TEST-4F254235D074DB894567-R160-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R162-01","test":"TEST-4F254235D074DB894567-R162-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R223-01","test":"TEST-4F254235D074DB894567-R223-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R238-01","test":"TEST-4F254235D074DB894567-R238-01","status":"NotRun"}]
 ---
 
 # Ownership
@@ -205,3 +205,15 @@ This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-
 **TEST-4F254235D074DB894567-R223-01 (NotRun in documentary design; verifies REQ-4F254235D074DB894567-R223-01).** Independently resolve selected Cargo package graph and compiler dep-info; block unexpected owner edge, mode/feature union or new target. Previous G1-V selection remains independent.
 
 Actual selected local evidence in separate register. No operational StorageNative provider, actual durable transaction or power-loss qualification is asserted.
+
+
+## Revision 238 — Exact archive-id1 structural owner
+
+**REQ-4F254235D074DB894567-R238-01.** Select default-off archive-id1 on existing d1c-id1, forwarding Encoding archive-id1 through original dependency with existing structural_digest/DigestPurpose re-export. No new role, graph edge, provider or archive authority.
+
+**TEST-4F254235D074DB894567-R238-01 (NotRun in design; verifies REQ-4F254235D074DB894567-R238-01).** Native selected owner tests and independently computed literal sealed digest/chain fixtures; missing middle reservation member, wrong original header, existing base object reuse, truncation and corrupt later seal, wrong record kind or structural end locator, resource refusal/cancellation and measured grant settlement. Verify actual selected graph and ordinary d1c-id1 regression. Local evidence indexed separately; actual source enrollment/pins, B1/H1 complete semantic replay and publication remain independent.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.

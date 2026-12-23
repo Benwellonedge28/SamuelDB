@@ -231,3 +231,8 @@ Design only: no source, build, deployment or runtime authority. Preserve previou
 **REQ-74AF4292F2586DC13E6D-R224-01.** Native exact bootstrap descriptor CRC and manifest/member structural digests delegate to approved Encoding CRC32C/F1/SHA-256 domain owners with measured grants. No crypto/authentication or semantic record validity follows.
 
 **TEST-74AF4292F2586DC13E6D-R224-01 (verifies REQ-74AF4292F2586DC13E6D-R224-01).** Alter exact bootstrap CRC and original digest, require refusal; structural frame scope remains distinct. Observed scoped local evidence is separately recorded. Production/host qualification, generic reopen/rotation and hosted CI remain NotRun.
+
+
+## Revision 236 — Isolated P1R1 structural fixture implementation
+
+Local mutually exclusive p1r1-frame0 forwards exact original header/frame CRC and raw original header SHA to Encoding isolated checksum owner. No domain rewrite, ciphertext inspection beyond structural checksum, tag authentication or provider capability.

@@ -3,10 +3,10 @@ document_id: "SDB-DOC-39B08BF6022C899FB1AD"
 title: "Rust contract: crates/samueldb-governance/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 234
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-governance/src/lib.rs"
 contract_level: 4
 design_path: "crates/samueldb-governance/src/lib.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/governance.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-39B08BF6022C899FB1AD-813FFB0E44","REQ-39B08BF6022C899FB1AD-6D2BA34116","REQ-39B08BF6022C899FB1AD-R153-01","REQ-39B08BF6022C899FB1AD-R153-02","REQ-39B08BF6022C899FB1AD-R193-01","REQ-39B08BF6022C899FB1AD-R195-01","REQ-39B08BF6022C899FB1AD-R196-01","REQ-39B08BF6022C899FB1AD-R196-02","REQ-39B08BF6022C899FB1AD-R196-03"]
-test_ids: ["TEST-39B08BF6022C899FB1AD-A2E94225D0","TEST-39B08BF6022C899FB1AD-E3641F06A0","TEST-39B08BF6022C899FB1AD-83E15902D6","TEST-39B08BF6022C899FB1AD-R153-01","TEST-39B08BF6022C899FB1AD-R153-02","TEST-39B08BF6022C899FB1AD-R193-01","TEST-39B08BF6022C899FB1AD-R195-01","TEST-39B08BF6022C899FB1AD-R196-01","TEST-39B08BF6022C899FB1AD-R196-02","TEST-39B08BF6022C899FB1AD-R196-03"]
+requirement_ids: ["REQ-39B08BF6022C899FB1AD-813FFB0E44","REQ-39B08BF6022C899FB1AD-6D2BA34116","REQ-39B08BF6022C899FB1AD-R153-01","REQ-39B08BF6022C899FB1AD-R153-02","REQ-39B08BF6022C899FB1AD-R193-01","REQ-39B08BF6022C899FB1AD-R195-01","REQ-39B08BF6022C899FB1AD-R196-01","REQ-39B08BF6022C899FB1AD-R196-02","REQ-39B08BF6022C899FB1AD-R196-03","REQ-39B08BF6022C899FB1AD-R234-01"]
+test_ids: ["TEST-39B08BF6022C899FB1AD-A2E94225D0","TEST-39B08BF6022C899FB1AD-E3641F06A0","TEST-39B08BF6022C899FB1AD-83E15902D6","TEST-39B08BF6022C899FB1AD-R153-01","TEST-39B08BF6022C899FB1AD-R153-02","TEST-39B08BF6022C899FB1AD-R193-01","TEST-39B08BF6022C899FB1AD-R195-01","TEST-39B08BF6022C899FB1AD-R196-01","TEST-39B08BF6022C899FB1AD-R196-02","TEST-39B08BF6022C899FB1AD-R196-03","TEST-39B08BF6022C899FB1AD-R234-01"]
 referenced_requirement_ids: ["F28","F51","F70","F71"]
 prior_document_sha256: "f8b95ef8b90cc54bd4230a43ecae1286d3624ebe33a5dbcb1dcc8c9dc924f7c4"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "2ed8d3c7f263574a41e281545400b82b5f8e1746050da32be6e91c6ce42244fa"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-39B08BF6022C899FB1AD-813FFB0E44","REQ-39B08BF6022C899FB1AD-6D2BA34116"],"dependency":["TEST-39B08BF6022C899FB1AD-83E15902D6"],"verification":["TEST-39B08BF6022C899FB1AD-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-39B08BF6022C899FB1AD-R153-01","test":"TEST-39B08BF6022C899FB1AD-R153-01","status":"NotRun"},{"requirement":"REQ-39B08BF6022C899FB1AD-R153-02","test":"TEST-39B08BF6022C899FB1AD-R153-02","status":"NotRun"},{"requirement":"REQ-39B08BF6022C899FB1AD-R193-01","test":"TEST-39B08BF6022C899FB1AD-R193-01","status":"NotRun"},{"requirement":"REQ-39B08BF6022C899FB1AD-R195-01","test":"TEST-39B08BF6022C899FB1AD-R195-01","status":"NotRun"},{"requirement":"REQ-39B08BF6022C899FB1AD-R196-01","test":"TEST-39B08BF6022C899FB1AD-R196-01","status":"NotRun"},{"requirement":"REQ-39B08BF6022C899FB1AD-R196-02","test":"TEST-39B08BF6022C899FB1AD-R196-02","status":"NotRun"},{"requirement":"REQ-39B08BF6022C899FB1AD-R196-03","test":"TEST-39B08BF6022C899FB1AD-R196-03","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-39B08BF6022C899FB1AD-R153-01","test":"TEST-39B08BF6022C899FB1AD-R153-01","status":"NotRun"},{"requirement":"REQ-39B08BF6022C899FB1AD-R153-02","test":"TEST-39B08BF6022C899FB1AD-R153-02","status":"NotRun"},{"requirement":"REQ-39B08BF6022C899FB1AD-R193-01","test":"TEST-39B08BF6022C899FB1AD-R193-01","status":"NotRun"},{"requirement":"REQ-39B08BF6022C899FB1AD-R195-01","test":"TEST-39B08BF6022C899FB1AD-R195-01","status":"NotRun"},{"requirement":"REQ-39B08BF6022C899FB1AD-R196-01","test":"TEST-39B08BF6022C899FB1AD-R196-01","status":"NotRun"},{"requirement":"REQ-39B08BF6022C899FB1AD-R196-02","test":"TEST-39B08BF6022C899FB1AD-R196-02","status":"NotRun"},{"requirement":"REQ-39B08BF6022C899FB1AD-R196-03","test":"TEST-39B08BF6022C899FB1AD-R196-03","status":"NotRun"},{"requirement":"REQ-39B08BF6022C899FB1AD-R234-01","test":"TEST-39B08BF6022C899FB1AD-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact public read view types and action-route authorization contract."}
 r195_review: {"disposition":"GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
@@ -313,3 +313,11 @@ Controlling design references: [governance.md](../../../docs/implementation/crat
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 234 — GOV0/GOV1 independently selected local façade
+
+**REQ-39B08BF6022C899FB1AD-R234-01.** Default-off GOV0 exact eight roles, GOV1 exact two roles, separate sterile evidence and original release resolution; selected request dispatches one reducer and returns only corresponding local category. No policy, deletion, spend or actual release authority.
+
+**TEST-39B08BF6022C899FB1AD-R234-01 (NotRun; verifies REQ-39B08BF6022C899FB1AD-R234-01).** Normal/test dep-info exact roles, one approved GOV0 private child, no dependencies, both selected tests and combined refusal.
+
+Source candidate and selected local test evidence are distinct from production qualification. Prior body is preserved; no root Cargo/lock or existing Security selector activation in this overlay.

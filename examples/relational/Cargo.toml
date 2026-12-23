@@ -1,0 +1,38 @@
+[package]
+name = "samueldb-example-relational"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+
+[[bin]]
+name = "relational"
+path = "src/main.rs"
+required-features = ["g1-v"]
+
+[features]
+default = []
+g1-v = ["dep:samueldb-core", "samueldb-core/g1-v", "dep:samueldb-registry", "samueldb-registry/g1-v", "dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-error", "samueldb-error/g1-v", "dep:samueldb-transaction", "samueldb-transaction/g1-v", "dep:samueldb-storage-memory", "samueldb-storage-memory/g1-v", "dep:samueldb-types", "samueldb-types/g1-v", "dep:samueldb-numeric", "samueldb-numeric/g1-v", "dep:samueldb-model", "samueldb-model/g1-v", "dep:samueldb-schema", "samueldb-schema/g1-v", "dep:samueldb-security", "samueldb-security/g1-v", "dep:samueldb-platform", "samueldb-platform/g1-v", "dep:samueldb-storage-api", "samueldb-storage-api/g1-v"]
+
+[dependencies]
+samueldb-core = { path = "../../crates/samueldb-core", default-features = false, optional = true }
+samueldb-registry = { path = "../../crates/samueldb-registry", default-features = false, optional = true }
+samueldb-resource = { path = "../../crates/samueldb-resource", default-features = false, optional = true }
+samueldb-error = { path = "../../crates/samueldb-error", default-features = false, optional = true }
+samueldb-transaction = { path = "../../crates/samueldb-transaction", default-features = false, optional = true }
+samueldb-storage-memory = { path = "../../crates/samueldb-storage-memory", default-features = false, optional = true }
+samueldb-types = { path = "../../crates/samueldb-types", default-features = false, optional = true }
+samueldb-numeric = { path = "../../crates/samueldb-numeric", default-features = false, optional = true }
+samueldb-model = { path = "../../crates/samueldb-model", default-features = false, optional = true }
+samueldb-schema = { path = "../../crates/samueldb-schema", default-features = false, optional = true }
+samueldb-security = { path = "../../crates/samueldb-security", default-features = false, optional = true }
+samueldb-platform = { path = "../../crates/samueldb-platform", default-features = false, optional = true }
+samueldb-storage-api = { path = "../../crates/samueldb-storage-api", default-features = false, optional = true }
+
+[lints]
+workspace = true

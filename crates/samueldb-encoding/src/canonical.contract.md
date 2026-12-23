@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B021F52B0B885C5EC9E4"
 title: "Rust contract: crates/samueldb-encoding/src/canonical.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 10
-package_revision: 229
+revision: 13
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/canonical.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B021F52B0B885C5EC9E4-813FFB0E44","REQ-B021F52B0B885C5EC9E4-6D2BA34116","REQ-B021F52B0B885C5EC9E4-R148-01","REQ-B021F52B0B885C5EC9E4-R148-02","REQ-B021F52B0B885C5EC9E4-R158-01","REQ-B021F52B0B885C5EC9E4-R161-01","REQ-B021F52B0B885C5EC9E4-R196-01","REQ-B021F52B0B885C5EC9E4-R224-01","REQ-B021F52B0B885C5EC9E4-R226-01","REQ-B021F52B0B885C5EC9E4-R227-01","REQ-B021F52B0B885C5EC9E4-R228-01","REQ-B021F52B0B885C5EC9E4-R229-01"]
-test_ids: ["TEST-B021F52B0B885C5EC9E4-A2E94225D0","TEST-B021F52B0B885C5EC9E4-054E306228","TEST-B021F52B0B885C5EC9E4-FCECD3959D","TEST-B021F52B0B885C5EC9E4-R148-01","TEST-B021F52B0B885C5EC9E4-R148-02","TEST-B021F52B0B885C5EC9E4-R158-01","TEST-B021F52B0B885C5EC9E4-R161-01","TEST-B021F52B0B885C5EC9E4-R196-01","TEST-B021F52B0B885C5EC9E4-R224-01","TEST-B021F52B0B885C5EC9E4-R226-01","TEST-B021F52B0B885C5EC9E4-R227-01","TEST-B021F52B0B885C5EC9E4-R228-01","TEST-B021F52B0B885C5EC9E4-R229-01"]
+requirement_ids: ["REQ-B021F52B0B885C5EC9E4-813FFB0E44","REQ-B021F52B0B885C5EC9E4-6D2BA34116","REQ-B021F52B0B885C5EC9E4-R148-01","REQ-B021F52B0B885C5EC9E4-R148-02","REQ-B021F52B0B885C5EC9E4-R158-01","REQ-B021F52B0B885C5EC9E4-R161-01","REQ-B021F52B0B885C5EC9E4-R196-01","REQ-B021F52B0B885C5EC9E4-R224-01","REQ-B021F52B0B885C5EC9E4-R226-01","REQ-B021F52B0B885C5EC9E4-R227-01","REQ-B021F52B0B885C5EC9E4-R228-01","REQ-B021F52B0B885C5EC9E4-R229-01","REQ-B021F52B0B885C5EC9E4-R230-01","REQ-B021F52B0B885C5EC9E4-R231-01","REQ-B021F52B0B885C5EC9E4-R235-01"]
+test_ids: ["TEST-B021F52B0B885C5EC9E4-A2E94225D0","TEST-B021F52B0B885C5EC9E4-054E306228","TEST-B021F52B0B885C5EC9E4-FCECD3959D","TEST-B021F52B0B885C5EC9E4-R148-01","TEST-B021F52B0B885C5EC9E4-R148-02","TEST-B021F52B0B885C5EC9E4-R158-01","TEST-B021F52B0B885C5EC9E4-R161-01","TEST-B021F52B0B885C5EC9E4-R196-01","TEST-B021F52B0B885C5EC9E4-R224-01","TEST-B021F52B0B885C5EC9E4-R226-01","TEST-B021F52B0B885C5EC9E4-R227-01","TEST-B021F52B0B885C5EC9E4-R228-01","TEST-B021F52B0B885C5EC9E4-R229-01","TEST-B021F52B0B885C5EC9E4-R230-01","TEST-B021F52B0B885C5EC9E4-R231-01","TEST-B021F52B0B885C5EC9E4-R235-01"]
 referenced_requirement_ids: ["F08","F09","F61","F64","P099"]
 prior_document_sha256: "8cf046ae7a1d8504ce7f0b03c8cf1e2a6656aa822418999674049ca624d02a24"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "d745ad338e9af990464e89f383b1e7e36e2d74bbeebbcbd1c42b6ed581bcbc78"
-paired_requirement_tests: [{"requirement":"REQ-B021F52B0B885C5EC9E4-R148-01","test":"TEST-B021F52B0B885C5EC9E4-R148-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R148-02","test":"TEST-B021F52B0B885C5EC9E4-R148-02","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R158-01","test":"TEST-B021F52B0B885C5EC9E4-R158-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R161-01","test":"TEST-B021F52B0B885C5EC9E4-R161-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R196-01","test":"TEST-B021F52B0B885C5EC9E4-R196-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R224-01","test":"TEST-B021F52B0B885C5EC9E4-R224-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R226-01","test":"TEST-B021F52B0B885C5EC9E4-R226-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R227-01","test":"TEST-B021F52B0B885C5EC9E4-R227-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R228-01","test":"TEST-B021F52B0B885C5EC9E4-R228-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R229-01","test":"TEST-B021F52B0B885C5EC9E4-R229-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B021F52B0B885C5EC9E4-R148-01","test":"TEST-B021F52B0B885C5EC9E4-R148-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R148-02","test":"TEST-B021F52B0B885C5EC9E4-R148-02","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R158-01","test":"TEST-B021F52B0B885C5EC9E4-R158-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R161-01","test":"TEST-B021F52B0B885C5EC9E4-R161-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R196-01","test":"TEST-B021F52B0B885C5EC9E4-R196-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R224-01","test":"TEST-B021F52B0B885C5EC9E4-R224-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R226-01","test":"TEST-B021F52B0B885C5EC9E4-R226-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R227-01","test":"TEST-B021F52B0B885C5EC9E4-R227-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R228-01","test":"TEST-B021F52B0B885C5EC9E4-R228-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R229-01","test":"TEST-B021F52B0B885C5EC9E4-R229-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R230-01","test":"TEST-B021F52B0B885C5EC9E4-R230-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R231-01","test":"TEST-B021F52B0B885C5EC9E4-R231-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R235-01","test":"TEST-B021F52B0B885C5EC9E4-R235-01","status":"NotRun"}]
 r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 ---
 
@@ -296,3 +296,30 @@ Design only: no source, build, deployment or runtime authority. Preserve previou
 **REQ-B021F52B0B885C5EC9E4-R229-01.** Selected D1C typed Value to exact canonical key, KV scalar and complete relation row bridge must use the same existing scalar writer and strict scalar decoder. The caller supplies independently checked immutable descriptor projection and typed field IDs. Check exact same ledger backing, declared domain, non-null key/KV role, explicit nullable fields, exact field creation order and ID count, depth, measured output and exact canonical primary key frame equality. No missing/default/coercion, no numerical conversion or source normalization. Preserve cancellation and checked private key/row disposal on refusal. Decoding original typed data creates privately charged ordered scalar fields under exact admitted grant; check complete row, key equality and type, release each nested value and outer vector on refusal. Moving those values into Model/Catalog/Transaction requires separate current authorization, pin/cut and actor/lifetime custody; codec grants no logical row or result authority. Existing validate-only path shares exact selector/walker and releases decoded values.
 
 **TEST-B021F52B0B885C5EC9E4-R229-01 (NotRun in design; verifies REQ-B021F52B0B885C5EC9E4-R229-01).** Actual typed Doc74 V5/V6 from assigned mode3 ID1-B equivalent field shape, exact wide integer and decimal roundtrip, explicit null, all strict row prefixes, wrong primary/order/ID/type/missing, foreign backing, late short-output after private key and decode partial-row depth refusal with exact settlement. Exact >machine-width signed integer, reduced Rational, UTF8 exact Text, opaque Bytes, Boolean and noncanonical wire refusal. Actual scoped local evidence in separate register. No production qualification.
+
+
+## R230 selected typed receive and retained settlement
+
+Selected multi-row D1C.1 receive and typed projection MUST preserve descriptor creation order even when the primary field is last. Distinct complete canonical key bytes and ObjectID form the physical mutation tuple; the same tuple MUST NOT occur twice even with differing kind or old coordinate. A late row mismatch, truncation, malformed numeric child or cancellation MUST NOT publish a partial typed row or batch; retained nested owners and their outer vector settle independently. This does not grant current descriptor identity, authorization, mutation, or retry authority.
+
+Acceptance: exercise two concurrently retained relation rows having a Decimal preceding a Text primary, re-encode each to exact independent byte fixtures, refuse a Put/Delete duplicate tuple and malformed late batch whose lengths remain correct, and verify the isolated grant equals ledger-held quantities immediately after a late row refusal before releasing the grant. Numeric materialization polls cancellation inside limb receive; exact subsequent scalar and row checks still gate the result.
+
+REQ-B021F52B0B885C5EC9E4-R230-01 / TEST-B021F52B0B885C5EC9E4-R230-01 — runtime observation remains separate from this contract.
+
+
+## R231 selected historical point identity and aggregate admission
+
+Direct D1C point record validation and owning relation row decode MUST check cancellation and the checked sum of actual complete key and row/value input extents before frame/body inspection or any materialization; individual maxima MUST NOT substitute for the single admitted aggregate. The standalone typed key/KV-value decode remains independently scoped; caller Model/Transaction must establish exact authorized descriptor, selected historic record and combined extent when transferring both separately. Refusal settles retained scratch and never asserts point presence or old-cut coverage.
+
+The same canonical key bridge preserves exact Integer, Text and Bytes domain identity and byte re-encoding; neither canonical frame length prefixes nor signed magnitude octets supply semantic order. Types/Numeric own mathematical Integer order and raw-UTF8/Bytes lexicographic order. No new comparator, ordering authority or duplicate codec is created here. Unknown/null key domain, alternate numeric encoding, malformed framing, foreign retained backing or cancellation refuses. No public historical read or scan authority arises from validated packets.
+
+Acceptance: independent canonical keys for −2^64, −1, 0, 1, 2^64 round-trip and preserve Numeric order, which disagrees with wire order. Exact Text and Bytes “aa”/“z” exhibit the inverse frame-prefix order while typed payloads preserve logical order. Verify foreign, null and wrong domain, nonminimal integer, length and trailing frame refusals. A 130-byte Text primary and complete row must refuse one less than aggregate original input before grant consumption and admit the exact extent; one work unit below the measured complete receive must refuse without lingering nested output. Current cut/lineage/policy and complete scan ordering are separately evidenced by their owners.
+
+REQ-B021F52B0B885C5EC9E4-R231-01 / TEST-B021F52B0B885C5EC9E4-R231-01 — runtime observation remains separate from this contract.
+
+
+## R235 actual selected local owner integration
+
+The existing bounded frame parser admits a separate narrow Hello role (tags 03,06,08,09 only and exact expected tags independently supplied) under approved structural selector; no general CV1 graph or semantic normalization. Reuse shortest length and exact enclosing extent with per-octet and full original span proof. A pure prechecked frame length helper is used only after immutable complete aggregate writer sizing proof; no new unchecked raw-buffer constructor. Existing generic scalar/row/D1C code remains separately cfg-excluded and prior fixtures retain behavior.
+
+REQ-B021F52B0B885C5EC9E4-R235-01 / TEST-B021F52B0B885C5EC9E4-R235-01 — runtime observation remains separate from this contract.

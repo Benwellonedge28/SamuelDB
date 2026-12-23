@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E9B9D7BFED4116198E2C"
 title: "Rust contract: crates/samueldb-numeric/src/rounding.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 195
+revision: 9
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/rounding.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E9B9D7BFED4116198E2C-813FFB0E44","REQ-E9B9D7BFED4116198E2C-6D2BA34116","REQ-E9B9D7BFED4116198E2C-R148-01","REQ-E9B9D7BFED4116198E2C-R148-02","REQ-E9B9D7BFED4116198E2C-R155-01","REQ-E9B9D7BFED4116198E2C-R165-01","REQ-E9B9D7BFED4116198E2C-R193-01","REQ-E9B9D7BFED4116198E2C-R194-01","REQ-E9B9D7BFED4116198E2C-R195-01"]
-test_ids: ["TEST-E9B9D7BFED4116198E2C-A2E94225D0","TEST-E9B9D7BFED4116198E2C-045C4D0ACB","TEST-E9B9D7BFED4116198E2C-988B5DEC8E","TEST-E9B9D7BFED4116198E2C-R148-01","TEST-E9B9D7BFED4116198E2C-R148-02","TEST-E9B9D7BFED4116198E2C-R155-01","TEST-E9B9D7BFED4116198E2C-R165-01","TEST-E9B9D7BFED4116198E2C-R193-01","TEST-E9B9D7BFED4116198E2C-R194-01","TEST-E9B9D7BFED4116198E2C-R195-01"]
+requirement_ids: ["REQ-E9B9D7BFED4116198E2C-813FFB0E44","REQ-E9B9D7BFED4116198E2C-6D2BA34116","REQ-E9B9D7BFED4116198E2C-R148-01","REQ-E9B9D7BFED4116198E2C-R148-02","REQ-E9B9D7BFED4116198E2C-R155-01","REQ-E9B9D7BFED4116198E2C-R165-01","REQ-E9B9D7BFED4116198E2C-R193-01","REQ-E9B9D7BFED4116198E2C-R194-01","REQ-E9B9D7BFED4116198E2C-R195-01","REQ-E9B9D7BFED4116198E2C-R233-01","REQ-E9B9D7BFED4116198E2C-R235-01"]
+test_ids: ["TEST-E9B9D7BFED4116198E2C-A2E94225D0","TEST-E9B9D7BFED4116198E2C-045C4D0ACB","TEST-E9B9D7BFED4116198E2C-988B5DEC8E","TEST-E9B9D7BFED4116198E2C-R148-01","TEST-E9B9D7BFED4116198E2C-R148-02","TEST-E9B9D7BFED4116198E2C-R155-01","TEST-E9B9D7BFED4116198E2C-R165-01","TEST-E9B9D7BFED4116198E2C-R193-01","TEST-E9B9D7BFED4116198E2C-R194-01","TEST-E9B9D7BFED4116198E2C-R195-01","TEST-E9B9D7BFED4116198E2C-R233-01","TEST-E9B9D7BFED4116198E2C-R235-01"]
 referenced_requirement_ids: ["F06","F44","P099"]
 prior_document_sha256: "00744e8ad09318a51c85cd0b63b16459b5e14c752b14ef084a48ea49d4a4a56b"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R195 approved prior scope and/or candidate design closure; act
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a048304502b6bdb255eb5450564ed9afcc3ea2494d06d3889fda75f8891b7cd1"
-paired_requirement_tests: [{"requirement":"REQ-E9B9D7BFED4116198E2C-R148-01","test":"TEST-E9B9D7BFED4116198E2C-R148-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R148-02","test":"TEST-E9B9D7BFED4116198E2C-R148-02","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R155-01","test":"TEST-E9B9D7BFED4116198E2C-R155-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R165-01","test":"TEST-E9B9D7BFED4116198E2C-R165-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R193-01","test":"TEST-E9B9D7BFED4116198E2C-R193-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R194-01","test":"TEST-E9B9D7BFED4116198E2C-R194-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R195-01","test":"TEST-E9B9D7BFED4116198E2C-R195-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E9B9D7BFED4116198E2C-R148-01","test":"TEST-E9B9D7BFED4116198E2C-R148-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R148-02","test":"TEST-E9B9D7BFED4116198E2C-R148-02","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R155-01","test":"TEST-E9B9D7BFED4116198E2C-R155-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R165-01","test":"TEST-E9B9D7BFED4116198E2C-R165-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R193-01","test":"TEST-E9B9D7BFED4116198E2C-R193-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R194-01","test":"TEST-E9B9D7BFED4116198E2C-R194-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R195-01","test":"TEST-E9B9D7BFED4116198E2C-R195-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R233-01","test":"TEST-E9B9D7BFED4116198E2C-R233-01","status":"NotRun"},{"requirement":"REQ-E9B9D7BFED4116198E2C-R235-01","test":"TEST-E9B9D7BFED4116198E2C-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Scoped D4 candidate for internal exact quotient increment decision only; independent review and owner scope approval pending, broader rounding held","remaining_gate":"Internal arithmetic rule is fully specified for valid admitted q,r,d,sign and one of five documented modes; confirm exact reuse of Numeric resource/error edges and owner approval. Broader mode/flag representation and rounding feature activation remain separate."}
 r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 approved_design_scopes: ["RND-Q1: D4 scoped; runtime NotRun"]
@@ -319,3 +319,17 @@ Controlling design references: [numeric.md](../../../docs/implementation/crates/
 **Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## R233 actual private candidate implementation boundary
+
+An implemented private RND-Q1 quotient-decision leaf follows the approved R194/R195 table. The helper accepts a checkpoint supplied by the admitting outer owner, validates q/r/d signs and r<d with checked work, uses only exact d−r and parity for midpoint decisions, then rechecks stop before transferring the two Boolean result. Directed modes acquire no midpoint. It does not construct a rounded number, implement the public HalfEven quantization request or activate a profile. The selected local unit graph must explicitly include only this one absent leaf plus the existing 13 Numeric owners, with all combined optional modes refused. Acceptance: QD01 3,600 independent exhaustive decisions, QD02 two 129-bit quotient ties, QD03 zero/refused domains, scratch exhaustion, directed no-memory success and late injected Cancelled; immediate accounting proves no retained midpoint. Actual selected local evidence is separate; repository default selectors unchanged.
+
+REQ-E9B9D7BFED4116198E2C-R233-01 / TEST-E9B9D7BFED4116198E2C-R233-01 — runtime observation remains separate from this contract.
+
+
+## R235 actual selected local owner integration
+
+RND-Q1 private decision mode, increment/inexact pair and exact decision helper are now visible only to the immediate Numeric parent/sibling for the separately admitted BF-LOCAL1 selector. No public rounding activation or new quantization API, no widened shared mode; default G1-V still returns Unsupported for named rounded requests.
+
+REQ-E9B9D7BFED4116198E2C-R235-01 / TEST-E9B9D7BFED4116198E2C-R235-01 — runtime observation remains separate from this contract.

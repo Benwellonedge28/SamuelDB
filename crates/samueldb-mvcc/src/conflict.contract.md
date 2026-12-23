@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B6EF2269EC4DCACF0313"
 title: "Rust contract: crates/samueldb-mvcc/src/conflict.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-mvcc/src/conflict.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/mvcc.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B6EF2269EC4DCACF0313-813FFB0E44","REQ-B6EF2269EC4DCACF0313-6D2BA34116","REQ-B6EF2269EC4DCACF0313-R150-01","REQ-B6EF2269EC4DCACF0313-R150-02","REQ-B6EF2269EC4DCACF0313-R158-01","REQ-B6EF2269EC4DCACF0313-R159-01","REQ-B6EF2269EC4DCACF0313-R160-01","REQ-B6EF2269EC4DCACF0313-R197-01"]
-test_ids: ["TEST-B6EF2269EC4DCACF0313-A2E94225D0","TEST-B6EF2269EC4DCACF0313-25FC8B2EAD","TEST-B6EF2269EC4DCACF0313-7D0995E982","TEST-B6EF2269EC4DCACF0313-R150-01","TEST-B6EF2269EC4DCACF0313-R150-02","TEST-B6EF2269EC4DCACF0313-R158-01","TEST-B6EF2269EC4DCACF0313-R159-01","TEST-B6EF2269EC4DCACF0313-R160-01","TEST-B6EF2269EC4DCACF0313-R197-01"]
+requirement_ids: ["REQ-B6EF2269EC4DCACF0313-813FFB0E44","REQ-B6EF2269EC4DCACF0313-6D2BA34116","REQ-B6EF2269EC4DCACF0313-R150-01","REQ-B6EF2269EC4DCACF0313-R150-02","REQ-B6EF2269EC4DCACF0313-R158-01","REQ-B6EF2269EC4DCACF0313-R159-01","REQ-B6EF2269EC4DCACF0313-R160-01","REQ-B6EF2269EC4DCACF0313-R197-01","REQ-B6EF2269EC4DCACF0313-R237-01"]
+test_ids: ["TEST-B6EF2269EC4DCACF0313-A2E94225D0","TEST-B6EF2269EC4DCACF0313-25FC8B2EAD","TEST-B6EF2269EC4DCACF0313-7D0995E982","TEST-B6EF2269EC4DCACF0313-R150-01","TEST-B6EF2269EC4DCACF0313-R150-02","TEST-B6EF2269EC4DCACF0313-R158-01","TEST-B6EF2269EC4DCACF0313-R159-01","TEST-B6EF2269EC4DCACF0313-R160-01","TEST-B6EF2269EC4DCACF0313-R197-01","TEST-B6EF2269EC4DCACF0313-R237-01"]
 referenced_requirement_ids: ["F12","F13","F65","P099"]
 prior_document_sha256: "22f8996fdfe67b08104fbda2d1c29707f62014ff5496e591892ff15c1caf3a8f"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "5943248b1beac80ad9f5f8a2ebff01c91817fef80c3b447dc718dd8d22f38a7e"
-paired_requirement_tests: [{"requirement":"REQ-B6EF2269EC4DCACF0313-R150-01","test":"TEST-B6EF2269EC4DCACF0313-R150-01","status":"NotRun"},{"requirement":"REQ-B6EF2269EC4DCACF0313-R150-02","test":"TEST-B6EF2269EC4DCACF0313-R150-02","status":"NotRun"},{"requirement":"REQ-B6EF2269EC4DCACF0313-R158-01","test":"TEST-B6EF2269EC4DCACF0313-R158-01","status":"NotRun"},{"requirement":"REQ-B6EF2269EC4DCACF0313-R159-01","test":"TEST-B6EF2269EC4DCACF0313-R159-01","status":"NotRun"},{"requirement":"REQ-B6EF2269EC4DCACF0313-R160-01","test":"TEST-B6EF2269EC4DCACF0313-R160-01","status":"NotRun"},{"requirement":"REQ-B6EF2269EC4DCACF0313-R197-01","test":"TEST-B6EF2269EC4DCACF0313-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B6EF2269EC4DCACF0313-R150-01","test":"TEST-B6EF2269EC4DCACF0313-R150-01","status":"NotRun"},{"requirement":"REQ-B6EF2269EC4DCACF0313-R150-02","test":"TEST-B6EF2269EC4DCACF0313-R150-02","status":"NotRun"},{"requirement":"REQ-B6EF2269EC4DCACF0313-R158-01","test":"TEST-B6EF2269EC4DCACF0313-R158-01","status":"NotRun"},{"requirement":"REQ-B6EF2269EC4DCACF0313-R159-01","test":"TEST-B6EF2269EC4DCACF0313-R159-01","status":"NotRun"},{"requirement":"REQ-B6EF2269EC4DCACF0313-R160-01","test":"TEST-B6EF2269EC4DCACF0313-R160-01","status":"NotRun"},{"requirement":"REQ-B6EF2269EC4DCACF0313-R197-01","test":"TEST-B6EF2269EC4DCACF0313-R197-01","status":"NotRun"},{"requirement":"REQ-B6EF2269EC4DCACF0313-R237-01","test":"TEST-B6EF2269EC4DCACF0313-R237-01","status":"NotRun"}]
 r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of the independent P021 exact fixture conflict evaluator/verification selector. Actual LOCAL-OCC1 multiwriter reservation, retained real journal, serialized decision, WAL/recovery and typed comparator activation remain unqualified."}
 ---
 
@@ -267,3 +267,12 @@ Controlling design references: [mvcc.md](../../../docs/implementation/crates/mvc
 **Remaining gate:** Owner approval of the independent P021 exact fixture conflict evaluator/verification selector. Actual LOCAL-OCC1 multiwriter reservation, retained real journal, serialized decision, WAL/recovery and typed comparator activation remain unqualified..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Selected owner-scoped implementation
+
+Exact inert signed i64 sealed point/half-open range/whole-object read footprints and complete scoped contiguous S+1..H journal. Reject unknown/unsealed, mismatched tenant/object/schema/comparator, invalid interval, missing/duplicate/extra/invalid records, unproved empty list. Compare every old and new endpoint, including equal key non-key changes and ABA across journal. Metadata dependency from range/whole or explicit marker independently conflicts. Explicit no-row-effect marker required for empty changes, metadata change independent. No result until full history validates; checked successor at actual needed step supports H=max. Each record/list/element/endpoint/comparison charged; no allocation, no actual publication or serializable decision.
+
+**REQ-B6EF2269EC4DCACF0313-R237-01.** Preserve the exact approved scope, ownership and fail-closed selector.
+
+**TEST-B6EF2269EC4DCACF0313-R237-01 (NotRun contract register; verifies REQ-B6EF2269EC4DCACF0313-R237-01).** Reproduce the actual scoped positive and negative observations listed above; record separately collected local evidence without production or hosted readiness claims.

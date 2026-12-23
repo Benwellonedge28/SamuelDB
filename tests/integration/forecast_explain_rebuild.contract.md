@@ -3,8 +3,8 @@ document_id: "SDB-DOC-684A803E67304653FAEE"
 title: "Contract: tests/integration/forecast_explain_rebuild.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 233
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/forecast_explain_rebuild.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-684A803E67304653FAEE-R154-01","REQ-684A803E67304653FAEE-R154-02","REQ-684A803E67304653FAEE-R193-01","REQ-684A803E67304653FAEE-R196-01","REQ-684A803E67304653FAEE-R197-01"]
-test_ids: ["TEST-684A803E67304653FAEE-440AC05233","TEST-684A803E67304653FAEE-C0A1699B44","TEST-684A803E67304653FAEE-E92D4DB7BD","TEST-684A803E67304653FAEE-R154-01","TEST-684A803E67304653FAEE-R154-02","TEST-684A803E67304653FAEE-R193-01","TEST-684A803E67304653FAEE-R196-01","TEST-684A803E67304653FAEE-R197-01"]
+requirement_ids: ["REQ-684A803E67304653FAEE-R154-01","REQ-684A803E67304653FAEE-R154-02","REQ-684A803E67304653FAEE-R193-01","REQ-684A803E67304653FAEE-R196-01","REQ-684A803E67304653FAEE-R197-01","REQ-684A803E67304653FAEE-R233-01"]
+test_ids: ["TEST-684A803E67304653FAEE-440AC05233","TEST-684A803E67304653FAEE-C0A1699B44","TEST-684A803E67304653FAEE-E92D4DB7BD","TEST-684A803E67304653FAEE-R154-01","TEST-684A803E67304653FAEE-R154-02","TEST-684A803E67304653FAEE-R193-01","TEST-684A803E67304653FAEE-R196-01","TEST-684A803E67304653FAEE-R197-01","TEST-684A803E67304653FAEE-R233-01"]
 referenced_requirement_ids: ["P078","P079","P080"]
 prior_document_sha256: "4d19fde6981595ffa7f6141bc8edf4d921de46fe9ea1aa4494006d4a101b2adc"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "d7868dbc8e987999c0400ec445d97937b5618001ec816071ad310dfd8b576f88"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-684A803E67304653FAEE-E92D4DB7BD"],"verification":["TEST-684A803E67304653FAEE-E92D4DB7BD"]}}
-paired_requirement_tests: [{"requirement":"REQ-684A803E67304653FAEE-R154-01","test":"TEST-684A803E67304653FAEE-R154-01","status":"NotRun"},{"requirement":"REQ-684A803E67304653FAEE-R154-02","test":"TEST-684A803E67304653FAEE-R154-02","status":"NotRun"},{"requirement":"REQ-684A803E67304653FAEE-R193-01","test":"TEST-684A803E67304653FAEE-R193-01","status":"NotRun"},{"requirement":"REQ-684A803E67304653FAEE-R196-01","test":"TEST-684A803E67304653FAEE-R196-01","status":"NotRun"},{"requirement":"REQ-684A803E67304653FAEE-R197-01","test":"TEST-684A803E67304653FAEE-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-684A803E67304653FAEE-R154-01","test":"TEST-684A803E67304653FAEE-R154-01","status":"NotRun"},{"requirement":"REQ-684A803E67304653FAEE-R154-02","test":"TEST-684A803E67304653FAEE-R154-02","status":"NotRun"},{"requirement":"REQ-684A803E67304653FAEE-R193-01","test":"TEST-684A803E67304653FAEE-R193-01","status":"NotRun"},{"requirement":"REQ-684A803E67304653FAEE-R196-01","test":"TEST-684A803E67304653FAEE-R196-01","status":"NotRun"},{"requirement":"REQ-684A803E67304653FAEE-R197-01","test":"TEST-684A803E67304653FAEE-R197-01","status":"NotRun"},{"requirement":"REQ-684A803E67304653FAEE-R233-01","test":"TEST-684A803E67304653FAEE-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified P078–P080 forecast, optimizer explanation, rebuild/activation scopes."}
 r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"actual optimizer/rebuild activation held."}
 approved_design_scopes: ["VERIFY-FORECAST_EXPLAIN_REBUILD: D4 scoped; runtime NotRun"]
@@ -266,3 +266,9 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R233 exact private ADVISORY-LOCAL1 implementation candidate
+
+**REQ-684A803E67304653FAEE-R233-01.** Private prediction child invokes actual synthetic forecast; independent sorted signed residual oracle. All applicable operations remain original-scope synthetic evidence only, with admitted resource work/backing and cancellation/refusal, no live provider authority or physical outcome. Earlier design text and profile exclusions are preserved.
+
+**TEST-684A803E67304653FAEE-R233-01 (NotRun in this documentary register; separate local execution evidence).** AL03 exact interval, missing bucket Unknown, future ignored, insufficient residuals and unsupported horizon. Verify selected actual source and default-off graph separately, no production qualification.

@@ -255,3 +255,8 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Selected local implementation evidence
+
+Implemented exact private attachment. actual exact_membership_is_not_takeover validated complete E8 equal vs E9 mismatch, incomplete evidence, distinct voter set and stale incarnation/duplicates, scoped custody. Local verification passed only for JOINT-COUNT0.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-45C8C9BBA24FA3433837"
 title: "Build contract: apps/samueldb-server/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 196
+revision: 5
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "apps/samueldb-server/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "Cargo.toml.contract.md"
 parent_basis: "workspace activation"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-45C8C9BBA24FA3433837-074848E0F6","REQ-45C8C9BBA24FA3433837-DEB313FDFD","REQ-45C8C9BBA24FA3433837-5D5D127903","REQ-45C8C9BBA24FA3433837-115803FCBB","REQ-45C8C9BBA24FA3433837-BF4BC8F06B","REQ-45C8C9BBA24FA3433837-8105E7E390","REQ-45C8C9BBA24FA3433837-6B83857F5C","REQ-45C8C9BBA24FA3433837-R154-01","REQ-45C8C9BBA24FA3433837-R154-02","REQ-45C8C9BBA24FA3433837-R196-01"]
-test_ids: ["TEST-45C8C9BBA24FA3433837-DFAA566E25","TEST-45C8C9BBA24FA3433837-R154-01","TEST-45C8C9BBA24FA3433837-R154-02","TEST-45C8C9BBA24FA3433837-R196-01"]
+requirement_ids: ["REQ-45C8C9BBA24FA3433837-074848E0F6","REQ-45C8C9BBA24FA3433837-DEB313FDFD","REQ-45C8C9BBA24FA3433837-5D5D127903","REQ-45C8C9BBA24FA3433837-115803FCBB","REQ-45C8C9BBA24FA3433837-BF4BC8F06B","REQ-45C8C9BBA24FA3433837-8105E7E390","REQ-45C8C9BBA24FA3433837-6B83857F5C","REQ-45C8C9BBA24FA3433837-R154-01","REQ-45C8C9BBA24FA3433837-R154-02","REQ-45C8C9BBA24FA3433837-R196-01","REQ-45C8C9BBA24FA3433837-R237-01"]
+test_ids: ["TEST-45C8C9BBA24FA3433837-DFAA566E25","TEST-45C8C9BBA24FA3433837-R154-01","TEST-45C8C9BBA24FA3433837-R154-02","TEST-45C8C9BBA24FA3433837-R196-01","TEST-45C8C9BBA24FA3433837-R237-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "0f92d30017c32f8736ec6bdbdda26c289c841046886b8a45c02dad9d70f06978"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "335ae3df1b79580e025cb5caca2c863b573d135d29730968cf06257947be1f20"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-45C8C9BBA24FA3433837-074848E0F6","REQ-45C8C9BBA24FA3433837-DEB313FDFD"],"requirements":["REQ-45C8C9BBA24FA3433837-5D5D127903","REQ-45C8C9BBA24FA3433837-115803FCBB"],"dependency":["REQ-45C8C9BBA24FA3433837-074848E0F6","REQ-45C8C9BBA24FA3433837-DEB313FDFD"],"failure":["REQ-45C8C9BBA24FA3433837-8105E7E390","REQ-45C8C9BBA24FA3433837-6B83857F5C"],"verification":["TEST-45C8C9BBA24FA3433837-DFAA566E25"]}}
-paired_requirement_tests: [{"requirement":"REQ-45C8C9BBA24FA3433837-R154-01","test":"TEST-45C8C9BBA24FA3433837-R154-01","status":"NotRun"},{"requirement":"REQ-45C8C9BBA24FA3433837-R154-02","test":"TEST-45C8C9BBA24FA3433837-R154-02","status":"NotRun"},{"requirement":"REQ-45C8C9BBA24FA3433837-R196-01","test":"TEST-45C8C9BBA24FA3433837-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-45C8C9BBA24FA3433837-R154-01","test":"TEST-45C8C9BBA24FA3433837-R154-01","status":"NotRun"},{"requirement":"REQ-45C8C9BBA24FA3433837-R154-02","test":"TEST-45C8C9BBA24FA3433837-R154-02","status":"NotRun"},{"requirement":"REQ-45C8C9BBA24FA3433837-R196-01","test":"TEST-45C8C9BBA24FA3433837-R196-01","status":"NotRun"},{"requirement":"REQ-45C8C9BBA24FA3433837-R237-01","test":"TEST-45C8C9BBA24FA3433837-R237-01","status":"NotRun"}]
 r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun."}
 ---
 
@@ -198,3 +198,12 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **Remaining gate:** Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Approved minimal local fixture host graph and selected implementation
+
+Owner-approved Rev237 minimal host graph correction adds Platform/g1-v and StorageApi/g1-v direct optional normal edges only to this default-off server-local1-reference binary; both already inherited in approved native G1-V closure and used for actual owner factory qualification. Exact prior 11 edges plus these two, no external/dev/build edge or transport. No change to actual Server library normal scope.
+
+**REQ-45C8C9BBA24FA3433837-R237-01.** Preserve exact owner-approved local fixture scope, first-party host-only dependency correction, and fail-closed runtime boundary.
+
+**TEST-45C8C9BBA24FA3433837-R237-01 (NotRun contract register; verifies REQ-45C8C9BBA24FA3433837-R237-01).** Independently reproduce the exact native selected fixture and graph checks; local evidence is recorded separately. No production or hosted activation follows.

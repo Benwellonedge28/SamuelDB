@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C9EB756AA1F028C597D4"
 title: "Rust contract: crates/samueldb-numeric/src/bigrational.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 229
+revision: 9
+package_revision: 232
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/bigrational.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C9EB756AA1F028C597D4-813FFB0E44","REQ-C9EB756AA1F028C597D4-6D2BA34116","REQ-C9EB756AA1F028C597D4-R148-01","REQ-C9EB756AA1F028C597D4-R148-02","REQ-C9EB756AA1F028C597D4-R158-01","REQ-C9EB756AA1F028C597D4-R171-01","REQ-C9EB756AA1F028C597D4-R172-01","REQ-C9EB756AA1F028C597D4-R194-01","REQ-C9EB756AA1F028C597D4-R216-01","REQ-C9EB756AA1F028C597D4-R229-01"]
-test_ids: ["TEST-C9EB756AA1F028C597D4-A2E94225D0","TEST-C9EB756AA1F028C597D4-8DBAC4B228","TEST-C9EB756AA1F028C597D4-36E14C9B42","TEST-C9EB756AA1F028C597D4-R148-01","TEST-C9EB756AA1F028C597D4-R148-02","TEST-C9EB756AA1F028C597D4-R158-01","TEST-C9EB756AA1F028C597D4-R171-01","TEST-C9EB756AA1F028C597D4-R172-01","TEST-C9EB756AA1F028C597D4-R194-01","TEST-C9EB756AA1F028C597D4-R216-01","TEST-C9EB756AA1F028C597D4-R229-01"]
+requirement_ids: ["REQ-C9EB756AA1F028C597D4-813FFB0E44","REQ-C9EB756AA1F028C597D4-6D2BA34116","REQ-C9EB756AA1F028C597D4-R148-01","REQ-C9EB756AA1F028C597D4-R148-02","REQ-C9EB756AA1F028C597D4-R158-01","REQ-C9EB756AA1F028C597D4-R171-01","REQ-C9EB756AA1F028C597D4-R172-01","REQ-C9EB756AA1F028C597D4-R194-01","REQ-C9EB756AA1F028C597D4-R216-01","REQ-C9EB756AA1F028C597D4-R229-01","REQ-C9EB756AA1F028C597D4-R232-01"]
+test_ids: ["TEST-C9EB756AA1F028C597D4-A2E94225D0","TEST-C9EB756AA1F028C597D4-8DBAC4B228","TEST-C9EB756AA1F028C597D4-36E14C9B42","TEST-C9EB756AA1F028C597D4-R148-01","TEST-C9EB756AA1F028C597D4-R148-02","TEST-C9EB756AA1F028C597D4-R158-01","TEST-C9EB756AA1F028C597D4-R171-01","TEST-C9EB756AA1F028C597D4-R172-01","TEST-C9EB756AA1F028C597D4-R194-01","TEST-C9EB756AA1F028C597D4-R216-01","TEST-C9EB756AA1F028C597D4-R229-01","TEST-C9EB756AA1F028C597D4-R232-01"]
 referenced_requirement_ids: ["F07","P004","P099"]
 prior_document_sha256: "9cbaca3e0cac8bca613c0a7fde978fa40e1e170482984e8dae1a30e50e698156"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R194 bounded design closure candidate; approval and runtime se
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "69a09d1edb56e0c828f4a124e410cbec9ffecb5360b8fa05ca1c0535218af58e"
-paired_requirement_tests: [{"requirement":"REQ-C9EB756AA1F028C597D4-R148-01","test":"TEST-C9EB756AA1F028C597D4-R148-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R148-02","test":"TEST-C9EB756AA1F028C597D4-R148-02","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R158-01","test":"TEST-C9EB756AA1F028C597D4-R158-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R171-01","test":"TEST-C9EB756AA1F028C597D4-R171-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R172-01","test":"TEST-C9EB756AA1F028C597D4-R172-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R194-01","test":"TEST-C9EB756AA1F028C597D4-R194-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R216-01","test":"TEST-C9EB756AA1F028C597D4-R216-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R229-01","test":"TEST-C9EB756AA1F028C597D4-R229-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C9EB756AA1F028C597D4-R148-01","test":"TEST-C9EB756AA1F028C597D4-R148-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R148-02","test":"TEST-C9EB756AA1F028C597D4-R148-02","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R158-01","test":"TEST-C9EB756AA1F028C597D4-R158-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R171-01","test":"TEST-C9EB756AA1F028C597D4-R171-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R172-01","test":"TEST-C9EB756AA1F028C597D4-R172-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R194-01","test":"TEST-C9EB756AA1F028C597D4-R194-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R216-01","test":"TEST-C9EB756AA1F028C597D4-R216-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R229-01","test":"TEST-C9EB756AA1F028C597D4-R229-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R232-01","test":"TEST-C9EB756AA1F028C597D4-R232-01","status":"NotRun"}]
 r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 ---
 
@@ -328,3 +328,10 @@ The specific scoped local checks do not assert overall production qualification 
 **REQ-C9EB756AA1F028C597D4-R229-01.** MUST preserve independently charged exact numerator and denominator through original BigInt custody, never refunding unknown. No new rational or terminal proof.
 
 **TEST-C9EB756AA1F028C597D4-R229-01 (NotRun in design; verifies REQ-C9EB756AA1F028C597D4-R229-01).** Actual scalar custody fixture: exact Rational retained backing, subsequent release/admission/snapshot refused. Prior numeric regression. Actual scoped local evidence separately registered.
+
+
+## R232 exact bounded factorization and custody
+
+Strict reduced-pair admission MUST independently settle its privately calculated divisor and both consumed member owners on a failed scope, validation or resource check; no denominator-sign adjustment or GCD repair occurs in this received path. Success preserves the original reduced numerator and positive denominator. Acceptance: direct (2,4),(1,0),(1,−2),(0,2), foreign numerator and canonical negative fraction tests verify no outstanding private member charge after refusal.
+
+REQ-C9EB756AA1F028C597D4-R232-01 / TEST-C9EB756AA1F028C597D4-R232-01 — runtime observation remains separate from this contract.

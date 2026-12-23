@@ -3,8 +3,8 @@ document_id: "SDB-DOC-7738849DEB57AF3D7FE9"
 title: "Rust contract: crates/samueldb-server/src/admission.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 8
+package_revision: 236
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-server/src/admission.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/server.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-7738849DEB57AF3D7FE9-813FFB0E44","REQ-7738849DEB57AF3D7FE9-6D2BA34116","REQ-7738849DEB57AF3D7FE9-R154-01","REQ-7738849DEB57AF3D7FE9-R154-02","REQ-7738849DEB57AF3D7FE9-R193-01","REQ-7738849DEB57AF3D7FE9-R195-01","REQ-7738849DEB57AF3D7FE9-R196-01","REQ-7738849DEB57AF3D7FE9-R196-02"]
-test_ids: ["TEST-7738849DEB57AF3D7FE9-A2E94225D0","TEST-7738849DEB57AF3D7FE9-1865E8E7DD","TEST-7738849DEB57AF3D7FE9-26A923AB66","TEST-7738849DEB57AF3D7FE9-R154-01","TEST-7738849DEB57AF3D7FE9-R154-02","TEST-7738849DEB57AF3D7FE9-R193-01","TEST-7738849DEB57AF3D7FE9-R195-01","TEST-7738849DEB57AF3D7FE9-R196-01","TEST-7738849DEB57AF3D7FE9-R196-02"]
+requirement_ids: ["REQ-7738849DEB57AF3D7FE9-813FFB0E44","REQ-7738849DEB57AF3D7FE9-6D2BA34116","REQ-7738849DEB57AF3D7FE9-R154-01","REQ-7738849DEB57AF3D7FE9-R154-02","REQ-7738849DEB57AF3D7FE9-R193-01","REQ-7738849DEB57AF3D7FE9-R195-01","REQ-7738849DEB57AF3D7FE9-R196-01","REQ-7738849DEB57AF3D7FE9-R196-02","REQ-7738849DEB57AF3D7FE9-R235-01","REQ-7738849DEB57AF3D7FE9-R236-01"]
+test_ids: ["TEST-7738849DEB57AF3D7FE9-A2E94225D0","TEST-7738849DEB57AF3D7FE9-1865E8E7DD","TEST-7738849DEB57AF3D7FE9-26A923AB66","TEST-7738849DEB57AF3D7FE9-R154-01","TEST-7738849DEB57AF3D7FE9-R154-02","TEST-7738849DEB57AF3D7FE9-R193-01","TEST-7738849DEB57AF3D7FE9-R195-01","TEST-7738849DEB57AF3D7FE9-R196-01","TEST-7738849DEB57AF3D7FE9-R196-02","TEST-7738849DEB57AF3D7FE9-R235-01","TEST-7738849DEB57AF3D7FE9-R236-01"]
 referenced_requirement_ids: ["F21","F24","F25","F26","P099"]
 prior_document_sha256: "73a8dbbace22f5708e92c1a279fcfc844d8615dfdfe349ce6b0d5491fca3dee8"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "ecadecdd46155bef2dba56e4b9b6812548fbf7b342917f125b0759445e038eb9"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-7738849DEB57AF3D7FE9-813FFB0E44","REQ-7738849DEB57AF3D7FE9-6D2BA34116"],"dependency":["TEST-7738849DEB57AF3D7FE9-26A923AB66"],"verification":["TEST-7738849DEB57AF3D7FE9-26A923AB66"]}}
-paired_requirement_tests: [{"requirement":"REQ-7738849DEB57AF3D7FE9-R154-01","test":"TEST-7738849DEB57AF3D7FE9-R154-01","status":"NotRun"},{"requirement":"REQ-7738849DEB57AF3D7FE9-R154-02","test":"TEST-7738849DEB57AF3D7FE9-R154-02","status":"NotRun"},{"requirement":"REQ-7738849DEB57AF3D7FE9-R193-01","test":"TEST-7738849DEB57AF3D7FE9-R193-01","status":"NotRun"},{"requirement":"REQ-7738849DEB57AF3D7FE9-R195-01","test":"TEST-7738849DEB57AF3D7FE9-R195-01","status":"NotRun"},{"requirement":"REQ-7738849DEB57AF3D7FE9-R196-01","test":"TEST-7738849DEB57AF3D7FE9-R196-01","status":"NotRun"},{"requirement":"REQ-7738849DEB57AF3D7FE9-R196-02","test":"TEST-7738849DEB57AF3D7FE9-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-7738849DEB57AF3D7FE9-R154-01","test":"TEST-7738849DEB57AF3D7FE9-R154-01","status":"NotRun"},{"requirement":"REQ-7738849DEB57AF3D7FE9-R154-02","test":"TEST-7738849DEB57AF3D7FE9-R154-02","status":"NotRun"},{"requirement":"REQ-7738849DEB57AF3D7FE9-R193-01","test":"TEST-7738849DEB57AF3D7FE9-R193-01","status":"NotRun"},{"requirement":"REQ-7738849DEB57AF3D7FE9-R195-01","test":"TEST-7738849DEB57AF3D7FE9-R195-01","status":"NotRun"},{"requirement":"REQ-7738849DEB57AF3D7FE9-R196-01","test":"TEST-7738849DEB57AF3D7FE9-R196-01","status":"NotRun"},{"requirement":"REQ-7738849DEB57AF3D7FE9-R196-02","test":"TEST-7738849DEB57AF3D7FE9-R196-02","status":"NotRun"},{"requirement":"REQ-7738849DEB57AF3D7FE9-R235-01","test":"TEST-7738849DEB57AF3D7FE9-R235-01","status":"NotRun"},{"requirement":"REQ-7738849DEB57AF3D7FE9-R236-01","test":"TEST-7738849DEB57AF3D7FE9-R236-01","status":"NotRun"}]
 r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact admission context type, resource lease transfer and qualified endpoint profile remain open."}
 r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun."}
@@ -319,3 +319,19 @@ Controlling design references: [server.md](../../../docs/implementation/crates/s
 **Remaining gate:** Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 local fixture source and selected workspace candidate
+
+REQ-7738849DEB57AF3D7FE9-R235-01: Require Ready current connected session, exact request ID/rights and synthetic policy/resource marker before one private slot; no actual grant.
+
+TEST-7738849DEB57AF3D7FE9-R235-01: SL0-02/04 denied write or drained admission. Separate exact actual local build/graph/test register; no hosted CI, live network, public authority or deployment evidence.
+
+
+## Revision 236 — Selected local implementation
+
+Check actual owner lifecycle, ordinary typed capability and absence of specialized profile before private local dispatch. Original grant goes unchanged to Core; no caller-set readiness or bypass.
+
+**REQ-7738849DEB57AF3D7FE9-R236-01.** Preserve the original approved scoped owner path and fail closed outside its selected contract.
+
+**TEST-7738849DEB57AF3D7FE9-R236-01 (NotRun contractual register; verifies REQ-7738849DEB57AF3D7FE9-R236-01).** Reproduce the exact selected and negative observations above against actual owners. Local execution evidence is recorded separately; this amendment makes no production/hosted readiness assertion.

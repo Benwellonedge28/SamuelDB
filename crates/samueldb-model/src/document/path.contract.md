@@ -321,3 +321,19 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 — selected native fixture implementation
+
+Check entire typed prefix permission basis before any data traversal. Owner descriptor validates member/index kind and exact nonnegative BigInt index even behind absent ancestor. Missing, terminal Null and refusal are distinct.
+
+**REQ-R236-SRC-DOCUMENT-PATH-RS-01.** Preserve the exact selected private fixture obligation above using approved owner interfaces and explicit checked grant custody; no live authority follows.
+
+**TEST-R236-SRC-DOCUMENT-PATH-RS-01 (NotRun pending independent release qualification).** Compare exact selected native graph, strict Clippy and direct fixture outcomes; verify refused scope, shape or malformed input retains no partial authoritative result. Local independent execution evidence is tracked separately; prior design and qualification states are preserved.
+
+
+## Revision 237 — shared exact fixture owner admission
+
+Share exact complete route/permission qualification between original resolution and Query empty-input validation, same owner descriptor ledger and basis, before tree reads. No live authorization, missing-data inference or general path execution.
+
+The selected Query cell may call this same owner gate under original checked grant; refusal or absent fixture evidence is not a qualified result. Actual release qualification remains independent (NotRun).

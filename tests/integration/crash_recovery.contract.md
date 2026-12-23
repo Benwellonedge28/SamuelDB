@@ -299,3 +299,40 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+## Revision 238 — Exact private reserve-only native verification candidate
+
+The selected `d1c-crash-recovery-verify` test target owns disposable local native fixture construction with the earlier approved private D1C owner composition and exact independently frozen ID1 vectors. Initial checked genesis H1/F0/E0 stages original operation key A and digest D without a committed effect. The actual Native/WAL reservation coordinator reaches its checked private reservation barrier, then a fresh fence on the retained original fixture root supplies actual read-only Native ReopenInspection bytes. Checkpoint materialization independently verifies the original ID2 allocation and H2/F0/E0 with one unknown and no committed or aborted outcome. Recovery terminal-complete replay refuses this exact unknown; no ordinary ready flag, public receipt, new ID admission or writable root is obtained.
+
+The independent destructive-fault tests truncate only freshly created disposable originals to header-only or a partial required frame after the original checked reserve boundary and before fresh Native inspection. They keep the original independently required H2 cut and require refusal, without inferring abort or treating a smaller observed high-water as current. These are deliberate local corruption controls, not physical crash injection or power-loss evidence. Resource cleanup and selected fixture bytes must be checked.
+
+This file also owns the private test-only shared fixture helper used by the separately selected process_crash controller. That controller selects this exact registered file as its one private nested attachment, with no ordinary source activation, and with the two recovery test entries excluded in the process selector. Both test scopes remain distinct; union refuses. Actual local evidence separately records the exact selected source paths and each observed boundary.
+
+**REQ-7E4D0788284E83FA82FC-R238-01.** The actual reserve-only fixture MUST preserve the precise independently expected original ID2 and unknown outcome across Native reinspection, refuse missing or partial original reservation coverage, and never confer ordinary writer or receipt authority.
+
+**TEST-7E4D0788284E83FA82FC-R238-01 (NotRun in contract; actual execution evidence recorded separately).** Verify actual retained-root reserve-only reinspection and separate header-only/partial-original controls with H2 demanded; observe unknown, zero effects, no writer admission, and exact cleanup. Verify separate source selections with no duplicate test entry.
+
+Remaining gate: fresh cross-process Native root identity and semantic adoption, no ID reuse after actual resumed owner, full public D1C reopen/resolve, physical power-loss qualification and independent media/provider qualification remain explicitly held.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.
+
+
+## Revision 239 — Shared private fixture interruption extension
+
+The process-only selected nested helper adds original partial-append and readable-no-barrier cuts using the exact selected Native owner hooks; the callback marks and parks inside the original synchronous owner invocation until parent SIGKILL, without any marker sync or file barrier. The partial observed bytes are compared against the independently frozen original prefix; a torn scan cannot qualify selected materialization. The full readable reserve structural history remains ID2 unknown and is not authenticated prior barrier evidence or authoritative burned-ID readiness. In the explicit callback-return control, the actual original coordinator must report uncertainty, retain original owner charges/fence, no reserved candidate or catalog, and refuse reacquiring the poisoned root; separately disposable scratch and independent observation ledger settle. Ordinary two retained-root recovery tests and their original feature graph remain unchanged.
+
+**REQ-7E4D0788284E83FA82FC-R239-01.** Preserve the stated isolated original process verification boundaries and refuse unqualified runtime or receipt promotion.
+
+**TEST-7E4D0788284E83FA82FC-R239-01 (NotRun in contract; actual local verification recorded separately).** Selected process private attachment runs real original callback boundary and callback-return controls; normal crash_recovery target still runs exactly two existing tests and cannot select process hook.
+
+
+## Revision 240 — Reusable private parent identity setup only
+
+The existing shared process/recovery fixture may derive a unique disposable parent pathname independently of creating it. Process-only controller delegates exclusive parent creation to the selected Platform read-only parent owner, enabling live original directory/member capture before actual SIGKILL. Recovery-only tests retain their exact earlier fresh fixture path and actual Native retained-root verification. No duplicate test entries or ordinary provider activation.
+
+**REQ-7E4D0788284E83FA82FC-R240-01.** Preserve the stated exact non-adopting selected read-only fixture boundary, refuse unqualified identity/content changes and confer no production provider or writable authority.
+
+**TEST-7E4D0788284E83FA82FC-R240-01 (NotRun in contract; actual local evidence recorded separately).** Independent process and recovery selectors retain exact two registered source paths in process, one in recovery; run both, including prior missing/partial controls.

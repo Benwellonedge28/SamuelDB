@@ -3,8 +3,8 @@ document_id: "SDB-DOC-30DB340C04A543FF78C1"
 title: "Rust contract: crates/samueldb-numeric/src/expression.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/expression.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-30DB340C04A543FF78C1-9E73E878F3","REQ-30DB340C04A543FF78C1-53D0C7ED15","REQ-30DB340C04A543FF78C1-R148-01","REQ-30DB340C04A543FF78C1-R148-02","REQ-30DB340C04A543FF78C1-R165-01","REQ-30DB340C04A543FF78C1-R193-01","REQ-30DB340C04A543FF78C1-R195-01","REQ-30DB340C04A543FF78C1-R196-01","REQ-30DB340C04A543FF78C1-R196-02"]
-test_ids: ["TEST-30DB340C04A543FF78C1-2B1D6194EB","TEST-30DB340C04A543FF78C1-A430D5F66D","TEST-30DB340C04A543FF78C1-AB7845C4C1","TEST-30DB340C04A543FF78C1-R148-01","TEST-30DB340C04A543FF78C1-R148-02","TEST-30DB340C04A543FF78C1-R165-01","TEST-30DB340C04A543FF78C1-R193-01","TEST-30DB340C04A543FF78C1-R195-01","TEST-30DB340C04A543FF78C1-R196-01","TEST-30DB340C04A543FF78C1-R196-02"]
+requirement_ids: ["REQ-30DB340C04A543FF78C1-9E73E878F3","REQ-30DB340C04A543FF78C1-53D0C7ED15","REQ-30DB340C04A543FF78C1-R148-01","REQ-30DB340C04A543FF78C1-R148-02","REQ-30DB340C04A543FF78C1-R165-01","REQ-30DB340C04A543FF78C1-R193-01","REQ-30DB340C04A543FF78C1-R195-01","REQ-30DB340C04A543FF78C1-R196-01","REQ-30DB340C04A543FF78C1-R196-02","REQ-30DB340C04A543FF78C1-R234-01"]
+test_ids: ["TEST-30DB340C04A543FF78C1-2B1D6194EB","TEST-30DB340C04A543FF78C1-A430D5F66D","TEST-30DB340C04A543FF78C1-AB7845C4C1","TEST-30DB340C04A543FF78C1-R148-01","TEST-30DB340C04A543FF78C1-R148-02","TEST-30DB340C04A543FF78C1-R165-01","TEST-30DB340C04A543FF78C1-R193-01","TEST-30DB340C04A543FF78C1-R195-01","TEST-30DB340C04A543FF78C1-R196-01","TEST-30DB340C04A543FF78C1-R196-02","TEST-30DB340C04A543FF78C1-R234-01"]
 referenced_requirement_ids: ["F05","F06","F07","F44","P006","P099"]
 prior_document_sha256: "c9c204025134ed067c4b0a231db6fd80ce7d09eadef87d12777573f85671e79f"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "33c6fc08e6e519a4acba6135387d561ee76abf3c202e536909a7cdb573e09792"
-paired_requirement_tests: [{"requirement":"REQ-30DB340C04A543FF78C1-R148-01","test":"TEST-30DB340C04A543FF78C1-R148-01","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R148-02","test":"TEST-30DB340C04A543FF78C1-R148-02","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R165-01","test":"TEST-30DB340C04A543FF78C1-R165-01","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R193-01","test":"TEST-30DB340C04A543FF78C1-R193-01","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R195-01","test":"TEST-30DB340C04A543FF78C1-R195-01","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R196-01","test":"TEST-30DB340C04A543FF78C1-R196-01","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R196-02","test":"TEST-30DB340C04A543FF78C1-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-30DB340C04A543FF78C1-R148-01","test":"TEST-30DB340C04A543FF78C1-R148-01","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R148-02","test":"TEST-30DB340C04A543FF78C1-R148-02","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R165-01","test":"TEST-30DB340C04A543FF78C1-R165-01","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R193-01","test":"TEST-30DB340C04A543FF78C1-R193-01","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R195-01","test":"TEST-30DB340C04A543FF78C1-R195-01","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R196-01","test":"TEST-30DB340C04A543FF78C1-R196-01","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R196-02","test":"TEST-30DB340C04A543FF78C1-R196-02","status":"NotRun"},{"requirement":"REQ-30DB340C04A543FF78C1-R234-01","test":"TEST-30DB340C04A543FF78C1-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Select AD opcode/type/profile and exact dispatch/dependency contract independently of scalar execution."}
 r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
 r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
@@ -305,3 +305,10 @@ Controlling design references: [numeric.md](../../../docs/implementation/crates/
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R234 actual private selected candidate boundary
+
+Implemented exact forward AD over original binary graph with caller-admitted source/edition, complete exact binding and chosen variable. Validate before arithmetic via shared symbolic DFS; every node evaluated once, repeated child occurrences counted with checked counters and retained pair disposed when last consumer occurrence drains. Apply exact dual product and quotient formulas, zero divisor refused before tangent; result whole owned primal/tangent plus borrowed original graph, source edition and variable. No parser, rewritten execution, registry, persistence or public differentiation. AD01 includes x*x at 1/3→(1/9,2/3), 1/x at2→(1/2,−1/4), x*y+x at x3/y2→(9,3), zero divisor, late measured work refusal and cancellation; private approved R197 child tested.
+
+REQ-30DB340C04A543FF78C1-R234-01 / TEST-30DB340C04A543FF78C1-R234-01 — runtime observation remains separate from this contract.

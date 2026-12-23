@@ -480,3 +480,10 @@ Broader SQL-J1 ORDER/LIMIT, cross model, remote/durable, optimizer, partial outp
 **REQ-D4BCB38F7E97111A9646-R221-01.** K1ReferenceExecutor implements separate static K1Evaluator with inert expected ID, independent preflight and owner-issued opaque handle/descriptor typed key binding only. Transaction owns original pinned descriptor lookup, native point and drain; Core owns sole charged result delivery. Query executes zero Q0 scanners or intermediate native Get. Existing projection/aggregate/order executors remain exactly independent.
 
 **TEST-D4BCB38F7E97111A9646-R221-01 (NotRun for full acceptance; executed scoped evidence recorded separately).** Exact fixed local K1 source checks, independent original SDL0 regression and selected host point outcome tests are individually recorded in separate evidence. No hosted CI, broader grammar, runtime profile or unobserved point-failure claims.
+
+
+## Rev236 — exact selected fixture source
+
+**REQ-D4BCB38F7E97111A9646-R236-01.** In selected fixture builds actual live Q0 preflight, resolve, validate and execute paths independently refuse. Existing normal Q0 behavior and shared source set retained. Existing actual provider, authorization and release scopes held independently.
+
+**TEST-D4BCB38F7E97111A9646-R236-01 (NotRun in design; verifies REQ-D4BCB38F7E97111A9646-R236-01).** Selected local graph and complete positive/negative fixture controls with native work/resource evidence separately recorded; no hosted or live runtime qualification.

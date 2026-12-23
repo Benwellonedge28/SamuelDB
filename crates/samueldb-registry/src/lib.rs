@@ -100,3 +100,12 @@ compile_error!("Select D1C-ID1 Registry independently of G1-V");
 pub use registration::ApprovedStaticBinding;
 #[cfg(all(feature = "d1c-id1", not(feature = "g1-v")))]
 pub use registration::{D1cConformanceEvidence, ReviewedD1cStaticRecord};
+
+#[cfg(all(
+    feature = "reg0-observation",
+    any(feature = "g1-v", feature = "d1c-id1")
+))]
+compile_error!("select exactly one private Registry cell");
+#[cfg(feature = "reg0-observation")]
+#[allow(dead_code)]
+mod discovery;

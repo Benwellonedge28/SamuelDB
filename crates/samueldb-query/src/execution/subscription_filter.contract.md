@@ -262,3 +262,10 @@ Controlling design references: [query.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev236 — exact selected fixture source
+
+**REQ-13CB4503B796851FCA8A-R236-01.** Exact original synthetic BEFORE/AFTER key and descriptor, explicit absent vs missing evidence, authorized local typed equality and projection; Enter/Exit/Update/None complete transition only. Existing actual provider, authorization and release scopes held independently.
+
+**TEST-13CB4503B796851FCA8A-R236-01 (NotRun in design; verifies REQ-13CB4503B796851FCA8A-R236-01).** Selected local graph and complete positive/negative fixture controls with native work/resource evidence separately recorded; no hosted or live runtime qualification.

@@ -3,10 +3,10 @@ document_id: "SDB-DOC-09E44A8B3ABDF517E9D7"
 title: "Contract: crates/samueldb-extension-api/src/pure_eval.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 233
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-extension-api/src/pure_eval.rs"
 contract_level: 4
 design_path: "crates/samueldb-extension-api/src/pure_eval.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/extension-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-09E44A8B3ABDF517E9D7-R152-01","REQ-09E44A8B3ABDF517E9D7-R152-02","REQ-09E44A8B3ABDF517E9D7-R193-01","REQ-09E44A8B3ABDF517E9D7-R195-01","REQ-09E44A8B3ABDF517E9D7-R196-01"]
-test_ids: ["TEST-09E44A8B3ABDF517E9D7-F727EBBDC1","TEST-09E44A8B3ABDF517E9D7-60D661E9E1","TEST-09E44A8B3ABDF517E9D7-6E05B205D0","TEST-09E44A8B3ABDF517E9D7-R152-01","TEST-09E44A8B3ABDF517E9D7-R152-02","TEST-09E44A8B3ABDF517E9D7-R193-01","TEST-09E44A8B3ABDF517E9D7-R195-01","TEST-09E44A8B3ABDF517E9D7-R196-01"]
+requirement_ids: ["REQ-09E44A8B3ABDF517E9D7-R152-01","REQ-09E44A8B3ABDF517E9D7-R152-02","REQ-09E44A8B3ABDF517E9D7-R193-01","REQ-09E44A8B3ABDF517E9D7-R195-01","REQ-09E44A8B3ABDF517E9D7-R196-01","REQ-09E44A8B3ABDF517E9D7-R233-01"]
+test_ids: ["TEST-09E44A8B3ABDF517E9D7-F727EBBDC1","TEST-09E44A8B3ABDF517E9D7-60D661E9E1","TEST-09E44A8B3ABDF517E9D7-6E05B205D0","TEST-09E44A8B3ABDF517E9D7-R152-01","TEST-09E44A8B3ABDF517E9D7-R152-02","TEST-09E44A8B3ABDF517E9D7-R193-01","TEST-09E44A8B3ABDF517E9D7-R195-01","TEST-09E44A8B3ABDF517E9D7-R196-01","TEST-09E44A8B3ABDF517E9D7-R233-01"]
 referenced_requirement_ids: ["P049","P052"]
 prior_document_sha256: "7841dfd7fb35b23bba79af6d5bd29d22ddcb85bef0cba7bcae6be982c4cf89dd"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "27492997ea1f66efab681a1d8b4006d4dcb27c28bf00bbd0f6bb5a4badb197ac"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-09E44A8B3ABDF517E9D7-6E05B205D0"],"verification":["TEST-09E44A8B3ABDF517E9D7-6E05B205D0"]}}
-paired_requirement_tests: [{"requirement":"REQ-09E44A8B3ABDF517E9D7-R152-01","test":"TEST-09E44A8B3ABDF517E9D7-R152-01","status":"NotRun"},{"requirement":"REQ-09E44A8B3ABDF517E9D7-R152-02","test":"TEST-09E44A8B3ABDF517E9D7-R152-02","status":"NotRun"},{"requirement":"REQ-09E44A8B3ABDF517E9D7-R193-01","test":"TEST-09E44A8B3ABDF517E9D7-R193-01","status":"NotRun"},{"requirement":"REQ-09E44A8B3ABDF517E9D7-R195-01","test":"TEST-09E44A8B3ABDF517E9D7-R195-01","status":"NotRun"},{"requirement":"REQ-09E44A8B3ABDF517E9D7-R196-01","test":"TEST-09E44A8B3ABDF517E9D7-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-09E44A8B3ABDF517E9D7-R152-01","test":"TEST-09E44A8B3ABDF517E9D7-R152-01","status":"NotRun"},{"requirement":"REQ-09E44A8B3ABDF517E9D7-R152-02","test":"TEST-09E44A8B3ABDF517E9D7-R152-02","status":"NotRun"},{"requirement":"REQ-09E44A8B3ABDF517E9D7-R193-01","test":"TEST-09E44A8B3ABDF517E9D7-R193-01","status":"NotRun"},{"requirement":"REQ-09E44A8B3ABDF517E9D7-R195-01","test":"TEST-09E44A8B3ABDF517E9D7-R195-01","status":"NotRun"},{"requirement":"REQ-09E44A8B3ABDF517E9D7-R196-01","test":"TEST-09E44A8B3ABDF517E9D7-R196-01","status":"NotRun"},{"requirement":"REQ-09E44A8B3ABDF517E9D7-R233-01","test":"TEST-09E44A8B3ABDF517E9D7-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact graph/node and meter encodings, numeric context and qualified evaluation profile."}
 r195_review: {"disposition":"EXT0-BOOL-DESC scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 approved_design_scopes: ["EXT0-BOOL-DESC: D4 scoped; runtime NotRun"]
@@ -254,3 +254,11 @@ Controlling design references: [extension-api.md](../../../docs/implementation/c
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 233 — Caller-owned bounded explicit frame evaluator
+
+**REQ-09E44A8B3ABDF517E9D7-R233-01.** Require exact n caller-owned opaque memo/frame slots, correct arity, nonzero executable fuel. No recursion, hidden heap or host effects. Start charges one visit per unseen node; Equal left then right and If condition then chosen branch; memo hits consume no visit. Need checked prior-index/capacity bounds even with proof. Copy scalar on success and reset all admitted scratch on success or exhaustion; pre-admission shape/capacity/zero-fuel refusal keeps prior scratch unchanged.
+
+**TEST-09E44A8B3ABDF517E9D7-R233-01 (NotRun; verifies REQ-09E44A8B3ABDF517E9D7-R233-01).** Exact chosen-branch 3 visits, 2 fuel refusal, shared-node memo hit, 2048-deep explicit frame chain, and 1536 independent three-node DAG truth/visit cases plus one-short fuel. Opaque memo constructor compile-negative.
+
+Prior approved design body preserved. Local selected test evidence is tracked separately from design traceability; no production profile, registry, deployment or repository build activation follows.

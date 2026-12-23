@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EFC1556AA3775BE5EC49"
 title: "Rust contract: crates/samueldb-numeric/src/symbolic.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/symbolic.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-EFC1556AA3775BE5EC49-9E73E878F3","REQ-EFC1556AA3775BE5EC49-53D0C7ED15","REQ-EFC1556AA3775BE5EC49-R148-01","REQ-EFC1556AA3775BE5EC49-R148-02","REQ-EFC1556AA3775BE5EC49-R193-01","REQ-EFC1556AA3775BE5EC49-R195-01","REQ-EFC1556AA3775BE5EC49-R196-01"]
-test_ids: ["TEST-EFC1556AA3775BE5EC49-2B1D6194EB","TEST-EFC1556AA3775BE5EC49-34388968DE","TEST-EFC1556AA3775BE5EC49-AB7845C4C1","TEST-EFC1556AA3775BE5EC49-R148-01","TEST-EFC1556AA3775BE5EC49-R148-02","TEST-EFC1556AA3775BE5EC49-R193-01","TEST-EFC1556AA3775BE5EC49-R195-01","TEST-EFC1556AA3775BE5EC49-R196-01"]
+requirement_ids: ["REQ-EFC1556AA3775BE5EC49-9E73E878F3","REQ-EFC1556AA3775BE5EC49-53D0C7ED15","REQ-EFC1556AA3775BE5EC49-R148-01","REQ-EFC1556AA3775BE5EC49-R148-02","REQ-EFC1556AA3775BE5EC49-R193-01","REQ-EFC1556AA3775BE5EC49-R195-01","REQ-EFC1556AA3775BE5EC49-R196-01","REQ-EFC1556AA3775BE5EC49-R234-01"]
+test_ids: ["TEST-EFC1556AA3775BE5EC49-2B1D6194EB","TEST-EFC1556AA3775BE5EC49-34388968DE","TEST-EFC1556AA3775BE5EC49-AB7845C4C1","TEST-EFC1556AA3775BE5EC49-R148-01","TEST-EFC1556AA3775BE5EC49-R148-02","TEST-EFC1556AA3775BE5EC49-R193-01","TEST-EFC1556AA3775BE5EC49-R195-01","TEST-EFC1556AA3775BE5EC49-R196-01","TEST-EFC1556AA3775BE5EC49-R234-01"]
 referenced_requirement_ids: ["F45","P005","P006","P099"]
 prior_document_sha256: "c0edb36edb4eacf14741c7665e7162bcdcca53fc1015ad23fc3409ff68f123c2"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a107d400cc85e7c0aa8a94d0244526742ac221de59b50d739c297c29bab8baf7"
-paired_requirement_tests: [{"requirement":"REQ-EFC1556AA3775BE5EC49-R148-01","test":"TEST-EFC1556AA3775BE5EC49-R148-01","status":"NotRun"},{"requirement":"REQ-EFC1556AA3775BE5EC49-R148-02","test":"TEST-EFC1556AA3775BE5EC49-R148-02","status":"NotRun"},{"requirement":"REQ-EFC1556AA3775BE5EC49-R193-01","test":"TEST-EFC1556AA3775BE5EC49-R193-01","status":"NotRun"},{"requirement":"REQ-EFC1556AA3775BE5EC49-R195-01","test":"TEST-EFC1556AA3775BE5EC49-R195-01","status":"NotRun"},{"requirement":"REQ-EFC1556AA3775BE5EC49-R196-01","test":"TEST-EFC1556AA3775BE5EC49-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-EFC1556AA3775BE5EC49-R148-01","test":"TEST-EFC1556AA3775BE5EC49-R148-01","status":"NotRun"},{"requirement":"REQ-EFC1556AA3775BE5EC49-R148-02","test":"TEST-EFC1556AA3775BE5EC49-R148-02","status":"NotRun"},{"requirement":"REQ-EFC1556AA3775BE5EC49-R193-01","test":"TEST-EFC1556AA3775BE5EC49-R193-01","status":"NotRun"},{"requirement":"REQ-EFC1556AA3775BE5EC49-R195-01","test":"TEST-EFC1556AA3775BE5EC49-R195-01","status":"NotRun"},{"requirement":"REQ-EFC1556AA3775BE5EC49-R196-01","test":"TEST-EFC1556AA3775BE5EC49-R196-01","status":"NotRun"},{"requirement":"REQ-EFC1556AA3775BE5EC49-R234-01","test":"TEST-EFC1556AA3775BE5EC49-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Select exact rewrite registry/canonical comparator, inert graph descriptor and evaluation isolation; no execution activation."}
 r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
 approved_design_scopes: ["DAG-AD-LOCAL1: D4 scoped; runtime NotRun"]
@@ -274,3 +274,10 @@ Controlling design references: [numeric.md](../../../docs/implementation/crates/
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R234 actual private selected candidate boundary
+
+Implemented DAG-AD-LOCAL1 private immutable graph validation and exact structural canonicalization. Validate all original nodes, exact environment source/edition, unique symbol binding, arities/references and explicit charged DFS colour/stack/postorder; reject cycles/unreachable nodes. Use only exact existing Rational operations for complete literal folding; unevaluated Divide conservatively non-total and never erased. Preserve multiplicity; total Add/Mul flatten/sort by exact private structural key, using shortest explicit BigInt sign/magnitude, ULEB128 extents, and stable lexical bytes; non-total parents preserve original ordered children. Rebuild unique postorder using full-key equality and exact remapped indices; private output can be re-admitted and recanonicalized with same witness, not a public wire format. DAG01 direct expected key for x+y, reversed same key, flatten multiplicity, output idempotence, subtraction distinct, x/x and 0*(1/0) preserved, cyclic/unreachable/duplicate-env and incomplete work refusal. All backing is charged; explicit publication requires completed output witness, no owner registration or public expression evaluator.
+
+REQ-EFC1556AA3775BE5EC49-R234-01 / TEST-EFC1556AA3775BE5EC49-R234-01 — runtime observation remains separate from this contract.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8470F9AC1021BE1E778D"
 title: "Build contract: crates/samueldb-ingestion/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 196
+revision: 5
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-ingestion/Cargo.toml"
@@ -202,3 +202,10 @@ Controlling design references: [ingestion.md](../../docs/implementation/crates/i
 **Remaining gate:** Pure synthetic ingestion/stage/workflow fixture scope approval pending; live adapters, actual Schema/Transaction/processor, media trust, persistent receipts/CAS and authorized imports held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 — Exact default-off package declaration
+
+**REQ-8470F9AC1021BE1E778D-R235-MANIFEST-01.** Local default-off package manifest binds only the previously selected exact fixture profiles ingest-v1 and declared normal dependency edges error, resource; g1-v selectors only and dependency defaults disabled. Root workspace membership and lock are separately reconciled, not release or live capability authority. No build/dev/native/external edge or extra Cargo target. Preserve private selected test children only.
+
+**TEST-8470F9AC1021BE1E778D-R235-MANIFEST-01 (NotRun in design; verifies REQ-8470F9AC1021BE1E778D-R235-MANIFEST-01).** Verify actual member metadata, separate selected graphs, resource and error feature closure, default-off build, strict Clippy and scoped tests; rejection of forbidden union where applicable. Actual measured evidence archived separately.

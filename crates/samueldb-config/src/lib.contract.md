@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8762FB35EDF118AB485A"
 title: "Rust contract: crates/samueldb-config/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 195
+revision: 7
+package_revision: 233
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-config/src/lib.rs"
@@ -296,3 +296,10 @@ Controlling design references: [config.md](../../../docs/implementation/crates/c
 **Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 233 — Exact feature-selected inert façade
+
+**REQ-8762FB35EDF118AB485A-R233-CFG-01.** CFG0 exposes the pure typed inspection API only, with fixed projection upon complete validation; CFG1 adds local borrowed fixture load/plan/apply only, requires explicit CFG0, default-off exports neither. The crate is no_std and Safe Rust; no allocator, I/O, host provider, runtime authority, real ConfigEpoch, grant or cross-package Error translation. Same-source fixtures only; no root workspace or lock activation. Scope remains the previously approved CFG0-BUDGET-INSPECT and/or CFG1-FIXTURE-TRANSITION exact local candidate only. No actual repository Cargo activation or deployment qualification.
+
+**TEST-8762FB35EDF118AB485A-R233-CFG-01 (NotRun in design; verifies REQ-8762FB35EDF118AB485A-R233-CFG-01).** CFG0 all projections and invalid Neither, independent concurrent fixtures, CFG1 complete report transition and compiled feature absence, exact selected source/module graphs. Standalone isolated exact source and feature build evidence recorded separately from this design.

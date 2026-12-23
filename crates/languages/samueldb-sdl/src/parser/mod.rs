@@ -2,14 +2,26 @@ mod expression;
 #[cfg(feature = "sdl-k1-local")]
 mod key_lookup;
 mod statement;
-#[cfg(feature = "sdl0-q0")]
+#[cfg(any(feature = "sdl0-q0", feature = "sdl-fmt1-q0-syntax"))]
 use crate::ast::Parsed;
 use crate::lexer::{Kind, Lexer, Token};
 #[cfg(feature = "sdl-k1-local")]
 pub use key_lookup::parse_sdl_k1;
 use samueldb_error::{G1vError, OperationPhase};
 use samueldb_language_api::{Diagnostic, Source};
-#[cfg(feature = "sdl0-q0")]
+#[cfg(any(
+    feature = "sdl0-q0",
+    feature = "sdl-fmt1-q0-syntax",
+    feature = "sdl-v1-syntax",
+    feature = "sdl-sp1-syntax",
+    feature = "sdl-t1-syntax",
+    feature = "sdl-stream1-syntax",
+    feature = "sdl-ts1-syntax",
+    feature = "sdl-g1-syntax",
+    feature = "sdl-d1-syntax",
+    feature = "sdl-pol1-syntax",
+    feature = "sdl-w1-syntax"
+))]
 use samueldb_resource::Dimension;
 use samueldb_resource::RequestGrant;
 pub(crate) type Result<'s, T> = core::result::Result<T, Diagnostic<'s>>;
@@ -19,13 +31,19 @@ pub(crate) fn resource<'s>(e: G1vError) -> Diagnostic<'s> {
 pub(crate) fn overflow<'s>() -> Diagnostic<'s> {
     resource(G1vError::checked_bound_overflow(OperationPhase::Admission))
 }
+#[cfg_attr(feature = "sdl-proc0-syntax", allow(dead_code))]
 pub(crate) struct Parser<'s, 'a, 'g> {
     source: Source<'s>,
     lexer: Lexer<'s>,
     token: Token<'s>,
     pub(crate) grant: &'a mut RequestGrant<'g>,
+    #[cfg(feature = "sdl-d1-syntax")]
+    doc_extra:
+        Option<samueldb_resource::ChargedBuffer<'g, Vec<samueldb_language_api::DocumentExtra<'s>>>>,
+    #[cfg(feature = "sdl-d1-syntax")]
+    doc_root: Option<samueldb_language_api::Name<'s>>,
 }
-#[cfg(feature = "sdl0-q0")]
+#[cfg(any(feature = "sdl0-q0", feature = "sdl-fmt1-q0-syntax"))]
 pub fn parse_sdl0<'s, 'g>(
     source: &'s str,
     grant: &mut RequestGrant<'g>,
@@ -55,6 +73,7 @@ pub fn parse_sdl0<'s, 'g>(
     }
     .statement(count)
 }
+#[cfg_attr(feature = "sdl-proc0-syntax", allow(dead_code))]
 impl<'s, 'g> Parser<'s, '_, 'g> {
     pub(crate) fn advance(&mut self) -> Result<'s, Token<'s>> {
         self.grant.consume_work(1).map_err(resource)?;
@@ -82,7 +101,19 @@ impl<'s, 'g> Parser<'s, '_, 'g> {
     pub(crate) fn syntax(&self) -> Diagnostic<'s> {
         Diagnostic::syntax(self.token.span)
     }
-    #[cfg(feature = "sdl0-q0")]
+    #[cfg(any(
+        feature = "sdl0-q0",
+        feature = "sdl-fmt1-q0-syntax",
+        feature = "sdl-v1-syntax",
+        feature = "sdl-sp1-syntax",
+        feature = "sdl-t1-syntax",
+        feature = "sdl-stream1-syntax",
+        feature = "sdl-ts1-syntax",
+        feature = "sdl-g1-syntax",
+        feature = "sdl-d1-syntax",
+        feature = "sdl-pol1-syntax",
+        feature = "sdl-w1-syntax"
+    ))]
     pub(crate) fn depth(&self, n: u64) -> Result<'s, ()> {
         if n > self.grant.held().get(Dimension::NestingDepth) {
             return Err(resource(G1vError::budget_exceeded(
@@ -215,3 +246,111 @@ mod tests {
         p.release_checked().unwrap();
     }
 }
+
+#[cfg(feature = "sdl-media1-syntax")]
+mod media_read;
+#[cfg(feature = "sdl-media1-syntax")]
+pub use media_read::parse_media1_syntax;
+
+#[cfg(feature = "sdl-mediaq1-syntax")]
+mod media_search;
+#[cfg(feature = "sdl-mediaq1-syntax")]
+pub use media_search::parse_mediaq1_syntax;
+
+#[cfg(feature = "sdl-tensor1-syntax")]
+mod tensor_slice;
+#[cfg(feature = "sdl-tensor1-syntax")]
+pub use tensor_slice::parse_tensor1_syntax;
+
+#[cfg(feature = "sdl-v1-syntax")]
+mod vector_search;
+#[cfg(feature = "sdl-v1-syntax")]
+pub use vector_search::parse_v1_syntax;
+
+#[cfg(feature = "sdl-sp1-syntax")]
+mod spatial;
+#[cfg(feature = "sdl-sp1-syntax")]
+pub use spatial::parse_sp1_syntax;
+
+#[cfg(feature = "sdl-t1-syntax")]
+mod temporal;
+#[cfg(feature = "sdl-t1-syntax")]
+pub use temporal::parse_t1_syntax;
+
+#[cfg(feature = "sdl-stream1-syntax")]
+mod subscription;
+#[cfg(feature = "sdl-stream1-syntax")]
+pub use subscription::parse_stream1_syntax;
+
+#[cfg(feature = "sdl-ts1-syntax")]
+mod time_series;
+#[cfg(feature = "sdl-ts1-syntax")]
+pub use time_series::parse_ts1_syntax;
+
+#[cfg(any(
+    feature = "sdl-media1-syntax",
+    feature = "sdl-mediaq1-syntax",
+    feature = "sdl-tensor1-syntax",
+    feature = "sdl-v1-syntax",
+    feature = "sdl-sp1-syntax",
+    feature = "sdl-t1-syntax",
+    feature = "sdl-stream1-syntax",
+    feature = "sdl-ts1-syntax",
+    feature = "sdl-g1-syntax",
+    feature = "sdl-d1-syntax",
+    feature = "sdl-pol1-syntax",
+    feature = "sdl-w1-syntax",
+    feature = "sdl-proc0-syntax"
+))]
+#[cfg_attr(feature = "sdl-proc0-syntax", allow(dead_code))]
+pub(super) fn begin_syntax<'s, 'a, 'g>(
+    source: &'s str,
+    grant: &'a mut RequestGrant<'g>,
+) -> Result<'s, (Parser<'s, 'a, 'g>, u64)> {
+    let bytes = u64::try_from(source.len()).map_err(|_| overflow())?;
+    grant.check_input_bytes(bytes).map_err(resource)?;
+    grant.consume_work(bytes).map_err(resource)?;
+    let source = Source::new(source);
+    let mut scan = Lexer::new(source);
+    let mut count = 0u64;
+    loop {
+        grant.consume_work(1).map_err(resource)?;
+        if scan.next()?.kind == Kind::Eof {
+            break;
+        }
+        count = count.checked_add(1).ok_or_else(overflow)?
+    }
+    grant.consume_work(bytes).map_err(resource)?;
+    let mut lexer = Lexer::new(source);
+    let token = lexer.next()?;
+    Ok((
+        Parser {
+            source,
+            lexer,
+            token,
+            grant,
+            #[cfg(feature = "sdl-d1-syntax")]
+            doc_extra: None,
+            #[cfg(feature = "sdl-d1-syntax")]
+            doc_root: None,
+        },
+        count,
+    ))
+}
+
+#[cfg(feature = "sdl-g1-syntax")]
+mod graph;
+#[cfg(feature = "sdl-g1-syntax")]
+pub use graph::parse_g1_syntax;
+#[cfg(feature = "sdl-d1-syntax")]
+mod document_read;
+#[cfg(feature = "sdl-d1-syntax")]
+pub use document_read::parse_d1_syntax;
+#[cfg(feature = "sdl-pol1-syntax")]
+mod policy;
+#[cfg(feature = "sdl-pol1-syntax")]
+pub use policy::parse_pol1_syntax;
+#[cfg(feature = "sdl-w1-syntax")]
+mod write;
+#[cfg(feature = "sdl-w1-syntax")]
+pub use write::parse_w1_syntax;

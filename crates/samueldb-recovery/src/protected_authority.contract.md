@@ -306,3 +306,8 @@ Design only: no source, build, deployment or runtime authority. Preserve previou
 **TEST-95236197B7A7C7F74F5D-R222-01 (verifies REQ-95236197B7A7C7F74F5D-R222-01).** Local exact tuple and current-purpose tests, 55 single-source mutations (11 dimensions x 5) and exact original replay/unknown/later epoch test pass. Operational P1R1 proof and freshness qualification remain NotRun. Final integrated evidence remains in the separate register; this does not activate broader profiles.
 
 Rev222 independent audit correction: the report has private status fields and read-only accessors; callers cannot forge an all-Match report via a public literal. Compile-negative facade test covers this boundary.
+
+
+## Revision 237 — Actual isolated P011 structural fixture evidence
+
+Actual isolated private P011 v1.0 parser borrows the original complete admitted envelope; exact 16-byte header, fixed 125-byte six-field sequence, strict IDs/flags/lengths, scope/context nonzero, generation parity. Foreign version refuses before field reads; checked finite inspection allowance, refusal before view on incomplete or stopped observation. Independent expected exact fields compare Match/Mismatch only, never authenticate the claimed digest or infer current scope/root. Exact independent 141-byte fixture, same-slice identity, changed expected context/generation, changed valid generation/slot, malformed field/extent and denied/stop controls exercised locally. No key, cipher, external provider, root, writer or backup/recovery authority.

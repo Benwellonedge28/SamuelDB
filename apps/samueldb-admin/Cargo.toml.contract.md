@@ -3,10 +3,10 @@ document_id: "SDB-DOC-52820F3C2E78EC6D6602"
 title: "Build contract: apps/samueldb-admin/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 196
+revision: 5
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "apps/samueldb-admin/Cargo.toml"
 contract_level: 4
 design_path: "apps/samueldb-admin/Cargo.toml.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "Cargo.toml.contract.md"
 parent_basis: "workspace activation"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-52820F3C2E78EC6D6602-074848E0F6","REQ-52820F3C2E78EC6D6602-DEB313FDFD","REQ-52820F3C2E78EC6D6602-5D5D127903","REQ-52820F3C2E78EC6D6602-115803FCBB","REQ-52820F3C2E78EC6D6602-BF4BC8F06B","REQ-52820F3C2E78EC6D6602-8105E7E390","REQ-52820F3C2E78EC6D6602-6B83857F5C","REQ-52820F3C2E78EC6D6602-R154-01","REQ-52820F3C2E78EC6D6602-R154-02","REQ-52820F3C2E78EC6D6602-R196-01"]
-test_ids: ["TEST-52820F3C2E78EC6D6602-DFAA566E25","TEST-52820F3C2E78EC6D6602-R154-01","TEST-52820F3C2E78EC6D6602-R154-02","TEST-52820F3C2E78EC6D6602-R196-01"]
+requirement_ids: ["REQ-52820F3C2E78EC6D6602-074848E0F6","REQ-52820F3C2E78EC6D6602-DEB313FDFD","REQ-52820F3C2E78EC6D6602-5D5D127903","REQ-52820F3C2E78EC6D6602-115803FCBB","REQ-52820F3C2E78EC6D6602-BF4BC8F06B","REQ-52820F3C2E78EC6D6602-8105E7E390","REQ-52820F3C2E78EC6D6602-6B83857F5C","REQ-52820F3C2E78EC6D6602-R154-01","REQ-52820F3C2E78EC6D6602-R154-02","REQ-52820F3C2E78EC6D6602-R196-01","REQ-52820F3C2E78EC6D6602-R235-01"]
+test_ids: ["TEST-52820F3C2E78EC6D6602-DFAA566E25","TEST-52820F3C2E78EC6D6602-R154-01","TEST-52820F3C2E78EC6D6602-R154-02","TEST-52820F3C2E78EC6D6602-R196-01","TEST-52820F3C2E78EC6D6602-R235-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "54c415afd13240d4f9c5f05389b542a12f97a9e6eef075fbeb6bcd646a46990f"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "633941036a097f8e947d0514d699c4f0d92945999dccf3aa440353bc42ae558e"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-52820F3C2E78EC6D6602-074848E0F6","REQ-52820F3C2E78EC6D6602-DEB313FDFD"],"requirements":["REQ-52820F3C2E78EC6D6602-5D5D127903","REQ-52820F3C2E78EC6D6602-115803FCBB"],"dependency":["REQ-52820F3C2E78EC6D6602-074848E0F6","REQ-52820F3C2E78EC6D6602-DEB313FDFD"],"failure":["REQ-52820F3C2E78EC6D6602-8105E7E390","REQ-52820F3C2E78EC6D6602-6B83857F5C"],"verification":["TEST-52820F3C2E78EC6D6602-DFAA566E25"]}}
-paired_requirement_tests: [{"requirement":"REQ-52820F3C2E78EC6D6602-R154-01","test":"TEST-52820F3C2E78EC6D6602-R154-01","status":"NotRun"},{"requirement":"REQ-52820F3C2E78EC6D6602-R154-02","test":"TEST-52820F3C2E78EC6D6602-R154-02","status":"NotRun"},{"requirement":"REQ-52820F3C2E78EC6D6602-R196-01","test":"TEST-52820F3C2E78EC6D6602-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-52820F3C2E78EC6D6602-R154-01","test":"TEST-52820F3C2E78EC6D6602-R154-01","status":"NotRun"},{"requirement":"REQ-52820F3C2E78EC6D6602-R154-02","test":"TEST-52820F3C2E78EC6D6602-R154-02","status":"NotRun"},{"requirement":"REQ-52820F3C2E78EC6D6602-R196-01","test":"TEST-52820F3C2E78EC6D6602-R196-01","status":"NotRun"},{"requirement":"REQ-52820F3C2E78EC6D6602-R235-01","test":"TEST-52820F3C2E78EC6D6602-R235-01","status":"NotRun"}]
 r196_review: {"disposition":"ADM0-WORKFLOW-PLAN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
@@ -200,3 +200,11 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 235 — Actual ADM0 default-off bin manifest
+
+**REQ-52820F3C2E78EC6D6602-R235-01.** Exact one existing source binary target adm0-workflow-plan, explicit required feature, no dependencies or implicit targets; default off. No actual workflow dispatch or provider.
+
+**TEST-52820F3C2E78EC6D6602-R235-01 (NotRun; verifies REQ-52820F3C2E78EC6D6602-R235-01).** Native exact selected unit+process tests, no default operation.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

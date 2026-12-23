@@ -3,8 +3,8 @@ document_id: "SDB-DOC-34D53B17414A1C108430"
 title: "Rust contract: examples/arbitrary_precision/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 233
 status: "draft"
 implementation_status: "not-started"
 component: "examples/arbitrary_precision/src/main.rs"
@@ -278,3 +278,10 @@ Controlling design references: [core.md](../../../docs/implementation/crates/cor
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 233 — Isolated exact numerical example implementation candidate
+
+The existing registered source is now present and compiles in the separately selected exact EXAMPLE-ARBITRARY_PRECISION-G1V fixture. The synthetic entry delegates parsing, canonical arithmetic and conversion to Numeric with actual Resource custody, comparing independently fixed limb vectors and checking zero outstanding held quantities before any transcript. The seven fixed lines are fixture evidence, not a general-purpose formatter. No provider, external data, new semantic limit, public BigFloat, rounded result or live service is selected. A default-off invocation refuses. The scratch manifest identifies the exact three approved owner edges; workspace/lock changes are not admitted in this revision.
+
+Selected evidence: the actual isolated binary emitted canonical zero, 2^130+123, 2^53+1, normalized -3/4 and finite 0.125; 1/3 returned NonTerminating and a one-unit-work parse returned ResourceExhausted. The registered inline oracle, strict Clippy and default-off compilation passed. Wider R195 target integration remains NotRun (no active repository example manifest).

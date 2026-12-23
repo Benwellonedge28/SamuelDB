@@ -3,8 +3,8 @@ document_id: "SDB-DOC-33F7408BE857160533C3"
 title: "Build contract: crates/samueldb-encoding/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 9
-package_revision: 222
+revision: 11
+package_revision: 238
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: ["types","numeric","resource","platform","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-33F7408BE857160533C3-074848E0F6","REQ-33F7408BE857160533C3-2649C12C29","REQ-33F7408BE857160533C3-39988937F7","REQ-33F7408BE857160533C3-BBFC16FDE3","REQ-33F7408BE857160533C3-8BDBFFB283","REQ-33F7408BE857160533C3-5831A23246","REQ-33F7408BE857160533C3-FA19F47C71","REQ-33F7408BE857160533C3-R148-01","REQ-33F7408BE857160533C3-R148-02","REQ-33F7408BE857160533C3-R160-01","REQ-33F7408BE857160533C3-R161-01","REQ-33F7408BE857160533C3-R162-01","REQ-33F7408BE857160533C3-R196-01","REQ-33F7408BE857160533C3-R196-02","REQ-33F7408BE857160533C3-R196-03","REQ-33F7408BE857160533C3-R197-01","REQ-33F7408BE857160533C3-R197-02","REQ-33F7408BE857160533C3-R222-01","REQ-33F7408BE857160533C3-R223-ENC-01"]
-test_ids: ["TEST-33F7408BE857160533C3-9A8163E88B","TEST-33F7408BE857160533C3-R148-01","TEST-33F7408BE857160533C3-R148-02","TEST-33F7408BE857160533C3-R160-01","TEST-33F7408BE857160533C3-R161-01","TEST-33F7408BE857160533C3-R162-01","TEST-33F7408BE857160533C3-R196-01","TEST-33F7408BE857160533C3-R196-02","TEST-33F7408BE857160533C3-R196-03","TEST-33F7408BE857160533C3-R197-01","TEST-33F7408BE857160533C3-R197-02","TEST-33F7408BE857160533C3-R222-01","TEST-33F7408BE857160533C3-R223-ENC-01"]
+requirement_ids: ["REQ-33F7408BE857160533C3-074848E0F6","REQ-33F7408BE857160533C3-2649C12C29","REQ-33F7408BE857160533C3-39988937F7","REQ-33F7408BE857160533C3-BBFC16FDE3","REQ-33F7408BE857160533C3-8BDBFFB283","REQ-33F7408BE857160533C3-5831A23246","REQ-33F7408BE857160533C3-FA19F47C71","REQ-33F7408BE857160533C3-R148-01","REQ-33F7408BE857160533C3-R148-02","REQ-33F7408BE857160533C3-R160-01","REQ-33F7408BE857160533C3-R161-01","REQ-33F7408BE857160533C3-R162-01","REQ-33F7408BE857160533C3-R196-01","REQ-33F7408BE857160533C3-R196-02","REQ-33F7408BE857160533C3-R196-03","REQ-33F7408BE857160533C3-R197-01","REQ-33F7408BE857160533C3-R197-02","REQ-33F7408BE857160533C3-R222-01","REQ-33F7408BE857160533C3-R223-ENC-01","REQ-33F7408BE857160533C3-R235-01","REQ-33F7408BE857160533C3-R238-01"]
+test_ids: ["TEST-33F7408BE857160533C3-9A8163E88B","TEST-33F7408BE857160533C3-R148-01","TEST-33F7408BE857160533C3-R148-02","TEST-33F7408BE857160533C3-R160-01","TEST-33F7408BE857160533C3-R161-01","TEST-33F7408BE857160533C3-R162-01","TEST-33F7408BE857160533C3-R196-01","TEST-33F7408BE857160533C3-R196-02","TEST-33F7408BE857160533C3-R196-03","TEST-33F7408BE857160533C3-R197-01","TEST-33F7408BE857160533C3-R197-02","TEST-33F7408BE857160533C3-R222-01","TEST-33F7408BE857160533C3-R223-ENC-01","TEST-33F7408BE857160533C3-R235-01","TEST-33F7408BE857160533C3-R238-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "a0ccbad0e5359a00e95e39050f126912d6c54a7032488f28aa480f5773a002a7"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "49a7d1343f2a5f4ed0010dd0123e6c4927839e558a5d582e4319f505b31c668f"
-paired_requirement_tests: [{"requirement":"REQ-33F7408BE857160533C3-R148-01","test":"TEST-33F7408BE857160533C3-R148-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R148-02","test":"TEST-33F7408BE857160533C3-R148-02","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R160-01","test":"TEST-33F7408BE857160533C3-R160-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R161-01","test":"TEST-33F7408BE857160533C3-R161-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R162-01","test":"TEST-33F7408BE857160533C3-R162-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R196-01","test":"TEST-33F7408BE857160533C3-R196-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R196-02","test":"TEST-33F7408BE857160533C3-R196-02","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R196-03","test":"TEST-33F7408BE857160533C3-R196-03","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R197-01","test":"TEST-33F7408BE857160533C3-R197-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R197-02","test":"TEST-33F7408BE857160533C3-R197-02","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R222-01","test":"TEST-33F7408BE857160533C3-R222-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R223-ENC-01","test":"TEST-33F7408BE857160533C3-R223-ENC-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-33F7408BE857160533C3-R148-01","test":"TEST-33F7408BE857160533C3-R148-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R148-02","test":"TEST-33F7408BE857160533C3-R148-02","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R160-01","test":"TEST-33F7408BE857160533C3-R160-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R161-01","test":"TEST-33F7408BE857160533C3-R161-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R162-01","test":"TEST-33F7408BE857160533C3-R162-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R196-01","test":"TEST-33F7408BE857160533C3-R196-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R196-02","test":"TEST-33F7408BE857160533C3-R196-02","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R196-03","test":"TEST-33F7408BE857160533C3-R196-03","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R197-01","test":"TEST-33F7408BE857160533C3-R197-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R197-02","test":"TEST-33F7408BE857160533C3-R197-02","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R222-01","test":"TEST-33F7408BE857160533C3-R222-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R223-ENC-01","test":"TEST-33F7408BE857160533C3-R223-ENC-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R235-01","test":"TEST-33F7408BE857160533C3-R235-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R238-01","test":"TEST-33F7408BE857160533C3-R238-01","status":"NotRun"}]
 r196_review: {"disposition":"D4 candidate scoped private exact field mapping; owner approval pending","remaining_gate":"Owner approval precise local mapping design; actual graph/runtime NotRun."}
 r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Generic raw schema grammar parser, schema DDL and SCHEMA-DRAFT1 migration authority remain distinct; typed descriptor validation beyond selected codec belongs to owner."}
 ---
@@ -314,3 +314,27 @@ Design only: no source, build, deployment or runtime authority. Preserve previou
 **REQ-33F7408BE857160533C3-R223-ENC-01.** Owner-approved compute-sha256 =0.0.4 dependency is selected only by the local synthetic d1c-id1 feature, default features explicitly false and no extra features. Exact internal normal edges Types, Numeric, Resource, Platform and Error forward corresponding d1c-id1; existing G1-V graph and map scope unchanged. Downloaded crate archive matches b61a6ec7f387e73e3960874e627d5fdd75ad60427c3216a6d044bab717751775; exact archive source 446995ba54951c1d9f12f22dc7cd675b8fb148fd97af74cd62abe57b43c1a02a, manifest 866dba1b93fbc252f3ebdfa60858855f642f7b9dd207ab4cb744b6f3d0457ad2. Cargo registry cache archive digest equals independent download and generated exact package lock entry. Normalized manifest sets rust-version 1.97, Unlicense public-domain notice, no dependencies/build/proc/native inputs, seven regular archive entries, only Rust source root #![no_std] and #![forbid(unsafe_code)]. No cryptographic provider, AP1/P1R1, encryption or persisted live mode activation.
 
 **TEST-33F7408BE857160533C3-R223-ENC-01 (verifies REQ-33F7408BE857160533C3-R223-ENC-01).** Verify locked selected graph and compile selected exact Rust sources with pinned 1.97.1, external direct normal edge only under mode3; prior independent G1-V and CV1 MAP graphs and tests remain intact. Independent source digest admission and known-answer checks separate from whole-engine qualification. Actual local selected implementation evidence is recorded separately; D0 metadata preserves runtime NotRun.
+
+
+## R235 actual selected local owner integration
+
+Register exact independent default-off cv1-hello-map0-reference with Resource/g1-v and Error/g1-v only, no Types/Numeric/Platform/general CV1 or external dependency. Register exact ap1-s1-stored-digest with Resource/Error G1-V and already pinned compute-sha256 only (checksum owner evidence separate); reject both with broad G1-V/D1C/map profiles or each other. Existing G1-V/D1C/cv1-map-local1 selectors and direct dependency definitions preserved. HELLO exact seven selected source roles; AP1 exact checksum+lib only; local selected unit graph separately verified.
+
+REQ-33F7408BE857160533C3-R235-01 / TEST-33F7408BE857160533C3-R235-01 — runtime observation remains separate from this contract.
+
+
+## Revision 236 — Isolated P1R1 structural fixture implementation
+
+Actual isolated p1r1-frame-digest0 selects only Resource/Error g1-v and pinned compute-sha256 =0.0.4 defaults off; no new provider package. Mixed G1-V, D1C, HELLO and AP1 selection refuses. No encryption/authentication or expanded approved scope.
+
+
+## Revision 238 — Exact archive-id1 structural owner
+
+**REQ-33F7408BE857160533C3-R238-01.** Select default-off archive-id1 atop exact d1c-id1, retaining all existing direct edges and pinned compute-sha256. No new source role/third-party dependency.
+
+**TEST-33F7408BE857160533C3-R238-01 (NotRun in design; verifies REQ-33F7408BE857160533C3-R238-01).** Native selected owner tests and independently computed literal sealed digest/chain fixtures; missing middle reservation member, wrong original header, existing base object reuse, truncation and corrupt later seal, wrong record kind or structural end locator, resource refusal/cancellation and measured grant settlement. Verify actual selected graph and ordinary d1c-id1 regression. Local evidence indexed separately; actual source enrollment/pins, B1/H1 complete semantic replay and publication remain independent.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.

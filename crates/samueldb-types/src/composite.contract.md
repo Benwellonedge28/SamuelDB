@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EADE3D952E2B567FB808"
 title: "Rust contract: crates/samueldb-types/src/composite.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 7
+package_revision: 236
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/composite.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-EADE3D952E2B567FB808-813FFB0E44","REQ-EADE3D952E2B567FB808-6D2BA34116","REQ-EADE3D952E2B567FB808-R148-01","REQ-EADE3D952E2B567FB808-R148-02","REQ-EADE3D952E2B567FB808-R193-01","REQ-EADE3D952E2B567FB808-R195-01","REQ-EADE3D952E2B567FB808-R196-01","REQ-EADE3D952E2B567FB808-R196-02"]
-test_ids: ["TEST-EADE3D952E2B567FB808-A2E94225D0","TEST-EADE3D952E2B567FB808-1559B87472","TEST-EADE3D952E2B567FB808-462CB555EF","TEST-EADE3D952E2B567FB808-R148-01","TEST-EADE3D952E2B567FB808-R148-02","TEST-EADE3D952E2B567FB808-R193-01","TEST-EADE3D952E2B567FB808-R195-01","TEST-EADE3D952E2B567FB808-R196-01","TEST-EADE3D952E2B567FB808-R196-02"]
+requirement_ids: ["REQ-EADE3D952E2B567FB808-813FFB0E44","REQ-EADE3D952E2B567FB808-6D2BA34116","REQ-EADE3D952E2B567FB808-R148-01","REQ-EADE3D952E2B567FB808-R148-02","REQ-EADE3D952E2B567FB808-R193-01","REQ-EADE3D952E2B567FB808-R195-01","REQ-EADE3D952E2B567FB808-R196-01","REQ-EADE3D952E2B567FB808-R196-02","REQ-EADE3D952E2B567FB808-R235-01","REQ-EADE3D952E2B567FB808-R236-01"]
+test_ids: ["TEST-EADE3D952E2B567FB808-A2E94225D0","TEST-EADE3D952E2B567FB808-1559B87472","TEST-EADE3D952E2B567FB808-462CB555EF","TEST-EADE3D952E2B567FB808-R148-01","TEST-EADE3D952E2B567FB808-R148-02","TEST-EADE3D952E2B567FB808-R193-01","TEST-EADE3D952E2B567FB808-R195-01","TEST-EADE3D952E2B567FB808-R196-01","TEST-EADE3D952E2B567FB808-R196-02","TEST-EADE3D952E2B567FB808-R235-01","TEST-EADE3D952E2B567FB808-R236-01"]
 referenced_requirement_ids: ["F08","F43","F68","P099"]
 prior_document_sha256: "2902c636419b1d21add558a492f2da79a4c91af5f2718606872b3fc4b28d4df6"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a8d5177ab64d42a0e3dce2e8e38399b2ed8f0877e3f96d1e0cf2bc0d4748fa02"
-paired_requirement_tests: [{"requirement":"REQ-EADE3D952E2B567FB808-R148-01","test":"TEST-EADE3D952E2B567FB808-R148-01","status":"NotRun"},{"requirement":"REQ-EADE3D952E2B567FB808-R148-02","test":"TEST-EADE3D952E2B567FB808-R148-02","status":"NotRun"},{"requirement":"REQ-EADE3D952E2B567FB808-R193-01","test":"TEST-EADE3D952E2B567FB808-R193-01","status":"NotRun"},{"requirement":"REQ-EADE3D952E2B567FB808-R195-01","test":"TEST-EADE3D952E2B567FB808-R195-01","status":"NotRun"},{"requirement":"REQ-EADE3D952E2B567FB808-R196-01","test":"TEST-EADE3D952E2B567FB808-R196-01","status":"NotRun"},{"requirement":"REQ-EADE3D952E2B567FB808-R196-02","test":"TEST-EADE3D952E2B567FB808-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-EADE3D952E2B567FB808-R148-01","test":"TEST-EADE3D952E2B567FB808-R148-01","status":"NotRun"},{"requirement":"REQ-EADE3D952E2B567FB808-R148-02","test":"TEST-EADE3D952E2B567FB808-R148-02","status":"NotRun"},{"requirement":"REQ-EADE3D952E2B567FB808-R193-01","test":"TEST-EADE3D952E2B567FB808-R193-01","status":"NotRun"},{"requirement":"REQ-EADE3D952E2B567FB808-R195-01","test":"TEST-EADE3D952E2B567FB808-R195-01","status":"NotRun"},{"requirement":"REQ-EADE3D952E2B567FB808-R196-01","test":"TEST-EADE3D952E2B567FB808-R196-01","status":"NotRun"},{"requirement":"REQ-EADE3D952E2B567FB808-R196-02","test":"TEST-EADE3D952E2B567FB808-R196-02","status":"NotRun"},{"requirement":"REQ-EADE3D952E2B567FB808-R235-01","test":"TEST-EADE3D952E2B567FB808-R235-01","status":"NotRun"},{"requirement":"REQ-EADE3D952E2B567FB808-R236-01","test":"TEST-EADE3D952E2B567FB808-R236-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Approve case/member identity and set equality semantics plus qualified codec and resource staging."}
 r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun."}
@@ -302,3 +302,17 @@ Controlling design references: [types.md](../../../docs/implementation/crates/ty
 **Remaining gate:** Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R235 actual selected local owner integration
+
+Implement private Tuple/Union/SetInt with exact descriptor context/order and immutable case identity. All tuple inputs checked before retained copying; selected case payload validated, unknown/duplicate case identities refuse. SetInt uses existing exact Integer comparator, charged binary search and precharged insertion shift; duplicate equality refuses, no overwrite/normalization. Isolated CL02 verifies tuple duplicate permitted, set duplicate forbidden, sorted negative/positive values, membership and wrong union case refusal. No public carrier or wire. Scratch-only fixture evidence separate.
+
+REQ-EADE3D952E2B567FB808-R235-01 / TEST-EADE3D952E2B567FB808-R235-01 — runtime observation remains separate from this contract.
+
+
+## R236 actual selected owner integration
+
+Implement approved DOC1-TYPED flat postorder descriptor and value arenas. Descriptor child indices strictly precede parent, root last and complete reachability proven; shared descriptor nodes allowed. Exact ordered distinct raw Text declaration keys, nullable flag, existing scalar TypeDescriptor/compatible TypeContext, sequence child link. Value tree must have exactly one incoming edge per nonroot and matching original descriptor attachments; Null only declared nullable, Scalar excludes Null, Object exact declared members and required coverage with charged raw-key insertion, Sequence exact homogeneous order. Flat independently charged child/key/scalar backing; no recursive destructor, no raw public traversal ID. Owner views expose descriptor kind/nullability, declared member/sequence child and nonnegative exact Index validation; actual member optional Missing only and sequence out-of-range Missing, explicit Null distinct. Complete clone and scalar-slot reconstruction create independently charged whole immutable tree and preserve topology/descriptor; replacement target must be exact original arena borrowed view, proven scalar descriptor and valid type/nullability, unique target; Model owns path permission and ordered operation/coalescing, this is structural reconstruction only, not mutation or persistence authority. External host fixture (existing registered numeric_roundtrip target, scratch-only addition) exercises tree shape, shared value refusal, required/unknown/optional distinction, explicit null, wide/negative index, independent clone, exact original-view replacement, duplicate/foreign-view refusal and cancellation with no retained partial output. No nested Value variant or wire format.
+
+REQ-EADE3D952E2B567FB808-R236-01 / TEST-EADE3D952E2B567FB808-R236-01 — runtime observation remains separate from this contract.

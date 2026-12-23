@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B394531B194CC602679E"
 title: "Rust contract: crates/samueldb-platform/src/network.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-platform/src/network.rs"
@@ -282,3 +282,10 @@ Controlling design references: [platform.md](../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Selected isolated implementation candidate
+
+PLAT0 exclusive local caller-owned slots and exact channel/generation basis. Charge before new nonzero operation insertion, no duplicate/tombstone reuse; unknown and close retain outstanding debit; only known exact original resolution settles once, generation mismatch or exhausted slots refuse. Two actual selected tests, scoped negative controls and strict Clippy passed. No socket, actual delivery or application receipt.
+
+Actual candidate evidence is recorded separately. All earlier approved roles and full production NotRun status are preserved. The scratch selector and build evidence remain separately recorded, not active workspace or runtime admission.

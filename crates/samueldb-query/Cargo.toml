@@ -15,6 +15,16 @@ path = "src/lib.rs"
 
 [features]
 default = []
+query-opt1-fixture = ["q0-reference"]
+query-reach1-fixture = ["q0-reference", "samueldb-model/model-graph1-path-pure"]
+query-tensor1-fixture = ["q0-reference", "samueldb-model/model-tensor1-shape-pure"]
+query-media1-byte-fixture = ["q0-reference", "samueldb-model/model-media1-range-pure"]
+query-stream1-transition-fixture = ["q0-reference"]
+query-repro1-semantic-fixture = ["q0-reference"]
+query-dist1-fragment-merge-fixture = ["q0-reference"]
+query-fed1-observation-fixture = ["q0-reference"]
+query-t1-base-fixture = ["q0-reference"]
+query-spill0-volatile-run-fixture = ["q0-reference"]
 agg0-global = ["q0-reference"]
 agg0-grouped = ["q0-reference"]
 q0-order1 = ["q0-reference"]
@@ -33,6 +43,14 @@ q0-reference = [
   "dep:samueldb-error", "samueldb-error/g1-v",
 ]
 
+query-mediaq1-fusion-fixture = ["q0-reference", "samueldb-model/model-vec1-l2-pure"]
+query-view1-delta-fixture = ["q0-reference", "samueldb-model/query-view1-delta-fixture"]
+query-doc1-path-fixture = ["q0-reference", "samueldb-model/model-doc1-path-pure", "dep:samueldb-language-api", "samueldb-language-api/neutral-sdl-d1-syntax"]
+query-g1-edge-fixture = ["q0-reference", "samueldb-model/model-graph1-path-pure", "dep:samueldb-language-api", "samueldb-language-api/neutral-sdl-g1-syntax"]
+query-ts1-buckets-fixture = ["q0-reference", "samueldb-model/model-ts1-window-pure", "dep:samueldb-language-api", "samueldb-language-api/neutral-sdl-ts1-syntax"]
+query-v1-nearest-fixture = ["q0-reference", "samueldb-model/model-vec1-l2-pure", "dep:samueldb-language-api", "samueldb-language-api/neutral-sdl-v1-syntax"]
+query-sp1-join-fixture = ["q0-reference", "samueldb-model/model-sp1-box-pure"]
+query-sp1-filter-fixture = ["q0-reference", "samueldb-model/model-sp1-box-pure"]
 [dependencies]
 samueldb-language-api = { path = "../languages/samueldb-language-api", default-features = false, optional = true }
 samueldb-catalog = { path = "../samueldb-catalog", default-features = false, optional = true }

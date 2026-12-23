@@ -3,8 +3,8 @@ document_id: "SDB-DOC-05EDC8FB800665B37B3B"
 title: "Rust contract: crates/samueldb-index-api/src/index_error.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 8
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-index-api/src/index_error.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/index-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-05EDC8FB800665B37B3B-813FFB0E44","REQ-05EDC8FB800665B37B3B-6D2BA34116","REQ-05EDC8FB800665B37B3B-R153-01","REQ-05EDC8FB800665B37B3B-R153-02","REQ-05EDC8FB800665B37B3B-R164-01","REQ-05EDC8FB800665B37B3B-R193-01","REQ-05EDC8FB800665B37B3B-R196-01","REQ-05EDC8FB800665B37B3B-R197-01"]
-test_ids: ["TEST-05EDC8FB800665B37B3B-A2E94225D0","TEST-05EDC8FB800665B37B3B-054E306228","TEST-05EDC8FB800665B37B3B-988B5DEC8E","TEST-05EDC8FB800665B37B3B-R153-01","TEST-05EDC8FB800665B37B3B-R153-02","TEST-05EDC8FB800665B37B3B-R164-01","TEST-05EDC8FB800665B37B3B-R193-01","TEST-05EDC8FB800665B37B3B-R196-01","TEST-05EDC8FB800665B37B3B-R197-01"]
+requirement_ids: ["REQ-05EDC8FB800665B37B3B-813FFB0E44","REQ-05EDC8FB800665B37B3B-6D2BA34116","REQ-05EDC8FB800665B37B3B-R153-01","REQ-05EDC8FB800665B37B3B-R153-02","REQ-05EDC8FB800665B37B3B-R164-01","REQ-05EDC8FB800665B37B3B-R193-01","REQ-05EDC8FB800665B37B3B-R196-01","REQ-05EDC8FB800665B37B3B-R197-01","REQ-05EDC8FB800665B37B3B-R234-01"]
+test_ids: ["TEST-05EDC8FB800665B37B3B-A2E94225D0","TEST-05EDC8FB800665B37B3B-054E306228","TEST-05EDC8FB800665B37B3B-988B5DEC8E","TEST-05EDC8FB800665B37B3B-R153-01","TEST-05EDC8FB800665B37B3B-R153-02","TEST-05EDC8FB800665B37B3B-R164-01","TEST-05EDC8FB800665B37B3B-R193-01","TEST-05EDC8FB800665B37B3B-R196-01","TEST-05EDC8FB800665B37B3B-R197-01","TEST-05EDC8FB800665B37B3B-R234-01"]
 referenced_requirement_ids: ["F18","F46","P099"]
 prior_document_sha256: "a4ddbac784e7a50d2ee6393b98e3ffbb00e07ab8db2d4bb12d3d35a95acea56a"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "ef634dc47825786f928d6235b72f43dce1e5c2c939020c892911b13a942fe535"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-05EDC8FB800665B37B3B-813FFB0E44","REQ-05EDC8FB800665B37B3B-6D2BA34116"],"dependency":["TEST-05EDC8FB800665B37B3B-988B5DEC8E"],"verification":["TEST-05EDC8FB800665B37B3B-988B5DEC8E"]}}
-paired_requirement_tests: [{"requirement":"REQ-05EDC8FB800665B37B3B-R153-01","test":"TEST-05EDC8FB800665B37B3B-R153-01","status":"NotRun"},{"requirement":"REQ-05EDC8FB800665B37B3B-R153-02","test":"TEST-05EDC8FB800665B37B3B-R153-02","status":"NotRun"},{"requirement":"REQ-05EDC8FB800665B37B3B-R164-01","test":"TEST-05EDC8FB800665B37B3B-R164-01","status":"NotRun"},{"requirement":"REQ-05EDC8FB800665B37B3B-R193-01","test":"TEST-05EDC8FB800665B37B3B-R193-01","status":"NotRun"},{"requirement":"REQ-05EDC8FB800665B37B3B-R196-01","test":"TEST-05EDC8FB800665B37B3B-R196-01","status":"NotRun"},{"requirement":"REQ-05EDC8FB800665B37B3B-R197-01","test":"TEST-05EDC8FB800665B37B3B-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-05EDC8FB800665B37B3B-R153-01","test":"TEST-05EDC8FB800665B37B3B-R153-01","status":"NotRun"},{"requirement":"REQ-05EDC8FB800665B37B3B-R153-02","test":"TEST-05EDC8FB800665B37B3B-R153-02","status":"NotRun"},{"requirement":"REQ-05EDC8FB800665B37B3B-R164-01","test":"TEST-05EDC8FB800665B37B3B-R164-01","status":"NotRun"},{"requirement":"REQ-05EDC8FB800665B37B3B-R193-01","test":"TEST-05EDC8FB800665B37B3B-R193-01","status":"NotRun"},{"requirement":"REQ-05EDC8FB800665B37B3B-R196-01","test":"TEST-05EDC8FB800665B37B3B-R196-01","status":"NotRun"},{"requirement":"REQ-05EDC8FB800665B37B3B-R197-01","test":"TEST-05EDC8FB800665B37B3B-R197-01","status":"NotRun"},{"requirement":"REQ-05EDC8FB800665B37B3B-R234-01","test":"TEST-05EDC8FB800665B37B3B-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Map provider evidence classes to actual Error owner taxonomy and qualified cleanup/diagnostic projection."}
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
 approved_design_scopes: ["IX-BTREE-F1: D4 scoped; runtime NotRun","IX-HASH-F1: D4 scoped; runtime NotRun","IX-INVERTED-F1: D4 scoped; runtime NotRun","IX-SPATIAL-F1: D4 scoped; runtime NotRun","IX-VECTOR-F1: D4 scoped; runtime NotRun"]
@@ -301,3 +301,10 @@ Controlling design references: [index-api.md](../../../docs/implementation/crate
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 selected immutable fixture source candidate
+
+REQ-05EDC8FB800665B37B3B-R234-01: Native Denied/InvalidValue/Unavailable/Unsupported/budget/cancel projection for reached private fixture state; incomplete inventory is never empty result.
+
+TEST-05EDC8FB800665B37B3B-R234-01: Wrong scope, incomplete inventory, malformed predicate and cancel controls. Local independently selected build evidence is separate. No live provider, public query result, new external dependency, workspace activation, persistence or cutover claim.

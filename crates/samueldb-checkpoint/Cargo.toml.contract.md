@@ -3,8 +3,8 @@ document_id: "SDB-DOC-4E1DBE628EDC6943D2FB"
 title: "Build contract: crates/samueldb-checkpoint/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 162
+revision: 5
+package_revision: 240
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-checkpoint/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/checkpoint.md"
 parent_basis: "owner crate"
 dependencies: ["storage-api","wal","mvcc","catalog","core","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-4E1DBE628EDC6943D2FB-074848E0F6","REQ-4E1DBE628EDC6943D2FB-2649C12C29","REQ-4E1DBE628EDC6943D2FB-39988937F7","REQ-4E1DBE628EDC6943D2FB-BBFC16FDE3","REQ-4E1DBE628EDC6943D2FB-8BDBFFB283","REQ-4E1DBE628EDC6943D2FB-5831A23246","REQ-4E1DBE628EDC6943D2FB-FA19F47C71","REQ-4E1DBE628EDC6943D2FB-R151-01","REQ-4E1DBE628EDC6943D2FB-R151-02","REQ-4E1DBE628EDC6943D2FB-R160-01","REQ-4E1DBE628EDC6943D2FB-R162-01","REQ-4E1DBE628EDC6943D2FB-R224-CKP-01"]
-test_ids: ["TEST-4E1DBE628EDC6943D2FB-9A8163E88B","TEST-4E1DBE628EDC6943D2FB-R151-01","TEST-4E1DBE628EDC6943D2FB-R151-02","TEST-4E1DBE628EDC6943D2FB-R160-01","TEST-4E1DBE628EDC6943D2FB-R162-01","TEST-4E1DBE628EDC6943D2FB-R224-CKP-01"]
+requirement_ids: ["REQ-4E1DBE628EDC6943D2FB-074848E0F6","REQ-4E1DBE628EDC6943D2FB-2649C12C29","REQ-4E1DBE628EDC6943D2FB-39988937F7","REQ-4E1DBE628EDC6943D2FB-BBFC16FDE3","REQ-4E1DBE628EDC6943D2FB-8BDBFFB283","REQ-4E1DBE628EDC6943D2FB-5831A23246","REQ-4E1DBE628EDC6943D2FB-FA19F47C71","REQ-4E1DBE628EDC6943D2FB-R151-01","REQ-4E1DBE628EDC6943D2FB-R151-02","REQ-4E1DBE628EDC6943D2FB-R160-01","REQ-4E1DBE628EDC6943D2FB-R162-01","REQ-4E1DBE628EDC6943D2FB-R224-CKP-01","REQ-4E1DBE628EDC6943D2FB-R240-01"]
+test_ids: ["TEST-4E1DBE628EDC6943D2FB-9A8163E88B","TEST-4E1DBE628EDC6943D2FB-R151-01","TEST-4E1DBE628EDC6943D2FB-R151-02","TEST-4E1DBE628EDC6943D2FB-R160-01","TEST-4E1DBE628EDC6943D2FB-R162-01","TEST-4E1DBE628EDC6943D2FB-R224-CKP-01","TEST-4E1DBE628EDC6943D2FB-R240-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "f522df6fbd3edaa46fbe045ec24f8a2b018000990b0ec6d7a87b49bf6f4086ae"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped 
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "35e81d967a7b3a7431adb227cbea9912d9a208d2c10a00c9b113b2bfbcc48242"
-paired_requirement_tests: [{"requirement":"REQ-4E1DBE628EDC6943D2FB-R151-01","test":"TEST-4E1DBE628EDC6943D2FB-R151-01","status":"NotRun"},{"requirement":"REQ-4E1DBE628EDC6943D2FB-R151-02","test":"TEST-4E1DBE628EDC6943D2FB-R151-02","status":"NotRun"},{"requirement":"REQ-4E1DBE628EDC6943D2FB-R160-01","test":"TEST-4E1DBE628EDC6943D2FB-R160-01","status":"NotRun"},{"requirement":"REQ-4E1DBE628EDC6943D2FB-R162-01","test":"TEST-4E1DBE628EDC6943D2FB-R162-01","status":"NotRun"},{"requirement":"REQ-4E1DBE628EDC6943D2FB-R224-CKP-01","test":"TEST-4E1DBE628EDC6943D2FB-R224-CKP-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-4E1DBE628EDC6943D2FB-R151-01","test":"TEST-4E1DBE628EDC6943D2FB-R151-01","status":"NotRun"},{"requirement":"REQ-4E1DBE628EDC6943D2FB-R151-02","test":"TEST-4E1DBE628EDC6943D2FB-R151-02","status":"NotRun"},{"requirement":"REQ-4E1DBE628EDC6943D2FB-R160-01","test":"TEST-4E1DBE628EDC6943D2FB-R160-01","status":"NotRun"},{"requirement":"REQ-4E1DBE628EDC6943D2FB-R162-01","test":"TEST-4E1DBE628EDC6943D2FB-R162-01","status":"NotRun"},{"requirement":"REQ-4E1DBE628EDC6943D2FB-R224-CKP-01","test":"TEST-4E1DBE628EDC6943D2FB-R224-CKP-01","status":"NotRun"},{"requirement":"REQ-4E1DBE628EDC6943D2FB-R240-01","test":"TEST-4E1DBE628EDC6943D2FB-R240-01","status":"NotRun"}]
 ---
 
 # Ownership
@@ -192,3 +192,10 @@ This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-
 **REQ-4E1DBE628EDC6943D2FB-R224-CKP-01.** The separately selected default-off d1c-id1 library uses exact existing seven direct normal edges Storage API, WAL, MVCC, Catalog, Core, Resource and Error, explicit feature forwarding and no extra dev/build/target edge. Encoding access solely through Storage API forwarded owner APIs; no new package external edge. The five existing planned source paths only; no CDC C1, archive, old modes or provider activation.
 
 **TEST-4E1DBE628EDC6943D2FB-R224-CKP-01 (verifies REQ-4E1DBE628EDC6943D2FB-R224-CKP-01).** Resolve actual selected graph and native source inventory; locked offline 1.97.1 tests and strict Clippy; default-off compile. Actual local structural evidence is recorded separately; runtime NotRun is retained in D0 metadata.
+
+
+## Revision 240 — separate synthetic typed archive genesis fixture candidate
+
+REQ-4E1DBE628EDC6943D2FB-R240-01: Select archive-typed-fixture default-off only; use already declared D1C-ID1 feature and existing WAL archive-id1 direct dependency, no new edge or ordinary source role.
+
+TEST-4E1DBE628EDC6943D2FB-R240-01 (NotRun documentary obligation): Actual independently linked three-sealed-member typed Create, reserve/Abort, two multi-row commits and later pending reservation, verify seven exact independently expected cuts, scoped original outcomes, retained row values/deletion and no future exposure. Require exact member/target/provenance mismatch, stale old-version despite canonical original request, changed later payload with recomputed framing, foreign grant, cancellation and full checked release. Existing d1c-id1 regression and compile-failure proof isolation; no source/provider enrollment or destination materialization/production qualification. Actual local fixture evidence separate; proposed fixture selector does not activate broader H1 or Query graph.

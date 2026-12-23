@@ -309,3 +309,26 @@ Design only: no source, build, deployment or runtime authority. Preserve previou
 **REQ-A04BFFB13C740138EE7C-R226-01.** Export only opaque RetiredNativeWal under existing selected D1C-ID1 cell with no new dependencies or feature unions; distinguish physical retirement from semantic sealing and publication.
 
 **TEST-A04BFFB13C740138EE7C-R226-01 (NotRun in design; verifies REQ-A04BFFB13C740138EE7C-R226-01).** Strict selected and old isolated native profiles, default-off and mixed-feature refusal. Actual execution evidence is held separately.
+
+
+## Revision 236 — Isolated P1R1 structural fixture implementation
+
+Exact isolated actual p1r1-frame0 graph contains only root, checksum forwarding and protected_frame private module; named private fault child only in selected cfg(test). No public frame payload, key, writer, provider, restore, or operational authority export. Default and preceding cells retained.
+
+
+## Revision 239 — Fixture-only scoped export
+
+Export ProcessCrashFixtureCut solely under the separately admitted d1c-process-crash-verify adjunct, from existing io owner. Ordinary NativePort API remains source- and authority-compatible; no callback constructor or interruption type in default/normal D1C. The selected fixture type cannot mint physical completion, semantic receipt, recovered writer or production provider qualification.
+
+**REQ-A04BFFB13C740138EE7C-R239-01.** Preserve the stated isolated original process verification boundaries and refuse unqualified runtime or receipt promotion.
+
+**TEST-A04BFFB13C740138EE7C-R239-01 (NotRun in contract; actual local verification recorded separately).** Compile exact isolated exported fixture call and negative ordinary D1C unselected import; verify original critical owner graph no new sources.
+
+
+## Revision 240 — Selected read-only genesis observation exports
+
+ReadOnlyGenesisCapture and ReadOnlyGenesisInspection exist only under the selected d1c-process-crash-verify adjunct and in the existing Native recovery role. They have no ordinary provider trait, MediaTuple, writer, rotation/installation or public durable receipt conversion. No changed default selector or direct dependency edge.
+
+**REQ-A04BFFB13C740138EE7C-R240-01.** Preserve the stated exact non-adopting selected read-only fixture boundary, refuse unqualified identity/content changes and confer no production provider or writable authority.
+
+**TEST-A04BFFB13C740138EE7C-R240-01 (NotRun in contract; actual local evidence recorded separately).** Selected process target compiles; normal D1C/default-off does not expose either type; selected compile-negative conversion to ordinary authority refuses.

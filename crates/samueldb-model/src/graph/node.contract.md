@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1B7DDFE7DC8AD6ADFA39"
 title: "Rust contract: crates/samueldb-model/src/graph/node.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/graph/node.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1B7DDFE7DC8AD6ADFA39-813FFB0E44","REQ-1B7DDFE7DC8AD6ADFA39-6D2BA34116","REQ-1B7DDFE7DC8AD6ADFA39-R153-01","REQ-1B7DDFE7DC8AD6ADFA39-R153-02","REQ-1B7DDFE7DC8AD6ADFA39-R193-01","REQ-1B7DDFE7DC8AD6ADFA39-R195-01","REQ-1B7DDFE7DC8AD6ADFA39-R196-01"]
-test_ids: ["TEST-1B7DDFE7DC8AD6ADFA39-A2E94225D0","TEST-1B7DDFE7DC8AD6ADFA39-1559B87472","TEST-1B7DDFE7DC8AD6ADFA39-462CB555EF","TEST-1B7DDFE7DC8AD6ADFA39-R153-01","TEST-1B7DDFE7DC8AD6ADFA39-R153-02","TEST-1B7DDFE7DC8AD6ADFA39-R193-01","TEST-1B7DDFE7DC8AD6ADFA39-R195-01","TEST-1B7DDFE7DC8AD6ADFA39-R196-01"]
+requirement_ids: ["REQ-1B7DDFE7DC8AD6ADFA39-813FFB0E44","REQ-1B7DDFE7DC8AD6ADFA39-6D2BA34116","REQ-1B7DDFE7DC8AD6ADFA39-R153-01","REQ-1B7DDFE7DC8AD6ADFA39-R153-02","REQ-1B7DDFE7DC8AD6ADFA39-R193-01","REQ-1B7DDFE7DC8AD6ADFA39-R195-01","REQ-1B7DDFE7DC8AD6ADFA39-R196-01","REQ-1B7DDFE7DC8AD6ADFA39-R234-01"]
+test_ids: ["TEST-1B7DDFE7DC8AD6ADFA39-A2E94225D0","TEST-1B7DDFE7DC8AD6ADFA39-1559B87472","TEST-1B7DDFE7DC8AD6ADFA39-462CB555EF","TEST-1B7DDFE7DC8AD6ADFA39-R153-01","TEST-1B7DDFE7DC8AD6ADFA39-R153-02","TEST-1B7DDFE7DC8AD6ADFA39-R193-01","TEST-1B7DDFE7DC8AD6ADFA39-R195-01","TEST-1B7DDFE7DC8AD6ADFA39-R196-01","TEST-1B7DDFE7DC8AD6ADFA39-R234-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P099"]
 prior_document_sha256: "4b658c668398e018ada7e330f265c9a42f787949d2e501cf398420d35848951c"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "986566abb0216dcdf3dd239c244d0a09a19b532dc438c9bdbd3639ff850a0a24"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-1B7DDFE7DC8AD6ADFA39-813FFB0E44","REQ-1B7DDFE7DC8AD6ADFA39-6D2BA34116"],"dependency":["TEST-1B7DDFE7DC8AD6ADFA39-462CB555EF"],"verification":["TEST-1B7DDFE7DC8AD6ADFA39-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-1B7DDFE7DC8AD6ADFA39-R153-01","test":"TEST-1B7DDFE7DC8AD6ADFA39-R153-01","status":"NotRun"},{"requirement":"REQ-1B7DDFE7DC8AD6ADFA39-R153-02","test":"TEST-1B7DDFE7DC8AD6ADFA39-R153-02","status":"NotRun"},{"requirement":"REQ-1B7DDFE7DC8AD6ADFA39-R193-01","test":"TEST-1B7DDFE7DC8AD6ADFA39-R193-01","status":"NotRun"},{"requirement":"REQ-1B7DDFE7DC8AD6ADFA39-R195-01","test":"TEST-1B7DDFE7DC8AD6ADFA39-R195-01","status":"NotRun"},{"requirement":"REQ-1B7DDFE7DC8AD6ADFA39-R196-01","test":"TEST-1B7DDFE7DC8AD6ADFA39-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1B7DDFE7DC8AD6ADFA39-R153-01","test":"TEST-1B7DDFE7DC8AD6ADFA39-R153-01","status":"NotRun"},{"requirement":"REQ-1B7DDFE7DC8AD6ADFA39-R153-02","test":"TEST-1B7DDFE7DC8AD6ADFA39-R153-02","status":"NotRun"},{"requirement":"REQ-1B7DDFE7DC8AD6ADFA39-R193-01","test":"TEST-1B7DDFE7DC8AD6ADFA39-R193-01","status":"NotRun"},{"requirement":"REQ-1B7DDFE7DC8AD6ADFA39-R195-01","test":"TEST-1B7DDFE7DC8AD6ADFA39-R195-01","status":"NotRun"},{"requirement":"REQ-1B7DDFE7DC8AD6ADFA39-R196-01","test":"TEST-1B7DDFE7DC8AD6ADFA39-R196-01","status":"NotRun"},{"requirement":"REQ-1B7DDFE7DC8AD6ADFA39-R234-01","test":"TEST-1B7DDFE7DC8AD6ADFA39-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Graph node descriptor/catalog and authorized mutation profile"}
 r195_review: {"disposition":"Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification","remaining_gate":"Explicit approval of exact MODEL-GRAPH1-path-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
 approved_design_scopes: ["MODEL-GRAPH1-path-pure: D4 scoped; runtime NotRun"]
@@ -288,3 +288,9 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R234 isolated pure Model source candidate
+
+**REQ-1B7DDFE7DC8AD6ADFA39-R234-01.** Ordered complete typed scalar properties, exact kind and full scoped node identity, distinct equal properties and duplicate identity refusal. Resource custody stays original through existing Core reexports; no direct Numeric/Resource, live provider, public data release or new default feature. Candidate root/manifest changes are isolated verification evidence, not active source handoff. Earlier scope exclusions remain unchanged.
+
+**TEST-1B7DDFE7DC8AD6ADFA39-R234-01 (NotRun in documentary register; separate actual external host fixture evidence).** Actual fixture retains distinct nodes with same declared kind/empty property record; wrong scope/duplicate identity controls remain declared. External host supplies exact owner Resource and typed value constructors without adding Model dev/normal dependency. Private unit child attachment remains separately held where its owner fixture cannot be supplied within the selected unchanged graph.

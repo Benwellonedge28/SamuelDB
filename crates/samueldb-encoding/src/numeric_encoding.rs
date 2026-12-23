@@ -1,26 +1,35 @@
 //! Strict CV1 scalar numeric wire mapping. Numeric owns the canonical
 //! mathematical representation; this module owns framing and minimal octets.
 //! The original received bytes are never normalized into acceptance.
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 use crate::canonical::{frame_len, parse_prefix, write_header, Frame, FrameRole};
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 use samueldb_error::{ErrorCode, G1vError, OperationPhase, Result};
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 use samueldb_numeric::{BigDecimal, BigInt, BigRational, Sign};
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 use samueldb_resource::{ChargedBuffer, Dimension, Quantities, RequestGrant};
 
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 fn invalid() -> G1vError {
     G1vError::refusal(ErrorCode::InvalidValue, OperationPhase::Validation)
 }
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 fn overflow() -> G1vError {
     G1vError::checked_bound_overflow(OperationPhase::Admission)
 }
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 fn units(n: usize) -> Result<u64> {
     u64::try_from(n).map_err(|_| overflow())
 }
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 fn sum(a: usize, b: usize) -> Result<usize> {
     a.checked_add(b).ok_or_else(overflow)
 }
 
 /// The extent is derived from already proved framing, not semantic body bytes.
 /// Insufficient materialization budget must not reveal a later bad sign or UTF-8.
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 pub(crate) fn preflight_materialization(bytes: u64, g: &RequestGrant<'_>) -> Result<()> {
     let needed = Quantities::ZERO
         .with(Dimension::MemoryBytes, bytes)
@@ -30,6 +39,7 @@ pub(crate) fn preflight_materialization(bytes: u64, g: &RequestGrant<'_>) -> Res
     }
     Ok(())
 }
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 fn magnitude_extent(payload_len: usize) -> Result<u64> {
     units(payload_len.saturating_sub(1).div_ceil(4))?
         .checked_mul(4)
@@ -37,6 +47,7 @@ fn magnitude_extent(payload_len: usize) -> Result<u64> {
 }
 
 /// One sign byte plus minimal big-endian magnitude extent.
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 fn integer_payload_len(value: &BigInt<'_>, g: &mut RequestGrant<'_>) -> Result<usize> {
     g.consume_work(1)?;
     let limbs = value.limbs();
@@ -48,12 +59,15 @@ fn integer_payload_len(value: &BigInt<'_>, g: &mut RequestGrant<'_>) -> Result<u
         Ok(1)
     }
 }
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 pub(crate) fn integer_len(value: &BigInt<'_>, g: &mut RequestGrant<'_>) -> Result<usize> {
     frame_len(integer_payload_len(value, g)?)
 }
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 pub(crate) fn pair_len(a: &BigInt<'_>, b: &BigInt<'_>, g: &mut RequestGrant<'_>) -> Result<usize> {
     frame_len(sum(integer_len(a, g)?, integer_len(b, g)?)?)
 }
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 pub(crate) fn write_integer_checked(
     value: &BigInt<'_>,
     out: &mut ChargedBuffer<'_, Vec<u8>>,
@@ -81,6 +95,7 @@ pub(crate) fn write_integer_checked(
     }
     checkpoint()
 }
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 pub(crate) fn write_pair_checked(
     tag: u8,
     a: &BigInt<'_>,
@@ -95,7 +110,18 @@ pub(crate) fn write_pair_checked(
     write_integer_checked(a, out, g, checkpoint)?;
     write_integer_checked(b, out, g, checkpoint)
 }
-pub(crate) fn decode_integer<'a>(frame: Frame<'_>, g: &mut RequestGrant<'a>) -> Result<BigInt<'a>> {
+#[cfg(test)]
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+fn decode_integer<'a>(frame: Frame<'_>, g: &mut RequestGrant<'a>) -> Result<BigInt<'a>> {
+    decode_integer_checked(frame, g, &mut || Ok(()))
+}
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub(crate) fn decode_integer_checked<'a>(
+    frame: Frame<'_>,
+    g: &mut RequestGrant<'a>,
+    checkpoint: &mut impl FnMut() -> Result<()>,
+) -> Result<BigInt<'a>> {
+    checkpoint()?;
     if frame.tag != 3 {
         return Err(invalid());
     }
@@ -110,14 +136,28 @@ pub(crate) fn decode_integer<'a>(frame: Frame<'_>, g: &mut RequestGrant<'a>) -> 
         _ => return Err(invalid()),
     };
     let mut limbs = g.try_retained_vector::<u32>(units(bytes.len().div_ceil(4))?)?;
-    for part in bytes.rchunks(4) {
-        let mut limb = [0u8; 4];
-        limb[4 - part.len()..].copy_from_slice(part);
-        limbs.try_push(u32::from_be_bytes(limb))?;
+    let result = (|| {
+        for part in bytes.rchunks(4) {
+            checkpoint()?;
+            let mut limb = [0u8; 4];
+            limb[4 - part.len()..].copy_from_slice(part);
+            limbs.try_push(u32::from_be_bytes(limb))?;
+        }
+        checkpoint()
+    })();
+    if let Err(e) = result {
+        limbs.release_checked()?;
+        return Err(e);
     }
     BigInt::from_admitted_limbs(sign, limbs, g)
 }
-fn decode_pair<'a>(frame: Frame<'_>, g: &mut RequestGrant<'a>) -> Result<(BigInt<'a>, BigInt<'a>)> {
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+fn decode_pair<'a>(
+    frame: Frame<'_>,
+    g: &mut RequestGrant<'a>,
+    checkpoint: &mut impl FnMut() -> Result<()>,
+) -> Result<(BigInt<'a>, BigInt<'a>)> {
+    checkpoint()?;
     let (a, consumed) = parse_prefix(frame.payload, FrameRole::Integer, g)?;
     let remainder = frame.payload.get(consumed..).ok_or_else(invalid)?;
     let (b, consumed_b) = parse_prefix(remainder, FrameRole::Integer, g)?;
@@ -130,30 +170,53 @@ fn decode_pair<'a>(frame: Frame<'_>, g: &mut RequestGrant<'a>) -> Result<(BigInt
         .checked_add(magnitude_extent(b.payload.len())?)
         .ok_or_else(overflow)?;
     preflight_materialization(needed, g)?;
-    Ok((decode_integer(a, g)?, decode_integer(b, g)?))
+    let first = decode_integer_checked(a, g, checkpoint)?;
+    let second = match decode_integer_checked(b, g, checkpoint) {
+        Ok(value) => value,
+        Err(e) => {
+            first.release_checked()?;
+            return Err(e);
+        }
+    };
+    Ok((first, second))
 }
-pub(crate) fn decode_decimal<'a>(
+#[cfg(test)]
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+fn decode_decimal<'a>(frame: Frame<'_>, g: &mut RequestGrant<'a>) -> Result<BigDecimal<'a>> {
+    decode_decimal_checked(frame, g, &mut || Ok(()))
+}
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub(crate) fn decode_decimal_checked<'a>(
     frame: Frame<'_>,
     g: &mut RequestGrant<'a>,
+    checkpoint: &mut impl FnMut() -> Result<()>,
 ) -> Result<BigDecimal<'a>> {
     if frame.tag != 4 {
         return Err(invalid());
     }
-    let (c, e) = decode_pair(frame, g)?;
+    let (c, e) = decode_pair(frame, g, checkpoint)?;
     BigDecimal::from_canonical_parts(c, e, g)
 }
-pub(crate) fn decode_rational<'a>(
+#[cfg(test)]
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+fn decode_rational<'a>(frame: Frame<'_>, g: &mut RequestGrant<'a>) -> Result<BigRational<'a>> {
+    decode_rational_checked(frame, g, &mut || Ok(()))
+}
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub(crate) fn decode_rational_checked<'a>(
     frame: Frame<'_>,
     g: &mut RequestGrant<'a>,
+    checkpoint: &mut impl FnMut() -> Result<()>,
 ) -> Result<BigRational<'a>> {
     if frame.tag != 5 {
         return Err(invalid());
     }
-    let (n, d) = decode_pair(frame, g)?;
+    let (n, d) = decode_pair(frame, g, checkpoint)?;
     BigRational::from_canonical_parts(n, d, g)
 }
 
 #[cfg(test)]
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
 mod tests {
     use super::*;
     use samueldb_resource::{Estimate, ResourceLedger};
@@ -165,6 +228,73 @@ mod tests {
                 .with(Dimension::InputBytes, input)
                 .with(Dimension::WorkUnits, 65536),
         )
+    }
+    #[test]
+    fn checked_receive_cancellation_between_limbs_and_pair_members_settles() {
+        let owner = ledger(64);
+        let mut g = owner
+            .admit(Estimate::known(owner.snapshot().unwrap().limit()))
+            .unwrap();
+        let payload = [1, 1, 2, 3, 4, 5, 6, 7, 8];
+        // First and second integer use the same exact positive two-limb frame.
+        let pair = [
+            3, 9, 1, 1, 2, 3, 4, 5, 6, 7, 8, 3, 9, 1, 1, 2, 3, 4, 5, 6, 7, 8,
+        ];
+        for stop in 1..=9 {
+            let mut checkpoints = 0;
+            let mut check = || {
+                checkpoints += 1;
+                if checkpoints == stop {
+                    Err(G1vError::refusal(
+                        ErrorCode::Cancelled,
+                        OperationPhase::Validation,
+                    ))
+                } else {
+                    Ok(())
+                }
+            };
+            // Two children, with cancellation inside the second after the
+            // first member holds retained limbs, or inside the first.
+            let err = decode_pair(
+                Frame {
+                    tag: 4,
+                    payload: &pair,
+                },
+                &mut g,
+                &mut check,
+            )
+            .unwrap_err();
+            assert_eq!(err.code(), ErrorCode::Cancelled);
+            assert_eq!(owner.snapshot().unwrap().held(), g.held());
+        }
+        let mut checkpoints = 0;
+        let mut check = || {
+            checkpoints += 1;
+            if checkpoints == 3 {
+                Err(G1vError::refusal(
+                    ErrorCode::Cancelled,
+                    OperationPhase::Validation,
+                ))
+            } else {
+                Ok(())
+            }
+        };
+        assert_eq!(
+            decode_integer_checked(
+                Frame {
+                    tag: 3,
+                    payload: &payload
+                },
+                &mut g,
+                &mut check
+            )
+            .unwrap_err()
+            .code(),
+            ErrorCode::Cancelled
+        );
+        assert_eq!(owner.snapshot().unwrap().held(), g.held());
+        g.release_checked().unwrap();
+        assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);
     }
     #[test]
     fn body_materialization_precedes_bad_magnitude() {
@@ -379,4 +509,38 @@ mod tests {
             );
         }
     }
+}
+
+#[cfg(feature = "cv1-hello-map0-reference")]
+pub(crate) fn metadata_uint(
+    payload: &[u8],
+    g: &mut samueldb_resource::RequestGrant<'_>,
+) -> samueldb_error::Result<u32> {
+    g.consume_work(crate::validation::hello_units(payload.len())?)?;
+    if payload == [0] {
+        return Ok(0);
+    }
+    let Some((&1, body)) = payload.split_first() else {
+        return Err(crate::canonical::invalid());
+    };
+    if body.is_empty() || body.len() > 4 || body[0] == 0 {
+        return Err(crate::canonical::invalid());
+    }
+    let mut value = 0u32;
+    for &byte in body {
+        value = (value << 8) | u32::from(byte)
+    }
+    Ok(value)
+}
+#[cfg(feature = "cv1-hello-map0-reference")]
+pub(crate) fn metadata_uint_bytes(value: u32) -> ([u8; 5], usize) {
+    if value == 0 {
+        return ([0; 5], 1);
+    }
+    let mut bytes = [0; 5];
+    bytes[0] = 1;
+    let be = value.to_be_bytes();
+    let len = (32 - value.leading_zeros()).div_ceil(8) as usize;
+    bytes[1..1 + len].copy_from_slice(&be[4 - len..]);
+    (bytes, 1 + len)
 }

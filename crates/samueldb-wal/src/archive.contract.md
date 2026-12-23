@@ -3,8 +3,8 @@ document_id: "SDB-DOC-857182EB5B6D53167C46"
 title: "Rust contract: crates/samueldb-wal/src/archive.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 162
+revision: 5
+package_revision: 239
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-wal/src/archive.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/wal.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-857182EB5B6D53167C46-813FFB0E44","REQ-857182EB5B6D53167C46-6D2BA34116","REQ-857182EB5B6D53167C46-R151-01","REQ-857182EB5B6D53167C46-R151-02","REQ-857182EB5B6D53167C46-R162-01"]
-test_ids: ["TEST-857182EB5B6D53167C46-A2E94225D0","TEST-857182EB5B6D53167C46-74354F9D29","TEST-857182EB5B6D53167C46-C887F60636","TEST-857182EB5B6D53167C46-R151-01","TEST-857182EB5B6D53167C46-R151-02","TEST-857182EB5B6D53167C46-R162-01"]
+requirement_ids: ["REQ-857182EB5B6D53167C46-813FFB0E44","REQ-857182EB5B6D53167C46-6D2BA34116","REQ-857182EB5B6D53167C46-R151-01","REQ-857182EB5B6D53167C46-R151-02","REQ-857182EB5B6D53167C46-R162-01","REQ-857182EB5B6D53167C46-R238-01","REQ-857182EB5B6D53167C46-R239-01"]
+test_ids: ["TEST-857182EB5B6D53167C46-A2E94225D0","TEST-857182EB5B6D53167C46-74354F9D29","TEST-857182EB5B6D53167C46-C887F60636","TEST-857182EB5B6D53167C46-R151-01","TEST-857182EB5B6D53167C46-R151-02","TEST-857182EB5B6D53167C46-R162-01","TEST-857182EB5B6D53167C46-R238-01","TEST-857182EB5B6D53167C46-R239-01"]
 referenced_requirement_ids: ["F09","F11","P099"]
 prior_document_sha256: "e6f66a6658e85efd72c38fc28468c551bf76e1a647b519b9de31d7596adf4f22"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped 
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a94d4ad226fd002bbbc0d230af384c10ce8bfbc5d6450a06e426a7d3a990646b"
-paired_requirement_tests: [{"requirement":"REQ-857182EB5B6D53167C46-R151-01","test":"TEST-857182EB5B6D53167C46-R151-01","status":"NotRun"},{"requirement":"REQ-857182EB5B6D53167C46-R151-02","test":"TEST-857182EB5B6D53167C46-R151-02","status":"NotRun"},{"requirement":"REQ-857182EB5B6D53167C46-R162-01","test":"TEST-857182EB5B6D53167C46-R162-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-857182EB5B6D53167C46-R151-01","test":"TEST-857182EB5B6D53167C46-R151-01","status":"NotRun"},{"requirement":"REQ-857182EB5B6D53167C46-R151-02","test":"TEST-857182EB5B6D53167C46-R151-02","status":"NotRun"},{"requirement":"REQ-857182EB5B6D53167C46-R162-01","test":"TEST-857182EB5B6D53167C46-R162-01","status":"NotRun"},{"requirement":"REQ-857182EB5B6D53167C46-R238-01","test":"TEST-857182EB5B6D53167C46-R238-01","status":"NotRun"},{"requirement":"REQ-857182EB5B6D53167C46-R239-01","test":"TEST-857182EB5B6D53167C46-R239-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-wal/src/archive.rs
@@ -225,3 +225,22 @@ Controlling design references: [93-d1c-h1-archive-coverage.md](../../../docs/imp
 **TEST-857182EB5B6D53167C46-R162-01 (NotRun; verifies REQ-857182EB5B6D53167C46-R162-01).** NotRun: First captured header matches, middle object carries only R3 and final object commits C1; omission of middle, substitution of a later header, or a same-F chain with a partial sealed reserve all fail.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 238 — Exact archive-id1 structural owner
+
+**REQ-857182EB5B6D53167C46-R238-01.** Read-only archive-id1 structural owner verifies caller supplied original B1 active 64-byte header, exact first identity/predecessor/store/commit context, original prior sealed object inventory, complete ordered immutable mode3 members via original scanner, seals and whole-object predecessor digest, unique physical object identities (including B1 prior inventory), no empty bridge or truncated slice, independent logical commit frontier and reservation/abort-only member evidence. A valid physical abandoned nonterminal batch is not a terminal. Exact post-base Commit or original WriterID/file/ordinal kind selection only after all members validated. Backup binds verified B1, expected exact H1 footer, source enrollment and pins, external scope/current authorization; Recovery verifies all semantic replay and cutoff, no live restore/publication. Return complete charged scans, explicit nested settlement on success/refusal; cancellation and checked extents, no semantic cap.
+
+**TEST-857182EB5B6D53167C46-R238-01 (NotRun in design; verifies REQ-857182EB5B6D53167C46-R238-01).** Native selected owner tests and independently computed literal sealed digest/chain fixtures; missing middle reservation member, wrong original header, existing base object reuse, truncation and corrupt later seal, wrong record kind or structural end locator, resource refusal/cancellation and measured grant settlement. Verify actual selected graph and ordinary d1c-id1 regression. Local evidence indexed separately; actual source enrollment/pins, B1/H1 complete semantic replay and publication remain independent.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.
+
+
+## Revision 239 — exact typed multi-member historical regression
+
+REQ-857182EB5B6D53167C46-R239-01: A wholly verified structural H1 chain MUST preserve exact ordered sealed member identities, including abort-only bridges with zero local commit, across distinct WriterIDs. Historical commit and physical allocation/abort lookups MUST resolve the exact intended coordinate without latest fallback, foreign grant or descriptor substitution. Structural proof MUST remain distinct from typed canonical request verification: valid rehashed framing with a changed logical mutation cannot substitute for the original request digest. No cross-segment typed genesis proof, live source enrollment, typed destination restoration, writer retirement or publication is derived by this role.
+
+TEST-857182EB5B6D53167C46-R239-01 (NotRun documentary obligation): Actual owner fixture builds one exact typed Create committed at F1, a second sealed reserve-only allocation plus Abort (H3 with unchanged F/E), followed by a third sealed member containing two typed two-effect row commits F2/F3; compare existing historical Create/row verification and exact locator API, wrong WriterID/kind/descriptor/grant and omitted/corrupt middle or suffix. Fully re-encode/re-hash later mutation against unchanged original request digest; structural chain remains only an inert candidate and typed row verifier refuses altered request. All resource custody settles. Separately link the actual Transaction ReplayState over the first two observed scans, verify exact reserve-only/abort and stale seal transition, conflict and explicitly seeded retirement controls; the existing row-only cross-segment candidate refuses and caller must not fabricate authority. Native fixture evidence remains separate; no new dependency or public authority.

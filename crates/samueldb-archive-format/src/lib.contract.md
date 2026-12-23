@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A82A17F8E76CD826F476"
 title: "Contract: crates/samueldb-archive-format/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 197
+revision: 9
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-archive-format/src/lib.rs"
@@ -286,3 +286,10 @@ Controlling design references: [archive-format.md](../../../docs/implementation/
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 — Exact selected inert fixture implementation
+
+**REQ-A82A17F8E76CD826F476-R235-FIXTURE-01.** Separate default-off AP1-S1 exact structural companion-only facade; one redacted structural verdict after capture drainage and final check, no public trust or import. Prior broader runtime and protected cryptographic activation remain held.
+
+**TEST-A82A17F8E76CD826F476-R235-FIXTURE-01 (NotRun in design; verifies REQ-A82A17F8E76CD826F476-R235-FIXTURE-01).** Execute selected approved fixture positive and exact mismatch/coverage/scope controls, check charged cleanup and no partial result. Actual selected graph and runtime evidence recorded separately.

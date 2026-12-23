@@ -34,8 +34,9 @@ use samueldb_resource::{ChargedBuffer, RequestGrant};
 use std::sync::atomic::{AtomicBool, Ordering};
 #[cfg(feature = "d1c-id1")]
 pub use validation::{
-    HistoricalRow, MixedOperation, MixedOutcome, SelectedAllocation, SelectedAllocationOutcome,
-    SelectedCreateHistory, SelectedMixedHistory,
+    HistoricalCatalog, HistoricalDescriptor, HistoricalInventory, HistoricalRow, MixedOperation,
+    MixedOutcome, SelectedAllocation, SelectedAllocationOutcome, SelectedCreateHistory,
+    SelectedMixedHistory,
 };
 #[cfg(feature = "d1c-id1")]
 fn refusal(code: ErrorCode) -> G1vError {
@@ -196,3 +197,6 @@ fn output_allowed(n: u64, grant: &RequestGrant<'_>) -> Result<()> {
     }
     Ok(())
 }
+
+#[cfg(feature = "archive-typed-fixture")]
+pub use validation::{verify_sealed_genesis_fixture, SealedGenesisFixtureHistory};

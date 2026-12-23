@@ -77,6 +77,95 @@ fn units(n: usize) -> samueldb_error::Result<u64> {
 pub use type_descriptor::DurableTypeDescriptor;
 #[cfg(feature = "d1c-id1")]
 pub use validation::{
-    compare_durable_keys, compare_retained_durable_key, equal_retained_durable_value,
-    validate_durable_key, validate_durable_value,
+    compare_durable_keys, compare_retained_durable_key, compare_retained_durable_keys,
+    equal_retained_durable_value, validate_durable_key, validate_durable_value,
+};
+
+#[cfg(all(feature = "types-collection-local1", feature = "types-ref-carrier1"))]
+compile_error!("exclusive private Types cells");
+
+#[cfg(all(feature = "types-collection-local1", feature = "types-ext-opaque1"))]
+compile_error!("exclusive private Types cells");
+
+#[cfg(all(feature = "types-collection-local1", feature = "types-time-resolve1"))]
+compile_error!("exclusive private Types cells");
+
+#[cfg(all(feature = "types-collection-local1", feature = "d1c-id1"))]
+compile_error!("exclusive private Types cells");
+
+#[cfg(all(feature = "types-ref-carrier1", feature = "types-ext-opaque1"))]
+compile_error!("exclusive private Types cells");
+
+#[cfg(all(feature = "types-ref-carrier1", feature = "types-time-resolve1"))]
+compile_error!("exclusive private Types cells");
+
+#[cfg(all(feature = "types-ref-carrier1", feature = "d1c-id1"))]
+compile_error!("exclusive private Types cells");
+
+#[cfg(all(feature = "types-ext-opaque1", feature = "types-time-resolve1"))]
+compile_error!("exclusive private Types cells");
+
+#[cfg(all(feature = "types-ext-opaque1", feature = "d1c-id1"))]
+compile_error!("exclusive private Types cells");
+
+#[cfg(all(feature = "types-time-resolve1", feature = "d1c-id1"))]
+compile_error!("exclusive private Types cells");
+
+#[cfg(any(feature = "types-collection-local1", feature = "doc1-typed"))]
+#[allow(dead_code)] // Private selected candidate, no admitted public caller.
+mod array;
+
+#[cfg(any(feature = "types-collection-local1", feature = "doc1-typed"))]
+#[allow(dead_code)] // Private selected candidate, no admitted public caller.
+mod composite;
+
+#[cfg(any(feature = "types-collection-local1", feature = "doc1-typed"))]
+#[allow(dead_code)] // Private selected candidate, no admitted public caller.
+mod map;
+
+#[cfg(feature = "types-ref-carrier1")]
+#[allow(dead_code)] // Private selected candidate, no admitted public caller.
+mod reference;
+
+#[cfg(feature = "types-ext-opaque1")]
+#[allow(dead_code)] // Private selected candidate, no admitted public caller.
+mod extension;
+
+#[cfg(feature = "types-time-resolve1")]
+#[allow(dead_code)] // Private selected candidate, no admitted public caller.
+mod temporal_context;
+
+#[cfg(all(
+    feature = "doc1-typed",
+    any(
+        feature = "types-collection-local1",
+        feature = "types-ref-carrier1",
+        feature = "types-ext-opaque1",
+        feature = "types-time-resolve1",
+        feature = "d1c-id1"
+    )
+))]
+compile_error!("exclusive private Types cells");
+#[cfg(feature = "doc1-typed")]
+pub use composite::doc::{
+    DocDescInput, DocDescInputKind, DocDescView, DocDescriptor, DocKind, DocMemberInput,
+    DocNodeInput, DocNodeState, DocObjectInput, DocState, DocValue, DocView, MemberDecl,
+};
+
+#[cfg(all(
+    feature = "model-exact-arithmetic",
+    any(
+        feature = "doc1-typed",
+        feature = "types-collection-local1",
+        feature = "types-ref-carrier1",
+        feature = "types-ext-opaque1",
+        feature = "types-time-resolve1",
+        feature = "d1c-id1"
+    )
+))]
+compile_error!("select Model exact arithmetic independently");
+#[cfg(feature = "model-exact-arithmetic")]
+pub use validation::{
+    add_integer_values, compare_rational_values, div_rem_integer_values, mul_integer_values,
+    sub_integer_values,
 };

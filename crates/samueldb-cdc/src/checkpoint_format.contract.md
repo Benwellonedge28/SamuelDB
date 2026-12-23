@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F8A4D8580A3AB0C67C19"
 title: "Contract: crates/samueldb-cdc/src/checkpoint_format.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-cdc/src/checkpoint_format.rs"
@@ -261,3 +261,10 @@ Controlling design references: [cdc.md](../../../docs/implementation/crates/cdc.
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Exact scoped inert reference source
+
+**REQ-F8A4D8580A3AB0C67C19-R234-CDC-01.** Exact fixed 260-byte C1 structural codec offsets and LE, version, slot/status/cut/reserved, parity, base zero fields and expected base position, commit nonzero extent. CRC32C reflected polynomial exact, fixed checked work before input/read and CRC; validate scope after structural checks and CRC, no signing, storage or winning slot authority. Existing broader operational profiles and source ownership remain held. No active workspace/lock or provider activation.
+
+**TEST-F8A4D8580A3AB0C67C19-R234-CDC-01 (NotRun in design; verifies REQ-F8A4D8580A3AB0C67C19-R234-CDC-01).** Independently execute named CF0 or C1S fixture obligations under exact isolated selected graph, positive and malformed scope/bytes/coverage/grant controls. Compiler, selected graph and actual runtime evidence recorded separately from the design.

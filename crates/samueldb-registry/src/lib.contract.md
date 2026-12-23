@@ -3,8 +3,8 @@ document_id: "SDB-DOC-07794CC7855B2879D2A2"
 title: "Rust contract: crates/samueldb-registry/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 10
-package_revision: 223
+revision: 11
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-registry/src/lib.rs"
@@ -308,3 +308,8 @@ Prior document SHA-256 before this amendment: `7ec8c8ff47db0640af254476b7dc52fd4
 **REQ-07794CC7855B2879D2A2-R223-01.** D1C-ID1 selects exactly compatibility, descriptor, lib, negotiation, provider, registration and registry; no discovery. Existing G1-V specialized Owner review functions and tests are cfg-excluded from mode3. Core receives the same opaque counted lease type with distinct edition, role and negotiation, not a physical provider execution permit.
 
 **TEST-07794CC7855B2879D2A2-R223-01 (verifies REQ-07794CC7855B2879D2A2-R223-01).** Compile only named cell, test Registry adapter/lease lifecycle and attempt mixed profile. Independent final evidence is recorded separately; real provider qualification, actual durable recovery, runtime and hosted activation remain NotRun.
+
+
+## Revision 235 — Local workspace integration
+
+The previously tested exact reg0-observation owner cell now has an explicit, default-off manifest selector and private module selection in the local workspace candidate. It provides passive observation normalization only; incompatible D1C/G1-V unions refuse (schema-draft1 explicitly inherits the approved G1-V base). Existing runtime/default scope and dependency edges unchanged; no public capability, runtime/provider activation, new dependency or production qualification. Exact graph and tests recorded in the separate verification register.

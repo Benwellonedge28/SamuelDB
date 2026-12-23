@@ -3,8 +3,8 @@ document_id: "SDB-DOC-47E7E9129A56A49ADACA"
 title: "Rust contract: crates/samueldb-ingestion/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-ingestion/src/lib.rs"
@@ -276,3 +276,10 @@ Controlling design references: [ingestion.md](../../../docs/implementation/crate
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Scoped synthetic implementation
+
+**REQ-47E7E9129A56A49ADACA-R234-FIXTURE-01.** Default-off ingest-v1 exactly eight source roles and Resource/Error normal graph only, pure local synthetic capture, rows/batch/import/media/job; no actual provider. Existing broader roles remain held; no repository Cargo/lock activation, actual effect, graph expansion, or release.
+
+**TEST-47E7E9129A56A49ADACA-R234-FIXTURE-01 (NotRun in design; verifies REQ-47E7E9129A56A49ADACA-R234-FIXTURE-01).** Execute the exact previously approved private owner fixture acceptance in isolated selected graph, exercising positive complete scope, mismatch, cancellation/resource and cleanup where applicable. Measured compiler and runtime evidence is archived separately, not inferred from this design.

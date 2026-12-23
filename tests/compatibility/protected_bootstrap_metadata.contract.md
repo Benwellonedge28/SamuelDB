@@ -259,3 +259,8 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Actual isolated P011 structural fixture evidence
+
+Actual registered selected private child runs three independent literal fixture tests, including exact same original borrowed slice and expected six metadata fields, independently changed valid generation/slot, mismatch, malformed slot/flag/field ID/truncated/trailing, foreign minor Unsupported before fields, denied/incomplete/stop/short inspection or comparison. Strict Clippy and local selected tests pass. This is structural metadata matching only, not authenticated root/protected bootstrap/live provider or full recovery qualification.

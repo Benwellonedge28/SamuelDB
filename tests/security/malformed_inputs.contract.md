@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C17D6D89323D5701B8F5"
 title: "Rust contract: tests/security/malformed_inputs.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 196
+revision: 9
+package_revision: 233
 status: "draft"
 implementation_status: "not-started"
 component: "tests/security/malformed_inputs.rs"
@@ -302,3 +302,10 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 233 — Registered defensive CV1 source candidate
+
+The exact registered verification source uses the original Registry's inert negotiation and public Type/Encoding owners, without acquiring a provider lease or opening a database. The fixtures compare independent literal zero and Text ab, reject alternate zero/nonminimal length/truncation/invalid UTF-8/wrong type/trailing bytes, and independently distinguish a fully observed declared 2^64 length with absent body from prefix-observation work or input exhaustion. Every successful typed value and every grant is explicitly settled and the owner ledger checked after each case. This is defensive synthetic decoding evidence, not external transport or authentication.
+
+Selected evidence: both registered tests executed against the actual locked G1-V libraries with strict compiler warnings; all expected classifications and cleanup assertions passed. Only a scratch explicit invocation was performed. Host manifest target activation and runtime endpoint qualification remain NotRun.
