@@ -2268,6 +2268,7 @@ pub struct HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a, 's> {
     principal: &'o crate::DurablePrincipal<'h, 'a, 's>,
     slot: samueldb_core::HistoryFixturePolicySlot<'r, 'p, 'a>,
     policy: HistoricalFixturePolicy<'o>,
+    issued: std::sync::atomic::AtomicBool,
 }
 #[cfg(feature = "historical-point-policy-fixture")]
 impl<'o, 'r, 'p, 'h, 'a, 's> HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a, 's> {
@@ -2286,6 +2287,7 @@ impl<'o, 'r, 'p, 'h, 'a, 's> HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a,
             principal,
             slot,
             policy,
+            issued: std::sync::atomic::AtomicBool::new(false),
         })
     }
 
@@ -2312,11 +2314,28 @@ impl<'o, 'r, 'p, 'h, 'a, 's> HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a,
         g: &mut RequestGrant<'a>,
     ) -> Result<HistoricalPointFixturePermit<'u, 'o, 'r, 'p, 'h, 'a, 's>> {
         self.current(attempt, g)?;
+        if self.issued.load(std::sync::atomic::Ordering::Acquire) {
+            return Err(denied());
+        }
         let p = attempt.point();
         if p.base_frontier >= p.commit {
             return Err(denied());
         }
         check_fixture_point_policy(self.policy, p.commit, p.object, p.key, p.projection, g)?;
+        self.current(attempt, g)?;
+        // Exactly one positive permit may be issued for the consumed policy
+        // slot. A failed precheck does not consume it. A losing racing
+        // issuance never returns another permit for the original lease.
+        self.issued
+            .compare_exchange(
+                false,
+                true,
+                std::sync::atomic::Ordering::AcqRel,
+                std::sync::atomic::Ordering::Acquire,
+            )
+            .map_err(|_| denied())?;
+        // If a gate/current-owner refusal wins during issuance, conservatively
+        // burn this slot's issuance rather than permit a substitute.
         self.current(attempt, g)?;
         Ok(HistoricalPointFixturePermit {
             authority: self,

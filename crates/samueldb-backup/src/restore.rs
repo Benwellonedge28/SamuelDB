@@ -592,6 +592,47 @@ enum HistorySourceFixturePhase {
     Settled,
 }
 
+/// Original moved Core accounting token retained across local source work.
+/// Pending destruction fences the Core registration; this is not a physical
+/// provider drain. Only a known synchronous refusal before exposure or an
+/// exact owner-origin completion settles it.
+#[cfg(feature = "archive-history-source-fixture")]
+struct FixtureSourceWorkCell<'r, 'p, 'a> {
+    token: std::cell::RefCell<Option<samueldb_core::HistoryFixtureSourceWork<'r, 'p, 'a>>>,
+}
+#[cfg(feature = "archive-history-source-fixture")]
+impl<'r, 'p, 'a> FixtureSourceWorkCell<'r, 'p, 'a> {
+    fn fresh() -> Self {
+        Self {
+            token: std::cell::RefCell::new(None),
+        }
+    }
+    fn begin(
+        &self,
+        slot: &samueldb_core::HistoryFixtureSourceSlot<'r, 'p, 'a>,
+        attempt: &samueldb_core::HistoryFixtureAttempt<'r, 'p, 'a>,
+        g: &RequestGrant<'a>,
+    ) -> Result<()> {
+        let mut cell = self
+            .token
+            .try_borrow_mut()
+            .map_err(|_| error(ErrorCode::Denied))?;
+        if cell.is_some() {
+            return Err(error(ErrorCode::Denied));
+        }
+        *cell = Some(slot.begin_local_work(attempt, g)?);
+        Ok(())
+    }
+    fn finish(&self, g: &mut RequestGrant<'a>) -> Result<()> {
+        let token = self
+            .token
+            .try_borrow_mut()
+            .map_err(|_| error(ErrorCode::Denied))?
+            .take()
+            .ok_or_else(|| error(ErrorCode::Denied))?;
+        token.finish_local(g)
+    }
+}
 /// Concrete fixture source lease. The unique original Core source slot
 /// is move-owned and the actual selected Backup/Recovery owner borrowed.
 /// Neither matching labels nor the neutral fact is a real source pin or
@@ -602,6 +643,7 @@ pub struct HistoryFixtureSourceLease<'q, 'v, 's, 'b, 'r, 'p, 'a> {
     slot: samueldb_core::HistoryFixtureSourceSlot<'r, 'p, 'a>,
     origin: samueldb_storage_api::HistoricalFixtureOrigin,
     phase: std::cell::Cell<HistorySourceFixturePhase>,
+    work: FixtureSourceWorkCell<'r, 'p, 'a>,
 }
 /// Original fixture point completion. Borrows the exact concrete source
 /// lease indirectly through the private neutral completion's origin marker.
@@ -679,6 +721,7 @@ impl<'v, 's, 'b, 'a> TypedH1Selection<'v, 's, 'b, 'a> {
             slot,
             origin: samueldb_storage_api::HistoricalFixtureOrigin::fixture_marker(),
             phase: std::cell::Cell::new(HistorySourceFixturePhase::Fresh),
+            work: FixtureSourceWorkCell::fresh(),
         })
     }
 }
@@ -691,13 +734,7 @@ impl<'q, 'v, 's, 'b, 'r, 'p, 'a> HistoryFixtureSourceLease<'q, 'v, 's, 'b, 'r, '
         g: &mut RequestGrant<'a>,
         c: &AtomicBool,
     ) -> Result<()> {
-        permit.revalidate(attempt, g)?;
-        if !attempt.matches_source_slot(&self.slot) {
-            return Err(error(ErrorCode::Denied));
-        }
-        self.slot.validate_current()?;
-        attempt.validate_current(g)?;
-        step(g, c, 1)
+        validate_history_fixture_source(&self.slot, attempt, permit, g, c)
     }
     /// One original point only. All current authorization checks precede
     /// source/descriptor/key lookup. The marker cannot be detached or replaced
@@ -715,19 +752,32 @@ impl<'q, 'v, 's, 'b, 'r, 'p, 'a> HistoryFixtureSourceLease<'q, 'v, 's, 'b, 'r, '
         }
         // Pure local fixture, no asynchronous/provider work survives failure.
         self.phase.set(HistorySourceFixturePhase::Refused);
-        let point = self.slot.point();
-        let fact = self
-            .selection
-            .observe_point_fixture(
-                fixture_binding_from_point(point),
-                point.object,
-                point.key,
-                attempt.lineage(),
-                g,
-                c,
-            )?
-            .bind_fixture_origin(&self.origin, g, c)?;
-        self.current(attempt, permit, g, c)?;
+        self.work.begin(&self.slot, attempt, g)?;
+        let observed = (|| {
+            let point = self.slot.point();
+            let fact = self
+                .selection
+                .observe_point_fixture(
+                    fixture_binding_from_point(point),
+                    point.object,
+                    point.key,
+                    attempt.lineage(),
+                    g,
+                    c,
+                )?
+                .bind_fixture_origin(&self.origin, g, c)?;
+            self.current(attempt, permit, g, c)?;
+            Ok(fact)
+        })();
+        let fact = match observed {
+            Ok(fact) => fact,
+            Err(e) => {
+                // No point escaped. Local synchronous work has returned;
+                // Core still refuses settlement if accounting is unresolved.
+                self.work.finish(g)?;
+                return Err(e);
+            }
+        };
         self.phase.set(HistorySourceFixturePhase::Observed);
         Ok(fact)
     }
@@ -750,6 +800,245 @@ impl<'q, 'v, 's, 'b, 'r, 'p, 'a> HistoryFixtureSourceLease<'q, 'v, 's, 'b, 'r, '
         self.phase.set(HistorySourceFixturePhase::Refused);
         self.selection.selected_fixture(g, c)?;
         self.current(attempt, permit, g, c)?;
+        self.work.finish(g)?;
+        self.phase.set(HistorySourceFixturePhase::Settled);
+        Ok(HistoryFixtureSourceCompletion {
+            original: completion,
+        })
+    }
+    pub fn invalidate(&self) -> Result<()> {
+        self.slot.invalidate()
+    }
+}
+
+/// Concrete nonempty fixture source lease. The move-owned original Core
+/// source slot and borrowed exact Native-backed typed continuation remain
+/// bound for one diagnostic point. This is not a real production source pin.
+#[cfg(feature = "archive-history-source-fixture")]
+pub struct NonemptyHistoryFixtureSourceLease<'q, 'v, 'r, 't, 's, 'p, 'b, 'u, 'h, 'a, S> {
+    selection: &'q TypedNonemptyH1Selection<'v, 'r, 't, 's, 'p, 'b, 'a, S>,
+    slot: samueldb_core::HistoryFixtureSourceSlot<'u, 'h, 'a>,
+    origin: samueldb_storage_api::HistoricalFixtureOrigin,
+    phase: std::cell::Cell<HistorySourceFixturePhase>,
+    work: FixtureSourceWorkCell<'u, 'h, 'a>,
+}
+
+#[cfg(feature = "archive-history-source-fixture")]
+impl<'v, 'r, 't, 's, 'p, 'b, 'a, S: samueldb_storage_api::ReopenedMaterialization>
+    TypedNonemptyH1Selection<'v, 'r, 't, 's, 'p, 'b, 'a, S>
+{
+    fn fixture_binding(&self) -> samueldb_storage_api::HistoricalFixtureBinding {
+        let structural = self.structural_cut();
+        let typed = self.typed_cut();
+        samueldb_storage_api::HistoricalFixtureBinding {
+            store: structural.store,
+            source_digest: structural.base_footer,
+            extent_digest: structural.extent_footer,
+            base_frontier: self.owner.source.original_cut().position,
+            commit: typed.cut.frontier,
+            catalog_epoch: typed.cut.catalog_epoch,
+        }
+    }
+    /// Bind the exact original Core source slot and current Security fixture
+    /// permit before actual native/semantic lookup. Cannot replace prior proof.
+    pub fn bind_history_fixture_source<'q, 'u, 'h>(
+        &'q self,
+        slot: samueldb_core::HistoryFixtureSourceSlot<'u, 'h, 'a>,
+        attempt: &samueldb_core::HistoryFixtureAttempt<'u, 'h, 'a>,
+        permit: &samueldb_security::HistoricalPointFixturePermit<'_, '_, '_, '_, '_, 'a, '_>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<NonemptyHistoryFixtureSourceLease<'q, 'v, 'r, 't, 's, 'p, 'b, 'u, 'h, 'a, S>> {
+        validate_history_fixture_source(&slot, attempt, permit, g, c)?;
+        let expected = fixture_binding_from_point(attempt.point());
+        if self.fixture_binding() != expected
+            || self.structural_cut().frontier != expected.commit
+            || self.structural_cut().physical.kind != ArchiveRecordKind::Commit
+            || self.typed_cut().kind != ArchiveRecordKind::Commit
+            || expected.commit <= expected.base_frontier
+        {
+            return Err(error(ErrorCode::Denied));
+        }
+        self.recheck(g, c)?;
+        validate_history_fixture_source(&slot, attempt, permit, g, c)?;
+        Ok(NonemptyHistoryFixtureSourceLease {
+            selection: self,
+            slot,
+            origin: samueldb_storage_api::HistoricalFixtureOrigin::fixture_marker(),
+            phase: std::cell::Cell::new(HistorySourceFixturePhase::Fresh),
+            work: FixtureSourceWorkCell::fresh(),
+        })
+    }
+    /// Private neutral fact construction for exact moved slot's requested key.
+    /// The existing StorageAPI checks canonical descriptor, key and point bytes.
+    fn observe_nonempty_point_fixture<'q>(
+        &'q self,
+        expected: samueldb_storage_api::HistoricalFixtureBinding,
+        object: [u8; 16],
+        canonical_key: &'q [u8],
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<samueldb_storage_api::HistoricalPointFactFixture<'q, 'a>> {
+        use samueldb_storage_api::{
+            HistoricalReadFixture, HistoryDescriptorInput, HistoryPointInput, HistoryReportedPoint,
+        };
+        if !lineage.matches_grant(g)
+            || self.fixture_binding() != expected
+            || u128::from_be_bytes(object) < 2
+            || self.structural_cut().physical.kind != ArchiveRecordKind::Commit
+            || self.typed_cut().kind != ArchiveRecordKind::Commit
+            || expected.commit <= expected.base_frontier
+        {
+            return Err(error(ErrorCode::Denied));
+        }
+        self.recheck(g, c)?;
+        let catalog = self.catalog(g, c)?;
+        let descriptor = (|| {
+            let mut found = None;
+            for entry in catalog.descriptors() {
+                step(g, c, 1)?;
+                if entry.object == object {
+                    if found.is_some() {
+                        return Err(invalid());
+                    }
+                    found = Some(*entry);
+                }
+            }
+            found.ok_or_else(|| error(ErrorCode::Denied))
+        })();
+        catalog.release_checked()?;
+        let descriptor = descriptor?;
+        let read = HistoricalReadFixture::begin(
+            expected,
+            object,
+            canonical_key,
+            HistoryDescriptorInput {
+                binding: expected,
+                object: descriptor.object,
+                created_at: descriptor.created_at,
+                bytes: descriptor.bytes,
+            },
+            lineage,
+            g,
+            c,
+        )?;
+        let observed = self.point(object, canonical_key, g, c)?;
+        let (observed_object, observed_key, point) = match observed {
+            HistoricalPoint::DescriptorAbsent => return Err(invalid()),
+            HistoricalPoint::RowAbsent => (object, canonical_key, HistoryReportedPoint::Absent),
+            HistoricalPoint::Tombstone(row) => (
+                row.object,
+                row.key,
+                HistoryReportedPoint::Tombstone {
+                    position: row.position,
+                },
+            ),
+            HistoricalPoint::Live(row) => (
+                row.object,
+                row.key,
+                HistoryReportedPoint::Live {
+                    position: row.position,
+                    row: row.value.ok_or_else(invalid)?,
+                },
+            ),
+        };
+        let fact = read.observe(
+            HistoryPointInput {
+                binding: expected,
+                object: observed_object,
+                descriptor_created_at: descriptor.created_at,
+                descriptor_bytes: descriptor.bytes,
+                key: observed_key,
+                point,
+            },
+            g,
+            c,
+        )?;
+        self.recheck(g, c)?;
+        fact.check_original(g, c)?;
+        Ok(fact)
+    }
+}
+
+#[cfg(feature = "archive-history-source-fixture")]
+fn validate_history_fixture_source<'u, 'h, 'a>(
+    slot: &samueldb_core::HistoryFixtureSourceSlot<'u, 'h, 'a>,
+    attempt: &samueldb_core::HistoryFixtureAttempt<'u, 'h, 'a>,
+    permit: &samueldb_security::HistoricalPointFixturePermit<'_, '_, '_, '_, '_, 'a, '_>,
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+) -> Result<()> {
+    permit.revalidate(attempt, g)?;
+    if !attempt.matches_source_slot(slot) {
+        return Err(error(ErrorCode::Denied));
+    }
+    slot.validate_current()?;
+    attempt.validate_current(g)?;
+    step(g, c, 1)
+}
+
+#[cfg(feature = "archive-history-source-fixture")]
+impl<'q, 'v, 'r, 't, 's, 'p, 'b, 'u, 'h, 'a, S: samueldb_storage_api::ReopenedMaterialization>
+    NonemptyHistoryFixtureSourceLease<'q, 'v, 'r, 't, 's, 'p, 'b, 'u, 'h, 'a, S>
+{
+    pub fn observe_point<'o>(
+        &'o self,
+        attempt: &samueldb_core::HistoryFixtureAttempt<'u, 'h, 'a>,
+        permit: &samueldb_security::HistoricalPointFixturePermit<'_, '_, '_, '_, '_, 'a, '_>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<samueldb_storage_api::HistoricalPointFactFixture<'o, 'a>> {
+        validate_history_fixture_source(&self.slot, attempt, permit, g, c)?;
+        if self.phase.get() != HistorySourceFixturePhase::Fresh {
+            return Err(error(ErrorCode::Denied));
+        }
+        self.phase.set(HistorySourceFixturePhase::Refused);
+        self.work.begin(&self.slot, attempt, g)?;
+        let observed = (|| {
+            let point = self.slot.point();
+            let fact = self
+                .selection
+                .observe_nonempty_point_fixture(
+                    fixture_binding_from_point(point),
+                    point.object,
+                    point.key,
+                    attempt.lineage(),
+                    g,
+                    c,
+                )?
+                .bind_fixture_origin(&self.origin, g, c)?;
+            self.selection.recheck(g, c)?;
+            validate_history_fixture_source(&self.slot, attempt, permit, g, c)?;
+            Ok(fact)
+        })();
+        let fact = match observed {
+            Ok(fact) => fact,
+            Err(e) => {
+                self.work.finish(g)?;
+                return Err(e);
+            }
+        };
+        self.phase.set(HistorySourceFixturePhase::Observed);
+        Ok(fact)
+    }
+    pub fn complete_point<'o>(
+        &'o self,
+        attempt: &samueldb_core::HistoryFixtureAttempt<'u, 'h, 'a>,
+        permit: &samueldb_security::HistoricalPointFixturePermit<'_, '_, '_, '_, '_, 'a, '_>,
+        completion: samueldb_storage_api::HistoricalFixtureCompletion<'o, 'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<HistoryFixtureSourceCompletion<'o, 'a>> {
+        validate_history_fixture_source(&self.slot, attempt, permit, g, c)?;
+        if self.phase.get() != HistorySourceFixturePhase::Observed {
+            return Err(error(ErrorCode::Denied));
+        }
+        self.origin.check_completion(&completion, g, c)?;
+        self.phase.set(HistorySourceFixturePhase::Refused);
+        self.selection.recheck(g, c)?;
+        validate_history_fixture_source(&self.slot, attempt, permit, g, c)?;
+        self.work.finish(g)?;
         self.phase.set(HistorySourceFixturePhase::Settled);
         Ok(HistoryFixtureSourceCompletion {
             original: completion,

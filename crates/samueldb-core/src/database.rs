@@ -3343,6 +3343,14 @@ mod durable_tests {
             assert!(reg.attempt(&owned).is_err());
             assert!(attempt.matches_policy_slot(&policy));
             assert!(attempt.matches_source_slot(&source));
+            // Retain one non-source synthetic control; remaining scenarios
+            // explicitly complete owner-local work before preparing.
+            if event != 0 {
+                let work = source.begin_local_work(&attempt, &owned).unwrap();
+                assert!(source.begin_local_work(&attempt, &owned).is_err());
+                work.finish_local(&mut owned).unwrap();
+                assert!(source.begin_local_work(&attempt, &owned).is_err());
+            }
             let cancel = attempt.cancellation();
             let mut candidate = owned.try_retained_vector::<u8>(1).unwrap();
             candidate.try_push(7).unwrap();
@@ -3375,6 +3383,38 @@ mod durable_tests {
             }
             reg.settle(owned).unwrap();
         }
+        // Pending local source work cannot be transformed into readiness
+        // by cancellation, nor can it release a candidate.
+        {
+            let (reg, mut owned) = db
+                .historical_fixture_registration(point, grant(&ledger))
+                .unwrap();
+            let (_policy, source) = reg.slots().unwrap();
+            let attempt = reg.attempt(&owned).unwrap();
+            let work = source.begin_local_work(&attempt, &owned).unwrap();
+            let mut candidate = owned.try_retained_vector::<u8>(1).unwrap();
+            candidate.try_push(7).unwrap();
+            assert!(attempt.prepare_diagnostic(candidate, &owned).is_err());
+            // The owner can settle a genuinely known local refusal. It
+            // cannot infer disposal from the refused preparation.
+            work.finish_local(&mut owned).unwrap();
+            reg.settle(owned).unwrap();
+        }
+        // Known owner-local cleanup after a revocation is possible without
+        // turning revocation into authority or into a completion proof.
+        {
+            let (reg, mut owned) = db
+                .historical_fixture_registration(point, grant(&ledger))
+                .unwrap();
+            let (policy, source) = reg.slots().unwrap();
+            let attempt = reg.attempt(&owned).unwrap();
+            let work = source.begin_local_work(&attempt, &owned).unwrap();
+            policy.revoke().unwrap();
+            assert!(attempt.validate_current(&owned).is_err());
+            work.finish_local(&mut owned).unwrap();
+            assert!(attempt.validate_current(&owned).is_err());
+            reg.settle(owned).unwrap();
+        }
         // Same raw point labels on two original DB instances are not the same
         // counted fixture registration.
         {
@@ -3392,6 +3432,12 @@ mod durable_tests {
             assert!(!attempt.matches_source_slot(&foreign_source));
             assert!(attempt.matches_policy_slot(&policy));
             assert!(attempt.matches_source_slot(&source));
+            let foreign_attempt = foreign_reg.attempt(&foreign_owned).unwrap();
+            assert!(source
+                .begin_local_work(&foreign_attempt, &foreign_owned)
+                .is_err());
+            assert!(source.begin_local_work(&attempt, &foreign_owned).is_err());
+            assert!(foreign_source.begin_local_work(&attempt, &owned).is_err());
             reg.settle(owned).unwrap();
             foreign_reg.settle(foreign_owned).unwrap();
         }

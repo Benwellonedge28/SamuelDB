@@ -199,6 +199,37 @@ mod tests {
         assert_eq!(result.consumed().get(Dimension::WorkUnits), 3);
     }
 
+    // Owner-private exact accounting assertion even after the public ledger
+    // correctly refuses snapshots. No new public debt observation.
+    #[test]
+    fn original_attempt_uncertain_root_and_pin_do_not_refund_on_drop() {
+        let bound = Quantities::ZERO
+            .with(Dimension::MemoryBytes, 80)
+            .with(Dimension::RetainedBytes, 96)
+            .with(Dimension::WorkUnits, 2);
+        let ledger = ResourceLedger::new(bound);
+        let mut parent = ledger.admit(Estimate::known(bound)).unwrap();
+        let (mut root, marker) = parent.split_attempt(bound).unwrap();
+        let mut pin = root
+            .split(Quantities::ZERO.with(Dimension::RetainedBytes, 32))
+            .unwrap();
+        root.consume_work(1).unwrap();
+        assert!(marker.matches_root_grant(&root));
+        assert!(!marker.matches_root_grant(&pin));
+        let expected = root.held().checked_add(pin.held()).unwrap();
+        root.retain_unresolved();
+        pin.retain_unresolved();
+        drop(root);
+        drop(pin);
+        parent.release_checked().unwrap();
+        assert!(ledger.snapshot().is_err());
+        // Inspect exact private owner counters, not an inferred debt amount.
+        let state = ledger.state.lock().unwrap();
+        assert!(state.fenced);
+        assert_eq!(state.held, expected);
+        assert_eq!(state.consumed.get(Dimension::WorkUnits), 1);
+    }
+
     #[test]
     fn simultaneous_exact_admission_has_one_winner_and_no_minted_work() {
         use std::sync::Barrier;

@@ -672,6 +672,18 @@ impl<'b, 'a> HistoricalPointFactFixture<'b, 'a> {
         if self.origin.is_some() {
             return Err(crate::error::denied());
         }
+        // The marker itself is single-use, not only this fact's Option.
+        // A failed foreign/rebind/lineage/cancel check above consumes neither
+        // an unused marker nor the already attached original completion.
+        origin
+            .phase
+            .compare_exchange(
+                0,
+                1,
+                std::sync::atomic::Ordering::AcqRel,
+                std::sync::atomic::Ordering::Acquire,
+            )
+            .map_err(|_| crate::error::denied())?;
         self.origin = Some(origin);
         Ok(self)
     }
@@ -689,16 +701,23 @@ impl<'b, 'a> HistoricalPointFactFixture<'b, 'a> {
 }
 /// Non-copyable, nonzero-sized local marker. Independent equal-valued
 /// instances never compare as the same original borrow. The concrete caller
-/// must retain its particular marker privately. This marker has no source,
-/// permission or native drain authority; any fixture may create its own.
+/// must retain its particular marker privately. Exactly one verified
+/// association and one subsequent exact completion check can win. This
+/// marker has no source, permission or native drain authority; any fixture
+/// may create its own. A cancellation or failed lineage/origin check does
+/// not consume the marker. The marker's atomic state is not a Core gate.
 #[cfg(feature = "history-point-fixture")]
 pub struct HistoricalFixtureOrigin {
-    _identity: u8,
+    // 0 Fresh, 1 Bound, 2 Completion observed. No transition resets a marker,
+    // even if its original fact was abandoned before completion.
+    phase: std::sync::atomic::AtomicU8,
 }
 #[cfg(feature = "history-point-fixture")]
 impl HistoricalFixtureOrigin {
     pub fn fixture_marker() -> Self {
-        Self { _identity: 1 }
+        Self {
+            phase: std::sync::atomic::AtomicU8::new(0),
+        }
     }
     pub fn check_completion<'a>(
         &self,
@@ -714,6 +733,18 @@ impl HistoricalFixtureOrigin {
         {
             return Err(crate::error::denied());
         }
+        // No result, allocation or external callback follows. Failed
+        // comparisons/cancel above leave the genuine original unchanged.
+        // A successful CAS observes this local diagnostic once only; any
+        // concurrent real revocation must still arbitrate in the owner gate.
+        self.phase
+            .compare_exchange(
+                1,
+                2,
+                std::sync::atomic::Ordering::AcqRel,
+                std::sync::atomic::Ordering::Acquire,
+            )
+            .map_err(|_| crate::error::denied())?;
         Ok(())
     }
 }
@@ -1055,10 +1086,14 @@ mod historical_origin_tests {
         let foreign = HistoricalFixtureOrigin::fixture_marker();
         let unbound = build!(&mut g).finish(&mut g, &c).unwrap();
         assert!(owner.check_completion(&unbound, &mut g, &c).is_err());
+        let abandoned = HistoricalFixtureOrigin::fixture_marker();
         let fact = build!(&mut g)
-            .bind_fixture_origin(&owner, &mut g, &c)
+            .bind_fixture_origin(&abandoned, &mut g, &c)
             .unwrap();
         assert!(fact.bind_fixture_origin(&foreign, &mut g, &c).is_err());
+        assert!(build!(&mut g)
+            .bind_fixture_origin(&abandoned, &mut g, &c)
+            .is_err());
         let completion = build!(&mut g)
             .bind_fixture_origin(&owner, &mut g, &c)
             .unwrap()
@@ -1068,6 +1103,226 @@ mod historical_origin_tests {
         owner.check_completion(&completion, &mut g, &c).unwrap();
         desc.release_checked().unwrap();
         g.release_checked().unwrap();
+        parent.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+}
+
+#[cfg(all(test, feature = "history-point-fixture"))]
+mod nonempty_origin_tests {
+    use super::*;
+    use samueldb_resource::{
+        AttemptLineage, Dimension, Estimate, Quantities, RequestGrant, ResourceLedger,
+    };
+    use std::sync::atomic::{AtomicBool, Ordering};
+    const KEY: &[u8] = &[3, 2, 1, 7];
+    const ROW: &[u8] = &[8, 4, 3, 2, 1, 7];
+    const OBJECT: [u8; 16] = 2u128.to_be_bytes();
+    const SOURCE: HistoricalFixtureBinding = HistoricalFixtureBinding {
+        store: [1; 16],
+        source_digest: [2; 32],
+        extent_digest: [3; 32],
+        base_frontier: 6,
+        commit: 9,
+        catalog_epoch: 2,
+    };
+    fn budget() -> Quantities {
+        Quantities::ZERO
+            .with(Dimension::MemoryBytes, 10000)
+            .with(Dimension::RetainedBytes, 10000)
+            .with(Dimension::InputBytes, 10000)
+            .with(Dimension::OutputBytes, 10000)
+            .with(Dimension::NestingDepth, 8)
+            .with(Dimension::WorkUnits, 100000)
+    }
+    fn descriptor<'a>(
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> samueldb_resource::ChargedBuffer<'a, Vec<u8>> {
+        let fields = [crate::D1cField {
+            id: 1u128.to_be_bytes(),
+            name: "id",
+            type_code: 1,
+            nullable: false,
+        }];
+        crate::encode_d1c_descriptor(
+            1,
+            "items",
+            crate::D1cDescriptorShape::Relation {
+                primary: fields[0].id,
+                fields: &fields,
+            },
+            g,
+            c,
+        )
+        .unwrap()
+    }
+    fn fact<'b, 'a>(
+        desc: &'b [u8],
+        binding: HistoricalFixtureBinding,
+        lineage: AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> crate::Result<HistoricalPointFactFixture<'b, 'a>> {
+        HistoricalReadFixture::begin(
+            binding,
+            OBJECT,
+            KEY,
+            HistoryDescriptorInput {
+                binding,
+                object: OBJECT,
+                created_at: 1,
+                bytes: desc,
+            },
+            lineage,
+            g,
+            c,
+        )?
+        .observe(
+            HistoryPointInput {
+                binding,
+                object: OBJECT,
+                descriptor_created_at: 1,
+                descriptor_bytes: desc,
+                key: KEY,
+                point: HistoryReportedPoint::Live {
+                    position: 4,
+                    row: ROW,
+                },
+            },
+            g,
+            c,
+        )
+    }
+    #[test]
+    fn nonempty_origin_cannot_associate_two_original_attempts() {
+        let q = budget();
+        let total = q.checked_add(q).unwrap().checked_add(q).unwrap();
+        let ledger = ResourceLedger::new(total);
+        let mut parent = ledger.admit(Estimate::known(total)).unwrap();
+        let c = AtomicBool::new(false);
+        let desc = descriptor(&mut parent, &c);
+        let (mut g, lineage) = parent.split_attempt(q).unwrap();
+        let (mut other, foreign) = parent.split_attempt(q).unwrap();
+        let marker = HistoricalFixtureOrigin::fixture_marker();
+        let first = fact(desc.as_slice(), SOURCE, lineage, &mut g, &c)
+            .unwrap()
+            .bind_fixture_origin(&marker, &mut g, &c)
+            .unwrap();
+        assert_eq!(
+            first.kind(),
+            HistoryPointKind::Live {
+                position: 4,
+                row: ROW
+            }
+        );
+        let second = HistoricalFixtureBinding {
+            source_digest: [4; 32],
+            base_frontier: 7,
+            commit: 10,
+            ..SOURCE
+        };
+        assert!(fact(desc.as_slice(), second, foreign, &mut other, &c)
+            .unwrap()
+            .bind_fixture_origin(&marker, &mut other, &c)
+            .is_err());
+        let done = first.finish(&mut g, &c).unwrap();
+        assert!(marker.check_completion(&done, &mut other, &c).is_err());
+        c.store(true, Ordering::Release);
+        assert!(marker.check_completion(&done, &mut g, &c).is_err());
+        c.store(false, Ordering::Release);
+        marker.check_completion(&done, &mut g, &c).unwrap();
+        assert!(marker.check_completion(&done, &mut g, &c).is_err());
+        assert!(fact(desc.as_slice(), SOURCE, lineage, &mut g, &c)
+            .unwrap()
+            .bind_fixture_origin(&marker, &mut g, &c)
+            .is_err());
+        desc.release_checked().unwrap();
+        other.release_checked().unwrap();
+        g.release_checked().unwrap();
+        parent.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    fn race_attach<'b, 'a>(
+        mut g: RequestGrant<'a>,
+        lineage: AttemptLineage<'a>,
+        bytes: &'b [u8],
+        marker: &'b HistoricalFixtureOrigin,
+        c: &AtomicBool,
+        barrier: &std::sync::Barrier,
+    ) -> (
+        Option<HistoricalFixtureCompletion<'b, 'a>>,
+        RequestGrant<'a>,
+    ) {
+        let f = fact(bytes, SOURCE, lineage, &mut g, c).unwrap();
+        barrier.wait();
+        let claimed = f.bind_fixture_origin(marker, &mut g, c).ok();
+        let result = claimed.map(|f| f.finish(&mut g, c).unwrap());
+        (result, g)
+    }
+    #[test]
+    fn concurrent_marker_attach_and_completion_have_one_exact_winner() {
+        let q = budget();
+        let total = q.checked_add(q).unwrap().checked_add(q).unwrap();
+        let ledger = ResourceLedger::new(total);
+        let mut parent = ledger.admit(Estimate::known(total)).unwrap();
+        let c = AtomicBool::new(false);
+        let desc = descriptor(&mut parent, &c);
+        let bytes = desc.as_slice();
+        let (g1, a) = parent.split_attempt(q).unwrap();
+        let (g2, b) = parent.split_attempt(q).unwrap();
+        let marker = HistoricalFixtureOrigin::fixture_marker();
+        let barrier = std::sync::Barrier::new(2);
+        let winner = std::thread::scope(|scope| {
+            let marker_ref = &marker;
+            let cancel_ref = &c;
+            let barrier_ref = &barrier;
+            let left =
+                scope.spawn(move || race_attach(g1, a, bytes, marker_ref, cancel_ref, barrier_ref));
+            let right =
+                scope.spawn(move || race_attach(g2, b, bytes, marker_ref, cancel_ref, barrier_ref));
+            let (left, left_grant) = left.join().unwrap();
+            let (right, right_grant) = right.join().unwrap();
+            match (left, right) {
+                (Some(completion), None) => {
+                    right_grant.release_checked().unwrap();
+                    (completion, left_grant)
+                }
+                (None, Some(completion)) => {
+                    left_grant.release_checked().unwrap();
+                    (completion, right_grant)
+                }
+                _ => panic!("exactly one marker attach must win"),
+            }
+        });
+        let (completion, mut grant) = winner;
+        // Independent descendants of the winning original attempt try the
+        // same exact completion; failed foreign checks cannot win instead.
+        let small = Quantities::ZERO.with(Dimension::WorkUnits, 20);
+        let mut first = grant.split(small).unwrap();
+        let mut second = grant.split(small).unwrap();
+        let barrier = std::sync::Barrier::new(2);
+        let winners = std::thread::scope(|scope| {
+            let one = scope.spawn(|| {
+                barrier.wait();
+                marker.check_completion(&completion, &mut first, &c).is_ok()
+            });
+            let two = scope.spawn(|| {
+                barrier.wait();
+                marker
+                    .check_completion(&completion, &mut second, &c)
+                    .is_ok()
+            });
+            (one.join().unwrap(), two.join().unwrap())
+        });
+        assert_ne!(winners.0, winners.1);
+        assert!(marker
+            .check_completion(&completion, &mut grant, &c)
+            .is_err());
+        first.release_checked().unwrap();
+        second.release_checked().unwrap();
+        grant.release_checked().unwrap();
+        desc.release_checked().unwrap();
         parent.release_checked().unwrap();
         assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
     }
