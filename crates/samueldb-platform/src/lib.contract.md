@@ -3,8 +3,8 @@ document_id: "SDB-DOC-327FCE96BFB73EF300DF"
 title: "Rust contract: crates/samueldb-platform/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 12
-package_revision: 246
+revision: 13
+package_revision: 247
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-platform/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/platform.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-327FCE96BFB73EF300DF-813FFB0E44","REQ-327FCE96BFB73EF300DF-6D2BA34116","REQ-327FCE96BFB73EF300DF-R153-01","REQ-327FCE96BFB73EF300DF-R153-02","REQ-327FCE96BFB73EF300DF-R196-01","REQ-327FCE96BFB73EF300DF-R223-01","REQ-327FCE96BFB73EF300DF-R224-01","REQ-327FCE96BFB73EF300DF-R225-01","REQ-327FCE96BFB73EF300DF-R226-01","REQ-327FCE96BFB73EF300DF-R246-RETENTION-01"]
-test_ids: ["TEST-327FCE96BFB73EF300DF-A2E94225D0","TEST-327FCE96BFB73EF300DF-55116AEEF9","TEST-327FCE96BFB73EF300DF-83E15902D6","TEST-327FCE96BFB73EF300DF-R153-01","TEST-327FCE96BFB73EF300DF-R153-02","TEST-327FCE96BFB73EF300DF-R196-01","TEST-327FCE96BFB73EF300DF-R223-01","TEST-327FCE96BFB73EF300DF-R224-01","TEST-327FCE96BFB73EF300DF-R225-01","TEST-327FCE96BFB73EF300DF-R226-01","TEST-327FCE96BFB73EF300DF-R246-RETENTION-01"]
+requirement_ids: ["REQ-327FCE96BFB73EF300DF-813FFB0E44","REQ-327FCE96BFB73EF300DF-6D2BA34116","REQ-327FCE96BFB73EF300DF-R153-01","REQ-327FCE96BFB73EF300DF-R153-02","REQ-327FCE96BFB73EF300DF-R196-01","REQ-327FCE96BFB73EF300DF-R223-01","REQ-327FCE96BFB73EF300DF-R224-01","REQ-327FCE96BFB73EF300DF-R225-01","REQ-327FCE96BFB73EF300DF-R226-01","REQ-327FCE96BFB73EF300DF-R246-RETENTION-01","REQ-327FCE96BFB73EF300DF-R247-STAGING-01"]
+test_ids: ["TEST-327FCE96BFB73EF300DF-A2E94225D0","TEST-327FCE96BFB73EF300DF-55116AEEF9","TEST-327FCE96BFB73EF300DF-83E15902D6","TEST-327FCE96BFB73EF300DF-R153-01","TEST-327FCE96BFB73EF300DF-R153-02","TEST-327FCE96BFB73EF300DF-R196-01","TEST-327FCE96BFB73EF300DF-R223-01","TEST-327FCE96BFB73EF300DF-R224-01","TEST-327FCE96BFB73EF300DF-R225-01","TEST-327FCE96BFB73EF300DF-R226-01","TEST-327FCE96BFB73EF300DF-R246-RETENTION-01","TEST-327FCE96BFB73EF300DF-R247-STAGING-01"]
 referenced_requirement_ids: ["F03","F20","F50","F79"]
 prior_document_sha256: "4683b5e2b541d38bcd77724aa53dd0cbf03c2e0576cad31662b124eb5e13a9f8"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "3ea3bbb9f832209e8231ea738448873f2a74d72d5bb487a52ee85a5b7f6c55d8"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-327FCE96BFB73EF300DF-813FFB0E44","REQ-327FCE96BFB73EF300DF-6D2BA34116"],"dependency":["TEST-327FCE96BFB73EF300DF-83E15902D6"],"verification":["TEST-327FCE96BFB73EF300DF-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-327FCE96BFB73EF300DF-R153-01","test":"TEST-327FCE96BFB73EF300DF-R153-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R153-02","test":"TEST-327FCE96BFB73EF300DF-R153-02","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R196-01","test":"TEST-327FCE96BFB73EF300DF-R196-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R223-01","test":"TEST-327FCE96BFB73EF300DF-R223-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R224-01","test":"TEST-327FCE96BFB73EF300DF-R224-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R225-01","test":"TEST-327FCE96BFB73EF300DF-R225-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R226-01","test":"TEST-327FCE96BFB73EF300DF-R226-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R246-RETENTION-01","test":"TEST-327FCE96BFB73EF300DF-R246-RETENTION-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-327FCE96BFB73EF300DF-R153-01","test":"TEST-327FCE96BFB73EF300DF-R153-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R153-02","test":"TEST-327FCE96BFB73EF300DF-R153-02","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R196-01","test":"TEST-327FCE96BFB73EF300DF-R196-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R223-01","test":"TEST-327FCE96BFB73EF300DF-R223-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R224-01","test":"TEST-327FCE96BFB73EF300DF-R224-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R225-01","test":"TEST-327FCE96BFB73EF300DF-R225-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R226-01","test":"TEST-327FCE96BFB73EF300DF-R226-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R246-RETENTION-01","test":"TEST-327FCE96BFB73EF300DF-R246-RETENTION-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R247-STAGING-01","test":"TEST-327FCE96BFB73EF300DF-R247-STAGING-01","status":"NotRun"}]
 r196_review: {"disposition":"PLAT0-QUALIFIED-METADATA scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
@@ -311,3 +311,10 @@ Only d1c-process-crash-verify exports DisposableReadParent, CapturedFixtureRead,
 **REQ-327FCE96BFB73EF300DF-R246-RETENTION-01.** Re-export the exact move-only filesystem ReadRetention type only under existing d1c-id1. It is not a new provider, normal default/G1-V export, receipt, authorization, generic trait or writable conversion. Member drain and terminal host gate semantics remain respective owner contracts.
 
 **TEST-327FCE96BFB73EF300DF-R246-RETENTION-01 (NotRun in contract; actual evidence separately).** Actual retained original lock excludes independent contender before and after recheck, unlock only after explicit terminal release. Foreign and successor witness, pending/queued, changed parent and anchor, restored namespace and abandonment controls; check independent charge settlement and ordinary process-crash regressions. No live provider authority.
+
+
+## Revision 247 — bounded actual fresh isolated copy staging
+
+**REQ-327FCE96BFB73EF300DF-R247-STAGING-01.** Expose concrete LocalRestoreStage under existing d1c-id1 only. No dependency, default or G1-V graph change; not a database layout, live restored reader, writable promotion, approval, policy or synthetic provider proof. Actual source selection and semantic archive verification remain their respective owners.
+
+**TEST-327FCE96BFB73EF300DF-R247-STAGING-01 (NotRun in contract; local evidence recorded separately).** Actual isolated target writes and independent exact readback with independent contender lock; source/descendant/existing/alias target, foreign original grant, repeated ordinal, extra/missing member, same-length byte corruption and same-byte replacement, hardlink, destination and source containing parent replacement, bounded actual failed submission preserves incomplete bytes and refuses retry. No live result or promotion.

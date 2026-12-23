@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F71BC5E2C3594C30A706"
 title: "Rust contract: crates/samueldb-types/src/validation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 236
+revision: 9
+package_revision: 247
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/validation.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F71BC5E2C3594C30A706-813FFB0E44","REQ-F71BC5E2C3594C30A706-6D2BA34116","REQ-F71BC5E2C3594C30A706-R148-01","REQ-F71BC5E2C3594C30A706-R148-02","REQ-F71BC5E2C3594C30A706-R223-01","REQ-F71BC5E2C3594C30A706-R228-01","REQ-F71BC5E2C3594C30A706-R229-01","REQ-F71BC5E2C3594C30A706-R231-01","REQ-F71BC5E2C3594C30A706-R236-01"]
-test_ids: ["TEST-F71BC5E2C3594C30A706-A2E94225D0","TEST-F71BC5E2C3594C30A706-4F0E64211D","TEST-F71BC5E2C3594C30A706-3C46EDE415","TEST-F71BC5E2C3594C30A706-R148-01","TEST-F71BC5E2C3594C30A706-R148-02","TEST-F71BC5E2C3594C30A706-R223-01","TEST-F71BC5E2C3594C30A706-R228-01","TEST-F71BC5E2C3594C30A706-R229-01","TEST-F71BC5E2C3594C30A706-R231-01","TEST-F71BC5E2C3594C30A706-R236-01"]
+requirement_ids: ["REQ-F71BC5E2C3594C30A706-813FFB0E44","REQ-F71BC5E2C3594C30A706-6D2BA34116","REQ-F71BC5E2C3594C30A706-R148-01","REQ-F71BC5E2C3594C30A706-R148-02","REQ-F71BC5E2C3594C30A706-R223-01","REQ-F71BC5E2C3594C30A706-R228-01","REQ-F71BC5E2C3594C30A706-R229-01","REQ-F71BC5E2C3594C30A706-R231-01","REQ-F71BC5E2C3594C30A706-R236-01","REQ-F71BC5E2C3594C30A706-R247-01"]
+test_ids: ["TEST-F71BC5E2C3594C30A706-A2E94225D0","TEST-F71BC5E2C3594C30A706-4F0E64211D","TEST-F71BC5E2C3594C30A706-3C46EDE415","TEST-F71BC5E2C3594C30A706-R148-01","TEST-F71BC5E2C3594C30A706-R148-02","TEST-F71BC5E2C3594C30A706-R223-01","TEST-F71BC5E2C3594C30A706-R228-01","TEST-F71BC5E2C3594C30A706-R229-01","TEST-F71BC5E2C3594C30A706-R231-01","TEST-F71BC5E2C3594C30A706-R236-01","TEST-F71BC5E2C3594C30A706-R247-01"]
 referenced_requirement_ids: ["F08","F43","F68"]
 prior_document_sha256: "c234c0663ea60f34f6c32afd36e039e3ed34bd533876d8efd554536b2ed24eac"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R158 G1-V scoped semantic reconciliation; D4 disposition separ
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "9ad19329604cf04b268061f0c7d1121e2d4dc33efbd94e4290962e2750e05533"
-paired_requirement_tests: [{"requirement":"REQ-F71BC5E2C3594C30A706-R148-01","test":"TEST-F71BC5E2C3594C30A706-R148-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R148-02","test":"TEST-F71BC5E2C3594C30A706-R148-02","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R223-01","test":"TEST-F71BC5E2C3594C30A706-R223-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R228-01","test":"TEST-F71BC5E2C3594C30A706-R228-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R229-01","test":"TEST-F71BC5E2C3594C30A706-R229-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R231-01","test":"TEST-F71BC5E2C3594C30A706-R231-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R236-01","test":"TEST-F71BC5E2C3594C30A706-R236-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F71BC5E2C3594C30A706-R148-01","test":"TEST-F71BC5E2C3594C30A706-R148-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R148-02","test":"TEST-F71BC5E2C3594C30A706-R148-02","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R223-01","test":"TEST-F71BC5E2C3594C30A706-R223-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R228-01","test":"TEST-F71BC5E2C3594C30A706-R228-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R229-01","test":"TEST-F71BC5E2C3594C30A706-R229-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R231-01","test":"TEST-F71BC5E2C3594C30A706-R231-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R236-01","test":"TEST-F71BC5E2C3594C30A706-R236-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R247-01","test":"TEST-F71BC5E2C3594C30A706-R247-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-types/src/validation.rs
@@ -249,3 +249,10 @@ TEST-F71BC5E2C3594C30A706-R231-01 (NotRun): Actual Model range uses prior retain
 Separate model-exact-arithmetic owner seam for already approved pure Model VEC/TS/QDATA/SCI exact operations. Accept existing G1-V TypeDescriptor for exact declared Integer or Rational domain, charge role/type inspection and reject Null/foreign retained backing using original grant, no current policy or transaction authority implied. Integer add/subtract/multiply/DivRem and Rational exact compare delegate directly to existing Numeric kernels; both quotient and remainder moved only on complete success, no duplicate arithmetic, approximation, coercion, implicit rounding or arbitrary callback. Old G1-V/D1C reexports unchanged. External original workspace numeric_roundtrip target fixture independently verifies −29/6→(−4,−5), 129-bit input square exact limbs, signed Rational ordering and denied foreign/type/Null/divisor/zero-work controls; complete output ownership settled. Fixture addition scratch only until an approved permanent test attachment, Model's existing selected fixture graph remains its owner.
 
 REQ-F71BC5E2C3594C30A706-R236-01 / TEST-F71BC5E2C3594C30A706-R236-01 — runtime observation remains separate from this contract.
+
+
+## Revision 247 — Exact comparison with independently admitted backing
+
+**REQ-F71BC5E2C3594C30A706-R247-01.** Share existing private exact scalar equality (normalized Numeric integer coefficient/exponent or numerator/denominator, exact UTF8/Bytes, Boolean and Null); no new comparator or coercion. `equal_historical_fixture_values` validates both exact original historical descriptors/backings and grants independently, checks same actual instance/scope and distinct lineages and cross-ledger backing equality, then compares under charged exact owner and rechecks both attempts. No source/cut/projection authority or release.
+
+**TEST-F71BC5E2C3594C30A706-R247-01 (NotRun in design; verifies REQ-F71BC5E2C3594C30A706-R247-01).** Verify F3 versus F4 exact price 12.3 versus 12.5 changed, F3 versus F6 same exact price and wide key equal, wrong domain/grant/role refusals; ordinary D1C Types regression and strict Clippy. Other scalar domains retain prior shared implementation tests.

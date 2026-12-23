@@ -2413,4 +2413,60 @@ impl<'a> HistoricalPointFixturePermit<'_, '_, '_, '_, '_, 'a, '_> {
         }
         self.authority.current(attempt, g)
     }
+
+    /// Inert compatibility predicate for a *private* dual-cut fixture. Both
+    /// requests independently require current original point permissions;
+    /// matching points never confers comparison disclosure or result release.
+    /// The caller MUST invoke this before observation of either source, and
+    /// independently qualify actual descriptor creation/version/source
+    /// completeness through the concrete source owners. There is no paired
+    /// transfer gate and no public comparison authorization in this profile.
+    pub fn check_comparison_pair(
+        &self,
+        earlier: &samueldb_core::HistoryFixtureAttempt<'_, '_, 'a>,
+        earlier_grant: &mut RequestGrant<'a>,
+        later_permission: &HistoricalPointFixturePermit<'_, '_, '_, '_, '_, 'a, '_>,
+        later: &samueldb_core::HistoryFixtureAttempt<'_, '_, 'a>,
+        later_grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.revalidate(earlier, earlier_grant)?;
+        later_permission.revalidate(later, later_grant)?;
+        // Same actual current Security owner, not equal principal labels or
+        // even equal immutable root coordinates. Separate counted attempts.
+        if !core::ptr::eq(
+            self.authority.principal,
+            later_permission.authority.principal,
+        ) || !earlier.identity().same_instance(later.identity())
+            || earlier.scope() != later.scope()
+            || earlier.lineage().matches_grant(later_grant)
+            || later.lineage().matches_grant(earlier_grant)
+        {
+            return Err(denied());
+        }
+        let e = earlier.point();
+        let l = later.point();
+        // Both original requests are already independently preauthorized.
+        // Charge complete comparison extent from each request's own grant.
+        for (point, grant) in [(e, &mut *earlier_grant), (l, &mut *later_grant)] {
+            let input = units(point.projection.len())?
+                .checked_mul(16)
+                .and_then(|n| n.checked_add(units(point.key.len()).ok()?))
+                .ok_or_else(denied)?;
+            grant.check_input_bytes(input)?;
+            grant.consume_work(input)?;
+        }
+        if e.store != l.store
+            || e.source_digest != l.source_digest
+            || e.extent_digest != l.extent_digest
+            || e.base_frontier != l.base_frontier
+            || e.commit >= l.commit
+            || e.object != l.object
+            || e.key != l.key
+            || e.projection != l.projection
+        {
+            return Err(denied());
+        }
+        self.revalidate(earlier, earlier_grant)?;
+        later_permission.revalidate(later, later_grant)
+    }
 }

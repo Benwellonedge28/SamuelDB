@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F067FC113CDC73FF5257"
 title: "Rust contract: crates/samueldb-types/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 13
-package_revision: 236
+revision: 14
+package_revision: 247
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F067FC113CDC73FF5257-813FFB0E44","REQ-F067FC113CDC73FF5257-6D2BA34116","REQ-F067FC113CDC73FF5257-R148-01","REQ-F067FC113CDC73FF5257-R148-02","REQ-F067FC113CDC73FF5257-R195-01","REQ-F067FC113CDC73FF5257-R196-01","REQ-F067FC113CDC73FF5257-R223-01","REQ-F067FC113CDC73FF5257-R228-01","REQ-F067FC113CDC73FF5257-R229-01","REQ-F067FC113CDC73FF5257-R231-01","REQ-F067FC113CDC73FF5257-R235-01","REQ-F067FC113CDC73FF5257-R236-01"]
-test_ids: ["TEST-F067FC113CDC73FF5257-A2E94225D0","TEST-F067FC113CDC73FF5257-9FC8F8A341","TEST-F067FC113CDC73FF5257-462CB555EF","TEST-F067FC113CDC73FF5257-R148-01","TEST-F067FC113CDC73FF5257-R148-02","TEST-F067FC113CDC73FF5257-R195-01","TEST-F067FC113CDC73FF5257-R196-01","TEST-F067FC113CDC73FF5257-R223-01","TEST-F067FC113CDC73FF5257-R228-01","TEST-F067FC113CDC73FF5257-R229-01","TEST-F067FC113CDC73FF5257-R231-01","TEST-F067FC113CDC73FF5257-R235-01","TEST-F067FC113CDC73FF5257-R236-01"]
+requirement_ids: ["REQ-F067FC113CDC73FF5257-813FFB0E44","REQ-F067FC113CDC73FF5257-6D2BA34116","REQ-F067FC113CDC73FF5257-R148-01","REQ-F067FC113CDC73FF5257-R148-02","REQ-F067FC113CDC73FF5257-R195-01","REQ-F067FC113CDC73FF5257-R196-01","REQ-F067FC113CDC73FF5257-R223-01","REQ-F067FC113CDC73FF5257-R228-01","REQ-F067FC113CDC73FF5257-R229-01","REQ-F067FC113CDC73FF5257-R231-01","REQ-F067FC113CDC73FF5257-R235-01","REQ-F067FC113CDC73FF5257-R236-01","REQ-F067FC113CDC73FF5257-R247-01"]
+test_ids: ["TEST-F067FC113CDC73FF5257-A2E94225D0","TEST-F067FC113CDC73FF5257-9FC8F8A341","TEST-F067FC113CDC73FF5257-462CB555EF","TEST-F067FC113CDC73FF5257-R148-01","TEST-F067FC113CDC73FF5257-R148-02","TEST-F067FC113CDC73FF5257-R195-01","TEST-F067FC113CDC73FF5257-R196-01","TEST-F067FC113CDC73FF5257-R223-01","TEST-F067FC113CDC73FF5257-R228-01","TEST-F067FC113CDC73FF5257-R229-01","TEST-F067FC113CDC73FF5257-R231-01","TEST-F067FC113CDC73FF5257-R235-01","TEST-F067FC113CDC73FF5257-R236-01","TEST-F067FC113CDC73FF5257-R247-01"]
 referenced_requirement_ids: ["F08","F43","F68","P099"]
 prior_document_sha256: "25fad913d9c90c5ccf1df01a989bef9bb300ce3560e875c57fc2c6de10393ecf"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "b6696e379c62b0163b9f00aec0220b69f1914cdbb8e3361ee331c895539883dc"
-paired_requirement_tests: [{"requirement":"REQ-F067FC113CDC73FF5257-R148-01","test":"TEST-F067FC113CDC73FF5257-R148-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R148-02","test":"TEST-F067FC113CDC73FF5257-R148-02","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R195-01","test":"TEST-F067FC113CDC73FF5257-R195-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R196-01","test":"TEST-F067FC113CDC73FF5257-R196-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R223-01","test":"TEST-F067FC113CDC73FF5257-R223-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R228-01","test":"TEST-F067FC113CDC73FF5257-R228-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R229-01","test":"TEST-F067FC113CDC73FF5257-R229-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R231-01","test":"TEST-F067FC113CDC73FF5257-R231-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R235-01","test":"TEST-F067FC113CDC73FF5257-R235-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R236-01","test":"TEST-F067FC113CDC73FF5257-R236-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F067FC113CDC73FF5257-R148-01","test":"TEST-F067FC113CDC73FF5257-R148-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R148-02","test":"TEST-F067FC113CDC73FF5257-R148-02","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R195-01","test":"TEST-F067FC113CDC73FF5257-R195-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R196-01","test":"TEST-F067FC113CDC73FF5257-R196-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R223-01","test":"TEST-F067FC113CDC73FF5257-R223-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R228-01","test":"TEST-F067FC113CDC73FF5257-R228-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R229-01","test":"TEST-F067FC113CDC73FF5257-R229-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R231-01","test":"TEST-F067FC113CDC73FF5257-R231-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R235-01","test":"TEST-F067FC113CDC73FF5257-R235-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R236-01","test":"TEST-F067FC113CDC73FF5257-R236-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R247-01","test":"TEST-F067FC113CDC73FF5257-R247-01","status":"NotRun"}]
 r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun."}
 ---
@@ -328,3 +328,10 @@ REQ-F067FC113CDC73FF5257-R235-01 / TEST-F067FC113CDC73FF5257-R235-01 — runtime
 Expose only separate descriptor-qualified immutable DOC1 DocDescriptor/DocValue and checked borrowed views/complete constructor inputs via explicit doc1-typed. Original Value variants stay closed. Exact borrowed original node identity and complete scalar-slot reconstruction allow Model owner to retain path permission/order/operation semantics without exposing raw arena ordinals, unchecked construction, partial value or persistence. Descriptor-only typed Index and scalar replacement checks operate even behind missing ancestors. Separate model-exact-arithmetic reexports only five typed exact operations delegated to existing Numeric owner kernels; all other capabilities remain excluded. No broad cross-domain math, direct Model→Numeric or public generic document serialization. Actual selected graphs remain distinct and default-off.
 
 REQ-F067FC113CDC73FF5257-R236-01 / TEST-F067FC113CDC73FF5257-R236-01 — runtime observation remains separate from this contract.
+
+
+## Revision 247 — Scoped historical fixture exports
+
+**REQ-F067FC113CDC73FF5257-R247-01.** Only selected `history-comparison-fixture` exports structural `HistoricalFixtureTypeDescriptor` and `equal_historical_fixture_values`. Do not broaden existing ordinary `DurableTypeDescriptor` binding, Catalog or authorization responsibilities.
+
+**TEST-F067FC113CDC73FF5257-R247-01 (NotRun in design; verifies REQ-F067FC113CDC73FF5257-R247-01).** Verify no exports in ordinary default/D1C selector, selected owner-linked compile, tests and strict Clippy; historical output remains diagnostic only.

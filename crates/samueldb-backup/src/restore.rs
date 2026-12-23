@@ -1096,3 +1096,165 @@ impl<'q, 'v, 'r, 't, 's, 'p, 'b, 'u, 'h, 'a, S: samueldb_storage_api::ReopenedMa
         self.slot.invalidate()
     }
 }
+
+/// Independently expected original B1 typed staging cut, not a destination
+/// grant or authority to restore a writer.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct B1StageExpectation {
+    pub cut: B1Cut,
+    pub footer: [u8; 32],
+    pub high_water: u128,
+    pub coverage: samueldb_checkpoint::WalCoordinate,
+}
+
+/// Inert exact original member roster for private destination staging.
+/// It retains the original typed snapshot and has no output path, physical
+/// destination identity or provider authority. Only a qualified static
+/// fixture host may separately create and inspect an actual disjoint stage.
+pub struct TypedB1StagePlan<'q, 's, 'p, 'b, 'a, S> {
+    source: &'q TypedReopenedSnapshot<'s, 'p, 'b, 'a, S>,
+    expected: B1StageExpectation,
+    count: u64,
+    source_failed: std::cell::Cell<bool>,
+}
+
+/// Exact typed B1 member-readback comparison, not a physical proof.
+/// Public byte observations are not trusted provider attestations.
+pub struct B1StageReadback {
+    cut: B1Cut,
+    footer: [u8; 32],
+    count: u64,
+    facts: TypedB1Facts,
+}
+impl B1StageReadback {
+    pub fn cut(&self) -> B1Cut {
+        self.cut
+    }
+    pub fn footer(&self) -> [u8; 32] {
+        self.footer
+    }
+    pub fn member_count(&self) -> u64 {
+        self.count
+    }
+    pub fn facts(&self) -> TypedB1Facts {
+        self.facts
+    }
+}
+
+/// No detached structurally valid nonempty archive can mint this typed plan.
+/// Exact independent expected cut, footer, allocation frontier and physical
+/// coverage must already match the original typed owner.
+pub fn prepare_typed_b1_stage<
+    'q,
+    's,
+    'p,
+    'b,
+    'a,
+    S: samueldb_storage_api::ReopenedMaterialization,
+>(
+    source: &'q TypedReopenedSnapshot<'s, 'p, 'b, 'a, S>,
+    expected: B1StageExpectation,
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+) -> Result<TypedB1StagePlan<'q, 's, 'p, 'b, 'a, S>> {
+    source.recheck(g, c)?;
+    let plan = TypedB1StagePlan {
+        source,
+        expected,
+        count: n(source.archive().members().len())?,
+        source_failed: std::cell::Cell::new(false),
+    };
+    plan.recheck(g, c)?;
+    Ok(plan)
+}
+impl<'q, 's, 'p, 'b, 'a, S: samueldb_storage_api::ReopenedMaterialization>
+    TypedB1StagePlan<'q, 's, 'p, 'b, 'a, S>
+{
+    fn recheck(&self, g: &mut RequestGrant<'a>, c: &AtomicBool) -> Result<()> {
+        let a = self.source.archive();
+        // A foreign ledger may not poison the original retained source plan.
+        if !a.same_ledger(g) || self.source_failed.get() {
+            return Err(error(ErrorCode::Denied));
+        }
+        let observed = (|| {
+            self.source.recheck(g, c)?;
+            let facts = self.source.facts();
+            if a.cut() != self.expected.cut
+                || a.footer() != self.expected.footer
+                || facts.high_water != self.expected.high_water
+                || facts.coverage != self.expected.coverage
+                || facts.state_digest != self.expected.cut.state_digest
+                || n(a.members().len())? != self.count
+            {
+                return Err(error(ErrorCode::Denied));
+            }
+            step(g, c, 1)
+        })();
+        if observed.is_err() {
+            // An original attempted source check that failed cannot be
+            // laundered by later byte restoration within this staging plan.
+            self.source_failed.set(true);
+        }
+        observed
+    }
+    pub fn member_count(&self) -> u64 {
+        self.count
+    }
+    /// Exact original ordered B1 role, logical physical pair, digest and bytes.
+    /// The host allocates destination names by ordinal; never interpret these
+    /// payload bytes as path names and never use a source file as destination.
+    pub fn member(
+        &self,
+        ordinal: u64,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<B1Member<'s>> {
+        self.recheck(g, c)?;
+        let index = usize::try_from(ordinal).map_err(|_| shortage())?;
+        let member = self
+            .source
+            .archive()
+            .members()
+            .get(index)
+            .copied()
+            .ok_or_else(invalid)?;
+        step(g, c, 1)?;
+        Ok(member)
+    }
+    /// Compare all actual reported readback members, strictly in original B1
+    /// order, with no missing, extra, duplicate, reordered or changed bytes.
+    /// The source remains checked on both sides. No destination physical
+    /// authority, independent directory inventory or alias proof is inferred
+    /// from supplied bytes. Those belong exclusively to the concrete host.
+    pub fn compare_readback(
+        &self,
+        observed: &[ExpectedMember<'_>],
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<B1StageReadback> {
+        self.recheck(g, c)?;
+        let a = self.source.archive();
+        let bound = compare_snapshot(
+            a,
+            SnapshotExpectation {
+                cut: self.expected.cut,
+                members: observed,
+            },
+            g,
+            c,
+        )?;
+        if bound.high_water() != self.expected.high_water
+            || bound.coverage() != Some(self.expected.coverage)
+            || n(observed.len())? != self.count
+        {
+            return Err(error(ErrorCode::Denied));
+        }
+        self.recheck(g, c)?;
+        Ok(B1StageReadback {
+            cut: self.expected.cut,
+            footer: self.expected.footer,
+            count: self.count,
+            facts: self.source.facts(),
+        })
+    }
+}

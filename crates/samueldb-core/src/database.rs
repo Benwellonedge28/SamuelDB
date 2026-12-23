@@ -2499,6 +2499,66 @@ impl<'h, 'a, P: DurableEnginePort<'a>> DurableDatabase<'h, 'a, P> {
             grant,
         )
     }
+    /// Fixture-only two independent exact point roles under a single original
+    /// Core gate. Query owns typed comparison; no ordinary data is returned.
+    #[cfg(feature = "d1c-historical-release-fixture")]
+    pub fn historical_fixture_comparison<'p>(
+        &'p self,
+        left_point: crate::lifecycle::HistoryFixturePoint<'p>,
+        right_point: crate::lifecycle::HistoryFixturePoint<'p>,
+        mut left_grant: RequestGrant<'a>,
+        right_grant: RequestGrant<'a>,
+    ) -> Result<crate::lifecycle::HistoryFixtureComparisonAdmission<'p, 'a>> {
+        let left_bytes = u64::try_from(left_point.key.len())
+            .map_err(|_| denied())?
+            .checked_add(
+                u64::try_from(left_point.projection.len())
+                    .map_err(|_| denied())?
+                    .checked_mul(16)
+                    .ok_or_else(denied)?,
+            )
+            .ok_or_else(denied)?;
+        let right_bytes = u64::try_from(right_point.key.len())
+            .map_err(|_| denied())?
+            .checked_add(
+                u64::try_from(right_point.projection.len())
+                    .map_err(|_| denied())?
+                    .checked_mul(16)
+                    .ok_or_else(denied)?,
+            )
+            .ok_or_else(denied)?;
+        left_grant.check_input_bytes(left_bytes)?;
+        right_grant.check_input_bytes(right_bytes)?;
+        left_grant.consume_work(left_bytes.checked_add(right_bytes).ok_or_else(denied)?)?;
+        if left_point.store != right_point.store
+            || left_point.source_digest != right_point.source_digest
+            || left_point.extent_digest != right_point.extent_digest
+            || left_point.base_frontier != right_point.base_frontier
+            || left_point.object != right_point.object
+            || left_point.commit >= right_point.commit
+            || left_point.key != right_point.key
+            || left_point.projection != right_point.projection
+        {
+            return Err(denied());
+        }
+        let left = self.historical_fixture_registration(left_point, left_grant)?;
+        let right = match self.historical_fixture_registration(right_point, right_grant) {
+            Ok(right) => right,
+            Err(error) => {
+                left.0.settle(left.1)?;
+                return Err(error);
+            }
+        };
+        match self.gate.bind_history_comparison(&left.0, &right.0) {
+            Ok(pair) => Ok((pair, left, right)),
+            Err(error) => {
+                let l = left.0.settle(left.1);
+                let r = right.0.settle(right.1);
+                l.and(r)?;
+                Err(error)
+            }
+        }
+    }
     pub const fn identity(&self) -> &DurableIdentity<'h, 'a> {
         &self.identity
     }
@@ -3506,6 +3566,109 @@ mod durable_tests {
                 .unwrap();
             reg.settle(owned).unwrap();
         }
+        // Two exact ordered point roles under the same actual adopted Core
+        // instance use one original final gate. This is diagnostic custody
+        // only; a real typed comparison is Query's independent owner.
+        use crate::HistoryFixtureComparisonSide;
+        let later = HistoryFixturePoint { commit: 5, ..point };
+        assert!(db
+            .historical_fixture_comparison(later, point, grant(&ledger), grant(&ledger))
+            .is_err());
+        assert!(db
+            .historical_fixture_comparison(
+                point,
+                HistoryFixturePoint {
+                    key: b"other",
+                    ..later
+                },
+                grant(&ledger),
+                grant(&ledger)
+            )
+            .is_err());
+        assert!(db
+            .historical_fixture_comparison(
+                point,
+                HistoryFixturePoint {
+                    extent_digest: [6; 32],
+                    ..later
+                },
+                grant(&ledger),
+                grant(&ledger)
+            )
+            .is_err());
+        for event in 0..4 {
+            let (pair, (left, mut lg), (right, mut rg)) = db
+                .historical_fixture_comparison(point, later, grant(&ledger), grant(&ledger))
+                .unwrap();
+            let (lp, ls) = left.slots().unwrap();
+            let (rp, rs) = right.slots().unwrap();
+            let la = left.attempt(&lg).unwrap();
+            let ra = right.attempt(&rg).unwrap();
+            assert!(!la.matches_source_slot(&rs));
+            assert!(!ra.matches_policy_slot(&lp));
+            let (lv, lvc) = ls.begin_provider_work(&la, &mut lg).unwrap();
+            let (rv, rvc) = rs.begin_provider_work(&ra, &mut rg).unwrap();
+            let (lr, lrc) = ls.begin_retention_work(&la, &mut lg).unwrap();
+            let (rr, rrc) = rs.begin_retention_work(&ra, &mut rg).unwrap();
+            let ll = ls.begin_local_work(&la, &lg).unwrap();
+            let rl = rs.begin_local_work(&ra, &rg).unwrap();
+            ll.finish_local(&mut lg).unwrap();
+            rl.finish_local(&mut rg).unwrap();
+            lv.finish_local(lvc.finish_local().unwrap(), &mut lg)
+                .unwrap();
+            rv.finish_local(rvc.finish_local().unwrap(), &mut rg)
+                .unwrap();
+            let cancel = ra.cancellation();
+            let mut lc = lg.try_retained_vector::<u8>(1).unwrap();
+            lc.try_push(1).unwrap();
+            let mut rc = rg.try_retained_vector::<u8>(1).unwrap();
+            rc.try_push(2).unwrap();
+            let left_prepared = la.prepare_diagnostic(lc, &lg).unwrap();
+            let right_prepared = ra.prepare_diagnostic(rc, &rg).unwrap();
+            lp.recheck_prepared(&left_prepared, &lg).unwrap();
+            rp.recheck_prepared(&right_prepared, &rg).unwrap();
+            ls.recheck_prepared(&left_prepared, &lg).unwrap();
+            rs.recheck_prepared(&right_prepared, &rg).unwrap();
+            let lside = HistoryFixtureComparisonSide::new(left_prepared, &lr, &lrc, &mut lg);
+            let rside = HistoryFixtureComparisonSide::new(right_prepared, &rr, &rrc, &mut rg);
+            if event == 3 {
+                assert_eq!(
+                    pair.finish(lside, rside).unwrap(),
+                    HistoryFixtureDisposition::TransferredDiagnostic
+                );
+                rp.revoke().unwrap();
+                ls.invalidate().unwrap();
+            } else {
+                let barrier = std::sync::Barrier::new(2);
+                std::thread::scope(|s| {
+                    s.spawn(|| {
+                        match event {
+                            0 => rp.revoke().unwrap(),
+                            1 => ls.invalidate().unwrap(),
+                            _ => cancel.cancel().unwrap(),
+                        }
+                        barrier.wait();
+                    });
+                    barrier.wait();
+                    assert_eq!(
+                        pair.finish(lside, rside).unwrap(),
+                        HistoryFixtureDisposition::Refused
+                    );
+                });
+            }
+            let mut lpermit = lr.postterminal_release(&lg).unwrap();
+            let mut rpermit = rr.postterminal_release(&rg).unwrap();
+            lpermit.validate_charge(&lrc, &lg).unwrap();
+            rpermit.validate_charge(&rrc, &rg).unwrap();
+            lpermit
+                .finish_local(lrc.finish_local().unwrap(), &mut lg)
+                .unwrap();
+            rpermit
+                .finish_local(rrc.finish_local().unwrap(), &mut rg)
+                .unwrap();
+            left.settle(lg).unwrap();
+            right.settle(rg).unwrap();
+        }
         // Same raw point labels on two original DB instances are not the same
         // counted fixture registration.
         {
@@ -3605,6 +3768,61 @@ mod durable_tests {
         assert_ne!(next.identity.incarnation(), old.incarnation());
         assert!(probe(&next, &old, &view, &mut g).is_err());
         probe(&next, next.identity(), &view, &mut g).unwrap();
+        // Real durable owner close competes with a paired staged result.
+        // Both retention obligations must drain before the original lease.
+        {
+            let (pair, (left, mut lg), (right, mut rg)) = next
+                .historical_fixture_comparison(point, later, grant(&ledger), grant(&ledger))
+                .unwrap();
+            let (_lp, ls) = left.slots().unwrap();
+            let (_rp, rs) = right.slots().unwrap();
+            let la = left.attempt(&lg).unwrap();
+            let ra = right.attempt(&rg).unwrap();
+            let (lv, lvc) = ls.begin_provider_work(&la, &mut lg).unwrap();
+            let (rv, rvc) = rs.begin_provider_work(&ra, &mut rg).unwrap();
+            let (lr, lrc) = ls.begin_retention_work(&la, &mut lg).unwrap();
+            let (rr, rrc) = rs.begin_retention_work(&ra, &mut rg).unwrap();
+            ls.begin_local_work(&la, &lg)
+                .unwrap()
+                .finish_local(&mut lg)
+                .unwrap();
+            rs.begin_local_work(&ra, &rg)
+                .unwrap()
+                .finish_local(&mut rg)
+                .unwrap();
+            lv.finish_local(lvc.finish_local().unwrap(), &mut lg)
+                .unwrap();
+            rv.finish_local(rvc.finish_local().unwrap(), &mut rg)
+                .unwrap();
+            let mut lc = lg.try_retained_vector::<u8>(1).unwrap();
+            lc.try_push(1).unwrap();
+            let mut rc = rg.try_retained_vector::<u8>(1).unwrap();
+            rc.try_push(2).unwrap();
+            let lp = la.prepare_diagnostic(lc, &lg).unwrap();
+            let rp = ra.prepare_diagnostic(rc, &rg).unwrap();
+            assert_eq!(next.close().unwrap(), DrainObservation::DrainIncomplete);
+            assert_eq!(
+                pair.finish(
+                    HistoryFixtureComparisonSide::new(lp, &lr, &lrc, &mut lg),
+                    HistoryFixtureComparisonSide::new(rp, &rr, &rrc, &mut rg)
+                )
+                .unwrap(),
+                HistoryFixtureDisposition::Refused
+            );
+            let mut lpermit = lr.postterminal_release(&lg).unwrap();
+            lpermit.validate_charge(&lrc, &lg).unwrap();
+            lpermit
+                .finish_local(lrc.finish_local().unwrap(), &mut lg)
+                .unwrap();
+            left.settle(lg).unwrap();
+            assert_eq!(next.close().unwrap(), DrainObservation::DrainIncomplete);
+            let mut rpermit = rr.postterminal_release(&rg).unwrap();
+            rpermit.validate_charge(&rrc, &rg).unwrap();
+            rpermit
+                .finish_local(rrc.finish_local().unwrap(), &mut rg)
+                .unwrap();
+            right.settle(rg).unwrap();
+        }
         assert_eq!(next.close().unwrap(), DrainObservation::Closed);
         g.release_checked().unwrap();
         drop(next);

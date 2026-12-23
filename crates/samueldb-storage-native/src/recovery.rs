@@ -457,6 +457,29 @@ impl InspectionStage<'_> {
     }
 }
 
+// Exact staged rotation readback custody. Each initialized member remains
+// independently disposable on any fallible return; possible immutable writes
+// are not undone or inferred absent by disposing their read observations.
+#[derive(Default)]
+struct RotationReadStage<'a> {
+    inventory: Option<Members<'a>>,
+    new_active: Option<Member<'a>>,
+    new_manifest: Option<Member<'a>>,
+    possible_submission: bool,
+}
+impl RotationReadStage<'_> {
+    fn release_checked(self) -> Result<()> {
+        let mut released = Ok(());
+        for member in [self.new_active, self.new_manifest].into_iter().flatten() {
+            released = released.and(member.release_checked());
+        }
+        if let Some(inventory) = self.inventory {
+            released = released.and(drain_members(inventory));
+        }
+        released
+    }
+}
+
 impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
     /// Only a previously provisioned closed fixture owner can supply this
     /// freshly acquired fence. Reads existing names only, no overwrite or scan
@@ -681,6 +704,24 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
         }
         self.platform.recheck_existing(&self.active, g)
     }
+    /// Narrow fixture-only forwarding to the actual original Platform fence.
+    /// The isolated destination stage borrows this exact inspection; it cannot
+    /// adopt an existing path, publish CURRENT, or grant writable restore.
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    pub fn stage_fresh_destination<'s>(
+        &'s self,
+        path: &'s std::path::Path,
+        expected_members: u64,
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<samueldb_platform::LocalRestoreStage<'s, 'r, 'p, 'a>> {
+        if !lineage.matches_grant(g) {
+            return Err(crate::refused());
+        }
+        self.recheck(g)?;
+        self.platform
+            .stage_fresh_destination(path, expected_members, lineage, g)
+    }
     pub fn capture_drain_identity(
         &self,
         g: &mut RequestGrant<'a>,
@@ -833,203 +874,265 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
         supplied: &[StagedInput<'_>],
         g: &mut RequestGrant<'a>,
     ) -> Result<StagedRotation<'r, 'p, 'a>> {
-        self.recheck(g)?;
-        if self.selected.generation.checked_add(1) != Some(descriptor.generation)
-            || descriptor.store != self.meta.store
-            || descriptor.manifest == self.selected.manifest
-        {
-            return Err(crate::refused());
-        }
-        let old = crate::verify_manifest(self.selected, self.selected_manifest.bytes(), g)?;
-        let candidate = crate::verify_manifest(descriptor, bytes, g)?;
-        let next = candidate.active();
-        // New writer after takeover; no reuse of old physical pair or writer.
-        if candidate.parent_digest() != self.selected.digest
-            || next.writer == self.active_pair.writer
-            || next == self.active_pair
-            || candidate.checkpoint_position() != old.checkpoint_position()
-            || candidate.catalog_epoch() != old.catalog_epoch()
-            || candidate.policy_epoch() != old.policy_epoch()
-        {
-            return Err(crate::refused());
-        }
-        match self.active_scan {
-            PhysicalScan::Complete { frames: 0, .. } => {
-                if candidate.active_previous() != old.active_previous()
-                    || candidate.objects().any(|o| o.pair() == self.active_pair)
-                {
+        let mut stage = RotationReadStage::default();
+        let checked = (|| {
+            self.recheck(g)?;
+            if self.selected.generation.checked_add(1) != Some(descriptor.generation)
+                || descriptor.store != self.meta.store
+                || descriptor.manifest == self.selected.manifest
+            {
+                return Err(crate::refused());
+            }
+            let old = crate::verify_manifest(self.selected, self.selected_manifest.bytes(), g)?;
+            let candidate = crate::verify_manifest(descriptor, bytes, g)?;
+            let next = candidate.active();
+            // New writer after takeover; no reuse of old physical pair or writer.
+            if candidate.parent_digest() != self.selected.digest
+                || next.writer == self.active_pair.writer
+                || next == self.active_pair
+                || candidate.checkpoint_position() != old.checkpoint_position()
+                || candidate.catalog_epoch() != old.catalog_epoch()
+                || candidate.policy_epoch() != old.policy_epoch()
+            {
+                return Err(crate::refused());
+            }
+            match self.active_scan {
+                PhysicalScan::Complete { frames: 0, .. } => {
+                    if candidate.active_previous() != old.active_previous()
+                        || candidate.objects().any(|o| o.pair() == self.active_pair)
+                    {
+                        return Err(crate::refused());
+                    }
+                }
+                PhysicalScan::Complete { frames, .. } => {
+                    let old_bytes = self.active.bytes();
+                    let full = crate::checksum::digest(
+                        samueldb_encoding::DigestPurpose::WalObject,
+                        old_bytes,
+                        g,
+                    )?;
+                    let sealed = candidate
+                        .sealed()
+                        .find(|s| s.object.pair() == self.active_pair)
+                        .ok_or_else(crate::refused)?;
+                    let old_length =
+                        u64::try_from(old_bytes.len()).map_err(|_| crate::overflow())?;
+                    if sealed.object.length() != old_length
+                        || sealed.object.digest() != full
+                        || candidate.active_previous() != full
+                        || sealed.predecessor != old.active_previous()
+                    {
+                        return Err(crate::refused());
+                    }
+                    check_seal_shape(
+                        old_bytes,
+                        frames,
+                        sealed.last_commit,
+                        old.active_previous(),
+                        g,
+                    )?;
+                }
+                PhysicalScan::Unresolved { .. } => return Err(crate::indeterminate()),
+            }
+            let mut next_sealed = candidate.sealed();
+            for prior in old.sealed() {
+                g.consume_work(1)?;
+                if next_sealed.next() != Some(prior) {
                     return Err(crate::refused());
                 }
             }
-            PhysicalScan::Complete { frames, .. } => {
-                let old_bytes = self.active.bytes();
-                let full = crate::checksum::digest(
-                    samueldb_encoding::DigestPurpose::WalObject,
-                    old_bytes,
-                    g,
-                )?;
-                let sealed = candidate
-                    .sealed()
-                    .find(|s| s.object.pair() == self.active_pair)
+            match self.active_scan {
+                PhysicalScan::Complete { frames: 0, .. } => {
+                    if next_sealed.next().is_some() {
+                        return Err(crate::refused());
+                    }
+                }
+                PhysicalScan::Complete { .. } => {
+                    if next_sealed
+                        .next()
+                        .is_none_or(|s| s.object.pair() != self.active_pair)
+                        || next_sealed.next().is_some()
+                    {
+                        return Err(crate::refused());
+                    }
+                }
+                PhysicalScan::Unresolved { .. } => return Err(crate::indeterminate()),
+            }
+            // Preserve existing history references in this narrow rotation candidate;
+            // no omission/retirement or arbitrary checkpoint replacement qualifies.
+            for previous in old.objects() {
+                let mut found = false;
+                for o in candidate.objects() {
+                    g.consume_work(1)?;
+                    if o == previous {
+                        found = true;
+                        break;
+                    }
+                }
+                if !found {
+                    return Err(crate::refused());
+                }
+            }
+            // Verify supplied inventory before creating anything. No surplus or duplicates.
+            for (i, s) in supplied.iter().enumerate() {
+                let mut found = None;
+                for o in candidate.objects() {
+                    g.consume_work(1)?;
+                    if o.pair() == s.pair {
+                        found = Some(o);
+                        break;
+                    }
+                }
+                crate::verify_immutable(found.ok_or_else(crate::refused)?, s.bytes, g)?;
+                for prior in &supplied[..i] {
+                    g.consume_work(1)?;
+                    if prior.pair == s.pair {
+                        return Err(crate::refused());
+                    }
+                }
+            }
+            // Verify all existing required names, and preflight missing proposals.
+            for obj in candidate.objects() {
+                let n = member_name(obj)?;
+                let existing = self.platform.inspect_existing(n.name()?, g)?;
+                let proposed = supplied.iter().find(|i| i.pair == obj.pair());
+                match (existing, proposed) {
+                    (Some(m), None) => {
+                        let checked = crate::verify_immutable(obj, m.bytes(), g);
+                        m.release_checked()?;
+                        checked?;
+                    }
+                    (None, Some(_)) => {}
+                    (Some(m), Some(_)) => {
+                        m.release_checked()?;
+                        return Err(crate::refused());
+                    }
+                    (None, None) => return Err(crate::indeterminate()),
+                }
+            }
+            let next_name = crate::PhysicalName::wal(next)?;
+            if let Some(existing) = self.platform.inspect_existing(next_name.name()?, g)? {
+                existing.release_checked()?;
+                return Err(crate::refused());
+            }
+            let manifest_name = crate::PhysicalName::manifest(descriptor.generation);
+            if let Some(existing) = self.platform.inspect_existing(manifest_name.name()?, g)? {
+                existing.release_checked()?;
+                return Err(crate::refused());
+            }
+            // Stage only verified new immutable members with exact file+parent barriers.
+            for input in supplied {
+                let obj = candidate
+                    .objects()
+                    .find(|o| o.pair() == input.pair)
                     .ok_or_else(crate::refused)?;
-                let old_length = u64::try_from(old_bytes.len()).map_err(|_| crate::overflow())?;
-                if sealed.object.length() != old_length
-                    || sealed.object.digest() != full
-                    || candidate.active_previous() != full
-                    || sealed.predecessor != old.active_previous()
-                {
-                    return Err(crate::refused());
-                }
-                check_seal_shape(
-                    old_bytes,
-                    frames,
-                    sealed.last_commit,
-                    old.active_previous(),
-                    g,
-                )?;
+                let n = member_name(obj)?;
+                let name = n.name()?;
+                stage.possible_submission = true;
+                let installed = self.platform.create_immutable(name, input.bytes, g)?;
+                self.platform.observe(&installed, g)?;
             }
-            PhysicalScan::Unresolved { .. } => return Err(crate::indeterminate()),
-        }
-        let mut next_sealed = candidate.sealed();
-        for prior in old.sealed() {
-            g.consume_work(1)?;
-            if next_sealed.next() != Some(prior) {
-                return Err(crate::refused());
-            }
-        }
-        match self.active_scan {
-            PhysicalScan::Complete { frames: 0, .. } => {
-                if next_sealed.next().is_some() {
-                    return Err(crate::refused());
-                }
-            }
-            PhysicalScan::Complete { .. } => {
-                if next_sealed
-                    .next()
-                    .is_none_or(|s| s.object.pair() != self.active_pair)
-                    || next_sealed.next().is_some()
-                {
-                    return Err(crate::refused());
-                }
-            }
-            PhysicalScan::Unresolved { .. } => return Err(crate::indeterminate()),
-        }
-        // Preserve existing history references in this narrow rotation candidate;
-        // no omission/retirement or arbitrary checkpoint replacement qualifies.
-        for previous in old.objects() {
-            let mut found = false;
-            for o in candidate.objects() {
-                g.consume_work(1)?;
-                if o == previous {
-                    found = true;
-                    break;
-                }
-            }
-            if !found {
-                return Err(crate::refused());
-            }
-        }
-        // Verify supplied inventory before creating anything. No surplus or duplicates.
-        for (i, s) in supplied.iter().enumerate() {
-            let mut found = None;
-            for o in candidate.objects() {
-                g.consume_work(1)?;
-                if o.pair() == s.pair {
-                    found = Some(o);
-                    break;
-                }
-            }
-            crate::verify_immutable(found.ok_or_else(crate::refused)?, s.bytes, g)?;
-            for prior in &supplied[..i] {
-                g.consume_work(1)?;
-                if prior.pair == s.pair {
-                    return Err(crate::refused());
-                }
-            }
-        }
-        // Verify all existing required names, and preflight missing proposals.
-        for obj in candidate.objects() {
-            let n = member_name(obj)?;
-            let existing = self.platform.inspect_existing(n.name()?, g)?;
-            let proposed = supplied.iter().find(|i| i.pair == obj.pair());
-            match (existing, proposed) {
-                (Some(m), None) => {
-                    crate::verify_immutable(obj, m.bytes(), g)?;
+            stage.inventory = Some(g.try_retained_vector(
+                u64::try_from(candidate.object_count()).map_err(|_| crate::overflow())?,
+            )?);
+            let inventory = stage.inventory.as_mut().ok_or_else(crate::indeterminate)?;
+            for obj in candidate.objects() {
+                let n = member_name(obj)?;
+                let m = required_member(&mut self.platform, n.name()?, g)?;
+                if let Err(e) = crate::verify_immutable(obj, m.bytes(), g) {
                     m.release_checked()?;
+                    return Err(e);
                 }
-                (None, Some(_)) => {}
-                (Some(m), Some(_)) => {
+                if let Err(m) = inventory.try_push_owned(m) {
                     m.release_checked()?;
-                    return Err(crate::refused());
+                    return Err(crate::overflow());
                 }
-                (None, None) => return Err(crate::indeterminate()),
             }
-        }
-        let next_name = crate::PhysicalName::wal(next)?;
-        if let Some(existing) = self.platform.inspect_existing(next_name.name()?, g)? {
-            existing.release_checked()?;
-            return Err(crate::refused());
-        }
-        let manifest_name = crate::PhysicalName::manifest(descriptor.generation);
-        if let Some(existing) = self.platform.inspect_existing(manifest_name.name()?, g)? {
-            existing.release_checked()?;
-            return Err(crate::refused());
-        }
-        // Stage only verified new immutable members with exact file+parent barriers.
-        for input in supplied {
-            let obj = candidate
-                .objects()
-                .find(|o| o.pair() == input.pair)
-                .ok_or_else(crate::refused)?;
-            let n = member_name(obj)?;
-            let installed = self.platform.create_immutable(n.name()?, input.bytes, g)?;
+            // Fresh successor header and immutable candidate manifest synchronized; do
+            // not expose active WAL handle or change parity slot.
+            let h = samueldb_encoding::encode_f1_header(
+                samueldb_encoding::F1Header {
+                    kind: FileKind::Wal,
+                    writer: next.writer,
+                    object: next.object,
+                },
+                g,
+                &AtomicBool::new(false),
+            )?;
+            let next = next_name.name()?;
+            stage.possible_submission = true;
+            let installed = self.platform.create_immutable(next, &h, g)?;
             self.platform.observe(&installed, g)?;
+            stage.new_active = Some(required_member(&mut self.platform, next_name.name()?, g)?);
+            let new_active = stage.new_active.as_ref().ok_or_else(crate::indeterminate)?;
+            if new_active.bytes() != h {
+                return Err(crate::refused());
+            }
+            let name = manifest_name.name()?;
+            stage.possible_submission = true;
+            let installed = self.platform.create_immutable(name, bytes, g)?;
+            self.platform.observe(&installed, g)?;
+            stage.new_manifest = Some(required_member(
+                &mut self.platform,
+                manifest_name.name()?,
+                g,
+            )?);
+            let new_manifest = stage
+                .new_manifest
+                .as_ref()
+                .ok_or_else(crate::indeterminate)?;
+            crate::verify_manifest(descriptor, new_manifest.bytes(), g)?;
+            self.recheck(g)?;
+            self.platform.recheck_existing(new_active, g)?;
+            self.platform.recheck_existing(new_manifest, g)?;
+            for m in inventory.as_slice() {
+                self.platform.recheck_existing(m, g)?
+            }
+            Ok(())
+        })();
+        if let Err(e) = checked {
+            return self.refuse_rotation(stage, e, g);
         }
-        let mut inventory = g.try_retained_vector(
-            u64::try_from(candidate.object_count()).map_err(|_| crate::overflow())?,
-        )?;
-        for obj in candidate.objects() {
-            let n = member_name(obj)?;
-            let m = required_member(&mut self.platform, n.name()?, g)?;
-            crate::verify_immutable(obj, m.bytes(), g)?;
-            inventory.try_push_owned(m).map_err(|_| crate::overflow())?;
+        match stage {
+            RotationReadStage {
+                inventory: Some(inventory),
+                new_active: Some(new_active),
+                new_manifest: Some(new_manifest),
+                ..
+            } => Ok(StagedRotation {
+                original: self,
+                descriptor,
+                new_manifest,
+                new_active,
+                inventory,
+            }),
+            stage => self.refuse_rotation(stage, crate::indeterminate(), g),
         }
-        // Fresh successor header and immutable candidate manifest synchronized; do
-        // not expose active WAL handle or change parity slot.
-        let h = samueldb_encoding::encode_f1_header(
-            samueldb_encoding::F1Header {
-                kind: FileKind::Wal,
-                writer: next.writer,
-                object: next.object,
-            },
-            g,
-            &AtomicBool::new(false),
-        )?;
-        let installed = self.platform.create_immutable(next_name.name()?, &h, g)?;
-        self.platform.observe(&installed, g)?;
-        let new_active = required_member(&mut self.platform, next_name.name()?, g)?;
-        if new_active.bytes() != h {
-            return Err(crate::refused());
+    }
+
+    // No candidate or publication is returned after any stage failure.
+    // Immutable objects already submitted remain untouched and unresolved;
+    // do not retry or unlink them simply because checked readback failed.
+    fn refuse_rotation(
+        self,
+        stage: RotationReadStage<'a>,
+        error: samueldb_error::G1vError,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<StagedRotation<'r, 'p, 'a>> {
+        let submitted = stage.possible_submission;
+        let staged = stage.release_checked();
+        let (mut platform, original) = self.dispose_members();
+        let released = staged.and(original);
+        if submitted || released.is_err() {
+            platform.fence_unresolved();
+            drop(platform);
+            released?;
+            return Err(crate::indeterminate());
         }
-        let installed = self
-            .platform
-            .create_immutable(manifest_name.name()?, bytes, g)?;
-        self.platform.observe(&installed, g)?;
-        let new_manifest = required_member(&mut self.platform, manifest_name.name()?, g)?;
-        crate::verify_manifest(descriptor, new_manifest.bytes(), g)?;
-        self.recheck(g)?;
-        self.platform.recheck_existing(&new_active, g)?;
-        self.platform.recheck_existing(&new_manifest, g)?;
-        for m in inventory.as_slice() {
-            self.platform.recheck_existing(m, g)?
-        }
-        Ok(StagedRotation {
-            original: self,
-            descriptor,
-            new_manifest,
-            new_active,
-            inventory,
-        })
+        let actual_root = platform.root_witness();
+        platform.release_read_checked(actual_root, g)?;
+        released?;
+        Err(error)
     }
 }
 impl samueldb_storage_api::ReopenedMaterialization for ReopenInspection<'_, '_, '_> {
@@ -1776,13 +1879,10 @@ mod reopen_tests {
         }
         assert!(success > 0 && refused > 0);
     }
-    #[test]
-    fn actual_header_only_rotation_stages_but_does_not_publish() {
-        let p = Temp::new();
-        let ledger = ResourceLedger::new(q());
-        let mut g = ledger.admit(Estimate::known(q())).unwrap();
-        let (mut root, descriptor, old_active, _) = setup(&p, &mut g, false);
-        let current = std::fs::read(p.0.join("CURRENT.A")).unwrap();
+    fn rotation_candidate(
+        descriptor: CurrentDescriptor,
+        g: &mut RequestGrant<'_>,
+    ) -> (CurrentDescriptor, Vec<u8>, FilePair, FilePair, Vec<u8>) {
         let new_active = pair(9, 1);
         let outcome = pair(8, 1);
         let outcome_bytes = f1(
@@ -1790,10 +1890,10 @@ mod reopen_tests {
             outcome,
             6,
             b"structural only: semantic recovery remains held",
-            &mut g,
+            g,
         );
         let outcome_digest =
-            crate::checksum::digest(DigestPurpose::OutcomeObject, &outcome_bytes, &mut g).unwrap();
+            crate::checksum::digest(DigestPurpose::OutcomeObject, &outcome_bytes, g).unwrap();
         // Manifest prefix, one outcome reference, one exact object descriptor,
         // zero sealed entries and fresh active chain genesis. No checkpoint movement.
         let mut payload = Vec::new();
@@ -1814,7 +1914,293 @@ mod reopen_tests {
         payload.extend_from_slice(&new_active.writer);
         payload.extend_from_slice(&new_active.object.to_le_bytes());
         payload.extend_from_slice(&[0; 40]);
-        let (new_descriptor, new_manifest) = manifest(&payload, 1, pair(6, 3), &mut g);
+        let (new_descriptor, new_manifest) = manifest(&payload, 1, pair(6, 3), g);
+        (
+            new_descriptor,
+            new_manifest,
+            new_active,
+            outcome,
+            outcome_bytes,
+        )
+    }
+
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    #[test]
+    fn native_destination_fixture_borrows_exact_original_source_and_lineage() {
+        let p = Temp::new();
+        let dest = Temp::new();
+        let unused = Temp::new();
+        let ledger = ResourceLedger::new(q());
+        let mut g = ledger.admit(Estimate::known(q())).unwrap();
+        let (mut root, _, _, _) = setup(&p, &mut g, false);
+        let inspected =
+            ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                .unwrap();
+        let bound = Quantities::ZERO
+            .with(Dimension::MemoryBytes, 10000)
+            .with(Dimension::RetainedBytes, 10000)
+            .with(Dimension::InputBytes, 10000)
+            .with(Dimension::OutputBytes, 10000)
+            .with(Dimension::WorkUnits, 100000);
+        let (mut work, lineage) = g.split_attempt(bound).unwrap();
+        let (mut sibling, foreign) = g.split_attempt(bound).unwrap();
+        assert!(inspected
+            .stage_fresh_destination(&unused.0, 1, foreign, &mut work)
+            .is_err());
+        assert!(!unused.0.exists());
+        let nested = p.0.join("nested");
+        assert!(inspected
+            .stage_fresh_destination(&nested, 1, lineage, &mut work)
+            .is_err());
+        assert!(!nested.exists());
+        let mut stage = inspected
+            .stage_fresh_destination(&dest.0, 1, lineage, &mut work)
+            .unwrap();
+        let expected = inspected.manifest_bytes();
+        assert!(stage.write_member(0, expected, &mut sibling).is_err());
+        stage.write_member(0, expected, &mut work).unwrap();
+        let actual = stage.read_member(0, &mut work).unwrap();
+        assert_eq!(actual.as_slice(), expected);
+        actual.into_charged().release_checked().unwrap();
+        let contender = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(p.0.join("lock"))
+            .unwrap();
+        assert!(matches!(
+            contender.try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+        stage.verify_complete(&mut work).unwrap();
+        stage.release_checked(&mut work).unwrap();
+        assert!(matches!(
+            contender.try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+        assert_eq!(
+            std::fs::read(dest.0.join("member-00000000000000000000")).unwrap(),
+            expected
+        );
+        inspected.release_checked().unwrap();
+        contender.try_lock().unwrap();
+        contender.unlock().unwrap();
+        work.release_checked().unwrap();
+        sibling.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn rotation_preflight_refusal_drains_original_and_temporary_member() {
+        // Invalid generation, corrupt existing required member and proposed
+        // collision: no create call is admissible for these cases.
+        for case in 0..3 {
+            let p = Temp::new();
+            let ledger = ResourceLedger::new(q());
+            let mut g = ledger.admit(Estimate::known(q())).unwrap();
+            let (mut root, descriptor, _, _) = setup(&p, &mut g, false);
+            let (mut next, manifest, next_active, outcome, bytes) =
+                rotation_candidate(descriptor, &mut g);
+            let outcome_path =
+                p.0.join("data")
+                    .join(PhysicalName::object(outcome).unwrap().text());
+            let new_wal_path =
+                p.0.join("wal")
+                    .join(PhysicalName::wal(next_active).unwrap().text());
+            let current = std::fs::read(p.0.join("CURRENT.A")).unwrap();
+            if case == 0 {
+                next.generation = 2;
+            } else {
+                let mut existing = bytes.clone();
+                if case == 1 {
+                    existing[0] ^= 1;
+                }
+                // Only fixture setup, not publication.
+                let mut fence = root.acquire(&mut g).unwrap();
+                let name = PhysicalName::object(outcome).unwrap();
+                let receipt = fence
+                    .create_immutable(name.name().unwrap(), &existing, &mut g)
+                    .unwrap();
+                fence.observe(&receipt, &mut g).unwrap();
+                let witness = fence.root_witness();
+                fence.release_read_checked(witness, &mut g).unwrap();
+            }
+            let actual = ReopenInspection::inspect(
+                root.acquire(&mut g).unwrap(),
+                media(if case == 0 { 2 } else { 3 }),
+                meta(),
+                &mut g,
+            )
+            .unwrap();
+            let supplied = [StagedInput {
+                pair: outcome,
+                bytes: &bytes,
+            }];
+            let inputs = if case == 1 { &[][..] } else { &supplied[..] };
+            assert!(actual
+                .stage_rotation(next, &manifest, inputs, &mut g)
+                .is_err());
+            assert_eq!(std::fs::read(p.0.join("CURRENT.A")).unwrap(), current);
+            assert!(!p.0.join("CURRENT.B").exists());
+            assert!(!new_wal_path.exists());
+            assert!(!p
+                .0
+                .join("manifests")
+                .join(PhysicalName::manifest(1).text())
+                .exists());
+            if case == 0 {
+                assert!(!outcome_path.exists());
+            } else {
+                let existing = std::fs::read(outcome_path).unwrap();
+                if case == 1 {
+                    assert_ne!(existing, bytes);
+                } else {
+                    assert_eq!(existing, bytes);
+                }
+            }
+            // Pre-submit refusal with adequate checked cleanup is not a
+            // write uncertainty. Actual original exclusive fence release.
+            drop(root.acquire(&mut g).unwrap());
+            g.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[test]
+    fn rotation_every_partial_readback_budget_boundary_settles_and_preserves_original() {
+        let mut before_create = 0;
+        let mut failed_after_member = 0;
+        let mut failed_after_active = 0;
+        let mut failed_after_manifest = 0;
+        let mut success = 0;
+        // Actual bounded work input probes the independent stage cut points;
+        // no internal synthetic failure flags or mocked fence outcomes.
+        for (work, memory) in [
+            (0, 30000),
+            (1000, 30000),
+            (2500, 30000),
+            (4000, 30000),
+            (4500, 30000),
+            (5000, 30000),
+            (5500, 30000),
+            (6000, 30000),
+            (6500, 30000),
+            (7000, 30000),
+            (7500, 30000),
+            (8000, 30000),
+            (8500, 30000),
+            (9000, 30000),
+            (9500, 30000),
+            (10000, 30000),
+            (10500, 30000),
+            (11000, 30000),
+            (20000, 30000),
+            (20000, 0),
+            (20000, 100),
+            (20000, 350),
+            (20000, 1000),
+        ] {
+            let p = Temp::new();
+            let ledger = ResourceLedger::new(q());
+            let mut g = ledger.admit(Estimate::known(q())).unwrap();
+            let (mut root, descriptor, old_active, old_manifest) = setup(&p, &mut g, false);
+            let (next, manifest, next_active, outcome, bytes) =
+                rotation_candidate(descriptor, &mut g);
+            let current = std::fs::read(p.0.join("CURRENT.A")).unwrap();
+            let old_path =
+                p.0.join("wal")
+                    .join(PhysicalName::wal(old_active).unwrap().text());
+            let old_bytes = std::fs::read(&old_path).unwrap();
+            let outcome_path =
+                p.0.join("data")
+                    .join(PhysicalName::object(outcome).unwrap().text());
+            let new_wal =
+                p.0.join("wal")
+                    .join(PhysicalName::wal(next_active).unwrap().text());
+            let new_manifest = p.0.join("manifests").join(PhysicalName::manifest(1).text());
+            let inspection =
+                ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                    .unwrap();
+            let mut short = g
+                .split(
+                    Quantities::ZERO
+                        .with(Dimension::MemoryBytes, memory)
+                        .with(Dimension::RetainedBytes, memory)
+                        .with(Dimension::InputBytes, 10000)
+                        .with(Dimension::OutputBytes, 10000)
+                        .with(Dimension::WorkUnits, work),
+                )
+                .unwrap();
+            let failed = match inspection.stage_rotation(
+                next,
+                &manifest,
+                &[StagedInput {
+                    pair: outcome,
+                    bytes: &bytes,
+                }],
+                &mut short,
+            ) {
+                Ok(stage) => {
+                    assert!(!stage.successor_published());
+                    stage.release_checked().unwrap();
+                    success += 1;
+                    false
+                }
+                Err(_) => true,
+            };
+            if failed {
+                if new_manifest.exists() {
+                    failed_after_manifest += 1;
+                } else if new_wal.exists() {
+                    failed_after_active += 1;
+                } else if outcome_path.exists() {
+                    failed_after_member += 1;
+                } else {
+                    before_create += 1;
+                }
+                if outcome_path.exists() || new_wal.exists() || new_manifest.exists() {
+                    // A possibly submitted immutable stage is retained and
+                    // original fixture fenced; no retry or rollback claim.
+                    assert!(root.acquire(&mut g).is_err());
+                }
+            }
+            let lock = std::fs::OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(p.0.join("lock"))
+                .unwrap();
+            lock.try_lock().unwrap();
+            lock.unlock().unwrap();
+            assert_eq!(std::fs::read(p.0.join("CURRENT.A")).unwrap(), current);
+            assert!(!p.0.join("CURRENT.B").exists());
+            assert_eq!(std::fs::read(old_path).unwrap(), old_bytes);
+            assert_eq!(
+                std::fs::read(p.0.join("manifests").join(PhysicalName::manifest(0).text()))
+                    .unwrap(),
+                old_manifest
+            );
+            short.release_checked().unwrap();
+            g.release_checked().unwrap();
+            assert_eq!(
+                ledger.snapshot().unwrap().held(),
+                Quantities::ZERO,
+                "work {work} memory {memory}"
+            );
+        }
+        eprintln!("rotation boundary sweep: before={before_create}, member={failed_after_member}, active={failed_after_active}, manifest={failed_after_manifest}, success={success}");
+        assert!(before_create>0 && failed_after_member>0 && failed_after_active>0 && failed_after_manifest>0 && success>0,
+            "observed before={before_create}, member={failed_after_member}, active={failed_after_active}, manifest={failed_after_manifest}, success={success}");
+    }
+
+    #[test]
+    fn actual_header_only_rotation_stages_but_does_not_publish() {
+        let p = Temp::new();
+        let ledger = ResourceLedger::new(q());
+        let mut g = ledger.admit(Estimate::known(q())).unwrap();
+        let (mut root, descriptor, old_active, _) = setup(&p, &mut g, false);
+        let current = std::fs::read(p.0.join("CURRENT.A")).unwrap();
+        let (new_descriptor, new_manifest, new_active, outcome, outcome_bytes) =
+            rotation_candidate(descriptor, &mut g);
         let inspection =
             ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
                 .unwrap();

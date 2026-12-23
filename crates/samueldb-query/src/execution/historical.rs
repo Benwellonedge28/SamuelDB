@@ -438,6 +438,172 @@ mod typed_point_projection {
             completion,
         })
     }
+    #[cfg(feature = "history-point-comparison-fixture")]
+    #[allow(dead_code)] // exercised by the independently linked owner fixture
+    struct ComparisonObservation<'l, 'r, 'a> {
+        equal: bool,
+        earlier: HistoricalFixtureCompletion<'l, 'a>,
+        later: HistoricalFixtureCompletion<'r, 'a>,
+    }
+    /// Narrow diagnostic comparison: both sides remain original independently
+    /// qualified point observations; no row or comparison-public authority.
+    #[cfg(feature = "history-point-comparison-fixture")]
+    #[allow(dead_code, clippy::too_many_arguments)] // exercised by the owner-linked fixture
+    fn compare_bound_fixture<'l, 'r, 'a>(
+        left: HistoricalPointFactFixture<'l, 'a>,
+        right: HistoricalPointFactFixture<'r, 'a>,
+        expected_left: HistoricalFixtureBinding,
+        expected_right: HistoricalFixtureBinding,
+        object: [u8; 16],
+        projection: &[[u8; 16]],
+        left_lineage: AttemptLineage<'a>,
+        right_lineage: AttemptLineage<'a>,
+        left_key: &Value<'a>,
+        right_key: &Value<'a>,
+        left_types: &[samueldb_types::HistoricalFixtureTypeDescriptor<'_, '_, 'a>],
+        right_types: &[samueldb_types::HistoricalFixtureTypeDescriptor<'_, '_, 'a>],
+        lg: &mut RequestGrant<'a>,
+        rg: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<ComparisonObservation<'l, 'r, 'a>> {
+        use samueldb_types::{equal_historical_fixture_values, DeclaredType};
+        left.check_original(lg, c)?;
+        right.check_original(rg, c)?;
+        if !left_lineage.matches_grant(lg)
+            || !right_lineage.matches_grant(rg)
+            || left_lineage.matches_grant(rg)
+            || right_lineage.matches_grant(lg)
+            || expected_left.store != expected_right.store
+            || expected_left.source_digest != expected_right.source_digest
+            || expected_left.extent_digest != expected_right.extent_digest
+            || expected_left.base_frontier != expected_right.base_frontier
+            || expected_left.commit >= expected_right.commit
+            || left.descriptor().binding() != expected_left
+            || right.descriptor().binding() != expected_right
+            || left.descriptor().object() != object
+            || right.descriptor().object() != object
+            || left.descriptor().created_at() != right.descriptor().created_at()
+            || left_types.len() != projection.len()
+            || right_types.len() != projection.len()
+        {
+            return Err(err(ErrorCode::Denied));
+        }
+        // Complete exact original descriptor and key equality; hash/label
+        // similarity is not schema compatibility. Budget both full extents.
+        for (a, b) in [
+            (left.descriptor().bytes(), right.descriptor().bytes()),
+            (left.key(), right.key()),
+        ] {
+            lg.check_input_bytes(n(a.len())?)?;
+            rg.check_input_bytes(n(b.len())?)?;
+            if a.len() != b.len() {
+                return Err(err(ErrorCode::InvalidValue));
+            }
+            let mut same = true;
+            for (x, y) in a.chunks(64).zip(b.chunks(64)) {
+                step(lg, c, n(x.len())?)?;
+                step(rg, c, n(y.len())?)?;
+                same &= x == y;
+            }
+            if !same {
+                return Err(err(ErrorCode::InvalidValue));
+            }
+        }
+        validate_projection(left.descriptor().descriptor(), projection, lg, c)?;
+        validate_projection(right.descriptor().descriptor(), projection, rg, c)?;
+        for (i, id) in projection.iter().enumerate() {
+            let D1cDecodedShape::Relation {
+                fields: mut scan, ..
+            } = left.descriptor().descriptor().shape()
+            else {
+                return Err(err(ErrorCode::Unsupported));
+            };
+            let mut found = None;
+            while let Some(f) = scan.next(lg, c)? {
+                step(rg, c, 1)?;
+                if f.id == *id {
+                    found = Some(f);
+                }
+            }
+            scan.finish()?;
+            let f = found.ok_or_else(|| err(ErrorCode::InvalidValue))?;
+            let declared = DeclaredType::decode_d1c_code(
+                u8::try_from(f.type_code).map_err(|_| err(ErrorCode::InvalidValue))?,
+            )?;
+            left_types[i].check(*id, declared, f.nullable, left_lineage, lg)?;
+            right_types[i].check(*id, declared, f.nullable, right_lineage, rg)?;
+        }
+        // The first narrow scope is live/live only; absent/tombstone/unknown
+        // never become equality or a fabricated comparison result.
+        if !matches!(left.kind(), HistoryPointKind::Live { .. })
+            || !matches!(right.kind(), HistoryPointKind::Live { .. })
+        {
+            return Err(err(ErrorCode::Denied));
+        }
+        let left = project_bound_fixture(
+            left,
+            expected_left,
+            object,
+            left_lineage,
+            left_key,
+            projection,
+            lg,
+            c,
+        )?;
+        let right = match project_bound_fixture(
+            right,
+            expected_right,
+            object,
+            right_lineage,
+            right_key,
+            projection,
+            rg,
+            c,
+        ) {
+            Ok(r) => r,
+            Err(e) => {
+                left.pending.release_checked()?;
+                return Err(e);
+            }
+        };
+        let result = (|| {
+            let (PendingPoint::Projected(a), PendingPoint::Projected(b)) =
+                (&left.pending, &right.pending)
+            else {
+                return Err(err(ErrorCode::InvalidValue));
+            };
+            if a.as_slice().len() != projection.len() || b.as_slice().len() != projection.len() {
+                return Err(err(ErrorCode::InvalidValue));
+            }
+            let mut equal = true;
+            for (i, (x, y)) in a.as_slice().iter().zip(b.as_slice()).enumerate() {
+                step(lg, c, 1)?;
+                step(rg, c, 1)?;
+                if x.id() != projection[i] || y.id() != projection[i] {
+                    return Err(err(ErrorCode::InvalidValue));
+                }
+                equal &= equal_historical_fixture_values(
+                    &left_types[i],
+                    x.value(),
+                    lg,
+                    &right_types[i],
+                    y.value(),
+                    rg,
+                )?;
+            }
+            step(lg, c, 1)?;
+            step(rg, c, 1)?;
+            Ok(equal)
+        })();
+        let clean_left = left.pending.release_checked();
+        let clean_right = right.pending.release_checked();
+        clean_left.and(clean_right)?;
+        Ok(ComparisonObservation {
+            equal: result?,
+            earlier: left.completion,
+            later: right.completion,
+        })
+    }
 
     mod tests {
         use super::*;

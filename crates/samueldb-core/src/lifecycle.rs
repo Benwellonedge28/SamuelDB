@@ -2906,6 +2906,12 @@ enum HistoryRetentionDiagnosticWork {
 }
 
 #[cfg(feature = "d1c-historical-release-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+struct HistoryComparisonKey {
+    left: ChildId,
+    right: ChildId,
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
 struct HistoryRecord {
     phase: HistoryPhase,
     slots: bool,
@@ -2915,6 +2921,7 @@ struct HistoryRecord {
     local_source: HistoryLocalSourceWork,
     provider_work: HistoryProviderDiagnosticWork,
     retention_work: HistoryRetentionDiagnosticWork,
+    comparison: Option<HistoryComparisonKey>,
 }
 #[cfg(feature = "d1c-historical-release-fixture")]
 pub struct HistoricalFixtureRegistration<'p, 'a> {
@@ -3005,6 +3012,70 @@ pub struct HistoryFixturePrepared<'s, 'p, 'a> {
     custody: samueldb_resource::BufferCustody<'a>,
     candidate: Option<ChargedBuffer<'a, Vec<u8>>>,
 }
+/// One exact original paired diagnostic gate; no public data or semantic
+/// comparison proof is produced by Core. Query owns typed comparison.
+/// ```compile_fail
+/// fn forge<'p,'a>() -> samueldb_core::HistoryFixtureComparison<'p,'a> {
+///     samueldb_core::HistoryFixtureComparison { gate: todo!(), key: todo!(), pending: true }
+/// }
+/// ```
+#[cfg(feature = "d1c-historical-release-fixture")]
+#[must_use]
+pub struct HistoryFixtureComparison<'p, 'a> {
+    gate: &'p Gate<'a>,
+    key: HistoryComparisonKey,
+    pending: bool,
+}
+/// Exact original paired registration plus independently owned grants.
+#[cfg(feature = "d1c-historical-release-fixture")]
+pub type HistoryFixtureComparisonAdmission<'p, 'a> = (
+    HistoryFixtureComparison<'p, 'a>,
+    (HistoricalFixtureRegistration<'p, 'a>, RequestGrant<'a>),
+    (HistoricalFixtureRegistration<'p, 'a>, RequestGrant<'a>),
+);
+/// One independently retained and privately staged role of the comparison.
+/// Construction supplies original tokens; the counted pair is still checked.
+#[cfg(feature = "d1c-historical-release-fixture")]
+pub struct HistoryFixtureComparisonSide<'s, 'p, 'a> {
+    prepared: HistoryFixturePrepared<'s, 'p, 'a>,
+    retention: &'s HistoryFixtureRetentionWork<'s, 'p, 'a>,
+    charge: &'s samueldb_resource::DiagnosticDrainCharge<'a>,
+    grant: &'s mut RequestGrant<'a>,
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl<'s, 'p, 'a> HistoryFixtureComparisonSide<'s, 'p, 'a> {
+    pub fn new(
+        prepared: HistoryFixturePrepared<'s, 'p, 'a>,
+        retention: &'s HistoryFixtureRetentionWork<'s, 'p, 'a>,
+        charge: &'s samueldb_resource::DiagnosticDrainCharge<'a>,
+        grant: &'s mut RequestGrant<'a>,
+    ) -> Self {
+        Self {
+            prepared,
+            retention,
+            charge,
+            grant,
+        }
+    }
+    fn matches(&self, gate: &Gate<'a>, id: ChildId) -> bool {
+        let r = self.prepared.registration;
+        core::ptr::eq(r.gate, gate)
+            && r.id == id
+            && core::ptr::eq(self.retention.registration, r)
+            && r.lineage.matches_grant(self.grant)
+            && self
+                .retention
+                .expectation
+                .as_ref()
+                .is_some_and(|expected| expected.matches_charge(self.charge))
+            && self.charge.matches_attempt(self.grant)
+            && self
+                .prepared
+                .candidate
+                .as_ref()
+                .is_some_and(|c| self.prepared.custody.matches(c) && r.lineage.matches_buffer(c))
+    }
+}
 #[cfg(feature = "d1c-historical-release-fixture")]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum HistoryFixtureDisposition {
@@ -3085,6 +3156,7 @@ impl<'a> Gate<'a> {
                 local_source: HistoryLocalSourceWork::NotStarted,
                 provider_work: HistoryProviderDiagnosticWork::NotStarted,
                 retention_work: HistoryRetentionDiagnosticWork::NotStarted,
+                comparison: None,
             });
             Ok((grant, lineage, pin))
         })();
@@ -3115,6 +3187,171 @@ impl<'a> Gate<'a> {
             },
             grant,
         ))
+    }
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl<'a> Gate<'a> {
+    fn history_pair_mut<'s>(
+        s: &'s mut State<'a>,
+        key: HistoryComparisonKey,
+    ) -> Result<(&'s mut HistoryRecord, &'s mut HistoryRecord)> {
+        Self::child(s, key.left)?;
+        Self::child(s, key.right)?;
+        if key.left.slot == key.right.slot {
+            return Err(denied());
+        }
+        let slots = s.book.as_mut_slice();
+        let (left, right) = if key.left.slot < key.right.slot {
+            let (before, after) = slots.split_at_mut(key.right.slot);
+            (&mut before[key.left.slot], &mut after[0])
+        } else {
+            let (before, after) = slots.split_at_mut(key.left.slot);
+            (&mut after[0], &mut before[key.right.slot])
+        };
+        Ok((
+            left.as_mut()
+                .and_then(|c| c.history.as_mut())
+                .ok_or_else(denied)?,
+            right
+                .as_mut()
+                .and_then(|c| c.history.as_mut())
+                .ok_or_else(denied)?,
+        ))
+    }
+    pub(crate) fn bind_history_comparison<'p>(
+        &'p self,
+        left: &HistoricalFixtureRegistration<'p, 'a>,
+        right: &HistoricalFixtureRegistration<'p, 'a>,
+    ) -> Result<HistoryFixtureComparison<'p, 'a>> {
+        if !core::ptr::eq(self, left.gate)
+            || !core::ptr::eq(self, right.gate)
+            || left.id == right.id
+            || !left.identity.same_instance(&right.identity)
+            || left.scope != right.scope
+        {
+            return Err(denied());
+        }
+        let key = HistoryComparisonKey {
+            left: left.id,
+            right: right.id,
+        };
+        let mut s = self.lock()?;
+        Gate::history_current(&s, left.id)?;
+        Gate::history_current(&s, right.id)?;
+        for id in [key.left, key.right] {
+            let h = Gate::history(&mut s, id)?;
+            if h.phase != HistoryPhase::Registered || h.slots || h.comparison.is_some() {
+                return Err(denied());
+            }
+        }
+        let (left, right) = Gate::history_pair_mut(&mut s, key)?;
+        left.comparison = Some(key);
+        right.comparison = Some(key);
+        Ok(HistoryFixtureComparison {
+            gate: self,
+            key,
+            pending: true,
+        })
+    }
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl<'p, 'a> HistoryFixtureComparison<'p, 'a> {
+    fn unknown(&self) {
+        // Both obligations remain counted; no two sequential releases.
+        self.gate.unresolved(self.key.left);
+        self.gate.unresolved(self.key.right);
+        if let Ok(mut s) = self.gate.lock() {
+            for id in [self.key.left, self.key.right] {
+                if let Ok(h) = Gate::history(&mut s, id) {
+                    h.phase = HistoryPhase::Unresolved;
+                }
+            }
+        }
+    }
+    pub fn finish(
+        mut self,
+        mut left: HistoryFixtureComparisonSide<'_, 'p, 'a>,
+        mut right: HistoryFixtureComparisonSide<'_, 'p, 'a>,
+    ) -> Result<HistoryFixtureDisposition> {
+        if !left.matches(self.gate, self.key.left)
+            || !right.matches(self.gate, self.key.right)
+            || left.grant.consume_work(0).is_err()
+            || right.grant.consume_work(0).is_err()
+        {
+            return Err(denied());
+        }
+        let (accepted, moved_left, moved_right) = {
+            let mut s = self.gate.lock()?;
+            let eligible = Gate::history_current(&s, self.key.left).is_ok()
+                && Gate::history_current(&s, self.key.right).is_ok();
+            for id in [self.key.left, self.key.right] {
+                let h = Gate::history(&mut s, id)?;
+                if h.comparison != Some(self.key)
+                    || h.phase != HistoryPhase::Prepared
+                    || h.local_source != HistoryLocalSourceWork::LocallyDrained
+                    || h.provider_work != HistoryProviderDiagnosticWork::ResourceSettled
+                    || h.retention_work != HistoryRetentionDiagnosticWork::Held
+                {
+                    return Err(unavailable());
+                }
+            }
+            // Both exact independent source roles checked under one lock.
+            // No allocation, Resource lock, callback or destruction here.
+            let (left_record, right_record) = Gate::history_pair_mut(&mut s, self.key)?;
+            left_record.phase = HistoryPhase::Terminal;
+            right_record.phase = HistoryPhase::Terminal;
+            if eligible {
+                (
+                    true,
+                    left.prepared.candidate.take(),
+                    right.prepared.candidate.take(),
+                )
+            } else {
+                (false, None, None)
+            }
+        };
+        let a = moved_left.or_else(|| left.prepared.candidate.take());
+        let b = moved_right.or_else(|| right.prepared.candidate.take());
+        let (mut a, mut b) = match (a, b) {
+            (Some(a), Some(b)) => (a, b),
+            (mut a, mut b) => {
+                if let Some(candidate) = &mut a {
+                    candidate.retain_unresolved();
+                }
+                if let Some(candidate) = &mut b {
+                    candidate.retain_unresolved();
+                }
+                return Err(unavailable());
+            }
+        };
+        if left.grant.consume_work(0).is_err() || right.grant.consume_work(0).is_err() {
+            a.retain_unresolved();
+            b.retain_unresolved();
+            return Err(unavailable());
+        }
+        // Both independent known diagnostic buffers must settle; a failed
+        // first release never becomes authority to refund the second.
+        if a.release_checked().is_err() {
+            b.retain_unresolved();
+            return Err(unavailable());
+        }
+        if b.release_checked().is_err() {
+            return Err(unavailable());
+        }
+        self.pending = false;
+        Ok(if accepted {
+            HistoryFixtureDisposition::TransferredDiagnostic
+        } else {
+            HistoryFixtureDisposition::Refused
+        })
+    }
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl Drop for HistoryFixtureComparison<'_, '_> {
+    fn drop(&mut self) {
+        if self.pending {
+            self.unknown();
+        }
     }
 }
 #[cfg(feature = "d1c-historical-release-fixture")]
@@ -3216,7 +3453,8 @@ impl<'p, 'a> HistoricalFixtureRegistration<'p, 'a> {
                         h.retention_work,
                         HistoryRetentionDiagnosticWork::NotStarted
                             | HistoryRetentionDiagnosticWork::ResourceSettled
-                    ),
+                    )
+                    && (h.comparison.is_none() || h.phase == HistoryPhase::Terminal),
             )
         });
         if !matches!(known, Ok(true)) {
@@ -3750,6 +3988,7 @@ impl<'p, 'a> HistoryFixturePrepared<'_, 'p, 'a> {
                 }
             };
             if !retention_matches
+                || h.comparison.is_some()
                 || h.phase != HistoryPhase::Prepared
                 || h.local_source == HistoryLocalSourceWork::Pending
                 || h.provider_work == HistoryProviderDiagnosticWork::Pending
@@ -4163,6 +4402,141 @@ fn linked_retention_early_foreign_or_lost_retirement_preserves_debt() {
             }
         }
         assert!(registration.settle(grant).is_err());
+        assert_eq!(gate.state(), LifecycleState::Unavailable);
+        assert!(gate.active_children().unwrap());
+        assert!(gate.release_resolved_children().is_err());
+        assert!(owner.snapshot().is_err());
+    }
+}
+
+#[cfg(all(test, feature = "d1c-historical-release-fixture"))]
+#[test]
+fn linked_comparison_bypass_swapped_or_lost_pair_preserves_both_obligations() {
+    use crate::database_id::{DatabaseId, DurableIdentity, InstanceIdentity, StoreId};
+    use samueldb_registry::{LocalScope, Registry};
+    use samueldb_resource::{Estimate, ResourceLedger};
+    fn stage<'s, 'p, 'a>(
+        registration: &'s HistoricalFixtureRegistration<'p, 'a>,
+        grant: &mut RequestGrant<'a>,
+    ) -> (
+        HistoryFixturePrepared<'s, 'p, 'a>,
+        HistoryFixtureRetentionWork<'s, 'p, 'a>,
+        samueldb_resource::DiagnosticDrainCharge<'a>,
+    ) {
+        let (_policy, source) = registration.slots().unwrap();
+        let attempt = registration.attempt(grant).unwrap();
+        let (provider, provider_charge) = source.begin_provider_work(&attempt, grant).unwrap();
+        let (retention, charge) = source.begin_retention_work(&attempt, grant).unwrap();
+        source
+            .begin_local_work(&attempt, grant)
+            .unwrap()
+            .finish_local(grant)
+            .unwrap();
+        provider
+            .finish_local(provider_charge.finish_local().unwrap(), grant)
+            .unwrap();
+        let mut candidate = grant.try_retained_vector::<u8>(1).unwrap();
+        candidate.try_push(3).unwrap();
+        (
+            attempt.prepare_diagnostic(candidate, grant).unwrap(),
+            retention,
+            charge,
+        )
+    }
+    let bounds = Quantities::ZERO
+        .with(Dimension::MemoryBytes, 30000)
+        .with(Dimension::RetainedBytes, 30000)
+        .with(Dimension::InputBytes, 3000)
+        .with(Dimension::WorkUnits, 3000);
+    for mode in [0, 1, 2, 3] {
+        let owner = ResourceLedger::new(bounds);
+        let mut outer = owner.admit(Estimate::known(bounds)).unwrap();
+        let registry_bound = Quantities::ZERO
+            .with(
+                Dimension::MemoryBytes,
+                Registry::required_book_bytes(1).unwrap(),
+            )
+            .with(Dimension::WorkUnits, 1);
+        let registry = Registry::new(outer.split(registry_bound).unwrap(), 1).unwrap();
+        let gate = Gate::new(&mut outer, 2).unwrap();
+        let view = registry.view().unwrap();
+        let identity = || {
+            DurableIdentity::new(
+                InstanceIdentity::new(
+                    &view,
+                    DatabaseId::from_lease_sequence(1),
+                    LocalScope::from_reviewed_label([1; 16]),
+                ),
+                StoreId::new([2; 16]).unwrap(),
+                [3; 32],
+                view.generation(),
+            )
+        };
+        let scope = crate::context::DurableScope::new([4; 16], [5; 16], 1).unwrap();
+        let point = HistoryFixturePoint {
+            store: [2; 16],
+            source_digest: [6; 32],
+            extent_digest: [7; 32],
+            base_frontier: 0,
+            commit: 4,
+            catalog_epoch: 3,
+            object: [8; 16],
+            key: b"k",
+            projection: &[[9; 16]],
+        };
+        let half = Quantities::ZERO
+            .with(Dimension::MemoryBytes, 10000)
+            .with(Dimension::RetainedBytes, 10000)
+            .with(Dimension::InputBytes, 1000)
+            .with(Dimension::WorkUnits, 1000);
+        let (left, mut lg) = gate
+            .register_history_fixture(identity(), scope, point, outer.split(half).unwrap())
+            .unwrap();
+        let (right, mut rg) = gate
+            .register_history_fixture(
+                identity(),
+                scope,
+                HistoryFixturePoint { commit: 5, ..point },
+                outer.split(half).unwrap(),
+            )
+            .unwrap();
+        let pair = gate.bind_history_comparison(&left, &right).unwrap();
+        match mode {
+            0 => core::mem::forget(pair),
+            1 => {
+                let (p, r, c) = stage(&left, &mut lg);
+                // Even exact original independent charge cannot bypass pair.
+                assert!(p.finish_retained(&r, &c, &mut lg).is_err());
+                drop(pair);
+                drop(r);
+                drop(c);
+            }
+            2 => {
+                let (lp, lr, lc) = stage(&left, &mut lg);
+                let (rp, rr, rc) = stage(&right, &mut rg);
+                assert!(pair
+                    .finish(
+                        HistoryFixtureComparisonSide::new(rp, &rr, &rc, &mut rg),
+                        HistoryFixtureComparisonSide::new(lp, &lr, &lc, &mut lg)
+                    )
+                    .is_err());
+                drop(lr);
+                drop(lc);
+                drop(rr);
+                drop(rc);
+            }
+            _ => {
+                // One role staged, second role never proved complete. Losing
+                // the pair cannot publish either staged candidate.
+                let (p, r, c) = stage(&left, &mut lg);
+                drop(pair);
+                drop(p);
+                drop(r);
+                drop(c);
+            }
+        }
+        assert!(left.settle(lg).is_err());
+        assert!(right.settle(rg).is_err());
         assert_eq!(gate.state(), LifecycleState::Unavailable);
         assert!(gate.active_children().unwrap());
         assert!(gate.release_resolved_children().is_err());

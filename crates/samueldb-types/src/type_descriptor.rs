@@ -151,3 +151,100 @@ impl<'s, 'p, 'a> DurableTypeDescriptor<'s, 'p, 'a> {
         value.matches_attempt(self.attempt.lineage())
     }
 }
+
+/// Structural historical fixture per-field domain bound to one exact original
+/// Core history attempt. Not ordinary DurableTypeDescriptor or catalog authority.
+#[cfg(feature = "history-comparison-fixture")]
+pub struct HistoricalFixtureTypeDescriptor<'s, 'p, 'a> {
+    attempt: &'s samueldb_core::HistoryFixtureAttempt<'s, 'p, 'a>,
+    field: [u8; 16],
+    declared: DeclaredType,
+    nullable: bool,
+}
+#[cfg(feature = "history-comparison-fixture")]
+impl<'s, 'p, 'a> HistoricalFixtureTypeDescriptor<'s, 'p, 'a> {
+    pub fn bind(
+        attempt: &'s samueldb_core::HistoryFixtureAttempt<'s, 'p, 'a>,
+        field: [u8; 16],
+        declared: DeclaredType,
+        nullable: bool,
+        g: &mut samueldb_core::RequestGrant<'a>,
+    ) -> Result<Self> {
+        attempt.validate_current(g)?;
+        let mut matches = 0u64;
+        for id in attempt.point().projection {
+            g.consume_work(1)?;
+            if *id == field {
+                matches = matches.checked_add(1).ok_or_else(crate::invalid)?;
+            }
+        }
+        if matches != 1 || field == [0; 16] {
+            return Err(crate::invalid());
+        }
+        attempt.validate_current(g)?;
+        Ok(Self {
+            attempt,
+            field,
+            declared,
+            nullable,
+        })
+    }
+    pub fn check(
+        &self,
+        field: [u8; 16],
+        declared: DeclaredType,
+        nullable: bool,
+        lineage: samueldb_core::AttemptLineage<'a>,
+        g: &samueldb_core::RequestGrant<'a>,
+    ) -> Result<()> {
+        self.attempt.validate_current(g)?;
+        if self.field != field
+            || self.declared != declared
+            || self.nullable != nullable
+            || !lineage.matches_grant(g)
+        {
+            return Err(crate::invalid());
+        }
+        Ok(())
+    }
+    pub(crate) fn validate(
+        &self,
+        value: &crate::Value<'a>,
+        g: &mut samueldb_core::RequestGrant<'a>,
+    ) -> Result<()> {
+        self.attempt.validate_current(g)?;
+        g.consume_work(1)?;
+        if !value.matches_attempt(self.attempt.lineage())
+            || match value.declared_type() {
+                None => !self.nullable,
+                Some(t) => t != self.declared,
+            }
+        {
+            return Err(crate::invalid());
+        }
+        self.attempt.validate_current(g)
+    }
+    pub(crate) fn check_pair(
+        &self,
+        other: &Self,
+        left: &samueldb_core::RequestGrant<'a>,
+        right: &samueldb_core::RequestGrant<'a>,
+    ) -> Result<()> {
+        self.attempt.validate_current(left)?;
+        other.attempt.validate_current(right)?;
+        if !self
+            .attempt
+            .identity()
+            .same_instance(other.attempt.identity())
+            || self.attempt.scope() != other.attempt.scope()
+            || self.field != other.field
+            || self.declared != other.declared
+            || self.nullable != other.nullable
+            || self.attempt.lineage().matches_grant(right)
+            || other.attempt.lineage().matches_grant(left)
+        {
+            return Err(crate::invalid());
+        }
+        Ok(())
+    }
+}

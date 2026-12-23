@@ -176,7 +176,17 @@ pub fn equal_retained_durable_value<'a>(
     {
         return Err(crate::invalid());
     }
-    let equal = match (retained, current) {
+    let equal = equal_exact_scalar(retained, current, g)?;
+    descriptor.revalidate(g)?;
+    Ok(equal)
+}
+#[cfg(feature = "d1c-id1")]
+fn equal_exact_scalar<'a>(
+    retained: &Value<'a>,
+    current: &Value<'a>,
+    g: &mut RequestGrant<'a>,
+) -> Result<bool> {
+    Ok(match (retained, current) {
         (Value::Null, Value::Null) => true,
         (Value::Null, _) | (_, Value::Null) => false,
         (Value::Boolean(a), Value::Boolean(b)) => a == b,
@@ -198,8 +208,27 @@ pub fn equal_retained_durable_value<'a>(
             compare_octets(a.as_bytes(), b.as_bytes(), g)? == Ordering::Equal
         }
         _ => return Err(crate::invalid()),
-    };
-    descriptor.revalidate(g)?;
+    })
+}
+#[cfg(feature = "history-comparison-fixture")]
+pub fn equal_historical_fixture_values<'a>(
+    left: &crate::HistoricalFixtureTypeDescriptor<'_, '_, 'a>,
+    left_value: &Value<'a>,
+    left_grant: &mut RequestGrant<'a>,
+    right: &crate::HistoricalFixtureTypeDescriptor<'_, '_, 'a>,
+    right_value: &Value<'a>,
+    right_grant: &mut RequestGrant<'a>,
+) -> Result<bool> {
+    left.check_pair(right, left_grant, right_grant)?;
+    left.validate(left_value, left_grant)?;
+    right.validate(right_value, right_grant)?;
+    if !left_value.same_ledger(right_grant) || !right_value.same_ledger(left_grant) {
+        return Err(crate::invalid());
+    }
+    // Independently validate both original backing charges before using exact
+    // owner equality. No copied value or synthetic ordinary DurableAttempt.
+    let equal = equal_exact_scalar(left_value, right_value, right_grant)?;
+    left.check_pair(right, left_grant, right_grant)?;
     Ok(equal)
 }
 

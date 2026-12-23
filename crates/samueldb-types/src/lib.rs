@@ -169,3 +169,8 @@ pub use validation::{
     add_integer_values, compare_rational_values, div_rem_integer_values, mul_integer_values,
     sub_integer_values,
 };
+
+#[cfg(feature = "history-comparison-fixture")]
+pub use type_descriptor::HistoricalFixtureTypeDescriptor;
+#[cfg(feature = "history-comparison-fixture")]
+pub use validation::equal_historical_fixture_values;

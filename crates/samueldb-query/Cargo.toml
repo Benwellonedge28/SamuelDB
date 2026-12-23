@@ -14,6 +14,7 @@ build = false
 path = "src/lib.rs"
 
 [features]
+history-point-comparison-fixture = ["history-point-projection-fixture", "samueldb-types/history-comparison-fixture"]
 history-point-projection-fixture = ["dep:samueldb-storage-api", "samueldb-storage-api/history-point-fixture", "dep:samueldb-types", "samueldb-types/d1c-id1", "dep:samueldb-resource", "samueldb-resource/d1c-id1", "dep:samueldb-error", "samueldb-error/d1c-id1"]
 default = []
 query-opt1-fixture = ["q0-reference"]

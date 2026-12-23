@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EEA71B82EA0926BF387E"
 title: "Build contract: crates/samueldb-types/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 9
-package_revision: 236
+revision: 10
+package_revision: 247
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: ["core","numeric","registry","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-EEA71B82EA0926BF387E-074848E0F6","REQ-EEA71B82EA0926BF387E-2649C12C29","REQ-EEA71B82EA0926BF387E-39988937F7","REQ-EEA71B82EA0926BF387E-BBFC16FDE3","REQ-EEA71B82EA0926BF387E-8BDBFFB283","REQ-EEA71B82EA0926BF387E-5831A23246","REQ-EEA71B82EA0926BF387E-FA19F47C71","REQ-EEA71B82EA0926BF387E-R148-01","REQ-EEA71B82EA0926BF387E-R148-02","REQ-EEA71B82EA0926BF387E-R160-01","REQ-EEA71B82EA0926BF387E-R195-01","REQ-EEA71B82EA0926BF387E-R196-01","REQ-EEA71B82EA0926BF387E-R223-01","REQ-EEA71B82EA0926BF387E-R235-01","REQ-EEA71B82EA0926BF387E-R236-01"]
-test_ids: ["TEST-EEA71B82EA0926BF387E-9A8163E88B","TEST-EEA71B82EA0926BF387E-R148-01","TEST-EEA71B82EA0926BF387E-R148-02","TEST-EEA71B82EA0926BF387E-R160-01","TEST-EEA71B82EA0926BF387E-R195-01","TEST-EEA71B82EA0926BF387E-R196-01","TEST-EEA71B82EA0926BF387E-R223-01","TEST-EEA71B82EA0926BF387E-R235-01","TEST-EEA71B82EA0926BF387E-R236-01"]
+requirement_ids: ["REQ-EEA71B82EA0926BF387E-074848E0F6","REQ-EEA71B82EA0926BF387E-2649C12C29","REQ-EEA71B82EA0926BF387E-39988937F7","REQ-EEA71B82EA0926BF387E-BBFC16FDE3","REQ-EEA71B82EA0926BF387E-8BDBFFB283","REQ-EEA71B82EA0926BF387E-5831A23246","REQ-EEA71B82EA0926BF387E-FA19F47C71","REQ-EEA71B82EA0926BF387E-R148-01","REQ-EEA71B82EA0926BF387E-R148-02","REQ-EEA71B82EA0926BF387E-R160-01","REQ-EEA71B82EA0926BF387E-R195-01","REQ-EEA71B82EA0926BF387E-R196-01","REQ-EEA71B82EA0926BF387E-R223-01","REQ-EEA71B82EA0926BF387E-R235-01","REQ-EEA71B82EA0926BF387E-R236-01","REQ-EEA71B82EA0926BF387E-R247-01"]
+test_ids: ["TEST-EEA71B82EA0926BF387E-9A8163E88B","TEST-EEA71B82EA0926BF387E-R148-01","TEST-EEA71B82EA0926BF387E-R148-02","TEST-EEA71B82EA0926BF387E-R160-01","TEST-EEA71B82EA0926BF387E-R195-01","TEST-EEA71B82EA0926BF387E-R196-01","TEST-EEA71B82EA0926BF387E-R223-01","TEST-EEA71B82EA0926BF387E-R235-01","TEST-EEA71B82EA0926BF387E-R236-01","TEST-EEA71B82EA0926BF387E-R247-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "59e359c1eb64b57f166e5c551f80f111904559c97d6952fbd2cc4c3007ab2020"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "0f89e9bb78de97bee414d45aeec4bec3ad1cd9d4cd1a1f40a4f9d900da5e1a3f"
-paired_requirement_tests: [{"requirement":"REQ-EEA71B82EA0926BF387E-R148-01","test":"TEST-EEA71B82EA0926BF387E-R148-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R148-02","test":"TEST-EEA71B82EA0926BF387E-R148-02","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R160-01","test":"TEST-EEA71B82EA0926BF387E-R160-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R195-01","test":"TEST-EEA71B82EA0926BF387E-R195-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R196-01","test":"TEST-EEA71B82EA0926BF387E-R196-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R223-01","test":"TEST-EEA71B82EA0926BF387E-R223-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R235-01","test":"TEST-EEA71B82EA0926BF387E-R235-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R236-01","test":"TEST-EEA71B82EA0926BF387E-R236-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-EEA71B82EA0926BF387E-R148-01","test":"TEST-EEA71B82EA0926BF387E-R148-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R148-02","test":"TEST-EEA71B82EA0926BF387E-R148-02","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R160-01","test":"TEST-EEA71B82EA0926BF387E-R160-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R195-01","test":"TEST-EEA71B82EA0926BF387E-R195-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R196-01","test":"TEST-EEA71B82EA0926BF387E-R196-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R223-01","test":"TEST-EEA71B82EA0926BF387E-R223-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R235-01","test":"TEST-EEA71B82EA0926BF387E-R235-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R236-01","test":"TEST-EEA71B82EA0926BF387E-R236-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R247-01","test":"TEST-EEA71B82EA0926BF387E-R247-01","status":"NotRun"}]
 r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun."}
 ---
@@ -254,3 +254,10 @@ REQ-EEA71B82EA0926BF387E-R235-01 / TEST-EEA71B82EA0926BF387E-R235-01 — runtime
 Register explicit default-off doc1-typed selector implying existing G1-V dependency profile and exact three shared array/map/composite source roles plus nine baseline Types roles; reject other local optional cells and D1C. Register separate default-off model-exact-arithmetic narrow typed Numeric owner integration selector for already approved pure Model exact arithmetic cells; existing nine baseline Types roles only, no new direct dependency, target, provider or broader numeric/typed Value activation. Reject co-selection with doc1-typed and other independent Types cells/D1C. Nothing changes default G1-V exports/graph. Actual external host verification used existing workspace numeric_roundtrip target with dependency feature selected explicitly, no new Core fixture factory and no delivered host source or manifest change.
 
 REQ-EEA71B82EA0926BF387E-R236-01 / TEST-EEA71B82EA0926BF387E-R236-01 — runtime observation remains separate from this contract.
+
+
+## Revision 247 — Default-off history comparison Types cell
+
+**REQ-EEA71B82EA0926BF387E-R247-01.** Select `history-comparison-fixture` only as an exact D1C fixture extension forwarding existing Types-to-Core `d1c-historical-release-fixture`. No new dependency or default profile, G1-V mix remains refused; no ordinary historical type or result authority.
+
+**TEST-EEA71B82EA0926BF387E-R247-01 (NotRun in design; verifies REQ-EEA71B82EA0926BF387E-R247-01).** Verify selected workspace Query/Types graph with no changed dependency names, ordinary D1C Types regressions and selected Clippy; actual owner-linked history equality recorded separately.

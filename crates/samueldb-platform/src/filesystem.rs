@@ -2,7 +2,7 @@
 //! No storage provider or power-loss durability qualification is issued.
 use crate::ByteBuffer;
 use samueldb_error::{ErrorCode, G1vError, OperationPhase, Result};
-use samueldb_resource::RequestGrant;
+use samueldb_resource::{AttemptLineage, ChargedBuffer, RequestGrant};
 use std::{
     fs::{self, DirBuilder, File, Metadata, OpenOptions, TryLockError},
     io::{ErrorKind, Read, Seek, SeekFrom, Write},
@@ -2186,6 +2186,334 @@ impl Drop for ReadRetention<'_, '_> {
         }
     }
 }
+/// A freshly created inert destination, not a FixtureRoot or writable open.
+/// Original selected bytes remain borrowed and every actual member handle
+/// remains retained until explicit local disposition.
+pub struct LocalRestoreStage<'s, 'r, 'p, 'a> {
+    source: &'s Fence<'r, 'p>,
+    witness: RootWitness,
+    source_parent: File,
+    source_parent_id: FileId,
+    path: &'s Path,
+    directory: File,
+    directory_id: FileId,
+    parent: File,
+    parent_id: FileId,
+    lineage: AttemptLineage<'a>,
+    expected_members: u64,
+    members: ChargedBuffer<'a, Vec<StagedRestoreMember<'s>>>,
+    failed: bool,
+}
+struct StagedRestoreMember<'s> {
+    file: File,
+    id: FileId,
+    expected: &'s [u8],
+}
+
+fn stage_ancestors(path: &Path, source: FileId, g: &mut RequestGrant<'_>) -> Result<FileId> {
+    if !path.is_absolute()
+        || path.components().any(|c| {
+            matches!(
+                c,
+                std::path::Component::ParentDir | std::path::Component::CurDir
+            )
+        })
+    {
+        return Err(denied());
+    }
+    let parent = path.parent().ok_or_else(denied)?;
+    let mut first = None;
+    for ancestor in parent.ancestors() {
+        g.consume_work(units(ancestor.as_os_str().as_bytes().len())?)?;
+        let meta = fs::symlink_metadata(ancestor).map_err(io)?;
+        let id = FileId::from(&meta);
+        if !meta.file_type().is_dir() || id == source {
+            return Err(denied());
+        }
+        if first.is_none() {
+            first = Some(id);
+        }
+    }
+    first.ok_or_else(denied)
+}
+
+fn stage_name(index: u64) -> [u8; 27] {
+    let mut name = *b"member-00000000000000000000";
+    let mut value = index;
+    for byte in name[7..].iter_mut().rev() {
+        *byte = b'0' + (value % 10) as u8;
+        value /= 10;
+    }
+    name
+}
+
+impl<'r, 'p> Fence<'r, 'p> {
+    /// Create one new isolated copy namespace only. No historic archive name
+    /// is used as a path; no existing path is adopted or overwritten.
+    pub fn stage_fresh_destination<'s, 'a>(
+        &'s self,
+        path: &'s Path,
+        expected_members: u64,
+        lineage: AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<LocalRestoreStage<'s, 'r, 'p, 'a>> {
+        if !lineage.matches_grant(g) || expected_members == 0 {
+            return Err(denied());
+        }
+        let witness = self.root_witness();
+        self.recheck_read_retained(witness, g)?;
+        let source_parent_id = stage_ancestors(self.root.path, self.root.parents[0], g)?;
+        let source_parent = check_dir(
+            self.root.path.parent().ok_or_else(denied)?,
+            source_parent_id,
+        )?;
+        let parent_id = stage_ancestors(path, self.root.parents[0], g)?;
+        if parent_id.dev != self.root.parents[0].dev {
+            return Err(denied());
+        }
+        let parent = check_dir(path.parent().ok_or_else(denied)?, parent_id)?;
+        prove_absent(path)?;
+        g.consume_work(units(path.as_os_str().as_bytes().len())?)?;
+        let members = g.try_retained_vector(expected_members)?;
+        let mut namespace_created = false;
+        let created = (|| {
+            let mut builder = DirBuilder::new();
+            builder.mode(0o700);
+            namespace_created = true;
+            builder.create(path).map_err(io)?;
+            let meta = fs::symlink_metadata(path).map_err(io)?;
+            let directory_id = FileId::from(&meta);
+            if directory_id == self.root.parents[0] || meta.mode() & 0o777 != 0o700 {
+                return Err(denied());
+            }
+            let directory = check_dir(path, directory_id)?;
+            lock(&directory)?;
+            directory.sync_all().map_err(io)?;
+            parent.sync_all().map_err(io)?;
+            if stage_ancestors(path, self.root.parents[0], g)? != parent_id {
+                return Err(denied());
+            }
+            check_dir(path, directory_id)?;
+            if stage_ancestors(self.root.path, self.root.parents[0], g)? != source_parent_id {
+                return Err(denied());
+            }
+            self.recheck_read_retained(witness, g)?;
+            Ok((directory, directory_id))
+        })();
+        match created {
+            Ok((directory, directory_id)) => Ok(LocalRestoreStage {
+                source: self,
+                witness,
+                source_parent,
+                source_parent_id,
+                path,
+                directory,
+                directory_id,
+                parent,
+                parent_id,
+                lineage,
+                expected_members,
+                members,
+                failed: false,
+            }),
+            Err(e) => {
+                members.release_checked()?;
+                Err(if namespace_created { unresolved() } else { e })
+            }
+        }
+    }
+}
+
+impl<'s, 'a> LocalRestoreStage<'s, '_, '_, 'a> {
+    fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
+        if self.failed || !self.lineage.matches_grant(g) {
+            return Err(denied());
+        }
+        self.source.recheck_read_retained(self.witness, g)?;
+        if stage_ancestors(self.source.root.path, self.source.root.parents[0], g)?
+            != self.source_parent_id
+            || FileId::from(&self.source_parent.metadata().map_err(io)?) != self.source_parent_id
+            || stage_ancestors(self.path, self.source.root.parents[0], g)? != self.parent_id
+            || FileId::from(&self.parent.metadata().map_err(io)?) != self.parent_id
+            || FileId::from(&self.directory.metadata().map_err(io)?) != self.directory_id
+        {
+            return Err(denied());
+        }
+        let current = check_dir(self.path, self.directory_id)?;
+        if current.metadata().map_err(io)?.mode() & 0o777 != 0o700 {
+            return Err(denied());
+        }
+        Ok(())
+    }
+    fn check_member(
+        &self,
+        index: u64,
+        member: &StagedRestoreMember<'_>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        let name = stage_name(index);
+        let text = std::str::from_utf8(&name).map_err(|_| invalid())?;
+        let n = units(member.expected.len())?;
+        g.consume_work(n)?;
+        path_call(self.path, Parent::Root, Some(text), g, |path, g| {
+            let (current, id) = checked_file(path, false)?;
+            if id != member.id
+                || FileId::from(&member.file.metadata().map_err(io)?) != member.id
+                || member.file.metadata().map_err(io)?.len() != n
+                || current.metadata().map_err(io)?.len() != n
+            {
+                return Err(denied());
+            }
+            let mut offset = 0u64;
+            let mut scratch = [0u8; 4096];
+            for part in member.expected.chunks(scratch.len()) {
+                g.consume_work(1)?;
+                current
+                    .read_exact_at(&mut scratch[..part.len()], offset)
+                    .map_err(io)?;
+                if &scratch[..part.len()] != part {
+                    return Err(denied());
+                }
+                offset = offset
+                    .checked_add(units(part.len())?)
+                    .ok_or_else(overflow)?;
+            }
+            let (again, id) = checked_file(path, false)?;
+            if id != member.id || again.metadata().map_err(io)?.len() != n {
+                return Err(denied());
+            }
+            Ok(())
+        })
+    }
+    pub fn write_member(
+        &mut self,
+        index: u64,
+        expected: &'s [u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if !self.lineage.matches_grant(g)
+            || index != units(self.members.as_slice().len())?
+            || index >= self.expected_members
+        {
+            return Err(denied());
+        }
+        let count = units(expected.len())?;
+        g.check_input_bytes(count)?;
+        let mut submitted = false;
+        let result = (|| {
+            self.recheck(g)?;
+            let name = stage_name(index);
+            let text = std::str::from_utf8(&name).map_err(|_| invalid())?;
+            let member = path_call(self.path, Parent::Root, Some(text), g, |p, g| {
+                prove_absent(p)?;
+                submitted = true;
+                let mut file = exclusive(p)?;
+                write_all_checked(&mut file, expected, g)?;
+                file.sync_all().map_err(io)?;
+                let id = FileId::from(&file.metadata().map_err(io)?);
+                Ok(StagedRestoreMember { file, id, expected })
+            })?;
+            self.directory.sync_all().map_err(io)?;
+            self.parent.sync_all().map_err(io)?;
+            self.check_member(index, &member, g)?;
+            self.recheck(g)?;
+            self.members
+                .try_push_owned(member)
+                .map_err(|_| overflow())?;
+            Ok(())
+        })();
+        if result.is_err() {
+            self.failed = true;
+        }
+        if submitted && result.is_err() {
+            Err(unresolved())
+        } else {
+            result
+        }
+    }
+    /// Independent readback into a charged buffer. Same-length changed bytes,
+    /// renamed/aliased paths and unexpected identities refuse before exposure.
+    pub fn read_member(&mut self, index: u64, g: &mut RequestGrant<'a>) -> Result<ByteBuffer<'a>> {
+        if !self.lineage.matches_grant(g) {
+            return Err(denied());
+        }
+        let result = (|| {
+            self.recheck(g)?;
+            let member = self
+                .members
+                .as_slice()
+                .get(usize::try_from(index).map_err(|_| overflow())?)
+                .ok_or_else(denied)?;
+            self.check_member(index, member, g)?;
+            let n = units(member.expected.len())?;
+            let mut out = ByteBuffer::allocate(g, n, true)?;
+            let read = (|| {
+                for _ in 0..n {
+                    out.try_push(0)?;
+                }
+                g.consume_work(n)?;
+                member
+                    .file
+                    .read_exact_at(out.as_mut_slice(), 0)
+                    .map_err(io)?;
+                if out.as_slice() != member.expected {
+                    return Err(denied());
+                }
+                self.check_member(index, member, g)?;
+                self.recheck(g)
+            })();
+            if let Err(e) = read {
+                out.into_charged().release_checked()?;
+                return Err(e);
+            }
+            Ok(out)
+        })();
+        if result.is_err() {
+            self.failed = true;
+        }
+        result
+    }
+    pub fn verify_complete(&mut self, g: &mut RequestGrant<'a>) -> Result<()> {
+        if !self.lineage.matches_grant(g) {
+            return Err(denied());
+        }
+        let result = (|| {
+            self.recheck(g)?;
+            if units(self.members.as_slice().len())? != self.expected_members {
+                return Err(denied());
+            }
+            let mut count = 0u64;
+            for entry in fs::read_dir(self.path).map_err(io)? {
+                g.consume_work(1)?;
+                entry.map_err(io)?;
+                count = count.checked_add(1).ok_or_else(overflow)?;
+                if count > self.expected_members {
+                    return Err(denied());
+                }
+            }
+            if count != self.expected_members {
+                return Err(denied());
+            }
+            for (index, member) in self.members.as_slice().iter().enumerate() {
+                self.check_member(units(index)?, member, g)?;
+            }
+            self.recheck(g)
+        })();
+        if result.is_err() {
+            self.failed = true;
+        }
+        result
+    }
+    /// Known local disposal only; any incomplete or failed target remains
+    /// inert on disk for inspection. Never delete, adopt, or promote it.
+    pub fn release_checked(mut self, g: &mut RequestGrant<'a>) -> Result<()> {
+        let result = self.verify_complete(g);
+        let settlement = self.members.release_checked();
+        let unlock = self.directory.unlock().map_err(io);
+        result.and(settlement).and(unlock)
+    }
+}
+
 impl Drop for Fence<'_, '_> {
     fn drop(&mut self) {
         if self.pending_append.is_some() {
@@ -2781,6 +3109,268 @@ mod tests {
             g.release_checked().unwrap();
             assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
         }
+    }
+
+    #[test]
+    fn fresh_restore_stage_excludes_source_and_existing_and_checks_exact_copy() {
+        let src = TestPath::new();
+        let dest = TestPath::new();
+        let other = TestPath::new();
+        fs::create_dir(&other.0).unwrap();
+        let ledger = ResourceLedger::new(bounds());
+        let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+        let mut root = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+        let mut fence = root.acquire(&mut owner).unwrap();
+        let name = Name::immutable(Parent::Data, "source").unwrap();
+        fence
+            .create_immutable(name, b"original", &mut owner)
+            .unwrap();
+        let witness = fence.root_witness();
+        let remaining = owner.held();
+        let (mut g, lineage) = owner.split_attempt(remaining).unwrap();
+        assert!(fence
+            .stage_fresh_destination(&src.0, 2, lineage, &mut g)
+            .is_err());
+        let nested = src.0.join("inside");
+        assert!(fence
+            .stage_fresh_destination(&nested, 2, lineage, &mut g)
+            .is_err());
+        assert!(!nested.exists());
+        assert!(fence
+            .stage_fresh_destination(&other.0, 2, lineage, &mut g)
+            .is_err());
+        let mut stage = fence
+            .stage_fresh_destination(&dest.0, 2, lineage, &mut g)
+            .unwrap();
+        let contender = File::open(&dest.0).unwrap();
+        assert!(matches!(
+            contender.try_lock(),
+            Err(TryLockError::WouldBlock)
+        ));
+        assert!(stage.write_member(1, b"wrong order", &mut g).is_err());
+        stage.write_member(0, b"exact original", &mut g).unwrap();
+        assert!(stage.write_member(0, b"overwrite", &mut g).is_err());
+        stage.write_member(1, b"original 2", &mut g).unwrap();
+        stage.verify_complete(&mut g).unwrap();
+        let read = stage.read_member(0, &mut g).unwrap();
+        assert_eq!(read.as_slice(), b"exact original");
+        read.into_charged().release_checked().unwrap();
+        let read = stage.read_member(1, &mut g).unwrap();
+        assert_eq!(read.as_slice(), b"original 2");
+        read.into_charged().release_checked().unwrap();
+        stage.release_checked(&mut g).unwrap();
+        contender.try_lock().unwrap();
+        contender.unlock().unwrap();
+        assert_eq!(fs::read(src.0.join("data/source")).unwrap(), b"original");
+        assert_eq!(
+            fs::read(dest.0.join("member-00000000000000000000")).unwrap(),
+            b"exact original"
+        );
+        assert!(!dest.0.join("CURRENT.A").exists());
+        assert!(fence
+            .stage_fresh_destination(&dest.0, 2, lineage, &mut g)
+            .is_err());
+        fence.release_read_checked(witness, &mut g).unwrap();
+        g.release_checked().unwrap();
+        owner.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn fresh_restore_stage_refuses_missing_extra_mutated_replaced_and_foreign() {
+        for mode in 0..6 {
+            let src = TestPath::new();
+            let dest = TestPath::new();
+            let ledger = ResourceLedger::new(bounds());
+            let foreign_ledger = ResourceLedger::new(bounds());
+            let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+            let mut root = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let fence = root.acquire(&mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let mut stage = fence
+                .stage_fresh_destination(&dest.0, 2, lineage, &mut g)
+                .unwrap();
+            stage.write_member(0, b"exact", &mut g).unwrap();
+            let member_path = dest.0.join("member-00000000000000000000");
+            if mode == 0 {
+                assert!(stage.verify_complete(&mut g).is_err());
+            } else {
+                stage.write_member(1, b"other", &mut g).unwrap();
+                match mode {
+                    1 => {
+                        fs::write(&member_path, b"wrong").unwrap();
+                        assert!(stage.read_member(0, &mut g).is_err());
+                    }
+                    2 => {
+                        let moved = dest.0.join("moved");
+                        fs::rename(&member_path, &moved).unwrap();
+                        fs::write(&member_path, b"exact").unwrap();
+                        assert!(stage.read_member(0, &mut g).is_err());
+                    }
+                    3 => {
+                        fs::write(dest.0.join("extra"), b"other").unwrap();
+                        assert!(stage.verify_complete(&mut g).is_err());
+                    }
+                    4 => {
+                        let mut foreign = foreign_ledger.admit(Estimate::known(bounds())).unwrap();
+                        assert!(stage.read_member(0, &mut foreign).is_err());
+                        foreign.release_checked().unwrap();
+                        stage.verify_complete(&mut g).unwrap();
+                    }
+                    _ => {
+                        fs::rename(src.0.join("data"), src.0.join("old-data")).unwrap();
+                        fs::create_dir(src.0.join("data")).unwrap();
+                        assert!(stage.verify_complete(&mut g).is_err());
+                    }
+                }
+            }
+            if mode == 4 {
+                stage.release_checked(&mut g).unwrap();
+            } else {
+                assert!(stage.release_checked(&mut g).is_err());
+            }
+            drop(fence);
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[test]
+    fn fresh_restore_stage_refuses_target_parent_replacement_symlink_and_hardlink() {
+        for mode in 0..3 {
+            let src = TestPath::new();
+            let outer = TestPath::new();
+            fs::create_dir(&outer.0).unwrap();
+            let parent = outer.0.join("private-parent");
+            fs::create_dir(&parent).unwrap();
+            let moved_parent = outer.0.join("old-parent");
+            let dest = parent.join("staging");
+            let ledger = ResourceLedger::new(bounds());
+            let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+            let mut root = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let fence = root.acquire(&mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            if mode == 0 {
+                let alias = outer.0.join("alias");
+                std::os::unix::fs::symlink(&parent, &alias).unwrap();
+                assert!(fence
+                    .stage_fresh_destination(&alias.join("staging"), 1, lineage, &mut g)
+                    .is_err());
+                assert!(!dest.exists());
+            } else {
+                let mut stage = fence
+                    .stage_fresh_destination(&dest, 1, lineage, &mut g)
+                    .unwrap();
+                stage.write_member(0, b"exact", &mut g).unwrap();
+                if mode == 1 {
+                    fs::rename(&parent, &moved_parent).unwrap();
+                    fs::create_dir(&parent).unwrap();
+                    fs::rename(moved_parent.join("staging"), &dest).unwrap();
+                    // Destination inode unchanged; original parent differs.
+                } else {
+                    fs::hard_link(
+                        dest.join("member-00000000000000000000"),
+                        outer.0.join("extra-link"),
+                    )
+                    .unwrap();
+                }
+                assert!(stage.verify_complete(&mut g).is_err());
+                assert!(stage.release_checked(&mut g).is_err());
+                assert!(dest.exists());
+                assert_eq!(
+                    fs::read(dest.join("member-00000000000000000000")).unwrap(),
+                    b"exact"
+                );
+            }
+            drop(fence);
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[test]
+    fn fresh_restore_stage_refuses_replaced_source_containing_parent() {
+        let outer = TestPath::new();
+        let dest = TestPath::new();
+        fs::create_dir(&outer.0).unwrap();
+        let parent = outer.0.join("source-parent");
+        fs::create_dir(&parent).unwrap();
+        let moved_parent = outer.0.join("former-parent");
+        let source = parent.join("store");
+        let ledger = ResourceLedger::new(bounds());
+        let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+        let mut root = FixtureRoot::provision(&source, scope(), &mut owner).unwrap();
+        let fence = root.acquire(&mut owner).unwrap();
+        let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+        let mut stage = fence
+            .stage_fresh_destination(&dest.0, 1, lineage, &mut g)
+            .unwrap();
+        stage.write_member(0, b"exact", &mut g).unwrap();
+        fs::rename(&parent, &moved_parent).unwrap();
+        fs::create_dir(&parent).unwrap();
+        fs::rename(moved_parent.join("store"), &source).unwrap();
+        // The source root itself and original lock are unchanged.
+        assert!(fence
+            .recheck_read_retained(fence.root_witness(), &mut g)
+            .is_ok());
+        assert!(stage.verify_complete(&mut g).is_err());
+        assert!(stage.release_checked(&mut g).is_err());
+        drop(fence);
+        g.release_checked().unwrap();
+        owner.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn fresh_restore_stage_preserves_failed_real_member_submission() {
+        let expected = [b'x'; 1000];
+        let mut partial_or_unbarriered = false;
+        for work in (300..5000).step_by(100) {
+            let src = TestPath::new();
+            let dest = TestPath::new();
+            let ledger = ResourceLedger::new(bounds());
+            let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+            let mut root = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let fence = root.acquire(&mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let mut stage = fence
+                .stage_fresh_destination(&dest.0, 1, lineage, &mut g)
+                .unwrap();
+            let mut limited = g
+                .split(
+                    Quantities::ZERO
+                        .with(Dimension::MemoryBytes, 2000)
+                        .with(Dimension::RetainedBytes, 2000)
+                        .with(Dimension::InputBytes, 1000)
+                        .with(Dimension::WorkUnits, work),
+                )
+                .unwrap();
+            let result = stage.write_member(0, &expected, &mut limited);
+            limited.release_checked().unwrap();
+            if result.is_ok() {
+                stage.release_checked(&mut g).unwrap();
+            } else {
+                let member = dest.0.join("member-00000000000000000000");
+                if member.exists() {
+                    partial_or_unbarriered = true;
+                    let before = fs::read(&member).unwrap();
+                    assert!(expected.starts_with(&before));
+                    assert!(stage.write_member(0, b"retry", &mut g).is_err());
+                    assert!(stage.release_checked(&mut g).is_err());
+                    assert_eq!(fs::read(member).unwrap(), before);
+                } else {
+                    assert!(stage.release_checked(&mut g).is_err());
+                }
+            }
+            drop(fence);
+            assert!(dest.0.exists());
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+        assert!(partial_or_unbarriered);
     }
 
     #[test]
