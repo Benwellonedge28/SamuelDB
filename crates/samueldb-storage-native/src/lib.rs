@@ -83,7 +83,10 @@ pub use io::{NativeInstance, NativeObservation, NativePort};
 #[cfg(feature = "d1c-id1")]
 pub use manifest::{verify_manifest, ManifestView, ObjectDescriptor, SealedDescriptor};
 #[cfg(feature = "d1c-id1")]
-pub use recovery::{scan_physical, PhysicalScan, ReopenInspection, StagedInput, StagedRotation};
+pub use recovery::{
+    scan_physical, NativeReadDrainIdentity, NativeReadDrained, PhysicalScan, ReopenInspection,
+    StagedInput, StagedRotation,
+};
 #[cfg(feature = "d1c-process-crash-verify")]
 pub use recovery::{ReadOnlyGenesisCapture, ReadOnlyGenesisInspection};
 #[cfg(feature = "d1c-id1")]

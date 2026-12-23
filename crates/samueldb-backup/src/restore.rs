@@ -812,8 +812,9 @@ impl<'q, 'v, 's, 'b, 'r, 'p, 'a> HistoryFixtureSourceLease<'q, 'v, 's, 'b, 'r, '
 }
 
 /// Concrete nonempty fixture source lease. The move-owned original Core
-/// source slot and borrowed exact Native-backed typed continuation remain
-/// bound for one diagnostic point. This is not a real production source pin.
+/// source slot and borrowed exact typed continuation remain bound for one
+/// diagnostic point. Generic ReopenedMaterialization does not prove concrete
+/// Native provenance. This is not a real production source pin.
 #[cfg(feature = "archive-history-source-fixture")]
 pub struct NonemptyHistoryFixtureSourceLease<'q, 'v, 'r, 't, 's, 'p, 'b, 'u, 'h, 'a, S> {
     selection: &'q TypedNonemptyH1Selection<'v, 'r, 't, 's, 'p, 'b, 'a, S>,
@@ -821,6 +822,7 @@ pub struct NonemptyHistoryFixtureSourceLease<'q, 'v, 'r, 't, 's, 'p, 'b, 'u, 'h,
     origin: samueldb_storage_api::HistoricalFixtureOrigin,
     phase: std::cell::Cell<HistorySourceFixturePhase>,
     work: FixtureSourceWorkCell<'u, 'h, 'a>,
+    lineage: samueldb_resource::AttemptLineage<'a>,
 }
 
 #[cfg(feature = "archive-history-source-fixture")]
@@ -840,7 +842,7 @@ impl<'v, 'r, 't, 's, 'p, 'b, 'a, S: samueldb_storage_api::ReopenedMaterializatio
         }
     }
     /// Bind the exact original Core source slot and current Security fixture
-    /// permit before actual native/semantic lookup. Cannot replace prior proof.
+    /// permit before retained source/semantic lookup. Cannot replace prior proof.
     pub fn bind_history_fixture_source<'q, 'u, 'h>(
         &'q self,
         slot: samueldb_core::HistoryFixtureSourceSlot<'u, 'h, 'a>,
@@ -867,6 +869,7 @@ impl<'v, 'r, 't, 's, 'p, 'b, 'a, S: samueldb_storage_api::ReopenedMaterializatio
             origin: samueldb_storage_api::HistoricalFixtureOrigin::fixture_marker(),
             phase: std::cell::Cell::new(HistorySourceFixturePhase::Fresh),
             work: FixtureSourceWorkCell::fresh(),
+            lineage: attempt.lineage(),
         })
     }
     /// Private neutral fact construction for exact moved slot's requested key.
@@ -1043,6 +1046,37 @@ impl<'q, 'v, 'r, 't, 's, 'p, 'b, 'u, 'h, 'a, S: samueldb_storage_api::ReopenedMa
         Ok(HistoryFixtureSourceCompletion {
             original: completion,
         })
+    }
+    /// Optional host-composed final observation after exact source completion,
+    /// including after Core has moved the attempt into Prepared. Any failure
+    /// checked against the original current grant invalidates that same source
+    /// slot before returning. This is not an atomic source pin, provider drain,
+    /// or a substitute for disposing the concrete original Native observation.
+    pub fn recheck_completed_source(
+        &self,
+        prepared: &samueldb_core::HistoryFixturePrepared<'_, 'h, 'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<()> {
+        // A foreign grant cannot use this call to mutate the original slot.
+        if !self.lineage.matches_grant(g) || self.phase.get() != HistorySourceFixturePhase::Settled
+        {
+            return Err(error(ErrorCode::Denied));
+        }
+        // Authentication of the exact original staged candidate precedes any
+        // mutation of the source slot. An unrelated Prepared must not poison it.
+        self.slot.recheck_prepared(prepared, g)?;
+        let observed = (|| {
+            step(g, c, 1)?;
+            self.selection.recheck(g, c)?;
+            self.slot.recheck_prepared(prepared, g)?;
+            step(g, c, 1)
+        })();
+        if let Err(e) = observed {
+            self.slot.invalidate()?;
+            return Err(e);
+        }
+        Ok(())
     }
     pub fn invalidate(&self) -> Result<()> {
         self.slot.invalidate()

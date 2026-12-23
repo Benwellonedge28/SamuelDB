@@ -274,6 +274,31 @@ pub struct ReopenInspection<'r, 'p, 'a> {
     active_pair: crate::FilePair,
     active_scan: PhysicalScan,
 }
+/// Inert, non-forgeable identity of one retained concrete Native inspection.
+/// Its Resource ticket distinguishes separately acquired or identically
+/// described inspections. It does not hold or grant physical authority.
+pub struct NativeReadDrainIdentity<'a> {
+    root: samueldb_platform::RootWitness,
+    custody: samueldb_resource::BufferCustody<'a>,
+    media: samueldb_storage_api::MediaTuple,
+    selected: crate::CurrentDescriptor,
+}
+/// Evidence of one local checked disposal sequence, not an OS close status,
+/// restored root, write permission, production drain, or receipt. Move-only.
+/// ```compile_fail
+/// fn forge<'i, 'a>(v: &'i samueldb_storage_native::NativeReadDrainIdentity<'a>)
+///     -> samueldb_storage_native::NativeReadDrained<'i, 'a> {
+///     samueldb_storage_native::NativeReadDrained { original: v }
+/// }
+/// ```
+pub struct NativeReadDrained<'i, 'a> {
+    original: &'i NativeReadDrainIdentity<'a>,
+}
+impl<'a> NativeReadDrained<'_, 'a> {
+    pub fn matches(&self, original: &NativeReadDrainIdentity<'a>) -> bool {
+        core::ptr::eq(self.original, original)
+    }
+}
 /// New immutable physical rotation candidates staged under the exact old
 /// retained root. No CURRENT update and no active append capability.
 pub struct StagedRotation<'r, 'p, 'a> {
@@ -568,6 +593,11 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
     /// Recheck exact actual bytes, name, file identity and live retained scope.
     /// This does not qualify WAL semantics or recovered root authority.
     pub fn recheck(&self, g: &mut RequestGrant<'_>) -> Result<()> {
+        // Recheck work belongs to the same retained resource ledger, never
+        // an arbitrary external ledger with numerically equal budget.
+        if !self.required.same_ledger(g) {
+            return Err(crate::refused());
+        }
         self.platform.recheck_existing(&self.meta_member, g)?;
         for (slot, member) in [samueldb_platform::Slot::A, samueldb_platform::Slot::B]
             .into_iter()
@@ -587,6 +617,86 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
             self.platform.recheck_existing(m, g)?
         }
         self.platform.recheck_existing(&self.active, g)
+    }
+    pub fn capture_drain_identity(
+        &self,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<NativeReadDrainIdentity<'a>> {
+        self.recheck(g)?;
+        Ok(NativeReadDrainIdentity {
+            root: self.platform.root_witness(),
+            custody: self.required.custody(),
+            media: self.media,
+            selected: self.selected,
+        })
+    }
+    /// Consume the exact original retained inspection, settling every nested
+    /// member before the owner fence. A mismatch or failed final source check
+    /// still drains this actual consumed owner, but cannot issue success evidence.
+    pub fn finish_read_checked<'i>(
+        self,
+        original: &'i NativeReadDrainIdentity<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<NativeReadDrained<'i, 'a>> {
+        let checked = if original.root != self.platform.root_witness()
+            || original.media != self.media
+            || original.selected != self.selected
+            || !original.custody.matches(&self.required)
+        {
+            Err(crate::refused())
+        } else {
+            self.recheck(g)
+        };
+        let Self {
+            platform,
+            meta_member,
+            slots,
+            older_manifest,
+            selected_manifest,
+            required,
+            active,
+            ..
+        } = self;
+        let actual_root = platform.root_witness();
+        let mut drained = meta_member.release_checked();
+        for m in slots.into_iter().flatten() {
+            drained = drained.and(m.release_checked());
+        }
+        if let Some(m) = older_manifest {
+            drained = drained.and(m.release_checked());
+        }
+        drained = drained.and(selected_manifest.release_checked());
+        drained = drained.and(active.release_checked());
+        drained = drained.and(drain_members(required));
+        // Dispose the exact actual fence even when the expected identity was
+        // false or prior resource settlement failed. No positive evidence on
+        // any failure. Platform alone checks original local unlock.
+        let closed = platform.release_read_checked(actual_root, g);
+        drained.and(closed)?;
+        checked?;
+        Ok(NativeReadDrained { original })
+    }
+    /// Local fixture marker settlement follows the actual concrete Native
+    /// member and fence disposal. It cannot attest OS close or production drain.
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    pub fn finish_read_checked_with_charge<'i>(
+        self,
+        original: &'i NativeReadDrainIdentity<'a>,
+        g: &mut RequestGrant<'a>,
+        charge: samueldb_resource::DiagnosticDrainCharge<'a>,
+    ) -> Result<(
+        NativeReadDrained<'i, 'a>,
+        samueldb_resource::DiagnosticDrainSettled<'a>,
+    )> {
+        let same_attempt = charge.matches_attempt(g);
+        let drained = self.finish_read_checked(original, g)?;
+        if !same_attempt {
+            // Owned charge Drop retains unresolved custody. The actual Native
+            // read owner was still disposed, but this was not its attempt.
+            return Err(crate::refused());
+        }
+        let settled = charge.finish_local()?;
+        Ok((drained, settled))
     }
     pub fn release_checked(self) -> Result<()> {
         let Self {
@@ -1145,6 +1255,144 @@ mod reopen_tests {
         drop(native);
         (root, descriptor, active, m)
     }
+    #[test]
+    fn concrete_read_drain_matches_exact_source_and_unlocks_original_root() {
+        let p = Temp::new();
+        let ledger = ResourceLedger::new(q());
+        let mut g = ledger.admit(Estimate::known(q())).unwrap();
+        let (mut root, descriptor, _, _) = setup(&p, &mut g, false);
+        let first =
+            ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                .unwrap();
+        let expected = first.capture_drain_identity(&mut g).unwrap();
+        let duplicate = first.capture_drain_identity(&mut g).unwrap();
+        let drained = first.finish_read_checked(&expected, &mut g).unwrap();
+        assert!(drained.matches(&expected));
+        assert!(!drained.matches(&duplicate));
+        // Actual original lock acquisition succeeds after explicit checked
+        // terminal disposal; numerically identical descriptor is not same owner.
+        let second =
+            ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(3), meta(), &mut g)
+                .unwrap();
+        assert_eq!(second.selected(), descriptor);
+        assert!(second.finish_read_checked(&expected, &mut g).is_err());
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn concrete_read_drain_refuses_foreign_ledger_and_actual_member_change() {
+        for changed in [false, true] {
+            let p = Temp::new();
+            let ledger = ResourceLedger::new(q());
+            let mut g = ledger.admit(Estimate::known(q())).unwrap();
+            let (mut root, _, active, _) = setup(&p, &mut g, false);
+            let inspected =
+                ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                    .unwrap();
+            let expected = inspected.capture_drain_identity(&mut g).unwrap();
+            let foreign = ResourceLedger::new(q());
+            let mut f = foreign.admit(Estimate::known(q())).unwrap();
+            assert!(inspected.recheck(&mut f).is_err());
+            assert!(inspected.capture_drain_identity(&mut f).is_err());
+            if changed {
+                // Same length, same inode but changed member content.
+                let path =
+                    p.0.join("wal")
+                        .join(PhysicalName::wal(active).unwrap().text());
+                let mut bytes = std::fs::read(&path).unwrap();
+                bytes[0] ^= 1;
+                std::fs::write(&path, &bytes).unwrap();
+                assert!(inspected.recheck(&mut g).is_err());
+                assert!(inspected.finish_read_checked(&expected, &mut g).is_err());
+                assert_eq!(std::fs::read(path).unwrap(), bytes);
+            } else {
+                assert!(inspected.finish_read_checked(&expected, &mut f).is_err());
+            }
+            f.release_checked().unwrap();
+            g.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+            assert_eq!(foreign.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[test]
+    fn concrete_read_drain_budget_refusal_still_settles_all_actual_members() {
+        let p = Temp::new();
+        let ledger = ResourceLedger::new(q());
+        let mut g = ledger.admit(Estimate::known(q())).unwrap();
+        let (mut root, _, _, _) = setup(&p, &mut g, false);
+        let inspected =
+            ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                .unwrap();
+        let expected = inspected.capture_drain_identity(&mut g).unwrap();
+        let mut short = g.split(Quantities::ZERO).unwrap();
+        assert!(inspected
+            .finish_read_checked(&expected, &mut short)
+            .is_err());
+        short.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    #[test]
+    fn concrete_marker_settlement_requires_original_attempt_lineage() {
+        for mismatch in [false, true] {
+            let p = Temp::new();
+            let ledger = ResourceLedger::new(q());
+            let mut g = ledger.admit(Estimate::known(q())).unwrap();
+            let (mut root, _, _, _) = setup(&p, &mut g, false);
+            let inspected =
+                ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                    .unwrap();
+            let identity = inspected.capture_drain_identity(&mut g).unwrap();
+            let bound = Quantities::ZERO
+                .with(Dimension::MemoryBytes, 10000)
+                .with(Dimension::RetainedBytes, 10000)
+                .with(Dimension::InputBytes, 10000)
+                .with(Dimension::WorkUnits, 100000);
+            let (mut work, _) = g.split_attempt(bound).unwrap();
+            let (mut sibling, _) = g.split_attempt(bound).unwrap();
+            let (charge, expected) = if mismatch {
+                sibling.diagnostic_drain_charge().unwrap()
+            } else {
+                work.diagnostic_drain_charge().unwrap()
+            };
+            let terminal = inspected.finish_read_checked_with_charge(&identity, &mut work, charge);
+            if mismatch {
+                assert!(terminal.is_err());
+            } else {
+                let (drained, settled) = terminal.unwrap();
+                assert!(drained.matches(&identity));
+                assert!(expected.matches(&settled));
+            }
+            // Actual original fence is closed even for marker mismatch, but
+            // a mismatched marker has no positive settlement and retains debt.
+            if mismatch {
+                // The Resource ledger is deliberately fenced by unresolved
+                // original marker custody; use a separate fixture-only budget
+                // solely to observe that the actual lock was disposed.
+                assert!(root.acquire(&mut g).is_err());
+                let observe = ResourceLedger::new(q());
+                let mut observed = observe.admit(Estimate::known(q())).unwrap();
+                drop(root.acquire(&mut observed).unwrap());
+                observed.release_checked().unwrap();
+                assert_eq!(observe.snapshot().unwrap().held(), Quantities::ZERO);
+            } else {
+                drop(root.acquire(&mut g).unwrap());
+            }
+            work.release_checked().unwrap();
+            sibling.release_checked().unwrap();
+            g.release_checked().unwrap();
+            if mismatch {
+                assert!(ledger.snapshot().is_err());
+                assert!(ledger.admit(Estimate::known(Quantities::ZERO)).is_err());
+            } else {
+                assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+            }
+        }
+    }
+
     #[test]
     fn actual_reopen_active_bytes_and_stale_metadata_fail_closed() {
         let p = Temp::new();

@@ -2888,6 +2888,14 @@ enum HistoryLocalSourceWork {
     LocallyDrained,
 }
 #[cfg(feature = "d1c-historical-release-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+enum HistoryProviderDiagnosticWork {
+    NotStarted,
+    Pending,
+    ResourceSettled,
+}
+
+#[cfg(feature = "d1c-historical-release-fixture")]
 struct HistoryRecord {
     phase: HistoryPhase,
     slots: bool,
@@ -2895,6 +2903,7 @@ struct HistoryRecord {
     source_invalid: bool,
     cancelled: bool,
     local_source: HistoryLocalSourceWork,
+    provider_work: HistoryProviderDiagnosticWork,
 }
 #[cfg(feature = "d1c-historical-release-fixture")]
 pub struct HistoricalFixtureRegistration<'p, 'a> {
@@ -2931,6 +2940,15 @@ pub struct HistoryFixtureSourceSlot<'s, 'p, 'a> {
 #[must_use]
 pub struct HistoryFixtureSourceWork<'s, 'p, 'a> {
     registration: &'s HistoricalFixtureRegistration<'p, 'a>,
+    pending: bool,
+}
+/// One original counted provider-side diagnostic accounting obligation.
+/// Resource settlement alone is NOT evidence that a provider or FD drained.
+#[cfg(feature = "d1c-historical-release-fixture")]
+#[must_use]
+pub struct HistoryFixtureProviderWork<'s, 'p, 'a> {
+    registration: &'s HistoricalFixtureRegistration<'p, 'a>,
+    expectation: samueldb_resource::DiagnosticDrainExpectation<'a>,
     pending: bool,
 }
 #[cfg(feature = "d1c-historical-release-fixture")]
@@ -3031,6 +3049,7 @@ impl<'a> Gate<'a> {
                 source_invalid: false,
                 cancelled: false,
                 local_source: HistoryLocalSourceWork::NotStarted,
+                provider_work: HistoryProviderDiagnosticWork::NotStarted,
             });
             Ok((grant, lineage, pin))
         })();
@@ -3096,6 +3115,29 @@ impl<'p, 'a> HistoricalFixtureRegistration<'p, 'a> {
         h.phase = HistoryPhase::Attempted;
         Ok(HistoryFixtureAttempt { registration: self })
     }
+    fn recheck_prepared(
+        &self,
+        prepared: &HistoryFixturePrepared<'_, 'p, 'a>,
+        grant: &RequestGrant<'a>,
+    ) -> Result<()> {
+        let r = self;
+        if !core::ptr::eq(r, prepared.registration)
+            || !r.lineage.matches_grant(grant)
+            || !prepared
+                .candidate
+                .as_ref()
+                .is_some_and(|c| prepared.custody.matches(c) && r.lineage.matches_buffer(c))
+        {
+            return Err(denied());
+        }
+        let mut s = r.gate.lock()?;
+        Gate::history_current(&s, r.id)?;
+        let h = Gate::history(&mut s, r.id)?;
+        if h.phase != HistoryPhase::Prepared || h.local_source == HistoryLocalSourceWork::Pending {
+            return Err(denied());
+        }
+        Ok(())
+    }
     fn current(&self) -> Result<()> {
         Gate::history_current(&*self.gate.lock()?, self.id)
     }
@@ -3133,7 +3175,8 @@ impl<'p, 'a> HistoricalFixtureRegistration<'p, 'a> {
             // drain as diagnostic refusal. Pending source work cannot.
             Ok(
                 !matches!(h.phase, HistoryPhase::Prepared | HistoryPhase::Unresolved)
-                    && h.local_source != HistoryLocalSourceWork::Pending,
+                    && h.local_source != HistoryLocalSourceWork::Pending
+                    && h.provider_work != HistoryProviderDiagnosticWork::Pending,
             )
         });
         if !matches!(known, Ok(true)) {
@@ -3200,6 +3243,15 @@ macro_rules! history_slot_access {
 #[cfg(feature = "d1c-historical-release-fixture")]
 impl<'p, 'a> HistoryFixturePolicySlot<'_, 'p, 'a> {
     history_slot_access!();
+    /// Revalidate exact original policy-side staged custody. This is a
+    /// diagnostic binding check, not an independently verified rights proof.
+    pub fn recheck_prepared(
+        &self,
+        prepared: &HistoryFixturePrepared<'_, 'p, 'a>,
+        grant: &RequestGrant<'a>,
+    ) -> Result<()> {
+        self.registration.recheck_prepared(prepared, grant)
+    }
     pub fn revoke(&self) -> Result<()> {
         self.registration.change(0)
     }
@@ -3233,6 +3285,71 @@ impl<'s, 'p, 'a> HistoryFixtureSourceSlot<'s, 'p, 'a> {
             pending: true,
         })
     }
+    /// Register once before actual independent provider work. The host must
+    /// separately validate the original concrete Native/Platform drain result.
+    pub fn begin_provider_work(
+        &self,
+        attempt: &HistoryFixtureAttempt<'_, 'p, 'a>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<(
+        HistoryFixtureProviderWork<'s, 'p, 'a>,
+        samueldb_resource::DiagnosticDrainCharge<'a>,
+    )> {
+        if !attempt.matches_source_slot(self) || !attempt.lineage().matches_grant(grant) {
+            return Err(denied());
+        }
+        let r = self.registration;
+        // Check before allocating the actual split charge; recheck while
+        // committing the one local diagnostic obligation.
+        {
+            let mut s = r.gate.lock()?;
+            Gate::history_current(&s, r.id)?;
+            let h = Gate::history(&mut s, r.id)?;
+            if h.phase != HistoryPhase::Attempted
+                || h.provider_work != HistoryProviderDiagnosticWork::NotStarted
+            {
+                return Err(denied());
+            }
+        }
+        let (charge, expectation) = grant.diagnostic_drain_charge()?;
+        let registered = (|| {
+            let mut s = r.gate.lock()?;
+            Gate::history_current(&s, r.id)?;
+            let h = Gate::history(&mut s, r.id)?;
+            if h.phase != HistoryPhase::Attempted
+                || h.provider_work != HistoryProviderDiagnosticWork::NotStarted
+            {
+                return Err(denied());
+            }
+            h.provider_work = HistoryProviderDiagnosticWork::Pending;
+            Ok(())
+        })();
+        if let Err(error) = registered {
+            // No actual provider work dispatched. Independently known local
+            // accounting cleanup, never inferred provider drain.
+            if charge.finish_local().is_err() {
+                r.unknown();
+                return Err(unavailable());
+            }
+            return Err(error);
+        }
+        Ok((
+            HistoryFixtureProviderWork {
+                registration: r,
+                expectation,
+                pending: true,
+            },
+            charge,
+        ))
+    }
+    /// Revalidate exact original source-side staged custody.
+    pub fn recheck_prepared(
+        &self,
+        prepared: &HistoryFixturePrepared<'_, 'p, 'a>,
+        grant: &RequestGrant<'a>,
+    ) -> Result<()> {
+        self.registration.recheck_prepared(prepared, grant)
+    }
     pub fn invalidate(&self) -> Result<()> {
         self.registration.change(1)
     }
@@ -3265,6 +3382,44 @@ impl<'a> HistoryFixtureSourceWork<'_, '_, 'a> {
 }
 #[cfg(feature = "d1c-historical-release-fixture")]
 impl Drop for HistoryFixtureSourceWork<'_, '_, '_> {
+    fn drop(&mut self) {
+        if self.pending {
+            self.registration.unknown();
+        }
+    }
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl<'a> HistoryFixtureProviderWork<'_, '_, 'a> {
+    /// Consume the exact original Resource accounting result. Concrete
+    /// Native/Platform drain proof is checked separately by the fixture host.
+    pub fn finish_local(
+        mut self,
+        settled: samueldb_resource::DiagnosticDrainSettled<'a>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        let r = self.registration;
+        if !self.expectation.matches(&settled)
+            || !r.lineage.matches_grant(grant)
+            || grant.consume_work(0).is_err()
+        {
+            return Err(denied());
+        }
+        {
+            let mut s = r.gate.lock()?;
+            let h = Gate::history(&mut s, r.id)?;
+            if h.phase == HistoryPhase::Unresolved
+                || h.provider_work != HistoryProviderDiagnosticWork::Pending
+            {
+                return Err(unavailable());
+            }
+            h.provider_work = HistoryProviderDiagnosticWork::ResourceSettled;
+        }
+        self.pending = false;
+        Ok(())
+    }
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl Drop for HistoryFixtureProviderWork<'_, '_, '_> {
     fn drop(&mut self) {
         if self.pending {
             self.registration.unknown();
@@ -3358,6 +3513,7 @@ impl<'a> HistoryFixturePrepared<'_, '_, 'a> {
             let h = Gate::history(&mut s, r.id)?;
             if h.phase != HistoryPhase::Prepared
                 || h.local_source == HistoryLocalSourceWork::Pending
+                || h.provider_work == HistoryProviderDiagnosticWork::Pending
             {
                 return Err(unavailable());
             }
@@ -3542,6 +3698,97 @@ fn linked_local_source_pending_and_lost_work_preserve_gate_debt() {
                 assert!(work.finish_local(&mut wrong).is_err());
                 wrong.release_checked().unwrap();
                 assert_eq!(foreign.snapshot().unwrap().held(), Quantities::ZERO);
+            }
+        }
+        assert!(registration.settle(grant).is_err());
+        assert_eq!(gate.state(), LifecycleState::Unavailable);
+        assert!(gate.active_children().unwrap());
+        assert!(gate.release_resolved_children().is_err());
+        assert!(owner.snapshot().is_err());
+    }
+}
+
+#[cfg(all(test, feature = "d1c-historical-release-fixture"))]
+#[test]
+fn linked_provider_pending_and_unmatched_marker_preserve_original_debt() {
+    use crate::database_id::{DatabaseId, DurableIdentity, InstanceIdentity, StoreId};
+    use samueldb_registry::{LocalScope, Registry};
+    use samueldb_resource::{Estimate, ResourceLedger};
+    let bounds = Quantities::ZERO
+        .with(Dimension::MemoryBytes, 10000)
+        .with(Dimension::RetainedBytes, 10000)
+        .with(Dimension::InputBytes, 1000)
+        .with(Dimension::WorkUnits, 1000);
+    for mode in [0, 1, 2] {
+        let owner = ResourceLedger::new(bounds);
+        let mut outer = owner.admit(Estimate::known(bounds)).unwrap();
+        let reg_bound = Quantities::ZERO
+            .with(
+                Dimension::MemoryBytes,
+                Registry::required_book_bytes(1).unwrap(),
+            )
+            .with(Dimension::WorkUnits, 1);
+        let registry = Registry::new(outer.split(reg_bound).unwrap(), 1).unwrap();
+        let gate = Gate::new(&mut outer, 1).unwrap();
+        // This low-level negative uses an inert synthetic identity only;
+        // original real adopted lease is tested separately in database.rs.
+        let view = registry.view().unwrap();
+        let identity = DurableIdentity::new(
+            InstanceIdentity::new(
+                &view,
+                DatabaseId::from_lease_sequence(1),
+                LocalScope::from_reviewed_label([1; 16]),
+            ),
+            StoreId::new([2; 16]).unwrap(),
+            [3; 32],
+            view.generation(),
+        );
+        let scope = crate::context::DurableScope::new([4; 16], [5; 16], 1).unwrap();
+        let point = HistoryFixturePoint {
+            store: [2; 16],
+            source_digest: [6; 32],
+            extent_digest: [7; 32],
+            base_frontier: 0,
+            commit: 4,
+            catalog_epoch: 3,
+            object: [8; 16],
+            key: b"k",
+            projection: &[[9; 16]],
+        };
+        let parent = outer.split(outer.held()).unwrap();
+        let (registration, mut grant) = gate
+            .register_history_fixture(identity, scope, point, parent)
+            .unwrap();
+        let (_policy, source) = registration.slots().unwrap();
+        let attempt = registration.attempt(&grant).unwrap();
+        let (prior, _) = grant.diagnostic_drain_charge().unwrap();
+        let prior_marker = prior.finish_local().unwrap();
+        let (work, charge) = source.begin_provider_work(&attempt, &mut grant).unwrap();
+        let local = source.begin_local_work(&attempt, &grant).unwrap();
+        local.finish_local(&mut grant).unwrap();
+        match mode {
+            0 => {
+                // Local source finished, but provider obligation still
+                // pending: neither a local marker nor dropped handle clears it.
+                let mut candidate = grant.try_retained_vector::<u8>(1).unwrap();
+                candidate.try_push(3).unwrap();
+                let prepared = attempt.prepare_diagnostic(candidate, &grant).unwrap();
+                source.recheck_prepared(&prepared, &grant).unwrap();
+                assert!(prepared.finish(&mut grant).is_err());
+                drop(work);
+                drop(charge);
+            }
+            1 => {
+                // Prior settlement from the same attempt is not this charge.
+                assert!(work.finish_local(prior_marker, &mut grant).is_err());
+                drop(charge);
+            }
+            _ => {
+                // Even an exact settled charge does not clear counted work
+                // if the original token is lost rather than consumed.
+                let marker = charge.finish_local().unwrap();
+                core::mem::forget(work);
+                drop(marker);
             }
         }
         assert!(registration.settle(grant).is_err());

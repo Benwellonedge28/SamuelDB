@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BB8BACD01E118A83905F"
 title: "Rust contract: crates/samueldb-storage-native/src/recovery.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 9
-package_revision: 227
+revision: 10
+package_revision: 245
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/recovery.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-BB8BACD01E118A83905F-9E73E878F3","REQ-BB8BACD01E118A83905F-53D0C7ED15","REQ-BB8BACD01E118A83905F-R151-01","REQ-BB8BACD01E118A83905F-R151-02","REQ-BB8BACD01E118A83905F-R161-01","REQ-BB8BACD01E118A83905F-R162-01","REQ-BB8BACD01E118A83905F-R163-01","REQ-BB8BACD01E118A83905F-R224-01","REQ-BB8BACD01E118A83905F-R225-01","REQ-BB8BACD01E118A83905F-R226-01","REQ-BB8BACD01E118A83905F-R227-REOPEN-01"]
-test_ids: ["TEST-BB8BACD01E118A83905F-2B1D6194EB","TEST-BB8BACD01E118A83905F-1559B87472","TEST-BB8BACD01E118A83905F-988B5DEC8E","TEST-BB8BACD01E118A83905F-R151-01","TEST-BB8BACD01E118A83905F-R151-02","TEST-BB8BACD01E118A83905F-R161-01","TEST-BB8BACD01E118A83905F-R162-01","TEST-BB8BACD01E118A83905F-R163-01","TEST-BB8BACD01E118A83905F-R224-01","TEST-BB8BACD01E118A83905F-R225-01","TEST-BB8BACD01E118A83905F-R226-01","TEST-BB8BACD01E118A83905F-R227-REOPEN-01"]
+requirement_ids: ["REQ-BB8BACD01E118A83905F-9E73E878F3","REQ-BB8BACD01E118A83905F-53D0C7ED15","REQ-BB8BACD01E118A83905F-R151-01","REQ-BB8BACD01E118A83905F-R151-02","REQ-BB8BACD01E118A83905F-R161-01","REQ-BB8BACD01E118A83905F-R162-01","REQ-BB8BACD01E118A83905F-R163-01","REQ-BB8BACD01E118A83905F-R224-01","REQ-BB8BACD01E118A83905F-R225-01","REQ-BB8BACD01E118A83905F-R226-01","REQ-BB8BACD01E118A83905F-R227-REOPEN-01","REQ-BB8BACD01E118A83905F-R245-01"]
+test_ids: ["TEST-BB8BACD01E118A83905F-2B1D6194EB","TEST-BB8BACD01E118A83905F-1559B87472","TEST-BB8BACD01E118A83905F-988B5DEC8E","TEST-BB8BACD01E118A83905F-R151-01","TEST-BB8BACD01E118A83905F-R151-02","TEST-BB8BACD01E118A83905F-R161-01","TEST-BB8BACD01E118A83905F-R162-01","TEST-BB8BACD01E118A83905F-R163-01","TEST-BB8BACD01E118A83905F-R224-01","TEST-BB8BACD01E118A83905F-R225-01","TEST-BB8BACD01E118A83905F-R226-01","TEST-BB8BACD01E118A83905F-R227-REOPEN-01","TEST-BB8BACD01E118A83905F-R245-01"]
 referenced_requirement_ids: ["F09","F10","F22"]
 prior_document_sha256: "c61c6fdae14465c16ce07a6a8c159c5f17d23fc6081019c68625a0163e880806"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a4c1fa0b5d8dfb8b70348c0ac47f34f23523636e38f1754f7d3e1e06ba05c7ed"
-paired_requirement_tests: [{"requirement":"REQ-BB8BACD01E118A83905F-R151-01","test":"TEST-BB8BACD01E118A83905F-R151-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R151-02","test":"TEST-BB8BACD01E118A83905F-R151-02","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R161-01","test":"TEST-BB8BACD01E118A83905F-R161-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R162-01","test":"TEST-BB8BACD01E118A83905F-R162-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R163-01","test":"TEST-BB8BACD01E118A83905F-R163-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R224-01","test":"TEST-BB8BACD01E118A83905F-R224-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R225-01","test":"TEST-BB8BACD01E118A83905F-R225-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R226-01","test":"TEST-BB8BACD01E118A83905F-R226-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R227-REOPEN-01","test":"TEST-BB8BACD01E118A83905F-R227-REOPEN-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-BB8BACD01E118A83905F-R151-01","test":"TEST-BB8BACD01E118A83905F-R151-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R151-02","test":"TEST-BB8BACD01E118A83905F-R151-02","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R161-01","test":"TEST-BB8BACD01E118A83905F-R161-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R162-01","test":"TEST-BB8BACD01E118A83905F-R162-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R163-01","test":"TEST-BB8BACD01E118A83905F-R163-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R224-01","test":"TEST-BB8BACD01E118A83905F-R224-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R225-01","test":"TEST-BB8BACD01E118A83905F-R225-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R226-01","test":"TEST-BB8BACD01E118A83905F-R226-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R227-REOPEN-01","test":"TEST-BB8BACD01E118A83905F-R227-REOPEN-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R245-01","test":"TEST-BB8BACD01E118A83905F-R245-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-native/src/recovery.rs
@@ -300,3 +300,10 @@ The selected process verification role now consumes an actual captured read-only
 **REQ-BB8BACD01E118A83905F-R240-01.** Preserve the stated exact non-adopting selected read-only fixture boundary, refuse unqualified identity/content changes and confer no production provider or writable authority.
 
 **TEST-BB8BACD01E118A83905F-R240-01 (NotRun in contract; actual local evidence recorded separately).** Actual five process SIGKILL fixtures recheck exact frozen Store.meta/CURRENT/man/WAL bytes via this scoped Native observation and independently selected structural history twice. Wrong Store.meta, byte-identical replacement before first read and newly present B reject; same inode mutation during retained read revalidation refuses. Every independent observation ledger settles.
+
+
+## Revision 245 — Exact concrete original terminal read disposal
+
+**REQ-BB8BACD01E118A83905F-R245-01.** ReopenInspection MUST recheck actual original selected members and original resource ledger. Capture nonforgeable root witness, exact media/descriptor, and unique actual original retained required-vector Resource custody; no raw tuple or equal-value alternative. Consuming finish_read_checked verifies exact original identity and live retained members, disposes every actual retained file/buffer, including all independent members despite another release error, then invokes original Platform checked unlock and root namespace verification. Any mismatch, failed comparison, accounting or unlock failure yields no positive NativeReadDrained. Result retains exact identity reference and refuses a separately captured equal-looking label; no OS close result is inferred from Rust Drop. The optional marker method MUST verify exact original admitted attempt lineage of the charge against the current grant, consume actual concrete owner first, and settle marker only if both actual Native completion and lineage match; unresolved debt remains on error. Physical ownership disposal is separate from retained historical/pin/source authority, and another writer may change the source after unlock. No production qualification, final result permission, repair, or write/restore authority.
+
+**TEST-BB8BACD01E118A83905F-R245-01 (NotRun in design; verifies REQ-BB8BACD01E118A83905F-R245-01).** Actual fixture proof matches exact source only and permits independent lock reacquisition after checked unlock. Same-descriptor reacquired owner and duplicate labels refused, foreign grant and actual same-inode same-length byte mutation refused, budget-failed final check still settles all known owned members. Same-attempt charge marker corresponds to exact Resource expectation; sibling attempt with same ledger refuses and original marker Drop fences accounting; actual lock disposal independently observed using separate fixture-only budget, not source authority. Compile-negative forge, existing admission/rotation read-only regressions, strict Clippy. Separate scoped actual evidence archived.

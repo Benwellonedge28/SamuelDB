@@ -68,5 +68,6 @@ pub use database::{
 pub use lifecycle::{
     HistoricalFixtureRegistration, HistoryFixtureAttempt, HistoryFixtureCancel,
     HistoryFixtureDisposition, HistoryFixturePoint, HistoryFixturePolicySlot,
-    HistoryFixturePrepared, HistoryFixtureSourceSlot, HistoryFixtureSourceWork,
+    HistoryFixturePrepared, HistoryFixtureProviderWork, HistoryFixtureSourceSlot,
+    HistoryFixtureSourceWork,
 };

@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/resource.md"
 parent_basis: "owner crate"
 dependencies: ["error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-B85AD9EA503673CA220F-074848E0F6","REQ-B85AD9EA503673CA220F-2649C12C29","REQ-B85AD9EA503673CA220F-39988937F7","REQ-B85AD9EA503673CA220F-BBFC16FDE3","REQ-B85AD9EA503673CA220F-8BDBFFB283","REQ-B85AD9EA503673CA220F-5831A23246","REQ-B85AD9EA503673CA220F-FA19F47C71","REQ-B85AD9EA503673CA220F-R147-01","REQ-B85AD9EA503673CA220F-R147-02","REQ-B85AD9EA503673CA220F-R160-01","REQ-B85AD9EA503673CA220F-R180-01","REQ-B85AD9EA503673CA220F-R195-01","REQ-B85AD9EA503673CA220F-R223-01"]
-test_ids: ["TEST-B85AD9EA503673CA220F-9A8163E88B","TEST-B85AD9EA503673CA220F-R147-01","TEST-B85AD9EA503673CA220F-R147-02","TEST-B85AD9EA503673CA220F-R160-01","TEST-B85AD9EA503673CA220F-R180-01","TEST-B85AD9EA503673CA220F-R195-01","TEST-B85AD9EA503673CA220F-R223-01"]
+requirement_ids: ["REQ-B85AD9EA503673CA220F-074848E0F6","REQ-B85AD9EA503673CA220F-2649C12C29","REQ-B85AD9EA503673CA220F-39988937F7","REQ-B85AD9EA503673CA220F-BBFC16FDE3","REQ-B85AD9EA503673CA220F-8BDBFFB283","REQ-B85AD9EA503673CA220F-5831A23246","REQ-B85AD9EA503673CA220F-FA19F47C71","REQ-B85AD9EA503673CA220F-R147-01","REQ-B85AD9EA503673CA220F-R147-02","REQ-B85AD9EA503673CA220F-R160-01","REQ-B85AD9EA503673CA220F-R180-01","REQ-B85AD9EA503673CA220F-R195-01","REQ-B85AD9EA503673CA220F-R223-01","REQ-B85AD9EA503673CA220F-R245-01"]
+test_ids: ["TEST-B85AD9EA503673CA220F-9A8163E88B","TEST-B85AD9EA503673CA220F-R147-01","TEST-B85AD9EA503673CA220F-R147-02","TEST-B85AD9EA503673CA220F-R160-01","TEST-B85AD9EA503673CA220F-R180-01","TEST-B85AD9EA503673CA220F-R195-01","TEST-B85AD9EA503673CA220F-R223-01","TEST-B85AD9EA503673CA220F-R245-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "f6b6b63a61a8bb28279065cd47dc5ffd34ee95ae2f0327f2a0867c7ccaacec95"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R195 approved prior scope and/or candidate design closure; act
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f1db76830ef1fdce22fb0e4b815fe715ec3ca1ff360f2e528a739790b711102f"
-paired_requirement_tests: [{"requirement":"REQ-B85AD9EA503673CA220F-R147-01","test":"TEST-B85AD9EA503673CA220F-R147-01","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R147-02","test":"TEST-B85AD9EA503673CA220F-R147-02","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R160-01","test":"TEST-B85AD9EA503673CA220F-R160-01","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R180-01","test":"TEST-B85AD9EA503673CA220F-R180-01","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R195-01","test":"TEST-B85AD9EA503673CA220F-R195-01","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R223-01","test":"TEST-B85AD9EA503673CA220F-R223-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B85AD9EA503673CA220F-R147-01","test":"TEST-B85AD9EA503673CA220F-R147-01","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R147-02","test":"TEST-B85AD9EA503673CA220F-R147-02","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R160-01","test":"TEST-B85AD9EA503673CA220F-R160-01","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R180-01","test":"TEST-B85AD9EA503673CA220F-R180-01","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R195-01","test":"TEST-B85AD9EA503673CA220F-R195-01","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R223-01","test":"TEST-B85AD9EA503673CA220F-R223-01","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R245-01","test":"TEST-B85AD9EA503673CA220F-R245-01","status":"Pass"}]
 r195_review: {"disposition":"RES0-RANK scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 ---
 
@@ -229,3 +229,7 @@ No runtime, build, actual source, manifest or deployment authorization follows f
 ## Revision 235 — Local workspace integration
 
 The previously tested exact res0-rank owner cell now has an explicit, default-off manifest selector and private module selection in the local workspace candidate. It provides private immutable priority ranking only; incompatible D1C/G1-V unions refuse (schema-draft1 explicitly inherits the approved G1-V base). Existing runtime/default scope and dependency edges unchanged; no public capability, runtime/provider activation, new dependency or production qualification. Exact graph and tests recorded in the separate verification register.
+
+## Rev245 independently enrolled provider diagnostic accounting
+**REQ-B85AD9EA503673CA220F-R245-01.** historical-diagnostic-drain-fixture optional selector implies existing D1C-ID1 only. No new graph edge, default selection or external dependency.
+**TEST-B85AD9EA503673CA220F-R245-01 (Pass, local selected/default-off).** Selected Resource exact marker/charge tests, ordinary D1C and G1-V regression, strict Clippy, format; nonselected marker import refused.

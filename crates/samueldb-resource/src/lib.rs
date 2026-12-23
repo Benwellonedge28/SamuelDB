@@ -66,3 +66,6 @@ compile_error!("select exactly one private owner cell");
 #[cfg(feature = "res0-rank")]
 #[allow(dead_code)]
 mod priority;
+
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+pub use reservation::{DiagnosticDrainCharge, DiagnosticDrainExpectation, DiagnosticDrainSettled};

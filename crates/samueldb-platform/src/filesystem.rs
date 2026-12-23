@@ -221,14 +221,21 @@ fn path_call<'a, T>(
     let capacity = units(len)?;
     g.consume_work(capacity)?;
     let mut bytes = g.try_retained_vector(capacity)?;
-    for &b in raw {
-        bytes.try_push(b)?
-    }
-    for component in [parent.dir(), name].into_iter().flatten() {
-        bytes.try_push(b'/')?;
-        for &b in component.as_bytes() {
+    let initialized = (|| {
+        for &b in raw {
             bytes.try_push(b)?
         }
+        for component in [parent.dir(), name].into_iter().flatten() {
+            bytes.try_push(b'/')?;
+            for &b in component.as_bytes() {
+                bytes.try_push(b)?
+            }
+        }
+        Ok(())
+    })();
+    if let Err(e) = initialized {
+        bytes.release_checked()?;
+        return Err(e);
     }
     let p = Path::new(std::ffi::OsStr::from_bytes(bytes.as_slice()));
     let result = f(p, g);
@@ -333,6 +340,7 @@ impl<'p> FixtureRoot<'p> {
             generation,
             sequence: 0,
             pending: None,
+            pending_append: None,
         })
     }
 }
@@ -1021,6 +1029,9 @@ impl<'a> ExistingMember<'a> {
     pub fn root_witness(&self) -> RootWitness {
         self.root
     }
+    pub fn same_ledger(&self, grant: &RequestGrant<'a>) -> bool {
+        self.name.same_ledger(grant) && self.bytes.same_ledger(grant)
+    }
     pub fn release_checked(self) -> Result<()> {
         drop(self.file);
         let r = self.bytes.into_charged().release_checked();
@@ -1170,6 +1181,9 @@ pub struct Fence<'r, 'p> {
     generation: u64,
     sequence: u64,
     pending: Option<u64>,
+    // A positive completed write is not a barrier. Retain this exact
+    // original obligation until actual sync; dropping the fence poisons.
+    pending_append: Option<Binding>,
 }
 impl Fence<'_, '_> {
     fn live(&self, g: &mut RequestGrant<'_>) -> Result<()> {
@@ -1202,7 +1216,7 @@ impl Fence<'_, '_> {
             self.root.poisoned = true;
             return Err(e);
         }
-        if self.pending.is_some() {
+        if self.pending.is_some() || self.pending_append.is_some() {
             return Err(err(ErrorCode::Busy, OperationPhase::Admission));
         }
         self.sequence = self.sequence.checked_add(1).ok_or_else(overflow)?;
@@ -1335,9 +1349,12 @@ impl Fence<'_, '_> {
         name: Name<'_>,
         g: &mut RequestGrant<'a>,
     ) -> Result<Option<ExistingMember<'a>>> {
-        let _ = self.next(g)?;
+        self.next(g)?;
         let parent = self.parent(name.parent, g)?;
-        path_call(
+        // Keep the result outside path_call: if settling the temporary path
+        // itself fails, the retained member still has an explicit disposer.
+        let mut candidate = None;
+        let checked = path_call(
             self.root.path,
             name.parent,
             Some(name.text),
@@ -1345,8 +1362,8 @@ impl Fence<'_, '_> {
             |path, g| {
                 match fs::symlink_metadata(path) {
                     Err(e) if e.kind() == ErrorKind::NotFound => {
-                        let _ = self.parent(name.parent, g)?;
-                        return Ok(None);
+                        self.parent(name.parent, g)?;
+                        return Ok(());
                     }
                     Err(e) => return Err(io(e)),
                     Ok(_) => {}
@@ -1356,32 +1373,45 @@ impl Fence<'_, '_> {
                 g.check_input_bytes(length)?;
                 g.consume_work(length)?;
                 let mut bytes = ByteBuffer::allocate(g, length, false)?;
-                for _ in 0..length {
-                    bytes.try_push(0)?
-                }
-                let mut at = 0_usize;
-                while at < bytes.len() {
-                    g.consume_work(1)?;
-                    match f.read_at(&mut bytes.as_mut_slice()[at..], units(at)?) {
-                        Ok(0) => return Err(unresolved()),
-                        Ok(n) => at = at.checked_add(n).ok_or_else(overflow)?,
-                        Err(e) if e.kind() == ErrorKind::Interrupted => {}
-                        Err(e) => return Err(io(e)),
+                let checked_bytes = (|| {
+                    for _ in 0..length {
+                        bytes.try_push(0)?;
                     }
-                }
-                let mut retained_name = ByteBuffer::allocate(g, units(name.text.len())?, false)?;
-                g.consume_work(units(name.text.len())?)?;
-                retained_name.try_extend_from_slice(name.text.as_bytes())?;
-                // Readback is not persistence evidence; re-establish both observed
-                // barriers now under this original current fence.
-                f.sync_all().map_err(io)?;
-                let _ = self.parent(name.parent, g)?;
-                parent.sync_all().map_err(io)?;
-                let (current, current_id) = checked_file(path, false)?;
-                if current_id != id || current.metadata().map_err(io)?.len() != length {
-                    return Err(denied());
-                }
-                Ok(Some(ExistingMember {
+                    let mut at = 0usize;
+                    while at < bytes.len() {
+                        g.consume_work(1)?;
+                        match f.read_at(&mut bytes.as_mut_slice()[at..], units(at)?) {
+                            Ok(0) => return Err(unresolved()),
+                            Ok(n) => at = at.checked_add(n).ok_or_else(overflow)?,
+                            Err(e) if e.kind() == ErrorKind::Interrupted => {}
+                            Err(e) => return Err(io(e)),
+                        }
+                    }
+                    // Synchronous readback alone is not a persistence fact.
+                    f.sync_all().map_err(io)?;
+                    self.parent(name.parent, g)?;
+                    parent.sync_all().map_err(io)?;
+                    let (current, current_id) = checked_file(path, false)?;
+                    if current_id != id || current.metadata().map_err(io)?.len() != length {
+                        return Err(denied());
+                    }
+                    g.consume_work(units(name.text.len())?)?;
+                    let mut retained_name =
+                        ByteBuffer::allocate(g, units(name.text.len())?, false)?;
+                    if let Err(e) = retained_name.try_extend_from_slice(name.text.as_bytes()) {
+                        retained_name.into_charged().release_checked()?;
+                        return Err(e);
+                    }
+                    Ok(retained_name)
+                })();
+                let retained_name = match checked_bytes {
+                    Ok(name) => name,
+                    Err(e) => {
+                        bytes.into_charged().release_checked()?;
+                        return Err(e);
+                    }
+                };
+                candidate = Some(ExistingMember {
                     root: self.root_witness(),
                     parent: name.parent,
                     parent_id: self.root.parents[name.parent.index()],
@@ -1389,9 +1419,35 @@ impl Fence<'_, '_> {
                     file: f,
                     name: retained_name,
                     bytes,
-                }))
+                });
+                Ok(())
             },
-        )
+        );
+        if let Err(e) = checked {
+            if let Some(member) = candidate {
+                member.release_checked()?;
+            }
+            return Err(e);
+        }
+        match candidate {
+            Some(member) => {
+                if let Err(e) = self.recheck_existing(&member, g) {
+                    member.release_checked()?;
+                    return Err(e);
+                }
+                Ok(Some(member))
+            }
+            None => {
+                self.live(g)?;
+                self.parent(name.parent, g)?;
+                path_call(self.root.path, name.parent, Some(name.text), g, |p, _| {
+                    prove_absent(p)
+                })?;
+                self.parent(name.parent, g)?;
+                self.live(g)?;
+                Ok(None)
+            }
+        }
     }
     /// Recheck retained original handle and actual current name; never permits
     /// replacement of an independently mutable target or a successor alias.
@@ -1400,12 +1456,13 @@ impl Fence<'_, '_> {
         member: &ExistingMember<'_>,
         g: &mut RequestGrant<'_>,
     ) -> Result<()> {
-        self.live(g)?;
-        if member.root != self.root_witness()
+        if !member.same_ledger(&*g)
+            || member.root != self.root_witness()
             || member.parent_id != self.root.parents[member.parent.index()]
         {
             return Err(denied());
         }
+        self.live(g)?;
         let held = member.file.metadata().map_err(io)?;
         let length = units(member.bytes.len())?;
         if FileId::from(&held) != member.file_id || held.len() != length || held.nlink() != 1 {
@@ -1445,7 +1502,8 @@ impl Fence<'_, '_> {
             }
             let _ = self.parent(member.parent, g)?;
             Ok(())
-        })
+        })?;
+        self.live(g)
     }
     /// Close the sole append handle after independent exact byte comparison.
     /// Retain the read-only member and real same-root file/parent observations;
@@ -1457,7 +1515,7 @@ impl Fence<'_, '_> {
         exact: &[u8],
         g: &mut RequestGrant<'a>,
     ) -> Result<RetiredWal<'a>> {
-        if self.pending.is_some() {
+        if self.pending.is_some() || self.pending_append.is_some() {
             return Err(denied());
         }
         self.check_wal_prefix(&wal, exact, g)?;
@@ -1573,6 +1631,9 @@ impl Fence<'_, '_> {
         g: &mut RequestGrant<'_>,
         stop_after: Option<usize>,
     ) -> Result<AppendProgress> {
+        if self.pending.is_some() || self.pending_append.is_some() {
+            return Err(err(ErrorCode::Busy, OperationPhase::Admission));
+        }
         let n = units(bytes.len())?;
         if n == 0 {
             return Err(invalid());
@@ -1626,6 +1687,7 @@ impl Fence<'_, '_> {
             self.root.poisoned = true;
             return Ok(AppendProgress::Unknown { confirmed_end: end });
         }
+        self.pending_append = Some(binding);
         Ok(AppendProgress::Complete(ConfirmedAppend {
             binding,
             file: wal.origin.file,
@@ -1641,7 +1703,10 @@ impl Fence<'_, '_> {
         append: ConfirmedAppend,
         g: &mut RequestGrant<'_>,
     ) -> Result<AppendBarrier> {
-        if append.binding != self.binding() || append.file != wal.origin.file {
+        if append.binding != self.binding()
+            || self.pending_append != Some(append.binding)
+            || append.file != wal.origin.file
+        {
             return Err(denied());
         }
         let result = (|| {
@@ -1651,12 +1716,18 @@ impl Fence<'_, '_> {
                 return Err(unresolved());
             }
             wal.file.sync_all().map_err(io)?;
-            self.check_wal(wal, g)
+            self.check_wal(wal, g)?;
+            self.live(g)?;
+            if wal.file.metadata().map_err(io)?.len() != append.end {
+                return Err(unresolved());
+            }
+            Ok(())
         })();
         if result.is_err() {
             self.root.poisoned = true;
             return Err(unresolved());
         }
+        self.pending_append = None;
         Ok(AppendBarrier {
             binding: append.binding,
             file: append.file,
@@ -1666,6 +1737,7 @@ impl Fence<'_, '_> {
     }
     pub fn check_append_barrier(&self, wal: &ActiveWal<'_>, fact: &AppendBarrier) -> bool {
         self.owns_wal(wal)
+            && self.pending_append.is_none()
             && fact.binding == self.binding()
             && fact.file == wal.origin.file
             && wal.file.metadata().is_ok_and(|m| m.len() == fact.end)
@@ -1958,46 +2030,98 @@ impl Fence<'_, '_> {
         g: &mut RequestGrant<'a>,
     ) -> Result<ReadOutcome<'a>> {
         offset.checked_add(length).ok_or_else(overflow)?;
-        let _ = self.next(g)?;
-        let _ = self.parent(name.parent, g)?;
-        let mut out = ByteBuffer::allocate(g, length, true)?;
+        self.next(g)?;
+        self.parent(name.parent, g)?;
         g.consume_work(length)?;
-        for _ in 0..length {
-            out.try_push(0)?
-        }
-        path_call(self.root.path, name.parent, Some(name.text), g, |p, g| {
-            let (mut f, id) = checked_file(p, false)?;
-            f.seek(SeekFrom::Start(offset)).map_err(io)?;
-            let mut at = 0;
-            while at < out.len() {
-                g.consume_work(1)?;
-                match f.read(&mut out.as_mut_slice()[at..]) {
-                    Ok(0) => {
-                        let m = fs::symlink_metadata(p).map_err(io)?;
-                        if FileId::from(&m) != id || !m.file_type().is_file() || m.nlink() != 1 {
-                            return Err(denied());
-                        }
-                        out.into_charged().release_checked()?;
-                        return Ok(ReadOutcome::ShortEof {
-                            observed: units(at)?,
-                        });
-                    }
-                    Ok(n) => at = at.checked_add(n).ok_or_else(overflow)?,
-                    Err(e) if e.kind() == ErrorKind::Interrupted => {}
-                    Err(e) => return Err(io(e)),
-                }
+        let mut out = ByteBuffer::allocate(g, length, true)?;
+        let read = (|| {
+            for _ in 0..length {
+                out.try_push(0)?;
             }
-            let m = fs::symlink_metadata(p).map_err(io)?;
-            if FileId::from(&m) != id || !m.file_type().is_file() || m.nlink() != 1 {
+            path_call(self.root.path, name.parent, Some(name.text), g, |p, g| {
+                let (mut f, id) = checked_file(p, false)?;
+                let extent = f.metadata().map_err(io)?.len();
+                f.seek(SeekFrom::Start(offset)).map_err(io)?;
+                let mut at = 0usize;
+                while at < out.len() {
+                    g.consume_work(1)?;
+                    match f.read(&mut out.as_mut_slice()[at..]) {
+                        Ok(0) => break,
+                        Ok(n) => at = at.checked_add(n).ok_or_else(overflow)?,
+                        Err(e) if e.kind() == ErrorKind::Interrupted => {}
+                        Err(e) => return Err(io(e)),
+                    }
+                }
+                let (current, current_id) = checked_file(p, false)?;
+                if current_id != id
+                    || current.metadata().map_err(io)?.len() != extent
+                    || f.metadata().map_err(io)?.len() != extent
+                {
+                    return Err(denied());
+                }
+                self.parent(name.parent, g)?;
+                Ok(at)
+            })
+        })();
+        let checked = read.and_then(|n| {
+            self.live(g)?;
+            Ok(n)
+        });
+        match checked {
+            Ok(at) if at == out.len() => Ok(ReadOutcome::Complete(out)),
+            Ok(at) => {
+                out.into_charged().release_checked()?;
+                Ok(ReadOutcome::ShortEof {
+                    observed: units(at)?,
+                })
+            }
+            Err(e) => {
+                out.into_charged().release_checked()?;
+                Err(e)
+            }
+        }
+    }
+    /// Terminal synchronous local read-fence disposition. Owner must already
+    /// have settled all its retained members; this method cannot attest them.
+    /// No pending replacement or append may escape via a successful release.
+    /// A checked unlock and consumed local File are not OS close/durability
+    /// evidence. Any failed close check poisons the exact original root.
+    pub fn release_read_checked(
+        self,
+        expected: RootWitness,
+        g: &mut RequestGrant<'_>,
+    ) -> Result<()> {
+        let result = (|| {
+            if self.root_witness() != expected
+                || self.pending.is_some()
+                || self.pending_append.is_some()
+            {
                 return Err(denied());
             }
-            Ok(ReadOutcome::Complete(out))
-        })
+            self.live(g)?;
+            for role in [Parent::Root, Parent::Manifests, Parent::Data, Parent::Wal] {
+                self.parent(role, g)?;
+            }
+            self.live(g)?;
+            self.anchor.unlock().map_err(io)
+        })();
+        if result.is_err() {
+            self.root.poisoned = true;
+        }
+        result
     }
     pub const fn generation(&self) -> u64 {
         self.generation
     }
 }
+impl Drop for Fence<'_, '_> {
+    fn drop(&mut self) {
+        if self.pending_append.is_some() {
+            self.root.poisoned = true;
+        }
+    }
+}
+
 fn write_all_checked(f: &mut File, bytes: &[u8], g: &mut RequestGrant<'_>) -> Result<()> {
     g.consume_work(units(bytes.len())?)?;
     let mut at = 0;
@@ -2359,5 +2483,162 @@ mod tests {
             .is_err());
         drop(f);
         g.release_checked().unwrap();
+    }
+    #[test]
+    fn existing_member_recheck_refuses_foreign_ledger() {
+        let p = TestPath::new();
+        let owner = ResourceLedger::new(bounds());
+        let foreign = ResourceLedger::new(bounds());
+        let mut g = owner.admit(Estimate::known(bounds())).unwrap();
+        let mut other = foreign.admit(Estimate::known(bounds())).unwrap();
+        let mut root = FixtureRoot::provision(&p.0, scope(), &mut g).unwrap();
+        let mut fence = root.acquire(&mut g).unwrap();
+        let name = Name::immutable(Parent::Data, "original-member").unwrap();
+        fence.create_immutable(name, b"retained", &mut g).unwrap();
+        let member = fence.inspect_existing(name, &mut g).unwrap().unwrap();
+        let before = other.held();
+        assert!(fence.recheck_existing(&member, &mut other).is_err());
+        assert_eq!(other.held(), before);
+        fence.recheck_existing(&member, &mut g).unwrap();
+        member.release_checked().unwrap();
+        drop(fence);
+        other.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);
+        assert_eq!(foreign.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn completed_append_without_barrier_cannot_escape_fence() {
+        let p = TestPath::new();
+        let ledger = ResourceLedger::new(bounds());
+        let mut g = ledger.admit(Estimate::known(bounds())).unwrap();
+        let mut root = FixtureRoot::provision(&p.0, scope(), &mut g).unwrap();
+        let mut fence = root.acquire(&mut g).unwrap();
+        let name = Name::immutable(Parent::Wal, "pending-wal").unwrap();
+        let wal = fence.create_active_wal(name, b"head", &mut g).unwrap();
+        let AppendProgress::Complete(append) = fence.append_wal(&wal, 4, b"tail", &mut g).unwrap()
+        else {
+            panic!("complete append")
+        };
+        assert!(fence.inspect_existing(name, &mut g).is_err());
+        assert!(fence.append_wal(&wal, 8, b"wrong", &mut g).is_err());
+        // Abandon the exact unbarriered completed append. The physical bytes
+        // persist as an uncertain prefix; no new root fence may be acquired.
+        let _abandoned = append;
+        drop(fence);
+        assert_eq!(fs::read(p.0.join("wal/pending-wal")).unwrap(), b"headtail");
+        assert!(root.acquire(&mut g).is_err());
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn terminal_local_read_release_unlocks_exact_original_and_refuses_successor() {
+        let p = TestPath::new();
+        let ledger = ResourceLedger::new(bounds());
+        let mut g = ledger.admit(Estimate::known(bounds())).unwrap();
+        let mut root = FixtureRoot::provision(&p.0, scope(), &mut g).unwrap();
+        let mut fence = root.acquire(&mut g).unwrap();
+        let witness = fence.root_witness();
+        let name = Name::immutable(Parent::Data, "drained-member").unwrap();
+        fence.create_immutable(name, b"exact", &mut g).unwrap();
+        let member = fence.inspect_existing(name, &mut g).unwrap().unwrap();
+        fence.recheck_existing(&member, &mut g).unwrap();
+        member.release_checked().unwrap();
+        let contender = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(p.0.join("lock"))
+            .unwrap();
+        assert!(matches!(
+            contender.try_lock(),
+            Err(TryLockError::WouldBlock)
+        ));
+        fence.release_read_checked(witness, &mut g).unwrap();
+        contender.try_lock().unwrap();
+        contender.unlock().unwrap();
+        let next = root.acquire(&mut g).unwrap();
+        assert!(next.release_read_checked(witness, &mut g).is_err());
+        assert!(root.acquire(&mut g).is_err());
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn terminal_read_release_checks_all_parent_names_and_pending_append() {
+        for mode in 0..3 {
+            let p = TestPath::new();
+            let ledger = ResourceLedger::new(bounds());
+            let mut g = ledger.admit(Estimate::known(bounds())).unwrap();
+            let mut root = FixtureRoot::provision(&p.0, scope(), &mut g).unwrap();
+            let mut fence = root.acquire(&mut g).unwrap();
+            let witness = fence.root_witness();
+            match mode {
+                0 => {
+                    // Exact retained root/lock unchanged, but one different
+                    // parent. No clean release based on root name alone.
+                    fs::rename(p.0.join("data"), p.0.join("old-data")).unwrap();
+                    fs::create_dir(p.0.join("data")).unwrap();
+                }
+                1 => {
+                    let wal = fence
+                        .create_active_wal(
+                            Name::immutable(Parent::Wal, "pending").unwrap(),
+                            b"head",
+                            &mut g,
+                        )
+                        .unwrap();
+                    let AppendProgress::Complete(_append) =
+                        fence.append_wal(&wal, 4, b"tail", &mut g).unwrap()
+                    else {
+                        panic!("completed prefix")
+                    };
+                }
+                _ => {
+                    let _pending = fence
+                        .prepare_replace(
+                            Name::immutable(Parent::Root, "queued").unwrap(),
+                            Slot::B,
+                            b"private",
+                            &mut g,
+                        )
+                        .unwrap();
+                }
+            }
+            assert!(fence.release_read_checked(witness, &mut g).is_err());
+            assert!(root.acquire(&mut g).is_err());
+            g.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[test]
+    fn checked_read_refusals_settle_owned_buffers() {
+        // Fresh exact root for each work limit: no retry of a fenced source.
+        for work in [140, 220, 310, 400, 490, 650, 850, 1200] {
+            for inspect in [false, true] {
+                let p = TestPath::new();
+                let owner_ledger = ResourceLedger::new(bounds());
+                let mut owner = owner_ledger.admit(Estimate::known(bounds())).unwrap();
+                let mut root = FixtureRoot::provision(&p.0, scope(), &mut owner).unwrap();
+                let name = Name::immutable(Parent::Data, "member-quota").unwrap();
+                let mut f = root.acquire(&mut owner).unwrap();
+                f.create_immutable(name, b"retained bytes", &mut owner)
+                    .unwrap();
+                let q = bounds().with(Dimension::WorkUnits, work);
+                let small = ResourceLedger::new(q);
+                let mut g = small.admit(Estimate::known(q)).unwrap();
+                if inspect {
+                    if let Ok(Some(member)) = f.inspect_existing(name, &mut g) {
+                        member.release_checked().unwrap();
+                    }
+                } else if let Ok(ReadOutcome::Complete(bytes)) = f.read_range(name, 0, 14, &mut g) {
+                    bytes.into_charged().release_checked().unwrap();
+                }
+                drop(f);
+                g.release_checked().unwrap();
+                owner.release_checked().unwrap();
+                assert_eq!(small.snapshot().unwrap().held(), Quantities::ZERO);
+                assert_eq!(owner_ledger.snapshot().unwrap().held(), Quantities::ZERO);
+            }
+        }
     }
 }

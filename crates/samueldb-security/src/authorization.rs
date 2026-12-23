@@ -2268,7 +2268,7 @@ pub struct HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a, 's> {
     principal: &'o crate::DurablePrincipal<'h, 'a, 's>,
     slot: samueldb_core::HistoryFixturePolicySlot<'r, 'p, 'a>,
     policy: HistoricalFixturePolicy<'o>,
-    issued: std::sync::atomic::AtomicBool,
+    issued: std::sync::OnceLock<samueldb_resource::AttemptLineage<'a>>,
 }
 #[cfg(feature = "historical-point-policy-fixture")]
 impl<'o, 'r, 'p, 'h, 'a, 's> HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a, 's> {
@@ -2279,6 +2279,7 @@ impl<'o, 'r, 'p, 'h, 'a, 's> HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a,
     ) -> Result<Self> {
         principal.check_historical_fixture_identity(slot.identity(), slot.scope())?;
         slot.validate_current()?;
+        principal.historical_fixture_owner_current()?;
         if u128::from_be_bytes(policy.object) < 2 || policy.first == 0 || policy.first > policy.last
         {
             return Err(denied());
@@ -2287,7 +2288,7 @@ impl<'o, 'r, 'p, 'h, 'a, 's> HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a,
             principal,
             slot,
             policy,
-            issued: std::sync::atomic::AtomicBool::new(false),
+            issued: std::sync::OnceLock::new(),
         })
     }
 
@@ -2299,10 +2300,53 @@ impl<'o, 'r, 'p, 'h, 'a, 's> HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a,
         if !attempt.matches_policy_slot(&self.slot) {
             return Err(denied());
         }
-        self.principal
-            .check_historical_fixture_identity(attempt.identity(), attempt.scope())?;
-        self.slot.validate_current()?;
+        // Do not let a wrong grant/attempt revoke a legitimate slot. Only
+        // after the exact original lineage and immutable principal identity
+        // have qualified can we mirror its observed old-owner revocation.
+        attempt.validate_current(g)?;
+        self.check_original_slot(g.held().get(samueldb_resource::Dimension::WorkUnits) != 0)?;
         attempt.validate_current(g)
+    }
+
+    fn check_original_slot(&self, may_mirror: bool) -> Result<()> {
+        self.slot.validate_current()?;
+        self.principal
+            .check_historical_fixture_identity(self.slot.identity(), self.slot.scope())?;
+        if let Err(error) = self.principal.historical_fixture_owner_current() {
+            if may_mirror {
+                self.slot.revoke()?;
+            }
+            return Err(error);
+        }
+        self.slot.validate_current()
+    }
+
+    /// Optional final local fixture observation after a successful issuance,
+    /// including after the Core attempt object has moved into diagnostic
+    /// preparation. Uses the original stored opaque lineage and moved slot;
+    /// no caller-provided success, source fact or permission is accepted.
+    /// An observed revocation invalidates that same slot before refusal.
+    /// This is not an atomic shared ordinary-policy release gate.
+    pub fn recheck_current_owner(
+        &self,
+        prepared: &samueldb_core::HistoryFixturePrepared<'_, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if !self
+            .issued
+            .get()
+            .is_some_and(|lineage| lineage.matches_grant(g))
+        {
+            return Err(denied());
+        }
+        // A moved, foreign prepared candidate cannot cause invalidation
+        // of the original slot even when paired with its genuine grant.
+        self.slot.recheck_prepared(prepared, g)?;
+        // Charge a current ledger check before allowing an observation to
+        // mutate the slot. Unfunded or fenced grants cannot mirror revocation.
+        g.consume_work(1)?;
+        self.check_original_slot(true)?;
+        self.slot.recheck_prepared(prepared, g)
     }
 
     /// Independent complete history-source, key-use, presence and ordered
@@ -2314,7 +2358,7 @@ impl<'o, 'r, 'p, 'h, 'a, 's> HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a,
         g: &mut RequestGrant<'a>,
     ) -> Result<HistoricalPointFixturePermit<'u, 'o, 'r, 'p, 'h, 'a, 's>> {
         self.current(attempt, g)?;
-        if self.issued.load(std::sync::atomic::Ordering::Acquire) {
+        if self.issued.get().is_some() {
             return Err(denied());
         }
         let p = attempt.point();
@@ -2326,14 +2370,7 @@ impl<'o, 'r, 'p, 'h, 'a, 's> HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a,
         // Exactly one positive permit may be issued for the consumed policy
         // slot. A failed precheck does not consume it. A losing racing
         // issuance never returns another permit for the original lease.
-        self.issued
-            .compare_exchange(
-                false,
-                true,
-                std::sync::atomic::Ordering::AcqRel,
-                std::sync::atomic::Ordering::Acquire,
-            )
-            .map_err(|_| denied())?;
+        self.issued.set(attempt.lineage()).map_err(|_| denied())?;
         // If a gate/current-owner refusal wins during issuance, conservatively
         // burn this slot's issuance rather than permit a substitute.
         self.current(attempt, g)?;

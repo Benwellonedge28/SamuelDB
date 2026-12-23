@@ -217,7 +217,6 @@ impl<'a> DurablePrincipal<'_, 'a, '_> {
         identity: &samueldb_core::database_id::DurableIdentity<'_, 'a>,
         scope: samueldb_core::context::DurableScope,
     ) -> Result<()> {
-        self.policy.current()?;
         if !self.identity.same_instance(identity.instance())
             || self.provider != identity.provider()
             || self.generation != identity.generation()
@@ -227,5 +226,11 @@ impl<'a> DurablePrincipal<'_, 'a, '_> {
             return Err(denied());
         }
         Ok(())
+    }
+    /// Separate mutable current-owner status from immutable identity. The
+    /// historical fixture gate can mirror an observed exact-owner refusal
+    /// only after it independently verifies original registration/lineage.
+    pub(crate) fn historical_fixture_owner_current(&self) -> Result<()> {
+        self.policy.current()
     }
 }

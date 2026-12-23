@@ -3415,6 +3415,34 @@ mod durable_tests {
             assert!(attempt.validate_current(&owned).is_err());
             reg.settle(owned).unwrap();
         }
+        // The diagnostic gate tracks separately enrolled provider accounting,
+        // but this synthetic Core test does not claim Native FD closure.
+        {
+            let (reg, mut owned) = db
+                .historical_fixture_registration(point, grant(&ledger))
+                .unwrap();
+            let (policy, source) = reg.slots().unwrap();
+            let attempt = reg.attempt(&owned).unwrap();
+            let (provider, charge) = source.begin_provider_work(&attempt, &mut owned).unwrap();
+            assert!(source.begin_provider_work(&attempt, &mut owned).is_err());
+            let local = source.begin_local_work(&attempt, &owned).unwrap();
+            local.finish_local(&mut owned).unwrap();
+            let mut candidate = owned.try_retained_vector::<u8>(1).unwrap();
+            candidate.try_push(7).unwrap();
+            let prepared = attempt.prepare_diagnostic(candidate, &owned).unwrap();
+            source.recheck_prepared(&prepared, &owned).unwrap();
+            policy.recheck_prepared(&prepared, &owned).unwrap();
+            // Resource-only diagnostic settlement; concrete Native proof is
+            // separately required in the composed provider fixture.
+            provider
+                .finish_local(charge.finish_local().unwrap(), &mut owned)
+                .unwrap();
+            assert_eq!(
+                prepared.finish(&mut owned).unwrap(),
+                HistoryFixtureDisposition::TransferredDiagnostic
+            );
+            reg.settle(owned).unwrap();
+        }
         // Same raw point labels on two original DB instances are not the same
         // counted fixture registration.
         {
@@ -3438,6 +3466,19 @@ mod durable_tests {
                 .is_err());
             assert!(source.begin_local_work(&attempt, &foreign_owned).is_err());
             assert!(foreign_source.begin_local_work(&attempt, &owned).is_err());
+            // Foreign slot cannot bless another original staged candidate.
+            let mut owned = owned;
+            let mut candidate = owned.try_retained_vector::<u8>(1).unwrap();
+            candidate.try_push(9).unwrap();
+            let prepared = attempt.prepare_diagnostic(candidate, &owned).unwrap();
+            assert!(foreign_source.recheck_prepared(&prepared, &owned).is_err());
+            assert!(foreign_policy.recheck_prepared(&prepared, &owned).is_err());
+            assert!(source.recheck_prepared(&prepared, &foreign_owned).is_err());
+            source.recheck_prepared(&prepared, &owned).unwrap();
+            assert_eq!(
+                prepared.finish(&mut owned).unwrap(),
+                HistoryFixtureDisposition::TransferredDiagnostic
+            );
             reg.settle(owned).unwrap();
             foreign_reg.settle(foreign_owned).unwrap();
         }

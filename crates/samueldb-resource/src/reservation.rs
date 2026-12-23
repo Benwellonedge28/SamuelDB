@@ -805,3 +805,144 @@ impl Drop for DurableEvidenceHold<'_> {
         }
     }
 }
+
+// Selected diagnostic only. Exact Resource obligation settlement does not
+// attest OS descriptor closure, physical source drain, or production authority.
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+#[must_use]
+pub struct DiagnosticDrainCharge<'a> {
+    grant: Option<RequestGrant<'a>>,
+}
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+pub struct DiagnosticDrainExpectation<'a> {
+    ledger: &'a ResourceLedger,
+    id: u64,
+}
+/// Move-only exact accounting result, not a provider drain proof.
+/// ```compile_fail
+/// fn forge<'a>() -> samueldb_resource::DiagnosticDrainSettled<'a> {
+///     samueldb_resource::DiagnosticDrainSettled { ledger: todo!(), id: 1 }
+/// }
+/// ```
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+#[must_use]
+pub struct DiagnosticDrainSettled<'a> {
+    ledger: &'a ResourceLedger,
+    id: u64,
+}
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+impl<'a> RequestGrant<'a> {
+    /// Split one actual retained diagnostic accounting obligation from the
+    /// original attempt lineage. No physical or source ownership is minted.
+    pub fn diagnostic_drain_charge(
+        &mut self,
+    ) -> Result<(DiagnosticDrainCharge<'a>, DiagnosticDrainExpectation<'a>)> {
+        if self.attempt_root.is_none() {
+            return Err(samueldb_error::G1vError::refusal(
+                samueldb_error::ErrorCode::Denied,
+                samueldb_error::OperationPhase::Scope,
+            ));
+        }
+        let retained = u64::try_from(core::mem::size_of::<DiagnosticDrainCharge<'a>>())
+            .map_err(|_| overflow())?;
+        let grant = self.split(Quantities::ZERO.with(Dimension::RetainedBytes, retained))?;
+        let expectation = DiagnosticDrainExpectation {
+            ledger: grant.ledger,
+            id: grant.id,
+        };
+        Ok((DiagnosticDrainCharge { grant: Some(grant) }, expectation))
+    }
+}
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+impl<'a> DiagnosticDrainCharge<'a> {
+    /// Same exact original attempt lineage, not a charge-completion proof.
+    pub fn matches_attempt(&self, grant: &RequestGrant<'a>) -> bool {
+        self.grant.as_ref().is_some_and(|owner| {
+            core::ptr::eq(owner.ledger, grant.ledger)
+                && owner.attempt_root.is_some()
+                && owner.attempt_root == grant.attempt_root
+        })
+    }
+
+    /// Trusted fixture owner calls only after its own checked local cleanup.
+    /// This observes Resource accounting only, even if invoked directly by
+    /// an untrusted caller. It cannot attest physical provider drain.
+    pub fn finish_local(mut self) -> Result<DiagnosticDrainSettled<'a>> {
+        let mut grant = self.grant.take().ok_or_else(crate::unavailable)?;
+        if grant.consume_work(0).is_err() {
+            grant.retain_unresolved();
+            return Err(crate::unavailable());
+        }
+        let result = DiagnosticDrainSettled {
+            ledger: grant.ledger,
+            id: grant.id,
+        };
+        grant.release_checked()?;
+        Ok(result)
+    }
+}
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+impl Drop for DiagnosticDrainCharge<'_> {
+    fn drop(&mut self) {
+        if let Some(grant) = &mut self.grant {
+            grant.retain_unresolved();
+        }
+    }
+}
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+impl<'a> DiagnosticDrainExpectation<'a> {
+    pub fn matches(&self, settled: &DiagnosticDrainSettled<'a>) -> bool {
+        core::ptr::eq(self.ledger, settled.ledger) && self.id == settled.id
+    }
+}
+
+#[cfg(all(test, feature = "historical-diagnostic-drain-fixture"))]
+mod diagnostic_drain_tests {
+    use super::*;
+    use crate::Estimate;
+    #[test]
+    fn exact_charge_settlement_is_not_sibling_or_prior_marker() {
+        let bound = Quantities::ZERO.with(Dimension::RetainedBytes, 4096);
+        let ledger = ResourceLedger::new(bound);
+        let foreign = ResourceLedger::new(bound);
+        let mut parent = ledger.admit(Estimate::known(bound)).unwrap();
+        let mut other_parent = foreign.admit(Estimate::known(bound)).unwrap();
+        assert!(parent.diagnostic_drain_charge().is_err());
+        let (mut root, _) = parent.split_attempt(bound).unwrap();
+        let (mut other_root, _) = other_parent.split_attempt(bound).unwrap();
+        let (prior, prior_expected) = root.diagnostic_drain_charge().unwrap();
+        let prior_marker = prior.finish_local().unwrap();
+        assert!(prior_expected.matches(&prior_marker));
+        let (charge, expected) = root.diagnostic_drain_charge().unwrap();
+        let (sibling, sibling_expected) = root.diagnostic_drain_charge().unwrap();
+        let (foreign_charge, foreign_expected) = other_root.diagnostic_drain_charge().unwrap();
+        assert!(charge.matches_attempt(&root));
+        assert!(!charge.matches_attempt(&other_root));
+        let sibling_marker = sibling.finish_local().unwrap();
+        let foreign_marker = foreign_charge.finish_local().unwrap();
+        assert!(!expected.matches(&prior_marker));
+        assert!(!expected.matches(&sibling_marker));
+        assert!(!expected.matches(&foreign_marker));
+        assert!(sibling_expected.matches(&sibling_marker));
+        assert!(foreign_expected.matches(&foreign_marker));
+        assert!(expected.matches(&charge.finish_local().unwrap()));
+        root.release_checked().unwrap();
+        other_root.release_checked().unwrap();
+        parent.release_checked().unwrap();
+        other_parent.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        assert_eq!(foreign.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn lost_diagnostic_charge_fences_without_settlement() {
+        let bound = Quantities::ZERO.with(Dimension::RetainedBytes, 4096);
+        let ledger = ResourceLedger::new(bound);
+        let mut parent = ledger.admit(Estimate::known(bound)).unwrap();
+        let (mut root, _) = parent.split_attempt(bound).unwrap();
+        let (charge, _) = root.diagnostic_drain_charge().unwrap();
+        drop(charge);
+        assert!(ledger.snapshot().is_err());
+        assert!(root.diagnostic_drain_charge().is_err());
+        root.retain_unresolved();
+    }
+}
