@@ -1,4 +1,9 @@
 //! G1-V-Q0 exact reference query; default-off and no provider or Core dependency.
+//! The selected historical comparison fixture never exports an ordinary
+//! result or an arbitrary caller-constructible answer.
+//! ```compile_fail
+//! use samueldb_query::PendingComparisonAnswer;
+//! ```
 #![forbid(unsafe_code)]
 #[cfg(feature = "q0-reference")]
 mod cancellation;
@@ -420,3 +425,10 @@ compile_error!("Choose isolated mode3 point projection, not G1-V");
 #[cfg(all(test, feature = "history-point-projection-fixture"))]
 #[path = "execution/historical.rs"]
 mod historical_point_projection;
+
+/// Selected local live point candidate is not publicly importable.
+/// ```compile_fail
+/// use samueldb_query::PendingLiveProjection;
+/// ```
+#[cfg(feature = "history-point-live-output-fixture")]
+const _: () = ();

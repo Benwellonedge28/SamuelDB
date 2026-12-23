@@ -109,3 +109,6 @@ compile_error!("select exactly one private Registry cell");
 #[cfg(feature = "reg0-observation")]
 #[allow(dead_code)]
 mod discovery;
+
+#[cfg(feature = "relocation-fixture")]
+pub use registry::relocation;

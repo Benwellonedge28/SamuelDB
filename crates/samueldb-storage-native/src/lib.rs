@@ -82,12 +82,15 @@ pub use io::ProcessCrashFixtureCut;
 pub use io::{NativeInstance, NativeObservation, NativePort};
 #[cfg(feature = "d1c-id1")]
 pub use manifest::{verify_manifest, ManifestView, ObjectDescriptor, SealedDescriptor};
-#[cfg(feature = "historical-diagnostic-drain-fixture")]
-pub use recovery::NativeRetainedRead;
 #[cfg(feature = "d1c-id1")]
 pub use recovery::{
     scan_physical, NativeReadDrainIdentity, NativeReadDrained, PhysicalScan, ReopenInspection,
     StagedInput, StagedRotation,
+};
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+pub use recovery::{
+    NativeDetachedB1, NativeDetachedB1Layout, NativeReadonlyB1Layout, NativeRetainedDetachedB1,
+    NativeRetainedRead, NativeSealedTail, NativeSealedTailExpected,
 };
 #[cfg(feature = "d1c-process-crash-verify")]
 pub use recovery::{ReadOnlyGenesisCapture, ReadOnlyGenesisInspection};
@@ -106,3 +109,6 @@ compile_error!("Select P1R1 structural framing independently");
 #[cfg(feature = "p1r1-frame0")]
 #[cfg_attr(not(test), allow(dead_code))]
 mod protected_frame;
+
+#[cfg(feature = "relocation-authority-fixture")]
+pub use io::{NativeAuthorityFence, NativeAuthorityPort};

@@ -4,11 +4,12 @@ use crate::ByteBuffer;
 use samueldb_error::{ErrorCode, G1vError, OperationPhase, Result};
 use samueldb_resource::{AttemptLineage, ChargedBuffer, RequestGrant};
 use std::{
+    cell::OnceCell,
     fs::{self, DirBuilder, File, Metadata, OpenOptions, TryLockError},
     io::{ErrorKind, Read, Seek, SeekFrom, Write},
     os::unix::{
         ffi::OsStrExt,
-        fs::{DirBuilderExt, FileExt, MetadataExt, OpenOptionsExt},
+        fs::{DirBuilderExt, FileExt, MetadataExt, OpenOptionsExt, PermissionsExt},
     },
     path::Path,
     sync::atomic::{AtomicBool, Ordering},
@@ -2203,6 +2204,7 @@ pub struct LocalRestoreStage<'s, 'r, 'p, 'a> {
     expected_members: u64,
     members: ChargedBuffer<'a, Vec<StagedRestoreMember<'s>>>,
     failed: AtomicBool,
+    marker: OnceCell<StagedRestoreMarker<'a>>,
 }
 struct StagedRestoreMember<'s> {
     file: File,
@@ -2210,7 +2212,18 @@ struct StagedRestoreMember<'s> {
     expected: &'s [u8],
 }
 
-fn stage_ancestors(path: &Path, source: FileId, g: &mut RequestGrant<'_>) -> Result<FileId> {
+struct StagedRestoreMarker<'a> {
+    file: File,
+    id: FileId,
+    bytes: ByteBuffer<'a>,
+}
+const CANDIDATE_PENDING: &str = "candidate-pending";
+const CANDIDATE_MARKER: &str = "candidate-ready";
+fn checked_ancestors(
+    path: &Path,
+    excluded: Option<FileId>,
+    g: &mut RequestGrant<'_>,
+) -> Result<FileId> {
     if !path.is_absolute()
         || path.components().any(|c| {
             matches!(
@@ -2227,7 +2240,7 @@ fn stage_ancestors(path: &Path, source: FileId, g: &mut RequestGrant<'_>) -> Res
         g.consume_work(units(ancestor.as_os_str().as_bytes().len())?)?;
         let meta = fs::symlink_metadata(ancestor).map_err(io)?;
         let id = FileId::from(&meta);
-        if !meta.file_type().is_dir() || id == source {
+        if !meta.file_type().is_dir() || excluded == Some(id) {
             return Err(denied());
         }
         if first.is_none() {
@@ -2235,6 +2248,10 @@ fn stage_ancestors(path: &Path, source: FileId, g: &mut RequestGrant<'_>) -> Res
         }
     }
     first.ok_or_else(denied)
+}
+
+fn stage_ancestors(path: &Path, source: FileId, g: &mut RequestGrant<'_>) -> Result<FileId> {
+    checked_ancestors(path, Some(source), g)
 }
 
 fn stage_name(index: u64) -> [u8; 27] {
@@ -2315,6 +2332,7 @@ impl<'r, 'p> Fence<'r, 'p> {
                 expected_members,
                 members,
                 failed: AtomicBool::new(false),
+                marker: OnceCell::new(),
             }),
             Err(e) => {
                 members.release_checked()?;
@@ -2353,20 +2371,30 @@ impl<'s, 'r, 'p, 'a> LocalRestoreStage<'s, 'r, 'p, 'a> {
     ) -> Result<()> {
         let name = stage_name(index);
         let text = std::str::from_utf8(&name).map_err(|_| invalid())?;
-        let n = units(member.expected.len())?;
+        self.check_named_bytes(text, &member.file, member.id, member.expected, g)
+    }
+    fn check_named_bytes(
+        &self,
+        text: &str,
+        original: &File,
+        expected_id: FileId,
+        expected: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        let n = units(expected.len())?;
         g.consume_work(n)?;
         path_call(self.path, Parent::Root, Some(text), g, |path, g| {
             let (current, id) = checked_file(path, false)?;
-            if id != member.id
-                || FileId::from(&member.file.metadata().map_err(io)?) != member.id
-                || member.file.metadata().map_err(io)?.len() != n
+            if id != expected_id
+                || FileId::from(&original.metadata().map_err(io)?) != expected_id
+                || original.metadata().map_err(io)?.len() != n
                 || current.metadata().map_err(io)?.len() != n
             {
                 return Err(denied());
             }
             let mut offset = 0u64;
             let mut scratch = [0u8; 4096];
-            for part in member.expected.chunks(scratch.len()) {
+            for part in expected.chunks(scratch.len()) {
                 g.consume_work(1)?;
                 current
                     .read_exact_at(&mut scratch[..part.len()], offset)
@@ -2379,7 +2407,7 @@ impl<'s, 'r, 'p, 'a> LocalRestoreStage<'s, 'r, 'p, 'a> {
                     .ok_or_else(overflow)?;
             }
             let (again, id) = checked_file(path, false)?;
-            if id != member.id || again.metadata().map_err(io)?.len() != n {
+            if id != expected_id || again.metadata().map_err(io)?.len() != n {
                 return Err(denied());
             }
             Ok(())
@@ -2476,29 +2504,53 @@ impl<'s, 'r, 'p, 'a> LocalRestoreStage<'s, 'r, 'p, 'a> {
     pub fn verify_complete(&mut self, g: &mut RequestGrant<'a>) -> Result<()> {
         self.check_complete(g)
     }
+    fn check_roster(&self, extra: u64, g: &mut RequestGrant<'a>) -> Result<()> {
+        self.recheck(g)?;
+        if units(self.members.as_slice().len())? != self.expected_members {
+            return Err(denied());
+        }
+        let expected = self
+            .expected_members
+            .checked_add(extra)
+            .ok_or_else(overflow)?;
+        let mut count = 0u64;
+        for entry in fs::read_dir(self.path).map_err(io)? {
+            g.consume_work(1)?;
+            entry.map_err(io)?;
+            count = count.checked_add(1).ok_or_else(overflow)?;
+            if count > expected {
+                return Err(denied());
+            }
+        }
+        if count != expected {
+            return Err(denied());
+        }
+        for (index, member) in self.members.as_slice().iter().enumerate() {
+            self.check_member(units(index)?, member, g)?;
+        }
+        self.recheck(g)
+    }
     fn check_complete(&self, g: &mut RequestGrant<'a>) -> Result<()> {
         if !self.lineage.matches_grant(g) {
             return Err(denied());
         }
         let result = (|| {
-            self.recheck(g)?;
-            if units(self.members.as_slice().len())? != self.expected_members {
-                return Err(denied());
-            }
-            let mut count = 0u64;
-            for entry in fs::read_dir(self.path).map_err(io)? {
-                g.consume_work(1)?;
-                entry.map_err(io)?;
-                count = count.checked_add(1).ok_or_else(overflow)?;
-                if count > self.expected_members {
-                    return Err(denied());
-                }
-            }
-            if count != self.expected_members {
-                return Err(denied());
-            }
-            for (index, member) in self.members.as_slice().iter().enumerate() {
-                self.check_member(units(index)?, member, g)?;
+            self.check_roster(u64::from(self.marker.get().is_some()), g)?;
+            path_call(
+                self.path,
+                Parent::Root,
+                Some(CANDIDATE_PENDING),
+                g,
+                |p, _| prove_absent(p),
+            )?;
+            if let Some(marker) = self.marker.get() {
+                self.check_named_bytes(
+                    CANDIDATE_MARKER,
+                    &marker.file,
+                    marker.id,
+                    marker.bytes.as_slice(),
+                    g,
+                )?;
             }
             self.recheck(g)
         })();
@@ -2560,15 +2612,22 @@ impl<'s, 'r, 'p, 'a> LocalRestoreStage<'s, 'r, 'p, 'a> {
             Ok(result) => result,
             Err(mut original) => {
                 original.members.retain_unresolved();
+                if let Some(marker) = original.marker.take() {
+                    let mut data = marker.bytes.into_charged();
+                    data.retain_unresolved();
+                }
                 Err(denied())
             }
         }
     }
     fn release_original(mut self, g: &mut RequestGrant<'a>) -> Result<()> {
         let result = self.verify_complete(g);
+        let marker_settlement = self.marker.take().map_or(Ok(()), |marker| {
+            marker.bytes.into_charged().release_checked()
+        });
         let settlement = self.members.release_checked();
         let unlock = self.directory.unlock().map_err(io);
-        result.and(settlement).and(unlock)
+        result.and(marker_settlement).and(settlement).and(unlock)
     }
 }
 
@@ -2623,6 +2682,170 @@ impl<'a> LocalRestoreReadback<'_, '_, '_, '_, 'a> {
     pub fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
         self.stage.check_complete(g)
     }
+    /// Publish a fixed inert local marker inside this exact fresh stage, only
+    /// while the same complete original readback slices remain borrowed.
+    /// Marker bytes describe a semantic owner candidate, not provider authority.
+    pub fn publish_candidate_marker<'v, 'm>(
+        &'v self,
+        observed: &[&[u8]],
+        marker: &'m [u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<LocalRestoreMarkerObservation<'v, 'm>> {
+        self.publish_marker_inner(
+            observed,
+            marker,
+            g,
+            #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+            None,
+        )
+    }
+    fn publish_marker_inner<'v, 'm>(
+        &'v self,
+        observed: &[&[u8]],
+        marker: &'m [u8],
+        g: &mut RequestGrant<'a>,
+        #[cfg(all(test, feature = "d1c-process-crash-verify"))] interrupt: Option<u8>,
+    ) -> Result<LocalRestoreMarkerObservation<'v, 'm>> {
+        let stage = &*self.stage;
+        let readbacks = self.readbacks.as_ref().ok_or_else(denied)?;
+        if !stage.lineage.matches_grant(g)
+            || stage.marker.get().is_some()
+            || marker.is_empty()
+            || observed.len() != readbacks.as_slice().len()
+            || observed
+                .iter()
+                .zip(readbacks.as_slice())
+                .any(|(expected, actual)| !std::ptr::eq(*expected, actual.as_slice()))
+        {
+            return Err(denied());
+        }
+        let count = units(marker.len())?;
+        g.check_input_bytes(count)?;
+        stage.check_complete(g)?;
+        g.consume_work(count)?;
+        let mut bytes = ByteBuffer::allocate(g, count, false)?;
+        if let Err(e) = bytes.try_extend_from_slice(marker) {
+            bytes.into_charged().release_checked()?;
+            return Err(e);
+        }
+        let mut submitted = false;
+        let published = (|| {
+            // Both names fixed by this owner, never archive or caller paths.
+            path_call(
+                stage.path,
+                Parent::Root,
+                Some(CANDIDATE_MARKER),
+                g,
+                |p, _| prove_absent(p),
+            )?;
+            let (file, id) = path_call(
+                stage.path,
+                Parent::Root,
+                Some(CANDIDATE_PENDING),
+                g,
+                |p, g| {
+                    prove_absent(p)?;
+                    submitted = true;
+                    let mut file = exclusive(p)?;
+                    #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+                    if interrupt == Some(1) {
+                        write_all_checked(&mut file, &bytes.as_slice()[..bytes.len() / 2], g)?;
+                        interrupt_marker_fixture(interrupt, 1);
+                    }
+                    write_all_checked(&mut file, bytes.as_slice(), g)?;
+                    file.sync_all().map_err(io)?;
+                    let id = FileId::from(&file.metadata().map_err(io)?);
+                    Ok((file, id))
+                },
+            )?;
+            stage.directory.sync_all().map_err(io)?;
+            stage.parent.sync_all().map_err(io)?;
+            stage.check_named_bytes(CANDIDATE_PENDING, &file, id, bytes.as_slice(), g)?;
+            stage.check_roster(1, g)?;
+            #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+            interrupt_marker_fixture(interrupt, 2);
+            // A hard link, unlike rename, never replaces the target. Both
+            // names refer to the same already-synced complete file.
+            path_call(
+                stage.path,
+                Parent::Root,
+                Some(CANDIDATE_PENDING),
+                g,
+                |pending, g| {
+                    path_call(
+                        stage.path,
+                        Parent::Root,
+                        Some(CANDIDATE_MARKER),
+                        g,
+                        |ready, g| {
+                            prove_absent(ready)?;
+                            fs::hard_link(pending, ready).map_err(io)?;
+                            #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+                            interrupt_marker_fixture(interrupt, 3);
+                            for p in [pending, ready] {
+                                let meta = fs::symlink_metadata(p).map_err(io)?;
+                                if !meta.file_type().is_file()
+                                    || FileId::from(&meta) != id
+                                    || meta.nlink() != 2
+                                    || meta.len() != count
+                                {
+                                    return Err(denied());
+                                }
+                            }
+                            stage.directory.sync_all().map_err(io)?;
+                            stage.check_roster(2, g)?;
+                            let meta = fs::symlink_metadata(pending).map_err(io)?;
+                            if FileId::from(&meta) != id || meta.nlink() != 2 {
+                                return Err(denied());
+                            }
+                            // Remove only our exact original pending name. No rename
+                            // overwrite or deletion of source/other target members.
+                            fs::remove_file(pending).map_err(io)?;
+                            Ok(())
+                        },
+                    )
+                },
+            )?;
+            #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+            interrupt_marker_fixture(interrupt, 4);
+            file.sync_all().map_err(io)?;
+            stage.directory.sync_all().map_err(io)?;
+            stage.parent.sync_all().map_err(io)?;
+            stage.check_named_bytes(CANDIDATE_MARKER, &file, id, bytes.as_slice(), g)?;
+            // Actual independent readback replaces the temporary input copy.
+            g.consume_work(count)?;
+            file.read_exact_at(bytes.as_mut_slice(), 0).map_err(io)?;
+            if bytes.as_slice() != marker {
+                return Err(denied());
+            }
+            stage.check_named_bytes(CANDIDATE_MARKER, &file, id, bytes.as_slice(), g)?;
+            stage.check_roster(1, g)?;
+            #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+            interrupt_marker_fixture(interrupt, 5);
+            Ok((file, id))
+        })();
+        match published {
+            Ok((file, id)) => {
+                // Single complete original owner observation, not semantic
+                // qualification. Stage postcheck covers whole original roster.
+                if let Err(marker) = stage.marker.set(StagedRestoreMarker { file, id, bytes }) {
+                    marker.bytes.into_charged().release_checked()?;
+                    stage.failed.store(true, Ordering::Release);
+                    return Err(unresolved());
+                }
+                stage.check_complete(g).map_err(|_| unresolved())?;
+                Ok(LocalRestoreMarkerObservation {
+                    original: marker,
+                    bytes: stage.marker.get().ok_or_else(denied)?.bytes.as_slice(),
+                })
+            }
+            Err(e) => {
+                stage.failed.store(true, Ordering::Release);
+                bytes.into_charged().release_checked()?;
+                Err(if submitted { unresolved() } else { e })
+            }
+        }
+    }
     /// Semantic owner must independently validate before this local disposal.
     /// No positive authority, application result or provider-wide drain.
     #[allow(clippy::result_large_err)] // return exact owner without boxing
@@ -2667,6 +2890,43 @@ impl<'a> LocalRestoreReadback<'_, '_, '_, '_, 'a> {
         settle_restore_readbacks(self.readbacks.take().ok_or_else(denied)?)
     }
 }
+/// Actual locally synchronized inert marker observation tied to the exact
+/// original readback borrow. Not a publication authority or writable handle.
+/// It cannot outlive its exact original readback.
+/// ```compile_fail
+/// use samueldb_platform::LocalRestoreReadback;
+/// use samueldb_resource::RequestGrant;
+/// fn early<'v,'s,'r,'p,'a>(readback:LocalRestoreReadback<'v,'s,'r,'p,'a>,g:&mut RequestGrant<'a>) {
+///     let members=[readback.member(0).unwrap()];
+///     let marker=readback.publish_candidate_marker(&members,b"marker",g).unwrap();
+///     readback.finish_checked(g).unwrap();
+///     assert!(!marker.bytes().is_empty());
+/// }
+/// ```
+pub struct LocalRestoreMarkerObservation<'v, 'm> {
+    bytes: &'v [u8],
+    original: &'m [u8],
+}
+impl<'v> LocalRestoreMarkerObservation<'v, '_> {
+    pub fn bytes(&self) -> &[u8] {
+        self.bytes
+    }
+    /// Consume the sole physical observation against its exact originating
+    /// semantic input slice, not an equal-byte independently allocated copy.
+    /// Returned bytes remain diagnostic and borrowed from the actual stage.
+    pub fn into_actual_bytes(self, original: &[u8]) -> Result<&'v [u8]> {
+        if !std::ptr::eq(self.original, original) {
+            return Err(denied());
+        }
+        Ok(self.bytes)
+    }
+}
+#[cfg(all(test, feature = "d1c-process-crash-verify"))]
+fn interrupt_marker_fixture(selected: Option<u8>, boundary: u8) {
+    if selected == Some(boundary) {
+        std::process::exit(75);
+    }
+}
 impl Drop for LocalRestoreReadback<'_, '_, '_, '_, '_> {
     fn drop(&mut self) {
         if self.readbacks.is_some() {
@@ -2674,6 +2934,1662 @@ impl Drop for LocalRestoreReadback<'_, '_, '_, '_, '_> {
         }
     }
 }
+/// Provider-owned fixed bootstrap roles plus safe non-root member names.
+/// Native constructs the exact selected archive roster; no archive path is
+/// interpreted here. Opposite CURRENT and fabricated ancestors are refused.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RestoreLayoutName<'n> {
+    StoreMeta,
+    Current(Slot),
+    Member(Name<'n>),
+}
+impl<'n> RestoreLayoutName<'n> {
+    fn name(self) -> Result<Name<'n>> {
+        match self {
+            Self::StoreMeta => Ok(Name::store_meta()),
+            Self::Current(slot) => Ok(slot.name()),
+            Self::Member(name) if name.parent() != Parent::Root => Ok(name),
+            Self::Member(_) => Err(denied()),
+        }
+    }
+}
+pub struct RestoreLayoutMember<'n> {
+    pub name: RestoreLayoutName<'n>,
+    pub bytes: &'n [u8],
+}
+struct ReadonlyLayoutMember<'a> {
+    file: File,
+    id: FileId,
+    bytes: ByteBuffer<'a>,
+}
+const DETACHED_ARCHIVE_NAME: &str = "archive-b1";
+
+/// Actual fresh closed private archived-byte fixture, distinct from any
+/// database root or writer Fence. Expected immutable source bytes are held
+/// as a borrow; the actual independently reread file bytes are charged.
+/// No existing file/root adoption, semantic archive validity or external
+/// immutable provider qualification is asserted.
+/// A retained archive cannot become a writable database Fence.
+/// ```compile_fail
+/// use samueldb_platform::{DetachedArchiveFixture,Fence};
+/// fn promote<'p,'a>(source:DetachedArchiveFixture<'p,'a>)->Fence<'a,'p>{source.into()}
+/// ```
+/// Target owner borrows the original archive and prevents its early release.
+/// ```compile_fail
+/// use samueldb_platform::{DetachedArchiveFixture,RestoreLayoutMember};
+/// use samueldb_resource::{AttemptLineage,RequestGrant};
+/// use std::path::Path;
+/// fn early<'p,'a>(source:DetachedArchiveFixture<'p,'a>,path:&Path,roster:&[RestoreLayoutMember<'_>],lineage:AttemptLineage<'a>,g:&mut RequestGrant<'a>) {
+///     let target=source.materialize_readonly_layout(path,roster,lineage,g).unwrap();
+///     source.release_checked(g).unwrap();
+///     assert_eq!(target.member_count(),2);
+/// }
+/// ```
+pub struct DetachedArchiveFixture<'p, 'a> {
+    path: &'p Path,
+    expected: &'p [u8],
+    parent: File,
+    parent_id: FileId,
+    root: File,
+    root_id: FileId,
+    anchor: File,
+    anchor_id: FileId,
+    archive: File,
+    archive_id: FileId,
+    bytes: ByteBuffer<'a>,
+    lineage: AttemptLineage<'a>,
+    failed: AtomicBool,
+}
+impl<'p, 'a> DetachedArchiveFixture<'p, 'a> {
+    /// Independently expected bytes enter this exact newly created private
+    /// namespace; the fixed archive file is made read-only after writing,
+    /// synced and re-opened independently under the actual original lock.
+    pub fn provision(
+        path: &'p Path,
+        expected: &'p [u8],
+        lineage: AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Self> {
+        Self::provision_inner(
+            path,
+            expected,
+            lineage,
+            g,
+            #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+            None,
+        )
+    }
+    fn provision_inner(
+        path: &'p Path,
+        expected: &'p [u8],
+        lineage: AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+        #[cfg(all(test, feature = "d1c-process-crash-verify"))] interrupt: Option<u8>,
+    ) -> Result<Self> {
+        if !lineage.matches_grant(g) || expected.is_empty() {
+            return Err(denied());
+        }
+        let count = units(expected.len())?;
+        g.check_input_bytes(count)?;
+        let parent_id = checked_ancestors(path, None, g)?;
+        let parent = check_dir(path.parent().ok_or_else(denied)?, parent_id)?;
+        prove_absent(path)?;
+        let mut bytes = ByteBuffer::allocate(g, count, false)?;
+        let created = (|| {
+            let root = create_layout_dir(path, Parent::Root, g)?;
+            let root_id = FileId::from(&root.metadata().map_err(io)?);
+            if root_id.dev != parent_id.dev {
+                return Err(denied());
+            }
+            let (anchor, anchor_id) = path_call(path, Parent::Root, Some("lock"), g, |p, _| {
+                let file = exclusive(p)?;
+                lock(&file)?;
+                file.sync_all().map_err(io)?;
+                let id = FileId::from(&file.metadata().map_err(io)?);
+                Ok((file, id))
+            })?;
+            #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+            interrupt_detached_archive_fixture(interrupt, 1);
+            let (archive, archive_id) = path_call(
+                path,
+                Parent::Root,
+                Some(DETACHED_ARCHIVE_NAME),
+                g,
+                |p, g| {
+                    prove_absent(p)?;
+                    let mut file = exclusive(p)?;
+                    #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+                    if interrupt == Some(2) {
+                        write_all_checked(&mut file, &expected[..expected.len() / 2], g)?;
+                        interrupt_detached_archive_fixture(interrupt, 2);
+                    }
+                    write_all_checked(&mut file, expected, g)?;
+                    file.set_permissions(fs::Permissions::from_mode(0o400))
+                        .map_err(io)?;
+                    file.sync_all().map_err(io)?;
+                    #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+                    interrupt_detached_archive_fixture(interrupt, 3);
+                    let id = FileId::from(&file.metadata().map_err(io)?);
+                    let (reader, observed) = checked_file(p, false)?;
+                    let meta = reader.metadata().map_err(io)?;
+                    if id != observed || meta.len() != count || meta.mode() & 0o777 != 0o400 {
+                        return Err(denied());
+                    }
+                    drop(file);
+                    Ok((reader, id))
+                },
+            )?;
+            root.sync_all().map_err(io)?;
+            parent.sync_all().map_err(io)?;
+            #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+            interrupt_detached_archive_fixture(interrupt, 4);
+            for _ in 0..count {
+                bytes.try_push(0)?;
+            }
+            g.consume_work(count)?;
+            archive.read_exact_at(bytes.as_mut_slice(), 0).map_err(io)?;
+            if bytes.as_slice() != expected {
+                return Err(denied());
+            }
+            Ok((root, root_id, anchor, anchor_id, archive, archive_id))
+        })();
+        let (root, root_id, anchor, anchor_id, archive, archive_id) = match created {
+            Ok(value) => value,
+            Err(_) => {
+                bytes.into_charged().release_checked()?;
+                return Err(unresolved());
+            }
+        };
+        let fixture = Self {
+            path,
+            expected,
+            parent,
+            parent_id,
+            root,
+            root_id,
+            anchor,
+            anchor_id,
+            archive,
+            archive_id,
+            bytes,
+            lineage,
+            failed: AtomicBool::new(false),
+        };
+        if fixture.recheck(g).is_err() {
+            let _ = fixture.release_checked(g);
+            return Err(unresolved());
+        }
+        Ok(fixture)
+    }
+    fn recheck_namespace(&self, g: &mut RequestGrant<'a>) -> Result<()> {
+        if checked_ancestors(self.path, None, g)? != self.parent_id
+            || FileId::from(&self.parent.metadata().map_err(io)?) != self.parent_id
+            || FileId::from(&self.root.metadata().map_err(io)?) != self.root_id
+            || self.root.metadata().map_err(io)?.mode() & 0o777 != 0o700
+        {
+            return Err(denied());
+        }
+        let current = check_dir(self.path, self.root_id)?;
+        if current.metadata().map_err(io)?.mode() & 0o777 != 0o700 {
+            return Err(denied());
+        }
+        let held = self.anchor.metadata().map_err(io)?;
+        if FileId::from(&held) != self.anchor_id
+            || held.nlink() != 1
+            || held.mode() & 0o777 != 0o600
+        {
+            return Err(denied());
+        }
+        path_call(self.path, Parent::Root, Some("lock"), g, |p, _| {
+            let (anchor, id) = checked_file(p, false)?;
+            if id != self.anchor_id || anchor.metadata().map_err(io)?.mode() & 0o777 != 0o600 {
+                return Err(denied());
+            }
+            Ok(())
+        })?;
+        let mut count = 0u64;
+        for entry in fs::read_dir(self.path).map_err(io)? {
+            g.consume_work(1)?;
+            entry.map_err(io)?;
+            count = count.checked_add(1).ok_or_else(overflow)?;
+            if count > 2 {
+                return Err(denied());
+            }
+        }
+        if count != 2 {
+            return Err(denied());
+        }
+        Ok(())
+    }
+    pub fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
+        if !self.lineage.matches_grant(g) || self.failed.load(Ordering::Acquire) {
+            return Err(denied());
+        }
+        let result = (|| {
+            self.recheck_namespace(g)?;
+            let n = units(self.bytes.len())?;
+            g.consume_work(n)?;
+            if self.bytes.as_slice() != self.expected {
+                return Err(denied());
+            }
+            path_call(
+                self.path,
+                Parent::Root,
+                Some(DETACHED_ARCHIVE_NAME),
+                g,
+                |p, g| {
+                    let (current, id) = checked_file(p, false)?;
+                    let held = self.archive.metadata().map_err(io)?;
+                    let meta = current.metadata().map_err(io)?;
+                    if id != self.archive_id
+                        || FileId::from(&held) != id
+                        || held.nlink() != 1
+                        || held.len() != n
+                        || meta.len() != n
+                        || held.mode() & 0o777 != 0o400
+                        || meta.mode() & 0o777 != 0o400
+                    {
+                        return Err(denied());
+                    }
+                    let mut offset = 0u64;
+                    let mut scratch = [0u8; 4096];
+                    for part in self.bytes.as_slice().chunks(scratch.len()) {
+                        g.consume_work(1)?;
+                        current
+                            .read_exact_at(&mut scratch[..part.len()], offset)
+                            .map_err(io)?;
+                        if &scratch[..part.len()] != part {
+                            return Err(denied());
+                        }
+                        offset = offset
+                            .checked_add(units(part.len())?)
+                            .ok_or_else(overflow)?;
+                    }
+                    let (again, id) = checked_file(p, false)?;
+                    if id != self.archive_id
+                        || again.metadata().map_err(io)?.len() != n
+                        || again.metadata().map_err(io)?.mode() & 0o777 != 0o400
+                    {
+                        return Err(denied());
+                    }
+                    Ok(())
+                },
+            )?;
+            self.recheck_namespace(g)
+        })();
+        if result.is_err() {
+            self.failed.store(true, Ordering::Release);
+        }
+        result
+    }
+    pub fn bytes(&self, g: &mut RequestGrant<'a>) -> Result<&[u8]> {
+        self.recheck(g)?;
+        Ok(self.bytes.as_slice())
+    }
+    fn owns_slice(&self, input: &[u8]) -> bool {
+        if input.is_empty() {
+            return false;
+        }
+        let source = self.bytes.as_slice();
+        let Some(start) = (input.as_ptr() as usize).checked_sub(source.as_ptr() as usize) else {
+            return false;
+        };
+        let Some(end) = start.checked_add(input.len()) else {
+            return false;
+        };
+        source
+            .get(start..end)
+            .is_some_and(|actual| std::ptr::eq(actual, input))
+    }
+    /// No target member may originate from detached equal-byte backing. Native
+    /// still owns canonical physical roles, exact order and semantic validity.
+    pub fn materialize_readonly_layout<'s>(
+        &'s self,
+        path: &'s Path,
+        roster: &'s [RestoreLayoutMember<'s>],
+        lineage: AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<ReadonlyRestoreLayout<'s, 's, 'p, 'a>> {
+        if !self.lineage.matches_grant(g) || !lineage.matches_grant(g) {
+            return Err(denied());
+        }
+        for entry in roster {
+            g.consume_work(1)?;
+            if !self.owns_slice(entry.bytes) {
+                return Err(denied());
+            }
+        }
+        ReadonlyLayoutSource::Archive(self).materialize(
+            path,
+            roster,
+            lineage,
+            g,
+            #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+            None,
+        )
+    }
+    #[allow(clippy::result_large_err)]
+    pub fn try_release_checked(
+        self,
+        g: &mut RequestGrant<'a>,
+    ) -> core::result::Result<Result<()>, Self> {
+        if !self.lineage.matches_grant(g) {
+            return Err(self);
+        }
+        let verified = self.recheck(g);
+        drop(self.archive);
+        let settlement = self.bytes.into_charged().release_checked();
+        let unlock = self.anchor.unlock().map_err(io);
+        Ok(verified.and(settlement).and(unlock))
+    }
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        match self.try_release_checked(g) {
+            Ok(result) => result,
+            Err(original) => {
+                let mut bytes = original.bytes.into_charged();
+                bytes.retain_unresolved();
+                Err(denied())
+            }
+        }
+    }
+}
+#[cfg(all(test, feature = "d1c-process-crash-verify"))]
+fn interrupt_detached_archive_fixture(selected: Option<u8>, step: u8) {
+    if selected == Some(step) {
+        std::process::exit(77);
+    }
+}
+enum ReadonlyLayoutSource<'s, 'r, 'p, 'a> {
+    Fence {
+        source: &'s Fence<'r, 'p>,
+        witness: RootWitness,
+    },
+    Archive(&'s DetachedArchiveFixture<'p, 'a>),
+}
+impl<'a> ReadonlyLayoutSource<'_, '_, '_, 'a> {
+    fn path(&self) -> &Path {
+        match self {
+            Self::Fence { source, .. } => source.root.path,
+            Self::Archive(source) => source.path,
+        }
+    }
+    fn origin(&self) -> FileId {
+        match self {
+            Self::Fence { source, .. } => source.root.parents[0],
+            Self::Archive(source) => source.root_id,
+        }
+    }
+    fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
+        match self {
+            Self::Fence { source, witness } => source.recheck_read_retained(*witness, g),
+            Self::Archive(source) => source.recheck(g),
+        }
+    }
+}
+struct ReadonlyLayoutNamespace<'s, 'r, 'p, 'a> {
+    source: ReadonlyLayoutSource<'s, 'r, 'p, 'a>,
+    source_parent: File,
+    source_parent_id: FileId,
+    path: &'s Path,
+    containing: File,
+    containing_id: FileId,
+    dirs: [File; 4],
+    ids: [FileId; 4],
+    anchor: File,
+    anchor_id: FileId,
+}
+impl<'a> ReadonlyLayoutNamespace<'_, '_, '_, 'a> {
+    fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
+        self.source.recheck(g)?;
+        let origin = self.source.origin();
+        if stage_ancestors(self.source.path(), origin, g)? != self.source_parent_id
+            || FileId::from(&self.source_parent.metadata().map_err(io)?) != self.source_parent_id
+            || stage_ancestors(self.path, origin, g)? != self.containing_id
+            || FileId::from(&self.containing.metadata().map_err(io)?) != self.containing_id
+        {
+            return Err(denied());
+        }
+        for role in [Parent::Root, Parent::Manifests, Parent::Data, Parent::Wal] {
+            let i = role.index();
+            let meta = self.dirs[i].metadata().map_err(io)?;
+            if FileId::from(&meta) != self.ids[i] || meta.mode() & 0o777 != 0o700 {
+                return Err(denied());
+            }
+            path_call(self.path, role, None, g, |p, _| {
+                let current = check_dir(p, self.ids[i])?;
+                if current.metadata().map_err(io)?.mode() & 0o777 != 0o700 {
+                    return Err(denied());
+                }
+                Ok(())
+            })?;
+        }
+        let held = self.anchor.metadata().map_err(io)?;
+        if FileId::from(&held) != self.anchor_id
+            || held.nlink() != 1
+            || held.mode() & 0o777 != 0o600
+        {
+            return Err(denied());
+        }
+        path_call(self.path, Parent::Root, Some("lock"), g, |p, _| {
+            let (current, id) = checked_file(p, false)?;
+            if id != self.anchor_id || current.metadata().map_err(io)?.mode() & 0o777 != 0o600 {
+                return Err(denied());
+            }
+            Ok(())
+        })
+    }
+    fn member_checked(
+        &self,
+        name: Name<'_>,
+        record: &ReadonlyLayoutMember<'_>,
+        g: &mut RequestGrant<'_>,
+    ) -> Result<()> {
+        let expected = record.bytes.as_slice();
+        let length = units(expected.len())?;
+        g.consume_work(length)?;
+        path_call(self.path, name.parent(), Some(name.as_str()), g, |p, g| {
+            let (current, id) = checked_file(p, false)?;
+            let held = record.file.metadata().map_err(io)?;
+            let current_meta = current.metadata().map_err(io)?;
+            if id != record.id
+                || FileId::from(&held) != record.id
+                || held.nlink() != 1
+                || held.len() != length
+                || current_meta.len() != length
+                || held.mode() & 0o777 != 0o600
+                || current_meta.mode() & 0o777 != 0o600
+            {
+                return Err(denied());
+            }
+            let mut offset = 0u64;
+            let mut scratch = [0u8; 4096];
+            for part in expected.chunks(scratch.len()) {
+                g.consume_work(1)?;
+                current
+                    .read_exact_at(&mut scratch[..part.len()], offset)
+                    .map_err(io)?;
+                if &scratch[..part.len()] != part {
+                    return Err(denied());
+                }
+                offset = offset
+                    .checked_add(units(part.len())?)
+                    .ok_or_else(overflow)?;
+            }
+            let (again, id) = checked_file(p, false)?;
+            if id != record.id || again.metadata().map_err(io)?.len() != length {
+                return Err(denied());
+            }
+            Ok(())
+        })
+    }
+}
+fn create_layout_dir(path: &Path, role: Parent, g: &mut RequestGrant<'_>) -> Result<File> {
+    path_call(path, role, None, g, |p, _| {
+        let mut builder = DirBuilder::new();
+        builder.mode(0o700);
+        builder.create(p).map_err(io)?;
+        let meta = fs::symlink_metadata(p).map_err(io)?;
+        if meta.mode() & 0o777 != 0o700 {
+            return Err(denied());
+        }
+        let dir = check_dir(p, FileId::from(&meta))?;
+        dir.sync_all().map_err(io)?;
+        Ok(dir)
+    })
+}
+/// Actual fresh selected-only read-only inspection namespace. The exact
+/// source fence and original input roster are borrowed for all observations.
+/// Does not expose any FixtureRoot, Fence, ActiveWal, write/open or promotion.
+/// The original source fence cannot be released while target is borrowed.
+/// ```compile_fail
+/// use samueldb_platform::{Fence, RestoreLayoutMember};
+/// use samueldb_resource::{AttemptLineage, RequestGrant};
+/// use std::path::Path;
+/// fn early<'s,'r,'p,'a>(source:Fence<'r,'p>,path:&'s Path,roster:&'s[RestoreLayoutMember<'s>],lineage:AttemptLineage<'a>,g:&mut RequestGrant<'a>) {
+///     let target=source.materialize_readonly_layout(path,roster,lineage,g).unwrap();
+///     let witness=source.root_witness();
+///     source.release_read_checked(witness,g).unwrap();
+///     assert_eq!(target.member_count(),2);
+/// }
+/// ```
+/// An inspection target cannot convert to an ordinary writer Fence.
+/// ```compile_fail
+/// use samueldb_platform::{Fence,ReadonlyRestoreLayout};
+/// fn promote<'s,'r,'p,'a>(target:ReadonlyRestoreLayout<'s,'r,'p,'a>)->Fence<'r,'p> {
+///     target.into()
+/// }
+/// ```
+pub struct ReadonlyRestoreLayout<'s, 'r, 'p, 'a> {
+    namespace: ReadonlyLayoutNamespace<'s, 'r, 'p, 'a>,
+    roster: &'s [RestoreLayoutMember<'s>],
+    counts: [u64; 4],
+    member_count: u64,
+    members: ChargedBuffer<'a, Vec<ReadonlyLayoutMember<'a>>>,
+    lineage: AttemptLineage<'a>,
+    failed: AtomicBool,
+}
+fn settle_layout_members(
+    mut members: ChargedBuffer<'_, Vec<ReadonlyLayoutMember<'_>>>,
+) -> Result<()> {
+    let mut result = Ok(());
+    while let Some(record) = members.swap_remove_owned(0) {
+        drop(record.file);
+        result = result.and(record.bytes.into_charged().release_checked());
+    }
+    result.and(members.release_checked())
+}
+impl<'r, 'p> Fence<'r, 'p> {
+    /// Materialize an exact provider-named selected roster in one disjoint
+    /// new private namespace, independently reread every member, retain the
+    /// original source and fresh target locks. No ordinary writable open.
+    pub fn materialize_readonly_layout<'s, 'a>(
+        &'s self,
+        path: &'s Path,
+        roster: &'s [RestoreLayoutMember<'s>],
+        lineage: AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<ReadonlyRestoreLayout<'s, 'r, 'p, 'a>> {
+        self.materialize_readonly_layout_inner(
+            path,
+            roster,
+            lineage,
+            g,
+            #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+            None,
+        )
+    }
+    fn materialize_readonly_layout_inner<'s, 'a>(
+        &'s self,
+        path: &'s Path,
+        roster: &'s [RestoreLayoutMember<'s>],
+        lineage: AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+        #[cfg(all(test, feature = "d1c-process-crash-verify"))] interrupt: Option<u8>,
+    ) -> Result<ReadonlyRestoreLayout<'s, 'r, 'p, 'a>> {
+        ReadonlyLayoutSource::Fence {
+            source: self,
+            witness: self.root_witness(),
+        }
+        .materialize(
+            path,
+            roster,
+            lineage,
+            g,
+            #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+            interrupt,
+        )
+    }
+}
+impl<'s, 'r, 'p, 'a> ReadonlyLayoutSource<'s, 'r, 'p, 'a> {
+    fn materialize(
+        self,
+        path: &'s Path,
+        roster: &'s [RestoreLayoutMember<'s>],
+        lineage: AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+        #[cfg(all(test, feature = "d1c-process-crash-verify"))] interrupt: Option<u8>,
+    ) -> Result<ReadonlyRestoreLayout<'s, 'r, 'p, 'a>> {
+        if !lineage.matches_grant(g) {
+            return Err(denied());
+        }
+        self.recheck(g)?;
+        let origin = self.origin();
+        let source_parent_id = stage_ancestors(self.path(), origin, g)?;
+        let source_parent = check_dir(self.path().parent().ok_or_else(denied)?, source_parent_id)?;
+        let containing_id = stage_ancestors(path, origin, g)?;
+        if containing_id.dev != origin.dev {
+            return Err(denied());
+        }
+        let containing = check_dir(path.parent().ok_or_else(denied)?, containing_id)?;
+        prove_absent(path)?;
+        let mut counts = [4u64, 0, 0, 0]; // actual root anchor + three fixed dirs
+        let mut meta = false;
+        let mut current = false;
+        for (index, entry) in roster.iter().enumerate() {
+            let name = entry.name.name()?;
+            g.check_input_bytes(units(entry.bytes.len())?)?;
+            match entry.name {
+                RestoreLayoutName::StoreMeta => {
+                    if meta {
+                        return Err(denied());
+                    }
+                    meta = true;
+                }
+                RestoreLayoutName::Current(_) => {
+                    if current {
+                        return Err(denied());
+                    }
+                    current = true;
+                }
+                RestoreLayoutName::Member(_) => {}
+            }
+            for old in &roster[..index] {
+                g.consume_work(1)?;
+                if old.name.name()? == name {
+                    return Err(denied());
+                }
+            }
+            counts[name.parent().index()] = counts[name.parent().index()]
+                .checked_add(1)
+                .ok_or_else(overflow)?;
+        }
+        if !meta || !current {
+            return Err(denied());
+        }
+        let member_count = units(roster.len())?;
+        let mut members = g.try_retained_vector(member_count)?;
+        let initialized = (|| {
+            let root = create_layout_dir(path, Parent::Root, g)?;
+            let (anchor, anchor_id) = path_call(path, Parent::Root, Some("lock"), g, |p, _| {
+                let file = exclusive(p)?;
+                lock(&file)?;
+                file.sync_all().map_err(io)?;
+                let id = FileId::from(&file.metadata().map_err(io)?);
+                Ok((file, id))
+            })?;
+            let dirs = [
+                root,
+                create_layout_dir(path, Parent::Manifests, g)?,
+                create_layout_dir(path, Parent::Data, g)?,
+                create_layout_dir(path, Parent::Wal, g)?,
+            ];
+            let mut ids = [origin; 4];
+            for (index, dir) in dirs.iter().enumerate() {
+                let id = FileId::from(&dir.metadata().map_err(io)?);
+                if id.dev != origin.dev || id == origin {
+                    return Err(denied());
+                }
+                ids[index] = id;
+            }
+            dirs[0].sync_all().map_err(io)?;
+            containing.sync_all().map_err(io)?;
+            let namespace = ReadonlyLayoutNamespace {
+                source: self,
+                source_parent,
+                source_parent_id,
+                path,
+                containing,
+                containing_id,
+                dirs,
+                ids,
+                anchor,
+                anchor_id,
+            };
+            namespace.recheck(g)?;
+            #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+            interrupt_readonly_layout_fixture(interrupt, 1);
+            for entry in roster {
+                let name = entry.name.name()?;
+                let count = units(entry.bytes.len())?;
+                let mut bytes = ByteBuffer::allocate(g, count, false)?;
+                let written = (|| {
+                    namespace.recheck(g)?;
+                    let (file, id) =
+                        path_call(path, name.parent(), Some(name.as_str()), g, |p, g| {
+                            prove_absent(p)?;
+                            let mut file = exclusive(p)?;
+                            #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+                            if interrupt == Some(2) && entry.name == RestoreLayoutName::StoreMeta {
+                                write_all_checked(
+                                    &mut file,
+                                    &entry.bytes[..entry.bytes.len() / 2],
+                                    g,
+                                )?;
+                                interrupt_readonly_layout_fixture(interrupt, 2);
+                            }
+                            write_all_checked(&mut file, entry.bytes, g)?;
+                            file.sync_all().map_err(io)?;
+                            #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+                            if entry.name == RestoreLayoutName::StoreMeta {
+                                interrupt_readonly_layout_fixture(interrupt, 3);
+                            }
+                            let id = FileId::from(&file.metadata().map_err(io)?);
+                            let (reader, observed) = checked_file(p, false)?;
+                            if observed != id || reader.metadata().map_err(io)?.len() != count {
+                                return Err(denied());
+                            }
+                            // Retain only the independently opened read-only handle.
+                            drop(file);
+                            Ok((reader, id))
+                        })?;
+                    namespace.dirs[name.parent().index()]
+                        .sync_all()
+                        .map_err(io)?;
+                    #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+                    if units(members.as_slice().len())?.checked_add(1) == Some(member_count) {
+                        interrupt_readonly_layout_fixture(interrupt, 4);
+                    }
+                    for _ in 0..count {
+                        bytes.try_push(0)?;
+                    }
+                    g.consume_work(count)?;
+                    file.read_exact_at(bytes.as_mut_slice(), 0).map_err(io)?;
+                    if bytes.as_slice() != entry.bytes {
+                        return Err(denied());
+                    }
+                    namespace.recheck(g)?;
+                    Ok((file, id))
+                })();
+                let (file, id) = match written {
+                    Ok(value) => value,
+                    Err(e) => {
+                        bytes.into_charged().release_checked()?;
+                        return Err(e);
+                    }
+                };
+                let record = ReadonlyLayoutMember { file, id, bytes };
+                if let Err(e) = namespace.member_checked(name, &record, g) {
+                    record.bytes.into_charged().release_checked()?;
+                    return Err(e);
+                }
+                if let Err(record) = members.try_push_owned(record) {
+                    record.bytes.into_charged().release_checked()?;
+                    return Err(overflow());
+                }
+            }
+            namespace.dirs[0].sync_all().map_err(io)?;
+            namespace.containing.sync_all().map_err(io)?;
+            #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+            interrupt_readonly_layout_fixture(interrupt, 5);
+            Ok(namespace)
+        })();
+        let namespace = match initialized {
+            Ok(value) => value,
+            Err(_) => {
+                settle_layout_members(members)?;
+                return Err(unresolved());
+            }
+        };
+        let layout = ReadonlyRestoreLayout {
+            namespace,
+            roster,
+            counts,
+            member_count,
+            members,
+            lineage,
+            failed: AtomicBool::new(false),
+        };
+        if layout.recheck(g).is_err() {
+            let _ = layout.release_checked(g);
+            return Err(unresolved());
+        }
+        Ok(layout)
+    }
+}
+#[cfg(all(test, feature = "d1c-process-crash-verify"))]
+fn interrupt_readonly_layout_fixture(selected: Option<u8>, step: u8) {
+    if selected == Some(step) {
+        std::process::exit(76);
+    }
+}
+impl<'a> ReadonlyRestoreLayout<'_, '_, '_, 'a> {
+    pub fn member_count(&self) -> u64 {
+        self.member_count
+    }
+    pub fn member(&self, index: u64) -> Option<&[u8]> {
+        self.members
+            .as_slice()
+            .get(usize::try_from(index).ok()?)
+            .map(|record| record.bytes.as_slice())
+    }
+    pub fn name(&self, index: u64) -> Option<RestoreLayoutName<'_>> {
+        self.roster
+            .get(usize::try_from(index).ok()?)
+            .map(|entry| entry.name)
+    }
+    /// Independent fresh actual target read, not the retained first copy.
+    /// Owner comparison may retain two distinct charged outputs concurrently.
+    pub fn read_member(&self, index: u64, g: &mut RequestGrant<'a>) -> Result<ByteBuffer<'a>> {
+        if !self.lineage.matches_grant(g) {
+            return Err(denied());
+        }
+        let record = self
+            .members
+            .as_slice()
+            .get(usize::try_from(index).map_err(|_| overflow())?)
+            .ok_or_else(denied)?;
+        let name = self
+            .roster
+            .get(usize::try_from(index).map_err(|_| overflow())?)
+            .ok_or_else(denied)?
+            .name
+            .name()?;
+        self.recheck(g)?;
+        let count = units(record.bytes.len())?;
+        let mut output = ByteBuffer::allocate(g, count, false)?;
+        let result = (|| {
+            for _ in 0..count {
+                output.try_push(0)?;
+            }
+            g.consume_work(count)?;
+            record
+                .file
+                .read_exact_at(output.as_mut_slice(), 0)
+                .map_err(io)?;
+            if output.as_slice() != record.bytes.as_slice() {
+                return Err(denied());
+            }
+            self.namespace.member_checked(name, record, g)?;
+            self.recheck(g)
+        })();
+        if let Err(e) = result {
+            self.failed.store(true, Ordering::Release);
+            output.into_charged().release_checked()?;
+            return Err(e);
+        }
+        Ok(output)
+    }
+    pub fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
+        if !self.lineage.matches_grant(g) || self.failed.load(Ordering::Acquire) {
+            return Err(denied());
+        }
+        let result = (|| {
+            self.namespace.recheck(g)?;
+            if self.members.as_slice().len() != self.roster.len() {
+                return Err(denied());
+            }
+            for role in [Parent::Root, Parent::Manifests, Parent::Data, Parent::Wal] {
+                path_call(self.namespace.path, role, None, g, |p, g| {
+                    let mut count = 0u64;
+                    for item in fs::read_dir(p).map_err(io)? {
+                        g.consume_work(1)?;
+                        item.map_err(io)?;
+                        count = count.checked_add(1).ok_or_else(overflow)?;
+                        if count > self.counts[role.index()] {
+                            return Err(denied());
+                        }
+                    }
+                    if count != self.counts[role.index()] {
+                        return Err(denied());
+                    }
+                    Ok(())
+                })?;
+            }
+            for (entry, record) in self.roster.iter().zip(self.members.as_slice()) {
+                if entry.bytes != record.bytes.as_slice() {
+                    return Err(denied());
+                }
+                self.namespace
+                    .member_checked(entry.name.name()?, record, g)?;
+            }
+            self.namespace.recheck(g)
+        })();
+        if result.is_err() {
+            self.failed.store(true, Ordering::Release);
+        }
+        result
+    }
+    #[allow(clippy::result_large_err)]
+    pub fn try_release_checked(
+        self,
+        g: &mut RequestGrant<'a>,
+    ) -> core::result::Result<Result<()>, Self> {
+        if !self.lineage.matches_grant(g) {
+            return Err(self);
+        }
+        let verified = self.recheck(g);
+        let settlement = settle_layout_members(self.members);
+        let unlock = self.namespace.anchor.unlock().map_err(io);
+        Ok(verified.and(settlement).and(unlock))
+    }
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        match self.try_release_checked(g) {
+            Ok(result) => result,
+            Err(mut original) => {
+                while let Some(record) = original.members.swap_remove_owned(0) {
+                    let mut charged = record.bytes.into_charged();
+                    charged.retain_unresolved();
+                }
+                original.members.retain_unresolved();
+                Err(denied())
+            }
+        }
+    }
+}
+/// Local fixture root identity only. The fixed domain and actual dev/inode
+/// do not provide production identity, durability or rollback protection.
+#[cfg(feature = "relocation-authority-fixture")]
+fn relocation_identity(id: FileId) -> [u8; 32] {
+    let mut bytes = [0; 32];
+    bytes[..16].copy_from_slice(b"SDB-FIXTURE-ROOT");
+    bytes[16..24].copy_from_slice(&id.dev.to_be_bytes());
+    bytes[24..].copy_from_slice(&id.ino.to_be_bytes());
+    bytes
+}
+
+/// Actual pre-provisioned database root identity retained independently of
+/// any writer fence. Does not create a writer, grant or permanent exclusion.
+#[cfg(feature = "relocation-authority-fixture")]
+pub struct AuthorityEndpoint<'p> {
+    path: &'p Path,
+    parent: File,
+    parent_id: FileId,
+    root: File,
+    id: FileId,
+    anchor: FileId,
+    scope: FixtureScope,
+}
+#[cfg(feature = "relocation-authority-fixture")]
+impl AuthorityEndpoint<'_> {
+    pub fn root_identity(&self) -> [u8; 32] {
+        relocation_identity(self.id)
+    }
+    fn matches(&self, witness: RootWitness) -> bool {
+        self.id == witness.root
+            && self.scope.provider == witness.provider
+            && self.scope.qualification_generation == witness.qualification
+    }
+    fn recheck(&self, g: &mut RequestGrant<'_>) -> Result<()> {
+        if checked_ancestors(self.path, None, g)? != self.parent_id
+            || FileId::from(&self.parent.metadata().map_err(io)?) != self.parent_id
+            || FileId::from(&self.root.metadata().map_err(io)?) != self.id
+        {
+            return Err(denied());
+        }
+        check_dir(self.path, self.id)?;
+        path_call(self.path, Parent::Root, Some("lock"), g, |p, _| {
+            let (_, id) = checked_file(p, false)?;
+            if id != self.anchor {
+                return Err(denied());
+            }
+            Ok(())
+        })
+    }
+}
+#[cfg(feature = "relocation-authority-fixture")]
+impl<'p> FixtureRoot<'p> {
+    pub fn authority_endpoint(&self, g: &mut RequestGrant<'_>) -> Result<AuthorityEndpoint<'p>> {
+        if self.poisoned {
+            return Err(unresolved());
+        }
+        let parent_id = checked_ancestors(self.path, None, g)?;
+        let parent = check_dir(self.path.parent().ok_or_else(denied)?, parent_id)?;
+        let root = check_dir(self.path, self.parents[0])?;
+        let endpoint = AuthorityEndpoint {
+            path: self.path,
+            parent,
+            parent_id,
+            root,
+            id: self.parents[0],
+            anchor: self.anchor,
+            scope: self.scope,
+        };
+        endpoint.recheck(g)?;
+        Ok(endpoint)
+    }
+}
+#[cfg(feature = "relocation-authority-fixture")]
+impl<'r, 'p> Fence<'r, 'p> {
+    pub fn relocation_root_identity(&self) -> [u8; 32] {
+        relocation_identity(self.root.parents[0])
+    }
+    pub fn authority_endpoint(&self, g: &mut RequestGrant<'_>) -> Result<AuthorityEndpoint<'p>> {
+        self.live(g)?;
+        self.root.authority_endpoint(g)
+    }
+}
+
+#[cfg(feature = "relocation-authority-fixture")]
+const AUTHORITY_PENDING: &str = "authority-pending";
+#[cfg(feature = "relocation-authority-fixture")]
+const AUTHORITY_RECORD_MAGIC: &[u8; 8] = b"SDBAJL01";
+#[cfg(feature = "relocation-authority-fixture")]
+fn authority_record_name(generation: u64) -> [u8; 30] {
+    let mut name = *b"authority-00000000000000000000";
+    let mut value = generation;
+    for byte in name[10..].iter_mut().rev() {
+        *byte = b'0' + (value % 10) as u8;
+        value /= 10;
+    }
+    name
+}
+#[cfg(feature = "relocation-authority-fixture")]
+fn authority_parse_name(name: &[u8]) -> Result<u64> {
+    if name.len() != 30 || &name[..10] != b"authority-" {
+        return Err(denied());
+    }
+    let mut value = 0u64;
+    for &byte in &name[10..] {
+        if !byte.is_ascii_digit() {
+            return Err(denied());
+        }
+        value = value
+            .checked_mul(10)
+            .and_then(|v| v.checked_add(u64::from(byte - b'0')))
+            .ok_or_else(overflow)?;
+    }
+    Ok(value)
+}
+#[cfg(feature = "relocation-authority-fixture")]
+struct AuthorityRecord<'a> {
+    generation: u64,
+    id: FileId,
+    file: File,
+    payload: ByteBuffer<'a>,
+}
+#[cfg(feature = "relocation-authority-fixture")]
+impl AuthorityRecord<'_> {
+    fn release_checked(self) -> Result<()> {
+        drop(self.file);
+        self.payload.into_charged().release_checked()
+    }
+}
+
+/// Independent third-root immutable local journal. Scope is a closed,
+/// cooperative, single-host mechanics fixture, NOT independently qualified
+/// external authority. No existing path may become a journal by adoption.
+#[cfg(feature = "relocation-authority-fixture")]
+pub struct LocalAuthorityJournal<'p, 'a> {
+    path: &'p Path,
+    parent: File,
+    parent_id: FileId,
+    root: File,
+    root_id: FileId,
+    anchor_id: FileId,
+    source: AuthorityEndpoint<'p>,
+    target: AuthorityEndpoint<'p>,
+    initial_generation: u64,
+    initial_bytes: &'p [u8],
+    initial_id: FileId,
+    initial: AuthorityRecord<'a>,
+    // Remember the exact last observed original record identity. Local
+    // knowledge rejects a replaced/older observation; not durable freshness.
+    last_seen: std::sync::Mutex<(u64, FileId)>,
+}
+#[cfg(feature = "relocation-authority-fixture")]
+impl<'p, 'a> LocalAuthorityJournal<'p, 'a> {
+    pub fn provision(
+        path: &'p Path,
+        source: AuthorityEndpoint<'p>,
+        target: AuthorityEndpoint<'p>,
+        initial_generation: u64,
+        initial_bytes: &'p [u8],
+        lineage: AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Self> {
+        if !lineage.matches_grant(g)
+            || initial_generation == 0
+            || initial_bytes.is_empty()
+            || source.id == target.id
+            || source.scope != target.scope
+        {
+            return Err(denied());
+        }
+        source.recheck(g)?;
+        target.recheck(g)?;
+        checked_ancestors(source.path, Some(target.id), g)?;
+        checked_ancestors(target.path, Some(source.id), g)?;
+        let parent_id = checked_ancestors(path, Some(source.id), g)?;
+        if checked_ancestors(path, Some(target.id), g)? != parent_id {
+            return Err(denied());
+        }
+        let parent = check_dir(path.parent().ok_or_else(denied)?, parent_id)?;
+        g.check_input_bytes(units(initial_bytes.len())?)?;
+        prove_absent(path)?;
+        let root = create_layout_dir(path, Parent::Root, g)?;
+        let root_id = FileId::from(&root.metadata().map_err(io)?);
+        let (anchor, anchor_id) = path_call(path, Parent::Root, Some("lock"), g, |p, _| {
+            let file = exclusive(p)?;
+            lock(&file)?;
+            file.sync_all().map_err(io)?;
+            let id = FileId::from(&file.metadata().map_err(io)?);
+            Ok((file, id))
+        })?;
+        let id = write_authority_record(
+            path,
+            &root,
+            &parent,
+            initial_generation,
+            (&[], None),
+            initial_bytes,
+            g,
+            #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+            None,
+        )?;
+        let initial = read_authority_record(path, initial_generation, (&[], None), g)?;
+        if initial.id != id || initial.payload.as_slice() != initial_bytes {
+            initial.release_checked()?;
+            return Err(unresolved());
+        }
+        let journal = Self {
+            path,
+            parent,
+            parent_id,
+            root,
+            root_id,
+            anchor_id,
+            source,
+            target,
+            initial_generation,
+            initial_bytes,
+            initial_id: id,
+            initial,
+            last_seen: std::sync::Mutex::new((initial_generation, id)),
+        };
+        let record = journal.scan_current(g)?;
+        let valid = record.generation == initial_generation
+            && record.payload.as_slice() == initial_bytes
+            && record.id == id;
+        record.release_checked()?;
+        if !valid {
+            return Err(unresolved());
+        }
+        anchor.unlock().map_err(io)?;
+        Ok(journal)
+    }
+    pub fn source_identity(&self) -> [u8; 32] {
+        self.source.root_identity()
+    }
+    pub fn target_identity(&self) -> [u8; 32] {
+        self.target.root_identity()
+    }
+    fn recheck_namespace(&self, g: &mut RequestGrant<'_>) -> Result<()> {
+        self.source.recheck(g)?;
+        self.target.recheck(g)?;
+        if checked_ancestors(self.source.path, Some(self.root_id), g)? != self.source.parent_id
+            || checked_ancestors(self.target.path, Some(self.root_id), g)? != self.target.parent_id
+            || checked_ancestors(self.path, Some(self.source.id), g)? != self.parent_id
+            || checked_ancestors(self.path, Some(self.target.id), g)? != self.parent_id
+            || FileId::from(&self.parent.metadata().map_err(io)?) != self.parent_id
+            || FileId::from(&self.root.metadata().map_err(io)?) != self.root_id
+        {
+            return Err(denied());
+        }
+        check_dir(self.path, self.root_id)?;
+        path_call(self.path, Parent::Root, Some("lock"), g, |p, _| {
+            let (_, id) = checked_file(p, false)?;
+            if id != self.anchor_id {
+                return Err(denied());
+            }
+            Ok(())
+        })
+    }
+    fn scan_current(&self, g: &mut RequestGrant<'a>) -> Result<AuthorityRecord<'a>> {
+        if !self.initial.payload.same_ledger(g) {
+            return Err(denied());
+        }
+        self.recheck_namespace(g)?;
+        let mut max = self.initial_generation;
+        let mut count = 0u64;
+        for item in fs::read_dir(self.path).map_err(io)? {
+            g.consume_work(1)?;
+            let name = item.map_err(io)?.file_name();
+            if name.as_bytes() == b"lock" {
+                continue;
+            }
+            let generation = authority_parse_name(name.as_bytes())?;
+            if generation < self.initial_generation {
+                return Err(denied());
+            }
+            max = max.max(generation);
+            count = count.checked_add(1).ok_or_else(overflow)?;
+        }
+        if max
+            .checked_sub(self.initial_generation)
+            .and_then(|n| n.checked_add(1))
+            != Some(count)
+        {
+            return Err(denied());
+        }
+        let known = *self.last_seen.lock().map_err(|_| unresolved())?;
+        if max < known.0 {
+            return Err(denied());
+        }
+        let mut previous: Option<AuthorityRecord<'a>> = None;
+        let result = (|| {
+            let mut generation = self.initial_generation;
+            loop {
+                let payload = previous.as_ref().map_or((&[][..], None), |record| {
+                    (record.payload.as_slice(), Some(record.id))
+                });
+                let record = read_authority_record(self.path, generation, payload, g)?;
+                if (generation == self.initial_generation
+                    && (record.id != self.initial_id
+                        || record.payload.as_slice() != self.initial_bytes))
+                    || (generation == known.0 && record.id != known.1)
+                {
+                    record.release_checked()?;
+                    return Err(denied());
+                }
+                if let Some(old) = previous.take() {
+                    if let Err(e) = old.release_checked() {
+                        record.release_checked()?;
+                        return Err(e);
+                    }
+                }
+                previous = Some(record);
+                if generation == max {
+                    break;
+                }
+                generation = generation.checked_add(1).ok_or_else(overflow)?;
+            }
+            self.recheck_namespace(g)
+        })();
+        if let Err(e) = result {
+            if let Some(old) = previous.take() {
+                old.release_checked()?;
+            }
+            return Err(e);
+        }
+        previous.ok_or_else(denied)
+    }
+    /// Acquire the actual process-shared third-root lock and compare the full
+    /// expected current semantic record. A wrong expected record never opens
+    /// a writer. Reacquiring after loss resolves only exact original bytes.
+    pub fn acquire<'v>(
+        &'v self,
+        expected_generation: u64,
+        expected: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<LocalAuthorityGuard<'v, 'p, 'a>> {
+        if !self.initial.payload.same_ledger(g) {
+            return Err(denied());
+        }
+        self.recheck_namespace(g)?;
+        let lock_file = path_call(self.path, Parent::Root, Some("lock"), g, |p, _| {
+            let (file, id) = checked_file(p, true)?;
+            if id != self.anchor_id {
+                return Err(denied());
+            }
+            lock(&file)?;
+            Ok(file)
+        })?;
+        let record = self.scan_current(g)?;
+        if record.generation != expected_generation || record.payload.as_slice() != expected {
+            record.release_checked()?;
+            return Err(denied());
+        }
+        *self.last_seen.lock().map_err(|_| unresolved())? = (record.generation, record.id);
+        Ok(LocalAuthorityGuard {
+            journal: self,
+            lock_file,
+            record,
+            failed: AtomicBool::new(false),
+        })
+    }
+    /// Inert local same-operation resolution: not semantic success, only a
+    /// matching complete current exact record under the original process lock.
+    pub fn resolve<'v>(
+        &'v self,
+        generation: u64,
+        expected: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<LocalAuthorityGuard<'v, 'p, 'a>> {
+        self.acquire(generation, expected, g)
+    }
+    /// Consume only retained local fixture bookkeeping. No writer authority.
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        if !self.initial.payload.same_ledger(g) {
+            let mut bytes = self.initial.payload.into_charged();
+            bytes.retain_unresolved();
+            return Err(denied());
+        }
+        let result = self.recheck_namespace(g);
+        result.and(self.initial.release_checked())
+    }
+}
+
+/// Actual local lock and original observed record retained through effect.
+/// Typed Registry/Security owners must qualify assigned phase/endpoint;
+/// Platform does not infer permitted write direction from opaque bytes.
+#[cfg(feature = "relocation-authority-fixture")]
+pub struct LocalAuthorityGuard<'v, 'p, 'a> {
+    journal: &'v LocalAuthorityJournal<'p, 'a>,
+    lock_file: File,
+    record: AuthorityRecord<'a>,
+    failed: AtomicBool,
+}
+#[cfg(feature = "relocation-authority-fixture")]
+impl<'a> LocalAuthorityGuard<'_, '_, 'a> {
+    pub fn same_ledger(&self, g: &RequestGrant<'a>) -> bool {
+        self.record.payload.same_ledger(g)
+    }
+    pub fn generation(&self) -> u64 {
+        self.record.generation
+    }
+    pub fn bytes(&self) -> &[u8] {
+        self.record.payload.as_slice()
+    }
+    pub fn source_identity(&self) -> [u8; 32] {
+        self.journal.source_identity()
+    }
+    pub fn target_identity(&self) -> [u8; 32] {
+        self.journal.target_identity()
+    }
+    pub fn matches_source(&self, witness: RootWitness) -> bool {
+        self.journal.source.matches(witness)
+    }
+    pub fn matches_target(&self, witness: RootWitness) -> bool {
+        self.journal.target.matches(witness)
+    }
+    pub fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
+        let original = &self.record;
+        if !original.payload.same_ledger(g) || self.failed.load(Ordering::Acquire) {
+            return Err(denied());
+        }
+        let result = (|| {
+            if FileId::from(&self.lock_file.metadata().map_err(io)?) != self.journal.anchor_id {
+                return Err(denied());
+            }
+            let record = self.journal.scan_current(g)?;
+            let valid = record.id == original.id
+                && record.generation == original.generation
+                && record.payload.as_slice() == original.payload.as_slice()
+                && FileId::from(&original.file.metadata().map_err(io)?) == original.id;
+            record.release_checked()?;
+            if !valid {
+                return Err(denied());
+            }
+            Ok(())
+        })();
+        if result.is_err() {
+            self.failed.store(true, Ordering::Release);
+        }
+        result
+    }
+    pub fn recheck_effect_root(
+        &self,
+        fence: &Fence<'_, '_>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if !self.matches_source(fence.root_witness()) && !self.matches_target(fence.root_witness())
+        {
+            return Err(denied());
+        }
+        if !self.same_ledger(g) {
+            return Err(denied());
+        }
+        let result = (|| {
+            self.recheck(g)?;
+            fence.live(g)?;
+            for role in [Parent::Root, Parent::Manifests, Parent::Data, Parent::Wal] {
+                fence.parent(role, g)?;
+            }
+            fence.live(g)
+        })();
+        if result.is_err() {
+            self.failed.store(true, Ordering::Release);
+        }
+        result
+    }
+    pub fn compare_append(
+        &mut self,
+        expected_generation: u64,
+        expected: &[u8],
+        next_generation: u64,
+        next: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.compare_append_inner(
+            expected_generation,
+            expected,
+            next_generation,
+            next,
+            g,
+            #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+            None,
+        )
+    }
+    fn compare_append_inner(
+        &mut self,
+        expected_generation: u64,
+        expected: &[u8],
+        next_generation: u64,
+        next: &[u8],
+        g: &mut RequestGrant<'a>,
+        #[cfg(all(test, feature = "d1c-process-crash-verify"))] interrupt: Option<u8>,
+    ) -> Result<()> {
+        let original = &self.record;
+        if !original.payload.same_ledger(g)
+            || expected_generation != original.generation
+            || expected != original.payload.as_slice()
+            || original.generation.checked_add(1) != Some(next_generation)
+            || next.is_empty()
+        {
+            return Err(denied());
+        }
+        g.check_input_bytes(units(next.len())?)?;
+        self.recheck(g)?;
+        let result = (|| {
+            let id = write_authority_record(
+                self.journal.path,
+                &self.journal.root,
+                &self.journal.parent,
+                next_generation,
+                (expected, Some(self.record.id)),
+                next,
+                g,
+                #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+                interrupt,
+            )?;
+            let record = self.journal.scan_current(g)?;
+            if record.id != id
+                || record.generation != next_generation
+                || record.payload.as_slice() != next
+            {
+                record.release_checked()?;
+                return Err(unresolved());
+            }
+            let old = std::mem::replace(&mut self.record, record);
+            old.release_checked()?;
+            *self.journal.last_seen.lock().map_err(|_| unresolved())? = (next_generation, id);
+            self.recheck(g)
+        })();
+        if result.is_err() {
+            self.failed.store(true, Ordering::Release);
+            return Err(unresolved());
+        }
+        Ok(())
+    }
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        if !self.record.payload.same_ledger(g) {
+            let mut bytes = self.record.payload.into_charged();
+            bytes.retain_unresolved();
+            return Err(denied());
+        }
+        let result = self.recheck(g);
+        let settlement = self.record.release_checked();
+        let unlock = self.lock_file.unlock().map_err(io);
+        result.and(settlement).and(unlock)
+    }
+}
+#[cfg(feature = "relocation-authority-fixture")]
+#[cfg_attr(
+    all(test, feature = "d1c-process-crash-verify"),
+    allow(clippy::too_many_arguments)
+)] // private test-only interruption selector
+fn write_authority_record(
+    path: &Path,
+    root: &File,
+    parent: &File,
+    generation: u64,
+    previous: (&[u8], Option<FileId>),
+    payload: &[u8],
+    g: &mut RequestGrant<'_>,
+    #[cfg(all(test, feature = "d1c-process-crash-verify"))] interrupt: Option<u8>,
+) -> Result<FileId> {
+    let name = authority_record_name(generation);
+    let name = std::str::from_utf8(&name).map_err(|_| invalid())?;
+    let mut header = [0u8; 48];
+    header[..8].copy_from_slice(AUTHORITY_RECORD_MAGIC);
+    header[8..16].copy_from_slice(&generation.to_le_bytes());
+    header[16..24].copy_from_slice(&units(previous.0.len())?.to_le_bytes());
+    header[24..32].copy_from_slice(&units(payload.len())?.to_le_bytes());
+    if let Some(id) = previous.1 {
+        header[32..40].copy_from_slice(&id.dev.to_le_bytes());
+        header[40..48].copy_from_slice(&id.ino.to_le_bytes());
+    }
+    let n = 48u64
+        .checked_add(units(previous.0.len())?)
+        .and_then(|v| v.checked_add(units(payload.len()).ok()?))
+        .ok_or_else(overflow)?;
+    path_call(
+        path,
+        Parent::Root,
+        Some(AUTHORITY_PENDING),
+        g,
+        |pending, g| {
+            path_call(path, Parent::Root, Some(name), g, |final_path, g| {
+                prove_absent(pending)?;
+                prove_absent(final_path)?;
+                let mut file = exclusive(pending)?;
+                #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+                if interrupt == Some(1) {
+                    write_all_checked(&mut file, &header[..8], g)?;
+                    interrupt_authority_fixture(interrupt, 1);
+                }
+                write_all_checked(&mut file, &header, g)?;
+                write_all_checked(&mut file, previous.0, g)?;
+                write_all_checked(&mut file, payload, g)?;
+                file.set_permissions(fs::Permissions::from_mode(0o400))
+                    .map_err(io)?;
+                file.sync_all().map_err(io)?;
+                root.sync_all().map_err(io)?;
+                let meta = file.metadata().map_err(io)?;
+                let id = FileId::from(&meta);
+                if meta.len() != n || meta.nlink() != 1 {
+                    return Err(unresolved());
+                }
+                let (reader, reader_id) = checked_file(pending, false)?;
+                if reader_id != id {
+                    return Err(unresolved());
+                }
+                let mut offset = 0u64;
+                let mut scratch = [0u8; 4096];
+                g.consume_work(n)?;
+                for expected in [&header[..], previous.0, payload] {
+                    for part in expected.chunks(scratch.len()) {
+                        g.consume_work(1)?;
+                        reader
+                            .read_exact_at(&mut scratch[..part.len()], offset)
+                            .map_err(io)?;
+                        if &scratch[..part.len()] != part {
+                            return Err(unresolved());
+                        }
+                        offset = offset
+                            .checked_add(units(part.len())?)
+                            .ok_or_else(overflow)?;
+                    }
+                }
+                #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+                interrupt_authority_fixture(interrupt, 2);
+                fs::hard_link(pending, final_path).map_err(io)?;
+                #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+                interrupt_authority_fixture(interrupt, 3);
+                for p in [pending, final_path] {
+                    let m = fs::symlink_metadata(p).map_err(io)?;
+                    if FileId::from(&m) != id
+                        || m.nlink() != 2
+                        || m.len() != n
+                        || !m.file_type().is_file()
+                    {
+                        return Err(unresolved());
+                    }
+                }
+                root.sync_all().map_err(io)?;
+                let m = fs::symlink_metadata(pending).map_err(io)?;
+                if FileId::from(&m) != id || m.nlink() != 2 {
+                    return Err(unresolved());
+                }
+                fs::remove_file(pending).map_err(io)?;
+                file.sync_all().map_err(io)?;
+                root.sync_all().map_err(io)?;
+                parent.sync_all().map_err(io)?;
+                #[cfg(all(test, feature = "d1c-process-crash-verify"))]
+                interrupt_authority_fixture(interrupt, 4);
+                let (observed, observed_id) = checked_file(final_path, false)?;
+                if observed_id != id || observed.metadata().map_err(io)?.len() != n {
+                    return Err(unresolved());
+                }
+                Ok(id)
+            })
+        },
+    )
+}
+#[cfg(all(test, feature = "d1c-process-crash-verify"))]
+#[cfg(feature = "relocation-authority-fixture")]
+fn interrupt_authority_fixture(selected: Option<u8>, step: u8) {
+    if selected == Some(step) {
+        std::process::exit(78);
+    }
+}
+#[cfg(feature = "relocation-authority-fixture")]
+fn read_authority_record<'a>(
+    path: &Path,
+    generation: u64,
+    previous: (&[u8], Option<FileId>),
+    g: &mut RequestGrant<'a>,
+) -> Result<AuthorityRecord<'a>> {
+    let name = authority_record_name(generation);
+    let name = std::str::from_utf8(&name).map_err(|_| invalid())?;
+    path_call(path, Parent::Root, Some(name), g, |p, g| {
+        let (file, id) = checked_file(p, false)?;
+        let meta = file.metadata().map_err(io)?;
+        if meta.mode() & 0o777 != 0o400 || meta.len() < 48 {
+            return Err(denied());
+        }
+        let mut header = [0u8; 48];
+        g.consume_work(48)?;
+        file.read_exact_at(&mut header, 0).map_err(io)?;
+        if &header[..8] != AUTHORITY_RECORD_MAGIC
+            || u64::from_le_bytes(header[8..16].try_into().map_err(|_| invalid())?) != generation
+        {
+            return Err(denied());
+        }
+        let prior = u64::from_le_bytes(header[16..24].try_into().map_err(|_| invalid())?);
+        let length = u64::from_le_bytes(header[24..32].try_into().map_err(|_| invalid())?);
+        let previous_id = FileId {
+            dev: u64::from_le_bytes(header[32..40].try_into().map_err(|_| invalid())?),
+            ino: u64::from_le_bytes(header[40..48].try_into().map_err(|_| invalid())?),
+        };
+        if previous_id != previous.1.unwrap_or(FileId { dev: 0, ino: 0 })
+            || prior != units(previous.0.len())?
+            || length == 0
+            || 48u64.checked_add(prior).and_then(|n| n.checked_add(length)) != Some(meta.len())
+        {
+            return Err(denied());
+        }
+        g.check_input_bytes(length)?;
+        g.consume_work(prior.checked_add(length).ok_or_else(overflow)?)?;
+        let mut offset = 48u64;
+        let mut scratch = [0u8; 4096];
+        for part in previous.0.chunks(scratch.len()) {
+            g.consume_work(1)?;
+            file.read_exact_at(&mut scratch[..part.len()], offset)
+                .map_err(io)?;
+            if &scratch[..part.len()] != part {
+                return Err(denied());
+            }
+            offset = offset
+                .checked_add(units(part.len())?)
+                .ok_or_else(overflow)?;
+        }
+        let mut payload = ByteBuffer::allocate(g, length, false)?;
+        let result = (|| {
+            for _ in 0..length {
+                payload.try_push(0)?;
+            }
+            file.read_exact_at(payload.as_mut_slice(), offset)
+                .map_err(io)?;
+            let (again, again_id) = checked_file(p, false)?;
+            if again_id != id || again.metadata().map_err(io)?.len() != meta.len() {
+                return Err(denied());
+            }
+            Ok(())
+        })();
+        if let Err(e) = result {
+            payload.into_charged().release_checked()?;
+            return Err(e);
+        }
+        Ok(AuthorityRecord {
+            generation,
+            id,
+            file,
+            payload,
+        })
+    })
+}
+
 impl Drop for Fence<'_, '_> {
     fn drop(&mut self) {
         if self.pending_append.is_some() {
@@ -3765,6 +5681,1537 @@ mod tests {
         }
         assert!(saw_refusal && saw_success);
     }
+    #[test]
+    fn restore_candidate_marker_exact_original_no_overwrite_and_readback() {
+        let src = TestPath::new();
+        let dest = TestPath::new();
+        let ledger = ResourceLedger::new(bounds());
+        let foreign_ledger = ResourceLedger::new(bounds());
+        let mut foreign = foreign_ledger.admit(Estimate::known(bounds())).unwrap();
+        let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+        let mut root = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+        let fence = root.acquire(&mut owner).unwrap();
+        let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+        let mut stage = fence
+            .stage_fresh_destination(&dest.0, 2, lineage, &mut g)
+            .unwrap();
+        stage.write_member(0, b"first", &mut g).unwrap();
+        stage.write_member(1, b"second", &mut g).unwrap();
+        let readback = stage.capture_readback(&mut g).unwrap();
+        let observed = [readback.member(0).unwrap(), readback.member(1).unwrap()];
+        let copied = b"first";
+        assert!(readback
+            .publish_candidate_marker(&[copied, observed[1]], b"marker", &mut g)
+            .is_err());
+        assert!(readback
+            .publish_candidate_marker(&observed, b"marker", &mut foreign)
+            .is_err());
+        assert!(!dest.0.join(CANDIDATE_MARKER).exists());
+        assert!(!dest.0.join(CANDIDATE_PENDING).exists());
+        let receipt = readback
+            .publish_candidate_marker(&observed, b"marker", &mut g)
+            .unwrap();
+        assert_eq!(receipt.bytes(), b"marker");
+        assert_eq!(fs::read(dest.0.join(CANDIDATE_MARKER)).unwrap(), b"marker");
+        assert_eq!(
+            fs::metadata(dest.0.join(CANDIDATE_MARKER)).unwrap().nlink(),
+            1
+        );
+        assert!(!dest.0.join(CANDIDATE_PENDING).exists());
+        assert!(readback
+            .publish_candidate_marker(&observed, b"overwrite", &mut g)
+            .is_err());
+        readback.recheck(&mut g).unwrap();
+        readback.finish_checked(&mut g).unwrap();
+        stage.release_checked(&mut g).unwrap();
+        assert!(fence
+            .stage_fresh_destination(&dest.0, 2, lineage, &mut g)
+            .is_err());
+        assert_eq!(fs::read(dest.0.join(CANDIDATE_MARKER)).unwrap(), b"marker");
+        drop(fence);
+        g.release_checked().unwrap();
+        owner.release_checked().unwrap();
+        foreign.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        assert_eq!(foreign_ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn restore_candidate_marker_refuses_existing_changed_and_alias_marker() {
+        for mode in 0..4 {
+            let src = TestPath::new();
+            let dest = TestPath::new();
+            let ledger = ResourceLedger::new(bounds());
+            let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+            let mut root = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let fence = root.acquire(&mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let mut stage = fence
+                .stage_fresh_destination(&dest.0, 1, lineage, &mut g)
+                .unwrap();
+            stage.write_member(0, b"exact", &mut g).unwrap();
+            let readback = stage.capture_readback(&mut g).unwrap();
+            let observed = [readback.member(0).unwrap()];
+            let ready = dest.0.join(CANDIDATE_MARKER);
+            if mode == 0 {
+                fs::write(&ready, b"old").unwrap();
+                assert!(readback
+                    .publish_candidate_marker(&observed, b"marker", &mut g)
+                    .is_err());
+                assert_eq!(fs::read(&ready).unwrap(), b"old");
+            } else {
+                let receipt = readback
+                    .publish_candidate_marker(&observed, b"marker", &mut g)
+                    .unwrap();
+                assert_eq!(receipt.bytes(), b"marker");
+                match mode {
+                    1 => {
+                        fs::write(&ready, b"wrong!").unwrap();
+                        assert!(readback.recheck(&mut g).is_err());
+                        fs::write(&ready, b"marker").unwrap();
+                    }
+                    2 => {
+                        fs::rename(&ready, dest.0.join("moved-marker")).unwrap();
+                        fs::write(&ready, b"marker").unwrap();
+                    }
+                    _ => {
+                        fs::hard_link(&ready, dest.0.join(CANDIDATE_PENDING)).unwrap();
+                    }
+                }
+                assert!(readback.recheck(&mut g).is_err());
+            }
+            assert!(readback.finish_checked(&mut g).is_err());
+            assert!(stage.release_checked(&mut g).is_err());
+            drop(fence);
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[test]
+    fn restore_candidate_marker_bounded_failed_submission_never_retries() {
+        let marker = [b'z'; 64];
+        let mut saw_pending = false;
+        let mut saw_ready = false;
+        for work in (500..11000).step_by(250) {
+            let src = TestPath::new();
+            let dest = TestPath::new();
+            let ledger = ResourceLedger::new(bounds());
+            let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+            let mut root = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let fence = root.acquire(&mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let mut stage = fence
+                .stage_fresh_destination(&dest.0, 1, lineage, &mut g)
+                .unwrap();
+            stage.write_member(0, b"exact", &mut g).unwrap();
+            let readback = stage.capture_readback(&mut g).unwrap();
+            let observed = [readback.member(0).unwrap()];
+            let mut limited = g
+                .split(
+                    Quantities::ZERO
+                        .with(Dimension::MemoryBytes, 2000)
+                        .with(Dimension::RetainedBytes, 2000)
+                        .with(Dimension::InputBytes, 64)
+                        .with(Dimension::WorkUnits, work),
+                )
+                .unwrap();
+            let published = readback.publish_candidate_marker(&observed, &marker, &mut limited);
+            limited.release_checked().unwrap();
+            if let Ok(receipt) = published {
+                assert_eq!(receipt.bytes(), marker);
+                readback.finish_checked(&mut g).unwrap();
+                stage.release_checked(&mut g).unwrap();
+            } else {
+                let pending = dest.0.join(CANDIDATE_PENDING);
+                let ready = dest.0.join(CANDIDATE_MARKER);
+                if ready.exists() || pending.exists() {
+                    saw_ready |= ready.exists();
+                    saw_pending |= pending.exists();
+                    let before_ready = fs::read(&ready).ok();
+                    let before_pending = fs::read(&pending).ok();
+                    if let Some(data) = &before_ready {
+                        assert_eq!(data.as_slice(), marker);
+                    }
+                    if let Some(data) = &before_pending {
+                        assert!(marker.starts_with(data));
+                    }
+                    assert!(readback
+                        .publish_candidate_marker(&observed, b"retry", &mut g)
+                        .is_err());
+                    assert!(readback.finish_checked(&mut g).is_err());
+                    assert!(stage.release_checked(&mut g).is_err());
+                    assert_eq!(fs::read(&ready).ok(), before_ready);
+                    assert_eq!(fs::read(&pending).ok(), before_pending);
+                } else {
+                    readback.discard_checked().unwrap();
+                    assert!(stage.release_checked(&mut g).is_err());
+                }
+            }
+            assert_eq!(
+                fs::read(dest.0.join("member-00000000000000000000")).unwrap(),
+                b"exact"
+            );
+            drop(fence);
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+        assert!(saw_pending && saw_ready);
+    }
+
+    #[cfg(feature = "d1c-process-crash-verify")]
+    #[test]
+    #[ignore = "private child invoked only by real controller"]
+    fn marker_process_interruption_child() {
+        let Some(src) = std::env::var_os("SAMUELDB_MARKER_CHILD_SOURCE") else {
+            panic!("missing child source")
+        };
+        let dest = std::env::var_os("SAMUELDB_MARKER_CHILD_TARGET").unwrap();
+        let cut = std::env::var("SAMUELDB_MARKER_CHILD_CUT")
+            .unwrap()
+            .parse::<u8>()
+            .unwrap();
+        let src = Path::new(&src);
+        let dest = Path::new(&dest);
+        let ledger = ResourceLedger::new(bounds());
+        let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+        let mut root = FixtureRoot::provision(src, scope(), &mut owner).unwrap();
+        let mut fence = root.acquire(&mut owner).unwrap();
+        fence
+            .create_immutable(
+                Name::immutable(Parent::Data, "original").unwrap(),
+                b"unchanged",
+                &mut owner,
+            )
+            .unwrap();
+        let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+        let mut stage = fence
+            .stage_fresh_destination(dest, 1, lineage, &mut g)
+            .unwrap();
+        stage.write_member(0, b"exact", &mut g).unwrap();
+        let readback = stage.capture_readback(&mut g).unwrap();
+        let observed = [readback.member(0).unwrap()];
+        let _ =
+            readback.publish_marker_inner(&observed, b"candidate-marker-bytes", &mut g, Some(cut));
+        panic!("actual process boundary not reached");
+    }
+
+    #[cfg(feature = "d1c-process-crash-verify")]
+    #[test]
+    #[ignore = "separate serial real controller avoids inherited lock descriptors during concurrent fork/exec"]
+    fn marker_real_process_interruption_preserves_inert_names_and_refuses_adoption() {
+        let marker = b"candidate-marker-bytes";
+        for cut in 1..=5 {
+            let src = TestPath::new();
+            let dest = TestPath::new();
+            let successor = TestPath::new();
+            let status = std::process::Command::new(std::env::current_exe().unwrap())
+                .args([
+                    "--ignored",
+                    "--exact",
+                    "filesystem::tests::marker_process_interruption_child",
+                ])
+                .env("SAMUELDB_MARKER_CHILD_SOURCE", &src.0)
+                .env("SAMUELDB_MARKER_CHILD_TARGET", &dest.0)
+                .env("SAMUELDB_MARKER_CHILD_CUT", cut.to_string())
+                .status()
+                .unwrap();
+            assert_eq!(status.code(), Some(75));
+            let pending = dest.0.join(CANDIDATE_PENDING);
+            let ready = dest.0.join(CANDIDATE_MARKER);
+            if cut < 3 {
+                assert!(!ready.exists());
+                let expected = if cut == 1 {
+                    &marker[..marker.len() / 2]
+                } else {
+                    marker.as_slice()
+                };
+                assert_eq!(fs::read(&pending).unwrap(), expected);
+            } else {
+                assert_eq!(fs::read(&ready).unwrap(), marker);
+                if cut == 3 {
+                    assert_eq!(fs::read(&pending).unwrap(), marker);
+                    assert_eq!(fs::metadata(&ready).unwrap().nlink(), 2);
+                    assert_eq!(
+                        FileId::from(&fs::metadata(&ready).unwrap()),
+                        FileId::from(&fs::metadata(&pending).unwrap())
+                    );
+                } else {
+                    assert!(!pending.exists());
+                    assert_eq!(fs::metadata(&ready).unwrap().nlink(), 1);
+                }
+            }
+            assert_eq!(fs::read(src.0.join("data/original")).unwrap(), b"unchanged");
+            assert_eq!(
+                fs::read(dest.0.join("member-00000000000000000000")).unwrap(),
+                b"exact"
+            );
+            let ledger = ResourceLedger::new(bounds());
+            let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+            let mut root = FixtureRoot::provision(&successor.0, scope(), &mut owner).unwrap();
+            let fence = root.acquire(&mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            assert!(fence
+                .stage_fresh_destination(&dest.0, 1, lineage, &mut g)
+                .is_err());
+            if cut >= 3 {
+                assert_eq!(fs::read(&ready).unwrap(), marker);
+            }
+            drop(fence);
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[test]
+    fn candidate_marker_observation_consumes_only_original_marker_slice() {
+        let marker = *b"exact candidate marker";
+        let detached = marker;
+        for mode in 0..2 {
+            let src = TestPath::new();
+            let dest = TestPath::new();
+            let ledger = ResourceLedger::new(bounds());
+            let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+            let mut root = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let fence = root.acquire(&mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let mut stage = fence
+                .stage_fresh_destination(&dest.0, 1, lineage, &mut g)
+                .unwrap();
+            stage.write_member(0, b"original", &mut g).unwrap();
+            let readback = stage.capture_readback(&mut g).unwrap();
+            let observed = [readback.member(0).unwrap()];
+            let marker_observation = readback
+                .publish_candidate_marker(&observed, &marker, &mut g)
+                .unwrap();
+            if mode == 0 {
+                assert_eq!(
+                    marker_observation.into_actual_bytes(&marker).unwrap(),
+                    marker
+                );
+                readback.finish_checked(&mut g).unwrap();
+                stage.release_checked(&mut g).unwrap();
+            } else {
+                assert!(!std::ptr::eq(marker.as_slice(), detached.as_slice()));
+                assert!(marker_observation.into_actual_bytes(&detached).is_err());
+                readback.discard_checked().unwrap();
+                assert!(stage.release_checked(&mut g).is_err());
+            }
+            assert_eq!(fs::read(dest.0.join(CANDIDATE_MARKER)).unwrap(), marker);
+            drop(fence);
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[test]
+    fn readonly_restore_shape_actual_selected_root_and_two_independent_readbacks() {
+        let src = TestPath::new();
+        let dest = TestPath::new();
+        // Positive fixture allowance covers cumulative temporary path
+        // reservations for two complete independent readbacks of every
+        // member, including longer test-runner paths. Settled child
+        // allocations do not replenish the original attempt envelope.
+        let positive_bound = bounds()
+            .with(Dimension::MemoryBytes, 1_000_000)
+            .with(Dimension::RetainedBytes, 1_000_000)
+            .with(Dimension::WorkUnits, 2_000_000);
+        let ledger = ResourceLedger::new(positive_bound);
+        let mut owner = ledger.admit(Estimate::known(positive_bound)).unwrap();
+        let mut root = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+        let fence = root.acquire(&mut owner).unwrap();
+        let witness = fence.root_witness();
+        let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+        let roster = [
+            RestoreLayoutMember {
+                name: RestoreLayoutName::StoreMeta,
+                bytes: b"meta",
+            },
+            RestoreLayoutMember {
+                name: RestoreLayoutName::Current(Slot::B),
+                bytes: b"selected",
+            },
+            RestoreLayoutMember {
+                name: RestoreLayoutName::Member(
+                    Name::immutable(Parent::Manifests, "manifest-7").unwrap(),
+                ),
+                bytes: b"manifest",
+            },
+            RestoreLayoutMember {
+                name: RestoreLayoutName::Member(
+                    Name::immutable(Parent::Data, "segment-8").unwrap(),
+                ),
+                bytes: b"data",
+            },
+            RestoreLayoutMember {
+                name: RestoreLayoutName::Member(Name::immutable(Parent::Wal, "wal-9").unwrap()),
+                bytes: b"header",
+            },
+        ];
+        let target = fence
+            .materialize_readonly_layout(&dest.0, &roster, lineage, &mut g)
+            .unwrap();
+        assert_eq!(target.member_count(), 5);
+        assert_eq!(target.name(1), Some(RestoreLayoutName::Current(Slot::B)));
+        assert!(!dest.0.join("CURRENT.A").exists());
+        assert!(!dest.0.join("candidate-ready").exists());
+        assert_eq!(fs::read(dest.0.join("CURRENT.B")).unwrap(), b"selected");
+        assert_eq!(
+            fs::read(dest.0.join("manifests/manifest-7")).unwrap(),
+            b"manifest"
+        );
+        let source_contender = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(src.0.join("lock"))
+            .unwrap();
+        let target_contender = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(dest.0.join("lock"))
+            .unwrap();
+        for (index, item) in roster.iter().enumerate() {
+            let index = u64::try_from(index).unwrap();
+            let first = target.read_member(index, &mut g).unwrap();
+            let second = target.read_member(index, &mut g).unwrap();
+            assert_eq!(first.as_slice(), item.bytes);
+            assert_eq!(second.as_slice(), item.bytes);
+            assert!(!std::ptr::eq(first.as_slice(), second.as_slice()));
+            assert!(!std::ptr::eq(
+                first.as_slice(),
+                target.member(index).unwrap()
+            ));
+            assert!(matches!(
+                source_contender.try_lock(),
+                Err(TryLockError::WouldBlock)
+            ));
+            assert!(matches!(
+                target_contender.try_lock(),
+                Err(TryLockError::WouldBlock)
+            ));
+            first.into_charged().release_checked().unwrap();
+            second.into_charged().release_checked().unwrap();
+        }
+        target.recheck(&mut g).unwrap();
+        target.release_checked(&mut g).unwrap();
+        target_contender.try_lock().unwrap();
+        target_contender.unlock().unwrap();
+        assert!(FixtureRoot::provision(&dest.0, scope(), &mut g).is_err());
+        assert!(fence
+            .materialize_readonly_layout(&dest.0, &roster, lineage, &mut g)
+            .is_err());
+        assert!(matches!(
+            source_contender.try_lock(),
+            Err(TryLockError::WouldBlock)
+        ));
+        fence.release_read_checked(witness, &mut g).unwrap();
+        source_contender.try_lock().unwrap();
+        source_contender.unlock().unwrap();
+        g.release_checked().unwrap();
+        owner.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn readonly_restore_shape_refuses_wrong_roster_source_existing_and_alias() {
+        let src = TestPath::new();
+        let dest = TestPath::new();
+        let existing = TestPath::new();
+        fs::create_dir(&existing.0).unwrap();
+        let ledger = ResourceLedger::new(bounds());
+        let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+        let mut root = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+        let fence = root.acquire(&mut owner).unwrap();
+        let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+        let roster = [
+            RestoreLayoutMember {
+                name: RestoreLayoutName::StoreMeta,
+                bytes: b"meta",
+            },
+            RestoreLayoutMember {
+                name: RestoreLayoutName::Current(Slot::A),
+                bytes: b"selected",
+            },
+        ];
+        assert!(fence
+            .materialize_readonly_layout(&src.0, &roster, lineage, &mut g)
+            .is_err());
+        assert!(fence
+            .materialize_readonly_layout(&src.0.join("nested"), &roster, lineage, &mut g)
+            .is_err());
+        assert!(fence
+            .materialize_readonly_layout(&existing.0, &roster, lineage, &mut g)
+            .is_err());
+        let alias = existing.0.join("alias");
+        std::os::unix::fs::symlink(&src.0, &alias).unwrap();
+        assert!(fence
+            .materialize_readonly_layout(&alias.join("nested"), &roster, lineage, &mut g)
+            .is_err());
+        assert!(!src.0.join("nested").exists());
+        assert!(fence
+            .materialize_readonly_layout(&dest.0, &roster[..1], lineage, &mut g)
+            .is_err());
+        let invalid = [
+            RestoreLayoutMember {
+                name: RestoreLayoutName::StoreMeta,
+                bytes: b"meta",
+            },
+            RestoreLayoutMember {
+                name: RestoreLayoutName::Current(Slot::A),
+                bytes: b"selected",
+            },
+            RestoreLayoutMember {
+                name: RestoreLayoutName::Current(Slot::B),
+                bytes: b"other",
+            },
+        ];
+        assert!(fence
+            .materialize_readonly_layout(&dest.0, &invalid, lineage, &mut g)
+            .is_err());
+        let invalid = [
+            RestoreLayoutMember {
+                name: RestoreLayoutName::StoreMeta,
+                bytes: b"meta",
+            },
+            RestoreLayoutMember {
+                name: RestoreLayoutName::Current(Slot::A),
+                bytes: b"selected",
+            },
+            RestoreLayoutMember {
+                name: RestoreLayoutName::Member(Name::immutable(Parent::Root, "extra").unwrap()),
+                bytes: b"fake",
+            },
+        ];
+        assert!(fence
+            .materialize_readonly_layout(&dest.0, &invalid, lineage, &mut g)
+            .is_err());
+        assert!(!dest.0.exists());
+        drop(fence);
+        g.release_checked().unwrap();
+        owner.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn readonly_restore_shape_actual_mutation_alias_extra_opposite_and_foreign_refuse() {
+        for mode in 0..6 {
+            let src = TestPath::new();
+            let dest = TestPath::new();
+            let moved = TestPath::new();
+            let ledger = ResourceLedger::new(bounds());
+            let foreign_ledger = ResourceLedger::new(bounds());
+            let mut foreign = foreign_ledger.admit(Estimate::known(bounds())).unwrap();
+            let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+            let mut root = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let fence = root.acquire(&mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let roster = [
+                RestoreLayoutMember {
+                    name: RestoreLayoutName::StoreMeta,
+                    bytes: b"meta",
+                },
+                RestoreLayoutMember {
+                    name: RestoreLayoutName::Current(Slot::A),
+                    bytes: b"selected",
+                },
+            ];
+            let target = fence
+                .materialize_readonly_layout(&dest.0, &roster, lineage, &mut g)
+                .unwrap();
+            let current = dest.0.join("CURRENT.A");
+            match mode {
+                0 => {
+                    fs::write(&current, b"modified").unwrap();
+                    assert!(target.recheck(&mut g).is_err());
+                    fs::write(&current, b"selected").unwrap();
+                }
+                1 => {
+                    fs::rename(&dest.0, &moved.0).unwrap();
+                    fs::create_dir(&dest.0).unwrap();
+                }
+                2 => {
+                    fs::rename(&current, dest.0.join("old-current")).unwrap();
+                    fs::write(&current, b"selected").unwrap();
+                }
+                3 => {
+                    fs::write(dest.0.join("CURRENT.B"), b"fabricated").unwrap();
+                }
+                4 => {
+                    fs::hard_link(&current, moved.0.join("extra-link")).unwrap_err();
+                    fs::hard_link(&current, dest.0.join("data/alias")).unwrap();
+                }
+                _ => {}
+            }
+            if mode == 5 {
+                assert!(target.read_member(0, &mut foreign).is_err());
+                let target = match target.try_release_checked(&mut foreign) {
+                    Err(target) => target,
+                    Ok(_) => panic!("foreign consumed target"),
+                };
+                target.recheck(&mut g).unwrap();
+                target.release_checked(&mut g).unwrap();
+            } else {
+                assert!(target.recheck(&mut g).is_err());
+                assert!(target.read_member(0, &mut g).is_err());
+                assert!(target.release_checked(&mut g).is_err());
+            }
+            assert!(dest.0.exists());
+            foreign.release_checked().unwrap();
+            drop(fence);
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[test]
+    fn readonly_restore_shape_partial_submission_never_adopts_existing_layout() {
+        let data = [b'd'; 512];
+        let roster = [
+            RestoreLayoutMember {
+                name: RestoreLayoutName::StoreMeta,
+                bytes: b"meta",
+            },
+            RestoreLayoutMember {
+                name: RestoreLayoutName::Current(Slot::A),
+                bytes: b"selected",
+            },
+            RestoreLayoutMember {
+                name: RestoreLayoutName::Member(Name::immutable(Parent::Data, "page").unwrap()),
+                bytes: &data,
+            },
+        ];
+        let mut saw_partial = false;
+        let mut saw_complete_failure = false;
+        for work in (500..18000).step_by(500) {
+            let src = TestPath::new();
+            let dest = TestPath::new();
+            let ledger = ResourceLedger::new(bounds());
+            let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+            let mut root = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let fence = root.acquire(&mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let mut limited = g
+                .split(
+                    Quantities::ZERO
+                        .with(Dimension::MemoryBytes, 5000)
+                        .with(Dimension::RetainedBytes, 5000)
+                        .with(Dimension::InputBytes, 1000)
+                        .with(Dimension::WorkUnits, work),
+                )
+                .unwrap();
+            match fence.materialize_readonly_layout(&dest.0, &roster, lineage, &mut limited) {
+                Ok(target) => target.release_checked(&mut g).unwrap(),
+                Err(_) => {
+                    if dest.0.exists() {
+                        let stored = fs::read(dest.0.join("data/page")).ok();
+                        let meta = fs::read(dest.0.join("Store.meta")).ok();
+                        if let Some(bytes) = &stored {
+                            assert!(data.starts_with(bytes));
+                            saw_complete_failure |= bytes.as_slice() == data;
+                        }
+                        if let Some(bytes) = &meta {
+                            assert!(b"meta".starts_with(bytes));
+                        }
+                        saw_partial |= stored.as_ref().is_none_or(|bytes| bytes.as_slice() != data);
+                        assert!(fence
+                            .materialize_readonly_layout(&dest.0, &roster, lineage, &mut g)
+                            .is_err());
+                        assert!(FixtureRoot::provision(&dest.0, scope(), &mut g).is_err());
+                        assert_eq!(fs::read(dest.0.join("data/page")).ok(), stored);
+                        assert_eq!(fs::read(dest.0.join("Store.meta")).ok(), meta);
+                    }
+                }
+            }
+            limited.release_checked().unwrap();
+            drop(fence);
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+        assert!(saw_partial && saw_complete_failure);
+    }
+
+    #[test]
+    fn readonly_restore_shape_refuses_retained_target_parent_and_anchor_replacement() {
+        for mode in 0..2 {
+            let src = TestPath::new();
+            let outer = TestPath::new();
+            fs::create_dir(&outer.0).unwrap();
+            let containing = outer.0.join("target-parent");
+            fs::create_dir(&containing).unwrap();
+            let original = outer.0.join("old-parent");
+            let dest = containing.join("target");
+            let ledger = ResourceLedger::new(bounds());
+            let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+            let mut root = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let fence = root.acquire(&mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let roster = [
+                RestoreLayoutMember {
+                    name: RestoreLayoutName::StoreMeta,
+                    bytes: b"meta",
+                },
+                RestoreLayoutMember {
+                    name: RestoreLayoutName::Current(Slot::B),
+                    bytes: b"selected",
+                },
+            ];
+            let target = fence
+                .materialize_readonly_layout(&dest, &roster, lineage, &mut g)
+                .unwrap();
+            if mode == 0 {
+                fs::rename(&containing, &original).unwrap();
+                fs::create_dir(&containing).unwrap();
+                fs::rename(original.join("target"), &dest).unwrap();
+            } else {
+                fs::rename(dest.join("lock"), dest.join("old-lock")).unwrap();
+                let _ = exclusive(&dest.join("lock")).unwrap();
+            }
+            assert!(target.recheck(&mut g).is_err());
+            assert!(target.release_checked(&mut g).is_err());
+            assert_eq!(fs::read(dest.join("CURRENT.B")).unwrap(), b"selected");
+            drop(fence);
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[cfg(feature = "d1c-process-crash-verify")]
+    #[test]
+    #[ignore = "private child invoked only by exact real controller"]
+    fn readonly_layout_process_interruption_child() {
+        let source_path = std::env::var_os("SAMUELDB_LAYOUT_CHILD_SOURCE").unwrap();
+        let target_path = std::env::var_os("SAMUELDB_LAYOUT_CHILD_TARGET").unwrap();
+        let cut = std::env::var("SAMUELDB_LAYOUT_CHILD_CUT")
+            .unwrap()
+            .parse::<u8>()
+            .unwrap();
+        let ledger = ResourceLedger::new(bounds());
+        let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+        let mut root =
+            FixtureRoot::provision(Path::new(&source_path), scope(), &mut owner).unwrap();
+        let mut fence = root.acquire(&mut owner).unwrap();
+        fence
+            .create_immutable(
+                Name::immutable(Parent::Data, "original").unwrap(),
+                b"unchanged",
+                &mut owner,
+            )
+            .unwrap();
+        let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+        let roster = [
+            RestoreLayoutMember {
+                name: RestoreLayoutName::StoreMeta,
+                bytes: b"metadata",
+            },
+            RestoreLayoutMember {
+                name: RestoreLayoutName::Current(Slot::B),
+                bytes: b"selected",
+            },
+            RestoreLayoutMember {
+                name: RestoreLayoutName::Member(Name::immutable(Parent::Data, "page").unwrap()),
+                bytes: b"payload",
+            },
+        ];
+        let _ = fence.materialize_readonly_layout_inner(
+            Path::new(&target_path),
+            &roster,
+            lineage,
+            &mut g,
+            Some(cut),
+        );
+        panic!("actual interrupted layout boundary not reached");
+    }
+
+    #[cfg(feature = "d1c-process-crash-verify")]
+    #[test]
+    #[ignore = "separate serial real controller avoids inherited lock descriptors during concurrent fork/exec"]
+    fn readonly_layout_real_process_interruption_preserves_no_adoption() {
+        for cut in 1..=5 {
+            let src = TestPath::new();
+            let dest = TestPath::new();
+            let successor = TestPath::new();
+            let status = std::process::Command::new(std::env::current_exe().unwrap())
+                .args([
+                    "--ignored",
+                    "--exact",
+                    "filesystem::tests::readonly_layout_process_interruption_child",
+                ])
+                .env("SAMUELDB_LAYOUT_CHILD_SOURCE", &src.0)
+                .env("SAMUELDB_LAYOUT_CHILD_TARGET", &dest.0)
+                .env("SAMUELDB_LAYOUT_CHILD_CUT", cut.to_string())
+                .status()
+                .unwrap();
+            assert_eq!(status.code(), Some(76));
+            assert!(dest.0.join("lock").exists());
+            assert!(dest.0.join("data").is_dir());
+            assert!(!dest.0.join("CURRENT.A").exists());
+            if cut == 1 {
+                assert!(!dest.0.join("Store.meta").exists());
+            } else {
+                let bytes = fs::read(dest.0.join("Store.meta")).unwrap();
+                assert_eq!(
+                    bytes,
+                    if cut == 2 {
+                        b"meta".as_slice()
+                    } else {
+                        b"metadata".as_slice()
+                    }
+                );
+            }
+            if cut < 4 {
+                assert!(!dest.0.join("CURRENT.B").exists());
+                assert!(!dest.0.join("data/page").exists());
+            } else {
+                assert_eq!(fs::read(dest.0.join("CURRENT.B")).unwrap(), b"selected");
+                assert_eq!(fs::read(dest.0.join("data/page")).unwrap(), b"payload");
+            }
+            assert_eq!(fs::read(src.0.join("data/original")).unwrap(), b"unchanged");
+            let ledger = ResourceLedger::new(bounds());
+            let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+            let mut root = FixtureRoot::provision(&successor.0, scope(), &mut owner).unwrap();
+            let fence = root.acquire(&mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let roster = [
+                RestoreLayoutMember {
+                    name: RestoreLayoutName::StoreMeta,
+                    bytes: b"metadata",
+                },
+                RestoreLayoutMember {
+                    name: RestoreLayoutName::Current(Slot::B),
+                    bytes: b"selected",
+                },
+            ];
+            assert!(fence
+                .materialize_readonly_layout(&dest.0, &roster, lineage, &mut g)
+                .is_err());
+            assert!(FixtureRoot::provision(&dest.0, scope(), &mut g).is_err());
+            drop(fence);
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+    #[test]
+    fn detached_archive_actual_source_and_fresh_layout_twice_readback_without_live_database() {
+        let src = TestPath::new();
+        let dest = TestPath::new();
+        let raw = b"metadata|selected|payload";
+        let positive_bound = bounds()
+            .with(Dimension::MemoryBytes, 1_000_000)
+            .with(Dimension::RetainedBytes, 1_000_000)
+            .with(Dimension::WorkUnits, 2_000_000);
+        let ledger = ResourceLedger::new(positive_bound);
+        let mut owner = ledger.admit(Estimate::known(positive_bound)).unwrap();
+        let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+        let fixture = DetachedArchiveFixture::provision(&src.0, raw, lineage, &mut g).unwrap();
+        assert!(!src.0.join("Store.meta").exists());
+        assert!(!src.0.join("CURRENT.A").exists());
+        assert_eq!(
+            fs::metadata(src.0.join(DETACHED_ARCHIVE_NAME))
+                .unwrap()
+                .mode()
+                & 0o777,
+            0o400
+        );
+        let bytes = fixture.bytes(&mut g).unwrap();
+        assert_eq!(bytes, raw);
+        assert!(!std::ptr::eq(bytes, raw.as_slice()));
+        let roster = [
+            RestoreLayoutMember {
+                name: RestoreLayoutName::StoreMeta,
+                bytes: &bytes[..8],
+            },
+            RestoreLayoutMember {
+                name: RestoreLayoutName::Current(Slot::B),
+                bytes: &bytes[9..17],
+            },
+            RestoreLayoutMember {
+                name: RestoreLayoutName::Member(Name::immutable(Parent::Data, "page").unwrap()),
+                bytes: &bytes[18..],
+            },
+        ];
+        let copied = [
+            RestoreLayoutMember {
+                name: RestoreLayoutName::StoreMeta,
+                bytes: &raw[..8],
+            },
+            RestoreLayoutMember {
+                name: RestoreLayoutName::Current(Slot::B),
+                bytes: &bytes[9..17],
+            },
+        ];
+        assert!(fixture
+            .materialize_readonly_layout(&dest.0, &copied, lineage, &mut g)
+            .is_err());
+        assert!(!dest.0.exists());
+        assert!(fixture
+            .materialize_readonly_layout(&src.0, &roster, lineage, &mut g)
+            .is_err());
+        assert!(fixture
+            .materialize_readonly_layout(&src.0.join("nested"), &roster, lineage, &mut g)
+            .is_err());
+        let target = fixture
+            .materialize_readonly_layout(&dest.0, &roster, lineage, &mut g)
+            .unwrap();
+        let source_contender = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(src.0.join("lock"))
+            .unwrap();
+        let target_contender = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(dest.0.join("lock"))
+            .unwrap();
+        for (index, entry) in roster.iter().enumerate() {
+            let index = units(index).unwrap();
+            let one = target.read_member(index, &mut g).unwrap();
+            let two = target.read_member(index, &mut g).unwrap();
+            assert_eq!(one.as_slice(), entry.bytes);
+            assert_eq!(two.as_slice(), entry.bytes);
+            assert!(!std::ptr::eq(one.as_slice(), two.as_slice()));
+            assert!(matches!(
+                source_contender.try_lock(),
+                Err(TryLockError::WouldBlock)
+            ));
+            assert!(matches!(
+                target_contender.try_lock(),
+                Err(TryLockError::WouldBlock)
+            ));
+            one.into_charged().release_checked().unwrap();
+            two.into_charged().release_checked().unwrap();
+        }
+        target.recheck(&mut g).unwrap();
+        target.release_checked(&mut g).unwrap();
+        target_contender.try_lock().unwrap();
+        target_contender.unlock().unwrap();
+        assert!(matches!(
+            source_contender.try_lock(),
+            Err(TryLockError::WouldBlock)
+        ));
+        assert!(fixture
+            .materialize_readonly_layout(&dest.0, &roster, lineage, &mut g)
+            .is_err());
+        fixture.release_checked(&mut g).unwrap();
+        source_contender.try_lock().unwrap();
+        source_contender.unlock().unwrap();
+        assert_eq!(fs::read(src.0.join(DETACHED_ARCHIVE_NAME)).unwrap(), raw);
+        assert_eq!(fs::read(dest.0.join("Store.meta")).unwrap(), b"metadata");
+        assert_eq!(fs::read(dest.0.join("CURRENT.B")).unwrap(), b"selected");
+        assert!(!dest.0.join("CURRENT.A").exists());
+        assert!(FixtureRoot::provision(&dest.0, scope(), &mut g).is_err());
+        assert!(FixtureRoot::provision(&src.0, scope(), &mut g).is_err());
+        g.release_checked().unwrap();
+        owner.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn detached_archive_actual_source_change_while_target_retained_refuses_and_sticks() {
+        let raw = b"metadata|selected";
+        let positive_bound = bounds()
+            .with(Dimension::MemoryBytes, 1_000_000)
+            .with(Dimension::RetainedBytes, 1_000_000)
+            .with(Dimension::WorkUnits, 2_000_000);
+        for mode in 0..5 {
+            let src = TestPath::new();
+            let dest = TestPath::new();
+            let moved = TestPath::new();
+            let ledger = ResourceLedger::new(positive_bound);
+            let foreign_ledger = ResourceLedger::new(positive_bound);
+            let mut foreign = foreign_ledger
+                .admit(Estimate::known(positive_bound))
+                .unwrap();
+            let mut owner = ledger.admit(Estimate::known(positive_bound)).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let fixture = DetachedArchiveFixture::provision(&src.0, raw, lineage, &mut g).unwrap();
+            let bytes = fixture.bytes(&mut g).unwrap();
+            let roster = [
+                RestoreLayoutMember {
+                    name: RestoreLayoutName::StoreMeta,
+                    bytes: &bytes[..8],
+                },
+                RestoreLayoutMember {
+                    name: RestoreLayoutName::Current(Slot::B),
+                    bytes: &bytes[9..],
+                },
+            ];
+            let target = fixture
+                .materialize_readonly_layout(&dest.0, &roster, lineage, &mut g)
+                .unwrap();
+            let archive = src.0.join(DETACHED_ARCHIVE_NAME);
+            match mode {
+                0 => {
+                    fs::set_permissions(&archive, fs::Permissions::from_mode(0o600)).unwrap();
+                    fs::write(&archive, b"metadata|changed!").unwrap();
+                    fs::set_permissions(&archive, fs::Permissions::from_mode(0o400)).unwrap();
+                    assert!(target.recheck(&mut g).is_err());
+                    fs::set_permissions(&archive, fs::Permissions::from_mode(0o600)).unwrap();
+                    fs::write(&archive, raw).unwrap();
+                    fs::set_permissions(&archive, fs::Permissions::from_mode(0o400)).unwrap();
+                }
+                1 => {
+                    fs::rename(&archive, src.0.join("old-archive")).unwrap();
+                    fs::write(&archive, raw).unwrap();
+                    fs::set_permissions(&archive, fs::Permissions::from_mode(0o400)).unwrap();
+                }
+                2 => {
+                    fs::rename(&src.0, &moved.0).unwrap();
+                    fs::create_dir(&src.0).unwrap();
+                }
+                3 => {
+                    fs::hard_link(&archive, src.0.join("alias")).unwrap();
+                }
+                _ => {}
+            }
+            if mode == 4 {
+                assert!(target.read_member(0, &mut foreign).is_err());
+                let target = match target.try_release_checked(&mut foreign) {
+                    Err(target) => target,
+                    Ok(_) => panic!("foreign consumed target"),
+                };
+                target.release_checked(&mut g).unwrap();
+                let fixture = match fixture.try_release_checked(&mut foreign) {
+                    Err(fixture) => fixture,
+                    Ok(_) => panic!("foreign consumed archive"),
+                };
+                fixture.release_checked(&mut g).unwrap();
+            } else {
+                assert!(target.recheck(&mut g).is_err());
+                assert!(target.read_member(0, &mut g).is_err());
+                assert!(target.release_checked(&mut g).is_err());
+                assert!(fixture.recheck(&mut g).is_err());
+                assert!(fixture.release_checked(&mut g).is_err());
+            }
+            foreign.release_checked().unwrap();
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+            assert_eq!(foreign_ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[test]
+    fn detached_archive_failed_creation_and_existing_source_never_adopted() {
+        let raw = [b'z'; 512];
+        let mut saw_partial = false;
+        for work in (200..6000).step_by(200) {
+            let src = TestPath::new();
+            let ledger = ResourceLedger::new(bounds());
+            let mut owner = ledger.admit(Estimate::known(bounds())).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let mut limited = g
+                .split(
+                    Quantities::ZERO
+                        .with(Dimension::MemoryBytes, 4000)
+                        .with(Dimension::RetainedBytes, 4000)
+                        .with(Dimension::InputBytes, 512)
+                        .with(Dimension::WorkUnits, work),
+                )
+                .unwrap();
+            match DetachedArchiveFixture::provision(&src.0, &raw, lineage, &mut limited) {
+                Ok(fixture) => fixture.release_checked(&mut g).unwrap(),
+                Err(_) => {
+                    if src.0.exists() {
+                        saw_partial = true;
+                        let before = fs::read(src.0.join(DETACHED_ARCHIVE_NAME)).ok();
+                        if let Some(data) = &before {
+                            assert!(raw.starts_with(data));
+                        }
+                        assert!(
+                            DetachedArchiveFixture::provision(&src.0, &raw, lineage, &mut g)
+                                .is_err()
+                        );
+                        assert_eq!(fs::read(src.0.join(DETACHED_ARCHIVE_NAME)).ok(), before);
+                    }
+                }
+            }
+            limited.release_checked().unwrap();
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+        assert!(saw_partial);
+    }
+
+    #[cfg(feature = "d1c-process-crash-verify")]
+    #[test]
+    #[ignore = "private child invoked only by exact real controller"]
+    fn detached_archive_process_interruption_child() {
+        let path = std::env::var_os("SAMUELDB_ARCHIVE_CHILD_SOURCE").unwrap();
+        let cut = std::env::var("SAMUELDB_ARCHIVE_CHILD_CUT")
+            .unwrap()
+            .parse::<u8>()
+            .unwrap();
+        let positive_bound = bounds()
+            .with(Dimension::MemoryBytes, 1_000_000)
+            .with(Dimension::RetainedBytes, 1_000_000)
+            .with(Dimension::WorkUnits, 2_000_000);
+        let ledger = ResourceLedger::new(positive_bound);
+        let mut owner = ledger.admit(Estimate::known(positive_bound)).unwrap();
+        let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+        let _ = DetachedArchiveFixture::provision_inner(
+            Path::new(&path),
+            b"detached-archive-bytes",
+            lineage,
+            &mut g,
+            Some(cut),
+        );
+        panic!("actual detached archive interrupted boundary not reached");
+    }
+    #[cfg(feature = "d1c-process-crash-verify")]
+    #[test]
+    #[ignore = "separate serial real controller avoids inherited lock descriptors during concurrent fork/exec"]
+    fn detached_archive_real_process_interruption_never_adopts() {
+        let expected = b"detached-archive-bytes";
+        let positive_bound = bounds()
+            .with(Dimension::MemoryBytes, 1_000_000)
+            .with(Dimension::RetainedBytes, 1_000_000)
+            .with(Dimension::WorkUnits, 2_000_000);
+        for cut in 1..=4 {
+            let src = TestPath::new();
+            let status = std::process::Command::new(std::env::current_exe().unwrap())
+                .args([
+                    "--ignored",
+                    "--exact",
+                    "filesystem::tests::detached_archive_process_interruption_child",
+                ])
+                .env("SAMUELDB_ARCHIVE_CHILD_SOURCE", &src.0)
+                .env("SAMUELDB_ARCHIVE_CHILD_CUT", cut.to_string())
+                .status()
+                .unwrap();
+            assert_eq!(status.code(), Some(77));
+            assert!(src.0.join("lock").exists());
+            let file = src.0.join(DETACHED_ARCHIVE_NAME);
+            if cut == 1 {
+                assert!(!file.exists());
+            } else if cut == 2 {
+                assert_eq!(fs::read(&file).unwrap(), &expected[..expected.len() / 2]);
+            } else {
+                assert_eq!(fs::read(&file).unwrap(), expected);
+                assert_eq!(fs::metadata(&file).unwrap().mode() & 0o777, 0o400);
+            }
+            assert!(!src.0.join("Store.meta").exists());
+            assert!(!src.0.join("CURRENT.A").exists());
+            let before = fs::read(&file).ok();
+            let ledger = ResourceLedger::new(positive_bound);
+            let mut owner = ledger.admit(Estimate::known(positive_bound)).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            assert!(DetachedArchiveFixture::provision(&src.0, expected, lineage, &mut g).is_err());
+            assert!(FixtureRoot::provision(&src.0, scope(), &mut g).is_err());
+            assert_eq!(fs::read(&file).ok(), before);
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[cfg(feature = "relocation-authority-fixture")]
+    fn authority_test_bound() -> Quantities {
+        bounds()
+            .with(Dimension::MemoryBytes, 1_000_000)
+            .with(Dimension::RetainedBytes, 1_000_000)
+            .with(Dimension::WorkUnits, 2_000_000)
+    }
+    #[cfg(feature = "relocation-authority-fixture")]
+    #[test]
+    fn actual_authority_journal_full_predecessor_cas_and_exact_resolution() {
+        let src = TestPath::new();
+        let dst = TestPath::new();
+        let authority = TestPath::new();
+        let bound = authority_test_bound();
+        let ledger = ResourceLedger::new(bound);
+        let mut owner = ledger.admit(Estimate::known(bound)).unwrap();
+        let mut source = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+        let mut target = FixtureRoot::provision(&dst.0, scope(), &mut owner).unwrap();
+        let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+        let journal = LocalAuthorityJournal::provision(
+            &authority.0,
+            source.authority_endpoint(&mut g).unwrap(),
+            target.authority_endpoint(&mut g).unwrap(),
+            1,
+            b"source assigned",
+            lineage,
+            &mut g,
+        )
+        .unwrap();
+        let source_fence = source.acquire(&mut g).unwrap();
+        let target_fence = target.acquire(&mut g).unwrap();
+        assert_ne!(journal.source_identity(), journal.target_identity());
+        assert_eq!(
+            journal.source_identity(),
+            source_fence.relocation_root_identity()
+        );
+        assert_eq!(
+            journal.target_identity(),
+            target_fence.relocation_root_identity()
+        );
+        let mut guard = journal.acquire(1, b"source assigned", &mut g).unwrap();
+        assert_eq!(guard.bytes(), b"source assigned");
+        assert!(guard.matches_source(source_fence.root_witness()));
+        assert!(!guard.matches_target(source_fence.root_witness()));
+        assert!(guard.matches_target(target_fence.root_witness()));
+        guard.recheck_effect_root(&source_fence, &mut g).unwrap();
+        assert!(journal.acquire(1, b"source assigned", &mut g).is_err());
+        assert!(guard
+            .compare_append(1, b"wrong same gen", 2, b"frozen", &mut g)
+            .is_err());
+        assert!(guard
+            .compare_append(1, b"source assigned", 3, b"skip", &mut g)
+            .is_err());
+        guard
+            .compare_append(1, b"source assigned", 2, b"frozen", &mut g)
+            .unwrap();
+        assert_eq!(guard.generation(), 2);
+        assert_eq!(guard.bytes(), b"frozen");
+        guard
+            .compare_append(2, b"frozen", 3, b"no writer", &mut g)
+            .unwrap();
+        guard.release_checked(&mut g).unwrap();
+        assert!(journal.acquire(2, b"frozen", &mut g).is_err());
+        assert!(journal.resolve(3, b"wrong writer", &mut g).is_err());
+        let guard = journal.resolve(3, b"no writer", &mut g).unwrap();
+        guard.recheck(&mut g).unwrap();
+        guard.release_checked(&mut g).unwrap();
+        assert_eq!(
+            fs::metadata(authority.0.join("authority-00000000000000000003"))
+                .unwrap()
+                .mode()
+                & 0o777,
+            0o400
+        );
+        assert!(!authority.0.join(AUTHORITY_PENDING).exists());
+        drop(source_fence);
+        drop(target_fence);
+        journal.release_checked(&mut g).unwrap();
+        assert!(FixtureRoot::provision(&authority.0, scope(), &mut g).is_err());
+        g.release_checked().unwrap();
+        owner.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[cfg(feature = "relocation-authority-fixture")]
+    #[test]
+    fn actual_authority_journal_refuses_alias_foreign_torn_record_and_replacement() {
+        for mode in 0..8 {
+            let src = TestPath::new();
+            let dst = TestPath::new();
+            let authority = TestPath::new();
+            let moved_root = TestPath::new();
+            let bound = authority_test_bound();
+            let ledger = ResourceLedger::new(bound);
+            let foreign_ledger = ResourceLedger::new(bound);
+            let mut foreign = foreign_ledger.admit(Estimate::known(bound)).unwrap();
+            let mut owner = ledger.admit(Estimate::known(bound)).unwrap();
+            let source = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let target = FixtureRoot::provision(&dst.0, scope(), &mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            assert!(LocalAuthorityJournal::provision(
+                &src.0.join("nested"),
+                source.authority_endpoint(&mut g).unwrap(),
+                target.authority_endpoint(&mut g).unwrap(),
+                1,
+                b"initial",
+                lineage,
+                &mut g
+            )
+            .is_err());
+            assert!(LocalAuthorityJournal::provision(
+                &authority.0,
+                source.authority_endpoint(&mut g).unwrap(),
+                source.authority_endpoint(&mut g).unwrap(),
+                1,
+                b"initial",
+                lineage,
+                &mut g
+            )
+            .is_err());
+            let journal = LocalAuthorityJournal::provision(
+                &authority.0,
+                source.authority_endpoint(&mut g).unwrap(),
+                target.authority_endpoint(&mut g).unwrap(),
+                1,
+                b"initial",
+                lineage,
+                &mut g,
+            )
+            .unwrap();
+            assert!(journal.acquire(1, b"initial", &mut foreign).is_err());
+            let mut guard = journal.acquire(1, b"initial", &mut g).unwrap();
+            assert!(guard.recheck(&mut foreign).is_err());
+            guard
+                .compare_append(1, b"initial", 2, b"next", &mut g)
+                .unwrap();
+            let path = authority.0.join("authority-00000000000000000002");
+            match mode {
+                0 => {
+                    fs::write(authority.0.join(AUTHORITY_PENDING), b"torn").unwrap();
+                }
+                1 => {
+                    let bytes = fs::read(&path).unwrap();
+                    fs::rename(&path, authority.0.join("moved")).unwrap();
+                    fs::write(&path, bytes).unwrap();
+                    fs::set_permissions(&path, fs::Permissions::from_mode(0o400)).unwrap();
+                    fs::remove_file(authority.0.join("moved")).unwrap();
+                }
+                2 => {
+                    fs::set_permissions(&path, fs::Permissions::from_mode(0o600)).unwrap();
+                    OpenOptions::new()
+                        .write(true)
+                        .open(&path)
+                        .unwrap()
+                        .set_len(32)
+                        .unwrap();
+                    fs::set_permissions(&path, fs::Permissions::from_mode(0o400)).unwrap();
+                }
+                3 => {
+                    fs::remove_file(&path).unwrap();
+                }
+                5 => {
+                    guard
+                        .compare_append(2, b"next", 3, b"last", &mut g)
+                        .unwrap();
+                    let bytes = fs::read(&path).unwrap();
+                    fs::rename(&path, authority.0.join("old-predecessor")).unwrap();
+                    fs::write(&path, bytes).unwrap();
+                    fs::set_permissions(&path, fs::Permissions::from_mode(0o400)).unwrap();
+                    fs::remove_file(authority.0.join("old-predecessor")).unwrap();
+                }
+                6 => {
+                    fs::rename(&authority.0, &moved_root.0).unwrap();
+                    fs::create_dir(&authority.0).unwrap();
+                }
+                7 => {
+                    fs::rename(&src.0, &moved_root.0).unwrap();
+                    fs::create_dir(&src.0).unwrap();
+                }
+                _ => {}
+            }
+            if mode == 4 {
+                guard.release_checked(&mut g).unwrap();
+            } else {
+                assert!(guard.recheck(&mut g).is_err());
+                assert!(guard.release_checked(&mut g).is_err());
+                assert!(journal
+                    .resolve(
+                        if mode == 5 { 3 } else { 2 },
+                        if mode == 5 { b"last" } else { b"next" },
+                        &mut g
+                    )
+                    .is_err());
+            }
+            if mode >= 6 {
+                assert!(journal.release_checked(&mut g).is_err());
+            } else {
+                journal.release_checked(&mut g).unwrap();
+            }
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            foreign.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+            assert_eq!(foreign_ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[cfg(all(
+        feature = "d1c-process-crash-verify",
+        feature = "relocation-authority-fixture"
+    ))]
+    fn authority_id_text(ids: &[FileId]) -> String {
+        ids.iter()
+            .map(|id| format!("{}:{}", id.dev, id.ino))
+            .collect::<Vec<_>>()
+            .join(";")
+    }
+    #[cfg(all(
+        feature = "d1c-process-crash-verify",
+        feature = "relocation-authority-fixture"
+    ))]
+    fn authority_parse_ids(value: &str) -> Vec<FileId> {
+        value
+            .split(';')
+            .map(|part| {
+                let (dev, ino) = part.split_once(':').unwrap();
+                FileId {
+                    dev: dev.parse().unwrap(),
+                    ino: ino.parse().unwrap(),
+                }
+            })
+            .collect()
+    }
+    #[cfg(all(
+        feature = "d1c-process-crash-verify",
+        feature = "relocation-authority-fixture"
+    ))]
+    fn authority_test_endpoint<'p>(
+        path: &'p Path,
+        ids: &[FileId],
+        g: &mut RequestGrant<'_>,
+    ) -> AuthorityEndpoint<'p> {
+        let parent = check_dir(path.parent().unwrap(), ids[0]).unwrap();
+        let root = check_dir(path, ids[1]).unwrap();
+        let endpoint = AuthorityEndpoint {
+            path,
+            parent,
+            parent_id: ids[0],
+            root,
+            id: ids[1],
+            anchor: ids[2],
+            scope: scope(),
+        };
+        endpoint.recheck(g).unwrap();
+        endpoint
+    }
+    #[cfg(all(
+        feature = "d1c-process-crash-verify",
+        feature = "relocation-authority-fixture"
+    ))]
+    #[cfg(feature = "relocation-authority-fixture")]
+    #[test]
+    #[ignore = "private exact process child, no arbitrary journal adoption API"]
+    fn authority_journal_process_child() {
+        let source_path = std::env::var_os("SDB_AUTH_CHILD_SOURCE").unwrap();
+        let target_path = std::env::var_os("SDB_AUTH_CHILD_TARGET").unwrap();
+        let path = std::env::var_os("SDB_AUTH_CHILD_ROOT").unwrap();
+        let ids = authority_parse_ids(&std::env::var("SDB_AUTH_CHILD_IDS").unwrap());
+        let cut = std::env::var("SDB_AUTH_CHILD_CUT")
+            .unwrap()
+            .parse::<u8>()
+            .unwrap();
+        let path = Path::new(&path);
+        let bound = authority_test_bound();
+        let ledger = ResourceLedger::new(bound);
+        let mut owner = ledger.admit(Estimate::known(bound)).unwrap();
+        let (mut g, _) = owner.split_attempt(owner.held()).unwrap();
+        let source = authority_test_endpoint(Path::new(&source_path), &ids[..3], &mut g);
+        let target = authority_test_endpoint(Path::new(&target_path), &ids[3..6], &mut g);
+        let parent = check_dir(path.parent().unwrap(), ids[6]).unwrap();
+        let root = check_dir(path, ids[7]).unwrap();
+        let initial = read_authority_record(path, 1, (&[], None), &mut g).unwrap();
+        assert_eq!(initial.id, ids[9]);
+        assert_eq!(initial.payload.as_slice(), b"initial");
+        let journal = LocalAuthorityJournal {
+            path,
+            parent,
+            parent_id: ids[6],
+            root,
+            root_id: ids[7],
+            anchor_id: ids[8],
+            source,
+            target,
+            initial_generation: 1,
+            initial_bytes: b"initial",
+            initial_id: ids[9],
+            initial,
+            last_seen: std::sync::Mutex::new((1, ids[9])),
+        };
+        if cut == 0 {
+            assert!(journal.acquire(1, b"initial", &mut g).is_err());
+            std::process::exit(79);
+        }
+        let mut guard = journal.acquire(1, b"initial", &mut g).unwrap();
+        guard
+            .compare_append_inner(1, b"initial", 2, b"next", &mut g, Some(cut))
+            .unwrap();
+        if cut == 5 {
+            std::process::exit(78);
+        }
+        panic!("actual selected authority interruption not reached");
+    }
+    #[cfg(all(
+        feature = "d1c-process-crash-verify",
+        feature = "relocation-authority-fixture"
+    ))]
+    #[cfg(feature = "relocation-authority-fixture")]
+    #[test]
+    #[ignore = "separate serial actual process controller avoids transient inherited lock contention"]
+    fn authority_journal_real_process_restart_and_contender() {
+        for cut in 1..=5 {
+            let src = TestPath::new();
+            let dst = TestPath::new();
+            let authority = TestPath::new();
+            let bound = authority_test_bound();
+            let ledger = ResourceLedger::new(bound);
+            let mut owner = ledger.admit(Estimate::known(bound)).unwrap();
+            let source = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let target = FixtureRoot::provision(&dst.0, scope(), &mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let journal = LocalAuthorityJournal::provision(
+                &authority.0,
+                source.authority_endpoint(&mut g).unwrap(),
+                target.authority_endpoint(&mut g).unwrap(),
+                1,
+                b"initial",
+                lineage,
+                &mut g,
+            )
+            .unwrap();
+            let ids = authority_id_text(&[
+                journal.source.parent_id,
+                journal.source.id,
+                journal.source.anchor,
+                journal.target.parent_id,
+                journal.target.id,
+                journal.target.anchor,
+                journal.parent_id,
+                journal.root_id,
+                journal.anchor_id,
+                journal.initial_id,
+            ]);
+            let child = |cut: u8| {
+                std::process::Command::new(std::env::current_exe().unwrap())
+                    .args([
+                        "--ignored",
+                        "--exact",
+                        "filesystem::tests::authority_journal_process_child",
+                    ])
+                    .env("SDB_AUTH_CHILD_SOURCE", &src.0)
+                    .env("SDB_AUTH_CHILD_TARGET", &dst.0)
+                    .env("SDB_AUTH_CHILD_ROOT", &authority.0)
+                    .env("SDB_AUTH_CHILD_IDS", &ids)
+                    .env("SDB_AUTH_CHILD_CUT", cut.to_string())
+                    .status()
+                    .unwrap()
+                    .code()
+            };
+            let guard = journal.acquire(1, b"initial", &mut g).unwrap();
+            assert_eq!(child(0), Some(79)); // actual independent process contender refuses
+            guard.release_checked(&mut g).unwrap();
+            assert_eq!(child(cut), Some(78));
+            let pending = authority.0.join(AUTHORITY_PENDING);
+            let next = authority.0.join("authority-00000000000000000002");
+            if cut < 4 {
+                assert!(pending.exists());
+                if cut == 1 {
+                    assert_eq!(fs::read(&pending).unwrap(), AUTHORITY_RECORD_MAGIC);
+                }
+                if cut == 3 {
+                    assert_eq!(fs::metadata(&next).unwrap().nlink(), 2);
+                }
+                assert!(journal.resolve(2, b"next", &mut g).is_err());
+                assert!(journal.acquire(1, b"initial", &mut g).is_err());
+            } else {
+                assert!(!pending.exists());
+                assert!(journal.resolve(2, b"wrong", &mut g).is_err());
+                let guard = journal.resolve(2, b"next", &mut g).unwrap();
+                assert_eq!(guard.bytes(), b"next");
+                guard.release_checked(&mut g).unwrap();
+                assert!(journal.acquire(1, b"initial", &mut g).is_err());
+            }
+            journal.release_checked(&mut g).unwrap();
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
     #[test]
     fn checked_read_refusals_settle_owned_buffers() {
         // Fresh exact root for each work limit: no retry of a fenced source.

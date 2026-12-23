@@ -50,11 +50,15 @@ compile_error!("D1C-ID1 fixture platform is native x86_64-unknown-linux-gnu only
 mod filesystem;
 #[cfg(feature = "d1c-id1")]
 pub use filesystem::{
-    ActiveWal, AppendBarrier, AppendProgress, ConfirmedAppend, ExistingMember, Fence, FixtureRoot,
-    FixtureScope, LocalRestoreReadback, LocalRestoreStage, MechanicsEvidence, Name,
-    OperationReceipt, Parent, PreparedReplace, ReadOutcome, ReadRetention, RetiredWal, RootWitness,
-    Slot, WalWitness,
+    ActiveWal, AppendBarrier, AppendProgress, ConfirmedAppend, DetachedArchiveFixture,
+    ExistingMember, Fence, FixtureRoot, FixtureScope, LocalRestoreMarkerObservation,
+    LocalRestoreReadback, LocalRestoreStage, MechanicsEvidence, Name, OperationReceipt, Parent,
+    PreparedReplace, ReadOutcome, ReadRetention, ReadonlyRestoreLayout, RestoreLayoutMember,
+    RestoreLayoutName, RetiredWal, RootWitness, Slot, WalWitness,
 };
+
+#[cfg(feature = "relocation-authority-fixture")]
+pub use filesystem::{AuthorityEndpoint, LocalAuthorityGuard, LocalAuthorityJournal};
 
 #[cfg(feature = "d1c-process-crash-verify")]
 pub use filesystem::{

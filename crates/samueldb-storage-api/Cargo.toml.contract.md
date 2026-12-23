@@ -3,8 +3,8 @@ document_id: "SDB-DOC-4F254235D074DB894567"
 title: "Build contract: crates/samueldb-storage-api/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 9
-package_revision: 246
+revision: 10
+package_revision: 252
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-api/Cargo.toml"
@@ -233,3 +233,8 @@ Actual selected local evidence is maintained separately; production historical q
 **REQ-4F254235D074DB894567-R246-01.** Default-off historical-diagnostic-drain-fixture implies existing d1c-id1 and forwards only Core d1c-historical-release-fixture along existing direct dependency. No new package/edge, workspace or ordinary profile admission.
 
 **TEST-4F254235D074DB894567-R246-01 (NotRun in design; verifies REQ-4F254235D074DB894567-R246-01).** Native selected and ordinary D1C build, feature graph retains existing direct dependencies, strict Clippy. Scoped local actual evidence recorded separately.
+
+
+## Revision 252 — Existing-edge inert Registry record forwarding
+
+The separate default-off relocation-authority-fixture implies d1c-id1 and forwards only the existing Core relocation-authority-fixture selector for the inert canonical Registry record types. No new direct dependency or ordinary activation. Actual lock/physical provider qualification remains Native and Platform owned.

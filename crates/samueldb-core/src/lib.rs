@@ -66,10 +66,18 @@ pub use database::{
 
 #[cfg(feature = "d1c-historical-release-fixture")]
 pub use lifecycle::{
-    HistoricalFixtureRegistration, HistoryFixtureAttempt, HistoryFixtureCancel,
-    HistoryFixtureComparison, HistoryFixtureComparisonAdmission,
-    HistoryFixtureComparisonRefusalSide, HistoryFixtureComparisonSide, HistoryFixtureDisposition,
-    HistoryFixturePoint, HistoryFixturePolicySlot, HistoryFixturePrepared,
-    HistoryFixtureProviderWork, HistoryFixtureRetentionRelease, HistoryFixtureRetentionWork,
-    HistoryFixtureSourceSlot, HistoryFixtureSourceWork,
+    HistoricalFixtureRegistration, HistoryFixtureAttempt, HistoryFixtureB1Point,
+    HistoryFixtureCancel, HistoryFixtureComparison, HistoryFixtureComparisonAdmission,
+    HistoryFixtureComparisonRefusalSide, HistoryFixtureComparisonSide,
+    HistoryFixtureComparisonSlot, HistoryFixtureComparisonTerminal, HistoryFixtureDisposition,
+    HistoryFixturePoint, HistoryFixturePointKind, HistoryFixturePointTerminal,
+    HistoryFixturePolicySlot, HistoryFixturePrepared, HistoryFixtureProviderWork,
+    HistoryFixtureRetentionRelease, HistoryFixtureRetentionWork, HistoryFixtureSourceSlot,
+    HistoryFixtureSourceWork,
+};
+
+#[cfg(feature = "relocation-authority-fixture")]
+pub use samueldb_registry::relocation::{
+    Endpoint as RelocationEndpoint, RelocationPhase, RelocationRecord, Root as RelocationRoot,
+    Store as RelocationStore, Writer as RelocationWriter,
 };

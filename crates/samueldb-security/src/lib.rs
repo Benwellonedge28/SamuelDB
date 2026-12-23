@@ -77,9 +77,23 @@ fn units(length: usize) -> samueldb_error::Result<u64> {
 #[cfg(feature = "d1c-id1")]
 pub use authorization::DurableAuthorization;
 #[cfg(feature = "d1c-id1")]
-pub use permission::{DurableAction, DurableActionSet};
+pub use permission::{
+    DurableAction, DurableActionSet, HistoricalPointRight, HistoricalPointRights,
+};
 #[cfg(feature = "d1c-id1")]
-pub use policy::DurablePolicy;
+pub use permission::{
+    RestoreSourceRight, RestoreSourceRights, RestoreTargetRight, RestoreTargetRights,
+};
+#[cfg(feature = "d1c-id1")]
+pub use policy::{
+    check_restore_scope, RestoreCutCoordinates, RestoreGovernanceCoordinates, RestoreIntent,
+    RestorePolicyRequest, RestorePolicyScope, RestoreSourceCoordinates, RestoreSourcePolicy,
+    RestoreTargetCoordinates, RestoreTargetPolicy, RestoreTargetPolicyRequest,
+};
+#[cfg(feature = "d1c-id1")]
+pub use policy::{
+    DurablePolicy, HistoricalReadPolicy, HistoricalReadRequest, HistoricalSourceCoordinates,
+};
 #[cfg(feature = "d1c-id1")]
 pub use principal::DurablePrincipal;
 
@@ -202,6 +216,16 @@ pub use key_registry::*;
 
 #[cfg(feature = "historical-point-policy-fixture")]
 pub use authorization::{
-    HistoricalFixturePolicy, HistoricalFixtureRight, HistoricalFixtureRights,
-    HistoricalPointFixtureAuthority, HistoricalPointFixturePermit,
+    HistoricalB1FixtureSourcePolicy, HistoricalComparisonFixturePermission,
+    HistoricalComparisonFixturePolicy, HistoricalComparisonFixtureRight,
+    HistoricalComparisonFixtureRights, HistoricalFixturePolicy, HistoricalFixtureRight,
+    HistoricalFixtureRights, HistoricalPointFixtureAuthority, HistoricalPointFixturePermit,
 };
+
+/// Opaque selected fixture terminal provenance, still not Security entitlement.
+#[cfg(feature = "historical-point-policy-fixture")]
+pub use samueldb_core::HistoryFixtureComparisonTerminal as HistoricalComparisonFixtureTerminal;
+
+/// Opaque selected point terminal provenance, not ordinary entitlement.
+#[cfg(feature = "historical-point-policy-fixture")]
+pub use samueldb_core::HistoryFixturePointTerminal as HistoricalPointFixtureTerminal;

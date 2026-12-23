@@ -14,6 +14,8 @@ build = false
 path = "src/lib.rs"
 
 [features]
+history-point-live-output-fixture = ["history-point-projection-fixture", "dep:samueldb-security", "samueldb-security/historical-point-policy-fixture"]
+history-point-comparison-output-fixture = ["history-point-comparison-fixture", "dep:samueldb-security", "samueldb-security/historical-point-policy-fixture"]
 history-point-comparison-fixture = ["history-point-projection-fixture", "samueldb-types/history-comparison-fixture"]
 history-point-projection-fixture = ["dep:samueldb-storage-api", "samueldb-storage-api/history-point-fixture", "dep:samueldb-types", "samueldb-types/d1c-id1", "dep:samueldb-resource", "samueldb-resource/d1c-id1", "dep:samueldb-error", "samueldb-error/d1c-id1"]
 default = []

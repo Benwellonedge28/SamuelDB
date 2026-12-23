@@ -438,6 +438,229 @@ mod typed_point_projection {
             completion,
         })
     }
+    // Selected test-private single point transfer; never a public query API.
+    #[cfg(feature = "history-point-live-output-fixture")]
+    #[allow(dead_code)]
+    struct LiveProjectionBudget<'a> {
+        ceiling: RequestGrant<'a>,
+        lineage: AttemptLineage<'a>,
+    }
+    #[cfg(feature = "history-point-live-output-fixture")]
+    #[allow(dead_code)]
+    impl<'a> LiveProjectionBudget<'a> {
+        fn reserve(
+            lineage: AttemptLineage<'a>,
+            ceiling: u64,
+            g: &mut RequestGrant<'a>,
+        ) -> Result<Self> {
+            use samueldb_resource::{Dimension, Quantities};
+            if !lineage.matches_root_grant(g) {
+                return Err(err(ErrorCode::Denied));
+            }
+            g.consume_work(1)?;
+            if ceiling == 0 || ceiling > g.held().get(Dimension::OutputBytes) {
+                return Err(err(ErrorCode::ResourceExhausted));
+            }
+            // Reserve the admitted ceiling before source work. Actual local
+            // representation extent is measured after exact projection, not
+            // inferred from the hidden/unselected row or serialized wire size.
+            Ok(Self {
+                ceiling: g.split(Quantities::ZERO.with(Dimension::OutputBytes, ceiling))?,
+                lineage,
+            })
+        }
+        fn record<'b>(
+            self,
+            obs: ProjectionObservation<'b, 'a>,
+            projection: &[[u8; 16]],
+            g: &mut RequestGrant<'a>,
+            c: &AtomicBool,
+        ) -> LiveProjectionRecord<'b, 'a> {
+            LiveProjectionRecord {
+                answer: self.record_pending(obs.pending, projection, g, c),
+                completion: obs.completion,
+            }
+        }
+        fn record_pending(
+            mut self,
+            pending: PendingPoint<'a>,
+            projection: &[[u8; 16]],
+            g: &mut RequestGrant<'a>,
+            c: &AtomicBool,
+        ) -> Result<PendingLiveProjection<'a>> {
+            use samueldb_resource::{Dimension, Quantities};
+            let PendingPoint::Projected(fields) = pending else {
+                self.ceiling.release_checked()?;
+                return Err(err(ErrorCode::Denied));
+            };
+            let check = (|| {
+                if !self.lineage.matches_root_grant(g)
+                    || !self.lineage.matches_buffer(&fields)
+                    || projection.is_empty()
+                    || projection.len() != fields.as_slice().len()
+                {
+                    return Err(err(ErrorCode::Denied));
+                }
+                let mut bytes = n(core::mem::size_of::<D1cDecodedField>())?
+                    .checked_mul(n(fields.as_slice().len())?)
+                    .ok_or_else(|| err(ErrorCode::ResourceExhausted))?;
+                for (field, expected) in fields.as_slice().iter().zip(projection) {
+                    step(g, c, 1)?;
+                    if field.id() != *expected || !field.value().matches_attempt(self.lineage) {
+                        return Err(err(ErrorCode::Denied));
+                    }
+                    let limbs = |count: usize| {
+                        n(count)?
+                            .checked_mul(n(core::mem::size_of::<u32>())?)
+                            .ok_or_else(|| err(ErrorCode::ResourceExhausted))
+                    };
+                    let nested = match field.value() {
+                        Value::Null | Value::Boolean(_) => 0,
+                        Value::Integer(v) => limbs(v.limbs().len())?,
+                        Value::Decimal(v) => limbs(v.coefficient().limbs().len())?
+                            .checked_add(limbs(v.exponent().limbs().len())?)
+                            .ok_or_else(|| err(ErrorCode::ResourceExhausted))?,
+                        Value::Rational(v) => limbs(v.numerator().limbs().len())?
+                            .checked_add(limbs(v.denominator().limbs().len())?)
+                            .ok_or_else(|| err(ErrorCode::ResourceExhausted))?,
+                        Value::Text(v) => n(v.as_bytes().len())?,
+                        Value::Bytes(v) => n(v.as_bytes().len())?,
+                    };
+                    bytes = bytes
+                        .checked_add(nested)
+                        .ok_or_else(|| err(ErrorCode::ResourceExhausted))?;
+                }
+                self.ceiling
+                    .split(Quantities::ZERO.with(Dimension::OutputBytes, bytes))
+            })();
+            let charge = match check {
+                Ok(charge) => charge,
+                Err(e) => {
+                    settle(fields)?;
+                    self.ceiling.release_checked()?;
+                    return Err(e);
+                }
+            };
+            if let Err(e) = self.ceiling.release_checked() {
+                settle(fields)?;
+                charge.release_checked()?;
+                return Err(e);
+            }
+            let custody = fields.custody();
+            Ok(PendingLiveProjection {
+                fields: Some(fields),
+                charge: Some(charge),
+                custody,
+                lineage: self.lineage,
+            })
+        }
+    }
+    #[cfg(feature = "history-point-live-output-fixture")]
+    #[allow(dead_code)]
+    struct LiveProjectionRecord<'b, 'a> {
+        answer: Result<PendingLiveProjection<'a>>,
+        completion: HistoricalFixtureCompletion<'b, 'a>,
+    }
+    #[cfg(feature = "history-point-live-output-fixture")]
+    #[allow(dead_code)]
+    struct PendingLiveProjection<'a> {
+        fields: Option<Projected<'a>>,
+        charge: Option<RequestGrant<'a>>,
+        custody: samueldb_resource::BufferCustody<'a>,
+        lineage: AttemptLineage<'a>,
+    }
+    #[cfg(feature = "history-point-live-output-fixture")]
+    #[allow(dead_code)]
+    impl<'a> PendingLiveProjection<'a> {
+        fn bind_disclosure(
+            &self,
+            auth: &samueldb_security::HistoricalPointFixtureAuthority<'_, '_, '_, '_, 'a, '_>,
+            g: &mut RequestGrant<'a>,
+        ) -> Result<()> {
+            let fields = self.fields.as_ref().ok_or_else(|| err(ErrorCode::Denied))?;
+            if !self.lineage.matches_root_grant(g) || !self.custody.matches(fields) {
+                return Err(err(ErrorCode::Denied));
+            }
+            auth.bind_projection_buffer(fields, g)
+        }
+        // Only the reviewed static host calls this after actual original Native
+        // retained unlock and exact Resource settlement; registration settlement follows.
+        fn accept_after_native_cleanup<'s, 'p>(
+            self,
+            auth: &samueldb_security::HistoricalPointFixtureAuthority<'_, 's, 'p, '_, 'a, '_>,
+            marker: samueldb_security::HistoricalPointFixtureTerminal<'_, 's, 'p, 'a>,
+        ) -> Result<AcceptedLiveProjection<'a>> {
+            let fields = self.fields.as_ref().ok_or_else(|| err(ErrorCode::Denied))?;
+            if !self.custody.matches(fields) || !self.lineage.matches_buffer(fields) {
+                return Err(err(ErrorCode::Denied));
+            }
+            if let Err(e) = auth.accept_projection_terminal(marker, fields) {
+                self.release_checked()?;
+                return Err(e);
+            }
+            Ok(AcceptedLiveProjection { inner: self })
+        }
+        fn release_checked(mut self) -> Result<()> {
+            let a = self
+                .fields
+                .take()
+                .ok_or_else(|| err(ErrorCode::Denied))
+                .and_then(settle);
+            let b = self
+                .charge
+                .take()
+                .ok_or_else(|| err(ErrorCode::Denied))
+                .and_then(RequestGrant::release_checked);
+            a.and(b)
+        }
+    }
+    #[cfg(feature = "history-point-live-output-fixture")]
+    impl Drop for PendingLiveProjection<'_> {
+        fn drop(&mut self) {
+            if let Some(fields) = &mut self.fields {
+                while let Some(field) = fields.swap_remove_owned(0) {
+                    field.into_parts().1.retain_unresolved();
+                }
+                fields.retain_unresolved();
+            }
+            if let Some(charge) = &mut self.charge {
+                charge.retain_unresolved();
+            }
+        }
+    }
+    #[cfg(feature = "history-point-live-output-fixture")]
+    #[allow(dead_code)]
+    struct AcceptedLiveProjection<'a> {
+        inner: PendingLiveProjection<'a>,
+    }
+    #[cfg(feature = "history-point-live-output-fixture")]
+    #[allow(dead_code)]
+    impl<'a> AcceptedLiveProjection<'a> {
+        // Static host only: after counted original registration settles.
+        fn release_after_known_cleanup(self) -> TransferredLiveProjection<'a> {
+            TransferredLiveProjection { inner: self.inner }
+        }
+    }
+    #[cfg(feature = "history-point-live-output-fixture")]
+    #[allow(dead_code)]
+    struct TransferredLiveProjection<'a> {
+        inner: PendingLiveProjection<'a>,
+    }
+    #[cfg(feature = "history-point-live-output-fixture")]
+    #[allow(dead_code)]
+    impl TransferredLiveProjection<'_> {
+        fn fields(&self) -> &[D1cDecodedField<'_>] {
+            self.inner
+                .fields
+                .as_ref()
+                .expect("transferred original custody")
+                .as_slice()
+        }
+        fn release_checked(self) -> Result<()> {
+            self.inner.release_checked()
+        }
+    }
+
     #[cfg(feature = "history-point-comparison-fixture")]
     #[allow(dead_code)] // exercised by the independently linked owner fixture
     struct ComparisonObservation<'l, 'r, 'a> {
@@ -605,6 +828,164 @@ mod typed_point_projection {
         })
     }
 
+    // This selected test-private path deliberately has no ordinary Query
+    // public export. The actual trusted fixture host owns both native
+    // postterminal disposals; the Core disposition does not release a value.
+    #[cfg(feature = "history-point-comparison-output-fixture")]
+    #[allow(dead_code)]
+    struct PendingComparisonAnswer<'a> {
+        output: Option<ChargedBuffer<'a, Vec<bool>>>,
+        custody: samueldb_resource::BufferCustody<'a>,
+        earlier: AttemptLineage<'a>,
+        later: AttemptLineage<'a>,
+    }
+    #[cfg(feature = "history-point-comparison-output-fixture")]
+    #[allow(dead_code)]
+    impl<'a> PendingComparisonAnswer<'a> {
+        fn reserve(
+            earlier: AttemptLineage<'a>,
+            later: AttemptLineage<'a>,
+            lg: &mut RequestGrant<'a>,
+            rg: &mut RequestGrant<'a>,
+        ) -> Result<Self> {
+            use samueldb_resource::{Dimension, Quantities};
+            if !earlier.matches_root_grant(lg)
+                || !later.matches_root_grant(rg)
+                || earlier.matches_grant(rg)
+                || later.matches_grant(lg)
+            {
+                return Err(err(ErrorCode::Denied));
+            }
+            lg.consume_work(1)?;
+            rg.consume_work(1)?;
+            let output = lg
+                .split(
+                    Quantities::ZERO
+                        .with(Dimension::MemoryBytes, 1)
+                        .with(Dimension::RetainedBytes, 1)
+                        .with(Dimension::OutputBytes, 1),
+                )?
+                .try_vector(1)?;
+            let custody = output.custody();
+            Ok(Self {
+                output: Some(output),
+                custody,
+                earlier,
+                later,
+            })
+        }
+        /// Consume original typed comparison, not caller-supplied Boolean.
+        /// Only neutral completions leave this method before the final gate.
+        fn record<'l, 'r>(
+            mut self,
+            observation: ComparisonObservation<'l, 'r, 'a>,
+            lg: &RequestGrant<'a>,
+            rg: &RequestGrant<'a>,
+        ) -> Result<(
+            Self,
+            HistoricalFixtureCompletion<'l, 'a>,
+            HistoricalFixtureCompletion<'r, 'a>,
+        )> {
+            if !self.matches(lg, rg)
+                || !self
+                    .output
+                    .as_ref()
+                    .is_some_and(|o| o.as_slice().is_empty())
+            {
+                self.release_checked()?;
+                return Err(err(ErrorCode::Denied));
+            }
+            if let Err(e) = self
+                .output
+                .as_mut()
+                .ok_or_else(|| err(ErrorCode::Denied))?
+                .try_push(observation.equal)
+            {
+                self.release_checked()?;
+                return Err(e);
+            }
+            Ok((self, observation.earlier, observation.later))
+        }
+        fn matches(&self, lg: &RequestGrant<'a>, rg: &RequestGrant<'a>) -> bool {
+            self.earlier.matches_root_grant(lg)
+                && self.later.matches_root_grant(rg)
+                && self
+                    .output
+                    .as_ref()
+                    .is_some_and(|o| self.earlier.matches_buffer(o) && self.custody.matches(o))
+        }
+        /// Bind the exact original backing, never inspect its Boolean value.
+        fn bind_disclosure(
+            &self,
+            permission: &samueldb_security::HistoricalComparisonFixturePermission<
+                '_,
+                '_,
+                '_,
+                'a,
+                '_,
+            >,
+            lg: &mut RequestGrant<'a>,
+            rg: &mut RequestGrant<'a>,
+        ) -> Result<()> {
+            if !self.matches(lg, rg) {
+                return Err(err(ErrorCode::Denied));
+            }
+            permission.bind_answer_buffer(
+                self.output.as_ref().ok_or_else(|| err(ErrorCode::Denied))?,
+                lg,
+                rg,
+            )
+        }
+        // Called solely by the reviewed local static fixture after BOTH exact
+        // Native postterminal permits and original registration cleanup pass.
+        // This is not an authority inferred from an equal digest/boolean.
+        fn release_after_known_cleanup<'p>(
+            mut self,
+            permission: &samueldb_security::HistoricalComparisonFixturePermission<
+                '_,
+                'p,
+                '_,
+                'a,
+                '_,
+            >,
+            terminal: samueldb_security::HistoricalComparisonFixtureTerminal<'_, 'p, 'a>,
+        ) -> Result<ChargedBuffer<'a, Vec<bool>>> {
+            if !self.output.as_ref().is_some_and(|o| {
+                self.custody.matches(o) && self.earlier.matches_buffer(o) && o.as_slice().len() == 1
+            }) {
+                self.retain_unresolved();
+                return Err(err(ErrorCode::Denied));
+            }
+            if let Err(e) = permission.accept_terminal(
+                terminal,
+                self.output.as_ref().ok_or_else(|| err(ErrorCode::Denied))?,
+            ) {
+                self.release_checked()?;
+                return Err(e);
+            }
+            self.output.take().ok_or_else(|| err(ErrorCode::Denied))
+        }
+        fn release_checked(mut self) -> Result<()> {
+            self.output
+                .take()
+                .ok_or_else(|| err(ErrorCode::Denied))?
+                .release_checked()
+        }
+        fn retain_unresolved(mut self) {
+            if let Some(mut output) = self.output.take() {
+                output.retain_unresolved();
+            }
+        }
+    }
+    #[cfg(feature = "history-point-comparison-output-fixture")]
+    impl Drop for PendingComparisonAnswer<'_> {
+        fn drop(&mut self) {
+            if let Some(output) = &mut self.output {
+                output.retain_unresolved();
+            }
+        }
+    }
+
     mod tests {
         use super::*;
         use samueldb_resource::{Dimension, Estimate, Quantities, ResourceLedger};
@@ -613,6 +994,53 @@ mod typed_point_projection {
             D1cField, HistoricalReadFixture, HistoryDescriptorInput, HistoryPointInput,
             HistoryReportedPoint,
         };
+        #[cfg(feature = "history-point-comparison-output-fixture")]
+        #[test]
+        fn pending_comparison_reserves_exact_output_and_unknown_drop_fences() {
+            let q = q(1000);
+            let ledger = ResourceLedger::new(q);
+            let mut parent = ledger.admit(Estimate::known(q)).unwrap();
+            let small = Quantities::ZERO
+                .with(Dimension::MemoryBytes, 16)
+                .with(Dimension::RetainedBytes, 16)
+                .with(Dimension::WorkUnits, 16);
+            let (mut left, l) = parent.split_attempt(small).unwrap();
+            let (mut right, r) = parent.split_attempt(small).unwrap();
+            assert!(PendingComparisonAnswer::reserve(l, r, &mut left, &mut right).is_err());
+            left.release_checked().unwrap();
+            right.release_checked().unwrap();
+            let (mut left, l) = parent
+                .split_attempt(small.with(Dimension::OutputBytes, 1))
+                .unwrap();
+            let (mut right, r) = parent.split_attempt(small).unwrap();
+            let before = left.held().get(Dimension::OutputBytes);
+            let pending = PendingComparisonAnswer::reserve(l, r, &mut left, &mut right).unwrap();
+            assert_eq!(before, 1);
+            assert_eq!(left.held().get(Dimension::OutputBytes), 0);
+            drop(pending);
+            assert!(ledger.snapshot().is_err());
+        }
+        #[cfg(feature = "history-point-live-output-fixture")]
+        #[test]
+        fn live_projection_budget_requires_original_admission() {
+            let admitted = q(1000);
+            let ledger = ResourceLedger::new(admitted);
+            let mut parent = ledger.admit(Estimate::known(admitted)).unwrap();
+            let small = Quantities::ZERO
+                .with(Dimension::OutputBytes, 128)
+                .with(Dimension::WorkUnits, 16);
+            let (mut root, lineage) = parent.split_attempt(small).unwrap();
+            let (mut other, _) = parent.split_attempt(small).unwrap();
+            assert!(LiveProjectionBudget::reserve(lineage, 1, &mut other).is_err());
+            assert!(LiveProjectionBudget::reserve(lineage, 129, &mut root).is_err());
+            let budget = LiveProjectionBudget::reserve(lineage, 64, &mut root).unwrap();
+            assert_eq!(root.held().get(Dimension::OutputBytes), 64);
+            budget.ceiling.release_checked().unwrap();
+            root.release_checked().unwrap();
+            other.release_checked().unwrap();
+            parent.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
         const KEY: &[u8] = &[3, 8, 1, 0x20, 0, 0, 0, 0, 0, 1];
         const ROW: &[u8] = &[
             8, 43, 3, 8, 1, 0x20, 0, 0, 0, 0, 0, 1, 4, 8, 3, 2, 1, 123, 3, 2, 2, 1, 5, 8, 3, 2, 1,

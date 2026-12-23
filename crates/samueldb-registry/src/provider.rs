@@ -61,6 +61,18 @@ impl<'h, 'a, P> QualifiedPort<'h, 'a, P> {
     pub fn validate_pending_for_initialize(&self, view: &RegistryView<'_, 'a>) -> Result<()> {
         self.root.validate_pending(self, view)
     }
+    /// Core's selected durable open counts one local StoreID claim before
+    /// invoking its adapter. This does not prove actual writer exclusion on
+    /// disk, across roots/processes, or after a restore.
+    #[cfg(feature = "d1c-id1")]
+    pub fn claim_durable_store(
+        &self,
+        view: &RegistryView<'_, 'a>,
+        store: [u8; 16],
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.root.claim_durable_store(self, view, store, grant)
+    }
     pub fn adopt_pending(&mut self, view: &RegistryView<'_, 'a>) -> Result<()> {
         self.root.adopt_pending(self, view)
     }

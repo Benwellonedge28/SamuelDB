@@ -55,3 +55,11 @@ pub use transaction::{
     DurableCreateBasis, DurableDescriptorProjection, DurableHistoricalCandidate,
     DurablePreparedCreate, DurablePreparedField, DurablePreparedShape,
 };
+
+// Inert independently supplied mapping evidence only, not runtime import.
+#[cfg(feature = "new-store-mapping-fixture")]
+pub use validation::import_mapping::{
+    validate_import_mapping, ImportCatalog, ImportFieldMatch, ImportMappedField,
+    ImportMappedObject, ImportMappedShape, ImportMappingScope, ImportObject, ImportObjectMatch,
+    ImportObjectShape, ValidatedImportMapping,
+};

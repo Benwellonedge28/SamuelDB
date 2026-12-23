@@ -697,3 +697,398 @@ impl<'r, 'p: 'r, 'n, 'i, 'a: 'i> DurableStorePort<'a> for NativePort<'r, 'p, 'n,
         })
     }
 }
+
+/// Local selected fixture: the original journal guard is borrowed for the
+/// complete physical writer lifetime. Its generation is independent of Core
+/// provider qualification, local incarnation and the physical fence sequence.
+/// Ordinary NativePort never accepts this private wrapper.
+/// ```compile_fail
+/// fn bypass<'h,'j,'jp,'r,'p,'a>(f: samueldb_storage_native::NativeAuthorityFence<'h,'j,'jp,'r,'p,'a>)
+///     -> samueldb_storage_native::NativeFence<'r,'p,'a> { f.into() }
+/// ```
+#[cfg(feature = "relocation-authority-fixture")]
+pub struct NativeAuthorityFence<'h, 'j, 'jp, 'r, 'p, 'a> {
+    native: NativeFence<'r, 'p, 'a>,
+    authority: &'h samueldb_platform::LocalAuthorityGuard<'j, 'jp, 'a>,
+    record: samueldb_storage_api::RelocationRecord,
+    wal: WalWitness,
+    failed: core::cell::Cell<bool>,
+}
+#[cfg(feature = "relocation-authority-fixture")]
+impl<'h, 'j, 'jp, 'r, 'p, 'a> NativeAuthorityFence<'h, 'j, 'jp, 'r, 'p, 'a> {
+    pub fn bind(
+        native: NativeFence<'r, 'p, 'a>,
+        object: &NativeObject<'_>,
+        authority: &'h samueldb_platform::LocalAuthorityGuard<'j, 'jp, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Self> {
+        if native.pending.is_some()
+            || native.last_sequence != 0
+            || native.last_successful.is_some()
+            || native.last_possible.is_some()
+            || !native.has_genesis_anchor()
+            || native.active != Some(object.id)
+            || !native.platform.owns_wal(&object.wal)
+        {
+            return Err(crate::refused());
+        }
+        authority.recheck_effect_root(&native.platform, g)?;
+        let record = samueldb_storage_api::RelocationRecord::decode(authority.bytes(), g)?;
+        let checked = Self {
+            native,
+            authority,
+            record,
+            wal: object.wal.witness(),
+            failed: core::cell::Cell::new(false),
+        };
+        checked.recheck(object, g)?;
+        Ok(checked)
+    }
+    fn check_static(&self, object: &NativeObject<'_>) -> Result<()> {
+        use samueldb_storage_api::RelocationPhase;
+        if self.failed.get()
+            || self.record.generation() != self.authority.generation()
+            || self.record.store().0 != self.native.media.store
+            || self.wal != object.wal.witness()
+            || self.native.active != Some(object.id)
+            || !self.native.platform.owns_wal(&object.wal)
+        {
+            return Err(crate::refused());
+        }
+        let endpoint = self.record.assigned_endpoint().ok_or_else(crate::refused)?;
+        let witness = self.native.platform.root_witness();
+        let matches = match self.record.phase() {
+            RelocationPhase::SourceAssigned(_) => {
+                self.authority.matches_source(witness)
+                    && endpoint.root.0 == self.authority.source_identity()
+            }
+            // Actual target successor layout and writable activation remain
+            // unqualified. A typed assigned-target record cannot change that.
+            _ => false,
+        };
+        if !matches
+            || endpoint.root.0 != self.native.platform.relocation_root_identity()
+            || endpoint.writer.0 != object.pair.writer
+            || endpoint.provider != self.native.media.provider
+        {
+            return Err(crate::refused());
+        }
+        Ok(())
+    }
+    fn recheck(&self, object: &NativeObject<'_>, g: &mut RequestGrant<'a>) -> Result<()> {
+        if !self.authority.same_ledger(g) {
+            return Err(crate::refused());
+        }
+        self.check_static(object)?;
+        let checked = (|| {
+            self.authority
+                .recheck_effect_root(&self.native.platform, g)?;
+            let current =
+                samueldb_storage_api::RelocationRecord::decode(self.authority.bytes(), g)?;
+            if current != self.record {
+                return Err(crate::refused());
+            }
+            self.check_static(object)
+        })();
+        if checked.is_err() {
+            self.failed.set(true);
+        }
+        checked
+    }
+    fn poison(&mut self) {
+        self.failed.set(true);
+        self.native.last_successful = None;
+        self.native.confirmed_prefix_digest.set(None);
+        self.native.platform.fence_unresolved();
+    }
+    /// Read original prefix only under the exact retained authority and object.
+    pub fn read_wal(
+        &mut self,
+        object: &NativeObject<'_>,
+        offset: u64,
+        length: u64,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<samueldb_platform::ReadOutcome<'a>> {
+        self.recheck(object, g)?;
+        let read = self.native.read_wal(object, offset, length, g)?;
+        if let Err(e) = self.recheck(object, g) {
+            use samueldb_platform::ReadOutcome;
+            match read {
+                ReadOutcome::Complete(bytes) => bytes.into_charged().release_checked()?,
+                ReadOutcome::ShortEof { .. } => {}
+            }
+            return Err(e);
+        }
+        Ok(read)
+    }
+}
+/// Separate selected provider. Its associated fence is the concrete
+/// authority-borrowing owner, not NativeFence. There is no unwrap.
+#[cfg(feature = "relocation-authority-fixture")]
+pub struct NativeAuthorityPort<'h, 'j, 'jp, 'r, 'p, 'n, 'i, 'a> {
+    _authority: PhantomData<(&'h (), &'j (), &'jp ())>,
+    _native: PhantomData<NativePort<'r, 'p, 'n, 'i, 'a>>,
+}
+#[cfg(feature = "relocation-authority-fixture")]
+impl<'h, 'j, 'jp, 'r, 'p, 'n, 'i, 'a> NativeAuthorityPort<'h, 'j, 'jp, 'r, 'p, 'n, 'i, 'a> {
+    pub const fn new() -> Self {
+        Self {
+            _authority: PhantomData,
+            _native: PhantomData,
+        }
+    }
+}
+#[cfg(feature = "relocation-authority-fixture")]
+impl Default for NativeAuthorityPort<'_, '_, '_, '_, '_, '_, '_, '_> {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+#[cfg(feature = "relocation-authority-fixture")]
+impl<'h, 'j: 'h, 'jp: 'j, 'r, 'p: 'r, 'n, 'i, 'a: 'i + 'j> DurableStorePort<'a>
+    for NativeAuthorityPort<'h, 'j, 'jp, 'r, 'p, 'n, 'i, 'a>
+{
+    type Instance = NativeInstance<'i, 'a>;
+    type ReachableObject = NativeObject<'n>;
+    type Fence = NativeAuthorityFence<'h, 'j, 'jp, 'r, 'p, 'a>;
+    type Observation = NativeObservation<'a>;
+    fn check_binding(
+        &self,
+        instance: &Self::Instance,
+        object: &Self::ReachableObject,
+        fence: &Self::Fence,
+        binding: &PhysicalBinding<'_, 'a>,
+        grant: &RequestGrant<'a>,
+    ) -> Result<()> {
+        fence.check_static(object)?;
+        NativePort::new().check_binding(instance, object, &fence.native, binding, grant)
+    }
+    fn check_object_coordinate(
+        &self,
+        instance: &Self::Instance,
+        object: &Self::ReachableObject,
+        fence: &Self::Fence,
+        binding: &PhysicalBinding<'_, 'a>,
+        writer: [u8; 16],
+        object_number: u64,
+        grant: &RequestGrant<'a>,
+    ) -> Result<()> {
+        self.check_binding(instance, object, fence, binding, grant)?;
+        NativePort::new().check_object_coordinate(
+            instance,
+            object,
+            &fence.native,
+            binding,
+            writer,
+            object_number,
+            grant,
+        )
+    }
+    fn check_exact_prefix(
+        &self,
+        instance: &Self::Instance,
+        object: &Self::ReachableObject,
+        fence: &Self::Fence,
+        binding: &PhysicalBinding<'_, 'a>,
+        prefix: &[u8],
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.check_binding(instance, object, fence, binding, grant)?;
+        fence.recheck(object, grant)?;
+        NativePort::new().check_exact_prefix(
+            instance,
+            object,
+            &fence.native,
+            binding,
+            prefix,
+            grant,
+        )?;
+        fence.recheck(object, grant)
+    }
+    fn check_clean_genesis(
+        &self,
+        instance: &Self::Instance,
+        object: &Self::ReachableObject,
+        fence: &Self::Fence,
+        binding: &PhysicalBinding<'_, 'a>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.check_binding(instance, object, fence, binding, grant)?;
+        fence.recheck(object, grant)?;
+        NativePort::new().check_clean_genesis(instance, object, &fence.native, binding, grant)?;
+        fence.recheck(object, grant)
+    }
+    fn check_exact_written_prefix(
+        &self,
+        instance: &Self::Instance,
+        object: &Self::ReachableObject,
+        fence: &Self::Fence,
+        binding: &PhysicalBinding<'_, 'a>,
+        prefix: &[u8],
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.check_binding(instance, object, fence, binding, grant)?;
+        fence.recheck(object, grant)?;
+        NativePort::new().check_exact_written_prefix(
+            instance,
+            object,
+            &fence.native,
+            binding,
+            prefix,
+            grant,
+        )?;
+        fence.recheck(object, grant)
+    }
+    fn check_confirmed_read_prefix(
+        &self,
+        instance: &Self::Instance,
+        object: &Self::ReachableObject,
+        fence: &Self::Fence,
+        attempt: &samueldb_storage_api::DurableAttempt<'_, 'a>,
+        writer: [u8; 16],
+        object_number: u64,
+        sequence: u64,
+        prefix: &[u8],
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        attempt.validate_current()?;
+        if !attempt.same_ledger(grant) {
+            return Err(crate::refused());
+        }
+        fence.recheck(object, grant)?;
+        NativePort::new().check_confirmed_read_prefix(
+            instance,
+            object,
+            &fence.native,
+            attempt,
+            writer,
+            object_number,
+            sequence,
+            prefix,
+            grant,
+        )?;
+        fence.recheck(object, grant)
+    }
+    fn fence_original_uncertain(
+        &self,
+        instance: &Self::Instance,
+        object: &Self::ReachableObject,
+        fence: &mut Self::Fence,
+        binding: &PhysicalBinding<'_, 'a>,
+        grant: &RequestGrant<'a>,
+    ) -> Result<()> {
+        NativePort::new().fence_original_uncertain(
+            instance,
+            object,
+            &mut fence.native,
+            binding,
+            grant,
+        )?;
+        fence.failed.set(true);
+        Ok(())
+    }
+    fn submit<'b>(
+        &self,
+        instance: &Self::Instance,
+        object: &Self::ReachableObject,
+        fence: &mut Self::Fence,
+        write: PreparedPhysicalWrite<'b, 'a>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<Self::Observation> {
+        let check = self
+            .check_binding(instance, object, fence, write.binding(), grant)
+            .and_then(|()| fence.recheck(object, grant));
+        if let Err(e) = check {
+            write.release_checked()?;
+            return Err(e);
+        }
+        let mut outcome =
+            NativePort::new().submit(instance, object, &mut fence.native, write, grant)?;
+        if fence.recheck(object, grant).is_err()
+            && !matches!(outcome.progress, PhysicalProgress::NoSubmission)
+        {
+            let end = match outcome.progress {
+                PhysicalProgress::ConfirmedPrefix { end } => end,
+                PhysicalProgress::UnknownPossibleSubmission { confirmed_end } => confirmed_end,
+                _ => outcome.origin.extent.end(),
+            };
+            fence.poison();
+            outcome.progress = PhysicalProgress::UnknownPossibleSubmission { confirmed_end: end };
+            outcome.barrier = None;
+        }
+        Ok(outcome)
+    }
+    fn exact_file_barrier<'b>(
+        &self,
+        instance: &Self::Instance,
+        object: &Self::ReachableObject,
+        fence: &mut Self::Fence,
+        binding: &'b PhysicalBinding<'b, 'a>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<Self::Observation> {
+        // Even if authority failed after append, only the exact original
+        // pending owner may receive an unknown disposition; no second write.
+        if !same_origin(instance, object, &fence.native, binding, grant) {
+            return Err(crate::refused());
+        }
+        let pending = fence.native.pending.as_ref().ok_or_else(crate::refused)?;
+        if !pending.origin.matches(binding, object, grant) {
+            return Err(crate::refused());
+        }
+        if fence.recheck(object, grant).is_err() {
+            let origin = pending.origin;
+            fence.poison();
+            return Ok(NativeObservation {
+                origin,
+                progress: PhysicalProgress::UnknownPossibleSubmission {
+                    confirmed_end: origin.extent.end(),
+                },
+                barrier: None,
+            });
+        }
+        let mut outcome = NativePort::new().exact_file_barrier(
+            instance,
+            object,
+            &mut fence.native,
+            binding,
+            grant,
+        )?;
+        if fence.recheck(object, grant).is_err() {
+            fence.poison();
+            outcome.progress = PhysicalProgress::UnknownPossibleSubmission {
+                confirmed_end: outcome.origin.extent.end(),
+            };
+            outcome.barrier = None;
+        }
+        Ok(outcome)
+    }
+    fn inspect_observation<'b>(
+        &self,
+        instance: &Self::Instance,
+        object: &Self::ReachableObject,
+        fence: &Self::Fence,
+        binding: &'b PhysicalBinding<'b, 'a>,
+        mut observation: Self::Observation,
+        grant: &RequestGrant<'a>,
+    ) -> Result<StageObservation<'b>> {
+        if fence.check_static(object).is_err()
+            && !matches!(observation.progress, PhysicalProgress::NoSubmission)
+        {
+            let confirmed_end = match observation.progress {
+                PhysicalProgress::UnknownPossibleSubmission { confirmed_end } => confirmed_end,
+                PhysicalProgress::ConfirmedPrefix { end } => end,
+                _ => observation.origin.extent.end(),
+            };
+            observation.progress = PhysicalProgress::UnknownPossibleSubmission { confirmed_end };
+            observation.barrier = None;
+        }
+        NativePort::new().inspect_observation(
+            instance,
+            object,
+            &fence.native,
+            binding,
+            observation,
+            grant,
+        )
+    }
+}

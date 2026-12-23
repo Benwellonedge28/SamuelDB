@@ -134,3 +134,1108 @@ impl<'s> DurablePolicy<'s> {
         self.objects
     }
 }
+
+/// Inert source coordinates for a prospective historical read policy. A byte
+/// match does not prove a live provider, physical lease or trusted Registry
+/// root. Those exact original owner witnesses are separately required.
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub struct HistoricalSourceCoordinates {
+    pub store: samueldb_core::database_id::StoreId,
+    pub scope: samueldb_core::context::DurableScope,
+    pub provider: [u8; 32],
+    pub provider_generation: u64,
+    pub source_digest: [u8; 32],
+    pub extent_digest: [u8; 32],
+    pub base_frontier: u64,
+}
+
+/// Inert policy input, exact source/object/key/cut and separately listed
+/// immutable projected-field rights. No owner gate or lease can be minted
+/// from these coordinates. Policy revision is metadata, not a Core epoch.
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy)]
+pub struct HistoricalReadPolicy<'s> {
+    source: HistoricalSourceCoordinates,
+    principal: [u8; 16],
+    policy_revision: u64,
+    first: u64,
+    last: u64,
+    object: [u8; 16],
+    key: &'s [u8],
+    fields: &'s [[u8; 16]],
+    rights: crate::HistoricalPointRights,
+}
+
+/// Inert statically selected request metadata. The real source/Types owner
+/// must separately verify canonical key and descriptor identity; this owner
+/// never reads data or proves historical presence.
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy)]
+pub struct HistoricalReadRequest<'s> {
+    pub source: HistoricalSourceCoordinates,
+    pub policy_revision: u64,
+    pub commit: u64,
+    pub catalog_epoch: u64,
+    pub object: [u8; 16],
+    pub key: &'s [u8],
+    pub projection: &'s [[u8; 16]],
+}
+
+#[cfg(feature = "d1c-id1")]
+impl<'s> HistoricalReadPolicy<'s> {
+    /// Reviewed metadata constructor. No implicit live actions, source
+    /// activation, policy enrollment, or serialized authorization token.
+    #[allow(clippy::too_many_arguments)] // exact borrowed policy coordinates
+    pub fn new(
+        source: HistoricalSourceCoordinates,
+        principal: [u8; 16],
+        policy_revision: u64,
+        first: u64,
+        last: u64,
+        object: [u8; 16],
+        key: &'s [u8],
+        fields: &'s [[u8; 16]],
+        rights: crate::HistoricalPointRights,
+        g: &mut samueldb_resource::RequestGrant<'_>,
+    ) -> Result<Self> {
+        if source.provider == [0; 32]
+            || source.source_digest == [0; 32]
+            || source.extent_digest == [0; 32]
+            || principal == [0; 16]
+            || first <= source.base_frontier
+            || first > last
+            || u128::from_be_bytes(object) < 2
+            || key.is_empty()
+            || fields.is_empty()
+        {
+            return Err(denied());
+        }
+        Self::charge_extent(key, fields, g)?;
+        let mut valid = true;
+        for (i, f) in fields.iter().enumerate() {
+            valid &= *f != [0; 16];
+            for prior in &fields[..i] {
+                g.consume_work(1)?;
+                valid &= prior != f;
+            }
+        }
+        if !valid {
+            return Err(denied());
+        }
+        Ok(Self {
+            source,
+            principal,
+            policy_revision,
+            first,
+            last,
+            object,
+            key,
+            fields,
+            rights,
+        })
+    }
+
+    fn charge_extent(
+        key: &[u8],
+        fields: &[[u8; 16]],
+        g: &mut samueldb_resource::RequestGrant<'_>,
+    ) -> Result<()> {
+        let n = crate::units(fields.len())?
+            .checked_mul(16)
+            .and_then(|x| x.checked_add(crate::units(key.len()).ok()?))
+            .ok_or_else(denied)?;
+        g.check_input_bytes(n)?;
+        g.consume_work(n)
+    }
+
+    pub(crate) const fn source(self) -> HistoricalSourceCoordinates {
+        self.source
+    }
+
+    pub(crate) const fn principal(self) -> [u8; 16] {
+        self.principal
+    }
+
+    /// Inert complete metadata compatibility only. No actual source
+    /// observation, authenticated principal, current lease, or release.
+    /// A separate original current gate/lease integration is mandatory.
+    pub fn check_scope(
+        self,
+        request: HistoricalReadRequest<'_>,
+        g: &mut samueldb_resource::RequestGrant<'_>,
+    ) -> Result<()> {
+        // Work depends only on caller-known policy/request list sizes, not
+        // hidden/missing objects, keys or fields. No provider lookup occurs.
+        Self::charge_extent(self.key, self.fields, g)?;
+        Self::charge_extent(request.key, request.projection, g)?;
+        let mut allowed = self.rights.complete()
+            && self.source == request.source
+            && self.policy_revision == request.policy_revision
+            && self.first <= request.commit
+            && request.commit <= self.last
+            && request.catalog_epoch <= request.commit
+            && self.object == request.object
+            && self.key == request.key
+            && !request.projection.is_empty();
+        for (i, f) in request.projection.iter().enumerate() {
+            let mut matched = false;
+            for granted in self.fields {
+                g.consume_work(1)?;
+                matched |= granted == f;
+            }
+            let mut duplicate = false;
+            for prior in &request.projection[..i] {
+                g.consume_work(1)?;
+                duplicate |= prior == f;
+            }
+            allowed &= matched && !duplicate && *f != [0; 16];
+        }
+        if allowed {
+            Ok(())
+        } else {
+            Err(denied())
+        }
+    }
+}
+
+#[cfg(all(test, feature = "d1c-id1"))]
+mod history_metadata_tests {
+    use super::*;
+    use crate::{HistoricalPointRight as R, HistoricalPointRights};
+    use samueldb_core::{context::DurableScope, database_id::StoreId};
+    use samueldb_resource::{Dimension, Estimate, Quantities, ResourceLedger};
+    const OBJECT: [u8; 16] = [2; 16];
+    const KEY: &[u8] = b"typed-key";
+    const FIELDS: [[u8; 16]; 2] = [[1; 16], [2; 16]];
+    fn budget(n: u64) -> Quantities {
+        Quantities::ZERO
+            .with(Dimension::InputBytes, n)
+            .with(Dimension::WorkUnits, n)
+    }
+    fn source() -> HistoricalSourceCoordinates {
+        HistoricalSourceCoordinates {
+            store: StoreId::new([1; 16]).unwrap(),
+            scope: DurableScope::new([2; 16], [3; 16], 4).unwrap(),
+            provider: [4; 32],
+            provider_generation: 1,
+            source_digest: [5; 32],
+            extent_digest: [6; 32],
+            base_frontier: 3,
+        }
+    }
+    fn rights() -> HistoricalPointRights {
+        HistoricalPointRights::empty()
+            .with(R::Source)
+            .with(R::KeyUse)
+            .with(R::Presence)
+    }
+    fn request() -> HistoricalReadRequest<'static> {
+        HistoricalReadRequest {
+            source: source(),
+            policy_revision: 7,
+            commit: 5,
+            catalog_epoch: 2,
+            object: OBJECT,
+            key: KEY,
+            projection: &FIELDS,
+        }
+    }
+    fn make<'s>(
+        fields: &'s [[u8; 16]],
+        rights: HistoricalPointRights,
+        g: &mut samueldb_resource::RequestGrant<'_>,
+    ) -> Result<HistoricalReadPolicy<'s>> {
+        HistoricalReadPolicy::new(source(), [7; 16], 7, 4, 8, OBJECT, KEY, fields, rights, g)
+    }
+    #[test]
+    fn historical_metadata_requires_independent_rights_and_exact_source_scope() {
+        let ledger = ResourceLedger::new(budget(100_000));
+        let mut g = ledger.admit(Estimate::known(budget(100_000))).unwrap();
+        for mask in 0..8 {
+            let mut r = HistoricalPointRights::empty();
+            for (bit, right) in [(1, R::Source), (2, R::KeyUse), (4, R::Presence)] {
+                if mask & bit != 0 {
+                    r = r.with(right);
+                }
+            }
+            assert_eq!(
+                make(&FIELDS, r, &mut g)
+                    .unwrap()
+                    .check_scope(request(), &mut g)
+                    .is_ok(),
+                mask == 7
+            );
+        }
+        let p = make(&FIELDS, rights(), &mut g).unwrap();
+        let r = request();
+        assert!(p.check_scope(r, &mut g).is_ok());
+        for wrong in [
+            HistoricalSourceCoordinates {
+                store: StoreId::new([8; 16]).unwrap(),
+                ..r.source
+            },
+            HistoricalSourceCoordinates {
+                scope: DurableScope::new([2; 16], [3; 16], 5).unwrap(),
+                ..r.source
+            },
+            HistoricalSourceCoordinates {
+                provider: [8; 32],
+                ..r.source
+            },
+            HistoricalSourceCoordinates {
+                provider_generation: 2,
+                ..r.source
+            },
+            HistoricalSourceCoordinates {
+                source_digest: [8; 32],
+                ..r.source
+            },
+            HistoricalSourceCoordinates {
+                extent_digest: [8; 32],
+                ..r.source
+            },
+            HistoricalSourceCoordinates {
+                base_frontier: 4,
+                ..r.source
+            },
+        ] {
+            assert!(p
+                .check_scope(HistoricalReadRequest { source: wrong, ..r }, &mut g)
+                .is_err());
+        }
+        for wrong in [
+            HistoricalReadRequest {
+                policy_revision: 8,
+                ..r
+            },
+            HistoricalReadRequest { commit: 3, ..r },
+            HistoricalReadRequest { commit: 9, ..r },
+            HistoricalReadRequest {
+                catalog_epoch: 6,
+                ..r
+            },
+            HistoricalReadRequest {
+                object: [3; 16],
+                ..r
+            },
+            HistoricalReadRequest {
+                key: b"typed-kez",
+                ..r
+            },
+            HistoricalReadRequest {
+                projection: &[[3; 16]],
+                ..r
+            },
+            HistoricalReadRequest {
+                projection: &[[1; 16], [1; 16]],
+                ..r
+            },
+            HistoricalReadRequest {
+                projection: &[[0; 16]],
+                ..r
+            },
+            HistoricalReadRequest {
+                projection: &[],
+                ..r
+            },
+        ] {
+            assert!(p.check_scope(wrong, &mut g).is_err());
+        }
+        assert!(p
+            .check_scope(
+                HistoricalReadRequest {
+                    projection: &[[2; 16]],
+                    ..r
+                },
+                &mut g
+            )
+            .is_ok());
+        assert!(p
+            .check_scope(
+                HistoricalReadRequest {
+                    projection: &[[2; 16], [1; 16]],
+                    ..r
+                },
+                &mut g
+            )
+            .is_ok());
+        let no_key_project = make(&[[2; 16]], rights(), &mut g).unwrap();
+        assert!(no_key_project
+            .check_scope(
+                HistoricalReadRequest {
+                    projection: &[[1; 16]],
+                    ..r
+                },
+                &mut g
+            )
+            .is_err());
+        assert!(make(&[[1; 16], [1; 16]], rights(), &mut g).is_err());
+        assert!(make(&[[0; 16]], rights(), &mut g).is_err());
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn denied_metadata_equal_extent_has_no_hidden_absent_work_or_error_oracle() {
+        let l = ResourceLedger::new(budget(1000));
+        let mut init = l.admit(Estimate::known(budget(1000))).unwrap();
+        let p = make(&FIELDS, rights(), &mut init).unwrap();
+        init.release_checked().unwrap();
+        for n in 0..=100 {
+            let run = |f| {
+                let ledger = ResourceLedger::new(budget(n));
+                let mut g = ledger.admit(Estimate::known(budget(n))).unwrap();
+                let r = HistoricalReadRequest {
+                    projection: &[f],
+                    ..request()
+                };
+                let e = p.check_scope(r, &mut g).unwrap_err();
+                g.release_checked().unwrap();
+                let s = ledger.snapshot().unwrap();
+                assert_eq!(s.held(), Quantities::ZERO);
+                (e, s.consumed())
+            };
+            assert_eq!(run([3; 16]), run([4; 16]));
+        }
+    }
+}
+
+/// Exact externally described cut metadata. Archived policy epoch is a
+/// contextual historical value, never current authorization. Optional
+/// extent/sealed coverage is explicit absence, not an all-zero substitute.
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub struct RestoreCutCoordinates {
+    pub manifest_generation: u64,
+    pub manifest_digest: [u8; 32],
+    pub frontier: u64,
+    pub catalog_epoch: u64,
+    pub archived_policy_epoch: u64,
+    pub outcome_digest: [u8; 32],
+    pub allocation_high_water: u128,
+    pub coverage_digest: [u8; 32],
+    pub sealed_tail_digest: Option<[u8; 32]>,
+}
+
+/// Inert source metadata, not actual original physical identity or lease.
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub struct RestoreSourceCoordinates {
+    pub store: samueldb_core::database_id::StoreId,
+    pub scope: samueldb_core::context::DurableScope,
+    pub provider: [u8; 32],
+    pub provider_generation: u64,
+    pub root: [u8; 32],
+    pub writer: [u8; 16],
+    pub archive_digest: [u8; 32],
+    pub extent_digest: Option<[u8; 32]>,
+    pub cut: RestoreCutCoordinates,
+}
+
+/// Proposed target coordinates only. Actual new identity issuance, physical
+/// disjointness, new writer and provider exclusion are separate owners.
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub struct RestoreTargetCoordinates {
+    pub store: samueldb_core::database_id::StoreId,
+    pub scope: samueldb_core::context::DurableScope,
+    pub provider: [u8; 32],
+    pub provider_generation: u64,
+    pub root: [u8; 32],
+    pub writer: Option<[u8; 16]>,
+}
+
+/// Explicitly different restore intents. A predecessor digest names only
+/// expected complete record bytes; it is not a CAS result or proof of old
+/// writer exclusion. Mapping digest is externally pinned, never computed or
+/// interpreted by Security.
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub enum RestoreIntent {
+    InspectArchive,
+    ImportNewStore {
+        target: RestoreTargetCoordinates,
+        expected_target_catalog_epoch: u64,
+        mapping_digest: [u8; 32],
+    },
+    RelocateSameStore {
+        target: RestoreTargetCoordinates,
+        predecessor_generation: u64,
+        predecessor_record_digest: [u8; 32],
+    },
+}
+
+/// Independently governed coordinates expected for this operation; metadata
+/// match is not current independently rooted hold, route or fence authority.
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub struct RestoreGovernanceCoordinates {
+    pub generation: u64,
+    pub retention_fence: [u8; 32],
+    pub erasure_fence: [u8; 32],
+    pub lineage_digest: [u8; 32],
+    pub hold_coverage_digest: [u8; 32],
+    pub route_digest: [u8; 32],
+}
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub struct RestorePolicyScope {
+    pub operation: [u8; 16],
+    pub intent_digest: [u8; 32],
+    pub source: RestoreSourceCoordinates,
+    pub intent: RestoreIntent,
+    pub governance: RestoreGovernanceCoordinates,
+}
+#[cfg(feature = "d1c-id1")]
+impl RestorePolicyScope {
+    /// Structural metadata validation only. Freshness/disjointness may not
+    /// be concluded from unequal labels; actual owners independently check.
+    pub fn validate(self) -> Result<()> {
+        let s = self.source;
+        let c = s.cut;
+        let b = self.governance;
+        if self.operation == [0; 16]
+            || self.intent_digest == [0; 32]
+            || s.provider == [0; 32]
+            || s.root == [0; 32]
+            || s.writer == [0; 16]
+            || s.archive_digest == [0; 32]
+            || s.extent_digest == Some([0; 32])
+            || c.manifest_digest == [0; 32]
+            || c.catalog_epoch > c.frontier
+            || c.allocation_high_water < 2
+            || c.outcome_digest == [0; 32]
+            || c.coverage_digest == [0; 32]
+            || c.sealed_tail_digest == Some([0; 32])
+            || b.retention_fence == [0; 32]
+            || b.erasure_fence == [0; 32]
+            || b.lineage_digest == [0; 32]
+            || b.hold_coverage_digest == [0; 32]
+            || b.route_digest == [0; 32]
+        {
+            return Err(denied());
+        }
+        let check_target = |t: RestoreTargetCoordinates| {
+            if t.root == [0; 32]
+                || t.root == s.root
+                || t.provider == [0; 32]
+                || t.writer == Some([0; 16])
+                || t.writer == Some(s.writer)
+            {
+                Err(denied())
+            } else {
+                Ok(())
+            }
+        };
+        match self.intent {
+            RestoreIntent::InspectArchive => Ok(()),
+            RestoreIntent::ImportNewStore {
+                target,
+                mapping_digest,
+                ..
+            } => {
+                check_target(target)?;
+                if target.store == s.store || mapping_digest == [0; 32] {
+                    Err(denied())
+                } else {
+                    Ok(())
+                }
+            }
+            RestoreIntent::RelocateSameStore {
+                target,
+                predecessor_generation,
+                predecessor_record_digest,
+            } => {
+                check_target(target)?;
+                if target.store!=s.store || target.provider!=s.provider
+                    || target.writer.is_none() || predecessor_record_digest==[0;32]
+                    // A monotonic successor is required; no generation wrap.
+                    || predecessor_generation.checked_add(1).is_none()
+                {
+                    Err(denied())
+                } else {
+                    Ok(())
+                }
+            }
+        }
+    }
+}
+
+/// Inert independent source owner facts for an exact original operation.
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy)]
+pub struct RestoreSourcePolicy {
+    scope: RestorePolicyScope,
+    principal: [u8; 16],
+    current_revision: u64,
+    rights: crate::RestoreSourceRights,
+}
+/// Inert independent destination owner facts for the same exact original
+/// operation. A policy value is not a creation handle or writer claim.
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy)]
+pub struct RestoreTargetPolicy {
+    scope: RestorePolicyScope,
+    principal: [u8; 16],
+    current_revision: u64,
+    rights: crate::RestoreTargetRights,
+}
+/// Expected current role-specific policy revisions and actors; archived
+/// policy epoch inside the source cut is never used for this comparison.
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy)]
+pub struct RestorePolicyRequest {
+    pub scope: RestorePolicyScope,
+    pub source_principal: [u8; 16],
+    pub source_revision: u64,
+    pub target: Option<RestoreTargetPolicyRequest>,
+}
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy)]
+pub struct RestoreTargetPolicyRequest {
+    pub principal: [u8; 16],
+    pub revision: u64,
+}
+
+#[cfg(feature = "d1c-id1")]
+impl RestoreSourcePolicy {
+    pub fn new(
+        scope: RestorePolicyScope,
+        principal: [u8; 16],
+        current_revision: u64,
+        rights: crate::RestoreSourceRights,
+    ) -> Result<Self> {
+        scope.validate()?;
+        if principal == [0; 16] {
+            return Err(denied());
+        }
+        Ok(Self {
+            scope,
+            principal,
+            current_revision,
+            rights,
+        })
+    }
+    pub(crate) const fn source(self) -> RestoreSourceCoordinates {
+        self.scope.source
+    }
+    pub(crate) const fn principal(self) -> [u8; 16] {
+        self.principal
+    }
+    /// Inert exact metadata compatibility, not current source authority.
+    pub fn check_scope(
+        self,
+        request: RestorePolicyRequest,
+        g: &mut samueldb_resource::RequestGrant<'_>,
+    ) -> Result<()> {
+        use crate::RestoreSourceRight as R;
+        g.consume_work(1)?;
+        request.scope.validate()?;
+        let mode_rights = match request.scope.intent {
+            RestoreIntent::InspectArchive => request.target.is_none(),
+            RestoreIntent::ImportNewStore { .. } => {
+                request.target.is_some() && self.rights.contains(R::Export)
+            }
+            RestoreIntent::RelocateSameStore { .. } => {
+                request.target.is_some() && self.rights.contains(R::RelocateOut)
+            }
+        };
+        if self.scope != request.scope
+            || self.principal != request.source_principal
+            || self.current_revision != request.source_revision
+            || !self.rights.contains(R::Read)
+            || !mode_rights
+        {
+            Err(denied())
+        } else {
+            Ok(())
+        }
+    }
+}
+#[cfg(feature = "d1c-id1")]
+impl RestoreTargetPolicy {
+    pub fn new(
+        scope: RestorePolicyScope,
+        principal: [u8; 16],
+        current_revision: u64,
+        rights: crate::RestoreTargetRights,
+    ) -> Result<Self> {
+        scope.validate()?;
+        if principal == [0; 16] || matches!(scope.intent, RestoreIntent::InspectArchive) {
+            return Err(denied());
+        }
+        Ok(Self {
+            scope,
+            principal,
+            current_revision,
+            rights,
+        })
+    }
+    /// Inert destination-specific role metadata. Actual fresh target
+    /// enrollment/current authority must be proven elsewhere before I/O.
+    pub fn check_scope(
+        self,
+        request: RestorePolicyRequest,
+        g: &mut samueldb_resource::RequestGrant<'_>,
+    ) -> Result<()> {
+        use crate::RestoreTargetRight as R;
+        g.consume_work(1)?;
+        request.scope.validate()?;
+        let actor = request.target.ok_or_else(denied)?;
+        let mode_rights = match request.scope.intent {
+            RestoreIntent::InspectArchive => false,
+            RestoreIntent::ImportNewStore { .. } => self.rights.contains(R::Import),
+            RestoreIntent::RelocateSameStore { .. } => self.rights.contains(R::RelocateIn),
+        };
+        if self.scope != request.scope
+            || self.principal != actor.principal
+            || self.current_revision != actor.revision
+            || !self.rights.contains(R::Create)
+            || !self.rights.contains(R::Write)
+            || !mode_rights
+        {
+            Err(denied())
+        } else {
+            Ok(())
+        }
+    }
+}
+
+/// Combined inert review of independent current-role metadata. Positive
+/// compatibility confers no operation, staging/export or writer authority.
+/// In actual integration each role must have independent current owner
+/// authority; these caller-funded metadata checks are not lineage witnesses.
+#[cfg(feature = "d1c-id1")]
+pub fn check_restore_scope(
+    request: RestorePolicyRequest,
+    source: RestoreSourcePolicy,
+    source_work: &mut samueldb_resource::RequestGrant<'_>,
+    target: Option<(
+        RestoreTargetPolicy,
+        &mut samueldb_resource::RequestGrant<'_>,
+    )>,
+) -> Result<()> {
+    source.check_scope(request, source_work)?;
+    match (request.scope.intent, target) {
+        (RestoreIntent::InspectArchive, None) => Ok(()),
+        (
+            RestoreIntent::ImportNewStore { .. } | RestoreIntent::RelocateSameStore { .. },
+            Some((policy, work)),
+        ) => policy.check_scope(request, work),
+        _ => Err(denied()),
+    }
+}
+
+#[cfg(all(test, feature = "d1c-id1"))]
+mod restore_scope_tests {
+    use super::*;
+    use crate::{
+        RestoreSourceRight as S, RestoreSourceRights, RestoreTargetRight as T, RestoreTargetRights,
+    };
+    use samueldb_core::{context::DurableScope, database_id::StoreId};
+    use samueldb_resource::{Dimension, Estimate, Quantities, ResourceLedger};
+    fn basis() -> RestorePolicyScope {
+        let scope = DurableScope::new([1; 16], [2; 16], 7).unwrap();
+        RestorePolicyScope {
+            operation: [3; 16],
+            intent_digest: [4; 32],
+            source: RestoreSourceCoordinates {
+                store: StoreId::new([5; 16]).unwrap(),
+                scope,
+                provider: [6; 32],
+                provider_generation: 3,
+                root: [7; 32],
+                writer: [8; 16],
+                archive_digest: [9; 32],
+                extent_digest: Some([10; 32]),
+                cut: RestoreCutCoordinates {
+                    manifest_generation: 2,
+                    manifest_digest: [11; 32],
+                    frontier: 8,
+                    catalog_epoch: 4,
+                    archived_policy_epoch: 1,
+                    outcome_digest: [12; 32],
+                    allocation_high_water: 20,
+                    coverage_digest: [13; 32],
+                    sealed_tail_digest: Some([14; 32]),
+                },
+            },
+            intent: RestoreIntent::ImportNewStore {
+                target: RestoreTargetCoordinates {
+                    store: StoreId::new([15; 16]).unwrap(),
+                    scope,
+                    provider: [6; 32],
+                    provider_generation: 4,
+                    root: [16; 32],
+                    writer: Some([17; 16]),
+                },
+                expected_target_catalog_epoch: 2,
+                mapping_digest: [18; 32],
+            },
+            governance: RestoreGovernanceCoordinates {
+                generation: 9,
+                retention_fence: [19; 32],
+                erasure_fence: [20; 32],
+                lineage_digest: [21; 32],
+                hold_coverage_digest: [22; 32],
+                route_digest: [23; 32],
+            },
+        }
+    }
+    fn request(scope: RestorePolicyScope) -> RestorePolicyRequest {
+        RestorePolicyRequest {
+            scope,
+            source_principal: [24; 16],
+            source_revision: 8,
+            target: if matches!(scope.intent, RestoreIntent::InspectArchive) {
+                None
+            } else {
+                Some(RestoreTargetPolicyRequest {
+                    principal: [25; 16],
+                    revision: 9,
+                })
+            },
+        }
+    }
+    fn target(scope: RestorePolicyScope) -> RestoreTargetCoordinates {
+        match scope.intent {
+            RestoreIntent::ImportNewStore { target, .. }
+            | RestoreIntent::RelocateSameStore { target, .. } => target,
+            _ => panic!("writer candidate"),
+        }
+    }
+    fn source_rights(mask: u8) -> RestoreSourceRights {
+        let mut rights = RestoreSourceRights::empty();
+        for (bit, r) in [(1, S::Read), (2, S::Export), (4, S::RelocateOut)] {
+            if mask & bit != 0 {
+                rights = rights.with(r);
+            }
+        }
+        rights
+    }
+    fn target_rights(mask: u8) -> RestoreTargetRights {
+        let mut rights = RestoreTargetRights::empty();
+        for (bit, r) in [
+            (1, T::Create),
+            (2, T::Write),
+            (4, T::Import),
+            (8, T::RelocateIn),
+        ] {
+            if mask & bit != 0 {
+                rights = rights.with(r);
+            }
+        }
+        rights
+    }
+    fn budget(n: u64) -> Quantities {
+        Quantities::ZERO.with(Dimension::WorkUnits, n)
+    }
+    #[test]
+    fn explicit_modes_each_require_independent_role_rights() {
+        let import = basis();
+        let relocation = RestorePolicyScope {
+            intent: RestoreIntent::RelocateSameStore {
+                target: RestoreTargetCoordinates {
+                    store: import.source.store,
+                    ..target(import)
+                },
+                predecessor_generation: 4,
+                predecessor_record_digest: [26; 32],
+            },
+            ..import
+        };
+        let inspection = RestorePolicyScope {
+            intent: RestoreIntent::InspectArchive,
+            ..import
+        };
+        let l = ResourceLedger::new(budget(2000));
+        let mut sg = l.admit(Estimate::known(budget(1000))).unwrap();
+        let mut tg = l.admit(Estimate::known(budget(1000))).unwrap();
+        for scope in [import, relocation] {
+            let (src_mask, dst_mask) = if scope == import { (3, 7) } else { (5, 11) };
+            let r = request(scope);
+            for sm in 0..8 {
+                for tm in 0..16 {
+                    let src = RestoreSourcePolicy::new(
+                        scope,
+                        r.source_principal,
+                        r.source_revision,
+                        source_rights(sm),
+                    )
+                    .unwrap();
+                    let actor = r.target.unwrap();
+                    let dst = RestoreTargetPolicy::new(
+                        scope,
+                        actor.principal,
+                        actor.revision,
+                        target_rights(tm),
+                    )
+                    .unwrap();
+                    let got = check_restore_scope(r, src, &mut sg, Some((dst, &mut tg)));
+                    assert_eq!(
+                        got.is_ok(),
+                        sm & src_mask == src_mask && tm & dst_mask == dst_mask
+                    );
+                }
+            }
+        }
+        let r = request(inspection);
+        for mask in 0..8 {
+            let src = RestoreSourcePolicy::new(
+                inspection,
+                r.source_principal,
+                r.source_revision,
+                source_rights(mask),
+            )
+            .unwrap();
+            assert_eq!(
+                check_restore_scope(r, src, &mut sg, None).is_ok(),
+                mask & 1 == 1
+            );
+            assert!(RestoreTargetPolicy::new(inspection, [25; 16], 9, target_rights(15)).is_err());
+        }
+        sg.release_checked().unwrap();
+        tg.release_checked().unwrap();
+        assert_eq!(l.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn original_restore_scope_rejects_mode_source_target_governance_and_revision_substitution() {
+        let b = basis();
+        let r = request(b);
+        let dst_actor = r.target.unwrap();
+        let source =
+            RestoreSourcePolicy::new(b, r.source_principal, r.source_revision, source_rights(7))
+                .unwrap();
+        let destination = RestoreTargetPolicy::new(
+            b,
+            dst_actor.principal,
+            dst_actor.revision,
+            target_rights(15),
+        )
+        .unwrap();
+        let l = ResourceLedger::new(budget(1000));
+        let mut sg = l.admit(Estimate::known(budget(500))).unwrap();
+        let mut tg = l.admit(Estimate::known(budget(500))).unwrap();
+        assert!(check_restore_scope(r, source, &mut sg, Some((destination, &mut tg))).is_ok());
+        for wrong in [
+            RestorePolicyScope {
+                operation: [27; 16],
+                ..b
+            },
+            RestorePolicyScope {
+                intent_digest: [27; 32],
+                ..b
+            },
+            RestorePolicyScope {
+                source: RestoreSourceCoordinates {
+                    root: [28; 32],
+                    ..b.source
+                },
+                ..b
+            },
+            RestorePolicyScope {
+                source: RestoreSourceCoordinates {
+                    archive_digest: [28; 32],
+                    ..b.source
+                },
+                ..b
+            },
+            RestorePolicyScope {
+                source: RestoreSourceCoordinates {
+                    extent_digest: None,
+                    ..b.source
+                },
+                ..b
+            },
+            RestorePolicyScope {
+                source: RestoreSourceCoordinates {
+                    cut: RestoreCutCoordinates {
+                        frontier: 9,
+                        ..b.source.cut
+                    },
+                    ..b.source
+                },
+                ..b
+            },
+            RestorePolicyScope {
+                source: RestoreSourceCoordinates {
+                    cut: RestoreCutCoordinates {
+                        archived_policy_epoch: 8,
+                        ..b.source.cut
+                    },
+                    ..b.source
+                },
+                ..b
+            },
+            RestorePolicyScope {
+                intent: RestoreIntent::ImportNewStore {
+                    target: RestoreTargetCoordinates {
+                        root: [28; 32],
+                        ..target(b)
+                    },
+                    expected_target_catalog_epoch: 2,
+                    mapping_digest: [18; 32],
+                },
+                ..b
+            },
+            RestorePolicyScope {
+                intent: RestoreIntent::ImportNewStore {
+                    target: target(b),
+                    expected_target_catalog_epoch: 2,
+                    mapping_digest: [28; 32],
+                },
+                ..b
+            },
+            RestorePolicyScope {
+                intent: RestoreIntent::ImportNewStore {
+                    target: target(b),
+                    expected_target_catalog_epoch: 3,
+                    mapping_digest: [18; 32],
+                },
+                ..b
+            },
+            RestorePolicyScope {
+                governance: RestoreGovernanceCoordinates {
+                    generation: 10,
+                    ..b.governance
+                },
+                ..b
+            },
+            RestorePolicyScope {
+                governance: RestoreGovernanceCoordinates {
+                    erasure_fence: [29; 32],
+                    ..b.governance
+                },
+                ..b
+            },
+            RestorePolicyScope {
+                governance: RestoreGovernanceCoordinates {
+                    hold_coverage_digest: [29; 32],
+                    ..b.governance
+                },
+                ..b
+            },
+            RestorePolicyScope {
+                governance: RestoreGovernanceCoordinates {
+                    route_digest: [29; 32],
+                    ..b.governance
+                },
+                ..b
+            },
+            RestorePolicyScope {
+                intent: RestoreIntent::InspectArchive,
+                ..b
+            },
+        ] {
+            let before = tg.held();
+            assert!(check_restore_scope(
+                request(wrong),
+                source,
+                &mut sg,
+                Some((destination, &mut tg))
+            )
+            .is_err());
+            assert_eq!(tg.held(), before); // source mismatch stops before target
+        }
+        for wrong in [
+            RestorePolicyRequest {
+                source_principal: [29; 16],
+                ..r
+            },
+            RestorePolicyRequest {
+                source_revision: b.source.cut.archived_policy_epoch,
+                ..r
+            },
+            RestorePolicyRequest {
+                target: Some(RestoreTargetPolicyRequest {
+                    principal: [29; 16],
+                    ..dst_actor
+                }),
+                ..r
+            },
+            RestorePolicyRequest {
+                target: Some(RestoreTargetPolicyRequest {
+                    revision: 8,
+                    ..dst_actor
+                }),
+                ..r
+            },
+            RestorePolicyRequest { target: None, ..r },
+        ] {
+            assert!(
+                check_restore_scope(wrong, source, &mut sg, Some((destination, &mut tg))).is_err()
+            );
+        }
+        assert!(check_restore_scope(r, source, &mut sg, None).is_err());
+        assert!(RestorePolicyScope {
+            intent: RestoreIntent::ImportNewStore {
+                target: RestoreTargetCoordinates {
+                    store: b.source.store,
+                    ..target(b)
+                },
+                expected_target_catalog_epoch: 2,
+                mapping_digest: [18; 32]
+            },
+            ..b
+        }
+        .validate()
+        .is_err());
+        assert!(RestorePolicyScope {
+            intent: RestoreIntent::ImportNewStore {
+                target: RestoreTargetCoordinates {
+                    root: b.source.root,
+                    ..target(b)
+                },
+                expected_target_catalog_epoch: 2,
+                mapping_digest: [18; 32]
+            },
+            ..b
+        }
+        .validate()
+        .is_err());
+        assert!(RestorePolicyScope {
+            intent: RestoreIntent::ImportNewStore {
+                target: RestoreTargetCoordinates {
+                    writer: Some(b.source.writer),
+                    ..target(b)
+                },
+                expected_target_catalog_epoch: 2,
+                mapping_digest: [18; 32]
+            },
+            ..b
+        }
+        .validate()
+        .is_err());
+        assert!(RestorePolicyScope {
+            intent: RestoreIntent::RelocateSameStore {
+                target: RestoreTargetCoordinates {
+                    store: b.source.store,
+                    ..target(b)
+                },
+                predecessor_generation: u64::MAX,
+                predecessor_record_digest: [26; 32]
+            },
+            ..b
+        }
+        .validate()
+        .is_err());
+        let wrong_destination = RestoreTargetPolicy::new(
+            RestorePolicyScope {
+                intent_digest: [27; 32],
+                ..b
+            },
+            dst_actor.principal,
+            dst_actor.revision,
+            target_rights(15),
+        )
+        .unwrap();
+        assert!(
+            check_restore_scope(r, source, &mut sg, Some((wrong_destination, &mut tg))).is_err()
+        );
+        sg.release_checked().unwrap();
+        tg.release_checked().unwrap();
+        assert_eq!(l.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+}

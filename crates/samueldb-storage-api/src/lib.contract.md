@@ -3,8 +3,8 @@ document_id: "SDB-DOC-046EE5B2C082AB25F41C"
 title: "Rust contract: crates/samueldb-storage-api/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 14
-package_revision: 246
+revision: 15
+package_revision: 252
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-api/src/lib.rs"
@@ -326,3 +326,8 @@ Actual selected diagnostic evidence is separate; production source, policy and r
 **REQ-046EE5B2C082AB25F41C-R246-01.** Under historical-diagnostic-drain-fixture only, reexport Core-owned HistoryFixtureRetentionRelease unchanged; no local mint, synthetic attestation, new authority or direct cross-owner dependency. Native uses this precise opaque type to validate exact independent retention accounting charge before local physical unlock; Core owns one-shot postterminal dispatch and final accounting completion.
 
 **TEST-046EE5B2C082AB25F41C-R246-01 (NotRun in design; verifies REQ-046EE5B2C082AB25F41C-R246-01).** Actual selected host passes opaque Core postterminal permit to concrete Native retained owner, exact marker settlement after checked release; forged permit compile-negative and preterminal/foreign controls refuse. Scoped local actual evidence recorded separately.
+
+
+## Revision 252 — Inert selected relocation record reexports
+
+Only under relocation-authority-fixture, reexport the existing Core projections RelocationRecord, RelocationPhase, RelocationEndpoint, RelocationRoot, RelocationWriter and RelocationStore. These canonical typed Registry record shapes do not mint physical authority or qualify a writer, new incarnation, restart, or transfer. Native selected provider must bind actual independent journal guard and real original root/object/attempt separately. No direct Registry dependency.

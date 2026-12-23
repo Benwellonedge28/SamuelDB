@@ -249,3 +249,6 @@ Prior document SHA-256 before this amendment: `e5fc755206273013f8248561ac31780e7
 ## Rev245 independently enrolled provider diagnostic accounting
 **REQ-A5DB309D1B6B5B76B446-R245-01.** Existing d1c-historical-release-fixture forwards only already direct Resource's historical-diagnostic-drain-fixture feature. No new dependency edge, runtime profile, production provider authority or historical Ready. Ordinary D1C/G1-V/default unchanged.
 **TEST-A5DB309D1B6B5B76B446-R245-01 (Pass, local graph).** Exact selected Core tests, ordinary D1C, Q0 and off regression, strict Clippy and format; no production historical result.
+
+## Rev252 narrow relocation fixture forwarding
+relocation-authority-fixture selects existing d1c-id1 and forwards Registry relocation-fixture using existing Core→Registry edge; no separate provider, dependency, or activation. Core forwards only inert canonical record/phase/endpoint coordinate types for the selected Native local fixture.

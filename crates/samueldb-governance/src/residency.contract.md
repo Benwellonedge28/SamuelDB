@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BF3CB663003D45562DA3"
 title: "Rust contract: crates/samueldb-governance/src/residency.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 234
+revision: 9
+package_revision: 251
 status: "draft"
 implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-governance/src/residency.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/governance.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-BF3CB663003D45562DA3-9E73E878F3","REQ-BF3CB663003D45562DA3-53D0C7ED15","REQ-BF3CB663003D45562DA3-R153-01","REQ-BF3CB663003D45562DA3-R153-02","REQ-BF3CB663003D45562DA3-R165-01","REQ-BF3CB663003D45562DA3-R193-01","REQ-BF3CB663003D45562DA3-R195-01","REQ-BF3CB663003D45562DA3-R196-01","REQ-BF3CB663003D45562DA3-R234-01"]
-test_ids: ["TEST-BF3CB663003D45562DA3-2B1D6194EB","TEST-BF3CB663003D45562DA3-722E1AEF94","TEST-BF3CB663003D45562DA3-E40261D091","TEST-BF3CB663003D45562DA3-R153-01","TEST-BF3CB663003D45562DA3-R153-02","TEST-BF3CB663003D45562DA3-R165-01","TEST-BF3CB663003D45562DA3-R193-01","TEST-BF3CB663003D45562DA3-R195-01","TEST-BF3CB663003D45562DA3-R196-01","TEST-BF3CB663003D45562DA3-R234-01"]
+requirement_ids: ["REQ-BF3CB663003D45562DA3-9E73E878F3","REQ-BF3CB663003D45562DA3-53D0C7ED15","REQ-BF3CB663003D45562DA3-R153-01","REQ-BF3CB663003D45562DA3-R153-02","REQ-BF3CB663003D45562DA3-R165-01","REQ-BF3CB663003D45562DA3-R193-01","REQ-BF3CB663003D45562DA3-R195-01","REQ-BF3CB663003D45562DA3-R196-01","REQ-BF3CB663003D45562DA3-R234-01","REQ-BF3CB663003D45562DA3-R251-01"]
+test_ids: ["TEST-BF3CB663003D45562DA3-2B1D6194EB","TEST-BF3CB663003D45562DA3-722E1AEF94","TEST-BF3CB663003D45562DA3-E40261D091","TEST-BF3CB663003D45562DA3-R153-01","TEST-BF3CB663003D45562DA3-R153-02","TEST-BF3CB663003D45562DA3-R165-01","TEST-BF3CB663003D45562DA3-R193-01","TEST-BF3CB663003D45562DA3-R195-01","TEST-BF3CB663003D45562DA3-R196-01","TEST-BF3CB663003D45562DA3-R234-01","TEST-BF3CB663003D45562DA3-R251-01"]
 referenced_requirement_ids: ["F28","F51","F70","F71","P029"]
 prior_document_sha256: "30dd2ec617bad1af5f76c96a5941f208a4c3db635d9db88fb1e4f608a2ccb54c"
 source_revision: "Rev145"
@@ -25,10 +25,11 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "96565dd895ea4d81205bf8cdb515eb09c05aa1f937167114e548df37b1205632"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-BF3CB663003D45562DA3-9E73E878F3","REQ-BF3CB663003D45562DA3-53D0C7ED15"],"dependency":["TEST-BF3CB663003D45562DA3-E40261D091"],"verification":["TEST-BF3CB663003D45562DA3-E40261D091"]}}
-paired_requirement_tests: [{"requirement":"REQ-BF3CB663003D45562DA3-R153-01","test":"TEST-BF3CB663003D45562DA3-R153-01","status":"NotRun"},{"requirement":"REQ-BF3CB663003D45562DA3-R153-02","test":"TEST-BF3CB663003D45562DA3-R153-02","status":"NotRun"},{"requirement":"REQ-BF3CB663003D45562DA3-R165-01","test":"TEST-BF3CB663003D45562DA3-R165-01","status":"NotRun"},{"requirement":"REQ-BF3CB663003D45562DA3-R193-01","test":"TEST-BF3CB663003D45562DA3-R193-01","status":"NotRun"},{"requirement":"REQ-BF3CB663003D45562DA3-R195-01","test":"TEST-BF3CB663003D45562DA3-R195-01","status":"NotRun"},{"requirement":"REQ-BF3CB663003D45562DA3-R196-01","test":"TEST-BF3CB663003D45562DA3-R196-01","status":"NotRun"},{"requirement":"REQ-BF3CB663003D45562DA3-R234-01","test":"TEST-BF3CB663003D45562DA3-R234-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-BF3CB663003D45562DA3-R153-01","test":"TEST-BF3CB663003D45562DA3-R153-01","status":"NotRun"},{"requirement":"REQ-BF3CB663003D45562DA3-R153-02","test":"TEST-BF3CB663003D45562DA3-R153-02","status":"NotRun"},{"requirement":"REQ-BF3CB663003D45562DA3-R165-01","test":"TEST-BF3CB663003D45562DA3-R165-01","status":"NotRun"},{"requirement":"REQ-BF3CB663003D45562DA3-R193-01","test":"TEST-BF3CB663003D45562DA3-R193-01","status":"NotRun"},{"requirement":"REQ-BF3CB663003D45562DA3-R195-01","test":"TEST-BF3CB663003D45562DA3-R195-01","status":"NotRun"},{"requirement":"REQ-BF3CB663003D45562DA3-R196-01","test":"TEST-BF3CB663003D45562DA3-R196-01","status":"NotRun"},{"requirement":"REQ-BF3CB663003D45562DA3-R234-01","test":"TEST-BF3CB663003D45562DA3-R234-01","status":"NotRun"},{"requirement":"REQ-BF3CB663003D45562DA3-R251-01","test":"TEST-BF3CB663003D45562DA3-R251-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact residency policy/route attestation and host custody representation."}
 r195_review: {"disposition":"GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 approved_design_scopes: ["GOV0-EVIDENCE: D4 scoped; runtime NotRun"]
+r251_prior_document_sha256: "d7474de2499e2637bed87086409fc615da178894985ce8b8f1098742cbd19892"
 ---
 
 # Rust contract: crates/samueldb-governance/src/residency.rs
@@ -301,3 +302,9 @@ Design only: no source, build, deployment or runtime authority. Preserve previou
 **TEST-BF3CB663003D45562DA3-R234-01 (NotRun; verifies REQ-BF3CB663003D45562DA3-R234-01).** Prohibited with wrong later basis refuses, positive route not placement authority.
 
 Source candidate and selected local test evidence are distinct from production qualification. Prior body is preserved; no root Cargo/lock or existing Security selector activation in this overlay.
+
+### Rev251 — exact ordered restore route metadata inventory
+
+**REQ-BF3CB663003D45562DA3-R251-01.** Before any future stage/adoption, separately reviewed route owner supplies expected complete ordered occurrence identities (including scratch/relay/custody hops). In selected GOV0 metadata review bind each observed HopEligibility to exact original operation/intent/source-cut/destination/current governance/fence/route coordinates and exact occurrence/order. Reject unknown/duplicate/zero, foreign scope, extra or substituted hop identity; missing observations remain unresolved, known Prohibited dominates unknown/incomplete, empty route not eligible. Precharge complete expected/observed extents and checked duplicate comparisons; no mutation on shortage. Equal final region or copied route digest cannot establish actual complete route/physical attestation, current policy or placement authority; CandidateEligible is inert metadata, no network/staging/adoption/disclosure.
+
+**TEST-BF3CB663003D45562DA3-R251-01 (NotRun documentary obligation).** Exact three ordered occurrences candidate only, missing/unknown/prohibited precedence, reordered/duplicate/foreign generation and equal source/destination coordinate rejection, one-unit work shortage atomic refusal, no actual route or target effects.

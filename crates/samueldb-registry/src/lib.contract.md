@@ -313,3 +313,6 @@ Prior document SHA-256 before this amendment: `7ec8c8ff47db0640af254476b7dc52fd4
 ## Revision 235 — Local workspace integration
 
 The previously tested exact reg0-observation owner cell now has an explicit, default-off manifest selector and private module selection in the local workspace candidate. It provides passive observation normalization only; incompatible D1C/G1-V unions refuse (schema-draft1 explicitly inherits the approved G1-V base). Existing runtime/default scope and dependency edges unchanged; no public capability, runtime/provider activation, new dependency or production qualification. Exact graph and tests recorded in the separate verification register.
+
+## Rev252 selected inert relocation module
+Only explicit relocation-fixture selects public inert relocation record/candidate/codec types. Public candidate shapes do not confer physical writer authority; opaque structural transition is not an ordinary permit, and readback intent cannot mint it. Ordinary D1C registry local lease and G1-V/static provider interfaces unchanged.

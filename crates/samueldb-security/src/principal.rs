@@ -234,3 +234,79 @@ impl<'a> DurablePrincipal<'_, 'a, '_> {
         self.policy.current()
     }
 }
+
+#[cfg(feature = "d1c-id1")]
+impl<'a> DurablePrincipal<'_, 'a, '_> {
+    /// Validate inert historical policy metadata against the actual original
+    /// current Core open invocation, exact grant lineage and ordinary policy
+    /// owner. Same copied source/owner labels from another root cannot pass. This is a narrow
+    /// prerequisite only; it neither proves a live historical lease nor
+    /// grants a history action or release, and does not co-serialize ordinary
+    /// policy revocation with any future historical gate.
+    pub fn validate_historical_policy_basis(
+        &self,
+        permit: &samueldb_core::context::DurableOpenPermit<'_, 'a>,
+        policy: crate::HistoricalReadPolicy<'_>,
+        request: crate::HistoricalReadRequest<'_>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.policy.current()?;
+        let source = policy.source();
+        let identity = permit.identity();
+        let scope = permit.scope();
+        if !permit.same_ledger(g)
+            || !self.identity.same_instance(identity.instance())
+            || self.provider != identity.provider()
+            || self.generation != identity.generation()
+            || self.policy.store() != identity.store_id()
+            || self.policy.scope() != scope
+            || policy.principal() != self.policy.principal()
+            || source.store != identity.store_id()
+            || source.scope != scope
+            || source.provider != identity.provider()
+            || source.provider_generation != identity.generation()
+        {
+            return Err(denied());
+        }
+        policy.check_scope(request, g)?;
+        self.policy.current()
+    }
+}
+
+#[cfg(feature = "d1c-id1")]
+impl<'a> DurablePrincipal<'_, 'a, '_> {
+    /// Narrow source metadata prerequisite when an actual original open
+    /// invocation exists. Does not grant restore/export or target creation,
+    /// prove archive lease, physical root or writer, or co-serialize policy
+    /// revocation with publication. An offline archive still needs its own
+    /// independently reviewed current Security authority; do not bootstrap
+    /// it from old archive credentials.
+    pub fn validate_restore_source_basis(
+        &self,
+        permit: &samueldb_core::context::DurableOpenPermit<'_, 'a>,
+        policy: crate::RestoreSourcePolicy,
+        request: crate::RestorePolicyRequest,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.policy.current()?;
+        let source = policy.source();
+        let identity = permit.identity();
+        let scope = permit.scope();
+        if !permit.same_ledger(g)
+            || !self.identity.same_instance(identity.instance())
+            || self.provider != identity.provider()
+            || self.generation != identity.generation()
+            || self.policy.store() != identity.store_id()
+            || self.policy.scope() != scope
+            || self.policy.principal() != policy.principal()
+            || source.store != identity.store_id()
+            || source.scope != scope
+            || source.provider != identity.provider()
+            || source.provider_generation != identity.generation()
+        {
+            return Err(denied());
+        }
+        policy.check_scope(request, g)?;
+        self.policy.current()
+    }
+}

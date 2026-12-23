@@ -12,6 +12,7 @@ build = false
 [lib]
 path = "src/lib.rs"
 [features]
+relocation-fixture = ["d1c-id1"]
 default = []
 reg0-observation = []
 g1-v = ["dep:samueldb-error", "dep:samueldb-resource", "samueldb-error/g1-v", "samueldb-resource/g1-v"]

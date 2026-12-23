@@ -3,8 +3,8 @@ document_id: "SDB-DOC-518C3ABE7706A62CABEC"
 title: "Build contract: crates/samueldb-storage-native/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 11
-package_revision: 246
+revision: 12
+package_revision: 252
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/Cargo.toml"
@@ -300,3 +300,8 @@ The default-off d1c-process-crash-verify adjunct selects only already admitted d
 **REQ-518C3ABE7706A62CABEC-R246-01.** Under existing default-off historical-diagnostic-drain-fixture, forward StorageAPI historical-diagnostic-drain-fixture in addition to existing Resource feature. The direct dependency set is unchanged. The permit reexport uses existing StorageAPI→Core edge; no direct Native→Core dependency or production admission.
 
 **TEST-518C3ABE7706A62CABEC-R246-01 (NotRun in design; verifies REQ-518C3ABE7706A62CABEC-R246-01).** Selected Native fixture and ordinary D1C profiles compile independently with strict Clippy; no permit or retained-drain fixture selector silently enabled in ordinary build. Scoped local actual evidence recorded separately.
+
+
+## Revision 252 — Selected local authority mediation
+
+The independent default-off relocation-authority-fixture implies d1c-id1 and forwards only the existing Platform and StorageAPI relocation-authority-fixture selectors. No new dependency, default feature, executable, production writer qualification or restore activation. Ordinary D1C does not admit these distinct selected provider types. Actual locked/offline scoped graph and strict Clippy evidence separate.

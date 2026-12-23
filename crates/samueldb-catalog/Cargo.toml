@@ -13,6 +13,7 @@ build = false
 path = "src/lib.rs"
 [features]
 default = []
+new-store-mapping-fixture = ["d1c-id1"]
 g1-v = ["dep:samueldb-core", "samueldb-core/g1-v", "dep:samueldb-schema", "samueldb-schema/g1-v", "dep:samueldb-types", "samueldb-types/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
 d1c-id1 = ["dep:samueldb-core", "samueldb-core/d1c-id1", "dep:samueldb-schema", "samueldb-schema/d1c-id1", "dep:samueldb-types", "samueldb-types/d1c-id1", "dep:samueldb-error", "samueldb-error/d1c-id1"]
 [dependencies]

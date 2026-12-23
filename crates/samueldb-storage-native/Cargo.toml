@@ -19,6 +19,7 @@ d1c-id1 = ["dep:samueldb-resource","samueldb-resource/d1c-id1","dep:samueldb-err
 p1r1-frame0=["dep:samueldb-resource","samueldb-resource/g1-v","dep:samueldb-error","samueldb-error/g1-v","dep:samueldb-encoding","samueldb-encoding/p1r1-frame-digest0"]
 d1c-process-crash-verify = ["d1c-id1", "samueldb-platform/d1c-process-crash-verify"]
 historical-diagnostic-drain-fixture = ["d1c-id1", "samueldb-resource/historical-diagnostic-drain-fixture", "samueldb-storage-api/historical-diagnostic-drain-fixture"]
+relocation-authority-fixture = ["d1c-id1", "samueldb-storage-api/relocation-authority-fixture", "samueldb-platform/relocation-authority-fixture"]
 [dependencies]
 samueldb-resource = { path = "../samueldb-resource", default-features = false, optional = true }
 samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }

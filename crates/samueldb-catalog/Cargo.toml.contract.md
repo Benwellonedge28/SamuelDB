@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C1462552FE6747C12311"
 title: "Build contract: crates/samueldb-catalog/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 223
+revision: 6
+package_revision: 251
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-catalog/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/catalog.md"
 parent_basis: "owner crate"
 dependencies: ["core","schema","types","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-C1462552FE6747C12311-074848E0F6","REQ-C1462552FE6747C12311-2649C12C29","REQ-C1462552FE6747C12311-39988937F7","REQ-C1462552FE6747C12311-BBFC16FDE3","REQ-C1462552FE6747C12311-8BDBFFB283","REQ-C1462552FE6747C12311-5831A23246","REQ-C1462552FE6747C12311-FA19F47C71","REQ-C1462552FE6747C12311-R149-01","REQ-C1462552FE6747C12311-R149-02","REQ-C1462552FE6747C12311-R160-01","REQ-C1462552FE6747C12311-R223-01"]
-test_ids: ["TEST-C1462552FE6747C12311-9A8163E88B","TEST-C1462552FE6747C12311-R149-01","TEST-C1462552FE6747C12311-R149-02","TEST-C1462552FE6747C12311-R160-01","TEST-C1462552FE6747C12311-R223-01"]
+requirement_ids: ["REQ-C1462552FE6747C12311-074848E0F6","REQ-C1462552FE6747C12311-2649C12C29","REQ-C1462552FE6747C12311-39988937F7","REQ-C1462552FE6747C12311-BBFC16FDE3","REQ-C1462552FE6747C12311-8BDBFFB283","REQ-C1462552FE6747C12311-5831A23246","REQ-C1462552FE6747C12311-FA19F47C71","REQ-C1462552FE6747C12311-R149-01","REQ-C1462552FE6747C12311-R149-02","REQ-C1462552FE6747C12311-R160-01","REQ-C1462552FE6747C12311-R223-01","REQ-C1462552FE6747C12311-R251-01"]
+test_ids: ["TEST-C1462552FE6747C12311-9A8163E88B","TEST-C1462552FE6747C12311-R149-01","TEST-C1462552FE6747C12311-R149-02","TEST-C1462552FE6747C12311-R160-01","TEST-C1462552FE6747C12311-R223-01","TEST-C1462552FE6747C12311-R251-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "80644b8210857b85032768a97027e833ccad29cb88a3914f1cae35330036b7cb"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 externa
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "3c4ed110f22f523850d9d86ce628f6f5ba198915672634ceaac7db5f9be6f931"
-paired_requirement_tests: [{"requirement":"REQ-C1462552FE6747C12311-R149-01","test":"TEST-C1462552FE6747C12311-R149-01","status":"NotRun"},{"requirement":"REQ-C1462552FE6747C12311-R149-02","test":"TEST-C1462552FE6747C12311-R149-02","status":"NotRun"},{"requirement":"REQ-C1462552FE6747C12311-R160-01","test":"TEST-C1462552FE6747C12311-R160-01","status":"NotRun"},{"requirement":"REQ-C1462552FE6747C12311-R223-01","test":"TEST-C1462552FE6747C12311-R223-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C1462552FE6747C12311-R149-01","test":"TEST-C1462552FE6747C12311-R149-01","status":"NotRun"},{"requirement":"REQ-C1462552FE6747C12311-R149-02","test":"TEST-C1462552FE6747C12311-R149-02","status":"NotRun"},{"requirement":"REQ-C1462552FE6747C12311-R160-01","test":"TEST-C1462552FE6747C12311-R160-01","status":"NotRun"},{"requirement":"REQ-C1462552FE6747C12311-R223-01","test":"TEST-C1462552FE6747C12311-R223-01","status":"NotRun"},{"requirement":"REQ-C1462552FE6747C12311-R251-01","test":"TEST-C1462552FE6747C12311-R251-01","status":"NotRun"}]
 ---
 
 # Ownership
@@ -190,3 +190,10 @@ This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158
 **REQ-C1462552FE6747C12311-R223-01.** Select explicit default-off d1c-id1 using the existing R160 direct normal edge set, forwarding only d1c-id1 to each direct dependency. No new package edge, dev/build dependency, external/native linkage, or provider activation. G1-V selection unchanged.
 
 **TEST-C1462552FE6747C12311-R223-01 (verifies REQ-C1462552FE6747C12311-R223-01).** Locked offline graph, default-off and both independently selected crate test and strict Clippy checks. Actual whole durable storage/provider conformance remains held. Actual integrated evidence is recorded separately.
+
+
+## R251 Default-off new-store mapping evidence
+
+**REQ-C1462552FE6747C12311-R251-01.** The separately scoped `new-store-mapping-fixture` forwards existing `d1c-id1` only. No new declared dependency, dev dependency, external package, default selection, root lock change, runtime mutation, target writer profile or source WAL replay. Resource admission for independent actual owner verification remains in the separate scratch host, never a new direct Catalog dependency.
+
+**TEST-C1462552FE6747C12311-R251-01 (NotRun; verifies REQ-C1462552FE6747C12311-R251-01).** Selected build and compile-negative private constructor; independent external host uses exact Catalog selected source and actual Resource owner. Prior D1C and G1-V graph unchanged. Actual selected local source evidence recorded separately.

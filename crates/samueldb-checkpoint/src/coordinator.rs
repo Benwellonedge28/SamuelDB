@@ -626,6 +626,118 @@ fn validate_materialized_objects(
     }
     Ok(())
 }
+fn validate_selected_outcome(
+    manifest: &Manifest<'_, '_>,
+    outcome: Option<&OutcomeSnapshot<'_, '_>>,
+    g: &mut RequestGrant<'_>,
+    c: &AtomicBool,
+) -> Result<()> {
+    match (outcome, manifest.outcome_ref()) {
+        (None, None) => {}
+        (Some(s), Some(id)) => {
+            if s.store() != manifest.store()
+                || s.position() != manifest.position()
+                || (s.identity().writer, s.identity().object) != (id.writer, id.object)
+            {
+                return Err(invalid());
+            }
+            let mut found = false;
+            for desc in manifest.objects() {
+                step(g, c, 1)?;
+                if desc.pair == id {
+                    if desc.kind != 4
+                        || desc.length != n64(s.bytes().len())?
+                        || desc.digest != s.full_digest()
+                    {
+                        return Err(invalid());
+                    }
+                    found = true;
+                }
+            }
+            if !found {
+                return Err(invalid());
+            }
+        }
+        _ => return Err(invalid()),
+    }
+    Ok(())
+}
+
+/// Independent selected-only detached archive comparison. The complete
+/// original semantic ancestry and all materialized versions must be present;
+/// absent older CURRENT/manifest is never fabricated. This is not a normal
+/// checkpoint preparation or ordinary native root/publication proof.
+pub fn verify_selected_archive_readonly<'s, 'b: 's, 'a: 's>(
+    manifest: &Manifest<'_, 'a>,
+    outcome: &OutcomeSnapshot<'_, 'a>,
+    sealed: &'s [&'s SegmentScan<'b, 'a>],
+    active: &'s SegmentScan<'b, 'a>,
+    objects: &[ObjectBytes<'_>],
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+) -> Result<crate::SelectedMixedHistory<'b, 'a>> {
+    step(g, c, 1)?;
+    if !manifest.same_ledger(g)
+        || !outcome.same_ledger(g)
+        || !active.same_ledger(g)
+        || manifest.policy_epoch() != 0
+        || manifest.position() == 0
+        || sealed.is_empty()
+        || active.bytes().len() != 64
+        || !active.records().is_empty()
+        || active.has_open_batch()
+        || !active.complete()
+        || active.sealed()
+    {
+        return Err(invalid());
+    }
+    for scan in sealed {
+        step(g, c, 1)?;
+        if !scan.same_ledger(g) || !scan.complete() || !scan.sealed() || scan.has_open_batch() {
+            return Err(invalid());
+        }
+    }
+    validate_selected_outcome(manifest, Some(outcome), g, c)?;
+    validate_materialized_objects(manifest, objects, g, c)?;
+    crate::validation::coverage_mode(manifest, Some(outcome), sealed, active, true, true, g, c)?;
+    crate::validation::coherent_segment_versions(
+        manifest,
+        Some(outcome),
+        sealed,
+        active,
+        objects,
+        true,
+        g,
+        c,
+    )?;
+    let history = crate::validation::selected_mixed_history(
+        manifest.store(),
+        sealed.iter().copied().chain(core::iter::once(active)),
+        g,
+        c,
+    )?;
+    let checked = (|| {
+        if history.frontier() != manifest.position()
+            || history.catalog_epoch() != manifest.catalog_epoch()
+            || history.high_water() != outcome.highwater()
+            || history.physical() != Some(outcome.coverage())
+        {
+            return Err(invalid());
+        }
+        for original in history.operations() {
+            step(g, c, 1)?;
+            if matches!(original.outcome(), crate::MixedOutcome::Unknown) {
+                return Err(invalid());
+            }
+        }
+        step(g, c, 0)
+    })();
+    if let Err(e) = checked {
+        history.release_checked()?;
+        return Err(e);
+    }
+    Ok(history)
+}
 #[allow(clippy::too_many_arguments)]
 pub fn prepare_checkpoint<'b, 'a>(
     manifest: Manifest<'b, 'a>,
@@ -694,34 +806,7 @@ fn prepare_mode<'b, 'a>(
                 && p.policy_epoch() <= manifest.policy_epoch() => {}
         _ => return Err(invalid()),
     }
-    match (&outcome, manifest.outcome_ref()) {
-        (None, None) => {}
-        (Some(s), Some(id)) => {
-            if s.store() != manifest.store()
-                || s.position() != manifest.position()
-                || (s.identity().writer, s.identity().object) != (id.writer, id.object)
-            {
-                return Err(invalid());
-            }
-            let mut found = false;
-            for desc in manifest.objects() {
-                step(g, c, 1)?;
-                if desc.pair == id {
-                    if desc.kind != 4
-                        || desc.length != n64(s.bytes().len())?
-                        || desc.digest != s.full_digest()
-                    {
-                        return Err(invalid());
-                    }
-                    found = true;
-                }
-            }
-            if !found {
-                return Err(invalid());
-            }
-        }
-        _ => return Err(invalid()),
-    }
+    validate_selected_outcome(&manifest, outcome.as_ref(), g, c)?;
     validate_materialized_objects(&manifest, objects, g, c)?;
     if mixed_read_only {
         crate::validation::coverage_mode(

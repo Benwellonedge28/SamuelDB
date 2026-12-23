@@ -1350,7 +1350,16 @@ impl<'q, 's, 'p, 'b, 'a, S: samueldb_storage_api::ReopenedMaterialization>
                 if fresh.footer() != self.expected.footer || fresh.cut() != self.expected.cut {
                     return Err(invalid());
                 }
-                self.replay_fresh_members(&fresh, observed, points, g, c)
+                replay_archived_members(
+                    &fresh,
+                    observed,
+                    points,
+                    self.expected,
+                    Some(self.source.proof()),
+                    g,
+                    c,
+                    |_, facts, _, _| Ok(facts),
+                )
             })();
             fresh.release_checked()?;
             checked
@@ -1367,100 +1376,155 @@ impl<'q, 's, 'p, 'b, 'a, S: samueldb_storage_api::ReopenedMaterialization>
         })
     }
 
-    fn replay_fresh_members(
+    /// Doc79 local read-only inspection: independently reconstruct the same
+    /// exact archived state twice from separately reported target snapshots.
+    /// The static host must hold the concrete original private target identity
+    /// through both actual reads and final checked disposition. This method
+    /// does not convert a B1-selected-only target to an ordinary native root.
+    pub fn verify_independent_readonly_target(
         &self,
-        fresh: &B1Archive<'_, 'a>,
-        members: &[ExpectedMember<'_>],
+        first: &[ExpectedMember<'_>],
+        second: &[ExpectedMember<'_>],
         points: &[B1StagePointExpectation<'_>],
+        lineage: samueldb_resource::AttemptLineage<'a>,
         g: &mut RequestGrant<'a>,
         c: &AtomicBool,
-    ) -> Result<TypedB1Facts> {
-        use samueldb_checkpoint::{ObjectBytes, ObjectPair, ObservedMaterialization};
-        use samueldb_wal::{scan_segment, WalContext};
-        let find = |kind| members.iter().find(|m| m.kind == kind).ok_or_else(invalid);
-        let manifest = samueldb_checkpoint::parse_manifest(find(3)?.bytes, g, c)?;
-        let result = (|| {
-            let mut scans = g.try_retained_vector(n(manifest.sealed().len())?)?;
-            let scanned = (|| {
-                let mut previous_commit = 0;
-                let mut predecessor = [0; 32];
-                for item in manifest.sealed() {
-                    step(g, c, 1)?;
-                    let pair = item.descriptor.pair;
-                    let bytes = members
-                        .iter()
-                        .find(|m| m.kind == 6 && m.writer == pair.writer && m.object == pair.object)
-                        .ok_or_else(invalid)?
-                        .bytes;
-                    if item.predecessor != predecessor {
-                        return Err(invalid());
-                    }
-                    let scan = scan_segment(
-                        bytes,
-                        WalContext {
-                            store: fresh.cut().store,
-                            writer: pair.writer,
-                            object: pair.object,
-                            preceding_sealed_digest: predecessor,
-                            previous_commit,
-                        },
-                        g,
-                        c,
-                    )?;
-                    let digest = scan.sealed_digest();
-                    previous_commit = scan.last_commit();
-                    if !scan.complete()
-                        || digest != Some(item.descriptor.digest)
-                        || scan.has_open_batch()
-                    {
-                        scan.release_checked()?;
-                        return Err(invalid());
-                    }
-                    predecessor = digest.ok_or_else(invalid)?;
-                    if let Err(Some(scan)) = scans.try_push_owned(Some(scan)) {
-                        scan.release_checked()?;
-                        return Err(shortage());
-                    }
-                }
-                let active_member = find(7)?;
-                if manifest.active().predecessor != predecessor {
+    ) -> Result<B1StageSemanticReadback> {
+        // Original source mutation only follows its own authenticated check.
+        // Repeating the same observation is not independent reconstruction.
+        if !lineage.matches_grant(g)
+            || !self.source.archive().same_ledger(g)
+            || n(first.len())? != self.count
+            || n(second.len())? != self.count
+        {
+            return Err(error(ErrorCode::Denied));
+        }
+        for (a, b) in first.iter().zip(second) {
+            step(g, c, 1)?;
+            if (a.kind, a.writer, a.object) != (b.kind, b.writer, b.object)
+                || core::ptr::eq(a.bytes, b.bytes)
+            {
+                return Err(invalid());
+            }
+        }
+        self.recheck(g, c)?;
+        let a = self.verify_typed_readback(first, points, g, c)?;
+        let b = self.verify_typed_readback(second, points, g, c)?;
+        if a.readback.cut() != b.readback.cut()
+            || a.readback.footer() != b.readback.footer()
+            || a.readback.member_count() != b.readback.member_count()
+            || a.readback.facts() != b.readback.facts()
+            || a.checked_points() != b.checked_points()
+        {
+            return Err(invalid());
+        }
+        self.recheck(g, c)?;
+        Ok(b)
+    }
+}
+
+#[allow(clippy::too_many_arguments)] // distinct immutable archive, owner proof and private result visitor
+fn replay_archived_members<'b, 'a, R>(
+    fresh: &B1Archive<'_, 'a>,
+    members: &[ExpectedMember<'b>],
+    points: &[B1StagePointExpectation<'_>],
+    expected: B1StageExpectation,
+    proof: Option<&samueldb_checkpoint::MaterializedCutProof<'_, '_, 'a>>,
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+    visit: impl FnOnce(
+        &samueldb_checkpoint::SelectedMixedHistory<'b, 'a>,
+        TypedB1Facts,
+        &mut RequestGrant<'a>,
+        &AtomicBool,
+    ) -> Result<R>,
+) -> Result<R> {
+    use samueldb_checkpoint::{ObjectBytes, ObjectPair, ObservedMaterialization};
+    use samueldb_wal::{scan_segment, WalContext};
+    let find = |kind| members.iter().find(|m| m.kind == kind).ok_or_else(invalid);
+    let manifest = samueldb_checkpoint::parse_manifest(find(3)?.bytes, g, c)?;
+    let result = (|| {
+        let mut scans = g.try_retained_vector(n(manifest.sealed().len())?)?;
+        let scanned = (|| {
+            let mut previous_commit = 0;
+            let mut predecessor = [0; 32];
+            for item in manifest.sealed() {
+                step(g, c, 1)?;
+                let pair = item.descriptor.pair;
+                let bytes = members
+                    .iter()
+                    .find(|m| m.kind == 6 && m.writer == pair.writer && m.object == pair.object)
+                    .ok_or_else(invalid)?
+                    .bytes;
+                if item.predecessor != predecessor {
                     return Err(invalid());
                 }
-                let active = scan_segment(
-                    active_member.bytes,
+                let scan = scan_segment(
+                    bytes,
                     WalContext {
                         store: fresh.cut().store,
-                        writer: active_member.writer,
-                        object: active_member.object,
+                        writer: pair.writer,
+                        object: pair.object,
                         preceding_sealed_digest: predecessor,
                         previous_commit,
                     },
                     g,
                     c,
                 )?;
-                let checked = (|| {
-                    let mut refs = g.try_retained_vector(n(scans.as_slice().len())?)?;
+                let digest = scan.sealed_digest();
+                previous_commit = scan.last_commit();
+                if !scan.complete()
+                    || digest != Some(item.descriptor.digest)
+                    || scan.has_open_batch()
+                {
+                    scan.release_checked()?;
+                    return Err(invalid());
+                }
+                predecessor = digest.ok_or_else(invalid)?;
+                if let Err(Some(scan)) = scans.try_push_owned(Some(scan)) {
+                    scan.release_checked()?;
+                    return Err(shortage());
+                }
+            }
+            let active_member = find(7)?;
+            if manifest.active().predecessor != predecessor {
+                return Err(invalid());
+            }
+            let active = scan_segment(
+                active_member.bytes,
+                WalContext {
+                    store: fresh.cut().store,
+                    writer: active_member.writer,
+                    object: active_member.object,
+                    preceding_sealed_digest: predecessor,
+                    previous_commit,
+                },
+                g,
+                c,
+            )?;
+            let checked = (|| {
+                let mut refs = g.try_retained_vector(n(scans.as_slice().len())?)?;
+                let result = (|| {
+                    for scan in scans.as_slice() {
+                        push(&mut refs, scan.as_ref().ok_or_else(invalid)?)?;
+                    }
+                    let mut objects = g.try_retained_vector(n(members.len())?)?;
                     let result = (|| {
-                        for scan in scans.as_slice() {
-                            push(&mut refs, scan.as_ref().ok_or_else(invalid)?)?;
-                        }
-                        let mut objects = g.try_retained_vector(n(members.len())?)?;
-                        let result = (|| {
-                            for m in members.iter().filter(|m| m.kind == 5) {
-                                step(g, c, 1)?;
-                                push(
-                                    &mut objects,
-                                    ObjectBytes {
-                                        pair: ObjectPair {
-                                            writer: m.writer,
-                                            object: m.object,
-                                        },
-                                        bytes: m.bytes,
+                        for m in members.iter().filter(|m| m.kind == 5) {
+                            step(g, c, 1)?;
+                            push(
+                                &mut objects,
+                                ObjectBytes {
+                                    pair: ObjectPair {
+                                        writer: m.writer,
+                                        object: m.object,
                                     },
-                                )?;
-                            }
-                            let proof = self.source.proof();
-                            let history = proof.verify_mixed_readback(
+                                    bytes: m.bytes,
+                                },
+                            )?;
+                        }
+                        let history = match proof {
+                            Some(proof) => proof.verify_mixed_readback(
                                 ObservedMaterialization {
                                     cut: proof.original_cut(),
                                     selected_manifest: find(3)?.bytes,
@@ -1471,69 +1535,855 @@ impl<'q, 's, 'p, 'b, 'a, S: samueldb_storage_api::ReopenedMaterialization>
                                 },
                                 g,
                                 c,
+                            )?,
+                            None => {
+                                let outcome =
+                                    samueldb_checkpoint::parse_outcome(find(4)?.bytes, g, c)?;
+                                let checked = samueldb_checkpoint::verify_selected_archive_readonly(
+                                    &manifest,
+                                    &outcome,
+                                    refs.as_slice(),
+                                    &active,
+                                    objects.as_slice(),
+                                    g,
+                                    c,
+                                );
+                                let settled = outcome.release_checked();
+                                match (checked, settled) {
+                                    (Ok(history), Ok(())) => history,
+                                    (Ok(history), Err(e)) => {
+                                        history.release_checked()?;
+                                        return Err(e);
+                                    }
+                                    (Err(e), Ok(())) => return Err(e),
+                                    (Err(_), Err(e)) => return Err(e),
+                                }
+                            }
+                        };
+                        let result = (|| {
+                            let facts = crate::verification::typed_state(
+                                fresh,
+                                &history,
+                                expected.high_water,
+                                expected.coverage,
+                                g,
+                                c,
                             )?;
-                            let result = (|| {
-                                let facts = crate::verification::typed_state(
-                                    fresh,
-                                    &history,
-                                    self.expected.high_water,
-                                    self.expected.coverage,
+                            for point in points {
+                                step(g, c, 1)?;
+                                let actual = history.row_at(
+                                    point.object,
+                                    point.key,
+                                    expected.cut.position,
                                     g,
                                     c,
                                 )?;
-                                for point in points {
-                                    step(g, c, 1)?;
-                                    let actual = history.row_at(
-                                        point.object,
-                                        point.key,
-                                        self.expected.cut.position,
-                                        g,
-                                        c,
-                                    )?;
-                                    match (actual, point.row) {
-                                        (None, None) => {}
-                                        (Some(row), Some((pos, value))) if row.position == pos => {
-                                            match (row.value, value) {
-                                                (None, None) => {}
-                                                (Some(a), Some(b)) if a.len() == b.len() => {
-                                                    for (x, y) in a.chunks(64).zip(b.chunks(64)) {
-                                                        step(g, c, n(x.len())?)?;
-                                                        if x != y {
-                                                            return Err(invalid());
-                                                        }
+                                match (actual, point.row) {
+                                    (None, None) => {}
+                                    (Some(row), Some((pos, value))) if row.position == pos => {
+                                        match (row.value, value) {
+                                            (None, None) => {}
+                                            (Some(a), Some(b)) if a.len() == b.len() => {
+                                                for (x, y) in a.chunks(64).zip(b.chunks(64)) {
+                                                    step(g, c, n(x.len())?)?;
+                                                    if x != y {
+                                                        return Err(invalid());
                                                     }
                                                 }
-                                                _ => return Err(invalid()),
                                             }
+                                            _ => return Err(invalid()),
                                         }
-                                        _ => return Err(invalid()),
                                     }
+                                    _ => return Err(invalid()),
                                 }
-                                step(g, c, 0)?;
-                                Ok(facts)
-                            })();
-                            history.release_checked()?;
-                            result
+                            }
+                            step(g, c, 0)?;
+                            visit(&history, facts, g, c)
                         })();
-                        objects.release_checked()?;
+                        history.release_checked()?;
                         result
                     })();
-                    refs.release_checked()?;
+                    objects.release_checked()?;
                     result
                 })();
-                active.release_checked()?;
+                refs.release_checked()?;
+                result
+            })();
+            active.release_checked()?;
+            checked
+        })();
+        let mut disposed = Ok(());
+        for scan in scans.as_mut_slice() {
+            if let Some(scan) = scan.take() {
+                disposed = disposed.and(scan.release_checked());
+            }
+        }
+        disposed.and(scans.release_checked())?;
+        scanned
+    })();
+    manifest.release_checked()?;
+    result
+}
+
+/// Fixed local diagnostic marker, not a production archive or bootstrap
+/// format. All fields are covered by its final raw SHA-256.
+const STAGE_MARKER_LEN: usize = 280;
+const STAGE_MARKER_PAYLOAD: usize = 248;
+
+/// One concrete semantic replay and its exact retained reported-readback
+/// roster. This move-only candidate cannot be manufactured from a previous
+/// detached semantic report or an independently equal copied roster.
+///
+/// A static fixture host must separately authenticate the concrete Platform
+/// readback and its actual original source/target identity.
+///
+/// ```compile_fail
+/// use samueldb_backup::B1StageMarkerCandidate;
+/// fn duplicate<S>(c: B1StageMarkerCandidate<'_, '_, '_, '_, '_, '_, '_, S>) {
+///     let _first = c;
+///     let _second = c;
+/// }
+/// ```
+pub struct B1StageMarkerCandidate<'m, 'd, 'q, 's, 'p, 'b, 'a, S> {
+    plan: &'m TypedB1StagePlan<'q, 's, 'p, 'b, 'a, S>,
+    observed: &'m [ExpectedMember<'d>],
+    lineage: samueldb_resource::AttemptLineage<'a>,
+    semantic: B1StageSemanticReadback,
+    marker: [u8; STAGE_MARKER_LEN],
+}
+
+/// Inert exact marker comparison, not physical marker publication evidence,
+/// a target-open capability, writer authority or a receipt for a restore.
+pub struct B1StagePublishedMarker {
+    semantic: B1StageSemanticReadback,
+    digest: [u8; 32],
+}
+impl B1StagePublishedMarker {
+    pub fn semantic(&self) -> &B1StageSemanticReadback {
+        &self.semantic
+    }
+    pub fn marker_digest(&self) -> [u8; 32] {
+        self.digest
+    }
+}
+
+impl<'q, 's, 'p, 'b, 'a, S: samueldb_storage_api::ReopenedMaterialization>
+    TypedB1StagePlan<'q, 's, 'p, 'b, 'a, S>
+{
+    /// Fresh full staged semantic verification precedes each unique marker
+    /// proposal. No old detached B1StageSemanticReadback input is accepted.
+    pub fn prepare_candidate_marker<'m, 'd>(
+        &'m self,
+        observed: &'m [ExpectedMember<'d>],
+        points: &[B1StagePointExpectation<'_>],
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<B1StageMarkerCandidate<'m, 'd, 'q, 's, 'p, 'b, 'a, S>> {
+        if !lineage.matches_grant(g) {
+            return Err(error(ErrorCode::Denied));
+        }
+        g.check_input_bytes(n(STAGE_MARKER_LEN)?)?;
+        if g.held().get(samueldb_resource::Dimension::OutputBytes) < n(STAGE_MARKER_LEN)? {
+            return Err(shortage());
+        }
+        self.recheck(g, c)?;
+        let semantic = self.verify_typed_readback(observed, points, g, c)?;
+        let report = semantic.readback();
+        let cut = report.cut();
+        let facts = report.facts();
+        let mut marker = [0; STAGE_MARKER_LEN];
+        marker[..8].copy_from_slice(b"SDBSTG01");
+        marker[8..24].copy_from_slice(&cut.store);
+        for (offset, value) in [
+            (24, cut.generation),
+            (32, cut.position),
+            (40, cut.catalog_epoch),
+            (48, cut.policy_epoch),
+            (184, facts.coverage.pair.object),
+            (192, facts.coverage.ordinal),
+            (200, report.member_count()),
+            (208, facts.catalog_count),
+            (216, facts.live_row_count),
+            (224, facts.outcome_count),
+            (232, facts.allocation_count),
+            (240, semantic.checked_points()),
+        ] {
+            marker[offset..offset + 8].copy_from_slice(&value.to_le_bytes());
+        }
+        marker[56..88].copy_from_slice(&cut.manifest_digest);
+        marker[88..120].copy_from_slice(&cut.state_digest);
+        marker[120..152].copy_from_slice(&report.footer());
+        marker[152..168].copy_from_slice(&facts.high_water.to_be_bytes());
+        marker[168..184].copy_from_slice(&facts.coverage.pair.writer);
+        step(g, c, n(STAGE_MARKER_PAYLOAD)?)?;
+        let digest = hash(
+            samueldb_storage_api::DigestPurpose::Raw,
+            &marker[..STAGE_MARKER_PAYLOAD],
+            g,
+            c,
+        )?;
+        marker[STAGE_MARKER_PAYLOAD..].copy_from_slice(&digest);
+        self.recheck(g, c)?;
+        if !lineage.matches_grant(g) {
+            return Err(error(ErrorCode::Denied));
+        }
+        Ok(B1StageMarkerCandidate {
+            plan: self,
+            observed,
+            lineage,
+            semantic,
+            marker,
+        })
+    }
+}
+impl<'a, S: samueldb_storage_api::ReopenedMaterialization>
+    B1StageMarkerCandidate<'_, '_, '_, '_, '_, '_, 'a, S>
+{
+    /// Exact one-use local diagnostic proposal. The concrete host must
+    /// create it under the original readback and compare actual readback,
+    /// never substitute these input bytes as physical publication evidence.
+    pub fn marker_bytes(&self) -> &[u8] {
+        &self.marker
+    }
+    /// Consume the exact replay and compare actual marker observation. An
+    /// equal independently rebuilt roster cannot replace the borrowed one.
+    /// This does not prove a provider: the host independently qualifies the
+    /// original concrete source/target and marker namespace through disposal.
+    pub fn verify_published_marker(
+        self,
+        observed: &[ExpectedMember<'_>],
+        actual_marker: &[u8],
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<B1StagePublishedMarker> {
+        if !self.lineage.matches_grant(g) || !core::ptr::eq(self.observed, observed) {
+            return Err(error(ErrorCode::Denied));
+        }
+        self.plan.recheck(g, c)?;
+        if actual_marker.len() != STAGE_MARKER_LEN {
+            return Err(invalid());
+        }
+        g.check_input_bytes(n(actual_marker.len())?)?;
+        for (a, b) in self.marker.chunks(64).zip(actual_marker.chunks(64)) {
+            step(g, c, n(a.len())?)?;
+            if a != b {
+                return Err(invalid());
+            }
+        }
+        let digest = hash(
+            samueldb_storage_api::DigestPurpose::Raw,
+            &actual_marker[..STAGE_MARKER_PAYLOAD],
+            g,
+            c,
+        )?;
+        if actual_marker[STAGE_MARKER_PAYLOAD..] != digest {
+            return Err(invalid());
+        }
+        self.plan.recheck(g, c)?;
+        step(g, c, 0)?;
+        Ok(B1StagePublishedMarker {
+            semantic: self.semantic,
+            digest,
+        })
+    }
+}
+
+/// Original independently verified detached nonempty B1 archive. No live
+/// database, predecessor manifest, native reopen proof or caller seed is used.
+/// Concrete physical archive pinning is a separate host responsibility.
+///
+/// ```compile_fail
+/// fn forge<'s,'b,'a>() -> samueldb_backup::DetachedTypedB1<'s,'b,'a> {
+///     samueldb_backup::DetachedTypedB1 { archive: todo!(), expected: todo!(), facts: todo!() }
+/// }
+/// ```
+pub struct DetachedTypedB1<'s, 'b, 'a> {
+    archive: &'s B1Archive<'b, 'a>,
+    expected: B1StageExpectation,
+    facts: TypedB1Facts,
+}
+
+/// Verify complete original selected archive bytes and typed ancestry using
+/// only the independently expected B1 cut/footer/H/coverage. This is the
+/// detached read-only inspection branch, not source custody or new writer.
+pub fn verify_detached_typed_b1<'s, 'b, 'a>(
+    archive: &'s B1Archive<'b, 'a>,
+    expected: B1StageExpectation,
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+) -> Result<DetachedTypedB1<'s, 'b, 'a>> {
+    if !archive.same_ledger(g)
+        || archive.cut() != expected.cut
+        || archive.footer() != expected.footer
+        || archive.cut().position == 0
+    {
+        return Err(error(ErrorCode::Denied));
+    }
+    let mut roster = g.try_retained_vector(n(archive.members().len())?)?;
+    let result = (|| {
+        for original in archive.members() {
+            step(g, c, 1)?;
+            push(
+                &mut roster,
+                ExpectedMember {
+                    kind: original.kind,
+                    writer: original.writer,
+                    object: original.object,
+                    bytes: original.bytes,
+                },
+            )?;
+        }
+        let bound = compare_snapshot(
+            archive,
+            SnapshotExpectation {
+                cut: expected.cut,
+                members: roster.as_slice(),
+            },
+            g,
+            c,
+        )?;
+        if bound.high_water() != expected.high_water || bound.coverage() != Some(expected.coverage)
+        {
+            return Err(invalid());
+        }
+        replay_archived_members(
+            archive,
+            roster.as_slice(),
+            &[],
+            expected,
+            None,
+            g,
+            c,
+            |_, facts, _, _| Ok(facts),
+        )
+    })();
+    roster.release_checked()?;
+    let facts = result?;
+    step(g, c, 0)?;
+    Ok(DetachedTypedB1 {
+        archive,
+        expected,
+        facts,
+    })
+}
+impl<'a> DetachedTypedB1<'_, '_, 'a> {
+    pub fn facts(&self) -> TypedB1Facts {
+        self.facts
+    }
+
+    /// Exactly the same detached selected-only B1 inspection twice, each
+    /// from separate reported target member backing, not from source slices
+    /// or a reused first readback. The host separately must retain/recheck
+    /// the actual pinned archive and concrete original target through both
+    /// independent observations and their known checked disposal.
+    pub fn verify_independent_readonly_target(
+        &self,
+        first: &[ExpectedMember<'_>],
+        second: &[ExpectedMember<'_>],
+        points: &[B1StagePointExpectation<'_>],
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<B1StageSemanticReadback> {
+        if !lineage.matches_grant(g)
+            || !self.archive.same_ledger(g)
+            || first.len() != self.archive.members().len()
+            || second.len() != self.archive.members().len()
+        {
+            return Err(error(ErrorCode::Denied));
+        }
+        for ((original, a), b) in self.archive.members().iter().zip(first).zip(second) {
+            step(g, c, 1)?;
+            if core::ptr::eq(original.bytes, a.bytes)
+                || core::ptr::eq(original.bytes, b.bytes)
+                || core::ptr::eq(a.bytes, b.bytes)
+                || (a.kind, a.writer, a.object) != (b.kind, b.writer, b.object)
+            {
+                return Err(invalid());
+            }
+        }
+        for observed in [first, second] {
+            let bound = compare_snapshot(
+                self.archive,
+                SnapshotExpectation {
+                    cut: self.expected.cut,
+                    members: observed,
+                },
+                g,
+                c,
+            )?;
+            if bound.high_water() != self.expected.high_water
+                || bound.coverage() != Some(self.expected.coverage)
+            {
+                return Err(invalid());
+            }
+            let pack = assemble_b1(
+                SnapshotExpectation {
+                    cut: self.expected.cut,
+                    members: observed,
+                },
+                g,
+                c,
+            )?;
+            let result = (|| {
+                let rebuilt = inspect_b1(pack.as_slice(), g, c)?;
+                let checked = (|| {
+                    if rebuilt.cut() != self.expected.cut
+                        || rebuilt.footer() != self.expected.footer
+                    {
+                        return Err(invalid());
+                    }
+                    replay_archived_members(
+                        &rebuilt,
+                        observed,
+                        points,
+                        self.expected,
+                        None,
+                        g,
+                        c,
+                        |_, facts, _, _| Ok(facts),
+                    )
+                })();
+                rebuilt.release_checked()?;
                 checked
             })();
-            let mut disposed = Ok(());
-            for scan in scans.as_mut_slice() {
-                if let Some(scan) = scan.take() {
-                    disposed = disposed.and(scan.release_checked());
-                }
+            pack.release_checked()?;
+            if result? != self.facts {
+                return Err(invalid());
             }
-            disposed.and(scans.release_checked())?;
-            scanned
+        }
+        step(g, c, 0)?;
+        Ok(B1StageSemanticReadback {
+            readback: B1StageReadback {
+                cut: self.expected.cut,
+                footer: self.expected.footer,
+                count: n(first.len())?,
+                facts: self.facts,
+            },
+            checked_points: n(points.len())?,
+        })
+    }
+}
+
+/// Independently expected live row in a selected source import inventory;
+/// source version is comparison evidence, never a target write coordinate.
+#[derive(Clone, Copy)]
+pub struct B1ImportRowExpectation<'e> {
+    pub key: &'e [u8],
+    pub row: &'e [u8],
+    pub source_version: u64,
+}
+/// Exactly one explicitly selected source object and its entire live
+/// inventory at the original B1 cut, in owner canonical order.
+#[derive(Clone, Copy)]
+pub struct B1ImportObjectExpectation<'e> {
+    pub source_object: [u8; 16],
+    pub created_at: u64,
+    pub descriptor_epoch: u64,
+    pub descriptor: &'e [u8],
+    pub rows: &'e [B1ImportRowExpectation<'e>],
+}
+/// Inert source copy input comparison, privately constructed from the exact
+/// retained detached typed archive. No target ID, receipt, mutation permit
+/// or ordinary disclosure. A separately qualified host must retain and
+/// recheck the actual pinned source, current policy and target authorization.
+///
+/// ```compile_fail
+/// fn forge<'s,'e,'v,'b,'a>() -> samueldb_backup::DetachedImportSelection<'s,'e,'v,'b,'a> {
+///     samueldb_backup::DetachedImportSelection {
+///         source: todo!(), objects: todo!(), lineage: todo!()
+///     }
+/// }
+/// ```
+pub struct DetachedImportSelection<'s, 'e, 'v, 'b, 'a> {
+    source: &'s DetachedTypedB1<'v, 'b, 'a>,
+    objects: &'e [B1ImportObjectExpectation<'e>],
+    lineage: samueldb_resource::AttemptLineage<'a>,
+}
+impl<'s, 'e, 'v, 'b, 'a> DetachedImportSelection<'s, 'e, 'v, 'b, 'a> {
+    pub fn source_cut(&self) -> B1Cut {
+        self.source.expected.cut
+    }
+    pub fn source_footer(&self) -> [u8; 32] {
+        self.source.expected.footer
+    }
+    /// Only return the independently supplied/owner-compared source copy
+    /// inputs. Neither the archive outcome ledger nor old grants are exposed.
+    pub fn objects(&self) -> &[B1ImportObjectExpectation<'e>] {
+        self.objects
+    }
+    pub fn recheck(&self, g: &mut RequestGrant<'a>, c: &AtomicBool) -> Result<()> {
+        self.source
+            .check_import_inventory(self.objects, self.lineage, g, c)
+    }
+}
+impl<'v, 'b, 'a> DetachedTypedB1<'v, 'b, 'a> {
+    /// Use actual owner-produced history only inside this module;
+    /// explicit cleanup before any borrowed typed value escapes.
+    fn inspect_original_history<R>(
+        &self,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+        visit: impl FnOnce(
+            &samueldb_checkpoint::SelectedMixedHistory<'b, 'a>,
+            &mut RequestGrant<'a>,
+            &AtomicBool,
+        ) -> Result<R>,
+    ) -> Result<R> {
+        if !self.archive.same_ledger(g) {
+            return Err(error(ErrorCode::Denied));
+        }
+        let mut roster = g.try_retained_vector(n(self.archive.members().len())?)?;
+        let result = (|| {
+            for original in self.archive.members() {
+                step(g, c, 1)?;
+                push(
+                    &mut roster,
+                    ExpectedMember {
+                        kind: original.kind,
+                        writer: original.writer,
+                        object: original.object,
+                        bytes: original.bytes,
+                    },
+                )?;
+            }
+            replay_archived_members(
+                self.archive,
+                roster.as_slice(),
+                &[],
+                self.expected,
+                None,
+                g,
+                c,
+                |history, facts, g, c| {
+                    if facts != self.facts {
+                        return Err(invalid());
+                    }
+                    visit(history, g, c)
+                },
+            )
         })();
-        manifest.release_checked()?;
+        roster.release_checked()?;
         result
+    }
+    /// Compare a distinct explicit source-object selection (not implicit
+    /// copy-all); each selected object's complete current live inventory
+    /// must agree. No source outcomes, tombstones, operation IDs or grants
+    /// enter target mutation admission.
+    pub fn verify_import_inventory<'s, 'e>(
+        &'s self,
+        objects: &'e [B1ImportObjectExpectation<'e>],
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<DetachedImportSelection<'s, 'e, 'v, 'b, 'a>> {
+        self.check_import_inventory(objects, lineage, g, c)?;
+        Ok(DetachedImportSelection {
+            source: self,
+            objects,
+            lineage,
+        })
+    }
+    fn check_import_inventory(
+        &self,
+        objects: &[B1ImportObjectExpectation<'_>],
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<()> {
+        if !lineage.matches_grant(g) || !self.archive.same_ledger(g) || objects.is_empty() {
+            return Err(error(ErrorCode::Denied));
+        }
+        let mut previous = None;
+        for object in objects {
+            step(g, c, 1)?;
+            if u128::from_be_bytes(object.source_object) < 2
+                || previous.is_some_and(|id| id >= object.source_object)
+            {
+                return Err(invalid());
+            }
+            previous = Some(object.source_object);
+        }
+        self.inspect_original_history(g, c, |history, g, c| {
+            for object in objects {
+                step(g, c, 1)?;
+                let inventory = history
+                    .live_inventory_at(object.source_object, self.expected.cut.position, g, c)?
+                    .ok_or_else(invalid)?;
+                let checked = (|| {
+                    let descriptor = inventory.descriptor();
+                    if inventory.frontier() != self.expected.cut.position
+                        || descriptor.object != object.source_object
+                        || descriptor.created_at != object.created_at
+                        || descriptor.epoch != object.descriptor_epoch
+                        || inventory.members().len() != object.rows.len()
+                    {
+                        return Err(invalid());
+                    }
+                    compare_import_bytes(descriptor.bytes, object.descriptor, g, c)?;
+                    for (actual, expected) in inventory.members().iter().zip(object.rows) {
+                        step(g, c, 1)?;
+                        if actual.object != object.source_object
+                            || actual.position != expected.source_version
+                        {
+                            return Err(invalid());
+                        }
+                        compare_import_bytes(actual.key, expected.key, g, c)?;
+                        compare_import_bytes(
+                            actual.value.ok_or_else(invalid)?,
+                            expected.row,
+                            g,
+                            c,
+                        )?;
+                    }
+                    step(g, c, 0)
+                })();
+                inventory.release_checked()?;
+                checked?;
+            }
+            step(g, c, 0)
+        })
+    }
+}
+fn compare_import_bytes(
+    a: &[u8],
+    b: &[u8],
+    g: &mut RequestGrant<'_>,
+    c: &AtomicBool,
+) -> Result<()> {
+    if a.len() != b.len() {
+        return Err(invalid());
+    }
+    g.check_input_bytes(n(a.len())?)?;
+    for (x, y) in a.chunks(64).zip(b.chunks(64)) {
+        step(g, c, n(x.len())?)?;
+        if x != y {
+            return Err(invalid());
+        }
+    }
+    Ok(())
+}
+
+/// One actual detached B1 selected point source lease in the existing
+/// local historical diagnostic profile. The source archive's concrete
+/// physical pin and exact provider work/retention are separate host custody.
+#[cfg(feature = "archive-history-source-fixture")]
+pub struct DetachedB1HistorySourceLease<'q, 'v, 'b, 'r, 'p, 'a> {
+    source: &'q DetachedTypedB1<'v, 'b, 'a>,
+    slot: samueldb_core::HistoryFixtureSourceSlot<'r, 'p, 'a>,
+    origin: samueldb_storage_api::HistoricalFixtureOrigin,
+    phase: std::cell::Cell<HistorySourceFixturePhase>,
+    work: FixtureSourceWorkCell<'r, 'p, 'a>,
+    lineage: samueldb_resource::AttemptLineage<'a>,
+}
+#[cfg(feature = "archive-history-source-fixture")]
+impl<'v, 'b, 'a> DetachedTypedB1<'v, 'b, 'a> {
+    fn fixture_b1_binding(&self) -> samueldb_storage_api::HistoricalFixtureBinding {
+        let cut = self.expected.cut;
+        samueldb_storage_api::HistoricalFixtureBinding {
+            store: cut.store,
+            source_digest: self.expected.footer,
+            extent_digest: [0; 32],
+            base_frontier: cut.position,
+            commit: cut.position,
+            catalog_epoch: cut.catalog_epoch,
+        }
+    }
+    fn recheck_b1_source(&self, g: &mut RequestGrant<'a>, c: &AtomicBool) -> Result<()> {
+        self.inspect_original_history(g, c, |_, _, _| Ok(()))
+    }
+    /// Exact explicitly selected B1-only original source slot and current
+    /// policy permit. H1 extent or earlier point cannot be substituted.
+    pub fn bind_history_fixture_source<'q, 'r, 'p>(
+        &'q self,
+        slot: samueldb_core::HistoryFixtureSourceSlot<'r, 'p, 'a>,
+        attempt: &samueldb_core::HistoryFixtureAttempt<'r, 'p, 'a>,
+        permit: &samueldb_security::HistoricalPointFixturePermit<'_, '_, '_, '_, '_, 'a, '_>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<DetachedB1HistorySourceLease<'q, 'v, 'b, 'r, 'p, 'a>> {
+        validate_history_fixture_source(&slot, attempt, permit, g, c)?;
+        if attempt.point_kind() != samueldb_core::HistoryFixturePointKind::B1
+            || slot.point_kind() != samueldb_core::HistoryFixturePointKind::B1
+            || fixture_binding_from_point(attempt.point()) != self.fixture_b1_binding()
+            || self.expected.cut.position == 0
+        {
+            return Err(error(ErrorCode::Denied));
+        }
+        self.recheck_b1_source(g, c)?;
+        validate_history_fixture_source(&slot, attempt, permit, g, c)?;
+        Ok(DetachedB1HistorySourceLease {
+            source: self,
+            slot,
+            origin: samueldb_storage_api::HistoricalFixtureOrigin::fixture_marker(),
+            phase: std::cell::Cell::new(HistorySourceFixturePhase::Fresh),
+            work: FixtureSourceWorkCell::fresh(),
+            lineage: attempt.lineage(),
+        })
+    }
+    fn observe_b1_fixture_point<'q>(
+        &'q self,
+        object: [u8; 16],
+        key: &'q [u8],
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<samueldb_storage_api::HistoricalPointFactFixture<'q, 'a>> {
+        use samueldb_storage_api::{
+            HistoricalReadFixture, HistoryDescriptorInput, HistoryPointInput, HistoryReportedPoint,
+        };
+        if !lineage.matches_grant(g) || u128::from_be_bytes(object) < 2 {
+            return Err(error(ErrorCode::Denied));
+        }
+        let expected = self.fixture_b1_binding();
+        let (descriptor, row) = self.inspect_original_history(g, c, |history, g, c| {
+            let descriptor = history
+                .descriptor_at(object, expected.commit, g, c)?
+                .ok_or_else(|| error(ErrorCode::Denied))?;
+            let row = history.row_at(object, key, expected.commit, g, c)?;
+            Ok((descriptor, row))
+        })?;
+        let read = HistoricalReadFixture::begin_b1(
+            expected,
+            object,
+            key,
+            HistoryDescriptorInput {
+                binding: expected,
+                object: descriptor.object,
+                created_at: descriptor.created_at,
+                bytes: descriptor.bytes,
+            },
+            lineage,
+            g,
+            c,
+        )?;
+        let (observed_object, observed_key, point) = match row {
+            None => (object, key, HistoryReportedPoint::Absent),
+            Some(row) => match row.value {
+                None => (
+                    row.object,
+                    row.key,
+                    HistoryReportedPoint::Tombstone {
+                        position: row.position,
+                    },
+                ),
+                Some(value) => (
+                    row.object,
+                    row.key,
+                    HistoryReportedPoint::Live {
+                        position: row.position,
+                        row: value,
+                    },
+                ),
+            },
+        };
+        let fact = read.observe(
+            HistoryPointInput {
+                binding: expected,
+                object: observed_object,
+                descriptor_created_at: descriptor.created_at,
+                descriptor_bytes: descriptor.bytes,
+                key: observed_key,
+                point,
+            },
+            g,
+            c,
+        )?;
+        self.recheck_b1_source(g, c)?;
+        fact.check_original(g, c)?;
+        Ok(fact)
+    }
+}
+#[cfg(feature = "archive-history-source-fixture")]
+impl<'q, 'v, 'b, 'r, 'p, 'a> DetachedB1HistorySourceLease<'q, 'v, 'b, 'r, 'p, 'a> {
+    pub fn observe_point<'o>(
+        &'o self,
+        attempt: &samueldb_core::HistoryFixtureAttempt<'r, 'p, 'a>,
+        permit: &samueldb_security::HistoricalPointFixturePermit<'_, '_, '_, '_, '_, 'a, '_>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<samueldb_storage_api::HistoricalPointFactFixture<'o, 'a>> {
+        validate_history_fixture_source(&self.slot, attempt, permit, g, c)?;
+        if self.phase.get() != HistorySourceFixturePhase::Fresh {
+            return Err(error(ErrorCode::Denied));
+        }
+        self.phase.set(HistorySourceFixturePhase::Refused);
+        self.work.begin(&self.slot, attempt, g)?;
+        let observed = (|| {
+            let point = self.slot.point();
+            let fact = self
+                .source
+                .observe_b1_fixture_point(point.object, point.key, self.lineage, g, c)?
+                .bind_fixture_origin(&self.origin, g, c)?;
+            validate_history_fixture_source(&self.slot, attempt, permit, g, c)?;
+            Ok(fact)
+        })();
+        let fact = match observed {
+            Ok(fact) => fact,
+            Err(e) => {
+                self.work.finish(g)?;
+                return Err(e);
+            }
+        };
+        self.phase.set(HistorySourceFixturePhase::Observed);
+        Ok(fact)
+    }
+    pub fn complete_point<'o>(
+        &'o self,
+        attempt: &samueldb_core::HistoryFixtureAttempt<'r, 'p, 'a>,
+        permit: &samueldb_security::HistoricalPointFixturePermit<'_, '_, '_, '_, '_, 'a, '_>,
+        completion: samueldb_storage_api::HistoricalFixtureCompletion<'o, 'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<HistoryFixtureSourceCompletion<'o, 'a>> {
+        validate_history_fixture_source(&self.slot, attempt, permit, g, c)?;
+        if self.phase.get() != HistorySourceFixturePhase::Observed {
+            return Err(error(ErrorCode::Denied));
+        }
+        self.origin.check_completion(&completion, g, c)?;
+        self.phase.set(HistorySourceFixturePhase::Refused);
+        self.source.recheck_b1_source(g, c)?;
+        validate_history_fixture_source(&self.slot, attempt, permit, g, c)?;
+        self.work.finish(g)?;
+        self.phase.set(HistorySourceFixturePhase::Settled);
+        Ok(HistoryFixtureSourceCompletion {
+            original: completion,
+        })
+    }
+    pub fn recheck_completed_source(
+        &self,
+        prepared: &samueldb_core::HistoryFixturePrepared<'_, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<()> {
+        if !self.lineage.matches_grant(g) || self.phase.get() != HistorySourceFixturePhase::Settled
+        {
+            return Err(error(ErrorCode::Denied));
+        }
+        self.slot.recheck_prepared(prepared, g)?;
+        let observed = (|| {
+            step(g, c, 1)?;
+            self.source.recheck_b1_source(g, c)?;
+            self.slot.recheck_prepared(prepared, g)?;
+            step(g, c, 1)
+        })();
+        if let Err(e) = observed {
+            self.slot.invalidate()?;
+            return Err(e);
+        }
+        Ok(())
+    }
+    pub fn into_prepared_source_slot(
+        self,
+        prepared: &samueldb_core::HistoryFixturePrepared<'_, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<samueldb_core::HistoryFixtureSourceSlot<'r, 'p, 'a>> {
+        self.recheck_completed_source(prepared, g, c)?;
+        Ok(self.slot)
+    }
+    pub fn invalidate(&self) -> Result<()> {
+        self.slot.invalidate()
     }
 }

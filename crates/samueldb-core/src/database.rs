@@ -2363,6 +2363,10 @@ pub fn open_durable<'h, 'a, P: DurableEnginePort<'a>>(
             return Err(denied());
         }
         port.validate_pending_for_initialize(&context.view)?;
+        // Claim the same logical StoreID in this exact local Registry root
+        // before any provider initialization. Independent durable authority
+        // and external writer exclusion remain the provider's responsibility.
+        port.claim_durable_store(&context.view, context.store.bytes(), &mut grant)?;
         let adapter = port.adapter_for_owner_cleanup()?;
         let gate = Gate::new(&mut grant, context.child_capacity)?;
         let (attempt_grant, lineage) = grant.split_attempt(grant.held())?;
@@ -2493,6 +2497,29 @@ impl<'h, 'a, P: DurableEnginePort<'a>> DurableDatabase<'h, 'a, P> {
         }
         self.adapter_live()?;
         self.gate.register_history_fixture(
+            self.identity.project_same_instance(),
+            self.context.scope,
+            point,
+            grant,
+        )
+    }
+    /// Explicit detached B1 checkpoint-only selected fixture. No H1 extent,
+    /// no ordinary historical authorization, no writer or receipt.
+    #[cfg(feature = "d1c-historical-release-fixture")]
+    pub fn historical_fixture_b1_registration<'p>(
+        &'p self,
+        point: crate::lifecycle::HistoryFixtureB1Point<'p>,
+        grant: RequestGrant<'a>,
+    ) -> Result<(
+        crate::lifecycle::HistoricalFixtureRegistration<'p, 'a>,
+        RequestGrant<'a>,
+    )> {
+        self.gate.ready()?;
+        if !self.same_ledger(&grant)? || !grant.held().fits(self.context.ceiling) {
+            return Err(denied());
+        }
+        self.adapter_live()?;
+        self.gate.register_history_b1_fixture(
             self.identity.project_same_instance(),
             self.context.scope,
             point,
@@ -2801,6 +2828,7 @@ mod durable_tests {
     };
     use samueldb_resource::{Dimension, Estimate, Quantities, ResourceLedger};
     struct Owner {
+        initialized: Cell<u64>,
         ready: Cell<bool>,
         drain: Cell<bool>,
         reserve_unresolved: Cell<bool>,
@@ -2824,6 +2852,7 @@ mod durable_tests {
             p: &'p DurableOpenPermit<'p, 'a>,
             g: RequestGrant<'a>,
         ) -> Result<(u64, DurableOpenObservation<'p, 'a, u64>)> {
+            self.initialized.set(self.initialized.get() + 1);
             assert!(p.same_ledger(&g));
             g.release_checked()?;
             Ok((
@@ -3130,6 +3159,7 @@ mod durable_tests {
         let mut registry = Registry::new(grant(&ledger), 4).unwrap();
         let mut authority = registry.bootstrap().unwrap();
         let owner = Owner {
+            initialized: Cell::new(0),
             ready: Cell::new(false),
             drain: Cell::new(true),
             reserve_unresolved: Cell::new(true),
@@ -3203,6 +3233,31 @@ mod durable_tests {
             .unwrap();
         let mut db = open_durable(ctx, p, g).unwrap();
         assert_eq!(db.opening_descriptor().frontier, Some(4));
+        let duplicate = || {
+            let mut g = grant(&ledger);
+            let ctx =
+                DurableOpenContext::validate(authority.view().unwrap(), request, &mut g).unwrap();
+            let p = binding
+                .acquire(
+                    ctx.view(),
+                    ctx.offer(),
+                    Role::LocalDurableEnginePort,
+                    local,
+                    grant(&ledger),
+                )
+                .unwrap();
+            open_durable(ctx, p, g)
+        };
+        let before = owner.initialized.get();
+        assert!(duplicate().is_err());
+        assert_eq!(owner.initialized.get(), before);
+        assert_eq!(
+            (
+                authority.usage().unwrap().pending,
+                authority.usage().unwrap().adopted
+            ),
+            (0, 1)
+        );
         let original =
             OriginalOperation::new(store, scope, 1, "d1c.create", b"exact", [3; 32]).unwrap();
         let old = db.identity().incarnation();
@@ -3214,6 +3269,8 @@ mod durable_tests {
         owner.drain.set(false);
         assert_eq!(db.close().unwrap(), DrainObservation::DrainIncomplete);
         assert_eq!(authority.usage().unwrap().adopted, 1);
+        assert!(duplicate().is_err());
+        assert_eq!(owner.initialized.get(), before);
         assert!(!db.opening_descriptor().capabilities.effective());
         owner.drain.set(true);
         assert_eq!(db.close().unwrap(), DrainObservation::Closed);
@@ -3230,8 +3287,12 @@ mod durable_tests {
                 grant(&ledger),
             )
             .unwrap();
-        let mut db = open_durable(ctx, p, g).unwrap();
-        assert_ne!(db.identity().incarnation(), old);
+        let mut next = open_durable(ctx, p, g).unwrap();
+        assert_ne!(next.identity().incarnation(), old);
+        assert!(db.write((), Some(original), grant(&ledger)).is_err());
+        assert!(db.begin_write(original, grant(&ledger)).is_err());
+        assert!(db.resolve(original, grant(&ledger)).is_err());
+        assert!(!owner.writer_active.get());
         let foreign = OriginalOperation::new(
             StoreId::new([7; 16]).unwrap(),
             scope,
@@ -3241,19 +3302,19 @@ mod durable_tests {
             [3; 32],
         )
         .unwrap();
-        assert!(db.resolve(foreign, grant(&ledger)).is_err());
+        assert!(next.resolve(foreign, grant(&ledger)).is_err());
         assert_eq!(owner.resolves.get(), 0);
         assert!(matches!(
-            db.resolve(original, grant(&ledger)).unwrap(),
+            next.resolve(original, grant(&ledger)).unwrap(),
             DurableDisposition::Completed(DurableResolveResult::Unknown)
         ));
         assert_eq!(owner.resolves.get(), 1);
         assert!(matches!(
-            db.write((), Some(original), grant(&ledger)).unwrap(),
+            next.write((), Some(original), grant(&ledger)).unwrap(),
             DurableDisposition::Unresolved
         ));
-        assert!(db.read((), grant(&ledger)).is_err());
-        assert_eq!(db.close().unwrap(), DrainObservation::Closed);
+        assert!(next.read((), grant(&ledger)).is_err());
+        assert_eq!(next.close().unwrap(), DrainObservation::Closed);
     }
     // Actual Core owner and adopted Registry lease; the adapter is the
     // existing synthetic D1C owner, not a qualified historical provider.
@@ -3293,6 +3354,7 @@ mod durable_tests {
         let mut foreign_authority = foreign_registry.bootstrap().unwrap();
         let before_binding_view = authority.view().unwrap();
         let owner = Owner {
+            initialized: Cell::new(0),
             ready: Cell::new(true),
             drain: Cell::new(true),
             reserve_unresolved: Cell::new(false),
@@ -3393,6 +3455,49 @@ mod durable_tests {
             key: b"fixture-key",
             projection: &[[3; 16]],
         };
+        // Explicit checkpoint-only B1 is not a sentinel accepted by H1.
+        let b1 = crate::HistoryFixtureB1Point {
+            store: point.store,
+            source_digest: point.source_digest,
+            commit: point.commit,
+            catalog_epoch: point.catalog_epoch,
+            object: point.object,
+            key: point.key,
+            projection: point.projection,
+        };
+        let normalized = HistoryFixturePoint {
+            extent_digest: [0; 32],
+            base_frontier: point.commit,
+            ..point
+        };
+        assert!(db
+            .historical_fixture_registration(normalized, grant(&ledger))
+            .is_err());
+        assert!(db
+            .historical_fixture_b1_registration(
+                crate::HistoryFixtureB1Point { commit: 0, ..b1 },
+                grant(&ledger)
+            )
+            .is_err());
+        {
+            let (b, bg) = db
+                .historical_fixture_b1_registration(b1, grant(&ledger))
+                .unwrap();
+            let (h, hg) = db
+                .historical_fixture_registration(point, grant(&ledger))
+                .unwrap();
+            assert_eq!(b.point_kind(), crate::HistoryFixturePointKind::B1);
+            assert_eq!(h.point_kind(), crate::HistoryFixturePointKind::H1);
+            assert!(db.gate.bind_history_comparison(&b, &h).is_err());
+            let (policy, source) = b.slots().unwrap();
+            let attempt = b.attempt(&bg).unwrap();
+            assert_eq!(attempt.point_kind(), crate::HistoryFixturePointKind::B1);
+            assert_eq!(source.point_kind(), crate::HistoryFixturePointKind::B1);
+            assert_eq!(policy.point_kind(), crate::HistoryFixturePointKind::B1);
+            assert_eq!(*attempt.point(), normalized);
+            b.settle(bg).unwrap();
+            h.settle(hg).unwrap();
+        }
         for event in 0..4 {
             let (reg, mut owned) = db
                 .historical_fixture_registration(point, grant(&ledger))
@@ -3506,7 +3611,7 @@ mod durable_tests {
         // The separate retained-source diagnostic obligation stays counted
         // across original shared-gate disposition. This synthetic local
         // control proves only Core/Resource accounting, not physical retention.
-        for event in 0..4 {
+        for event in 0..8 {
             let (reg, mut owned) = db
                 .historical_fixture_registration(point, grant(&ledger))
                 .unwrap();
@@ -3528,7 +3633,35 @@ mod durable_tests {
             let prepared = attempt.prepare_diagnostic(candidate, &owned).unwrap();
             source.recheck_prepared(&prepared, &owned).unwrap();
             policy.recheck_prepared(&prepared, &owned).unwrap();
-            if event == 3 {
+            if event >= 4 {
+                if event == 7 {
+                    let terminal = prepared
+                        .finish_disclosure_retained(
+                            &retention,
+                            &retention_charge,
+                            &mut owned,
+                            &policy,
+                        )
+                        .unwrap();
+                    assert!(terminal.matches(&policy));
+                    policy.revoke().unwrap();
+                    assert!(terminal.matches(&policy));
+                } else {
+                    match event {
+                        4 => policy.revoke().unwrap(),
+                        5 => source.invalidate().unwrap(),
+                        _ => cancel.cancel().unwrap(),
+                    }
+                    assert!(prepared
+                        .finish_disclosure_retained(
+                            &retention,
+                            &retention_charge,
+                            &mut owned,
+                            &policy
+                        )
+                        .is_err());
+                }
+            } else if event == 3 {
                 assert_eq!(
                     prepared
                         .finish_retained(&retention, &retention_charge, &mut owned)
@@ -3596,14 +3729,34 @@ mod durable_tests {
                 grant(&ledger)
             )
             .is_err());
-        for event in 0..4 {
+        let mut stale_disclosure = None;
+        for event in 0..8 {
             let (pair, (left, mut lg), (right, mut rg)) = db
                 .historical_fixture_comparison(point, later, grant(&ledger), grant(&ledger))
                 .unwrap();
+            let disclosure = if event >= 4 {
+                let slot = pair.disclosure_slot().unwrap();
+                assert!(pair.disclosure_slot().is_err());
+                Some(slot)
+            } else {
+                None
+            };
             let (lp, ls) = left.slots().unwrap();
             let (rp, rs) = right.slots().unwrap();
             let la = left.attempt(&lg).unwrap();
             let ra = right.attempt(&rg).unwrap();
+            if let Some(slot) = &disclosure {
+                slot.validate_current().unwrap();
+                assert!(slot.matches_attempts(&la, &ra));
+                assert!(!slot.matches_attempts(&ra, &la));
+                if let Some(old) = &stale_disclosure {
+                    let old: &crate::HistoryFixtureComparisonSlot<'_, '_> = old;
+                    assert!(!old.matches_attempts(&la, &ra));
+                    assert!(old.validate_current().is_err());
+                }
+            } else {
+                assert!(pair.disclosure_slot().is_err());
+            }
             assert!(!la.matches_source_slot(&rs));
             assert!(!ra.matches_policy_slot(&lp));
             let (lv, lvc) = ls.begin_provider_work(&la, &mut lg).unwrap();
@@ -3629,9 +3782,32 @@ mod durable_tests {
             rp.recheck_prepared(&right_prepared, &rg).unwrap();
             ls.recheck_prepared(&left_prepared, &lg).unwrap();
             rs.recheck_prepared(&right_prepared, &rg).unwrap();
+            if let Some(slot) = &disclosure {
+                slot.recheck_prepared_pair(&left_prepared, &right_prepared, &lg, &rg)
+                    .unwrap();
+                assert!(slot
+                    .recheck_prepared_pair(&left_prepared, &right_prepared, &rg, &lg)
+                    .is_err());
+            }
             let lside = HistoryFixtureComparisonSide::new(left_prepared, &lr, &lrc, &mut lg);
             let rside = HistoryFixtureComparisonSide::new(right_prepared, &rr, &rrc, &mut rg);
-            if event == 3 {
+            if let Some(slot) = &disclosure {
+                if event == 7 {
+                    let terminal = pair.finish_disclosure(lside, rside, slot).unwrap();
+                    assert!(terminal.matches(slot));
+                    assert!(!terminal.matches(stale_disclosure.as_ref().unwrap()));
+                    slot.revoke().unwrap();
+                    assert!(terminal.matches(slot)); // transfer-first terminal provenance
+                    assert!(slot.validate_current().is_err());
+                } else {
+                    match event {
+                        4 => slot.revoke().unwrap(),
+                        5 => cancel.cancel().unwrap(),
+                        _ => ls.invalidate().unwrap(),
+                    }
+                    assert!(pair.finish_disclosure(lside, rside, slot).is_err());
+                }
+            } else if event == 3 {
                 assert_eq!(
                     pair.finish(lside, rside).unwrap(),
                     HistoryFixtureDisposition::TransferredDiagnostic
@@ -3668,6 +3844,9 @@ mod durable_tests {
                 .unwrap();
             left.settle(lg).unwrap();
             right.settle(rg).unwrap();
+            if disclosure.is_some() {
+                stale_disclosure = disclosure;
+            }
         }
         // Explicitly known paired refusal when one original source denied
         // before preparation. Both independent retained obligations still
@@ -3852,6 +4031,7 @@ mod durable_tests {
             let (pair, (left, mut lg), (right, mut rg)) = next
                 .historical_fixture_comparison(point, later, grant(&ledger), grant(&ledger))
                 .unwrap();
+            let slot = pair.disclosure_slot().unwrap();
             let (_lp, ls) = left.slots().unwrap();
             let (_rp, rs) = right.slots().unwrap();
             let la = left.attempt(&lg).unwrap();
@@ -3879,14 +4059,13 @@ mod durable_tests {
             let lp = la.prepare_diagnostic(lc, &lg).unwrap();
             let rp = ra.prepare_diagnostic(rc, &rg).unwrap();
             assert_eq!(next.close().unwrap(), DrainObservation::DrainIncomplete);
-            assert_eq!(
-                pair.finish(
+            assert!(pair
+                .finish_disclosure(
                     HistoryFixtureComparisonSide::new(lp, &lr, &lrc, &mut lg),
-                    HistoryFixtureComparisonSide::new(rp, &rr, &rrc, &mut rg)
+                    HistoryFixtureComparisonSide::new(rp, &rr, &rrc, &mut rg),
+                    &slot
                 )
-                .unwrap(),
-                HistoryFixtureDisposition::Refused
-            );
+                .is_err());
             let mut lpermit = lr.postterminal_release(&lg).unwrap();
             lpermit.validate_charge(&lrc, &lg).unwrap();
             lpermit
@@ -3921,6 +4100,7 @@ mod durable_tests {
         let mut registry = Registry::new(grant(&ledger), 4).unwrap();
         let mut authority = registry.bootstrap().unwrap();
         let owner = Owner {
+            initialized: Cell::new(0),
             ready: Cell::new(true),
             drain: Cell::new(true),
             reserve_unresolved: Cell::new(false),

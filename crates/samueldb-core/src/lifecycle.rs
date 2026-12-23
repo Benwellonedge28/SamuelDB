@@ -2871,6 +2871,25 @@ pub struct HistoryFixturePoint<'r> {
     pub key: &'r [u8],
     pub projection: &'r [[u8; 16]],
 }
+/// Explicit detached checkpoint-only B1 fixture request. It has no tail
+/// extent and can never be admitted by the H1 entry point.
+#[cfg(feature = "d1c-historical-release-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct HistoryFixtureB1Point<'r> {
+    pub store: [u8; 16],
+    pub source_digest: [u8; 32],
+    pub commit: u64,
+    pub catalog_epoch: u64,
+    pub object: [u8; 16],
+    pub key: &'r [u8],
+    pub projection: &'r [[u8; 16]],
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum HistoryFixturePointKind {
+    H1,
+    B1,
+}
 #[cfg(feature = "d1c-historical-release-fixture")]
 #[derive(Clone, Copy, Eq, PartialEq)]
 enum HistoryPhase {
@@ -2922,6 +2941,7 @@ struct HistoryRecord {
     provider_work: HistoryProviderDiagnosticWork,
     retention_work: HistoryRetentionDiagnosticWork,
     comparison: Option<HistoryComparisonKey>,
+    comparison_disclosure: Option<bool>,
 }
 #[cfg(feature = "d1c-historical-release-fixture")]
 pub struct HistoricalFixtureRegistration<'p, 'a> {
@@ -2930,6 +2950,7 @@ pub struct HistoricalFixtureRegistration<'p, 'a> {
     identity: crate::database_id::DurableIdentity<'p, 'a>,
     scope: crate::context::DurableScope,
     point: HistoryFixturePoint<'p>,
+    kind: HistoryFixturePointKind,
     lineage: samueldb_resource::AttemptLineage<'a>,
     pin: Option<RequestGrant<'a>>,
 }
@@ -3012,6 +3033,24 @@ pub struct HistoryFixturePrepared<'s, 'p, 'a> {
     custody: samueldb_resource::BufferCustody<'a>,
     candidate: Option<ChargedBuffer<'a, Vec<u8>>>,
 }
+/// Inert selected single-point gate provenance bound to original policy slot.
+/// No data or ordinary historical authority is returned by Core.
+/// ```compile_fail
+/// fn forge<'u,'s,'p,'a>() -> samueldb_core::HistoryFixturePointTerminal<'u,'s,'p,'a> {
+///     samueldb_core::HistoryFixturePointTerminal { slot: todo!() }
+/// }
+/// ```
+#[cfg(feature = "d1c-historical-release-fixture")]
+#[must_use]
+pub struct HistoryFixturePointTerminal<'u, 's, 'p, 'a> {
+    slot: &'u HistoryFixturePolicySlot<'s, 'p, 'a>,
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl<'s, 'p, 'a> HistoryFixturePointTerminal<'_, 's, 'p, 'a> {
+    pub fn matches(&self, slot: &HistoryFixturePolicySlot<'s, 'p, 'a>) -> bool {
+        core::ptr::eq(self.slot, slot)
+    }
+}
 /// One exact original paired diagnostic gate; no public data or semantic
 /// comparison proof is produced by Core. Query owns typed comparison.
 /// ```compile_fail
@@ -3025,6 +3064,111 @@ pub struct HistoryFixtureComparison<'p, 'a> {
     gate: &'p Gate<'a>,
     key: HistoryComparisonKey,
     pending: bool,
+}
+/// One-shot provenance slot for the selected diagnostic comparison gate.
+/// This is not a Security right or a permission to release data.
+/// ```compile_fail
+/// fn forge<'p,'a>() -> samueldb_core::HistoryFixtureComparisonSlot<'p,'a> {
+///     samueldb_core::HistoryFixtureComparisonSlot { gate: todo!(), key: todo!() }
+/// }
+/// ```
+#[cfg(feature = "d1c-historical-release-fixture")]
+#[must_use]
+pub struct HistoryFixtureComparisonSlot<'p, 'a> {
+    gate: &'p Gate<'a>,
+    key: HistoryComparisonKey,
+}
+/// Exact selected fixture gate disposition, bound to its original slot.
+/// Security and Query independently own entitlement and typed result custody.
+/// No ordinary result or provider qualification can be inferred.
+/// ```compile_fail
+/// fn forge<'s,'p,'a>() -> samueldb_core::HistoryFixtureComparisonTerminal<'s,'p,'a> {
+///     samueldb_core::HistoryFixtureComparisonTerminal { slot: todo!() }
+/// }
+/// ```
+#[cfg(feature = "d1c-historical-release-fixture")]
+#[must_use]
+pub struct HistoryFixtureComparisonTerminal<'s, 'p, 'a> {
+    slot: &'s HistoryFixtureComparisonSlot<'p, 'a>,
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl<'p, 'a> HistoryFixtureComparisonTerminal<'_, 'p, 'a> {
+    pub fn matches(&self, slot: &HistoryFixtureComparisonSlot<'p, 'a>) -> bool {
+        core::ptr::eq(self.slot, slot)
+    }
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl<'p, 'a> HistoryFixtureComparisonSlot<'p, 'a> {
+    fn matches_registrations(
+        &self,
+        left: &HistoricalFixtureRegistration<'_, 'a>,
+        right: &HistoricalFixtureRegistration<'_, 'a>,
+    ) -> bool {
+        core::ptr::eq(self.gate, left.gate)
+            && core::ptr::eq(self.gate, right.gate)
+            && self.key.left == left.id
+            && self.key.right == right.id
+    }
+
+    pub fn matches_attempts(
+        &self,
+        left: &HistoryFixtureAttempt<'_, '_, 'a>,
+        right: &HistoryFixtureAttempt<'_, '_, 'a>,
+    ) -> bool {
+        self.matches_registrations(left.registration, right.registration)
+    }
+
+    pub fn validate_current(&self) -> Result<()> {
+        let mut s = self.gate.lock()?;
+        Gate::history_current(&s, self.key.left)?;
+        Gate::history_current(&s, self.key.right)?;
+        let (l, r) = Gate::history_pair_mut(&mut s, self.key)?;
+        if l.comparison != Some(self.key)
+            || r.comparison != Some(self.key)
+            || l.comparison_disclosure != Some(true)
+            || r.comparison_disclosure != Some(true)
+        {
+            return Err(denied());
+        }
+        Ok(())
+    }
+
+    pub fn recheck_prepared_pair(
+        &self,
+        left: &HistoryFixturePrepared<'_, '_, 'a>,
+        right: &HistoryFixturePrepared<'_, '_, 'a>,
+        lg: &RequestGrant<'a>,
+        rg: &RequestGrant<'a>,
+    ) -> Result<()> {
+        if !self.matches_registrations(left.registration, right.registration) {
+            return Err(denied());
+        }
+        left.registration.recheck_prepared(left, lg)?;
+        right.registration.recheck_prepared(right, rg)?;
+        let mut s = self.gate.lock()?;
+        Gate::history_current(&s, self.key.left)?;
+        Gate::history_current(&s, self.key.right)?;
+        let (l, r) = Gate::history_pair_mut(&mut s, self.key)?;
+        if l.comparison_disclosure != Some(true) || r.comparison_disclosure != Some(true) {
+            return Err(denied());
+        }
+        Ok(())
+    }
+
+    pub fn revoke(&self) -> Result<()> {
+        let mut s = self.gate.lock()?;
+        let (l, r) = Gate::history_pair_mut(&mut s, self.key)?;
+        if l.comparison != Some(self.key)
+            || r.comparison != Some(self.key)
+            || l.comparison_disclosure.is_none()
+            || r.comparison_disclosure.is_none()
+        {
+            return Err(denied());
+        }
+        l.comparison_disclosure = Some(false);
+        r.comparison_disclosure = Some(false);
+        Ok(())
+    }
 }
 /// Exact original paired registration plus independently owned grants.
 #[cfg(feature = "d1c-historical-release-fixture")]
@@ -3190,6 +3334,48 @@ impl<'a> Gate<'a> {
         identity: crate::database_id::DurableIdentity<'p, 'a>,
         scope: crate::context::DurableScope,
         point: HistoryFixturePoint<'p>,
+        parent: RequestGrant<'a>,
+    ) -> Result<(HistoricalFixtureRegistration<'p, 'a>, RequestGrant<'a>)> {
+        self.register_history_fixture_kind(
+            identity,
+            scope,
+            point,
+            HistoryFixturePointKind::H1,
+            parent,
+        )
+    }
+    pub(crate) fn register_history_b1_fixture<'p>(
+        &'p self,
+        identity: crate::database_id::DurableIdentity<'p, 'a>,
+        scope: crate::context::DurableScope,
+        point: HistoryFixtureB1Point<'p>,
+        parent: RequestGrant<'a>,
+    ) -> Result<(HistoricalFixtureRegistration<'p, 'a>, RequestGrant<'a>)> {
+        self.register_history_fixture_kind(
+            identity,
+            scope,
+            HistoryFixturePoint {
+                store: point.store,
+                source_digest: point.source_digest,
+                extent_digest: [0; 32],
+                base_frontier: point.commit,
+                commit: point.commit,
+                catalog_epoch: point.catalog_epoch,
+                object: point.object,
+                key: point.key,
+                projection: point.projection,
+            },
+            HistoryFixturePointKind::B1,
+            parent,
+        )
+    }
+
+    fn register_history_fixture_kind<'p>(
+        &'p self,
+        identity: crate::database_id::DurableIdentity<'p, 'a>,
+        scope: crate::context::DurableScope,
+        point: HistoryFixturePoint<'p>,
+        kind: HistoryFixturePointKind,
         mut parent: RequestGrant<'a>,
     ) -> Result<(HistoricalFixtureRegistration<'p, 'a>, RequestGrant<'a>)> {
         let input = u64::try_from(point.key.len())
@@ -3204,8 +3390,16 @@ impl<'a> Gate<'a> {
         parent.check_input_bytes(input)?;
         if point.store != identity.store_id().bytes()
             || point.source_digest == [0; 32]
-            || point.extent_digest == [0; 32]
-            || point.base_frontier >= point.commit
+            || match kind {
+                HistoryFixturePointKind::H1 => {
+                    point.extent_digest == [0; 32] || point.base_frontier >= point.commit
+                }
+                HistoryFixturePointKind::B1 => {
+                    point.extent_digest != [0; 32]
+                        || point.commit == 0
+                        || point.base_frontier != point.commit
+                }
+            }
             || point.catalog_epoch > point.commit
             || u128::from_be_bytes(point.object) < 2
             || point.key.is_empty()
@@ -3236,6 +3430,7 @@ impl<'a> Gate<'a> {
                 provider_work: HistoryProviderDiagnosticWork::NotStarted,
                 retention_work: HistoryRetentionDiagnosticWork::NotStarted,
                 comparison: None,
+                comparison_disclosure: None,
             });
             Ok((grant, lineage, pin))
         })();
@@ -3261,6 +3456,7 @@ impl<'a> Gate<'a> {
                 identity,
                 scope,
                 point,
+                kind,
                 lineage,
                 pin: Some(pin),
             },
@@ -3304,6 +3500,8 @@ impl<'a> Gate<'a> {
     ) -> Result<HistoryFixtureComparison<'p, 'a>> {
         if !core::ptr::eq(self, left.gate)
             || !core::ptr::eq(self, right.gate)
+            || left.kind != HistoryFixturePointKind::H1
+            || right.kind != HistoryFixturePointKind::H1
             || left.id == right.id
             || !left.identity.same_instance(&right.identity)
             || left.scope != right.scope
@@ -3335,6 +3533,30 @@ impl<'a> Gate<'a> {
 }
 #[cfg(feature = "d1c-historical-release-fixture")]
 impl<'p, 'a> HistoryFixtureComparison<'p, 'a> {
+    /// Enroll one original comparison provenance slot before either point
+    /// begins. Actual entitlement is issued separately by Security.
+    pub fn disclosure_slot(&self) -> Result<HistoryFixtureComparisonSlot<'p, 'a>> {
+        let mut s = self.gate.lock()?;
+        Gate::history_current(&s, self.key.left)?;
+        Gate::history_current(&s, self.key.right)?;
+        let (l, r) = Gate::history_pair_mut(&mut s, self.key)?;
+        if !self.pending
+            || l.comparison != Some(self.key)
+            || r.comparison != Some(self.key)
+            || l.comparison_disclosure.is_some()
+            || r.comparison_disclosure.is_some()
+            || l.phase != HistoryPhase::Registered
+            || r.phase != HistoryPhase::Registered
+        {
+            return Err(denied());
+        }
+        l.comparison_disclosure = Some(true);
+        r.comparison_disclosure = Some(true);
+        Ok(HistoryFixtureComparisonSlot {
+            gate: self.gate,
+            key: self.key,
+        })
+    }
     fn unknown(&self) {
         // Both obligations remain counted; no two sequential releases.
         self.gate.unresolved(self.key.left);
@@ -3414,9 +3636,38 @@ impl<'p, 'a> HistoryFixtureComparison<'p, 'a> {
     }
 
     pub fn finish(
+        self,
+        left: HistoryFixtureComparisonSide<'_, 'p, 'a>,
+        right: HistoryFixtureComparisonSide<'_, 'p, 'a>,
+    ) -> Result<HistoryFixtureDisposition> {
+        self.finish_inner(left, right, None)
+    }
+
+    /// Exact terminal provenance for selected private fixture only. A
+    /// successful disposition does not prove Security entitlement, actual
+    /// provider retention, or correctness of any externally computed value.
+    pub fn finish_disclosure<'s>(
+        self,
+        left: HistoryFixtureComparisonSide<'_, 'p, 'a>,
+        right: HistoryFixtureComparisonSide<'_, 'p, 'a>,
+        slot: &'s HistoryFixtureComparisonSlot<'p, 'a>,
+    ) -> Result<HistoryFixtureComparisonTerminal<'s, 'p, 'a>> {
+        if !core::ptr::eq(self.gate, slot.gate) || self.key != slot.key {
+            return Err(denied());
+        }
+        match self.finish_inner(left, right, Some(slot))? {
+            HistoryFixtureDisposition::TransferredDiagnostic => {
+                Ok(HistoryFixtureComparisonTerminal { slot })
+            }
+            HistoryFixtureDisposition::Refused => Err(denied()),
+        }
+    }
+
+    fn finish_inner(
         mut self,
         mut left: HistoryFixtureComparisonSide<'_, 'p, 'a>,
         mut right: HistoryFixtureComparisonSide<'_, 'p, 'a>,
+        slot: Option<&HistoryFixtureComparisonSlot<'p, 'a>>,
     ) -> Result<HistoryFixtureDisposition> {
         if !left.matches(self.gate, self.key.left)
             || !right.matches(self.gate, self.key.right)
@@ -3427,10 +3678,14 @@ impl<'p, 'a> HistoryFixtureComparison<'p, 'a> {
         }
         let (accepted, moved_left, moved_right) = {
             let mut s = self.gate.lock()?;
-            let eligible = Gate::history_current(&s, self.key.left).is_ok()
+            let mut eligible = Gate::history_current(&s, self.key.left).is_ok()
                 && Gate::history_current(&s, self.key.right).is_ok();
             for id in [self.key.left, self.key.right] {
                 let h = Gate::history(&mut s, id)?;
+                if slot.is_some() != h.comparison_disclosure.is_some() {
+                    return Err(denied());
+                }
+                eligible &= h.comparison_disclosure != Some(false);
                 if h.comparison != Some(self.key)
                     || h.phase != HistoryPhase::Prepared
                     || h.local_source != HistoryLocalSourceWork::LocallyDrained
@@ -3501,6 +3756,9 @@ impl Drop for HistoryFixtureComparison<'_, '_> {
 }
 #[cfg(feature = "d1c-historical-release-fixture")]
 impl<'p, 'a> HistoricalFixtureRegistration<'p, 'a> {
+    pub const fn point_kind(&self) -> HistoryFixturePointKind {
+        self.kind
+    }
     pub fn slots(
         &self,
     ) -> Result<(
@@ -3657,6 +3915,9 @@ macro_rules! history_slot_access {
         }
         pub fn point(&self) -> &HistoryFixturePoint<'p> {
             &self.registration.point
+        }
+        pub const fn point_kind(&self) -> HistoryFixturePointKind {
+            self.registration.kind
         }
         pub fn validate_current(&self) -> Result<()> {
             self.registration.current()
@@ -4025,6 +4286,9 @@ impl<'s, 'p, 'a> HistoryFixtureAttempt<'s, 'p, 'a> {
     pub fn point(&self) -> &HistoryFixturePoint<'p> {
         &self.registration.point
     }
+    pub const fn point_kind(&self) -> HistoryFixturePointKind {
+        self.registration.kind
+    }
     pub fn lineage(&self) -> samueldb_resource::AttemptLineage<'a> {
         self.registration.lineage
     }
@@ -4087,7 +4351,7 @@ impl<'s, 'p, 'a> HistoryFixtureAttempt<'s, 'p, 'a> {
 #[cfg(feature = "d1c-historical-release-fixture")]
 impl<'p, 'a> HistoryFixturePrepared<'_, 'p, 'a> {
     pub fn finish(self, grant: &mut RequestGrant<'a>) -> Result<HistoryFixtureDisposition> {
-        self.finish_inner(None, grant)
+        self.finish_inner(None, grant, None)
     }
     /// Diagnostic terminal transfer while the original retention obligation
     /// remains counted. Concrete retained fence recheck is independent.
@@ -4097,7 +4361,28 @@ impl<'p, 'a> HistoryFixturePrepared<'_, 'p, 'a> {
         retained_charge: &samueldb_resource::DiagnosticDrainCharge<'a>,
         grant: &mut RequestGrant<'a>,
     ) -> Result<HistoryFixtureDisposition> {
-        self.finish_inner(Some((retention, retained_charge)), grant)
+        self.finish_inner(Some((retention, retained_charge)), grant, None)
+    }
+    /// Selected private fixture only. Exact terminal provenance for the
+    /// original policy slot, after the owner-local source work and independent
+    /// retention obligations qualified. Actual Security entitlement and
+    /// physical owner proof remain independently required by the host.
+    pub fn finish_disclosure_retained<'u, 's>(
+        self,
+        retention: &HistoryFixtureRetentionWork<'_, 'p, 'a>,
+        retained_charge: &samueldb_resource::DiagnosticDrainCharge<'a>,
+        grant: &mut RequestGrant<'a>,
+        slot: &'u HistoryFixturePolicySlot<'s, 'p, 'a>,
+    ) -> Result<HistoryFixturePointTerminal<'u, 's, 'p, 'a>> {
+        if !core::ptr::eq(self.registration, slot.registration) {
+            return Err(denied());
+        }
+        match self.finish_inner(Some((retention, retained_charge)), grant, Some(slot))? {
+            HistoryFixtureDisposition::TransferredDiagnostic => {
+                Ok(HistoryFixturePointTerminal { slot })
+            }
+            HistoryFixtureDisposition::Refused => Err(denied()),
+        }
     }
     fn finish_inner(
         mut self,
@@ -4106,6 +4391,7 @@ impl<'p, 'a> HistoryFixturePrepared<'_, 'p, 'a> {
             &samueldb_resource::DiagnosticDrainCharge<'a>,
         )>,
         grant: &mut RequestGrant<'a>,
+        disclosure: Option<&HistoryFixturePolicySlot<'_, 'p, 'a>>,
     ) -> Result<HistoryFixtureDisposition> {
         let r = self.registration;
         if !r.lineage.matches_grant(grant) || grant.consume_work(0).is_err() {
@@ -4132,6 +4418,9 @@ impl<'p, 'a> HistoryFixturePrepared<'_, 'p, 'a> {
                         && h.provider_work == HistoryProviderDiagnosticWork::ResourceSettled
                 }
             };
+            if disclosure.is_some() && h.local_source != HistoryLocalSourceWork::LocallyDrained {
+                return Err(unavailable());
+            }
             if !retention_matches
                 || h.comparison.is_some()
                 || h.phase != HistoryPhase::Prepared
@@ -4593,7 +4882,7 @@ fn linked_comparison_bypass_swapped_or_lost_pair_preserves_both_obligations() {
         .with(Dimension::RetainedBytes, 30000)
         .with(Dimension::InputBytes, 3000)
         .with(Dimension::WorkUnits, 3000);
-    for mode in [0, 1, 2, 3, 4, 5] {
+    for mode in [0, 1, 2, 3, 4, 5, 6] {
         let owner = ResourceLedger::new(bounds);
         let mut outer = owner.admit(Estimate::known(bounds)).unwrap();
         let registry_bound = Quantities::ZERO
@@ -4681,6 +4970,23 @@ fn linked_comparison_bypass_swapped_or_lost_pair_preserves_both_obligations() {
                         HistoryFixtureComparisonRefusalSide::unprepared(&right, None, &mut rg),
                     )
                     .is_err());
+            }
+            6 => {
+                let _slot = pair.disclosure_slot().unwrap();
+                let (lp, lr, lc) = stage(&left, &mut lg);
+                let (rp, rr, rc) = stage(&right, &mut rg);
+                // Legacy gate cannot bypass enrollment of the separate
+                // derived slot, even with exact original independent charges.
+                assert!(pair
+                    .finish(
+                        HistoryFixtureComparisonSide::new(lp, &lr, &lc, &mut lg),
+                        HistoryFixtureComparisonSide::new(rp, &rr, &rc, &mut rg)
+                    )
+                    .is_err());
+                drop(lr);
+                drop(lc);
+                drop(rr);
+                drop(rc);
             }
             5 => {
                 let (p, r, c) = stage(&left, &mut lg);

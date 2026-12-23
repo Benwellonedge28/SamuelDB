@@ -43,6 +43,8 @@ struct LeaseRecord<'a> {
     id: u64,
     key: BindingKey,
     phase: LeaseState,
+    #[cfg(feature = "d1c-id1")]
+    store: Option<[u8; 16]>,
     grant: RequestGrant<'a>,
 }
 struct State<'a> {
@@ -235,6 +237,8 @@ impl<'a> Registry<'a> {
                 id: next,
                 key: binding.key,
                 phase: LeaseState::Pending,
+                #[cfg(feature = "d1c-id1")]
+                store: None,
                 grant,
             });
             s.next_lease = next;
@@ -285,6 +289,60 @@ impl<'a> Registry<'a> {
         Ok(())
     }
 
+    /// Local admission exclusion only, not a durable writer grant or external
+    /// StoreID transfer. Claim is counted with the original pending lease and
+    /// survives retirement and unresolved owner cleanup.
+    #[cfg(feature = "d1c-id1")]
+    pub(crate) fn claim_durable_store<P>(
+        &self,
+        token: &QualifiedPort<'_, 'a, P>,
+        view: &RegistryView<'_, 'a>,
+        store: [u8; 16],
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.matching_view(view, token.key)?;
+        if store == [0; 16] || token.key.descriptor.role() != Role::LocalDurableEnginePort {
+            return Err(refusal(ErrorCode::Denied));
+        }
+        {
+            let s = self.lock()?;
+            let record = self.matching_record(&s, token)?;
+            if !s.book.same_ledger(grant)
+                || record.phase != LeaseState::Pending
+                || record.store.is_some()
+                || s.active != Some(token.key)
+            {
+                return Err(refusal(ErrorCode::Denied));
+            }
+        }
+        // Charge the bounded full book scan before the one exclusion gate.
+        grant.consume_work(self.capacity)?;
+        let mut s = self.lock()?;
+        let record = self.matching_record(&s, token)?;
+        if record.phase != LeaseState::Pending
+            || record.store.is_some()
+            || s.active != Some(token.key)
+            || !s.book.same_ledger(grant)
+        {
+            return Err(refusal(ErrorCode::Denied));
+        }
+        // Scope and generation do not partition a StoreID within this root.
+        // Pending, adopted, retired and unresolved records all exclude reuse.
+        if s.book
+            .as_slice()
+            .iter()
+            .flatten()
+            .any(|r| r.store == Some(store))
+        {
+            return Err(unavailable());
+        }
+        s.book.as_mut_slice()[token.slot]
+            .as_mut()
+            .ok_or_else(unavailable)?
+            .store = Some(store);
+        Ok(())
+    }
+
     pub(crate) fn adopt_pending<P>(
         &self,
         token: &mut QualifiedPort<'_, 'a, P>,
@@ -292,10 +350,15 @@ impl<'a> Registry<'a> {
     ) -> Result<()> {
         self.matching_view(view, token.key)?;
         let mut s = self.lock()?;
-        if self.matching_record(&s, token)?.phase != LeaseState::Pending
-            || s.active != Some(token.key)
-        {
+        let record = self.matching_record(&s, token)?;
+        if record.phase != LeaseState::Pending || s.active != Some(token.key) {
             return Err(refusal(ErrorCode::Unavailable));
+        }
+        // D1C local adoption is never permitted without the original
+        // counted StoreID claim. G1-V adoption remains unchanged.
+        #[cfg(feature = "d1c-id1")]
+        if record.store.is_none() {
+            return Err(refusal(ErrorCode::Denied));
         }
         let pending = s.pending.checked_sub(1).ok_or_else(unavailable)?;
         let adopted = s.adopted.checked_add(1).ok_or_else(overflow)?;
@@ -2600,6 +2663,134 @@ mod d1c_tests {
     }
 
     #[test]
+    fn local_store_claim_excludes_pending_adopted_and_retired_originals() {
+        let l = ledger();
+        let foreign = ledger();
+        let mut r = root(&l, 3);
+        let mut owner = r.bootstrap().unwrap();
+        let a = 17u8;
+        let approved = owner
+            .prepare_d1c_static(&a, desc(), scope(), review(&a))
+            .unwrap();
+        let binding = owner.bind_approved_static(approved, 0).unwrap();
+        let v = owner.view().unwrap();
+        let offer = v.negotiate(request()).unwrap();
+        let acquire = || {
+            binding
+                .acquire(
+                    &v,
+                    offer,
+                    Role::LocalDurableEnginePort,
+                    scope(),
+                    grant(&l, 3),
+                )
+                .unwrap()
+        };
+        let mut p = acquire();
+        let mut q = acquire();
+        let mut first = grant(&l, 30);
+        let mut second = grant(&l, 30);
+        let mut wrong = grant(&foreign, 30);
+        assert!(p.claim_durable_store(&v, [8; 16], &mut wrong).is_err());
+        assert!(p.claim_durable_store(&v, [0; 16], &mut first).is_err());
+        p.claim_durable_store(&v, [8; 16], &mut first).unwrap();
+        assert!(p.claim_durable_store(&v, [9; 16], &mut first).is_err());
+        assert!(q.claim_durable_store(&v, [8; 16], &mut second).is_err());
+        p.adopt_pending(&v).unwrap();
+        assert!(q.claim_durable_store(&v, [8; 16], &mut second).is_err());
+        // Distinct logical stores are not made mutually exclusive.
+        q.claim_durable_store(&v, [9; 16], &mut second).unwrap();
+        q.release_after_owner_drain().unwrap().settle().unwrap();
+        let old = p.instance_sequence();
+        owner.retire(binding.generation()).unwrap();
+        let b = 19u8;
+        let approved = owner
+            .prepare_d1c_static(&b, desc(), scope(), review(&b))
+            .unwrap();
+        let next = owner
+            .bind_approved_static(approved, owner.usage().unwrap().generation)
+            .unwrap();
+        let current = owner.view().unwrap();
+        let mut later = next
+            .acquire(
+                &current,
+                current.negotiate(request()).unwrap(),
+                Role::LocalDurableEnginePort,
+                scope(),
+                grant(&l, 3),
+            )
+            .unwrap();
+        assert!(later.instance_sequence() > old);
+        assert!(later.claim_durable_store(&v, [8; 16], &mut second).is_err());
+        assert!(later
+            .claim_durable_store(&current, [8; 16], &mut second)
+            .is_err());
+        // Retirement alone did not remove original counted claim.
+        assert_eq!(owner.usage().unwrap().adopted, 1);
+        p.release_after_owner_drain().unwrap().settle().unwrap();
+        assert!(p.claim_durable_store(&v, [8; 16], &mut first).is_err());
+        later
+            .claim_durable_store(&current, [8; 16], &mut second)
+            .unwrap();
+        later.adopt_pending(&current).unwrap();
+        later.release_after_owner_drain().unwrap().settle().unwrap();
+        let mut race_a = next
+            .acquire(
+                &current,
+                current.negotiate(request()).unwrap(),
+                Role::LocalDurableEnginePort,
+                scope(),
+                grant(&l, 3),
+            )
+            .unwrap();
+        let mut race_b = next
+            .acquire(
+                &current,
+                current.negotiate(request()).unwrap(),
+                Role::LocalDurableEnginePort,
+                scope(),
+                grant(&l, 3),
+            )
+            .unwrap();
+        let start = std::sync::Barrier::new(2);
+        let (a_won, b_won) = std::thread::scope(|s| {
+            let t = s.spawn(|| {
+                start.wait();
+                race_a
+                    .claim_durable_store(&current, [10; 16], &mut first)
+                    .is_ok()
+            });
+            start.wait();
+            let b = race_b
+                .claim_durable_store(&current, [10; 16], &mut second)
+                .is_ok();
+            (t.join().unwrap(), b)
+        });
+        assert_ne!(a_won, b_won);
+        race_a
+            .release_after_owner_drain()
+            .unwrap()
+            .settle()
+            .unwrap();
+        race_b
+            .release_after_owner_drain()
+            .unwrap()
+            .settle()
+            .unwrap();
+        first.release_checked().unwrap();
+        second.release_checked().unwrap();
+        wrong.release_checked().unwrap();
+        assert_eq!(
+            (
+                owner.usage().unwrap().pending,
+                owner.usage().unwrap().adopted
+            ),
+            (0, 0)
+        );
+        assert_eq!(foreign.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
     fn exact_adapter_independent_facts_scope_and_predecessor() {
         let l = ledger();
         let mut r = root(&l, 2);
@@ -2770,6 +2961,13 @@ mod d1c_tests {
             .is_err());
         assert!(pending.is_pending().unwrap());
         adopted.validate_pending_for_initialize(&v).unwrap();
+        assert!(matches!(adopted.adopt_pending(&v), Err(e) if e.code() == ErrorCode::Denied));
+        assert!(adopted.is_pending().unwrap());
+        let mut claim = grant(&l, 2);
+        adopted
+            .claim_durable_store(&v, [8; 16], &mut claim)
+            .unwrap();
+        claim.release_checked().unwrap();
         adopted.adopt_pending(&v).unwrap();
         assert!(adopted.adopt_pending(&v).is_err());
         let before = owner.usage().unwrap();
@@ -2852,5 +3050,1276 @@ mod d1c_tests {
             .settle()
             .unwrap();
         assert_eq!(l.snapshot().unwrap().held(), baseline);
+    }
+}
+
+// Default-off structural reference for the proposed external same-StoreID
+// transfer owner (Doc79 R250/R251). Only inert records and proposed bytes.
+// No I/O, provider, writer token, persistent authority identifier or activation.
+#[cfg(all(feature = "d1c-id1", any(test, feature = "relocation-fixture")))]
+pub mod relocation {
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub struct Store(pub [u8; 16]);
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub struct Operation(pub [u8; 16]);
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub struct Root(pub [u8; 32]);
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub struct Writer(pub [u8; 16]);
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub struct Endpoint {
+        pub root: Root,
+        pub writer: Writer,
+        pub provider: [u8; 32],
+    }
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub struct Cut {
+        pub manifest_generation: u64,
+        pub manifest_digest: [u8; 32],
+        pub frontier: u64,
+        pub catalog_epoch: u64,
+        pub policy_epoch: u64,
+        pub logical_state: [u8; 32],
+        pub outcomes: [u8; 32],
+        pub allocation_high_water: u128,
+        pub coverage_writer: Writer,
+        pub coverage_object: u64,
+        pub coverage_ordinal: u64,
+        pub sealed_tail: [u8; 32],
+    }
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub struct RelocationPlan {
+        pub store: Store,
+        pub operation: Operation,
+        pub request_digest: [u8; 32],
+        pub source: Endpoint,
+        pub target: Endpoint,
+        // Exact intended final recapture, not an earlier historical snapshot.
+        pub cut: Cut,
+    }
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub struct Layout {
+        // Exact source image preserved while the next target manifest anchors
+        // the new, header-only active WAL. Nothing mints actual file identity.
+        pub source_cut: Cut,
+        pub successor_generation: u64,
+        pub parent_digest: [u8; 32],
+        pub successor_digest: [u8; 32],
+        pub active_writer: Writer,
+        pub active_object: u64,
+        pub active_predecessor: [u8; 32],
+        pub active_ordinal: u64,
+    }
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub enum RelocationPhase {
+        SourceAssigned(Endpoint),
+        FrozenSource(RelocationPlan),
+        NoWriter(RelocationPlan),
+        TargetPrepared(RelocationPlan, Layout),
+        TargetAssigned(RelocationPlan, Layout),
+    }
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub struct RelocationRecord {
+        store: Store,
+        generation: u64,
+        phase: RelocationPhase,
+    }
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub struct Basis {
+        pub store: Store,
+        pub operation: Operation,
+        pub request_digest: [u8; 32],
+        pub predecessor_generation: u64,
+    }
+    // Each handoff fact is a distinct candidate shape. They are NOT proof
+    // of actual provider action, and intentionally cannot be used by open.
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub struct FrozenAdmission {
+        pub basis: Basis,
+        pub source: Endpoint,
+    }
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub struct ResolvedDrain {
+        pub basis: Basis,
+        pub source: Endpoint,
+        pub exact_outcomes: [u8; 32],
+    }
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub struct Recapture {
+        pub basis: Basis,
+        pub source: Endpoint,
+        pub cut: Cut,
+    }
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub struct Exclusion {
+        pub basis: Basis,
+        pub excluded: Endpoint,
+        pub frozen_cut: Cut,
+    }
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub struct PreparedTarget {
+        pub basis: Basis,
+        pub target: Endpoint,
+        pub layout: Layout,
+    }
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub struct Assignment {
+        pub basis: Basis,
+        pub target: Endpoint,
+        pub verified_layout: Layout,
+    }
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    // Only fixed test records on the stack: preserving all independent
+    // exact fields by value avoids introducing an uncharged heap allocation.
+    #[allow(clippy::large_enum_variant)]
+    pub enum RelocationStep {
+        Freeze {
+            plan: RelocationPlan,
+            frozen: FrozenAdmission,
+            drain: ResolvedDrain,
+            recapture: Recapture,
+        },
+        Exclude(Exclusion),
+        Prepare(PreparedTarget),
+        Assign(Assignment),
+    }
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    enum Refusal {
+        Invalid,
+        Conflict,
+        Overflow,
+    }
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub enum RelocationComparison {
+        Candidate(RelocationRecord),
+        AlreadyObserved(RelocationRecord),
+    }
+
+    fn valid_endpoint(e: Endpoint) -> bool {
+        e.root.0 != [0; 32] && e.writer.0 != [0; 16] && e.provider != [0; 32]
+    }
+    fn valid_cut(c: Cut) -> bool {
+        c.manifest_generation != 0
+            && c.manifest_digest != [0; 32]
+            && c.catalog_epoch <= c.frontier
+            && c.logical_state != [0; 32]
+            && c.outcomes != [0; 32]
+            && c.coverage_writer.0 != [0; 16]
+            && c.coverage_object != 0
+            && c.sealed_tail != [0; 32]
+    }
+    fn valid_plan(p: RelocationPlan) -> bool {
+        p.store.0 != [0; 16]
+            && p.operation.0 != [0; 16]
+            && p.request_digest != [0; 32]
+            && valid_endpoint(p.source)
+            && valid_endpoint(p.target)
+            && p.source.provider == p.target.provider
+            && p.source.root != p.target.root
+            && p.source.writer != p.target.writer
+            && valid_cut(p.cut)
+    }
+    fn basis(record: RelocationRecord, plan: RelocationPlan) -> Basis {
+        Basis {
+            store: record.store,
+            operation: plan.operation,
+            request_digest: plan.request_digest,
+            predecessor_generation: record.generation,
+        }
+    }
+    fn layout_matches(plan: RelocationPlan, layout: Layout) -> Result<(), Refusal> {
+        let successor = plan
+            .cut
+            .manifest_generation
+            .checked_add(1)
+            .ok_or(Refusal::Overflow)?;
+        if layout.source_cut != plan.cut
+            || layout.successor_generation != successor
+            || layout.parent_digest != plan.cut.manifest_digest
+            || layout.successor_digest == [0; 32]
+            || layout.successor_digest == plan.cut.manifest_digest
+            || layout.active_writer != plan.target.writer
+            || layout.active_object == 0
+            || layout.active_predecessor != plan.cut.sealed_tail
+            || layout.active_ordinal != 0
+        {
+            return Err(Refusal::Invalid);
+        }
+        Ok(())
+    }
+    fn valid_record(record: RelocationRecord) -> Result<(), Refusal> {
+        if record.store.0 == [0; 16] || record.generation == 0 {
+            return Err(Refusal::Invalid);
+        }
+        // Even the expected predecessor must be a coherent record shape;
+        // private fixture constructors are not trusted external decoding.
+        match record.phase {
+            RelocationPhase::SourceAssigned(source) if !valid_endpoint(source) => {
+                return Err(Refusal::Invalid)
+            }
+            RelocationPhase::FrozenSource(plan) | RelocationPhase::NoWriter(plan)
+                if !valid_plan(plan) || plan.store != record.store =>
+            {
+                return Err(Refusal::Invalid)
+            }
+            RelocationPhase::TargetPrepared(plan, layout)
+            | RelocationPhase::TargetAssigned(plan, layout) => {
+                if !valid_plan(plan) || plan.store != record.store {
+                    return Err(Refusal::Invalid);
+                }
+                layout_matches(plan, layout)?;
+            }
+            _ => {}
+        }
+        Ok(())
+    }
+    fn candidate(
+        expected: RelocationRecord,
+        step: RelocationStep,
+    ) -> Result<RelocationRecord, Refusal> {
+        valid_record(expected)?;
+        // Every record mutation in this reference reserves a higher monotonic
+        // generation. No checked arithmetic after the candidate is built.
+        let generation = expected
+            .generation
+            .checked_add(1)
+            .ok_or(Refusal::Overflow)?;
+        let phase = match (expected.phase, step) {
+            (
+                RelocationPhase::SourceAssigned(source),
+                RelocationStep::Freeze {
+                    plan,
+                    frozen,
+                    drain,
+                    recapture,
+                },
+            ) => {
+                if !valid_plan(plan)
+                    || expected.store != plan.store
+                    || source != plan.source
+                    || frozen.basis != basis(expected, plan)
+                    || frozen.source != source
+                    || drain.basis != basis(expected, plan)
+                    || drain.source != source
+                    || drain.exact_outcomes != plan.cut.outcomes
+                    || recapture.basis != basis(expected, plan)
+                    || recapture.source != source
+                    || recapture.cut != plan.cut
+                {
+                    return Err(Refusal::Invalid);
+                }
+                RelocationPhase::FrozenSource(plan)
+            }
+            (RelocationPhase::FrozenSource(plan), RelocationStep::Exclude(exclusion)) => {
+                if exclusion.basis != basis(expected, plan)
+                    || exclusion.excluded != plan.source
+                    || exclusion.frozen_cut != plan.cut
+                {
+                    return Err(Refusal::Invalid);
+                }
+                RelocationPhase::NoWriter(plan)
+            }
+            (RelocationPhase::NoWriter(plan), RelocationStep::Prepare(target)) => {
+                if target.basis != basis(expected, plan) || target.target != plan.target {
+                    return Err(Refusal::Invalid);
+                }
+                layout_matches(plan, target.layout)?;
+                RelocationPhase::TargetPrepared(plan, target.layout)
+            }
+            (RelocationPhase::TargetPrepared(plan, layout), RelocationStep::Assign(assignment)) => {
+                if assignment.basis != basis(expected, plan)
+                    || assignment.target != plan.target
+                    || assignment.verified_layout != layout
+                {
+                    return Err(Refusal::Invalid);
+                }
+                layout_matches(plan, layout)?;
+                RelocationPhase::TargetAssigned(plan, layout)
+            }
+            // A terminal target never becomes a rollback to the excluded source.
+            // Another transfer needs separately authorized original operation;
+            // no implicit transition, retry or new StoreID import is modeled.
+            _ => return Err(Refusal::Invalid),
+        };
+        Ok(RelocationRecord {
+            store: expected.store,
+            generation,
+            phase,
+        })
+    }
+
+    // Readback comparison only. Current == proposed may explain a lost reply
+    // at this exact phase; it doesn't attest durability or historical outcome.
+    // A later unrelated record cannot be retried; the external owner must
+    // consult its independent original-operation journal or stay fenced.
+    #[cfg(test)]
+    fn compare(
+        current: RelocationRecord,
+        expected: RelocationRecord,
+        step: RelocationStep,
+    ) -> Result<RelocationComparison, Refusal> {
+        let proposed = candidate(expected, step)?;
+        if current == expected {
+            Ok(RelocationComparison::Candidate(proposed))
+        } else if current == proposed {
+            Ok(RelocationComparison::AlreadyObserved(proposed))
+        } else {
+            Err(Refusal::Conflict)
+        }
+    }
+
+    use samueldb_error::{ErrorCode, G1vError, OperationPhase};
+    use samueldb_resource::{ChargedBuffer, RequestGrant};
+    type Checked<T> = samueldb_error::Result<T>;
+
+    const RECORD_MAGIC: &[u8; 8] = b"SDBRLR01";
+    const INTENT_MAGIC: &[u8; 8] = b"SDBRLI01";
+    const RECORD_HEADER: usize = 8 + 1 + 16 + 8;
+    const ENDPOINT_LEN: usize = 32 + 16 + 32;
+    const CUT_LEN: usize = 8 + 32 + 8 * 3 + 32 * 2 + 16 + 16 + 8 * 2 + 32;
+    const PLAN_LEN: usize = 16 + 16 + 32 + 2 * ENDPOINT_LEN + CUT_LEN;
+    const LAYOUT_LEN: usize = CUT_LEN + 8 + 32 * 2 + 16 + 8 + 32 + 8;
+    const MAX_RECORD_LEN: usize = RECORD_HEADER + PLAN_LEN + LAYOUT_LEN;
+
+    fn error(e: Refusal) -> G1vError {
+        match e {
+            Refusal::Invalid => {
+                G1vError::refusal(ErrorCode::InvalidValue, OperationPhase::Validation)
+            }
+            Refusal::Conflict => G1vError::refusal(ErrorCode::Denied, OperationPhase::Admission),
+            Refusal::Overflow => G1vError::checked_bound_overflow(OperationPhase::Validation),
+        }
+    }
+    fn invalid() -> G1vError {
+        error(Refusal::Invalid)
+    }
+    fn wire_len(n: usize) -> Checked<u64> {
+        u64::try_from(n).map_err(|_| error(Refusal::Overflow))
+    }
+    fn wire_put(out: &mut ChargedBuffer<'_, Vec<u8>>, bytes: &[u8]) -> Checked<()> {
+        for byte in bytes {
+            out.try_push(*byte)?;
+        }
+        Ok(())
+    }
+    fn put_u64(out: &mut ChargedBuffer<'_, Vec<u8>>, n: u64) -> Checked<()> {
+        wire_put(out, &n.to_le_bytes())
+    }
+    fn put_endpoint(out: &mut ChargedBuffer<'_, Vec<u8>>, e: Endpoint) -> Checked<()> {
+        wire_put(out, &e.root.0)?;
+        wire_put(out, &e.writer.0)?;
+        wire_put(out, &e.provider)
+    }
+    fn put_cut(out: &mut ChargedBuffer<'_, Vec<u8>>, c: Cut) -> Checked<()> {
+        put_u64(out, c.manifest_generation)?;
+        wire_put(out, &c.manifest_digest)?;
+        put_u64(out, c.frontier)?;
+        put_u64(out, c.catalog_epoch)?;
+        put_u64(out, c.policy_epoch)?;
+        wire_put(out, &c.logical_state)?;
+        wire_put(out, &c.outcomes)?;
+        wire_put(out, &c.allocation_high_water.to_be_bytes())?;
+        wire_put(out, &c.coverage_writer.0)?;
+        put_u64(out, c.coverage_object)?;
+        put_u64(out, c.coverage_ordinal)?;
+        wire_put(out, &c.sealed_tail)
+    }
+    fn put_plan(out: &mut ChargedBuffer<'_, Vec<u8>>, p: RelocationPlan) -> Checked<()> {
+        wire_put(out, &p.store.0)?;
+        wire_put(out, &p.operation.0)?;
+        wire_put(out, &p.request_digest)?;
+        put_endpoint(out, p.source)?;
+        put_endpoint(out, p.target)?;
+        put_cut(out, p.cut)
+    }
+    fn put_layout(out: &mut ChargedBuffer<'_, Vec<u8>>, l: Layout) -> Checked<()> {
+        put_cut(out, l.source_cut)?;
+        put_u64(out, l.successor_generation)?;
+        wire_put(out, &l.parent_digest)?;
+        wire_put(out, &l.successor_digest)?;
+        wire_put(out, &l.active_writer.0)?;
+        put_u64(out, l.active_object)?;
+        wire_put(out, &l.active_predecessor)?;
+        put_u64(out, l.active_ordinal)
+    }
+    struct Reader<'b> {
+        remaining: &'b [u8],
+    }
+    impl<'b> Reader<'b> {
+        fn take(&mut self, n: usize) -> Checked<&'b [u8]> {
+            let (a, b) = self.remaining.split_at_checked(n).ok_or_else(invalid)?;
+            self.remaining = b;
+            Ok(a)
+        }
+        fn array<const N: usize>(&mut self) -> Checked<[u8; N]> {
+            self.take(N)?.try_into().map_err(|_| invalid())
+        }
+        fn u64(&mut self) -> Checked<u64> {
+            Ok(u64::from_le_bytes(self.array()?))
+        }
+        fn endpoint(&mut self) -> Checked<Endpoint> {
+            Ok(Endpoint {
+                root: Root(self.array()?),
+                writer: Writer(self.array()?),
+                provider: self.array()?,
+            })
+        }
+        fn cut(&mut self) -> Checked<Cut> {
+            Ok(Cut {
+                manifest_generation: self.u64()?,
+                manifest_digest: self.array()?,
+                frontier: self.u64()?,
+                catalog_epoch: self.u64()?,
+                policy_epoch: self.u64()?,
+                logical_state: self.array()?,
+                outcomes: self.array()?,
+                allocation_high_water: u128::from_be_bytes(self.array()?),
+                coverage_writer: Writer(self.array()?),
+                coverage_object: self.u64()?,
+                coverage_ordinal: self.u64()?,
+                sealed_tail: self.array()?,
+            })
+        }
+        fn plan(&mut self) -> Checked<RelocationPlan> {
+            Ok(RelocationPlan {
+                store: Store(self.array()?),
+                operation: Operation(self.array()?),
+                request_digest: self.array()?,
+                source: self.endpoint()?,
+                target: self.endpoint()?,
+                cut: self.cut()?,
+            })
+        }
+        fn layout(&mut self) -> Checked<Layout> {
+            Ok(Layout {
+                source_cut: self.cut()?,
+                successor_generation: self.u64()?,
+                parent_digest: self.array()?,
+                successor_digest: self.array()?,
+                active_writer: Writer(self.array()?),
+                active_object: self.u64()?,
+                active_predecessor: self.array()?,
+                active_ordinal: self.u64()?,
+            })
+        }
+    }
+    impl RelocationRecord {
+        /// Construct an inert initial record shape only. No writer grant.
+        pub fn source_assigned(store: Store, generation: u64, source: Endpoint) -> Checked<Self> {
+            let record = Self {
+                store,
+                generation,
+                phase: RelocationPhase::SourceAssigned(source),
+            };
+            valid_record(record).map_err(error)?;
+            Ok(record)
+        }
+        pub const fn store(&self) -> Store {
+            self.store
+        }
+        pub const fn generation(&self) -> u64 {
+            self.generation
+        }
+        pub const fn phase(&self) -> RelocationPhase {
+            self.phase
+        }
+        pub const fn operation(&self) -> Option<Operation> {
+            match self.phase {
+                RelocationPhase::SourceAssigned(_) => None,
+                RelocationPhase::FrozenSource(p)
+                | RelocationPhase::NoWriter(p)
+                | RelocationPhase::TargetPrepared(p, _)
+                | RelocationPhase::TargetAssigned(p, _) => Some(p.operation),
+            }
+        }
+        /// Structural candidate only; FrozenSource/NoWriter/TargetPrepared
+        /// never return a candidate writer. Actual provider lock is independent.
+        pub const fn assigned_endpoint(&self) -> Option<Endpoint> {
+            match self.phase {
+                RelocationPhase::SourceAssigned(e) => Some(e),
+                RelocationPhase::TargetAssigned(p, _) => Some(p.target),
+                _ => None,
+            }
+        }
+        pub const fn encoded_len(&self) -> usize {
+            RECORD_HEADER
+                + match self.phase {
+                    RelocationPhase::SourceAssigned(_) => ENDPOINT_LEN,
+                    RelocationPhase::FrozenSource(_) | RelocationPhase::NoWriter(_) => PLAN_LEN,
+                    RelocationPhase::TargetPrepared(_, _)
+                    | RelocationPhase::TargetAssigned(_, _) => PLAN_LEN + LAYOUT_LEN,
+                }
+        }
+        fn put(&self, out: &mut ChargedBuffer<'_, Vec<u8>>) -> Checked<()> {
+            wire_put(out, RECORD_MAGIC)?;
+            let tag = match self.phase {
+                RelocationPhase::SourceAssigned(_) => 1,
+                RelocationPhase::FrozenSource(_) => 2,
+                RelocationPhase::NoWriter(_) => 3,
+                RelocationPhase::TargetPrepared(_, _) => 4,
+                RelocationPhase::TargetAssigned(_, _) => 5,
+            };
+            out.try_push(tag)?;
+            wire_put(out, &self.store.0)?;
+            put_u64(out, self.generation)?;
+            match self.phase {
+                RelocationPhase::SourceAssigned(e) => put_endpoint(out, e),
+                RelocationPhase::FrozenSource(p) | RelocationPhase::NoWriter(p) => put_plan(out, p),
+                RelocationPhase::TargetPrepared(p, l) | RelocationPhase::TargetAssigned(p, l) => {
+                    put_plan(out, p)?;
+                    put_layout(out, l)
+                }
+            }
+        }
+        fn read_exact(bytes: &[u8]) -> Checked<Self> {
+            let mut r = Reader { remaining: bytes };
+            if r.take(8)? != RECORD_MAGIC {
+                return Err(invalid());
+            }
+            let tag = r.array::<1>()?[0];
+            let store = Store(r.array()?);
+            let generation = r.u64()?;
+            let phase = match tag {
+                1 => RelocationPhase::SourceAssigned(r.endpoint()?),
+                2 => RelocationPhase::FrozenSource(r.plan()?),
+                3 => RelocationPhase::NoWriter(r.plan()?),
+                4 => RelocationPhase::TargetPrepared(r.plan()?, r.layout()?),
+                5 => RelocationPhase::TargetAssigned(r.plan()?, r.layout()?),
+                _ => return Err(invalid()),
+            };
+            let record = Self {
+                store,
+                generation,
+                phase,
+            };
+            if !r.remaining.is_empty() || bytes.len() != record.encoded_len() {
+                return Err(invalid());
+            }
+            valid_record(record).map_err(error)?;
+            Ok(record)
+        }
+        pub fn decode(bytes: &[u8], g: &mut RequestGrant<'_>) -> Checked<Self> {
+            let n = wire_len(bytes.len())?;
+            g.check_input_bytes(n)?;
+            g.consume_work(n)?;
+            Self::read_exact(bytes)
+        }
+        pub fn encode<'a>(&self, g: &mut RequestGrant<'a>) -> Checked<ChargedBuffer<'a, Vec<u8>>> {
+            valid_record(*self).map_err(error)?;
+            let n = wire_len(self.encoded_len())?;
+            g.consume_work(n)?;
+            let mut out = g.try_retained_vector(n)?;
+            if let Err(e) = self.put(&mut out) {
+                out.release_checked()?;
+                return Err(e);
+            }
+            if out.as_slice().len() != self.encoded_len() {
+                out.release_checked()?;
+                return Err(invalid());
+            }
+            Ok(out)
+        }
+    }
+
+    /// One exact internal transition candidate, not an external CAS token,
+    /// physical writer grant or evidence of current policy/owner action.
+    /// It cannot be reconstructed from an intent wire record.
+    /// ```compile_fail
+    /// use samueldb_registry::relocation::RelocationTransition;
+    /// fn forge() -> RelocationTransition {
+    ///     RelocationTransition { expected: todo!(), next: todo!() }
+    /// }
+    /// ```
+    pub struct RelocationTransition {
+        expected: RelocationRecord,
+        next: RelocationRecord,
+    }
+    impl RelocationTransition {
+        pub fn prepare(
+            expected: RelocationRecord,
+            step: RelocationStep,
+            g: &mut RequestGrant<'_>,
+        ) -> Checked<Self> {
+            // Bounded fixed record shapes; charge full comparison extent before
+            // structural inspection. No heap or provider callback.
+            g.consume_work(wire_len(MAX_RECORD_LEN * 4)?)?;
+            let next = candidate(expected, step).map_err(error)?;
+            Ok(Self { expected, next })
+        }
+        pub const fn expected(&self) -> &RelocationRecord {
+            &self.expected
+        }
+        pub const fn next(&self) -> &RelocationRecord {
+            &self.next
+        }
+        pub fn compare_current(
+            &self,
+            current: &RelocationRecord,
+            g: &mut RequestGrant<'_>,
+        ) -> Checked<RelocationComparison> {
+            g.consume_work(wire_len(MAX_RECORD_LEN * 2)?)?;
+            compare_records(*current, self.expected, self.next).map_err(error)
+        }
+        pub fn encode_intent<'a>(
+            &self,
+            g: &mut RequestGrant<'a>,
+        ) -> Checked<ChargedBuffer<'a, Vec<u8>>> {
+            let size = 16usize
+                .checked_add(self.expected.encoded_len())
+                .and_then(|n| n.checked_add(self.next.encoded_len()))
+                .ok_or_else(|| error(Refusal::Overflow))?;
+            g.consume_work(wire_len(size)?)?;
+            let mut out = g.try_retained_vector(wire_len(size)?)?;
+            let written = (|| {
+                wire_put(&mut out, INTENT_MAGIC)?;
+                wire_put(
+                    &mut out,
+                    &u32::try_from(self.expected.encoded_len())
+                        .map_err(|_| error(Refusal::Overflow))?
+                        .to_le_bytes(),
+                )?;
+                wire_put(
+                    &mut out,
+                    &u32::try_from(self.next.encoded_len())
+                        .map_err(|_| error(Refusal::Overflow))?
+                        .to_le_bytes(),
+                )?;
+                self.expected.put(&mut out)?;
+                self.next.put(&mut out)
+            })();
+            if let Err(e) = written {
+                out.release_checked()?;
+                return Err(e);
+            }
+            if out.as_slice().len() != size {
+                out.release_checked()?;
+                return Err(invalid());
+            }
+            Ok(out)
+        }
+    }
+
+    fn compare_records(
+        current: RelocationRecord,
+        expected: RelocationRecord,
+        next: RelocationRecord,
+    ) -> Result<RelocationComparison, Refusal> {
+        if current == expected {
+            Ok(RelocationComparison::Candidate(next))
+        } else if current == next {
+            Ok(RelocationComparison::AlreadyObserved(next))
+        } else {
+            Err(Refusal::Conflict)
+        }
+    }
+    /// Readback-only intent shape. Even identical canonical bytes cannot
+    /// recreate the typed original candidate or establish durable CAS success.
+    pub struct RecordedIntent {
+        expected: RelocationRecord,
+        next: RelocationRecord,
+    }
+    impl RecordedIntent {
+        pub fn decode(bytes: &[u8], g: &mut RequestGrant<'_>) -> Checked<Self> {
+            let n = wire_len(bytes.len())?;
+            g.check_input_bytes(n)?;
+            g.consume_work(n)?;
+            let mut r = Reader { remaining: bytes };
+            if r.take(8)? != INTENT_MAGIC {
+                return Err(invalid());
+            }
+            let a = usize::try_from(u32::from_le_bytes(r.array()?))
+                .map_err(|_| error(Refusal::Overflow))?;
+            let b = usize::try_from(u32::from_le_bytes(r.array()?))
+                .map_err(|_| error(Refusal::Overflow))?;
+            let expected = RelocationRecord::read_exact(r.take(a)?)?;
+            let next = RelocationRecord::read_exact(r.take(b)?)?;
+            if !r.remaining.is_empty() {
+                return Err(invalid());
+            }
+            // Check only legal structural successor coordinates, never recreate
+            // phase facts or a positive provider/authority observation.
+            if expected.store != next.store
+                || expected
+                    .generation
+                    .checked_add(1)
+                    .ok_or_else(|| error(Refusal::Overflow))?
+                    != next.generation
+            {
+                return Err(invalid());
+            }
+            let legal = match (expected.phase, next.phase) {
+                (RelocationPhase::SourceAssigned(e), RelocationPhase::FrozenSource(p)) => {
+                    e == p.source
+                }
+                (RelocationPhase::FrozenSource(a), RelocationPhase::NoWriter(b)) => a == b,
+                (RelocationPhase::NoWriter(a), RelocationPhase::TargetPrepared(b, _)) => a == b,
+                (RelocationPhase::TargetPrepared(a, x), RelocationPhase::TargetAssigned(b, y)) => {
+                    a == b && x == y
+                }
+                _ => false,
+            };
+            if !legal {
+                return Err(invalid());
+            }
+            Ok(Self { expected, next })
+        }
+        pub const fn expected(&self) -> &RelocationRecord {
+            &self.expected
+        }
+        pub const fn next(&self) -> &RelocationRecord {
+            &self.next
+        }
+        /// Exact readback comparison only. No candidate creation from a wire intent.
+        pub fn observes_exact_next(
+            &self,
+            current: &RelocationRecord,
+            g: &mut RequestGrant<'_>,
+        ) -> Checked<()> {
+            g.consume_work(wire_len(MAX_RECORD_LEN)?)?;
+            if current == &self.next {
+                Ok(())
+            } else {
+                Err(error(Refusal::Conflict))
+            }
+        }
+    }
+
+    #[cfg(test)]
+    fn initial() -> (RelocationRecord, RelocationPlan) {
+        let source = Endpoint {
+            root: Root([1; 32]),
+            writer: Writer([2; 16]),
+            provider: [3; 32],
+        };
+        let target = Endpoint {
+            root: Root([4; 32]),
+            writer: Writer([5; 16]),
+            provider: [3; 32],
+        };
+        let store = Store([6; 16]);
+        let cut = Cut {
+            manifest_generation: 11,
+            manifest_digest: [7; 32],
+            frontier: 31,
+            catalog_epoch: 18,
+            policy_epoch: 9,
+            logical_state: [8; 32],
+            outcomes: [9; 32],
+            allocation_high_water: 63,
+            coverage_writer: source.writer,
+            coverage_object: 10,
+            coverage_ordinal: 19,
+            sealed_tail: [10; 32],
+        };
+        (
+            RelocationRecord {
+                store,
+                generation: 21,
+                phase: RelocationPhase::SourceAssigned(source),
+            },
+            RelocationPlan {
+                store,
+                operation: Operation([11; 16]),
+                request_digest: [12; 32],
+                source,
+                target,
+                cut,
+            },
+        )
+    }
+    #[cfg(test)]
+    fn freeze(r: RelocationRecord, p: RelocationPlan) -> RelocationStep {
+        RelocationStep::Freeze {
+            plan: p,
+            frozen: FrozenAdmission {
+                basis: basis(r, p),
+                source: p.source,
+            },
+            drain: ResolvedDrain {
+                basis: basis(r, p),
+                source: p.source,
+                exact_outcomes: p.cut.outcomes,
+            },
+            recapture: Recapture {
+                basis: basis(r, p),
+                source: p.source,
+                cut: p.cut,
+            },
+        }
+    }
+    #[cfg(test)]
+    fn exclude(r: RelocationRecord, p: RelocationPlan) -> RelocationStep {
+        RelocationStep::Exclude(Exclusion {
+            basis: basis(r, p),
+            excluded: p.source,
+            frozen_cut: p.cut,
+        })
+    }
+    #[cfg(test)]
+    fn prepare(r: RelocationRecord, p: RelocationPlan) -> RelocationStep {
+        RelocationStep::Prepare(PreparedTarget {
+            basis: basis(r, p),
+            target: p.target,
+            layout: Layout {
+                source_cut: p.cut,
+                successor_generation: p.cut.manifest_generation.checked_add(1).unwrap(),
+                parent_digest: p.cut.manifest_digest,
+                successor_digest: [13; 32],
+                active_writer: p.target.writer,
+                active_object: 1,
+                active_predecessor: p.cut.sealed_tail,
+                active_ordinal: 0,
+            },
+        })
+    }
+    #[cfg(test)]
+    fn assign(r: RelocationRecord, p: RelocationPlan) -> RelocationStep {
+        let RelocationPhase::TargetPrepared(_, layout) = r.phase else {
+            panic!("fixture phase")
+        };
+        RelocationStep::Assign(Assignment {
+            basis: basis(r, p),
+            target: p.target,
+            verified_layout: layout,
+        })
+    }
+
+    #[test]
+    fn canonical_wire_transition_and_original_readback() {
+        use samueldb_resource::{Dimension, Estimate, Quantities, ResourceLedger};
+        let budget = Quantities::ZERO
+            .with(Dimension::InputBytes, 10000)
+            .with(Dimension::MemoryBytes, 30000)
+            .with(Dimension::RetainedBytes, 30000)
+            .with(Dimension::WorkUnits, 20000000);
+        let ledger = ResourceLedger::new(budget);
+        let mut grant = ledger.admit(Estimate::known(budget)).unwrap();
+        let (mut record, plan) = initial();
+        assert_eq!(
+            record,
+            RelocationRecord::source_assigned(plan.store, 21, plan.source).unwrap()
+        );
+        assert_eq!(record.store(), plan.store);
+        assert_eq!(record.generation(), 21);
+        assert_eq!(record.assigned_endpoint(), Some(plan.source));
+        assert_eq!(record.operation(), None);
+        let mut initial_bytes = Vec::new();
+        initial_bytes.extend_from_slice(b"SDBRLR01");
+        initial_bytes.push(1);
+        initial_bytes.extend_from_slice(&[6; 16]);
+        initial_bytes.extend_from_slice(&21u64.to_le_bytes());
+        initial_bytes.extend_from_slice(&[1; 32]);
+        initial_bytes.extend_from_slice(&[2; 16]);
+        initial_bytes.extend_from_slice(&[3; 32]);
+        for (i, step_fn) in [freeze, exclude, prepare, assign].into_iter().enumerate() {
+            let old = record.encode(&mut grant).unwrap();
+            if i == 0 {
+                assert_eq!(old.as_slice(), initial_bytes);
+            }
+            assert_eq!(old.as_slice().len(), record.encoded_len());
+            assert_eq!(
+                RelocationRecord::decode(old.as_slice(), &mut grant).unwrap(),
+                record
+            );
+            assert!(RelocationRecord::decode(
+                &old.as_slice()[..old.as_slice().len() - 1],
+                &mut grant
+            )
+            .is_err());
+            let transition =
+                RelocationTransition::prepare(record, step_fn(record, plan), &mut grant).unwrap();
+            assert_eq!(transition.expected(), &record);
+            let next = *transition.next();
+            assert_eq!(next.operation(), Some(plan.operation));
+            assert_eq!(next.generation(), record.generation() + 1);
+            if i < 3 {
+                assert_eq!(next.assigned_endpoint(), None);
+            } else {
+                assert_eq!(next.assigned_endpoint(), Some(plan.target));
+            }
+            let new = next.encode(&mut grant).unwrap();
+            assert_eq!(new.as_slice().len(), [465, 465, 809, 809][i]);
+            assert_eq!(new.as_slice()[8], u8::try_from(i + 2).unwrap());
+            // Independent field position: header33 + plan prefix224 +
+            // cut allocation prefix128, H is network-order u128.
+            assert_eq!(&new.as_slice()[385..401], &63u128.to_be_bytes());
+            for n in 0..new.as_slice().len() {
+                assert!(RelocationRecord::decode(&new.as_slice()[..n], &mut grant).is_err());
+            }
+            assert_eq!(
+                RelocationRecord::decode(new.as_slice(), &mut grant).unwrap(),
+                next
+            );
+            let wire = transition.encode_intent(&mut grant).unwrap();
+            assert_eq!(&wire.as_slice()[..8], b"SDBRLI01");
+            let alen = u32::from_le_bytes(wire.as_slice()[8..12].try_into().unwrap()) as usize;
+            let blen = u32::from_le_bytes(wire.as_slice()[12..16].try_into().unwrap()) as usize;
+            assert_eq!(alen, old.as_slice().len());
+            assert_eq!(blen, new.as_slice().len());
+            assert_eq!(&wire.as_slice()[16..16 + alen], old.as_slice());
+            assert_eq!(&wire.as_slice()[16 + alen..], new.as_slice());
+            let intent = RecordedIntent::decode(wire.as_slice(), &mut grant).unwrap();
+            assert_eq!(intent.expected(), &record);
+            assert_eq!(intent.next(), &next);
+            assert!(intent.observes_exact_next(&record, &mut grant).is_err());
+            intent.observes_exact_next(&next, &mut grant).unwrap();
+            assert_eq!(
+                transition.compare_current(&record, &mut grant).unwrap(),
+                RelocationComparison::Candidate(next)
+            );
+            assert_eq!(
+                transition.compare_current(&next, &mut grant).unwrap(),
+                RelocationComparison::AlreadyObserved(next)
+            );
+            let mut malformed = wire.as_slice().to_vec();
+            malformed[8..12].copy_from_slice(&u32::MAX.to_le_bytes());
+            assert!(RecordedIntent::decode(&malformed, &mut grant).is_err());
+            assert!(RecordedIntent::decode(
+                &wire.as_slice()[..wire.as_slice().len() - 1],
+                &mut grant
+            )
+            .is_err());
+            malformed = wire.as_slice().to_vec();
+            malformed.push(0);
+            assert!(RecordedIntent::decode(&malformed, &mut grant).is_err());
+            for n in 0..wire.as_slice().len() {
+                assert!(RecordedIntent::decode(&wire.as_slice()[..n], &mut grant).is_err());
+            }
+            if i > 0 {
+                // Still a structurally valid next record with foreign original
+                // operation digest; the intent pair must reject it.
+                malformed = wire.as_slice().to_vec();
+                malformed[16 + alen + 33 + 16 + 16] ^= 1;
+                assert!(RecordedIntent::decode(&malformed, &mut grant).is_err());
+            }
+            let mut malformed_record = new.as_slice().to_vec();
+            malformed_record[8] = 0xff;
+            assert!(RelocationRecord::decode(&malformed_record, &mut grant).is_err());
+            malformed_record = new.as_slice().to_vec();
+            malformed_record.push(0);
+            assert!(RelocationRecord::decode(&malformed_record, &mut grant).is_err());
+            wire.release_checked().unwrap();
+            new.release_checked().unwrap();
+            old.release_checked().unwrap();
+            record = next;
+        }
+        assert!(matches!(
+            record.phase(),
+            RelocationPhase::TargetAssigned(_, _)
+        ));
+        grant.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn exact_transfer_shape_and_immediate_lost_reply_comparison() {
+        let (mut record, plan) = initial();
+        for step_fn in [freeze, exclude, prepare, assign] {
+            let step = step_fn(record, plan);
+            let RelocationComparison::Candidate(next) = compare(record, record, step).unwrap()
+            else {
+                panic!("new proposal")
+            };
+            assert_eq!(next.generation, record.generation + 1);
+            assert_eq!(next.store, plan.store);
+            assert_eq!(
+                compare(next, record, step),
+                Ok(RelocationComparison::AlreadyObserved(next))
+            );
+            // Exact full predecessor CAS comparison, not generation alone.
+            let unrelated = RelocationRecord {
+                store: Store([100; 16]),
+                ..record
+            };
+            assert_eq!(compare(unrelated, record, step), Err(Refusal::Conflict));
+            record = next;
+        }
+        assert!(matches!(record.phase,RelocationPhase::TargetAssigned(p,_) if p==plan));
+        assert_eq!(
+            candidate(record, freeze(record, plan)),
+            Err(Refusal::Invalid)
+        );
+        // A prior lost reply after subsequent progress requires authoritative
+        // operation-journal resolution, not retrying an old transition.
+        let (old, _) = initial();
+        assert_eq!(
+            compare(record, old, freeze(old, plan)),
+            Err(Refusal::Conflict)
+        );
+    }
+
+    #[test]
+    fn wrong_basis_cut_or_phase_never_proposes() {
+        let (source, plan) = initial();
+        for wrong in [
+            RelocationPlan {
+                store: Store([90; 16]),
+                ..plan
+            },
+            RelocationPlan {
+                operation: Operation([0; 16]),
+                ..plan
+            },
+            RelocationPlan {
+                target: Endpoint {
+                    root: plan.source.root,
+                    ..plan.target
+                },
+                ..plan
+            },
+            RelocationPlan {
+                target: Endpoint {
+                    writer: plan.source.writer,
+                    ..plan.target
+                },
+                ..plan
+            },
+            RelocationPlan {
+                target: Endpoint {
+                    provider: [91; 32],
+                    ..plan.target
+                },
+                ..plan
+            },
+            RelocationPlan {
+                source: Endpoint {
+                    writer: Writer([92; 16]),
+                    ..plan.source
+                },
+                ..plan
+            },
+        ] {
+            assert_eq!(
+                candidate(source, freeze(source, wrong)),
+                Err(Refusal::Invalid)
+            );
+        }
+        let RelocationStep::Freeze {
+            frozen,
+            drain,
+            recapture,
+            ..
+        } = freeze(source, plan)
+        else {
+            unreachable!()
+        };
+        assert_eq!(
+            candidate(
+                source,
+                RelocationStep::Freeze {
+                    plan,
+                    frozen,
+                    drain: ResolvedDrain {
+                        exact_outcomes: [99; 32],
+                        ..drain
+                    },
+                    recapture
+                }
+            ),
+            Err(Refusal::Invalid)
+        );
+        assert_eq!(
+            candidate(
+                source,
+                RelocationStep::Freeze {
+                    plan,
+                    frozen: FrozenAdmission {
+                        basis: Basis {
+                            predecessor_generation: 20,
+                            ..frozen.basis
+                        },
+                        ..frozen
+                    },
+                    drain,
+                    recapture
+                }
+            ),
+            Err(Refusal::Invalid)
+        );
+        // Same frontier, different allocation high-water / outcome / tail:
+        // recapture mismatch must not silently select the earlier image.
+        for cut in [
+            Cut {
+                allocation_high_water: 64,
+                ..plan.cut
+            },
+            Cut {
+                outcomes: [88; 32],
+                ..plan.cut
+            },
+            Cut {
+                coverage_ordinal: 20,
+                ..plan.cut
+            },
+            Cut {
+                policy_epoch: 10,
+                ..plan.cut
+            },
+            Cut {
+                sealed_tail: [89; 32],
+                ..plan.cut
+            },
+        ] {
+            assert_eq!(
+                candidate(
+                    source,
+                    RelocationStep::Freeze {
+                        plan,
+                        frozen,
+                        drain,
+                        recapture: Recapture { cut, ..recapture }
+                    }
+                ),
+                Err(Refusal::Invalid)
+            );
+        }
+        assert_eq!(
+            candidate(source, exclude(source, plan)),
+            Err(Refusal::Invalid)
+        );
+        let malformed = RelocationRecord {
+            phase: RelocationPhase::FrozenSource(RelocationPlan {
+                store: Store([99; 16]),
+                ..plan
+            }),
+            ..source
+        };
+        assert_eq!(
+            candidate(malformed, exclude(malformed, plan)),
+            Err(Refusal::Invalid)
+        );
+        let frozen_record = candidate(source, freeze(source, plan)).unwrap();
+        assert_eq!(
+            candidate(frozen_record, prepare(frozen_record, plan)),
+            Err(Refusal::Invalid)
+        );
+        let RelocationStep::Exclude(exclusion) = exclude(frozen_record, plan) else {
+            unreachable!()
+        };
+        assert_eq!(
+            candidate(
+                frozen_record,
+                RelocationStep::Exclude(Exclusion {
+                    excluded: plan.target,
+                    ..exclusion
+                })
+            ),
+            Err(Refusal::Invalid)
+        );
+        assert_eq!(
+            candidate(
+                frozen_record,
+                RelocationStep::Exclude(Exclusion {
+                    basis: Basis {
+                        operation: Operation([98; 16]),
+                        ..exclusion.basis
+                    },
+                    ..exclusion
+                })
+            ),
+            Err(Refusal::Invalid)
+        );
+        let none = candidate(frozen_record, exclude(frozen_record, plan)).unwrap();
+        let RelocationStep::Prepare(prepared) = prepare(none, plan) else {
+            unreachable!()
+        };
+        for layout in [
+            Layout {
+                parent_digest: [98; 32],
+                ..prepared.layout
+            },
+            Layout {
+                active_writer: plan.source.writer,
+                ..prepared.layout
+            },
+            Layout {
+                active_ordinal: 1,
+                ..prepared.layout
+            },
+            Layout {
+                successor_generation: plan.cut.manifest_generation,
+                ..prepared.layout
+            },
+            Layout {
+                source_cut: Cut {
+                    frontier: 32,
+                    ..plan.cut
+                },
+                ..prepared.layout
+            },
+        ] {
+            assert_eq!(
+                candidate(
+                    none,
+                    RelocationStep::Prepare(PreparedTarget { layout, ..prepared })
+                ),
+                Err(Refusal::Invalid)
+            );
+        }
+        let pending = candidate(none, prepare(none, plan)).unwrap();
+        let RelocationStep::Assign(assignment) = assign(pending, plan) else {
+            unreachable!()
+        };
+        assert_eq!(
+            candidate(
+                pending,
+                RelocationStep::Assign(Assignment {
+                    target: plan.source,
+                    ..assignment
+                })
+            ),
+            Err(Refusal::Invalid)
+        );
+        assert_eq!(
+            candidate(
+                pending,
+                RelocationStep::Assign(Assignment {
+                    verified_layout: Layout {
+                        successor_digest: [99; 32],
+                        ..assignment.verified_layout
+                    },
+                    ..assignment
+                })
+            ),
+            Err(Refusal::Invalid)
+        );
+        assert_eq!(
+            candidate(
+                RelocationRecord {
+                    generation: u64::MAX,
+                    ..source
+                },
+                freeze(
+                    RelocationRecord {
+                        generation: u64::MAX,
+                        ..source
+                    },
+                    plan
+                )
+            ),
+            Err(Refusal::Overflow)
+        );
+        let exhausted_plan = RelocationPlan {
+            cut: Cut {
+                manifest_generation: u64::MAX,
+                ..plan.cut
+            },
+            ..plan
+        };
+        let exhausted = RelocationRecord {
+            phase: RelocationPhase::NoWriter(exhausted_plan),
+            ..none
+        };
+        assert_eq!(
+            candidate(
+                exhausted,
+                RelocationStep::Prepare(PreparedTarget {
+                    basis: basis(exhausted, exhausted_plan),
+                    target: plan.target,
+                    layout: prepared.layout
+                })
+            ),
+            Err(Refusal::Overflow)
+        );
     }
 }

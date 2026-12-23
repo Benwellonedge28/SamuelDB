@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A04BFFB13C740138EE7C"
 title: "Rust contract: crates/samueldb-storage-native/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 13
-package_revision: 246
+revision: 17
+package_revision: 252
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A04BFFB13C740138EE7C-813FFB0E44","REQ-A04BFFB13C740138EE7C-6D2BA34116","REQ-A04BFFB13C740138EE7C-R151-01","REQ-A04BFFB13C740138EE7C-R151-02","REQ-A04BFFB13C740138EE7C-R195-01","REQ-A04BFFB13C740138EE7C-R196-01","REQ-A04BFFB13C740138EE7C-R197-01","REQ-A04BFFB13C740138EE7C-R222-01","REQ-A04BFFB13C740138EE7C-R224-01","REQ-A04BFFB13C740138EE7C-R225-01","REQ-A04BFFB13C740138EE7C-R226-01","REQ-A04BFFB13C740138EE7C-R245-01","REQ-A04BFFB13C740138EE7C-R246-01"]
-test_ids: ["TEST-A04BFFB13C740138EE7C-A2E94225D0","TEST-A04BFFB13C740138EE7C-1559B87472","TEST-A04BFFB13C740138EE7C-988B5DEC8E","TEST-A04BFFB13C740138EE7C-R151-01","TEST-A04BFFB13C740138EE7C-R151-02","TEST-A04BFFB13C740138EE7C-R195-01","TEST-A04BFFB13C740138EE7C-R196-01","TEST-A04BFFB13C740138EE7C-R197-01","TEST-A04BFFB13C740138EE7C-R222-01","TEST-A04BFFB13C740138EE7C-R224-01","TEST-A04BFFB13C740138EE7C-R225-01","TEST-A04BFFB13C740138EE7C-R226-01","TEST-A04BFFB13C740138EE7C-R245-01","TEST-A04BFFB13C740138EE7C-R246-01"]
+requirement_ids: ["REQ-A04BFFB13C740138EE7C-813FFB0E44","REQ-A04BFFB13C740138EE7C-6D2BA34116","REQ-A04BFFB13C740138EE7C-R151-01","REQ-A04BFFB13C740138EE7C-R151-02","REQ-A04BFFB13C740138EE7C-R195-01","REQ-A04BFFB13C740138EE7C-R196-01","REQ-A04BFFB13C740138EE7C-R197-01","REQ-A04BFFB13C740138EE7C-R222-01","REQ-A04BFFB13C740138EE7C-R224-01","REQ-A04BFFB13C740138EE7C-R225-01","REQ-A04BFFB13C740138EE7C-R226-01","REQ-A04BFFB13C740138EE7C-R245-01","REQ-A04BFFB13C740138EE7C-R246-01","REQ-A04BFFB13C740138EE7C-R249-01","REQ-A04BFFB13C740138EE7C-R250-01"]
+test_ids: ["TEST-A04BFFB13C740138EE7C-A2E94225D0","TEST-A04BFFB13C740138EE7C-1559B87472","TEST-A04BFFB13C740138EE7C-988B5DEC8E","TEST-A04BFFB13C740138EE7C-R151-01","TEST-A04BFFB13C740138EE7C-R151-02","TEST-A04BFFB13C740138EE7C-R195-01","TEST-A04BFFB13C740138EE7C-R196-01","TEST-A04BFFB13C740138EE7C-R197-01","TEST-A04BFFB13C740138EE7C-R222-01","TEST-A04BFFB13C740138EE7C-R224-01","TEST-A04BFFB13C740138EE7C-R225-01","TEST-A04BFFB13C740138EE7C-R226-01","TEST-A04BFFB13C740138EE7C-R245-01","TEST-A04BFFB13C740138EE7C-R246-01","TEST-A04BFFB13C740138EE7C-R249-01","TEST-A04BFFB13C740138EE7C-R250-01"]
 referenced_requirement_ids: ["F09","F10","F22","P099"]
 prior_document_sha256: "0db3911eb77b492a32e0a4cd6b4482d9c64a626e3415b57eec025a322abfeabb"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "14a332181ca72f43963ec715845574e823f93270781639637b0bae108ad5062f"
-paired_requirement_tests: [{"requirement":"REQ-A04BFFB13C740138EE7C-R151-01","test":"TEST-A04BFFB13C740138EE7C-R151-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R151-02","test":"TEST-A04BFFB13C740138EE7C-R151-02","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R195-01","test":"TEST-A04BFFB13C740138EE7C-R195-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R196-01","test":"TEST-A04BFFB13C740138EE7C-R196-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R197-01","test":"TEST-A04BFFB13C740138EE7C-R197-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R222-01","test":"TEST-A04BFFB13C740138EE7C-R222-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R224-01","test":"TEST-A04BFFB13C740138EE7C-R224-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R225-01","test":"TEST-A04BFFB13C740138EE7C-R225-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R226-01","test":"TEST-A04BFFB13C740138EE7C-R226-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R245-01","test":"TEST-A04BFFB13C740138EE7C-R245-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R246-01","test":"TEST-A04BFFB13C740138EE7C-R246-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A04BFFB13C740138EE7C-R151-01","test":"TEST-A04BFFB13C740138EE7C-R151-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R151-02","test":"TEST-A04BFFB13C740138EE7C-R151-02","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R195-01","test":"TEST-A04BFFB13C740138EE7C-R195-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R196-01","test":"TEST-A04BFFB13C740138EE7C-R196-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R197-01","test":"TEST-A04BFFB13C740138EE7C-R197-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R222-01","test":"TEST-A04BFFB13C740138EE7C-R222-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R224-01","test":"TEST-A04BFFB13C740138EE7C-R224-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R225-01","test":"TEST-A04BFFB13C740138EE7C-R225-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R226-01","test":"TEST-A04BFFB13C740138EE7C-R226-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R245-01","test":"TEST-A04BFFB13C740138EE7C-R245-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R246-01","test":"TEST-A04BFFB13C740138EE7C-R246-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R249-01","test":"TEST-A04BFFB13C740138EE7C-R249-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R250-01","test":"TEST-A04BFFB13C740138EE7C-R250-01","status":"NotRun"}]
 r195_review: {"disposition":"Scoped pure interface candidate; previous approved scope unchanged","remaining_gate":"Pure synthetic extent/identity inventory candidate pending owner review; no host removal, real native page/format, file allocator, durable ID issuance or storage activation."}
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure opaque native page view fixture pending scope approval; actual native page registry/checksum/host/provider/protected frame format remained held, prior native extent/D1C unchanged."}
 r197_review: {"disposition":"Scoped positive P1R1-FRAME0 structural design candidate; approval pending, actual provider/runtime NotRun","remaining_gate":"P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed."}
@@ -346,3 +346,31 @@ ReadOnlyGenesisCapture and ReadOnlyGenesisInspection exist only under the select
 **REQ-A04BFFB13C740138EE7C-R246-01.** Export NativeRetainedRead only under existing historical-diagnostic-drain-fixture. It retains concrete exact Platform read lock and independently charged retention marker, with no direct member-read or writer API, and can release positively only after consuming exact Core postterminal release dispatch through the narrow existing StorageAPI reexport.
 
 **TEST-A04BFFB13C740138EE7C-R246-01 (NotRun in design; verifies REQ-A04BFFB13C740138EE7C-R246-01).** Compile-negative private retained owner construction; actual local contender blocked while retained, foreign identity/attempt and mutation refuse. Scoped local actual evidence recorded separately.
+
+
+## Revision 249 — Local sealed-tail comparison façade
+
+**REQ-A04BFFB13C740138EE7C-R249-01.** Under existing default-off historical-diagnostic-drain-fixture expose only inert NativeSealedTailExpected and private-field borrowed NativeSealedTail. Do not expose a ready root, live writer seal, target reopen or authority; existing direct dependency set and ordinary D1C unchanged.
+
+**TEST-A04BFFB13C740138EE7C-R249-01 (NotRun in design; verifies REQ-A04BFFB13C740138EE7C-R249-01).** Compile-negative fabricated tail, actual selected owner source comparison, ordinary profile regression and strict Clippy. Scoped actual local evidence separately recorded.
+
+
+## Revision 250 — Selected-only Native read-only layout façade
+
+**REQ-A04BFFB13C740138EE7C-R250-01.** Export NativeReadonlyB1Layout only through existing default-off historical-diagnostic-drain-fixture. Private concrete target owner is never convertible to NativeFence, FixtureRoot, ordinary reopen, writer or publication. Existing package dependency graph unchanged.
+
+**TEST-A04BFFB13C740138EE7C-R250-01 (NotRun in design; verifies REQ-A04BFFB13C740138EE7C-R250-01).** Compile-negative conversion to NativeFence; actual fresh disjoint selected-only target and independent exact member reads, no ordinary writer open; ordinary D1C regression. Scoped actual local evidence recorded separately.
+
+
+## Revision 251 — Separate detached archive fixture façade
+
+**REQ-A04BFFB13C740138EE7C-R251-01.** Export NativeDetachedB1 and NativeDetachedB1Layout only under existing default-off historical-diagnostic-drain-fixture and through the existing Platform edge. Their exact independently pinned physically retained archive and selected-only target are private concrete read-only owners, not ordinary writable open, historical provenance, authority, or production publication. No new package/manifest edge.
+
+**TEST-A04BFFB13C740138EE7C-R251-01 (NotRun in design; verifies REQ-A04BFFB13C740138EE7C-R251-01).** Compile-negative detached target conversion and ordinary D1C regression; actual local independent detached archive and target role checks, sibling and alternative equal-byte source denied. Scoped local evidence recorded separately.
+
+
+## Revision 252 — Distinct selected authority writer fixture and retained detached read façade
+
+Export NativeAuthorityFence/NativeAuthorityPort only under relocation-authority-fixture forwarding existing Platform and StorageAPI selectors; no conversion from this concrete guarded owner to ordinary NativeFence. These expose only local source-assigned existing physical effect mediation, not writable restoration or global authority. Under existing historical-diagnostic-drain-fixture also export NativeRetainedDetachedB1, which retains exact original physical detached archive owner through terminal and exact postterminal checked disposition. Transient provider completion is not physical FD closure or authority.
+
+**TEST-NATIVE-LIB-252-01 (NotRun in design).** Separate selectors, ordinary D1C unaffected, compile-negative guarded fence unwrap, actual selected journal-mediated source operation and separate detached archive retention owner tests. Evidence separate.

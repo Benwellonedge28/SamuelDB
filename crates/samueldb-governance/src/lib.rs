@@ -356,3 +356,294 @@ mod tests {
         );
     }
 }
+
+/// Inert exact governance review coordinates for a staged restore. The
+/// operation intent digest binds mode externally; Governance does not own
+/// mode-specific writer/target authority or independently compute digests.
+#[cfg(feature = "gov0-evidence")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct RestoreGovernanceScope {
+    pub operation: [u8; 16],
+    pub intent_digest: [u8; 32],
+    pub source_store: [u8; 16],
+    pub target_store: Option<[u8; 16]>,
+    pub source_root: [u8; 32],
+    pub destination_root: [u8; 32],
+    pub source_cut_digest: [u8; 32],
+    pub generation: u64,
+    pub retention_fence: [u8; 32],
+    pub erasure_fence: [u8; 32],
+    pub lineage_digest: [u8; 32],
+    pub hold_coverage_digest: [u8; 32],
+    pub route_digest: [u8; 32],
+}
+#[cfg(feature = "gov0-evidence")]
+impl RestoreGovernanceScope {
+    pub(crate) fn validate(self) -> Result<(), EvidenceError> {
+        if self.operation == [0; 16]
+            || self.intent_digest == [0; 32]
+            || self.source_store == [0; 16]
+            || self.target_store == Some([0; 16])
+            || self.source_root == [0; 32]
+            || self.destination_root == [0; 32]
+            || self.source_root == self.destination_root
+            || self.source_cut_digest == [0; 32]
+            || self.retention_fence == [0; 32]
+            || self.erasure_fence == [0; 32]
+            || self.lineage_digest == [0; 32]
+            || self.hold_coverage_digest == [0; 32]
+            || self.route_digest == [0; 32]
+        {
+            Err(EvidenceError::BasisMismatch)
+        } else {
+            Ok(())
+        }
+    }
+}
+#[cfg(feature = "gov0-evidence")]
+pub use residency::{review_restore_route, RestoreHopFact};
+#[cfg(feature = "gov0-evidence")]
+pub use retention::{
+    review_restore_holds, RestoreHoldCensus, RestoreHoldFact, RestoreHoldObligation,
+    RestoreHoldRegistration, RestoreHoldReview, RestoreSourcePin,
+};
+
+#[cfg(all(test, feature = "gov0-evidence"))]
+mod restore_governance_tests {
+    use super::*;
+    fn basis() -> RestoreGovernanceScope {
+        RestoreGovernanceScope {
+            operation: [1; 16],
+            intent_digest: [2; 32],
+            source_store: [3; 16],
+            target_store: Some([4; 16]),
+            source_root: [5; 32],
+            destination_root: [6; 32],
+            source_cut_digest: [7; 32],
+            generation: 9,
+            retention_fence: [8; 32],
+            erasure_fence: [9; 32],
+            lineage_digest: [10; 32],
+            hold_coverage_digest: [11; 32],
+            route_digest: [12; 32],
+        }
+    }
+    #[test]
+    fn exact_restore_route_requires_all_ordered_occurrences_and_current_scope() {
+        let b = basis();
+        let expected = [[1; 16], [2; 16], [3; 16]];
+        let hops = expected.map(|occurrence| RestoreHopFact {
+            scope: b,
+            occurrence,
+            eligibility: HopEligibility::Eligible,
+        });
+        let mut work = 8;
+        assert_eq!(
+            review_restore_route(b, &expected, &hops, &mut work),
+            Err(EvidenceError::BudgetRefused)
+        );
+        assert_eq!(work, 8);
+        work = 9;
+        assert_eq!(
+            review_restore_route(b, &expected, &hops, &mut work),
+            Ok(ResidencyResult::CandidateEligible)
+        );
+        assert_eq!(work, 0);
+        work = 100;
+        assert_eq!(
+            review_restore_route(b, &expected, &hops[..2], &mut work),
+            Ok(ResidencyResult::Unresolved)
+        );
+        let mut bad = hops;
+        bad[0].eligibility = HopEligibility::Prohibited;
+        bad[1].eligibility = HopEligibility::Unknown;
+        assert_eq!(
+            review_restore_route(b, &expected, &bad[..2], &mut work),
+            Ok(ResidencyResult::Prohibited)
+        );
+        bad[0].eligibility = HopEligibility::Eligible;
+        assert_eq!(
+            review_restore_route(b, &expected, &bad, &mut work),
+            Ok(ResidencyResult::Unresolved)
+        );
+        let mut stale = hops;
+        stale[1].scope = RestoreGovernanceScope {
+            generation: 10,
+            ..b
+        };
+        assert_eq!(
+            review_restore_route(b, &expected, &stale, &mut work),
+            Err(EvidenceError::BasisMismatch)
+        );
+        let mut reordered = hops;
+        reordered.swap(0, 1);
+        assert_eq!(
+            review_restore_route(b, &expected, &reordered, &mut work),
+            Err(EvidenceError::BasisMismatch)
+        );
+        assert_eq!(
+            review_restore_route(b, &[[1; 16], [1; 16]], &hops[..2], &mut work),
+            Err(EvidenceError::DuplicateOccurrence)
+        );
+        assert_eq!(
+            review_restore_route(b, &[], &[], &mut work),
+            Ok(ResidencyResult::Unresolved)
+        );
+        assert_eq!(
+            review_restore_route(
+                RestoreGovernanceScope {
+                    destination_root: b.source_root,
+                    ..b
+                },
+                &expected,
+                &hops,
+                &mut work
+            ),
+            Err(EvidenceError::BasisMismatch)
+        );
+    }
+
+    #[test]
+    fn restore_hold_continuity_requires_current_census_and_retained_exact_copy() {
+        let b = basis();
+        let a = RestoreHoldObligation {
+            source_member: [1; 32],
+            source_version: 3,
+            target_copy: [2; 32],
+            target_generation: 4,
+            hold: [5; 16],
+        };
+        let expected = [a, RestoreHoldObligation { hold: [6; 16], ..a }];
+        let facts = expected.map(|obligation| RestoreHoldFact {
+            scope: b,
+            obligation,
+            registration: Known::Present(RestoreHoldRegistration::RegisteredRetained),
+        });
+        let census = RestoreHoldCensus {
+            scope: b,
+            digest: Known::Present(b.hold_coverage_digest),
+        };
+        let pin = RestoreSourcePin {
+            scope: b,
+            state: CopyState::Retained,
+        };
+        let mut work = 6;
+        assert_eq!(
+            review_restore_holds(b, census, pin, &expected, &facts, &mut work),
+            Err(EvidenceError::BudgetRefused)
+        );
+        assert_eq!(work, 6);
+        work = 7;
+        assert_eq!(
+            review_restore_holds(b, census, pin, &expected, &facts, &mut work),
+            Ok(RestoreHoldReview::CandidateContinuity)
+        );
+        assert_eq!(work, 0);
+        work = 200;
+        let unknown = RestoreHoldCensus {
+            digest: Known::Unknown,
+            ..census
+        };
+        assert_eq!(
+            review_restore_holds(b, unknown, pin, &[], &[], &mut work),
+            Ok(RestoreHoldReview::Unresolved)
+        );
+        assert_eq!(
+            review_restore_holds(b, census, pin, &[], &[], &mut work),
+            Ok(RestoreHoldReview::CandidateContinuity)
+        );
+        assert_eq!(
+            review_restore_holds(b, census, pin, &expected, &facts[..1], &mut work),
+            Ok(RestoreHoldReview::Unresolved)
+        );
+        assert_eq!(
+            review_restore_holds(
+                b,
+                census,
+                RestoreSourcePin {
+                    state: CopyState::Removed,
+                    ..pin
+                },
+                &expected,
+                &facts,
+                &mut work
+            ),
+            Ok(RestoreHoldReview::Blocked)
+        );
+        assert_eq!(
+            review_restore_holds(
+                b,
+                census,
+                RestoreSourcePin {
+                    state: CopyState::Unknown,
+                    ..pin
+                },
+                &expected,
+                &facts,
+                &mut work
+            ),
+            Ok(RestoreHoldReview::Unresolved)
+        );
+        let mut bad = facts;
+        bad[0].registration = Known::Present(RestoreHoldRegistration::Missing);
+        bad[1].registration = Known::Unknown;
+        assert_eq!(
+            review_restore_holds(b, census, pin, &expected, &bad, &mut work),
+            Ok(RestoreHoldReview::Blocked)
+        );
+        bad[0].registration = Known::Present(RestoreHoldRegistration::RegisteredRetained);
+        assert_eq!(
+            review_restore_holds(b, census, pin, &expected, &bad, &mut work),
+            Ok(RestoreHoldReview::Unresolved)
+        );
+        for wrong in [
+            RestoreHoldObligation {
+                source_version: 4,
+                ..a
+            },
+            RestoreHoldObligation {
+                target_copy: [9; 32],
+                ..a
+            },
+            RestoreHoldObligation {
+                target_generation: 5,
+                ..a
+            },
+            RestoreHoldObligation { hold: [9; 16], ..a },
+        ] {
+            let mut altered = facts;
+            altered[0].obligation = wrong;
+            assert_eq!(
+                review_restore_holds(b, census, pin, &expected, &altered, &mut work),
+                Err(EvidenceError::BasisMismatch)
+            );
+        }
+        let mut stale = facts;
+        stale[0].scope = RestoreGovernanceScope {
+            erasure_fence: [13; 32],
+            ..b
+        };
+        assert_eq!(
+            review_restore_holds(b, census, pin, &expected, &stale, &mut work),
+            Err(EvidenceError::BasisMismatch)
+        );
+        assert_eq!(
+            review_restore_holds(
+                b,
+                RestoreHoldCensus {
+                    digest: Known::Present([13; 32]),
+                    ..census
+                },
+                pin,
+                &expected,
+                &facts,
+                &mut work
+            ),
+            Err(EvidenceError::BasisMismatch)
+        );
+        assert_eq!(
+            review_restore_holds(b, census, pin, &[a, a], &facts, &mut work),
+            Err(EvidenceError::DuplicateOccurrence)
+        );
+    }
+}

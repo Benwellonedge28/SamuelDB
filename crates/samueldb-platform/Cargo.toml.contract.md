@@ -3,8 +3,8 @@ document_id: "SDB-DOC-085C3F70C6928651452C"
 title: "Build contract: crates/samueldb-platform/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 235
+revision: 9
+package_revision: 252
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-platform/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/platform.md"
 parent_basis: "owner crate"
 dependencies: ["error","resource"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-085C3F70C6928651452C-074848E0F6","REQ-085C3F70C6928651452C-2649C12C29","REQ-085C3F70C6928651452C-39988937F7","REQ-085C3F70C6928651452C-BBFC16FDE3","REQ-085C3F70C6928651452C-8BDBFFB283","REQ-085C3F70C6928651452C-5831A23246","REQ-085C3F70C6928651452C-FA19F47C71","REQ-085C3F70C6928651452C-R153-01","REQ-085C3F70C6928651452C-R153-02","REQ-085C3F70C6928651452C-R160-01","REQ-085C3F70C6928651452C-R196-01","REQ-085C3F70C6928651452C-R223-01"]
-test_ids: ["TEST-085C3F70C6928651452C-9A8163E88B","TEST-085C3F70C6928651452C-R153-01","TEST-085C3F70C6928651452C-R153-02","TEST-085C3F70C6928651452C-R160-01","TEST-085C3F70C6928651452C-R196-01","TEST-085C3F70C6928651452C-R223-01"]
+requirement_ids: ["REQ-085C3F70C6928651452C-074848E0F6","REQ-085C3F70C6928651452C-2649C12C29","REQ-085C3F70C6928651452C-39988937F7","REQ-085C3F70C6928651452C-BBFC16FDE3","REQ-085C3F70C6928651452C-8BDBFFB283","REQ-085C3F70C6928651452C-5831A23246","REQ-085C3F70C6928651452C-FA19F47C71","REQ-085C3F70C6928651452C-R153-01","REQ-085C3F70C6928651452C-R153-02","REQ-085C3F70C6928651452C-R160-01","REQ-085C3F70C6928651452C-R196-01","REQ-085C3F70C6928651452C-R223-01","REQ-085C3F70C6928651452C-R252-AUTHORITY-JOURNAL-01"]
+test_ids: ["TEST-085C3F70C6928651452C-9A8163E88B","TEST-085C3F70C6928651452C-R153-01","TEST-085C3F70C6928651452C-R153-02","TEST-085C3F70C6928651452C-R160-01","TEST-085C3F70C6928651452C-R196-01","TEST-085C3F70C6928651452C-R223-01","TEST-085C3F70C6928651452C-R252-AUTHORITY-JOURNAL-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "c0c5bda00638903eed7fe773eb44c3594847728d7e3628eb5cfe01ab8aca12f5"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "7b38808bb5cee7a8199406e4e07630eb85ffea840a12a5bdbaaca396fa21440e"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-085C3F70C6928651452C-074848E0F6","REQ-085C3F70C6928651452C-2649C12C29"],"requirements":["REQ-085C3F70C6928651452C-39988937F7","REQ-085C3F70C6928651452C-BBFC16FDE3"],"dependency":["REQ-085C3F70C6928651452C-074848E0F6","REQ-085C3F70C6928651452C-2649C12C29"],"failure":["REQ-085C3F70C6928651452C-5831A23246","REQ-085C3F70C6928651452C-FA19F47C71"],"verification":["TEST-085C3F70C6928651452C-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-085C3F70C6928651452C-R153-01","test":"TEST-085C3F70C6928651452C-R153-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R153-02","test":"TEST-085C3F70C6928651452C-R153-02","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R160-01","test":"TEST-085C3F70C6928651452C-R160-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R196-01","test":"TEST-085C3F70C6928651452C-R196-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R223-01","test":"TEST-085C3F70C6928651452C-R223-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-085C3F70C6928651452C-R153-01","test":"TEST-085C3F70C6928651452C-R153-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R153-02","test":"TEST-085C3F70C6928651452C-R153-02","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R160-01","test":"TEST-085C3F70C6928651452C-R160-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R196-01","test":"TEST-085C3F70C6928651452C-R196-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R223-01","test":"TEST-085C3F70C6928651452C-R223-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R252-AUTHORITY-JOURNAL-01","test":"TEST-085C3F70C6928651452C-R252-AUTHORITY-JOURNAL-01","status":"NotRun"}]
 r196_review: {"disposition":"PLAT0-QUALIFIED-METADATA scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
@@ -246,3 +246,10 @@ The default-off d1c-process-crash-verify selector inherits only the exact alread
 **REQ-085C3F70C6928651452C-R239-01.** Preserve the stated isolated original process verification boundaries and refuse unqualified runtime or receipt promotion.
 
 **TEST-085C3F70C6928651452C-R239-01 (NotRun in contract; actual local verification recorded separately).** Select ordinary d1c-id1 with no interruption entry, then the exact process verification adjunct and compare source/dependency units; verify mixed G1-V/D1C remains refused.
+
+
+## Revision 252 — selected local independent authority journal mechanics
+
+**REQ-085C3F70C6928651452C-R252-AUTHORITY-JOURNAL-01.** Add explicit default-off relocation-authority-fixture = ["d1c-id1"] selecting local private actual journal mechanics, no dependency, workspace/lock or existing profile behavior change. Tests under the intersection with d1c-process-crash-verify allow private isolated serial child interruptions only. Native may forward through existing first-party dependency in selected fixture; no ordinary activation.
+
+**TEST-085C3F70C6928651452C-R252-AUTHORITY-JOURNAL-01 (NotRun in contract; local actual evidence separately).** Explicit selected default-off ordinary profile boundaries, distinct actual endpoint/third-root identities, full predecessor/generation comparison, actual competing lock, stale/wrong equal generation, torn/pending/foreign and same-byte original/predecessor replacement, removed latest/root/endpoint refusal. Trusted-parent exact retained original journal process controller performs independent actual contender and child interruptions with partial pending, complete synced pending, dual names, synced no-pending before observation, and lost reply after current exact record verified; parent resolves exact complete original next and refuses stale/wrong predecessor, incomplete earlier states. Controller and private child ignored ordinary enumeration, controller explicitly serial. No production authority or power-loss claim.

@@ -509,13 +509,50 @@ impl<'b, 'a> HistoricalReadFixture<'b, 'a> {
         g: &mut samueldb_resource::RequestGrant<'a>,
         c: &std::sync::atomic::AtomicBool,
     ) -> crate::Result<Self> {
+        Self::begin_selected(expected, object, key, observed, lineage, g, c, false)
+    }
+
+    /// Explicit selected B1 checkpoint-only diagnostic shape. This is not
+    /// a permission, retained physical source proof or live provider.
+    pub fn begin_b1(
+        expected: HistoricalFixtureBinding,
+        object: [u8; 16],
+        key: &'b [u8],
+        observed: HistoryDescriptorInput<'b>,
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &std::sync::atomic::AtomicBool,
+    ) -> crate::Result<Self> {
+        Self::begin_selected(expected, object, key, observed, lineage, g, c, true)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn begin_selected(
+        expected: HistoricalFixtureBinding,
+        object: [u8; 16],
+        key: &'b [u8],
+        observed: HistoryDescriptorInput<'b>,
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &std::sync::atomic::AtomicBool,
+        b1: bool,
+    ) -> crate::Result<Self> {
         history_fixture_check(lineage, g, c)?;
         if expected != observed.binding || object != observed.object {
             return Err(crate::error::denied());
         }
+        let valid_cut = if b1 {
+            expected.extent_digest == [0; 32]
+                && expected.commit > 0
+                && expected.commit == expected.base_frontier
+        } else {
+            expected.extent_digest != [0; 32] && expected.commit > expected.base_frontier
+        };
         if expected.store == [0; 16]
-            || expected.commit <= expected.base_frontier
+            || expected.source_digest == [0; 32]
+            || !valid_cut
             || expected.catalog_epoch == 0
+            || expected.catalog_epoch > expected.commit
             || u128::from_be_bytes(object) < 2
             || observed.created_at == 0
             || observed.created_at > expected.commit
@@ -856,6 +893,89 @@ mod historical_fixture_tests {
             point,
         }
     }
+    #[test]
+    fn explicit_b1_checkpoint_point_refuses_h1_and_ambiguous_shapes() {
+        let ledger = ResourceLedger::new(budget());
+        let mut root = ledger.admit(Estimate::known(budget())).unwrap();
+        let part = budget()
+            .with(Dimension::MemoryBytes, 5000)
+            .with(Dimension::RetainedBytes, 5000);
+        let c = AtomicBool::new(false);
+        let (mut g, lineage) = root.split_attempt(part).unwrap();
+        let bytes = descriptor(&mut g, &c);
+        let b1 = HistoricalFixtureBinding {
+            extent_digest: [0; 32],
+            base_frontier: BINDING.commit,
+            ..BINDING
+        };
+        let input = |binding| HistoryDescriptorInput {
+            binding,
+            object: OBJECT,
+            created_at: 1,
+            bytes: bytes.as_slice(),
+        };
+        for wrong in [
+            BINDING,
+            HistoricalFixtureBinding {
+                base_frontier: 1,
+                ..b1
+            },
+            HistoricalFixtureBinding {
+                extent_digest: [3; 32],
+                ..b1
+            },
+            HistoricalFixtureBinding {
+                source_digest: [0; 32],
+                ..b1
+            },
+            HistoricalFixtureBinding {
+                catalog_epoch: 5,
+                ..b1
+            },
+        ] {
+            assert!(HistoricalReadFixture::begin_b1(
+                wrong,
+                OBJECT,
+                KEY,
+                input(wrong),
+                lineage,
+                &mut g,
+                &c
+            )
+            .is_err());
+        }
+        assert!(
+            HistoricalReadFixture::begin(b1, OBJECT, KEY, input(b1), lineage, &mut g, &c).is_err()
+        );
+        let fact = HistoricalReadFixture::begin_b1(b1, OBJECT, KEY, input(b1), lineage, &mut g, &c)
+            .unwrap()
+            .observe(
+                HistoryPointInput {
+                    binding: b1,
+                    ..observation(
+                        bytes.as_slice(),
+                        HistoryReportedPoint::Live {
+                            position: 4,
+                            row: ROW,
+                        },
+                    )
+                },
+                &mut g,
+                &c,
+            )
+            .unwrap();
+        assert_eq!(fact.descriptor().binding(), b1);
+        assert!(matches!(
+            fact.kind(),
+            HistoryPointKind::Live { position: 4, .. }
+        ));
+        let _complete = fact.finish(&mut g, &c).unwrap();
+        bytes.release_checked().unwrap();
+        g.release_checked().unwrap();
+        root.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
     #[test]
     fn checked_point_and_distinct_reported_absences() {
         let q = budget();

@@ -1871,3 +1871,101 @@ impl DurableActionSet {
         self.0 & a.bit() != 0
     }
 }
+
+/// Separate historical point rights vocabulary. Neither an ordinary live
+/// Get/Scan nor knowledge of a key implies any of these rights. Projection
+/// membership is independently checked against immutable field identifiers.
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum HistoricalPointRight {
+    Source,
+    KeyUse,
+    Presence,
+}
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct HistoricalPointRights(u8);
+#[cfg(feature = "d1c-id1")]
+impl HistoricalPointRights {
+    pub const fn empty() -> Self {
+        Self(0)
+    }
+    pub const fn with(self, right: HistoricalPointRight) -> Self {
+        Self(
+            self.0
+                | match right {
+                    HistoricalPointRight::Source => 1,
+                    HistoricalPointRight::KeyUse => 2,
+                    HistoricalPointRight::Presence => 4,
+                },
+        )
+    }
+    pub(crate) const fn complete(self) -> bool {
+        self.0 == 7
+    }
+}
+
+/// Inert prospective restore source permissions, separate from live actions,
+/// point history rights, and independently scoped destination permissions.
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum RestoreSourceRight {
+    Read,
+    Export,
+    RelocateOut,
+}
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct RestoreSourceRights(u8);
+#[cfg(feature = "d1c-id1")]
+impl RestoreSourceRights {
+    pub const fn empty() -> Self {
+        Self(0)
+    }
+    pub const fn with(self, right: RestoreSourceRight) -> Self {
+        Self(
+            self.0
+                | match right {
+                    RestoreSourceRight::Read => 1,
+                    RestoreSourceRight::Export => 2,
+                    RestoreSourceRight::RelocateOut => 4,
+                },
+        )
+    }
+    pub(crate) const fn contains(self, right: RestoreSourceRight) -> bool {
+        self.0 & Self::empty().with(right).0 != 0
+    }
+}
+/// Independent destination purpose rights; Create/Write alone can neither
+/// import nor relocate, and neither can be inherited from source permission.
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum RestoreTargetRight {
+    Create,
+    Write,
+    Import,
+    RelocateIn,
+}
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct RestoreTargetRights(u8);
+#[cfg(feature = "d1c-id1")]
+impl RestoreTargetRights {
+    pub const fn empty() -> Self {
+        Self(0)
+    }
+    pub const fn with(self, right: RestoreTargetRight) -> Self {
+        Self(
+            self.0
+                | match right {
+                    RestoreTargetRight::Create => 1,
+                    RestoreTargetRight::Write => 2,
+                    RestoreTargetRight::Import => 4,
+                    RestoreTargetRight::RelocateIn => 8,
+                },
+        )
+    }
+    pub(crate) const fn contains(self, right: RestoreTargetRight) -> bool {
+        self.0 & Self::empty().with(right).0 != 0
+    }
+}

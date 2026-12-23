@@ -282,6 +282,561 @@ struct FixtureH1Member<'a> {
     raw_digest: [u8; 32],
     length: u64,
 }
+// These are Native file-role checks only. Backup owns the B1 wire grammar,
+// archive footer and semantic state. A supplied payload must be a disjoint
+// slice of the actual retained archive allocation, not an equal copied value.
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+fn check_detached_b1_roster(
+    archive: &[u8],
+    roster: &[samueldb_platform::RestoreLayoutMember<'_>],
+    meta: crate::StoreMeta,
+    selected: crate::CurrentDescriptor,
+    g: &mut RequestGrant<'_>,
+) -> Result<()> {
+    use samueldb_platform::RestoreLayoutName as Role;
+    let start = archive.as_ptr().addr();
+    let end = start
+        .checked_add(archive.len())
+        .ok_or_else(crate::overflow)?;
+    let mut prior_end = start;
+    for member in roster {
+        g.consume_work(1)?;
+        let at = member.bytes.as_ptr().addr();
+        let next = at
+            .checked_add(member.bytes.len())
+            .ok_or_else(crate::overflow)?;
+        if member.bytes.is_empty() || at < prior_end || next > end {
+            return Err(crate::refused());
+        }
+        if !archive
+            .get(at - start..next - start)
+            .is_some_and(|original| core::ptr::eq(original, member.bytes))
+        {
+            return Err(crate::refused());
+        }
+        prior_end = next;
+    }
+    if roster.len() < 4
+        || roster[0].name != Role::StoreMeta
+        || roster[1].name != Role::Current(selected.slot())
+        || meta.store != selected.store
+    {
+        return Err(crate::refused());
+    }
+    crate::StoreMeta::verify(meta, roster[0].bytes, g)?;
+    if crate::CurrentDescriptor::verify(meta.store, selected.slot(), roster[1].bytes, g)?
+        != selected
+    {
+        return Err(crate::refused());
+    }
+    let manifest_name = crate::PhysicalName::manifest(selected.generation);
+    if roster[2].name != Role::Member(manifest_name.name()?) {
+        return Err(crate::refused());
+    }
+    let manifest = crate::verify_manifest(selected, roster[2].bytes, g)?;
+    let count = manifest
+        .object_count()
+        .checked_add(4)
+        .ok_or_else(crate::overflow)?;
+    if count != roster.len() {
+        return Err(crate::refused());
+    }
+    let active = manifest.active();
+    let active_name = crate::PhysicalName::wal(active)?;
+    let last = &roster[count - 1];
+    if last.name != Role::Member(active_name.name()?) || last.bytes.len() != 64 {
+        return Err(crate::refused());
+    }
+    let header =
+        samueldb_encoding::verify_f1_header(FileKind::Wal, last.bytes, g, &AtomicBool::new(false))?;
+    if header.writer != active.writer || header.object != active.object {
+        return Err(crate::refused());
+    }
+    for object in manifest.objects() {
+        let name = member_name(object)?;
+        let mut found = false;
+        for candidate in &roster[3..count - 1] {
+            g.consume_work(1)?;
+            if candidate.name == Role::Member(name.name()?) {
+                if found {
+                    return Err(crate::refused());
+                }
+                crate::verify_immutable(object, candidate.bytes, g)?;
+                found = true;
+            }
+        }
+        if !found {
+            return Err(crate::refused());
+        }
+    }
+    Ok(())
+}
+
+/// Physical detached local archive fixture, independently pinned raw digest.
+/// It never enrolls an archived StoreID as a live database identity.
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+pub struct NativeDetachedB1<'p, 'a> {
+    source: samueldb_platform::DetachedArchiveFixture<'p, 'a>,
+    raw_digest: [u8; 32],
+    lineage: samueldb_resource::AttemptLineage<'a>,
+    failed: AtomicBool,
+}
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+impl<'p, 'a> NativeDetachedB1<'p, 'a> {
+    pub fn provision(
+        path: &'p std::path::Path,
+        expected: &'p [u8],
+        expected_raw: [u8; 32],
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Self> {
+        if !lineage.matches_grant(g)
+            || crate::checksum::digest(samueldb_encoding::DigestPurpose::Raw, expected, g)?
+                != expected_raw
+        {
+            return Err(crate::refused());
+        }
+        let source =
+            samueldb_platform::DetachedArchiveFixture::provision(path, expected, lineage, g)?;
+        let retained = Self {
+            source,
+            raw_digest: expected_raw,
+            lineage,
+            failed: AtomicBool::new(false),
+        };
+        if let Err(e) = retained.archive_bytes(g) {
+            retained.release_checked(g)?;
+            return Err(e);
+        }
+        Ok(retained)
+    }
+    pub fn archive_bytes(&self, g: &mut RequestGrant<'a>) -> Result<&[u8]> {
+        if !self.lineage.matches_grant(g) || self.failed.load(core::sync::atomic::Ordering::Acquire)
+        {
+            return Err(crate::refused());
+        }
+        let checked = (|| {
+            let bytes = self.source.bytes(g)?;
+            if crate::checksum::digest(samueldb_encoding::DigestPurpose::Raw, bytes, g)?
+                != self.raw_digest
+            {
+                return Err(crate::refused());
+            }
+            self.source.recheck(g)?;
+            Ok(bytes)
+        })();
+        if checked.is_err() {
+            self.failed
+                .store(true, core::sync::atomic::Ordering::Release);
+        }
+        checked
+    }
+    /// Finish only the original completed transient read after the borrowed
+    /// semantic observations have ended. The exact archive file, its charged
+    /// bytes and exclusive cooperative anchor remain owned as retention.
+    /// This provider marker does not assert physical handle closure.
+    pub fn retain_after_transient_read(
+        self,
+        g: &mut RequestGrant<'a>,
+        provider_charge: samueldb_resource::DiagnosticDrainCharge<'a>,
+        retention_charge: samueldb_resource::DiagnosticDrainCharge<'a>,
+    ) -> Result<(
+        NativeRetainedDetachedB1<'p, 'a>,
+        samueldb_resource::DiagnosticDrainSettled<'a>,
+    )> {
+        if !self.lineage.matches_grant(g)
+            || !provider_charge.matches_attempt(g)
+            || !retention_charge.matches_attempt(g)
+        {
+            return Err(crate::refused());
+        }
+        // Moving the original owner requires every earlier archive-byte
+        // borrow to end. This reopens and rereads the original fixed file;
+        // no transient path-read descriptor escapes that check.
+        if let Err(e) = self.archive_bytes(g) {
+            self.release_checked(g)?;
+            return Err(e);
+        }
+        let settled = match provider_charge.finish_local() {
+            Ok(marker) => marker,
+            Err(e) => {
+                self.release_checked(g)?;
+                return Err(e);
+            }
+        };
+        Ok((
+            NativeRetainedDetachedB1 {
+                source: self,
+                retention_charge,
+            },
+            settled,
+        ))
+    }
+
+    pub fn materialize_readonly_layout<'s>(
+        &'s self,
+        path: &'s std::path::Path,
+        roster: &'s [samueldb_platform::RestoreLayoutMember<'s>],
+        meta: crate::StoreMeta,
+        selected: crate::CurrentDescriptor,
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<NativeDetachedB1Layout<'s, 'p, 'a>> {
+        if !lineage.matches_grant(g) || !self.lineage.matches_grant(g) {
+            return Err(crate::refused());
+        }
+        check_detached_b1_roster(self.archive_bytes(g)?, roster, meta, selected, g)?;
+        let target = self
+            .source
+            .materialize_readonly_layout(path, roster, lineage, g)?;
+        let layout = NativeDetachedB1Layout {
+            source: self,
+            roster,
+            meta,
+            selected,
+            target,
+            lineage,
+            failed: AtomicBool::new(false),
+        };
+        if let Err(e) = layout.recheck(g) {
+            layout.release_checked(g)?;
+            return Err(e);
+        }
+        Ok(layout)
+    }
+    #[allow(clippy::result_large_err)]
+    pub fn try_release_checked(
+        self,
+        g: &mut RequestGrant<'a>,
+    ) -> core::result::Result<Result<()>, Self> {
+        if !self.lineage.matches_grant(g) {
+            return Err(self);
+        }
+        let checked = self.archive_bytes(g).map(|_| ());
+        let Self {
+            source,
+            raw_digest,
+            lineage,
+            failed,
+        } = self;
+        match source.try_release_checked(g) {
+            Ok(released) => Ok(checked.and(released)),
+            Err(source) => Err(Self {
+                source,
+                raw_digest,
+                lineage,
+                failed,
+            }),
+        }
+    }
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        match self.try_release_checked(g) {
+            Ok(r) => r,
+            Err(owner) => owner.source.release_checked(g),
+        }
+    }
+}
+
+/// Move-owned original physical archive retained through a selected
+/// diagnostic terminal. No archive-byte access or ordinary open conversion
+/// is exposed once transient observation is settled.
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+pub struct NativeRetainedDetachedB1<'p, 'a> {
+    source: NativeDetachedB1<'p, 'a>,
+    retention_charge: samueldb_resource::DiagnosticDrainCharge<'a>,
+}
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+impl<'a> NativeRetainedDetachedB1<'_, 'a> {
+    pub fn retention_charge(&self) -> &samueldb_resource::DiagnosticDrainCharge<'a> {
+        &self.retention_charge
+    }
+
+    /// Recheck original file, exact charged readback, digest and namespace
+    /// under the still-held original cooperative lock.
+    pub fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
+        if !self.retention_charge.matches_attempt(g) {
+            return Err(crate::refused());
+        }
+        self.source.archive_bytes(g).map(|_| ())
+    }
+
+    /// Only the original postterminal dispatch may dispose the actual
+    /// physical archive owner and settle its independently retained charge.
+    /// Failed/abandoned disposal cannot produce a positive marker.
+    pub fn release_checked(
+        self,
+        g: &mut RequestGrant<'a>,
+        permit: &mut samueldb_storage_api::HistoryFixtureRetentionRelease<'_, '_, 'a>,
+    ) -> Result<samueldb_resource::DiagnosticDrainSettled<'a>> {
+        self.recheck(g)?;
+        permit.validate_charge(&self.retention_charge, g)?;
+        let Self {
+            source,
+            retention_charge,
+        } = self;
+        source.release_checked(g)?;
+        retention_charge.finish_local()
+    }
+}
+
+/// Separate detached selected-only target. Neither source nor target can
+/// become an ordinary Native writer or qualify a writable source incarnation.
+/// ```compile_fail
+/// fn promote<'s,'p,'a>(x: samueldb_storage_native::NativeDetachedB1Layout<'s,'p,'a>)
+///     -> samueldb_storage_native::NativeFence<'s,'p,'a> { x.into() }
+/// ```
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+pub struct NativeDetachedB1Layout<'s, 'p, 'a> {
+    source: &'s NativeDetachedB1<'p, 'a>,
+    roster: &'s [samueldb_platform::RestoreLayoutMember<'s>],
+    meta: crate::StoreMeta,
+    selected: crate::CurrentDescriptor,
+    target: samueldb_platform::ReadonlyRestoreLayout<'s, 's, 'p, 'a>,
+    lineage: samueldb_resource::AttemptLineage<'a>,
+    failed: AtomicBool,
+}
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+impl<'s, 'p, 'a> NativeDetachedB1Layout<'s, 'p, 'a> {
+    pub fn member_count(&self) -> u64 {
+        self.target.member_count()
+    }
+    pub fn name(&self, index: u64) -> Option<samueldb_platform::RestoreLayoutName<'_>> {
+        self.target.name(index)
+    }
+    pub fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
+        if !self.lineage.matches_grant(g) || self.failed.load(core::sync::atomic::Ordering::Acquire)
+        {
+            return Err(crate::refused());
+        }
+        let checked = (|| {
+            check_detached_b1_roster(
+                self.source.archive_bytes(g)?,
+                self.roster,
+                self.meta,
+                self.selected,
+                g,
+            )?;
+            self.target.recheck(g)?;
+            self.source.archive_bytes(g).map(|_| ())
+        })();
+        if checked.is_err() {
+            self.failed
+                .store(true, core::sync::atomic::Ordering::Release);
+        }
+        checked
+    }
+    pub fn read_member(
+        &self,
+        index: u64,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<samueldb_platform::ByteBuffer<'a>> {
+        self.recheck(g)?;
+        let bytes = match self.target.read_member(index, g) {
+            Ok(bytes) => bytes,
+            Err(e) => {
+                self.failed
+                    .store(true, core::sync::atomic::Ordering::Release);
+                return Err(e);
+            }
+        };
+        if let Err(e) = self.source.archive_bytes(g) {
+            self.failed
+                .store(true, core::sync::atomic::Ordering::Release);
+            bytes.into_charged().release_checked()?;
+            return Err(e);
+        }
+        Ok(bytes)
+    }
+    #[allow(clippy::result_large_err)]
+    pub fn try_release_checked(
+        self,
+        g: &mut RequestGrant<'a>,
+    ) -> core::result::Result<Result<()>, Self> {
+        if !self.lineage.matches_grant(g) {
+            return Err(self);
+        }
+        let checked = self.recheck(g);
+        let Self {
+            source,
+            roster,
+            meta,
+            selected,
+            target,
+            lineage,
+            failed,
+        } = self;
+        match target.try_release_checked(g) {
+            Ok(released) => Ok(checked.and(released)),
+            Err(target) => Err(Self {
+                source,
+                roster,
+                meta,
+                selected,
+                target,
+                lineage,
+                failed,
+            }),
+        }
+    }
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        match self.try_release_checked(g) {
+            Ok(r) => r,
+            Err(owner) => owner.target.release_checked(g),
+        }
+    }
+}
+
+/// Fresh disjoint selected-only B1 inspection layout. The verified original
+/// retained source, exact expected roster and actual new Platform namespace
+/// stay borrowed/owned. This has no conversion to NativeFence or ordinary
+/// ReopenInspection and does not assign a new store, incarnation or writer.
+/// ```compile_fail
+/// fn as_writer<'s,'r,'p,'a>(layout: samueldb_storage_native::NativeReadonlyB1Layout<'s,'r,'p,'a>)
+///     -> samueldb_storage_native::NativeFence<'r,'p,'a> {
+///     layout.into()
+/// }
+/// ```
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+pub struct NativeReadonlyB1Layout<'s, 'r, 'p, 'a> {
+    source: &'s ReopenInspection<'r, 'p, 'a>,
+    roster: &'s [samueldb_platform::RestoreLayoutMember<'s>],
+    target: samueldb_platform::ReadonlyRestoreLayout<'s, 'r, 'p, 'a>,
+    lineage: samueldb_resource::AttemptLineage<'a>,
+    failed: AtomicBool,
+}
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+impl<'s, 'r, 'p, 'a> NativeReadonlyB1Layout<'s, 'r, 'p, 'a> {
+    pub fn member_count(&self) -> u64 {
+        self.target.member_count()
+    }
+    pub fn name(&self, index: u64) -> Option<samueldb_platform::RestoreLayoutName<'_>> {
+        self.target.name(index)
+    }
+    /// Recheck actual original source and complete fresh private target.
+    /// This is not authentication of an archived StoreID as target authority.
+    pub fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
+        if !self.lineage.matches_grant(g) || self.failed.load(core::sync::atomic::Ordering::Acquire)
+        {
+            return Err(crate::refused());
+        }
+        let checked = (|| {
+            self.source.check_readonly_b1_roster(self.roster, g)?;
+            self.target.recheck(g)?;
+            self.source.recheck(g)
+        })();
+        if checked.is_err() {
+            self.failed
+                .store(true, core::sync::atomic::Ordering::Release);
+        }
+        checked
+    }
+    /// Independently read this actual retained target member into a fresh
+    /// charged output. Two calls retain separate owner-qualified buffers.
+    pub fn read_member(
+        &self,
+        index: u64,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<samueldb_platform::ByteBuffer<'a>> {
+        self.recheck(g)?;
+        let bytes = match self.target.read_member(index, g) {
+            Ok(bytes) => bytes,
+            Err(e) => {
+                self.failed
+                    .store(true, core::sync::atomic::Ordering::Release);
+                return Err(e);
+            }
+        };
+        if let Err(e) = self.source.recheck(g) {
+            self.failed
+                .store(true, core::sync::atomic::Ordering::Release);
+            bytes.into_charged().release_checked()?;
+            return Err(e);
+        }
+        Ok(bytes)
+    }
+    /// Foreign attempt leaves the original owner intact. An authorized failed
+    /// comparison still disposes known local target ownership, no promotion.
+    #[allow(clippy::result_large_err)]
+    pub fn try_release_checked(
+        self,
+        g: &mut RequestGrant<'a>,
+    ) -> core::result::Result<Result<()>, Self> {
+        if !self.lineage.matches_grant(g) {
+            return Err(self);
+        }
+        let checked = self.recheck(g);
+        let Self {
+            source,
+            roster,
+            target,
+            lineage,
+            failed,
+        } = self;
+        match target.try_release_checked(g) {
+            Ok(released) => Ok(checked.and(released)),
+            Err(target) => Err(Self {
+                source,
+                roster,
+                target,
+                lineage,
+                failed,
+            }),
+        }
+    }
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        match self.try_release_checked(g) {
+            Ok(result) => result,
+            Err(original) => original.target.release_checked(g),
+        }
+    }
+}
+
+/// Expected first archived sealed member facts, not physical or semantic proof.
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct NativeSealedTailExpected {
+    pub pair: crate::FilePair,
+    pub previous_digest: [u8; 32],
+    pub last_commit: u64,
+    pub sealed_digest: [u8; 32],
+}
+/// Exact original closed fixture active file observed as the expected archive
+/// tail. This is a borrowed physical comparison, not proof of logical WAL
+/// semantics, source ownership, permanent seal or live writer exclusion after
+/// releasing the original cooperative fence.
+/// ```compile_fail
+/// fn forge<'s,'r,'p,'a>() -> samueldb_storage_native::NativeSealedTail<'s,'r,'p,'a> {
+///     samueldb_storage_native::NativeSealedTail { source: todo!(), expected: todo!() }
+/// }
+/// ```
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+pub struct NativeSealedTail<'s, 'r, 'p, 'a> {
+    source: &'s ReopenInspection<'r, 'p, 'a>,
+    expected: NativeSealedTailExpected,
+}
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+impl<'s, 'r, 'p, 'a> NativeSealedTail<'s, 'r, 'p, 'a> {
+    /// Inspect only the exact original retained owner, never an equivalent
+    /// independently acquired root or reconstructed descriptor.
+    pub fn check_exact_source(
+        &self,
+        source: &ReopenInspection<'_, '_, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if !core::ptr::eq(
+            core::ptr::from_ref(self.source).cast::<()>(),
+            core::ptr::from_ref(source).cast::<()>(),
+        ) {
+            return Err(crate::refused());
+        }
+        self.source
+            .check_sealed_active_fixture(self.source.active.bytes(), self.expected, g)
+    }
+    pub fn bytes(&self, g: &mut RequestGrant<'a>) -> Result<&[u8]> {
+        self.check_exact_source(self.source, g)?;
+        Ok(self.source.active.bytes())
+    }
+}
 /// Inert, non-forgeable identity of one retained concrete Native inspection.
 /// Its Resource ticket distinguishes separately acquired or identically
 /// described inspections. It does not hold or grant physical authority.
@@ -721,6 +1276,59 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
         }
         Ok(())
     }
+    /// Prove physical exact equality between this original closed fixture's
+    /// actual active WAL and the independently expected first archived member.
+    /// The original exclusive lock remains held through the borrowed result.
+    /// Does not append End, rotate, truncate, authenticate history or activate
+    /// a writer. In particular a header-only B1 current observation refuses.
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    pub fn capture_sealed_active_fixture<'s>(
+        &'s self,
+        expected_first_member: &[u8],
+        expected: NativeSealedTailExpected,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<NativeSealedTail<'s, 'r, 'p, 'a>> {
+        self.check_sealed_active_fixture(expected_first_member, expected, g)?;
+        Ok(NativeSealedTail {
+            source: self,
+            expected,
+        })
+    }
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    fn check_sealed_active_fixture(
+        &self,
+        expected_first_member: &[u8],
+        expected: NativeSealedTailExpected,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.recheck(g)?;
+        let manifest = crate::verify_manifest(self.selected, self.selected_manifest.bytes(), g)?;
+        let PhysicalScan::Complete { bytes, frames } = self.active_scan else {
+            return Err(crate::indeterminate());
+        };
+        let actual = self.active.bytes();
+        let length = u64::try_from(expected_first_member.len()).map_err(|_| crate::overflow())?;
+        g.check_input_bytes(length)?;
+        g.consume_work(length)?;
+        if expected.pair != self.active_pair
+            || expected.previous_digest != manifest.active_previous()
+            || expected.last_commit < manifest.checkpoint_position()
+            || bytes != length
+            || expected_first_member != actual
+            || crate::checksum::digest(samueldb_encoding::DigestPurpose::WalObject, actual, g)?
+                != expected.sealed_digest
+        {
+            return Err(crate::refused());
+        }
+        check_seal_shape(
+            actual,
+            frames,
+            expected.last_commit,
+            expected.previous_digest,
+            g,
+        )?;
+        self.recheck(g)
+    }
     /// Create exactly one fixed private fixture archive member under the
     /// retained original cooperative fence, never adopting an existing
     /// path. Actual bytes and read handle become part of this inspection.
@@ -800,6 +1408,127 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
             .member
             .bytes())
     }
+    /// Validate every exact selected B1 role, derived from the actual
+    /// retained source's verified manifest and physical owner bytes. The
+    /// caller's roster order is preserved for Backup's canonical B1 order;
+    /// Native checks its exact bijection and never interprets archive paths.
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    fn check_readonly_b1_roster(
+        &self,
+        roster: &[samueldb_platform::RestoreLayoutMember<'_>],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        use samueldb_platform::RestoreLayoutName as Role;
+        self.recheck(g)?;
+        if self.active.bytes().len() != 64
+            || !matches!(
+                self.active_scan,
+                PhysicalScan::Complete {
+                    bytes: 64,
+                    frames: 0
+                }
+            )
+        {
+            return Err(crate::refused());
+        }
+        let manifest = crate::verify_manifest(self.selected, self.selected_manifest.bytes(), g)?;
+        let count = manifest
+            .object_count()
+            .checked_add(4)
+            .ok_or_else(crate::overflow)?;
+        if roster.len() != count || self.required.as_slice().len() != manifest.object_count() {
+            return Err(crate::refused());
+        }
+        let selected_slot = self.selected.slot();
+        let slot_index = if selected_slot == samueldb_platform::Slot::A {
+            0
+        } else {
+            1
+        };
+        let current = self.slots[slot_index]
+            .as_ref()
+            .ok_or_else(crate::indeterminate)?;
+        let manifest_name = crate::PhysicalName::manifest(self.selected.generation);
+        let active_name = crate::PhysicalName::wal(self.active_pair)?;
+        let fixed = [
+            (0, Role::StoreMeta, self.meta_member.bytes()),
+            (1, Role::Current(selected_slot), current.bytes()),
+            (
+                2,
+                Role::Member(manifest_name.name()?),
+                self.selected_manifest.bytes(),
+            ),
+            (
+                count - 1,
+                Role::Member(active_name.name()?),
+                self.active.bytes(),
+            ),
+        ];
+        for (index, name, bytes) in fixed {
+            let expected = roster.get(index).ok_or_else(crate::refused)?;
+            g.consume_work(u64::try_from(bytes.len()).map_err(|_| crate::overflow())?)?;
+            if expected.name != name || expected.bytes != bytes {
+                return Err(crate::refused());
+            }
+        }
+        // The B1 archive owner orders roles separately. Each manifest object
+        // must match exactly one roster entry by provider-generated name.
+        let middle = &roster[3..count - 1];
+        for (object, observed) in manifest.objects().zip(self.required.as_slice()) {
+            let name = member_name(object)?;
+            let mut found = false;
+            for candidate in middle {
+                g.consume_work(1)?;
+                if candidate.name == Role::Member(name.name()?) {
+                    if found {
+                        return Err(crate::refused());
+                    }
+                    let actual = observed.bytes();
+                    g.consume_work(u64::try_from(actual.len()).map_err(|_| crate::overflow())?)?;
+                    if candidate.bytes != actual {
+                        return Err(crate::refused());
+                    }
+                    found = true;
+                }
+            }
+            if !found {
+                return Err(crate::refused());
+            }
+        }
+        self.recheck(g)
+    }
+    /// Build a fresh actual read-only database-shaped selected B1 fixture.
+    /// No opposite parity slot or predecessor manifest is invented: the
+    /// ordinary Native reopen path is deliberately not used for this target.
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    pub fn materialize_readonly_b1_fixture<'s>(
+        &'s self,
+        path: &'s std::path::Path,
+        roster: &'s [samueldb_platform::RestoreLayoutMember<'s>],
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<NativeReadonlyB1Layout<'s, 'r, 'p, 'a>> {
+        if !lineage.matches_grant(g) {
+            return Err(crate::refused());
+        }
+        self.check_readonly_b1_roster(roster, g)?;
+        let target = self
+            .platform
+            .materialize_readonly_layout(path, roster, lineage, g)?;
+        let layout = NativeReadonlyB1Layout {
+            source: self,
+            roster,
+            target,
+            lineage,
+            failed: AtomicBool::new(false),
+        };
+        if let Err(e) = layout.recheck(g) {
+            layout.release_checked(g)?;
+            return Err(e);
+        }
+        Ok(layout)
+    }
+
     /// Narrow fixture-only forwarding to the actual original Platform fence.
     /// The isolated destination stage borrows this exact inspection; it cannot
     /// adopt an existing path, publish CURRENT, or grant writable restore.
@@ -2058,6 +2787,226 @@ mod reopen_tests {
         assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
     }
 
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    fn setup_sealed_tail_fixture<'p>(
+        p: &'p Temp,
+        g: &mut RequestGrant<'_>,
+        torn: bool,
+    ) -> (FixtureRoot<'p>, Vec<u8>, NativeSealedTailExpected) {
+        let active = pair(3, 1);
+        let (descriptor, manifest_bytes) = genesis(active, g);
+        let cancel = AtomicBool::new(false);
+        let header = encode_f1_header(
+            F1Header {
+                kind: FileKind::Wal,
+                writer: active.writer,
+                object: active.object,
+            },
+            g,
+            &cancel,
+        )
+        .unwrap();
+        // Physical framing only; native does NOT qualify the reservation or
+        // End as semantic truth. A fixture closed file is installed whole,
+        // not End appended by a live old writer.
+        let frame = encode_f1_frame(
+            FileKind::Wal,
+            0x0016,
+            0,
+            b"opaque reservation fixture",
+            g,
+            &cancel,
+        )
+        .unwrap();
+        let mut wal = header.to_vec();
+        wal.extend_from_slice(frame.as_slice());
+        frame.release_checked().unwrap();
+        let prefix = crate::checksum::digest(DigestPurpose::WalPrefix, &wal, g).unwrap();
+        let mut end_body = [0u8; 80];
+        end_body[48..].copy_from_slice(&prefix);
+        let end = encode_f1_frame(FileKind::Wal, 0x0014, 1, &end_body, g, &cancel).unwrap();
+        wal.extend_from_slice(end.as_slice());
+        end.release_checked().unwrap();
+        let sealed_digest = crate::checksum::digest(DigestPurpose::WalObject, &wal, g).unwrap();
+        let mut root = FixtureRoot::provision(&p.0, scope(), g).unwrap();
+        let physical = PhysicalName::wal(active).unwrap();
+        let manifest_name = PhysicalName::manifest(0);
+        let meta_bytes = meta().encode(g).unwrap();
+        let current = descriptor.encode(g).unwrap();
+        {
+            let mut fence = root.acquire(g).unwrap();
+            for (name, bytes) in [
+                (Name::store_meta(), meta_bytes.as_slice()),
+                (manifest_name.name().unwrap(), manifest_bytes.as_slice()),
+                (
+                    physical.name().unwrap(),
+                    if torn {
+                        &wal[..wal.len() - 5]
+                    } else {
+                        wal.as_slice()
+                    },
+                ),
+            ] {
+                let receipt = fence.create_immutable(name, bytes, g).unwrap();
+                fence.observe(&receipt, g).unwrap();
+            }
+            let prepared = fence
+                .prepare_replace(
+                    Name::immutable(Parent::Root, "tail-stage").unwrap(),
+                    samueldb_platform::Slot::A,
+                    &current,
+                    g,
+                )
+                .unwrap();
+            let receipt = fence.execute_replace(prepared, g).unwrap();
+            fence.observe(&receipt, g).unwrap();
+            let witness = fence.root_witness();
+            fence.release_read_checked(witness, g).unwrap();
+        }
+        (
+            root,
+            wal,
+            NativeSealedTailExpected {
+                pair: active,
+                previous_digest: [0; 32],
+                last_commit: 0,
+                sealed_digest,
+            },
+        )
+    }
+
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    #[test]
+    fn actual_closed_source_tail_matches_only_original_sealed_member_under_exclusive_lock() {
+        let p = Temp::new();
+        let second = Temp::new();
+        let ledger = ResourceLedger::new(q());
+        let mut g = ledger.admit(Estimate::known(q())).unwrap();
+        let (mut root, expected, scope) = setup_sealed_tail_fixture(&p, &mut g, false);
+        let (mut other, equal, other_scope) = setup_sealed_tail_fixture(&second, &mut g, false);
+        assert_eq!(expected, equal);
+        assert_eq!(scope, other_scope);
+        let original =
+            ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                .unwrap();
+        let other_source =
+            ReopenInspection::inspect(other.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                .unwrap();
+        let tail = original
+            .capture_sealed_active_fixture(&expected, scope, &mut g)
+            .unwrap();
+        assert_eq!(tail.bytes(&mut g).unwrap(), expected);
+        assert!(tail.check_exact_source(&other_source, &mut g).is_err());
+        assert!(original
+            .capture_sealed_active_fixture(
+                &expected,
+                NativeSealedTailExpected {
+                    last_commit: 1,
+                    ..scope
+                },
+                &mut g
+            )
+            .is_err());
+        assert!(original
+            .capture_sealed_active_fixture(
+                &expected,
+                NativeSealedTailExpected {
+                    previous_digest: [7; 32],
+                    ..scope
+                },
+                &mut g
+            )
+            .is_err());
+        assert!(original
+            .capture_sealed_active_fixture(
+                &expected,
+                NativeSealedTailExpected {
+                    sealed_digest: [8; 32],
+                    ..scope
+                },
+                &mut g
+            )
+            .is_err());
+        assert!(original
+            .capture_sealed_active_fixture(
+                &expected,
+                NativeSealedTailExpected {
+                    pair: pair(4, 1),
+                    ..scope
+                },
+                &mut g
+            )
+            .is_err());
+        assert!(original
+            .capture_sealed_active_fixture(&expected[..64], scope, &mut g)
+            .is_err());
+        let foreign = ResourceLedger::new(q());
+        let mut f = foreign.admit(Estimate::known(q())).unwrap();
+        assert!(tail.bytes(&mut f).is_err());
+        let contender = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(p.0.join("lock"))
+            .unwrap();
+        assert!(matches!(
+            contender.try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+        let mut changed = expected.clone();
+        changed[64] ^= 1;
+        let path =
+            p.0.join("wal")
+                .join(PhysicalName::wal(scope.pair).unwrap().text());
+        std::fs::write(&path, &changed).unwrap();
+        assert!(tail.bytes(&mut g).is_err());
+        // Candidate borrow ended. Known local cleanup, not positive seal or
+        // terminal proof after an observed physical mismatch.
+        original.release_checked().unwrap();
+        contender.try_lock().unwrap();
+        contender.unlock().unwrap();
+        other_source.release_checked().unwrap();
+        f.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        assert_eq!(foreign.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    #[test]
+    fn header_only_or_torn_original_never_qualifies_complete_sealed_tail() {
+        let ledger = ResourceLedger::new(q());
+        let mut g = ledger.admit(Estimate::known(q())).unwrap();
+        let torn = Temp::new();
+        let (mut root, expected, scope) = setup_sealed_tail_fixture(&torn, &mut g, true);
+        let actual =
+            ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                .unwrap();
+        assert!(actual
+            .capture_sealed_active_fixture(&expected, scope, &mut g)
+            .is_err());
+        actual.release_checked().unwrap();
+        let clean = Temp::new();
+        let (mut root, _, _, _) = setup(&clean, &mut g, false);
+        let actual =
+            ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                .unwrap();
+        let raw = crate::checksum::digest(DigestPurpose::WalObject, actual.active_bytes(), &mut g)
+            .unwrap();
+        assert!(actual
+            .capture_sealed_active_fixture(
+                actual.active_bytes(),
+                NativeSealedTailExpected {
+                    sealed_digest: raw,
+                    ..scope
+                },
+                &mut g
+            )
+            .is_err());
+        actual.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
     #[test]
     fn actual_reopen_active_bytes_and_stale_metadata_fail_closed() {
         let p = Temp::new();
@@ -2543,6 +3492,487 @@ mod reopen_tests {
         eprintln!("rotation boundary sweep: before={before_create}, member={failed_after_member}, active={failed_after_active}, manifest={failed_after_manifest}, success={success}");
         assert!(before_create>0 && failed_after_member>0 && failed_after_active>0 && failed_after_manifest>0 && success>0,
             "observed before={before_create}, member={failed_after_member}, active={failed_after_active}, manifest={failed_after_manifest}, success={success}");
+    }
+
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    #[test]
+    fn detached_retained_archive_keeps_original_lock_and_bound_charge() {
+        let p = Temp::new();
+        let total = q()
+            .with(Dimension::WorkUnits, 20_000_000)
+            .with(Dimension::MemoryBytes, 2_000_000)
+            .with(Dimension::RetainedBytes, 2_000_000);
+        let ledger = ResourceLedger::new(total);
+        let mut g = ledger.admit(Estimate::known(total)).unwrap();
+        let bound = Quantities::ZERO
+            .with(Dimension::MemoryBytes, 500_000)
+            .with(Dimension::RetainedBytes, 500_000)
+            .with(Dimension::InputBytes, 20000)
+            .with(Dimension::WorkUnits, 8_000_000);
+        let (mut work, lineage) = g.split_attempt(bound).unwrap();
+        let (mut sibling, _) = g.split_attempt(bound).unwrap();
+        let bytes = b"independently pinned detached fixture bytes";
+        let digest = crate::checksum::digest(DigestPurpose::Raw, bytes, &mut g).unwrap();
+        let archive = NativeDetachedB1::provision(&p.0, bytes, digest, lineage, &mut work).unwrap();
+        assert_eq!(archive.archive_bytes(&mut work).unwrap(), bytes);
+        let (provider, expected) = work.diagnostic_drain_charge().unwrap();
+        let (retention, _) = work.diagnostic_drain_charge().unwrap();
+        let (held, marker) = archive
+            .retain_after_transient_read(&mut work, provider, retention)
+            .unwrap();
+        assert!(expected.matches(&marker));
+        assert!(held.retention_charge().matches_attempt(&work));
+        assert!(!held.retention_charge().matches_attempt(&sibling));
+        assert!(held.recheck(&mut sibling).is_err());
+        held.recheck(&mut work).unwrap();
+        let contender = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(p.0.join("lock"))
+            .unwrap();
+        assert!(matches!(
+            contender.try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+        // Original mutation must refuse, including restoration. There is
+        // deliberately no Core terminal permit in this owner unit fixture.
+        use std::os::unix::fs::PermissionsExt;
+        let path = p.0.join("archive-b1");
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600)).unwrap();
+        let mut changed = bytes.to_vec();
+        changed[0] ^= 1;
+        std::fs::write(&path, &changed).unwrap();
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o400)).unwrap();
+        assert!(held.recheck(&mut work).is_err());
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600)).unwrap();
+        std::fs::write(&path, bytes).unwrap();
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o400)).unwrap();
+        assert!(held.recheck(&mut work).is_err());
+        sibling.release_checked().unwrap();
+        drop(held);
+        contender.try_lock().unwrap();
+        contender.unlock().unwrap();
+        // Abandoning the original retained charge cannot qualify known
+        // cleanup; the original ledger remains fenced/unresolved.
+        let _ = work.release_checked();
+        let _ = g.release_checked();
+        assert!(ledger.snapshot().is_err());
+    }
+
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    #[test]
+    fn detached_native_roles_bind_actual_original_archive_and_checked_target_disposition() {
+        use samueldb_platform::{RestoreLayoutMember as M, RestoreLayoutName as R, Slot};
+        let archive_path = Temp::new();
+        let destination = Temp::new();
+        let invalid = Temp::new();
+        let other_path = Temp::new();
+        let total = q()
+            .with(Dimension::WorkUnits, 30_000_000)
+            .with(Dimension::MemoryBytes, 2_000_000)
+            .with(Dimension::RetainedBytes, 2_000_000);
+        let ledger = ResourceLedger::new(total);
+        let mut g = ledger.admit(Estimate::known(total)).unwrap();
+        // Native-only role fixture, not a B1 wire oracle: no live DB exists.
+        // Backup independently tests canonical actual B1 parsing and replay.
+        let (old, _) = genesis(pair(3, 1), &mut g);
+        let (selected, man, active, object, object_bytes) = rotation_candidate(old, &mut g);
+        let boot = meta().encode(&mut g).unwrap();
+        let cur = selected.encode(&mut g).unwrap();
+        let hdr = encode_f1_header(
+            F1Header {
+                kind: FileKind::Wal,
+                writer: active.writer,
+                object: active.object,
+            },
+            &mut g,
+            &AtomicBool::new(false),
+        )
+        .unwrap();
+        let pieces: [&[u8]; 5] = [&boot, &cur, &man, &object_bytes, &hdr];
+        let mut expected = Vec::new();
+        let mut spans = [(0, 0); 5];
+        for (i, piece) in pieces.iter().enumerate() {
+            let at = expected.len();
+            expected.extend_from_slice(piece);
+            spans[i] = (at, expected.len());
+        }
+        let digest = crate::checksum::digest(DigestPurpose::Raw, &expected, &mut g).unwrap();
+        let bound = Quantities::ZERO
+            .with(Dimension::MemoryBytes, 500_000)
+            .with(Dimension::RetainedBytes, 500_000)
+            .with(Dimension::InputBytes, 20000)
+            .with(Dimension::WorkUnits, 10_000_000);
+        let (mut work, lineage) = g.split_attempt(bound).unwrap();
+        let (mut sibling, foreign) = g.split_attempt(bound).unwrap();
+        assert!(
+            NativeDetachedB1::provision(&invalid.0, &expected, [0; 32], lineage, &mut work)
+                .is_err()
+        );
+        assert!(!invalid.0.exists());
+        let source =
+            NativeDetachedB1::provision(&archive_path.0, &expected, digest, lineage, &mut work)
+                .unwrap();
+        let other =
+            NativeDetachedB1::provision(&other_path.0, &expected, digest, foreign, &mut sibling)
+                .unwrap();
+        let original = source.archive_bytes(&mut work).unwrap();
+        let alternative = other.archive_bytes(&mut sibling).unwrap();
+        assert_eq!(original, alternative);
+        let mn = PhysicalName::manifest(1);
+        let on = PhysicalName::object(object).unwrap();
+        let an = PhysicalName::wal(active).unwrap();
+        let names = [
+            R::StoreMeta,
+            R::Current(Slot::B),
+            R::Member(mn.name().unwrap()),
+            R::Member(on.name().unwrap()),
+            R::Member(an.name().unwrap()),
+        ];
+        let roster = core::array::from_fn::<_, 5, _>(|i| M {
+            name: names[i],
+            bytes: &original[spans[i].0..spans[i].1],
+        });
+        let copied = core::array::from_fn::<_, 5, _>(|i| M {
+            name: names[i],
+            bytes: &alternative[spans[i].0..spans[i].1],
+        });
+        assert!(source
+            .materialize_readonly_layout(&invalid.0, &copied, meta(), selected, lineage, &mut work)
+            .is_err());
+        assert!(!invalid.0.exists());
+        assert!(source
+            .materialize_readonly_layout(&invalid.0, &roster, meta(), selected, foreign, &mut work)
+            .is_err());
+        assert!(!invalid.0.exists());
+        let mut wrong = core::array::from_fn::<_, 5, _>(|i| M {
+            name: roster[i].name,
+            bytes: roster[i].bytes,
+        });
+        wrong[1].name = R::Current(Slot::A);
+        assert!(source
+            .materialize_readonly_layout(&invalid.0, &wrong, meta(), selected, lineage, &mut work)
+            .is_err());
+        assert!(!invalid.0.exists());
+        let target = source
+            .materialize_readonly_layout(
+                &destination.0,
+                &roster,
+                meta(),
+                selected,
+                lineage,
+                &mut work,
+            )
+            .unwrap();
+        assert!(!archive_path.0.join("Store.meta").exists());
+        assert!(!destination.0.join("CURRENT.A").exists());
+        assert!(destination.0.join("CURRENT.B").exists());
+        for (i, m) in roster.iter().enumerate() {
+            let a = target.read_member(i as u64, &mut work).unwrap();
+            let b = target.read_member(i as u64, &mut work).unwrap();
+            assert_eq!(a.as_slice(), m.bytes);
+            assert_eq!(b.as_slice(), m.bytes);
+            assert_ne!(a.as_slice().as_ptr(), b.as_slice().as_ptr());
+            a.into_charged().release_checked().unwrap();
+            b.into_charged().release_checked().unwrap();
+        }
+        let source_lock = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(archive_path.0.join("lock"))
+            .unwrap();
+        let target_lock = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(destination.0.join("lock"))
+            .unwrap();
+        assert!(matches!(
+            source_lock.try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+        assert!(matches!(
+            target_lock.try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+        target.release_checked(&mut work).unwrap();
+        target_lock.try_lock().unwrap();
+        target_lock.unlock().unwrap();
+        assert!(matches!(
+            source_lock.try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+        source.release_checked(&mut work).unwrap();
+        source_lock.try_lock().unwrap();
+        source_lock.unlock().unwrap();
+        // Failed original archive identity/content is sticky even if bytes
+        // are restored; known read custody can still be disposed.
+        use std::os::unix::fs::PermissionsExt;
+        let archive_file = other_path.0.join("archive-b1");
+        let mut mutated = expected.clone();
+        mutated[0] ^= 1;
+        std::fs::set_permissions(&archive_file, std::fs::Permissions::from_mode(0o600)).unwrap();
+        std::fs::write(&archive_file, mutated).unwrap();
+        std::fs::set_permissions(&archive_file, std::fs::Permissions::from_mode(0o400)).unwrap();
+        assert!(other.archive_bytes(&mut sibling).is_err());
+        std::fs::set_permissions(&archive_file, std::fs::Permissions::from_mode(0o600)).unwrap();
+        std::fs::write(&archive_file, &expected).unwrap();
+        std::fs::set_permissions(&archive_file, std::fs::Permissions::from_mode(0o400)).unwrap();
+        assert!(other.archive_bytes(&mut sibling).is_err());
+        assert!(other.release_checked(&mut sibling).is_err());
+        sibling.release_checked().unwrap();
+        work.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    #[test]
+    fn actual_nonempty_selected_only_layout_preserves_source_and_distinct_readbacks() {
+        use samueldb_platform::{RestoreLayoutMember as M, RestoreLayoutName as R, Slot};
+        let p = Temp::new();
+        let destination = Temp::new();
+        let invalid = Temp::new();
+        let total = q()
+            .with(Dimension::WorkUnits, 10_000_000)
+            .with(Dimension::MemoryBytes, 2_000_000)
+            .with(Dimension::RetainedBytes, 2_000_000);
+        let ledger = ResourceLedger::new(total);
+        let mut g = ledger.admit(Estimate::known(total)).unwrap();
+        let (mut root, descriptor, _, _) = setup(&p, &mut g, false);
+        let (next, manifest, next_active, outcome, outcome_bytes) =
+            rotation_candidate(descriptor, &mut g);
+        let original =
+            ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                .unwrap();
+        let staged = original
+            .stage_rotation(
+                next,
+                &manifest,
+                &[StagedInput {
+                    pair: outcome,
+                    bytes: &outcome_bytes,
+                }],
+                &mut g,
+            )
+            .unwrap();
+        staged.release_checked().unwrap();
+        // Test-only physical source fixture setup; no ordinary writer or
+        // authority promotion from a staged rotation is implemented.
+        {
+            let mut fence = root.acquire(&mut g).unwrap();
+            let current = next.encode(&mut g).unwrap();
+            let prep = fence
+                .prepare_replace(
+                    Name::immutable(Parent::Root, "test-source-slot").unwrap(),
+                    Slot::B,
+                    &current,
+                    &mut g,
+                )
+                .unwrap();
+            let receipt = fence.execute_replace(prep, &mut g).unwrap();
+            fence.observe(&receipt, &mut g).unwrap();
+            let witness = fence.root_witness();
+            fence.release_read_checked(witness, &mut g).unwrap();
+        }
+        let source =
+            ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(4), meta(), &mut g)
+                .unwrap();
+        assert_eq!(source.selected(), next);
+        let manifest_name = PhysicalName::manifest(1);
+        let object_name = PhysicalName::object(outcome).unwrap();
+        let wal_name = PhysicalName::wal(next_active).unwrap();
+        let meta_bytes = source.meta_member.bytes();
+        let current = source.slots[1].as_ref().unwrap().bytes();
+        let required = source.required_bytes(0).unwrap();
+        let roster = [
+            M {
+                name: R::StoreMeta,
+                bytes: meta_bytes,
+            },
+            M {
+                name: R::Current(Slot::B),
+                bytes: current,
+            },
+            M {
+                name: R::Member(manifest_name.name().unwrap()),
+                bytes: source.manifest_bytes(),
+            },
+            M {
+                name: R::Member(object_name.name().unwrap()),
+                bytes: required,
+            },
+            M {
+                name: R::Member(wal_name.name().unwrap()),
+                bytes: source.active_bytes(),
+            },
+        ];
+        let bound = Quantities::ZERO
+            .with(Dimension::MemoryBytes, 500_000)
+            .with(Dimension::RetainedBytes, 500_000)
+            .with(Dimension::InputBytes, 20000)
+            .with(Dimension::WorkUnits, 3_000_000);
+        let (mut work, lineage) = g.split_attempt(bound).unwrap();
+        let (mut sibling, foreign) = g.split_attempt(bound).unwrap();
+        let wrong = [
+            M {
+                name: R::StoreMeta,
+                bytes: meta_bytes,
+            },
+            M {
+                name: R::Current(Slot::A),
+                bytes: current,
+            },
+            M {
+                name: R::Member(manifest_name.name().unwrap()),
+                bytes: source.manifest_bytes(),
+            },
+            M {
+                name: R::Member(object_name.name().unwrap()),
+                bytes: required,
+            },
+            M {
+                name: R::Member(wal_name.name().unwrap()),
+                bytes: source.active_bytes(),
+            },
+        ];
+        assert!(source
+            .materialize_readonly_b1_fixture(&invalid.0, &wrong, lineage, &mut work)
+            .is_err());
+        assert!(!invalid.0.exists());
+        assert!(source
+            .materialize_readonly_b1_fixture(&invalid.0, &roster, foreign, &mut work)
+            .is_err());
+        assert!(!invalid.0.exists());
+        let layout = source
+            .materialize_readonly_b1_fixture(&destination.0, &roster, lineage, &mut work)
+            .unwrap();
+        assert_eq!(layout.member_count(), 5);
+        assert!(destination.0.join("CURRENT.B").exists());
+        assert!(!destination.0.join("CURRENT.A").exists());
+        assert!(!destination.0.join("manifests").join("man-0").exists());
+        // Ordinary FixtureRoot requires fresh exclusive creation, so an
+        // existing read-only shaped destination cannot be adopted as writer.
+        assert!(FixtureRoot::provision(&destination.0, scope(), &mut g).is_err());
+        let source_lock = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(p.0.join("lock"))
+            .unwrap();
+        let target_lock = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(destination.0.join("lock"))
+            .unwrap();
+        assert!(matches!(
+            source_lock.try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+        assert!(matches!(
+            target_lock.try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+        for (index, expected) in roster.iter().enumerate() {
+            let index = index as u64;
+            assert_eq!(layout.name(index), Some(expected.name));
+            let a = layout.read_member(index, &mut work).unwrap();
+            let b = layout.read_member(index, &mut work).unwrap();
+            assert_eq!(a.as_slice(), expected.bytes);
+            assert_eq!(b.as_slice(), expected.bytes);
+            assert_ne!(a.as_slice().as_ptr(), b.as_slice().as_ptr());
+            a.into_charged().release_checked().unwrap();
+            b.into_charged().release_checked().unwrap();
+        }
+        let layout = match layout.try_release_checked(&mut sibling) {
+            Err(original) => original,
+            Ok(_) => panic!("foreign"),
+        };
+        layout.recheck(&mut work).unwrap();
+        layout.release_checked(&mut work).unwrap();
+        target_lock.try_lock().unwrap();
+        target_lock.unlock().unwrap();
+        assert!(matches!(
+            source_lock.try_lock(),
+            Err(std::fs::TryLockError::WouldBlock)
+        ));
+        assert_eq!(
+            std::fs::read(destination.0.join("CURRENT.B")).unwrap(),
+            current
+        );
+        source.release_checked().unwrap();
+        source_lock.try_lock().unwrap();
+        source_lock.unlock().unwrap();
+        sibling.release_checked().unwrap();
+        work.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    #[test]
+    fn readonly_layout_source_or_target_mutation_latches_refusal_even_if_restored() {
+        use samueldb_platform::{RestoreLayoutMember as M, RestoreLayoutName as R, Slot};
+        for mutate_source in [false, true] {
+            let p = Temp::new();
+            let dest = Temp::new();
+            let ledger = ResourceLedger::new(q());
+            let mut g = ledger.admit(Estimate::known(q())).unwrap();
+            let (mut root, _, active, _) = setup(&p, &mut g, false);
+            let source =
+                ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                    .unwrap();
+            let manifest = PhysicalName::manifest(0);
+            let wal = PhysicalName::wal(active).unwrap();
+            let roster = [
+                M {
+                    name: R::StoreMeta,
+                    bytes: source.meta_member.bytes(),
+                },
+                M {
+                    name: R::Current(Slot::A),
+                    bytes: source.slots[0].as_ref().unwrap().bytes(),
+                },
+                M {
+                    name: R::Member(manifest.name().unwrap()),
+                    bytes: source.manifest_bytes(),
+                },
+                M {
+                    name: R::Member(wal.name().unwrap()),
+                    bytes: source.active_bytes(),
+                },
+            ];
+            let bound = Quantities::ZERO
+                .with(Dimension::MemoryBytes, 20000)
+                .with(Dimension::RetainedBytes, 20000)
+                .with(Dimension::InputBytes, 20000)
+                .with(Dimension::WorkUnits, 500000);
+            let (mut work, lineage) = g.split_attempt(bound).unwrap();
+            let layout = source
+                .materialize_readonly_b1_fixture(&dest.0, &roster, lineage, &mut work)
+                .unwrap();
+            let path = (if mutate_source { &p.0 } else { &dest.0 })
+                .join("wal")
+                .join(wal.text());
+            let original = std::fs::read(&path).unwrap();
+            let mut changed = original.clone();
+            changed[0] ^= 1;
+            std::fs::write(&path, &changed).unwrap();
+            assert!(layout.recheck(&mut work).is_err());
+            std::fs::write(&path, &original).unwrap();
+            assert!(layout.recheck(&mut work).is_err());
+            assert!(layout.read_member(0, &mut work).is_err());
+            assert!(layout.release_checked(&mut work).is_err());
+            let contender = std::fs::OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(dest.0.join("lock"))
+                .unwrap();
+            contender.try_lock().unwrap();
+            contender.unlock().unwrap();
+            source.release_checked().unwrap();
+            work.release_checked().unwrap();
+            g.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
     }
 
     #[test]

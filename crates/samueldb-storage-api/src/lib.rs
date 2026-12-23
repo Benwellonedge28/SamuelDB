@@ -103,3 +103,9 @@ pub use engine::{
 
 #[cfg(feature = "historical-diagnostic-drain-fixture")]
 pub use samueldb_core::HistoryFixtureRetentionRelease;
+
+#[cfg(feature = "relocation-authority-fixture")]
+pub use samueldb_core::{
+    RelocationEndpoint, RelocationPhase, RelocationRecord, RelocationRoot, RelocationStore,
+    RelocationWriter,
+};

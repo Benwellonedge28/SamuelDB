@@ -3,8 +3,8 @@ document_id: "SDB-DOC-25AF52E8F0F83DC3B413"
 title: "Rust contract: crates/samueldb-storage-native/src/io.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 10
-package_revision: 229
+revision: 11
+package_revision: 252
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/io.rs"
@@ -311,3 +311,12 @@ The selected process verification constructor accepts one narrowly typed private
 **REQ-25AF52E8F0F83DC3B413-R239-01.** Preserve the stated isolated original process verification boundaries and refuse unqualified runtime or receipt promotion.
 
 **TEST-25AF52E8F0F83DC3B413-R239-01 (NotRun in contract; actual local verification recorded separately).** Actual SIGKILL while each original call is paused; parent exact 80/163 bytes or complete 163 readable bytes and no claimed completed barrier, callback-return control proves unresolved transaction/resource and refused root reacquire, ordinary owner regressions.
+
+
+## Revision 252 — Actual source-assigned local journal-mediated physical effects
+
+NativeAuthorityFence consumes the exact ordinary freshly provisioned selected fixture NativeFence before any possible append, after exact clean genesis setup, and retains a borrow of the exclusive actual independent third-root LocalAuthorityGuard until disposition. The record is canonical Registry inert typed state, not authority by itself: require exact actual guard generation, exact StoreID, SourceAssigned, full actual projected root identity, same witnessed root and exact original object writer/file witness, and full provider identity. Distinguish external generation from local Core incarnation, qualification and fence sequence. TargetAssigned, FrozenSource, NoWriter and TargetPrepared all refuse here; no new successor-writer qualification. The original physical owner is private, cannot be extracted or passed to ordinary NativePort. The separately selected NativeAuthorityPort is the existing DurableStorePort with this distinct fence type and delegates actual existing Native I/O methods; prior ordinary D1C remains separate.
+
+**REQ-IO-RELOCATION-252-01.** Before and after actual submit, file barrier and exact mutable prefix checks require current actual independent journal/namespace/record and same original ledger plus original attempt binding and physical fence. Exact static observations cannot substitute these checked I/O verification steps. Foreign/mismatched binding refuses before dispatch. If original authority becomes unresolved before dispatch, settle accepted prepared write and refuse; after possible submission preserve original unknown observation, clear positive barrier truth and fence actual original cell, never infer abort or known no-submission. A late fail must not make already-written bytes disappear. Readback refuses and explicitly settles actual charged output on invalid final recheck. No journal generation transition is dispatched by Native. Guard borrow prevents checked release or compare-append through normal Rust owner path until actual selected physical owner disposition. This local closed cooperative fixture is not global production writer exclusion, cannot supervise arbitrary ordinary D1C/OS writers or prove durable restart fencing, and no writable restoration, live target activation, publication, lease, public receipt, or new package edge.
+
+**TEST-IO-RELOCATION-252-01 (NotRun in design; verifies REQ-IO-RELOCATION-252-01).** Linked actual Core/Registry/Platform/Native/WAL/Transaction fixture: source-assigned external generation9 actual reservation and file barrier yield exact golden 227-byte WAL; distinct physical equal StoreID/provider/WAL target cannot bind. Original third-root lock competitor and stale generation request refuse. Mutate actual journal after original prefix read and before typed preflight: actual WAL remains original header64 and same owner refuses even after restoring journal bytes. Mutate actual journal after successful original append before barrier through external test-only delegating port; exact 227 written bytes remain, coordinator explicitly reports Uncertain, no completed Core result or positive barrier and original physical fence unresolved. Compile-negative extraction to ordinary NativeFence. Scoped actual local evidence separate; no genuine transfer or target promotion.

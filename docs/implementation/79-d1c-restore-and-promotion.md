@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2D0056164B90146D16DB"
 title: "B1 isolated restore and fenced promotion"
 document_type: "scoped-design-refinement"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 162
+revision: 7
+package_revision: 252
 status: "draft"
 implementation_status: "not-assessed"
 component: "docs/implementation/79-d1c-restore-and-promotion"
@@ -15,17 +15,17 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "design hierarchy"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2D0056164B90146D16DB-R160-01","REQ-2D0056164B90146D16DB-R162-01"]
-test_ids: ["TEST-2D0056164B90146D16DB-R160-01","TEST-2D0056164B90146D16DB-R162-01"]
+requirement_ids: ["REQ-2D0056164B90146D16DB-R160-01","REQ-2D0056164B90146D16DB-R162-01","REQ-2D0056164B90146D16DB-R250-01","REQ-2D0056164B90146D16DB-R250-02","REQ-2D0056164B90146D16DB-R251-01","REQ-2D0056164B90146D16DB-R251-02","REQ-2D0056164B90146D16DB-R252-01"]
+test_ids: ["TEST-2D0056164B90146D16DB-R160-01","TEST-2D0056164B90146D16DB-R162-01","TEST-2D0056164B90146D16DB-R250-01","TEST-2D0056164B90146D16DB-R250-02","TEST-2D0056164B90146D16DB-R250-03","TEST-2D0056164B90146D16DB-R250-04","TEST-2D0056164B90146D16DB-R250-05","TEST-2D0056164B90146D16DB-R250-06","TEST-2D0056164B90146D16DB-R251-01","TEST-2D0056164B90146D16DB-R251-02","TEST-2D0056164B90146D16DB-R251-03","TEST-2D0056164B90146D16DB-R251-04","TEST-2D0056164B90146D16DB-R251-05","TEST-2D0056164B90146D16DB-R252-01","TEST-2D0056164B90146D16DB-R252-02"]
 referenced_requirement_ids: []
-prior_document_sha256: "bad261a4526bc8feb77889ba532df3cad9a0e629a2d9af4d794c3f50a20ee304"
+prior_document_sha256: "80f79c8e7b4319d085112b20143b924260a6fcb0538f35ee3dc7ad402f477604"
 source_revision: "Rev145"
-coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped D4 disposition recorded separately"
+coverage_status: "R252 local selected journal and mediated effects prerequisites; production writer authority NotRun"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "39016bf0566c228649eb88899de5d90c2e6cd7f02fa4eb12063e032e17c47962"
 coverage_review: {"role":"scoped-design-refinement","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["interface","requirements","dependency","failure","verification"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{}}
-paired_requirement_tests: [{"requirement":"REQ-2D0056164B90146D16DB-R160-01","test":"TEST-2D0056164B90146D16DB-R160-01","status":"NotRun"},{"requirement":"REQ-2D0056164B90146D16DB-R162-01","test":"TEST-2D0056164B90146D16DB-R162-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2D0056164B90146D16DB-R160-01","test":"TEST-2D0056164B90146D16DB-R160-01","status":"NotRun"},{"requirement":"REQ-2D0056164B90146D16DB-R162-01","test":"TEST-2D0056164B90146D16DB-R162-01","status":"NotRun"},{"requirement":"REQ-2D0056164B90146D16DB-R250-01","test":"TEST-2D0056164B90146D16DB-R250-01","status":"NotRun"},{"requirement":"REQ-2D0056164B90146D16DB-R250-01","test":"TEST-2D0056164B90146D16DB-R250-02","status":"NotRun"},{"requirement":"REQ-2D0056164B90146D16DB-R250-01","test":"TEST-2D0056164B90146D16DB-R250-03","status":"NotRun"},{"requirement":"REQ-2D0056164B90146D16DB-R250-01","test":"TEST-2D0056164B90146D16DB-R250-05","status":"NotRun"},{"requirement":"REQ-2D0056164B90146D16DB-R250-02","test":"TEST-2D0056164B90146D16DB-R250-03","status":"NotRun"},{"requirement":"REQ-2D0056164B90146D16DB-R250-02","test":"TEST-2D0056164B90146D16DB-R250-04","status":"NotRun"},{"requirement":"REQ-2D0056164B90146D16DB-R250-02","test":"TEST-2D0056164B90146D16DB-R250-05","status":"NotRun"},{"requirement":"REQ-2D0056164B90146D16DB-R250-02","test":"TEST-2D0056164B90146D16DB-R250-06","status":"NotRun"},{"requirement":"REQ-2D0056164B90146D16DB-R251-01","test":"TEST-2D0056164B90146D16DB-R251-01","status":"NotRun"},{"requirement":"REQ-2D0056164B90146D16DB-R251-01","test":"TEST-2D0056164B90146D16DB-R251-02","status":"NotRun"},{"requirement":"REQ-2D0056164B90146D16DB-R251-01","test":"TEST-2D0056164B90146D16DB-R251-03","status":"NotRun"},{"requirement":"REQ-2D0056164B90146D16DB-R251-02","test":"TEST-2D0056164B90146D16DB-R251-04","status":"NotRun"},{"requirement":"REQ-2D0056164B90146D16DB-R251-02","test":"TEST-2D0056164B90146D16DB-R251-05","status":"NotRun"},{"requirement":"REQ-2D0056164B90146D16DB-R252-01","test":"TEST-2D0056164B90146D16DB-R252-01","status":"NotRun"},{"requirement":"REQ-2D0056164B90146D16DB-R251-02","test":"TEST-2D0056164B90146D16DB-R252-02","status":"NotRun"}]
 ---
 
 # B1 isolated restore and fenced promotion
@@ -141,3 +141,138 @@ Controlling design references: [95-d1c-h1-exact-target-restore.md](95-d1c-h1-exa
 **TEST-2D0056164B90146D16DB-R162-01 (NotRun; verifies REQ-2D0056164B90146D16DB-R162-01).** Inspect an exactly verified same-StoreID mode3 archive then request writable relocation and a mode2 bit-flip; both refuse without native root modifications.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+## Revision 250 — approved direction: explicit relocation and new-database import
+
+The owner selected both future writable restore modes as separate designs on 2026-12-23. This approves the distinction and direction, not a live transfer, new provider, dependency, default selection, or runtime qualification. The existing mode-3 B1-ID1/H1-ID1 read-only restriction still controls all currently selected runtime paths. Existing R160/R162 requirements retain their meaning. The writable modes below are future named profiles; their concrete independent authority interfaces and provider qualification must be completed before implementation admission.
+
+### Ownership, scope and mode invariants
+
+| Mode | Logical identity | Source writer | Destination authority | Original receipts |
+|---|---|---|---|---|
+| InspectArchive | Source StoreID is immutable evidence; inspected view has separate read-only custody | May continue independently when archive retention is qualified | None; only present-policy-authorized read-only inspection | Resolve as source historical evidence under current authorization |
+| RelocateSameStore | Same independently verified StoreID; fresh root, WriterID and runtime incarnation | Freeze, drain and prove old I/O irrevocably excluded for the old authority generation | Independent durable monotonic authority CAS outside both roots; successful assignment after target verification | Original scope and terminal evidence preserved without request replay |
+| ImportNewStore | Independently minted, globally distinct target StoreID; fresh target allocation and incarnation | Unmodified; may remain admitted under its own independent StoreID | Independently approved destination creation and writer admission; source archive grants no target authority | Original source receipts never become target commit outcomes; retain source-only provenance when authorized |
+
+**REQ-2D0056164B90146D16DB-R250-01.** The requested mode MUST be explicit, stable for the original operation, and part of every authority/evidence comparison. A mode mismatch MUST refuse before target mutation. InspectArchive cannot transition into either writer mode by changing a flag or calling another open function on its existing view. Relocation and new-store import are not fallback modes for each other. A different mode or target requires a separately authorized original operation.
+
+Backup and Recovery own exact source cut, archive coverage, replay and materialized inspection evidence; they own neither source writer exclusion nor target authorization. The identity/registry authority owns scoped identity allocation, current incarnation and exact provider binding; Storage Native owns checked physical layout and qualified persistence; Catalog/Schema and model owners own target object/field mapping and semantic reconstruction; Transaction/WAL own actual target commit outcomes; Security and Governance own current scope, import/export authorization, retention, privacy and policy. Temporal owns selection/proposal and historical semantics only. Platform owns verified physical operations not writer authority. No crate manufactures other owners' evidence from a path, success bit, copied identifier, checksum or read-only marker.
+
+### RelocateSameStore
+
+Inherit the ordered relocation in this document without weakening any requirement. The external authority key is the exact StoreID; a transfer binds original operation ID, expected complete predecessor record and source+destination root identities. The monotonic generation and original transfer lifecycle MUST survive process restart. CAS must mediate startup and the lifetime of all admitted writable I/O; no stale write may complete after the provider's exclusion terminal. Source freeze stops new admission and waits for in-flight terminal resolution; uncertain operations keep the transfer unresolved. Re-capture and verify the exact final source cut and seal/coverage rather than trusting an older archive. At NoWriter no writer exists; stage the fresh target with new WriterID/file ID and successor manifest and verify the complete old/new graph. Only the independent authority can assign the new root at a higher generation; the target then opens through its ordinary qualified admission. Never reactivate the excluded source as rollback. A separately authorized later relocation is itself a new monotonic transfer. Old runtime handles are rejected even with equal logical StoreID. A local registry claim and cooperative root lock are valuable local controls but cannot prove external exclusion or authorize relocation.
+
+### ImportNewStore
+
+**REQ-2D0056164B90146D16DB-R250-02.** A new-store import MUST bind the immutable verified source archive/extent and exact permitted cut, current source read/export authorization, independent target create/write authorization and a newly minted target StoreID. Reject source-equal or previously issued target identity, aliased physical destination, unknown retention/rights/mapping or unverified type semantics. Never copy source Store.meta/CURRENT/WAL into a writable target and patch identifiers. Initialize a genuinely new independently verified target genesis and use ordinary target mutation, allocation and durability owners to construct the imported logical state. Source live grants, source principal credentials, writer/incarnation, MVCC root/pins, allocation high-water, operation dedup ledger, commit IDs, aborts, reservations and terminal receipts MUST NOT become target runtime authority. If imported as permitted historical evidence, identify them by the original source StoreID and original cut and keep them outside target outcome resolution.
+
+A proposed target mapping manifest binds source and target StoreID, exact source cut and source logical identity of every selected schema/object/field; target owners choose fresh target identities through their qualified allocation protocol, and validate all typed references, schema compatibility, null/absence, large numbers and all selected supported model relationships. Deterministic enumeration and exact mapping prevent collisions and preserve semantics across references. No target mapping is inferred from display names. Unmapped mandatory references, unsupported models/extensions, incompatible policy or ambiguous encoding refuse the selected import rather than silently omit state. External references remain explicitly typed/authorized or refuse; they are not automatically redirected. Retention, privacy and disclosure rules apply to both staged and final copies. No external effect, source transaction replay or imported dedup receipt constitutes target success.
+
+The new store may have its own subsequent timeline; this does not by itself implement MVCC branching within one store, merge, shared physical copy-on-write, distributed failover or imported historical time-travel. No source mutation is needed for a genuinely immutable qualified source snapshot. Import commit, exact mapping digest and original source provenance must be separately certified and queryable only under their own current scope.
+
+### Proposed lifecycle and failure containment
+
+```text
+explicit operation + source cut + current authority
+    ↓
+Backup/Recovery verified immutable private inspection
+    ↓
+mode-specific authorization and owner preparation
+    ├─ RelocateSameStore → external freeze/drain/CAS → exact target successor
+    └─ ImportNewStore    → independent new identity/genesis → typed import
+    ↓
+independent readback + current authority + target terminal evidence
+    ↓
+ordinary admitted target handle (only after qualified owner decision)
+```
+
+For both writer modes, operation identity and expected previous state MUST be retained across interrupted work. Stage into fresh private physical ownership without overwriting or adopting an existing target; publication must be conditional, owner-verified and recoverable under the specific provider. Lost replies resolve the original operation under its authority, never manufacture another writer or commit. Partial stages remain inaccessible to ordinary writers; uncertain cleanup preserves evidence/allocated custody. Known terminal refusal releases only known owned resources. Resource allocations, copy/validation work and storage are separately accounted; no arbitrary semantic object/row/history limits, no wrap, checked sizing and explicit resource refusal without partial visibility. Interfaces must support streaming/bounded memory when the provider supports it; lack of budget is not permission to truncate silently. Recovery preserves exact source bytes, operation phase and target disposition. No external effects are replayed. Serializations are versioned, exact, domain-separated, and preserve absent versus explicit null; physical layouts cannot masquerade as another mode. No policy/grant material is restored from an old archive as current authority.
+
+### Acceptance and remaining decisions
+
+All tests in this subsection are proposed and NotRun. This is an approved architectural direction, not D4 for either new writer mode or a production implementation claim.
+
+| Test ID | Test and required observation |
+|---|---|
+| TEST-2D0056164B90146D16DB-R250-01 | Explicit mode, exact original operation and target mismatch; reject before side effects; read-only cannot upgrade, neither writable mode falls back to the other. |
+| TEST-2D0056164B90146D16DB-R250-02 | Same-StoreID relocation: stale root/writer/incarnation, in-flight old write, lost CAS reply, duplicate transfer, newer tail and uncertain freeze; only independently verified exclusion, exact cut and higher generation admit target. Source terminal receipts preserved without replay. |
+| TEST-2D0056164B90146D16DB-R250-03 | New-StoreID import against same source identity, copied Store.meta, alias, prior issued identity, source receipt/cursor and source-grant injection; none can confer target authority. Source stays intact and independently usable. |
+| TEST-2D0056164B90146D16DB-R250-04 | Exact target mapping with wide numeric, null/absent, references and supported multi-model fixtures; canonical order independent of enumeration; unresolved or unauthorized object/reference refuses. Verify actual postcommit target and source independently. |
+| TEST-2D0056164B90146D16DB-R250-05 | Actual interruption at each durable owner boundary, lost acknowledgement, cleanup/restart and concurrent contenders; resolve original operation or remain fenced, never admit two writers for one logical store. |
+| TEST-2D0056164B90146D16DB-R250-06 | Policy revoke before release; source export and destination import rights, expired bindings, retention/residency and old archived policy; no unauthorized target handle/output, source provenance never misrepresented as target receipt. |
+
+Traceability: R250-01 maps to tests 01/02/03/05; R250-02 maps to 03/04/05/06; existing R154-02, R160-01 and R162-01 retain their separate historical tests, particularly refusal of writer promotion without qualified external authority.
+
+Open qualification: concrete durable authority provider and externally enforced fencing protocol, storage/root identity and no-overwrite durability contract, independent identity issuance and typed mapping/atomic import interfaces, target recovery and current governance handoff, actual adversarial/provider evidence. The next implementation step remains the selected local read-only B1 inspection branch and independently verified local owner prerequisites. The two new writable profiles stay unadmitted and are not exposed, deployed, or assigned source/target production roots.
+
+## Revision 251 — explicit external authority provider and fresh import handoff design
+
+This refinement makes the two owner-approved R250 directions concrete enough to plan independent provider implementation and acceptance. It is not an approved production provider or a blanket additional dependency. The current selected D1C-ID1 inspection-only restriction is unchanged.
+
+### Same-store authority provider: independently controlled admission, record and writer drain
+
+An independently qualified single-host authority is the initial proposed provider target, suitable for sovereign/offline deployment; a replicated multi-host authority is a separate later profile. Neither may infer qualification from the selected Platform fixture. The authoritative store is controlled outside both database roots (and any restore/snapshot operation that can replace them), with separately authenticated identity and an independently verified durability and anti-rollback boundary. All database write-capable entry points MUST be mediated by it. Same-process registry exclusion, ordinary path locks, process IDs, timestamps, archive manifests and a hash chain without independent freshness cannot establish that boundary.
+
+The provider owns the exact monotonic record keyed by StoreID: qualification/root/incarnation identity of the authority itself; checked monotonic generation; assigned physical root identity and WriterID or explicit no-writer; original transfer operation ID and immutable request binding; phase; exact original source and requested target roots; source/target grant dispositions; final frozen cut including catalog/outcomes/allocation/coverage/policy provenance and sealed predecessor; target successor-manifest and new-writer observations when verified. Database roots contain contextual observations only. Equal record bytes or a digest are not a live authority lease. Canonical serialization of a durable record is a separate provider-owned schema, not archive wire metadata or a reusable unversioned struct dump.
+
+**REQ-2D0056164B90146D16DB-R251-01.** Writer admission, source freeze/drain, CAS and target assignment MUST share one independently qualified authority ordering. A write admission obtains an exact current generation/root/WriterID and encloses every effectful dispatch until its known terminal. A freeze atomically blocks new source admissions, without interrupting already decided writes; the provider then drains all original in-flight write/flush/metadata effects and resolves ambiguous outcomes. No previously issued old-generation handle can start or continue physical writes after the exclusion terminal. Cancellation is not proof of drainage. CAS compares the full expected prior record, never generation alone, and mutation success must be recovered through the original operation. Do not hold an authority lock across untrusted callbacks, arbitrary destructor work or unbounded resource allocation; use a counted pre-admitted lifecycle and provider-owned submission/drain mechanism. Actual generation allocation is nonwrapping and durable. If authority record, availability, observer evidence or containment is uncertain, admit no new writer and report unresolved rather than fail over to a path lock.
+
+Proposed provider entry-point contract (names are design roles, not current Rust exports):
+
+| Role | Input and output obligations |
+|---|---|
+| ObserveOriginal | Exact StoreID, independent authority expected identity, original operation; return authenticated full-record observation or typed unavailable/conflict. Never use stale cached generation to admit writes. |
+| BeginWriter / SubmitEffect / SettleEffect | Exact current assigned root, StoreID, WriterID, operation and generation; provider binds a counted live effect to that admission until original known disposition. Lease release without confirmed drain does not make future assignment eligible. |
+| FreezeOriginal | Original authorized transfer and full expected predecessor; atomically fence new source admission, retain exact active obligation inventory. Replay same original operation resolves same phase. |
+| VerifyDrainedFrozenCut | Independent physical writer-exclusion proof, actual complete terminal obligations, latest exact source cut and sealed coverage under frozen admission; no bool supplied by caller substitutes owner evidence. |
+| CompareExchangeNoWriter | Exact full current original record and independent drained/excluded source fact; durable higher generation with explicit no writer; refuse on mismatch, no fallback. |
+| VerifyTargetPrepared | Original transfer/generation, fresh disjoint target root and new WriterID, exact selected cut and successor/native layout independently read back with current scope; no writable handle. |
+| CompareExchangeTargetAssigned | Current NoWriter/TargetPrepared record, exact independently verified target proof and current transfer authorization; durable higher generation assignment; only this state can participate in ordinary qualified writer open. |
+| ResolveTransfer | Original operation, authority incarnation and independently authorized lookup; return exact terminal/interrupted phase or unavailable; never reissue a second transfer implicitly. |
+
+An implementable single-host candidate needs a durable transactional authority journal or other qualified CAS store under independent namespace custody. Its immutable predecessor records, checked generation, canonical encoding, operation identity, exact original outcome and publication barrier must survive actual process restart and provider-specific durability testing. It must not let ordinary writers replace authority files, retain uncontrolled write descriptors, enqueue delayed unmanaged I/O, bypass effect admission, or restore authority from either database archive. A provider may internally use stable locks, but lock acquisition alone is not record freshness, irreversible old-generation exclusion or crash-safe CAS. For hostile process/media rollback and cross-host reachability, independently verified anti-rollback/consensus and provider-enforced I/O fencing are required; no software guarantee is inferred from a private local file or cooperative lock. A production provider choice and its trust/rollback qualification remain unresolved, not silently selected by this design.
+
+### New-store import: independent genesis and staged mapping/authorization
+
+**REQ-2D0056164B90146D16DB-R251-02.** Source read/export scope, destination creation/import/write scope, and same-store relocation scope MUST remain separate and mode-bound. The source archive or independently verified detached provider can supply selected historical values only under current source authority. Target creation must use independently issued fresh StoreID and target authority; source and destination roots and scopes are exact and checked. A semantic mapping candidate may compare numeric IDs across different StoreID scopes without treating equal numbers as shared authority. Within each scoped catalog no collision, ambiguous parent-field scope, unmapped required member, unsupported object/type, implicit conversion or reference rewrite is permitted. A complete deterministic checked mapping is only an inert proposal against the explicitly observed source and target catalogs, exact cut and epoch, not target allocation, row output, policy, authorization, physical import or proof of a target commit.
+
+Proposed ordered import integration:
+1. Capture independently verified immutable B1/H1 source cut and current scoped read/export evidence; validate retention and independently authorized destination policy.
+2. Mint the independently verified fresh target StoreID, root and initial target writer authority. Provision private target genesis beneath the target owner's qualified admission; not a patched copy of old Store.meta or WAL. Preserve source identity solely in provenance.
+3. Catalog owner allocates/matches actual target objects and parent-scoped fields through existing target transaction/catalog mechanisms. Reconcile complete typed inventory against a stable source enumeration, exact target schema/epoch and source-to-target mapping. Validate numerical/type fidelity, nullable/absent semantics, exact primary/key roles and all permitted references; unsupported mappings fail closed. The target allocation ledger and fresh issuance remain authoritative.
+4. The target import operation stages logical data using ordinary target mutation/validation under independently budgeted scope; do not replay source operations, source commit numbers, source grants or external effects. Exact staged state and expected source/target mapping must be independently compared. Cancelled, partial or uncertain stages remain private; no success/receipt until target terminal evidence and current permissions are jointly qualified.
+5. Publish or activate the target only through its own verified owner-controlled final commit/visibility transition. The actual target commit receipt binds only target StoreID/operation and target outcome; source archive evidence remains an explicitly separate authorized historical reference. Source may stay independently writable after immutable source capture, with no source effect from target admission.
+
+This is not same-store logical branching, merge, historical replay into an existing target, or a new cross-crate import dependency. An atomic single-visible target publication, or another explicitly approved private-staging provider protocol with the same visibility guarantee, must be separately designed and proven. For arbitrarily large data, use budgeted streaming and private staged work; never impose a semantic count cap or silently publish a partial target. Resource and compatibility refusals preserve exact provenance and original operation resolution.
+
+### Verification and unresolved gates
+
+The following requirements are design-only and acceptance tests are NotRun for actual writable providers.
+
+| Test ID | Required observation |
+|---|---|
+| TEST-2D0056164B90146D16DB-R251-01 | Independent actual multi-process source writer held through delayed write, flush, namespace and unresolved outcome; freeze blocks further admission, NoWriter refuses until all effects settle and exclusion verified; stale original handle cannot effect I/O after assignment. |
+| TEST-2D0056164B90146D16DB-R251-02 | Actual persistent authority process interruptions, CAS lost reply and competing transfer across source/target, complete predecessor mismatch including same-generation different record; resolve original, never both writers; independently observed rollback/authority-root replacement refuses. |
+| TEST-2D0056164B90146D16DB-R251-03 | Exact fresh source cut/tail and selected target successor verification; original sealed coverage, allocations and current scope mismatches refuse; same-store receipts persist unchanged and no source replay. |
+| TEST-2D0056164B90146D16DB-R251-04 | New store with independently issued fresh identity and exact target mapping; duplicate/collapsed IDs, incorrect per-parent field, wrong epoch/key/nullability, missing references/unsupported types, source receipt and source grant injection refused. |
+| TEST-2D0056164B90146D16DB-R251-05 | Actual interruption during typed target staging/publication, exact budget shortage, policy/retention/residency change and lost terminal reply; private incomplete target not openable, original source unaffected, target-specific terminal outcome resolved rather than source replay. |
+
+R251-01 maps to 01/02/03; R251-02 maps to 04/05. Existing R154/R160/R162/R250 restrictions and their test mappings remain separate. Local structural transition validators, inert typed catalog mapping and read-only archive inspection can be implemented and independently tested without granting writable admission. Actual external provider qualification, immutable archive retention authority, independently issued target identity/atomic import protocol and production runtime remain separate gates. Do not activate current mode-3 writer or issue new dependency without exact approved qualification.
+
+## Revision 252 — selected local record/journal and mediated effects
+
+The R251 independent provider interface now has scoped native implementation prerequisites. The exact local inert Registry record/intent encodings are SDBRLR01 and SDBRLI01; they are selected test/implementation-candidate wire formats, not a production persistence format. The canonical codec checks all phase-specific fields, lengths, complete predecessor and successor, generation and arithmetic, full cut and operation identity. Its completed transition candidate is inert: raw record bytes or a canonical roundtrip cannot prove authorization, durable freshness, exclusion or physical effects. StorageAPI/Core/Registry and Platform/Native selectors forward only already-existing dependency edges and remain default-off.
+
+Platform owns a third-root local journal fixture physically disjoint from the captured actual database endpoints, using the original independent root/anchor identity and actual process-shared lock spanning each observed record and effected append. Record publication is conditional and no-overwrite, with exact full predecessor and independently reread new bytes, monotonic generation checks and provider-owned synchronization. Local retained identity and exact chain checks characterize replacement, incomplete/torn and uncertain states. In the selected process interruption experiments, the trusted surviving parent retains original exact root/anchor/initial-record evidence and independently expected current full record; a child restarts only against the captured original custody, not arbitrary adoption of an existing path. This supplies concrete local mechanics evidence; it is not an independently qualified rollback-resistant authority store or arbitrary hostile process/media exclusion.
+
+**REQ-2D0056164B90146D16DB-R252-01.** A selected mediated Native writer effect MUST bind exact decoded original record, generation, assigned source endpoint scope and actual independent journal guard through physical dispatch and barriers. Refuse wrong destination, stale/substituted record, unqualified phase and actual source or journal mutation before dispatch. If a physical operation may already have occurred, a subsequent failed check is unresolved, not a known refusal, rollback or terminal receipt. A completed physical barrier is not database publication; actual durable target-assigned writer admission, independently verified successor layout, external exclusion and historical receipt continuity remain unqualified. Ordinary D1C paths do not inherit this selected fixture's local mechanism as global prohibition or proof of exclusion.
+
+New-store import now includes exact checked selected detached source inventory and an independently created fresh private target genesis and actual target-owned descriptor allocation through the existing owner APIs. A successful private create terminal does not justify an ordinary target row write when Core reports DecidedUnpublished. Mapping validates the exact source inventory against the separately observed target descriptor/cut/epoch and fresh target operation scope. Typed target row/key preparation is not submitted as an ordinary row if the gate is fenced, and original source receipt or grant is never reused. Actual full row import and target atomic publication remain held; do not convert the known unpublished disposition into Completed merely to continue.
+
+### Proposed follow-up acceptance, not production qualification
+
+**TEST-2D0056164B90146D16DB-R252-01 (scoped local evidence separately; production NotRun).** Actual source-assigned fixture retains independent journal guard through typed Native WAL append/barrier and exact prefix verification; other root and altered journal preflight fail without new bytes. Interruption or alteration after actual submit but before barrier yields uncertain operation without ordinary receipt, exact originally submitted prefix preserved. Actual external restart/anti-rollback, stale oldwriter outside the controlled port, target-assigned ordinary admission and all production provider checks remain NotRun.
+
+**TEST-2D0056164B90146D16DB-R252-02 (scoped local evidence separately; production NotRun).** The detached source live rows and descriptors must match full exact selected replay. Fresh target genesis independently owns actual new identifier, catalog allocation, row preparation scope and original target operation. A fenced ordinary row continuation must leave the target WAL unchanged beyond its exact earlier private terminal, and an independently reopened target must not report imported row or source-scoped receipt. Full independently authorized logical import/atomic visibility remains NotRun.
+
+R252-01 maps to the first local control and existing R251-01 remains controlling for future actual independent authority. R251-02 maps to the second control only as a selected prerequisite. No implementation or production maturity promotion is inferred from local scope.

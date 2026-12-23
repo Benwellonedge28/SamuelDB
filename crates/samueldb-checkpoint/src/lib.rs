@@ -16,8 +16,8 @@ pub use checkpoint::{
 };
 #[cfg(feature = "d1c-id1")]
 pub use coordinator::{
-    prepare_checkpoint, prepare_mixed_checkpoint, CoherentCut, CutObservation,
-    MaterializedCutProof, ObjectBytes, ObservedMaterialization, PreparedCheckpoint,
+    prepare_checkpoint, prepare_mixed_checkpoint, verify_selected_archive_readonly, CoherentCut,
+    CutObservation, MaterializedCutProof, ObjectBytes, ObservedMaterialization, PreparedCheckpoint,
     PublicationDisposition, PublicationObservation,
 };
 #[cfg(feature = "d1c-id1")]

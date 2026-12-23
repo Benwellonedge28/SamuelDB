@@ -1919,7 +1919,19 @@ mod historical_policy_fixture {
                     object: policy.object,
                     first: policy.first,
                     last: policy.last,
-                    rights: HistoricalFixtureRights(policy.rights.0),
+                    rights: {
+                        let mut rights = HistoricalFixtureRights::empty();
+                        for (bit, right) in [
+                            (1, HistoricalFixtureRight::Source),
+                            (2, HistoricalFixtureRight::KeyUse),
+                            (4, HistoricalFixtureRight::Presence),
+                        ] {
+                            if policy.rights.0 & bit != 0 {
+                                rights = rights.with(right);
+                            }
+                        }
+                        rights
+                    },
                     fields: policy.fields,
                 },
                 r.cut,
@@ -2158,36 +2170,13 @@ mod historical_policy_fixture {
     }
 }
 
-// These fixture policy values are inert; they confer no current permission.
+// Legacy fixture names intentionally alias the single inert historical point
+// rights vocabulary. They do not admit ordinary runtime history authority.
 #[cfg(feature = "historical-point-policy-fixture")]
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub enum HistoricalFixtureRight {
-    Source,
-    KeyUse,
-    Presence,
-}
-#[cfg(feature = "historical-point-policy-fixture")]
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub struct HistoricalFixtureRights(u8);
-#[cfg(feature = "historical-point-policy-fixture")]
-impl HistoricalFixtureRights {
-    const fn bit(r: HistoricalFixtureRight) -> u8 {
-        match r {
-            HistoricalFixtureRight::Source => 1,
-            HistoricalFixtureRight::KeyUse => 2,
-            HistoricalFixtureRight::Presence => 4,
-        }
-    }
-    pub const fn empty() -> Self {
-        Self(0)
-    }
-    pub const fn with(self, r: HistoricalFixtureRight) -> Self {
-        Self(self.0 | Self::bit(r))
-    }
-    fn complete(self) -> bool {
-        self.0 == 7
-    }
-}
+pub use crate::permission::{
+    HistoricalPointRight as HistoricalFixtureRight,
+    HistoricalPointRights as HistoricalFixtureRights,
+};
 #[cfg(feature = "historical-point-policy-fixture")]
 #[derive(Clone, Copy)]
 pub struct HistoricalFixturePolicy<'s> {
@@ -2254,6 +2243,34 @@ fn check_fixture_point_policy(
     Ok(())
 }
 
+/// Independent expected exact B1 checkpoint scope for the separately
+/// selected diagnostic policy owner. Labels are not physical proof.
+#[cfg(feature = "historical-point-policy-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct HistoricalB1FixtureSourcePolicy {
+    pub store: [u8; 16],
+    pub footer: [u8; 32],
+    pub commit: u64,
+    pub catalog_epoch: u64,
+}
+
+#[cfg(feature = "historical-point-policy-fixture")]
+impl HistoricalB1FixtureSourcePolicy {
+    fn matches(self, point: &samueldb_core::HistoryFixturePoint<'_>) -> bool {
+        self.store != [0; 16]
+            && self.footer != [0; 32]
+            && self.commit > 0
+            && self.catalog_epoch > 0
+            && self.catalog_epoch <= self.commit
+            && self.store == point.store
+            && self.footer == point.source_digest
+            && self.commit == point.commit
+            && self.catalog_epoch == point.catalog_epoch
+            && point.extent_digest == [0; 32]
+            && point.base_frontier == point.commit
+    }
+}
+
 /// Diagnostic historical policy authority only. It consumes the exact original
 /// Core fixture policy slot; it never qualifies an actual history provider,
 /// live policy, current Core Ready history operation or ordinary result.
@@ -2268,7 +2285,10 @@ pub struct HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a, 's> {
     principal: &'o crate::DurablePrincipal<'h, 'a, 's>,
     slot: samueldb_core::HistoryFixturePolicySlot<'r, 'p, 'a>,
     policy: HistoricalFixturePolicy<'o>,
+    b1_scope: Option<HistoricalB1FixtureSourcePolicy>,
     issued: std::sync::OnceLock<samueldb_resource::AttemptLineage<'a>>,
+    projection: std::sync::OnceLock<samueldb_resource::BufferCustody<'a>>,
+    projection_final_checked: core::sync::atomic::AtomicBool,
 }
 #[cfg(feature = "historical-point-policy-fixture")]
 impl<'o, 'r, 'p, 'h, 'a, 's> HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a, 's> {
@@ -2277,6 +2297,39 @@ impl<'o, 'r, 'p, 'h, 'a, 's> HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a,
         slot: samueldb_core::HistoryFixturePolicySlot<'r, 'p, 'a>,
         policy: HistoricalFixturePolicy<'o>,
     ) -> Result<Self> {
+        Self::bind_selected(principal, slot, policy, None)
+    }
+
+    /// Detached B1 checkpoint requires distinct explicit selected policy
+    /// configuration and independent exact expected source coordinates.
+    /// Ordinary H1 authority cannot be reused across this boundary.
+    pub fn bind_b1(
+        principal: &'o crate::DurablePrincipal<'h, 'a, 's>,
+        slot: samueldb_core::HistoryFixturePolicySlot<'r, 'p, 'a>,
+        source: HistoricalB1FixtureSourcePolicy,
+        policy: HistoricalFixturePolicy<'o>,
+    ) -> Result<Self> {
+        Self::bind_selected(principal, slot, policy, Some(source))
+    }
+
+    fn bind_selected(
+        principal: &'o crate::DurablePrincipal<'h, 'a, 's>,
+        slot: samueldb_core::HistoryFixturePolicySlot<'r, 'p, 'a>,
+        policy: HistoricalFixturePolicy<'o>,
+        b1_scope: Option<HistoricalB1FixtureSourcePolicy>,
+    ) -> Result<Self> {
+        use samueldb_core::HistoryFixturePointKind;
+        let scope_matches = match (slot.point_kind(), b1_scope) {
+            (HistoryFixturePointKind::B1, Some(expected)) => expected.matches(slot.point()),
+            (HistoryFixturePointKind::H1, None) => {
+                slot.point().extent_digest != [0; 32]
+                    && slot.point().base_frontier < slot.point().commit
+            }
+            _ => false,
+        };
+        if !scope_matches {
+            return Err(denied());
+        }
         principal.check_historical_fixture_identity(slot.identity(), slot.scope())?;
         slot.validate_current()?;
         principal.historical_fixture_owner_current()?;
@@ -2288,7 +2341,10 @@ impl<'o, 'r, 'p, 'h, 'a, 's> HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a,
             principal,
             slot,
             policy,
+            b1_scope,
             issued: std::sync::OnceLock::new(),
+            projection: std::sync::OnceLock::new(),
+            projection_final_checked: core::sync::atomic::AtomicBool::new(false),
         })
     }
 
@@ -2332,11 +2388,13 @@ impl<'o, 'r, 'p, 'h, 'a, 's> HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a,
         prepared: &samueldb_core::HistoryFixturePrepared<'_, 'p, 'a>,
         g: &mut RequestGrant<'a>,
     ) -> Result<()> {
-        if !self
-            .issued
-            .get()
-            .is_some_and(|lineage| lineage.matches_grant(g))
-        {
+        if !self.issued.get().is_some_and(|lineage| {
+            if self.projection.get().is_some() {
+                lineage.matches_root_grant(g)
+            } else {
+                lineage.matches_grant(g)
+            }
+        }) {
             return Err(denied());
         }
         // A moved, foreign prepared candidate cannot cause invalidation
@@ -2346,7 +2404,85 @@ impl<'o, 'r, 'p, 'h, 'a, 's> HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a,
         // mutate the slot. Unfunded or fenced grants cannot mirror revocation.
         g.consume_work(1)?;
         self.check_original_slot(true)?;
-        self.slot.recheck_prepared(prepared, g)
+        self.slot.recheck_prepared(prepared, g)?;
+        if self.projection.get().is_some() {
+            self.projection_final_checked
+                .store(true, core::sync::atomic::Ordering::Release);
+        }
+        Ok(())
+    }
+
+    /// Bind one privately produced selected projection backing to the
+    /// already-issued original point and exact attempt-root grant. The
+    /// semantic owner validates field IDs, values, and presence/tombstone
+    /// shape; this owner observes only the length and opaque charge identity.
+    /// An empty vector is a possible private absence shape, never a proof
+    /// that the point is absent. No storage type or content is interpreted.
+    pub fn bind_projection_buffer<T>(
+        &self,
+        buffer: &samueldb_resource::ChargedBuffer<'a, Vec<T>>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        let lineage = self.issued.get().ok_or_else(denied)?;
+        let len = buffer.as_slice().len();
+        if !lineage.matches_root_grant(g)
+            || !lineage.matches_buffer(buffer)
+            || (len != 0 && len != self.slot.point().projection.len())
+            || self.projection.get().is_some()
+        {
+            return Err(denied());
+        }
+        self.slot.validate_current()?;
+        g.consume_work(1)?;
+        self.check_original_slot(true)?;
+        self.projection
+            .set(buffer.custody())
+            .map_err(|_| denied())?;
+        self.slot.validate_current()
+    }
+
+    /// Exact selected fixture policy slot, after original projection binding
+    /// and an actual complete prepared-current-owner check. No result or
+    /// ordinary history authority follows from this inert gate provenance.
+    pub fn projection_slot(&self) -> Result<&samueldb_core::HistoryFixturePolicySlot<'r, 'p, 'a>> {
+        if self.projection.get().is_none()
+            || !self
+                .projection_final_checked
+                .load(core::sync::atomic::Ordering::Acquire)
+        {
+            return Err(denied());
+        }
+        // The original provenance remains usable for known terminal refusal
+        // if revocation won after final current check. Core alone determines
+        // the terminal disposition; this accessor does not re-authorize it.
+        Ok(&self.slot)
+    }
+
+    /// Consume the true selected point terminal and verify the exact
+    /// previously bound answer backing. Security returns no values. The
+    /// trusted static host must separately prove actual postterminal source
+    /// release and registration settlement before observing its own result.
+    pub fn accept_projection_terminal<T>(
+        &self,
+        terminal: samueldb_core::HistoryFixturePointTerminal<'_, 'r, 'p, 'a>,
+        buffer: &samueldb_resource::ChargedBuffer<'a, Vec<T>>,
+    ) -> Result<()> {
+        let lineage = self.issued.get().ok_or_else(denied)?;
+        let len = buffer.as_slice().len();
+        if !self
+            .projection_final_checked
+            .load(core::sync::atomic::Ordering::Acquire)
+            || !terminal.matches(&self.slot)
+            || !lineage.matches_buffer(buffer)
+            || !self
+                .projection
+                .get()
+                .is_some_and(|custody| custody.matches(buffer))
+            || (len != 0 && len != self.slot.point().projection.len())
+        {
+            return Err(denied());
+        }
+        Ok(())
     }
 
     /// Independent complete history-source, key-use, presence and ordered
@@ -2362,7 +2498,15 @@ impl<'o, 'r, 'p, 'h, 'a, 's> HistoricalPointFixtureAuthority<'o, 'r, 'p, 'h, 'a,
             return Err(denied());
         }
         let p = attempt.point();
-        if p.base_frontier >= p.commit {
+        use samueldb_core::HistoryFixturePointKind;
+        let scope_matches = match (attempt.point_kind(), self.b1_scope) {
+            (HistoryFixturePointKind::B1, Some(expected)) => expected.matches(p),
+            (HistoryFixturePointKind::H1, None) => {
+                p.extent_digest != [0; 32] && p.base_frontier < p.commit
+            }
+            _ => false,
+        };
+        if !scope_matches {
             return Err(denied());
         }
         check_fixture_point_policy(self.policy, p.commit, p.object, p.key, p.projection, g)?;
@@ -2429,6 +2573,12 @@ impl<'a> HistoricalPointFixturePermit<'_, '_, '_, '_, '_, 'a, '_> {
         later: &samueldb_core::HistoryFixtureAttempt<'_, '_, 'a>,
         later_grant: &mut RequestGrant<'a>,
     ) -> Result<()> {
+        use samueldb_core::HistoryFixturePointKind;
+        if earlier.point_kind() != HistoryFixturePointKind::H1
+            || later.point_kind() != HistoryFixturePointKind::H1
+        {
+            return Err(denied());
+        }
         self.revalidate(earlier, earlier_grant)?;
         later_permission.revalidate(later, later_grant)?;
         // Same actual current Security owner, not equal principal labels or
@@ -2468,5 +2618,234 @@ impl<'a> HistoricalPointFixturePermit<'_, '_, '_, '_, '_, 'a, '_> {
         }
         self.revalidate(earlier, earlier_grant)?;
         later_permission.revalidate(later, later_grant)
+    }
+}
+
+/// A derived fixture comparison right is not an ordinary point right.
+#[cfg(feature = "historical-point-policy-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum HistoricalComparisonFixtureRight {
+    Equality,
+}
+
+/// Inert reviewed policy facts; empty is explicitly denied.
+#[cfg(feature = "historical-point-policy-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct HistoricalComparisonFixtureRights(u8);
+#[cfg(feature = "historical-point-policy-fixture")]
+impl HistoricalComparisonFixtureRights {
+    pub const fn empty() -> Self {
+        Self(0)
+    }
+    pub const fn with(self, right: HistoricalComparisonFixtureRight) -> Self {
+        match right {
+            HistoricalComparisonFixtureRight::Equality => Self(self.0 | 1),
+        }
+    }
+}
+
+/// Exact ordered pair scope. These values confer no positive authority on
+/// their own; the static selected fixture requires original current permits.
+#[cfg(feature = "historical-point-policy-fixture")]
+#[derive(Clone, Copy)]
+pub struct HistoricalComparisonFixturePolicy<'s> {
+    pub object: [u8; 16],
+    pub source_digest: [u8; 32],
+    pub extent_digest: [u8; 32],
+    pub base_frontier: u64,
+    pub earlier_commit: u64,
+    pub later_commit: u64,
+    pub key: &'s [u8],
+    pub fields: &'s [[u8; 16]],
+    pub rights: HistoricalComparisonFixtureRights,
+}
+
+/// Selected static fixture permission for exactly one equality-only answer
+/// backing, not for ordinary history access or production data disclosure.
+/// The actual trusted host separately owns semantic comparison and both
+/// exact postterminal source drains. This owner only checks entitlement,
+/// original scope, charged custody and a genuine paired terminal marker.
+/// ```compile_fail
+/// use samueldb_security::HistoricalComparisonFixturePermission;
+/// fn duplicate(p: HistoricalComparisonFixturePermission<'_, '_, '_, '_, '_>) {
+///     let _ = p.clone();
+/// }
+/// ```
+#[cfg(feature = "historical-point-policy-fixture")]
+#[must_use]
+pub struct HistoricalComparisonFixturePermission<'o, 'p, 'h, 'a, 's> {
+    principal: &'o crate::DurablePrincipal<'h, 'a, 's>,
+    slot: samueldb_core::HistoryFixtureComparisonSlot<'p, 'a>,
+    left: samueldb_resource::AttemptLineage<'a>,
+    right: samueldb_resource::AttemptLineage<'a>,
+    answer: std::sync::OnceLock<samueldb_resource::BufferCustody<'a>>,
+    final_checked: core::sync::atomic::AtomicBool,
+}
+#[cfg(feature = "historical-point-policy-fixture")]
+impl<'o, 'p, 'h, 'a, 's> HistoricalComparisonFixturePermission<'o, 'p, 'h, 'a, 's> {
+    /// A separately scoped equality right is required before either source
+    /// observation. Both original point rights remain independently required.
+    /// Failure consumes the original moved comparison slot, not its paired
+    /// cleanup obligations. No alternate permission can reuse that slot.
+    #[allow(clippy::too_many_arguments)] // two exact original roles and separate policy
+    pub fn authorize(
+        slot: samueldb_core::HistoryFixtureComparisonSlot<'p, 'a>,
+        policy: HistoricalComparisonFixturePolicy<'_>,
+        earlier_permission: &HistoricalPointFixturePermit<'_, 'o, '_, '_, 'h, 'a, 's>,
+        earlier: &samueldb_core::HistoryFixtureAttempt<'_, '_, 'a>,
+        lg: &mut RequestGrant<'a>,
+        later_permission: &HistoricalPointFixturePermit<'_, '_, '_, '_, '_, 'a, '_>,
+        later: &samueldb_core::HistoryFixtureAttempt<'_, '_, 'a>,
+        rg: &mut RequestGrant<'a>,
+    ) -> Result<Self> {
+        let left = earlier.lineage();
+        let right = later.lineage();
+        if !left.matches_root_grant(lg)
+            || !right.matches_root_grant(rg)
+            || !slot.matches_attempts(earlier, later)
+            || policy.rights
+                != HistoricalComparisonFixtureRights::empty()
+                    .with(HistoricalComparisonFixtureRight::Equality)
+        {
+            return Err(denied());
+        }
+        slot.validate_current()?;
+        earlier_permission.check_comparison_pair(earlier, lg, later_permission, later, rg)?;
+        let e = earlier.point();
+        let l = later.point();
+        // The compare-specific policy's complete key and field-list extent
+        // is checked and charged independently of the underlying point facts.
+        let extent = units(policy.fields.len())?
+            .checked_mul(16)
+            .and_then(|n| n.checked_add(units(policy.key.len()).ok()?))
+            .ok_or_else(denied)?;
+        for g in [&mut *lg, &mut *rg] {
+            g.check_input_bytes(extent)?;
+            g.consume_work(extent)?;
+        }
+        if policy.object != e.object
+            || policy.source_digest != e.source_digest
+            || policy.extent_digest != e.extent_digest
+            || policy.base_frontier != e.base_frontier
+            || policy.earlier_commit != e.commit
+            || policy.later_commit != l.commit
+            || policy.key != e.key
+            || policy.fields != e.projection
+        {
+            return Err(denied());
+        }
+        earlier_permission.revalidate(earlier, lg)?;
+        later_permission.revalidate(later, rg)?;
+        slot.validate_current()?;
+        Ok(Self {
+            principal: earlier_permission.authority.principal,
+            slot,
+            left,
+            right,
+            answer: std::sync::OnceLock::new(),
+            final_checked: core::sync::atomic::AtomicBool::new(false),
+        })
+    }
+
+    /// Inert exact fixture gate provenance; never sufficient for disclosure.
+    pub fn slot(&self) -> &samueldb_core::HistoryFixtureComparisonSlot<'p, 'a> {
+        &self.slot
+    }
+
+    /// Bind the private semantic owner's exact retained answer backing after
+    /// calculation, before joint terminal. Only its shape and resource
+    /// identity are inspected, never its Boolean value. Same-lineage sibling
+    /// grants or alternate backing cannot substitute for the original roots.
+    pub fn bind_answer_buffer(
+        &self,
+        buffer: &samueldb_resource::ChargedBuffer<'a, Vec<bool>>,
+        lg: &mut RequestGrant<'a>,
+        rg: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if !self.left.matches_root_grant(lg)
+            || !self.right.matches_root_grant(rg)
+            || !self.left.matches_buffer(buffer)
+            || buffer.as_slice().len() != 1
+            || self.answer.get().is_some()
+        {
+            return Err(denied());
+        }
+        self.slot.validate_current()?;
+        lg.consume_work(1)?;
+        rg.consume_work(1)?;
+        if let Err(error) = self.principal.historical_fixture_owner_current() {
+            self.slot.revoke()?;
+            return Err(error);
+        }
+        self.slot.validate_current()?;
+        // Only one exact retained answer identity; losing concurrent checks
+        // never return a second authorization for a sibling allocation.
+        self.answer.set(buffer.custody()).map_err(|_| denied())?;
+        self.slot.validate_current()
+    }
+
+    /// Original two owner checks after attempts have moved into Prepared.
+    /// Ordinary owner revocation observed at this exact funded check is
+    /// mirrored by that owner into its own shared fixture slot. This is not
+    /// an atomic co-revocation of the ordinary production policy.
+    #[allow(clippy::too_many_arguments)] // each side retains its own exact role
+    pub fn recheck_current_owners(
+        &self,
+        earlier_authority: &HistoricalPointFixtureAuthority<'_, '_, '_, '_, 'a, '_>,
+        earlier: &samueldb_core::HistoryFixturePrepared<'_, '_, 'a>,
+        lg: &mut RequestGrant<'a>,
+        later_authority: &HistoricalPointFixtureAuthority<'_, '_, '_, '_, 'a, '_>,
+        later: &samueldb_core::HistoryFixturePrepared<'_, '_, 'a>,
+        rg: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if self.answer.get().is_none()
+            || !self.left.matches_root_grant(lg)
+            || !self.right.matches_root_grant(rg)
+            || !core::ptr::eq(self.principal, earlier_authority.principal)
+            || !core::ptr::eq(self.principal, later_authority.principal)
+        {
+            return Err(denied());
+        }
+        self.slot.recheck_prepared_pair(earlier, later, lg, rg)?;
+        earlier_authority.recheck_current_owner(earlier, lg)?;
+        later_authority.recheck_current_owner(later, rg)?;
+        self.slot.recheck_prepared_pair(earlier, later, lg, rg)?;
+        // Only an actually observed complete prepared-pair current-owner
+        // check authorizes subsequent matching terminal provenance.
+        self.final_checked
+            .store(true, core::sync::atomic::Ordering::Release);
+        Ok(())
+    }
+
+    /// Revoke only the original derived fixture slot under the shared pair
+    /// gate. If the actual terminal won first, its marker remains decisive.
+    pub fn revoke(&self) -> Result<()> {
+        self.slot.revoke()
+    }
+
+    /// Consumes the genuine paired terminal marker and checks the exact
+    /// pre-bound retained backing. A same-lineage sibling cannot substitute.
+    /// This returns no value or buffer and says nothing about independently
+    /// owed source/registration drains. The trusted host MUST verify both of
+    /// those before observing its own Boolean result.
+    pub fn accept_terminal(
+        &self,
+        terminal: samueldb_core::HistoryFixtureComparisonTerminal<'_, 'p, 'a>,
+        buffer: &samueldb_resource::ChargedBuffer<'a, Vec<bool>>,
+    ) -> Result<()> {
+        if !self
+            .final_checked
+            .load(core::sync::atomic::Ordering::Acquire)
+            || !terminal.matches(&self.slot)
+            || !self.left.matches_buffer(buffer)
+            || !self
+                .answer
+                .get()
+                .is_some_and(|custody| custody.matches(buffer))
+            || buffer.as_slice().len() != 1
+        {
+            return Err(denied());
+        }
+        Ok(())
     }
 }
