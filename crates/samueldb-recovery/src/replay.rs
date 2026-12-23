@@ -1196,6 +1196,20 @@ impl<'s, 'b, 'a> ArchiveTypedFixture<'s, 'b, 'a> {
         }
         step(g, c)
     }
+    /// Check the exact retained owner-validated history, not an equal digest
+    /// or a second parsing of identical bytes. This does not confer authority.
+    pub fn check_exact_history(
+        &self,
+        history: &samueldb_wal::SealedHistory<'b, 'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<()> {
+        self.check(g, c)?;
+        if !core::ptr::eq(self.sealed, history) {
+            return Err(denied());
+        }
+        self.check(g, c)
+    }
     pub fn release_checked(self) -> Result<()> {
         self.semantic.release_checked()
     }
@@ -1334,6 +1348,15 @@ impl<'s, 'b, 'a> ArchiveTypedFixture<'s, 'b, 'a> {
 }
 #[cfg(feature = "archive-typed-fixture")]
 impl<'v, 's, 'b, 'a> ArchiveFixtureSelection<'v, 's, 'b, 'a> {
+    /// Bind the selected cut to the very same retained structural history.
+    pub fn check_exact_history(
+        &self,
+        history: &samueldb_wal::SealedHistory<'b, 'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<()> {
+        self.fixture.check_exact_history(history, g, c)
+    }
     pub fn cut(&self) -> ArchiveFixtureCut {
         self.cut
     }

@@ -250,3 +250,7 @@ Rev238 exact explicit default-off archive-id1 over d1c-id1, using already regist
 ### Owner decision — 23 December 2026
 
 The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.
+
+## Rev241 — archive typed genesis fixture selector
+
+The default-off `archive-typed-fixture` selector forwards only existing `archive-id1` and the existing approved Recovery owner edge's `archive-typed-fixture` selector. No added dependency, default feature, direct Encoding/native/provider edge or publishing authority. Independent BKP-CUT-V1 remains mutually exclusive with D1C. The exact fixture selector shall be built and tested independently under the locked graph. This selector does not qualify live backup source enrollment, physical destination restore, retention, temporal authorization, receipt, or protected/encrypted media.

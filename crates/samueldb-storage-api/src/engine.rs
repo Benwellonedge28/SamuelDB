@@ -375,3 +375,553 @@ pub fn reconcile_stage<'p, 'a, P: DurableStorePort<'a>>(
         .is_ok();
     crate::PhysicalStage::check(binding, facts, grant, current)
 }
+
+/// Inert fixture labels, not an authenticated source, source lease or authority.
+#[cfg(feature = "history-point-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct HistoricalFixtureBinding {
+    pub store: [u8; 16],
+    pub source_digest: [u8; 32],
+    pub extent_digest: [u8; 32],
+    pub base_frontier: u64,
+    pub commit: u64,
+    pub catalog_epoch: u64,
+}
+#[cfg(feature = "history-point-fixture")]
+pub struct HistoryDescriptorInput<'b> {
+    pub binding: HistoricalFixtureBinding,
+    pub object: [u8; 16],
+    pub created_at: u64,
+    pub bytes: &'b [u8],
+}
+#[cfg(feature = "history-point-fixture")]
+pub enum HistoryReportedPoint<'b> {
+    Absent,
+    Tombstone { position: u64 },
+    Live { position: u64, row: &'b [u8] },
+    Unavailable,
+}
+#[cfg(feature = "history-point-fixture")]
+pub struct HistoryPointInput<'b> {
+    pub binding: HistoricalFixtureBinding,
+    pub object: [u8; 16],
+    pub descriptor_created_at: u64,
+    pub descriptor_bytes: &'b [u8],
+    pub key: &'b [u8],
+    pub point: HistoryReportedPoint<'b>,
+}
+
+/// Checked borrowed relation descriptor, not catalog/policy authority.
+#[cfg(feature = "history-point-fixture")]
+pub struct HistoryDescriptorFixture<'b> {
+    binding: HistoricalFixtureBinding,
+    object: [u8; 16],
+    created_at: u64,
+    bytes: &'b [u8],
+    descriptor: crate::D1cDescriptorView<'b>,
+}
+#[cfg(feature = "history-point-fixture")]
+impl<'b> HistoryDescriptorFixture<'b> {
+    pub fn descriptor(&self) -> &crate::D1cDescriptorView<'b> {
+        &self.descriptor
+    }
+    pub fn object(&self) -> [u8; 16] {
+        self.object
+    }
+    pub fn binding(&self) -> HistoricalFixtureBinding {
+        self.binding
+    }
+    pub fn created_at(&self) -> u64 {
+        self.created_at
+    }
+    pub fn bytes(&self) -> &[u8] {
+        self.bytes
+    }
+}
+/// One-shot borrowed diagnostic fixture. It does not invoke an owner provider,
+/// qualify an observed source or establish permission.
+///
+/// ```compile_fail
+/// let fabricated: samueldb_storage_api::HistoricalReadFixture<'static,'static> =
+///     samueldb_storage_api::HistoricalReadFixture { descriptor: todo!(), key: todo!(), lineage: todo!() };
+/// ```
+#[cfg(feature = "history-point-fixture")]
+pub struct HistoricalReadFixture<'b, 'a> {
+    descriptor: HistoryDescriptorFixture<'b>,
+    key: &'b [u8],
+    lineage: samueldb_resource::AttemptLineage<'a>,
+}
+#[cfg(feature = "history-point-fixture")]
+fn history_fixture_check<'a>(
+    lineage: samueldb_resource::AttemptLineage<'a>,
+    g: &mut samueldb_resource::RequestGrant<'a>,
+    c: &std::sync::atomic::AtomicBool,
+) -> crate::Result<()> {
+    if !lineage.matches_grant(g) {
+        return Err(crate::error::denied());
+    }
+    if c.load(std::sync::atomic::Ordering::Acquire) {
+        return Err(samueldb_error::G1vError::refusal(
+            samueldb_error::ErrorCode::Cancelled,
+            samueldb_error::OperationPhase::Validation,
+        ));
+    }
+    g.consume_work(1)
+}
+#[cfg(feature = "history-point-fixture")]
+fn compare_history_fixture_bytes<'a>(
+    expected: &[u8],
+    observed: &[u8],
+    lineage: samueldb_resource::AttemptLineage<'a>,
+    g: &mut samueldb_resource::RequestGrant<'a>,
+    c: &std::sync::atomic::AtomicBool,
+) -> crate::Result<()> {
+    history_fixture_check(lineage, g, c)?;
+    let size = u64::try_from(expected.len())
+        .ok()
+        .and_then(|a| {
+            u64::try_from(observed.len())
+                .ok()
+                .and_then(|b| a.checked_add(b))
+        })
+        .ok_or_else(crate::error::exhausted)?;
+    g.check_input_bytes(size)?;
+    g.consume_work(size)?;
+    if expected.len() != observed.len() {
+        return Err(crate::error::denied());
+    }
+    for (a, b) in expected.chunks(64).zip(observed.chunks(64)) {
+        history_fixture_check(lineage, g, c)?;
+        if a != b {
+            return Err(crate::error::denied());
+        }
+    }
+    history_fixture_check(lineage, g, c)
+}
+#[cfg(feature = "history-point-fixture")]
+impl<'b, 'a> HistoricalReadFixture<'b, 'a> {
+    pub fn begin(
+        expected: HistoricalFixtureBinding,
+        object: [u8; 16],
+        key: &'b [u8],
+        observed: HistoryDescriptorInput<'b>,
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &std::sync::atomic::AtomicBool,
+    ) -> crate::Result<Self> {
+        history_fixture_check(lineage, g, c)?;
+        if expected != observed.binding || object != observed.object {
+            return Err(crate::error::denied());
+        }
+        if expected.store == [0; 16]
+            || expected.commit <= expected.base_frontier
+            || expected.catalog_epoch == 0
+            || u128::from_be_bytes(object) < 2
+            || observed.created_at == 0
+            || observed.created_at > expected.commit
+        {
+            return Err(crate::error::invalid());
+        }
+        let size = u64::try_from(observed.bytes.len())
+            .ok()
+            .and_then(|a| u64::try_from(key.len()).ok().and_then(|b| a.checked_add(b)))
+            .ok_or_else(crate::error::exhausted)?;
+        g.check_input_bytes(size)?;
+        let descriptor = crate::decode_d1c_descriptor(observed.bytes, g, c)?;
+        if descriptor.epoch() > expected.catalog_epoch
+            || descriptor.epoch() > observed.created_at
+            || !matches!(descriptor.shape(), crate::D1cDecodedShape::Relation { .. })
+        {
+            return Err(crate::error::invalid());
+        }
+        crate::validate_d1c_key(&descriptor, key, g, c)?;
+        history_fixture_check(lineage, g, c)?;
+        Ok(Self {
+            descriptor: HistoryDescriptorFixture {
+                binding: expected,
+                object,
+                created_at: observed.created_at,
+                bytes: observed.bytes,
+                descriptor,
+            },
+            key,
+            lineage,
+        })
+    }
+    pub fn descriptor(&self) -> &HistoryDescriptorFixture<'b> {
+        &self.descriptor
+    }
+    pub fn observe(
+        self,
+        observed: HistoryPointInput<'b>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &std::sync::atomic::AtomicBool,
+    ) -> crate::Result<HistoricalPointFactFixture<'b, 'a>> {
+        history_fixture_check(self.lineage, g, c)?;
+        if observed.binding != self.descriptor.binding
+            || observed.object != self.descriptor.object
+            || observed.descriptor_created_at != self.descriptor.created_at
+        {
+            return Err(crate::error::denied());
+        }
+        let row_len = match &observed.point {
+            HistoryReportedPoint::Live { row, .. } => row.len(),
+            _ => 0,
+        };
+        let total = [observed.descriptor_bytes.len(), observed.key.len(), row_len]
+            .into_iter()
+            .try_fold(0u64, |sum, len| sum.checked_add(u64::try_from(len).ok()?))
+            .ok_or_else(crate::error::exhausted)?;
+        g.check_input_bytes(total)?;
+        compare_history_fixture_bytes(
+            self.descriptor.bytes,
+            observed.descriptor_bytes,
+            self.lineage,
+            g,
+            c,
+        )?;
+        compare_history_fixture_bytes(self.key, observed.key, self.lineage, g, c)?;
+        let check_position = |position| {
+            if position <= self.descriptor.created_at || position > self.descriptor.binding.commit {
+                Err(crate::error::invalid())
+            } else {
+                Ok(())
+            }
+        };
+        let kind = match observed.point {
+            HistoryReportedPoint::Absent => HistoryPointKind::ReportedAbsent,
+            HistoryReportedPoint::Tombstone { position } => {
+                check_position(position)?;
+                HistoryPointKind::Tombstone { position }
+            }
+            HistoryReportedPoint::Live { position, row } => {
+                check_position(position)?;
+                crate::validate_d1c_record(&self.descriptor.descriptor, self.key, row, g, c)?;
+                HistoryPointKind::Live { position, row }
+            }
+            HistoryReportedPoint::Unavailable => return Err(crate::error::unsupported()),
+        };
+        history_fixture_check(self.lineage, g, c)?;
+        Ok(HistoricalPointFactFixture {
+            original: self,
+            kind,
+        })
+    }
+}
+#[cfg(feature = "history-point-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum HistoryPointKind<'b> {
+    /// Missing according to supplied fixture evidence, never authoritative absence.
+    ReportedAbsent,
+    Tombstone {
+        position: u64,
+    },
+    Live {
+        position: u64,
+        row: &'b [u8],
+    },
+}
+/// Local fixture comparison only. No actual Core, Security, Recovery/provider
+/// proof or known ordinary result.
+///
+/// ```compile_fail
+/// use samueldb_storage_api::HistoricalPointFactFixture;
+/// use samueldb_resource::RequestGrant;
+/// use std::sync::atomic::AtomicBool;
+/// fn stale<'b,'a>(fact: HistoricalPointFactFixture<'b,'a>, g: &mut RequestGrant<'a>, c: &AtomicBool) {
+///     let key = fact.key();
+///     let complete = fact.finish(g, c);
+///     assert!(!key.is_empty());
+/// }
+/// ```
+#[cfg(feature = "history-point-fixture")]
+pub struct HistoricalPointFactFixture<'b, 'a> {
+    original: HistoricalReadFixture<'b, 'a>,
+    kind: HistoryPointKind<'b>,
+}
+#[cfg(feature = "history-point-fixture")]
+impl<'b, 'a> HistoricalPointFactFixture<'b, 'a> {
+    pub fn descriptor(&self) -> &HistoryDescriptorFixture<'b> {
+        self.original.descriptor()
+    }
+    pub fn key(&self) -> &[u8] {
+        self.original.key
+    }
+    pub fn kind(&self) -> HistoryPointKind<'_> {
+        self.kind
+    }
+    /// Check exact original fixture lineage before consumer materialization.
+    pub fn check_original(
+        &self,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &std::sync::atomic::AtomicBool,
+    ) -> crate::Result<()> {
+        history_fixture_check(self.original.lineage, g, c)
+    }
+    /// Consume local typestate after ending directly borrowed fact views.
+    /// Callers already owning original bytes may retain those independently.
+    /// No provider open, source lease or external cleanup is certified.
+    pub fn finish(
+        self,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &std::sync::atomic::AtomicBool,
+    ) -> crate::Result<HistoricalFixtureCompletion<'b, 'a>> {
+        history_fixture_check(self.original.lineage, g, c)?;
+        Ok(HistoricalFixtureCompletion { fact: self })
+    }
+}
+/// Diagnostic completion only, not a HistoryDrainWitness or release witness.
+///
+/// ```compile_fail
+/// let forged = samueldb_storage_api::HistoricalFixtureCompletion { fact: todo!() };
+/// ```
+#[cfg(feature = "history-point-fixture")]
+pub struct HistoricalFixtureCompletion<'b, 'a> {
+    fact: HistoricalPointFactFixture<'b, 'a>,
+}
+#[cfg(feature = "history-point-fixture")]
+impl HistoricalFixtureCompletion<'_, '_> {
+    pub fn binding(&self) -> HistoricalFixtureBinding {
+        self.fact.original.descriptor.binding
+    }
+}
+
+#[cfg(all(test, feature = "history-point-fixture"))]
+mod historical_fixture_tests {
+    use super::*;
+    use samueldb_resource::{Dimension, Estimate, Quantities, RequestGrant, ResourceLedger};
+    use std::sync::atomic::{AtomicBool, Ordering};
+    const KEY: &[u8] = &[3, 8, 1, 0x20, 0, 0, 0, 0, 0, 1];
+    const ROW: &[u8] = &[
+        8, 20, 3, 8, 1, 0x20, 0, 0, 0, 0, 0, 1, 4, 8, 3, 2, 1, 123, 3, 2, 2, 1,
+    ];
+    const OBJECT: [u8; 16] = 2u128.to_be_bytes();
+    const BINDING: HistoricalFixtureBinding = HistoricalFixtureBinding {
+        store: [1; 16],
+        source_digest: [2; 32],
+        extent_digest: [3; 32],
+        base_frontier: 1,
+        commit: 4,
+        catalog_epoch: 1,
+    };
+    fn budget() -> Quantities {
+        Quantities::ZERO
+            .with(Dimension::MemoryBytes, 10000)
+            .with(Dimension::RetainedBytes, 10000)
+            .with(Dimension::InputBytes, 10000)
+            .with(Dimension::OutputBytes, 10000)
+            .with(Dimension::WorkUnits, 100000)
+            .with(Dimension::NestingDepth, 8)
+    }
+    fn descriptor<'a>(
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> samueldb_resource::ChargedBuffer<'a, Vec<u8>> {
+        let fields = [
+            crate::D1cField {
+                id: 1u128.to_be_bytes(),
+                name: "id",
+                type_code: 1,
+                nullable: false,
+            },
+            crate::D1cField {
+                id: 2u128.to_be_bytes(),
+                name: "amount",
+                type_code: 2,
+                nullable: false,
+            },
+        ];
+        crate::encode_d1c_descriptor(
+            1,
+            "items",
+            crate::D1cDescriptorShape::Relation {
+                primary: fields[0].id,
+                fields: &fields,
+            },
+            g,
+            c,
+        )
+        .unwrap()
+    }
+    fn begin<'a, 'b>(
+        descriptor: &'b [u8],
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> crate::Result<HistoricalReadFixture<'b, 'a>> {
+        HistoricalReadFixture::begin(
+            BINDING,
+            OBJECT,
+            KEY,
+            HistoryDescriptorInput {
+                binding: BINDING,
+                object: OBJECT,
+                created_at: 1,
+                bytes: descriptor,
+            },
+            lineage,
+            g,
+            c,
+        )
+    }
+    fn observation<'b>(
+        descriptor: &'b [u8],
+        point: HistoryReportedPoint<'b>,
+    ) -> HistoryPointInput<'b> {
+        HistoryPointInput {
+            binding: BINDING,
+            object: OBJECT,
+            descriptor_created_at: 1,
+            descriptor_bytes: descriptor,
+            key: KEY,
+            point,
+        }
+    }
+    #[test]
+    fn checked_point_and_distinct_reported_absences() {
+        let q = budget();
+        let ledger = ResourceLedger::new(q);
+        let mut parent = ledger.admit(Estimate::known(q)).unwrap();
+        let (mut g, lineage) = parent.split_attempt(q).unwrap();
+        let c = AtomicBool::new(false);
+        let descriptor = descriptor(&mut g, &c);
+        for (reported, expected) in [
+            (
+                HistoryReportedPoint::Live {
+                    position: 3,
+                    row: ROW,
+                },
+                HistoryPointKind::Live {
+                    position: 3,
+                    row: ROW,
+                },
+            ),
+            (
+                HistoryReportedPoint::Tombstone { position: 4 },
+                HistoryPointKind::Tombstone { position: 4 },
+            ),
+            (
+                HistoryReportedPoint::Absent,
+                HistoryPointKind::ReportedAbsent,
+            ),
+        ] {
+            let prepared = begin(descriptor.as_slice(), lineage, &mut g, &c).unwrap();
+            assert_eq!(prepared.descriptor().descriptor().epoch(), 1);
+            assert_eq!(prepared.descriptor().object(), OBJECT);
+            let fact = prepared
+                .observe(observation(descriptor.as_slice(), reported), &mut g, &c)
+                .unwrap();
+            fact.check_original(&mut g, &c).unwrap();
+            assert_eq!(fact.key(), KEY);
+            assert_eq!(fact.kind(), expected);
+            assert_eq!(fact.finish(&mut g, &c).unwrap().binding(), BINDING);
+        }
+        descriptor.release_checked().unwrap();
+        g.release_checked().unwrap();
+        parent.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn wrong_scope_key_version_and_unknown_never_complete() {
+        let q = budget();
+        let ledger = ResourceLedger::new(q);
+        let mut parent = ledger.admit(Estimate::known(q)).unwrap();
+        let (mut g, lineage) = parent.split_attempt(q).unwrap();
+        let c = AtomicBool::new(false);
+        let descriptor = descriptor(&mut g, &c);
+        let bytes = descriptor.as_slice();
+        let mut other = observation(bytes, HistoryReportedPoint::Absent);
+        other.binding.extent_digest = [9; 32];
+        let mut wrong_key = observation(bytes, HistoryReportedPoint::Absent);
+        wrong_key.key = &[3, 2, 1, 7];
+        let mut wrong_creation = observation(bytes, HistoryReportedPoint::Absent);
+        wrong_creation.descriptor_created_at = 2;
+        let mut wrong_desc = observation(bytes, HistoryReportedPoint::Absent);
+        wrong_desc.descriptor_bytes = &[8, 0];
+        let mut malformed = ROW.to_vec();
+        malformed.push(0);
+        let mut mismatch = ROW.to_vec();
+        mismatch[11] = 2;
+        for bad in [
+            other,
+            wrong_key,
+            wrong_creation,
+            wrong_desc,
+            observation(bytes, HistoryReportedPoint::Unavailable),
+            observation(bytes, HistoryReportedPoint::Tombstone { position: 1 }),
+            observation(
+                bytes,
+                HistoryReportedPoint::Live {
+                    position: 5,
+                    row: ROW,
+                },
+            ),
+            observation(
+                bytes,
+                HistoryReportedPoint::Live {
+                    position: 3,
+                    row: &malformed,
+                },
+            ),
+            observation(
+                bytes,
+                HistoryReportedPoint::Live {
+                    position: 3,
+                    row: &mismatch,
+                },
+            ),
+        ] {
+            assert!(begin(bytes, lineage, &mut g, &c)
+                .unwrap()
+                .observe(bad, &mut g, &c)
+                .is_err());
+        }
+        assert!(begin(bytes, lineage, &mut g, &c)
+            .unwrap()
+            .observe(observation(bytes, HistoryReportedPoint::Absent), &mut g, &c)
+            .is_ok());
+        descriptor.release_checked().unwrap();
+        g.release_checked().unwrap();
+        parent.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn same_label_foreign_attempt_and_cancellation_refuse() {
+        let q = budget();
+        let twice = q.checked_add(q).unwrap();
+        let ledger = ResourceLedger::new(twice);
+        let mut parent = ledger.admit(Estimate::known(twice)).unwrap();
+        let (mut g, lineage) = parent.split_attempt(q).unwrap();
+        let (mut other, _) = parent.split_attempt(q).unwrap();
+        let c = AtomicBool::new(false);
+        let descriptor = descriptor(&mut g, &c);
+        let bytes = descriptor.as_slice();
+        assert!(begin(bytes, lineage, &mut other, &c).is_err());
+        assert!(begin(bytes, lineage, &mut g, &c)
+            .unwrap()
+            .observe(
+                observation(bytes, HistoryReportedPoint::Absent),
+                &mut other,
+                &c
+            )
+            .is_err());
+        let fact = begin(bytes, lineage, &mut g, &c)
+            .unwrap()
+            .observe(observation(bytes, HistoryReportedPoint::Absent), &mut g, &c)
+            .unwrap();
+        assert!(fact.check_original(&mut other, &c).is_err());
+        c.store(true, Ordering::Release);
+        assert!(fact.finish(&mut g, &c).is_err());
+        c.store(false, Ordering::Release);
+        let fact = begin(bytes, lineage, &mut g, &c)
+            .unwrap()
+            .observe(observation(bytes, HistoryReportedPoint::Absent), &mut g, &c)
+            .unwrap();
+        assert!(fact.finish(&mut other, &c).is_err());
+        descriptor.release_checked().unwrap();
+        other.release_checked().unwrap();
+        g.release_checked().unwrap();
+        parent.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+}

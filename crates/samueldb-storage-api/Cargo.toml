@@ -14,6 +14,7 @@ path = "src/lib.rs"
 [features]
 archive-id1 = ["d1c-id1", "samueldb-encoding/archive-id1"]
 default = []
+history-point-fixture = ["d1c-id1"]
 d1c-id1 = ["dep:samueldb-core", "samueldb-core/d1c-id1", "dep:samueldb-encoding", "samueldb-encoding/d1c-id1", "dep:samueldb-resource", "samueldb-resource/d1c-id1", "dep:samueldb-error", "samueldb-error/d1c-id1"]
 g1-v = ["dep:samueldb-core", "samueldb-core/g1-v", "dep:samueldb-encoding", "samueldb-encoding/g1-v", "dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
 [dependencies]

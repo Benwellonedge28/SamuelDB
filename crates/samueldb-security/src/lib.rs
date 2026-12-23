@@ -4,6 +4,10 @@
 //! Public labels and policy descriptors are inert; action evidence must borrow
 //! an actual current Core permit. No credentials, hosted issuer, policy
 //! expression/administration, cryptography or other profile is initialized.
+//! Historical-point policy fixture is not an externally consumable permit.
+//! ```compile_fail
+//! use samueldb_security::authorization::historical_policy_fixture::Permit;
+//! ```
 
 #![forbid(unsafe_code)]
 

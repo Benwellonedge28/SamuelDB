@@ -3,8 +3,8 @@ document_id: "SDB-DOC-165F4CE905AF5D976A56"
 title: "Contract: crates/samueldb-query/src/execution/historical.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 240
+revision: 8
+package_revision: 241
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/execution/historical.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-165F4CE905AF5D976A56-R153-01","REQ-165F4CE905AF5D976A56-R153-02","REQ-165F4CE905AF5D976A56-R193-01","REQ-165F4CE905AF5D976A56-R197-01","REQ-165F4CE905AF5D976A56-R198-01","REQ-165F4CE905AF5D976A56-R240-01"]
-test_ids: ["TEST-165F4CE905AF5D976A56-F7A86C685F","TEST-165F4CE905AF5D976A56-5396811B67","TEST-165F4CE905AF5D976A56-0DE88809FB","TEST-165F4CE905AF5D976A56-R153-01","TEST-165F4CE905AF5D976A56-R153-02","TEST-165F4CE905AF5D976A56-R193-01","TEST-165F4CE905AF5D976A56-R197-01","TEST-165F4CE905AF5D976A56-R198-01","TEST-165F4CE905AF5D976A56-R240-01"]
+requirement_ids: ["REQ-165F4CE905AF5D976A56-R153-01","REQ-165F4CE905AF5D976A56-R153-02","REQ-165F4CE905AF5D976A56-R193-01","REQ-165F4CE905AF5D976A56-R197-01","REQ-165F4CE905AF5D976A56-R198-01","REQ-165F4CE905AF5D976A56-R240-01","REQ-165F4CE905AF5D976A56-R241-01"]
+test_ids: ["TEST-165F4CE905AF5D976A56-F7A86C685F","TEST-165F4CE905AF5D976A56-5396811B67","TEST-165F4CE905AF5D976A56-0DE88809FB","TEST-165F4CE905AF5D976A56-R153-01","TEST-165F4CE905AF5D976A56-R153-02","TEST-165F4CE905AF5D976A56-R193-01","TEST-165F4CE905AF5D976A56-R197-01","TEST-165F4CE905AF5D976A56-R198-01","TEST-165F4CE905AF5D976A56-R240-01","TEST-165F4CE905AF5D976A56-R241-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "ab4de2c9adb30b7c25c4b802a2979b4f52a466e8d1e2226702c786fafeecc24d"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "3e851d1f29b7dc40b21dac05e2f193e3c948bb4b86343f9aa9314bf4f4619e2c"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-165F4CE905AF5D976A56-0DE88809FB"],"verification":["TEST-165F4CE905AF5D976A56-0DE88809FB"]}}
-paired_requirement_tests: [{"requirement":"REQ-165F4CE905AF5D976A56-R153-01","test":"TEST-165F4CE905AF5D976A56-R153-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R153-02","test":"TEST-165F4CE905AF5D976A56-R153-02","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R193-01","test":"TEST-165F4CE905AF5D976A56-R193-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R197-01","test":"TEST-165F4CE905AF5D976A56-R197-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R198-01","test":"TEST-165F4CE905AF5D976A56-R198-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R240-01","test":"TEST-165F4CE905AF5D976A56-R240-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-165F4CE905AF5D976A56-R153-01","test":"TEST-165F4CE905AF5D976A56-R153-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R153-02","test":"TEST-165F4CE905AF5D976A56-R153-02","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R193-01","test":"TEST-165F4CE905AF5D976A56-R193-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R197-01","test":"TEST-165F4CE905AF5D976A56-R197-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R198-01","test":"TEST-165F4CE905AF5D976A56-R198-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R240-01","test":"TEST-165F4CE905AF5D976A56-R240-01","status":"NotRun"},{"requirement":"REQ-165F4CE905AF5D976A56-R241-01","test":"TEST-165F4CE905AF5D976A56-R241-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"T1 verified history source, current policy fence and immutable historical catalog"}
 r197_review: {"disposition":"Positive exact narrowly scoped private design candidate, not live authority or build evidence","remaining_gate":"Owner approval of exact QUERY-T1-base-fixture private positive typed fixture role; Actual sealed typed HistorySource, independently verified B1/H1 source/cut/catalog/lease and real current-policy release remain held; physical archive verification must not be mistaken for typed historical execution. Actual source/build/runtime NotRun."}
 approved_design_scopes: ["QUERY-T1-base-fixture: D4 scoped; runtime NotRun"]
@@ -278,3 +278,14 @@ Design only: no source, build, deployment or runtime authority. Preserve previou
 **TEST-165F4CE905AF5D976A56-R240-01 (NotRun; verifies REQ-165F4CE905AF5D976A56-R240-01).** Wide Integer key 9007199254740993, arbitrary precision Rational/Decimal, nullable field and selected ordered IDs; wrong primary, malformed trailing bytes, bad descriptor/types, hidden-vs-absent, denied field/key/presence, corrupt later verified scope/unknown drain refuse. Actual current source/release not yet approved.
 
 Controlling proposal: [Temporal master](../../../samueldb-temporal/SAMUELDB-TEMPORAL.md). No actual source/feature/API approval, no runtime qualification or D4; earlier contracts preserved.
+
+
+## Revision 241 — Private historical typed point projection candidate
+
+**REQ-165F4CE905AF5D976A56-R241-01.** Private D1C typed point projection consumes actual StorageApi HistoricalPointFactFixture, exact current original fixture check, same-attempt lineage and typed key backing, matching independent HistoricalFixtureBinding/object, original descriptor, canonical key encode and full canonical row decode via StorageApi. Distinct nonempty immutable projected IDs checked against exact relation, nested charged fields moved in caller order, unselected and all failure values settled, exact finish only diagnostic completion. ReportedAbsent/tombstone remain detached reported absence, unavailable never absence; no authority, pin, source enrollment, semantic archive proof or final result release. Verify wide key 9007199254740993, exact Decimal/Rational/Text/Bytes/Null and projection order; malformed key/row/truncation, duplicate/empty/unknown projection, foreign sibling grant/key/object, cancel and one-work-unit-short late completion refuse with cleanup. Preserve original BASE exposure and test semantics.
+
+**TEST-165F4CE905AF5D976A56-R241-01 (NotRun; verifies REQ-165F4CE905AF5D976A56-R241-01).** Exact selected native isolated graph, independent typed value oracles, refusal and measured original lineage/candidate settlement. Local actual evidence separately registered; ordinary G1V BASE and default-off regressions. No historical execution/publication/production qualification.
+
+### Rev241 owner decision and restored local candidate
+
+On 23 December 2026 the owner approved isolated historical query candidate and internal edges. Only the necessary optional Query-to-StorageAPI internal edge is introduced; no direct Core dependency or external package. The lock has exactly a single existing StorageAPI name added to Query. No production authorization, public result release, writable recovery, deployment, hosted CI or encryption activated. Earlier proposed-edge statements remain historical and are superseded only for the test-private local projection scope. Restored from the exact Rev240 baseline after interrupted working-disk reset, independently reverified before handoff.

@@ -414,3 +414,9 @@ pub use execution::media_search as media_search_fixture;
 
 #[cfg(feature = "query-v1-nearest-fixture")]
 pub mod retrieval;
+
+#[cfg(all(feature = "history-point-projection-fixture", feature = "q0-reference"))]
+compile_error!("Choose isolated mode3 point projection, not G1-V");
+#[cfg(all(test, feature = "history-point-projection-fixture"))]
+#[path = "execution/historical.rs"]
+mod historical_point_projection;

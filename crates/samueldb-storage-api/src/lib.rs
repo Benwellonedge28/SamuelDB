@@ -93,3 +93,10 @@ pub use samueldb_encoding::{
     decode_d1c_key, decode_d1c_kv_value, decode_d1c_row, encode_d1c_key, encode_d1c_kv_value,
     encode_d1c_row, D1cDecodedField, D1cDecodedRow, D1cTypedField,
 };
+
+#[cfg(feature = "history-point-fixture")]
+pub use engine::{
+    HistoricalFixtureBinding, HistoricalFixtureCompletion, HistoricalPointFactFixture,
+    HistoricalReadFixture, HistoryDescriptorFixture, HistoryDescriptorInput, HistoryPointInput,
+    HistoryPointKind, HistoryReportedPoint,
+};

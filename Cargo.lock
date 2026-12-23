@@ -444,6 +444,7 @@ dependencies = [
  "samueldb-numeric",
  "samueldb-resource",
  "samueldb-security",
+ "samueldb-storage-api",
  "samueldb-transaction",
  "samueldb-types",
 ]

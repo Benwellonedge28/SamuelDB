@@ -2322,3 +2322,481 @@ mod q0_gate_tests {
         }
     }
 }
+
+// Deliberately unit-test-only: linked historical Security/source authority
+// installation is not admitted.
+#[cfg(all(test, feature = "d1c-historical-release-fixture"))]
+mod historical_release_fixture {
+    use super::*;
+    use samueldb_resource::{AttemptLineage, BufferCustody, Estimate, ResourceLedger};
+
+    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+    struct ExactPoint {
+        scope: [u8; 16],
+        descriptor: [u8; 16],
+        cutoff: u64,
+        request: [u8; 32],
+    }
+    #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+    enum Phase {
+        Idle,
+        Registered,
+        Prepared,
+        Refusing,
+        Transferred,
+        Settled,
+        Fenced,
+    }
+    struct State {
+        phase: Phase,
+        attempt: u64,
+        policy: u64,
+        source: u64,
+        closed: bool,
+        revoked: bool,
+        invalidated: bool,
+    }
+    struct HistoricalGate<'a> {
+        anchor: ChargedBuffer<'a, Vec<u8>>,
+        point: ExactPoint,
+        state: Mutex<State>,
+    }
+    struct PolicySlot<'p, 'a> {
+        gate: &'p HistoricalGate<'a>,
+        generation: u64,
+    }
+    struct SourceSlot<'p, 'a> {
+        gate: &'p HistoricalGate<'a>,
+        generation: u64,
+    }
+    #[derive(Clone, Copy)]
+    struct Key {
+        attempt: u64,
+        policy: u64,
+        source: u64,
+    }
+    impl Key {
+        fn matches(self, s: &State) -> bool {
+            self.attempt == s.attempt && self.policy == s.policy && self.source == s.source
+        }
+    }
+    struct Cancel<'p, 'a> {
+        gate: &'p HistoricalGate<'a>,
+        key: Key,
+    }
+    struct Attempt<'p, 'a> {
+        gate: &'p HistoricalGate<'a>,
+        key: Key,
+        lineage: AttemptLineage<'a>,
+        grant: RequestGrant<'a>,
+        pin: RequestGrant<'a>,
+    }
+    struct Prepared<'p, 'a> {
+        attempt: Attempt<'p, 'a>,
+        candidate: Option<ChargedBuffer<'a, Vec<u8>>>,
+    }
+    struct Witness<'p, 'a> {
+        gate: &'p HistoricalGate<'a>,
+        key: Key,
+        point: ExactPoint,
+        custody: BufferCustody<'a>,
+    }
+    impl<'a> HistoricalGate<'a> {
+        fn fixture(point: ExactPoint, initial: &mut RequestGrant<'a>) -> Result<Self> {
+            Ok(Self {
+                anchor: initial.try_retained_vector::<u8>(1)?,
+                point,
+                state: Mutex::new(State {
+                    phase: Phase::Idle,
+                    attempt: 0,
+                    policy: 1,
+                    source: 1,
+                    closed: false,
+                    revoked: false,
+                    invalidated: false,
+                }),
+            })
+        }
+        fn lock(&self) -> Result<MutexGuard<'_, State>> {
+            self.state.lock().map_err(|_| unavailable())
+        }
+        fn slots(&self) -> (PolicySlot<'_, 'a>, SourceSlot<'_, 'a>) {
+            // Unit fixture's original immutable policy/source generations.
+            (
+                PolicySlot {
+                    gate: self,
+                    generation: 1,
+                },
+                SourceSlot {
+                    gate: self,
+                    generation: 1,
+                },
+            )
+        }
+        fn register(&self, parent: &mut RequestGrant<'a>) -> Result<Attempt<'_, 'a>> {
+            if !self.anchor.same_ledger(parent) {
+                return Err(denied());
+            }
+            let bound = Quantities::ZERO
+                .with(Dimension::MemoryBytes, 256)
+                .with(Dimension::RetainedBytes, 256);
+            let (mut grant, lineage) = parent.split_attempt(bound)?;
+            let pin = grant.split(Quantities::ZERO.with(Dimension::RetainedBytes, 32))?;
+            let key = {
+                let mut s = self.lock()?;
+                if s.closed
+                    || s.revoked
+                    || s.invalidated
+                    || !matches!(s.phase, Phase::Idle | Phase::Settled)
+                {
+                    return Err(denied());
+                }
+                s.attempt = s.attempt.checked_add(1).ok_or_else(overflow)?;
+                s.phase = Phase::Registered;
+                Key {
+                    attempt: s.attempt,
+                    policy: s.policy,
+                    source: s.source,
+                }
+            };
+            Ok(Attempt {
+                gate: self,
+                key,
+                lineage,
+                grant,
+                pin,
+            })
+        }
+        fn refuse_pending(s: &mut State) {
+            if matches!(s.phase, Phase::Registered | Phase::Prepared) {
+                s.phase = Phase::Refusing;
+            }
+        }
+        fn revoke(&self, slot: &PolicySlot<'_, 'a>) -> Result<()> {
+            let mut s = self.lock()?;
+            if !core::ptr::eq(self, slot.gate) || s.policy != slot.generation {
+                return Err(denied());
+            }
+            s.policy = s.policy.checked_add(1).ok_or_else(overflow)?;
+            s.revoked = true;
+            Self::refuse_pending(&mut s);
+            Ok(())
+        }
+        fn invalidate(&self, slot: &SourceSlot<'_, 'a>) -> Result<()> {
+            let mut s = self.lock()?;
+            if !core::ptr::eq(self, slot.gate) || s.source != slot.generation {
+                return Err(denied());
+            }
+            s.source = s.source.checked_add(1).ok_or_else(overflow)?;
+            s.invalidated = true;
+            Self::refuse_pending(&mut s);
+            Ok(())
+        }
+        fn cancel(&self, original: &Cancel<'_, 'a>) -> Result<()> {
+            let mut s = self.lock()?;
+            if !core::ptr::eq(self, original.gate) || !original.key.matches(&s) {
+                return Err(denied());
+            }
+            Self::refuse_pending(&mut s);
+            Ok(())
+        }
+        fn close(&self) -> Result<()> {
+            let mut s = self.lock()?;
+            s.closed = true;
+            Self::refuse_pending(&mut s);
+            Ok(())
+        }
+        fn fence(&self) {
+            if let Ok(mut s) = self.lock() {
+                s.phase = Phase::Fenced;
+            }
+        }
+    }
+    impl<'p, 'a> Attempt<'p, 'a> {
+        fn cancellation(&self) -> Cancel<'p, 'a> {
+            Cancel {
+                gate: self.gate,
+                key: self.key,
+            }
+        }
+        // Private synthetic adapter; exact bytes are not a real row or
+        // authority/completion proof.
+        fn prepare(mut self) -> Result<(Prepared<'p, 'a>, Witness<'p, 'a>)> {
+            let mut candidate = match self.grant.try_retained_vector::<u8>(8) {
+                Ok(c) => c,
+                Err(error) => {
+                    self.retain_unknown();
+                    return Err(error);
+                }
+            };
+            for byte in self.gate.point.cutoff.to_be_bytes() {
+                if let Err(error) = candidate.try_push(byte) {
+                    candidate.retain_unresolved();
+                    self.retain_unknown();
+                    return Err(error);
+                }
+            }
+            let proof = Witness {
+                gate: self.gate,
+                key: self.key,
+                point: self.gate.point,
+                custody: candidate.custody(),
+            };
+            let eligible = self.gate.lock().map(|mut s| {
+                if s.phase != Phase::Registered || !self.key.matches(&s) {
+                    return false;
+                }
+                s.phase = Phase::Prepared;
+                true
+            });
+            let prepared = Prepared {
+                attempt: self,
+                candidate: Some(candidate),
+            };
+            if !matches!(eligible, Ok(true)) {
+                return match prepared.finish(proof) {
+                    Ok(value) => {
+                        let _ = value.release_checked();
+                        Err(unavailable())
+                    }
+                    Err(error) => Err(error),
+                };
+            }
+            Ok((prepared, proof))
+        }
+        fn retain_unknown(&mut self) {
+            self.gate.fence();
+            self.grant.retain_unresolved();
+            self.pin.retain_unresolved();
+        }
+    }
+    impl<'a> Prepared<'_, 'a> {
+        fn finish(mut self, proof: Witness<'_, 'a>) -> Result<ChargedBuffer<'a, Vec<u8>>> {
+            let gate = self.attempt.gate;
+            if self.attempt.grant.consume_work(0).is_err() {
+                self.retain_unknown();
+                return Err(unavailable());
+            }
+            let matches = self.candidate.as_ref().is_some_and(|c| {
+                self.attempt.lineage.matches_buffer(c) && proof.custody.matches(c)
+            }) && core::ptr::eq(gate, proof.gate)
+                && gate.point == proof.point;
+            // Single gate: only fixed discriminant and move-only Option.
+            // No Resource lock, allocation, callback or destructor.
+            let decision = gate.lock().map(|mut s| {
+                if s.phase == Phase::Fenced {
+                    return Err(unavailable());
+                }
+                if s.phase == Phase::Prepared
+                    && self.attempt.key.matches(&s)
+                    && proof.key.matches(&s)
+                    && matches
+                {
+                    s.phase = Phase::Transferred;
+                    Ok(self.candidate.take())
+                } else {
+                    HistoricalGate::refuse_pending(&mut s);
+                    Ok(None)
+                }
+            });
+            let Ok(Ok(moved)) = decision else {
+                self.retain_unknown();
+                return Err(unavailable());
+            };
+            let transferred = moved.is_some();
+            let mut candidate = moved
+                .or_else(|| self.candidate.take())
+                .expect("private candidate");
+            if self.attempt.grant.consume_work(0).is_err() {
+                candidate.retain_unresolved();
+                self.attempt.retain_unknown();
+                return Err(unavailable());
+            }
+            let Attempt { grant, pin, .. } = self.attempt;
+            // Original pin held until gate ownership move/known refusal.
+            // Known owner accounting happens only outside lock.
+            let pin_result = pin.release_checked();
+            let grant_result = grant.release_checked();
+            if pin_result.is_err() || grant_result.is_err() {
+                candidate.retain_unresolved();
+                gate.fence();
+                return Err(unavailable());
+            }
+            if !transferred {
+                if candidate.release_checked().is_err() {
+                    gate.fence();
+                    return Err(unavailable());
+                }
+                gate.lock()?.phase = Phase::Settled;
+                return Err(denied());
+            }
+            if let Ok(mut s) = gate.lock() {
+                s.phase = Phase::Settled;
+                Ok(candidate)
+            } else {
+                candidate.retain_unresolved();
+                Err(unavailable())
+            }
+        }
+        fn retain_unknown(&mut self) {
+            self.attempt.retain_unknown();
+            if let Some(candidate) = &mut self.candidate {
+                candidate.retain_unresolved();
+            }
+        }
+    }
+    fn point() -> ExactPoint {
+        ExactPoint {
+            scope: [7; 16],
+            descriptor: [8; 16],
+            cutoff: 9007199254740993,
+            request: [9; 32],
+        }
+    }
+    fn ledger() -> ResourceLedger {
+        ResourceLedger::new(
+            Quantities::ZERO
+                .with(Dimension::MemoryBytes, 8192)
+                .with(Dimension::RetainedBytes, 8192),
+        )
+    }
+    fn grant(l: &ResourceLedger) -> RequestGrant<'_> {
+        l.admit(Estimate::known(
+            Quantities::ZERO
+                .with(Dimension::MemoryBytes, 4096)
+                .with(Dimension::RetainedBytes, 4096),
+        ))
+        .unwrap()
+    }
+    #[test]
+    fn historical_race_first_winner_and_no_second_release() {
+        for event in 0..4 {
+            let ledger = ledger();
+            let mut grant = grant(&ledger);
+            let gate = HistoricalGate::fixture(point(), &mut grant).unwrap();
+            let (policy, source) = gate.slots();
+            let (prepared, proof) = gate.register(&mut grant).unwrap().prepare().unwrap();
+            let cancel = prepared.attempt.cancellation();
+            let barrier = std::sync::Barrier::new(2);
+            std::thread::scope(|scope| {
+                scope.spawn(|| {
+                    match event {
+                        0 => gate.revoke(&policy).unwrap(),
+                        1 => gate.invalidate(&source).unwrap(),
+                        2 => gate.close().unwrap(),
+                        _ => gate.cancel(&cancel).unwrap(),
+                    }
+                    barrier.wait();
+                });
+                barrier.wait();
+                assert!(prepared.finish(proof).is_err());
+            });
+            assert_eq!(gate.lock().unwrap().phase, Phase::Settled);
+            drop(gate);
+            grant.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+        let ledger = ledger();
+        let mut grant = grant(&ledger);
+        let gate = HistoricalGate::fixture(point(), &mut grant).unwrap();
+        let (policy, source) = gate.slots();
+        let (prepared, proof) = gate.register(&mut grant).unwrap().prepare().unwrap();
+        let result = prepared.finish(proof).unwrap();
+        gate.revoke(&policy).unwrap();
+        gate.invalidate(&source).unwrap();
+        gate.close().unwrap();
+        assert!(gate.register(&mut grant).is_err());
+        assert_eq!(result.as_slice(), &point().cutoff.to_be_bytes());
+        result.release_checked().unwrap();
+        drop(gate);
+        grant.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn historical_foreign_slot_and_witness_refused() {
+        let ledger = ledger();
+        let mut grant = grant(&ledger);
+        let gate = HistoricalGate::fixture(point(), &mut grant).unwrap();
+        let foreign = HistoricalGate::fixture(point(), &mut grant).unwrap();
+        let (other_policy, other_source) = foreign.slots();
+        assert!(gate.revoke(&other_policy).is_err());
+        assert!(gate.invalidate(&other_source).is_err());
+        let (p, w) = gate.register(&mut grant).unwrap().prepare().unwrap();
+        let (q, v) = foreign.register(&mut grant).unwrap().prepare().unwrap();
+        assert!(p.finish(v).is_err());
+        assert!(q.finish(w).is_err());
+        drop(gate);
+        drop(foreign);
+        grant.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn historical_old_attempt_foreign_ledger_and_transfer_first() {
+        let owner = ledger();
+        let other = ledger();
+        let mut grant = grant(&owner);
+        let mut foreign = other.admit(Estimate::known(Quantities::ZERO)).unwrap();
+        let gate = HistoricalGate::fixture(point(), &mut grant).unwrap();
+        assert!(gate.register(&mut foreign).is_err());
+        foreign.release_checked().unwrap();
+        let (p, w) = gate.register(&mut grant).unwrap().prepare().unwrap();
+        let stale = p.attempt.cancellation();
+        gate.cancel(&stale).unwrap();
+        assert!(p.finish(w).is_err());
+        let (p, w) = gate.register(&mut grant).unwrap().prepare().unwrap();
+        assert!(gate.cancel(&stale).is_err());
+        let (policy, source) = gate.slots();
+        let barrier = std::sync::Barrier::new(2);
+        std::thread::scope(|scope| {
+            scope.spawn(|| {
+                barrier.wait();
+                gate.revoke(&policy).unwrap();
+                gate.invalidate(&source).unwrap();
+            });
+            let result = p.finish(w).unwrap();
+            barrier.wait();
+            assert_eq!(result.as_slice(), &point().cutoff.to_be_bytes());
+            result.release_checked().unwrap();
+        });
+        assert!(gate.revoke(&policy).is_err());
+        assert!(gate.invalidate(&source).is_err());
+        assert!(gate.register(&mut grant).is_err());
+        drop(gate);
+        grant.release_checked().unwrap();
+        assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);
+        assert_eq!(other.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn historical_poison_and_accounting_failure_never_transfer() {
+        for poison in [true, false] {
+            let ledger = ledger();
+            let mut grant = grant(&ledger);
+            let gate = HistoricalGate::fixture(point(), &mut grant).unwrap();
+            let (p, w) = gate.register(&mut grant).unwrap().prepare().unwrap();
+            if poison {
+                let _ = std::panic::catch_unwind(|| {
+                    let _locked = gate.state.lock().unwrap();
+                    panic!("fixture poison");
+                });
+            } else {
+                grant.retain_unresolved();
+            }
+            assert!(p.finish(w).is_err());
+            assert!(gate.register(&mut grant).is_err());
+            assert!(ledger.snapshot().is_err());
+        }
+    }
+    #[test]
+    fn historical_unknown_retains_original_custody() {
+        let ledger = ledger();
+        let mut grant = grant(&ledger);
+        let gate = HistoricalGate::fixture(point(), &mut grant).unwrap();
+        let (mut prepared, _) = gate.register(&mut grant).unwrap().prepare().unwrap();
+        prepared.retain_unknown();
+        drop(prepared);
+        assert_eq!(gate.lock().unwrap().phase, Phase::Fenced);
+        assert!(gate.register(&mut grant).is_err());
+        let _ = grant.release_checked();
+        assert!(ledger.snapshot().is_err());
+    }
+}

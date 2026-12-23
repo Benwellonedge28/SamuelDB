@@ -1825,3 +1825,360 @@ impl<'a> DurableAuthorization<'_, '_, '_, 'a, '_> {
         self.revalidate(attempt, grant)
     }
 }
+
+// Independent policy-conformance fixture, deliberately not compiled into the
+// ordinary library or exposed as an actual historical authorization API.
+#[cfg(all(test, feature = "historical-point-policy-fixture"))]
+mod historical_policy_fixture {
+    use super::*;
+    use samueldb_resource::{AttemptLineage, Dimension, Estimate, Quantities, ResourceLedger};
+    use std::sync::atomic::{AtomicBool, Ordering};
+
+    type Id = [u8; 16];
+    struct Source {
+        store: Id,
+        tenant: Id,
+        principal: Id,
+        incarnation: u64,
+        epoch: u64,
+        base: u64,
+        end: u64,
+        base_digest: [u8; 32],
+        extent_digest: [u8; 32],
+        invalidated: AtomicBool,
+    }
+    impl Source {
+        fn valid(&self) -> bool {
+            [self.store, self.tenant, self.principal]
+                .iter()
+                .all(|v| *v != [0; 16])
+                && self.incarnation != 0
+                && self.epoch != 0
+                && self.base < self.end
+                && self.base_digest != [0; 32]
+                && self.extent_digest != [0; 32]
+                && !self.invalidated.load(Ordering::Acquire)
+        }
+    }
+    #[derive(Clone, Copy)]
+    struct Rights(u8);
+    impl Rights {
+        const HISTORY: u8 = 1;
+        const KEY: u8 = 2;
+        const PRESENCE: u8 = 4;
+        fn all(self) -> bool {
+            self.0 == Self::HISTORY | Self::KEY | Self::PRESENCE
+        }
+    }
+    struct Policy<'s> {
+        source: &'s Source,
+        epoch: u64,
+        object: Id,
+        first: u64,
+        last: u64,
+        rights: Rights,
+        fields: &'s [Id],
+        revoked: AtomicBool,
+    }
+    struct Request<'s> {
+        cut: u64,
+        object: Id,
+        canonical_key: &'s [u8],
+        projection: &'s [Id],
+    }
+    // Resource lineage authenticates an actual original admission only; this
+    // private fixture is not an independently registered Core attempt.
+    struct Attempt<'s, 'a> {
+        source: &'s Source,
+        policy: &'s Policy<'s>,
+        request: &'s Request<'s>,
+        lineage: AttemptLineage<'a>,
+        cancelled: AtomicBool,
+    }
+    struct Permit<'s, 'a> {
+        attempt: &'s Attempt<'s, 'a>,
+    }
+    impl<'s, 'a> Attempt<'s, 'a> {
+        fn current(&self, policy: &Policy<'_>, g: &RequestGrant<'a>) -> Result<()> {
+            if !core::ptr::eq(self.policy, policy)
+                || !core::ptr::eq(policy.source, self.source)
+                || policy.epoch != self.source.epoch
+                || !self.source.valid()
+                || policy.revoked.load(Ordering::Acquire)
+                || self.cancelled.load(Ordering::Acquire)
+                || !self.lineage.matches_grant(g)
+            {
+                return Err(denied());
+            }
+            Ok(())
+        }
+        fn authorize(
+            &'s self,
+            policy: &Policy<'_>,
+            g: &mut RequestGrant<'a>,
+        ) -> Result<Permit<'s, 'a>> {
+            self.current(policy, g)?;
+            let r = self.request;
+            if !policy.rights.all()
+                || u128::from_be_bytes(r.object) < 2
+                || !(self.source.base < r.cut && r.cut <= self.source.end)
+                || !(policy.first <= r.cut && r.cut <= policy.last)
+                || r.canonical_key.is_empty()
+                || r.projection.is_empty()
+            {
+                return Err(denied());
+            }
+            let input = units(r.projection.len())?
+                .checked_mul(16)
+                .and_then(|n| n.checked_add(units(r.canonical_key.len()).ok()?))
+                .ok_or_else(denied)?;
+            g.check_input_bytes(input)?;
+            g.consume_work(units(r.canonical_key.len())?)?;
+            let mut allowed = policy.object == r.object;
+            // Complete comparison at equal work for hidden and absent. No
+            // provider, descriptor, key decoder or result permission here.
+            for (i, requested) in r.projection.iter().enumerate() {
+                let mut matched = false;
+                for field in policy.fields {
+                    g.consume_work(1)?;
+                    matched |= field == requested;
+                }
+                let mut duplicate = false;
+                for prior in &r.projection[..i] {
+                    g.consume_work(1)?;
+                    duplicate |= prior == requested;
+                }
+                allowed &= matched && !duplicate && *requested != [0; 16];
+            }
+            self.current(policy, g)?;
+            if !allowed {
+                return Err(denied());
+            }
+            Ok(Permit { attempt: self })
+        }
+    }
+    impl<'a> Permit<'_, 'a> {
+        fn revalidate(&self, attempt: &Attempt<'_, 'a>, g: &RequestGrant<'a>) -> Result<()> {
+            if !core::ptr::eq(self.attempt, attempt) {
+                return Err(denied());
+            }
+            attempt.current(attempt.policy, g)
+        }
+    }
+    fn source() -> Source {
+        Source {
+            store: [1; 16],
+            tenant: [2; 16],
+            principal: [3; 16],
+            incarnation: 7,
+            epoch: 13,
+            base: 0,
+            end: 8,
+            base_digest: [4; 32],
+            extent_digest: [5; 32],
+            invalidated: AtomicBool::new(false),
+        }
+    }
+    const OBJECT: Id = [2; 16];
+    const PRIMARY: Id = [7; 16];
+    const OTHER: Id = [8; 16];
+    fn policy<'s>(s: &'s Source, rights: u8, fields: &'s [Id]) -> Policy<'s> {
+        Policy {
+            source: s,
+            epoch: s.epoch,
+            object: OBJECT,
+            first: 2,
+            last: 5,
+            rights: Rights(rights),
+            fields,
+            revoked: AtomicBool::new(false),
+        }
+    }
+    fn request(fields: &[Id]) -> Request<'_> {
+        Request {
+            cut: 4,
+            object: OBJECT,
+            canonical_key: &[1, 2, 3],
+            projection: fields,
+        }
+    }
+    fn attempt<'s, 'a>(
+        s: &'s Source,
+        p: &'s Policy<'s>,
+        request: &'s Request<'s>,
+        lineage: AttemptLineage<'a>,
+    ) -> Attempt<'s, 'a> {
+        Attempt {
+            source: s,
+            policy: p,
+            request,
+            lineage,
+            cancelled: AtomicBool::new(false),
+        }
+    }
+    fn budget(work: u64) -> Quantities {
+        Quantities::ZERO
+            .with(Dimension::WorkUnits, work)
+            .with(Dimension::InputBytes, 64)
+    }
+    fn with_attempt_budget(
+        work: u64,
+        action: impl for<'a> FnOnce(&mut RequestGrant<'a>, AttemptLineage<'a>),
+    ) -> Quantities {
+        let q = budget(work);
+        let ledger = ResourceLedger::new(q);
+        let mut parent = ledger.admit(Estimate::known(q)).unwrap();
+        let (mut grant, marker) = parent.split_attempt(q).unwrap();
+        action(&mut grant, marker);
+        grant.release_checked().unwrap();
+        parent.release_checked().unwrap();
+        let snap = ledger.snapshot().unwrap();
+        assert_eq!(snap.held(), Quantities::ZERO);
+        snap.consumed()
+    }
+    #[test]
+    fn independent_permissions_and_projection_do_not_follow_key_access() {
+        let s = source();
+        for mask in 0..=7 {
+            let p = policy(&s, mask, &[OTHER]);
+            let r = request(&[OTHER]);
+            let hidden = request(&[PRIMARY]);
+            with_attempt_budget(100, |g, l| {
+                let a = attempt(&s, &p, &r, l);
+                assert_eq!(a.authorize(&p, g).is_ok(), mask == 7);
+                let a = attempt(&s, &p, &hidden, l);
+                assert_eq!(a.authorize(&p, g).err(), Some(denied()));
+            });
+        }
+        let p = policy(&s, 7, &[PRIMARY, OTHER]);
+        let r = request(&[OTHER, PRIMARY]);
+        with_attempt_budget(100, |g, l| {
+            let a = attempt(&s, &p, &r, l);
+            a.authorize(&p, g).unwrap().revalidate(&a, g).unwrap();
+        });
+    }
+    #[test]
+    fn hidden_absent_nondisclosing_for_every_budget() {
+        let s = source();
+        let p = policy(&s, 7, &[OTHER]);
+        for n in 0..=12 {
+            let probe = |object, field| {
+                let r = Request {
+                    object,
+                    ..request(core::slice::from_ref(&field))
+                };
+                let mut error = None;
+                let used = with_attempt_budget(n, |g, l| {
+                    let a = attempt(&s, &p, &r, l);
+                    error = a.authorize(&p, g).err();
+                    assert!(error.is_some());
+                });
+                (error, used)
+            };
+            assert_eq!(probe(OBJECT, PRIMARY), probe(OBJECT, [9; 16]));
+            assert_eq!(probe([10; 16], OTHER), probe([11; 16], OTHER));
+        }
+    }
+    #[test]
+    fn exact_source_policy_attempt_and_grant_identity() {
+        let s = source();
+        let foreign = source();
+        let p = policy(&s, 7, &[OTHER]);
+        let same_labels = policy(&s, 7, &[OTHER]);
+        let r = request(&[OTHER]);
+        let q = budget(100);
+        let ledger = ResourceLedger::new(q.checked_add(q).unwrap());
+        let mut parent = ledger
+            .admit(Estimate::known(q.checked_add(q).unwrap()))
+            .unwrap();
+        let (mut g, l) = parent.split_attempt(q).unwrap();
+        let (mut g2, l2) = parent.split_attempt(q).unwrap();
+        let a = attempt(&s, &p, &r, l);
+        let foreign_attempt = attempt(&foreign, &p, &r, l);
+        let other = attempt(&s, &p, &r, l2);
+        let permit = a.authorize(&p, &mut g).unwrap();
+        assert_eq!(a.authorize(&same_labels, &mut g).err(), Some(denied()));
+        assert_eq!(foreign_attempt.authorize(&p, &mut g).err(), Some(denied()));
+        assert_eq!(permit.revalidate(&a, &g2), Err(denied()));
+        assert_eq!(permit.revalidate(&other, &g2), Err(denied()));
+        assert_eq!(other.authorize(&p, &mut g).err(), Some(denied()));
+        assert!(other.authorize(&p, &mut g2).is_ok());
+        g.release_checked().unwrap();
+        g2.release_checked().unwrap();
+        parent.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn malformed_request_and_forged_equivalent_request_refuse() {
+        let s = source();
+        let p = policy(&s, 7, &[OTHER, PRIMARY]);
+        let r = request(&[OTHER]);
+        let same_request = request(&[OTHER]);
+        with_attempt_budget(100, |g, l| {
+            let a = attempt(&s, &p, &r, l);
+            let permit = a.authorize(&p, g).unwrap();
+            let other = attempt(&s, &p, &same_request, l);
+            assert_eq!(permit.revalidate(&other, g), Err(denied()));
+            for fields in [&[][..], &[OTHER, OTHER], &[[0; 16]]] {
+                let bad = request(fields);
+                assert_eq!(
+                    attempt(&s, &p, &bad, l).authorize(&p, g).err(),
+                    Some(denied())
+                );
+            }
+            let bad = Request {
+                canonical_key: &[],
+                ..request(&[OTHER])
+            };
+            assert_eq!(
+                attempt(&s, &p, &bad, l).authorize(&p, g).err(),
+                Some(denied())
+            );
+        });
+    }
+    #[test]
+    fn revocation_cancellation_invalidated_source_and_bad_cut_refuse() {
+        let s = source();
+        let p = policy(&s, 7, &[OTHER]);
+        let r = request(&[OTHER]);
+        with_attempt_budget(100, |g, l| {
+            let a = attempt(&s, &p, &r, l);
+            let permit = a.authorize(&p, g).unwrap();
+            p.revoked.store(true, Ordering::Release);
+            assert_eq!(permit.revalidate(&a, g), Err(denied()));
+        });
+        let p = policy(&s, 7, &[OTHER]);
+        with_attempt_budget(100, |g, l| {
+            let a = attempt(&s, &p, &r, l);
+            let permit = a.authorize(&p, g).unwrap();
+            a.cancelled.store(true, Ordering::Release);
+            assert_eq!(permit.revalidate(&a, g), Err(denied()));
+        });
+        for cut in [0, 1, 6, 9] {
+            let q = Request {
+                cut,
+                ..request(&[OTHER])
+            };
+            with_attempt_budget(100, |g, l| {
+                assert_eq!(
+                    attempt(&s, &p, &q, l).authorize(&p, g).err(),
+                    Some(denied())
+                )
+            });
+        }
+        let stale = Policy {
+            epoch: s.epoch - 1,
+            ..policy(&s, 7, &[OTHER])
+        };
+        with_attempt_budget(100, |g, l| {
+            assert_eq!(
+                attempt(&s, &stale, &r, l).authorize(&stale, g).err(),
+                Some(denied())
+            );
+            let a = attempt(&s, &p, &r, l);
+            let permit = a.authorize(&p, g).unwrap();
+            s.invalidated.store(true, Ordering::Release);
+            assert_eq!(permit.revalidate(&a, g), Err(denied()));
+        });
+    }
+}

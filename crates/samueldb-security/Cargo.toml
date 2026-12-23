@@ -13,6 +13,7 @@ build = false
 path = "src/lib.rs"
 [features]
 default = []
+historical-point-policy-fixture = ["d1c-id1"]
 sec0-fact-projection = []
 sec1-local-custody = []
 key0-metadata = []

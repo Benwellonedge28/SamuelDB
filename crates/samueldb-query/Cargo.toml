@@ -14,6 +14,7 @@ build = false
 path = "src/lib.rs"
 
 [features]
+history-point-projection-fixture = ["dep:samueldb-storage-api", "samueldb-storage-api/history-point-fixture", "dep:samueldb-types", "samueldb-types/d1c-id1", "dep:samueldb-resource", "samueldb-resource/d1c-id1", "dep:samueldb-error", "samueldb-error/d1c-id1"]
 default = []
 query-opt1-fixture = ["q0-reference"]
 query-reach1-fixture = ["q0-reference", "samueldb-model/model-graph1-path-pure"]
@@ -52,6 +53,7 @@ query-v1-nearest-fixture = ["q0-reference", "samueldb-model/model-vec1-l2-pure",
 query-sp1-join-fixture = ["q0-reference", "samueldb-model/model-sp1-box-pure"]
 query-sp1-filter-fixture = ["q0-reference", "samueldb-model/model-sp1-box-pure"]
 [dependencies]
+samueldb-storage-api = { path = "../samueldb-storage-api", default-features = false, optional = true }
 samueldb-language-api = { path = "../languages/samueldb-language-api", default-features = false, optional = true }
 samueldb-catalog = { path = "../samueldb-catalog", default-features = false, optional = true }
 samueldb-types = { path = "../samueldb-types", default-features = false, optional = true }
