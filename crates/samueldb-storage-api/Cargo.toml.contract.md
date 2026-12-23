@@ -3,8 +3,8 @@ document_id: "SDB-DOC-4F254235D074DB894567"
 title: "Build contract: crates/samueldb-storage-api/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 241
+revision: 9
+package_revision: 246
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-api/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-api.md"
 parent_basis: "owner crate"
 dependencies: ["core","encoding","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-4F254235D074DB894567-074848E0F6","REQ-4F254235D074DB894567-2649C12C29","REQ-4F254235D074DB894567-39988937F7","REQ-4F254235D074DB894567-BBFC16FDE3","REQ-4F254235D074DB894567-8BDBFFB283","REQ-4F254235D074DB894567-5831A23246","REQ-4F254235D074DB894567-FA19F47C71","REQ-4F254235D074DB894567-R150-01","REQ-4F254235D074DB894567-R150-02","REQ-4F254235D074DB894567-R160-01","REQ-4F254235D074DB894567-R162-01","REQ-4F254235D074DB894567-R223-01","REQ-4F254235D074DB894567-R238-01","REQ-4F254235D074DB894567-R241-01"]
-test_ids: ["TEST-4F254235D074DB894567-9A8163E88B","TEST-4F254235D074DB894567-R150-01","TEST-4F254235D074DB894567-R150-02","TEST-4F254235D074DB894567-R160-01","TEST-4F254235D074DB894567-R162-01","TEST-4F254235D074DB894567-R223-01","TEST-4F254235D074DB894567-R238-01","TEST-4F254235D074DB894567-R241-01"]
+requirement_ids: ["REQ-4F254235D074DB894567-074848E0F6","REQ-4F254235D074DB894567-2649C12C29","REQ-4F254235D074DB894567-39988937F7","REQ-4F254235D074DB894567-BBFC16FDE3","REQ-4F254235D074DB894567-8BDBFFB283","REQ-4F254235D074DB894567-5831A23246","REQ-4F254235D074DB894567-FA19F47C71","REQ-4F254235D074DB894567-R150-01","REQ-4F254235D074DB894567-R150-02","REQ-4F254235D074DB894567-R160-01","REQ-4F254235D074DB894567-R162-01","REQ-4F254235D074DB894567-R223-01","REQ-4F254235D074DB894567-R238-01","REQ-4F254235D074DB894567-R241-01","REQ-4F254235D074DB894567-R246-01"]
+test_ids: ["TEST-4F254235D074DB894567-9A8163E88B","TEST-4F254235D074DB894567-R150-01","TEST-4F254235D074DB894567-R150-02","TEST-4F254235D074DB894567-R160-01","TEST-4F254235D074DB894567-R162-01","TEST-4F254235D074DB894567-R223-01","TEST-4F254235D074DB894567-R238-01","TEST-4F254235D074DB894567-R241-01","TEST-4F254235D074DB894567-R246-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "dc98ac60f5502a7d1f55e1b5c553cb4b99595a74d4cc3b8bae8102cedcdbab16"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped 
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "1ab57bb050779b8179f5039ff7d7d29d2b6d854e5533959655625f0da12fda53"
-paired_requirement_tests: [{"requirement":"REQ-4F254235D074DB894567-R150-01","test":"TEST-4F254235D074DB894567-R150-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R150-02","test":"TEST-4F254235D074DB894567-R150-02","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R160-01","test":"TEST-4F254235D074DB894567-R160-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R162-01","test":"TEST-4F254235D074DB894567-R162-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R223-01","test":"TEST-4F254235D074DB894567-R223-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R238-01","test":"TEST-4F254235D074DB894567-R238-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R241-01","test":"TEST-4F254235D074DB894567-R241-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-4F254235D074DB894567-R150-01","test":"TEST-4F254235D074DB894567-R150-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R150-02","test":"TEST-4F254235D074DB894567-R150-02","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R160-01","test":"TEST-4F254235D074DB894567-R160-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R162-01","test":"TEST-4F254235D074DB894567-R162-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R223-01","test":"TEST-4F254235D074DB894567-R223-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R238-01","test":"TEST-4F254235D074DB894567-R238-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R241-01","test":"TEST-4F254235D074DB894567-R241-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R246-01","test":"TEST-4F254235D074DB894567-R246-01","status":"NotRun"}]
 ---
 
 # Ownership
@@ -226,3 +226,10 @@ The owner explicitly approved the isolated durable verification scope after revi
 **TEST-4F254235D074DB894567-R241-01 (NotRun in design; verifies REQ-4F254235D074DB894567-R241-01).** Run selected history-point-fixture, ordinary D1C, archive-ID1, G1-V and default-off independently; strict all-target Clippy, exact graph and failed incompatible union. Verify existing lock and roots unchanged. Separate scope review is required for live composition.
 
 Actual selected local evidence is maintained separately; production historical qualification and CI admission remain held.
+
+
+## Revision 246 — Narrow local postterminal permit selector
+
+**REQ-4F254235D074DB894567-R246-01.** Default-off historical-diagnostic-drain-fixture implies existing d1c-id1 and forwards only Core d1c-historical-release-fixture along existing direct dependency. No new package/edge, workspace or ordinary profile admission.
+
+**TEST-4F254235D074DB894567-R246-01 (NotRun in design; verifies REQ-4F254235D074DB894567-R246-01).** Native selected and ordinary D1C build, feature graph retains existing direct dependencies, strict Clippy. Scoped local actual evidence recorded separately.

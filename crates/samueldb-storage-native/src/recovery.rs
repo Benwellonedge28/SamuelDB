@@ -299,6 +299,69 @@ impl<'a> NativeReadDrained<'_, 'a> {
         core::ptr::eq(self.original, original)
     }
 }
+/// Original concrete Native read member custody has been disposed, while
+/// the exact original cooperative exclusive Platform lock and separate
+/// Resource retention obligation remain held. No member-byte read interface,
+/// replacement fence, write capability or public authority is exposed.
+/// ```compile_fail
+/// fn forge<'r,'p,'i,'a>() -> samueldb_storage_native::NativeRetainedRead<'r,'p,'i,'a> {
+///     samueldb_storage_native::NativeRetainedRead {
+///         platform: todo!(), original: todo!(), retention_charge: todo!()
+///     }
+/// }
+/// ```
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+pub struct NativeRetainedRead<'r, 'p, 'i, 'a> {
+    platform: samueldb_platform::ReadRetention<'r, 'p>,
+    original: &'i NativeReadDrainIdentity<'a>,
+    retention_charge: samueldb_resource::DiagnosticDrainCharge<'a>,
+}
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+impl<'i, 'a> NativeRetainedRead<'_, '_, 'i, 'a> {
+    pub fn matches(&self, original: &NativeReadDrainIdentity<'a>) -> bool {
+        core::ptr::eq(self.original, original)
+    }
+    /// Borrow the still-owned exact retention marker for the Core final gate.
+    /// No marker transfer, disposal or authority is available through this reference.
+    pub fn retention_charge(&self) -> &samueldb_resource::DiagnosticDrainCharge<'a> {
+        &self.retention_charge
+    }
+    /// Recheck actual retained original root/anchor/parent identities and the
+    /// still-exclusive cooperative lock, not member bytes after their drain.
+    pub fn recheck(
+        &self,
+        original: &NativeReadDrainIdentity<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if !self.matches(original) || !self.retention_charge.matches_attempt(g) {
+            return Err(crate::refused());
+        }
+        self.platform.recheck(self.original.root, g)
+    }
+    /// Only the exact Core postterminal dispatch permit can release the
+    /// actual retained local lock and settle its independent charge.
+    /// Failed or abandoned retention never emits a positive marker.
+    pub fn release_checked(
+        self,
+        original: &NativeReadDrainIdentity<'a>,
+        g: &mut RequestGrant<'a>,
+        permit: &mut samueldb_storage_api::HistoryFixtureRetentionRelease<'_, '_, 'a>,
+    ) -> Result<(
+        NativeReadDrained<'i, 'a>,
+        samueldb_resource::DiagnosticDrainSettled<'a>,
+    )> {
+        self.recheck(original, g)?;
+        permit.validate_charge(&self.retention_charge, g)?;
+        let Self {
+            platform,
+            original,
+            retention_charge,
+        } = self;
+        platform.release_checked(original.root, g)?;
+        let settled = retention_charge.finish_local()?;
+        Ok((NativeReadDrained { original }, settled))
+    }
+}
 /// New immutable physical rotation candidates staged under the exact old
 /// retained root. No CURRENT update and no active append capability.
 pub struct StagedRotation<'r, 'p, 'a> {
@@ -630,15 +693,12 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
             selected: self.selected,
         })
     }
-    /// Consume the exact original retained inspection, settling every nested
-    /// member before the owner fence. A mismatch or failed final source check
-    /// still drains this actual consumed owner, but cannot issue success evidence.
-    pub fn finish_read_checked<'i>(
-        self,
-        original: &'i NativeReadDrainIdentity<'a>,
+    fn check_drain_identity(
+        &self,
+        original: &NativeReadDrainIdentity<'a>,
         g: &mut RequestGrant<'a>,
-    ) -> Result<NativeReadDrained<'i, 'a>> {
-        let checked = if original.root != self.platform.root_witness()
+    ) -> Result<()> {
+        if original.root != self.platform.root_witness()
             || original.media != self.media
             || original.selected != self.selected
             || !original.custody.matches(&self.required)
@@ -646,7 +706,11 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
             Err(crate::refused())
         } else {
             self.recheck(g)
-        };
+        }
+    }
+    // Every independently retained member is explicitly disposed even when
+    // another settlement fails. The original fence is returned separately.
+    fn dispose_members(self) -> (samueldb_platform::Fence<'r, 'p>, Result<()>) {
         let Self {
             platform,
             meta_member,
@@ -657,7 +721,6 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
             active,
             ..
         } = self;
-        let actual_root = platform.root_witness();
         let mut drained = meta_member.release_checked();
         for m in slots.into_iter().flatten() {
             drained = drained.and(m.release_checked());
@@ -668,6 +731,19 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
         drained = drained.and(selected_manifest.release_checked());
         drained = drained.and(active.release_checked());
         drained = drained.and(drain_members(required));
+        (platform, drained)
+    }
+    /// Consume the exact original retained inspection, settling every nested
+    /// member before the owner fence. A mismatch or failed final source check
+    /// still drains this actual consumed owner, but cannot issue success evidence.
+    pub fn finish_read_checked<'i>(
+        self,
+        original: &'i NativeReadDrainIdentity<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<NativeReadDrained<'i, 'a>> {
+        let checked = self.check_drain_identity(original, g);
+        let (platform, drained) = self.dispose_members();
+        let actual_root = platform.root_witness();
         // Dispose the exact actual fence even when the expected identity was
         // false or prior resource settlement failed. No positive evidence on
         // any failure. Platform alone checks original local unlock.
@@ -698,29 +774,54 @@ impl<'r, 'p, 'a> ReopenInspection<'r, 'p, 'a> {
         let settled = charge.finish_local()?;
         Ok((drained, settled))
     }
+    /// All original read members are disposed under the still-held original
+    /// fence. Distinct provider and retention charges must match this attempt.
+    /// A successful provider accounting marker is not a retention release.
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    pub fn drain_members_retaining_read<'i>(
+        self,
+        original: &'i NativeReadDrainIdentity<'a>,
+        g: &mut RequestGrant<'a>,
+        provider_charge: samueldb_resource::DiagnosticDrainCharge<'a>,
+        retention_charge: samueldb_resource::DiagnosticDrainCharge<'a>,
+    ) -> Result<(
+        NativeRetainedRead<'r, 'p, 'i, 'a>,
+        samueldb_resource::DiagnosticDrainSettled<'a>,
+    )> {
+        let checked = self.check_drain_identity(original, g);
+        let matched = provider_charge.matches_attempt(g) && retention_charge.matches_attempt(g);
+        let (platform, drained) = self.dispose_members();
+        let actual_root = platform.root_witness();
+        let checked = checked.and(drained).and(if matched {
+            Ok(())
+        } else {
+            Err(crate::refused())
+        });
+        if let Err(e) = checked {
+            platform.release_read_checked(actual_root, g)?;
+            return Err(e);
+        }
+        let retained = platform.retain_read_checked(actual_root, g)?;
+        let settled = match provider_charge.finish_local() {
+            Ok(settled) => settled,
+            Err(e) => {
+                retained.release_checked(actual_root, g)?;
+                return Err(e);
+            }
+        };
+        Ok((
+            NativeRetainedRead {
+                platform: retained,
+                original,
+                retention_charge,
+            },
+            settled,
+        ))
+    }
     pub fn release_checked(self) -> Result<()> {
-        let Self {
-            platform,
-            meta_member,
-            slots,
-            older_manifest,
-            selected_manifest,
-            required,
-            active,
-            ..
-        } = self;
-        let mut r = meta_member.release_checked();
-        for m in slots.into_iter().flatten() {
-            r = r.and(m.release_checked())
-        }
-        if let Some(m) = older_manifest {
-            r = r.and(m.release_checked())
-        }
-        r = r.and(selected_manifest.release_checked());
-        r = r.and(active.release_checked());
-        r = r.and(drain_members(required));
+        let (platform, drained) = self.dispose_members();
         drop(platform);
-        r
+        drained
     }
     /// Concrete immutable rotation staging only. An independently verified
     /// recovery/terminal/allocation proof is still required before CURRENT
@@ -1391,6 +1492,114 @@ mod reopen_tests {
                 assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
             }
         }
+    }
+
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    #[test]
+    fn drained_members_keep_exact_original_lock_and_abandonment_refuses() {
+        for replace_anchor in [false, true] {
+            let p = Temp::new();
+            let ledger = ResourceLedger::new(q());
+            let mut g = ledger.admit(Estimate::known(q())).unwrap();
+            let (mut root, _, _, _) = setup(&p, &mut g, false);
+            let inspected =
+                ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                    .unwrap();
+            let identity = inspected.capture_drain_identity(&mut g).unwrap();
+            let duplicate = inspected.capture_drain_identity(&mut g).unwrap();
+            let bound = Quantities::ZERO
+                .with(Dimension::MemoryBytes, 10000)
+                .with(Dimension::RetainedBytes, 10000)
+                .with(Dimension::InputBytes, 10000)
+                .with(Dimension::WorkUnits, 100000);
+            let (mut work, _) = g.split_attempt(bound).unwrap();
+            let (provider_charge, provider_expected) = work.diagnostic_drain_charge().unwrap();
+            let (retention_charge, _) = work.diagnostic_drain_charge().unwrap();
+            let (retained, provider_settled) = inspected
+                .drain_members_retaining_read(
+                    &identity,
+                    &mut work,
+                    provider_charge,
+                    retention_charge,
+                )
+                .unwrap();
+            assert!(provider_expected.matches(&provider_settled));
+            assert!(retained.matches(&identity));
+            assert!(!retained.matches(&duplicate));
+            assert!(retained.recheck(&duplicate, &mut work).is_err());
+            retained.recheck(&identity, &mut work).unwrap();
+            let lock_path = p.0.join("lock");
+            let contender = std::fs::OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(&lock_path)
+                .unwrap();
+            assert!(matches!(
+                contender.try_lock(),
+                Err(std::fs::TryLockError::WouldBlock)
+            ));
+            let (mut sibling, _) = g.split_attempt(bound).unwrap();
+            assert!(retained.recheck(&identity, &mut sibling).is_err());
+            sibling.release_checked().unwrap();
+            if replace_anchor {
+                std::fs::rename(&lock_path, p.0.join("lock.displaced")).unwrap();
+                std::fs::File::create(&lock_path).unwrap();
+                assert!(retained.recheck(&identity, &mut work).is_err());
+            }
+            // Abandonment is not a positive terminal: original lock is
+            // disposed by Drop, original fixture and retention debt fenced.
+            drop(retained);
+            contender.try_lock().unwrap();
+            contender.unlock().unwrap();
+            let other = ResourceLedger::new(q());
+            let mut diagnostic = other.admit(Estimate::known(q())).unwrap();
+            assert!(root.acquire(&mut diagnostic).is_err());
+            diagnostic.release_checked().unwrap();
+            work.release_checked().unwrap();
+            g.release_checked().unwrap();
+            assert!(ledger.snapshot().is_err());
+        }
+    }
+
+    #[cfg(feature = "historical-diagnostic-drain-fixture")]
+    #[test]
+    fn retained_drain_refuses_changed_original_member_before_releasing_any_owner() {
+        let p = Temp::new();
+        let ledger = ResourceLedger::new(q());
+        let mut g = ledger.admit(Estimate::known(q())).unwrap();
+        let (mut root, _, active, _) = setup(&p, &mut g, false);
+        let inspected =
+            ReopenInspection::inspect(root.acquire(&mut g).unwrap(), media(2), meta(), &mut g)
+                .unwrap();
+        let identity = inspected.capture_drain_identity(&mut g).unwrap();
+        let bound = Quantities::ZERO
+            .with(Dimension::MemoryBytes, 10000)
+            .with(Dimension::RetainedBytes, 10000)
+            .with(Dimension::InputBytes, 10000)
+            .with(Dimension::WorkUnits, 100000);
+        let (mut work, _) = g.split_attempt(bound).unwrap();
+        let (provider_charge, _) = work.diagnostic_drain_charge().unwrap();
+        let (retention_charge, _) = work.diagnostic_drain_charge().unwrap();
+        let path =
+            p.0.join("wal")
+                .join(PhysicalName::wal(active).unwrap().text());
+        let mut bytes = std::fs::read(&path).unwrap();
+        bytes[0] ^= 1;
+        std::fs::write(&path, &bytes).unwrap();
+        assert!(inspected
+            .drain_members_retaining_read(&identity, &mut work, provider_charge, retention_charge)
+            .is_err());
+        let contender = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(p.0.join("lock"))
+            .unwrap();
+        contender.try_lock().unwrap();
+        contender.unlock().unwrap();
+        assert_eq!(std::fs::read(path).unwrap(), bytes);
+        work.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert!(ledger.snapshot().is_err());
     }
 
     #[test]

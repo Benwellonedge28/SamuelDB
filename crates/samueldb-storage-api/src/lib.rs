@@ -100,3 +100,6 @@ pub use engine::{
     HistoricalPointFactFixture, HistoricalReadFixture, HistoryDescriptorFixture,
     HistoryDescriptorInput, HistoryPointInput, HistoryPointKind, HistoryReportedPoint,
 };
+
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+pub use samueldb_core::HistoryFixtureRetentionRelease;

@@ -52,7 +52,7 @@ mod filesystem;
 pub use filesystem::{
     ActiveWal, AppendBarrier, AppendProgress, ConfirmedAppend, ExistingMember, Fence, FixtureRoot,
     FixtureScope, MechanicsEvidence, Name, OperationReceipt, Parent, PreparedReplace, ReadOutcome,
-    RetiredWal, RootWitness, Slot, WalWitness,
+    ReadRetention, RetiredWal, RootWitness, Slot, WalWitness,
 };
 
 #[cfg(feature = "d1c-process-crash-verify")]

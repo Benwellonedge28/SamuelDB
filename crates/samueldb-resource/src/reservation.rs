@@ -891,6 +891,15 @@ impl Drop for DiagnosticDrainCharge<'_> {
 }
 #[cfg(feature = "historical-diagnostic-drain-fixture")]
 impl<'a> DiagnosticDrainExpectation<'a> {
+    /// Exact still-owned accounting obligation, not merely the same attempt.
+    /// Does not attest physical retention, source validity or release.
+    pub fn matches_charge(&self, charge: &DiagnosticDrainCharge<'a>) -> bool {
+        charge
+            .grant
+            .as_ref()
+            .is_some_and(|g| core::ptr::eq(self.ledger, g.ledger) && self.id == g.id)
+    }
+
     pub fn matches(&self, settled: &DiagnosticDrainSettled<'a>) -> bool {
         core::ptr::eq(self.ledger, settled.ledger) && self.id == settled.id
     }
@@ -918,6 +927,9 @@ mod diagnostic_drain_tests {
         let (foreign_charge, foreign_expected) = other_root.diagnostic_drain_charge().unwrap();
         assert!(charge.matches_attempt(&root));
         assert!(!charge.matches_attempt(&other_root));
+        assert!(expected.matches_charge(&charge));
+        assert!(!expected.matches_charge(&sibling));
+        assert!(!expected.matches_charge(&foreign_charge));
         let sibling_marker = sibling.finish_local().unwrap();
         let foreign_marker = foreign_charge.finish_local().unwrap();
         assert!(!expected.matches(&prior_marker));

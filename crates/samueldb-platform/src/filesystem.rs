@@ -11,6 +11,7 @@ use std::{
         fs::{DirBuilderExt, FileExt, MetadataExt, OpenOptionsExt},
     },
     path::Path,
+    sync::atomic::{AtomicBool, Ordering},
 };
 
 fn err(code: ErrorCode, phase: OperationPhase) -> G1vError {
@@ -2091,27 +2092,98 @@ impl Fence<'_, '_> {
         expected: RootWitness,
         g: &mut RequestGrant<'_>,
     ) -> Result<()> {
-        let result = (|| {
-            if self.root_witness() != expected
-                || self.pending.is_some()
-                || self.pending_append.is_some()
-            {
-                return Err(denied());
-            }
-            self.live(g)?;
-            for role in [Parent::Root, Parent::Manifests, Parent::Data, Parent::Wal] {
-                self.parent(role, g)?;
-            }
-            self.live(g)?;
-            self.anchor.unlock().map_err(io)
-        })();
+        let result = self
+            .recheck_read_retained(expected, g)
+            .and_then(|()| self.anchor.unlock().map_err(io));
         if result.is_err() {
             self.root.poisoned = true;
         }
         result
     }
+    /// Recheck the actual exact cooperative fence without unlocking.
+    pub fn recheck_read_retained(
+        &self,
+        expected: RootWitness,
+        g: &mut RequestGrant<'_>,
+    ) -> Result<()> {
+        if self.root_witness() != expected
+            || self.pending.is_some()
+            || self.pending_append.is_some()
+        {
+            return Err(denied());
+        }
+        self.live(g)?;
+        for role in [Parent::Root, Parent::Manifests, Parent::Data, Parent::Wal] {
+            self.parent(role, g)?;
+        }
+        self.live(g)
+    }
     pub const fn generation(&self) -> u64 {
         self.generation
+    }
+}
+impl<'r, 'p> Fence<'r, 'p> {
+    /// Stop all ordinary fence operations while retaining its exact exclusive
+    /// cooperative lock. The caller owns the independent member drain.
+    pub fn retain_read_checked(
+        self,
+        expected: RootWitness,
+        g: &mut RequestGrant<'_>,
+    ) -> Result<ReadRetention<'r, 'p>> {
+        if let Err(e) = self.recheck_read_retained(expected, g) {
+            self.root.poisoned = true;
+            return Err(e);
+        }
+        Ok(ReadRetention {
+            fence: Some(self),
+            failed: AtomicBool::new(false),
+        })
+    }
+}
+
+/// Move-only local namespace retention, not a member drain or public
+/// release proof. Does not expose reads, writes, or another Fence.
+/// Unqualified abandonment fences the original root.
+pub struct ReadRetention<'r, 'p> {
+    fence: Option<Fence<'r, 'p>>,
+    failed: AtomicBool,
+}
+impl ReadRetention<'_, '_> {
+    pub fn recheck(&self, expected: RootWitness, g: &mut RequestGrant<'_>) -> Result<()> {
+        let fence = self.fence.as_ref().ok_or_else(denied)?;
+        if fence.root_witness() != expected {
+            return Err(denied());
+        }
+        if self.failed.load(Ordering::Acquire) {
+            return Err(unresolved());
+        }
+        let result = fence.recheck_read_retained(expected, g);
+        if result.is_err() {
+            // No later successful observation may launder an actual failed
+            // check of this original retained namespace.
+            self.failed.store(true, Ordering::Release);
+        }
+        result
+    }
+    pub fn release_checked(
+        mut self,
+        expected: RootWitness,
+        g: &mut RequestGrant<'_>,
+    ) -> Result<()> {
+        if self.failed.load(Ordering::Acquire) {
+            return Err(unresolved());
+        }
+        self.fence
+            .take()
+            .ok_or_else(denied)?
+            .release_read_checked(expected, g)
+    }
+}
+impl Drop for ReadRetention<'_, '_> {
+    fn drop(&mut self) {
+        if let Some(fence) = &mut self.fence {
+            fence.fence_unresolved();
+        }
     }
 }
 impl Drop for Fence<'_, '_> {
@@ -2604,6 +2676,107 @@ mod tests {
                 }
             }
             assert!(fence.release_read_checked(witness, &mut g).is_err());
+            assert!(root.acquire(&mut g).is_err());
+            g.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[test]
+    fn retained_read_lock_excludes_contender_until_explicit_terminal_release() {
+        let p = TestPath::new();
+        let ledger = ResourceLedger::new(bounds());
+        let mut g = ledger.admit(Estimate::known(bounds())).unwrap();
+        let mut root = FixtureRoot::provision(&p.0, scope(), &mut g).unwrap();
+        let mut fence = root.acquire(&mut g).unwrap();
+        let witness = fence.root_witness();
+        let name = Name::immutable(Parent::Data, "held-member").unwrap();
+        fence.create_immutable(name, b"exact", &mut g).unwrap();
+        let member = fence.inspect_existing(name, &mut g).unwrap().unwrap();
+        fence.recheck_existing(&member, &mut g).unwrap();
+        member.release_checked().unwrap();
+        let retention = fence.retain_read_checked(witness, &mut g).unwrap();
+        let contender = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(p.0.join("lock"))
+            .unwrap();
+        assert!(matches!(
+            contender.try_lock(),
+            Err(TryLockError::WouldBlock)
+        ));
+        let mut foreign = witness;
+        foreign.fence += 1;
+        assert!(retention.recheck(foreign, &mut g).is_err());
+        retention.recheck(witness, &mut g).unwrap();
+        assert!(matches!(
+            contender.try_lock(),
+            Err(TryLockError::WouldBlock)
+        ));
+        retention.release_checked(witness, &mut g).unwrap();
+        contender.try_lock().unwrap();
+        contender.unlock().unwrap();
+        let next = root.acquire(&mut g).unwrap();
+        assert!(next.retain_read_checked(witness, &mut g).is_err());
+        assert!(root.acquire(&mut g).is_err());
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn retained_read_refuses_pending_changed_namespace_and_abandonment() {
+        for mode in 0..5 {
+            let p = TestPath::new();
+            let ledger = ResourceLedger::new(bounds());
+            let mut g = ledger.admit(Estimate::known(bounds())).unwrap();
+            let mut root = FixtureRoot::provision(&p.0, scope(), &mut g).unwrap();
+            let mut fence = root.acquire(&mut g).unwrap();
+            let witness = fence.root_witness();
+            if mode == 0 {
+                let wal = fence
+                    .create_active_wal(
+                        Name::immutable(Parent::Wal, "held-pending").unwrap(),
+                        b"head",
+                        &mut g,
+                    )
+                    .unwrap();
+                let AppendProgress::Complete(_append) =
+                    fence.append_wal(&wal, 4, b"tail", &mut g).unwrap()
+                else {
+                    panic!("complete append")
+                };
+                assert!(fence.retain_read_checked(witness, &mut g).is_err());
+            } else if mode == 1 {
+                let _pending = fence
+                    .prepare_replace(
+                        Name::immutable(Parent::Root, "held-queued").unwrap(),
+                        Slot::B,
+                        b"exact",
+                        &mut g,
+                    )
+                    .unwrap();
+                assert!(fence.retain_read_checked(witness, &mut g).is_err());
+            } else {
+                let retention = fence.retain_read_checked(witness, &mut g).unwrap();
+                if mode == 2 {
+                    // Same root and lock, changed original parent.
+                    fs::rename(p.0.join("wal"), p.0.join("old-wal")).unwrap();
+                    fs::create_dir(p.0.join("wal")).unwrap();
+                    assert!(retention.recheck(witness, &mut g).is_err());
+                    fs::remove_dir(p.0.join("wal")).unwrap();
+                    fs::rename(p.0.join("old-wal"), p.0.join("wal")).unwrap();
+                    assert!(retention.recheck(witness, &mut g).is_err());
+                    assert!(retention.release_checked(witness, &mut g).is_err());
+                } else if mode == 3 {
+                    // Same parent, replaced lock anchor.
+                    fs::rename(p.0.join("lock"), p.0.join("old-lock")).unwrap();
+                    File::create(p.0.join("lock")).unwrap();
+                    assert!(retention.recheck(witness, &mut g).is_err());
+                    assert!(retention.release_checked(witness, &mut g).is_err());
+                } else {
+                    drop(retention);
+                }
+            }
             assert!(root.acquire(&mut g).is_err());
             g.release_checked().unwrap();
             assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);

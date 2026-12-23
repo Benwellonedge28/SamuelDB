@@ -1078,6 +1078,20 @@ impl<'q, 'v, 'r, 't, 's, 'p, 'b, 'u, 'h, 'a, S: samueldb_storage_api::ReopenedMa
         }
         Ok(())
     }
+    /// Consume the exact completed local lease after its final Prepared-bound
+    /// source recheck. Return only the original move-owned Core source slot,
+    /// allowing the static fixture host to end selected Native member borrows
+    /// while retaining the ability to revalidate/invalidate that same staged
+    /// registration. The slot is not a physical retention or drain witness.
+    pub fn into_prepared_source_slot(
+        self,
+        prepared: &samueldb_core::HistoryFixturePrepared<'_, 'h, 'a>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<samueldb_core::HistoryFixtureSourceSlot<'u, 'h, 'a>> {
+        self.recheck_completed_source(prepared, g, c)?;
+        Ok(self.slot)
+    }
     pub fn invalidate(&self) -> Result<()> {
         self.slot.invalidate()
     }

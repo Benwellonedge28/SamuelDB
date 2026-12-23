@@ -3443,6 +3443,69 @@ mod durable_tests {
             );
             reg.settle(owned).unwrap();
         }
+        // The separate retained-source diagnostic obligation stays counted
+        // across original shared-gate disposition. This synthetic local
+        // control proves only Core/Resource accounting, not physical retention.
+        for event in 0..4 {
+            let (reg, mut owned) = db
+                .historical_fixture_registration(point, grant(&ledger))
+                .unwrap();
+            let (policy, source) = reg.slots().unwrap();
+            let attempt = reg.attempt(&owned).unwrap();
+            let (provider, provider_charge) =
+                source.begin_provider_work(&attempt, &mut owned).unwrap();
+            let (retention, retention_charge) =
+                source.begin_retention_work(&attempt, &mut owned).unwrap();
+            assert!(source.begin_retention_work(&attempt, &mut owned).is_err());
+            let local = source.begin_local_work(&attempt, &owned).unwrap();
+            local.finish_local(&mut owned).unwrap();
+            provider
+                .finish_local(provider_charge.finish_local().unwrap(), &mut owned)
+                .unwrap();
+            let cancel = attempt.cancellation();
+            let mut candidate = owned.try_retained_vector::<u8>(1).unwrap();
+            candidate.try_push(7).unwrap();
+            let prepared = attempt.prepare_diagnostic(candidate, &owned).unwrap();
+            source.recheck_prepared(&prepared, &owned).unwrap();
+            policy.recheck_prepared(&prepared, &owned).unwrap();
+            if event == 3 {
+                assert_eq!(
+                    prepared
+                        .finish_retained(&retention, &retention_charge, &mut owned)
+                        .unwrap(),
+                    HistoryFixtureDisposition::TransferredDiagnostic
+                );
+                policy.revoke().unwrap();
+                source.invalidate().unwrap();
+            } else {
+                let barrier = std::sync::Barrier::new(2);
+                std::thread::scope(|s| {
+                    s.spawn(|| {
+                        match event {
+                            0 => policy.revoke().unwrap(),
+                            1 => source.invalidate().unwrap(),
+                            _ => cancel.cancel().unwrap(),
+                        }
+                        barrier.wait();
+                    });
+                    barrier.wait();
+                    assert_eq!(
+                        prepared
+                            .finish_retained(&retention, &retention_charge, &mut owned)
+                            .unwrap(),
+                        HistoryFixtureDisposition::Refused
+                    );
+                });
+            }
+            // Both outcomes keep the original counted retention until its
+            // distinct one-shot postterminal release is settled.
+            let mut permit = retention.postterminal_release(&owned).unwrap();
+            permit.validate_charge(&retention_charge, &owned).unwrap();
+            permit
+                .finish_local(retention_charge.finish_local().unwrap(), &mut owned)
+                .unwrap();
+            reg.settle(owned).unwrap();
+        }
         // Same raw point labels on two original DB instances are not the same
         // counted fixture registration.
         {
@@ -3487,16 +3550,30 @@ mod durable_tests {
         let (reg, mut owned) = db
             .historical_fixture_registration(point, grant(&ledger))
             .unwrap();
-        let (_policy, _source) = reg.slots().unwrap();
+        let (_policy, source) = reg.slots().unwrap();
         let attempt = reg.attempt(&owned).unwrap();
+        let (provider, provider_charge) = source.begin_provider_work(&attempt, &mut owned).unwrap();
+        let (retention, retention_charge) =
+            source.begin_retention_work(&attempt, &mut owned).unwrap();
+        provider
+            .finish_local(provider_charge.finish_local().unwrap(), &mut owned)
+            .unwrap();
         let mut candidate = owned.try_retained_vector::<u8>(1).unwrap();
         candidate.try_push(7).unwrap();
         let prepared = attempt.prepare_diagnostic(candidate, &owned).unwrap();
         assert_eq!(db.close().unwrap(), DrainObservation::DrainIncomplete);
         assert_eq!(
-            prepared.finish(&mut owned).unwrap(),
+            prepared
+                .finish_retained(&retention, &retention_charge, &mut owned)
+                .unwrap(),
             HistoryFixtureDisposition::Refused
         );
+        assert_eq!(db.close().unwrap(), DrainObservation::DrainIncomplete);
+        let mut permit = retention.postterminal_release(&owned).unwrap();
+        permit.validate_charge(&retention_charge, &owned).unwrap();
+        permit
+            .finish_local(retention_charge.finish_local().unwrap(), &mut owned)
+            .unwrap();
         reg.settle(owned).unwrap();
         // Preserve exact original inert identity (not an active grant) while
         // closing the original and creating a new non-reusable lease.

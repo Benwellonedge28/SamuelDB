@@ -82,6 +82,8 @@ pub use io::ProcessCrashFixtureCut;
 pub use io::{NativeInstance, NativeObservation, NativePort};
 #[cfg(feature = "d1c-id1")]
 pub use manifest::{verify_manifest, ManifestView, ObjectDescriptor, SealedDescriptor};
+#[cfg(feature = "historical-diagnostic-drain-fixture")]
+pub use recovery::NativeRetainedRead;
 #[cfg(feature = "d1c-id1")]
 pub use recovery::{
     scan_physical, NativeReadDrainIdentity, NativeReadDrained, PhysicalScan, ReopenInspection,

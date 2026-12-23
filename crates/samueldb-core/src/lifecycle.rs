@@ -2896,6 +2896,16 @@ enum HistoryProviderDiagnosticWork {
 }
 
 #[cfg(feature = "d1c-historical-release-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+enum HistoryRetentionDiagnosticWork {
+    NotStarted,
+    Held,
+    ReleaseAuthorized,
+    ReleaseDispatched,
+    ResourceSettled,
+}
+
+#[cfg(feature = "d1c-historical-release-fixture")]
 struct HistoryRecord {
     phase: HistoryPhase,
     slots: bool,
@@ -2904,6 +2914,7 @@ struct HistoryRecord {
     cancelled: bool,
     local_source: HistoryLocalSourceWork,
     provider_work: HistoryProviderDiagnosticWork,
+    retention_work: HistoryRetentionDiagnosticWork,
 }
 #[cfg(feature = "d1c-historical-release-fixture")]
 pub struct HistoricalFixtureRegistration<'p, 'a> {
@@ -2947,6 +2958,29 @@ pub struct HistoryFixtureSourceWork<'s, 'p, 'a> {
 #[cfg(feature = "d1c-historical-release-fixture")]
 #[must_use]
 pub struct HistoryFixtureProviderWork<'s, 'p, 'a> {
+    registration: &'s HistoricalFixtureRegistration<'p, 'a>,
+    expectation: samueldb_resource::DiagnosticDrainExpectation<'a>,
+    pending: bool,
+}
+/// Counted diagnostic obligation for the separate original retained source.
+/// This is not the physical Platform handle nor a production semantic pin.
+#[cfg(feature = "d1c-historical-release-fixture")]
+#[must_use]
+pub struct HistoryFixtureRetentionWork<'s, 'p, 'a> {
+    registration: &'s HistoricalFixtureRegistration<'p, 'a>,
+    expectation: Option<samueldb_resource::DiagnosticDrainExpectation<'a>>,
+}
+/// One original postterminal diagnostic release authorization. The concrete
+/// Native owner must independently check the actual retained physical handle.
+/// Cannot authorize source mutation, production result, or another charge.
+/// ```compile_fail
+/// fn forge<'s,'p,'a>() -> samueldb_core::HistoryFixtureRetentionRelease<'s,'p,'a> {
+///     samueldb_core::HistoryFixtureRetentionRelease { registration: todo!(), expectation: todo!(), pending: true }
+/// }
+/// ```
+#[cfg(feature = "d1c-historical-release-fixture")]
+#[must_use]
+pub struct HistoryFixtureRetentionRelease<'s, 'p, 'a> {
     registration: &'s HistoricalFixtureRegistration<'p, 'a>,
     expectation: samueldb_resource::DiagnosticDrainExpectation<'a>,
     pending: bool,
@@ -3050,6 +3084,7 @@ impl<'a> Gate<'a> {
                 cancelled: false,
                 local_source: HistoryLocalSourceWork::NotStarted,
                 provider_work: HistoryProviderDiagnosticWork::NotStarted,
+                retention_work: HistoryRetentionDiagnosticWork::NotStarted,
             });
             Ok((grant, lineage, pin))
         })();
@@ -3176,7 +3211,12 @@ impl<'p, 'a> HistoricalFixtureRegistration<'p, 'a> {
             Ok(
                 !matches!(h.phase, HistoryPhase::Prepared | HistoryPhase::Unresolved)
                     && h.local_source != HistoryLocalSourceWork::Pending
-                    && h.provider_work != HistoryProviderDiagnosticWork::Pending,
+                    && h.provider_work != HistoryProviderDiagnosticWork::Pending
+                    && matches!(
+                        h.retention_work,
+                        HistoryRetentionDiagnosticWork::NotStarted
+                            | HistoryRetentionDiagnosticWork::ResourceSettled
+                    ),
             )
         });
         if !matches!(known, Ok(true)) {
@@ -3342,6 +3382,62 @@ impl<'s, 'p, 'a> HistoryFixtureSourceSlot<'s, 'p, 'a> {
             charge,
         ))
     }
+    /// Enroll a distinct original retained-source diagnostic obligation
+    /// before terminal transfer. The concrete Native/Platform owner holds
+    /// the actual exclusive retained fence independently.
+    pub fn begin_retention_work(
+        &self,
+        attempt: &HistoryFixtureAttempt<'_, 'p, 'a>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<(
+        HistoryFixtureRetentionWork<'s, 'p, 'a>,
+        samueldb_resource::DiagnosticDrainCharge<'a>,
+    )> {
+        let r = self.registration;
+        if !attempt.matches_source_slot(self) || !r.lineage.matches_grant(grant) {
+            return Err(denied());
+        }
+        {
+            let mut s = r.gate.lock()?;
+            Gate::history_current(&s, r.id)?;
+            let h = Gate::history(&mut s, r.id)?;
+            if h.phase != HistoryPhase::Attempted
+                || h.provider_work == HistoryProviderDiagnosticWork::NotStarted
+                || h.retention_work != HistoryRetentionDiagnosticWork::NotStarted
+            {
+                return Err(denied());
+            }
+        }
+        let (charge, expectation) = grant.diagnostic_drain_charge()?;
+        let registered = (|| {
+            let mut s = r.gate.lock()?;
+            Gate::history_current(&s, r.id)?;
+            let h = Gate::history(&mut s, r.id)?;
+            if h.phase != HistoryPhase::Attempted
+                || h.provider_work == HistoryProviderDiagnosticWork::NotStarted
+                || h.retention_work != HistoryRetentionDiagnosticWork::NotStarted
+            {
+                return Err(denied());
+            }
+            h.retention_work = HistoryRetentionDiagnosticWork::Held;
+            Ok(())
+        })();
+        if let Err(error) = registered {
+            // No new physical work dispatched. Checked Resource-only cleanup.
+            if charge.finish_local().is_err() {
+                r.unknown();
+                return Err(unavailable());
+            }
+            return Err(error);
+        }
+        Ok((
+            HistoryFixtureRetentionWork {
+                registration: r,
+                expectation: Some(expectation),
+            },
+            charge,
+        ))
+    }
     /// Revalidate exact original source-side staged custody.
     pub fn recheck_prepared(
         &self,
@@ -3427,6 +3523,115 @@ impl Drop for HistoryFixtureProviderWork<'_, '_, '_> {
     }
 }
 #[cfg(feature = "d1c-historical-release-fixture")]
+impl<'s, 'p, 'a> HistoryFixtureRetentionWork<'s, 'p, 'a> {
+    /// Consuming original retention obligation into a one-shot postterminal
+    /// release token. Early attempted retirement fails closed.
+    pub fn postterminal_release(
+        mut self,
+        grant: &RequestGrant<'a>,
+    ) -> Result<HistoryFixtureRetentionRelease<'s, 'p, 'a>> {
+        let r = self.registration;
+        if !r.lineage.matches_grant(grant) {
+            return Err(denied());
+        }
+        {
+            let mut s = r.gate.lock()?;
+            let h = Gate::history(&mut s, r.id)?;
+            if h.phase != HistoryPhase::Terminal
+                || h.retention_work != HistoryRetentionDiagnosticWork::Held
+                || h.provider_work != HistoryProviderDiagnosticWork::ResourceSettled
+            {
+                return Err(unavailable());
+            }
+            h.retention_work = HistoryRetentionDiagnosticWork::ReleaseAuthorized;
+        }
+        let expectation = self.expectation.take().ok_or_else(unavailable)?;
+        Ok(HistoryFixtureRetentionRelease {
+            registration: r,
+            expectation,
+            pending: true,
+        })
+    }
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl Drop for HistoryFixtureRetentionWork<'_, '_, '_> {
+    fn drop(&mut self) {
+        if self.expectation.is_some() {
+            self.registration.unknown();
+        }
+    }
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl<'a> HistoryFixtureRetentionRelease<'_, '_, 'a> {
+    /// The original Native fixture owner calls before actual checked unlock.
+    /// Validate exact retained charge and lineage, and consume dispatch once
+    /// at the original terminal gate. Does not attest physical release.
+    pub fn validate_charge(
+        &mut self,
+        charge: &samueldb_resource::DiagnosticDrainCharge<'a>,
+        grant: &RequestGrant<'a>,
+    ) -> Result<()> {
+        let r = self.registration;
+        if !self.expectation.matches_charge(charge)
+            || !r.lineage.matches_grant(grant)
+            || !charge.matches_attempt(grant)
+        {
+            r.unknown();
+            return Err(denied());
+        }
+        let checked = (|| {
+            let mut s = r.gate.lock()?;
+            let h = Gate::history(&mut s, r.id)?;
+            if h.phase != HistoryPhase::Terminal
+                || h.retention_work != HistoryRetentionDiagnosticWork::ReleaseAuthorized
+            {
+                return Err(unavailable());
+            }
+            h.retention_work = HistoryRetentionDiagnosticWork::ReleaseDispatched;
+            Ok(())
+        })();
+        if checked.is_err() {
+            r.unknown();
+        }
+        checked
+    }
+    /// Consume exact Resource settlement after the separately checked
+    /// Native/Platform retention release. No production proof is inferred.
+    pub fn finish_local(
+        mut self,
+        settled: samueldb_resource::DiagnosticDrainSettled<'a>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        let r = self.registration;
+        if !self.expectation.matches(&settled)
+            || !r.lineage.matches_grant(grant)
+            || grant.consume_work(0).is_err()
+        {
+            return Err(denied());
+        }
+        {
+            let mut s = r.gate.lock()?;
+            let h = Gate::history(&mut s, r.id)?;
+            if h.phase != HistoryPhase::Terminal
+                || h.retention_work != HistoryRetentionDiagnosticWork::ReleaseDispatched
+            {
+                return Err(unavailable());
+            }
+            h.retention_work = HistoryRetentionDiagnosticWork::ResourceSettled;
+        }
+        self.pending = false;
+        Ok(())
+    }
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
+impl Drop for HistoryFixtureRetentionRelease<'_, '_, '_> {
+    fn drop(&mut self) {
+        if self.pending {
+            self.registration.unknown();
+        }
+    }
+}
+#[cfg(feature = "d1c-historical-release-fixture")]
 impl<'s, 'p, 'a> HistoryFixtureAttempt<'s, 'p, 'a> {
     pub fn identity(&self) -> &crate::database_id::DurableIdentity<'p, 'a> {
         &self.registration.identity
@@ -3497,8 +3702,28 @@ impl<'s, 'p, 'a> HistoryFixtureAttempt<'s, 'p, 'a> {
     }
 }
 #[cfg(feature = "d1c-historical-release-fixture")]
-impl<'a> HistoryFixturePrepared<'_, '_, 'a> {
-    pub fn finish(mut self, grant: &mut RequestGrant<'a>) -> Result<HistoryFixtureDisposition> {
+impl<'p, 'a> HistoryFixturePrepared<'_, 'p, 'a> {
+    pub fn finish(self, grant: &mut RequestGrant<'a>) -> Result<HistoryFixtureDisposition> {
+        self.finish_inner(None, grant)
+    }
+    /// Diagnostic terminal transfer while the original retention obligation
+    /// remains counted. Concrete retained fence recheck is independent.
+    pub fn finish_retained(
+        self,
+        retention: &HistoryFixtureRetentionWork<'_, 'p, 'a>,
+        retained_charge: &samueldb_resource::DiagnosticDrainCharge<'a>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<HistoryFixtureDisposition> {
+        self.finish_inner(Some((retention, retained_charge)), grant)
+    }
+    fn finish_inner(
+        mut self,
+        retention: Option<(
+            &HistoryFixtureRetentionWork<'_, 'p, 'a>,
+            &samueldb_resource::DiagnosticDrainCharge<'a>,
+        )>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<HistoryFixtureDisposition> {
         let r = self.registration;
         if !r.lineage.matches_grant(grant) || grant.consume_work(0).is_err() {
             return Err(denied());
@@ -3511,7 +3736,21 @@ impl<'a> HistoryFixturePrepared<'_, '_, 'a> {
             let mut s = r.gate.lock()?;
             let eligible = Gate::history_current(&s, r.id).is_ok() && candidate_matches;
             let h = Gate::history(&mut s, r.id)?;
-            if h.phase != HistoryPhase::Prepared
+            let retention_matches = match retention {
+                None => h.retention_work == HistoryRetentionDiagnosticWork::NotStarted,
+                Some((work, retained_charge)) => {
+                    core::ptr::eq(work.registration, r)
+                        && work
+                            .expectation
+                            .as_ref()
+                            .is_some_and(|expected| expected.matches_charge(retained_charge))
+                        && retained_charge.matches_attempt(grant)
+                        && h.retention_work == HistoryRetentionDiagnosticWork::Held
+                        && h.provider_work == HistoryProviderDiagnosticWork::ResourceSettled
+                }
+            };
+            if !retention_matches
+                || h.phase != HistoryPhase::Prepared
                 || h.local_source == HistoryLocalSourceWork::Pending
                 || h.provider_work == HistoryProviderDiagnosticWork::Pending
             {
@@ -3789,6 +4028,138 @@ fn linked_provider_pending_and_unmatched_marker_preserve_original_debt() {
                 let marker = charge.finish_local().unwrap();
                 core::mem::forget(work);
                 drop(marker);
+            }
+        }
+        assert!(registration.settle(grant).is_err());
+        assert_eq!(gate.state(), LifecycleState::Unavailable);
+        assert!(gate.active_children().unwrap());
+        assert!(gate.release_resolved_children().is_err());
+        assert!(owner.snapshot().is_err());
+    }
+}
+
+#[cfg(all(test, feature = "d1c-historical-release-fixture"))]
+#[test]
+fn linked_retention_early_foreign_or_lost_retirement_preserves_debt() {
+    use crate::database_id::{DatabaseId, DurableIdentity, InstanceIdentity, StoreId};
+    use samueldb_registry::{LocalScope, Registry};
+    use samueldb_resource::{Estimate, ResourceLedger};
+    let bounds = Quantities::ZERO
+        .with(Dimension::MemoryBytes, 10000)
+        .with(Dimension::RetainedBytes, 10000)
+        .with(Dimension::InputBytes, 1000)
+        .with(Dimension::WorkUnits, 1000);
+    for mode in [0, 1, 2, 3, 4, 5, 6] {
+        let owner = ResourceLedger::new(bounds);
+        let mut outer = owner.admit(Estimate::known(bounds)).unwrap();
+        let reg_bound = Quantities::ZERO
+            .with(
+                Dimension::MemoryBytes,
+                Registry::required_book_bytes(1).unwrap(),
+            )
+            .with(Dimension::WorkUnits, 1);
+        let registry = Registry::new(outer.split(reg_bound).unwrap(), 1).unwrap();
+        let gate = Gate::new(&mut outer, 1).unwrap();
+        // This low-level negative uses an inert synthetic identity only;
+        // original real adopted lease is tested separately in database.rs.
+        let view = registry.view().unwrap();
+        let identity = DurableIdentity::new(
+            InstanceIdentity::new(
+                &view,
+                DatabaseId::from_lease_sequence(1),
+                LocalScope::from_reviewed_label([1; 16]),
+            ),
+            StoreId::new([2; 16]).unwrap(),
+            [3; 32],
+            view.generation(),
+        );
+        let scope = crate::context::DurableScope::new([4; 16], [5; 16], 1).unwrap();
+        let point = HistoryFixturePoint {
+            store: [2; 16],
+            source_digest: [6; 32],
+            extent_digest: [7; 32],
+            base_frontier: 0,
+            commit: 4,
+            catalog_epoch: 3,
+            object: [8; 16],
+            key: b"k",
+            projection: &[[9; 16]],
+        };
+        let parent = outer.split(outer.held()).unwrap();
+        let (registration, mut grant) = gate
+            .register_history_fixture(identity, scope, point, parent)
+            .unwrap();
+        let (_policy, source) = registration.slots().unwrap();
+        let attempt = registration.attempt(&grant).unwrap();
+        let (provider, provider_charge) = source.begin_provider_work(&attempt, &mut grant).unwrap();
+        let (retention, retention_charge) =
+            source.begin_retention_work(&attempt, &mut grant).unwrap();
+        provider
+            .finish_local(provider_charge.finish_local().unwrap(), &mut grant)
+            .unwrap();
+        let local = source.begin_local_work(&attempt, &grant).unwrap();
+        local.finish_local(&mut grant).unwrap();
+        if mode == 0 {
+            // A provider Resource marker does not authorize early retained
+            // source retirement before terminal gate.
+            assert!(retention.postterminal_release(&grant).is_err());
+            drop(retention_charge);
+        } else {
+            let mut candidate = grant.try_retained_vector::<u8>(1).unwrap();
+            candidate.try_push(3).unwrap();
+            let prepared = attempt.prepare_diagnostic(candidate, &grant).unwrap();
+            if mode == 1 {
+                // Legacy finish cannot bypass enrolled retention.
+                assert!(prepared.finish(&mut grant).is_err());
+                drop(retention);
+                drop(retention_charge);
+            } else if mode == 5 {
+                // Caller may directly settle Resource accounting, but that
+                // destroys exact still-held charge identity. A fresh sibling
+                // cannot substitute after early retirement.
+                let _early = retention_charge.finish_local().unwrap();
+                let (sibling, _) = grant.diagnostic_drain_charge().unwrap();
+                assert!(prepared
+                    .finish_retained(&retention, &sibling, &mut grant)
+                    .is_err());
+                drop(sibling);
+                drop(retention);
+            } else if mode == 6 {
+                let (sibling, _) = grant.diagnostic_drain_charge().unwrap();
+                assert!(prepared
+                    .finish_retained(&retention, &sibling, &mut grant)
+                    .is_err());
+                drop(sibling);
+                drop(retention_charge);
+                drop(retention);
+            } else {
+                assert_eq!(
+                    prepared
+                        .finish_retained(&retention, &retention_charge, &mut grant)
+                        .unwrap(),
+                    HistoryFixtureDisposition::TransferredDiagnostic
+                );
+                let mut permit = retention.postterminal_release(&grant).unwrap();
+                if mode == 2 {
+                    let (sibling, _) = grant.diagnostic_drain_charge().unwrap();
+                    assert!(permit.validate_charge(&sibling, &grant).is_err());
+                    drop(sibling);
+                    drop(permit);
+                    drop(retention_charge);
+                } else if mode == 3 {
+                    // Dispatch is single-use. Duplicate dispatch fences the
+                    // original, even though the exact charge is still held.
+                    permit.validate_charge(&retention_charge, &grant).unwrap();
+                    assert!(permit.validate_charge(&retention_charge, &grant).is_err());
+                    drop(permit);
+                    drop(retention_charge);
+                } else {
+                    // Even settling the charge cannot clear lost terminal
+                    // permit. No inferred provider or retention drain.
+                    permit.validate_charge(&retention_charge, &grant).unwrap();
+                    let _marker = retention_charge.finish_local().unwrap();
+                    core::mem::forget(permit);
+                }
             }
         }
         assert!(registration.settle(grant).is_err());
