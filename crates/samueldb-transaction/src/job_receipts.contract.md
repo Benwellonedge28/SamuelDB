@@ -3,8 +3,8 @@ document_id: "SDB-DOC-65998ABDD3A0A5436E74"
 title: "Rust contract: crates/samueldb-transaction/src/job_receipts.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 197
+revision: 6
+package_revision: 222
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-transaction/src/job_receipts.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-65998ABDD3A0A5436E74-813FFB0E44","REQ-65998ABDD3A0A5436E74-6D2BA34116","REQ-65998ABDD3A0A5436E74-R150-01","REQ-65998ABDD3A0A5436E74-R150-02","REQ-65998ABDD3A0A5436E74-R193-01","REQ-65998ABDD3A0A5436E74-R196-01","REQ-65998ABDD3A0A5436E74-R197-01"]
-test_ids: ["TEST-65998ABDD3A0A5436E74-A2E94225D0","TEST-65998ABDD3A0A5436E74-9F652EF53E","TEST-65998ABDD3A0A5436E74-B5AB666FA2","TEST-65998ABDD3A0A5436E74-R150-01","TEST-65998ABDD3A0A5436E74-R150-02","TEST-65998ABDD3A0A5436E74-R193-01","TEST-65998ABDD3A0A5436E74-R196-01","TEST-65998ABDD3A0A5436E74-R197-01"]
+requirement_ids: ["REQ-65998ABDD3A0A5436E74-813FFB0E44","REQ-65998ABDD3A0A5436E74-6D2BA34116","REQ-65998ABDD3A0A5436E74-R150-01","REQ-65998ABDD3A0A5436E74-R150-02","REQ-65998ABDD3A0A5436E74-R193-01","REQ-65998ABDD3A0A5436E74-R196-01","REQ-65998ABDD3A0A5436E74-R197-01","REQ-65998ABDD3A0A5436E74-R222-01"]
+test_ids: ["TEST-65998ABDD3A0A5436E74-A2E94225D0","TEST-65998ABDD3A0A5436E74-9F652EF53E","TEST-65998ABDD3A0A5436E74-B5AB666FA2","TEST-65998ABDD3A0A5436E74-R150-01","TEST-65998ABDD3A0A5436E74-R150-02","TEST-65998ABDD3A0A5436E74-R193-01","TEST-65998ABDD3A0A5436E74-R196-01","TEST-65998ABDD3A0A5436E74-R197-01","TEST-65998ABDD3A0A5436E74-R222-01"]
 referenced_requirement_ids: ["F67","P099"]
-prior_document_sha256: "8e6d7b1f295958f2824f4ae3248963bb8bfe40c4229a708fb6a66bb842515189"
+prior_document_sha256: "2a7b59bafcf307dc8bf83ae57ba94ea1006bd0f52d51f45f612a556ce2447772"
 source_revision: "Rev145"
 coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f51a65a892afd35e610b30287e903b2d38fe85883d13ea2c1fabb6a71f1f74ee"
-paired_requirement_tests: [{"requirement":"REQ-65998ABDD3A0A5436E74-R150-01","test":"TEST-65998ABDD3A0A5436E74-R150-01","status":"NotRun"},{"requirement":"REQ-65998ABDD3A0A5436E74-R150-02","test":"TEST-65998ABDD3A0A5436E74-R150-02","status":"NotRun"},{"requirement":"REQ-65998ABDD3A0A5436E74-R193-01","test":"TEST-65998ABDD3A0A5436E74-R193-01","status":"NotRun"},{"requirement":"REQ-65998ABDD3A0A5436E74-R196-01","test":"TEST-65998ABDD3A0A5436E74-R196-01","status":"NotRun"},{"requirement":"REQ-65998ABDD3A0A5436E74-R197-01","test":"TEST-65998ABDD3A0A5436E74-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-65998ABDD3A0A5436E74-R150-01","test":"TEST-65998ABDD3A0A5436E74-R150-01","status":"NotRun"},{"requirement":"REQ-65998ABDD3A0A5436E74-R150-02","test":"TEST-65998ABDD3A0A5436E74-R150-02","status":"NotRun"},{"requirement":"REQ-65998ABDD3A0A5436E74-R193-01","test":"TEST-65998ABDD3A0A5436E74-R193-01","status":"NotRun"},{"requirement":"REQ-65998ABDD3A0A5436E74-R196-01","test":"TEST-65998ABDD3A0A5436E74-R196-01","status":"NotRun"},{"requirement":"REQ-65998ABDD3A0A5436E74-R197-01","test":"TEST-65998ABDD3A0A5436E74-R197-01","status":"NotRun"},{"requirement":"REQ-65998ABDD3A0A5436E74-R222-01","test":"TEST-65998ABDD3A0A5436E74-R222-01","status":"NotRun"}]
 r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact persistent job inventory/receipt authority and import-mode profile composition still held."}
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure transaction decision-plan fixture pending scope approval. Real lock authority, durable receipts, root transaction/owner lease arbitration and actual resource release stay held."}
 approved_design_scopes: ["TX-PLAN-V1: D4 scoped; runtime NotRun"]
@@ -270,3 +270,10 @@ Controlling design references: [transaction.md](../../../docs/implementation/cra
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev222 — selected TX-PLAN-V1 implementation
+
+**REQ-65998ABDD3A0A5436E74-R222-01.** Exact job/generation and independently ordered unique unit/original operation/coordinate/digest/extent inventory; receipt operation and embedded unit tuple MUST both match the independently supplied expected original operation. One charged observation slot per required unit; exact duplicate inert, foreign tuple refusal, conflict preserves prior fact privately but excludes the disputed slot from contiguous prefix and blocks completion (no independently qualified prior credited prefix exists in this synthetic API). Contiguous prefix counts only original exact Confirmed slots; full inventory and observation closure needed for completion. Borrowed cancellation is checked before observation and final result; no unobserved progress. No dispatch, WAL or owner receipt authority.
+
+**TEST-65998ABDD3A0A5436E74-R222-01 (verifies REQ-65998ABDD3A0A5436E74-R222-01).** TP-03: C/A/D/C/B yields 0/1/1/1/4 prefix; conflicting terminal receipt stops prefix at the disputed slot and blocks complete; wrong generation, foreign operation, and altered embedded unit operation refuse. Actual local execution evidence is tracked separately; whole-program and production acceptance remain NotRun.

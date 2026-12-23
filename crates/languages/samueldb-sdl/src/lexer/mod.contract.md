@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3899D1C3287056653502"
 title: "Contract: crates/languages/samueldb-sdl/src/lexer/mod.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 219
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-sdl/src/lexer/mod.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3899D1C3287056653502-7F3E86DD5E","REQ-3899D1C3287056653502-R153-01","REQ-3899D1C3287056653502-R153-02","REQ-3899D1C3287056653502-R169-01","REQ-3899D1C3287056653502-R194-01","REQ-3899D1C3287056653502-R197-01"]
-test_ids: ["TEST-3899D1C3287056653502-822A5B4516","TEST-3899D1C3287056653502-88F5CC3D8B","TEST-3899D1C3287056653502-9F9797D6C9","TEST-3899D1C3287056653502-R153-01","TEST-3899D1C3287056653502-R153-02","TEST-3899D1C3287056653502-R169-01","TEST-3899D1C3287056653502-R194-01","TEST-3899D1C3287056653502-R197-01"]
+requirement_ids: ["REQ-3899D1C3287056653502-7F3E86DD5E","REQ-3899D1C3287056653502-R153-01","REQ-3899D1C3287056653502-R153-02","REQ-3899D1C3287056653502-R169-01","REQ-3899D1C3287056653502-R194-01","REQ-3899D1C3287056653502-R197-01","REQ-3899D1C3287056653502-R219-01"]
+test_ids: ["TEST-3899D1C3287056653502-822A5B4516","TEST-3899D1C3287056653502-88F5CC3D8B","TEST-3899D1C3287056653502-9F9797D6C9","TEST-3899D1C3287056653502-R153-01","TEST-3899D1C3287056653502-R153-02","TEST-3899D1C3287056653502-R169-01","TEST-3899D1C3287056653502-R194-01","TEST-3899D1C3287056653502-R197-01","TEST-3899D1C3287056653502-R219-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "9f5f6c3dc0b58f5fea2ba37bb4bcd37b3b6d407e069a452d019c0ff0a7f99395"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "157b94bc48eb0c067c9e2dfe54cd7f40a24d0cc72f9ef0c74dbb3be68a38de0a"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-3899D1C3287056653502-7F3E86DD5E","TEST-3899D1C3287056653502-822A5B4516"],"dependency":["TEST-3899D1C3287056653502-9F9797D6C9"],"verification":["TEST-3899D1C3287056653502-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-3899D1C3287056653502-R153-01","test":"TEST-3899D1C3287056653502-R153-01","status":"NotRun"},{"requirement":"REQ-3899D1C3287056653502-R153-02","test":"TEST-3899D1C3287056653502-R153-02","status":"NotRun"},{"requirement":"REQ-3899D1C3287056653502-R169-01","test":"TEST-3899D1C3287056653502-R169-01","status":"NotRun"},{"requirement":"REQ-3899D1C3287056653502-R194-01","test":"TEST-3899D1C3287056653502-R194-01","status":"NotRun"},{"requirement":"REQ-3899D1C3287056653502-R197-01","test":"TEST-3899D1C3287056653502-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3899D1C3287056653502-R153-01","test":"TEST-3899D1C3287056653502-R153-01","status":"NotRun"},{"requirement":"REQ-3899D1C3287056653502-R153-02","test":"TEST-3899D1C3287056653502-R153-02","status":"NotRun"},{"requirement":"REQ-3899D1C3287056653502-R169-01","test":"TEST-3899D1C3287056653502-R169-01","status":"NotRun"},{"requirement":"REQ-3899D1C3287056653502-R194-01","test":"TEST-3899D1C3287056653502-R194-01","status":"NotRun"},{"requirement":"REQ-3899D1C3287056653502-R197-01","test":"TEST-3899D1C3287056653502-R197-01","status":"NotRun"},{"requirement":"REQ-3899D1C3287056653502-R219-01","test":"TEST-3899D1C3287056653502-R219-01","status":"Pass"}]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only."}
 ---
@@ -268,3 +268,12 @@ Controlling design references: [sdl.md](../../../../../docs/implementation/crate
 **Remaining gate:** Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 219 candidate — isolated SDL-neutral syntax lane
+
+**REQ-3899D1C3287056653502-R219-01.** The local selected syntax module MUST preserve its owner boundary and the stated scoped behaviour. Private scanner; ASCII-folded keyword recognition, original quoted bytes and case-sensitive parameter ranges. sdl0_first_occurrence_names_preserved_for_query passed.
+
+**TEST-3899D1C3287056653502-R219-01 (Pass; verifies REQ-3899D1C3287056653502-R219-01, isolated syntax/graph only).** Exact two-crate selected/off local x86_64-unknown-linux-gnu Rust 1.97.1 checks, six targeted unit tests and selected all-target Clippy passed. No host, Query, transaction, provider, authorization or runtime result qualification.
+
+Existing parent contracts and historical statuses remain unchanged. Public inert construction never creates parser provenance or permission; full SDL0-Q0 ingress remains held. No protected CI or repository publication.

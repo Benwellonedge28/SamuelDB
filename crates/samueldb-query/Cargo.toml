@@ -1,0 +1,47 @@
+[package]
+name = "samueldb-query"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+default = []
+agg0-global = ["q0-reference"]
+agg0-grouped = ["q0-reference"]
+q0-order1 = ["q0-reference"]
+sql0-q0 = ["q0-reference"]
+sqlj1-local = ["q0-reference", "samueldb-transaction/join-read-extension"]
+sdl0-q0 = ["q0-reference", "dep:samueldb-language-api", "samueldb-language-api/neutral-sdl0-q0"]
+sdl-k1-local = ["q0-reference", "dep:samueldb-language-api", "samueldb-language-api/neutral-sdl-k1-local", "samueldb-transaction/k1-read-extension"]
+q0-reference = [
+  "dep:samueldb-catalog", "samueldb-catalog/g1-v",
+  "dep:samueldb-types", "samueldb-types/g1-v",
+  "dep:samueldb-numeric", "samueldb-numeric/g1-v",
+  "dep:samueldb-model", "samueldb-model/g1-v",
+  "dep:samueldb-transaction", "samueldb-transaction/q0-read-extension",
+  "dep:samueldb-security", "samueldb-security/g1-v",
+  "dep:samueldb-resource", "samueldb-resource/g1-v",
+  "dep:samueldb-error", "samueldb-error/g1-v",
+]
+
+[dependencies]
+samueldb-language-api = { path = "../languages/samueldb-language-api", default-features = false, optional = true }
+samueldb-catalog = { path = "../samueldb-catalog", default-features = false, optional = true }
+samueldb-types = { path = "../samueldb-types", default-features = false, optional = true }
+samueldb-numeric = { path = "../samueldb-numeric", default-features = false, optional = true }
+samueldb-model = { path = "../samueldb-model", default-features = false, optional = true }
+samueldb-transaction = { path = "../samueldb-transaction", default-features = false, optional = true }
+samueldb-security = { path = "../samueldb-security", default-features = false, optional = true }
+samueldb-resource = { path = "../samueldb-resource", default-features = false, optional = true }
+samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }
+[lints]
+workspace = true

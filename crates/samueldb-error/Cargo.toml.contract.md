@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E7531F97CA27B45757CF"
 title: "Build contract: crates/samueldb-error/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 180
+revision: 6
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-error/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/error.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-E7531F97CA27B45757CF-074848E0F6","REQ-E7531F97CA27B45757CF-2649C12C29","REQ-E7531F97CA27B45757CF-39988937F7","REQ-E7531F97CA27B45757CF-BBFC16FDE3","REQ-E7531F97CA27B45757CF-8BDBFFB283","REQ-E7531F97CA27B45757CF-5831A23246","REQ-E7531F97CA27B45757CF-FA19F47C71","REQ-E7531F97CA27B45757CF-R147-01","REQ-E7531F97CA27B45757CF-R147-02","REQ-E7531F97CA27B45757CF-R160-01","REQ-E7531F97CA27B45757CF-R180-01"]
-test_ids: ["TEST-E7531F97CA27B45757CF-9A8163E88B","TEST-E7531F97CA27B45757CF-R147-01","TEST-E7531F97CA27B45757CF-R147-02","TEST-E7531F97CA27B45757CF-R160-01","TEST-E7531F97CA27B45757CF-R180-01"]
+requirement_ids: ["REQ-E7531F97CA27B45757CF-074848E0F6","REQ-E7531F97CA27B45757CF-2649C12C29","REQ-E7531F97CA27B45757CF-39988937F7","REQ-E7531F97CA27B45757CF-BBFC16FDE3","REQ-E7531F97CA27B45757CF-8BDBFFB283","REQ-E7531F97CA27B45757CF-5831A23246","REQ-E7531F97CA27B45757CF-FA19F47C71","REQ-E7531F97CA27B45757CF-R147-01","REQ-E7531F97CA27B45757CF-R147-02","REQ-E7531F97CA27B45757CF-R160-01","REQ-E7531F97CA27B45757CF-R180-01","REQ-E7531F97CA27B45757CF-R223-01"]
+test_ids: ["TEST-E7531F97CA27B45757CF-9A8163E88B","TEST-E7531F97CA27B45757CF-R147-01","TEST-E7531F97CA27B45757CF-R147-02","TEST-E7531F97CA27B45757CF-R160-01","TEST-E7531F97CA27B45757CF-R180-01","TEST-E7531F97CA27B45757CF-R223-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "89455f9d394c1ca9c0a4c42ebd3515a77d1b4ef790a228c39c068ad0f287b337"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "U1-F proposed isolated build review tuple only; no activation"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "9a281e75ac2ff17b0cc9c3ffa3d8bed16e1000cca10f034416b5515e9a16d144"
-paired_requirement_tests: [{"requirement":"REQ-E7531F97CA27B45757CF-R147-01","test":"TEST-E7531F97CA27B45757CF-R147-01","status":"NotRun"},{"requirement":"REQ-E7531F97CA27B45757CF-R147-02","test":"TEST-E7531F97CA27B45757CF-R147-02","status":"NotRun"},{"requirement":"REQ-E7531F97CA27B45757CF-R160-01","test":"TEST-E7531F97CA27B45757CF-R160-01","status":"NotRun"},{"requirement":"REQ-E7531F97CA27B45757CF-R180-01","test":"TEST-E7531F97CA27B45757CF-R180-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E7531F97CA27B45757CF-R147-01","test":"TEST-E7531F97CA27B45757CF-R147-01","status":"NotRun"},{"requirement":"REQ-E7531F97CA27B45757CF-R147-02","test":"TEST-E7531F97CA27B45757CF-R147-02","status":"NotRun"},{"requirement":"REQ-E7531F97CA27B45757CF-R160-01","test":"TEST-E7531F97CA27B45757CF-R160-01","status":"NotRun"},{"requirement":"REQ-E7531F97CA27B45757CF-R180-01","test":"TEST-E7531F97CA27B45757CF-R180-01","status":"NotRun"},{"requirement":"REQ-E7531F97CA27B45757CF-R223-01","test":"TEST-E7531F97CA27B45757CF-R223-01","status":"NotRun"}]
 ---
 
 # Ownership
@@ -199,3 +199,10 @@ Controlling design references: [Cargo.toml.contract.md](../../apps/samueldb-arch
 **REQ-E7531F97CA27B45757CF-R180-01.** The proposed U1-F Error node MUST remain a dependency leaf, including private fixture/test closure.
 
 **TEST-E7531F97CA27B45757CF-R180-01 (NotRun; verifies REQ-E7531F97CA27B45757CF-R180-01).** Add a target-conditioned host logger to Error in a future candidate. Gate blocks the declared cell notwithstanding an otherwise correct CLI refusal.
+
+
+## Revision 223 — Scoped D1C-ID1 foundation candidate
+
+**REQ-E7531F97CA27B45757CF-R223-01.** Default-off d1c-id1 explicitly selects existing seven reviewed Error source roles alone, with no normal/dev/build edge. Neither G1V nor any sibling selector is forwarded.
+
+**TEST-E7531F97CA27B45757CF-R223-01 (verifies REQ-E7531F97CA27B45757CF-R223-01).** Resolve exact closure and disabled feature; prior G1V tests unchanged. Runtime/host qualification and actual durable transaction acceptance remain NotRun.

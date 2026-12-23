@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C678E1C40DDC585FB889"
 title: "Rust contract: crates/samueldb-core/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 160
+revision: 13
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-core/src/lib.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C678E1C40DDC585FB889-813FFB0E44","REQ-C678E1C40DDC585FB889-6D2BA34116","REQ-C678E1C40DDC585FB889-R149-01","REQ-C678E1C40DDC585FB889-R149-02","REQ-C678E1C40DDC585FB889-R155-01","REQ-C678E1C40DDC585FB889-R156-01","REQ-C678E1C40DDC585FB889-R158-01"]
-test_ids: ["TEST-C678E1C40DDC585FB889-A2E94225D0","TEST-C678E1C40DDC585FB889-9FC8F8A341","TEST-C678E1C40DDC585FB889-A565AFE1CA","TEST-C678E1C40DDC585FB889-R149-01","TEST-C678E1C40DDC585FB889-R149-02","TEST-C678E1C40DDC585FB889-R155-01","TEST-C678E1C40DDC585FB889-R156-01","TEST-C678E1C40DDC585FB889-R158-01"]
+requirement_ids: ["REQ-C678E1C40DDC585FB889-813FFB0E44","REQ-C678E1C40DDC585FB889-6D2BA34116","REQ-C678E1C40DDC585FB889-R149-01","REQ-C678E1C40DDC585FB889-R149-02","REQ-C678E1C40DDC585FB889-R155-01","REQ-C678E1C40DDC585FB889-R156-01","REQ-C678E1C40DDC585FB889-R158-01","REQ-C678E1C40DDC585FB889-R214-01","REQ-C678E1C40DDC585FB889-R216-01","REQ-C678E1C40DDC585FB889-R217-01","REQ-C678E1C40DDC585FB889-R221-K1-01","REQ-C678E1C40DDC585FB889-R223-01","REQ-C678E1C40DDC585FB889-R224-01"]
+test_ids: ["TEST-C678E1C40DDC585FB889-A2E94225D0","TEST-C678E1C40DDC585FB889-9FC8F8A341","TEST-C678E1C40DDC585FB889-A565AFE1CA","TEST-C678E1C40DDC585FB889-R149-01","TEST-C678E1C40DDC585FB889-R149-02","TEST-C678E1C40DDC585FB889-R155-01","TEST-C678E1C40DDC585FB889-R156-01","TEST-C678E1C40DDC585FB889-R158-01","TEST-C678E1C40DDC585FB889-R214-01","TEST-C678E1C40DDC585FB889-R216-01","TEST-C678E1C40DDC585FB889-R217-01","TEST-C678E1C40DDC585FB889-R221-K1-01","TEST-C678E1C40DDC585FB889-R223-01","TEST-C678E1C40DDC585FB889-R224-01"]
 referenced_requirement_ids: ["F01","F04","F20","P099"]
-prior_document_sha256: "1d041f94e5a7887998698353584e59aa4f144533f2359b0b70a33fbd187b3d1c"
+prior_document_sha256: "5238b686ad8a393f02733a8f7a97cc27cd667904e6d05e87f4bea8d5c092f5f7"
 source_revision: "Rev145"
 coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "6308f8dbd3d284856009e65a507b7b1703a2fe4368c0b6265aea717f14592991"
-paired_requirement_tests: [{"requirement":"REQ-C678E1C40DDC585FB889-R149-01","test":"TEST-C678E1C40DDC585FB889-R149-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R149-02","test":"TEST-C678E1C40DDC585FB889-R149-02","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R155-01","test":"TEST-C678E1C40DDC585FB889-R155-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R156-01","test":"TEST-C678E1C40DDC585FB889-R156-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R158-01","test":"TEST-C678E1C40DDC585FB889-R158-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C678E1C40DDC585FB889-R149-01","test":"TEST-C678E1C40DDC585FB889-R149-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R149-02","test":"TEST-C678E1C40DDC585FB889-R149-02","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R155-01","test":"TEST-C678E1C40DDC585FB889-R155-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R156-01","test":"TEST-C678E1C40DDC585FB889-R156-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R158-01","test":"TEST-C678E1C40DDC585FB889-R158-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R214-01","test":"TEST-C678E1C40DDC585FB889-R214-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R216-01","test":"TEST-C678E1C40DDC585FB889-R216-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R217-01","test":"TEST-C678E1C40DDC585FB889-R217-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R221-K1-01","test":"TEST-C678E1C40DDC585FB889-R221-K1-01","status":"Pass"},{"requirement":"REQ-C678E1C40DDC585FB889-R223-01","test":"TEST-C678E1C40DDC585FB889-R223-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R224-01","test":"TEST-C678E1C40DDC585FB889-R224-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-core/src/lib.rs
@@ -269,3 +269,52 @@ The exact scoped mode3 library source module set (relative to src, all existing 
 Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [capability.contract.md](capability.contract.md) · [context.contract.md](context.contract.md) · [database.contract.md](database.contract.md) · [database_builder.contract.md](database_builder.contract.md) · [database_descriptor.contract.md](database_descriptor.contract.md) · [database_id.contract.md](database_id.contract.md) · [identity.contract.md](identity.contract.md) · [lifecycle.contract.md](lifecycle.contract.md) · [prelude.contract.md](prelude.contract.md) · [version.contract.md](version.contract.md).
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+## Revision 214 — Scoped cancellation facade
+
+**REQ-C678E1C40DDC585FB889-R214-01.** Reexport only the exact owner-defined WriterCancel type and CancellationObservation from the existing Core database module under g1-v. No raw permit factory, generic cancellation service, durable lookup or activated new profile.
+
+**TEST-C678E1C40DDC585FB889-R214-01.** Compile public G1-V owner-host path using named cancellation rights, check default-off exclusion and negative Clone; no source or graph activation outside g1-v. Refer to the matching verified-file register for actual executed subsets; broader production and durable claims remain NotRun.
+
+
+## Revision 216 — Default-off static Q0 extension facade
+
+**REQ-C678E1C40DDC585FB889-R216-01.** The existing Core facade MUST reexport only the exact Resource AttemptLineage identity observation and the optional Core-owned checked extension types Q0EnginePort, Q0Binding, Q0AttemptIdentity, Q0AttemptPermit, Q0Staged and synthetic observer/witness under q0-read-extension. Exports are behavior contracts and inert comparisons or owner-issued private-field capabilities, not public authority construction. Query callers receive only a complete checked result through the statically qualified adapter; no Core dependency to Query, no new normal edge, no wire format. Core and Transaction bound static review remains mandatory.
+
+**TEST-C678E1C40DDC585FB889-R216-01 (NotRun for full acceptance; scoped executed evidence below).** Local Core selected tests (19 units and two compile-fail) passed, and actual selected host tests exercise the bound adapter. Default/off and complete graph verification are recorded separately; no broader D5/production claim.
+
+The selected local candidate is default-off; prior G1-V and all existing contract text remain intact. No durable, parser, network, production clock or hosted CI acceptance is asserted.
+
+
+## Revision 217 — Opt-in move-only Q0 cancellation facade
+
+**REQ-C678E1C40DDC585FB889-R217-01.** The default-off Core facade MUST expose Q0Execution, Q0Cancel and Q0CancellationObservation only under the existing q0-read-extension selector alongside the qualified static owner interface. Names denote one once-consumable ticket, non-retargetable cancellation-only right and inert ordering observation. No constructor from raw metadata, existing profile or extra dependency is authorized. Existing one-shot and G1-V caller contracts remain intact.
+
+**TEST-C678E1C40DDC585FB889-R217-01 (NotRun for full acceptance; scoped executed evidence below).** Selected Core 19 units and four compile-fail doctests passed; 14 host selected actual live-authorization controls passed; final integrated graph and additional tests are reported in the verified-file register. Broader runtime/hosted release evidence remains NotRun.
+
+This amendment changes only the approved native local candidate. No public durable receipt, source format, production qualification, dependency or remote operation is introduced.
+
+
+## Revision 221 — Narrow owner-only point witness type facade
+
+Owner-approved narrow local native scope. Existing contract body and historical NotRun/runtime status retained.
+
+**REQ-C678E1C40DDC585FB889-R221-K1-01.** The existing Core facade MUST export PointResolution (inert Found/NotFound discriminant), PointResolved and PointChildDrained only with explicit k1-read-extension. Witness fields are private and move-only, issued exclusively through exact bound owner Q0AttemptPermit and validated against actual original attempt+custody/discriminant. No public Get, new callback, public raw point result or new gate. Prior Q0 types, semantics and default-off scope unchanged.
+
+**TEST-C678E1C40DDC585FB889-R221-K1-01 (Pass for named local owner controls only; verifies REQ-C678E1C40DDC585FB889-R221-K1-01).** K1-specific exact point gate and move-only witness compile-fail tests pass; ordinary g1-v and Q0-selected suites compile/test without point types or activation. Strict native checks and rustdoc passed in local selected cells.
+
+Prior document SHA-256 before this amendment: `d0246c3148abadc1a0b41d693fd6131c0dd442d4979811ea66529ac428268316`.
+
+
+## Rev223 — selected D1C-ID1 Core owner seam
+
+**REQ-C678E1C40DDC585FB889-R223-01.** Mode3 exports exact existing modules and a separate DurableEnginePort/Database and owner observation types; no storage dependency, physical proof construction or actual provider selection. Shared resource and inert typed vocabulary do not activate G1V.
+
+**TEST-C678E1C40DDC585FB889-R223-01 (verifies REQ-C678E1C40DDC585FB889-R223-01).** Compile selected durable owner fixture and original independent volatile regressions; mixed selector refused. Exact local execution evidence separate; full provider, release and production qualification remain NotRun.
+
+
+## Revision 224 — Scoped D1C consuming session owner candidate
+
+**REQ-C678E1C40DDC585FB889-R224-01.** Keep previous exact D1C and G1V selected source graphs; D1C-only session extension exposes move-only typed read/write wrappers, nonterminal stage result, exact child cleanup/drain/abort observation; existing one-call owner trait retained. No new feature, module or edge.
+
+**TEST-C678E1C40DDC585FB889-R224-01 (verifies REQ-C678E1C40DDC585FB889-R224-01).** Compile selected and prior G1V/Q0/K1; compile-fail raw owner token access and permit forgery. Actual provider/host and wider D1C integrated qualification remain NotRun.

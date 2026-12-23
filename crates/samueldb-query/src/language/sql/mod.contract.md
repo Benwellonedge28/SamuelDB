@@ -3,8 +3,8 @@ document_id: "SDB-DOC-472F74838D22BD4D19E1"
 title: "Rust contract: crates/samueldb-query/src/language/sql/mod.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 170
+revision: 7
+package_revision: 221
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/language/sql/mod.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-472F74838D22BD4D19E1-9E73E878F3","REQ-472F74838D22BD4D19E1-53D0C7ED15","REQ-472F74838D22BD4D19E1-R153-01","REQ-472F74838D22BD4D19E1-R153-02","REQ-472F74838D22BD4D19E1-R168-01","REQ-472F74838D22BD4D19E1-R170-01"]
-test_ids: ["TEST-472F74838D22BD4D19E1-2B1D6194EB","TEST-472F74838D22BD4D19E1-1D8A8BD5B9","TEST-472F74838D22BD4D19E1-5B1699CA48","TEST-472F74838D22BD4D19E1-R153-01","TEST-472F74838D22BD4D19E1-R153-02","TEST-472F74838D22BD4D19E1-R168-01","TEST-472F74838D22BD4D19E1-R170-01"]
+requirement_ids: ["REQ-472F74838D22BD4D19E1-9E73E878F3","REQ-472F74838D22BD4D19E1-53D0C7ED15","REQ-472F74838D22BD4D19E1-R153-01","REQ-472F74838D22BD4D19E1-R153-02","REQ-472F74838D22BD4D19E1-R168-01","REQ-472F74838D22BD4D19E1-R170-01","REQ-472F74838D22BD4D19E1-R218-01","REQ-472F74838D22BD4D19E1-R221-01"]
+test_ids: ["TEST-472F74838D22BD4D19E1-2B1D6194EB","TEST-472F74838D22BD4D19E1-1D8A8BD5B9","TEST-472F74838D22BD4D19E1-5B1699CA48","TEST-472F74838D22BD4D19E1-R153-01","TEST-472F74838D22BD4D19E1-R153-02","TEST-472F74838D22BD4D19E1-R168-01","TEST-472F74838D22BD4D19E1-R170-01","TEST-472F74838D22BD4D19E1-R218-01","TEST-472F74838D22BD4D19E1-R221-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
 prior_document_sha256: "6239e472eb0d45fa65df41b34cc33c36ecd1b87578821b20f7c2e305d903db60"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "d670af36d7a25ebf88cbbf39f14b773d89721832f3666dc50b72985a3103ffd0"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-472F74838D22BD4D19E1-9E73E878F3","REQ-472F74838D22BD4D19E1-53D0C7ED15"],"dependency":["TEST-472F74838D22BD4D19E1-5B1699CA48"],"verification":["TEST-472F74838D22BD4D19E1-5B1699CA48"]}}
-paired_requirement_tests: [{"requirement":"REQ-472F74838D22BD4D19E1-R153-01","test":"TEST-472F74838D22BD4D19E1-R153-01","status":"NotRun"},{"requirement":"REQ-472F74838D22BD4D19E1-R153-02","test":"TEST-472F74838D22BD4D19E1-R153-02","status":"NotRun"},{"requirement":"REQ-472F74838D22BD4D19E1-R168-01","test":"TEST-472F74838D22BD4D19E1-R168-01","status":"NotRun"},{"requirement":"REQ-472F74838D22BD4D19E1-R170-01","test":"TEST-472F74838D22BD4D19E1-R170-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-472F74838D22BD4D19E1-R153-01","test":"TEST-472F74838D22BD4D19E1-R153-01","status":"NotRun"},{"requirement":"REQ-472F74838D22BD4D19E1-R153-02","test":"TEST-472F74838D22BD4D19E1-R153-02","status":"NotRun"},{"requirement":"REQ-472F74838D22BD4D19E1-R168-01","test":"TEST-472F74838D22BD4D19E1-R168-01","status":"NotRun"},{"requirement":"REQ-472F74838D22BD4D19E1-R170-01","test":"TEST-472F74838D22BD4D19E1-R170-01","status":"NotRun"},{"requirement":"REQ-472F74838D22BD4D19E1-R218-01","test":"TEST-472F74838D22BD4D19E1-R218-01","status":"Pass"},{"requirement":"REQ-472F74838D22BD4D19E1-R221-01","test":"TEST-472F74838D22BD4D19E1-R221-01","status":"Pass"}]
 ---
 
 # Rust contract: crates/samueldb-query/src/language/sql/mod.rs
@@ -250,3 +250,19 @@ Controlling design references: [97-sql0-dialect-and-entry.md](../../../../../doc
 **TEST-472F74838D22BD4D19E1-R170-01 (NotRun; verifies REQ-472F74838D22BD4D19E1-R170-01).** NotRun: Use valid local syntax on an unqualified host, then malformed join text on a qualified host. Both fail at their own phase; no second parser, read session, source lookup for invalid syntax, or substitute route.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 218 — selected SQL0-Q0 syntax implementation
+
+**REQ-472F74838D22BD4D19E1-R218-01.** The SQL facade MUST expose only inert syntax types, parse_sql0 and bounded SqlError; its lexer/parser/AST modules are private and validation is crate-private. Syntax and unsupported errors map to native InvalidValue/Unsupported respectively with no input echo, and underlying resource refusal is preserved directly. Eligibility is separate from syntax; this module does not own registered host admission, query execution, or result release.
+
+**TEST-472F74838D22BD4D19E1-R218-01 (Pass; verifies REQ-472F74838D22BD4D19E1-R218-01, selected local syntax only).** language::sql::parser::tests::sql0_parser_distinct_broader_shapes_and_incomplete_clauses and sql0_parser_budget_refusals_are_not_eof_or_syntax pass in isolated selected syntax build; malformed suffix remains Syntax; retained wildcard/order/limit remain Unsupported after successful parse when eligibility checked; exhausted input/work/memory/retained storage returns Resource instead of a syntactic prefix. Host admission and final transfer remain separately assessed.
+
+Historical broad design maturity and runtime statuses remain unchanged. No publication, durable/server execution, remote or SQL-J1 capability follows from this scoped implementation.
+
+
+## Revision 221 — local SQL-J1 syntax candidate
+
+**REQ-472F74838D22BD4D19E1-R221-01.** One public SQL module MUST own selected lexer/parser/AST and keep the common errors and role tables without creating a second parser; SQL0 exports are separately cfg-gated.
+
+**TEST-472F74838D22BD4D19E1-R221-01 (Pass; verifies REQ-472F74838D22BD4D19E1-R221-01; scoped isolated parser/helper source fixture).** Selected SQL-J1 parser/lexer cases and all original selected SQL0 tests passed; a joint syntax-only compile/test fixture verifies the distinct paths. This is parser/helper-only evidence; actual role admission, execution and protected CI are not certified by this test. Historical broader design status is unchanged.

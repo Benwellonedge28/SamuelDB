@@ -3,8 +3,8 @@ document_id: "SDB-DOC-843D2A9C5E45664DECF3"
 title: "Contract: tests/integration/composition_profiles.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 196
+revision: 9
+package_revision: 220
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/composition_profiles.rs"
@@ -15,17 +15,17 @@ parent_contract: "docs/implementation/crates/composition.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-843D2A9C5E45664DECF3-R154-01","REQ-843D2A9C5E45664DECF3-R154-02","REQ-843D2A9C5E45664DECF3-R187-01","REQ-843D2A9C5E45664DECF3-R191-01","REQ-843D2A9C5E45664DECF3-R193-01","REQ-843D2A9C5E45664DECF3-R195-01","REQ-843D2A9C5E45664DECF3-R196-01"]
-test_ids: ["TEST-843D2A9C5E45664DECF3-0130EFD6BF","TEST-843D2A9C5E45664DECF3-12F1A6D3B7","TEST-843D2A9C5E45664DECF3-R154-01","TEST-843D2A9C5E45664DECF3-R154-02","TEST-843D2A9C5E45664DECF3-R187-01","TEST-843D2A9C5E45664DECF3-R191-01","TEST-843D2A9C5E45664DECF3-R193-01","TEST-843D2A9C5E45664DECF3-R195-01","TEST-843D2A9C5E45664DECF3-R196-01"]
+requirement_ids: ["REQ-843D2A9C5E45664DECF3-R154-01","REQ-843D2A9C5E45664DECF3-R154-02","REQ-843D2A9C5E45664DECF3-R187-01","REQ-843D2A9C5E45664DECF3-R191-01","REQ-843D2A9C5E45664DECF3-R193-01","REQ-843D2A9C5E45664DECF3-R195-01","REQ-843D2A9C5E45664DECF3-R196-01","REQ-843D2A9C5E45664DECF3-R220-ORDER-01"]
+test_ids: ["TEST-843D2A9C5E45664DECF3-0130EFD6BF","TEST-843D2A9C5E45664DECF3-12F1A6D3B7","TEST-843D2A9C5E45664DECF3-R154-01","TEST-843D2A9C5E45664DECF3-R154-02","TEST-843D2A9C5E45664DECF3-R187-01","TEST-843D2A9C5E45664DECF3-R191-01","TEST-843D2A9C5E45664DECF3-R193-01","TEST-843D2A9C5E45664DECF3-R195-01","TEST-843D2A9C5E45664DECF3-R196-01","TEST-843D2A9C5E45664DECF3-R220-ORDER-01"]
 referenced_requirement_ids: ["P099"]
-prior_document_sha256: "61199b1833ed83840855f667a45bc3298c17c196d00380dfe207ded1cc32e12d"
+prior_document_sha256: "dd0ecbef890bdafee4843359fd2e514012a8b665fe3f181403aeb04d3d0dbefc"
 source_revision: "Rev145"
 coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "522e3f645f61a10fa424435642253dda9b7ecc40aa93b5cd3d4e0024bb847439"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-843D2A9C5E45664DECF3-12F1A6D3B7"],"verification":["TEST-843D2A9C5E45664DECF3-12F1A6D3B7"]}}
-paired_requirement_tests: [{"requirement":"REQ-843D2A9C5E45664DECF3-R154-01","test":"TEST-843D2A9C5E45664DECF3-R154-01","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R154-02","test":"TEST-843D2A9C5E45664DECF3-R154-02","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R187-01","test":"TEST-843D2A9C5E45664DECF3-R187-01","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R191-01","test":"TEST-843D2A9C5E45664DECF3-R191-01","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R193-01","test":"TEST-843D2A9C5E45664DECF3-R193-01","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R195-01","test":"TEST-843D2A9C5E45664DECF3-R195-01","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R196-01","test":"TEST-843D2A9C5E45664DECF3-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-843D2A9C5E45664DECF3-R154-01","test":"TEST-843D2A9C5E45664DECF3-R154-01","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R154-02","test":"TEST-843D2A9C5E45664DECF3-R154-02","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R187-01","test":"TEST-843D2A9C5E45664DECF3-R187-01","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R191-01","test":"TEST-843D2A9C5E45664DECF3-R191-01","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R193-01","test":"TEST-843D2A9C5E45664DECF3-R193-01","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R195-01","test":"TEST-843D2A9C5E45664DECF3-R195-01","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R196-01","test":"TEST-843D2A9C5E45664DECF3-R196-01","status":"NotRun"},{"requirement":"REQ-843D2A9C5E45664DECF3-R220-ORDER-01","test":"TEST-843D2A9C5E45664DECF3-R220-ORDER-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Exact target selection and provider qualification; no runtime graphs currently observed."}
 r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Server/durable composition and generic multi-profile graph"}
 approved_design_scopes: ["VERIFY-EMBEDDED-q0-order1: D4 scoped; runtime NotRun"]
@@ -300,3 +300,12 @@ Controlling design references: [composition.md](../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 220 — Separate native ORDER candidate
+
+**REQ-843D2A9C5E45664DECF3-R220-ORDER-01.** Dedicated actual Q0-ORDER1 fixture uses real registered source and sole Core transfer gate. Exact 7-key null-last stable order over >2^53 values, false/selected predicate capacity, separate ranking and order permissions, matched hidden/absent refusal, mid-source/pre-transfer cancellation and transfer-won custody, later writer root before original transfer with no retarget.
+
+**TEST-843D2A9C5E45664DECF3-R220-ORDER-01 (scoped executed evidence; full inherited acceptance remains NotRun; verifies REQ-843D2A9C5E45664DECF3-R220-ORDER-01).** Five actual named integration tests passed; 351 hidden/absent work/error/refund pairs. No claim wider query composition, timing, storage, hosted runtime or production.
+
+Prior design and broad maturity remain unchanged.

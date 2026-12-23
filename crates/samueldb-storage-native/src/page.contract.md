@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3BFC3643FB66B5282244"
 title: "Rust contract: crates/samueldb-storage-native/src/page.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 197
+revision: 6
+package_revision: 222
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/page.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3BFC3643FB66B5282244-813FFB0E44","REQ-3BFC3643FB66B5282244-6D2BA34116","REQ-3BFC3643FB66B5282244-R151-01","REQ-3BFC3643FB66B5282244-R151-02","REQ-3BFC3643FB66B5282244-R193-01","REQ-3BFC3643FB66B5282244-R196-01","REQ-3BFC3643FB66B5282244-R197-01"]
-test_ids: ["TEST-3BFC3643FB66B5282244-A2E94225D0","TEST-3BFC3643FB66B5282244-1559B87472","TEST-3BFC3643FB66B5282244-988B5DEC8E","TEST-3BFC3643FB66B5282244-R151-01","TEST-3BFC3643FB66B5282244-R151-02","TEST-3BFC3643FB66B5282244-R193-01","TEST-3BFC3643FB66B5282244-R196-01","TEST-3BFC3643FB66B5282244-R197-01"]
+requirement_ids: ["REQ-3BFC3643FB66B5282244-813FFB0E44","REQ-3BFC3643FB66B5282244-6D2BA34116","REQ-3BFC3643FB66B5282244-R151-01","REQ-3BFC3643FB66B5282244-R151-02","REQ-3BFC3643FB66B5282244-R193-01","REQ-3BFC3643FB66B5282244-R196-01","REQ-3BFC3643FB66B5282244-R197-01","REQ-3BFC3643FB66B5282244-R222-01"]
+test_ids: ["TEST-3BFC3643FB66B5282244-A2E94225D0","TEST-3BFC3643FB66B5282244-1559B87472","TEST-3BFC3643FB66B5282244-988B5DEC8E","TEST-3BFC3643FB66B5282244-R151-01","TEST-3BFC3643FB66B5282244-R151-02","TEST-3BFC3643FB66B5282244-R193-01","TEST-3BFC3643FB66B5282244-R196-01","TEST-3BFC3643FB66B5282244-R197-01","TEST-3BFC3643FB66B5282244-R222-01"]
 referenced_requirement_ids: ["F09","F10","F22","P099"]
 prior_document_sha256: "f38d2f4364e9b1f17b7fa5773b63f2356bf530ef87eab9f958c12a9d08b5455d"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "313ad0e7cc7ed1de0e53e0d5314c95923fd3b6d2af560807fbe67ae02397fc1a"
-paired_requirement_tests: [{"requirement":"REQ-3BFC3643FB66B5282244-R151-01","test":"TEST-3BFC3643FB66B5282244-R151-01","status":"NotRun"},{"requirement":"REQ-3BFC3643FB66B5282244-R151-02","test":"TEST-3BFC3643FB66B5282244-R151-02","status":"NotRun"},{"requirement":"REQ-3BFC3643FB66B5282244-R193-01","test":"TEST-3BFC3643FB66B5282244-R193-01","status":"NotRun"},{"requirement":"REQ-3BFC3643FB66B5282244-R196-01","test":"TEST-3BFC3643FB66B5282244-R196-01","status":"NotRun"},{"requirement":"REQ-3BFC3643FB66B5282244-R197-01","test":"TEST-3BFC3643FB66B5282244-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3BFC3643FB66B5282244-R151-01","test":"TEST-3BFC3643FB66B5282244-R151-01","status":"NotRun"},{"requirement":"REQ-3BFC3643FB66B5282244-R151-02","test":"TEST-3BFC3643FB66B5282244-R151-02","status":"NotRun"},{"requirement":"REQ-3BFC3643FB66B5282244-R193-01","test":"TEST-3BFC3643FB66B5282244-R193-01","status":"NotRun"},{"requirement":"REQ-3BFC3643FB66B5282244-R196-01","test":"TEST-3BFC3643FB66B5282244-R196-01","status":"NotRun"},{"requirement":"REQ-3BFC3643FB66B5282244-R197-01","test":"TEST-3BFC3643FB66B5282244-R197-01","status":"NotRun"},{"requirement":"REQ-3BFC3643FB66B5282244-R222-01","test":"TEST-3BFC3643FB66B5282244-R222-01","status":"NotRun"}]
 r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact admitted native page role/layout/locator and provider extent qualification outside already selected narrow D1C page-independent scope."}
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure opaque native page view fixture pending scope approval; actual native page registry/checksum/host/provider/protected frame format remained held, prior native extent/D1C unchanged."}
 approved_design_scopes: ["NATIVE-PAGE-V1: D4 scoped; runtime NotRun"]
@@ -272,3 +272,10 @@ Controlling design references: [storage-native.md](../../../docs/implementation/
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 222 — Scoped synthetic native implementation
+
+**REQ-3BFC3643FB66B5282244-R222-01.** The exact admitted original opaque context encodes private NPV1 header (48 bytes) and payload using measured charged backing. Decoder rejects malformed raw extent/version/reserved bytes and independently compares exact medium/generation/ordinal and opaque bytes; no real page or authentication implication.
+
+**TEST-3BFC3643FB66B5282244-R222-01 (verifies REQ-3BFC3643FB66B5282244-R222-01).** NP-02 exact 51-byte and 48-byte empty cases; short/trailing, changed medium/gen/payload/reserved and insufficient grant refuse. Local verification evidence is recorded separately; actual host, durable and production qualification remain NotRun.

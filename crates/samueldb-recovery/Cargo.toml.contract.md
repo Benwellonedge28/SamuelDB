@@ -3,8 +3,8 @@ document_id: "SDB-DOC-73CEB23CE7B13A150857"
 title: "Build contract: crates/samueldb-recovery/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 8
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-recovery/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/recovery.md"
 parent_basis: "owner crate"
 dependencies: ["checkpoint","wal","transaction","storage-api","catalog","core","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-73CEB23CE7B13A150857-074848E0F6","REQ-73CEB23CE7B13A150857-2649C12C29","REQ-73CEB23CE7B13A150857-39988937F7","REQ-73CEB23CE7B13A150857-BBFC16FDE3","REQ-73CEB23CE7B13A150857-8BDBFFB283","REQ-73CEB23CE7B13A150857-5831A23246","REQ-73CEB23CE7B13A150857-FA19F47C71","REQ-73CEB23CE7B13A150857-R151-01","REQ-73CEB23CE7B13A150857-R151-02","REQ-73CEB23CE7B13A150857-R160-01","REQ-73CEB23CE7B13A150857-R162-01","REQ-73CEB23CE7B13A150857-R196-01","REQ-73CEB23CE7B13A150857-R197-01"]
-test_ids: ["TEST-73CEB23CE7B13A150857-9A8163E88B","TEST-73CEB23CE7B13A150857-R151-01","TEST-73CEB23CE7B13A150857-R151-02","TEST-73CEB23CE7B13A150857-R160-01","TEST-73CEB23CE7B13A150857-R162-01","TEST-73CEB23CE7B13A150857-R196-01","TEST-73CEB23CE7B13A150857-R197-01"]
+requirement_ids: ["REQ-73CEB23CE7B13A150857-074848E0F6","REQ-73CEB23CE7B13A150857-2649C12C29","REQ-73CEB23CE7B13A150857-39988937F7","REQ-73CEB23CE7B13A150857-BBFC16FDE3","REQ-73CEB23CE7B13A150857-8BDBFFB283","REQ-73CEB23CE7B13A150857-5831A23246","REQ-73CEB23CE7B13A150857-FA19F47C71","REQ-73CEB23CE7B13A150857-R151-01","REQ-73CEB23CE7B13A150857-R151-02","REQ-73CEB23CE7B13A150857-R160-01","REQ-73CEB23CE7B13A150857-R162-01","REQ-73CEB23CE7B13A150857-R196-01","REQ-73CEB23CE7B13A150857-R197-01","REQ-73CEB23CE7B13A150857-R222-01","REQ-73CEB23CE7B13A150857-R224-01"]
+test_ids: ["TEST-73CEB23CE7B13A150857-9A8163E88B","TEST-73CEB23CE7B13A150857-R151-01","TEST-73CEB23CE7B13A150857-R151-02","TEST-73CEB23CE7B13A150857-R160-01","TEST-73CEB23CE7B13A150857-R162-01","TEST-73CEB23CE7B13A150857-R196-01","TEST-73CEB23CE7B13A150857-R197-01","TEST-73CEB23CE7B13A150857-R222-01","TEST-73CEB23CE7B13A150857-R224-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "83dc9d1eff618732d2e15435870ae3e3907606d6dfc5f4975dac01dc9e29f818"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "1e509960dc6073bbfd8a2c172087516f0260539ae5e6629a09438c0af3559b8d"
-paired_requirement_tests: [{"requirement":"REQ-73CEB23CE7B13A150857-R151-01","test":"TEST-73CEB23CE7B13A150857-R151-01","status":"NotRun"},{"requirement":"REQ-73CEB23CE7B13A150857-R151-02","test":"TEST-73CEB23CE7B13A150857-R151-02","status":"NotRun"},{"requirement":"REQ-73CEB23CE7B13A150857-R160-01","test":"TEST-73CEB23CE7B13A150857-R160-01","status":"NotRun"},{"requirement":"REQ-73CEB23CE7B13A150857-R162-01","test":"TEST-73CEB23CE7B13A150857-R162-01","status":"NotRun"},{"requirement":"REQ-73CEB23CE7B13A150857-R196-01","test":"TEST-73CEB23CE7B13A150857-R196-01","status":"NotRun"},{"requirement":"REQ-73CEB23CE7B13A150857-R197-01","test":"TEST-73CEB23CE7B13A150857-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-73CEB23CE7B13A150857-R151-01","test":"TEST-73CEB23CE7B13A150857-R151-01","status":"NotRun"},{"requirement":"REQ-73CEB23CE7B13A150857-R151-02","test":"TEST-73CEB23CE7B13A150857-R151-02","status":"NotRun"},{"requirement":"REQ-73CEB23CE7B13A150857-R160-01","test":"TEST-73CEB23CE7B13A150857-R160-01","status":"NotRun"},{"requirement":"REQ-73CEB23CE7B13A150857-R162-01","test":"TEST-73CEB23CE7B13A150857-R162-01","status":"NotRun"},{"requirement":"REQ-73CEB23CE7B13A150857-R196-01","test":"TEST-73CEB23CE7B13A150857-R196-01","status":"NotRun"},{"requirement":"REQ-73CEB23CE7B13A150857-R197-01","test":"TEST-73CEB23CE7B13A150857-R197-01","status":"NotRun"},{"requirement":"REQ-73CEB23CE7B13A150857-R222-01","test":"TEST-73CEB23CE7B13A150857-R222-01","status":"NotRun"},{"requirement":"REQ-73CEB23CE7B13A150857-R224-01","test":"TEST-73CEB23CE7B13A150857-R224-01","status":"NotRun"}]
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure evidence reconciliation/scrub fixture scope approval pending; real key, authentication, external freshness, provider/root activation, repair and actual recovered authority remain held."}
 r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"Owner approval exact provider-independent P011 structural parser/match and private test scope. Real P1R1 cipher, detached authenticated root/current freshness provider, key custody, live open and restore remain held; actual source/runtime NotRun."}
 ---
@@ -224,3 +224,17 @@ Controlling design references: [recovery.md](../../docs/implementation/crates/re
 **Remaining gate:** Owner approval exact provider-independent P011 structural parser/match and private test scope. Real P1R1 cipher, detached authenticated root/current freshness provider, key custody, live open and restore remain held; actual source/runtime NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev222 — REC-EVIDENCE-V1 scoped reference implementation
+
+**REQ-73CEB23CE7B13A150857-R222-01.** REC-EVIDENCE-V1 selected graph uses only an optional local Error direct normal dependency, enabling Error/g1-v existing classification. Default is empty, no new provider, external, dev, build or native graph. The fixture cells do not select operational recovery.
+
+**TEST-73CEB23CE7B13A150857-R222-01 (verifies REQ-73CEB23CE7B13A150857-R222-01).** Inspect selected cargo tree and independently compile default-off. Selected strict Clippy and locked offline graph check are recorded in the separate register. Final integrated evidence remains in the separate register; this does not activate broader profiles.
+
+
+## Rev224 — D1C-ID1 checked recovery candidate
+
+**REQ-73CEB23CE7B13A150857-R224-01.** Select exact default-off d1c-id1 with normal dependencies checkpoint/wal/transaction/storage-api/catalog/core/error forwarding d1c-id1, no added dev/build edges. rec-evidence-v1 remains distinct and unchanged.
+
+**TEST-73CEB23CE7B13A150857-R224-01 (verifies REQ-73CEB23CE7B13A150857-R224-01).** Locked offline selected compile/tests, actual compiler source graph and strict Clippy; no recovered service activated. Actual integrated evidence is recorded in the separate register.

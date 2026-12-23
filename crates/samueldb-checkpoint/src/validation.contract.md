@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D2E17E107B28BCA9FFE6"
 title: "Rust contract: crates/samueldb-checkpoint/src/validation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 163
+revision: 8
+package_revision: 229
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-checkpoint/src/validation.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/checkpoint.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D2E17E107B28BCA9FFE6-813FFB0E44","REQ-D2E17E107B28BCA9FFE6-6D2BA34116","REQ-D2E17E107B28BCA9FFE6-R151-01","REQ-D2E17E107B28BCA9FFE6-R151-02","REQ-D2E17E107B28BCA9FFE6-R159-01","REQ-D2E17E107B28BCA9FFE6-R160-01","REQ-D2E17E107B28BCA9FFE6-R162-01","REQ-D2E17E107B28BCA9FFE6-R163-01"]
-test_ids: ["TEST-D2E17E107B28BCA9FFE6-A2E94225D0","TEST-D2E17E107B28BCA9FFE6-8DBAC4B228","TEST-D2E17E107B28BCA9FFE6-36E14C9B42","TEST-D2E17E107B28BCA9FFE6-R151-01","TEST-D2E17E107B28BCA9FFE6-R151-02","TEST-D2E17E107B28BCA9FFE6-R159-01","TEST-D2E17E107B28BCA9FFE6-R160-01","TEST-D2E17E107B28BCA9FFE6-R162-01","TEST-D2E17E107B28BCA9FFE6-R163-01"]
+requirement_ids: ["REQ-D2E17E107B28BCA9FFE6-813FFB0E44","REQ-D2E17E107B28BCA9FFE6-6D2BA34116","REQ-D2E17E107B28BCA9FFE6-R151-01","REQ-D2E17E107B28BCA9FFE6-R151-02","REQ-D2E17E107B28BCA9FFE6-R159-01","REQ-D2E17E107B28BCA9FFE6-R160-01","REQ-D2E17E107B28BCA9FFE6-R162-01","REQ-D2E17E107B28BCA9FFE6-R163-01","REQ-D2E17E107B28BCA9FFE6-R224-CKP-01","REQ-D2E17E107B28BCA9FFE6-R225-CKP-01","REQ-D2E17E107B28BCA9FFE6-R228-TYPED-HISTORY-01"]
+test_ids: ["TEST-D2E17E107B28BCA9FFE6-A2E94225D0","TEST-D2E17E107B28BCA9FFE6-8DBAC4B228","TEST-D2E17E107B28BCA9FFE6-36E14C9B42","TEST-D2E17E107B28BCA9FFE6-R151-01","TEST-D2E17E107B28BCA9FFE6-R151-02","TEST-D2E17E107B28BCA9FFE6-R159-01","TEST-D2E17E107B28BCA9FFE6-R160-01","TEST-D2E17E107B28BCA9FFE6-R162-01","TEST-D2E17E107B28BCA9FFE6-R163-01","TEST-D2E17E107B28BCA9FFE6-R224-CKP-01","TEST-D2E17E107B28BCA9FFE6-R225-CKP-01","TEST-D2E17E107B28BCA9FFE6-R228-TYPED-HISTORY-01"]
 referenced_requirement_ids: ["F11","F19","P099"]
 prior_document_sha256: "c489be7ca2d26e767614038038aa0631f74ccfe2d12fcd3a738943ddcec8e83d"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "d9be5b8ebcfbaa644ddd888555aa873dc00b412122e199f2e68586ee6116cfcd"
-paired_requirement_tests: [{"requirement":"REQ-D2E17E107B28BCA9FFE6-R151-01","test":"TEST-D2E17E107B28BCA9FFE6-R151-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R151-02","test":"TEST-D2E17E107B28BCA9FFE6-R151-02","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R159-01","test":"TEST-D2E17E107B28BCA9FFE6-R159-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R160-01","test":"TEST-D2E17E107B28BCA9FFE6-R160-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R162-01","test":"TEST-D2E17E107B28BCA9FFE6-R162-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R163-01","test":"TEST-D2E17E107B28BCA9FFE6-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D2E17E107B28BCA9FFE6-R151-01","test":"TEST-D2E17E107B28BCA9FFE6-R151-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R151-02","test":"TEST-D2E17E107B28BCA9FFE6-R151-02","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R159-01","test":"TEST-D2E17E107B28BCA9FFE6-R159-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R160-01","test":"TEST-D2E17E107B28BCA9FFE6-R160-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R162-01","test":"TEST-D2E17E107B28BCA9FFE6-R162-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R163-01","test":"TEST-D2E17E107B28BCA9FFE6-R163-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R224-CKP-01","test":"TEST-D2E17E107B28BCA9FFE6-R224-CKP-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R225-CKP-01","test":"TEST-D2E17E107B28BCA9FFE6-R225-CKP-01","status":"NotRun"},{"requirement":"REQ-D2E17E107B28BCA9FFE6-R228-TYPED-HISTORY-01","test":"TEST-D2E17E107B28BCA9FFE6-R228-TYPED-HISTORY-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-checkpoint/src/validation.rs
@@ -277,3 +277,35 @@ Controlling design references: [170-p1r1-authority-backup-and-restore.md](../../
 **TEST-D2E17E107B28BCA9FFE6-R163-01 (NotRun; verifies REQ-D2E17E107B28BCA9FFE6-R163-01).** NotRun: Candidate and expected roots have same rows, F/E and H but distinct original reservation locator; reject candidate and retain proof.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 224 — Scoped D1C-ID1 checkpoint implementation
+
+**REQ-D2E17E107B28BCA9FFE6-R224-CKP-01.** Full checked WAL chain from genesis and complete active scan, exact descriptors, length and full-object digest, predecessor continuity, first/last commit positions including zero/zero. Inclusive selected coverage must identify real checked terminal or standalone reservation boundary; all allocation body/ID/origin and scoped terminal receipt proofs match exactly against original typed WAL scan. Commit uses actual matching begin key; abort exact typed original scope. Complete observed prefix must preserve exact logical frontier and allocation H, with later suffix retained. Foreign or incomplete coverage refuses. Trimmed-prefix proof and closed retry-window fences remain independently held, never synthesized.
+
+**TEST-D2E17E107B28BCA9FFE6-R224-CKP-01 (verifies REQ-D2E17E107B28BCA9FFE6-R224-CKP-01).** Doc67 H sealed/I active with reserve-only F0 H2 candidate; altered valid CRC original reservation bytes refused; absent outcome on non-genesis and mismatched coherent cut fail. No actual physical reclaim. Actual local structural evidence is recorded separately; runtime NotRun is retained in D0 metadata.
+
+Recovery may revalidate a previously prepared exact structural prefix against complete freshly parsed WAL scans. An originally clean genesis can have a later matching active suffix without being manufactured anew; a non-genesis checkpoint still requires original inclusive exact coverage. Rev224 actual fixture exercises both repetition and original-clean-genesis with later reservation. No live authority gate is inferred.
+
+
+## Revision 225 — Terminal checkpoint and coherent materialization candidate
+
+**REQ-D2E17E107B28BCA9FFE6-R225-CKP-01.** Conservative complete-history fixture: scan actual checked inclusive WAL and independently match each original committed Mutation to exactly one materialized segment record containing exact tenant from named Begin, logical object identity, version commit position, canonical key bytes, value kind/bytes and class (catalog2 iff target1). Refuse unkeyed mutable scopes, chunk references, target mismatch, omitted/extra/duplicate member and any catalog create not linked to its own exact retained reservation/operation or row referencing no previously created catalog identity. Verify catalog epoch equals count of actual committed creates; tombstone and all historical committed versions remain represented. Structural mapping not a second typed catalog decoder or actual protection gate; no trimmed-prefix/expiry or reclaimed state. Checked resource comparisons and scratch ownership.
+
+**TEST-D2E17E107B28BCA9FFE6-R225-CKP-01 (verifies REQ-D2E17E107B28BCA9FFE6-R225-CKP-01).** terminal_create_abort_and_catalog_segment_exact_coherent_checkpoint independently constructs WAL batch digest, exact catalog descriptor/member and original terminal snapshot, validates H3/F1/E1. Remove terminal or re-CRC/re-hash foreign tenant segment; rejection despite valid envelope/manifest digest. Local scoped verification evidence is recorded separately; D0 runtime NotRun preserved.
+
+Selected create-only reconciliation requires every terminal (including an abort without Begin) to match an exact original previously observed allocation under the same transaction, tenant/client/kind/key/window/digest; unknown reservations stay burned. Structurally well-formed unallocated outcome-only abort syntax does not enter PreparedCheckpoint. Paired fixture independently rebuilds sealed WAL, active chain, OutcomeRoot, terminal and manifest CRC/digest without ID3 reservation: structural bytes parse but checkpoint preparation refuses; positive allocated ID2 commit plus ID3 abort yields H3/F1/E1.
+
+
+## Rev228 — selected canonical allocated-create history
+
+**REQ-D2E17E107B28BCA9FFE6-R228-TYPED-HISTORY-01.** Selected typed historical profile requires every original reservation next consecutive object H, exact distinct scoped key/Tx and kind/window. Delegate exact contiguous reserve/Begin/catalog Mutation/Commit interval and canonical request recompute to WAL historical validator; independently check prior F/E and exact typed descriptor epoch via Encoding/StorageApi and complete catalog name uniqueness. Allocated abort requires exact original adjacent reserve; unknown retains burn. F/E progress only on canonical create, never row-only or extra effects. No compaction, expired-window, independent row-only outcome or mixed owner support in selected profile. Expose inert readonly original allocation outcome/descriptor evidence, not native identity authority, installed model pin, or receipt.
+
+**TEST-D2E17E107B28BCA9FFE6-R228-TYPED-HISTORY-01 (NotRun in design; verifies REQ-D2E17E107B28BCA9FFE6-R228-TYPED-HISTORY-01).** Independent actual native historical fixture demonstrates two distinct names (relation and KV) and allocated abort, global H4/F2/E2, exact committed bytes; duplicate name with valid digest, changed descriptor with all physical frames/hashes recomputed, row-only effect claiming a create allocation all refuse despite structural diagnostic acceptance. Existing reserve-only fixture H2/F0/E0 unknown checked. Scoped runtime evidence archived separately.
+
+
+## Revision 229 — Mixed typed historical reducer
+
+**REQ-D2E17E107B28BCA9FFE6-R229-MIXED-01.** For a separately selected mixed read-only cut, validate exact independent outcome ledger: distinct original scoped window1 operation identities and TxIDs, allocated Create only increments H, canonical create increments F/E, row-only Commit increments F without H/E, allocated or standalone scoped row abort advances physical coverage without H/F/E. Unknown allocation remains burned and never generates a terminal. Recheck all exact covered and suffix groups, derive descriptor inventory only from previously canonical committed creates, enforce unique names, delegate row grammar and exact canonical original digest to WAL/Encoding, independently require latest live version position or absent when tombstoned; retain exact historical row effects in charged storage. Require strict per-member physical order by record class, tenant, object, complete canonical key bytes, and commit position; retain global cross-member duplicate checks. Reject row Begin+Abort in this selected slice, nonzero policy epoch, unknown final result, partial groups and foreign resource ledger. References: implementation/56 terminal evidence, 72 transaction execution and 73 typed keys and rows. Complete-retention slice continues to require exact historical version objects including tombstones, not compaction. Actual native fixture setup is non-production, no publication or receipt authority.
+
+**TEST-D2E17E107B28BCA9FFE6-R229-MIXED-01 (NotRun in design; verifies REQ-D2E17E107B28BCA9FFE6-R229-MIXED-01).** Linked actual retained Native fixture with two typed creates, one allocated abort, four exact row commits including put/update/delete/reinsert and one independent standalone row abort. Check H4/F6/E2, eight terminal identities, three allocation records, complete row history including tombstone, and checked resource cleanup. Independently reconstructed stale old-version and original digest substitution must refuse typed comparison. Legacy create-only checkpoint selection remains separate. Scoped measured evidence archived separately.

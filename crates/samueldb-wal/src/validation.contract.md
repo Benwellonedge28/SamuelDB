@@ -3,8 +3,8 @@ document_id: "SDB-DOC-219846208E4754A14447"
 title: "Rust contract: crates/samueldb-wal/src/validation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 161
+revision: 6
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-wal/src/validation.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/wal.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-219846208E4754A14447-813FFB0E44","REQ-219846208E4754A14447-6D2BA34116","REQ-219846208E4754A14447-R151-01","REQ-219846208E4754A14447-R151-02","REQ-219846208E4754A14447-R159-01","REQ-219846208E4754A14447-R160-01","REQ-219846208E4754A14447-R161-01"]
-test_ids: ["TEST-219846208E4754A14447-A2E94225D0","TEST-219846208E4754A14447-045C4D0ACB","TEST-219846208E4754A14447-FCECD3959D","TEST-219846208E4754A14447-R151-01","TEST-219846208E4754A14447-R151-02","TEST-219846208E4754A14447-R159-01","TEST-219846208E4754A14447-R160-01","TEST-219846208E4754A14447-R161-01"]
+requirement_ids: ["REQ-219846208E4754A14447-813FFB0E44","REQ-219846208E4754A14447-6D2BA34116","REQ-219846208E4754A14447-R151-01","REQ-219846208E4754A14447-R151-02","REQ-219846208E4754A14447-R159-01","REQ-219846208E4754A14447-R160-01","REQ-219846208E4754A14447-R161-01","REQ-219846208E4754A14447-R224-01"]
+test_ids: ["TEST-219846208E4754A14447-A2E94225D0","TEST-219846208E4754A14447-045C4D0ACB","TEST-219846208E4754A14447-FCECD3959D","TEST-219846208E4754A14447-R151-01","TEST-219846208E4754A14447-R151-02","TEST-219846208E4754A14447-R159-01","TEST-219846208E4754A14447-R160-01","TEST-219846208E4754A14447-R161-01","TEST-219846208E4754A14447-R224-01"]
 referenced_requirement_ids: ["F09","F11","P099"]
 prior_document_sha256: "161f10cdd9ba5706a673615d266431ff2048814448bfeb1114abd777599ead37"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R161 D1C-ID1 scoped module reconciliation; D4 design dispositi
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "af8e58de7406a6668010de9ce6bb6e57a53ddf1a35cde34f1ca3a95411a60510"
-paired_requirement_tests: [{"requirement":"REQ-219846208E4754A14447-R151-01","test":"TEST-219846208E4754A14447-R151-01","status":"NotRun"},{"requirement":"REQ-219846208E4754A14447-R151-02","test":"TEST-219846208E4754A14447-R151-02","status":"NotRun"},{"requirement":"REQ-219846208E4754A14447-R159-01","test":"TEST-219846208E4754A14447-R159-01","status":"NotRun"},{"requirement":"REQ-219846208E4754A14447-R160-01","test":"TEST-219846208E4754A14447-R160-01","status":"NotRun"},{"requirement":"REQ-219846208E4754A14447-R161-01","test":"TEST-219846208E4754A14447-R161-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-219846208E4754A14447-R151-01","test":"TEST-219846208E4754A14447-R151-01","status":"NotRun"},{"requirement":"REQ-219846208E4754A14447-R151-02","test":"TEST-219846208E4754A14447-R151-02","status":"NotRun"},{"requirement":"REQ-219846208E4754A14447-R159-01","test":"TEST-219846208E4754A14447-R159-01","status":"NotRun"},{"requirement":"REQ-219846208E4754A14447-R160-01","test":"TEST-219846208E4754A14447-R160-01","status":"NotRun"},{"requirement":"REQ-219846208E4754A14447-R161-01","test":"TEST-219846208E4754A14447-R161-01","status":"NotRun"},{"requirement":"REQ-219846208E4754A14447-R224-01","test":"TEST-219846208E4754A14447-R224-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-wal/src/validation.rs
@@ -245,3 +245,10 @@ Controlling design references: [64-store-bootstrap-and-authority-slots.md](../..
 **TEST-219846208E4754A14447-R161-01 (NotRun; verifies REQ-219846208E4754A14447-R161-01).** NotRun: Use outcome H=3 with exact first reachable post-cut reservation4, then substitute H from a different store or skip to5, and present same-coordinate duplicate with changed owner identity. Valid candidate continuation only for original qualified context; elsewhere reject without reopening/retiring anything.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 224 — D1C-ID1 scoped WAL implementation
+
+**REQ-219846208E4754A14447-R224-01.** Candidate reservation continuation compares independent scoped expected store, exact H+1 BE (nonwrap), original tx/key/digest/window and physical WAL locator with checked full key comparison; returns inert proposal only. Parsed frame or candidate continuation never qualifies durable burn, complete retained prefix or receipt; Transaction/Recovery owner must independently reconcile actual root prefix and barriers.
+
+**TEST-219846208E4754A14447-R224-01 (verifies REQ-219846208E4754A14447-R224-01).** Exact H1→2, wrong store/H, max H refusal, no terminal behavior. Final exact local evidence is separate; full runtime, provider crash/restart qualification and stable public format approval remain NotRun.

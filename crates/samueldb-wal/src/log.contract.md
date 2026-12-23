@@ -3,8 +3,8 @@ document_id: "SDB-DOC-0554A058CD5CEBEF44BA"
 title: "Rust contract: crates/samueldb-wal/src/log.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 8
+package_revision: 222
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-wal/src/log.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/wal.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-0554A058CD5CEBEF44BA-813FFB0E44","REQ-0554A058CD5CEBEF44BA-6D2BA34116","REQ-0554A058CD5CEBEF44BA-R151-01","REQ-0554A058CD5CEBEF44BA-R151-02","REQ-0554A058CD5CEBEF44BA-R159-01","REQ-0554A058CD5CEBEF44BA-R165-01","REQ-0554A058CD5CEBEF44BA-R193-01","REQ-0554A058CD5CEBEF44BA-R196-01","REQ-0554A058CD5CEBEF44BA-R197-01"]
-test_ids: ["TEST-0554A058CD5CEBEF44BA-A2E94225D0","TEST-0554A058CD5CEBEF44BA-BD8C88C062","TEST-0554A058CD5CEBEF44BA-765BC025D7","TEST-0554A058CD5CEBEF44BA-R151-01","TEST-0554A058CD5CEBEF44BA-R151-02","TEST-0554A058CD5CEBEF44BA-R159-01","TEST-0554A058CD5CEBEF44BA-R165-01","TEST-0554A058CD5CEBEF44BA-R193-01","TEST-0554A058CD5CEBEF44BA-R196-01","TEST-0554A058CD5CEBEF44BA-R197-01"]
+requirement_ids: ["REQ-0554A058CD5CEBEF44BA-813FFB0E44","REQ-0554A058CD5CEBEF44BA-6D2BA34116","REQ-0554A058CD5CEBEF44BA-R151-01","REQ-0554A058CD5CEBEF44BA-R151-02","REQ-0554A058CD5CEBEF44BA-R159-01","REQ-0554A058CD5CEBEF44BA-R165-01","REQ-0554A058CD5CEBEF44BA-R193-01","REQ-0554A058CD5CEBEF44BA-R196-01","REQ-0554A058CD5CEBEF44BA-R197-01","REQ-0554A058CD5CEBEF44BA-R222-01"]
+test_ids: ["TEST-0554A058CD5CEBEF44BA-A2E94225D0","TEST-0554A058CD5CEBEF44BA-BD8C88C062","TEST-0554A058CD5CEBEF44BA-765BC025D7","TEST-0554A058CD5CEBEF44BA-R151-01","TEST-0554A058CD5CEBEF44BA-R151-02","TEST-0554A058CD5CEBEF44BA-R159-01","TEST-0554A058CD5CEBEF44BA-R165-01","TEST-0554A058CD5CEBEF44BA-R193-01","TEST-0554A058CD5CEBEF44BA-R196-01","TEST-0554A058CD5CEBEF44BA-R197-01","TEST-0554A058CD5CEBEF44BA-R222-01"]
 referenced_requirement_ids: ["F09","F11"]
 prior_document_sha256: "c52781dd83888e058a0cb36f208b932c4128201560e1372c57906d81996f5ef4"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "444db9e8d4974ac1d51debae281f431faa3be7594c24a0c9c3f40bbfa669a773"
-paired_requirement_tests: [{"requirement":"REQ-0554A058CD5CEBEF44BA-R151-01","test":"TEST-0554A058CD5CEBEF44BA-R151-01","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R151-02","test":"TEST-0554A058CD5CEBEF44BA-R151-02","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R159-01","test":"TEST-0554A058CD5CEBEF44BA-R159-01","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R165-01","test":"TEST-0554A058CD5CEBEF44BA-R165-01","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R193-01","test":"TEST-0554A058CD5CEBEF44BA-R193-01","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R196-01","test":"TEST-0554A058CD5CEBEF44BA-R196-01","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R197-01","test":"TEST-0554A058CD5CEBEF44BA-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-0554A058CD5CEBEF44BA-R151-01","test":"TEST-0554A058CD5CEBEF44BA-R151-01","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R151-02","test":"TEST-0554A058CD5CEBEF44BA-R151-02","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R159-01","test":"TEST-0554A058CD5CEBEF44BA-R159-01","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R165-01","test":"TEST-0554A058CD5CEBEF44BA-R165-01","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R193-01","test":"TEST-0554A058CD5CEBEF44BA-R193-01","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R196-01","test":"TEST-0554A058CD5CEBEF44BA-R196-01","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R197-01","test":"TEST-0554A058CD5CEBEF44BA-R197-01","status":"NotRun"},{"requirement":"REQ-0554A058CD5CEBEF44BA-R222-01","test":"TEST-0554A058CD5CEBEF44BA-R222-01","status":"NotRun"}]
 r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact WAL diagnostic allowlist and bounded sink composition not yet selected; no change to WAL bytes/replay authority."}
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure WAL diagnostic projection scope approval pending; real sink, operational field classification, WAL append/replay/decision authority remain unchanged."}
 approved_design_scopes: ["WAL-DIAG-V1: D4 scoped; runtime NotRun"]
@@ -280,3 +280,10 @@ Controlling design references: [wal.md](../../../docs/implementation/crates/wal.
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 222 — WAL-DIAG-V1 scoped implementation
+
+**REQ-0554A058CD5CEBEF44BA-R222-01.** R222 projects one typed diagnostic from borrowed synthetic owner outcome and independently selected scope/stage/disposition. Unknown/unselected stage, foreign scope and differing status refuse under checked work. The only permitted detail is the exact approved error-owner mapped InvalidInput, Unavailable or Denied; all others suppressed. Correlation B16 is visible only if independently permitted. The owner outcome remains unchanged if report cannot be admitted or is disposed following simulated sink failure. One fallibly allocated fixed retained vector with checked grant custody, no dynamic formatting, payload, locator, tenant, serialization, mutation or delivery API. No operational Security or Transaction authority is issued by fixture construction.
+
+**TEST-0554A058CD5CEBEF44BA-R222-01 (verifies REQ-0554A058CD5CEBEF44BA-R222-01).** Execute unknown_preserved_and_correlation_independently_redacted, positive_confirmed_fixture_remains_inert_and_exact, scope_stage_and_disposition_mismatch_refuse_without_output and detail_allowlist_and_budget_refusals. Verify exact checked resource settlement on each, no invented disposition; full independent evidence remains separate. This companion preserves earlier design claims and keeps wider runtime/release qualification NotRun.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EEA71B82EA0926BF387E"
 title: "Build contract: crates/samueldb-types/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: ["core","numeric","registry","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-EEA71B82EA0926BF387E-074848E0F6","REQ-EEA71B82EA0926BF387E-2649C12C29","REQ-EEA71B82EA0926BF387E-39988937F7","REQ-EEA71B82EA0926BF387E-BBFC16FDE3","REQ-EEA71B82EA0926BF387E-8BDBFFB283","REQ-EEA71B82EA0926BF387E-5831A23246","REQ-EEA71B82EA0926BF387E-FA19F47C71","REQ-EEA71B82EA0926BF387E-R148-01","REQ-EEA71B82EA0926BF387E-R148-02","REQ-EEA71B82EA0926BF387E-R160-01","REQ-EEA71B82EA0926BF387E-R195-01","REQ-EEA71B82EA0926BF387E-R196-01"]
-test_ids: ["TEST-EEA71B82EA0926BF387E-9A8163E88B","TEST-EEA71B82EA0926BF387E-R148-01","TEST-EEA71B82EA0926BF387E-R148-02","TEST-EEA71B82EA0926BF387E-R160-01","TEST-EEA71B82EA0926BF387E-R195-01","TEST-EEA71B82EA0926BF387E-R196-01"]
+requirement_ids: ["REQ-EEA71B82EA0926BF387E-074848E0F6","REQ-EEA71B82EA0926BF387E-2649C12C29","REQ-EEA71B82EA0926BF387E-39988937F7","REQ-EEA71B82EA0926BF387E-BBFC16FDE3","REQ-EEA71B82EA0926BF387E-8BDBFFB283","REQ-EEA71B82EA0926BF387E-5831A23246","REQ-EEA71B82EA0926BF387E-FA19F47C71","REQ-EEA71B82EA0926BF387E-R148-01","REQ-EEA71B82EA0926BF387E-R148-02","REQ-EEA71B82EA0926BF387E-R160-01","REQ-EEA71B82EA0926BF387E-R195-01","REQ-EEA71B82EA0926BF387E-R196-01","REQ-EEA71B82EA0926BF387E-R223-01"]
+test_ids: ["TEST-EEA71B82EA0926BF387E-9A8163E88B","TEST-EEA71B82EA0926BF387E-R148-01","TEST-EEA71B82EA0926BF387E-R148-02","TEST-EEA71B82EA0926BF387E-R160-01","TEST-EEA71B82EA0926BF387E-R195-01","TEST-EEA71B82EA0926BF387E-R196-01","TEST-EEA71B82EA0926BF387E-R223-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "59e359c1eb64b57f166e5c551f80f111904559c97d6952fbd2cc4c3007ab2020"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "0f89e9bb78de97bee414d45aeec4bec3ad1cd9d4cd1a1f40a4f9d900da5e1a3f"
-paired_requirement_tests: [{"requirement":"REQ-EEA71B82EA0926BF387E-R148-01","test":"TEST-EEA71B82EA0926BF387E-R148-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R148-02","test":"TEST-EEA71B82EA0926BF387E-R148-02","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R160-01","test":"TEST-EEA71B82EA0926BF387E-R160-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R195-01","test":"TEST-EEA71B82EA0926BF387E-R195-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R196-01","test":"TEST-EEA71B82EA0926BF387E-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-EEA71B82EA0926BF387E-R148-01","test":"TEST-EEA71B82EA0926BF387E-R148-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R148-02","test":"TEST-EEA71B82EA0926BF387E-R148-02","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R160-01","test":"TEST-EEA71B82EA0926BF387E-R160-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R195-01","test":"TEST-EEA71B82EA0926BF387E-R195-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R196-01","test":"TEST-EEA71B82EA0926BF387E-R196-01","status":"NotRun"},{"requirement":"REQ-EEA71B82EA0926BF387E-R223-01","test":"TEST-EEA71B82EA0926BF387E-R223-01","status":"NotRun"}]
 r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun."}
 ---
@@ -233,3 +233,10 @@ Controlling design references: [types.md](../../docs/implementation/crates/types
 **Remaining gate:** Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev223 — D1C-ID1 shared typed prerequisite
+
+**REQ-EEA71B82EA0926BF387E-R223-01.** Select explicit default-off d1c-id1 using the existing R160 direct normal edge set, forwarding only d1c-id1 to each direct dependency. No new package edge, dev/build dependency, external/native linkage, or provider activation. G1-V selection unchanged.
+
+**TEST-EEA71B82EA0926BF387E-R223-01 (verifies REQ-EEA71B82EA0926BF387E-R223-01).** Locked offline graph, default-off and both independently selected crate test and strict Clippy checks. Actual whole durable storage/provider conformance remains held. Actual integrated evidence is recorded separately.

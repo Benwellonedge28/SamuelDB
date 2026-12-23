@@ -3,10 +3,10 @@ document_id: "SDB-DOC-47EEA2BA899986FEB2CC"
 title: "Contract: crates/languages/samueldb-language-api/src/surface/mod.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 194
+revision: 8
+package_revision: 221
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/languages/samueldb-language-api/src/surface/mod.rs"
 contract_level: 4
 design_path: "crates/languages/samueldb-language-api/src/surface/mod.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/language-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-47EEA2BA899986FEB2CC-7F3E86DD5E","REQ-47EEA2BA899986FEB2CC-R153-01","REQ-47EEA2BA899986FEB2CC-R153-02","REQ-47EEA2BA899986FEB2CC-R168-01","REQ-47EEA2BA899986FEB2CC-R169-01","REQ-47EEA2BA899986FEB2CC-R194-01"]
-test_ids: ["TEST-47EEA2BA899986FEB2CC-822A5B4516","TEST-47EEA2BA899986FEB2CC-E2D51FA9E8","TEST-47EEA2BA899986FEB2CC-9F9797D6C9","TEST-47EEA2BA899986FEB2CC-R153-01","TEST-47EEA2BA899986FEB2CC-R153-02","TEST-47EEA2BA899986FEB2CC-R168-01","TEST-47EEA2BA899986FEB2CC-R169-01","TEST-47EEA2BA899986FEB2CC-R194-01"]
+requirement_ids: ["REQ-47EEA2BA899986FEB2CC-7F3E86DD5E","REQ-47EEA2BA899986FEB2CC-R153-01","REQ-47EEA2BA899986FEB2CC-R153-02","REQ-47EEA2BA899986FEB2CC-R168-01","REQ-47EEA2BA899986FEB2CC-R169-01","REQ-47EEA2BA899986FEB2CC-R194-01","REQ-47EEA2BA899986FEB2CC-R219-01","REQ-47EEA2BA899986FEB2CC-R221-01"]
+test_ids: ["TEST-47EEA2BA899986FEB2CC-822A5B4516","TEST-47EEA2BA899986FEB2CC-E2D51FA9E8","TEST-47EEA2BA899986FEB2CC-9F9797D6C9","TEST-47EEA2BA899986FEB2CC-R153-01","TEST-47EEA2BA899986FEB2CC-R153-02","TEST-47EEA2BA899986FEB2CC-R168-01","TEST-47EEA2BA899986FEB2CC-R169-01","TEST-47EEA2BA899986FEB2CC-R194-01","TEST-47EEA2BA899986FEB2CC-R219-01","TEST-47EEA2BA899986FEB2CC-R221-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "e9fe42f9c26a4badb37e114e4931bf0250842107f8070bf81b1815ef6b873f21"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "d160bcb8be6b400ddf8629181f8ec5a71a91e18dbe18e44e7242a27a9ee47323"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-47EEA2BA899986FEB2CC-7F3E86DD5E","TEST-47EEA2BA899986FEB2CC-822A5B4516"],"dependency":["TEST-47EEA2BA899986FEB2CC-9F9797D6C9"],"verification":["TEST-47EEA2BA899986FEB2CC-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-47EEA2BA899986FEB2CC-R153-01","test":"TEST-47EEA2BA899986FEB2CC-R153-01","status":"NotRun"},{"requirement":"REQ-47EEA2BA899986FEB2CC-R153-02","test":"TEST-47EEA2BA899986FEB2CC-R153-02","status":"NotRun"},{"requirement":"REQ-47EEA2BA899986FEB2CC-R168-01","test":"TEST-47EEA2BA899986FEB2CC-R168-01","status":"NotRun"},{"requirement":"REQ-47EEA2BA899986FEB2CC-R169-01","test":"TEST-47EEA2BA899986FEB2CC-R169-01","status":"NotRun"},{"requirement":"REQ-47EEA2BA899986FEB2CC-R194-01","test":"TEST-47EEA2BA899986FEB2CC-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-47EEA2BA899986FEB2CC-R153-01","test":"TEST-47EEA2BA899986FEB2CC-R153-01","status":"NotRun"},{"requirement":"REQ-47EEA2BA899986FEB2CC-R153-02","test":"TEST-47EEA2BA899986FEB2CC-R153-02","status":"NotRun"},{"requirement":"REQ-47EEA2BA899986FEB2CC-R168-01","test":"TEST-47EEA2BA899986FEB2CC-R168-01","status":"NotRun"},{"requirement":"REQ-47EEA2BA899986FEB2CC-R169-01","test":"TEST-47EEA2BA899986FEB2CC-R169-01","status":"NotRun"},{"requirement":"REQ-47EEA2BA899986FEB2CC-R194-01","test":"TEST-47EEA2BA899986FEB2CC-R194-01","status":"NotRun"},{"requirement":"REQ-47EEA2BA899986FEB2CC-R219-01","test":"TEST-47EEA2BA899986FEB2CC-R219-01","status":"Pass"},{"requirement":"REQ-47EEA2BA899986FEB2CC-R221-01","test":"TEST-47EEA2BA899986FEB2CC-R221-01","status":"NotRun"}]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 ---
 
@@ -252,3 +252,19 @@ Controlling design references: [language-api.md](../../../../../docs/implementat
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 219 candidate — isolated SDL-neutral syntax lane
+
+**REQ-47EEA2BA899986FEB2CC-R219-01.** The local selected syntax module MUST preserve its owner boundary and the stated scoped behaviour. Only names and finite predicate node kinds; no graph, lookup, write or other model surface. Actual selected/off check and finite source inventory passed.
+
+**TEST-47EEA2BA899986FEB2CC-R219-01 (Pass; verifies REQ-47EEA2BA899986FEB2CC-R219-01, isolated syntax/graph only).** Exact two-crate selected/off local x86_64-unknown-linux-gnu Rust 1.97.1 checks, six targeted unit tests and selected all-target Clippy passed. No host, Query, transaction, provider, authorization or runtime result qualification.
+
+Existing parent contracts and historical statuses remain unchanged. Public inert construction never creates parser provenance or permission; full SDL0-Q0 ingress remains held. No protected CI or repository publication.
+
+
+## Revision 221 — exact local SDL-K1 source candidate
+
+**REQ-47EEA2BA899986FEB2CC-R221-01.** Export exact lookup syntax shape only under neutral-sdl-k1-local, alongside prior common Atom and Name roles. No result, descriptor, canonical typed key or policy state.
+
+**TEST-47EEA2BA899986FEB2CC-R221-01 (NotRun for full acceptance; executed scoped evidence recorded separately).** Exact fixed local K1 source checks, independent original SDL0 regression and selected host point outcome tests are individually recorded in separate evidence. No hosted CI, broader grammar, runtime profile or unobserved point-failure claims.

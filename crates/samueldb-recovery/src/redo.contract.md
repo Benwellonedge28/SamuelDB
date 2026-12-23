@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EC267F3EF5151F219B34"
 title: "Rust contract: crates/samueldb-recovery/src/redo.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 160
+revision: 5
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-recovery/src/redo.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/recovery.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-EC267F3EF5151F219B34-813FFB0E44","REQ-EC267F3EF5151F219B34-6D2BA34116","REQ-EC267F3EF5151F219B34-R151-01","REQ-EC267F3EF5151F219B34-R151-02","REQ-EC267F3EF5151F219B34-R159-01","REQ-EC267F3EF5151F219B34-R160-01"]
-test_ids: ["TEST-EC267F3EF5151F219B34-A2E94225D0","TEST-EC267F3EF5151F219B34-8B424E012D","TEST-EC267F3EF5151F219B34-988B5DEC8E","TEST-EC267F3EF5151F219B34-R151-01","TEST-EC267F3EF5151F219B34-R151-02","TEST-EC267F3EF5151F219B34-R159-01","TEST-EC267F3EF5151F219B34-R160-01"]
+requirement_ids: ["REQ-EC267F3EF5151F219B34-813FFB0E44","REQ-EC267F3EF5151F219B34-6D2BA34116","REQ-EC267F3EF5151F219B34-R151-01","REQ-EC267F3EF5151F219B34-R151-02","REQ-EC267F3EF5151F219B34-R159-01","REQ-EC267F3EF5151F219B34-R160-01","REQ-EC267F3EF5151F219B34-R224-01"]
+test_ids: ["TEST-EC267F3EF5151F219B34-A2E94225D0","TEST-EC267F3EF5151F219B34-8B424E012D","TEST-EC267F3EF5151F219B34-988B5DEC8E","TEST-EC267F3EF5151F219B34-R151-01","TEST-EC267F3EF5151F219B34-R151-02","TEST-EC267F3EF5151F219B34-R159-01","TEST-EC267F3EF5151F219B34-R160-01","TEST-EC267F3EF5151F219B34-R224-01"]
 referenced_requirement_ids: ["F11","F19","F75","P099"]
 prior_document_sha256: "3d90f9c908b110c2aacd6849ba16b91a894a7e09e299df65e1477c61abdba260"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 externa
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "1928f9cc4e2195d2b354ee58011d7e3def777a525d87894264b5608b925e7c2a"
-paired_requirement_tests: [{"requirement":"REQ-EC267F3EF5151F219B34-R151-01","test":"TEST-EC267F3EF5151F219B34-R151-01","status":"NotRun"},{"requirement":"REQ-EC267F3EF5151F219B34-R151-02","test":"TEST-EC267F3EF5151F219B34-R151-02","status":"NotRun"},{"requirement":"REQ-EC267F3EF5151F219B34-R159-01","test":"TEST-EC267F3EF5151F219B34-R159-01","status":"NotRun"},{"requirement":"REQ-EC267F3EF5151F219B34-R160-01","test":"TEST-EC267F3EF5151F219B34-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-EC267F3EF5151F219B34-R151-01","test":"TEST-EC267F3EF5151F219B34-R151-01","status":"NotRun"},{"requirement":"REQ-EC267F3EF5151F219B34-R151-02","test":"TEST-EC267F3EF5151F219B34-R151-02","status":"NotRun"},{"requirement":"REQ-EC267F3EF5151F219B34-R159-01","test":"TEST-EC267F3EF5151F219B34-R159-01","status":"NotRun"},{"requirement":"REQ-EC267F3EF5151F219B34-R160-01","test":"TEST-EC267F3EF5151F219B34-R160-01","status":"NotRun"},{"requirement":"REQ-EC267F3EF5151F219B34-R224-01","test":"TEST-EC267F3EF5151F219B34-R224-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-recovery/src/redo.rs
@@ -232,3 +232,10 @@ Controlling design references: [66-manifest-and-checkpoint-payloads.md](../../..
 **TEST-EC267F3EF5151F219B34-R160-01 (NotRun; verifies REQ-EC267F3EF5151F219B34-R160-01).** Replay a complete standalone reservation with no TxBegin twice on clean recovery fixtures; H becomes 2, no Catalog version and no terminal receipt.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Rev224 — D1C-ID1 checked recovery candidate
+
+**REQ-EC267F3EF5151F219B34-R224-01.** Use exact checked reservation seed fields from WAL parser and typed original key binding through Transaction only. Actual record replay delegates scan/index to Transaction observe_scanned_record; no duplicated record interpretation, new ID/receipt or semantic descriptor mutation.
+
+**TEST-EC267F3EF5151F219B34-R224-01 (verifies REQ-EC267F3EF5151F219B34-R224-01).** Standalone reservation exact H+1 and Transaction-owned original identity replay in external cross-owner fixture; durable row/application still held. Actual integrated evidence is recorded in the separate register.

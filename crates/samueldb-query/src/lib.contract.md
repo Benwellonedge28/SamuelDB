@@ -3,10 +3,10 @@ document_id: "SDB-DOC-A4787F00AC58D11B42A5"
 title: "Rust contract: crates/samueldb-query/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 16
-package_revision: 197
+revision: 22
+package_revision: 221
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-query/src/lib.rs"
 contract_level: 4
 design_path: "crates/samueldb-query/src/lib.contract.md"
@@ -15,20 +15,21 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A4787F00AC58D11B42A5-813FFB0E44","REQ-A4787F00AC58D11B42A5-6D2BA34116","REQ-A4787F00AC58D11B42A5-R153-01","REQ-A4787F00AC58D11B42A5-R153-02","REQ-A4787F00AC58D11B42A5-R164-01","REQ-A4787F00AC58D11B42A5-R165-01","REQ-A4787F00AC58D11B42A5-R166-01","REQ-A4787F00AC58D11B42A5-R167-01","REQ-A4787F00AC58D11B42A5-R168-01","REQ-A4787F00AC58D11B42A5-R169-01","REQ-A4787F00AC58D11B42A5-R170-01","REQ-A4787F00AC58D11B42A5-R171-01","REQ-A4787F00AC58D11B42A5-R172-01","REQ-A4787F00AC58D11B42A5-R189-01","REQ-A4787F00AC58D11B42A5-R192-01","REQ-A4787F00AC58D11B42A5-R194-01","REQ-A4787F00AC58D11B42A5-R197-01"]
-test_ids: ["TEST-A4787F00AC58D11B42A5-A2E94225D0","TEST-A4787F00AC58D11B42A5-1559B87472","TEST-A4787F00AC58D11B42A5-462CB555EF","TEST-A4787F00AC58D11B42A5-R153-01","TEST-A4787F00AC58D11B42A5-R153-02","TEST-A4787F00AC58D11B42A5-R164-01","TEST-A4787F00AC58D11B42A5-R165-01","TEST-A4787F00AC58D11B42A5-R166-01","TEST-A4787F00AC58D11B42A5-R167-01","TEST-A4787F00AC58D11B42A5-R168-01","TEST-A4787F00AC58D11B42A5-R169-01","TEST-A4787F00AC58D11B42A5-R170-01","TEST-A4787F00AC58D11B42A5-R171-01","TEST-A4787F00AC58D11B42A5-R172-01","TEST-A4787F00AC58D11B42A5-R189-01","TEST-A4787F00AC58D11B42A5-R192-01","TEST-A4787F00AC58D11B42A5-R194-01","TEST-A4787F00AC58D11B42A5-R197-01"]
+requirement_ids: ["REQ-A4787F00AC58D11B42A5-813FFB0E44","REQ-A4787F00AC58D11B42A5-6D2BA34116","REQ-A4787F00AC58D11B42A5-R153-01","REQ-A4787F00AC58D11B42A5-R153-02","REQ-A4787F00AC58D11B42A5-R164-01","REQ-A4787F00AC58D11B42A5-R165-01","REQ-A4787F00AC58D11B42A5-R166-01","REQ-A4787F00AC58D11B42A5-R167-01","REQ-A4787F00AC58D11B42A5-R168-01","REQ-A4787F00AC58D11B42A5-R169-01","REQ-A4787F00AC58D11B42A5-R170-01","REQ-A4787F00AC58D11B42A5-R171-01","REQ-A4787F00AC58D11B42A5-R172-01","REQ-A4787F00AC58D11B42A5-R189-01","REQ-A4787F00AC58D11B42A5-R192-01","REQ-A4787F00AC58D11B42A5-R194-01","REQ-A4787F00AC58D11B42A5-R197-01","REQ-A4787F00AC58D11B42A5-R216-01","REQ-A4787F00AC58D11B42A5-R218-01","REQ-A4787F00AC58D11B42A5-R219-01","REQ-A4787F00AC58D11B42A5-R219-AGG-01","REQ-A4787F00AC58D11B42A5-R220-01","REQ-A4787F00AC58D11B42A5-R220-02","REQ-A4787F00AC58D11B42A5-R221-JOIN-01","REQ-A4787F00AC58D11B42A5-R221-01"]
+test_ids: ["TEST-A4787F00AC58D11B42A5-A2E94225D0","TEST-A4787F00AC58D11B42A5-1559B87472","TEST-A4787F00AC58D11B42A5-462CB555EF","TEST-A4787F00AC58D11B42A5-R153-01","TEST-A4787F00AC58D11B42A5-R153-02","TEST-A4787F00AC58D11B42A5-R164-01","TEST-A4787F00AC58D11B42A5-R165-01","TEST-A4787F00AC58D11B42A5-R166-01","TEST-A4787F00AC58D11B42A5-R167-01","TEST-A4787F00AC58D11B42A5-R168-01","TEST-A4787F00AC58D11B42A5-R169-01","TEST-A4787F00AC58D11B42A5-R170-01","TEST-A4787F00AC58D11B42A5-R171-01","TEST-A4787F00AC58D11B42A5-R172-01","TEST-A4787F00AC58D11B42A5-R189-01","TEST-A4787F00AC58D11B42A5-R192-01","TEST-A4787F00AC58D11B42A5-R194-01","TEST-A4787F00AC58D11B42A5-R197-01","TEST-A4787F00AC58D11B42A5-R216-01","TEST-A4787F00AC58D11B42A5-R218-01","TEST-A4787F00AC58D11B42A5-R219-01","TEST-A4787F00AC58D11B42A5-R219-AGG-01","TEST-A4787F00AC58D11B42A5-R220-01","TEST-A4787F00AC58D11B42A5-R220-02","TEST-A4787F00AC58D11B42A5-R221-JOIN-01","TEST-A4787F00AC58D11B42A5-R221-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66","P099"]
-prior_document_sha256: "6ca43fc51edb26411b5d878c2deb00c2742d09f9002aa69207a4dd290c3b7a1f"
+prior_document_sha256: "64a80cbf053f94282be51e2055286badcec32a2c23443b32c2057cd770458584"
 source_revision: "Rev145"
 coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "1a0b92d183578660b3a653ab64efce3b1139a81709bfb77ce952349ab2c8528c"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-A4787F00AC58D11B42A5-813FFB0E44","REQ-A4787F00AC58D11B42A5-6D2BA34116"],"dependency":["TEST-A4787F00AC58D11B42A5-462CB555EF"],"verification":["TEST-A4787F00AC58D11B42A5-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-A4787F00AC58D11B42A5-R153-01","test":"TEST-A4787F00AC58D11B42A5-R153-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R153-02","test":"TEST-A4787F00AC58D11B42A5-R153-02","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R164-01","test":"TEST-A4787F00AC58D11B42A5-R164-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R165-01","test":"TEST-A4787F00AC58D11B42A5-R165-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R166-01","test":"TEST-A4787F00AC58D11B42A5-R166-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R167-01","test":"TEST-A4787F00AC58D11B42A5-R167-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R168-01","test":"TEST-A4787F00AC58D11B42A5-R168-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R169-01","test":"TEST-A4787F00AC58D11B42A5-R169-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R170-01","test":"TEST-A4787F00AC58D11B42A5-R170-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R171-01","test":"TEST-A4787F00AC58D11B42A5-R171-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R172-01","test":"TEST-A4787F00AC58D11B42A5-R172-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R189-01","test":"TEST-A4787F00AC58D11B42A5-R189-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R192-01","test":"TEST-A4787F00AC58D11B42A5-R192-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R194-01","test":"TEST-A4787F00AC58D11B42A5-R194-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R197-01","test":"TEST-A4787F00AC58D11B42A5-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A4787F00AC58D11B42A5-R153-01","test":"TEST-A4787F00AC58D11B42A5-R153-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R153-02","test":"TEST-A4787F00AC58D11B42A5-R153-02","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R164-01","test":"TEST-A4787F00AC58D11B42A5-R164-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R165-01","test":"TEST-A4787F00AC58D11B42A5-R165-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R166-01","test":"TEST-A4787F00AC58D11B42A5-R166-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R167-01","test":"TEST-A4787F00AC58D11B42A5-R167-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R168-01","test":"TEST-A4787F00AC58D11B42A5-R168-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R169-01","test":"TEST-A4787F00AC58D11B42A5-R169-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R170-01","test":"TEST-A4787F00AC58D11B42A5-R170-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R171-01","test":"TEST-A4787F00AC58D11B42A5-R171-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R172-01","test":"TEST-A4787F00AC58D11B42A5-R172-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R189-01","test":"TEST-A4787F00AC58D11B42A5-R189-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R192-01","test":"TEST-A4787F00AC58D11B42A5-R192-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R194-01","test":"TEST-A4787F00AC58D11B42A5-R194-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R197-01","test":"TEST-A4787F00AC58D11B42A5-R197-01","status":"NotRun"},{"requirement":"REQ-A4787F00AC58D11B42A5-R216-01","test":"TEST-A4787F00AC58D11B42A5-R216-01","status":"Pass"},{"requirement":"REQ-A4787F00AC58D11B42A5-R219-01","test":"TEST-A4787F00AC58D11B42A5-R219-01","status":"Pass"},{"requirement":"REQ-A4787F00AC58D11B42A5-R219-AGG-01","test":"TEST-A4787F00AC58D11B42A5-R219-AGG-01","status":"Pass"},{"requirement":"REQ-A4787F00AC58D11B42A5-R220-01","test":"TEST-A4787F00AC58D11B42A5-R220-01","status":"Pass"},{"requirement":"REQ-A4787F00AC58D11B42A5-R220-02","test":"TEST-A4787F00AC58D11B42A5-R220-02","status":"Pass"},{"requirement":"REQ-A4787F00AC58D11B42A5-R221-JOIN-01","test":"TEST-A4787F00AC58D11B42A5-R221-JOIN-01","status":"Pass"},{"requirement":"REQ-A4787F00AC58D11B42A5-R221-01","test":"TEST-A4787F00AC58D11B42A5-R221-01","status":"NotRun"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 r197_review: {"disposition":"Positive exact narrowly scoped private design candidate, not live authority or build evidence","remaining_gate":"Owner approval of exact QUERY-DIST1-fragment-merge-fixture private positive typed fixture role; Actual participant cut authority, transport/fanout, verified real fragment coverage and synchronized policy/result publication remain separately held; DIST-CUT0 fixture cannot certify them. Actual source/build/runtime NotRun. Owner approval of exact QUERY-FED1-observation-fixture private positive typed fixture role; Actual trusted connector, egress/identity/policy, remote capability/predicate coverage proof, transport/page digest authentication and global/live result release remain held; never claim connector bytes alone prove coverage. Actual source/build/runtime NotRun. Owner approval of exact QUERY-T1-base-fixture private positive typed fixture role; Actual sealed typed HistorySource, independently verified B1/H1 source/cut/catalog/lease and real current-policy release remain held; physical archive verification must not be mistaken for typed historical execution. Actual source/build/runtime NotRun. Owner approval of exact QUERY-SPILL0-volatile-run-fixture private positive typed fixture role; Real protected/persistent spill medium, encrypted physical framing, path authority, actual cleanup/recovery qualification remain held; volatile fixture scratch is independent opt-in and is never substituted under a denied persistent request. Actual source/build/runtime NotRun."}
+r216_evidence: {"scope":"explicit local q0-reference selected source","status":"Pass","broader_maturity":"unchanged"}
 ---
 
 # Rust contract: crates/samueldb-query/src/lib.rs
@@ -410,3 +411,73 @@ Controlling design references: [query.md](../../../docs/implementation/crates/qu
 **Remaining gate:** Owner approval of exact QUERY-DIST1-fragment-merge-fixture private positive typed fixture role; Actual participant cut authority, transport/fanout, verified real fragment coverage and synchronized policy/result publication remain separately held; DIST-CUT0 fixture cannot certify them. Actual source/build/runtime NotRun. Owner approval of exact QUERY-FED1-observation-fixture private positive typed fixture role; Actual trusted connector, egress/identity/policy, remote capability/predicate coverage proof, transport/page digest authentication and global/live result release remain held; never claim connector bytes alone prove coverage. Actual source/build/runtime NotRun. Owner approval of exact QUERY-T1-base-fixture private positive typed fixture role; Actual sealed typed HistorySource, independently verified B1/H1 source/cut/catalog/lease and real current-policy release remain held; physical archive verification must not be mistaken for typed historical execution. Actual source/build/runtime NotRun. Owner approval of exact QUERY-SPILL0-volatile-run-fixture private positive typed fixture role; Real protected/persistent spill medium, encrypted physical framing, path authority, actual cleanup/recovery qualification remain held; volatile fixture scratch is independent opt-in and is never substituted under a denied persistent request. Actual source/build/runtime NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R216 — Owner-approved immutable local Q0 static binding
+
+**REQ-A4787F00AC58D11B42A5-R216-01.** Expose only inert native Q0 request/intent types and immutable reviewed executor; activate exactly 15 existing selected module positions under q0-reference. All plan/source/row/result staging functions remain private; actual caller obtains complete result only from independent owner facade.
+
+**TEST-A4787F00AC58D11B42A5-R216-01 (Pass; verifies REQ-A4787F00AC58D11B42A5-R216-01).** Selected native library and its unit cases compiled and ran. Other profiles are outside this selected build.
+
+The exact static evaluator design was owner approved; document-level historical statuses and unsupported optional profiles remain unchanged. No release, hosted CI or global runtime qualification follows merely from selected local build.
+
+
+## Revision 218 — Explicit SQL0 selection
+
+**REQ-A4787F00AC58D11B42A5-R218-01.** Expose only the existing language module when explicit sql0-q0 is selected; the Q0-only module tree and authority remain unchanged. No other language or aggregate selector.
+
+**TEST-A4787F00AC58D11B42A5-R218-01 (scoped evidence; verifies REQ-A4787F00AC58D11B42A5-R218-01).** Compile the four selected profiles and verify exact extra six planned Query source modules, complete SQL fixture calls and default-off behaviour. Results are recorded separately; broad runtime remains NotRun.
+
+
+## Revision 219 — owner-approved untrusted neutral SDL0 ingress
+
+**REQ-A4787F00AC58D11B42A5-R219-01.** The Query facade MUST expose Q0NamedArgument only under sdl0-q0; its public neutral ingress accepts the data-only LocalRead under existing registered Q0 scope, never a frontend origin attestation. SQL parser namespace remains absent in SDL-only scope. No direct SDL parser import or new Query source leaf.
+
+**TEST-A4787F00AC58D11B42A5-R219-01 (Pass; verifies REQ-A4787F00AC58D11B42A5-R219-01, selected local scope only).** Selected SDL unit and SQL regression checks passed and actual host native selected SDL tests exercised new Q0Statement ingress. General arbitrary neutral carriers remain untrusted data, not proof of text parsing or database authorization.
+
+No broader design maturity, hosted CI, durable/remote execution or source publication follows from this scoped evidence.
+
+
+## Revision 219 — typed AGG0 approved owner interface
+
+**REQ-A4787F00AC58D11B42A5-R219-AGG-01.** Only the selected agg0-global facade exposes Agg0Intent, Agg0Reducer, Agg0Statement, Agg0ReferenceExecutor, AggregateSlot, AggregateOutputRow, CompleteAggregate and explicit release_aggregate. None grants authority or makes a raw row, source capability, cancel right or final transfer token; preserve existing Q0 and SQL0 exports.
+
+**TEST-A4787F00AC58D11B42A5-R219-AGG-01 (Pass; verifies REQ-A4787F00AC58D11B42A5-R219-AGG-01; local scope).** Compile selected aggregate public typed host entry, negative construction/clone of aggregate row and absence of aggregate exports in an ordinary-only build.
+
+Pass: selected aggregate Query builds, compile-fail doctest denies AggregateOutputRow clone, independent compiler rejects ordinary Q0 import Agg0Intent (E0432 configured out) and selected aggregate direct access to private values (E0616). Actual host qualification remains separate.
+
+This is the narrow approved typed local global aggregate cell. Broader GROUP0, parallel, spill, SQL/SDL aggregate, durable and hosted evidence remain separate.
+
+
+## Revision 220 — exact GROUP0 narrow typed owner handoff
+
+**REQ-A4787F00AC58D11B42A5-R220-01.** Under agg0-grouped expose exact Group0Intent, Group0Statement, Group0ReferenceExecutor, inert shared Agg0Reducer, Group0Prepared, Group0Slot, GroupedOutputRow, GroupedAggregateResult, CompleteGroupedAggregate and explicit checked release_grouped_aggregate. None conveys owner authorization, physical borrow, cancellation or result transfer. Global-only interfaces remain absent in grouped-only selected build, no data-row projection conversion.
+
+**TEST-A4787F00AC58D11B42A5-R220-01 (Pass; verifies REQ-A4787F00AC58D11B42A5-R220-01; scoped).** Selected Query compiles; compile-fail doctest denies GroupedOutputRow clone, independent aggregate-only compiler denies four global-only imports (E0432 configured out) and direct access to private GroupedOutputRow.values and Group0Prepared.table fields (E0616). Scope is compile/privacy, not owner runtime evidence.
+
+Broader grouped SQL/SDL, window, sorting, spill, remote/durable, parallel and hosted CI/release remain separately gated.
+
+
+## Revision 220 — selected Q0-ORDER1 fixed measured permutation implementation
+
+**REQ-A4787F00AC58D11B42A5-R220-02.** The selected Query facade MUST expose only distinct inert Order1Intent, Order1Statement and immutable Order1ReferenceExecutor for the narrow ordered reference cell. No public key buffer, index permutation, row identity or authority handle exported; other feature activations are independent.
+
+**TEST-A4787F00AC58D11B42A5-R220-02 (Pass; verifies REQ-A4787F00AC58D11B42A5-R220-02, selected Query scope only).** Selected q0-order1 compile, unit fixtures and all-target Clippy passed; exported typed order branch is distinct from typed Q0/SQL/SDL/AGG.
+
+No wider ordering capability, durable/remote provider, hosted CI or repository publication follows from this evidence. Prior broad historical maturity/runtime status unchanged.
+
+
+## Revision 221 — exact local SQL-J1 owner integration
+
+**REQ-A4787F00AC58D11B42A5-R221-JOIN-01.** Only sqlj1-local exposes explicit SqlJ1Statement, fixed SqlJ1ReferenceExecutor, inert JoinResolved and the disjoint typed CompleteJoin backing, JoinOutput/JoinOutputRow/JoinColumn and checked release_join. Same shared parser syntax owner, SQL0 public entry absent in join-only profile. None grants access to source capability, execution ticket, result or cancellation authority.
+
+**TEST-A4787F00AC58D11B42A5-R221-JOIN-01 (Pass; verifies REQ-A4787F00AC58D11B42A5-R221-JOIN-01; local scope).** Selected Query compilation and private JoinOutputRow compile-fail clone doctest pass; exact feature/dependency/source inventory independent evidence. Shared parser join-only does not export SQL0 entry. Actual host authorization remains separate.
+
+Broader SQL-J1 ORDER/LIMIT, cross model, remote/durable, optimizer, partial outputs and hosted publication/CI remain separately gated.
+
+
+## Revision 221 — exact local SDL-K1 source candidate
+
+**REQ-A4787F00AC58D11B42A5-R221-01.** Expose exact K1 intent, neutral statement, existing named typed argument as K1NamedArgument and separately static K1ReferenceExecutor only under sdl-k1-local. No scanner or native Get result authority exposed by Query.
+
+**TEST-A4787F00AC58D11B42A5-R221-01 (NotRun for full acceptance; executed scoped evidence recorded separately).** Exact fixed local K1 source checks, independent original SDL0 regression and selected host point outcome tests are individually recorded in separate evidence. No hosted CI, broader grammar, runtime profile or unobserved point-failure claims.

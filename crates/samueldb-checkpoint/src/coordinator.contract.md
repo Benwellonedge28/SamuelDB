@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EA9F1E9BE3FFD8943262"
 title: "Rust contract: crates/samueldb-checkpoint/src/coordinator.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 163
+revision: 10
+package_revision: 229
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-checkpoint/src/coordinator.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/checkpoint.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-EA9F1E9BE3FFD8943262-813FFB0E44","REQ-EA9F1E9BE3FFD8943262-6D2BA34116","REQ-EA9F1E9BE3FFD8943262-R151-01","REQ-EA9F1E9BE3FFD8943262-R151-02","REQ-EA9F1E9BE3FFD8943262-R159-01","REQ-EA9F1E9BE3FFD8943262-R160-01","REQ-EA9F1E9BE3FFD8943262-R162-01","REQ-EA9F1E9BE3FFD8943262-R163-01"]
-test_ids: ["TEST-EA9F1E9BE3FFD8943262-A2E94225D0","TEST-EA9F1E9BE3FFD8943262-8DBAC4B228","TEST-EA9F1E9BE3FFD8943262-36E14C9B42","TEST-EA9F1E9BE3FFD8943262-R151-01","TEST-EA9F1E9BE3FFD8943262-R151-02","TEST-EA9F1E9BE3FFD8943262-R159-01","TEST-EA9F1E9BE3FFD8943262-R160-01","TEST-EA9F1E9BE3FFD8943262-R162-01","TEST-EA9F1E9BE3FFD8943262-R163-01"]
+requirement_ids: ["REQ-EA9F1E9BE3FFD8943262-813FFB0E44","REQ-EA9F1E9BE3FFD8943262-6D2BA34116","REQ-EA9F1E9BE3FFD8943262-R151-01","REQ-EA9F1E9BE3FFD8943262-R151-02","REQ-EA9F1E9BE3FFD8943262-R159-01","REQ-EA9F1E9BE3FFD8943262-R160-01","REQ-EA9F1E9BE3FFD8943262-R162-01","REQ-EA9F1E9BE3FFD8943262-R163-01","REQ-EA9F1E9BE3FFD8943262-R224-CKP-01","REQ-EA9F1E9BE3FFD8943262-R225-CKP-01","REQ-EA9F1E9BE3FFD8943262-R226-01","REQ-EA9F1E9BE3FFD8943262-R227-REOPEN-01","REQ-EA9F1E9BE3FFD8943262-R228-TYPED-HISTORY-01"]
+test_ids: ["TEST-EA9F1E9BE3FFD8943262-A2E94225D0","TEST-EA9F1E9BE3FFD8943262-8DBAC4B228","TEST-EA9F1E9BE3FFD8943262-36E14C9B42","TEST-EA9F1E9BE3FFD8943262-R151-01","TEST-EA9F1E9BE3FFD8943262-R151-02","TEST-EA9F1E9BE3FFD8943262-R159-01","TEST-EA9F1E9BE3FFD8943262-R160-01","TEST-EA9F1E9BE3FFD8943262-R162-01","TEST-EA9F1E9BE3FFD8943262-R163-01","TEST-EA9F1E9BE3FFD8943262-R224-CKP-01","TEST-EA9F1E9BE3FFD8943262-R225-CKP-01","TEST-EA9F1E9BE3FFD8943262-R226-01","TEST-EA9F1E9BE3FFD8943262-R227-REOPEN-01","TEST-EA9F1E9BE3FFD8943262-R228-TYPED-HISTORY-01"]
 referenced_requirement_ids: ["F11","F19","P099"]
 prior_document_sha256: "2be9f7289fa35b94d3d8d507dd1f6185c7e8356d6c19c512ff6b3694293d2429"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "5ef7e6879c6f353dbabe43db210e7a6029d172a3b958b86f25c9573e6fd55a27"
-paired_requirement_tests: [{"requirement":"REQ-EA9F1E9BE3FFD8943262-R151-01","test":"TEST-EA9F1E9BE3FFD8943262-R151-01","status":"NotRun"},{"requirement":"REQ-EA9F1E9BE3FFD8943262-R151-02","test":"TEST-EA9F1E9BE3FFD8943262-R151-02","status":"NotRun"},{"requirement":"REQ-EA9F1E9BE3FFD8943262-R159-01","test":"TEST-EA9F1E9BE3FFD8943262-R159-01","status":"NotRun"},{"requirement":"REQ-EA9F1E9BE3FFD8943262-R160-01","test":"TEST-EA9F1E9BE3FFD8943262-R160-01","status":"NotRun"},{"requirement":"REQ-EA9F1E9BE3FFD8943262-R162-01","test":"TEST-EA9F1E9BE3FFD8943262-R162-01","status":"NotRun"},{"requirement":"REQ-EA9F1E9BE3FFD8943262-R163-01","test":"TEST-EA9F1E9BE3FFD8943262-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-EA9F1E9BE3FFD8943262-R151-01","test":"TEST-EA9F1E9BE3FFD8943262-R151-01","status":"NotRun"},{"requirement":"REQ-EA9F1E9BE3FFD8943262-R151-02","test":"TEST-EA9F1E9BE3FFD8943262-R151-02","status":"NotRun"},{"requirement":"REQ-EA9F1E9BE3FFD8943262-R159-01","test":"TEST-EA9F1E9BE3FFD8943262-R159-01","status":"NotRun"},{"requirement":"REQ-EA9F1E9BE3FFD8943262-R160-01","test":"TEST-EA9F1E9BE3FFD8943262-R160-01","status":"NotRun"},{"requirement":"REQ-EA9F1E9BE3FFD8943262-R162-01","test":"TEST-EA9F1E9BE3FFD8943262-R162-01","status":"NotRun"},{"requirement":"REQ-EA9F1E9BE3FFD8943262-R163-01","test":"TEST-EA9F1E9BE3FFD8943262-R163-01","status":"NotRun"},{"requirement":"REQ-EA9F1E9BE3FFD8943262-R224-CKP-01","test":"TEST-EA9F1E9BE3FFD8943262-R224-CKP-01","status":"NotRun"},{"requirement":"REQ-EA9F1E9BE3FFD8943262-R225-CKP-01","test":"TEST-EA9F1E9BE3FFD8943262-R225-CKP-01","status":"NotRun"},{"requirement":"REQ-EA9F1E9BE3FFD8943262-R226-01","test":"TEST-EA9F1E9BE3FFD8943262-R226-01","status":"NotRun"},{"requirement":"REQ-EA9F1E9BE3FFD8943262-R227-REOPEN-01","test":"TEST-EA9F1E9BE3FFD8943262-R227-REOPEN-01","status":"NotRun"},{"requirement":"REQ-EA9F1E9BE3FFD8943262-R228-TYPED-HISTORY-01","test":"TEST-EA9F1E9BE3FFD8943262-R228-TYPED-HISTORY-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-checkpoint/src/coordinator.rs
@@ -266,3 +266,49 @@ Controlling design references: [170-p1r1-authority-backup-and-restore.md](../../
 **TEST-EA9F1E9BE3FFD8943262-R163-01 (NotRun; verifies REQ-EA9F1E9BE3FFD8943262-R163-01).** NotRun: Stage checkpoint H=7 at same F/E as H=6; lose publication reply and see both local slots. Keep pins and resolve the exact request via authority, not slot ordering.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 224 — Scoped D1C-ID1 checkpoint implementation
+
+**REQ-EA9F1E9BE3FFD8943262-R224-CKP-01.** Prepare only synthetic independently observed pinned complete data/catalog cut with exact same store/root/frontier/catalog/policy, exact parent generation/digest and all required immutable object descriptors. Compare structural segment/chunk bytes and exact F1 identity/length/digest/frames; outcome bytes exact descriptor. Candidate emits existing exact fully qualified structural fixture bytes without reinterpretation, separately compares independent current publication facts to exact original scope and manifest hash and requires every file/slot/same-parent/parent-barrier observation before EligibleForOwnerReview. Even positive result is inert and never a live publication or retention release; no actual provider mutation, live lock, pin, receipt or reclaim. Missing barrier keeps original; typed live cut/real provider qualification held.
+
+**TEST-EA9F1E9BE3FFD8943262-R224-CKP-01 (verifies REQ-EA9F1E9BE3FFD8943262-R224-CKP-01).** doc67_genesis_and_reserve_only_prepare_roundtrip, source_coverage_rejects_valid_crc_foreign_reservation_and_cut, short_budget_cancellation_and_truncated_refuse; exact H2/F0/E0, original bytes, interrupted parent barrier RetainOriginal and held ledger restored. Scope excludes separate CDC C1 and actual crash qualification. Actual local structural evidence is recorded separately; runtime NotRun is retained in D0 metadata.
+
+Recovery may revalidate a previously prepared exact structural prefix against complete freshly parsed WAL scans. An originally clean genesis can have a later matching active suffix without being manufactured anew; a non-genesis checkpoint still requires original inclusive exact coverage. Rev224 actual fixture exercises both repetition and original-clean-genesis with later reservation. No live authority gate is inferred.
+
+
+## Revision 225 — Terminal checkpoint and coherent materialization candidate
+
+**REQ-EA9F1E9BE3FFD8943262-R225-CKP-01.** Prepare exact original materialized root against checked complete WAL prefix and exact independent cut. Revalidate_materialized_cut repeats manifest immutable descriptors, byte/digest/identity/extent/frame and exact original mutation materialization, inclusive prefix and original cut comparison against freshly supplied separately inspected bytes. It does not create a native receipt, qualified provider or slot publication witness. Actual cross-owner nonforgeable publication gate remains held; existing synthetic publication comparison stays explicitly inert and cannot authorize retention release.
+
+**TEST-EA9F1E9BE3FFD8943262-R225-CKP-01 (verifies REQ-EA9F1E9BE3FFD8943262-R225-CKP-01).** Positive terminal checkpoint and exact fresh materialized revalidation; omitted object or wrong tenant with structurally valid rehashed bytes rejects. Actual native owner publication/retention tests remain held, not claimed. Local scoped verification evidence is recorded separately; D0 runtime NotRun preserved.
+
+Selected create-only reconciliation requires every terminal (including an abort without Begin) to match an exact original previously observed allocation under the same transaction, tenant/client/kind/key/window/digest; unknown reservations stay burned. Structurally well-formed unallocated outcome-only abort syntax does not enter PreparedCheckpoint. Paired fixture independently rebuilds sealed WAL, active chain, OutcomeRoot, terminal and manifest CRC/digest without ID3 reservation: structural bytes parse but checkpoint preparation refuses; positive allocated ID2 commit plus ID3 abort yields H3/F1/E1.
+
+
+## Rev226 — borrowed materialization and recovery proof
+
+**REQ-EA9F1E9BE3FFD8943262-R226-01.** Private borrowed MaterializedCutProof requires same-ledger prepared manifest, outcome and every checked complete WAL scan, exact fresh selected manifest and outcome bytes, revalidation of coherent original cut and required immutable object inventory. Retain these exact scan identities by borrow; no raw digest or bool mints a proof. It certifies structural comparison only, not current native authority or logical publication.
+
+**TEST-EA9F1E9BE3FFD8943262-R226-01 (NotRun in design; verifies REQ-EA9F1E9BE3FFD8943262-R226-01).** Linked original allocated commit+abort checkpoint confirms exact proof, refuses changed manifest/outcome, absent outcome, missing objects, foreign ledger, and same-byte alternate scan. Compile-negative private constructor. Actual local scoped execution recorded separately.
+
+
+## Rev227 — provider-borrowed reopened comparison
+
+**REQ-EA9F1E9BE3FFD8943262-R227-REOPEN-01.** Compare an untrusted read-only reopened provider projection against exact borrowed materialization: expected media tuple, selected manifest, every immutable required descriptor in original order including segment/chunk/outcome/sealed WAL, original active bytes. Require current source owner rechecks before and after and exact ledger. Expose exact immutable scan iteration only. Public trait implementations never qualify native authority.
+
+**TEST-EA9F1E9BE3FFD8943262-R227-REOPEN-01 (NotRun in design; verifies REQ-EA9F1E9BE3FFD8943262-R227-REOPEN-01).** Real two-slot native historical fixture selected gen1, verifies exact three members and active, rejects swapped required object adapter, wrong media and stale recheck, replays H3/F1/E1 commit plus allocated abort. Prior materialization checks and foreign grants preserved. Scoped runtime evidence archived separately.
+
+
+## Rev228 — selected canonical allocated-create history
+
+**REQ-EA9F1E9BE3FFD8943262-R228-TYPED-HISTORY-01.** Independently verify selected canonical create history from every original complete borrowed scan, including covered and active suffix. Match exact ledger and selected store. Return inert SelectedCreateHistory only; prior structural comparison unchanged and no live owner/adoption authority.
+
+**TEST-EA9F1E9BE3FFD8943262-R228-TYPED-HISTORY-01 (NotRun in design; verifies REQ-EA9F1E9BE3FFD8943262-R228-TYPED-HISTORY-01).** Actual linked two distinct committed descriptors plus allocated abort H4/F2/E2; separately rehashed descriptor substitution, duplicate name, and row-only borrowed creation allocation refuse. Doc67 reserve-only H2/F0/E0 unknown without terminal. Scoped runtime evidence archived separately.
+
+
+## Revision 229 — Mixed checkpoint preparation
+
+**REQ-EA9F1E9BE3FFD8943262-R229-MIXED-01.** Prepare a separately marked read-only mixed structural checkpoint from the exact full OutcomeRoot allocation and independent terminal entries; revalidate original immutable objects, prior history and pinned structural cut. Preserve the prior create-only entry and synthetic verifier. Mixed prepared checkpoint cannot return eligible-for-owner-review publication. Materialized proof binds exact private original scans and exposes checked selected mixed history; no public constructor, installed owner or receipt. References: implementation/56 terminal evidence, 72 transaction execution and 73 typed keys and rows. Complete-retention slice continues to require exact historical version objects including tombstones, not compaction. Actual native fixture setup is non-production, no publication or receipt authority.
+
+**TEST-EA9F1E9BE3FFD8943262-R229-MIXED-01 (NotRun in design; verifies REQ-EA9F1E9BE3FFD8943262-R229-MIXED-01).** Linked actual retained Native fixture with two typed creates, one allocated abort, four exact row commits including put/update/delete/reinsert and one independent standalone row abort. Check H4/F6/E2, eight terminal identities, three allocation records, complete row history including tombstone, and checked resource cleanup. Independently reconstructed stale old-version and original digest substitution must refuse typed comparison. Legacy create-only checkpoint selection remains separate. Scoped measured evidence archived separately.

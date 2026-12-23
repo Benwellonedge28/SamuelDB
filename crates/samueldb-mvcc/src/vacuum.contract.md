@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/mvcc.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B66F6172965E5987A90A-813FFB0E44","REQ-B66F6172965E5987A90A-6D2BA34116","REQ-B66F6172965E5987A90A-R150-01","REQ-B66F6172965E5987A90A-R150-02","REQ-B66F6172965E5987A90A-R193-01","REQ-B66F6172965E5987A90A-R196-01","REQ-B66F6172965E5987A90A-R197-01"]
-test_ids: ["TEST-B66F6172965E5987A90A-A2E94225D0","TEST-B66F6172965E5987A90A-E3C1872F0A","TEST-B66F6172965E5987A90A-3557EC113F","TEST-B66F6172965E5987A90A-R150-01","TEST-B66F6172965E5987A90A-R150-02","TEST-B66F6172965E5987A90A-R193-01","TEST-B66F6172965E5987A90A-R196-01","TEST-B66F6172965E5987A90A-R197-01"]
+requirement_ids: ["REQ-B66F6172965E5987A90A-813FFB0E44","REQ-B66F6172965E5987A90A-6D2BA34116","REQ-B66F6172965E5987A90A-R150-01","REQ-B66F6172965E5987A90A-R150-02","REQ-B66F6172965E5987A90A-R193-01","REQ-B66F6172965E5987A90A-R196-01","REQ-B66F6172965E5987A90A-R197-01","REQ-B66F6172965E5987A90A-R222-01"]
+test_ids: ["TEST-B66F6172965E5987A90A-A2E94225D0","TEST-B66F6172965E5987A90A-E3C1872F0A","TEST-B66F6172965E5987A90A-3557EC113F","TEST-B66F6172965E5987A90A-R150-01","TEST-B66F6172965E5987A90A-R150-02","TEST-B66F6172965E5987A90A-R193-01","TEST-B66F6172965E5987A90A-R196-01","TEST-B66F6172965E5987A90A-R197-01","TEST-B66F6172965E5987A90A-R222-01"]
 referenced_requirement_ids: ["F12","F13","F65","P099"]
 prior_document_sha256: "8d572632080efa75731c529ac02a51b51fe3bcd4b072840a1ca4f0eaa97d1f1d"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "0b77e8bd51282b4f2bbdcbd0f802fa5fd33a399ffe67f8e926697f23c566f55c"
-paired_requirement_tests: [{"requirement":"REQ-B66F6172965E5987A90A-R150-01","test":"TEST-B66F6172965E5987A90A-R150-01","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R150-02","test":"TEST-B66F6172965E5987A90A-R150-02","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R193-01","test":"TEST-B66F6172965E5987A90A-R193-01","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R196-01","test":"TEST-B66F6172965E5987A90A-R196-01","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R197-01","test":"TEST-B66F6172965E5987A90A-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B66F6172965E5987A90A-R150-01","test":"TEST-B66F6172965E5987A90A-R150-01","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R150-02","test":"TEST-B66F6172965E5987A90A-R150-02","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R193-01","test":"TEST-B66F6172965E5987A90A-R193-01","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R196-01","test":"TEST-B66F6172965E5987A90A-R196-01","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R197-01","test":"TEST-B66F6172965E5987A90A-R197-01","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R222-01","test":"TEST-B66F6172965E5987A90A-R222-01","status":"NotRun"}]
 r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact conditional reclamation/removal interface, retained horizon evidence and protected-resource publication composition not yet selected."}
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure branch-base and retention plan approval pending; actual branch isolated authority, native conditional removal, physical erasure and distributed/tenant handling remain separate."}
 approved_design_scopes: ["MVCC-PLAN-V1: D4 scoped; runtime NotRun"]
@@ -264,3 +264,10 @@ Controlling design references: [mvcc.md](../../../docs/implementation/crates/mvc
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 222 — MVCC-PLAN-V1 scoped local implementation
+
+**REQ-B66F6172965E5987A90A-R222-01.** Synthetic immutable inventory must be sorted by key ascending and version strictly descending per key with positive versions; consumption is linear checked. Compare independently supplied complete retention observations; verify the floor is the minimum of reader/history/backup reported minima (no reported minima conservatively keeps all at zero). Unknown overlap or incomplete evidence refuses. Two passes count exact identities, prehold both vectors and fill ordered kept and eligible-only omission sets, retaining all at or above floor plus newest predecessor even when tombstone. Exact original observation is stored and current proof revalidation rejects changed generation/floor/scope. No actual removal, capacity refund, erasure or publication authority.
+
+**TEST-B66F6172965E5987A90A-R222-01 (verifies REQ-B66F6172965E5987A90A-R222-01).** mv03_preserves_independent_visibility_all_horizons compares independent latest-version visibility for every fixture key and horizon at floors 0 through 12; mv03_unknown_overlap_and_bad_order_and_refusal checks malformed inventory, conflicting evidence, understated backup protection and cancellation; mv03_budget_refusal_settles_partial_plan checks midpass refusal and exact release. Local selected-source evidence lives in the separate revision register; D0 metadata retains runtime NotRun, and production activation remains excluded.

@@ -3,10 +3,10 @@ document_id: "SDB-DOC-90B1986025FB8AC4F03C"
 title: "Rust contract: tests/integration/security_isolation.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 216
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "tests/integration/security_isolation.rs"
 contract_level: 5
 design_path: "tests/integration/security_isolation.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-90B1986025FB8AC4F03C-813FFB0E44","REQ-90B1986025FB8AC4F03C-6D2BA34116","REQ-90B1986025FB8AC4F03C-R154-01","REQ-90B1986025FB8AC4F03C-R154-02","REQ-90B1986025FB8AC4F03C-R193-01","REQ-90B1986025FB8AC4F03C-R195-01","REQ-90B1986025FB8AC4F03C-R196-01"]
-test_ids: ["TEST-90B1986025FB8AC4F03C-A2E94225D0","TEST-90B1986025FB8AC4F03C-275DA258E8","TEST-90B1986025FB8AC4F03C-5A1D7819C5","TEST-90B1986025FB8AC4F03C-R154-01","TEST-90B1986025FB8AC4F03C-R154-02","TEST-90B1986025FB8AC4F03C-R193-01","TEST-90B1986025FB8AC4F03C-R195-01","TEST-90B1986025FB8AC4F03C-R196-01"]
+requirement_ids: ["REQ-90B1986025FB8AC4F03C-813FFB0E44","REQ-90B1986025FB8AC4F03C-6D2BA34116","REQ-90B1986025FB8AC4F03C-R154-01","REQ-90B1986025FB8AC4F03C-R154-02","REQ-90B1986025FB8AC4F03C-R193-01","REQ-90B1986025FB8AC4F03C-R195-01","REQ-90B1986025FB8AC4F03C-R196-01","REQ-90B1986025FB8AC4F03C-R216-01"]
+test_ids: ["TEST-90B1986025FB8AC4F03C-A2E94225D0","TEST-90B1986025FB8AC4F03C-275DA258E8","TEST-90B1986025FB8AC4F03C-5A1D7819C5","TEST-90B1986025FB8AC4F03C-R154-01","TEST-90B1986025FB8AC4F03C-R154-02","TEST-90B1986025FB8AC4F03C-R193-01","TEST-90B1986025FB8AC4F03C-R195-01","TEST-90B1986025FB8AC4F03C-R196-01","TEST-90B1986025FB8AC4F03C-R216-01"]
 referenced_requirement_ids: ["F21","F23","F70","F82"]
 prior_document_sha256: "18b54b3879f91acf244c176f695883a859bca31c0146992a4b0b387ee13dce78"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f145e106d3e426c36fc3a46184a4928be59650d3ecc7fc0715866ceb49900555"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-90B1986025FB8AC4F03C-813FFB0E44","REQ-90B1986025FB8AC4F03C-6D2BA34116"],"dependency":["TEST-90B1986025FB8AC4F03C-5A1D7819C5"],"verification":["TEST-90B1986025FB8AC4F03C-5A1D7819C5"]}}
-paired_requirement_tests: [{"requirement":"REQ-90B1986025FB8AC4F03C-R154-01","test":"TEST-90B1986025FB8AC4F03C-R154-01","status":"NotRun"},{"requirement":"REQ-90B1986025FB8AC4F03C-R154-02","test":"TEST-90B1986025FB8AC4F03C-R154-02","status":"NotRun"},{"requirement":"REQ-90B1986025FB8AC4F03C-R193-01","test":"TEST-90B1986025FB8AC4F03C-R193-01","status":"NotRun"},{"requirement":"REQ-90B1986025FB8AC4F03C-R195-01","test":"TEST-90B1986025FB8AC4F03C-R195-01","status":"NotRun"},{"requirement":"REQ-90B1986025FB8AC4F03C-R196-01","test":"TEST-90B1986025FB8AC4F03C-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-90B1986025FB8AC4F03C-R154-01","test":"TEST-90B1986025FB8AC4F03C-R154-01","status":"NotRun"},{"requirement":"REQ-90B1986025FB8AC4F03C-R154-02","test":"TEST-90B1986025FB8AC4F03C-R154-02","status":"NotRun"},{"requirement":"REQ-90B1986025FB8AC4F03C-R193-01","test":"TEST-90B1986025FB8AC4F03C-R193-01","status":"NotRun"},{"requirement":"REQ-90B1986025FB8AC4F03C-R195-01","test":"TEST-90B1986025FB8AC4F03C-R195-01","status":"NotRun"},{"requirement":"REQ-90B1986025FB8AC4F03C-R196-01","test":"TEST-90B1986025FB8AC4F03C-R196-01","status":"NotRun"},{"requirement":"REQ-90B1986025FB8AC4F03C-R216-01","test":"TEST-90B1986025FB8AC4F03C-R216-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"AUTH1 and selected plan/cursor/cache/restore scope gates each independently qualified."}
 r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Other profile permission gates, cache, restore, share and hosted tenant isolation"}
 approved_design_scopes: ["VERIFY-EMBEDDED-q0-reference: D4 scoped; runtime NotRun"]
@@ -280,3 +280,14 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 216 — approved static local Q0 owner integration candidate
+
+This verification target exercises an actual statically reviewed Q0 host with independent Registry, native Memory, exact owner-approved Query executor and genuine typed Relation rows. It owns independent assertions, not authority or an implementation substitute. Ordered primary key, explicit projection and predicate/implicit primary-order permissions are distinct. No ordinary Scan/AllMain default may confer field roles. Exact current, historical, and independently repeated attempts retain independent charges; foreign ledger refuses before result; each rejected or disposed result restores prior held capacity. No role leakage is accepted from false branches. Fixed fixture bounds are not semantic limits. No serialized protocol, protected mode or external credential claim.
+
+**REQ-90B1986025FB8AC4F03C-R216-01.** MUST Exercise explicit Q0 field/order/predicate grants using real one-owner assembly and exact charged result custody.
+
+**TEST-90B1986025FB8AC4F03C-R216-01 (NotRun; verifies REQ-90B1986025FB8AC4F03C-R216-01).** Run five named local cases with exact independent oracles and source-bound prerequisites; no broader certification.
+
+**Independent local execution evidence (Pass, scoped to actual named checks only):** Actual local named tests passed: q0_real_owner_exact_order_pinned_cut_and_independent_charged_attempts (out-of-order keys, old F3 result [10,20], current F4 result [10,20,30], second same-Read attempt, foreign ledger and denied primary projection, full cleanup); q0_scan_and_all_main_without_q0_policy_are_denied; q0_projection_does_not_imply_predicate_authority (including unreachable false right branch); q0_predicate_does_not_imply_primary_order_authority; q0_invalid_typed_predicate_precedes_member_resource_refusal (authorized Integer compared to Boolean with 20,000 bound against configured 100,000 member acquisition returns InvalidValue; identical funded metadata but valid expression returns ResourceExhausted; independent fully funded request succeeds [10,20,30], all exact held restored). Ordinary typed Get succeeds independently. Actual native denied results and exact held restoration evidenced; source ordering before physical member open reviewed, but no independent provider-member-call counter captured. Broader tenant isolation, policy mutation, protected systems and hosted security remain NotRun.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E5964F022C9083F64D51"
 title: "Rust contract: crates/samueldb-query/src/expression.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 194
+revision: 9
+package_revision: 221
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/expression.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E5964F022C9083F64D51-813FFB0E44","REQ-E5964F022C9083F64D51-6D2BA34116","REQ-E5964F022C9083F64D51-R153-01","REQ-E5964F022C9083F64D51-R153-02","REQ-E5964F022C9083F64D51-R164-01","REQ-E5964F022C9083F64D51-R192-01","REQ-E5964F022C9083F64D51-R194-01"]
-test_ids: ["TEST-E5964F022C9083F64D51-A2E94225D0","TEST-E5964F022C9083F64D51-25FC8B2EAD","TEST-E5964F022C9083F64D51-D7459C4D65","TEST-E5964F022C9083F64D51-R153-01","TEST-E5964F022C9083F64D51-R153-02","TEST-E5964F022C9083F64D51-R164-01","TEST-E5964F022C9083F64D51-R192-01","TEST-E5964F022C9083F64D51-R194-01"]
+requirement_ids: ["REQ-E5964F022C9083F64D51-813FFB0E44","REQ-E5964F022C9083F64D51-6D2BA34116","REQ-E5964F022C9083F64D51-R153-01","REQ-E5964F022C9083F64D51-R153-02","REQ-E5964F022C9083F64D51-R164-01","REQ-E5964F022C9083F64D51-R192-01","REQ-E5964F022C9083F64D51-R194-01","REQ-E5964F022C9083F64D51-R215-01","REQ-E5964F022C9083F64D51-R216-01","REQ-E5964F022C9083F64D51-R221-JOIN-01"]
+test_ids: ["TEST-E5964F022C9083F64D51-A2E94225D0","TEST-E5964F022C9083F64D51-25FC8B2EAD","TEST-E5964F022C9083F64D51-D7459C4D65","TEST-E5964F022C9083F64D51-R153-01","TEST-E5964F022C9083F64D51-R153-02","TEST-E5964F022C9083F64D51-R164-01","TEST-E5964F022C9083F64D51-R192-01","TEST-E5964F022C9083F64D51-R194-01","TEST-E5964F022C9083F64D51-R215-01","TEST-E5964F022C9083F64D51-R216-01","TEST-E5964F022C9083F64D51-R221-JOIN-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66","P099"]
 prior_document_sha256: "417ea4f828087f3c27ec9718c071269eb7cb5953fefbd5538cea49ff86f21a88"
 source_revision: "Rev145"
@@ -25,9 +25,11 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "1909fe9d80cdb03121f7764365f6ec4f40b18fb178b34078650efa91708a50eb"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-E5964F022C9083F64D51-813FFB0E44","REQ-E5964F022C9083F64D51-6D2BA34116"],"dependency":["TEST-E5964F022C9083F64D51-D7459C4D65"],"verification":["TEST-E5964F022C9083F64D51-D7459C4D65"]}}
-paired_requirement_tests: [{"requirement":"REQ-E5964F022C9083F64D51-R153-01","test":"TEST-E5964F022C9083F64D51-R153-01","status":"NotRun"},{"requirement":"REQ-E5964F022C9083F64D51-R153-02","test":"TEST-E5964F022C9083F64D51-R153-02","status":"NotRun"},{"requirement":"REQ-E5964F022C9083F64D51-R164-01","test":"TEST-E5964F022C9083F64D51-R164-01","status":"NotRun"},{"requirement":"REQ-E5964F022C9083F64D51-R192-01","test":"TEST-E5964F022C9083F64D51-R192-01","status":"NotRun"},{"requirement":"REQ-E5964F022C9083F64D51-R194-01","test":"TEST-E5964F022C9083F64D51-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E5964F022C9083F64D51-R153-01","test":"TEST-E5964F022C9083F64D51-R153-01","status":"NotRun"},{"requirement":"REQ-E5964F022C9083F64D51-R153-02","test":"TEST-E5964F022C9083F64D51-R153-02","status":"NotRun"},{"requirement":"REQ-E5964F022C9083F64D51-R164-01","test":"TEST-E5964F022C9083F64D51-R164-01","status":"NotRun"},{"requirement":"REQ-E5964F022C9083F64D51-R192-01","test":"TEST-E5964F022C9083F64D51-R192-01","status":"NotRun"},{"requirement":"REQ-E5964F022C9083F64D51-R194-01","test":"TEST-E5964F022C9083F64D51-R194-01","status":"NotRun"},{"requirement":"REQ-E5964F022C9083F64D51-R215-01","test":"TEST-E5964F022C9083F64D51-R215-01","status":"Pass"},{"requirement":"REQ-E5964F022C9083F64D51-R216-01","test":"TEST-E5964F022C9083F64D51-R216-01","status":"Pass"},{"requirement":"REQ-E5964F022C9083F64D51-R221-JOIN-01","test":"TEST-E5964F022C9083F64D51-R221-JOIN-01","status":"Pass"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r215_evidence: {"scope":"independent private Q0 structural source fixture; no active Query package","status":"Pass","live_Q0_runtime":"NotRun","broader_maturity":"unchanged"}
+r216_evidence: {"scope":"explicit local q0-reference selected source","status":"Pass","broader_maturity":"unchanged"}
 ---
 
 # Rust contract: crates/samueldb-query/src/expression.rs
@@ -286,3 +288,30 @@ Controlling design references: [query.md](../../../docs/implementation/crates/qu
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## R215 — Independent private Q0 source candidate
+
+**REQ-E5964F022C9083F64D51-R215-01.** Validate every frozen branch and field reference before evaluation. Use exact numeric and byte comparisons and three-valued Boolean results, iterative checked-depth evaluation, and charged private stack. Accept a private typed value or borrowed-value slice; never infer authorization or reveal hidden fields.
+
+**TEST-E5964F022C9083F64D51-R215-01 (Pass; verifies REQ-E5964F022C9083F64D51-R215-01).** Observed in the independent Rust test harness against the exact Rev214 owner libraries: expression::ast_tests::typed_tree_and_slots_preflight_every_branch; expression::tests::independent_truth_table_and_reachable_error; expression::tests::exact_values_null_and_refused_type_mismatch; expression::branch_budget_tests::depth_and_reached_work_refuse_without_skipped_comparison. Tests cover stable field-use inventory, all truth combinations, skipped runtime work versus reachable failure, exact adjacent wide integers, decimal/rational and binary/text comparisons, declared-type errors and explicit depth refusal.
+
+This is evidence for the stated local structural/evaluation helper only, not a live Q0 read, policy or attempt admission, complete result publication, runtime qualification, provider readiness, or a new build/profile selection. Existing document-level NotRun, historical requirements and outstanding gates remain unchanged. The private candidate source and its associated contract are colocated; the separate scratch test harness is not part of the repository source graph.
+
+
+## R216 — Owner-approved immutable local Q0 static binding
+
+**REQ-E5964F022C9083F64D51-R216-01.** Expose only inert Q0Operand/Q0Predicate/Q0CompareOp AST types; compiled private expression evaluates exact declared domains and truth semantics in bounded iterative stack. Every branch is checked before actual scan; successful structural and evaluation scratch charges are explicitly settled.
+
+**TEST-E5964F022C9083F64D51-R216-01 (Pass; verifies REQ-E5964F022C9083F64D51-R216-01).** expression::ast_tests::typed_tree_and_slots_preflight_every_branch, expression::tests::independent_truth_table_and_reachable_error, expression::tests::exact_values_null_and_refused_type_mismatch and expression::branch_budget_tests::depth_and_reached_work_refuse_without_skipped_comparison passed.
+
+The exact static evaluator design was owner approved; document-level historical statuses and unsupported optional profiles remain unchanged. No release, hosted CI or global runtime qualification follows merely from selected local build.
+
+
+## Revision 221 — exact local SQL-J1 owner integration
+
+**REQ-E5964F022C9083F64D51-R221-JOIN-01.** Reuse existing exact private Boolean/scalar comparison/null kernels from join evaluator with role-specific prebound operands. Visibility is crate-internal only. Native typed Q0 evaluator unchanged. SQL-J1 equality and residual/WHERE all use the same exact scalar comparator and three-valued short-circuit/error semantics; field identity remains role-bound by Join owner, no new public callable or implicit cast.
+
+**TEST-E5964F022C9083F64D51-R221-JOIN-01 (Pass; verifies REQ-E5964F022C9083F64D51-R221-JOIN-01; local scope).** Existing exact Numeric/Boolean tests and Q0 13, SQL0 21, SDL0 16, AGG0 23 (+1 negative), GROUP0 20 (+1 negative), ORDER1 17, join-selected Query 25 (+1 negative) local regressions passed; no actual join source proof follows from expression unit evidence.
+
+Broader SQL-J1 ORDER/LIMIT, cross model, remote/durable, optimizer, partial outputs and hosted publication/CI remain separately gated.

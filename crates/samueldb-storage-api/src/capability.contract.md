@@ -3,8 +3,8 @@ document_id: "SDB-DOC-5E50A98AAEBC93A9307D"
 title: "Rust contract: crates/samueldb-storage-api/src/capability.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 163
+revision: 6
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-api/src/capability.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-5E50A98AAEBC93A9307D-813FFB0E44","REQ-5E50A98AAEBC93A9307D-6D2BA34116","REQ-5E50A98AAEBC93A9307D-R150-01","REQ-5E50A98AAEBC93A9307D-R150-02","REQ-5E50A98AAEBC93A9307D-R160-01","REQ-5E50A98AAEBC93A9307D-R162-01","REQ-5E50A98AAEBC93A9307D-R163-01"]
-test_ids: ["TEST-5E50A98AAEBC93A9307D-A2E94225D0","TEST-5E50A98AAEBC93A9307D-E3641F06A0","TEST-5E50A98AAEBC93A9307D-765BC025D7","TEST-5E50A98AAEBC93A9307D-R150-01","TEST-5E50A98AAEBC93A9307D-R150-02","TEST-5E50A98AAEBC93A9307D-R160-01","TEST-5E50A98AAEBC93A9307D-R162-01","TEST-5E50A98AAEBC93A9307D-R163-01"]
+requirement_ids: ["REQ-5E50A98AAEBC93A9307D-813FFB0E44","REQ-5E50A98AAEBC93A9307D-6D2BA34116","REQ-5E50A98AAEBC93A9307D-R150-01","REQ-5E50A98AAEBC93A9307D-R150-02","REQ-5E50A98AAEBC93A9307D-R160-01","REQ-5E50A98AAEBC93A9307D-R162-01","REQ-5E50A98AAEBC93A9307D-R163-01","REQ-5E50A98AAEBC93A9307D-R223-01"]
+test_ids: ["TEST-5E50A98AAEBC93A9307D-A2E94225D0","TEST-5E50A98AAEBC93A9307D-E3641F06A0","TEST-5E50A98AAEBC93A9307D-765BC025D7","TEST-5E50A98AAEBC93A9307D-R150-01","TEST-5E50A98AAEBC93A9307D-R150-02","TEST-5E50A98AAEBC93A9307D-R160-01","TEST-5E50A98AAEBC93A9307D-R162-01","TEST-5E50A98AAEBC93A9307D-R163-01","TEST-5E50A98AAEBC93A9307D-R223-01"]
 referenced_requirement_ids: ["F03","F09","F49","F79"]
 prior_document_sha256: "d532fcdd9475affad18f2a20b4d39138cd095f93872230848beff7e3fa5e9762"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "5acb28312b7a5efb1b209b7cdccb9aa68153ed2baad6c6f11089932f387c95a8"
-paired_requirement_tests: [{"requirement":"REQ-5E50A98AAEBC93A9307D-R150-01","test":"TEST-5E50A98AAEBC93A9307D-R150-01","status":"NotRun"},{"requirement":"REQ-5E50A98AAEBC93A9307D-R150-02","test":"TEST-5E50A98AAEBC93A9307D-R150-02","status":"NotRun"},{"requirement":"REQ-5E50A98AAEBC93A9307D-R160-01","test":"TEST-5E50A98AAEBC93A9307D-R160-01","status":"NotRun"},{"requirement":"REQ-5E50A98AAEBC93A9307D-R162-01","test":"TEST-5E50A98AAEBC93A9307D-R162-01","status":"NotRun"},{"requirement":"REQ-5E50A98AAEBC93A9307D-R163-01","test":"TEST-5E50A98AAEBC93A9307D-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-5E50A98AAEBC93A9307D-R150-01","test":"TEST-5E50A98AAEBC93A9307D-R150-01","status":"NotRun"},{"requirement":"REQ-5E50A98AAEBC93A9307D-R150-02","test":"TEST-5E50A98AAEBC93A9307D-R150-02","status":"NotRun"},{"requirement":"REQ-5E50A98AAEBC93A9307D-R160-01","test":"TEST-5E50A98AAEBC93A9307D-R160-01","status":"NotRun"},{"requirement":"REQ-5E50A98AAEBC93A9307D-R162-01","test":"TEST-5E50A98AAEBC93A9307D-R162-01","status":"NotRun"},{"requirement":"REQ-5E50A98AAEBC93A9307D-R163-01","test":"TEST-5E50A98AAEBC93A9307D-R163-01","status":"NotRun"},{"requirement":"REQ-5E50A98AAEBC93A9307D-R223-01","test":"TEST-5E50A98AAEBC93A9307D-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-api/src/capability.rs
@@ -239,3 +239,12 @@ Controlling design references: [config.contract.md](config.contract.md) · [medi
 **TEST-5E50A98AAEBC93A9307D-R163-01 (NotRun; verifies REQ-5E50A98AAEBC93A9307D-R163-01).** Proposed NotRun: record a matching plain mode3 digest and a detached protected format label; missing current authority and allocation proof leave effective capability unavailable.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Rev223 — exact D1C physical interface prerequisite
+
+**REQ-5E50A98AAEBC93A9307D-R223-01.** MediaTuple is inert exact physical descriptor (StoreID, incarnation, provider, qualification generation, fence and namespace generation); each independently observed required property compares exact tuple. MediaReview is not a qualified live host or authority; the actual selected provider still independently validates its physical binding before any operation.
+
+**TEST-5E50A98AAEBC93A9307D-R223-01 (NotRun in documentary design; verifies REQ-5E50A98AAEBC93A9307D-R223-01).** Change each individual media evidence tuple and refuse; incomplete facts cannot qualify by another matching property or copied labels.
+
+Actual selected local evidence in separate register. No operational StorageNative provider, actual durable transaction or power-loss qualification is asserted.

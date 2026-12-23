@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F853E2CF8B1179F23D5C"
 title: "Rust contract: crates/samueldb-storage-native/src/segment.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 160
+revision: 4
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/segment.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F853E2CF8B1179F23D5C-9E73E878F3","REQ-F853E2CF8B1179F23D5C-53D0C7ED15","REQ-F853E2CF8B1179F23D5C-R151-01","REQ-F853E2CF8B1179F23D5C-R151-02","REQ-F853E2CF8B1179F23D5C-R160-01"]
-test_ids: ["TEST-F853E2CF8B1179F23D5C-2B1D6194EB","TEST-F853E2CF8B1179F23D5C-DD428E1A35","TEST-F853E2CF8B1179F23D5C-36E14C9B42","TEST-F853E2CF8B1179F23D5C-R151-01","TEST-F853E2CF8B1179F23D5C-R151-02","TEST-F853E2CF8B1179F23D5C-R160-01"]
+requirement_ids: ["REQ-F853E2CF8B1179F23D5C-9E73E878F3","REQ-F853E2CF8B1179F23D5C-53D0C7ED15","REQ-F853E2CF8B1179F23D5C-R151-01","REQ-F853E2CF8B1179F23D5C-R151-02","REQ-F853E2CF8B1179F23D5C-R160-01","REQ-F853E2CF8B1179F23D5C-R224-01"]
+test_ids: ["TEST-F853E2CF8B1179F23D5C-2B1D6194EB","TEST-F853E2CF8B1179F23D5C-DD428E1A35","TEST-F853E2CF8B1179F23D5C-36E14C9B42","TEST-F853E2CF8B1179F23D5C-R151-01","TEST-F853E2CF8B1179F23D5C-R151-02","TEST-F853E2CF8B1179F23D5C-R160-01","TEST-F853E2CF8B1179F23D5C-R224-01"]
 referenced_requirement_ids: ["F09","F10","F22","P013","P099"]
 prior_document_sha256: "450a057c0a01469e77bfde1c1f098a5005d80c03f0d50f5670abc6b3553a346d"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 externa
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "74b2d807f349db74b8d7acfd6759d733f96866385b4e76238dd2adaf76e455be"
-paired_requirement_tests: [{"requirement":"REQ-F853E2CF8B1179F23D5C-R151-01","test":"TEST-F853E2CF8B1179F23D5C-R151-01","status":"NotRun"},{"requirement":"REQ-F853E2CF8B1179F23D5C-R151-02","test":"TEST-F853E2CF8B1179F23D5C-R151-02","status":"NotRun"},{"requirement":"REQ-F853E2CF8B1179F23D5C-R160-01","test":"TEST-F853E2CF8B1179F23D5C-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F853E2CF8B1179F23D5C-R151-01","test":"TEST-F853E2CF8B1179F23D5C-R151-01","status":"NotRun"},{"requirement":"REQ-F853E2CF8B1179F23D5C-R151-02","test":"TEST-F853E2CF8B1179F23D5C-R151-02","status":"NotRun"},{"requirement":"REQ-F853E2CF8B1179F23D5C-R160-01","test":"TEST-F853E2CF8B1179F23D5C-R160-01","status":"NotRun"},{"requirement":"REQ-F853E2CF8B1179F23D5C-R224-01","test":"TEST-F853E2CF8B1179F23D5C-R224-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-native/src/segment.rs
@@ -238,3 +238,10 @@ Controlling design references: [65-wal-payload-and-chain-encoding.md](../../../d
 **TEST-F853E2CF8B1179F23D5C-R160-01 (NotRun; verifies REQ-F853E2CF8B1179F23D5C-R160-01).** NotRun: Stage a candidate missing one reservation entry but with all live rows and correct segment lengths. Refuse checkpoint selection and keep required WAL pinned.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 224 — Exact plain native physical fixture implementation
+
+**REQ-F853E2CF8B1179F23D5C-R224-01.** Original manifest descriptor binds exact physical pair/kind/extent and purpose-domain digest of complete immutable bytes, independently verifies F1 header and complete structural frame traversal. No row/catalog semantic compatibility, WAL seal truth, outcome allocation coverage or reclamation from matching hash.
+
+**TEST-F853E2CF8B1179F23D5C-R224-01 (verifies REQ-F853E2CF8B1179F23D5C-R224-01).** Exact segment fixture accepted structurally; short or byte-mutated original refuses. Observed scoped local evidence is separately recorded. Production/host qualification, generic reopen/rotation and hosted CI remain NotRun.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-720EC44B2659CC02578B"
 title: "Rust contract: crates/samueldb-core/src/database_id.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 161
+revision: 5
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-core/src/database_id.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-720EC44B2659CC02578B-813FFB0E44","REQ-720EC44B2659CC02578B-6D2BA34116","REQ-720EC44B2659CC02578B-R149-01","REQ-720EC44B2659CC02578B-R149-02","REQ-720EC44B2659CC02578B-R158-01","REQ-720EC44B2659CC02578B-R161-01"]
-test_ids: ["TEST-720EC44B2659CC02578B-A2E94225D0","TEST-720EC44B2659CC02578B-FEAEA5B23F","TEST-720EC44B2659CC02578B-3C46EDE415","TEST-720EC44B2659CC02578B-R149-01","TEST-720EC44B2659CC02578B-R149-02","TEST-720EC44B2659CC02578B-R158-01","TEST-720EC44B2659CC02578B-R161-01"]
+requirement_ids: ["REQ-720EC44B2659CC02578B-813FFB0E44","REQ-720EC44B2659CC02578B-6D2BA34116","REQ-720EC44B2659CC02578B-R149-01","REQ-720EC44B2659CC02578B-R149-02","REQ-720EC44B2659CC02578B-R158-01","REQ-720EC44B2659CC02578B-R161-01","REQ-720EC44B2659CC02578B-R223-01"]
+test_ids: ["TEST-720EC44B2659CC02578B-A2E94225D0","TEST-720EC44B2659CC02578B-FEAEA5B23F","TEST-720EC44B2659CC02578B-3C46EDE415","TEST-720EC44B2659CC02578B-R149-01","TEST-720EC44B2659CC02578B-R149-02","TEST-720EC44B2659CC02578B-R158-01","TEST-720EC44B2659CC02578B-R161-01","TEST-720EC44B2659CC02578B-R223-01"]
 referenced_requirement_ids: ["F01","F04","F20"]
-prior_document_sha256: "bfd674ba092170d0ef8ddadf76f03a8534aa10441222d941c755597c0adde976"
+prior_document_sha256: "74c0306eaa348ef812de3c7c9c5f7749d0d1547dd318531d8182acd7e95b48b8"
 source_revision: "Rev145"
 coverage_status: "R161 D1C-ID1 scoped module reconciliation; D4 design disposition separately recorded"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "e96588f6c8452b4f10116287ed36596c302820360b379e7caa4f01a1b73dca91"
-paired_requirement_tests: [{"requirement":"REQ-720EC44B2659CC02578B-R149-01","test":"TEST-720EC44B2659CC02578B-R149-01","status":"NotRun"},{"requirement":"REQ-720EC44B2659CC02578B-R149-02","test":"TEST-720EC44B2659CC02578B-R149-02","status":"NotRun"},{"requirement":"REQ-720EC44B2659CC02578B-R158-01","test":"TEST-720EC44B2659CC02578B-R158-01","status":"NotRun"},{"requirement":"REQ-720EC44B2659CC02578B-R161-01","test":"TEST-720EC44B2659CC02578B-R161-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-720EC44B2659CC02578B-R149-01","test":"TEST-720EC44B2659CC02578B-R149-01","status":"NotRun"},{"requirement":"REQ-720EC44B2659CC02578B-R149-02","test":"TEST-720EC44B2659CC02578B-R149-02","status":"NotRun"},{"requirement":"REQ-720EC44B2659CC02578B-R158-01","test":"TEST-720EC44B2659CC02578B-R158-01","status":"NotRun"},{"requirement":"REQ-720EC44B2659CC02578B-R161-01","test":"TEST-720EC44B2659CC02578B-R161-01","status":"NotRun"},{"requirement":"REQ-720EC44B2659CC02578B-R223-01","test":"TEST-720EC44B2659CC02578B-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-core/src/database_id.rs
@@ -226,3 +226,10 @@ Controlling design references: [database.contract.md](database.contract.md) · [
 **TEST-720EC44B2659CC02578B-R161-01 (NotRun; verifies REQ-720EC44B2659CC02578B-R161-01).** Proposed NotRun: two synthetic open observations use the same persisted StoreID with different live incarnations; current read token differs and old token refuses, while original scoped lookup evidence remains owner-validated.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Rev223 — selected D1C-ID1 Core owner seam
+
+**REQ-720EC44B2659CC02578B-R223-01.** StoreId validates nonzero persisted bytes distinct from runtime incarnation. DurableIdentity binds exact Registry root by original InstanceIdentity plus StoreID, provider label and registry generation; same_instance checks all, metadata projection preserves root and cannot extend lifetime or mint authorization.
+
+**TEST-720EC44B2659CC02578B-R223-01 (verifies REQ-720EC44B2659CC02578B-R223-01).** Separate healthy reopen same persisted StoreId has nonreused incarnation; foreign StoreId refused before lookup. Exact local execution evidence separate; full provider, release and production qualification remain NotRun.

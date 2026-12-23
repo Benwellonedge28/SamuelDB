@@ -3,8 +3,8 @@ document_id: "SDB-DOC-CD5A0AB73F8EC03C4BBE"
 title: "Rust contract: crates/samueldb-transaction/src/state.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 9
-package_revision: 194
+revision: 10
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-transaction/src/state.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-CD5A0AB73F8EC03C4BBE-813FFB0E44","REQ-CD5A0AB73F8EC03C4BBE-6D2BA34116","REQ-CD5A0AB73F8EC03C4BBE-R150-01","REQ-CD5A0AB73F8EC03C4BBE-R150-02","REQ-CD5A0AB73F8EC03C4BBE-R158-01","REQ-CD5A0AB73F8EC03C4BBE-R159-01","REQ-CD5A0AB73F8EC03C4BBE-R160-01","REQ-CD5A0AB73F8EC03C4BBE-R163-01","REQ-CD5A0AB73F8EC03C4BBE-R167-01","REQ-CD5A0AB73F8EC03C4BBE-R170-01","REQ-CD5A0AB73F8EC03C4BBE-R194-01"]
-test_ids: ["TEST-CD5A0AB73F8EC03C4BBE-A2E94225D0","TEST-CD5A0AB73F8EC03C4BBE-7D0995E982","TEST-CD5A0AB73F8EC03C4BBE-R150-01","TEST-CD5A0AB73F8EC03C4BBE-R150-02","TEST-CD5A0AB73F8EC03C4BBE-R158-01","TEST-CD5A0AB73F8EC03C4BBE-R159-01","TEST-CD5A0AB73F8EC03C4BBE-R160-01","TEST-CD5A0AB73F8EC03C4BBE-R163-01","TEST-CD5A0AB73F8EC03C4BBE-R167-01","TEST-CD5A0AB73F8EC03C4BBE-R170-01","TEST-CD5A0AB73F8EC03C4BBE-R194-01"]
+requirement_ids: ["REQ-CD5A0AB73F8EC03C4BBE-813FFB0E44","REQ-CD5A0AB73F8EC03C4BBE-6D2BA34116","REQ-CD5A0AB73F8EC03C4BBE-R150-01","REQ-CD5A0AB73F8EC03C4BBE-R150-02","REQ-CD5A0AB73F8EC03C4BBE-R158-01","REQ-CD5A0AB73F8EC03C4BBE-R159-01","REQ-CD5A0AB73F8EC03C4BBE-R160-01","REQ-CD5A0AB73F8EC03C4BBE-R163-01","REQ-CD5A0AB73F8EC03C4BBE-R167-01","REQ-CD5A0AB73F8EC03C4BBE-R170-01","REQ-CD5A0AB73F8EC03C4BBE-R194-01","REQ-CD5A0AB73F8EC03C4BBE-R224-01"]
+test_ids: ["TEST-CD5A0AB73F8EC03C4BBE-A2E94225D0","TEST-CD5A0AB73F8EC03C4BBE-7D0995E982","TEST-CD5A0AB73F8EC03C4BBE-R150-01","TEST-CD5A0AB73F8EC03C4BBE-R150-02","TEST-CD5A0AB73F8EC03C4BBE-R158-01","TEST-CD5A0AB73F8EC03C4BBE-R159-01","TEST-CD5A0AB73F8EC03C4BBE-R160-01","TEST-CD5A0AB73F8EC03C4BBE-R163-01","TEST-CD5A0AB73F8EC03C4BBE-R167-01","TEST-CD5A0AB73F8EC03C4BBE-R170-01","TEST-CD5A0AB73F8EC03C4BBE-R194-01","TEST-CD5A0AB73F8EC03C4BBE-R224-01"]
 referenced_requirement_ids: ["F04","F06","F11","F13","F67"]
-prior_document_sha256: "653b0e699568c7def700e141ab756cda8deee51028951ace23dc34a646b908d0"
+prior_document_sha256: "3410f649cb5ed37ecebc16954a2520e67a6053d5f1dc91c0a841b606491b8c2d"
 source_revision: "Rev145"
 coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f2746e8ca6b4d7a27fd32a52d88cdf114f99624d24f5748fc105cf946a9869ff"
-paired_requirement_tests: [{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R150-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R150-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R150-02","test":"TEST-CD5A0AB73F8EC03C4BBE-R150-02","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R158-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R158-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R159-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R159-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R160-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R160-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R163-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R163-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R167-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R167-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R170-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R170-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R194-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R150-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R150-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R150-02","test":"TEST-CD5A0AB73F8EC03C4BBE-R150-02","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R158-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R158-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R159-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R159-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R160-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R160-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R163-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R163-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R167-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R167-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R170-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R170-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R194-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R194-01","status":"NotRun"},{"requirement":"REQ-CD5A0AB73F8EC03C4BBE-R224-01","test":"TEST-CD5A0AB73F8EC03C4BBE-R224-01","status":"NotRun"}]
 r194_review: {"disposition":"SDL-K1 local scoped design candidate; existing G1-V paths remain unchanged","remaining_gate":"Owner approval of complete separate SDL-K1-local design scope; actual implementation, resolved build graph and runtime remain NotRun."}
 ---
 
@@ -305,3 +305,10 @@ Controlling design references: [transaction.md](../../../docs/implementation/cra
 **Remaining gate:** Owner approval of complete separate SDL-K1-local design scope; actual implementation, resolved build graph and runtime remain NotRun..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Rev224 — D1C-ID1 transaction replay and stage prerequisite
+
+**REQ-CD5A0AB73F8EC03C4BBE-R224-01.** Move-only RecoveredStateCandidate accepts only complete inert replay, not live owner readiness. RecoveredStateSource is the transaction-owned abstract proof handoff seam with exact Core durable open permit and associated independently qualified ProviderProof; this revision supplies no implementation of provider-bound adoption, and no bool/descriptor manufacturing serving authority.
+
+**TEST-CD5A0AB73F8EC03C4BBE-R224-01 (verifies REQ-CD5A0AB73F8EC03C4BBE-R224-01).** Candidate move/readback after actual checked WAL; malformed or interrupted replay cannot produce complete candidate. Provider recovery adopt-once and actual publication remain NotRun. Exact local scoped evidence recorded separately; whole-provider and production qualification remain NotRun.

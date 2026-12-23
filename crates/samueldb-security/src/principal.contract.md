@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E4619AFC28BE5A6305F6"
 title: "Rust contract: crates/samueldb-security/src/principal.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 163
+revision: 10
+package_revision: 225
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-security/src/principal.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E4619AFC28BE5A6305F6-813FFB0E44","REQ-E4619AFC28BE5A6305F6-6D2BA34116","REQ-E4619AFC28BE5A6305F6-R153-01","REQ-E4619AFC28BE5A6305F6-R153-02","REQ-E4619AFC28BE5A6305F6-R155-01","REQ-E4619AFC28BE5A6305F6-R156-01","REQ-E4619AFC28BE5A6305F6-R157-01","REQ-E4619AFC28BE5A6305F6-R157-02","REQ-E4619AFC28BE5A6305F6-R161-01","REQ-E4619AFC28BE5A6305F6-R163-01"]
-test_ids: ["TEST-E4619AFC28BE5A6305F6-A2E94225D0","TEST-E4619AFC28BE5A6305F6-55116AEEF9","TEST-E4619AFC28BE5A6305F6-3C46EDE415","TEST-E4619AFC28BE5A6305F6-R153-01","TEST-E4619AFC28BE5A6305F6-R153-02","TEST-E4619AFC28BE5A6305F6-R155-01","TEST-E4619AFC28BE5A6305F6-R156-01","TEST-E4619AFC28BE5A6305F6-R157-01","TEST-E4619AFC28BE5A6305F6-R157-02","TEST-E4619AFC28BE5A6305F6-R161-01","TEST-E4619AFC28BE5A6305F6-R163-01"]
+requirement_ids: ["REQ-E4619AFC28BE5A6305F6-813FFB0E44","REQ-E4619AFC28BE5A6305F6-6D2BA34116","REQ-E4619AFC28BE5A6305F6-R153-01","REQ-E4619AFC28BE5A6305F6-R153-02","REQ-E4619AFC28BE5A6305F6-R155-01","REQ-E4619AFC28BE5A6305F6-R156-01","REQ-E4619AFC28BE5A6305F6-R157-01","REQ-E4619AFC28BE5A6305F6-R157-02","REQ-E4619AFC28BE5A6305F6-R161-01","REQ-E4619AFC28BE5A6305F6-R163-01","REQ-E4619AFC28BE5A6305F6-R215-01","REQ-E4619AFC28BE5A6305F6-R225-01"]
+test_ids: ["TEST-E4619AFC28BE5A6305F6-A2E94225D0","TEST-E4619AFC28BE5A6305F6-55116AEEF9","TEST-E4619AFC28BE5A6305F6-3C46EDE415","TEST-E4619AFC28BE5A6305F6-R153-01","TEST-E4619AFC28BE5A6305F6-R153-02","TEST-E4619AFC28BE5A6305F6-R155-01","TEST-E4619AFC28BE5A6305F6-R156-01","TEST-E4619AFC28BE5A6305F6-R157-01","TEST-E4619AFC28BE5A6305F6-R157-02","TEST-E4619AFC28BE5A6305F6-R161-01","TEST-E4619AFC28BE5A6305F6-R163-01","TEST-E4619AFC28BE5A6305F6-R215-01","TEST-E4619AFC28BE5A6305F6-R225-01"]
 referenced_requirement_ids: ["F21","F22","F23","F70"]
 prior_document_sha256: "dd17634613d623436ed874498945dd2adc4253ed7b2451ec22487663b31c4fc1"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "94111631ea910c764beb960d20ddb95b61cc393a1984868d6d616d98a60e3a2b"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-E4619AFC28BE5A6305F6-813FFB0E44","REQ-E4619AFC28BE5A6305F6-6D2BA34116"],"dependency":["TEST-E4619AFC28BE5A6305F6-3C46EDE415"],"verification":["TEST-E4619AFC28BE5A6305F6-3C46EDE415"]}}
-paired_requirement_tests: [{"requirement":"REQ-E4619AFC28BE5A6305F6-R153-01","test":"TEST-E4619AFC28BE5A6305F6-R153-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R153-02","test":"TEST-E4619AFC28BE5A6305F6-R153-02","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R155-01","test":"TEST-E4619AFC28BE5A6305F6-R155-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R156-01","test":"TEST-E4619AFC28BE5A6305F6-R156-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R157-01","test":"TEST-E4619AFC28BE5A6305F6-R157-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R157-02","test":"TEST-E4619AFC28BE5A6305F6-R157-02","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R161-01","test":"TEST-E4619AFC28BE5A6305F6-R161-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R163-01","test":"TEST-E4619AFC28BE5A6305F6-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E4619AFC28BE5A6305F6-R153-01","test":"TEST-E4619AFC28BE5A6305F6-R153-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R153-02","test":"TEST-E4619AFC28BE5A6305F6-R153-02","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R155-01","test":"TEST-E4619AFC28BE5A6305F6-R155-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R156-01","test":"TEST-E4619AFC28BE5A6305F6-R156-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R157-01","test":"TEST-E4619AFC28BE5A6305F6-R157-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R157-02","test":"TEST-E4619AFC28BE5A6305F6-R157-02","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R161-01","test":"TEST-E4619AFC28BE5A6305F6-R161-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R163-01","test":"TEST-E4619AFC28BE5A6305F6-R163-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R215-01","test":"TEST-E4619AFC28BE5A6305F6-R215-01","status":"NotRun"},{"requirement":"REQ-E4619AFC28BE5A6305F6-R225-01","test":"TEST-E4619AFC28BE5A6305F6-R225-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-security/src/principal.rs
@@ -297,3 +297,19 @@ Controlling design references: [169-p1r1-key-registry-and-rotation.md](../../../
 **TEST-E4619AFC28BE5A6305F6-R163-01 (NotRun; verifies REQ-E4619AFC28BE5A6305F6-R163-01).** NotRun: Supply the same principal display name under two distinct custody domains; grant belongs to the first only. Second sees no protected data, prior receipt or active release.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 215 — Exact admitted type capability context
+
+**REQ-E4619AFC28BE5A6305F6-R215-01.** When and only when the host declares Q0 field policy, the successful original open-binding path MUST capture the actual admitted `TypeContext::from_effective(context.capabilities().effective())` and retain it privately in the bound non-cloneable local principal. Validate optional Q0 policy with the original metered grant. A fake equal layout ID, foreign capability descriptor, copied type context, caller identity or display label is never authority. The exact current operation permit and live incarnation remain independently required. No principal constructor, serialization, dynamic credentials or additional graph edge. Baseline no-Q0 path MUST retain prior behavior.
+
+**TEST-E4619AFC28BE5A6305F6-R215-01.** Actual standalone fixture admits two genuine separate Core/Registry instances with common local scope and different selected capability descriptors; a layout structurally built over the current identity but carrying the foreign type context refuses both initial field preauthorization and later recheck. Ordinary current principal actions and cleanup continue. Full provider pin/attempt/release evidence remains NotRun.
+
+This scoped local implementation candidate does not qualify the complete Q0 profile or alter previous source/path/owner decisions. Broad runtime evidence remains NotRun.
+
+
+## Rev225 selected D1C-ID1 authority prerequisite
+
+REQ-E4619AFC28BE5A6305F6-R225-01: Bind the selected policy only under the original admitted open projection and valid request ledger, with exact host-root/instance, store, scope, provider generation and Open permission. Each subsequent attempt revalidates current durable scope, original instance and live authorization; wrong tenant, incarnation, policy revocation or ledger is refused.
+
+TEST-E4619AFC28BE5A6305F6-R225-01: Exercise selected profile and prior independent profiles, including scope mismatch and incomplete/invalid observation controls applicable to this owner. Exact local run evidence is retained separately; full durable integration and physical recovery acceptance remain NotRun.

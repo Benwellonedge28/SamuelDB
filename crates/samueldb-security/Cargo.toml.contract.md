@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1586EB97B389A8C2712D"
 title: "Build contract: crates/samueldb-security/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 196
+revision: 10
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-security/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: ["core","types","resource","platform","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-1586EB97B389A8C2712D-074848E0F6","REQ-1586EB97B389A8C2712D-2649C12C29","REQ-1586EB97B389A8C2712D-39988937F7","REQ-1586EB97B389A8C2712D-BBFC16FDE3","REQ-1586EB97B389A8C2712D-8BDBFFB283","REQ-1586EB97B389A8C2712D-5831A23246","REQ-1586EB97B389A8C2712D-FA19F47C71","REQ-1586EB97B389A8C2712D-R153-01","REQ-1586EB97B389A8C2712D-R153-02","REQ-1586EB97B389A8C2712D-R160-01","REQ-1586EB97B389A8C2712D-R162-01","REQ-1586EB97B389A8C2712D-R195-01","REQ-1586EB97B389A8C2712D-R196-01"]
-test_ids: ["TEST-1586EB97B389A8C2712D-9A8163E88B","TEST-1586EB97B389A8C2712D-R153-01","TEST-1586EB97B389A8C2712D-R153-02","TEST-1586EB97B389A8C2712D-R160-01","TEST-1586EB97B389A8C2712D-R162-01","TEST-1586EB97B389A8C2712D-R195-01","TEST-1586EB97B389A8C2712D-R196-01"]
+requirement_ids: ["REQ-1586EB97B389A8C2712D-074848E0F6","REQ-1586EB97B389A8C2712D-2649C12C29","REQ-1586EB97B389A8C2712D-39988937F7","REQ-1586EB97B389A8C2712D-BBFC16FDE3","REQ-1586EB97B389A8C2712D-8BDBFFB283","REQ-1586EB97B389A8C2712D-5831A23246","REQ-1586EB97B389A8C2712D-FA19F47C71","REQ-1586EB97B389A8C2712D-R153-01","REQ-1586EB97B389A8C2712D-R153-02","REQ-1586EB97B389A8C2712D-R160-01","REQ-1586EB97B389A8C2712D-R162-01","REQ-1586EB97B389A8C2712D-R195-01","REQ-1586EB97B389A8C2712D-R196-01","REQ-1586EB97B389A8C2712D-R216-01","REQ-1586EB97B389A8C2712D-R223-01"]
+test_ids: ["TEST-1586EB97B389A8C2712D-9A8163E88B","TEST-1586EB97B389A8C2712D-R153-01","TEST-1586EB97B389A8C2712D-R153-02","TEST-1586EB97B389A8C2712D-R160-01","TEST-1586EB97B389A8C2712D-R162-01","TEST-1586EB97B389A8C2712D-R195-01","TEST-1586EB97B389A8C2712D-R196-01","TEST-1586EB97B389A8C2712D-R216-01","TEST-1586EB97B389A8C2712D-R223-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "42b6416b6fec25d5aaa170fdd8511b4d38fa1353c55adcb9ccad6678da63879e"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "afaed1c941a67d08f93aeed06616dc473ced61e53f863e041f42d23e2dc1311c"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-1586EB97B389A8C2712D-074848E0F6","REQ-1586EB97B389A8C2712D-2649C12C29"],"requirements":["REQ-1586EB97B389A8C2712D-39988937F7","REQ-1586EB97B389A8C2712D-BBFC16FDE3"],"dependency":["REQ-1586EB97B389A8C2712D-074848E0F6","REQ-1586EB97B389A8C2712D-2649C12C29"],"failure":["REQ-1586EB97B389A8C2712D-5831A23246","REQ-1586EB97B389A8C2712D-FA19F47C71"],"verification":["TEST-1586EB97B389A8C2712D-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-1586EB97B389A8C2712D-R153-01","test":"TEST-1586EB97B389A8C2712D-R153-01","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R153-02","test":"TEST-1586EB97B389A8C2712D-R153-02","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R160-01","test":"TEST-1586EB97B389A8C2712D-R160-01","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R162-01","test":"TEST-1586EB97B389A8C2712D-R162-01","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R195-01","test":"TEST-1586EB97B389A8C2712D-R195-01","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R196-01","test":"TEST-1586EB97B389A8C2712D-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1586EB97B389A8C2712D-R153-01","test":"TEST-1586EB97B389A8C2712D-R153-01","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R153-02","test":"TEST-1586EB97B389A8C2712D-R153-02","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R160-01","test":"TEST-1586EB97B389A8C2712D-R160-01","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R162-01","test":"TEST-1586EB97B389A8C2712D-R162-01","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R195-01","test":"TEST-1586EB97B389A8C2712D-R195-01","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R196-01","test":"TEST-1586EB97B389A8C2712D-R196-01","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R216-01","test":"TEST-1586EB97B389A8C2712D-R216-01","status":"NotRun"},{"requirement":"REQ-1586EB97B389A8C2712D-R223-01","test":"TEST-1586EB97B389A8C2712D-R223-01","status":"NotRun"}]
 r195_review: {"disposition":"SEC0-FACT-PROJECTION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 r196_review: {"disposition":"SEC1-LOCAL-CUSTODY scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
@@ -258,3 +258,19 @@ Controlling design references: [security.md](../../docs/implementation/crates/se
 **Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 216 — Exact default-off static owner feature forwarding
+
+**REQ-1586EB97B389A8C2712D-R216-01.** The explicitly selected `q0-read-extension` Security feature MUST include existing G1-V and forward `samueldb-core/q0-read-extension` on the existing direct Core edge only. No new package, normal/dev/build edge, optional module, external dependency, cryptography, FFI, build script or proc macro. Baseline feature default remains empty and G1-V-only does not select this extension. The selected static owner embedding is still independently qualified and no arbitrary runtime plugin activation follows from a Cargo feature.
+
+**TEST-1586EB97B389A8C2712D-R216-01.** Verify exact default-off, G1-V-only and selected Q0 build/strict Clippy, compare graph edge identity and selected features, and compile the supported scoped tests. Actual broad production and hosted CI qualification remain NotRun.
+
+This refinement applies only to the approved explicitly selected static synthetic Q0 owner. Existing G1-V semantics, document identities and unqualified profiles remain unchanged.
+
+
+## Rev223 — D1C-ID1 shared typed prerequisite
+
+**REQ-1586EB97B389A8C2712D-R223-01.** Select explicit default-off d1c-id1 using the existing R160 direct normal edge set, forwarding only d1c-id1 to each direct dependency. No new package edge, dev/build dependency, external/native linkage, or provider activation. G1-V selection unchanged.
+
+**TEST-1586EB97B389A8C2712D-R223-01 (verifies REQ-1586EB97B389A8C2712D-R223-01).** Locked offline graph, default-off and both independently selected crate test and strict Clippy checks. Actual whole durable storage/provider conformance remains held. Actual integrated evidence is recorded separately.

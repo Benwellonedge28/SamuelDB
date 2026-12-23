@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E0C3B936D9E6FC479649"
 title: "Rust contract: crates/samueldb-query/src/execution/aggregation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 172
+revision: 8
+package_revision: 220
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/execution/aggregation.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E0C3B936D9E6FC479649-C6867AC191","REQ-E0C3B936D9E6FC479649-7DB322AFFE","REQ-E0C3B936D9E6FC479649-R153-01","REQ-E0C3B936D9E6FC479649-R153-02","REQ-E0C3B936D9E6FC479649-R171-01","REQ-E0C3B936D9E6FC479649-R172-01"]
-test_ids: ["TEST-E0C3B936D9E6FC479649-1190F25CA0","TEST-E0C3B936D9E6FC479649-0D13250ACB","TEST-E0C3B936D9E6FC479649-2097E7EB35","TEST-E0C3B936D9E6FC479649-R153-01","TEST-E0C3B936D9E6FC479649-R153-02","TEST-E0C3B936D9E6FC479649-R171-01","TEST-E0C3B936D9E6FC479649-R172-01"]
+requirement_ids: ["REQ-E0C3B936D9E6FC479649-C6867AC191","REQ-E0C3B936D9E6FC479649-7DB322AFFE","REQ-E0C3B936D9E6FC479649-R153-01","REQ-E0C3B936D9E6FC479649-R153-02","REQ-E0C3B936D9E6FC479649-R171-01","REQ-E0C3B936D9E6FC479649-R172-01","REQ-E0C3B936D9E6FC479649-R218-01","REQ-E0C3B936D9E6FC479649-R219-01","REQ-E0C3B936D9E6FC479649-R220-01"]
+test_ids: ["TEST-E0C3B936D9E6FC479649-1190F25CA0","TEST-E0C3B936D9E6FC479649-0D13250ACB","TEST-E0C3B936D9E6FC479649-2097E7EB35","TEST-E0C3B936D9E6FC479649-R153-01","TEST-E0C3B936D9E6FC479649-R153-02","TEST-E0C3B936D9E6FC479649-R171-01","TEST-E0C3B936D9E6FC479649-R172-01","TEST-E0C3B936D9E6FC479649-R218-01","TEST-E0C3B936D9E6FC479649-R219-01","TEST-E0C3B936D9E6FC479649-R220-01"]
 referenced_requirement_ids: ["F17","F47","F69","P054","P099"]
 prior_document_sha256: "6a4942d7c6dd6fe079dd9a7ec4325e32fb4634cb558398144d691386dda3da4a"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "23d5761d30e760c58eb3782785f1f06b6ac27aa9f48fdb8f6908a276a9ba64c9"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-E0C3B936D9E6FC479649-C6867AC191","REQ-E0C3B936D9E6FC479649-7DB322AFFE"],"dependency":["TEST-E0C3B936D9E6FC479649-2097E7EB35"],"verification":["TEST-E0C3B936D9E6FC479649-2097E7EB35"]}}
-paired_requirement_tests: [{"requirement":"REQ-E0C3B936D9E6FC479649-R153-01","test":"TEST-E0C3B936D9E6FC479649-R153-01","status":"NotRun"},{"requirement":"REQ-E0C3B936D9E6FC479649-R153-02","test":"TEST-E0C3B936D9E6FC479649-R153-02","status":"NotRun"},{"requirement":"REQ-E0C3B936D9E6FC479649-R171-01","test":"TEST-E0C3B936D9E6FC479649-R171-01","status":"NotRun"},{"requirement":"REQ-E0C3B936D9E6FC479649-R172-01","test":"TEST-E0C3B936D9E6FC479649-R172-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E0C3B936D9E6FC479649-R153-01","test":"TEST-E0C3B936D9E6FC479649-R153-01","status":"NotRun"},{"requirement":"REQ-E0C3B936D9E6FC479649-R153-02","test":"TEST-E0C3B936D9E6FC479649-R153-02","status":"NotRun"},{"requirement":"REQ-E0C3B936D9E6FC479649-R171-01","test":"TEST-E0C3B936D9E6FC479649-R171-01","status":"NotRun"},{"requirement":"REQ-E0C3B936D9E6FC479649-R172-01","test":"TEST-E0C3B936D9E6FC479649-R172-01","status":"NotRun"},{"requirement":"REQ-E0C3B936D9E6FC479649-R218-01","test":"TEST-E0C3B936D9E6FC479649-R218-01","status":"Pass"},{"requirement":"REQ-E0C3B936D9E6FC479649-R219-01","test":"TEST-E0C3B936D9E6FC479649-R219-01","status":"Pass"},{"requirement":"REQ-E0C3B936D9E6FC479649-R220-01","test":"TEST-E0C3B936D9E6FC479649-R220-01","status":"Pass"}]
 ---
 
 # Rust contract: crates/samueldb-query/src/execution/aggregation.rs
@@ -277,3 +277,69 @@ Controlling design references: [07-query-runtime-and-indexes.md](../../../../doc
 **TEST-E0C3B936D9E6FC479649-R172-01 (NotRun; verifies REQ-E0C3B936D9E6FC479649-R172-01).** NotRun: Rows arrive keys Null, +N, -2, +N, -2 with reducers i Null,3,7,-3,-7. Expect group order -2,+N,Null, CountRows 2/2/1, CountField 2/2/0, SUM 0/0/typed Null. Then deny shift or owned-key grant for new -3 before a populated prefix; no private partial update accepted or public groups. Compare empty complete zero groups, no invented Null group.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 218 — isolated AGG0 exact reducer candidate (not activated)
+
+The scoped R171 global reducer is implemented as a private scratch candidate. This
+is not a new package, feature, authorization, active query mode, or complete
+result-transfer class. The local test inclusion is deliberately absent from the
+cumulative selected runtime candidate until the real owner integration exists.
+
+**REQ-E0C3B936D9E6FC479649-R218-01.** A nonempty ordered reducer list MUST be
+validated against the already-authorized unique input slots, retain count and
+sum state in charged vectors and Numeric limbs of the exact attempt, and reject
+foreign ledger/attempt use, missing carriers and incompatible declared domains.
+Use BigInt addition for both row/non-Null counts and signed Integer SUM; do not
+promote, narrow, merge duplicates or infer a number from missing input.
+Null SUM denotes no non-Null occurrence and differs from an observed exact
+zero. CountField counts false, zero and empty values as non-Null. Consume each
+private state on observation; any refusal drains all previous and partial
+updates, not merely the last mutation. Private positional output owns a
+checked exact-sized row buffer, independent of the source; this is not a stored
+FieldId or CompleteAggregate publication. Any result staging refusal drains
+both remaining state and staged nested values. Do not expose a partial count
+or aggregate. Cleanup failures supersede ordinary refusal. Numeric/Resource
+remain the arithmetic and allocation owners.
+
+**TEST-E0C3B936D9E6FC479649-R218-01 (Pass; verifies REQ-E0C3B936D9E6FC479649-R218-01,
+isolated reducer scope only).** Eight local Rust tests in the temporary
+test-only module inclusion passed under the existing selected Q0 dependency
+closure on Linux x86_64 Rust 1.97.1. They cover ordered repeated reducers and
+multiplicity, exact empty/all-Null outputs, all six scalar domains for COUNT,
+a signed 2^100 cancellation, count arithmetic above u64 using an expressly
+injected private count (not a physical 2^64-row scan), invalid/missing and
+nonnullable Null input, required intermediate memory refusal, partial row and
+result staging memory refusal, and foreign ledger and sibling-attempt refusal.
+Original resources were checked released. Selected Query Clippy all-targets
+-D warnings also passed. These tests exercise the private kernel, not the
+real scanner, authorization gate, aggregate result class, owner cancellation
+race, or native host entry.
+
+Remaining integration: an approved disjoint CompleteAggregate transfer
+representation, original read/attempt relationship and positional output
+contract, authoritative exhaustive scanner and drain proof for zero or more
+input fields, original cancellation checkpoints, sole Core transfer and nested
+custody, and exact selected default-off agg0-global graph. R171 end-to-end
+tests, GROUP0 and broader aggregate modes remain NotRun; no feature,
+dependency, workspace, main branch, runtime profile or hosted CI changed.
+
+
+## Revision 219 — typed AGG0 approved owner interface
+
+**REQ-E0C3B936D9E6FC479649-R219-01.** The approved AGG0 owner interface now selects this reducer through the static Agg0ReferenceExecutor. Bind exact field IDs from the preauthorized owner role inventory, check declared Integer SUM and every scalar domain, and use only actual lending aggregate operands (no structural row count or predicate vectors). Checkpoint at original scanner boundaries and settle every lending row before next/checkpoint. Stage distinct CompleteAggregate=Vec<opaque AggregateOutputRow> containing exactly one charged synthetic row, charged ordered descriptors, and owned values; descriptors carry zero-based checked u64 position, Integer type and nullable iff SUM. CountField repeated roles remain distinct. Outer retained metadata, row ticket, descriptor and scalar descendants are checked against same exact lineage. Resource or cleanup failure drains all private state and must not release partial output. Only original Transaction may prove exhausted/drained scan and Core may transfer; the reducer never asserts completion. Explicit consuming release_aggregate disposes nested values and exact tickets.
+
+**TEST-E0C3B936D9E6FC479649-R219-01 (Pass; verifies REQ-E0C3B936D9E6FC479649-R219-01; local scope).** Run the eight existing reducer kernel tests plus agg0_exact_intent_and_synthetic_backing_shape_are_disjoint (typed positions and shape tamper refusal) and agg0_nested_sibling_ticket_cannot_be_sealed_as_complete (same-ledger sibling scalar refused after charged row staging). Actual registered-host/clock and owner gate evidence is separately required.
+
+Pass in selected Query scope: all ten AGG0 units (eight original arithmetic/custody cases plus synthetic metadata/tamper and same-ledger nested sibling refusal) pass. Actual aggregate Query suite: 23 units + 1 compile-negative doctest; selected Clippy all targets -D warnings pass. Independent actual native host/scanner/drain/cancel/transfer and hosted qualification remain separately evidenced.
+
+This is the narrow approved typed local global aggregate cell. Broader GROUP0, parallel, spill, SQL/SDL aggregate, durable and hosted evidence remain separate.
+
+
+## Revision 220 — exact GROUP0 narrow typed owner handoff
+
+**REQ-E0C3B936D9E6FC479649-R220-01.** Group0Prepared contains immutable ordered reducer/operand bindings and key ID plus a fixed measured charged table of exactly the caller-selected capacity C, preallocated on exact original lineage before physical scan. C=0 is legal, equal keys still update at full C while absent new keys refuse. Only nullable declared Integer group field admitted. Compare exact Numeric integers via checked lower bound, Null last; validate every visited key/operand and checked shift/index/limb budget. Precharge shift and reserve private owned key/reducer state before any existing entry movement. Use adjacent ownership swaps within initialized measured capacity; no allocation, comparator, clone or destructor during shift, no final sort. Equal group update preserves existing key. Private state consumes same authoritative row once; refusal destroys prior prefix. Stage existing ascending entries by moving charged key and reducer values into ordered synthetic rows; outer one envelope always includes charged schema independent of data row count (zero groups on empty, no invented group). Each output row holds exactly key first, request-ordered exact COUNT/SUM, repeated positions preserved. Schema key/SUM nullable Integer, COUNT nonnullable Integer. Validate strict key order and same nested lineage before sole original owner transfer; all failure paths settle remaining private state and staged rows, no prefix release.
+
+**TEST-E0C3B936D9E6FC479649-R220-01 (Pass; verifies REQ-E0C3B936D9E6FC479649-R220-01; scoped).** Seven selected GROUP0 kernel/typed tests passed: wide signed/null-last ordered repeated reducers and exact zero/NULL; fixed full table repeated key and new-key refusal; C=0 empty schema and first-row refusal; separately exhausted shift charge and owned-key allocation cleanup; second output group budget refusal with no prefix; tamper order and sibling nested scalar denial; exact selector/nonzero key/nonempty reducer and distinct same-key operand role inventory. Selected Query total 20 units +1 compile-fail doctest, all-target Clippy -D warnings passed. Ordinary AGG0/SQL0/SDL0/Q0 regression suites passed. This does not qualify actual Security, physical exhaustion/drain, cancellation race or Core gate; those remain separately evidenced.
+
+Broader grouped SQL/SDL, window, sorting, spill, remote/durable, parallel and hosted CI/release remain separately gated.

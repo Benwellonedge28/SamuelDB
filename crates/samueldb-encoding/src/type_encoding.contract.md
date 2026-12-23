@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1F60BEDD508513C2B5CC"
 title: "Rust contract: crates/samueldb-encoding/src/type_encoding.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 160
+revision: 7
+package_revision: 229
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/type_encoding.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1F60BEDD508513C2B5CC-813FFB0E44","REQ-1F60BEDD508513C2B5CC-6D2BA34116","REQ-1F60BEDD508513C2B5CC-R148-01","REQ-1F60BEDD508513C2B5CC-R148-02","REQ-1F60BEDD508513C2B5CC-R155-01","REQ-1F60BEDD508513C2B5CC-R158-01","REQ-1F60BEDD508513C2B5CC-R160-01"]
-test_ids: ["TEST-1F60BEDD508513C2B5CC-A2E94225D0","TEST-1F60BEDD508513C2B5CC-FEAEA5B23F","TEST-1F60BEDD508513C2B5CC-765BC025D7","TEST-1F60BEDD508513C2B5CC-R148-01","TEST-1F60BEDD508513C2B5CC-R148-02","TEST-1F60BEDD508513C2B5CC-R155-01","TEST-1F60BEDD508513C2B5CC-R158-01","TEST-1F60BEDD508513C2B5CC-R160-01"]
+requirement_ids: ["REQ-1F60BEDD508513C2B5CC-813FFB0E44","REQ-1F60BEDD508513C2B5CC-6D2BA34116","REQ-1F60BEDD508513C2B5CC-R148-01","REQ-1F60BEDD508513C2B5CC-R148-02","REQ-1F60BEDD508513C2B5CC-R155-01","REQ-1F60BEDD508513C2B5CC-R158-01","REQ-1F60BEDD508513C2B5CC-R160-01","REQ-1F60BEDD508513C2B5CC-R227-01","REQ-1F60BEDD508513C2B5CC-R229-01"]
+test_ids: ["TEST-1F60BEDD508513C2B5CC-A2E94225D0","TEST-1F60BEDD508513C2B5CC-FEAEA5B23F","TEST-1F60BEDD508513C2B5CC-765BC025D7","TEST-1F60BEDD508513C2B5CC-R148-01","TEST-1F60BEDD508513C2B5CC-R148-02","TEST-1F60BEDD508513C2B5CC-R155-01","TEST-1F60BEDD508513C2B5CC-R158-01","TEST-1F60BEDD508513C2B5CC-R160-01","TEST-1F60BEDD508513C2B5CC-R227-01","TEST-1F60BEDD508513C2B5CC-R229-01"]
 referenced_requirement_ids: ["F08","F09","F61","F64"]
 prior_document_sha256: "6999110247aae0c1c203ecca9a6c9858cf13cfa01d2c684961a5984bf0e19847"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 externa
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "dd2738029b4b5b26e962f947e1512c749d2c3ab823309d2418a0c554951c780e"
-paired_requirement_tests: [{"requirement":"REQ-1F60BEDD508513C2B5CC-R148-01","test":"TEST-1F60BEDD508513C2B5CC-R148-01","status":"NotRun"},{"requirement":"REQ-1F60BEDD508513C2B5CC-R148-02","test":"TEST-1F60BEDD508513C2B5CC-R148-02","status":"NotRun"},{"requirement":"REQ-1F60BEDD508513C2B5CC-R155-01","test":"TEST-1F60BEDD508513C2B5CC-R155-01","status":"NotRun"},{"requirement":"REQ-1F60BEDD508513C2B5CC-R158-01","test":"TEST-1F60BEDD508513C2B5CC-R158-01","status":"NotRun"},{"requirement":"REQ-1F60BEDD508513C2B5CC-R160-01","test":"TEST-1F60BEDD508513C2B5CC-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1F60BEDD508513C2B5CC-R148-01","test":"TEST-1F60BEDD508513C2B5CC-R148-01","status":"NotRun"},{"requirement":"REQ-1F60BEDD508513C2B5CC-R148-02","test":"TEST-1F60BEDD508513C2B5CC-R148-02","status":"NotRun"},{"requirement":"REQ-1F60BEDD508513C2B5CC-R155-01","test":"TEST-1F60BEDD508513C2B5CC-R155-01","status":"NotRun"},{"requirement":"REQ-1F60BEDD508513C2B5CC-R158-01","test":"TEST-1F60BEDD508513C2B5CC-R158-01","status":"NotRun"},{"requirement":"REQ-1F60BEDD508513C2B5CC-R160-01","test":"TEST-1F60BEDD508513C2B5CC-R160-01","status":"NotRun"},{"requirement":"REQ-1F60BEDD508513C2B5CC-R227-01","test":"TEST-1F60BEDD508513C2B5CC-R227-01","status":"NotRun"},{"requirement":"REQ-1F60BEDD508513C2B5CC-R229-01","test":"TEST-1F60BEDD508513C2B5CC-R229-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-encoding/src/type_encoding.rs
@@ -251,3 +251,17 @@ Controlling design references: [65-wal-payload-and-chain-encoding.md](../../../d
 **TEST-1F60BEDD508513C2B5CC-R160-01 (NotRun; verifies REQ-1F60BEDD508513C2B5CC-R160-01).** NotRun: Present file ObjectID 2 under a logical ID field. Reject mixed type, and record candidate bytes independently without changing any built-in type encoding golden.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Rev227 — exact borrowed durable descriptor and typed record verification
+
+**REQ-1F60BEDD508513C2B5CC-R227-01.** Factor the existing G1-V typed scalar wire decoder into a shared private declared-domain/nullable shape decoder; the G1-V public path still requires its original TypeDescriptor and independent Types validation. The selected D1C wire verification path supplies an already structurally checked descriptor domain and uses the same exact canonical scalar Numeric/Types materialization rules then releases every value. No fresh G1-V profile leasing, fabricated durable type authorization or new codec.
+
+**TEST-1F60BEDD508513C2B5CC-R227-01 (NotRun in design; verifies REQ-1F60BEDD508513C2B5CC-R227-01).** Run selected mode3 row/KV exact scalar cases and G1-V/CV1-map prior profile regressions and strict Clippy; no duplicated numeric parser. Actual scoped local evidence in separate register. No production qualification.
+
+
+## Rev229 — selected typed durable value bridge
+
+**REQ-1F60BEDD508513C2B5CC-R229-01.** Retain exactly one scalar wire writer, parameterized by a publication-neutral checked callback. G1-V retains its existing no-op callback, selected D1C checks cancellation before/after and per octet-copy chunk and through the same Numeric writer. No duplicate type code/codec. Scalar decoder remains exact typed canonical materialization shared with private D1C row projection, which may only return charged inert values, not owner authorization.
+
+**TEST-1F60BEDD508513C2B5CC-R229-01 (NotRun in design; verifies REQ-1F60BEDD508513C2B5CC-R229-01).** Verify mid-payload callback refusal before complete encoded candidate and explicit cleanup, exact existing G1-V and CV1-map profiles, arbitrary width and selected typed row bridge. Actual scoped local evidence in separate register. No production qualification.

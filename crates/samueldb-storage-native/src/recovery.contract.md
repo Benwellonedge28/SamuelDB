@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BB8BACD01E118A83905F"
 title: "Rust contract: crates/samueldb-storage-native/src/recovery.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 163
+revision: 9
+package_revision: 227
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/recovery.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-BB8BACD01E118A83905F-9E73E878F3","REQ-BB8BACD01E118A83905F-53D0C7ED15","REQ-BB8BACD01E118A83905F-R151-01","REQ-BB8BACD01E118A83905F-R151-02","REQ-BB8BACD01E118A83905F-R161-01","REQ-BB8BACD01E118A83905F-R162-01","REQ-BB8BACD01E118A83905F-R163-01"]
-test_ids: ["TEST-BB8BACD01E118A83905F-2B1D6194EB","TEST-BB8BACD01E118A83905F-1559B87472","TEST-BB8BACD01E118A83905F-988B5DEC8E","TEST-BB8BACD01E118A83905F-R151-01","TEST-BB8BACD01E118A83905F-R151-02","TEST-BB8BACD01E118A83905F-R161-01","TEST-BB8BACD01E118A83905F-R162-01","TEST-BB8BACD01E118A83905F-R163-01"]
+requirement_ids: ["REQ-BB8BACD01E118A83905F-9E73E878F3","REQ-BB8BACD01E118A83905F-53D0C7ED15","REQ-BB8BACD01E118A83905F-R151-01","REQ-BB8BACD01E118A83905F-R151-02","REQ-BB8BACD01E118A83905F-R161-01","REQ-BB8BACD01E118A83905F-R162-01","REQ-BB8BACD01E118A83905F-R163-01","REQ-BB8BACD01E118A83905F-R224-01","REQ-BB8BACD01E118A83905F-R225-01","REQ-BB8BACD01E118A83905F-R226-01","REQ-BB8BACD01E118A83905F-R227-REOPEN-01"]
+test_ids: ["TEST-BB8BACD01E118A83905F-2B1D6194EB","TEST-BB8BACD01E118A83905F-1559B87472","TEST-BB8BACD01E118A83905F-988B5DEC8E","TEST-BB8BACD01E118A83905F-R151-01","TEST-BB8BACD01E118A83905F-R151-02","TEST-BB8BACD01E118A83905F-R161-01","TEST-BB8BACD01E118A83905F-R162-01","TEST-BB8BACD01E118A83905F-R163-01","TEST-BB8BACD01E118A83905F-R224-01","TEST-BB8BACD01E118A83905F-R225-01","TEST-BB8BACD01E118A83905F-R226-01","TEST-BB8BACD01E118A83905F-R227-REOPEN-01"]
 referenced_requirement_ids: ["F09","F10","F22"]
 prior_document_sha256: "c61c6fdae14465c16ce07a6a8c159c5f17d23fc6081019c68625a0163e880806"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a4c1fa0b5d8dfb8b70348c0ac47f34f23523636e38f1754f7d3e1e06ba05c7ed"
-paired_requirement_tests: [{"requirement":"REQ-BB8BACD01E118A83905F-R151-01","test":"TEST-BB8BACD01E118A83905F-R151-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R151-02","test":"TEST-BB8BACD01E118A83905F-R151-02","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R161-01","test":"TEST-BB8BACD01E118A83905F-R161-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R162-01","test":"TEST-BB8BACD01E118A83905F-R162-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R163-01","test":"TEST-BB8BACD01E118A83905F-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-BB8BACD01E118A83905F-R151-01","test":"TEST-BB8BACD01E118A83905F-R151-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R151-02","test":"TEST-BB8BACD01E118A83905F-R151-02","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R161-01","test":"TEST-BB8BACD01E118A83905F-R161-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R162-01","test":"TEST-BB8BACD01E118A83905F-R162-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R163-01","test":"TEST-BB8BACD01E118A83905F-R163-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R224-01","test":"TEST-BB8BACD01E118A83905F-R224-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R225-01","test":"TEST-BB8BACD01E118A83905F-R225-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R226-01","test":"TEST-BB8BACD01E118A83905F-R226-01","status":"NotRun"},{"requirement":"REQ-BB8BACD01E118A83905F-R227-REOPEN-01","test":"TEST-BB8BACD01E118A83905F-R227-REOPEN-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-native/src/recovery.rs
@@ -245,3 +245,31 @@ Controlling design references: [66-manifest-and-checkpoint-payloads.md](../../..
 **TEST-BB8BACD01E118A83905F-R163-01 (NotRun; verifies REQ-BB8BACD01E118A83905F-R163-01).** NotRun: Give synthetically successful historical protected restore plus valid-looking but incomplete ID1 reservation suffix. No promotion; leave prior recoverable history intact and unknown unresolved.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 224 — Exact plain native physical fixture implementation
+
+**REQ-BB8BACD01E118A83905F-R224-01.** Checked original physical F1 frame traversal reports exact first unresolved short suffix byte offset and count of verified structural frames; no partial result ownership, overwrite, truncate, inferred H, logical replay, fallback root or actual recovery qualification. Malformed complete records refuse.
+
+**TEST-BB8BACD01E118A83905F-R224-01 (verifies REQ-BB8BACD01E118A83905F-R224-01).** Actual full prior verified F1 prefix followed by truncated next frame reports original boundary, leaves bytes unchanged. Observed scoped local evidence is separately recorded. Production/host qualification, generic reopen/rotation and hosted CI remain NotRun.
+
+
+## Revision 225 — Original prefix and physical reopen/staging prerequisite
+
+**REQ-BB8BACD01E118A83905F-R225-01.** Concrete physical reopen under reacquired retained original FixtureRoot fence verifies exact Store.meta, both current descriptor slots independently, selects highest adjacent generation with checked parent digest (original genesis sole allowed one-slot case), retains older/selected manifest and exact required immutable physical members with original file/parent sync observations, active exact header and physical prefix diagnostic. Invalid/missing required highest candidate refuses, no older fallback, no arbitrary-root adoption. ReopenInspection only returns opaque retained physical readback, never Ready or writer. StagedRotation may physically create verified immutable supplied objects, successor different-writer header and immutable manifest while incumbent pins retained; checks original complete active header-only or structural terminal seal extent/prefix digest and exact predecessor, no changed logical checkpoint scope or lost prior inventory. No CURRENT change, no actual positive rotation/append admission; independent WAL/recovery/checkpoint outcome/allocation closure bridge remains held.
+
+**TEST-BB8BACD01E118A83905F-R225-01 (verifies REQ-BB8BACD01E118A83905F-R225-01).** Actual original genesis+appended structural frame fixture reacquires same root fence and inspects exact original bytes, then corrupt CURRENT CRC fault refuses despite old physical objects. Actual header-only rotation stages verified immutable outcome-shaped object/fresh WAL header/manifest but original CURRENT.A is byte-identical, CURRENT.B absent, subsequent inspection still selects original active. Independent externally linked real original Core/WAL whole batch fixture observes four exact frames under reacquired fence, readiness false. Actual scoped local evidence is recorded separately; production/host qualification, positive non-genesis slot publication and writable reopen remain NotRun.
+
+
+## Rev226 — exact physical retirement and reinspection
+
+**REQ-BB8BACD01E118A83905F-R226-01.** Expose retained selected-manifest immutable member bytes indexed in exact manifest inventory order; actual independent recheck compares exact bytes and current identity, including both originally absent parity slots and retained existing members. A foreign, missing, modified or stale selection refuses; neither structural checkpoint/recovery nor native physical evidence alone authorizes successor CURRENT or writable admission.
+
+**TEST-BB8BACD01E118A83905F-R226-01 (NotRun in design; verifies REQ-BB8BACD01E118A83905F-R226-01).** Actual reopen and immutable rotation staging fixture regression, stale/corrupt bytes and absent parity refusal, checked resource custody. Actual execution evidence is held separately.
+
+
+## Rev227 — provider-borrowed reopened comparison
+
+**REQ-BB8BACD01E118A83905F-R227-REOPEN-01.** Implement read-only ReopenedMaterialization by exact retained inspection methods, including actual names, handles, parity and bytes recheck; no fresh native writer, trusted publication or commit authority from generic trait. Existing independently checked retained source remains borrowed. Historical test fixture setup through platform mechanics only, not operational successor publication.
+
+**TEST-BB8BACD01E118A83905F-R227-REOPEN-01 (NotRun in design; verifies REQ-BB8BACD01E118A83905F-R227-REOPEN-01).** Actual two-slot historical selected manifest plus exact retained outcome/catalog/sealed and active reads; wrong reordered view refused by consumer; stale same-path CURRENT bytes mutation refused by native recheck. No writer admitted. Scoped runtime evidence archived separately.

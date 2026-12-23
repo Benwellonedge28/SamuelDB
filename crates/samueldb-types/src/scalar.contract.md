@@ -3,8 +3,8 @@ document_id: "SDB-DOC-786E50CDA39D59E7F36E"
 title: "Rust contract: crates/samueldb-types/src/scalar.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 158
+revision: 6
+package_revision: 227
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/scalar.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-786E50CDA39D59E7F36E-813FFB0E44","REQ-786E50CDA39D59E7F36E-6D2BA34116","REQ-786E50CDA39D59E7F36E-R148-01","REQ-786E50CDA39D59E7F36E-R148-02","REQ-786E50CDA39D59E7F36E-R158-01"]
-test_ids: ["TEST-786E50CDA39D59E7F36E-A2E94225D0","TEST-786E50CDA39D59E7F36E-C5E10E3BB0","TEST-786E50CDA39D59E7F36E-374CE85C3B","TEST-786E50CDA39D59E7F36E-R148-01","TEST-786E50CDA39D59E7F36E-R148-02","TEST-786E50CDA39D59E7F36E-R158-01"]
+requirement_ids: ["REQ-786E50CDA39D59E7F36E-813FFB0E44","REQ-786E50CDA39D59E7F36E-6D2BA34116","REQ-786E50CDA39D59E7F36E-R148-01","REQ-786E50CDA39D59E7F36E-R148-02","REQ-786E50CDA39D59E7F36E-R158-01","REQ-786E50CDA39D59E7F36E-R216-01","REQ-786E50CDA39D59E7F36E-R224-01","REQ-786E50CDA39D59E7F36E-R227-01"]
+test_ids: ["TEST-786E50CDA39D59E7F36E-A2E94225D0","TEST-786E50CDA39D59E7F36E-C5E10E3BB0","TEST-786E50CDA39D59E7F36E-374CE85C3B","TEST-786E50CDA39D59E7F36E-R148-01","TEST-786E50CDA39D59E7F36E-R148-02","TEST-786E50CDA39D59E7F36E-R158-01","TEST-786E50CDA39D59E7F36E-R216-01","TEST-786E50CDA39D59E7F36E-R224-01","TEST-786E50CDA39D59E7F36E-R227-01"]
 referenced_requirement_ids: ["F08","F43","F68","P099"]
 prior_document_sha256: "97170e949ba3b7b3054158fbd00f78e5dcb75aa22a72e33d574c3a1f2db60974"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R158 G1-V scoped semantic reconciliation; D4 disposition separ
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a2fb50c9a4b79e5379c39eccc78687e41ad6a4dbf2d26fd7db5a555d3d2adf8b"
-paired_requirement_tests: [{"requirement":"REQ-786E50CDA39D59E7F36E-R148-01","test":"TEST-786E50CDA39D59E7F36E-R148-01","status":"NotRun"},{"requirement":"REQ-786E50CDA39D59E7F36E-R148-02","test":"TEST-786E50CDA39D59E7F36E-R148-02","status":"NotRun"},{"requirement":"REQ-786E50CDA39D59E7F36E-R158-01","test":"TEST-786E50CDA39D59E7F36E-R158-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-786E50CDA39D59E7F36E-R148-01","test":"TEST-786E50CDA39D59E7F36E-R148-01","status":"NotRun"},{"requirement":"REQ-786E50CDA39D59E7F36E-R148-02","test":"TEST-786E50CDA39D59E7F36E-R148-02","status":"NotRun"},{"requirement":"REQ-786E50CDA39D59E7F36E-R158-01","test":"TEST-786E50CDA39D59E7F36E-R158-01","status":"NotRun"},{"requirement":"REQ-786E50CDA39D59E7F36E-R216-01","test":"TEST-786E50CDA39D59E7F36E-R216-01","status":"NotRun"},{"requirement":"REQ-786E50CDA39D59E7F36E-R224-01","test":"TEST-786E50CDA39D59E7F36E-R224-01","status":"NotRun"},{"requirement":"REQ-786E50CDA39D59E7F36E-R227-01","test":"TEST-786E50CDA39D59E7F36E-R227-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-types/src/scalar.rs
@@ -238,3 +238,26 @@ Controlling design references: [value.contract.md](value.contract.md) · [73-d1c
 **TEST-786E50CDA39D59E7F36E-R158-01 (NotRun; verifies REQ-786E50CDA39D59E7F36E-R158-01).** NotRun: empty Text, Text containing octets [65,0] and Bytes([65,0]) distinct; invalid [FF] refuses Text but Bytes retains it. Text("aa") < Text("z") despite lengths; deny explicit copy grant, no owned duplicate or changed original.
 
 This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 216 — Exact attempt retained Text and Bytes identity
+
+**REQ-786E50CDA39D59E7F36E-R216-01.** `CheckedText::matches_attempt` and `CheckedBytes::matches_attempt` MUST match their retained Resource buffer ticket against the exact original lineage, including empty strings and empty octet vectors that still hold zero-capacity tickets. No content inspection, normalization, UTF-8 revalidation, allocation, work charge, release or ownership conversion. Existing checked disposal and same-ledger semantics do not substitute attempt lineage.
+
+**TEST-786E50CDA39D59E7F36E-R216-01.** Actual standalone fixture `nested_value_lineage_distinguishes_zero_empty_mixed_and_foreign` checks empty and nonempty Text/Bytes under exact lineage, same-ledger sibling and foreign backing rejection, charged copied backing matches destination, exact held counters restored after checked disposal.
+
+The specific scoped local checks do not assert overall production qualification or mutate existing profile activation; broad runtime evidence remains NotRun.
+
+
+## Rev224 — shared durable owner handoff
+
+**REQ-786E50CDA39D59E7F36E-R224-01.** The existing UTF-8 validation owner is used by both owned CheckedText and borrowed D1C exact CV1 Text envelopes. Charge exact input/work before validation; no normalization, extra allocation or authority.
+
+**TEST-786E50CDA39D59E7F36E-R224-01 (NotRun in design; verifies REQ-786E50CDA39D59E7F36E-R224-01).** Verify valid exact UTF8, malformed overlong input, unchanged typed value path and charged grant settlement. Actual independent local verification in separate register. No production storage qualification.
+
+
+## Rev227 — private original custody and historical candidate inventory
+
+**REQ-786E50CDA39D59E7F36E-R227-01.** CheckedBytes MUST preserve original retained charge in uncertain owner custody through same resource backing retain_unresolved. No copying or reinterpretation; checked settlement is separate.
+
+**TEST-786E50CDA39D59E7F36E-R227-01 (NotRun in design; verifies REQ-786E50CDA39D59E7F36E-R227-01).** Verify selected and G1-V type suites, strict Clippy; integrate original uncertain private create key with resource custody fencing in Transaction. Actual positive terminal and uncertain native integration separately registered. Actual scoped local verification separately registered.

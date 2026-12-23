@@ -3,10 +3,10 @@ document_id: "SDB-DOC-D5DD41AEBE4261C5FBAE"
 title: "Contract: crates/languages/samueldb-sdl/src/parser/key_lookup.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 195
+revision: 7
+package_revision: 221
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/languages/samueldb-sdl/src/parser/key_lookup.rs"
 contract_level: 4
 design_path: "crates/languages/samueldb-sdl/src/parser/key_lookup.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D5DD41AEBE4261C5FBAE-R153-01","REQ-D5DD41AEBE4261C5FBAE-R153-02","REQ-D5DD41AEBE4261C5FBAE-R193-01","REQ-D5DD41AEBE4261C5FBAE-R194-01","REQ-D5DD41AEBE4261C5FBAE-R195-01"]
-test_ids: ["TEST-D5DD41AEBE4261C5FBAE-BED7DE933A","TEST-D5DD41AEBE4261C5FBAE-0DE88809FB","TEST-D5DD41AEBE4261C5FBAE-R153-01","TEST-D5DD41AEBE4261C5FBAE-R153-02","TEST-D5DD41AEBE4261C5FBAE-R193-01","TEST-D5DD41AEBE4261C5FBAE-R194-01","TEST-D5DD41AEBE4261C5FBAE-R195-01"]
+requirement_ids: ["REQ-D5DD41AEBE4261C5FBAE-R153-01","REQ-D5DD41AEBE4261C5FBAE-R153-02","REQ-D5DD41AEBE4261C5FBAE-R193-01","REQ-D5DD41AEBE4261C5FBAE-R194-01","REQ-D5DD41AEBE4261C5FBAE-R195-01","REQ-D5DD41AEBE4261C5FBAE-R221-01"]
+test_ids: ["TEST-D5DD41AEBE4261C5FBAE-BED7DE933A","TEST-D5DD41AEBE4261C5FBAE-0DE88809FB","TEST-D5DD41AEBE4261C5FBAE-R153-01","TEST-D5DD41AEBE4261C5FBAE-R153-02","TEST-D5DD41AEBE4261C5FBAE-R193-01","TEST-D5DD41AEBE4261C5FBAE-R194-01","TEST-D5DD41AEBE4261C5FBAE-R195-01","TEST-D5DD41AEBE4261C5FBAE-R221-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "f9a71c4bc0eb9fa2837312ad1452b7cbf37691c72f0de281d66483f44f15d594"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "ae476dbae5d32d3fadcc45da576adb254fbb6da664eb5fc4d994dedcba784978"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-D5DD41AEBE4261C5FBAE-0DE88809FB"],"verification":["TEST-D5DD41AEBE4261C5FBAE-0DE88809FB"]}}
-paired_requirement_tests: [{"requirement":"REQ-D5DD41AEBE4261C5FBAE-R153-01","test":"TEST-D5DD41AEBE4261C5FBAE-R153-01","status":"NotRun"},{"requirement":"REQ-D5DD41AEBE4261C5FBAE-R153-02","test":"TEST-D5DD41AEBE4261C5FBAE-R153-02","status":"NotRun"},{"requirement":"REQ-D5DD41AEBE4261C5FBAE-R193-01","test":"TEST-D5DD41AEBE4261C5FBAE-R193-01","status":"NotRun"},{"requirement":"REQ-D5DD41AEBE4261C5FBAE-R194-01","test":"TEST-D5DD41AEBE4261C5FBAE-R194-01","status":"NotRun"},{"requirement":"REQ-D5DD41AEBE4261C5FBAE-R195-01","test":"TEST-D5DD41AEBE4261C5FBAE-R195-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D5DD41AEBE4261C5FBAE-R153-01","test":"TEST-D5DD41AEBE4261C5FBAE-R153-01","status":"NotRun"},{"requirement":"REQ-D5DD41AEBE4261C5FBAE-R153-02","test":"TEST-D5DD41AEBE4261C5FBAE-R153-02","status":"NotRun"},{"requirement":"REQ-D5DD41AEBE4261C5FBAE-R193-01","test":"TEST-D5DD41AEBE4261C5FBAE-R193-01","status":"NotRun"},{"requirement":"REQ-D5DD41AEBE4261C5FBAE-R194-01","test":"TEST-D5DD41AEBE4261C5FBAE-R194-01","status":"NotRun"},{"requirement":"REQ-D5DD41AEBE4261C5FBAE-R195-01","test":"TEST-D5DD41AEBE4261C5FBAE-R195-01","status":"NotRun"},{"requirement":"REQ-D5DD41AEBE4261C5FBAE-R221-01","test":"TEST-D5DD41AEBE4261C5FBAE-R221-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"D1 exact key domain and point provider"}
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 approved_design_scopes: ["SDL-K1-local: D4 scoped; runtime NotRun"]
@@ -257,3 +257,10 @@ Controlling design references: [sdl.md](../../../../../docs/implementation/crate
 **Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 221 — exact local SDL-K1 source candidate
+
+**REQ-D5DD41AEBE4261C5FBAE-R221-01.** Consume entire LOOKUP namespace KEY parameter/tagged INT/string RETURN VALUE [semicolon] EOF on existing SDL scanner under original checked input/work. Contextual K1 keywords do not change existing SDL0 grammar. Reject NUL/empty identifiers via common scanner, wrong atoms, naked numbers, decimal/rational/NULL, malformed tagged integer, comments or trailing statements; no parser fallback. Retain one charged inert request only after whole valid source, with checked cleanup.
+
+**TEST-D5DD41AEBE4261C5FBAE-R221-01 (NotRun for full acceptance; executed scoped evidence recorded separately).** Exact fixed local K1 source checks, independent original SDL0 regression and selected host point outcome tests are individually recorded in separate evidence. No hosted CI, broader grammar, runtime profile or unobserved point-failure claims.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D1B98881B6EEF0A138D3"
 title: "Rust contract: crates/samueldb-catalog/src/validation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 161
+revision: 4
+package_revision: 216
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-catalog/src/validation.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/catalog.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D1B98881B6EEF0A138D3-9E73E878F3","REQ-D1B98881B6EEF0A138D3-53D0C7ED15","REQ-D1B98881B6EEF0A138D3-R149-01","REQ-D1B98881B6EEF0A138D3-R149-02","REQ-D1B98881B6EEF0A138D3-R161-01"]
-test_ids: ["TEST-D1B98881B6EEF0A138D3-2B1D6194EB","TEST-D1B98881B6EEF0A138D3-045C4D0ACB","TEST-D1B98881B6EEF0A138D3-FCECD3959D","TEST-D1B98881B6EEF0A138D3-R149-01","TEST-D1B98881B6EEF0A138D3-R149-02","TEST-D1B98881B6EEF0A138D3-R161-01"]
+requirement_ids: ["REQ-D1B98881B6EEF0A138D3-9E73E878F3","REQ-D1B98881B6EEF0A138D3-53D0C7ED15","REQ-D1B98881B6EEF0A138D3-R149-01","REQ-D1B98881B6EEF0A138D3-R149-02","REQ-D1B98881B6EEF0A138D3-R161-01","REQ-D1B98881B6EEF0A138D3-R216-01"]
+test_ids: ["TEST-D1B98881B6EEF0A138D3-2B1D6194EB","TEST-D1B98881B6EEF0A138D3-045C4D0ACB","TEST-D1B98881B6EEF0A138D3-FCECD3959D","TEST-D1B98881B6EEF0A138D3-R149-01","TEST-D1B98881B6EEF0A138D3-R149-02","TEST-D1B98881B6EEF0A138D3-R161-01","TEST-D1B98881B6EEF0A138D3-R216-01"]
 referenced_requirement_ids: ["F14","F73"]
 prior_document_sha256: "877a4f7df24a9e2cec9d92f0901cd9c13b1cadc5063b1989d1061b90fe24fd7c"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R161 D1C-ID1 scoped module reconciliation; D4 design dispositi
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "3aaffd86459db5726232a3d18e47bd8ccfd24697084e05866d4cc14530c10447"
-paired_requirement_tests: [{"requirement":"REQ-D1B98881B6EEF0A138D3-R149-01","test":"TEST-D1B98881B6EEF0A138D3-R149-01","status":"NotRun"},{"requirement":"REQ-D1B98881B6EEF0A138D3-R149-02","test":"TEST-D1B98881B6EEF0A138D3-R149-02","status":"NotRun"},{"requirement":"REQ-D1B98881B6EEF0A138D3-R161-01","test":"TEST-D1B98881B6EEF0A138D3-R161-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D1B98881B6EEF0A138D3-R149-01","test":"TEST-D1B98881B6EEF0A138D3-R149-01","status":"NotRun"},{"requirement":"REQ-D1B98881B6EEF0A138D3-R149-02","test":"TEST-D1B98881B6EEF0A138D3-R149-02","status":"NotRun"},{"requirement":"REQ-D1B98881B6EEF0A138D3-R161-01","test":"TEST-D1B98881B6EEF0A138D3-R161-01","status":"NotRun"},{"requirement":"REQ-D1B98881B6EEF0A138D3-R216-01","test":"TEST-D1B98881B6EEF0A138D3-R216-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-catalog/src/validation.rs
@@ -219,3 +219,9 @@ Controlling design references: [71-d1c-catalog-records.md](../../../docs/impleme
 **TEST-D1B98881B6EEF0A138D3-R161-01 (NotRun; verifies REQ-D1B98881B6EEF0A138D3-R161-01).** NotRun: Attach a valid reservation for operation A/ID ...02 to byte-compatible descriptor prepared for operation B. Refuse terminal publication; original H burn is unchanged and no scope detail is disclosed to B.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+## Revision 216 — exact static context remains inline
+
+**REQ-D1B98881B6EEF0A138D3-R216-01.** Expanded native reviewed descriptor provenance MUST remain in the original checked KV TypeContext without adding an uncharged allocation, erasing authority identity, or changing semantic validation. Catalog keeps the fixed native stack enum inline; the narrowly scoped large-enum lint exception documents this intentional layout, not a general suspension of safety checks. No new capacity ceiling or public authority.
+
+**TEST-D1B98881B6EEF0A138D3-R216-01 (NotRun; verifies REQ-D1B98881B6EEF0A138D3-R216-01).** Rebuild the exact Q0 and ordinary G1-V selections under strict Clippy and run existing Catalog/schema preflight and host KV/regression tests. Evidence is in the separate register, not hosted qualification.

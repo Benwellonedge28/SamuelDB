@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F71BC5E2C3594C30A706"
 title: "Rust contract: crates/samueldb-types/src/validation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 158
+revision: 6
+package_revision: 229
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/validation.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F71BC5E2C3594C30A706-813FFB0E44","REQ-F71BC5E2C3594C30A706-6D2BA34116","REQ-F71BC5E2C3594C30A706-R148-01","REQ-F71BC5E2C3594C30A706-R148-02"]
-test_ids: ["TEST-F71BC5E2C3594C30A706-A2E94225D0","TEST-F71BC5E2C3594C30A706-4F0E64211D","TEST-F71BC5E2C3594C30A706-3C46EDE415","TEST-F71BC5E2C3594C30A706-R148-01","TEST-F71BC5E2C3594C30A706-R148-02"]
+requirement_ids: ["REQ-F71BC5E2C3594C30A706-813FFB0E44","REQ-F71BC5E2C3594C30A706-6D2BA34116","REQ-F71BC5E2C3594C30A706-R148-01","REQ-F71BC5E2C3594C30A706-R148-02","REQ-F71BC5E2C3594C30A706-R223-01","REQ-F71BC5E2C3594C30A706-R228-01","REQ-F71BC5E2C3594C30A706-R229-01"]
+test_ids: ["TEST-F71BC5E2C3594C30A706-A2E94225D0","TEST-F71BC5E2C3594C30A706-4F0E64211D","TEST-F71BC5E2C3594C30A706-3C46EDE415","TEST-F71BC5E2C3594C30A706-R148-01","TEST-F71BC5E2C3594C30A706-R148-02","TEST-F71BC5E2C3594C30A706-R223-01","TEST-F71BC5E2C3594C30A706-R228-01","TEST-F71BC5E2C3594C30A706-R229-01"]
 referenced_requirement_ids: ["F08","F43","F68"]
 prior_document_sha256: "c234c0663ea60f34f6c32afd36e039e3ed34bd533876d8efd554536b2ed24eac"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R158 G1-V scoped semantic reconciliation; D4 disposition separ
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "9ad19329604cf04b268061f0c7d1121e2d4dc33efbd94e4290962e2750e05533"
-paired_requirement_tests: [{"requirement":"REQ-F71BC5E2C3594C30A706-R148-01","test":"TEST-F71BC5E2C3594C30A706-R148-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R148-02","test":"TEST-F71BC5E2C3594C30A706-R148-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F71BC5E2C3594C30A706-R148-01","test":"TEST-F71BC5E2C3594C30A706-R148-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R148-02","test":"TEST-F71BC5E2C3594C30A706-R148-02","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R223-01","test":"TEST-F71BC5E2C3594C30A706-R223-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R228-01","test":"TEST-F71BC5E2C3594C30A706-R228-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R229-01","test":"TEST-F71BC5E2C3594C30A706-R229-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-types/src/validation.rs
@@ -215,3 +215,24 @@ First G1-V typed validation consumes admitted Value/Record candidates and exact 
 Controlling design references: [value.contract.md](value.contract.md) · [record.contract.md](record.contract.md) · [type_descriptor.contract.md](type_descriptor.contract.md) · [87-g1v-resources-errors-and-cv1.md](../../../docs/implementation/87-g1v-resources-errors-and-cv1.md) · [73-d1c-rows-keys-and-reads.md](../../../docs/implementation/73-d1c-rows-keys-and-reads.md) · [validation.contract.md](../../samueldb-encoding/src/validation.contract.md) · [validation.contract.md](../../samueldb-schema/src/validation.contract.md).
 
 This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Rev223 — D1C-ID1 shared typed prerequisite
+
+**REQ-F71BC5E2C3594C30A706-R223-01.** Durable structural role/value/key checks validate current exact original attempt and grant before inspecting values, then revalidate before success. Nested retained Values must match the exact attempt lineage; explicit Null only nullable field; no Boolean/Decimal/Rational key. Exact Integer/Text/Bytes comparator uses existing Numeric and byte comparisons under the original grant. No layout/current row presence or permission inferred.
+
+**TEST-F71BC5E2C3594C30A706-R223-01 (verifies REQ-F71BC5E2C3594C30A706-R223-01).** Selected compile and existing logical scalar regression tests; actual protected durable descriptor-binding runtime remains held. Actual integrated evidence is recorded separately.
+
+
+## Rev228 — private typed history and successive create inventory
+
+**REQ-F71BC5E2C3594C30A706-R228-01.** Compare selected owner-retained same-ledger key to exact current-attempt query key only under same current durable descriptor. Current key must match exact current attempt lineage and key domain; old key must match same ledger and same domain; existing Numeric/lexicographic exact comparators reused. Caller alone proves retained historical owner and policy; helper never grants permission or chooses retained record.
+
+**TEST-F71BC5E2C3594C30A706-R228-01 (NotRun in design; verifies REQ-F71BC5E2C3594C30A706-R228-01).** Actual linked Model history across distinct Core operations verifies retained Bytes and Integer keys with current inputs; wrong key type and stale cut refuse; prior profiles remain unchanged. Actual scoped local evidence separately registered.
+
+
+## Rev229 — atomic private typed batch and original custody
+
+**REQ-F71BC5E2C3594C30A706-R229-01.** MUST compare same declared domain and nullable policy: current input requires exact current attempt; retained value same ledger and caller-selected original immutable owner history. Null differs from all nonnull values. Use exact Numeric canonical integer components for Integer/Decimal/Rational equality without coercion or new normalization; exact Text/Bytes octets and Boolean. Revalidate descriptor before success. No retained data selection or permission here.
+
+**TEST-F71BC5E2C3594C30A706-R229-01 (NotRun in design; verifies REQ-F71BC5E2C3594C30A706-R229-01).** Actual linked Model batch identical KV/Relation and normalized Decimal same-value refusals; wrong shape/domain refusal. Prior profile regressions. Actual scoped local evidence separately registered.

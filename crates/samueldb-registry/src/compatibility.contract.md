@@ -3,8 +3,8 @@ document_id: "SDB-DOC-4675B6808C7890B8A888"
 title: "Rust contract: crates/samueldb-registry/src/compatibility.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 149
+revision: 4
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-registry/src/compatibility.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/registry.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-4675B6808C7890B8A888-813FFB0E44","REQ-4675B6808C7890B8A888-6D2BA34116","REQ-4675B6808C7890B8A888-R149-01","REQ-4675B6808C7890B8A888-R149-02"]
-test_ids: ["TEST-4675B6808C7890B8A888-A2E94225D0","TEST-4675B6808C7890B8A888-1559B87472","TEST-4675B6808C7890B8A888-462CB555EF","TEST-4675B6808C7890B8A888-R149-01","TEST-4675B6808C7890B8A888-R149-02"]
+requirement_ids: ["REQ-4675B6808C7890B8A888-813FFB0E44","REQ-4675B6808C7890B8A888-6D2BA34116","REQ-4675B6808C7890B8A888-R149-01","REQ-4675B6808C7890B8A888-R149-02","REQ-4675B6808C7890B8A888-R216-01","REQ-4675B6808C7890B8A888-R223-01"]
+test_ids: ["TEST-4675B6808C7890B8A888-A2E94225D0","TEST-4675B6808C7890B8A888-1559B87472","TEST-4675B6808C7890B8A888-462CB555EF","TEST-4675B6808C7890B8A888-R149-01","TEST-4675B6808C7890B8A888-R149-02","TEST-4675B6808C7890B8A888-R216-01","TEST-4675B6808C7890B8A888-R223-01"]
 referenced_requirement_ids: ["F01","F53","P099"]
 prior_document_sha256: "4dd178c6f644b09fb7b28617b88263b0a84cb7f82fca16d9fe288305174e6434"
 source_revision: "Rev145"
-coverage_status: "R149 scoped semantic clarification; D4 review pending"
+coverage_status: "R216 owner-approved Q0 static qualification; selected owner tests Pass; whole-runtime/host qualification separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f6d3261ca3b2b9bba0831a740de214f08b46660bc60c1d93979bacfa718bcb5e"
-paired_requirement_tests: [{"requirement":"REQ-4675B6808C7890B8A888-R149-01","test":"TEST-4675B6808C7890B8A888-R149-01","status":"NotRun"},{"requirement":"REQ-4675B6808C7890B8A888-R149-02","test":"TEST-4675B6808C7890B8A888-R149-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-4675B6808C7890B8A888-R149-01","test":"TEST-4675B6808C7890B8A888-R149-01","status":"NotRun"},{"requirement":"REQ-4675B6808C7890B8A888-R149-02","test":"TEST-4675B6808C7890B8A888-R149-02","status":"NotRun"},{"requirement":"REQ-4675B6808C7890B8A888-R216-01","test":"TEST-4675B6808C7890B8A888-R216-01","status":"Pass"},{"requirement":"REQ-4675B6808C7890B8A888-R223-01","test":"TEST-4675B6808C7890B8A888-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-registry/src/compatibility.rs
@@ -212,3 +212,20 @@ Compatibility handles inert evidence only; numeric/types/encoding owners supply 
 **Open before D4:** The actual conformance matrix, evidence versions and approved mapping directions remain to be frozen and tested per profile. Static G1-V volatile proof does not qualify D1C or optional interfaces.
 
 **Revision history:** R149 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+## Revision 216 — Baseline comparison does not imply specialized eligibility
+
+Samuel approved the Rev215 static Q0 binding direction. This amendment records the selected native owner implementation and narrow evidence; all unqualified broader runtime/hosting/cryptographic claims and older NotRun evidence remain distinct.
+
+**REQ-4675B6808C7890B8A888-R216-01.** Public compare_exact MUST refuse a Q0-specialized offered or expected descriptor; ordinary read/write/key-order semantic facts never constitute Q0 review. Internal specialized field comparison checks exact immutable descriptor and those baseline facts only as one prerequisite of Registry::prepare_q0_static, not as binding, runtime or final transfer proof. Unsupported is explicit, not baseline fallback.
+
+**TEST-4675B6808C7890B8A888-R216-01.** The actual Registry unit q0_review_refuses_ordinary_missing_foreign_and_mismatched_assembly passed: equality plus ordinary facts still produces Unsupported for public compare_exact, reviewed change/missing baseline fact cannot qualify specialized preparation.
+
+Prior document SHA-256 before this amendment: `4041b8fd365e7d9f6a92bd05437186b578891336ee1355f661e4dddcb0cbf0c4`.
+
+
+## Revision 223 — Scoped D1C-ID1 static Registry qualification
+
+**REQ-4675B6808C7890B8A888-R223-01.** Mode3 full Descriptor equality precedes positive static compatibility; require exact nonzero identity/artifact/provider qualification reference and complete independently reviewed mode3 evidence. Ordinary semantic or Q0 evidence does not satisfy mode3. No physical provider proof is minted.
+
+**TEST-4675B6808C7890B8A888-R223-01 (verifies REQ-4675B6808C7890B8A888-R223-01).** exact_adapter_independent_facts_scope_and_predecessor: each independent evidence omission/provider mismatch/identity mismatch refuses. Independent final evidence is recorded separately; real provider qualification, actual durable recovery, runtime and hosted activation remain NotRun.

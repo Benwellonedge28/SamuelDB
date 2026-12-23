@@ -3,8 +3,8 @@ document_id: "SDB-DOC-33F7408BE857160533C3"
 title: "Build contract: crates/samueldb-encoding/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 197
+revision: 9
+package_revision: 222
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: ["types","numeric","resource","platform","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-33F7408BE857160533C3-074848E0F6","REQ-33F7408BE857160533C3-2649C12C29","REQ-33F7408BE857160533C3-39988937F7","REQ-33F7408BE857160533C3-BBFC16FDE3","REQ-33F7408BE857160533C3-8BDBFFB283","REQ-33F7408BE857160533C3-5831A23246","REQ-33F7408BE857160533C3-FA19F47C71","REQ-33F7408BE857160533C3-R148-01","REQ-33F7408BE857160533C3-R148-02","REQ-33F7408BE857160533C3-R160-01","REQ-33F7408BE857160533C3-R161-01","REQ-33F7408BE857160533C3-R162-01","REQ-33F7408BE857160533C3-R196-01","REQ-33F7408BE857160533C3-R196-02","REQ-33F7408BE857160533C3-R196-03","REQ-33F7408BE857160533C3-R197-01","REQ-33F7408BE857160533C3-R197-02"]
-test_ids: ["TEST-33F7408BE857160533C3-9A8163E88B","TEST-33F7408BE857160533C3-R148-01","TEST-33F7408BE857160533C3-R148-02","TEST-33F7408BE857160533C3-R160-01","TEST-33F7408BE857160533C3-R161-01","TEST-33F7408BE857160533C3-R162-01","TEST-33F7408BE857160533C3-R196-01","TEST-33F7408BE857160533C3-R196-02","TEST-33F7408BE857160533C3-R196-03","TEST-33F7408BE857160533C3-R197-01","TEST-33F7408BE857160533C3-R197-02"]
+requirement_ids: ["REQ-33F7408BE857160533C3-074848E0F6","REQ-33F7408BE857160533C3-2649C12C29","REQ-33F7408BE857160533C3-39988937F7","REQ-33F7408BE857160533C3-BBFC16FDE3","REQ-33F7408BE857160533C3-8BDBFFB283","REQ-33F7408BE857160533C3-5831A23246","REQ-33F7408BE857160533C3-FA19F47C71","REQ-33F7408BE857160533C3-R148-01","REQ-33F7408BE857160533C3-R148-02","REQ-33F7408BE857160533C3-R160-01","REQ-33F7408BE857160533C3-R161-01","REQ-33F7408BE857160533C3-R162-01","REQ-33F7408BE857160533C3-R196-01","REQ-33F7408BE857160533C3-R196-02","REQ-33F7408BE857160533C3-R196-03","REQ-33F7408BE857160533C3-R197-01","REQ-33F7408BE857160533C3-R197-02","REQ-33F7408BE857160533C3-R222-01","REQ-33F7408BE857160533C3-R223-ENC-01"]
+test_ids: ["TEST-33F7408BE857160533C3-9A8163E88B","TEST-33F7408BE857160533C3-R148-01","TEST-33F7408BE857160533C3-R148-02","TEST-33F7408BE857160533C3-R160-01","TEST-33F7408BE857160533C3-R161-01","TEST-33F7408BE857160533C3-R162-01","TEST-33F7408BE857160533C3-R196-01","TEST-33F7408BE857160533C3-R196-02","TEST-33F7408BE857160533C3-R196-03","TEST-33F7408BE857160533C3-R197-01","TEST-33F7408BE857160533C3-R197-02","TEST-33F7408BE857160533C3-R222-01","TEST-33F7408BE857160533C3-R223-ENC-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "a0ccbad0e5359a00e95e39050f126912d6c54a7032488f28aa480f5773a002a7"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "49a7d1343f2a5f4ed0010dd0123e6c4927839e558a5d582e4319f505b31c668f"
-paired_requirement_tests: [{"requirement":"REQ-33F7408BE857160533C3-R148-01","test":"TEST-33F7408BE857160533C3-R148-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R148-02","test":"TEST-33F7408BE857160533C3-R148-02","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R160-01","test":"TEST-33F7408BE857160533C3-R160-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R161-01","test":"TEST-33F7408BE857160533C3-R161-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R162-01","test":"TEST-33F7408BE857160533C3-R162-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R196-01","test":"TEST-33F7408BE857160533C3-R196-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R196-02","test":"TEST-33F7408BE857160533C3-R196-02","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R196-03","test":"TEST-33F7408BE857160533C3-R196-03","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R197-01","test":"TEST-33F7408BE857160533C3-R197-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R197-02","test":"TEST-33F7408BE857160533C3-R197-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-33F7408BE857160533C3-R148-01","test":"TEST-33F7408BE857160533C3-R148-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R148-02","test":"TEST-33F7408BE857160533C3-R148-02","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R160-01","test":"TEST-33F7408BE857160533C3-R160-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R161-01","test":"TEST-33F7408BE857160533C3-R161-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R162-01","test":"TEST-33F7408BE857160533C3-R162-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R196-01","test":"TEST-33F7408BE857160533C3-R196-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R196-02","test":"TEST-33F7408BE857160533C3-R196-02","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R196-03","test":"TEST-33F7408BE857160533C3-R196-03","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R197-01","test":"TEST-33F7408BE857160533C3-R197-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R197-02","test":"TEST-33F7408BE857160533C3-R197-02","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R222-01","test":"TEST-33F7408BE857160533C3-R222-01","status":"NotRun"},{"requirement":"REQ-33F7408BE857160533C3-R223-ENC-01","test":"TEST-33F7408BE857160533C3-R223-ENC-01","status":"NotRun"}]
 r196_review: {"disposition":"D4 candidate scoped private exact field mapping; owner approval pending","remaining_gate":"Owner approval precise local mapping design; actual graph/runtime NotRun."}
 r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Generic raw schema grammar parser, schema DDL and SCHEMA-DRAFT1 migration authority remain distinct; typed descriptor validation beyond selected codec belongs to owner."}
 ---
@@ -300,3 +300,17 @@ Controlling design references: [encoding.md](../../docs/implementation/crates/en
 **Remaining gate:** Generic raw schema grammar parser, schema DDL and SCHEMA-DRAFT1 migration authority remain distinct; typed descriptor validation beyond selected codec belongs to owner..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 222 — Scoped private CV1 map candidate
+
+**REQ-33F7408BE857160533C3-R222-01.** Select cv1-map-local1 as default-off; it forwards only existing g1-v. Same five normal path dependencies and no dev/build/external edge. Exact module addition interchange.rs. No F1, protected format, new target or provider activation.
+
+**TEST-33F7408BE857160533C3-R222-01 (verifies REQ-33F7408BE857160533C3-R222-01).** Compile selected and g1-v independently; compare resolved dependency/module closure. Local source and verification candidate only; wider interoperability, hosted CI, provider and runtime release remain NotRun.
+
+
+## Revision 223 — D1C-ID1 structural encoding prerequisite
+
+**REQ-33F7408BE857160533C3-R223-ENC-01.** Owner-approved compute-sha256 =0.0.4 dependency is selected only by the local synthetic d1c-id1 feature, default features explicitly false and no extra features. Exact internal normal edges Types, Numeric, Resource, Platform and Error forward corresponding d1c-id1; existing G1-V graph and map scope unchanged. Downloaded crate archive matches b61a6ec7f387e73e3960874e627d5fdd75ad60427c3216a6d044bab717751775; exact archive source 446995ba54951c1d9f12f22dc7cd675b8fb148fd97af74cd62abe57b43c1a02a, manifest 866dba1b93fbc252f3ebdfa60858855f642f7b9dd207ab4cb744b6f3d0457ad2. Cargo registry cache archive digest equals independent download and generated exact package lock entry. Normalized manifest sets rust-version 1.97, Unlicense public-domain notice, no dependencies/build/proc/native inputs, seven regular archive entries, only Rust source root #![no_std] and #![forbid(unsafe_code)]. No cryptographic provider, AP1/P1R1, encryption or persisted live mode activation.
+
+**TEST-33F7408BE857160533C3-R223-ENC-01 (verifies REQ-33F7408BE857160533C3-R223-ENC-01).** Verify locked selected graph and compile selected exact Rust sources with pinned 1.97.1, external direct normal edge only under mode3; prior independent G1-V and CV1 MAP graphs and tests remain intact. Independent source digest admission and known-answer checks separate from whole-engine qualification. Actual local selected implementation evidence is recorded separately; D0 metadata preserves runtime NotRun.

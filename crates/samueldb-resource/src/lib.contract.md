@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1168436CDFC53669E4DF"
 title: "Rust contract: crates/samueldb-resource/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 195
+revision: 10
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-resource/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/resource.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1168436CDFC53669E4DF-813FFB0E44","REQ-1168436CDFC53669E4DF-6D2BA34116","REQ-1168436CDFC53669E4DF-R147-01","REQ-1168436CDFC53669E4DF-R147-02","REQ-1168436CDFC53669E4DF-R180-01","REQ-1168436CDFC53669E4DF-R182-01","REQ-1168436CDFC53669E4DF-R195-01"]
-test_ids: ["TEST-1168436CDFC53669E4DF-A2E94225D0","TEST-1168436CDFC53669E4DF-55116AEEF9","TEST-1168436CDFC53669E4DF-66BC268FF8","TEST-1168436CDFC53669E4DF-R147-01","TEST-1168436CDFC53669E4DF-R147-02","TEST-1168436CDFC53669E4DF-R180-01","TEST-1168436CDFC53669E4DF-R182-01","TEST-1168436CDFC53669E4DF-R195-01"]
+requirement_ids: ["REQ-1168436CDFC53669E4DF-813FFB0E44","REQ-1168436CDFC53669E4DF-6D2BA34116","REQ-1168436CDFC53669E4DF-R147-01","REQ-1168436CDFC53669E4DF-R147-02","REQ-1168436CDFC53669E4DF-R180-01","REQ-1168436CDFC53669E4DF-R182-01","REQ-1168436CDFC53669E4DF-R195-01","REQ-1168436CDFC53669E4DF-R215-01","REQ-1168436CDFC53669E4DF-R223-01"]
+test_ids: ["TEST-1168436CDFC53669E4DF-A2E94225D0","TEST-1168436CDFC53669E4DF-55116AEEF9","TEST-1168436CDFC53669E4DF-66BC268FF8","TEST-1168436CDFC53669E4DF-R147-01","TEST-1168436CDFC53669E4DF-R147-02","TEST-1168436CDFC53669E4DF-R180-01","TEST-1168436CDFC53669E4DF-R182-01","TEST-1168436CDFC53669E4DF-R195-01","TEST-1168436CDFC53669E4DF-R215-01","TEST-1168436CDFC53669E4DF-R223-01"]
 referenced_requirement_ids: ["F02"]
 prior_document_sha256: "4ac438ea7909ac13d0456991e4fdaaafae472dbcc91d4175cb77efdb2eae8b6d"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R195 approved prior scope and/or candidate design closure; act
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "e37f218a2418c3a0e1fbf9c4ed790232bb97e258acc5ed569fd67dd6a6145a34"
-paired_requirement_tests: [{"requirement":"REQ-1168436CDFC53669E4DF-R147-01","test":"TEST-1168436CDFC53669E4DF-R147-01","status":"NotRun"},{"requirement":"REQ-1168436CDFC53669E4DF-R147-02","test":"TEST-1168436CDFC53669E4DF-R147-02","status":"NotRun"},{"requirement":"REQ-1168436CDFC53669E4DF-R180-01","test":"TEST-1168436CDFC53669E4DF-R180-01","status":"NotRun"},{"requirement":"REQ-1168436CDFC53669E4DF-R182-01","test":"TEST-1168436CDFC53669E4DF-R182-01","status":"NotRun"},{"requirement":"REQ-1168436CDFC53669E4DF-R195-01","test":"TEST-1168436CDFC53669E4DF-R195-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1168436CDFC53669E4DF-R147-01","test":"TEST-1168436CDFC53669E4DF-R147-01","status":"NotRun"},{"requirement":"REQ-1168436CDFC53669E4DF-R147-02","test":"TEST-1168436CDFC53669E4DF-R147-02","status":"NotRun"},{"requirement":"REQ-1168436CDFC53669E4DF-R180-01","test":"TEST-1168436CDFC53669E4DF-R180-01","status":"NotRun"},{"requirement":"REQ-1168436CDFC53669E4DF-R182-01","test":"TEST-1168436CDFC53669E4DF-R182-01","status":"NotRun"},{"requirement":"REQ-1168436CDFC53669E4DF-R195-01","test":"TEST-1168436CDFC53669E4DF-R195-01","status":"NotRun"},{"requirement":"REQ-1168436CDFC53669E4DF-R215-01","test":"TEST-1168436CDFC53669E4DF-R215-01","status":"NotRun"},{"requirement":"REQ-1168436CDFC53669E4DF-R223-01","test":"TEST-1168436CDFC53669E4DF-R223-01","status":"NotRun"}]
 r195_review: {"disposition":"RES0-RANK scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 ---
 
@@ -278,3 +278,19 @@ Controlling design references: [resource.md](../../../docs/implementation/crates
 **Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 215 — Resource facade for bounded Q0 primitives
+
+**REQ-1168436CDFC53669E4DF-R215-01.** The G1-V Resource facade MUST reexport the exact Resource-owned SyntheticClock, AttemptLineage and BufferCustody rather than wrappers introducing fresh authority, dependency, storage format or global clock. These values do not constitute Query admission, authorization or result publication.
+
+**TEST-1168436CDFC53669E4DF-R215-01 (NotRun for full acceptance; scoped evidence below).** Local workspace strict Clippy, Core and Resource tests and the existing G1-V named host integration tests passed with the candidate facade. Physical host qualification and actual Q0 result release remain NotRun.
+
+This candidate retains all previous contract text and leaves broader maturity, runtime and provider approval unchanged. No public Q0 path, format, durable profile, dependency or remote change is asserted.
+
+
+## Revision 223 — Scoped D1C-ID1 foundation candidate
+
+**REQ-1168436CDFC53669E4DF-R223-01.** Both independently selected native contexts use exact existing checked ledger, grants, reservation and charged buffer; only D1C exposes prospective durable append/evidence preflight and move-only submission/evidence custody. This is independent from operation authorization, checkpoint or ID issuance.
+
+**TEST-1168436CDFC53669E4DF-R223-01 (verifies REQ-1168436CDFC53669E4DF-R223-01).** Build selected and default-off/old G1V; prove failed retained admission does not partially reserve. Runtime/host qualification and actual durable transaction acceptance remain NotRun.

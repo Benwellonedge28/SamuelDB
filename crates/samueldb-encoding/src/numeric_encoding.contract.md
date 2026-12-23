@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E943956CB73E1254E32C"
 title: "Rust contract: crates/samueldb-encoding/src/numeric_encoding.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 196
+revision: 5
+package_revision: 229
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/numeric_encoding.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E943956CB73E1254E32C-813FFB0E44","REQ-E943956CB73E1254E32C-6D2BA34116","REQ-E943956CB73E1254E32C-R148-01","REQ-E943956CB73E1254E32C-R148-02","REQ-E943956CB73E1254E32C-R161-01","REQ-E943956CB73E1254E32C-R196-01"]
-test_ids: ["TEST-E943956CB73E1254E32C-A2E94225D0","TEST-E943956CB73E1254E32C-1865E8E7DD","TEST-E943956CB73E1254E32C-7D0995E982","TEST-E943956CB73E1254E32C-R148-01","TEST-E943956CB73E1254E32C-R148-02","TEST-E943956CB73E1254E32C-R161-01","TEST-E943956CB73E1254E32C-R196-01"]
+requirement_ids: ["REQ-E943956CB73E1254E32C-813FFB0E44","REQ-E943956CB73E1254E32C-6D2BA34116","REQ-E943956CB73E1254E32C-R148-01","REQ-E943956CB73E1254E32C-R148-02","REQ-E943956CB73E1254E32C-R161-01","REQ-E943956CB73E1254E32C-R196-01","REQ-E943956CB73E1254E32C-R229-01"]
+test_ids: ["TEST-E943956CB73E1254E32C-A2E94225D0","TEST-E943956CB73E1254E32C-1865E8E7DD","TEST-E943956CB73E1254E32C-7D0995E982","TEST-E943956CB73E1254E32C-R148-01","TEST-E943956CB73E1254E32C-R148-02","TEST-E943956CB73E1254E32C-R161-01","TEST-E943956CB73E1254E32C-R196-01","TEST-E943956CB73E1254E32C-R229-01"]
 referenced_requirement_ids: ["F08","F09","F61","F64","P099"]
 prior_document_sha256: "08b31d17f371c7fd26aea07945aa5cfa0333ebea914d581df76b072e5bbd72f6"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a3b34e5bfa79579ba5b52f029c526ea759238675df2263ce9b475f5388eaac55"
-paired_requirement_tests: [{"requirement":"REQ-E943956CB73E1254E32C-R148-01","test":"TEST-E943956CB73E1254E32C-R148-01","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R148-02","test":"TEST-E943956CB73E1254E32C-R148-02","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R161-01","test":"TEST-E943956CB73E1254E32C-R161-01","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R196-01","test":"TEST-E943956CB73E1254E32C-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E943956CB73E1254E32C-R148-01","test":"TEST-E943956CB73E1254E32C-R148-01","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R148-02","test":"TEST-E943956CB73E1254E32C-R148-02","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R161-01","test":"TEST-E943956CB73E1254E32C-R161-01","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R196-01","test":"TEST-E943956CB73E1254E32C-R196-01","status":"NotRun"},{"requirement":"REQ-E943956CB73E1254E32C-R229-01","test":"TEST-E943956CB73E1254E32C-R229-01","status":"NotRun"}]
 r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 ---
 
@@ -259,3 +259,10 @@ Controlling design references: [encoding.md](../../../docs/implementation/crates
 **Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev229 — selected typed durable value bridge
+
+**REQ-E943956CB73E1254E32C-R229-01.** Use the one canonical Integer/Decimal/Rational minimal writer with checked callback before limb copies and around pair children. Preserve original Native Numeric owner representation, exact canonical signs and minimal magnitude, checked work and measured complete output; no new precision domain, rounding or arbitrary digit cap. Legacy synchronous caller retains previous bytes via no-op checkpoint.
+
+**TEST-E943956CB73E1254E32C-R229-01 (NotRun in design; verifies REQ-E943956CB73E1254E32C-R229-01).** Verify exact wide signed values and prior numeric fixtures, independent mid-payload cancellation control in shared scalar writer, no complete new output returned on refusal. Actual scoped local evidence in separate register. No production qualification.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D37FBCC788F7CB96E063"
 title: "Rust contract: crates/samueldb-storage-native/src/file.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 162
+revision: 11
+package_revision: 229
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/file.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D37FBCC788F7CB96E063-813FFB0E44","REQ-D37FBCC788F7CB96E063-6D2BA34116","REQ-D37FBCC788F7CB96E063-R151-01","REQ-D37FBCC788F7CB96E063-R151-02","REQ-D37FBCC788F7CB96E063-R159-01","REQ-D37FBCC788F7CB96E063-R160-01","REQ-D37FBCC788F7CB96E063-R161-01","REQ-D37FBCC788F7CB96E063-R162-01"]
-test_ids: ["TEST-D37FBCC788F7CB96E063-A2E94225D0","TEST-D37FBCC788F7CB96E063-FEAEA5B23F","TEST-D37FBCC788F7CB96E063-3C46EDE415","TEST-D37FBCC788F7CB96E063-R151-01","TEST-D37FBCC788F7CB96E063-R151-02","TEST-D37FBCC788F7CB96E063-R159-01","TEST-D37FBCC788F7CB96E063-R160-01","TEST-D37FBCC788F7CB96E063-R161-01","TEST-D37FBCC788F7CB96E063-R162-01"]
+requirement_ids: ["REQ-D37FBCC788F7CB96E063-813FFB0E44","REQ-D37FBCC788F7CB96E063-6D2BA34116","REQ-D37FBCC788F7CB96E063-R151-01","REQ-D37FBCC788F7CB96E063-R151-02","REQ-D37FBCC788F7CB96E063-R159-01","REQ-D37FBCC788F7CB96E063-R160-01","REQ-D37FBCC788F7CB96E063-R161-01","REQ-D37FBCC788F7CB96E063-R162-01","REQ-D37FBCC788F7CB96E063-R224-01","REQ-D37FBCC788F7CB96E063-R226-01","REQ-D37FBCC788F7CB96E063-R227-01","REQ-D37FBCC788F7CB96E063-R228-01","REQ-D37FBCC788F7CB96E063-R229-01"]
+test_ids: ["TEST-D37FBCC788F7CB96E063-A2E94225D0","TEST-D37FBCC788F7CB96E063-FEAEA5B23F","TEST-D37FBCC788F7CB96E063-3C46EDE415","TEST-D37FBCC788F7CB96E063-R151-01","TEST-D37FBCC788F7CB96E063-R151-02","TEST-D37FBCC788F7CB96E063-R159-01","TEST-D37FBCC788F7CB96E063-R160-01","TEST-D37FBCC788F7CB96E063-R161-01","TEST-D37FBCC788F7CB96E063-R162-01","TEST-D37FBCC788F7CB96E063-R224-01","TEST-D37FBCC788F7CB96E063-R226-01","TEST-D37FBCC788F7CB96E063-R227-01","TEST-D37FBCC788F7CB96E063-R228-01","TEST-D37FBCC788F7CB96E063-R229-01"]
 referenced_requirement_ids: ["F09","F10","F22"]
 prior_document_sha256: "02635ae96209c98885ce2cf411d55e4c7d068b9b74ea7ef4c2394a017ef2ed36"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped 
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "67718b20489649d4990525496e78a16e5651e67b1733a04a6227b6b6e41eed2b"
-paired_requirement_tests: [{"requirement":"REQ-D37FBCC788F7CB96E063-R151-01","test":"TEST-D37FBCC788F7CB96E063-R151-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R151-02","test":"TEST-D37FBCC788F7CB96E063-R151-02","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R159-01","test":"TEST-D37FBCC788F7CB96E063-R159-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R160-01","test":"TEST-D37FBCC788F7CB96E063-R160-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R161-01","test":"TEST-D37FBCC788F7CB96E063-R161-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R162-01","test":"TEST-D37FBCC788F7CB96E063-R162-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D37FBCC788F7CB96E063-R151-01","test":"TEST-D37FBCC788F7CB96E063-R151-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R151-02","test":"TEST-D37FBCC788F7CB96E063-R151-02","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R159-01","test":"TEST-D37FBCC788F7CB96E063-R159-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R160-01","test":"TEST-D37FBCC788F7CB96E063-R160-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R161-01","test":"TEST-D37FBCC788F7CB96E063-R161-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R162-01","test":"TEST-D37FBCC788F7CB96E063-R162-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R224-01","test":"TEST-D37FBCC788F7CB96E063-R224-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R226-01","test":"TEST-D37FBCC788F7CB96E063-R226-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R227-01","test":"TEST-D37FBCC788F7CB96E063-R227-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R228-01","test":"TEST-D37FBCC788F7CB96E063-R228-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R229-01","test":"TEST-D37FBCC788F7CB96E063-R229-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-native/src/file.rs
@@ -252,3 +252,38 @@ Controlling design references: [79-d1c-restore-and-promotion.md](../../../docs/i
 **TEST-D37FBCC788F7CB96E063-R162-01 (NotRun; verifies REQ-D37FBCC788F7CB96E063-R162-01).** Inject a member path alias of source file and cancel mid-copy; reject alias, remove only confirmed staging artifacts, and compare original source bytes unchanged.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 224 — Exact plain native physical fixture implementation
+
+**REQ-D37FBCC788F7CB96E063-R224-01.** Mode3 Store.meta exact 68 bytes and CURRENT descriptor exact 100 bytes including immutable mask 7, mode3 and little-endian CRC. Actual fresh closed root and independent provider16/Core fingerprint mapping, one original active WAL header and one Core identity bind, content plus parent barrier. Clean genesis structural manifest physically published only under fresh unbound fixture, exact initial WAL header extent and owner-relative slot. No arbitrary existing root or logical Ready; non-genesis publication held pending independent required-member/outcome/history closure.
+
+**TEST-D37FBCC788F7CB96E063-R224-01 (verifies REQ-D37FBCC788F7CB96E063-R224-01).** Actual exclusive private fixture creates Store.meta, WAL, man-0 and CURRENT.A, validates original bytes, rejects wrong profiles/CRC, duplicate manifest publication and stale selection. Observed scoped local evidence is separately recorded. Production/host qualification, generic reopen/rotation and hosted CI remain NotRun.
+
+
+## Rev226 — exact physical retirement and reinspection
+
+**REQ-D37FBCC788F7CB96E063-R226-01.** Retirement consumes NativeObject from exact active NativeFence, irrevocably closes that native append cell before remaining fallible checks and prevents a second active object even after failure. Pending unresolved native append fences uncertainty. Verify complete physical F1 framing, actual header writer/object, exact complete bytes and original physical digest and same current platform root. The RetiredNativeWal is read-only, not semantic End or rotation authorization.
+
+**TEST-D37FBCC788F7CB96E063-R226-01 (NotRun in design; verifies REQ-D37FBCC788F7CB96E063-R226-01).** Actual closed private fixture consumes sole active handle, verifies exact header and digest, live recheck, denies successor in same retired cell, settles resources; no writable exception. Actual execution evidence is held separately.
+
+
+## Rev227 — original durable host identity and post-barrier reinspection
+
+**REQ-D37FBCC788F7CB96E063-R227-01.** NativeFence retains at most one exact private last-successful original barrier origin; invalidate before a new submission may occur. No positive proof from offset or sequence alone, pending/uncertain remains fenced, and native single active/retired cell stays unchanged.
+
+**TEST-D37FBCC788F7CB96E063-R227-01 (NotRun in design; verifies REQ-D37FBCC788F7CB96E063-R227-01).** Actual append then independently checked barrier with exact written-prefix verification, negative mismatched sequence and bytes, no submission before barrier; checked owner evidence not logical completion. Actual execution evidence is recorded separately.
+
+
+## Rev228 — actual genesis anchor and first physical reserve
+
+**REQ-D37FBCC788F7CB96E063-R228-01.** NativeFence retains private exact genesis anchor only after original actual clean-generation-zero immutable manifest publication and exact same-parent CURRENT.A replacement/barrier; retain exact file identity copies (no raw supplied flag), original bootstrap receipt. Reinspect exact actual Store.meta, selected slot and manifest bytes, active WAL header and same native owner, originally absent B remains absent. Failure after possible slot publication fences uncertainty, never implies clean retry. Retain anchor across same live fixture append cell, not mutable root truth or generic writable reopen.
+
+**TEST-D37FBCC788F7CB96E063-R228-01 (NotRun in design; verifies REQ-D37FBCC788F7CB96E063-R228-01).** Actual fixture denies unqualified bootstrap before publication, confirms exact physical genesis, independently corrupts same-length Store.meta, manifest and CURRENT and verifies refusal, rejects occupied B, separately verifies old scope and retirement. Actual execution evidence is separate.
+
+
+## Rev229 — exact original uncertainty fencing
+
+**REQ-D37FBCC788F7CB96E063-R229-01.** NativeFence retains exact last possible original submission coordinates independently of last successful barrier, clearing last-possible on known no-submission after checked disposal only. It records last possible before synchronous possible submission. Provider uncertainty disposal irrevocably fences same original closed fixture root, invalidates positive latest barrier authority and retains pending original information rather than treating unknown as absence. No retry or successor authority.
+
+**TEST-D37FBCC788F7CB96E063-R229-01 (NotRun in design; verifies REQ-D37FBCC788F7CB96E063-R229-01).** Actual selected Native fixture invokes uncertainty fence after real append and original file barrier, denies repeated active/read/another sequence and re-acquire; prior native genesis/retirement profiles unchanged. Actual execution evidence is separate.

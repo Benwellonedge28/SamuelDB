@@ -1,0 +1,1681 @@
+//! Safe synchronous private filesystem mechanics fixtures.
+//! No storage provider or power-loss durability qualification is issued.
+use crate::ByteBuffer;
+use samueldb_error::{ErrorCode, G1vError, OperationPhase, Result};
+use samueldb_resource::RequestGrant;
+use std::{
+    fs::{self, DirBuilder, File, Metadata, OpenOptions, TryLockError},
+    io::{ErrorKind, Read, Seek, SeekFrom, Write},
+    os::unix::{
+        ffi::OsStrExt,
+        fs::{DirBuilderExt, FileExt, MetadataExt, OpenOptionsExt},
+    },
+    path::Path,
+};
+
+fn err(code: ErrorCode, phase: OperationPhase) -> G1vError {
+    G1vError::refusal(code, phase)
+}
+fn denied() -> G1vError {
+    err(ErrorCode::Denied, OperationPhase::Scope)
+}
+fn invalid() -> G1vError {
+    err(ErrorCode::InvalidValue, OperationPhase::Validation)
+}
+fn unresolved() -> G1vError {
+    G1vError::unavailable_fence(OperationPhase::Publication)
+}
+fn overflow() -> G1vError {
+    G1vError::checked_bound_overflow(OperationPhase::Admission)
+}
+fn units(n: usize) -> Result<u64> {
+    u64::try_from(n).map_err(|_| overflow())
+}
+fn io(e: std::io::Error) -> G1vError {
+    match e.kind() {
+        ErrorKind::PermissionDenied => denied(),
+        ErrorKind::Unsupported => err(ErrorCode::Unsupported, OperationPhase::Admission),
+        ErrorKind::AlreadyExists => err(ErrorCode::DuplicateIdentity, OperationPhase::Validation),
+        _ => unresolved(),
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct FileId {
+    dev: u64,
+    ino: u64,
+}
+impl FileId {
+    fn from(m: &Metadata) -> Self {
+        Self {
+            dev: m.dev(),
+            ino: m.ino(),
+        }
+    }
+}
+/// Explicit trusted fixture-owner assertions only. They are not proof of safe
+/// confinement and never grant production durable capability. The caller
+/// independently excludes hostile/mutable parents, mount changes, aliases and
+/// non-participating writers for the complete fixture lifetime.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct FixtureScope {
+    pub provider: [u8; 16],
+    pub qualification_generation: u64,
+    pub closed_private_parent: bool,
+    pub all_writers_cooperative: bool,
+    pub stable_mount: bool,
+}
+impl FixtureScope {
+    fn validate(self) -> Result<()> {
+        if self.provider == [0; 16]
+            || self.qualification_generation == 0
+            || !self.closed_private_parent
+            || !self.all_writers_cooperative
+            || !self.stable_mount
+        {
+            return Err(denied());
+        }
+        Ok(())
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Parent {
+    Root,
+    Manifests,
+    Data,
+    Wal,
+}
+impl Parent {
+    const fn dir(self) -> Option<&'static str> {
+        match self {
+            Self::Root => None,
+            Self::Manifests => Some("manifests"),
+            Self::Data => Some("data"),
+            Self::Wal => Some("wal"),
+        }
+    }
+    const fn index(self) -> usize {
+        match self {
+            Self::Root => 0,
+            Self::Manifests => 1,
+            Self::Data => 2,
+            Self::Wal => 3,
+        }
+    }
+}
+/// Names never contain a separator, dot component, alternate case of the lock,
+/// root descriptor, or CURRENT slot. This is a private fixture namespace, not
+/// the durable wire name registry.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Name<'n> {
+    parent: Parent,
+    text: &'n str,
+}
+impl<'n> Name<'n> {
+    pub fn immutable(parent: Parent, text: &'n str) -> Result<Self> {
+        if text.is_empty()
+            || !text
+                .bytes()
+                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+            || text == "lock"
+            || text == "manifests"
+            || text == "data"
+            || text == "wal"
+        {
+            return Err(invalid());
+        }
+        Ok(Self { parent, text })
+    }
+    pub const fn store_meta() -> Name<'static> {
+        Name {
+            parent: Parent::Root,
+            text: "Store.meta",
+        }
+    }
+    pub const fn parent(self) -> Parent {
+        self.parent
+    }
+    pub const fn as_str(self) -> &'n str {
+        self.text
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Slot {
+    A,
+    B,
+}
+impl Slot {
+    const fn name(self) -> Name<'static> {
+        Name {
+            parent: Parent::Root,
+            text: match self {
+                Self::A => "CURRENT.A",
+                Self::B => "CURRENT.B",
+            },
+        }
+    }
+}
+fn check_dir(p: &Path, expected: FileId) -> Result<File> {
+    let m = fs::symlink_metadata(p).map_err(io)?;
+    if !m.file_type().is_dir() || FileId::from(&m) != expected {
+        return Err(denied());
+    }
+    let f = File::open(p).map_err(io)?;
+    if FileId::from(&f.metadata().map_err(io)?) != expected {
+        return Err(denied());
+    }
+    Ok(f)
+}
+fn checked_file(p: &Path, write: bool) -> Result<(File, FileId)> {
+    let m = fs::symlink_metadata(p).map_err(io)?;
+    if !m.file_type().is_file() || m.nlink() != 1 {
+        return Err(denied());
+    }
+    let f = OpenOptions::new()
+        .read(true)
+        .write(write)
+        .open(p)
+        .map_err(io)?;
+    let id = FileId::from(&m);
+    let observed = f.metadata().map_err(io)?;
+    if FileId::from(&observed) != id || observed.nlink() != 1 {
+        return Err(denied());
+    }
+    Ok((f, id))
+}
+fn prove_absent(p: &Path) -> Result<()> {
+    match fs::symlink_metadata(p) {
+        Err(e) if e.kind() == ErrorKind::NotFound => Ok(()),
+        Ok(_) => Err(err(
+            ErrorCode::DuplicateIdentity,
+            OperationPhase::Validation,
+        )),
+        Err(e) => Err(io(e)),
+    }
+}
+fn exclusive(p: &Path) -> Result<File> {
+    OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(p)
+        .map_err(io)
+}
+// Account exactly measured path backing under the Resource owner. All path
+// joins are checked before allocation; operation closure cannot retain path.
+fn path_call<'a, T>(
+    root: &Path,
+    parent: Parent,
+    name: Option<&str>,
+    g: &mut RequestGrant<'a>,
+    f: impl FnOnce(&Path, &mut RequestGrant<'a>) -> Result<T>,
+) -> Result<T> {
+    let raw = root.as_os_str().as_bytes();
+    let mut len = raw.len();
+    for component in [parent.dir(), name].into_iter().flatten() {
+        len = len
+            .checked_add(component.len())
+            .and_then(|v| v.checked_add(1))
+            .ok_or_else(overflow)?;
+    }
+    let capacity = units(len)?;
+    g.consume_work(capacity)?;
+    let mut bytes = g.try_retained_vector(capacity)?;
+    for &b in raw {
+        bytes.try_push(b)?
+    }
+    for component in [parent.dir(), name].into_iter().flatten() {
+        bytes.try_push(b'/')?;
+        for &b in component.as_bytes() {
+            bytes.try_push(b)?
+        }
+    }
+    let p = Path::new(std::ffi::OsStr::from_bytes(bytes.as_slice()));
+    let result = f(p, g);
+    bytes.release_checked()?;
+    result
+}
+/// Root cannot bind to existing user data: provision creates a fresh directory
+/// and exclusive anchor. Failed provision leaves the exact unfinished fixture
+/// for caller inspection; no implicit removal or adoption.
+pub struct FixtureRoot<'p> {
+    path: &'p Path,
+    scope: FixtureScope,
+    parents: [FileId; 4],
+    anchor: FileId,
+    last_fence: u64,
+    poisoned: bool,
+}
+impl<'p> FixtureRoot<'p> {
+    pub fn provision(
+        path: &'p Path,
+        scope: FixtureScope,
+        g: &mut RequestGrant<'_>,
+    ) -> Result<Self> {
+        scope.validate()?;
+        if !path.is_absolute()
+            || path.components().any(|c| {
+                matches!(
+                    c,
+                    std::path::Component::ParentDir | std::path::Component::CurDir
+                )
+            })
+        {
+            return Err(denied());
+        }
+        let parent = path.parent().ok_or_else(denied)?;
+        let metadata = fs::symlink_metadata(parent).map_err(io)?;
+        if !metadata.file_type().is_dir() {
+            return Err(denied());
+        }
+        g.consume_work(units(path.as_os_str().as_bytes().len())?)?;
+        let mut d = DirBuilder::new();
+        d.mode(0o700);
+        d.create(path).map_err(io)?;
+        let root_id = FileId::from(&fs::symlink_metadata(path).map_err(io)?);
+        let mut parents = [root_id; 4];
+        let anchor = path_call(path, Parent::Root, Some("lock"), g, |p, _| {
+            let f = exclusive(p)?;
+            f.sync_all().map_err(io)?;
+            Ok(FileId::from(&f.metadata().map_err(io)?))
+        })?;
+        // Before other fresh namespace work, take the existing stable lock anchor.
+        let anchor_file = path_call(path, Parent::Root, Some("lock"), g, |p, _| {
+            let (f, id) = checked_file(p, true)?;
+            if id != anchor {
+                return Err(denied());
+            }
+            lock(&f)?;
+            Ok(f)
+        })?;
+        for role in [Parent::Manifests, Parent::Data, Parent::Wal] {
+            parents[role.index()] = path_call(path, role, None, g, |p, _| {
+                let mut d = DirBuilder::new();
+                d.mode(0o700);
+                d.create(p).map_err(io)?;
+                let id = FileId::from(&fs::symlink_metadata(p).map_err(io)?);
+                check_dir(p, id)?.sync_all().map_err(io)?;
+                Ok(id)
+            })?;
+        }
+        check_dir(path, root_id)?.sync_all().map_err(io)?;
+        check_dir(parent, FileId::from(&metadata))?
+            .sync_all()
+            .map_err(io)?;
+        drop(anchor_file);
+        Ok(Self {
+            path,
+            scope,
+            parents,
+            anchor,
+            last_fence: 0,
+            poisoned: false,
+        })
+    }
+    pub fn acquire<'r>(&'r mut self, g: &mut RequestGrant<'_>) -> Result<Fence<'r, 'p>> {
+        if self.poisoned {
+            return Err(unresolved());
+        }
+        let generation = self.last_fence.checked_add(1).ok_or_else(overflow)?;
+        let file = path_call(self.path, Parent::Root, Some("lock"), g, |p, _| {
+            let (f, id) = checked_file(p, true)?;
+            if id != self.anchor {
+                return Err(denied());
+            }
+            lock(&f)?;
+            Ok(f)
+        })?;
+        check_dir(self.path, self.parents[0])?;
+        self.last_fence = generation;
+        Ok(Fence {
+            root: self,
+            anchor: file,
+            generation,
+            sequence: 0,
+            pending: None,
+        })
+    }
+}
+fn lock(f: &File) -> Result<()> {
+    match f.try_lock() {
+        Ok(()) => Ok(()),
+        Err(TryLockError::WouldBlock) => Err(err(ErrorCode::Busy, OperationPhase::Admission)),
+        Err(TryLockError::Error(e)) => Err(io(e)),
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Binding {
+    root: FileId,
+    provider: [u8; 16],
+    qualification: u64,
+    fence: u64,
+    sequence: u64,
+}
+/// Inert exact original root/fence identity, without constructors or I/O authority.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub struct RootWitness {
+    root: FileId,
+    provider: [u8; 16],
+    qualification: u64,
+    fence: u64,
+}
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub struct WalWitness {
+    root: RootWitness,
+    file: FileId,
+}
+/// Exact retained existing physical bytes after newly observed file and
+/// original parent synchronization. Not a durable or logical readiness proof.
+pub struct ExistingMember<'a> {
+    root: RootWitness,
+    parent: Parent,
+    parent_id: FileId,
+    file_id: FileId,
+    file: File,
+    name: ByteBuffer<'a>,
+    bytes: ByteBuffer<'a>,
+}
+impl<'a> ExistingMember<'a> {
+    pub fn bytes(&self) -> &[u8] {
+        self.bytes.as_slice()
+    }
+    pub fn name_bytes(&self) -> &[u8] {
+        self.name.as_slice()
+    }
+    pub fn parent(&self) -> Parent {
+        self.parent
+    }
+    pub fn root_witness(&self) -> RootWitness {
+        self.root
+    }
+    pub fn release_checked(self) -> Result<()> {
+        drop(self.file);
+        let r = self.bytes.into_charged().release_checked();
+        self.name.into_charged().release_checked()?;
+        r
+    }
+}
+/// Opaque live reachable WAL file issued only after exclusive create and
+/// original file and parent barrier. File is held to prevent inode reuse.
+pub struct ActiveWal<'n> {
+    origin: OperationReceipt<'n>,
+    file: File,
+}
+impl ActiveWal<'_> {
+    pub const fn target(&self) -> Name<'_> {
+        self.origin.name
+    }
+    pub fn witness(&self) -> WalWitness {
+        let b = self.origin.binding;
+        WalWitness {
+            root: RootWitness {
+                root: b.root,
+                provider: b.provider,
+                qualification: b.qualification,
+                fence: b.fence,
+            },
+            file: self.origin.file,
+        }
+    }
+    pub const fn initial_extent(&self) -> u64 {
+        self.origin.content_length
+    }
+}
+/// Retained read-only member after consuming the only ActiveWal handle.
+/// No conversion to append authority or logical terminal.
+/// ```compile_fail
+/// fn fake(member: samueldb_platform::ExistingMember<'_>) {
+///     let _ = samueldb_platform::RetiredWal { member };
+/// }
+/// ```
+pub struct RetiredWal<'a> {
+    member: ExistingMember<'a>,
+}
+impl<'a> RetiredWal<'a> {
+    pub fn bytes(&self) -> &[u8] {
+        self.member.bytes()
+    }
+    pub fn recheck(&self, fence: &Fence<'_, '_>, g: &mut RequestGrant<'a>) -> Result<()> {
+        fence.recheck_existing(&self.member, g)
+    }
+    pub fn release_checked(self) -> Result<()> {
+        self.member.release_checked()
+    }
+}
+/// Move-only exact append prefix observation; no file barrier claim.
+pub struct ConfirmedAppend {
+    binding: Binding,
+    file: FileId,
+    offset: u64,
+    end: u64,
+}
+pub enum AppendProgress {
+    NoSubmission,
+    Complete(ConfirmedAppend),
+    Unknown { confirmed_end: u64 },
+}
+/// Exact successful file synchronization of original append; caller cannot
+/// construct or rebind it. Namespace was proved separately at WAL creation.
+pub struct AppendBarrier {
+    binding: Binding,
+    file: FileId,
+    offset: u64,
+    end: u64,
+}
+impl AppendBarrier {
+    pub const fn offset(&self) -> u64 {
+        self.offset
+    }
+    pub const fn end(&self) -> u64 {
+        self.end
+    }
+}
+/// Move-only queued request. A later fence cannot execute it, even with equal
+/// names, expected payload or caller descriptor.
+pub struct PreparedReplace<'n> {
+    binding: Binding,
+    candidate: Name<'n>,
+    slot: Slot,
+    payload: &'n [u8],
+}
+/// Both actual observations from one original synchronous operation. Private
+/// construction; logical commit/transaction acknowledgement not represented.
+pub struct OperationReceipt<'n> {
+    binding: Binding,
+    name: Name<'n>,
+    file: FileId,
+    // Retain the original opened file, preventing inode reuse while the receipt exists.
+    file_handle: File,
+    content_length: u64,
+    namespace_parent: FileId,
+}
+impl OperationReceipt<'_> {
+    pub const fn sequence(&self) -> u64 {
+        self.binding.sequence
+    }
+    pub const fn fence_generation(&self) -> u64 {
+        self.binding.fence
+    }
+    pub const fn target(&self) -> Name<'_> {
+        self.name
+    }
+    pub const fn content_length(&self) -> u64 {
+        self.content_length
+    }
+}
+/// Exposed only as observation from a real successful same-fence operation.
+/// Production durability remains unsupported; these are local fixture facts.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct MechanicsEvidence {
+    exact_file_and_extent: bool,
+    same_parent_namespace: bool,
+    file_sync_returned: bool,
+    directory_sync_returned: bool,
+}
+impl MechanicsEvidence {
+    pub const fn exact_file_and_extent(self) -> bool {
+        self.exact_file_and_extent
+    }
+    pub const fn same_parent_namespace(self) -> bool {
+        self.same_parent_namespace
+    }
+    pub const fn file_sync_returned(self) -> bool {
+        self.file_sync_returned
+    }
+    pub const fn directory_sync_returned(self) -> bool {
+        self.directory_sync_returned
+    }
+}
+#[allow(clippy::large_enum_variant)] // avoid hidden heap box
+pub enum ReadOutcome<'a> {
+    Complete(ByteBuffer<'a>),
+    ShortEof { observed: u64 },
+}
+pub struct Fence<'r, 'p> {
+    root: &'r mut FixtureRoot<'p>,
+    anchor: File,
+    generation: u64,
+    sequence: u64,
+    pending: Option<u64>,
+}
+impl Fence<'_, '_> {
+    fn live(&self, g: &mut RequestGrant<'_>) -> Result<()> {
+        if self.root.poisoned {
+            return Err(unresolved());
+        }
+        if FileId::from(&self.anchor.metadata().map_err(io)?) != self.root.anchor {
+            return Err(denied());
+        }
+        check_dir(self.root.path, self.root.parents[0])?;
+        path_call(self.root.path, Parent::Root, Some("lock"), g, |p, _| {
+            let m = fs::symlink_metadata(p).map_err(io)?;
+            if !m.file_type().is_file() || m.nlink() != 1 || FileId::from(&m) != self.root.anchor {
+                return Err(denied());
+            }
+            Ok(())
+        })
+    }
+    fn binding(&self) -> Binding {
+        Binding {
+            root: self.root.parents[0],
+            provider: self.root.scope.provider,
+            qualification: self.root.scope.qualification_generation,
+            fence: self.generation,
+            sequence: self.sequence,
+        }
+    }
+    fn next(&mut self, g: &mut RequestGrant<'_>) -> Result<Binding> {
+        if let Err(e) = self.live(g) {
+            self.root.poisoned = true;
+            return Err(e);
+        }
+        if self.pending.is_some() {
+            return Err(err(ErrorCode::Busy, OperationPhase::Admission));
+        }
+        self.sequence = self.sequence.checked_add(1).ok_or_else(overflow)?;
+        Ok(self.binding())
+    }
+    fn parent(&self, role: Parent, g: &mut RequestGrant<'_>) -> Result<File> {
+        path_call(self.root.path, role, None, g, |p, _| {
+            check_dir(p, self.root.parents[role.index()])
+        })
+    }
+    pub fn root_witness(&self) -> RootWitness {
+        let b = self.binding();
+        RootWitness {
+            root: b.root,
+            provider: b.provider,
+            qualification: b.qualification,
+            fence: b.fence,
+        }
+    }
+    /// Explicit uncertain fixture cleanup fence; never reactivates root.
+    pub fn fence_unresolved(&mut self) {
+        self.root.poisoned = true
+    }
+    pub fn scope_matches(&self, provider: [u8; 16], qualification: u64) -> bool {
+        self.root.scope.provider == provider
+            && self.root.scope.qualification_generation == qualification
+    }
+    pub fn is_current(&self) -> bool {
+        !self.root.poisoned
+            && self.root.last_fence == self.generation
+            && self
+                .anchor
+                .metadata()
+                .is_ok_and(|m| FileId::from(&m) == self.root.anchor)
+            && fs::symlink_metadata(self.root.path)
+                .is_ok_and(|m| m.file_type().is_dir() && FileId::from(&m) == self.root.parents[0])
+    }
+    pub fn owns_wal(&self, wal: &ActiveWal<'_>) -> bool {
+        self.is_current()
+            && wal.origin.binding.root == self.root.parents[0]
+            && wal.origin.binding.provider == self.root.scope.provider
+            && wal.origin.binding.qualification == self.root.scope.qualification_generation
+            && wal.origin.binding.fence == self.generation
+            && wal
+                .file
+                .metadata()
+                .is_ok_and(|m| FileId::from(&m) == wal.origin.file && m.nlink() == 1)
+    }
+    /// Exact current prefix of one actual already-reachable active WAL.
+    /// No sequence advance, append or synchronization evidence minted.
+    pub fn check_wal_prefix(
+        &self,
+        wal: &ActiveWal<'_>,
+        prefix: &[u8],
+        g: &mut RequestGrant<'_>,
+    ) -> Result<()> {
+        self.check_wal_bytes(wal, prefix, true, g)
+    }
+    /// Independently compare initial fixed physical header bytes without
+    /// inferring completeness of the remaining file.
+    pub fn check_wal_initial_header(
+        &self,
+        wal: &ActiveWal<'_>,
+        header: &[u8; 64],
+        g: &mut RequestGrant<'_>,
+    ) -> Result<()> {
+        self.check_wal_bytes(wal, header, false, g)
+    }
+    fn check_wal_bytes(
+        &self,
+        wal: &ActiveWal<'_>,
+        prefix: &[u8],
+        require_exact: bool,
+        g: &mut RequestGrant<'_>,
+    ) -> Result<()> {
+        self.live(g)?;
+        self.check_wal(wal, g)?;
+        let length = units(prefix.len())?;
+        g.check_input_bytes(length)?;
+        g.consume_work(length)?;
+        let extent = self.wal_extent(wal)?;
+        if extent < length || (require_exact && extent != length) {
+            return Err(denied());
+        }
+        // Fixed scratch size bounds polling latency, not semantic extent.
+        let mut scratch = [0u8; 4096];
+        let mut at = 0_usize;
+        let mut equal = true;
+        while at < prefix.len() {
+            let want = (prefix.len() - at).min(scratch.len());
+            g.consume_work(1)?;
+            match wal.file.read_at(&mut scratch[..want], units(at)?) {
+                Ok(0) => return Err(unresolved()),
+                Ok(n) => {
+                    for (a, b) in scratch[..n].iter().zip(&prefix[at..at + n]) {
+                        equal &= a == b
+                    }
+                    at = at.checked_add(n).ok_or_else(overflow)?;
+                }
+                Err(e) if e.kind() == ErrorKind::Interrupted => {}
+                Err(e) => return Err(io(e)),
+            }
+        }
+        self.check_wal(wal, g)?;
+        if !equal || self.wal_extent(wal)? != extent {
+            return Err(denied());
+        }
+        Ok(())
+    }
+    /// Independently inspect actual existing immutable/member target under the
+    /// retained closed root and freshly acquired fence. Missing means only
+    /// that this exact name is absent in the checked namespace. No creation,
+    /// truncation, discovery or logical readiness follows.
+    pub fn inspect_existing<'a>(
+        &mut self,
+        name: Name<'_>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Option<ExistingMember<'a>>> {
+        self.inspect_existing_inner(name, g)
+    }
+    pub fn inspect_slot<'a>(
+        &mut self,
+        slot: Slot,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Option<ExistingMember<'a>>> {
+        self.inspect_existing_inner(slot.name(), g)
+    }
+    fn inspect_existing_inner<'a>(
+        &mut self,
+        name: Name<'_>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Option<ExistingMember<'a>>> {
+        let _ = self.next(g)?;
+        let parent = self.parent(name.parent, g)?;
+        path_call(
+            self.root.path,
+            name.parent,
+            Some(name.text),
+            g,
+            |path, g| {
+                match fs::symlink_metadata(path) {
+                    Err(e) if e.kind() == ErrorKind::NotFound => {
+                        let _ = self.parent(name.parent, g)?;
+                        return Ok(None);
+                    }
+                    Err(e) => return Err(io(e)),
+                    Ok(_) => {}
+                }
+                let (f, id) = checked_file(path, false)?;
+                let length = f.metadata().map_err(io)?.len();
+                g.check_input_bytes(length)?;
+                g.consume_work(length)?;
+                let mut bytes = ByteBuffer::allocate(g, length, false)?;
+                for _ in 0..length {
+                    bytes.try_push(0)?
+                }
+                let mut at = 0_usize;
+                while at < bytes.len() {
+                    g.consume_work(1)?;
+                    match f.read_at(&mut bytes.as_mut_slice()[at..], units(at)?) {
+                        Ok(0) => return Err(unresolved()),
+                        Ok(n) => at = at.checked_add(n).ok_or_else(overflow)?,
+                        Err(e) if e.kind() == ErrorKind::Interrupted => {}
+                        Err(e) => return Err(io(e)),
+                    }
+                }
+                let mut retained_name = ByteBuffer::allocate(g, units(name.text.len())?, false)?;
+                g.consume_work(units(name.text.len())?)?;
+                retained_name.try_extend_from_slice(name.text.as_bytes())?;
+                // Readback is not persistence evidence; re-establish both observed
+                // barriers now under this original current fence.
+                f.sync_all().map_err(io)?;
+                let _ = self.parent(name.parent, g)?;
+                parent.sync_all().map_err(io)?;
+                let (current, current_id) = checked_file(path, false)?;
+                if current_id != id || current.metadata().map_err(io)?.len() != length {
+                    return Err(denied());
+                }
+                Ok(Some(ExistingMember {
+                    root: self.root_witness(),
+                    parent: name.parent,
+                    parent_id: self.root.parents[name.parent.index()],
+                    file_id: id,
+                    file: f,
+                    name: retained_name,
+                    bytes,
+                }))
+            },
+        )
+    }
+    /// Recheck retained original handle and actual current name; never permits
+    /// replacement of an independently mutable target or a successor alias.
+    pub fn recheck_existing(
+        &self,
+        member: &ExistingMember<'_>,
+        g: &mut RequestGrant<'_>,
+    ) -> Result<()> {
+        self.live(g)?;
+        if member.root != self.root_witness()
+            || member.parent_id != self.root.parents[member.parent.index()]
+        {
+            return Err(denied());
+        }
+        let held = member.file.metadata().map_err(io)?;
+        let length = units(member.bytes.len())?;
+        if FileId::from(&held) != member.file_id || held.len() != length || held.nlink() != 1 {
+            return Err(denied());
+        }
+        let name = core::str::from_utf8(member.name.as_slice()).map_err(|_| invalid())?;
+        let _ = self.parent(member.parent, g)?;
+        path_call(self.root.path, member.parent, Some(name), g, |p, g| {
+            let (f, id) = checked_file(p, false)?;
+            if id != member.file_id || f.metadata().map_err(io)?.len() != length {
+                return Err(denied());
+            }
+            g.check_input_bytes(length)?;
+            g.consume_work(length)?;
+            let mut scratch = [0u8; 4096];
+            let mut at = 0_usize;
+            let mut equal = true;
+            while at < member.bytes.len() {
+                g.consume_work(1)?;
+                let want = (member.bytes.len() - at).min(scratch.len());
+                match f.read_at(&mut scratch[..want], units(at)?) {
+                    Ok(0) => return Err(unresolved()),
+                    Ok(n) => {
+                        equal &= scratch[..n] == member.bytes.as_slice()[at..at + n];
+                        at = at.checked_add(n).ok_or_else(overflow)?;
+                    }
+                    Err(e) if e.kind() == ErrorKind::Interrupted => {}
+                    Err(e) => return Err(io(e)),
+                }
+            }
+            if !equal || f.metadata().map_err(io)?.len() != length {
+                return Err(denied());
+            }
+            let (current, current_id) = checked_file(p, false)?;
+            if current_id != member.file_id || current.metadata().map_err(io)?.len() != length {
+                return Err(denied());
+            }
+            let _ = self.parent(member.parent, g)?;
+            Ok(())
+        })
+    }
+    /// Close the sole append handle after independent exact byte comparison.
+    /// Retain the read-only member and real same-root file/parent observations;
+    /// the caller cannot regain append authority from the result.
+    /// Any refusal consumes the old handle as well, never retries or reopens it.
+    pub fn retire_wal<'a>(
+        &mut self,
+        wal: ActiveWal<'_>,
+        exact: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<RetiredWal<'a>> {
+        if self.pending.is_some() {
+            return Err(denied());
+        }
+        self.check_wal_prefix(&wal, exact, g)?;
+        let member = self.inspect_existing(wal.target(), g)?.ok_or_else(denied)?;
+        if member.file_id != wal.origin.file || member.bytes() != exact {
+            member.release_checked()?;
+            return Err(denied());
+        }
+        if let Err(e) = self.recheck_existing(&member, g) {
+            member.release_checked()?;
+            return Err(e);
+        }
+        drop(wal);
+        Ok(RetiredWal { member })
+    }
+    /// Recheck a parity slot originally proven absent without changing sequence.
+    pub fn recheck_absent_slot(&self, slot: Slot, g: &mut RequestGrant<'_>) -> Result<()> {
+        self.live(g)?;
+        let name = slot.name();
+        let _ = self.parent(name.parent, g)?;
+        path_call(self.root.path, name.parent, Some(name.text), g, |p, _| {
+            prove_absent(p)
+        })
+    }
+    pub fn wal_extent(&self, wal: &ActiveWal<'_>) -> Result<u64> {
+        if !self.owns_wal(wal) {
+            return Err(denied());
+        }
+        Ok(wal.file.metadata().map_err(io)?.len())
+    }
+    pub fn create_active_wal<'n>(
+        &mut self,
+        name: Name<'n>,
+        header: &[u8],
+        g: &mut RequestGrant<'_>,
+    ) -> Result<ActiveWal<'n>> {
+        if name.parent() != Parent::Wal {
+            return Err(denied());
+        }
+        let receipt = self.create_immutable(name, header, g)?;
+        let file = path_call(self.root.path, name.parent, Some(name.text), g, |p, _| {
+            let (f, id) = checked_file(p, true)?;
+            if id != receipt.file {
+                return Err(denied());
+            }
+            Ok(f)
+        });
+        match file {
+            Ok(file) => Ok(ActiveWal {
+                origin: receipt,
+                file,
+            }),
+            Err(_) => {
+                self.root.poisoned = true;
+                Err(unresolved())
+            }
+        }
+    }
+    fn check_wal(&self, wal: &ActiveWal<'_>, g: &mut RequestGrant<'_>) -> Result<()> {
+        if !self.owns_wal(wal) {
+            return Err(denied());
+        }
+        let _ = self.parent(Parent::Wal, g)?;
+        path_call(
+            self.root.path,
+            Parent::Wal,
+            Some(wal.origin.name.text),
+            g,
+            |p, _| {
+                let (_, id) = checked_file(p, false)?;
+                if id != wal.origin.file {
+                    return Err(denied());
+                }
+                Ok(())
+            },
+        )
+    }
+    /// Exact current file extent, original synchronous append, confirmed write
+    /// count only. No blind retry after possibly submitted failure.
+    pub fn append_wal(
+        &mut self,
+        wal: &ActiveWal<'_>,
+        offset: u64,
+        bytes: &[u8],
+        g: &mut RequestGrant<'_>,
+    ) -> Result<AppendProgress> {
+        self.append_inner(wal, offset, bytes, g, None)
+    }
+    fn append_inner(
+        &mut self,
+        wal: &ActiveWal<'_>,
+        offset: u64,
+        bytes: &[u8],
+        g: &mut RequestGrant<'_>,
+        stop_after: Option<usize>,
+    ) -> Result<AppendProgress> {
+        let n = units(bytes.len())?;
+        if n == 0 {
+            return Err(invalid());
+        }
+        let end = offset.checked_add(n).ok_or_else(overflow)?;
+        g.check_input_bytes(n)?;
+        self.check_wal(wal, g)?;
+        if wal.file.metadata().map_err(io)?.len() != offset {
+            return Ok(AppendProgress::NoSubmission);
+        }
+        let binding = self.next(g)?;
+        g.consume_work(n)?;
+        let mut at = 0_usize;
+        while at < bytes.len() {
+            if g.consume_work(1).is_err() {
+                if at == 0 {
+                    return Ok(AppendProgress::NoSubmission);
+                }
+                self.root.poisoned = true;
+                return Ok(AppendProgress::Unknown {
+                    confirmed_end: offset.checked_add(units(at)?).ok_or_else(overflow)?,
+                });
+            }
+            if stop_after.is_some_and(|limit| at >= limit) {
+                self.root.poisoned = true;
+                return Ok(AppendProgress::Unknown {
+                    confirmed_end: offset.checked_add(units(at)?).ok_or_else(overflow)?,
+                });
+            }
+            let next = offset.checked_add(units(at)?).ok_or_else(overflow)?;
+            let slice_end = stop_after.unwrap_or(bytes.len()).min(bytes.len());
+            match wal.file.write_at(&bytes[at..slice_end], next) {
+                Ok(0) => {
+                    self.root.poisoned = true;
+                    return Ok(AppendProgress::Unknown {
+                        confirmed_end: next,
+                    });
+                }
+                Ok(k) => at = at.checked_add(k).ok_or_else(overflow)?,
+                Err(e) if e.kind() == ErrorKind::Interrupted => {}
+                Err(_) => {
+                    self.root.poisoned = true;
+                    return Ok(AppendProgress::Unknown {
+                        confirmed_end: next,
+                    });
+                }
+            }
+        }
+        if wal.file.metadata().map(|m| m.len()).ok() != Some(end) || self.check_wal(wal, g).is_err()
+        {
+            self.root.poisoned = true;
+            return Ok(AppendProgress::Unknown { confirmed_end: end });
+        }
+        Ok(AppendProgress::Complete(ConfirmedAppend {
+            binding,
+            file: wal.origin.file,
+            offset,
+            end,
+        }))
+    }
+    /// Original completed append only, exact file and offset. After failure no
+    /// new file barrier proof, no new append at a guessed offset.
+    pub fn barrier_append(
+        &mut self,
+        wal: &ActiveWal<'_>,
+        append: ConfirmedAppend,
+        g: &mut RequestGrant<'_>,
+    ) -> Result<AppendBarrier> {
+        if append.binding != self.binding() || append.file != wal.origin.file {
+            return Err(denied());
+        }
+        let result = (|| {
+            self.live(g)?;
+            self.check_wal(wal, g)?;
+            if wal.file.metadata().map_err(io)?.len() != append.end {
+                return Err(unresolved());
+            }
+            wal.file.sync_all().map_err(io)?;
+            self.check_wal(wal, g)
+        })();
+        if result.is_err() {
+            self.root.poisoned = true;
+            return Err(unresolved());
+        }
+        Ok(AppendBarrier {
+            binding: append.binding,
+            file: append.file,
+            offset: append.offset,
+            end: append.end,
+        })
+    }
+    pub fn check_append_barrier(&self, wal: &ActiveWal<'_>, fact: &AppendBarrier) -> bool {
+        self.owns_wal(wal)
+            && fact.binding == self.binding()
+            && fact.file == wal.origin.file
+            && wal.file.metadata().is_ok_and(|m| m.len() == fact.end)
+    }
+    /// Whole private write, exact file and directory sync before receipt.
+    pub fn create_immutable<'n>(
+        &mut self,
+        name: Name<'n>,
+        payload: &[u8],
+        g: &mut RequestGrant<'_>,
+    ) -> Result<OperationReceipt<'n>> {
+        let n = units(payload.len())?;
+        g.check_input_bytes(n)?;
+        let binding = self.next(g)?;
+        let parent = self.parent(name.parent, g)?;
+        let mut submitted = false;
+        let r = path_call(self.root.path, name.parent, Some(name.text), g, |p, g| {
+            prove_absent(p)?;
+            submitted = true;
+            let mut f = exclusive(p)?;
+            write_all_checked(&mut f, payload, g)?;
+            f.sync_all().map_err(io)?;
+            let id = FileId::from(&f.metadata().map_err(io)?);
+            if f.metadata().map_err(io)?.len() != n {
+                return Err(unresolved());
+            }
+            let (check, observed) = checked_file(p, false)?;
+            if observed != id || check.metadata().map_err(io)?.len() != n {
+                return Err(unresolved());
+            }
+            let _checked_parent = self.parent(name.parent, g)?;
+            parent.sync_all().map_err(io)?;
+            Ok(OperationReceipt {
+                binding,
+                name,
+                file: id,
+                file_handle: check,
+                content_length: n,
+                namespace_parent: self.root.parents[name.parent.index()],
+            })
+        });
+        if r.is_err() && submitted {
+            self.root.poisoned = true;
+            return Err(unresolved());
+        }
+        r
+    }
+    pub fn prepare_replace<'n>(
+        &mut self,
+        candidate: Name<'n>,
+        slot: Slot,
+        payload: &'n [u8],
+        g: &mut RequestGrant<'_>,
+    ) -> Result<PreparedReplace<'n>> {
+        if candidate.parent != Parent::Root {
+            return Err(denied());
+        }
+        g.check_input_bytes(units(payload.len())?)?;
+        let binding = self.next(g)?;
+        self.pending = Some(binding.sequence);
+        Ok(PreparedReplace {
+            binding,
+            candidate,
+            slot,
+            payload,
+        })
+    }
+    pub fn discard_unsubmitted(
+        &mut self,
+        p: PreparedReplace<'_>,
+        g: &mut RequestGrant<'_>,
+    ) -> Result<()> {
+        self.live(g)?;
+        if p.binding != self.binding() || self.pending != Some(p.binding.sequence) {
+            return Err(denied());
+        }
+        self.pending = None;
+        Ok(())
+    }
+    pub fn execute_replace<'n>(
+        &mut self,
+        p: PreparedReplace<'n>,
+        g: &mut RequestGrant<'_>,
+    ) -> Result<OperationReceipt<'static>> {
+        self.replace_inner(p, g, false)
+    }
+    fn replace_inner(
+        &mut self,
+        p: PreparedReplace<'_>,
+        g: &mut RequestGrant<'_>,
+        omit_directory: bool,
+    ) -> Result<OperationReceipt<'static>> {
+        if let Err(e) = self.live(g) {
+            self.root.poisoned = true;
+            return Err(e);
+        }
+        if p.binding != self.binding() || self.pending != Some(p.binding.sequence) {
+            return Err(denied());
+        }
+        self.pending = None;
+        let name = p.slot.name();
+        let n = units(p.payload.len())?;
+        g.check_input_bytes(n)?;
+        let parent = self.parent(Parent::Root, g)?;
+        let mut submitted = false;
+        let r = path_call(
+            self.root.path,
+            Parent::Root,
+            Some(p.candidate.text),
+            g,
+            |candidate, g| {
+                prove_absent(candidate)?;
+                submitted = true;
+                let mut f = exclusive(candidate)?;
+                write_all_checked(&mut f, p.payload, g)?;
+                f.sync_all().map_err(io)?;
+                let id = FileId::from(&f.metadata().map_err(io)?);
+                if f.metadata().map_err(io)?.len() != n {
+                    return Err(unresolved());
+                }
+                path_call(
+                    self.root.path,
+                    Parent::Root,
+                    Some(name.text),
+                    g,
+                    |destination, g| {
+                        // Existing slot if any must be a regular nonaliased file; no fallback
+                        // or cross-parent replacement. Private closure excludes concurrent rename.
+                        match fs::symlink_metadata(destination) {
+                            Ok(_) => {
+                                let _ = checked_file(destination, false)?;
+                            }
+                            Err(e) if e.kind() == ErrorKind::NotFound => {}
+                            Err(e) => return Err(io(e)),
+                        }
+                        fs::rename(candidate, destination).map_err(io)?;
+                        let (check, after) = checked_file(destination, false)?;
+                        if id != after || check.metadata().map_err(io)?.len() != n {
+                            return Err(unresolved());
+                        }
+                        if omit_directory {
+                            return Err(unresolved());
+                        }
+                        let _checked_parent = self.parent(Parent::Root, g)?;
+                        parent.sync_all().map_err(io)?;
+                        Ok(OperationReceipt {
+                            binding: p.binding,
+                            name,
+                            file: id,
+                            file_handle: check,
+                            content_length: n,
+                            namespace_parent: self.root.parents[0],
+                        })
+                    },
+                )
+            },
+        );
+        if r.is_err() && submitted {
+            self.root.poisoned = true;
+            return Err(unresolved());
+        }
+        r
+    }
+    /// Recheck exact live same-fence receipt, not qualified durability.
+    pub fn observe(
+        &self,
+        receipt: &OperationReceipt<'_>,
+        g: &mut RequestGrant<'_>,
+    ) -> Result<MechanicsEvidence> {
+        self.live(g)?;
+        if receipt.binding.root != self.root.parents[0]
+            || receipt.binding.provider != self.root.scope.provider
+            || receipt.binding.qualification != self.root.scope.qualification_generation
+            || receipt.binding.fence != self.generation
+            || receipt.binding.sequence > self.sequence
+            || receipt.namespace_parent != self.root.parents[receipt.name.parent.index()]
+        {
+            return Err(denied());
+        }
+        let _ = self.parent(receipt.name.parent, g)?;
+        path_call(
+            self.root.path,
+            receipt.name.parent,
+            Some(receipt.name.text),
+            g,
+            |p, _| {
+                let (f, id) = checked_file(p, false)?;
+                let original = receipt.file_handle.metadata().map_err(io)?;
+                if id != receipt.file
+                    || FileId::from(&original) != receipt.file
+                    || original.len() != receipt.content_length
+                    || f.metadata().map_err(io)?.len() != receipt.content_length
+                {
+                    return Err(denied());
+                }
+                Ok(MechanicsEvidence {
+                    exact_file_and_extent: true,
+                    same_parent_namespace: true,
+                    file_sync_returned: true,
+                    directory_sync_returned: true,
+                })
+            },
+        )
+    }
+    /// Retain a second handle to the same original verified receipt; this is
+    /// not a new barrier, generation or independent authority.
+    pub fn retain_receipt<'n>(
+        &self,
+        receipt: &OperationReceipt<'n>,
+        g: &mut RequestGrant<'_>,
+    ) -> Result<OperationReceipt<'n>> {
+        self.observe(receipt, g)?;
+        g.consume_work(1)?;
+        let file_handle = receipt.file_handle.try_clone().map_err(io)?;
+        Ok(OperationReceipt {
+            binding: receipt.binding,
+            name: receipt.name,
+            file: receipt.file,
+            file_handle,
+            content_length: receipt.content_length,
+            namespace_parent: receipt.namespace_parent,
+        })
+    }
+
+    /// Read every original receipt byte without allocating or advancing an
+    /// operation sequence outside the grant. Recheck actual name and identity
+    /// before and after reading the original retained physical file.
+    pub fn read_receipt<'a>(
+        &self,
+        receipt: &OperationReceipt<'_>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<ByteBuffer<'a>> {
+        self.observe(receipt, g)?;
+        let length = receipt.content_length;
+        g.check_input_bytes(length)?;
+        g.consume_work(length)?;
+        let mut bytes = ByteBuffer::allocate(g, length, true)?;
+        let result = (|| {
+            for _ in 0..length {
+                bytes.try_push(0)?;
+            }
+            let mut at = 0_usize;
+            while at < bytes.len() {
+                g.consume_work(1)?;
+                match receipt
+                    .file_handle
+                    .read_at(&mut bytes.as_mut_slice()[at..], units(at)?)
+                {
+                    Ok(0) => return Err(unresolved()),
+                    Ok(n) => at = at.checked_add(n).ok_or_else(overflow)?,
+                    Err(e) if e.kind() == ErrorKind::Interrupted => {}
+                    Err(e) => return Err(io(e)),
+                }
+            }
+            self.observe(receipt, g)?;
+            Ok(())
+        })();
+        match result {
+            Ok(()) => Ok(bytes),
+            Err(e) => {
+                bytes.into_charged().release_checked()?;
+                Err(e)
+            }
+        }
+    }
+
+    pub fn read_range<'a>(
+        &mut self,
+        name: Name<'_>,
+        offset: u64,
+        length: u64,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<ReadOutcome<'a>> {
+        self.read_inner(name, offset, length, g)
+    }
+    pub fn read_slot<'a>(
+        &mut self,
+        slot: Slot,
+        offset: u64,
+        length: u64,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<ReadOutcome<'a>> {
+        self.read_inner(slot.name(), offset, length, g)
+    }
+    fn read_inner<'a>(
+        &mut self,
+        name: Name<'_>,
+        offset: u64,
+        length: u64,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<ReadOutcome<'a>> {
+        offset.checked_add(length).ok_or_else(overflow)?;
+        let _ = self.next(g)?;
+        let _ = self.parent(name.parent, g)?;
+        let mut out = ByteBuffer::allocate(g, length, true)?;
+        g.consume_work(length)?;
+        for _ in 0..length {
+            out.try_push(0)?
+        }
+        path_call(self.root.path, name.parent, Some(name.text), g, |p, g| {
+            let (mut f, id) = checked_file(p, false)?;
+            f.seek(SeekFrom::Start(offset)).map_err(io)?;
+            let mut at = 0;
+            while at < out.len() {
+                g.consume_work(1)?;
+                match f.read(&mut out.as_mut_slice()[at..]) {
+                    Ok(0) => {
+                        let m = fs::symlink_metadata(p).map_err(io)?;
+                        if FileId::from(&m) != id || !m.file_type().is_file() || m.nlink() != 1 {
+                            return Err(denied());
+                        }
+                        out.into_charged().release_checked()?;
+                        return Ok(ReadOutcome::ShortEof {
+                            observed: units(at)?,
+                        });
+                    }
+                    Ok(n) => at = at.checked_add(n).ok_or_else(overflow)?,
+                    Err(e) if e.kind() == ErrorKind::Interrupted => {}
+                    Err(e) => return Err(io(e)),
+                }
+            }
+            let m = fs::symlink_metadata(p).map_err(io)?;
+            if FileId::from(&m) != id || !m.file_type().is_file() || m.nlink() != 1 {
+                return Err(denied());
+            }
+            Ok(ReadOutcome::Complete(out))
+        })
+    }
+    pub const fn generation(&self) -> u64 {
+        self.generation
+    }
+}
+fn write_all_checked(f: &mut File, bytes: &[u8], g: &mut RequestGrant<'_>) -> Result<()> {
+    g.consume_work(units(bytes.len())?)?;
+    let mut at = 0;
+    while at < bytes.len() {
+        g.consume_work(1)?;
+        match f.write(&bytes[at..]) {
+            Ok(0) => return Err(unresolved()),
+            Ok(n) => at = at.checked_add(n).ok_or_else(overflow)?,
+            Err(e) if e.kind() == ErrorKind::Interrupted => {}
+            Err(e) => return Err(io(e)),
+        }
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use samueldb_resource::{Dimension, Estimate, Quantities, ResourceLedger};
+    use std::{
+        path::PathBuf,
+        sync::atomic::{AtomicU64, Ordering},
+    };
+    static NEXT: AtomicU64 = AtomicU64::new(1);
+    struct TestPath(PathBuf);
+    impl TestPath {
+        fn new() -> Self {
+            let n = NEXT.fetch_add(1, Ordering::Relaxed);
+            let mut root = std::env::temp_dir();
+            root.push(format!(
+                "samueldb-private-platform-{}-{n}",
+                std::process::id()
+            ));
+            assert!(!root.exists());
+            Self(root)
+        }
+    }
+    impl Drop for TestPath {
+        fn drop(&mut self) {
+            if self.0.exists() {
+                fs::remove_dir_all(&self.0).unwrap()
+            }
+        }
+    }
+    fn scope() -> FixtureScope {
+        FixtureScope {
+            provider: [1; 16],
+            qualification_generation: 2,
+            closed_private_parent: true,
+            all_writers_cooperative: true,
+            stable_mount: true,
+        }
+    }
+    fn bounds() -> Quantities {
+        Quantities::ZERO
+            .with(Dimension::MemoryBytes, 40000)
+            .with(Dimension::RetainedBytes, 40000)
+            .with(Dimension::InputBytes, 5000)
+            .with(Dimension::OutputBytes, 5000)
+            .with(Dimension::WorkUnits, 100000)
+    }
+    #[test]
+    fn actual_lock_content_sync_directory_rename_and_exact_read() {
+        let p = TestPath::new();
+        let ledger = ResourceLedger::new(bounds());
+        let mut g = ledger.admit(Estimate::known(bounds())).unwrap();
+        let mut r = FixtureRoot::provision(&p.0, scope(), &mut g).unwrap();
+        assert!(FixtureRoot::provision(&p.0, scope(), &mut g).is_err());
+        let mut fence = r.acquire(&mut g).unwrap();
+        let contender = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(p.0.join("lock"))
+            .unwrap();
+        assert!(matches!(
+            contender.try_lock(),
+            Err(TryLockError::WouldBlock)
+        ));
+        let stage = fence
+            .prepare_replace(
+                Name::immutable(Parent::Root, "slot-stage1").unwrap(),
+                Slot::A,
+                b"first",
+                &mut g,
+            )
+            .unwrap();
+        let first = fence.execute_replace(stage, &mut g).unwrap();
+        assert!(
+            fence
+                .observe(&first, &mut g)
+                .unwrap()
+                .directory_sync_returned
+        );
+        assert!(!p.0.join("slot-stage1").exists());
+        let ReadOutcome::Complete(bytes) = fence.read_slot(Slot::A, 1, 3, &mut g).unwrap() else {
+            panic!("exact range")
+        };
+        assert_eq!(bytes.as_slice(), b"irs");
+        bytes.into_charged().release_checked().unwrap();
+        assert!(matches!(
+            fence.read_slot(Slot::A, 3, 4, &mut g).unwrap(),
+            ReadOutcome::ShortEof { observed: 2 }
+        ));
+        let immutable = Name::immutable(Parent::Data, "obj-abc-1").unwrap();
+        let x = fence.create_immutable(immutable, b"data", &mut g).unwrap();
+        assert_eq!(x.content_length(), 4);
+        assert!(fence.observe(&x, &mut g).is_ok());
+        assert!(fence
+            .create_immutable(immutable, b"overwrite", &mut g)
+            .is_err());
+        let replacement = fence
+            .prepare_replace(
+                Name::immutable(Parent::Root, "slot-stage2").unwrap(),
+                Slot::A,
+                b"second",
+                &mut g,
+            )
+            .unwrap();
+        let second = fence.execute_replace(replacement, &mut g).unwrap();
+        assert!(fence.observe(&first, &mut g).is_err());
+        assert!(fence.observe(&second, &mut g).is_ok());
+        drop(fence);
+        contender.try_lock().unwrap();
+        contender.unlock().unwrap();
+        let mut next = r.acquire(&mut g).unwrap();
+        assert!(next.observe(&second, &mut g).is_err());
+        assert_eq!(next.generation(), 2);
+        let ReadOutcome::Complete(bytes) = next.read_slot(Slot::A, 0, 6, &mut g).unwrap() else {
+            panic!("exact")
+        };
+        assert_eq!(bytes.as_slice(), b"second");
+        bytes.into_charged().release_checked().unwrap();
+        drop(next);
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn retired_wal_rechecks_actual_bytes_and_never_reopens_handle() {
+        let p = TestPath::new();
+        let ledger = ResourceLedger::new(bounds());
+        let mut g = ledger.admit(Estimate::known(bounds())).unwrap();
+        let mut r = FixtureRoot::provision(&p.0, scope(), &mut g).unwrap();
+        let mut f = r.acquire(&mut g).unwrap();
+        let n = Name::immutable(Parent::Wal, "retire-me").unwrap();
+        let wal = f.create_active_wal(n, b"head", &mut g).unwrap();
+        let AppendProgress::Complete(prefix) = f.append_wal(&wal, 4, b"tail", &mut g).unwrap()
+        else {
+            panic!("exact append")
+        };
+        f.barrier_append(&wal, prefix, &mut g).unwrap();
+        let retired = f.retire_wal(wal, b"headtail", &mut g).unwrap();
+        assert_eq!(retired.bytes(), b"headtail");
+        retired.recheck(&f, &mut g).unwrap();
+        assert!(f.create_active_wal(n, b"replacement", &mut g).is_err());
+        f.recheck_absent_slot(Slot::B, &mut g).unwrap();
+        let staged = f
+            .prepare_replace(
+                Name::immutable(Parent::Root, "new-slot").unwrap(),
+                Slot::B,
+                b"new",
+                &mut g,
+            )
+            .unwrap();
+        f.execute_replace(staged, &mut g).unwrap();
+        assert!(f.recheck_absent_slot(Slot::B, &mut g).is_err());
+        // Deliberate out-of-band same-length corruption in a disposable test
+        // fixture is a refusal, not a supported external-writer workflow.
+        fs::write(p.0.join("wal").join("retire-me"), b"headfail").unwrap();
+        assert!(retired.recheck(&f, &mut g).is_err());
+        drop(f);
+        let f = r.acquire(&mut g).unwrap();
+        assert!(retired.recheck(&f, &mut g).is_err());
+        retired.release_checked().unwrap();
+        drop(f);
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn queued_old_fence_never_executes_and_missing_parent_barrier_fences() {
+        let p = TestPath::new();
+        let ledger = ResourceLedger::new(bounds());
+        let mut g = ledger.admit(Estimate::known(bounds())).unwrap();
+        let mut r = FixtureRoot::provision(&p.0, scope(), &mut g).unwrap();
+        let mut f = r.acquire(&mut g).unwrap();
+        let staged = f
+            .prepare_replace(
+                Name::immutable(Parent::Root, "stage-old").unwrap(),
+                Slot::B,
+                b"old",
+                &mut g,
+            )
+            .unwrap();
+        drop(f);
+        let mut f = r.acquire(&mut g).unwrap();
+        assert!(f.execute_replace(staged, &mut g).is_err());
+        assert!(!p.0.join("stage-old").exists());
+        assert!(!p.0.join("CURRENT.B").exists());
+        let staged = f
+            .prepare_replace(
+                Name::immutable(Parent::Root, "stage-new").unwrap(),
+                Slot::B,
+                b"new",
+                &mut g,
+            )
+            .unwrap();
+        assert!(f.replace_inner(staged, &mut g, true).is_err());
+        assert_eq!(fs::read(p.0.join("CURRENT.B")).unwrap(), b"new");
+        assert!(f.read_slot(Slot::B, 0, 3, &mut g).is_err());
+        drop(f);
+        assert!(r.acquire(&mut g).is_err());
+        g.release_checked().unwrap();
+    }
+    #[test]
+    fn exact_append_and_barrier_then_ambiguous_confirmed_prefix() {
+        let p = TestPath::new();
+        let ledger = ResourceLedger::new(bounds());
+        let mut g = ledger.admit(Estimate::known(bounds())).unwrap();
+        let mut root = FixtureRoot::provision(&p.0, scope(), &mut g).unwrap();
+        let mut fence = root.acquire(&mut g).unwrap();
+        let name = Name::immutable(Parent::Wal, "log-test").unwrap();
+        let wal = fence
+            .create_active_wal(name, b"1234567890", &mut g)
+            .unwrap();
+        assert!(matches!(
+            fence.append_wal(&wal, 9, b"ignored", &mut g).unwrap(),
+            AppendProgress::NoSubmission
+        ));
+        let AppendProgress::Complete(a) = fence.append_wal(&wal, 10, b"abc", &mut g).unwrap()
+        else {
+            panic!("append")
+        };
+        let fact = fence.barrier_append(&wal, a, &mut g).unwrap();
+        assert_eq!((fact.offset(), fact.end()), (10, 13));
+        assert!(fence.check_append_barrier(&wal, &fact));
+        let unknown = fence
+            .append_inner(&wal, 13, b"abcdefgh", &mut g, Some(3))
+            .unwrap();
+        assert!(matches!(
+            unknown,
+            AppendProgress::Unknown { confirmed_end: 16 }
+        ));
+        assert!(!fence.check_append_barrier(&wal, &fact));
+        assert!(fence.append_wal(&wal, 21, b"x", &mut g).is_err());
+        assert_eq!(
+            fs::read(p.0.join("wal/log-test")).unwrap(),
+            b"1234567890abcabc"
+        );
+        drop(fence);
+        assert!(root.acquire(&mut g).is_err());
+        g.release_checked().unwrap();
+    }
+    #[test]
+    fn exact_original_prefix_and_reacquired_member_are_distinct() {
+        let p = TestPath::new();
+        let ledger = ResourceLedger::new(bounds());
+        let mut g = ledger.admit(Estimate::known(bounds())).unwrap();
+        let mut root = FixtureRoot::provision(&p.0, scope(), &mut g).unwrap();
+        let mut fence = root.acquire(&mut g).unwrap();
+        let name = Name::immutable(Parent::Wal, "log-test").unwrap();
+        let wal = fence.create_active_wal(name, b"1234", &mut g).unwrap();
+        assert!(fence.check_wal_prefix(&wal, b"1234", &mut g).is_ok());
+        assert!(fence.check_wal_prefix(&wal, b"1235", &mut g).is_err());
+        assert!(fence.check_wal_prefix(&wal, b"123", &mut g).is_err());
+        let AppendProgress::Complete(a) = fence.append_wal(&wal, 4, b"5678", &mut g).unwrap()
+        else {
+            panic!("append")
+        };
+        let fact = fence.barrier_append(&wal, a, &mut g).unwrap();
+        assert!(fence.check_append_barrier(&wal, &fact));
+        assert!(fence.check_wal_prefix(&wal, b"12345678", &mut g).is_ok());
+        assert!(fence.check_append_barrier(&wal, &fact)); // no sequence advance
+        let old = fence.inspect_existing(name, &mut g).unwrap().unwrap();
+        assert_eq!(old.bytes(), b"12345678");
+        assert!(fence.recheck_existing(&old, &mut g).is_ok());
+        drop(wal);
+        drop(fence);
+        let mut next = root.acquire(&mut g).unwrap();
+        assert!(next.recheck_existing(&old, &mut g).is_err());
+        let fresh = next.inspect_existing(name, &mut g).unwrap().unwrap();
+        assert_eq!(fresh.bytes(), old.bytes());
+        assert!(next.recheck_existing(&fresh, &mut g).is_ok());
+        assert!(next
+            .inspect_existing(Name::immutable(Parent::Wal, "missing").unwrap(), &mut g)
+            .unwrap()
+            .is_none());
+        old.release_checked().unwrap();
+        fresh.release_checked().unwrap();
+        drop(next);
+        g.release_checked().unwrap();
+    }
+    #[test]
+    fn closed_namespace_required_and_symlink_alias_refused() {
+        let p = TestPath::new();
+        let ledger = ResourceLedger::new(bounds());
+        let mut g = ledger.admit(Estimate::known(bounds())).unwrap();
+        assert!(FixtureRoot::provision(
+            &p.0,
+            FixtureScope {
+                closed_private_parent: false,
+                ..scope()
+            },
+            &mut g
+        )
+        .is_err());
+        assert!(!p.0.exists());
+        let mut r = FixtureRoot::provision(&p.0, scope(), &mut g).unwrap();
+        assert!(Name::immutable(Parent::Root, "../escape").is_err());
+        assert!(Name::immutable(Parent::Root, "LOCK").is_err());
+        assert!(Name::immutable(Parent::Root, "lock").is_err());
+        let mut f = r.acquire(&mut g).unwrap();
+        assert!(f
+            .prepare_replace(
+                Name::immutable(Parent::Wal, "stage-wrong").unwrap(),
+                Slot::A,
+                b"x",
+                &mut g
+            )
+            .is_err());
+        let target = Name::immutable(Parent::Data, "target").unwrap();
+        let _ = f.create_immutable(target, b"x", &mut g).unwrap();
+        std::os::unix::fs::symlink("target", p.0.join("data/alias")).unwrap();
+        assert!(f
+            .read_range(
+                Name::immutable(Parent::Data, "alias").unwrap(),
+                0,
+                1,
+                &mut g
+            )
+            .is_err());
+        drop(f);
+        g.release_checked().unwrap();
+    }
+}

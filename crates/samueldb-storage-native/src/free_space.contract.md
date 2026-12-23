@@ -3,8 +3,8 @@ document_id: "SDB-DOC-0465E811EEFF32593D16"
 title: "Rust contract: crates/samueldb-storage-native/src/free_space.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 8
+package_revision: 222
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/free_space.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-0465E811EEFF32593D16-813FFB0E44","REQ-0465E811EEFF32593D16-6D2BA34116","REQ-0465E811EEFF32593D16-R151-01","REQ-0465E811EEFF32593D16-R151-02","REQ-0465E811EEFF32593D16-R159-01","REQ-0465E811EEFF32593D16-R165-01","REQ-0465E811EEFF32593D16-R193-01","REQ-0465E811EEFF32593D16-R195-01","REQ-0465E811EEFF32593D16-R196-01"]
-test_ids: ["TEST-0465E811EEFF32593D16-A2E94225D0","TEST-0465E811EEFF32593D16-8DBAC4B228","TEST-0465E811EEFF32593D16-36E14C9B42","TEST-0465E811EEFF32593D16-R151-01","TEST-0465E811EEFF32593D16-R151-02","TEST-0465E811EEFF32593D16-R159-01","TEST-0465E811EEFF32593D16-R165-01","TEST-0465E811EEFF32593D16-R193-01","TEST-0465E811EEFF32593D16-R195-01","TEST-0465E811EEFF32593D16-R196-01"]
+requirement_ids: ["REQ-0465E811EEFF32593D16-813FFB0E44","REQ-0465E811EEFF32593D16-6D2BA34116","REQ-0465E811EEFF32593D16-R151-01","REQ-0465E811EEFF32593D16-R151-02","REQ-0465E811EEFF32593D16-R159-01","REQ-0465E811EEFF32593D16-R165-01","REQ-0465E811EEFF32593D16-R193-01","REQ-0465E811EEFF32593D16-R195-01","REQ-0465E811EEFF32593D16-R196-01","REQ-0465E811EEFF32593D16-R222-01"]
+test_ids: ["TEST-0465E811EEFF32593D16-A2E94225D0","TEST-0465E811EEFF32593D16-8DBAC4B228","TEST-0465E811EEFF32593D16-36E14C9B42","TEST-0465E811EEFF32593D16-R151-01","TEST-0465E811EEFF32593D16-R151-02","TEST-0465E811EEFF32593D16-R159-01","TEST-0465E811EEFF32593D16-R165-01","TEST-0465E811EEFF32593D16-R193-01","TEST-0465E811EEFF32593D16-R195-01","TEST-0465E811EEFF32593D16-R196-01","TEST-0465E811EEFF32593D16-R222-01"]
 referenced_requirement_ids: ["F09","F10","F22","P099"]
 prior_document_sha256: "bef12e19f5a983c4f7c38bd15681879465d24f485755b429b60f0d0428ee9284"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "cd607d2f8348625906d8792d2d663b6cc84ad560967b25af3fb7e41103fd380a"
-paired_requirement_tests: [{"requirement":"REQ-0465E811EEFF32593D16-R151-01","test":"TEST-0465E811EEFF32593D16-R151-01","status":"NotRun"},{"requirement":"REQ-0465E811EEFF32593D16-R151-02","test":"TEST-0465E811EEFF32593D16-R151-02","status":"NotRun"},{"requirement":"REQ-0465E811EEFF32593D16-R159-01","test":"TEST-0465E811EEFF32593D16-R159-01","status":"NotRun"},{"requirement":"REQ-0465E811EEFF32593D16-R165-01","test":"TEST-0465E811EEFF32593D16-R165-01","status":"NotRun"},{"requirement":"REQ-0465E811EEFF32593D16-R193-01","test":"TEST-0465E811EEFF32593D16-R193-01","status":"NotRun"},{"requirement":"REQ-0465E811EEFF32593D16-R195-01","test":"TEST-0465E811EEFF32593D16-R195-01","status":"NotRun"},{"requirement":"REQ-0465E811EEFF32593D16-R196-01","test":"TEST-0465E811EEFF32593D16-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-0465E811EEFF32593D16-R151-01","test":"TEST-0465E811EEFF32593D16-R151-01","status":"NotRun"},{"requirement":"REQ-0465E811EEFF32593D16-R151-02","test":"TEST-0465E811EEFF32593D16-R151-02","status":"NotRun"},{"requirement":"REQ-0465E811EEFF32593D16-R159-01","test":"TEST-0465E811EEFF32593D16-R159-01","status":"NotRun"},{"requirement":"REQ-0465E811EEFF32593D16-R165-01","test":"TEST-0465E811EEFF32593D16-R165-01","status":"NotRun"},{"requirement":"REQ-0465E811EEFF32593D16-R193-01","test":"TEST-0465E811EEFF32593D16-R193-01","status":"NotRun"},{"requirement":"REQ-0465E811EEFF32593D16-R195-01","test":"TEST-0465E811EEFF32593D16-R195-01","status":"NotRun"},{"requirement":"REQ-0465E811EEFF32593D16-R196-01","test":"TEST-0465E811EEFF32593D16-R196-01","status":"NotRun"},{"requirement":"REQ-0465E811EEFF32593D16-R222-01","test":"TEST-0465E811EEFF32593D16-R222-01","status":"NotRun"}]
 r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact provider conditional removal, holder enumeration, durability barrier and occupant-credit lifecycle still require selected contract."}
 r195_review: {"disposition":"Scoped positive interval proposal candidate","remaining_gate":"Pure synthetic extent/identity inventory candidate pending owner review; no host removal, real native page/format, file allocator, durable ID issuance or storage activation."}
 approved_design_scopes: ["NATIVE-EXTENT-V1: D4 scoped; runtime NotRun"]
@@ -298,3 +298,10 @@ Controlling design references: [storage-native.md](../../../docs/implementation/
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 222 — Scoped synthetic native implementation
+
+**REQ-0465E811EEFF32593D16-R222-01.** The complete charged immutable ledger validates full nonoverlapping partition, duplicate identity/receipt/pin refusal, pending original removal receipt with disposal/barrier and no live pins, exact replay inert, HeldUnknown preserves charge and identity. Independent checked aligned first fit splits and coalesces known free ranges, retains receipt history and revalidates closure.
+
+**TEST-0465E811EEFF32593D16-R222-01 (verifies REQ-0465E811EEFF32593D16-R222-01).** NE-04 verifies confirmed retirement and first fit with arbitrary alignment, replay, no fit, unknown exclusion; malformed partition and pinned retirement refuse. Local verification evidence is recorded separately; actual host, durable and production qualification remain NotRun.

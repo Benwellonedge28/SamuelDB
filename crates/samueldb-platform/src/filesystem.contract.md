@@ -3,8 +3,8 @@ document_id: "SDB-DOC-08C7E2C275D0C9F7828D"
 title: "Rust contract: crates/samueldb-platform/src/filesystem.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 161
+revision: 10
+package_revision: 228
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-platform/src/filesystem.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/platform.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-08C7E2C275D0C9F7828D-9E73E878F3","REQ-08C7E2C275D0C9F7828D-53D0C7ED15","REQ-08C7E2C275D0C9F7828D-R152-01","REQ-08C7E2C275D0C9F7828D-R152-02","REQ-08C7E2C275D0C9F7828D-R159-01","REQ-08C7E2C275D0C9F7828D-R160-01","REQ-08C7E2C275D0C9F7828D-R161-01"]
-test_ids: ["TEST-08C7E2C275D0C9F7828D-2B1D6194EB","TEST-08C7E2C275D0C9F7828D-9FC8F8A341","TEST-08C7E2C275D0C9F7828D-462CB555EF","TEST-08C7E2C275D0C9F7828D-R152-01","TEST-08C7E2C275D0C9F7828D-R152-02","TEST-08C7E2C275D0C9F7828D-R159-01","TEST-08C7E2C275D0C9F7828D-R160-01","TEST-08C7E2C275D0C9F7828D-R161-01"]
+requirement_ids: ["REQ-08C7E2C275D0C9F7828D-9E73E878F3","REQ-08C7E2C275D0C9F7828D-53D0C7ED15","REQ-08C7E2C275D0C9F7828D-R152-01","REQ-08C7E2C275D0C9F7828D-R152-02","REQ-08C7E2C275D0C9F7828D-R159-01","REQ-08C7E2C275D0C9F7828D-R160-01","REQ-08C7E2C275D0C9F7828D-R161-01","REQ-08C7E2C275D0C9F7828D-R223-01","REQ-08C7E2C275D0C9F7828D-R224-01","REQ-08C7E2C275D0C9F7828D-R225-01","REQ-08C7E2C275D0C9F7828D-R226-01","REQ-08C7E2C275D0C9F7828D-R228-01"]
+test_ids: ["TEST-08C7E2C275D0C9F7828D-2B1D6194EB","TEST-08C7E2C275D0C9F7828D-9FC8F8A341","TEST-08C7E2C275D0C9F7828D-462CB555EF","TEST-08C7E2C275D0C9F7828D-R152-01","TEST-08C7E2C275D0C9F7828D-R152-02","TEST-08C7E2C275D0C9F7828D-R159-01","TEST-08C7E2C275D0C9F7828D-R160-01","TEST-08C7E2C275D0C9F7828D-R161-01","TEST-08C7E2C275D0C9F7828D-R223-01","TEST-08C7E2C275D0C9F7828D-R224-01","TEST-08C7E2C275D0C9F7828D-R225-01","TEST-08C7E2C275D0C9F7828D-R226-01","TEST-08C7E2C275D0C9F7828D-R228-01"]
 referenced_requirement_ids: ["F03","F20","F50","F79"]
 prior_document_sha256: "6538c5a6d0ad4f82e8e7412c03521e151981872b21766f4a2dd18d3a3a1b8e70"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "1f44890a97c907dd43ef915e680e060715f983ce934883e5fdaef64fb7cabed0"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-08C7E2C275D0C9F7828D-9E73E878F3","REQ-08C7E2C275D0C9F7828D-53D0C7ED15"],"dependency":["TEST-08C7E2C275D0C9F7828D-462CB555EF"],"verification":["TEST-08C7E2C275D0C9F7828D-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-08C7E2C275D0C9F7828D-R152-01","test":"TEST-08C7E2C275D0C9F7828D-R152-01","status":"NotRun"},{"requirement":"REQ-08C7E2C275D0C9F7828D-R152-02","test":"TEST-08C7E2C275D0C9F7828D-R152-02","status":"NotRun"},{"requirement":"REQ-08C7E2C275D0C9F7828D-R159-01","test":"TEST-08C7E2C275D0C9F7828D-R159-01","status":"NotRun"},{"requirement":"REQ-08C7E2C275D0C9F7828D-R160-01","test":"TEST-08C7E2C275D0C9F7828D-R160-01","status":"NotRun"},{"requirement":"REQ-08C7E2C275D0C9F7828D-R161-01","test":"TEST-08C7E2C275D0C9F7828D-R161-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-08C7E2C275D0C9F7828D-R152-01","test":"TEST-08C7E2C275D0C9F7828D-R152-01","status":"NotRun"},{"requirement":"REQ-08C7E2C275D0C9F7828D-R152-02","test":"TEST-08C7E2C275D0C9F7828D-R152-02","status":"NotRun"},{"requirement":"REQ-08C7E2C275D0C9F7828D-R159-01","test":"TEST-08C7E2C275D0C9F7828D-R159-01","status":"NotRun"},{"requirement":"REQ-08C7E2C275D0C9F7828D-R160-01","test":"TEST-08C7E2C275D0C9F7828D-R160-01","status":"NotRun"},{"requirement":"REQ-08C7E2C275D0C9F7828D-R161-01","test":"TEST-08C7E2C275D0C9F7828D-R161-01","status":"NotRun"},{"requirement":"REQ-08C7E2C275D0C9F7828D-R223-01","test":"TEST-08C7E2C275D0C9F7828D-R223-01","status":"NotRun"},{"requirement":"REQ-08C7E2C275D0C9F7828D-R224-01","test":"TEST-08C7E2C275D0C9F7828D-R224-01","status":"NotRun"},{"requirement":"REQ-08C7E2C275D0C9F7828D-R225-01","test":"TEST-08C7E2C275D0C9F7828D-R225-01","status":"NotRun"},{"requirement":"REQ-08C7E2C275D0C9F7828D-R226-01","test":"TEST-08C7E2C275D0C9F7828D-R226-01","status":"NotRun"},{"requirement":"REQ-08C7E2C275D0C9F7828D-R228-01","test":"TEST-08C7E2C275D0C9F7828D-R228-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-platform/src/filesystem.rs
@@ -260,3 +260,38 @@ Controlling design references: [Cargo.toml.contract.md](../../../Cargo.toml.cont
 **TEST-08C7E2C275D0C9F7828D-R161-01 (NotRun; verifies REQ-08C7E2C275D0C9F7828D-R161-01).** NotRun: safe lock API compiles but provider tuple lacks directory metadata barrier; refuse durable scope even on corrected compiler; older incompatible compiler fails selected dependency requirement before target qualification.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 223 — Native closed fixture mechanics prerequisite
+
+**REQ-08C7E2C275D0C9F7828D-R223-01.** Private fixture provisioning exclusively creates a new root under an injected trusted closed parent with explicit cooperative writers and stable mount assertions; existing roots never adopted, and hostile/mutable namespace excluded, not secured by these checks. Fresh root/anchor/parent identities are captured; stable anchor actually exclusively locks with safe File::try_lock before other mutation. All synchronous operations bind original root/provider/qualification/fence/sequence, checked charged path bytes and exact read range. Existing regular files reject symlink/hardlink aliases; staged slot replacement uses exclusive fresh same-parent candidate, known write counts, content sync_all, exact post-rename file and parent identity, and directory sync_all before move-only receipt. Receipt retains original opened file to prevent inode reuse; only existing live fence may recheck. Potential effect without proof fences the original fixture, no retry/abort fabricated. Typed short EOF contains observed length, not partial success. No production device/power-loss guarantee or actual D1C qualification.
+
+**TEST-08C7E2C275D0C9F7828D-R223-01 (verifies REQ-08C7E2C275D0C9F7828D-R223-01).** Actual fixture tests include real contention via two opens, same-parent rename, original content and directory barriers, exact read/short EOF, immutable duplicate refusal, stale queued operation before effect, stale receipt after replacement/reacquire, symlink/path refusal and injected missing directory barrier after possible rename leaves unresolved and blocks future fixture use. The actual scoped observations are recorded in the separate verification register; production durability, hosted CI and D1C activation remain NotRun.
+
+
+## Revision 224 — Exact plain native physical fixture implementation
+
+**REQ-08C7E2C275D0C9F7828D-R224-01.** Actual safe std active WAL file held open from exclusive initial creation and separate file/parent sync receipt. Checked exact original current extent, synchronous write_at loop with positively confirmed byte progress; interrupted retry only same original offset under work admission, ambiguous/no progress fences, no guessed offset. Opaque completed append token consumes separate exact file sync and original same-file/current fence check. Descriptor Store.meta exact named role; witness compares live owner root/fence and original physical file, retained inode handle, no hostile root qualification.
+
+**TEST-08C7E2C275D0C9F7828D-R224-01 (verifies REQ-08C7E2C275D0C9F7828D-R224-01).** Actual fresh private WAL header write, wrong offset no submission, exact complete append and sync; inject controlled three-byte confirmed prefix of eight before uncertain result, verify actual original file and reject future admission or old barrier. Observed scoped local evidence is separately recorded. Production/host qualification, generic reopen/rotation and hosted CI remain NotRun.
+
+
+## Revision 225 — Original prefix and physical reopen/staging prerequisite
+
+**REQ-08C7E2C275D0C9F7828D-R225-01.** Exact active WAL prefix comparison validates actual same original file length and full bytes by bounded scratch chunks under current fence and checked input/work; no file operation sequence advancement or positive barrier inferred. Existing fixture inspection under retained original FixtureRoot reacquired lock checks actual exact path/parent/file metadata, reads owned measured bytes and re-establishes actual file and parent sync before opaque member observation; missing only exact checked name, no discovery or fallback. Member retains file handle/name/charged bytes, current root/fence/parent and exact file identity, stale or replaced handles refuse recheck. No arbitrary path adoption, hostile namespace assurance, reopen writable capability or power-loss/device qualification.
+
+**TEST-08C7E2C275D0C9F7828D-R225-01 (verifies REQ-08C7E2C275D0C9F7828D-R225-01).** Actual selected prefix tests reject wrong byte and short prefix, preserve prior append barrier, inspect existing file bytes under original and reacquired fences, stale original observation refuses, verified missing exact name; prior barriers and unknown-prefix controls retained. Actual scoped local evidence is recorded separately; production/host qualification, positive non-genesis slot publication and writable reopen remain NotRun.
+
+
+## Rev226 — exact physical retirement and reinspection
+
+**REQ-08C7E2C275D0C9F7828D-R226-01.** Retirement consumes the sole ActiveWal handle (even on failure) and independently compares actual complete bytes and original namespace under the same fence before retaining only a read-only ExistingMember with file and parent barriers. The retired proof has no append/recreation conversion. Rechecking a retained member MUST compare actual exact bytes, not merely original inode/extent, and recheck current name/parent afterward. Originally absent parity slots MUST still be absent. No power-loss or semantic closure claim.
+
+**TEST-08C7E2C275D0C9F7828D-R226-01 (NotRun in design; verifies REQ-08C7E2C275D0C9F7828D-R226-01).** Real append and separate barrier then consume original handle; check exact retirement bytes; same-name recreation refused, same-length corruption and later-fence replay denied, formerly absent slot occupied denied; checked resource settlement and private proof compile-negative. Actual execution evidence is held separately.
+
+
+## Rev228 — actual genesis anchor and first physical reserve
+
+**REQ-08C7E2C275D0C9F7828D-R228-01.** Under the same current retained closed fixture root, a receipt may retain a second handle to exactly the original observed file; cloning the file descriptor does not reissue a barrier, identity, generation or role. Read receipt bytes independently under a charged grant and check current original name, identity and length before/after. Initial fixed-length WAL header comparison permits greater extent without inferring completeness, verifies stable physical identity and extent under same fence. No arbitrary-root or external concurrent writer qualification.
+
+**TEST-08C7E2C275D0C9F7828D-R228-01 (NotRun in design; verifies REQ-08C7E2C275D0C9F7828D-R228-01).** Actual Native genesis fixture detects changed same-length metadata, manifest, CURRENT and unexpected B slot; readback resource custody and prior exact-prefix/retirement tests. Actual execution evidence is separate.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C9EB756AA1F028C597D4"
 title: "Rust contract: crates/samueldb-numeric/src/bigrational.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 194
+revision: 8
+package_revision: 229
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/bigrational.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C9EB756AA1F028C597D4-813FFB0E44","REQ-C9EB756AA1F028C597D4-6D2BA34116","REQ-C9EB756AA1F028C597D4-R148-01","REQ-C9EB756AA1F028C597D4-R148-02","REQ-C9EB756AA1F028C597D4-R158-01","REQ-C9EB756AA1F028C597D4-R171-01","REQ-C9EB756AA1F028C597D4-R172-01","REQ-C9EB756AA1F028C597D4-R194-01"]
-test_ids: ["TEST-C9EB756AA1F028C597D4-A2E94225D0","TEST-C9EB756AA1F028C597D4-8DBAC4B228","TEST-C9EB756AA1F028C597D4-36E14C9B42","TEST-C9EB756AA1F028C597D4-R148-01","TEST-C9EB756AA1F028C597D4-R148-02","TEST-C9EB756AA1F028C597D4-R158-01","TEST-C9EB756AA1F028C597D4-R171-01","TEST-C9EB756AA1F028C597D4-R172-01","TEST-C9EB756AA1F028C597D4-R194-01"]
+requirement_ids: ["REQ-C9EB756AA1F028C597D4-813FFB0E44","REQ-C9EB756AA1F028C597D4-6D2BA34116","REQ-C9EB756AA1F028C597D4-R148-01","REQ-C9EB756AA1F028C597D4-R148-02","REQ-C9EB756AA1F028C597D4-R158-01","REQ-C9EB756AA1F028C597D4-R171-01","REQ-C9EB756AA1F028C597D4-R172-01","REQ-C9EB756AA1F028C597D4-R194-01","REQ-C9EB756AA1F028C597D4-R216-01","REQ-C9EB756AA1F028C597D4-R229-01"]
+test_ids: ["TEST-C9EB756AA1F028C597D4-A2E94225D0","TEST-C9EB756AA1F028C597D4-8DBAC4B228","TEST-C9EB756AA1F028C597D4-36E14C9B42","TEST-C9EB756AA1F028C597D4-R148-01","TEST-C9EB756AA1F028C597D4-R148-02","TEST-C9EB756AA1F028C597D4-R158-01","TEST-C9EB756AA1F028C597D4-R171-01","TEST-C9EB756AA1F028C597D4-R172-01","TEST-C9EB756AA1F028C597D4-R194-01","TEST-C9EB756AA1F028C597D4-R216-01","TEST-C9EB756AA1F028C597D4-R229-01"]
 referenced_requirement_ids: ["F07","P004","P099"]
 prior_document_sha256: "9cbaca3e0cac8bca613c0a7fde978fa40e1e170482984e8dae1a30e50e698156"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R194 bounded design closure candidate; approval and runtime se
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "69a09d1edb56e0c828f4a124e410cbec9ffecb5360b8fa05ca1c0535218af58e"
-paired_requirement_tests: [{"requirement":"REQ-C9EB756AA1F028C597D4-R148-01","test":"TEST-C9EB756AA1F028C597D4-R148-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R148-02","test":"TEST-C9EB756AA1F028C597D4-R148-02","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R158-01","test":"TEST-C9EB756AA1F028C597D4-R158-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R171-01","test":"TEST-C9EB756AA1F028C597D4-R171-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R172-01","test":"TEST-C9EB756AA1F028C597D4-R172-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R194-01","test":"TEST-C9EB756AA1F028C597D4-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C9EB756AA1F028C597D4-R148-01","test":"TEST-C9EB756AA1F028C597D4-R148-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R148-02","test":"TEST-C9EB756AA1F028C597D4-R148-02","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R158-01","test":"TEST-C9EB756AA1F028C597D4-R158-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R171-01","test":"TEST-C9EB756AA1F028C597D4-R171-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R172-01","test":"TEST-C9EB756AA1F028C597D4-R172-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R194-01","test":"TEST-C9EB756AA1F028C597D4-R194-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R216-01","test":"TEST-C9EB756AA1F028C597D4-R216-01","status":"NotRun"},{"requirement":"REQ-C9EB756AA1F028C597D4-R229-01","test":"TEST-C9EB756AA1F028C597D4-R229-01","status":"NotRun"}]
 r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 ---
 
@@ -312,3 +312,19 @@ Controlling design references: [numeric.md](../../../docs/implementation/crates/
 **Remaining gate:** Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 216 — Exact attempt lineage of both rational members
+
+**REQ-C9EB756AA1F028C597D4-R216-01.** `matches_attempt` MUST require both numerator and denominator to match original Resource-owned AttemptLineage independently. Rational zero is not backing-free: canonical numerator zero has no magnitude, denominator one does and must match exact attempt. Mixed same-ledger canonical pair never qualifies a complete exact-attempt scalar. Existing checked release settles both members; no normalization, permission, wire or release authority follows from matching.
+
+**TEST-C9EB756AA1F028C597D4-R216-01.** Actual `tests::exact_attempt_lineage_rejects_same_ledger_mixed_numeric_members` checks genuine, mixed sibling and zero-rational cases and exact settled charges. Actual standalone Value fixture checks mixed canonical rational rejection, canonical zero with charged denominator and charged copy.
+
+The specific scoped local checks do not assert overall production qualification or mutate existing profile activation; broad runtime evidence remains NotRun.
+
+
+## Rev229 — atomic private typed batch and original custody
+
+**REQ-C9EB756AA1F028C597D4-R229-01.** MUST preserve independently charged exact numerator and denominator through original BigInt custody, never refunding unknown. No new rational or terminal proof.
+
+**TEST-C9EB756AA1F028C597D4-R229-01 (NotRun in design; verifies REQ-C9EB756AA1F028C597D4-R229-01).** Actual scalar custody fixture: exact Rational retained backing, subsequent release/admission/snapshot refused. Prior numeric regression. Actual scoped local evidence separately registered.

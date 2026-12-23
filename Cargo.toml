@@ -1,0 +1,17 @@
+# First local activation candidate; not a qualified whole-engine workspace.
+[workspace]
+resolver = "2"
+members = ["crates/samueldb-error", "crates/samueldb-resource", "crates/samueldb-numeric", "crates/samueldb-registry", "crates/samueldb-core", "crates/samueldb-types", "crates/samueldb-platform", "crates/samueldb-encoding", "crates/samueldb-schema", "crates/samueldb-catalog", "crates/samueldb-model", "crates/samueldb-storage-api", "crates/samueldb-storage-memory", "crates/samueldb-mvcc", "crates/samueldb-security", "crates/samueldb-transaction", "crates/samueldb-testkit", "crates/samueldb-query", "crates/languages/samueldb-language-api", "crates/languages/samueldb-sdl", "examples/embedded", "crates/samueldb-wal", "crates/samueldb-storage-native", "crates/samueldb-recovery", "crates/samueldb-checkpoint"]
+default-members = ["crates/samueldb-error", "crates/samueldb-resource", "crates/samueldb-numeric", "crates/samueldb-registry", "crates/samueldb-core", "crates/samueldb-types", "crates/samueldb-platform", "crates/samueldb-encoding", "crates/samueldb-schema", "crates/samueldb-catalog", "crates/samueldb-model", "crates/samueldb-storage-api", "crates/samueldb-storage-memory", "crates/samueldb-mvcc", "crates/samueldb-security", "crates/samueldb-transaction"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.97.1"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = "warn"

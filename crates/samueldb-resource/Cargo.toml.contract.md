@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B85AD9EA503673CA220F"
 title: "Build contract: crates/samueldb-resource/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 195
+revision: 7
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-resource/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/resource.md"
 parent_basis: "owner crate"
 dependencies: ["error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-B85AD9EA503673CA220F-074848E0F6","REQ-B85AD9EA503673CA220F-2649C12C29","REQ-B85AD9EA503673CA220F-39988937F7","REQ-B85AD9EA503673CA220F-BBFC16FDE3","REQ-B85AD9EA503673CA220F-8BDBFFB283","REQ-B85AD9EA503673CA220F-5831A23246","REQ-B85AD9EA503673CA220F-FA19F47C71","REQ-B85AD9EA503673CA220F-R147-01","REQ-B85AD9EA503673CA220F-R147-02","REQ-B85AD9EA503673CA220F-R160-01","REQ-B85AD9EA503673CA220F-R180-01","REQ-B85AD9EA503673CA220F-R195-01"]
-test_ids: ["TEST-B85AD9EA503673CA220F-9A8163E88B","TEST-B85AD9EA503673CA220F-R147-01","TEST-B85AD9EA503673CA220F-R147-02","TEST-B85AD9EA503673CA220F-R160-01","TEST-B85AD9EA503673CA220F-R180-01","TEST-B85AD9EA503673CA220F-R195-01"]
+requirement_ids: ["REQ-B85AD9EA503673CA220F-074848E0F6","REQ-B85AD9EA503673CA220F-2649C12C29","REQ-B85AD9EA503673CA220F-39988937F7","REQ-B85AD9EA503673CA220F-BBFC16FDE3","REQ-B85AD9EA503673CA220F-8BDBFFB283","REQ-B85AD9EA503673CA220F-5831A23246","REQ-B85AD9EA503673CA220F-FA19F47C71","REQ-B85AD9EA503673CA220F-R147-01","REQ-B85AD9EA503673CA220F-R147-02","REQ-B85AD9EA503673CA220F-R160-01","REQ-B85AD9EA503673CA220F-R180-01","REQ-B85AD9EA503673CA220F-R195-01","REQ-B85AD9EA503673CA220F-R223-01"]
+test_ids: ["TEST-B85AD9EA503673CA220F-9A8163E88B","TEST-B85AD9EA503673CA220F-R147-01","TEST-B85AD9EA503673CA220F-R147-02","TEST-B85AD9EA503673CA220F-R160-01","TEST-B85AD9EA503673CA220F-R180-01","TEST-B85AD9EA503673CA220F-R195-01","TEST-B85AD9EA503673CA220F-R223-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "f6b6b63a61a8bb28279065cd47dc5ffd34ee95ae2f0327f2a0867c7ccaacec95"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R195 approved prior scope and/or candidate design closure; act
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f1db76830ef1fdce22fb0e4b815fe715ec3ca1ff360f2e528a739790b711102f"
-paired_requirement_tests: [{"requirement":"REQ-B85AD9EA503673CA220F-R147-01","test":"TEST-B85AD9EA503673CA220F-R147-01","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R147-02","test":"TEST-B85AD9EA503673CA220F-R147-02","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R160-01","test":"TEST-B85AD9EA503673CA220F-R160-01","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R180-01","test":"TEST-B85AD9EA503673CA220F-R180-01","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R195-01","test":"TEST-B85AD9EA503673CA220F-R195-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B85AD9EA503673CA220F-R147-01","test":"TEST-B85AD9EA503673CA220F-R147-01","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R147-02","test":"TEST-B85AD9EA503673CA220F-R147-02","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R160-01","test":"TEST-B85AD9EA503673CA220F-R160-01","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R180-01","test":"TEST-B85AD9EA503673CA220F-R180-01","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R195-01","test":"TEST-B85AD9EA503673CA220F-R195-01","status":"NotRun"},{"requirement":"REQ-B85AD9EA503673CA220F-R223-01","test":"TEST-B85AD9EA503673CA220F-R223-01","status":"NotRun"}]
 r195_review: {"disposition":"RES0-RANK scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 ---
 
@@ -217,3 +217,10 @@ Controlling design references: [resource.md](../../docs/implementation/crates/re
 **Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 223 — Scoped D1C-ID1 foundation candidate
+
+**REQ-B85AD9EA503673CA220F-R223-01.** Default-off d1c-id1 explicitly forwards sole existing Error edge at d1c-id1, selects only eight reviewed source roles; never activates g1-v or priority scheduler.
+
+**TEST-B85AD9EA503673CA220F-R223-01 (verifies REQ-B85AD9EA503673CA220F-R223-01).** Compare exact direct normal closure and old independent feature selection. Runtime/host qualification and actual durable transaction acceptance remain NotRun.

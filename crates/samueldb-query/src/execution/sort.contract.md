@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2A2C6111AC6C8BA18E43"
 title: "Rust contract: crates/samueldb-query/src/execution/sort.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 192
+revision: 8
+package_revision: 220
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/execution/sort.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2A2C6111AC6C8BA18E43-813FFB0E44","REQ-2A2C6111AC6C8BA18E43-6D2BA34116","REQ-2A2C6111AC6C8BA18E43-R153-01","REQ-2A2C6111AC6C8BA18E43-R153-02","REQ-2A2C6111AC6C8BA18E43-R186-01","REQ-2A2C6111AC6C8BA18E43-R188-01","REQ-2A2C6111AC6C8BA18E43-R190-01","REQ-2A2C6111AC6C8BA18E43-R192-01"]
-test_ids: ["TEST-2A2C6111AC6C8BA18E43-A2E94225D0","TEST-2A2C6111AC6C8BA18E43-1865E8E7DD","TEST-2A2C6111AC6C8BA18E43-26A923AB66","TEST-2A2C6111AC6C8BA18E43-R153-01","TEST-2A2C6111AC6C8BA18E43-R153-02","TEST-2A2C6111AC6C8BA18E43-R186-01","TEST-2A2C6111AC6C8BA18E43-R188-01","TEST-2A2C6111AC6C8BA18E43-R190-01","TEST-2A2C6111AC6C8BA18E43-R192-01"]
+requirement_ids: ["REQ-2A2C6111AC6C8BA18E43-813FFB0E44","REQ-2A2C6111AC6C8BA18E43-6D2BA34116","REQ-2A2C6111AC6C8BA18E43-R153-01","REQ-2A2C6111AC6C8BA18E43-R153-02","REQ-2A2C6111AC6C8BA18E43-R186-01","REQ-2A2C6111AC6C8BA18E43-R188-01","REQ-2A2C6111AC6C8BA18E43-R190-01","REQ-2A2C6111AC6C8BA18E43-R192-01","REQ-2A2C6111AC6C8BA18E43-R220-01"]
+test_ids: ["TEST-2A2C6111AC6C8BA18E43-A2E94225D0","TEST-2A2C6111AC6C8BA18E43-1865E8E7DD","TEST-2A2C6111AC6C8BA18E43-26A923AB66","TEST-2A2C6111AC6C8BA18E43-R153-01","TEST-2A2C6111AC6C8BA18E43-R153-02","TEST-2A2C6111AC6C8BA18E43-R186-01","TEST-2A2C6111AC6C8BA18E43-R188-01","TEST-2A2C6111AC6C8BA18E43-R190-01","TEST-2A2C6111AC6C8BA18E43-R192-01","TEST-2A2C6111AC6C8BA18E43-R220-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
 prior_document_sha256: "cb600f3d843542cef500245b6945a261f2f94734e5dd33b0730860cd06f97a2e"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "4c27da7fe2dac965e347ab5a632687d40d3c7a26ee0740fd6772f57451f3522a"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-2A2C6111AC6C8BA18E43-813FFB0E44","REQ-2A2C6111AC6C8BA18E43-6D2BA34116"],"dependency":["TEST-2A2C6111AC6C8BA18E43-26A923AB66"],"verification":["TEST-2A2C6111AC6C8BA18E43-26A923AB66"]}}
-paired_requirement_tests: [{"requirement":"REQ-2A2C6111AC6C8BA18E43-R153-01","test":"TEST-2A2C6111AC6C8BA18E43-R153-01","status":"NotRun"},{"requirement":"REQ-2A2C6111AC6C8BA18E43-R153-02","test":"TEST-2A2C6111AC6C8BA18E43-R153-02","status":"NotRun"},{"requirement":"REQ-2A2C6111AC6C8BA18E43-R186-01","test":"TEST-2A2C6111AC6C8BA18E43-R186-01","status":"NotRun"},{"requirement":"REQ-2A2C6111AC6C8BA18E43-R188-01","test":"TEST-2A2C6111AC6C8BA18E43-R188-01","status":"NotRun"},{"requirement":"REQ-2A2C6111AC6C8BA18E43-R190-01","test":"TEST-2A2C6111AC6C8BA18E43-R190-01","status":"NotRun"},{"requirement":"REQ-2A2C6111AC6C8BA18E43-R192-01","test":"TEST-2A2C6111AC6C8BA18E43-R192-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2A2C6111AC6C8BA18E43-R153-01","test":"TEST-2A2C6111AC6C8BA18E43-R153-01","status":"NotRun"},{"requirement":"REQ-2A2C6111AC6C8BA18E43-R153-02","test":"TEST-2A2C6111AC6C8BA18E43-R153-02","status":"NotRun"},{"requirement":"REQ-2A2C6111AC6C8BA18E43-R186-01","test":"TEST-2A2C6111AC6C8BA18E43-R186-01","status":"NotRun"},{"requirement":"REQ-2A2C6111AC6C8BA18E43-R188-01","test":"TEST-2A2C6111AC6C8BA18E43-R188-01","status":"NotRun"},{"requirement":"REQ-2A2C6111AC6C8BA18E43-R190-01","test":"TEST-2A2C6111AC6C8BA18E43-R190-01","status":"NotRun"},{"requirement":"REQ-2A2C6111AC6C8BA18E43-R192-01","test":"TEST-2A2C6111AC6C8BA18E43-R192-01","status":"NotRun"},{"requirement":"REQ-2A2C6111AC6C8BA18E43-R220-01","test":"TEST-2A2C6111AC6C8BA18E43-R220-01","status":"Pass"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
 ---
 
@@ -298,3 +298,12 @@ Controlling design references: [361-r053-query-implementation-handoff.md](../../
 **REQ-2A2C6111AC6C8BA18E43-R192-01.** The selected source role MUST preserve its approved Q0-ORDER1 scope without changing independent baseline behavior.
 
 **TEST-2A2C6111AC6C8BA18E43-R192-01 (NotRun; verifies REQ-2A2C6111AC6C8BA18E43-R192-01).** O-56: review selected source role against Doc361 and manifest; wider behavior or a hidden unapproved path fails scoped qualification, even when expected ordered rows agree.
+
+
+## Revision 220 — selected Q0-ORDER1 fixed measured permutation implementation
+
+**REQ-2A2C6111AC6C8BA18E43-R220-01.** The narrow ordered leaf MUST stage accepted occurrence per checked fixed slot with independently copied ranking Integer/Null and ordered typed projection. Actual stage capacity admitted pre-scan, accepted slot overflow refuses before key/projection copy, filtered rows consume no slots. Pre-split separate result entitlement and exact checked two-index maximum memory (no physical scratch for N<=1). After actual owner drain, verify attempt lineage, stable exact Integer ascending/Null-last and original accepted ordinal using two measured buffers. Initialize identity only after both reservations; merge checked endpoints through complete passes, no uninitialized read or growth. Materialize separately funded projection values in exact final index order while original stage remains charged; drop scratch/key/old stage outside gate; failure discards entire candidate. No prefix, hidden fields, generic comparator, spill, public key/ordinal, or owner authority inferred.
+
+**TEST-2A2C6111AC6C8BA18E43-R220-01 (Pass; verifies REQ-2A2C6111AC6C8BA18E43-R220-01, selected Query scope only).** order1_exact_three_permutation_passes_and_checked_endpoints, order1_second_buffer_refusal_precedes_identity_or_comparison_work, order1_interrupted_pass_refuses_and_empty_singleton_need_no_index_buffer, and order1_materialization_retains_only_independent_projection_backing all passed. Exact seven-row vectors (widths 1,2,4), checked near-usize endpoints, second scratch budget refusal before identity/comparison work, synthetic interrupted pass and zero/singleton no buffer allocation, exact D,G,C,F,A,B,E and independent recipient custody verified. Actual allocator excess injection and live source/cancel/transfer remain separately scoped.
+
+No wider ordering capability, durable/remote provider, hosted CI or repository publication follows from this evidence. Prior broad historical maturity/runtime status unchanged.

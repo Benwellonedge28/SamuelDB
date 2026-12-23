@@ -3,8 +3,8 @@ document_id: "SDB-DOC-9F39E25A5BCC94E9C08E"
 title: "Rust contract: crates/samueldb-query/src/execution/filter.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 194
+revision: 10
+package_revision: 216
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/execution/filter.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-9F39E25A5BCC94E9C08E-9E73E878F3","REQ-9F39E25A5BCC94E9C08E-53D0C7ED15","REQ-9F39E25A5BCC94E9C08E-R153-01","REQ-9F39E25A5BCC94E9C08E-R153-02","REQ-9F39E25A5BCC94E9C08E-R164-01","REQ-9F39E25A5BCC94E9C08E-R170-01","REQ-9F39E25A5BCC94E9C08E-R187-01","REQ-9F39E25A5BCC94E9C08E-R192-01","REQ-9F39E25A5BCC94E9C08E-R194-01"]
-test_ids: ["TEST-9F39E25A5BCC94E9C08E-2B1D6194EB","TEST-9F39E25A5BCC94E9C08E-6637840178","TEST-9F39E25A5BCC94E9C08E-E40261D091","TEST-9F39E25A5BCC94E9C08E-R153-01","TEST-9F39E25A5BCC94E9C08E-R153-02","TEST-9F39E25A5BCC94E9C08E-R164-01","TEST-9F39E25A5BCC94E9C08E-R170-01","TEST-9F39E25A5BCC94E9C08E-R187-01","TEST-9F39E25A5BCC94E9C08E-R192-01","TEST-9F39E25A5BCC94E9C08E-R194-01"]
+requirement_ids: ["REQ-9F39E25A5BCC94E9C08E-9E73E878F3","REQ-9F39E25A5BCC94E9C08E-53D0C7ED15","REQ-9F39E25A5BCC94E9C08E-R153-01","REQ-9F39E25A5BCC94E9C08E-R153-02","REQ-9F39E25A5BCC94E9C08E-R164-01","REQ-9F39E25A5BCC94E9C08E-R170-01","REQ-9F39E25A5BCC94E9C08E-R187-01","REQ-9F39E25A5BCC94E9C08E-R192-01","REQ-9F39E25A5BCC94E9C08E-R194-01","REQ-9F39E25A5BCC94E9C08E-R215-01","REQ-9F39E25A5BCC94E9C08E-R216-01"]
+test_ids: ["TEST-9F39E25A5BCC94E9C08E-2B1D6194EB","TEST-9F39E25A5BCC94E9C08E-6637840178","TEST-9F39E25A5BCC94E9C08E-E40261D091","TEST-9F39E25A5BCC94E9C08E-R153-01","TEST-9F39E25A5BCC94E9C08E-R153-02","TEST-9F39E25A5BCC94E9C08E-R164-01","TEST-9F39E25A5BCC94E9C08E-R170-01","TEST-9F39E25A5BCC94E9C08E-R187-01","TEST-9F39E25A5BCC94E9C08E-R192-01","TEST-9F39E25A5BCC94E9C08E-R194-01","TEST-9F39E25A5BCC94E9C08E-R215-01","TEST-9F39E25A5BCC94E9C08E-R216-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
 prior_document_sha256: "2a729dac9681c93e123e2718f01a41870fa53f447858676eef588631d08e7dea"
 source_revision: "Rev145"
@@ -25,9 +25,11 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "cfb2ba219228e0b1b780ceacb8c884e08e0c7685331dbd33d01543cf81f6bb71"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-9F39E25A5BCC94E9C08E-9E73E878F3","REQ-9F39E25A5BCC94E9C08E-53D0C7ED15"],"dependency":["TEST-9F39E25A5BCC94E9C08E-E40261D091"],"verification":["TEST-9F39E25A5BCC94E9C08E-E40261D091"]}}
-paired_requirement_tests: [{"requirement":"REQ-9F39E25A5BCC94E9C08E-R153-01","test":"TEST-9F39E25A5BCC94E9C08E-R153-01","status":"NotRun"},{"requirement":"REQ-9F39E25A5BCC94E9C08E-R153-02","test":"TEST-9F39E25A5BCC94E9C08E-R153-02","status":"NotRun"},{"requirement":"REQ-9F39E25A5BCC94E9C08E-R164-01","test":"TEST-9F39E25A5BCC94E9C08E-R164-01","status":"NotRun"},{"requirement":"REQ-9F39E25A5BCC94E9C08E-R170-01","test":"TEST-9F39E25A5BCC94E9C08E-R170-01","status":"NotRun"},{"requirement":"REQ-9F39E25A5BCC94E9C08E-R187-01","test":"TEST-9F39E25A5BCC94E9C08E-R187-01","status":"NotRun"},{"requirement":"REQ-9F39E25A5BCC94E9C08E-R192-01","test":"TEST-9F39E25A5BCC94E9C08E-R192-01","status":"NotRun"},{"requirement":"REQ-9F39E25A5BCC94E9C08E-R194-01","test":"TEST-9F39E25A5BCC94E9C08E-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-9F39E25A5BCC94E9C08E-R153-01","test":"TEST-9F39E25A5BCC94E9C08E-R153-01","status":"NotRun"},{"requirement":"REQ-9F39E25A5BCC94E9C08E-R153-02","test":"TEST-9F39E25A5BCC94E9C08E-R153-02","status":"NotRun"},{"requirement":"REQ-9F39E25A5BCC94E9C08E-R164-01","test":"TEST-9F39E25A5BCC94E9C08E-R164-01","status":"NotRun"},{"requirement":"REQ-9F39E25A5BCC94E9C08E-R170-01","test":"TEST-9F39E25A5BCC94E9C08E-R170-01","status":"NotRun"},{"requirement":"REQ-9F39E25A5BCC94E9C08E-R187-01","test":"TEST-9F39E25A5BCC94E9C08E-R187-01","status":"NotRun"},{"requirement":"REQ-9F39E25A5BCC94E9C08E-R192-01","test":"TEST-9F39E25A5BCC94E9C08E-R192-01","status":"NotRun"},{"requirement":"REQ-9F39E25A5BCC94E9C08E-R194-01","test":"TEST-9F39E25A5BCC94E9C08E-R194-01","status":"NotRun"},{"requirement":"REQ-9F39E25A5BCC94E9C08E-R215-01","test":"TEST-9F39E25A5BCC94E9C08E-R215-01","status":"Pass"},{"requirement":"REQ-9F39E25A5BCC94E9C08E-R216-01","test":"TEST-9F39E25A5BCC94E9C08E-R216-01","status":"Pass"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r215_evidence: {"scope":"independent private Q0 structural source fixture; no active Query package","status":"Pass","live_Q0_runtime":"NotRun","broader_maturity":"unchanged"}
+r216_evidence: {"scope":"explicit local q0-reference selected source","status":"Pass","broader_maturity":"unchanged"}
 ---
 
 # Rust contract: crates/samueldb-query/src/execution/filter.rs
@@ -291,3 +293,21 @@ Controlling design references: [query.md](../../../../docs/implementation/crates
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## R215 — Independent private Q0 source candidate
+
+**REQ-9F39E25A5BCC94E9C08E-R215-01.** Use only the original checked predicate and corresponding immutable typed field-value vector; preserve three-valued decision (Retain only for True). Borrow authorized cells without cloning hidden row contents. Structural mismatch/error propagates rather than becoming a false or empty result.
+
+**TEST-9F39E25A5BCC94E9C08E-R215-01 (Pass; verifies REQ-9F39E25A5BCC94E9C08E-R215-01).** Observed in the independent Rust test harness against the exact Rev214 owner libraries: filter::tests::explicit_integer_filter_order_and_errors; original_layout_frozen_roles_reference_filter_then_projection. Owned typed vector and reference slice tests cover True/False/Unknown, wrong type and missing field refusal; no source or delivery authority inferred.
+
+This is evidence for the stated local structural/evaluation helper only, not a live Q0 read, policy or attempt admission, complete result publication, runtime qualification, provider readiness, or a new build/profile selection. Existing document-level NotRun, historical requirements and outstanding gates remain unchanged. The private candidate source and its associated contract are colocated; the separate scratch test harness is not part of the repository source graph.
+
+
+## R216 — Owner-approved immutable local Q0 static binding
+
+**REQ-9F39E25A5BCC94E9C08E-R216-01.** Use original checked predicates and the restricted immutable predicate vector in exact requested role order supplied by Transaction. Retain only true; false and unknown discard. Preserve reached errors, including resource refusal. No hidden full row is supplied to Query.
+
+**TEST-9F39E25A5BCC94E9C08E-R216-01 (Pass; verifies REQ-9F39E25A5BCC94E9C08E-R216-01).** execution::filter::tests::explicit_integer_filter_order_and_errors passed for true/false/unknown, wrong type and absent value.
+
+The exact static evaluator design was owner approved; document-level historical statuses and unsupported optional profiles remain unchanged. No release, hosted CI or global runtime qualification follows merely from selected local build.

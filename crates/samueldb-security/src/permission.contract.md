@@ -3,10 +3,10 @@ document_id: "SDB-DOC-6E32EA729FDAB3A6666B"
 title: "Rust contract: crates/samueldb-security/src/permission.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 172
+revision: 14
+package_revision: 225
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-security/src/permission.rs"
 contract_level: 4
 design_path: "crates/samueldb-security/src/permission.contract.md"
@@ -15,17 +15,20 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-6E32EA729FDAB3A6666B-813FFB0E44","REQ-6E32EA729FDAB3A6666B-6D2BA34116","REQ-6E32EA729FDAB3A6666B-R153-01","REQ-6E32EA729FDAB3A6666B-R153-02","REQ-6E32EA729FDAB3A6666B-R158-01","REQ-6E32EA729FDAB3A6666B-R161-01","REQ-6E32EA729FDAB3A6666B-R170-01","REQ-6E32EA729FDAB3A6666B-R171-01","REQ-6E32EA729FDAB3A6666B-R172-01"]
-test_ids: ["TEST-6E32EA729FDAB3A6666B-A2E94225D0","TEST-6E32EA729FDAB3A6666B-55116AEEF9","TEST-6E32EA729FDAB3A6666B-66BC268FF8","TEST-6E32EA729FDAB3A6666B-R153-01","TEST-6E32EA729FDAB3A6666B-R153-02","TEST-6E32EA729FDAB3A6666B-R158-01","TEST-6E32EA729FDAB3A6666B-R161-01","TEST-6E32EA729FDAB3A6666B-R170-01","TEST-6E32EA729FDAB3A6666B-R171-01","TEST-6E32EA729FDAB3A6666B-R172-01"]
+requirement_ids: ["REQ-6E32EA729FDAB3A6666B-813FFB0E44","REQ-6E32EA729FDAB3A6666B-6D2BA34116","REQ-6E32EA729FDAB3A6666B-R153-01","REQ-6E32EA729FDAB3A6666B-R153-02","REQ-6E32EA729FDAB3A6666B-R158-01","REQ-6E32EA729FDAB3A6666B-R161-01","REQ-6E32EA729FDAB3A6666B-R170-01","REQ-6E32EA729FDAB3A6666B-R171-01","REQ-6E32EA729FDAB3A6666B-R172-01","REQ-6E32EA729FDAB3A6666B-R215-01","REQ-6E32EA729FDAB3A6666B-R218-01","REQ-6E32EA729FDAB3A6666B-R219-01","REQ-6E32EA729FDAB3A6666B-R220-01","REQ-6E32EA729FDAB3A6666B-R220-02","REQ-6E32EA729FDAB3A6666B-R221-01","REQ-6E32EA729FDAB3A6666B-R221-02","REQ-6E32EA729FDAB3A6666B-R225-01"]
+test_ids: ["TEST-6E32EA729FDAB3A6666B-A2E94225D0","TEST-6E32EA729FDAB3A6666B-55116AEEF9","TEST-6E32EA729FDAB3A6666B-66BC268FF8","TEST-6E32EA729FDAB3A6666B-R153-01","TEST-6E32EA729FDAB3A6666B-R153-02","TEST-6E32EA729FDAB3A6666B-R158-01","TEST-6E32EA729FDAB3A6666B-R161-01","TEST-6E32EA729FDAB3A6666B-R170-01","TEST-6E32EA729FDAB3A6666B-R171-01","TEST-6E32EA729FDAB3A6666B-R172-01","TEST-6E32EA729FDAB3A6666B-R215-01","TEST-6E32EA729FDAB3A6666B-R218-01","TEST-6E32EA729FDAB3A6666B-R219-01","TEST-6E32EA729FDAB3A6666B-R220-01","TEST-6E32EA729FDAB3A6666B-R220-02","TEST-6E32EA729FDAB3A6666B-R221-01","TEST-6E32EA729FDAB3A6666B-R221-02","TEST-6E32EA729FDAB3A6666B-R225-01"]
 referenced_requirement_ids: ["F21","F22","F23","F70"]
-prior_document_sha256: "8191e492cbd13c11a759dd650e7db8b621ace536487ea1e84045a95d2c9cabec"
+prior_document_sha256: "75a2a932a6b83739138cf7750fb679963910f8f30fd7a257ce105d82146c17a5"
 source_revision: "Rev145"
 coverage_status: "R172 GROUP0 typed Integer grouped design; actual runtime NotRun"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "ae3fcb8e6001e6ef95c3ad6a510a1bb8548bca0e9e9abbeaf2d6892fee3a7110"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-6E32EA729FDAB3A6666B-813FFB0E44","REQ-6E32EA729FDAB3A6666B-6D2BA34116"],"dependency":["TEST-6E32EA729FDAB3A6666B-66BC268FF8"],"verification":["TEST-6E32EA729FDAB3A6666B-66BC268FF8"]}}
-paired_requirement_tests: [{"requirement":"REQ-6E32EA729FDAB3A6666B-R153-01","test":"TEST-6E32EA729FDAB3A6666B-R153-01","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R153-02","test":"TEST-6E32EA729FDAB3A6666B-R153-02","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R158-01","test":"TEST-6E32EA729FDAB3A6666B-R158-01","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R161-01","test":"TEST-6E32EA729FDAB3A6666B-R161-01","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R170-01","test":"TEST-6E32EA729FDAB3A6666B-R170-01","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R171-01","test":"TEST-6E32EA729FDAB3A6666B-R171-01","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R172-01","test":"TEST-6E32EA729FDAB3A6666B-R172-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-6E32EA729FDAB3A6666B-R153-01","test":"TEST-6E32EA729FDAB3A6666B-R153-01","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R153-02","test":"TEST-6E32EA729FDAB3A6666B-R153-02","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R158-01","test":"TEST-6E32EA729FDAB3A6666B-R158-01","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R161-01","test":"TEST-6E32EA729FDAB3A6666B-R161-01","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R170-01","test":"TEST-6E32EA729FDAB3A6666B-R170-01","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R171-01","test":"TEST-6E32EA729FDAB3A6666B-R171-01","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R172-01","test":"TEST-6E32EA729FDAB3A6666B-R172-01","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R215-01","test":"TEST-6E32EA729FDAB3A6666B-R215-01","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R218-01","test":"TEST-6E32EA729FDAB3A6666B-R218-01","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R219-01","test":"TEST-6E32EA729FDAB3A6666B-R219-01","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R220-01","test":"TEST-6E32EA729FDAB3A6666B-R220-01","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R220-02","test":"TEST-6E32EA729FDAB3A6666B-R220-02","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R221-01","test":"TEST-6E32EA729FDAB3A6666B-R221-01","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R221-02","test":"TEST-6E32EA729FDAB3A6666B-R221-02","status":"NotRun"},{"requirement":"REQ-6E32EA729FDAB3A6666B-R225-01","test":"TEST-6E32EA729FDAB3A6666B-R225-01","status":"NotRun"}]
+r218_prior_document_sha256: "52240219210bc10c3e650c455e069f248e1e64ee160544b4b4e5e75cda92c658"
+r219_prior_document_sha256: "7b795d43b514758c9192062d13703b5625b2662ea86a6cc756441b9bcb18668a"
+r220_prior_document_sha256: "30d73356f6e781cc84b8da431ae38948091ca5d04dd6d9f00e3d141af1c5c3af"
 ---
 
 # Rust contract: crates/samueldb-security/src/permission.rs
@@ -287,3 +290,73 @@ Controlling design references: [07-query-runtime-and-indexes.md](../../../docs/i
 **TEST-6E32EA729FDAB3A6666B-R172-01 (NotRun; verifies REQ-6E32EA729FDAB3A6666B-R172-01).** NotRun: Authorize aggregate use of nullable Integer x but deny disclosure of its Null bucket and group keys; GROUP0 refuses instead of returning a redacted or renamed bucket. Previously authorized global reduction remains distinct.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 215 — Explicit independently scoped field roles
+
+**REQ-6E32EA729FDAB3A6666B-R215-01.** An inert Q0 field policy MUST key by exact relation ID and exact within-relation field identity, independently enable row domain enumeration and result disclosure, and require the distinct PrimaryOrder, Predicate and Projection uses. No role derives from another role or from ordinary Scan/AllMain. Unknown relation/role and missing row/disclosure flag refuse; duplicate relation/field identities, reserved/zero identities and empty role assignments are malformed. Validate finite actual lengths and meter all traversed comparisons; no fixed semantic cap, wildcard expansion, result construction, external policy import or grant issuance.
+
+**TEST-6E32EA729FDAB3A6666B-R215-01.** Actual unit `permission::q0_tests::explicit_field_roles_and_all_disclosure_requirements` covers the permitted combination, wrong relation/primary/predicate/projection roles, missing row/disclosure, duplicate field/relation. Actual standalone fixture checks every declared predicate field and denies ungranted branch access before any scan. Integrated actual attempt and final release remain NotRun.
+
+This scoped local implementation candidate does not qualify the complete Q0 profile or alter previous source/path/owner decisions. Broad runtime evidence remains NotRun.
+
+
+## Revision 218 — exact local SQL0-Q0 owner binding
+
+**REQ-6E32EA729FDAB3A6666B-R218-01.** The common exact relation policy selection checks all declared relations under a charged work bound. Require_relation is a prerequisite only and preserves existing field-use checks: primary ordering, predicate, projection, enumeration and disclosure remain separately authorized. Reserved zero field ID cannot match policy. No broadening from a label or matching numeric ID.
+
+**TEST-6E32EA729FDAB3A6666B-R218-01 (NotRun for full acceptance; scoped executed evidence recorded separately).** Selected SQL0-Q0 and native Q0 builds use the same declared policy evaluator. Actual role-denial fixtures compare absent and ungranted fields. General runtime policy qualification remains NotRun.
+
+No new package edges, Core gate, provider activation, runtime release, durable/wire format or general query compatibility is granted by this scoped safe-Rust candidate. Prior clauses and design maturity outside this exact profile remain unchanged.
+
+
+## Revision 219 — exact local AGG0 aggregate authority
+
+**REQ-6E32EA729FDAB3A6666B-R219-01.** Aggregate permission is a new independent inert role bit 8, not a wire format or grant identity. Existing bits PrimaryOrder=1, Predicate=2, Projection=4 stay unchanged. The existing relation constructor initializes aggregate_rows and disclose_aggregate false; with_aggregate_rights changes only the two named facts. For AGG0, Security MUST require independently admitted enumeration, aggregate row authorization, derived disclosure, primary-order use and every distinct aggregate operand use. Ordinary projection/result rights MUST NOT imply aggregate rights, nor the reverse. COUNT(*) permits zero operands but no other waiver; ordinary empty projection remains invalid. Name-selected AllMain requires a full policy walk and some possible aggregate relation before owner resolution, then exact relation selection independent of ordinary disclosure. Every fixed-policy entry comparison is charged and there is no hardcoded limit. This adds no data/metadata access or grant mint.
+
+**TEST-6E32EA729FDAB3A6666B-R219-01 (NotRun for full acceptance; scoped executed evidence recorded separately).** Actual Security unit fixtures aggregate_policy_role_bits_and_independent_disclosure_matrix (16 independent flag combinations plus role and legacy-constructor controls) and aggregate_policy_hidden_absent_exact_error_and_charged_work (33 work allowances, two field/relation error+consumed-work comparisons at each) passed. Both release all retained reservations. Full registered host and live release checks are separate; production qualification remains NotRun.
+
+This amendment applies only to the approved local typed AGG0 selector and same original Q0 final gate. Prior clauses remain intact; GROUP0, SQL/SDL aggregate syntax, durable modes, remote policy, cryptography, provider and hosted activation remain outside scope.
+
+
+## Revision 220 — exact local GROUP0 Security owner
+
+**REQ-6E32EA729FDAB3A6666B-R220-01.** GROUP0 adds separate inert GroupingKey bit 16, keeping all previous bit assignments. Existing relation constructor defaults group key disclosure, Null-bucket disclosure, group cardinality, group order and group output false. The explicit with_grouped_rights builder changes only those five facts. GROUP0 requires existing row enumeration plus all five new rights, PrimaryOrder, exact GroupingKey and AggregateOperand for every selected unique reducer operand; grouping-key use does not imply its aggregate use, and neither global AGG0 disclosure/rows nor ordinary projection disclosure substitutes for the new grouped result right. COUNT(*) requires no reducer field but still requires grouping/row/key/disclosure. Both full policy walks and exact names/IDs preserve nondisclosing refusal; no fixed cap, role union, serialized code or issuer.
+
+**TEST-6E32EA729FDAB3A6666B-R220-01 (NotRun for full acceptance; scoped executed evidence recorded separately).** Actual grouped_policy_complete_independent_rights_and_purposes checks 64 enumeration+group rights combinations, including grouping key also used as reducer requiring both roles, global-only denial and no group-to-global/projection widening. grouped_policy_hidden_absent_work_and_error_equality checks 33 work allowances and 99 exact error+consumed-work comparisons for hidden/missing key, operand and relation. All held accounting returns to zero. Full actual owner scan and release tests are separately tracked.
+
+This amendment applies only to the approved local typed GROUP0 selector and the same original Q0 final gate. Prior owner clauses and other selectors remain intact; no new format, provider, hosting, policy issuer or general production qualification.
+
+
+## Revision 220 — exact local Q0-ORDER1 Security owner
+
+**REQ-6E32EA729FDAB3A6666B-R220-02.** Q0-ORDER1 adds distinct inert RankingKey bit 32 and disclose_order=false on existing relation construction. Explicit with_order_rights changes only order disclosure. This ordered operation needs the original independently authorized row enumeration and result disclosure; exact PrimaryOrder, all predicate and projection roles, distinct RankingKey even when hidden, plus order disclosure all hold before scan. Ranking permission never derives from projection or predicate and never grants them. Complete charged fixed-policy walks maintain hidden/absent denial equality. No fixed cap, locale, external comparator or serialization introduced.
+
+**TEST-6E32EA729FDAB3A6666B-R220-02 (NotRun for full acceptance; scoped executed evidence recorded separately).** Actual order_policy_separate_ranking_and_disclosure_matrix covers eight enumeration/result/order flag combinations, legacy constructor, missing role, overlapping roles requiring both and preservation of ordinary Q0 rights. order_policy_hidden_absent_work_and_error_equality checks 33 work allowances and 132 exact error+consumed-work comparisons for ranking/predicate/projection and relation. All held reservations are restored. Complete runtime owner qualification is separate.
+
+This amendment applies only to the approved local typed Q0-ORDER1 selector and the same original Q0 final gate. Prior owner clauses and other selectors remain intact; no new format, provider, hosting, policy issuer or general production qualification.
+
+
+## Revision 221 — SQL-J1 distinct occurrence policies
+
+**REQ-6E32EA729FDAB3A6666B-R221-01.** Q0RelationGrant::with_join_role MUST specify separate inert Q0JoinRoleGrant for Left and Right occurrences. Each grant requires independent enumeration, derived cardinality and output disclosure; a LEFT right occurrence additionally requires null-extension permission. Q0JoinFieldGrant declares independent PrimaryOrder, Equality, Residual, Predicate (WHERE) and Projection uses. No Q0 usage or row/disclose flag implies join rights; same-object self-join requires both grants. Complete fixed policy walks are charged; hidden versus absent ID/field produce the same refusal and charged work for equal request shapes. Role grants validate nonzero field IDs, nonempty uses and no duplicate ID per occurrence. No wire format, registry mutation or semantic field-count cap.
+
+**TEST-6E32EA729FDAB3A6666B-R221-01 (NotRun for full acceptance; scope-specific evidence separate).** join_role_occurrences_and_independent_disclosure_matrix exercises all 16 right-side flags with a separate left grant, including self-join, wrong field purpose and ordinary proof refusal. join_hidden_absent_exact_error_and_work covers both relation/operand pairs under WorkUnits 0..32 (66 comparisons) with exact error/consumption parity and release.
+
+Applies only to the selected local synthetic volatile scope, preserving prior contracts. No production, durable, remote, credential, cryptographic or hosted activation.
+
+
+## Revision 221 — SDL-K1 independent lookup, key and result rights
+
+**REQ-6E32EA729FDAB3A6666B-R221-02.** Q0RelationGrant::with_k1_rights adds independently default-false lookup, key_use and result disclosure (including verified absence) permissions on an exact logical KV namespace ID. Generic Get, Q0 enumeration and ordinary/aggregate grants do not imply these three facts; successful K1 policy selection does not grant ordinary scan. Complete charged fixed-policy walk treats hidden/excluded and absent namespace IDs equivalently. Physical descriptor/key ownership and existence remain outside policy declarations.
+
+**TEST-6E32EA729FDAB3A6666B-R221-02 (NotRun for full acceptance; scope-specific evidence separate).** k1_namespace_requires_all_three_rights_and_not_scan tests all 8 flag combinations and legacy rights. k1_hidden_absent_exact_work_and_error tests 33 resource budgets with equal complete error and consumption and zero retained reservation.
+
+Applies only to the selected local synthetic volatile scope, preserving prior contracts. No production, durable, remote, credential, cryptographic or hosted activation.
+
+
+## Rev225 selected D1C-ID1 authority prerequisite
+
+REQ-6E32EA729FDAB3A6666B-R225-01: The selected durable action set MUST remain separate from volatile/Q0 permissions. Explicit flags gate open, reads, writes, creation, point/scan, reserve, commit and resolve; unavailable or incompatible actions deny rather than widening to another profile.
+
+TEST-6E32EA729FDAB3A6666B-R225-01: Exercise selected profile and prior independent profiles, including scope mismatch and incomplete/invalid observation controls applicable to this owner. Exact local run evidence is retained separately; full durable integration and physical recovery acceptance remain NotRun.

@@ -3,10 +3,10 @@ document_id: "SDB-DOC-DC1725DAF4F86240C57C"
 title: "Contract: crates/languages/samueldb-language-api/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 194
+revision: 8
+package_revision: 221
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/languages/samueldb-language-api/src/lib.rs"
 contract_level: 4
 design_path: "crates/languages/samueldb-language-api/src/lib.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/language-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-DC1725DAF4F86240C57C-7F3E86DD5E","REQ-DC1725DAF4F86240C57C-R153-01","REQ-DC1725DAF4F86240C57C-R153-02","REQ-DC1725DAF4F86240C57C-R168-01","REQ-DC1725DAF4F86240C57C-R169-01","REQ-DC1725DAF4F86240C57C-R194-01"]
-test_ids: ["TEST-DC1725DAF4F86240C57C-822A5B4516","TEST-DC1725DAF4F86240C57C-E2D51FA9E8","TEST-DC1725DAF4F86240C57C-9F9797D6C9","TEST-DC1725DAF4F86240C57C-R153-01","TEST-DC1725DAF4F86240C57C-R153-02","TEST-DC1725DAF4F86240C57C-R168-01","TEST-DC1725DAF4F86240C57C-R169-01","TEST-DC1725DAF4F86240C57C-R194-01"]
+requirement_ids: ["REQ-DC1725DAF4F86240C57C-7F3E86DD5E","REQ-DC1725DAF4F86240C57C-R153-01","REQ-DC1725DAF4F86240C57C-R153-02","REQ-DC1725DAF4F86240C57C-R168-01","REQ-DC1725DAF4F86240C57C-R169-01","REQ-DC1725DAF4F86240C57C-R194-01","REQ-DC1725DAF4F86240C57C-R219-01","REQ-DC1725DAF4F86240C57C-R221-01"]
+test_ids: ["TEST-DC1725DAF4F86240C57C-822A5B4516","TEST-DC1725DAF4F86240C57C-E2D51FA9E8","TEST-DC1725DAF4F86240C57C-9F9797D6C9","TEST-DC1725DAF4F86240C57C-R153-01","TEST-DC1725DAF4F86240C57C-R153-02","TEST-DC1725DAF4F86240C57C-R168-01","TEST-DC1725DAF4F86240C57C-R169-01","TEST-DC1725DAF4F86240C57C-R194-01","TEST-DC1725DAF4F86240C57C-R219-01","TEST-DC1725DAF4F86240C57C-R221-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "2f17bae4ec93206d114966f0a6ee7f5a665cd716973935232661e0e12e73e73e"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "1747e6eca277850968e33d5c5edf314bf88e9c66c5e1256779c59acb8dc1ce6a"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-DC1725DAF4F86240C57C-7F3E86DD5E","TEST-DC1725DAF4F86240C57C-822A5B4516"],"dependency":["TEST-DC1725DAF4F86240C57C-9F9797D6C9"],"verification":["TEST-DC1725DAF4F86240C57C-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-DC1725DAF4F86240C57C-R153-01","test":"TEST-DC1725DAF4F86240C57C-R153-01","status":"NotRun"},{"requirement":"REQ-DC1725DAF4F86240C57C-R153-02","test":"TEST-DC1725DAF4F86240C57C-R153-02","status":"NotRun"},{"requirement":"REQ-DC1725DAF4F86240C57C-R168-01","test":"TEST-DC1725DAF4F86240C57C-R168-01","status":"NotRun"},{"requirement":"REQ-DC1725DAF4F86240C57C-R169-01","test":"TEST-DC1725DAF4F86240C57C-R169-01","status":"NotRun"},{"requirement":"REQ-DC1725DAF4F86240C57C-R194-01","test":"TEST-DC1725DAF4F86240C57C-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DC1725DAF4F86240C57C-R153-01","test":"TEST-DC1725DAF4F86240C57C-R153-01","status":"NotRun"},{"requirement":"REQ-DC1725DAF4F86240C57C-R153-02","test":"TEST-DC1725DAF4F86240C57C-R153-02","status":"NotRun"},{"requirement":"REQ-DC1725DAF4F86240C57C-R168-01","test":"TEST-DC1725DAF4F86240C57C-R168-01","status":"NotRun"},{"requirement":"REQ-DC1725DAF4F86240C57C-R169-01","test":"TEST-DC1725DAF4F86240C57C-R169-01","status":"NotRun"},{"requirement":"REQ-DC1725DAF4F86240C57C-R194-01","test":"TEST-DC1725DAF4F86240C57C-R194-01","status":"NotRun"},{"requirement":"REQ-DC1725DAF4F86240C57C-R219-01","test":"TEST-DC1725DAF4F86240C57C-R219-01","status":"Pass"},{"requirement":"REQ-DC1725DAF4F86240C57C-R221-01","test":"TEST-DC1725DAF4F86240C57C-R221-01","status":"NotRun"}]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 ---
 
@@ -252,3 +252,19 @@ Controlling design references: [language-api.md](../../../../docs/implementation
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 219 candidate — isolated SDL-neutral syntax lane
+
+**REQ-DC1725DAF4F86240C57C-R219-01.** The local selected syntax module MUST preserve its owner boundary and the stated scoped behaviour. Only selected inert source, edition, range, diagnostic, local-read and expression types reexported. Selected local check and Clippy passed; no typed values or owner tokens.
+
+**TEST-DC1725DAF4F86240C57C-R219-01 (Pass; verifies REQ-DC1725DAF4F86240C57C-R219-01, isolated syntax/graph only).** Exact two-crate selected/off local x86_64-unknown-linux-gnu Rust 1.97.1 checks, six targeted unit tests and selected all-target Clippy passed. No host, Query, transaction, provider, authorization or runtime result qualification.
+
+Existing parent contracts and historical statuses remain unchanged. Public inert construction never creates parser provenance or permission; full SDL0-Q0 ingress remains held. No protected CI or repository publication.
+
+
+## Revision 221 — exact local SDL-K1 source candidate
+
+**REQ-DC1725DAF4F86240C57C-R221-01.** Expose LocalLookup only in the separate neutral-sdl-k1-local profile, retaining common redacted Diagnostic, Source/SourceRange and syntax atoms and keeping LocalRead SDL0-only. No model/provider or owner result authority.
+
+**TEST-DC1725DAF4F86240C57C-R221-01 (NotRun for full acceptance; executed scoped evidence recorded separately).** Exact fixed local K1 source checks, independent original SDL0 regression and selected host point outcome tests are individually recorded in separate evidence. No hosted CI, broader grammar, runtime profile or unobserved point-failure claims.

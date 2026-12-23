@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2A81C69060586241E743"
 title: "Rust contract: crates/samueldb-transaction/src/deadlock.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 197
+revision: 6
+package_revision: 222
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-transaction/src/deadlock.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2A81C69060586241E743-9E73E878F3","REQ-2A81C69060586241E743-53D0C7ED15","REQ-2A81C69060586241E743-R150-01","REQ-2A81C69060586241E743-R150-02","REQ-2A81C69060586241E743-R193-01","REQ-2A81C69060586241E743-R196-01","REQ-2A81C69060586241E743-R197-01"]
-test_ids: ["TEST-2A81C69060586241E743-2B1D6194EB","TEST-2A81C69060586241E743-C5E10E3BB0","TEST-2A81C69060586241E743-431DB88930","TEST-2A81C69060586241E743-R150-01","TEST-2A81C69060586241E743-R150-02","TEST-2A81C69060586241E743-R193-01","TEST-2A81C69060586241E743-R196-01","TEST-2A81C69060586241E743-R197-01"]
+requirement_ids: ["REQ-2A81C69060586241E743-9E73E878F3","REQ-2A81C69060586241E743-53D0C7ED15","REQ-2A81C69060586241E743-R150-01","REQ-2A81C69060586241E743-R150-02","REQ-2A81C69060586241E743-R193-01","REQ-2A81C69060586241E743-R196-01","REQ-2A81C69060586241E743-R197-01","REQ-2A81C69060586241E743-R222-01"]
+test_ids: ["TEST-2A81C69060586241E743-2B1D6194EB","TEST-2A81C69060586241E743-C5E10E3BB0","TEST-2A81C69060586241E743-431DB88930","TEST-2A81C69060586241E743-R150-01","TEST-2A81C69060586241E743-R150-02","TEST-2A81C69060586241E743-R193-01","TEST-2A81C69060586241E743-R196-01","TEST-2A81C69060586241E743-R197-01","TEST-2A81C69060586241E743-R222-01"]
 referenced_requirement_ids: ["F76","P025","P099"]
-prior_document_sha256: "b2d5d3ac34f4767c6b817d37a6bc8cec14dff63d68c84741bb84741bf163b049"
+prior_document_sha256: "535c75aa52f9ee33c6e8db0a29205d8ffcacca9ebddd8168f684c9ecc75339a1"
 source_revision: "Rev145"
 coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "b28aba8633263d7f778f91346c755d376f1c53315dbccd915004c52d4f726c83"
-paired_requirement_tests: [{"requirement":"REQ-2A81C69060586241E743-R150-01","test":"TEST-2A81C69060586241E743-R150-01","status":"NotRun"},{"requirement":"REQ-2A81C69060586241E743-R150-02","test":"TEST-2A81C69060586241E743-R150-02","status":"NotRun"},{"requirement":"REQ-2A81C69060586241E743-R193-01","test":"TEST-2A81C69060586241E743-R193-01","status":"NotRun"},{"requirement":"REQ-2A81C69060586241E743-R196-01","test":"TEST-2A81C69060586241E743-R196-01","status":"NotRun"},{"requirement":"REQ-2A81C69060586241E743-R197-01","test":"TEST-2A81C69060586241E743-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2A81C69060586241E743-R150-01","test":"TEST-2A81C69060586241E743-R150-01","status":"NotRun"},{"requirement":"REQ-2A81C69060586241E743-R150-02","test":"TEST-2A81C69060586241E743-R150-02","status":"NotRun"},{"requirement":"REQ-2A81C69060586241E743-R193-01","test":"TEST-2A81C69060586241E743-R193-01","status":"NotRun"},{"requirement":"REQ-2A81C69060586241E743-R196-01","test":"TEST-2A81C69060586241E743-R196-01","status":"NotRun"},{"requirement":"REQ-2A81C69060586241E743-R197-01","test":"TEST-2A81C69060586241E743-R197-01","status":"NotRun"},{"requirement":"REQ-2A81C69060586241E743-R222-01","test":"TEST-2A81C69060586241E743-R222-01","status":"NotRun"}]
 r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"LOCK-VICTIM1 exact owner graph source, bounded traversal interface/failure vocabulary and approved module composition still held."}
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure transaction decision-plan fixture pending scope approval. Real lock authority, durable receipts, root transaction/owner lease arbitration and actual resource release stay held."}
 approved_design_scopes: ["TX-PLAN-V1: D4 scoped; runtime NotRun"]
@@ -266,3 +266,10 @@ Controlling design references: [transaction.md](../../../docs/implementation/cra
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev222 — selected TX-PLAN-V1 implementation
+
+**REQ-2A81C69060586241E743-R222-01.** The synthetic immutable graph carries complete source/generation, ascending exact vertex IDs and ordered edge tuples referencing only valid canonical vertex indices. Prepaid visited/predecessor and queue workspaces detect positive return paths by iterative breadth-first search. Deterministic eligible victim uses lowest numeric priority, highest admission ordinal and greatest ID. Original cycle edges with exact endpoint IDs, nonces and generation retained in reverse witness order. Any input or work refusal is an error, never NoCycle. Victim exact ID/source/generation and witness are immutable after creation, available via read-only accessors. Checked borrowed cancellation refuses before observations and final output. No live abort.
+
+**TEST-2A81C69060586241E743-R222-01 (verifies REQ-2A81C69060586241E743-R222-01).** TP-02: cycle, protected/uncertain eligibility, acyclic complete graph, malformed/duplicate edges, incomplete and work refusal; resource settlement and exact witness roles. External owner/revalidation not in selected scope. Actual local execution evidence is tracked separately; whole-program and production acceptance remain NotRun.

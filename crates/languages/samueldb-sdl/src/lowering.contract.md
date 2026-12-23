@@ -3,10 +3,10 @@ document_id: "SDB-DOC-3B522742CF369F53A8FA"
 title: "Contract: crates/languages/samueldb-sdl/src/lowering.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 194
+revision: 10
+package_revision: 221
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/languages/samueldb-sdl/src/lowering.rs"
 contract_level: 4
 design_path: "crates/languages/samueldb-sdl/src/lowering.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3B522742CF369F53A8FA-7F3E86DD5E","REQ-3B522742CF369F53A8FA-R153-01","REQ-3B522742CF369F53A8FA-R153-02","REQ-3B522742CF369F53A8FA-R165-01","REQ-3B522742CF369F53A8FA-R167-01","REQ-3B522742CF369F53A8FA-R168-01","REQ-3B522742CF369F53A8FA-R169-01","REQ-3B522742CF369F53A8FA-R194-01"]
-test_ids: ["TEST-3B522742CF369F53A8FA-822A5B4516","TEST-3B522742CF369F53A8FA-CA0B7888D9","TEST-3B522742CF369F53A8FA-9F9797D6C9","TEST-3B522742CF369F53A8FA-R153-01","TEST-3B522742CF369F53A8FA-R153-02","TEST-3B522742CF369F53A8FA-R165-01","TEST-3B522742CF369F53A8FA-R167-01","TEST-3B522742CF369F53A8FA-R168-01","TEST-3B522742CF369F53A8FA-R169-01","TEST-3B522742CF369F53A8FA-R194-01"]
+requirement_ids: ["REQ-3B522742CF369F53A8FA-7F3E86DD5E","REQ-3B522742CF369F53A8FA-R153-01","REQ-3B522742CF369F53A8FA-R153-02","REQ-3B522742CF369F53A8FA-R165-01","REQ-3B522742CF369F53A8FA-R167-01","REQ-3B522742CF369F53A8FA-R168-01","REQ-3B522742CF369F53A8FA-R169-01","REQ-3B522742CF369F53A8FA-R194-01","REQ-3B522742CF369F53A8FA-R219-01","REQ-3B522742CF369F53A8FA-R221-01"]
+test_ids: ["TEST-3B522742CF369F53A8FA-822A5B4516","TEST-3B522742CF369F53A8FA-CA0B7888D9","TEST-3B522742CF369F53A8FA-9F9797D6C9","TEST-3B522742CF369F53A8FA-R153-01","TEST-3B522742CF369F53A8FA-R153-02","TEST-3B522742CF369F53A8FA-R165-01","TEST-3B522742CF369F53A8FA-R167-01","TEST-3B522742CF369F53A8FA-R168-01","TEST-3B522742CF369F53A8FA-R169-01","TEST-3B522742CF369F53A8FA-R194-01","TEST-3B522742CF369F53A8FA-R219-01","TEST-3B522742CF369F53A8FA-R221-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "effb8aa529f25a1827b20c0469cb4e79aaa2d16a84271676980017b53ef1b86d"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "bb2645d69e3fa5e893dcdc33df06c011059c0cacc47ec4232d57c0779127f686"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-3B522742CF369F53A8FA-7F3E86DD5E","TEST-3B522742CF369F53A8FA-822A5B4516"],"dependency":["TEST-3B522742CF369F53A8FA-9F9797D6C9"],"verification":["TEST-3B522742CF369F53A8FA-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-3B522742CF369F53A8FA-R153-01","test":"TEST-3B522742CF369F53A8FA-R153-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R153-02","test":"TEST-3B522742CF369F53A8FA-R153-02","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R165-01","test":"TEST-3B522742CF369F53A8FA-R165-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R167-01","test":"TEST-3B522742CF369F53A8FA-R167-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R168-01","test":"TEST-3B522742CF369F53A8FA-R168-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R169-01","test":"TEST-3B522742CF369F53A8FA-R169-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R194-01","test":"TEST-3B522742CF369F53A8FA-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3B522742CF369F53A8FA-R153-01","test":"TEST-3B522742CF369F53A8FA-R153-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R153-02","test":"TEST-3B522742CF369F53A8FA-R153-02","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R165-01","test":"TEST-3B522742CF369F53A8FA-R165-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R167-01","test":"TEST-3B522742CF369F53A8FA-R167-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R168-01","test":"TEST-3B522742CF369F53A8FA-R168-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R169-01","test":"TEST-3B522742CF369F53A8FA-R169-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R194-01","test":"TEST-3B522742CF369F53A8FA-R194-01","status":"NotRun"},{"requirement":"REQ-3B522742CF369F53A8FA-R219-01","test":"TEST-3B522742CF369F53A8FA-R219-01","status":"Pass"},{"requirement":"REQ-3B522742CF369F53A8FA-R221-01","test":"TEST-3B522742CF369F53A8FA-R221-01","status":"NotRun"}]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 ---
 
@@ -289,3 +289,19 @@ Controlling design references: [sdl.md](../../../../docs/implementation/crates/s
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 219 candidate — isolated SDL-neutral syntax lane
+
+**REQ-3B522742CF369F53A8FA-R219-01.** The local selected syntax module MUST preserve its owner boundary and the stated scoped behaviour. Checks same ResourceLedger for charged buffers, charges traversal and refuses full ORDER/LIMIT. Returns borrowed inert carrier. Named occurrence, depth/foreign ledger and malformed/broader test cases passed; Query slot map and exact host ingress NotRun.
+
+**TEST-3B522742CF369F53A8FA-R219-01 (Pass; verifies REQ-3B522742CF369F53A8FA-R219-01, isolated syntax/graph only).** Exact two-crate selected/off local x86_64-unknown-linux-gnu Rust 1.97.1 checks, six targeted unit tests and selected all-target Clippy passed. No host, Query, transaction, provider, authorization or runtime result qualification.
+
+Existing parent contracts and historical statuses remain unchanged. Public inert construction never creates parser provenance or permission; full SDL0-Q0 ingress remains held. No protected CI or repository publication.
+
+
+## Revision 221 — exact local SDL-K1 source candidate
+
+**REQ-3B522742CF369F53A8FA-R221-01.** K1 checked lowering borrows exactly one retained LocalLookup from the original parser-owned charged vector only under same Resource ledger and charged work. Borrowed neutral object proves neither parsed shape to independently validating Query nor owner permission. No typed parameter materialization in parser.
+
+**TEST-3B522742CF369F53A8FA-R221-01 (NotRun for full acceptance; executed scoped evidence recorded separately).** Exact fixed local K1 source checks, independent original SDL0 regression and selected host point outcome tests are individually recorded in separate evidence. No hosted CI, broader grammar, runtime profile or unobserved point-failure claims.

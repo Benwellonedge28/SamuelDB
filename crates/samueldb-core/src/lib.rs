@@ -1,0 +1,65 @@
+//! Local G1-V Core vocabulary and ownership-bound provider lifecycle.
+//!
+//! The library does not supply a database engine, storage or security authority.
+//! Resource custody remains with the original Resource owner.
+
+#![forbid(unsafe_code)]
+
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub mod capability;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub mod context;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub mod database;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub mod database_builder;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub mod database_descriptor;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub mod database_id;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub mod identity;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub mod lifecycle;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub mod prelude;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub mod version;
+
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub use samueldb_resource::{AttemptLineage, ChargedBuffer, RequestGrant, RetainedTicket};
+
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub use database::{
+    open_volatile, CancellationObservation, DatabaseHandle, EnginePort, OpeningObservation,
+    ReadMode, ReadTxn, SnapshotStamp, WriteTxn, WriterCancel,
+};
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub use database_builder::{DatabaseBuilder, ValidatedOpenContext};
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub use lifecycle::{CloseDeadline, DrainObservation, LifecycleState};
+
+#[cfg(feature = "q0-read-extension")]
+pub use database::{Q0Binding, Q0EnginePort, Q0Execution};
+#[cfg(feature = "q0-read-extension")]
+pub use lifecycle::{
+    Q0AttemptIdentity, Q0AttemptPermit, Q0Cancel, Q0CancellationObservation, Q0ReleaseWitness,
+    Q0Staged, SyntheticQ0ReleaseObserver,
+};
+
+#[cfg(feature = "k1-read-extension")]
+pub use lifecycle::{PointChildDrained, PointResolution, PointResolved};
+
+#[cfg(all(feature = "g1-v", feature = "d1c-id1"))]
+compile_error!("Select D1C-ID1 independently of G1-V");
+#[cfg(feature = "d1c-id1")]
+pub use database::{
+    open_durable, DurableDatabase, DurableDisposition, DurableDrainObservation, DurableEnginePort,
+    DurableObservation, DurableOpenObservation, DurableResolveResult,
+};
+
+#[cfg(feature = "d1c-id1")]
+pub use database::{
+    DurableAbortObservation, DurableChildCleanupPermit, DurableChildDrainObservation,
+    DurableReadTxn, DurableSessionPort, DurableStageDisposition, DurableWriteTxn,
+};

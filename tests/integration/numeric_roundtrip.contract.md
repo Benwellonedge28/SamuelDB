@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BC8F8128E8C2E3C1657A"
 title: "Rust contract: tests/integration/numeric_roundtrip.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 195
+revision: 9
+package_revision: 214
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/numeric_roundtrip.rs"
@@ -15,19 +15,20 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-BC8F8128E8C2E3C1657A-9E73E878F3","REQ-BC8F8128E8C2E3C1657A-53D0C7ED15","REQ-BC8F8128E8C2E3C1657A-R148-01","REQ-BC8F8128E8C2E3C1657A-R148-02","REQ-BC8F8128E8C2E3C1657A-R155-01","REQ-BC8F8128E8C2E3C1657A-R158-01","REQ-BC8F8128E8C2E3C1657A-R160-01","REQ-BC8F8128E8C2E3C1657A-R193-01","REQ-BC8F8128E8C2E3C1657A-R194-01","REQ-BC8F8128E8C2E3C1657A-R195-01"]
-test_ids: ["TEST-BC8F8128E8C2E3C1657A-2B1D6194EB","TEST-BC8F8128E8C2E3C1657A-1865E8E7DD","TEST-BC8F8128E8C2E3C1657A-7D0995E982","TEST-BC8F8128E8C2E3C1657A-R148-01","TEST-BC8F8128E8C2E3C1657A-R148-02","TEST-BC8F8128E8C2E3C1657A-R155-01","TEST-BC8F8128E8C2E3C1657A-R158-01","TEST-BC8F8128E8C2E3C1657A-R160-01","TEST-BC8F8128E8C2E3C1657A-R193-01","TEST-BC8F8128E8C2E3C1657A-R194-01","TEST-BC8F8128E8C2E3C1657A-R195-01"]
+requirement_ids: ["REQ-BC8F8128E8C2E3C1657A-9E73E878F3","REQ-BC8F8128E8C2E3C1657A-53D0C7ED15","REQ-BC8F8128E8C2E3C1657A-R148-01","REQ-BC8F8128E8C2E3C1657A-R148-02","REQ-BC8F8128E8C2E3C1657A-R155-01","REQ-BC8F8128E8C2E3C1657A-R158-01","REQ-BC8F8128E8C2E3C1657A-R160-01","REQ-BC8F8128E8C2E3C1657A-R193-01","REQ-BC8F8128E8C2E3C1657A-R194-01","REQ-BC8F8128E8C2E3C1657A-R195-01","REQ-BC8F8128E8C2E3C1657A-R214-01"]
+test_ids: ["TEST-BC8F8128E8C2E3C1657A-2B1D6194EB","TEST-BC8F8128E8C2E3C1657A-1865E8E7DD","TEST-BC8F8128E8C2E3C1657A-7D0995E982","TEST-BC8F8128E8C2E3C1657A-R148-01","TEST-BC8F8128E8C2E3C1657A-R148-02","TEST-BC8F8128E8C2E3C1657A-R155-01","TEST-BC8F8128E8C2E3C1657A-R158-01","TEST-BC8F8128E8C2E3C1657A-R160-01","TEST-BC8F8128E8C2E3C1657A-R193-01","TEST-BC8F8128E8C2E3C1657A-R194-01","TEST-BC8F8128E8C2E3C1657A-R195-01","TEST-BC8F8128E8C2E3C1657A-R214-01"]
 referenced_requirement_ids: ["F05","F06","F07","F08","F61","P099"]
-prior_document_sha256: "57e2674435d35ec8f4e35c0aa2ff04d35561372255d2805c8967eb435c95b298"
+prior_document_sha256: "3aa020d333139347e578410cb3f45f78c7272c802419418a04b701916229e250"
 source_revision: "Rev145"
 coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "493aa456304050b215bfd565cb509a1f7b7a6819b517044f8dc49cb607566928"
-paired_requirement_tests: [{"requirement":"REQ-BC8F8128E8C2E3C1657A-R148-01","test":"TEST-BC8F8128E8C2E3C1657A-R148-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R148-02","test":"TEST-BC8F8128E8C2E3C1657A-R148-02","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R155-01","test":"TEST-BC8F8128E8C2E3C1657A-R155-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R158-01","test":"TEST-BC8F8128E8C2E3C1657A-R158-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R160-01","test":"TEST-BC8F8128E8C2E3C1657A-R160-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R193-01","test":"TEST-BC8F8128E8C2E3C1657A-R193-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R194-01","test":"TEST-BC8F8128E8C2E3C1657A-R194-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R195-01","test":"TEST-BC8F8128E8C2E3C1657A-R195-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-BC8F8128E8C2E3C1657A-R148-01","test":"TEST-BC8F8128E8C2E3C1657A-R148-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R148-02","test":"TEST-BC8F8128E8C2E3C1657A-R148-02","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R155-01","test":"TEST-BC8F8128E8C2E3C1657A-R155-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R158-01","test":"TEST-BC8F8128E8C2E3C1657A-R158-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R160-01","test":"TEST-BC8F8128E8C2E3C1657A-R160-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R193-01","test":"TEST-BC8F8128E8C2E3C1657A-R193-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R194-01","test":"TEST-BC8F8128E8C2E3C1657A-R194-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R195-01","test":"TEST-BC8F8128E8C2E3C1657A-R195-01","status":"NotRun"},{"requirement":"REQ-BC8F8128E8C2E3C1657A-R214-01","test":"TEST-BC8F8128E8C2E3C1657A-R214-01","status":"Pass"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Selected exact numeric and codec profile; wider driver/scale guarantees separately qualified."}
 r194_review: {"disposition":"D4 scoped documentary handoff for inherited G1-V CV1 verification only; runtime NotRun","remaining_gate":"Broader roles remain outside this scoped D4: Rounded floating, extended numerics, unqualified codecs/carriers, transport/scale or durable state claims. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute."}
 approved_design_scopes: ["G1-V CV1 verification: D4 scoped; runtime NotRun"]
+r214_evidence: {"scope":"G1-V N10 explicit HalfEven refusal only","status":"Pass","positive_rounded_profile":"NotRun","broader_maturity":"unchanged"}
 ---
 
 # Rust contract: tests/integration/numeric_roundtrip.rs
@@ -317,3 +318,12 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## R214 — Named N10 exact-only refusal
+
+**REQ-BC8F8128E8C2E3C1657A-R214-01.** Existing default-off g1-v numeric_roundtrip target MUST execute the N10 exact-only refusal at the actual public Numeric operation entry point. Independently calculate signed coefficient and exponent for 2.5, 3.5, -2.5, -3.5, 2.4 and -2.6, each at quantum zero; this covers even and odd half ties, signs and non-ties. Both sufficient and zero work/output grants MUST return Unsupported (Scope), NoNewPublication, no reason, no Decimal success or rounding flags; compare coherent ledger snapshot, original grant held, input coefficient sign/magnitude, exponent and quantum. Separately prove exact Rational 1/3 -> NonTerminating with admitted factor work and explicit attempt grant release, with no retained output charge. This supersedes the earlier N10 NotRun only for the exact refusal; positive HalfEven, durable and other optional branches remain NotRun.
+
+**TEST-BC8F8128E8C2E3C1657A-R214-01 (Pass; verifies REQ-BC8F8128E8C2E3C1657A-R214-01).** Observed cargo test --offline -p samueldb-example-embedded --features g1-v --no-default-features --test numeric_roundtrip: two tests pass, n01_through_n09_exact_numeric_and_cv1_literal_oracles and n10_explicit_half_even_refusal_keeps_exact_inputs_and_custody. N10 compares both snapshots and original values for all 12 admitted attempts; independent nontermination control retains no new output holding after exact grant release. Strict Clippy all targets passes. Evidence is the native selected local test, not hosted CI, durable or production qualification.
+
+Full-document historical statuses remain independent of this scoped native observation. No positive quantization or rounded status is qualified.

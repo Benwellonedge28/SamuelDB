@@ -3,8 +3,8 @@ document_id: "SDB-DOC-804E670C120D40CDA797"
 title: "Rust contract: crates/samueldb-storage-api/src/media_profile.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 163
+revision: 6
+package_revision: 227
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-api/src/media_profile.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-804E670C120D40CDA797-813FFB0E44","REQ-804E670C120D40CDA797-6D2BA34116","REQ-804E670C120D40CDA797-R150-01","REQ-804E670C120D40CDA797-R150-02","REQ-804E670C120D40CDA797-R161-01","REQ-804E670C120D40CDA797-R163-01"]
-test_ids: ["TEST-804E670C120D40CDA797-A2E94225D0","TEST-804E670C120D40CDA797-054E306228","TEST-804E670C120D40CDA797-988B5DEC8E","TEST-804E670C120D40CDA797-R150-01","TEST-804E670C120D40CDA797-R150-02","TEST-804E670C120D40CDA797-R161-01","TEST-804E670C120D40CDA797-R163-01"]
+requirement_ids: ["REQ-804E670C120D40CDA797-813FFB0E44","REQ-804E670C120D40CDA797-6D2BA34116","REQ-804E670C120D40CDA797-R150-01","REQ-804E670C120D40CDA797-R150-02","REQ-804E670C120D40CDA797-R161-01","REQ-804E670C120D40CDA797-R163-01","REQ-804E670C120D40CDA797-R223-01","REQ-804E670C120D40CDA797-R227-REOPEN-01"]
+test_ids: ["TEST-804E670C120D40CDA797-A2E94225D0","TEST-804E670C120D40CDA797-054E306228","TEST-804E670C120D40CDA797-988B5DEC8E","TEST-804E670C120D40CDA797-R150-01","TEST-804E670C120D40CDA797-R150-02","TEST-804E670C120D40CDA797-R161-01","TEST-804E670C120D40CDA797-R163-01","TEST-804E670C120D40CDA797-R223-01","TEST-804E670C120D40CDA797-R227-REOPEN-01"]
 referenced_requirement_ids: ["F79","P099"]
 prior_document_sha256: "cd747fe29c0665a06cff6fd59aff065da996f437a3a2b876add8fc22791639b9"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "08a6d804c27b04e9f4caa03119a16903b4ecdf9766ffe6191c8db95903de2d40"
-paired_requirement_tests: [{"requirement":"REQ-804E670C120D40CDA797-R150-01","test":"TEST-804E670C120D40CDA797-R150-01","status":"NotRun"},{"requirement":"REQ-804E670C120D40CDA797-R150-02","test":"TEST-804E670C120D40CDA797-R150-02","status":"NotRun"},{"requirement":"REQ-804E670C120D40CDA797-R161-01","test":"TEST-804E670C120D40CDA797-R161-01","status":"NotRun"},{"requirement":"REQ-804E670C120D40CDA797-R163-01","test":"TEST-804E670C120D40CDA797-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-804E670C120D40CDA797-R150-01","test":"TEST-804E670C120D40CDA797-R150-01","status":"NotRun"},{"requirement":"REQ-804E670C120D40CDA797-R150-02","test":"TEST-804E670C120D40CDA797-R150-02","status":"NotRun"},{"requirement":"REQ-804E670C120D40CDA797-R161-01","test":"TEST-804E670C120D40CDA797-R161-01","status":"NotRun"},{"requirement":"REQ-804E670C120D40CDA797-R163-01","test":"TEST-804E670C120D40CDA797-R163-01","status":"NotRun"},{"requirement":"REQ-804E670C120D40CDA797-R223-01","test":"TEST-804E670C120D40CDA797-R223-01","status":"NotRun"},{"requirement":"REQ-804E670C120D40CDA797-R227-REOPEN-01","test":"TEST-804E670C120D40CDA797-R227-REOPEN-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-api/src/media_profile.rs
@@ -232,3 +232,19 @@ Controlling design references: [capability.contract.md](capability.contract.md) 
 **TEST-804E670C120D40CDA797-R163-01 (NotRun; verifies REQ-804E670C120D40CDA797-R163-01).** Proposed NotRun: same provider display name has a plain mode3 qualification and a legacy protected qualification only; no protected strong-ID qualification is inferred.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Rev223 — exact D1C physical interface prerequisite
+
+**REQ-804E670C120D40CDA797-R223-01.** Independent file barrier and active-name reachability exact identities; changed namespace requires separately recorded same-parent, slot publication and parent barrier, exact generation and operation sequence. Warm byte readback or file barrier alone never implies namespace change qualification.
+
+**TEST-804E670C120D40CDA797-R223-01 (NotRun in documentary design; verifies REQ-804E670C120D40CDA797-R223-01).** Native local unit compares same active-name vs changed missing parent evidence, mismatched namespace and extent; only both exact evidence dimensions qualify structural comparison. No real media certification.
+
+Actual selected local evidence in separate register. No operational StorageNative provider, actual durable transaction or power-loss qualification is asserted.
+
+
+## Rev227 — provider-borrowed reopened comparison
+
+**REQ-804E670C120D40CDA797-R227-REOPEN-01.** Read-only ReopenedMaterialization port borrows selected manifest, all ordered required immutable bytes and active bytes with media and actual owner recheck. Open Rust trait implementation is untrusted and never proof of qualified provider, durable slot publication, or logical outcome. Consumers independently match exact complete bytes and preserve source borrow and fence; failures forbid readiness.
+
+**TEST-804E670C120D40CDA797-R227-REOPEN-01 (NotRun in design; verifies REQ-804E670C120D40CDA797-R227-REOPEN-01).** Real Native ReopenInspection implements port, full actual historical file readback, wrong order even with delegated real recheck, stale slot and media mismatch refused. Scoped runtime evidence archived separately.

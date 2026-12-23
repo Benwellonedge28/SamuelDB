@@ -3,8 +3,8 @@ document_id: "SDB-DOC-22F92F4991ED9592EB04"
 title: "Rust contract: crates/samueldb-transaction/src/retry.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 163
+revision: 13
+package_revision: 229
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-transaction/src/retry.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-22F92F4991ED9592EB04-813FFB0E44","REQ-22F92F4991ED9592EB04-6D2BA34116","REQ-22F92F4991ED9592EB04-R150-01","REQ-22F92F4991ED9592EB04-R150-02","REQ-22F92F4991ED9592EB04-R159-01","REQ-22F92F4991ED9592EB04-R160-01","REQ-22F92F4991ED9592EB04-R160-02","REQ-22F92F4991ED9592EB04-R161-01","REQ-22F92F4991ED9592EB04-R162-01","REQ-22F92F4991ED9592EB04-R163-01"]
-test_ids: ["TEST-22F92F4991ED9592EB04-A2E94225D0","TEST-22F92F4991ED9592EB04-AEE86CD38A","TEST-22F92F4991ED9592EB04-D02B76DF0E","TEST-22F92F4991ED9592EB04-R150-01","TEST-22F92F4991ED9592EB04-R150-02","TEST-22F92F4991ED9592EB04-R159-01","TEST-22F92F4991ED9592EB04-R160-01","TEST-22F92F4991ED9592EB04-R160-02","TEST-22F92F4991ED9592EB04-R161-01","TEST-22F92F4991ED9592EB04-R162-01","TEST-22F92F4991ED9592EB04-R163-01"]
+requirement_ids: ["REQ-22F92F4991ED9592EB04-813FFB0E44","REQ-22F92F4991ED9592EB04-6D2BA34116","REQ-22F92F4991ED9592EB04-R150-01","REQ-22F92F4991ED9592EB04-R150-02","REQ-22F92F4991ED9592EB04-R159-01","REQ-22F92F4991ED9592EB04-R160-01","REQ-22F92F4991ED9592EB04-R160-02","REQ-22F92F4991ED9592EB04-R161-01","REQ-22F92F4991ED9592EB04-R162-01","REQ-22F92F4991ED9592EB04-R163-01","REQ-22F92F4991ED9592EB04-R224-01","REQ-22F92F4991ED9592EB04-R225-01","REQ-22F92F4991ED9592EB04-R226-01","REQ-22F92F4991ED9592EB04-R227-01","REQ-22F92F4991ED9592EB04-R228-01","REQ-22F92F4991ED9592EB04-R229-01"]
+test_ids: ["TEST-22F92F4991ED9592EB04-A2E94225D0","TEST-22F92F4991ED9592EB04-AEE86CD38A","TEST-22F92F4991ED9592EB04-D02B76DF0E","TEST-22F92F4991ED9592EB04-R150-01","TEST-22F92F4991ED9592EB04-R150-02","TEST-22F92F4991ED9592EB04-R159-01","TEST-22F92F4991ED9592EB04-R160-01","TEST-22F92F4991ED9592EB04-R160-02","TEST-22F92F4991ED9592EB04-R161-01","TEST-22F92F4991ED9592EB04-R162-01","TEST-22F92F4991ED9592EB04-R163-01","TEST-22F92F4991ED9592EB04-R224-01","TEST-22F92F4991ED9592EB04-R225-01","TEST-22F92F4991ED9592EB04-R226-01","TEST-22F92F4991ED9592EB04-R227-01","TEST-22F92F4991ED9592EB04-R228-01","TEST-22F92F4991ED9592EB04-R229-01"]
 referenced_requirement_ids: ["F04","F11","P099"]
-prior_document_sha256: "670a14b4c8a9837727571ecf07d0753a512ee9f9d92b89977a7581dd347af2e0"
+prior_document_sha256: "39839b92c2df9d3819b350dfa685cd7d4b5a43b85660cb6583e5b69adc4e1e2f"
 source_revision: "Rev145"
 coverage_status: "R163 protected security/authority candidate reconciliation; exact composition and provider gate pending"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "474c5ae7ab031d6c9a04248335cad4a909a1ff598b7cbe21ef2a767ffb8e5c2c"
-paired_requirement_tests: [{"requirement":"REQ-22F92F4991ED9592EB04-R150-01","test":"TEST-22F92F4991ED9592EB04-R150-01","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R150-02","test":"TEST-22F92F4991ED9592EB04-R150-02","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R159-01","test":"TEST-22F92F4991ED9592EB04-R159-01","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R160-01","test":"TEST-22F92F4991ED9592EB04-R160-01","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R160-02","test":"TEST-22F92F4991ED9592EB04-R160-02","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R161-01","test":"TEST-22F92F4991ED9592EB04-R161-01","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R162-01","test":"TEST-22F92F4991ED9592EB04-R162-01","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R163-01","test":"TEST-22F92F4991ED9592EB04-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-22F92F4991ED9592EB04-R150-01","test":"TEST-22F92F4991ED9592EB04-R150-01","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R150-02","test":"TEST-22F92F4991ED9592EB04-R150-02","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R159-01","test":"TEST-22F92F4991ED9592EB04-R159-01","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R160-01","test":"TEST-22F92F4991ED9592EB04-R160-01","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R160-02","test":"TEST-22F92F4991ED9592EB04-R160-02","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R161-01","test":"TEST-22F92F4991ED9592EB04-R161-01","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R162-01","test":"TEST-22F92F4991ED9592EB04-R162-01","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R163-01","test":"TEST-22F92F4991ED9592EB04-R163-01","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R224-01","test":"TEST-22F92F4991ED9592EB04-R224-01","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R226-01","test":"TEST-22F92F4991ED9592EB04-R226-01","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R227-01","test":"TEST-22F92F4991ED9592EB04-R227-01","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R228-01","test":"TEST-22F92F4991ED9592EB04-R228-01","status":"NotRun"},{"requirement":"REQ-22F92F4991ED9592EB04-R229-01","test":"TEST-22F92F4991ED9592EB04-R229-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-transaction/src/retry.rs
@@ -289,3 +289,46 @@ Controlling design references: [170-p1r1-authority-backup-and-restore.md](../../
 **TEST-22F92F4991ED9592EB04-R163-01 (NotRun; verifies REQ-22F92F4991ED9592EB04-R163-01).** NotRun: lost root CAS after reserve then unrelated key rotation; current authority lacks original decision lineage, so still UnknownOutcome/no new create; later proof of original reserve settles only burn.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Rev224 — D1C-ID1 transaction replay and stage prerequisite
+
+**REQ-22F92F4991ED9592EB04-R224-01.** ReplayState is a private owned charged candidate (not verified provider state). Store, tenant, client, epoch1, exact d1c.create kind/key and initial digest/TxID/ObjectID retained. Checkpoint allocation ledger must seed 2..H contiguous with exact original reservation origin; existing terminal entries match one actual original allocation and nonconflicting terminal locator. Exact owner window fence keeps retired keys ineligible. Public mode3 suffix reducer consumes actual complete WAL SegmentScan, exact owner/object/writer/ordinal and cached full observed digest, no splicing distinct same-label bytes; foreign ledger or pre-cancel refusal cannot mutate candidate. Valid reserve H+1 affects only H, no F/E or result. Begin must match original, no reuse after observed begin/terminal; mutation/intent count and exact commit range/position checked in addition to WAL full-batch digest validation. Terminal decision candidate advances decision frontier/catalog epoch only; actual coherent applied state remains unqualified. Exact key-only or matching digest inspection returns candidate unknown/reserve-only/terminal/retired/conflict, never retry permission or external result.
+
+**TEST-22F92F4991ED9592EB04-R224-01 (verifies REQ-22F92F4991ED9592EB04-R224-01).** Actual WAL reserve→abort and SHA-validated Begin/Mutation/Commit segments; original scoped key/digest and F/E/H; same-label scan splice refusal, foreign-ledger/pre-cancel refusal, checkpoint contiguous seed/retired fence, invalid duplicate reservation blocks candidate. Exact local scoped evidence recorded separately; whole-provider and production qualification remain NotRun.
+
+
+## Rev225 — selected D1C-ID1 candidate custody
+
+**REQ-22F92F4991ED9592EB04-R225-01.** Preflight MUST reserve exact retained replay key and existing outer entry slot before possible submit. Prepare does not burn H; candidate reconciliation may record exact original checked barrier only as inert replay evidence, never a stable ID. Mismatched or uncertain observation retains original evidence and fences candidate without H/F/E advancement. Terminal prepare validates exact private scan and has no physical effect; reconciliation compares scan digest and first/last coordinate before candidate cut advancement. Unknown terminal retains original ledger debt and cannot be retried as new work. Actual provider adoption and coherent typed publication remain unqualified. Selected create-only ledger requires reservation for each terminal; independently qualified nonallocation outcome-only abort is outside this restricted candidate scope (no separate outcome authority invented).
+
+**TEST-22F92F4991ED9592EB04-R225-01.** Pass: preallocated-capacity refusal and discard before submit; actual WAL scanned exact terminal candidate, mutated descriptor and cancelled/wrong ordinal refusal before mutation. Actual qualified native barrier and uncertainty observations NotRun.
+
+
+## Rev226 — canonical D1C create request and mutation binding
+
+**REQ-22F92F4991ED9592EB04-R226-01.** Exact terminal plan uses recomputed canonical descriptor request digest, not caller-supplied matching mutation bytes as semantic proof. Original reservation and terminal observations remain separately scoped, no change to H/F/E before evidence or replay. Historical structural replay candidate remains inert and requires separately qualified semantic adoption.
+
+**TEST-22F92F4991ED9592EB04-R226-01 (NotRun documentary status; actual local evidence separately tracked).** Native selected regression reconstructs a canonical KV descriptor and frozen digest, checks terminal cut, altered descriptor, wrong first ordinal and cancellation; only independently replayed structural commit advances candidate H/F/E.
+
+
+## Rev227 — exact cross-dispatch first closed-root owner
+
+**REQ-22F92F4991ED9592EB04-R227-01.** The actual first-root owner MUST check complete empty genesis, F0/E0/H1, no physical coverage, no allocation ledger entries, no retired windows, and no possibly submitted prior reservation. If post-submission logical installation or exact cleanup cannot be proven, fence all original charged replay entries, allocation-key custody, window inventory and any uncertain reservation, never permit speculative retry or refund.
+
+**TEST-22F92F4991ED9592EB04-R227-01 (NotRun design status; execution evidence tracked separately).** Verify existing allocation/replay/terminal test suites, and actual independent private native fixture preserves pre-submit H and only advances from positive original evidence. Unknown owner cleanup remains fenced.
+
+
+## Rev228 — successive exact creates and selected historical verification
+
+**REQ-22F92F4991ED9592EB04-R228-01.** Expose a separate strict create-only record replay entry that checks each exact Commit range through the shared canonical owner verifier before changing F/E, including earlier commits of a complete sealed segment. Any corruption fences the candidate. Preserve existing structural diagnostic entry and make no claim that mixed or structural historical entry supplies typed readiness. Standalone allocation-only/aborted structural candidate cannot establish ordinary writer or a public receipt; row-only outcome accounting remains independently held.
+
+**TEST-22F92F4991ED9592EB04-R228-01 (NotRun documentary status; actual local execution separately registered).** Existing selected actual create fixture replays strict positive and separate rehashed alternate invalid range, preserving H and previous F/E on refusal; structural legacy tests remain unchanged, all relevant profile regressions pass.
+
+## Revision 229 — Separate row-only original outcome custody
+
+**REQ-22F92F4991ED9592EB04-R229-01.** The row outcome ledger MUST retain a separately charged scoped operation identity (StoreID, tenant=StoreID, client, window 1, exact kind d1c.write, complete caller key, TxID, original request digest), rather than manufacturing a catalog allocation or row ObjectID for an outcome. Candidate history checks the exact contiguous physical range, current prior F/E, exact canonical row request and typed descriptor binding for Commit, ordered nonempty row mutations, all original fields and the actual structural terminal. Commit advances F once; named standalone or linked Abort advances physical coverage only. E and H remain unchanged in either case. Historical seed and outcomes are inert until independent owner qualification; exact previous durability, old-value visibility, and current authorization remain external prerequisites. Live preallocation holds the candidate before possible submit; only exact current original binding, terminal identity, full candidate digest and WAL-owned exact written-prefix barrier may advance a private candidate. Uncertain or mismatched stage retains exact original ledger debt and fences; no resubmission, public receipt, arbitrary semantic key limit or fabricated abort.
+
+**TEST-22F92F4991ED9592EB04-R229-01 (NotRun; verifies REQ-22F92F4991ED9592EB04-R229-01).** Run actual checked row Commit, standalone Abort and linked Abort ranges over same physical scope; compare recorded original, conflict digest, F/E/H, physical coverage, cancellation and all charges. Wrong request, reused keys/TxID, incompatible cuts and unresolved drop MUST NOT advance or authorize a new operation. Physical end proof and Model apply are separately qualified by the coordinator.
+
+Design requirement and runtime evidence remain distinct. This append-only body does not activate any new production profile.

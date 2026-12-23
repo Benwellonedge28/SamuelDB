@@ -3,10 +3,10 @@ document_id: "SDB-DOC-089B5A02FD931DE60462"
 title: "Rust contract: crates/samueldb-transaction/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 16
+package_revision: 229
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-transaction/src/lib.rs"
 contract_level: 4
 design_path: "crates/samueldb-transaction/src/lib.contract.md"
@@ -15,17 +15,23 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-089B5A02FD931DE60462-813FFB0E44","REQ-089B5A02FD931DE60462-6D2BA34116","REQ-089B5A02FD931DE60462-R150-01","REQ-089B5A02FD931DE60462-R150-02","REQ-089B5A02FD931DE60462-R156-01","REQ-089B5A02FD931DE60462-R159-01","REQ-089B5A02FD931DE60462-R196-01"]
-test_ids: ["TEST-089B5A02FD931DE60462-A2E94225D0","TEST-089B5A02FD931DE60462-9FC8F8A341","TEST-089B5A02FD931DE60462-A565AFE1CA","TEST-089B5A02FD931DE60462-R150-01","TEST-089B5A02FD931DE60462-R150-02","TEST-089B5A02FD931DE60462-R156-01","TEST-089B5A02FD931DE60462-R159-01","TEST-089B5A02FD931DE60462-R196-01"]
+requirement_ids: ["REQ-089B5A02FD931DE60462-813FFB0E44","REQ-089B5A02FD931DE60462-6D2BA34116","REQ-089B5A02FD931DE60462-R150-01","REQ-089B5A02FD931DE60462-R150-02","REQ-089B5A02FD931DE60462-R156-01","REQ-089B5A02FD931DE60462-R159-01","REQ-089B5A02FD931DE60462-R196-01","REQ-089B5A02FD931DE60462-R216-01","REQ-089B5A02FD931DE60462-R219-01","REQ-089B5A02FD931DE60462-R220-01","REQ-089B5A02FD931DE60462-R220-02","REQ-089B5A02FD931DE60462-R221-01","REQ-089B5A02FD931DE60462-R221-K1-01","REQ-089B5A02FD931DE60462-R222-01","REQ-089B5A02FD931DE60462-R224-01","REQ-089B5A02FD931DE60462-R225-01","REQ-089B5A02FD931DE60462-R227-01","REQ-089B5A02FD931DE60462-R229-01"]
+test_ids: ["TEST-089B5A02FD931DE60462-A2E94225D0","TEST-089B5A02FD931DE60462-9FC8F8A341","TEST-089B5A02FD931DE60462-A565AFE1CA","TEST-089B5A02FD931DE60462-R150-01","TEST-089B5A02FD931DE60462-R150-02","TEST-089B5A02FD931DE60462-R156-01","TEST-089B5A02FD931DE60462-R159-01","TEST-089B5A02FD931DE60462-R196-01","TEST-089B5A02FD931DE60462-R216-01","TEST-089B5A02FD931DE60462-R219-01","TEST-089B5A02FD931DE60462-R220-01","TEST-089B5A02FD931DE60462-R220-02","TEST-089B5A02FD931DE60462-R221-01","TEST-089B5A02FD931DE60462-R221-K1-01","TEST-089B5A02FD931DE60462-R222-01","TEST-089B5A02FD931DE60462-R224-01","TEST-089B5A02FD931DE60462-R225-01","TEST-089B5A02FD931DE60462-R227-01","TEST-089B5A02FD931DE60462-R229-01"]
 referenced_requirement_ids: ["F04","F11","F13","F67","P099"]
-prior_document_sha256: "3e5d5c8813ada59c7c266efc30c9792db7c41540dc153b51b1ed0ab4f3cf41a8"
+prior_document_sha256: "f87403cb5d401bed7b2971a055be981cdd3de6fc6b4c5511cfd6d169f0555b1c"
 source_revision: "Rev145"
 coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f4524b9e222ee6b60eb98910cf6532a3b308ee6c0050ed485c490f49185cdcee"
-paired_requirement_tests: [{"requirement":"REQ-089B5A02FD931DE60462-R150-01","test":"TEST-089B5A02FD931DE60462-R150-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R150-02","test":"TEST-089B5A02FD931DE60462-R150-02","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R156-01","test":"TEST-089B5A02FD931DE60462-R156-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R159-01","test":"TEST-089B5A02FD931DE60462-R159-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R196-01","test":"TEST-089B5A02FD931DE60462-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-089B5A02FD931DE60462-R150-01","test":"TEST-089B5A02FD931DE60462-R150-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R150-02","test":"TEST-089B5A02FD931DE60462-R150-02","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R156-01","test":"TEST-089B5A02FD931DE60462-R156-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R159-01","test":"TEST-089B5A02FD931DE60462-R159-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R196-01","test":"TEST-089B5A02FD931DE60462-R196-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R216-01","test":"TEST-089B5A02FD931DE60462-R216-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R219-01","test":"TEST-089B5A02FD931DE60462-R219-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R220-01","test":"TEST-089B5A02FD931DE60462-R220-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R220-02","test":"TEST-089B5A02FD931DE60462-R220-02","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R221-01","test":"TEST-089B5A02FD931DE60462-R221-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R221-K1-01","test":"TEST-089B5A02FD931DE60462-R221-K1-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R222-01","test":"TEST-089B5A02FD931DE60462-R222-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R224-01","test":"TEST-089B5A02FD931DE60462-R224-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R227-01","test":"TEST-089B5A02FD931DE60462-R227-01","status":"NotRun"},{"requirement":"REQ-089B5A02FD931DE60462-R229-01","test":"TEST-089B5A02FD931DE60462-R229-01","status":"NotRun"}]
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure transaction decision-plan fixture pending scope approval. Real lock authority, durable receipts, root transaction/owner lease arbitration and actual resource release stay held."}
+r216_prior_document_sha256: "2fb1da168d38e3c8d628539312da06540169d4c90e095d7fb61f821d18c3ad93"
+r219_prior_document_sha256: "0fc9e2fd3a200d102213412d56ec5420b4c11358ae67603ae7468eddb4f49221"
+r220_prior_document_sha256: "37951a8addceff2e692a6ba6087e34a058140bc8efa2d26665f92bd4391c53a6"
+r221_prior_document_sha256: "2449cda2429fe2cb974c9b20a72fffa44bf50dd356692a9c82da64576da7df29"
+r221_review: {"disposition":"owner-test-pass","remaining_gate":"Exact selected host integration and release/hosted qualification tracked separately; prior paired statuses preserved."}
+r221_integrated_review: {"join_source":"8ceb3decbbd2d7e5774828002548deea4f8946ffd318639ff6b8c6907c322225","k1_source":"060675dbf9172c06fc1ea0e00b119c67b6afa0c17578d9772942668f3edfc0fc","scope":"Original base contract preserved; both separately scoped implementation candidate clauses, paired tests, and build features retained. Actual host and release evidence recorded separately."}
 ---
 
 # Rust contract: crates/samueldb-transaction/src/lib.rs
@@ -274,3 +280,97 @@ Controlling design references: [transaction.md](../../../docs/implementation/cra
 **Remaining gate:** Pure transaction decision-plan fixture pending scope approval. Real lock authority, durable receipts, root transaction/owner lease arbitration and actual resource release stay held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 216 — Qualified static extension façade
+
+**REQ-089B5A02FD931DE60462-R216-01.** The explicit extension MAY expose Q0Adapter and reviewed evaluator/role-restricted scanner interfaces plus checked row-result disposal. These interfaces MUST NOT create an operation permit, provider/row lease, independent public pre-release result or per-call evaluator injection. Existing baseline exports remain independent of the optional selector.
+
+**TEST-089B5A02FD931DE60462-R216-01 (NotRun for complete production contract).** Compile the native trusted static Query evaluator binding through actual registered adapter; confirm no public constructor for scanner row or pre-release staging token, and no ordinary Scan path activation.
+
+
+## Revision 219 — static AGG0 owner interface and shared read lifecycle
+
+**REQ-089B5A02FD931DE60462-R219-01.** The q0-read-extension facade exports the distinct Q0AggregateEvaluator, Q0AggregateAdapter, Q0AggregateScanner and private-field Q0AggregateScanRow role interface alongside the existing projection Q0 exports. These names do not mint an engine registration, scanner, permit, row or provider; aggregate scanner omits physical count and lends operands only. The existing Core Q0EnginePort, cancellation and sole result transfer are unchanged; neither SQL/SDL nor grouped aggregate activation is implied.
+
+**TEST-089B5A02FD931DE60462-R219-01 (NotRun for full acceptance; scoped executed evidence recorded separately).** Selected Transaction compilation and clippy passed, all 5 unit and 4 compile-fail doctests passed. New public aggregate scanner compile-negative confirms no physical count method; public construction of aggregate lending row denied. Ordinary/default compatibility evidence separately recorded.
+
+This exact native volatile candidate changes no package edges, source formats, Core gate, external service, runtime activation or wider profile maturity. Earlier clauses remain authoritative outside this scoped refinement.
+
+
+## Revision 220 — GROUP0 grouped owner integration
+
+**REQ-089B5A02FD931DE60462-R220-01.** Under the existing q0-read-extension facade, expose distinct Q0GroupedAdapter, Q0GroupedEvaluator, Q0GroupedScanner and private-field Q0GroupedScanRow role interfaces; no new package or dependency edge. Scanner provides only owner-lent authorized grouping key/operand references and cooperative current-attempt checkpoints. No raw-row constructor, physical-count accessor, public provider, result-transfer or authorization mint exists. GROUP0 registration and the agg0-grouped Query selector remain separate from AGG0 and ordinary Q0.
+
+**TEST-089B5A02FD931DE60462-R220-01 (NotRun for full acceptance; scoped executed evidence recorded separately).** Source and selected compile checks recorded separately; negative scanner/row controls target the exact public seam. Full acceptance outside this scoped native profile remains NotRun.
+
+This exact local candidate changes no package edges, source format, Core gate, external service or wider profile maturity. Earlier clauses remain authoritative outside this scoped refinement.
+
+
+## Revision 220 — approved exact Q0-ORDER1 original owner handoff
+
+**REQ-089B5A02FD931DE60462-R220-02.** Facade exports only separately reviewed ORDER1 adapter/evaluator, typed lending row/scan seam and post-drain check-only checkpoint under existing q0-read-extension. No new package, feature, direct dependency, provider API, source/finish token or authority constructor is created. Existing baseline and aggregate interfaces remain distinct.
+
+**TEST-089B5A02FD931DE60462-R220-02 (NotRun for full acceptance; scoped local evidence follows).** Scoped Transaction q0-read-extension check, all-target Clippy -D warnings, 5 unit tests + 5 compile-fail doctests passed. ORDER1 row-private constructor denial is a new negative control. Registered live Query, graph and final host evidence independently run; broader acceptance NotRun.
+
+
+### Joint Rev220 integration note
+
+The GROUP0 and Q0-ORDER1 clauses above share the single inherited Transaction inventory/scan, explicit EOF, checked drain and Core transfer gate. The prechecked object selector now distinguishes Aggregate, Grouped and Ordered purpose variants without converting any one role to another. GROUP0 retains exact pre-scan charged preparation and single consumption; ORDER1 uses the distinct post-drain private materialization and cooperative current-attempt checkpoint. Each remains separately reviewed and activated, with no mixed request or new dependency.
+
+
+## Revision 221 — SQL-J1 local reference owner implementation
+
+**REQ-089B5A02FD931DE60462-R221-01.** Export Q0JoinAdapter, Q0JoinEvaluator, Q0JoinScanner and opaque constructor-private Q0JoinScanRow only with join-read-extension. The reviewed owner seam exposes role fields and checked scanner transitions, not raw provider handles, counts, descriptor authority or caller-created source rows. Existing ordinary typed Q0, aggregate, group and order exports unchanged.
+
+**TEST-089B5A02FD931DE60462-R221-01.** Compile-fail doctests Q0JoinScanRow::new and Q0JoinScanner::row_bound prove no external constructor or physical count API; selected local Transaction checks pass. No claim that compile-fail proves semantic authorization.
+
+
+## Rev221 — SDL-K1 transaction implementation
+
+**REQ-089B5A02FD931DE60462-R221-K1-01.** K1 facade exposes independently gated typed K1Evaluator, K1Adapter, K1PointBacking and checked release; original native result enum is retained in one charged positional buffer, exactly Found or NotFound. It cannot synthesize provider pins, promote a scan proof, or publish a result. Existing selected facades unchanged.
+
+**TEST-089B5A02FD931DE60462-R221-K1-01 (verifies REQ-089B5A02FD931DE60462-R221-K1-01).** Check default-off surface, K1 selected compile, and invalid cross-class publication/proof in independent tests. Independent final integration evidence is recorded in the separate verification register; hosted CI and production qualification remain NotRun.
+
+
+### Joint Rev221 integration note
+
+SQL-J1 and SDL-K1 remain separate, default-off statically reviewed roles on the same original Core transfer/cancellation gate. Join requires its exact same-pin left/right replay closure and may not substitute point evidence; K1 requires its exact single point child and may not substitute scan evidence. Both manifest feature selections can compile together without cross-admitting a request. No additional provider, publication gate, or dependency edge is introduced.
+
+Rev221 R194 exact selector clarification: the request supplies only an inert stable ID and neutral syntax, not a raw-name ObjectRef. The trusted registered adapter checks current rights and retrieves the exact immutable descriptor by stable ID under the original captured Catalog cut; Model mints its opaque ObjectRef::Handle locally before Query receives any descriptor/key binding. No second lookup, caller-minted handle, or raw-name fallback is admitted. The handle is not returned to the requestor.
+
+
+## Rev222 — selected TX-PLAN-V1 implementation
+
+**REQ-089B5A02FD931DE60462-R222-01.** The independently gated deadlock, job_receipts and savepoint modules expose only inert synthetic plan APIs, never commit, abort, release of actual resource tokens or live ownership authority. No operational graph union. Exact borrowed synthetic AtomicBool cancellation is checked before every charged observation and final plan output; failure never constitutes a success or actual owner cancellation authority.
+
+**TEST-089B5A02FD931DE60462-R222-01 (verifies REQ-089B5A02FD931DE60462-R222-01).** TP-01: select tx-plan-v1 with and without g1-v; actual synthetic tests and prior scope regressions, mixed compile refusal. Actual local execution evidence is tracked separately; whole-program and production acceptance remain NotRun.
+
+
+## Rev224 — D1C-ID1 transaction replay and stage prerequisite
+
+**REQ-089B5A02FD931DE60462-R224-01.** Mode3 separate source set includes exact existing planned closed_scope and retry; previous volatile source symbols remain cfg-gated by g1-v, synthetic plan symbols independently gated. Replay and stage assessment export candidate/prerequisite APIs only, not serving D1C EnginePort or durable receipts. No direct recovery integration or new authority.
+
+**TEST-089B5A02FD931DE60462-R224-01 (verifies REQ-089B5A02FD931DE60462-R224-01).** Run candidate structural replay fixture/strict checks under exact d1c-id1, prior profile suites, and mixed refusal. Exact local scoped evidence recorded separately; whole-provider and production qualification remain NotRun.
+
+
+## Rev225 — selected D1C-ID1 candidate custody
+
+**REQ-089B5A02FD931DE60462-R225-01.** Expose only selected mode3 private candidate staging/reconciliation, distinct from the previous volatile and plan cells. No new normal dependency or native serving adapter. Candidate API conveys no Ready, stable ObjectID or external terminal receipt.
+
+**TEST-089B5A02FD931DE60462-R225-01.** Pass: selected D1C candidate suite and strict Clippy. Native/coherent root qualification NotRun.
+
+
+## Rev227 — exact cross-dispatch first closed-root owner
+
+**REQ-089B5A02FD931DE60462-R227-01.** The selected D1C-ID1 feature exports LocalCreateCoordinator, LocalWalTarget and LocalCreateProgress only as the exact first closed-root private owner cell; no DurableEnginePort, public committed receipt, encryption, or ordinary Ready is introduced.
+
+**TEST-089B5A02FD931DE60462-R227-01 (NotRun design status; execution evidence tracked separately).** Independent linked actual Core/Registry/Native/WAL/Transaction fixture calls the exact staged/reservation/commit sequence; checks private status and coordinates without external receipt.
+
+## Revision 229 — Separate row outcome and fixed-catalog private coordinator exports
+
+**REQ-089B5A02FD931DE60462-R229-01.** The d1c-id1 independent feature MAY export RowReplayBinding, RowOutcomeLedger, PreparedRowTerminal and LocalRowCoordinator as owner-local checked candidate seams. Keep existing feature exclusions and source roles. The unforgeable current physical attempt, exact native barrier and coherent typed private Model installation are separate from candidate outcomes. These exports MUST NOT imply public commit receipts, serving readiness, recovered writer admission or other profile activation. No new direct dependency or unsafe exception.
+
+**TEST-089B5A02FD931DE60462-R229-01 (NotRun; verifies REQ-089B5A02FD931DE60462-R229-01).** Compile selected independent D1C and every previous volatile/query/plan feature scope; verify no cross-feature activation and that row-only terminal cannot mint an allocation or public commit receipt.
+
+Design requirement and runtime evidence remain distinct. This append-only body does not activate any new production profile.

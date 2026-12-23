@@ -3,10 +3,10 @@ document_id: "SDB-DOC-2578A22374E20B61479C"
 title: "Contract: crates/languages/samueldb-language-api/src/surface/lookup.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 195
+revision: 7
+package_revision: 221
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/languages/samueldb-language-api/src/surface/lookup.rs"
 contract_level: 4
 design_path: "crates/languages/samueldb-language-api/src/surface/lookup.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/language-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2578A22374E20B61479C-R153-01","REQ-2578A22374E20B61479C-R153-02","REQ-2578A22374E20B61479C-R193-01","REQ-2578A22374E20B61479C-R194-01","REQ-2578A22374E20B61479C-R195-01","REQ-2578A22374E20B61479C-R195-02"]
-test_ids: ["TEST-2578A22374E20B61479C-521A5466F5","TEST-2578A22374E20B61479C-F64E85B391","TEST-2578A22374E20B61479C-R153-01","TEST-2578A22374E20B61479C-R153-02","TEST-2578A22374E20B61479C-R193-01","TEST-2578A22374E20B61479C-R194-01","TEST-2578A22374E20B61479C-R195-01","TEST-2578A22374E20B61479C-R195-02"]
+requirement_ids: ["REQ-2578A22374E20B61479C-R153-01","REQ-2578A22374E20B61479C-R153-02","REQ-2578A22374E20B61479C-R193-01","REQ-2578A22374E20B61479C-R194-01","REQ-2578A22374E20B61479C-R195-01","REQ-2578A22374E20B61479C-R195-02","REQ-2578A22374E20B61479C-R221-01"]
+test_ids: ["TEST-2578A22374E20B61479C-521A5466F5","TEST-2578A22374E20B61479C-F64E85B391","TEST-2578A22374E20B61479C-R153-01","TEST-2578A22374E20B61479C-R153-02","TEST-2578A22374E20B61479C-R193-01","TEST-2578A22374E20B61479C-R194-01","TEST-2578A22374E20B61479C-R195-01","TEST-2578A22374E20B61479C-R195-02","TEST-2578A22374E20B61479C-R221-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "e016c2acdc5961507d68b3ff73db1a7e7c35b118254b8210484afa71e500b868"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "c5b926b1a3b4aed3adfe10bc836da80f4ebf3da941b8c9fb409509e9b77149da"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-2578A22374E20B61479C-F64E85B391"],"verification":["TEST-2578A22374E20B61479C-F64E85B391"]}}
-paired_requirement_tests: [{"requirement":"REQ-2578A22374E20B61479C-R153-01","test":"TEST-2578A22374E20B61479C-R153-01","status":"NotRun"},{"requirement":"REQ-2578A22374E20B61479C-R153-02","test":"TEST-2578A22374E20B61479C-R153-02","status":"NotRun"},{"requirement":"REQ-2578A22374E20B61479C-R193-01","test":"TEST-2578A22374E20B61479C-R193-01","status":"NotRun"},{"requirement":"REQ-2578A22374E20B61479C-R194-01","test":"TEST-2578A22374E20B61479C-R194-01","status":"NotRun"},{"requirement":"REQ-2578A22374E20B61479C-R195-01","test":"TEST-2578A22374E20B61479C-R195-01","status":"NotRun"},{"requirement":"REQ-2578A22374E20B61479C-R195-02","test":"TEST-2578A22374E20B61479C-R195-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2578A22374E20B61479C-R153-01","test":"TEST-2578A22374E20B61479C-R153-01","status":"NotRun"},{"requirement":"REQ-2578A22374E20B61479C-R153-02","test":"TEST-2578A22374E20B61479C-R153-02","status":"NotRun"},{"requirement":"REQ-2578A22374E20B61479C-R193-01","test":"TEST-2578A22374E20B61479C-R193-01","status":"NotRun"},{"requirement":"REQ-2578A22374E20B61479C-R194-01","test":"TEST-2578A22374E20B61479C-R194-01","status":"NotRun"},{"requirement":"REQ-2578A22374E20B61479C-R195-01","test":"TEST-2578A22374E20B61479C-R195-01","status":"NotRun"},{"requirement":"REQ-2578A22374E20B61479C-R195-02","test":"TEST-2578A22374E20B61479C-R195-02","status":"NotRun"},{"requirement":"REQ-2578A22374E20B61479C-R221-01","test":"TEST-2578A22374E20B61479C-R221-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"SDL-D1 typed path/point binding and authorized snapshot"}
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
@@ -288,3 +288,10 @@ Controlling design references: [language-api.md](../../../../../docs/implementat
 **Remaining gate:** Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 221 — exact local SDL-K1 source candidate
+
+**REQ-2578A22374E20B61479C-R221-01.** Own fixed inert source-bound LocalLookup with exact edition/profile, namespace atom and one parameter/tagged Integer/Text atom; reject wrong source, reversed/cross-source spans or unsupported categories at structural construction. Query independently verifies full grammar; constructor is not authority or parser attestation. No owned buffers or Resource dependency in neutral carrier.
+
+**TEST-2578A22374E20B61479C-R221-01 (NotRun for full acceptance; executed scoped evidence recorded separately).** Exact fixed local K1 source checks, independent original SDL0 regression and selected host point outcome tests are individually recorded in separate evidence. No hosted CI, broader grammar, runtime profile or unobserved point-failure claims.

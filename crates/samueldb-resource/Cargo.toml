@@ -1,0 +1,25 @@
+[package]
+name = "samueldb-resource"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+default = []
+d1c-id1 = ["dep:samueldb-error", "samueldb-error/d1c-id1"]
+g1-v = ["dep:samueldb-error", "samueldb-error/g1-v"]
+
+[dependencies]
+samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }
+
+[lints]
+workspace = true

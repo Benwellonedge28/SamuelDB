@@ -1,0 +1,3999 @@
+//! The checked G1-V Core ownership boundary. A host supplies the actual
+//! statically reviewed EnginePort; Core cannot manufacture reads, policy grants,
+//! transaction receipts, snapshots or adapter state.
+//!
+//! No provider callback occurs while a Core/Registry gate is held. The original
+//! lease remains counted until independently attested retirement.
+
+use crate::{
+    context::{CancelPermit, CleanupPermit, OpenPermit, OperationPermit, PortPhase},
+    database_builder::ValidatedOpenContext,
+    database_id::{DatabaseId, InstanceIdentity},
+    lifecycle::{ChildId, CloseDeadline, DrainObservation, Gate, LifecycleState},
+};
+use samueldb_error::{EffectDisposition, ErrorCode, G1vError, OperationPhase, Result};
+use samueldb_registry::QualifiedPort;
+use samueldb_resource::RequestGrant;
+use std::sync::Mutex;
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum ReadMode {
+    Snapshot,
+    Serializable,
+}
+
+/// Observation of cancellation ordering at the original provider publication
+/// gate. Neither branch is a commit receipt, an abort receipt or retry authority.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum CancellationObservation {
+    AppliedBeforePublication,
+    PublicationAlreadyWon,
+}
+
+/// Inert coherent owner observation, not a pin or a token.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct SnapshotStamp {
+    database_id: DatabaseId,
+    frontier: u64,
+    catalog_epoch: u64,
+    scope_revision: u64,
+}
+impl SnapshotStamp {
+    /// Inert captured owner coordinates. A stamp alone is not a pin, current
+    /// admission, root publication, or receipt; owner-issued proof must retain
+    /// and recheck exact instance root and scope independently.
+    pub const fn from_owner(
+        identity: &InstanceIdentity<'_, '_>,
+        frontier: u64,
+        catalog_epoch: u64,
+        scope_revision: u64,
+    ) -> Self {
+        Self {
+            database_id: identity.database_id(),
+            frontier,
+            catalog_epoch,
+            scope_revision,
+        }
+    }
+
+    pub const fn from_operation_permit(
+        permit: &OperationPermit<'_, '_>,
+        frontier: u64,
+        catalog_epoch: u64,
+        scope_revision: u64,
+    ) -> Self {
+        Self::from_owner(permit.identity(), frontier, catalog_epoch, scope_revision)
+    }
+    pub const fn database_id(self) -> DatabaseId {
+        self.database_id
+    }
+    pub const fn frontier(self) -> u64 {
+        self.frontier
+    }
+    pub const fn catalog_epoch(self) -> u64 {
+        self.catalog_epoch
+    }
+    pub const fn scope_revision(self) -> u64 {
+        self.scope_revision
+    }
+}
+
+/// Owner genesis evidence tied to an actual borrowed Core OpenPermit. An
+/// independently created inert DatabaseId (or a foreign registry's first
+/// ordinal) cannot mint this observation. Only the public historical
+/// SnapshotStamp may survive the open call.
+pub struct OpeningObservation<'p, 'a> {
+    witness: &'p InstanceIdentity<'p, 'a>,
+    stamp: SnapshotStamp,
+}
+impl<'p, 'a> OpeningObservation<'p, 'a> {
+    pub const fn stamp(&self) -> SnapshotStamp {
+        self.stamp
+    }
+    pub fn from_open_permit(
+        permit: &'p OpenPermit<'p, 'a>,
+        frontier: u64,
+        catalog_epoch: u64,
+        scope_revision: u64,
+    ) -> Self {
+        Self {
+            witness: permit.identity(),
+            stamp: SnapshotStamp {
+                database_id: permit.identity().database_id(),
+                frontier,
+                catalog_epoch,
+                scope_revision,
+            },
+        }
+    }
+}
+
+/// Exact statically bound owner contract. This trait deliberately imports no
+/// concrete semantic, policy, transaction or storage model. Implementations
+/// must independently validate action/snapshot/owner grants under a scoped
+/// permit, recheck current admission at their final effect boundary, and keep
+/// unresolved obligations in reserved owner state. A typed error alone does
+/// not attest cleanup. Owner methods must not panic.
+pub trait EnginePort<'a> {
+    type ReadRequest;
+    type ReadResult;
+    type WriteRequest;
+    type WriteResult;
+    type InstanceToken;
+    type ReadToken;
+    type WriteToken;
+    type VolatileCommit;
+    type VolatileAbort;
+
+    fn initialize<'p>(
+        &self,
+        permit: &'p OpenPermit<'p, 'a>,
+        ctx: &ValidatedOpenContext<'_, 'a, '_>,
+        grant: RequestGrant<'a>,
+    ) -> Result<(Self::InstanceToken, OpeningObservation<'p, 'a>)>;
+    fn begin_read(
+        &self,
+        permit: &OperationPermit<'_, 'a>,
+        instance: &Self::InstanceToken,
+        mode: ReadMode,
+        grant: RequestGrant<'a>,
+    ) -> Result<Self::ReadToken>;
+    fn begin_write(
+        &self,
+        permit: &OperationPermit<'_, 'a>,
+        instance: &Self::InstanceToken,
+        grant: RequestGrant<'a>,
+    ) -> Result<Self::WriteToken>;
+    fn read(
+        &self,
+        permit: &OperationPermit<'_, 'a>,
+        token: &Self::ReadToken,
+        req: Self::ReadRequest,
+        grant: RequestGrant<'a>,
+    ) -> Result<Self::ReadResult>;
+    fn write(
+        &self,
+        permit: &OperationPermit<'_, 'a>,
+        token: &mut Self::WriteToken,
+        req: Self::WriteRequest,
+        grant: RequestGrant<'a>,
+    ) -> Result<Self::WriteResult>;
+    fn commit(
+        &self,
+        permit: &OperationPermit<'_, 'a>,
+        token: &mut Self::WriteToken,
+        grant: RequestGrant<'a>,
+    ) -> Result<Self::VolatileCommit>;
+    fn end_read(&self, permit: &CleanupPermit<'_, 'a>, token: Self::ReadToken) -> Result<()>;
+    fn abort_write(
+        &self,
+        permit: &CleanupPermit<'_, 'a>,
+        token: Self::WriteToken,
+    ) -> Result<Self::VolatileAbort>;
+    /// Disposal-only after committed or otherwise terminal write. This must
+    /// not perform an abort, reissue an effect, or change a known receipt.
+    fn drain_write(&self, permit: &CleanupPermit<'_, 'a>, token: Self::WriteToken) -> Result<()>;
+    fn close_admission(
+        &self,
+        permit: &CleanupPermit<'_, 'a>,
+        instance: &Self::InstanceToken,
+        deadline: CloseDeadline,
+    ) -> Result<DrainObservation>;
+    fn retire_instance(
+        &self,
+        permit: &CleanupPermit<'_, 'a>,
+        instance: &Self::InstanceToken,
+        deadline: CloseDeadline,
+    ) -> Result<DrainObservation>;
+
+    /// Cancel the independently borrowed exact original writer child. A real
+    /// qualified adapter must check this permit and linearize at its publication
+    /// gate; unsupported adapters fail closed. No cleanup authority is created.
+    fn cancel_writer(
+        &self,
+        _permit: &CancelPermit<'_, 'a>,
+        _instance: &Self::InstanceToken,
+    ) -> Result<CancellationObservation> {
+        Err(G1vError::refusal(
+            ErrorCode::Unsupported,
+            OperationPhase::Admission,
+        ))
+    }
+
+    /// Failed initialize has no public token. Its owner alone may prove the
+    /// exact provisional instance was never retained or is now drained.
+    fn failed_initialize_drain(&self, _permit: &CleanupPermit<'_, 'a>) -> Result<DrainObservation> {
+        Ok(DrainObservation::DrainIncomplete)
+    }
+    /// Failed Begin likewise does not automatically release the counted child.
+    fn failed_begin_drain(
+        &self,
+        _permit: &CleanupPermit<'_, 'a>,
+        _instance: &Self::InstanceToken,
+    ) -> Result<DrainObservation> {
+        Ok(DrainObservation::DrainIncomplete)
+    }
+}
+
+/// Closed native class labels, private and non-serializing.
+#[cfg(feature = "q0-read-extension")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum Q0BindingClass {
+    Projection,
+    Aggregate,
+    Grouped,
+    Ordered,
+    Join,
+    #[cfg(feature = "k1-read-extension")]
+    Point,
+}
+#[cfg(feature = "q0-read-extension")]
+impl Q0BindingClass {
+    pub(crate) const fn is_point(self) -> bool {
+        #[cfg(feature = "k1-read-extension")]
+        {
+            matches!(self, Self::Point)
+        }
+        #[cfg(not(feature = "k1-read-extension"))]
+        {
+            false
+        }
+    }
+}
+
+/// Native owner-supplied clock and pinned cut projection. Not a standalone
+/// authorization witness. Core accepts it only from the original statically
+/// reviewed live adapter, and samples the same cell under its final gate.
+#[cfg(feature = "q0-read-extension")]
+pub struct Q0Binding<'p> {
+    stamp: SnapshotStamp,
+    clock: &'p samueldb_resource::SyntheticClock,
+    deadlines: samueldb_resource::Deadlines,
+    observed_tick: u64,
+    observer: Option<&'p crate::SyntheticQ0ReleaseObserver>,
+    class: Q0BindingClass,
+}
+#[cfg(feature = "q0-read-extension")]
+impl<'p> Q0Binding<'p> {
+    pub const fn from_owner(
+        stamp: SnapshotStamp,
+        clock: &'p samueldb_resource::SyntheticClock,
+        deadlines: samueldb_resource::Deadlines,
+        observed_tick: u64,
+    ) -> Self {
+        Self {
+            stamp,
+            clock,
+            deadlines,
+            observed_tick,
+            observer: None,
+            class: Q0BindingClass::Projection,
+        }
+    }
+
+    /// The exact reviewed aggregate adapter supplies this disjoint inert
+    /// binding class instead of the projection constructor. The owner and
+    /// Core still independently check original permit, scope, cut and clock.
+    pub const fn from_aggregate_owner(
+        stamp: SnapshotStamp,
+        clock: &'p samueldb_resource::SyntheticClock,
+        deadlines: samueldb_resource::Deadlines,
+        observed_tick: u64,
+    ) -> Self {
+        Self {
+            class: Q0BindingClass::Aggregate,
+            ..Self::from_owner(stamp, clock, deadlines, observed_tick)
+        }
+    }
+
+    /// The independently reviewed grouped reference supplies its distinct
+    /// inert class; original scope, permit, pinned cut and clock still apply.
+    pub const fn from_grouped_owner(
+        stamp: SnapshotStamp,
+        clock: &'p samueldb_resource::SyntheticClock,
+        deadlines: samueldb_resource::Deadlines,
+        observed_tick: u64,
+    ) -> Self {
+        Self {
+            class: Q0BindingClass::Grouped,
+            ..Self::from_owner(stamp, clock, deadlines, observed_tick)
+        }
+    }
+
+    /// The independently reviewed ordered reference supplies its distinct
+    /// inert class; original scope, permit, pinned cut and clock still apply.
+    pub const fn from_ordered_owner(
+        stamp: SnapshotStamp,
+        clock: &'p samueldb_resource::SyntheticClock,
+        deadlines: samueldb_resource::Deadlines,
+        observed_tick: u64,
+    ) -> Self {
+        Self {
+            class: Q0BindingClass::Ordered,
+            ..Self::from_owner(stamp, clock, deadlines, observed_tick)
+        }
+    }
+
+    /// Same original pinned owner; distinct reviewed two-role join class.
+    pub const fn from_join_owner(
+        stamp: SnapshotStamp,
+        clock: &'p samueldb_resource::SyntheticClock,
+        deadlines: samueldb_resource::Deadlines,
+        observed_tick: u64,
+    ) -> Self {
+        Self {
+            class: Q0BindingClass::Join,
+            ..Self::from_owner(stamp, clock, deadlines, observed_tick)
+        }
+    }
+
+    /// Same original pinned owner, independently selected private point kind.
+    #[cfg(feature = "k1-read-extension")]
+    pub const fn from_point_owner(
+        stamp: SnapshotStamp,
+        clock: &'p samueldb_resource::SyntheticClock,
+        deadlines: samueldb_resource::Deadlines,
+        observed_tick: u64,
+    ) -> Self {
+        Self {
+            class: Q0BindingClass::Point,
+            ..Self::from_owner(stamp, clock, deadlines, observed_tick)
+        }
+    }
+
+    pub(crate) const fn class(&self) -> Q0BindingClass {
+        self.class
+    }
+
+    fn matches_reviewed_class(
+        &self,
+        capabilities: crate::capability::EffectiveCapabilities,
+    ) -> bool {
+        match self.class {
+            Q0BindingClass::Projection => capabilities.is_q0_projection_reference(),
+            Q0BindingClass::Aggregate => capabilities.is_q0_aggregate_reference(),
+            Q0BindingClass::Grouped => capabilities.is_q0_grouped_reference(),
+            Q0BindingClass::Ordered => capabilities.is_q0_ordered_reference(),
+            Q0BindingClass::Join => capabilities.is_q0_join_reference(),
+            #[cfg(feature = "k1-read-extension")]
+            Q0BindingClass::Point => capabilities.is_k1_point_reference(),
+        }
+    }
+
+    pub(crate) const fn stamp(&self) -> SnapshotStamp {
+        self.stamp
+    }
+    pub(crate) const fn clock(&self) -> &'p samueldb_resource::SyntheticClock {
+        self.clock
+    }
+    pub(crate) const fn deadlines(&self) -> samueldb_resource::Deadlines {
+        self.deadlines
+    }
+    pub fn with_synthetic_observer(
+        mut self,
+        observer: &'p crate::SyntheticQ0ReleaseObserver,
+    ) -> Self {
+        self.observer = Some(observer);
+        self
+    }
+    pub(crate) const fn observer(&self) -> Option<&'p crate::SyntheticQ0ReleaseObserver> {
+        self.observer
+    }
+    pub(crate) const fn observed_tick(&self) -> u64 {
+        self.observed_tick
+    }
+}
+
+/// The optional default-off, static owner extension. Ordinary adapter
+/// implementations and callers cannot invoke it with invented credentials.
+/// Only the stored qualified adapter receives the original private read token
+/// and Core-issued attempt. No caller-supplied evaluator or callback exists.
+#[cfg(feature = "q0-read-extension")]
+pub trait Q0EnginePort<'a>: EnginePort<'a> {
+    type Q0Request<'q>
+    where
+        'a: 'q,
+        Self: 'q;
+    type Q0Backing;
+    fn q0_binding<'p>(
+        &'p self,
+        permit: &OperationPermit<'_, 'a>,
+        token: &Self::ReadToken,
+        grant: &RequestGrant<'a>,
+    ) -> Result<Q0Binding<'p>>;
+    fn stage_q0<'q>(
+        &self,
+        permit: &OperationPermit<'_, 'a>,
+        token: &Self::ReadToken,
+        request: Self::Q0Request<'q>,
+        attempt: &mut crate::Q0AttemptPermit<'_, 'a>,
+        grant: RequestGrant<'a>,
+    ) -> Result<crate::Q0Staged<'a, Self::Q0Backing>>
+    where
+        'a: 'q,
+        Self: 'q;
+    /// Dispose exact unpublished result and nested backing after the Core
+    /// gate unlocks. Failed disposal cannot attest successful query cleanup.
+    fn dispose_q0(
+        &self,
+        buffer: samueldb_resource::ChargedBuffer<'a, Self::Q0Backing>,
+    ) -> Result<()>;
+}
+
+#[must_use]
+pub struct DatabaseHandle<'h, 'a, 'c, P: EnginePort<'a>> {
+    context: ValidatedOpenContext<'h, 'a, 'c>,
+    id: DatabaseId,
+    opening_stamp: SnapshotStamp,
+    instance: P::InstanceToken,
+    adapter: &'h P,
+    lease: Mutex<Option<QualifiedPort<'h, 'a, P>>>,
+    gate: Gate<'a>,
+}
+#[must_use]
+pub struct ReadTxn<'d, 'h, 'a, 'c, P: EnginePort<'a>> {
+    db: &'d DatabaseHandle<'h, 'a, 'c, P>,
+    key: ChildId,
+    token: Option<P::ReadToken>,
+}
+#[derive(Clone, Copy, Eq, PartialEq)]
+enum WriteState {
+    Active,
+    Terminal,
+}
+#[must_use]
+pub struct WriteTxn<'d, 'h, 'a, 'c, P: EnginePort<'a>> {
+    db: &'d DatabaseHandle<'h, 'a, 'c, P>,
+    key: ChildId,
+    token: Option<P::WriteToken>,
+    state: WriteState,
+    cancellation_issued: bool,
+}
+
+/// Move-only cancellation right borrowing the original database independently
+/// of its writer wrapper. Holding it is not a pin, grant or cleanup obligation.
+/// ```compile_fail
+/// use samueldb_core::{EnginePort, WriterCancel};
+/// fn duplicate<'d, 'h, 'a, 'c, P: EnginePort<'a>>(c: &WriterCancel<'d, 'h, 'a, 'c, P>) {
+///     let _: WriterCancel<'d, 'h, 'a, 'c, P> = c.clone();
+/// }
+/// ```
+#[must_use]
+pub struct WriterCancel<'d, 'h, 'a, 'c, P: EnginePort<'a>> {
+    db: &'d DatabaseHandle<'h, 'a, 'c, P>,
+    key: ChildId,
+}
+fn unavailable() -> G1vError {
+    G1vError::unavailable_fence(OperationPhase::Cleanup)
+}
+fn denied() -> G1vError {
+    G1vError::refusal(ErrorCode::Denied, OperationPhase::Scope)
+}
+
+/// Explicit unused pending release only. An adopted or unobservable lease is
+/// not safe to dispose simply because a token was presented to open.
+fn fail_before_initialize<P>(port: &mut QualifiedPort<'_, '_, P>, err: G1vError) -> G1vError {
+    if !matches!(port.is_pending(), Ok(true)) {
+        return unavailable();
+    }
+    match port.release_after_owner_drain().and_then(|l| l.settle()) {
+        Ok(()) => err,
+        Err(_) => unavailable(),
+    }
+}
+
+pub fn open_volatile<'h, 'a, 'c, P: EnginePort<'a>>(
+    context: ValidatedOpenContext<'h, 'a, 'c>,
+    mut port: QualifiedPort<'h, 'a, P>,
+    mut grant: RequestGrant<'a>,
+) -> Result<DatabaseHandle<'h, 'a, 'c, P>> {
+    if !cfg!(feature = "g1-v") {
+        return Err(fail_before_initialize(
+            &mut port,
+            G1vError::refusal(ErrorCode::Unsupported, OperationPhase::Admission),
+        ));
+    }
+    let validated = (|| {
+        let offer = context.capabilities().offer();
+        if port.generation() != offer.generation()
+            || port.descriptor() != offer.descriptor()
+            || port.scope() != context.local().scope()
+        {
+            return Err(denied());
+        }
+        context.version().check_same_descriptor(port.descriptor())?;
+        port.validate_pending_for_initialize(context.view())?;
+        if !port.same_ledger(&grant)? {
+            return Err(denied());
+        }
+        if !grant.held().fits(context.ceiling()) {
+            return Err(G1vError::budget_exceeded(OperationPhase::Admission));
+        }
+        let gate = Gate::new(&mut grant, context.child_capacity())?;
+        // Recheck pending after allocating only Core's charged private book.
+        port.validate_pending_for_initialize(context.view())?;
+        let adapter = port.adapter_after_live_validation()?;
+        Ok((adapter, gate))
+    })();
+    let (adapter, gate) = match validated {
+        Ok(v) => v,
+        Err(e) => return Err(fail_before_initialize(&mut port, e)),
+    };
+    let id = DatabaseId::from_lease_sequence(port.instance_sequence());
+    let identity = || InstanceIdentity::new(context.view(), id, context.local().scope());
+    let open_permit = OpenPermit::new(identity(), context.local(), grant.held());
+    let (instance, observation) = match adapter.initialize(&open_permit, &context, grant) {
+        Ok(v) => v,
+        Err(e) => {
+            let cleanup = CleanupPermit::new(identity(), context.local(), None);
+            if !matches!(
+                adapter.failed_initialize_drain(&cleanup),
+                Ok(DrainObservation::Closed)
+            ) {
+                // Counted lease remains, owner retains unresolved backing.
+                return Err(unavailable());
+            }
+            return Err(fail_before_initialize(&mut port, e));
+        }
+    };
+    let stamp = observation.stamp;
+    let genesis_ok = observation.witness.same_instance(&identity())
+        && stamp.database_id() == id
+        && stamp.frontier() == 0
+        && stamp.catalog_epoch() == 0
+        && stamp.scope_revision() == context.local().scope_revision();
+    let adopted = if genesis_ok {
+        port.adopt_pending(context.view())
+    } else {
+        Err(G1vError::refusal(
+            ErrorCode::Corrupt,
+            OperationPhase::Validation,
+        ))
+    };
+    if let Err(e) = adopted {
+        let cleanup = CleanupPermit::new(identity(), context.local(), None);
+        let fenced = adapter.close_admission(&cleanup, &instance, CloseDeadline::Immediate);
+        let drained = if fenced.is_ok() {
+            adapter.retire_instance(&cleanup, &instance, CloseDeadline::Immediate)
+        } else {
+            Err(unavailable())
+        };
+        if matches!(drained, Ok(DrainObservation::Closed)) {
+            // Retirement attested exact original provisional owner, never replacement.
+            drop(instance);
+            return Err(fail_before_initialize(&mut port, e));
+        }
+        // Unresolved original instance obligations remain with the trusted adapter.
+        // Do not release its counted pending lease or claim disposal.
+        return Err(unavailable());
+    }
+    Ok(DatabaseHandle {
+        context,
+        id,
+        opening_stamp: stamp,
+        instance,
+        adapter,
+        lease: Mutex::new(Some(port)),
+        gate,
+    })
+}
+
+impl<'h, 'a, 'c, P: EnginePort<'a>> DatabaseHandle<'h, 'a, 'c, P> {
+    pub fn identity(&self) -> InstanceIdentity<'h, 'a> {
+        InstanceIdentity::new(self.context.view(), self.id, self.context.local().scope())
+    }
+    /// Historical genesis observation, not a current root lookup or status.
+    pub const fn opening_stamp(&self) -> SnapshotStamp {
+        self.opening_stamp
+    }
+    pub fn lifecycle(&self) -> LifecycleState {
+        self.gate.state()
+    }
+    pub fn effective_capabilities(&self) -> crate::capability::EffectiveCapabilities {
+        self.context.capabilities().effective()
+    }
+    pub fn opening_descriptor(&self) -> Result<crate::database_descriptor::DatabaseDescriptor> {
+        self.gate.ready()?;
+        crate::database_descriptor::DatabaseDescriptor::from_owner_cut(
+            self.id,
+            self.context.local().scope(),
+            self.context.capabilities().effective(),
+            crate::database_descriptor::DescriptorLifecycle::Open,
+            crate::database_descriptor::OwnerCutObservation {
+                frontier: Some(self.opening_stamp.frontier()),
+                catalog_epoch: Some(self.opening_stamp.catalog_epoch()),
+                durable_frontier: None,
+            },
+        )
+    }
+    fn grant(&self, grant: &RequestGrant<'a>) -> Result<()> {
+        self.gate.ready()?;
+        if !grant.held().fits(self.context.ceiling()) {
+            return Err(G1vError::budget_exceeded(OperationPhase::Admission));
+        }
+        let lease = self.lease.lock().map_err(|_| unavailable())?;
+        let port = lease.as_ref().ok_or_else(unavailable)?;
+        if !port.same_ledger(grant)? {
+            return Err(denied());
+        }
+        // Validate original live adopted lease, no provider call in this lock.
+        port.adapter_after_live_validation()?;
+        Ok(())
+    }
+    fn operation(
+        &self,
+        key: ChildId,
+        phase: PortPhase,
+        grant: &RequestGrant<'a>,
+    ) -> Result<OperationPermit<'_, 'a>> {
+        self.grant(grant)?;
+        self.gate.validate_operation(key)?;
+        Ok(OperationPermit::new(
+            self.identity(),
+            self.context.local(),
+            phase,
+            &self.gate,
+            key,
+            grant.held(),
+        ))
+    }
+    fn check_cancel_authority(&self, key: ChildId) -> Result<()> {
+        self.gate.validate_cancel(key)?;
+        {
+            let lease = self.lease.lock().map_err(|_| unavailable())?;
+            let port = lease.as_ref().ok_or_else(unavailable)?;
+            port.adapter_after_live_validation()?;
+        }
+        self.gate.validate_cancel(key)
+    }
+    fn cleanup(&self, key: Option<ChildId>) -> CleanupPermit<'_, 'a> {
+        CleanupPermit::new(self.identity(), self.context.local(), key)
+    }
+    fn cleanup_result<T>(&self, id: ChildId, result: Result<T>) -> Result<T> {
+        match result {
+            Ok(value) => {
+                self.gate.finish_child(id)?;
+                Ok(value)
+            }
+            Err(err) => {
+                self.gate.unresolved(id);
+                Err(err)
+            }
+        }
+    }
+    fn failed_begin(&self, id: ChildId, err: G1vError) -> G1vError {
+        // A provider fence and cleanup of this provisional child are separate
+        // owner observations. Even when that child never retained a pin, the
+        // originating instance must stop advertising Ready immediately.
+        if err.disposition() == EffectDisposition::FencedUnavailable {
+            self.gate.fence();
+        }
+        if matches!(
+            self.adapter
+                .failed_begin_drain(&self.cleanup(Some(id)), &self.instance),
+            Ok(DrainObservation::Closed)
+        ) && self.gate.finish_child(id).is_ok()
+        {
+            return err;
+        }
+        self.gate.unresolved(id);
+        unavailable()
+    }
+    pub fn begin_read(
+        &self,
+        mode: ReadMode,
+        mut grant: RequestGrant<'a>,
+    ) -> Result<ReadTxn<'_, 'h, 'a, 'c, P>> {
+        self.grant(&grant)?;
+        let id = self.gate.reserve_child(&mut grant)?;
+        let permit = match self.operation(id, PortPhase::BeginRead, &grant) {
+            Ok(p) => p,
+            Err(e) => {
+                self.gate.finish_child(id)?;
+                return Err(e);
+            }
+        };
+        let token = match self
+            .adapter
+            .begin_read(&permit, &self.instance, mode, grant)
+        {
+            Ok(t) => t,
+            Err(e) => return Err(self.failed_begin(id, e)),
+        };
+        if let Err(e) = self.gate.activate(id) {
+            self.cleanup_result(id, self.adapter.end_read(&self.cleanup(Some(id)), token))?;
+            return Err(e);
+        }
+        Ok(ReadTxn {
+            db: self,
+            key: id,
+            token: Some(token),
+        })
+    }
+    pub fn begin_write(&self, mut grant: RequestGrant<'a>) -> Result<WriteTxn<'_, 'h, 'a, 'c, P>> {
+        self.grant(&grant)?;
+        let id = self.gate.reserve_child(&mut grant)?;
+        let permit = match self.operation(id, PortPhase::BeginWrite, &grant) {
+            Ok(p) => p,
+            Err(e) => {
+                self.gate.finish_child(id)?;
+                return Err(e);
+            }
+        };
+        let token = match self.adapter.begin_write(&permit, &self.instance, grant) {
+            Ok(t) => t,
+            Err(e) => return Err(self.failed_begin(id, e)),
+        };
+        if let Err(e) = self.gate.activate(id) {
+            self.cleanup_result(id, self.adapter.abort_write(&self.cleanup(Some(id)), token))?;
+            return Err(e);
+        }
+        Ok(WriteTxn {
+            db: self,
+            key: id,
+            token: Some(token),
+            state: WriteState::Active,
+            cancellation_issued: false,
+        })
+    }
+    /// Admission closes first even with live borrowed children. Only owner
+    /// attested complete retirement permits release of the original registry lease.
+    pub fn close(&self, deadline: CloseDeadline) -> Result<DrainObservation> {
+        if !self.gate.begin_close()? {
+            return if self.gate.state() == LifecycleState::Closed {
+                Ok(DrainObservation::Closed)
+            } else {
+                Ok(DrainObservation::DrainIncomplete)
+            };
+        }
+        let result = self.close_owned(deadline);
+        let closed = matches!(result, Ok(DrainObservation::Closed));
+        if result.is_err() {
+            self.gate.fence();
+        }
+        self.gate.end_close(closed);
+        result
+    }
+    fn close_owned(&self, deadline: CloseDeadline) -> Result<DrainObservation> {
+        let permit = self.cleanup(None);
+        if !self.gate.notified()? {
+            self.adapter
+                .close_admission(&permit, &self.instance, deadline)?;
+            self.gate.set_notified()?;
+        }
+        if self.gate.active_children()? {
+            return Ok(DrainObservation::DrainIncomplete);
+        }
+        if self
+            .adapter
+            .retire_instance(&permit, &self.instance, deadline)?
+            != DrainObservation::Closed
+        {
+            return Ok(DrainObservation::DrainIncomplete);
+        }
+        self.gate.release_resolved_children()?;
+        let mut port = self
+            .lease
+            .lock()
+            .map_err(|_| unavailable())?
+            .take()
+            .ok_or_else(unavailable)?;
+        let returned = match port.release_after_owner_drain() {
+            Ok(l) => l,
+            Err(e) => {
+                *self.lease.lock().map_err(|_| unavailable())? = Some(port);
+                return Err(e);
+            }
+        };
+        returned.settle()?;
+        Ok(DrainObservation::Closed)
+    }
+}
+impl<'a, P: EnginePort<'a>> Drop for DatabaseHandle<'_, 'a, '_, P> {
+    fn drop(&mut self) {
+        // Explicit close reports the result. Drop does not invent it and must
+        // not panic; original registry record survives unproved drain.
+        let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            self.close(CloseDeadline::Immediate)
+        }));
+    }
+}
+
+impl<'a, P: EnginePort<'a>> ReadTxn<'_, '_, 'a, '_, P> {
+    pub fn read(&self, req: P::ReadRequest, grant: RequestGrant<'a>) -> Result<P::ReadResult> {
+        let token = self.token.as_ref().ok_or_else(denied)?;
+        let permit = self.db.operation(self.key, PortPhase::Read, &grant)?;
+        let result = self.db.adapter.read(&permit, token, req, grant);
+        if result.is_ok() {
+            permit.validate_current()?;
+        }
+        if matches!(&result,Err(e) if e.disposition()==EffectDisposition::FencedUnavailable) {
+            self.db.gate.fence();
+        }
+        result
+    }
+    pub fn end(mut self) -> Result<()> {
+        self.end_owned()
+    }
+    fn end_owned(&mut self) -> Result<()> {
+        if self.token.is_some() {
+            if let Err(e) = self.db.gate.validate_cleanup(self.key) {
+                self.db.gate.unresolved(self.key);
+                return Err(e);
+            }
+        }
+        if let Some(token) = self.token.take() {
+            self.db.cleanup_result(
+                self.key,
+                self.db
+                    .adapter
+                    .end_read(&self.db.cleanup(Some(self.key)), token),
+            )
+        } else {
+            Ok(())
+        }
+    }
+}
+/// A complete typed query borrows this exact original ReadTxn; it cannot be
+/// consumed by End while that borrow is live. No raw scan or provider token is
+/// returned. Core runtime still checks the Q0-specific live capability.
+///
+/// ```compile_fail
+/// use samueldb_core::{ReadTxn, Q0EnginePort};
+/// fn consume_parent_while_borrowed<'d,'h,'a,'c,P:Q0EnginePort<'a>>(
+///     read: ReadTxn<'d,'h,'a,'c,P>,
+/// ) {
+///     let borrowed = &read;
+///     let _ = read.end();
+///     let _still_live = borrowed;
+/// }
+/// ```
+#[cfg(feature = "q0-read-extension")]
+impl<'d, 'h, 'a, 'c, P: Q0EnginePort<'a>> ReadTxn<'d, 'h, 'a, 'c, P> {
+    /// Pre-register the original one-shot attempt against this exact borrowed
+    /// read and its existing adapter, before dispatch. No provider member
+    /// borrow opens here. The independently movable cancellation-only right
+    /// cannot target this original read's successor or another database.
+    pub fn prepare_q0<'r>(
+        &'r self,
+        mut grant: RequestGrant<'a>,
+    ) -> Result<(Q0Execution<'r, 'd, 'h, 'a, 'c, P>, crate::Q0Cancel<'d, 'a>)> {
+        let token = self.token.as_ref().ok_or_else(denied)?;
+        let permit = self.db.operation(self.key, PortPhase::Read, &grant)?;
+        let capabilities = self.db.context.capabilities().effective();
+        if !capabilities.supports(crate::capability::Capability::TypedQuery) {
+            return Err(G1vError::refusal(
+                ErrorCode::Unsupported,
+                OperationPhase::Scope,
+            ));
+        }
+        let binding = match self.db.adapter.q0_binding(&permit, token, &grant) {
+            Ok(b) => b,
+            Err(e) => {
+                if e.disposition() == EffectDisposition::FencedUnavailable {
+                    self.db.gate.fence();
+                }
+                return Err(e);
+            }
+        };
+        // Even equal fingerprints of another specialization cannot authorize
+        // this concrete adapter class. Refuse before registration, a physical
+        // member borrow, or any output-bearing stage.
+        if !binding.matches_reviewed_class(capabilities) {
+            return Err(G1vError::refusal(
+                ErrorCode::Unsupported,
+                OperationPhase::Scope,
+            ));
+        }
+        let registration =
+            permit.register_unstarted_q0_class(binding.stamp(), binding.class(), &mut grant)?;
+        if let Err(e) = registration.check_binding(&binding) {
+            registration.cancel_unstarted()?;
+            return Err(e);
+        }
+        let (attempt_grant, lineage) = match grant.split_attempt(grant.held()) {
+            Ok(pair) => pair,
+            Err(e) => {
+                registration.cancel_unstarted()?;
+                return Err(e);
+            }
+        };
+        // Parent grant now holds no charged extent; settle explicitly before
+        // handing out either capability.
+        if grant.release_checked().is_err() {
+            let _ = attempt_grant.release_checked();
+            return Err(unavailable());
+        }
+        let cancel = match self.db.gate.issue_q0_cancel(&registration) {
+            Ok(cancel) => cancel,
+            Err(e) => {
+                attempt_grant.release_checked()?;
+                registration.cancel_unstarted()?;
+                return Err(e);
+            }
+        };
+        Ok((
+            Q0Execution {
+                read: self,
+                permit,
+                binding,
+                registration: Some(registration),
+                grant: Some(attempt_grant),
+                lineage,
+            },
+            cancel,
+        ))
+    }
+
+    /// Existing one-shot surface remains unchanged. It internally registers
+    /// and executes, without exporting the cancellation right.
+    pub fn query_q0<'q>(
+        &self,
+        request: P::Q0Request<'q>,
+        grant: RequestGrant<'a>,
+    ) -> Result<samueldb_resource::ChargedBuffer<'a, P::Q0Backing>>
+    where
+        'a: 'q,
+        P: 'q,
+    {
+        let (ticket, _cancel) = self.prepare_q0(grant)?;
+        ticket.execute(request)
+    }
+}
+
+/// One unstarted, move-only, pre-registered execution right. Carries the
+/// original read borrow, budget and adapter binding, not a user-supplied
+/// adapter or transaction. Drop before execute proves no scan was started.
+///
+/// ```compile_fail
+/// use samueldb_core::{Q0Execution,Q0EnginePort};
+/// fn clone_execution<'r,'d,'h,'a,'c,P:Q0EnginePort<'a>>(
+///     ticket: &Q0Execution<'r,'d,'h,'a,'c,P>,
+/// ) {
+///     let _: Q0Execution<'r,'d,'h,'a,'c,P> = ticket.clone();
+/// }
+/// ```
+#[cfg(feature = "q0-read-extension")]
+#[must_use]
+pub struct Q0Execution<'r, 'd, 'h, 'a, 'c, P: Q0EnginePort<'a>> {
+    read: &'r ReadTxn<'d, 'h, 'a, 'c, P>,
+    permit: OperationPermit<'r, 'a>,
+    binding: Q0Binding<'r>,
+    registration: Option<crate::lifecycle::Q0Registration<'r, 'a>>,
+    grant: Option<RequestGrant<'a>>,
+    lineage: samueldb_resource::AttemptLineage<'a>,
+}
+
+#[cfg(feature = "q0-read-extension")]
+impl<'a, P: Q0EnginePort<'a>> Q0Execution<'_, '_, '_, 'a, '_, P> {
+    /// Single dispatch against the already held original read, after checking
+    /// cancellation and current actual clock again. The ticket is consumed.
+    pub fn execute<'q>(
+        mut self,
+        request: P::Q0Request<'q>,
+    ) -> Result<samueldb_resource::ChargedBuffer<'a, P::Q0Backing>>
+    where
+        'a: 'q,
+        P: 'q,
+    {
+        let token = self.read.token.as_ref().ok_or_else(denied)?;
+        let registration = self.registration.take().ok_or_else(unavailable)?;
+        let grant = self.grant.take().ok_or_else(unavailable)?;
+        if let Err(e) = registration.check_binding(&self.binding) {
+            grant.release_checked()?;
+            registration.cancel_unstarted()?;
+            return Err(e);
+        }
+        let mut attempt = registration.make_attempt(&self.permit, &self.binding, self.lineage);
+        let staged =
+            self.read
+                .db
+                .adapter
+                .stage_q0(&self.permit, token, request, &mut attempt, grant);
+        match staged {
+            Ok(candidate) => registration.finish(attempt, candidate, &self.binding, |buffer| {
+                self.read.db.adapter.dispose_q0(buffer)
+            }),
+            Err(e) => {
+                if attempt.known_clean() {
+                    registration.cancel_unstarted()?;
+                } else {
+                    drop(registration);
+                    return Err(unavailable());
+                }
+                if e.disposition() == EffectDisposition::FencedUnavailable {
+                    self.read.db.gate.fence();
+                }
+                Err(e)
+            }
+        }
+    }
+}
+#[cfg(feature = "q0-read-extension")]
+impl<'a, P: Q0EnginePort<'a>> Drop for Q0Execution<'_, '_, '_, 'a, '_, P> {
+    fn drop(&mut self) {
+        // Both original holds remain here only before dispatch. Known no-borrow
+        // cleanup is explicit; a failed accounting release must leave the
+        // registration unresolved/fenced instead of inventing clean disposal.
+        if let Some(registration) = self.registration.take() {
+            match self.grant.take() {
+                Some(grant) => {
+                    if grant.release_checked().is_ok() {
+                        let _ = registration.cancel_unstarted();
+                    } else {
+                        drop(registration);
+                    }
+                }
+                None => {
+                    drop(registration);
+                }
+            }
+        }
+    }
+}
+
+impl<'a, P: EnginePort<'a>> Drop for ReadTxn<'_, '_, 'a, '_, P> {
+    fn drop(&mut self) {
+        if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| self.end_owned())).is_err() {
+            self.db.gate.unresolved(self.key);
+        }
+    }
+}
+
+impl<'d, 'h, 'a, 'c, P: EnginePort<'a>> WriteTxn<'d, 'h, 'a, 'c, P> {
+    /// Issue one cancellation-only right from this original active writer.
+    /// Its lifetime borrows the database, not the mutable writer wrapper, so
+    /// an independent scoped caller may race the actual publication gate.
+    pub fn request_cancel(&mut self) -> Result<WriterCancel<'d, 'h, 'a, 'c, P>> {
+        if self.state != WriteState::Active || self.token.is_none() || self.cancellation_issued {
+            return Err(denied());
+        }
+        self.db.check_cancel_authority(self.key)?;
+        self.cancellation_issued = true;
+        Ok(WriterCancel {
+            db: self.db,
+            key: self.key,
+        })
+    }
+
+    pub fn write(
+        &mut self,
+        req: P::WriteRequest,
+        grant: RequestGrant<'a>,
+    ) -> Result<P::WriteResult> {
+        if self.state != WriteState::Active {
+            return Err(denied());
+        }
+        let token = self.token.as_mut().ok_or_else(denied)?;
+        let permit = self.db.operation(self.key, PortPhase::Write, &grant)?;
+        let result = self.db.adapter.write(&permit, token, req, grant);
+        if result.is_ok() {
+            if let Err(e) = permit.validate_current() {
+                self.state = WriteState::Terminal;
+                return Err(e);
+            }
+        }
+        if let Err(e) = &result {
+            if e.disposition() == EffectDisposition::FencedUnavailable {
+                self.db.gate.fence();
+                self.state = WriteState::Terminal;
+            } else if matches!(
+                e.code(),
+                ErrorCode::Cancelled | ErrorCode::Deadline | ErrorCode::Expired
+            ) {
+                self.state = WriteState::Terminal;
+            }
+        }
+        result
+    }
+    pub fn commit(&mut self, grant: RequestGrant<'a>) -> Result<P::VolatileCommit> {
+        if self.state != WriteState::Active {
+            return Err(denied());
+        }
+        let token = self.token.as_mut().ok_or_else(denied)?;
+        let permit = self.db.operation(self.key, PortPhase::Commit, &grant)?;
+        let result = self.db.adapter.commit(&permit, token, grant);
+        self.state = WriteState::Terminal;
+        if matches!(&result,Err(e) if e.disposition()==EffectDisposition::FencedUnavailable) {
+            self.db.gate.fence();
+        }
+        result
+    }
+    pub fn abort(mut self) -> Result<P::VolatileAbort> {
+        if self.state != WriteState::Active {
+            return Err(denied());
+        }
+        self.db.gate.validate_cleanup(self.key)?;
+        let token = self.token.take().ok_or_else(denied)?;
+        self.db.cleanup_result(
+            self.key,
+            self.db
+                .adapter
+                .abort_write(&self.db.cleanup(Some(self.key)), token),
+        )
+    }
+    /// Explicit disposal-only after commit/terminal refusal. A known commit
+    /// receipt returned earlier is never replaced with a cleanup result.
+    pub fn end_committed(mut self) -> Result<()> {
+        if self.state != WriteState::Terminal {
+            return Err(denied());
+        }
+        self.drain_owned()
+    }
+    fn drain_owned(&mut self) -> Result<()> {
+        if self.token.is_some() {
+            if let Err(e) = self.db.gate.validate_cleanup(self.key) {
+                self.db.gate.unresolved(self.key);
+                return Err(e);
+            }
+        }
+        if let Some(token) = self.token.take() {
+            let result = match self.state {
+                WriteState::Active => self
+                    .db
+                    .adapter
+                    .abort_write(&self.db.cleanup(Some(self.key)), token)
+                    .map(|_| ()),
+                WriteState::Terminal => self
+                    .db
+                    .adapter
+                    .drain_write(&self.db.cleanup(Some(self.key)), token),
+            };
+            self.db.cleanup_result(self.key, result)
+        } else {
+            Ok(())
+        }
+    }
+}
+impl<'a, P: EnginePort<'a>> WriterCancel<'_, '_, 'a, '_, P> {
+    /// Consumes the original right; no owner callback under a Core gate or
+    /// lease guard. The real provider resolves cancellation vs publication
+    /// at its one actual publication gate while the original writer is live.
+    pub fn cancel(self) -> Result<CancellationObservation> {
+        self.db.check_cancel_authority(self.key)?;
+        let permit = CancelPermit::new(
+            self.db.identity(),
+            self.db.context.local(),
+            &self.db.gate,
+            self.key,
+        );
+        let result = self.db.adapter.cancel_writer(&permit, &self.db.instance);
+        if matches!(&result, Err(e) if e.disposition()==EffectDisposition::FencedUnavailable) {
+            self.db.gate.fence();
+        }
+        // Do not recheck the gate after a proved provider decision: a later
+        // close/drain must not rewrite the actual observed order.
+        result
+    }
+}
+
+impl<'a, P: EnginePort<'a>> Drop for WriteTxn<'_, '_, 'a, '_, P> {
+    fn drop(&mut self) {
+        if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| self.drain_owned())).is_err() {
+            self.db.gate.unresolved(self.key);
+        }
+    }
+}
+
+#[cfg(all(test, feature = "g1-v"))]
+mod tests {
+    use super::*;
+    use crate::{
+        capability::{Capability, CapabilityRequest},
+        context::{LocalContext, Namespace, SyntheticPrincipal},
+        database_builder::DatabaseBuilder,
+        lifecycle::{required_child_book_bytes, required_child_retained_bytes},
+    };
+    use samueldb_registry::{
+        ActiveBinding, Descriptor, LocalScope, Registry, RegistryView, ReviewedStaticRecord, Role,
+        SemanticEvidence,
+    };
+    use samueldb_resource::{Dimension, Estimate, Quantities, ResourceLedger};
+
+    #[derive(Default)]
+    struct Counters {
+        opens: u64,
+        begins: u64,
+        reads: u64,
+        writes: u64,
+        published: u64,
+        aborts: u64,
+        drained: u64,
+        read_pins: u64,
+        writer: bool,
+        closed: bool,
+        retire_calls: u64,
+        bad_genesis: bool,
+        fail_end: bool,
+        fail_init: bool,
+    }
+    use std::sync::{
+        atomic::{AtomicBool, Ordering},
+        Barrier,
+    };
+    struct Fixture(
+        Mutex<Counters>,
+        AtomicBool,
+        Barrier,
+        Barrier,
+        AtomicBool,
+        Barrier,
+        Barrier,
+        #[cfg(feature = "q0-read-extension")] std::sync::atomic::AtomicU8,
+        #[cfg(feature = "q0-read-extension")] samueldb_resource::SyntheticClock,
+    );
+    impl Default for Fixture {
+        fn default() -> Self {
+            Self(
+                Mutex::new(Counters::default()),
+                AtomicBool::new(false),
+                Barrier::new(2),
+                Barrier::new(2),
+                AtomicBool::new(false),
+                Barrier::new(2),
+                Barrier::new(2),
+                #[cfg(feature = "q0-read-extension")]
+                std::sync::atomic::AtomicU8::new(0),
+                #[cfg(feature = "q0-read-extension")]
+                samueldb_resource::SyntheticClock::new(1),
+            )
+        }
+    }
+    struct Inst(DatabaseId);
+    struct Read(DatabaseId);
+    struct Write {
+        id: DatabaseId,
+        committed: bool,
+    }
+    impl Fixture {
+        fn state(&self) -> std::sync::MutexGuard<'_, Counters> {
+            self.0.lock().unwrap()
+        }
+        fn permit(p: &OperationPermit<'_, '_>, id: DatabaseId, phase: PortPhase) -> Result<()> {
+            if p.identity().database_id() != id || p.phase() != phase {
+                return Err(denied());
+            }
+            p.validate_current()
+        }
+        fn cleanup(p: &CleanupPermit<'_, '_>, id: DatabaseId, child: bool) -> Result<()> {
+            if p.identity().database_id() != id
+                || p.phase() != PortPhase::Cleanup
+                || child != p.admitted_child().is_some()
+            {
+                return Err(denied());
+            }
+            Ok(())
+        }
+    }
+    impl<'a> EnginePort<'a> for Fixture {
+        type ReadRequest = u64;
+        type ReadResult = u64;
+        type WriteRequest = u64;
+        type WriteResult = u64;
+        type InstanceToken = Inst;
+        type ReadToken = Read;
+        type WriteToken = Write;
+        type VolatileCommit = u64;
+        type VolatileAbort = ();
+        fn initialize<'p>(
+            &self,
+            p: &'p OpenPermit<'p, 'a>,
+            _ctx: &ValidatedOpenContext<'_, 'a, '_>,
+            g: RequestGrant<'a>,
+        ) -> Result<(Inst, OpeningObservation<'p, 'a>)> {
+            let cleanup = p.cleanup_projection();
+            assert!(cleanup.identity().same_instance(p.identity()));
+            assert_eq!(cleanup.phase(), PortPhase::Cleanup);
+            assert_eq!(cleanup.admitted_child(), None);
+            let mut s = self.state();
+            s.opens += 1;
+            if s.fail_init {
+                return Err(unavailable());
+            }
+            let wrong = s.bad_genesis;
+            drop(s);
+            if self.1.load(Ordering::SeqCst) {
+                self.2.wait();
+                self.3.wait();
+            }
+            g.release_checked()?;
+            Ok((
+                Inst(p.identity().database_id()),
+                OpeningObservation::from_open_permit(
+                    p,
+                    u64::from(wrong),
+                    0,
+                    p.local().scope_revision(),
+                ),
+            ))
+        }
+        fn begin_read(
+            &self,
+            p: &OperationPermit<'_, 'a>,
+            i: &Inst,
+            _mode: ReadMode,
+            g: RequestGrant<'a>,
+        ) -> Result<Read> {
+            Self::permit(p, i.0, PortPhase::BeginRead)?;
+            let cleanup = p.cleanup_projection();
+            assert!(cleanup.identity().same_instance(p.identity()));
+            assert_eq!(
+                cleanup.admitted_child(),
+                Some((p.child_sequence(), p.generation()))
+            );
+            assert_eq!(cleanup.phase(), PortPhase::Cleanup);
+            let observed =
+                SnapshotStamp::from_operation_permit(p, 42, 7, p.local().scope_revision());
+            assert_eq!(observed.database_id(), p.identity().database_id());
+            assert_eq!((observed.frontier(), observed.catalog_epoch()), (42, 7));
+
+            {
+                let mut s = self.state();
+                s.begins += 1;
+                s.read_pins += 1;
+            }
+            if self.4.load(Ordering::SeqCst) {
+                self.5.wait();
+                self.6.wait();
+            }
+            g.release_checked()?;
+            Ok(Read(i.0))
+        }
+        fn begin_write(
+            &self,
+            p: &OperationPermit<'_, 'a>,
+            i: &Inst,
+            g: RequestGrant<'a>,
+        ) -> Result<Write> {
+            Self::permit(p, i.0, PortPhase::BeginWrite)?;
+            {
+                let mut s = self.state();
+                if s.writer {
+                    return Err(G1vError::refusal(
+                        ErrorCode::Busy,
+                        OperationPhase::Admission,
+                    ));
+                }
+                s.writer = true;
+                s.begins += 1;
+            }
+            g.release_checked()?;
+            Ok(Write {
+                id: i.0,
+                committed: false,
+            })
+        }
+        fn read(
+            &self,
+            p: &OperationPermit<'_, 'a>,
+            t: &Read,
+            r: u64,
+            g: RequestGrant<'a>,
+        ) -> Result<u64> {
+            Self::permit(p, t.0, PortPhase::Read)?;
+            self.state().reads += 1;
+            g.release_checked()?;
+            Ok(r)
+        }
+        fn write(
+            &self,
+            p: &OperationPermit<'_, 'a>,
+            t: &mut Write,
+            r: u64,
+            g: RequestGrant<'a>,
+        ) -> Result<u64> {
+            Self::permit(p, t.id, PortPhase::Write)?;
+            self.state().writes += 1;
+            g.release_checked()?;
+            Ok(r)
+        }
+        fn commit(
+            &self,
+            p: &OperationPermit<'_, 'a>,
+            t: &mut Write,
+            g: RequestGrant<'a>,
+        ) -> Result<u64> {
+            Self::permit(p, t.id, PortPhase::Commit)?;
+            g.release_checked()?;
+            t.committed = true;
+            let mut s = self.state();
+            s.published += 1;
+            Ok(s.published)
+        }
+        fn end_read(&self, p: &CleanupPermit<'_, 'a>, t: Read) -> Result<()> {
+            Self::cleanup(p, t.0, true)?;
+            let mut s = self.state();
+            if s.fail_end {
+                return Err(unavailable());
+            }
+            s.read_pins -= 1;
+            s.drained += 1;
+            Ok(())
+        }
+        fn abort_write(&self, p: &CleanupPermit<'_, 'a>, t: Write) -> Result<()> {
+            Self::cleanup(p, t.id, true)?;
+            if t.committed {
+                return Err(unavailable());
+            }
+            let mut s = self.state();
+            s.writer = false;
+            s.aborts += 1;
+            Ok(())
+        }
+        fn drain_write(&self, p: &CleanupPermit<'_, 'a>, t: Write) -> Result<()> {
+            Self::cleanup(p, t.id, true)?;
+            let mut s = self.state();
+            s.writer = false;
+            s.drained += 1;
+            Ok(())
+        }
+        fn close_admission(
+            &self,
+            p: &CleanupPermit<'_, 'a>,
+            i: &Inst,
+            _: CloseDeadline,
+        ) -> Result<DrainObservation> {
+            Self::cleanup(p, i.0, false)?;
+            self.state().closed = true;
+            Ok(DrainObservation::DrainIncomplete)
+        }
+        fn retire_instance(
+            &self,
+            p: &CleanupPermit<'_, 'a>,
+            i: &Inst,
+            _: CloseDeadline,
+        ) -> Result<DrainObservation> {
+            Self::cleanup(p, i.0, false)?;
+            let mut s = self.state();
+            s.retire_calls += 1;
+            Ok(if s.closed && s.read_pins == 0 && !s.writer {
+                DrainObservation::Closed
+            } else {
+                DrainObservation::DrainIncomplete
+            })
+        }
+        fn failed_begin_drain(
+            &self,
+            _p: &CleanupPermit<'_, 'a>,
+            _i: &Inst,
+        ) -> Result<DrainObservation> {
+            Ok(DrainObservation::Closed)
+        }
+        // failed_initialize_drain deliberately defaults to Incomplete.
+    }
+    #[cfg(feature = "q0-read-extension")]
+    impl<'a> Q0EnginePort<'a> for Fixture {
+        type Q0Request<'q>
+            = ()
+        where
+            'a: 'q,
+            Self: 'q;
+        type Q0Backing = Vec<u8>;
+
+        fn q0_binding<'p>(
+            &'p self,
+            p: &OperationPermit<'_, 'a>,
+            token: &Read,
+            _g: &RequestGrant<'a>,
+        ) -> Result<Q0Binding<'p>> {
+            Self::permit(p, token.0, PortPhase::Read)?;
+            let stamp = SnapshotStamp::from_operation_permit(p, 0, 0, p.local().scope_revision());
+            let deadline = samueldb_resource::Deadlines::from_relative(1, 100, None)?;
+            Ok(match self.7.load(Ordering::SeqCst) {
+                0 => Q0Binding::from_owner(stamp, &self.8, deadline, 1),
+                1 => Q0Binding::from_aggregate_owner(stamp, &self.8, deadline, 1),
+                2 => Q0Binding::from_grouped_owner(stamp, &self.8, deadline, 1),
+                3 => Q0Binding::from_ordered_owner(stamp, &self.8, deadline, 1),
+                4 => Q0Binding::from_join_owner(stamp, &self.8, deadline, 1),
+                #[cfg(feature = "k1-read-extension")]
+                5 => Q0Binding::from_point_owner(stamp, &self.8, deadline, 1),
+                _ => panic!("unrecognized synthetic test class"),
+            })
+        }
+
+        fn stage_q0<'q>(
+            &self,
+            _permit: &OperationPermit<'_, 'a>,
+            _token: &Read,
+            _request: Self::Q0Request<'q>,
+            _attempt: &mut crate::Q0AttemptPermit<'_, 'a>,
+            _grant: RequestGrant<'a>,
+        ) -> Result<crate::Q0Staged<'a, Self::Q0Backing>>
+        where
+            'a: 'q,
+            Self: 'q,
+        {
+            panic!("class-only fixture must not dispatch any query")
+        }
+
+        fn dispose_q0(
+            &self,
+            buffer: samueldb_resource::ChargedBuffer<'a, Self::Q0Backing>,
+        ) -> Result<()> {
+            buffer.release_checked()
+        }
+    }
+
+    fn all() -> Quantities {
+        Quantities::ZERO
+            .with(Dimension::MemoryBytes, 1_000_000)
+            .with(Dimension::RetainedBytes, 1_000_000)
+            .with(Dimension::WorkUnits, 1_000_000)
+    }
+    fn admit(l: &ResourceLedger, q: Quantities) -> RequestGrant<'_> {
+        l.admit(Estimate::known(q)).unwrap()
+    }
+    fn root(l: &ResourceLedger) -> Registry<'_> {
+        let n = 2;
+        let b = Registry::required_book_bytes(n).unwrap();
+        Registry::new(
+            admit(
+                l,
+                Quantities::ZERO
+                    .with(Dimension::MemoryBytes, b)
+                    .with(Dimension::RetainedBytes, b)
+                    .with(Dimension::WorkUnits, n),
+            ),
+            n,
+        )
+        .unwrap()
+    }
+    fn scope() -> LocalScope {
+        LocalScope::from_reviewed_label([7; 16])
+    }
+    fn desc() -> Descriptor {
+        Descriptor::local_g1v([1; 32], [2; 32])
+    }
+    fn review() -> ReviewedStaticRecord {
+        ReviewedStaticRecord {
+            descriptor: desc(),
+            scope: scope(),
+            semantic_evidence: SemanticEvidence {
+                read_semantics: true,
+                write_semantics: true,
+                key_order_semantics: true,
+            },
+        }
+    }
+    fn context<'h, 'a>(
+        v: RegistryView<'h, 'a>,
+        l: &'a ResourceLedger,
+        capacity: u64,
+    ) -> ValidatedOpenContext<'h, 'a, 'static> {
+        let mut negotiation = admit(l, Quantities::ZERO.with(Dimension::WorkUnits, 128));
+        DatabaseBuilder::validate(
+            v,
+            LocalContext::new(
+                SyntheticPrincipal::from_host_label([3; 16]).unwrap(),
+                scope(),
+                Namespace::Main,
+                1,
+            ),
+            CapabilityRequest::volatile(
+                &[
+                    Capability::Volatile,
+                    Capability::TypedRead,
+                    Capability::TypedWrite,
+                ],
+                &[],
+            ),
+            all(),
+            capacity,
+            &mut negotiation,
+        )
+        .unwrap()
+    }
+    fn port<'h, 'a>(
+        binding: &ActiveBinding<'h, 'a, Fixture>,
+        ctx: &ValidatedOpenContext<'h, 'a, '_>,
+        l: &'a ResourceLedger,
+    ) -> QualifiedPort<'h, 'a, Fixture> {
+        binding
+            .acquire(
+                ctx.view(),
+                ctx.capabilities().offer(),
+                Role::LocalEnginePort,
+                scope(),
+                admit(
+                    l,
+                    Quantities::ZERO
+                        .with(
+                            Dimension::RetainedBytes,
+                            Registry::required_lease_retained_bytes().unwrap(),
+                        )
+                        .with(Dimension::WorkUnits, 2),
+                ),
+            )
+            .unwrap()
+    }
+    fn init_grant(l: &ResourceLedger, n: u64) -> RequestGrant<'_> {
+        let b = required_child_book_bytes(n).unwrap();
+        admit(
+            l,
+            Quantities::ZERO
+                .with(Dimension::MemoryBytes, b)
+                .with(Dimension::RetainedBytes, b)
+                .with(Dimension::WorkUnits, n),
+        )
+    }
+    fn operation_grant(l: &ResourceLedger) -> RequestGrant<'_> {
+        admit(
+            l,
+            Quantities::ZERO
+                .with(
+                    Dimension::RetainedBytes,
+                    required_child_retained_bytes().unwrap(),
+                )
+                .with(Dimension::WorkUnits, 16),
+        )
+    }
+    #[cfg(feature = "q0-read-extension")]
+    #[test]
+    fn exact_q0_reviewed_class_matches_concrete_owner_binding_before_registration() {
+        use samueldb_registry::{
+            K1PointConformanceEvidence, Q0AggregateConformanceEvidence, Q0ConformanceEvidence,
+            Q0GroupedConformanceEvidence, Q0JoinConformanceEvidence, Q0OrderedConformanceEvidence,
+            ReviewedK1PointStaticRecord, ReviewedQ0AggregateStaticRecord,
+            ReviewedQ0GroupedStaticRecord, ReviewedQ0JoinStaticRecord,
+            ReviewedQ0OrderedStaticRecord, ReviewedQ0StaticRecord,
+        };
+        // Deliberately mismatch the concrete binding class while preserving
+        // all four reviewed fingerprints, original adapter identity and scope.
+        let class_count = if cfg!(feature = "k1-read-extension") {
+            6
+        } else {
+            5
+        };
+        for review_class in 0..class_count {
+            let ledger = ResourceLedger::new(all());
+            let fixture = Fixture::default();
+            let mut registry = root(&ledger);
+            let mut owner = registry.bootstrap().unwrap();
+            let semantic = review().semantic_evidence;
+            let pending = match review_class {
+                1 => {
+                    let d = Descriptor::local_q0_aggregate_reference(
+                        [1; 32], [2; 32], [3; 32], [4; 32],
+                    );
+                    owner
+                        .prepare_q0_aggregate_static(
+                            &fixture,
+                            d,
+                            scope(),
+                            ReviewedQ0AggregateStaticRecord::new(
+                                &fixture,
+                                d,
+                                scope(),
+                                semantic,
+                                Q0AggregateConformanceEvidence {
+                                    operand_output_permission_separation: true,
+                                    count_only_zero_operand: true,
+                                    exact_drain: true,
+                                    disjoint_envelope_custody: true,
+                                    final_transfer: true,
+                                    no_pre_release_disclosure: true,
+                                },
+                            ),
+                        )
+                        .unwrap()
+                }
+                0 => {
+                    let d = Descriptor::local_q0_reference([1; 32], [2; 32], [3; 32], [4; 32]);
+                    owner
+                        .prepare_q0_static(
+                            &fixture,
+                            d,
+                            scope(),
+                            ReviewedQ0StaticRecord::new(
+                                &fixture,
+                                d,
+                                scope(),
+                                semantic,
+                                Q0ConformanceEvidence {
+                                    field_rights: true,
+                                    exact_drain: true,
+                                    final_transfer: true,
+                                    no_pre_release_disclosure: true,
+                                },
+                            ),
+                        )
+                        .unwrap()
+                }
+                2 => {
+                    let d =
+                        Descriptor::local_q0_grouped_reference([1; 32], [2; 32], [3; 32], [4; 32]);
+                    owner
+                        .prepare_q0_grouped_static(
+                            &fixture,
+                            d,
+                            scope(),
+                            ReviewedQ0GroupedStaticRecord::new(
+                                &fixture,
+                                d,
+                                scope(),
+                                semantic,
+                                Q0GroupedConformanceEvidence {
+                                    grouping_operand_output_permission_separation: true,
+                                    nullable_key_exact_order: true,
+                                    exact_drain: true,
+                                    disjoint_envelope_custody: true,
+                                    final_transfer: true,
+                                    no_pre_release_disclosure: true,
+                                },
+                            ),
+                        )
+                        .unwrap()
+                }
+                3 => {
+                    let d =
+                        Descriptor::local_q0_ordered_reference([1; 32], [2; 32], [3; 32], [4; 32]);
+                    owner
+                        .prepare_q0_ordered_static(
+                            &fixture,
+                            d,
+                            scope(),
+                            ReviewedQ0OrderedStaticRecord::new(
+                                &fixture,
+                                d,
+                                scope(),
+                                semantic,
+                                Q0OrderedConformanceEvidence {
+                                    ordering_operand_output_permission_separation: true,
+                                    exact_stable_null_last_order: true,
+                                    exact_drain: true,
+                                    disjoint_envelope_custody: true,
+                                    final_transfer: true,
+                                    no_pre_release_disclosure: true,
+                                },
+                            ),
+                        )
+                        .unwrap()
+                }
+                4 => {
+                    let d = Descriptor::local_q0_join_reference([1; 32], [2; 32], [3; 32], [4; 32]);
+                    owner
+                        .prepare_q0_join_static(
+                            &fixture,
+                            d,
+                            scope(),
+                            ReviewedQ0JoinStaticRecord::new(
+                                &fixture,
+                                d,
+                                scope(),
+                                semantic,
+                                Q0JoinConformanceEvidence {
+                                    distinct_role_permission_separation: true,
+                                    exact_role_pass_completion: true,
+                                    exact_drain: true,
+                                    disjoint_envelope_custody: true,
+                                    final_transfer: true,
+                                    no_pre_release_disclosure: true,
+                                },
+                            ),
+                        )
+                        .unwrap()
+                }
+                5 => {
+                    let d =
+                        Descriptor::local_k1_point_reference([1; 32], [2; 32], [3; 32], [4; 32]);
+                    owner
+                        .prepare_k1_point_static(
+                            &fixture,
+                            d,
+                            scope(),
+                            ReviewedK1PointStaticRecord::new(
+                                &fixture,
+                                d,
+                                scope(),
+                                semantic,
+                                K1PointConformanceEvidence {
+                                    exact_descriptor_key_rights: true,
+                                    exact_single_point_resolution: true,
+                                    distinct_point_child_drain: true,
+                                    disjoint_envelope_custody: true,
+                                    final_transfer: true,
+                                    no_pre_release_disclosure: true,
+                                },
+                            ),
+                        )
+                        .unwrap()
+                }
+                _ => unreachable!(),
+            };
+            let binding = owner.bind_approved_static(pending, 0).unwrap();
+            let mut budget = admit(&ledger, Quantities::ZERO.with(Dimension::WorkUnits, 128));
+            let ctx = DatabaseBuilder::validate(
+                owner.view().unwrap(),
+                LocalContext::new(
+                    SyntheticPrincipal::from_host_label([3; 16]).unwrap(),
+                    scope(),
+                    Namespace::Main,
+                    1,
+                ),
+                CapabilityRequest::volatile(&[Capability::TypedRead, Capability::TypedQuery], &[]),
+                all(),
+                2,
+                &mut budget,
+            )
+            .unwrap();
+            budget.release_checked().unwrap();
+            let p = port(&binding, &ctx, &ledger);
+            let db = open_volatile(ctx, p, init_grant(&ledger, 2)).unwrap();
+            let cap = db.effective_capabilities();
+            assert_eq!(cap.is_q0_projection_reference(), review_class == 0);
+            assert_eq!(cap.is_q0_aggregate_reference(), review_class == 1);
+            assert_eq!(cap.is_q0_grouped_reference(), review_class == 2);
+            assert_eq!(cap.is_q0_ordered_reference(), review_class == 3);
+            assert_eq!(cap.is_q0_join_reference(), review_class == 4);
+            assert_eq!(cap.is_k1_point_reference(), review_class == 5);
+            let read = db
+                .begin_read(ReadMode::Snapshot, operation_grant(&ledger))
+                .unwrap();
+            let baseline = ledger.snapshot().unwrap().held();
+            // Individually try every wrong concrete owner binding against
+            // this exact actual registry review. Refuse before registration,
+            // independently of zero or ample retained allowance.
+            for supplied_class in (0..class_count).filter(|c| *c != review_class) {
+                fixture.7.store(supplied_class, Ordering::SeqCst);
+                for grant in [
+                    Quantities::ZERO,
+                    Quantities::ZERO.with(Dimension::RetainedBytes, 10000),
+                ] {
+                    assert!(
+                        matches!(read.prepare_q0(admit(&ledger,grant)), Err(e) if e.code()==ErrorCode::Unsupported)
+                    );
+                    assert_eq!(ledger.snapshot().unwrap().held(), baseline);
+                }
+            }
+            fixture.7.store(review_class, Ordering::SeqCst);
+            let (ticket, _cancel) = read
+                .prepare_q0(admit(
+                    &ledger,
+                    Quantities::ZERO.with(Dimension::RetainedBytes, 10000),
+                ))
+                .unwrap();
+            drop(ticket);
+            assert_eq!(ledger.snapshot().unwrap().held(), baseline);
+            assert_eq!(fixture.state().reads, 0);
+            read.end().unwrap();
+            assert_eq!(
+                db.close(CloseDeadline::Immediate).unwrap(),
+                DrainObservation::Closed
+            );
+        }
+    }
+
+    #[test]
+    fn writer_cancel_ticket_is_single_and_stale_child_cannot_reach_fallback() {
+        let ledger = ResourceLedger::new(all());
+        let fixture = Fixture::default();
+        let mut registry = root(&ledger);
+        let mut owner = registry.bootstrap().unwrap();
+        let pending = owner
+            .prepare_static(&fixture, desc(), scope(), review())
+            .unwrap();
+        let binding = owner.bind_approved_static(pending, 0).unwrap();
+        let ctx = context(owner.view().unwrap(), &ledger, 2);
+        let p = port(&binding, &ctx, &ledger);
+        let db = open_volatile(ctx, p, init_grant(&ledger, 2)).unwrap();
+
+        let mut writer = db.begin_write(operation_grant(&ledger)).unwrap();
+        let ticket = writer.request_cancel().unwrap();
+        assert_eq!(
+            writer.request_cancel().err().unwrap().code(),
+            ErrorCode::Denied
+        );
+        // This Core-only fixture deliberately lacks the actual provider hook.
+        // It verifies fail-closed dispatch, not LV5 publication ordering.
+        assert_eq!(ticket.cancel().unwrap_err().code(), ErrorCode::Unsupported);
+        writer.abort().unwrap();
+
+        let mut original = db.begin_write(operation_grant(&ledger)).unwrap();
+        let stale = original.request_cancel().unwrap();
+        original.commit(operation_grant(&ledger)).unwrap();
+        assert_eq!(
+            original.request_cancel().err().unwrap().code(),
+            ErrorCode::Denied
+        );
+        original.end_committed().unwrap();
+        let replacement = db.begin_write(operation_grant(&ledger)).unwrap();
+        // A reused physical child slot cannot address the replacement writer.
+        assert_eq!(stale.cancel().unwrap_err().code(), ErrorCode::Denied);
+        replacement.abort().unwrap();
+        assert_eq!(
+            db.close(CloseDeadline::Immediate).unwrap(),
+            DrainObservation::Closed
+        );
+    }
+
+    #[test]
+    fn closes_admission_then_exact_child_drain_and_known_commit_disposal() {
+        let l = ResourceLedger::new(all());
+        let fixture = Fixture::default();
+        let mut registry = root(&l);
+        let mut owner = registry.bootstrap().unwrap();
+        let pending = owner
+            .prepare_static(&fixture, desc(), scope(), review())
+            .unwrap();
+        let binding = owner.bind_approved_static(pending, 0).unwrap();
+        let baseline = l.snapshot().unwrap().held();
+        let ctx = context(owner.view().unwrap(), &l, 2);
+        let p = port(&binding, &ctx, &l);
+        let db = open_volatile(ctx, p, init_grant(&l, 2)).unwrap();
+        assert_eq!(db.opening_stamp().frontier(), 0);
+        assert_eq!(db.opening_descriptor().unwrap().frontier(), 0);
+        let read = db
+            .begin_read(ReadMode::Snapshot, operation_grant(&l))
+            .unwrap();
+        assert_eq!(read.read(99, operation_grant(&l)).unwrap(), 99);
+        let mut wr = db.begin_write(operation_grant(&l)).unwrap();
+        assert_eq!(wr.write(100, operation_grant(&l)).unwrap(), 100);
+        assert_eq!(wr.commit(operation_grant(&l)).unwrap(), 1);
+        assert!(wr.commit(operation_grant(&l)).is_err());
+        assert_eq!(
+            db.close(CloseDeadline::Immediate).unwrap(),
+            DrainObservation::DrainIncomplete
+        );
+        assert_ne!(db.lifecycle(), LifecycleState::Ready);
+        assert!(db
+            .begin_read(ReadMode::Snapshot, operation_grant(&l))
+            .is_err());
+        assert!(read.read(9, operation_grant(&l)).is_err());
+        read.end().unwrap();
+        wr.end_committed().unwrap();
+        assert_eq!(
+            db.close(CloseDeadline::Immediate).unwrap(),
+            DrainObservation::Closed
+        );
+        assert_eq!(
+            db.close(CloseDeadline::Immediate).unwrap(),
+            DrainObservation::Closed
+        );
+        assert_eq!(fixture.state().published, 1);
+        assert_eq!(fixture.state().aborts, 0);
+        assert_eq!(fixture.state().retire_calls, 1);
+        assert_eq!(owner.usage().unwrap().adopted, 0);
+        drop(db);
+        assert_eq!(l.snapshot().unwrap().held(), baseline);
+    }
+    #[test]
+    fn same_label_fresh_registry_roots_cannot_exchange_pending_port() {
+        let l = ResourceLedger::new(all());
+        let a = Fixture::default();
+        let b = Fixture::default();
+        let mut ar = root(&l);
+        let mut br = root(&l);
+        let mut ao = ar.bootstrap().unwrap();
+        let mut bo = br.bootstrap().unwrap();
+        let ca = ao.prepare_static(&a, desc(), scope(), review()).unwrap();
+        let ab = ao.bind_approved_static(ca, 0).unwrap();
+        let cb = bo.prepare_static(&b, desc(), scope(), review()).unwrap();
+        let bb = bo.bind_approved_static(cb, 0).unwrap();
+        let ctxa = context(ao.view().unwrap(), &l, 1);
+        let ctxb = context(bo.view().unwrap(), &l, 1);
+        let pb = port(&bb, &ctxb, &l);
+        assert!(open_volatile(ctxa, pb, init_grant(&l, 1)).is_err());
+        assert_eq!(a.state().opens, 0);
+        assert_eq!(b.state().opens, 0);
+        assert_eq!(bo.usage().unwrap().pending, 0);
+        let ctxa = context(ao.view().unwrap(), &l, 1);
+        let pa = port(&ab, &ctxa, &l);
+        let db = open_volatile(ctxa, pa, init_grant(&l, 1)).unwrap();
+        let ctxb = context(bo.view().unwrap(), &l, 1);
+        let pb = port(&bb, &ctxb, &l);
+        let other = open_volatile(ctxb, pb, init_grant(&l, 1)).unwrap();
+        assert!(!db.identity().same_instance(&other.identity()));
+        let original_host_view = ao.view().unwrap();
+        let foreign_host_view = bo.view().unwrap();
+        let projected = db.identity().project_for_host(&original_host_view).unwrap();
+        assert!(projected.same_instance(&db.identity()));
+        assert!(db.identity().project_for_host(&foreign_host_view).is_err());
+        let original_host =
+            crate::database_id::HostRootIdentity::from_registry_view(&original_host_view);
+        let foreign_host =
+            crate::database_id::HostRootIdentity::from_registry_view(&foreign_host_view);
+        assert!(db
+            .identity()
+            .project_to_host(&original_host)
+            .unwrap()
+            .same_instance(&db.identity()));
+        assert!(db.identity().project_to_host(&foreign_host).is_err());
+
+        db.close(CloseDeadline::Immediate).unwrap();
+        other.close(CloseDeadline::Immediate).unwrap();
+        drop(db);
+        // Extent is host-root metadata, not a live invocation permit.
+        assert_eq!(projected.sequence(), 1);
+    }
+    #[test]
+    fn invalid_genesis_drains_original_pending_and_sequence_not_reused() {
+        let l = ResourceLedger::new(all());
+        let fixture = Fixture::default();
+        fixture.state().bad_genesis = true;
+        let mut registry = root(&l);
+        let mut owner = registry.bootstrap().unwrap();
+        let candidate = owner
+            .prepare_static(&fixture, desc(), scope(), review())
+            .unwrap();
+        let binding = owner.bind_approved_static(candidate, 0).unwrap();
+        let ctx = context(owner.view().unwrap(), &l, 1);
+        let p = port(&binding, &ctx, &l);
+        let old = p.instance_sequence();
+        assert!(open_volatile(ctx, p, init_grant(&l, 1)).is_err());
+        assert_eq!(owner.usage().unwrap().pending, 0);
+        assert_eq!(fixture.state().retire_calls, 1);
+        fixture.state().bad_genesis = false;
+        fixture.state().closed = false;
+        let ctx = context(owner.view().unwrap(), &l, 1);
+        let p = port(&binding, &ctx, &l);
+        let db = open_volatile(ctx, p, init_grant(&l, 1)).unwrap();
+        assert!(db.identity().sequence() > old);
+        db.close(CloseDeadline::Immediate).unwrap();
+    }
+    #[test]
+    fn unresolved_initialize_and_failed_child_disposal_do_not_release_lease() {
+        let l = ResourceLedger::new(all());
+        let fixture = Fixture::default();
+        let mut registry = root(&l);
+        let mut owner = registry.bootstrap().unwrap();
+        let c = owner
+            .prepare_static(&fixture, desc(), scope(), review())
+            .unwrap();
+        let b = owner.bind_approved_static(c, 0).unwrap();
+        let ctx = context(owner.view().unwrap(), &l, 1);
+        let p = port(&b, &ctx, &l);
+        let db = open_volatile(ctx, p, init_grant(&l, 1)).unwrap();
+        let read = db
+            .begin_read(ReadMode::Snapshot, operation_grant(&l))
+            .unwrap();
+        fixture.state().fail_end = true;
+        assert!(read.end().is_err());
+        assert_eq!(db.lifecycle(), LifecycleState::Unavailable);
+        assert_eq!(
+            db.close(CloseDeadline::Immediate).unwrap(),
+            DrainObservation::DrainIncomplete
+        );
+        assert_eq!(owner.usage().unwrap().adopted, 1);
+        // Independently observed owner drain of the original obligation.
+        fixture.state().read_pins = 0;
+        assert_eq!(
+            db.close(CloseDeadline::Immediate).unwrap(),
+            DrainObservation::Closed
+        );
+        assert_eq!(owner.usage().unwrap().adopted, 0);
+        fixture.state().fail_init = true;
+        let ctx = context(owner.view().unwrap(), &l, 1);
+        let p = port(&b, &ctx, &l);
+        assert!(open_volatile(ctx, p, init_grant(&l, 1)).is_err());
+        assert_eq!(owner.usage().unwrap().pending, 1);
+    }
+    #[test]
+    fn foreign_grant_and_capacity_refusal_precede_adapter() {
+        let l = ResourceLedger::new(all());
+        let other = ResourceLedger::new(all());
+        let fixture = Fixture::default();
+        let mut registry = root(&l);
+        let mut owner = registry.bootstrap().unwrap();
+        let c = owner
+            .prepare_static(&fixture, desc(), scope(), review())
+            .unwrap();
+        let b = owner.bind_approved_static(c, 0).unwrap();
+        let ctx = context(owner.view().unwrap(), &l, 1);
+        let p = port(&b, &ctx, &l);
+        let db = open_volatile(ctx, p, init_grant(&l, 1)).unwrap();
+        assert!(db
+            .begin_read(ReadMode::Snapshot, operation_grant(&other))
+            .is_err());
+        let read = db
+            .begin_read(ReadMode::Snapshot, operation_grant(&l))
+            .unwrap();
+        assert!(db
+            .begin_read(ReadMode::Snapshot, operation_grant(&l))
+            .is_err());
+        assert_eq!(fixture.state().begins, 1);
+        read.end().unwrap();
+        db.close(CloseDeadline::Immediate).unwrap();
+    }
+
+    #[test]
+    fn retirement_during_provisional_initialize_never_publishes_ready() {
+        let l = ResourceLedger::new(all());
+        let fixture = Fixture::default();
+        fixture.1.store(true, Ordering::SeqCst);
+        let mut registry = root(&l);
+        let mut owner = registry.bootstrap().unwrap();
+        let c = owner
+            .prepare_static(&fixture, desc(), scope(), review())
+            .unwrap();
+        let binding = owner.bind_approved_static(c, 0).unwrap();
+        let ctx = context(owner.view().unwrap(), &l, 1);
+        let p = port(&binding, &ctx, &l);
+        let grant = init_grant(&l, 1);
+        std::thread::scope(|threads| {
+            let worker = threads.spawn(move || open_volatile(ctx, p, grant).is_err());
+            fixture.2.wait();
+            assert_eq!(owner.retire(binding.generation()).unwrap(), 2);
+            fixture.3.wait();
+            assert!(worker.join().unwrap());
+        });
+        assert_eq!(fixture.state().opens, 1);
+        assert_eq!(fixture.state().retire_calls, 1);
+        assert_eq!(owner.usage().unwrap().pending, 0);
+        assert_eq!(owner.usage().unwrap().adopted, 0);
+    }
+    #[test]
+    fn close_during_admitted_begin_never_returns_new_child() {
+        let l = ResourceLedger::new(all());
+        let fixture = Fixture::default();
+        fixture.4.store(true, Ordering::SeqCst);
+        let mut registry = root(&l);
+        let mut owner = registry.bootstrap().unwrap();
+        let c = owner
+            .prepare_static(&fixture, desc(), scope(), review())
+            .unwrap();
+        let binding = owner.bind_approved_static(c, 0).unwrap();
+        let ctx = context(owner.view().unwrap(), &l, 1);
+        let p = port(&binding, &ctx, &l);
+        let db = open_volatile(ctx, p, init_grant(&l, 1)).unwrap();
+        std::thread::scope(|threads| {
+            let worker = threads.spawn(|| {
+                db.begin_read(ReadMode::Snapshot, operation_grant(&l))
+                    .is_err()
+            });
+            fixture.5.wait();
+            assert_eq!(
+                db.close(CloseDeadline::Immediate).unwrap(),
+                DrainObservation::DrainIncomplete
+            );
+            fixture.6.wait();
+            assert!(worker.join().unwrap());
+        });
+        assert_eq!(fixture.state().read_pins, 0);
+        assert_eq!(fixture.state().drained, 1);
+        assert_eq!(
+            db.close(CloseDeadline::Immediate).unwrap(),
+            DrainObservation::Closed
+        );
+    }
+}
+
+#[cfg(feature = "d1c-id1")]
+pub use crate::context::{
+    DurableAttempt, DurableCleanupPermit, DurableOpenPermit, DurablePhase, OriginalOperation,
+};
+#[cfg(feature = "d1c-id1")]
+use crate::{capability::DurableCapabilities, database_descriptor::DurableDescriptor};
+#[cfg(feature = "d1c-id1")]
+use crate::{database_builder::DurableOpenContext, database_id::DurableIdentity};
+
+/// Immutable owner-reported opening coordinates; exact private proof retained
+/// by the qualified recovery owner and rechecked against its original instance.
+#[cfg(feature = "d1c-id1")]
+pub struct DurableOpenObservation<'p, 'a, Q> {
+    witness: &'p DurableIdentity<'p, 'a>,
+    frontier: u64,
+    catalog_epoch: u64,
+    allocation: Q,
+}
+#[cfg(feature = "d1c-id1")]
+impl<'p, 'a, Q> DurableOpenObservation<'p, 'a, Q> {
+    pub fn from_owner(
+        permit: &'p DurableOpenPermit<'p, 'a>,
+        frontier: u64,
+        catalog_epoch: u64,
+        allocation: Q,
+    ) -> Self {
+        Self {
+            witness: permit.identity(),
+            frontier,
+            catalog_epoch,
+            allocation,
+        }
+    }
+    pub const fn frontier(&self) -> u64 {
+        self.frontier
+    }
+    pub const fn catalog_epoch(&self) -> u64 {
+        self.catalog_epoch
+    }
+    pub const fn allocation(&self) -> &Q {
+        &self.allocation
+    }
+}
+
+/// Typed owner dispositions. Only the injected owner may construct its own
+/// typed result/receipt; Core never turns physical evidence or a refusal into one.
+#[cfg(feature = "d1c-id1")]
+pub enum DurableDisposition<T> {
+    Completed(T),
+    Refused(G1vError),
+    Unresolved,
+    DecidedUnpublished,
+}
+#[cfg(feature = "d1c-id1")]
+pub enum DurableResolveResult<T> {
+    Known(T),
+    Unknown,
+}
+#[cfg(feature = "d1c-id1")]
+pub struct DurableObservation<'p, 'a, T> {
+    identity: &'p DurableIdentity<'p, 'a>,
+    sequence: u64,
+    dispatch_sequence: u64,
+    phase: DurablePhase,
+    disposition: DurableDisposition<T>,
+}
+#[cfg(feature = "d1c-id1")]
+impl<'p, 'a, T> DurableObservation<'p, 'a, T> {
+    /// Trusted owner reports a typed disposition only for this exact borrowed
+    /// child. Completed/Refused are both positive exact child drain attestations.
+    /// Unresolved/DecidedUnpublished do not attest it.
+    pub fn from_owner(
+        permit: &'p DurableAttempt<'p, 'a>,
+        disposition: DurableDisposition<T>,
+    ) -> Self {
+        Self {
+            identity: permit.identity(),
+            sequence: permit.sequence(),
+            dispatch_sequence: permit.dispatch_sequence(),
+            phase: permit.phase(),
+            disposition,
+        }
+    }
+}
+
+#[cfg(feature = "d1c-id1")]
+pub struct DurableDrainObservation<'p, 'a> {
+    identity: &'p DurableIdentity<'p, 'a>,
+    complete: bool,
+}
+#[cfg(feature = "d1c-id1")]
+impl<'p, 'a> DurableDrainObservation<'p, 'a> {
+    /// Trusted cleanup owner only after exact original dependent drain or
+    /// independent provider fencing; no terminal disposition follows.
+    pub fn from_owner(permit: &'p DurableCleanupPermit<'p, 'a>, complete: bool) -> Self {
+        Self {
+            identity: permit.identity(),
+            complete,
+        }
+    }
+    fn matches(&self, permit: &DurableCleanupPermit<'_, 'a>) -> bool {
+        core::ptr::eq(self.identity, permit.identity())
+            && self.identity.same_instance(permit.identity())
+            && self.complete
+    }
+}
+/// Native generic durable owner seam. No physical provider import, and no
+/// default implementation may supply a durable receipt or allocation proof.
+#[cfg(feature = "d1c-id1")]
+pub trait DurableEnginePort<'a> {
+    type InstanceToken;
+    type RecoveryProof;
+    type ReadRequest;
+    type ReadResult;
+    type WriteRequest;
+    type WriteResult;
+    type ReservationRequest;
+    type ReservationResult;
+    type ResolveResult;
+    fn initialize<'p>(
+        &self,
+        permit: &'p DurableOpenPermit<'p, 'a>,
+        grant: RequestGrant<'a>,
+    ) -> Result<(
+        Self::InstanceToken,
+        DurableOpenObservation<'p, 'a, Self::RecoveryProof>,
+    )>;
+    /// Recovery verifier must validate proof against the same exact still
+    /// fenced serving instance, not reacquire by path or copied labels.
+    fn verify_recovered(
+        &self,
+        permit: &DurableOpenPermit<'_, 'a>,
+        instance: &Self::InstanceToken,
+        observation: &DurableOpenObservation<'_, 'a, Self::RecoveryProof>,
+    ) -> Result<()>;
+    fn read<'p>(
+        &self,
+        permit: &'p DurableAttempt<'p, 'a>,
+        instance: &Self::InstanceToken,
+        request: Self::ReadRequest,
+        grant: RequestGrant<'a>,
+    ) -> Result<DurableObservation<'p, 'a, Self::ReadResult>>;
+    fn write<'p>(
+        &self,
+        permit: &'p DurableAttempt<'p, 'a>,
+        instance: &Self::InstanceToken,
+        request: Self::WriteRequest,
+        grant: RequestGrant<'a>,
+    ) -> Result<DurableObservation<'p, 'a, Self::WriteResult>>;
+    fn reserve<'p>(
+        &self,
+        permit: &'p DurableAttempt<'p, 'a>,
+        instance: &Self::InstanceToken,
+        request: Self::ReservationRequest,
+        grant: RequestGrant<'a>,
+    ) -> Result<DurableObservation<'p, 'a, Self::ReservationResult>>;
+    fn resolve<'p>(
+        &self,
+        permit: &'p DurableAttempt<'p, 'a>,
+        instance: &Self::InstanceToken,
+        grant: RequestGrant<'a>,
+    ) -> Result<DurableObservation<'p, 'a, DurableResolveResult<Self::ResolveResult>>>;
+    fn failed_initialize_drain<'p>(
+        &self,
+        permit: &'p DurableCleanupPermit<'p, 'a>,
+    ) -> Result<DurableDrainObservation<'p, 'a>>;
+    fn close_admission(
+        &self,
+        permit: &DurableCleanupPermit<'_, 'a>,
+        instance: &Self::InstanceToken,
+    ) -> Result<()>;
+    fn retire<'p>(
+        &self,
+        permit: &'p DurableCleanupPermit<'p, 'a>,
+        instance: &Self::InstanceToken,
+    ) -> Result<DurableDrainObservation<'p, 'a>>;
+}
+
+#[cfg(feature = "d1c-id1")]
+pub struct DurableDatabase<'h, 'a, P: DurableEnginePort<'a>> {
+    context: DurableOpenContext<'h, 'a>,
+    lease: Mutex<Option<QualifiedPort<'h, 'a, P>>>,
+    identity: DurableIdentity<'h, 'a>,
+    instance: P::InstanceToken,
+    descriptor: DurableDescriptor,
+    gate: Gate<'a>,
+}
+
+/// Pending → Adopted only after exact opening observation and same live
+/// instance recovery proof verification. Failure without drain retains lease.
+#[cfg(feature = "d1c-id1")]
+pub fn open_durable<'h, 'a, P: DurableEnginePort<'a>>(
+    context: DurableOpenContext<'h, 'a>,
+    mut port: QualifiedPort<'h, 'a, P>,
+    mut grant: RequestGrant<'a>,
+) -> Result<DurableDatabase<'h, 'a, P>> {
+    let validated = (|| {
+        if port.descriptor() != context.descriptor
+            || port.generation() != context.offer.generation()
+            || port.scope() != context.offer.scope()
+            || !grant.held().fits(context.ceiling)
+            || !port.same_ledger(&grant)?
+        {
+            return Err(denied());
+        }
+        port.validate_pending_for_initialize(&context.view)?;
+        let adapter = port.adapter_for_owner_cleanup()?;
+        let gate = Gate::new(&mut grant, context.child_capacity)?;
+        let (attempt_grant, lineage) = grant.split_attempt(grant.held())?;
+        Ok((adapter, gate, attempt_grant, lineage))
+    })();
+    let (adapter, gate, attempt_grant, lineage) = match validated {
+        Ok(v) => v,
+        Err(e) => return Err(fail_before_initialize(&mut port, e)),
+    };
+    let identity = || {
+        DurableIdentity::new(
+            InstanceIdentity::new(
+                &context.view,
+                DatabaseId::from_lease_sequence(port.instance_sequence()),
+                port.scope(),
+            ),
+            context.store,
+            context.descriptor.provider_qualification(),
+            port.generation(),
+        )
+    };
+    let instance_identity = identity();
+    let permit = DurableOpenPermit {
+        identity: instance_identity.project_same_instance(),
+        scope: context.scope,
+        lineage,
+    };
+    let cleanup = DurableCleanupPermit {
+        identity: instance_identity.project_same_instance(),
+        scope: context.scope,
+    };
+    let (instance, observation) = match adapter.initialize(&permit, attempt_grant) {
+        Ok(v) => v,
+        Err(e) => {
+            if adapter
+                .failed_initialize_drain(&cleanup)
+                .is_ok_and(|d| d.matches(&cleanup))
+            {
+                return Err(fail_before_initialize(&mut port, e));
+            }
+            return Err(unavailable());
+        }
+    };
+    let frontier = observation.frontier;
+    let catalog_epoch = observation.catalog_epoch;
+    let confirmed = (|| {
+        if !core::ptr::eq(observation.witness, permit.identity())
+            || !observation.witness.same_instance(&instance_identity)
+            || catalog_epoch > frontier
+        {
+            return Err(denied());
+        }
+        adapter.verify_recovered(&permit, &instance, &observation)?;
+        port.adopt_pending(&context.view)
+    })();
+    if let Err(e) = confirmed {
+        if adapter.close_admission(&cleanup, &instance).is_ok()
+            && adapter
+                .retire(&cleanup, &instance)
+                .is_ok_and(|d| d.matches(&cleanup))
+        {
+            drop(instance);
+            return Err(fail_before_initialize(&mut port, e));
+        }
+        return Err(unavailable());
+    }
+    if let Err(e) = grant.release_checked() {
+        if adapter.close_admission(&cleanup, &instance).is_ok()
+            && adapter
+                .retire(&cleanup, &instance)
+                .is_ok_and(|d| d.matches(&cleanup))
+        {
+            drop(instance);
+            return match port.release_after_owner_drain().and_then(|l| l.settle()) {
+                Ok(()) => Err(e),
+                Err(_) => Err(unavailable()),
+            };
+        }
+        return Err(unavailable());
+    }
+    let descriptor = DurableDescriptor {
+        store: context.store,
+        capabilities: DurableCapabilities::qualified(context.version),
+        frontier: Some(frontier),
+        catalog_epoch: Some(catalog_epoch),
+        allocation_proof_available: true,
+    };
+    Ok(DurableDatabase {
+        identity: instance_identity,
+        context,
+        lease: Mutex::new(Some(port)),
+        instance,
+        descriptor,
+        gate,
+    })
+}
+
+#[cfg(feature = "d1c-id1")]
+impl<'h, 'a, P: DurableEnginePort<'a>> DurableDatabase<'h, 'a, P> {
+    fn with_port<T>(&self, f: impl FnOnce(&QualifiedPort<'h, 'a, P>) -> Result<T>) -> Result<T> {
+        let lease = self.lease.lock().map_err(|_| unavailable())?;
+        f(lease.as_ref().ok_or_else(unavailable)?)
+    }
+    fn adapter_live(&self) -> Result<&'h P> {
+        self.with_port(QualifiedPort::adapter_after_live_validation)
+    }
+    fn adapter_cleanup(&self) -> Result<&'h P> {
+        self.with_port(QualifiedPort::adapter_for_owner_cleanup)
+    }
+    fn same_ledger(&self, grant: &RequestGrant<'a>) -> Result<bool> {
+        self.with_port(|p| p.same_ledger(grant))
+    }
+
+    pub const fn identity(&self) -> &DurableIdentity<'h, 'a> {
+        &self.identity
+    }
+    pub fn lifecycle(&self) -> LifecycleState {
+        self.gate.state()
+    }
+    pub fn opening_descriptor(&self) -> DurableDescriptor {
+        if self.gate.state() == LifecycleState::Ready && self.adapter_live().is_ok() {
+            self.descriptor
+        } else {
+            DurableDescriptor {
+                capabilities: DurableCapabilities::declared(self.context.version),
+                allocation_proof_available: false,
+                ..self.descriptor
+            }
+        }
+    }
+    fn run<'p, T>(
+        &'p self,
+        phase: DurablePhase,
+        original: Option<OriginalOperation<'p>>,
+        mut grant: RequestGrant<'a>,
+        dispatch: impl for<'o> FnOnce(
+            &'o DurableAttempt<'o, 'a>,
+            &P,
+            &P::InstanceToken,
+            RequestGrant<'a>,
+        ) -> Result<DurableObservation<'o, 'a, T>>,
+    ) -> Result<DurableDisposition<T>> {
+        self.gate.ready()?;
+        if !self.same_ledger(&grant)? || !grant.held().fits(self.context.ceiling) {
+            return Err(denied());
+        }
+        if let Some(original) = original {
+            let original_scope = original.scope();
+            if self.identity.store_id() != original.store_id()
+                || self.context.scope.tenant() != original_scope.tenant()
+                || self.context.scope.client() != original_scope.client()
+                || (phase != DurablePhase::Resolve && self.context.scope != original_scope)
+            {
+                return Err(denied());
+            }
+            let work = u64::try_from(original.kind().len())
+                .map_err(|_| denied())?
+                .checked_add(u64::try_from(original.key().len()).map_err(|_| denied())?)
+                .ok_or_else(denied)?;
+            grant.check_input_bytes(work)?;
+            grant.consume_work(work)?;
+        } else if matches!(phase, DurablePhase::Reserve | DurablePhase::Resolve) {
+            return Err(denied());
+        }
+        let adapter = self.adapter_live()?;
+        let live = || self.adapter_live().map(|_| ());
+        let child = self.gate.reserve_child(&mut grant)?;
+        let (owned, lineage) = match grant.split_attempt(grant.held()) {
+            Ok(v) => v,
+            Err(e) => {
+                self.gate.finish_child(child)?;
+                return Err(e);
+            }
+        };
+        if let Err(e) = self.gate.activate(child) {
+            self.gate.finish_child(child)?;
+            return Err(e);
+        }
+        let permit = DurableAttempt {
+            identity: self.identity.project_same_instance(),
+            scope: self.context.scope,
+            original,
+            phase,
+            dispatch_sequence: 1,
+            gate: &self.gate,
+            child,
+            lineage,
+            live: &live,
+        };
+        if let Err(e) = permit.validate_current() {
+            self.gate.finish_child(child)?;
+            return Err(e);
+        }
+        let observation = dispatch(&permit, adapter, &self.instance, owned);
+        if grant.release_checked().is_err() {
+            self.gate.unresolved(child);
+            return Err(unavailable());
+        }
+        match observation {
+            Ok(o)
+                if core::ptr::eq(o.identity, permit.identity())
+                    && o.sequence == child.sequence
+                    && o.dispatch_sequence == permit.dispatch_sequence()
+                    && o.phase == phase =>
+            {
+                match o.disposition {
+                    DurableDisposition::Completed(v) => {
+                        if permit.validate_current().is_err() {
+                            drop(v);
+                            if matches!(phase, DurablePhase::Write | DurablePhase::Reserve) {
+                                self.gate.unresolved(child);
+                                return Ok(DurableDisposition::DecidedUnpublished);
+                            }
+                            self.gate.finish_child(child)?;
+                            self.gate.fence();
+                            return Err(unavailable());
+                        }
+                        self.gate.finish_child(child)?;
+                        Ok(DurableDisposition::Completed(v))
+                    }
+                    DurableDisposition::Refused(e) => {
+                        // A diagnostic with unknown effect or new-transaction
+                        // advice cannot be an exact pre-submission refusal.
+                        if e.disposition() != EffectDisposition::NoNewPublication
+                            || e.retry_advice() != samueldb_error::RetryAdvice::Never
+                        {
+                            self.gate.unresolved(child);
+                            return Ok(DurableDisposition::Unresolved);
+                        }
+                        self.gate.finish_child(child)?;
+                        Ok(DurableDisposition::Refused(e))
+                    }
+                    DurableDisposition::Unresolved => {
+                        self.gate.unresolved(child);
+                        Ok(DurableDisposition::Unresolved)
+                    }
+                    DurableDisposition::DecidedUnpublished => {
+                        self.gate.unresolved(child);
+                        Ok(DurableDisposition::DecidedUnpublished)
+                    }
+                }
+            }
+            _ => {
+                self.gate.unresolved(child);
+                Ok(DurableDisposition::Unresolved)
+            }
+        }
+    }
+    pub fn read(
+        &mut self,
+        request: P::ReadRequest,
+        grant: RequestGrant<'a>,
+    ) -> Result<DurableDisposition<P::ReadResult>> {
+        self.run(DurablePhase::Read, None, grant, |p, a, i, g| {
+            a.read(p, i, request, g)
+        })
+    }
+    pub fn write(
+        &mut self,
+        request: P::WriteRequest,
+        original: Option<OriginalOperation<'_>>,
+        grant: RequestGrant<'a>,
+    ) -> Result<DurableDisposition<P::WriteResult>> {
+        self.run(DurablePhase::Write, original, grant, |p, a, i, g| {
+            a.write(p, i, request, g)
+        })
+    }
+    pub fn reserve(
+        &mut self,
+        request: P::ReservationRequest,
+        original: OriginalOperation<'_>,
+        grant: RequestGrant<'a>,
+    ) -> Result<DurableDisposition<P::ReservationResult>> {
+        self.run(
+            DurablePhase::Reserve,
+            Some(original),
+            grant,
+            |p, a, i, g| a.reserve(p, i, request, g),
+        )
+    }
+    pub fn resolve(
+        &mut self,
+        original: OriginalOperation<'_>,
+        grant: RequestGrant<'a>,
+    ) -> Result<DurableDisposition<DurableResolveResult<P::ResolveResult>>> {
+        self.run(
+            DurablePhase::Resolve,
+            Some(original),
+            grant,
+            |p, a, i, g| a.resolve(p, i, g),
+        )
+    }
+    pub fn close(&self) -> Result<DrainObservation> {
+        if self.gate.state() == LifecycleState::Closed {
+            return Ok(DrainObservation::Closed);
+        }
+        if !self.gate.begin_close()? {
+            return Ok(DrainObservation::DrainIncomplete);
+        }
+        let permit = DurableCleanupPermit {
+            identity: self.identity.project_same_instance(),
+            scope: self.context.scope,
+        };
+        let result = (|| {
+            let adapter = self.adapter_cleanup()?;
+            if !self.gate.notified()? {
+                adapter.close_admission(&permit, &self.instance)?;
+                self.gate.set_notified()?;
+            }
+            if self.gate.active_children()? {
+                return Ok(false);
+            }
+            let drained = adapter.retire(&permit, &self.instance)?;
+            if !drained.matches(&permit) {
+                return Ok(false);
+            }
+            self.gate.release_resolved_children()?;
+            let mut port = self
+                .lease
+                .lock()
+                .map_err(|_| unavailable())?
+                .take()
+                .ok_or_else(unavailable)?;
+            let released = match port.release_after_owner_drain() {
+                Ok(l) => l,
+                Err(e) => {
+                    *self.lease.lock().map_err(|_| unavailable())? = Some(port);
+                    return Err(e);
+                }
+            };
+            released.settle()?;
+            Ok(true)
+        })();
+        self.gate.end_close(matches!(result, Ok(true)));
+        match result {
+            Ok(true) => Ok(DrainObservation::Closed),
+            Ok(false) => Ok(DrainObservation::DrainIncomplete),
+            Err(e) => Err(e),
+        }
+    }
+}
+
+#[cfg(all(test, feature = "d1c-id1"))]
+mod durable_tests {
+    use super::*;
+    use crate::{
+        context::DurableScope, database_builder::DurableOpenRequest, database_id::StoreId,
+        version::DurableVersion,
+    };
+    use core::cell::Cell;
+    use samueldb_registry::{
+        D1cConformanceEvidence, Descriptor, LocalScope, Registry, ReviewedD1cStaticRecord, Role,
+    };
+    use samueldb_resource::{Dimension, Estimate, Quantities, ResourceLedger};
+    struct Owner {
+        ready: Cell<bool>,
+        drain: Cell<bool>,
+        reserve_unresolved: Cell<bool>,
+        resolves: Cell<u64>,
+        session_fault: Cell<u8>,
+        commits: Cell<u64>,
+        writer_active: Cell<bool>,
+    }
+    impl<'a> DurableEnginePort<'a> for Owner {
+        type InstanceToken = u64;
+        type RecoveryProof = u64;
+        type ReadRequest = ();
+        type ReadResult = ();
+        type WriteRequest = ();
+        type WriteResult = ();
+        type ReservationRequest = ();
+        type ReservationResult = ();
+        type ResolveResult = ();
+        fn initialize<'p>(
+            &self,
+            p: &'p DurableOpenPermit<'p, 'a>,
+            g: RequestGrant<'a>,
+        ) -> Result<(u64, DurableOpenObservation<'p, 'a, u64>)> {
+            assert!(p.same_ledger(&g));
+            g.release_checked()?;
+            Ok((
+                p.identity().incarnation(),
+                DurableOpenObservation::from_owner(p, 4, 3, p.identity().incarnation()),
+            ))
+        }
+        fn verify_recovered(
+            &self,
+            p: &DurableOpenPermit<'_, '_>,
+            i: &u64,
+            o: &DurableOpenObservation<'_, '_, u64>,
+        ) -> Result<()> {
+            if !self.ready.get() || *i != p.identity().incarnation() || o.allocation() != i {
+                return Err(denied());
+            }
+            Ok(())
+        }
+        fn read<'p>(
+            &self,
+            p: &'p DurableAttempt<'p, 'a>,
+            i: &u64,
+            _: (),
+            g: RequestGrant<'a>,
+        ) -> Result<DurableObservation<'p, 'a, ()>> {
+            p.validate_current()?;
+            assert_eq!(p.identity().incarnation(), *i);
+            assert!(p.same_ledger(&g));
+            g.release_checked()?;
+            Ok(DurableObservation::from_owner(
+                p,
+                DurableDisposition::Completed(()),
+            ))
+        }
+        fn write<'p>(
+            &self,
+            p: &'p DurableAttempt<'p, 'a>,
+            i: &u64,
+            r: (),
+            g: RequestGrant<'a>,
+        ) -> Result<DurableObservation<'p, 'a, ()>> {
+            if self.reserve_unresolved.get() {
+                p.validate_current()?;
+                assert_eq!(p.identity().incarnation(), *i);
+                g.release_checked()?;
+                return Ok(DurableObservation::from_owner(
+                    p,
+                    DurableDisposition::Refused(unavailable()),
+                ));
+            }
+            self.read(p, i, r, g)
+        }
+        fn reserve<'p>(
+            &self,
+            p: &'p DurableAttempt<'p, 'a>,
+            i: &u64,
+            _: (),
+            g: RequestGrant<'a>,
+        ) -> Result<DurableObservation<'p, 'a, ()>> {
+            p.validate_current()?;
+            assert_eq!(p.identity().incarnation(), *i);
+            assert!(p.same_ledger(&g));
+            g.release_checked()?;
+            Ok(DurableObservation::from_owner(
+                p,
+                if self.reserve_unresolved.get() {
+                    DurableDisposition::Unresolved
+                } else {
+                    DurableDisposition::Completed(())
+                },
+            ))
+        }
+        fn resolve<'p>(
+            &self,
+            p: &'p DurableAttempt<'p, 'a>,
+            i: &u64,
+            g: RequestGrant<'a>,
+        ) -> Result<DurableObservation<'p, 'a, DurableResolveResult<()>>> {
+            p.validate_current()?;
+            assert_eq!(p.identity().incarnation(), *i);
+            assert!(p.same_ledger(&g));
+            assert!(p.original().is_some());
+            g.release_checked()?;
+            self.resolves.set(self.resolves.get() + 1);
+            Ok(DurableObservation::from_owner(
+                p,
+                DurableDisposition::Completed(DurableResolveResult::Unknown),
+            ))
+        }
+        fn failed_initialize_drain<'p>(
+            &self,
+            p: &'p DurableCleanupPermit<'p, 'a>,
+        ) -> Result<DurableDrainObservation<'p, 'a>> {
+            Ok(DurableDrainObservation::from_owner(p, self.drain.get()))
+        }
+        fn close_admission(&self, p: &DurableCleanupPermit<'_, '_>, i: &u64) -> Result<()> {
+            assert_eq!(p.identity().incarnation(), *i);
+            Ok(())
+        }
+        fn retire<'p>(
+            &self,
+            p: &'p DurableCleanupPermit<'p, 'a>,
+            i: &u64,
+        ) -> Result<DurableDrainObservation<'p, 'a>> {
+            assert_eq!(p.identity().incarnation(), *i);
+            if self.drain.get() {
+                self.writer_active.set(false);
+            }
+            Ok(DurableDrainObservation::from_owner(p, self.drain.get()))
+        }
+    }
+    struct SessionToken {
+        incarnation: u64,
+        child: u64,
+        dispatch: Cell<u64>,
+        stages: u64,
+    }
+    impl SessionToken {
+        fn new(p: &DurableAttempt<'_, '_>) -> Self {
+            Self {
+                incarnation: p.identity().incarnation(),
+                child: p.sequence(),
+                dispatch: Cell::new(p.dispatch_sequence()),
+                stages: 0,
+            }
+        }
+        fn checked(&self, p: &DurableAttempt<'_, '_>) -> Result<()> {
+            p.validate_current()?;
+            if self.incarnation != p.identity().incarnation()
+                || self.child != p.sequence()
+                || self.dispatch.get() >= p.dispatch_sequence()
+            {
+                return Err(denied());
+            }
+            self.dispatch.set(p.dispatch_sequence());
+            Ok(())
+        }
+        fn cleanup(&self, p: &DurableChildCleanupPermit<'_, '_>) -> Result<()> {
+            p.validate_cleanup()?;
+            if self.incarnation != p.identity().incarnation() || self.child != p.sequence() {
+                return Err(denied());
+            }
+            Ok(())
+        }
+    }
+    impl<'a> DurableSessionPort<'a> for Owner {
+        type ReadToken = SessionToken;
+        type WriteToken = SessionToken;
+        type StageResult = u64;
+        type CommitResult = (u64, u64);
+        type AbortResult = u64;
+        fn begin_read_session<'p>(
+            &self,
+            p: &'p DurableAttempt<'p, 'a>,
+            i: &u64,
+            _: ReadMode,
+            g: RequestGrant<'a>,
+        ) -> Result<DurableObservation<'p, 'a, SessionToken>> {
+            p.validate_current()?;
+            assert_eq!(p.phase(), DurablePhase::BeginRead);
+            assert_eq!(*i, p.identity().incarnation());
+            assert!(p.same_ledger(&g));
+            g.release_checked()?;
+            Ok(DurableObservation::from_owner(
+                p,
+                DurableDisposition::Completed(SessionToken::new(p)),
+            ))
+        }
+        fn read_session<'p>(
+            &self,
+            p: &'p DurableAttempt<'p, 'a>,
+            _: &u64,
+            t: &SessionToken,
+            _: (),
+            g: RequestGrant<'a>,
+        ) -> Result<DurableObservation<'p, 'a, ()>> {
+            t.checked(p)?;
+            assert_eq!(p.phase(), DurablePhase::Read);
+            assert!(p.same_ledger(&g));
+            g.release_checked()?;
+            let mut o = DurableObservation::from_owner(p, DurableDisposition::Completed(()));
+            if self.session_fault.get() == 1 {
+                o.dispatch_sequence -= 1;
+            }
+            Ok(o)
+        }
+        fn end_read_session<'p>(
+            &self,
+            p: &'p DurableChildCleanupPermit<'p, 'a>,
+            _: &u64,
+            t: SessionToken,
+        ) -> Result<DurableChildDrainObservation<'p, 'a>> {
+            t.cleanup(p)?;
+            Ok(DurableChildDrainObservation::from_owner(
+                p,
+                self.drain.get(),
+            ))
+        }
+        fn begin_write_session<'p>(
+            &self,
+            p: &'p DurableAttempt<'p, 'a>,
+            i: &u64,
+            g: RequestGrant<'a>,
+        ) -> Result<DurableObservation<'p, 'a, SessionToken>> {
+            p.validate_current()?;
+            assert_eq!(p.phase(), DurablePhase::BeginWrite);
+            assert!(p.original().is_some());
+            assert_eq!(*i, p.identity().incarnation());
+            assert!(p.same_ledger(&g));
+            g.release_checked()?;
+            if self.writer_active.replace(true) {
+                return Ok(DurableObservation::from_owner(
+                    p,
+                    DurableDisposition::Refused(G1vError::refusal(
+                        ErrorCode::Busy,
+                        OperationPhase::Admission,
+                    )),
+                ));
+            }
+            Ok(DurableObservation::from_owner(
+                p,
+                DurableDisposition::Completed(SessionToken::new(p)),
+            ))
+        }
+        fn stage_session<'p>(
+            &self,
+            p: &'p DurableAttempt<'p, 'a>,
+            _: &u64,
+            t: &mut SessionToken,
+            _: (),
+            g: RequestGrant<'a>,
+        ) -> Result<DurableObservation<'p, 'a, u64>> {
+            t.checked(p)?;
+            assert_eq!(p.phase(), DurablePhase::Stage);
+            assert!(p.original().is_some());
+            assert!(p.same_ledger(&g));
+            g.release_checked()?;
+            t.stages += 1;
+            Ok(DurableObservation::from_owner(
+                p,
+                if self.session_fault.get() == 2 {
+                    DurableDisposition::Unresolved
+                } else {
+                    DurableDisposition::Completed(t.stages)
+                },
+            ))
+        }
+        fn commit_session<'p>(
+            &self,
+            p: &'p DurableAttempt<'p, 'a>,
+            _: &u64,
+            t: SessionToken,
+            g: RequestGrant<'a>,
+        ) -> Result<DurableObservation<'p, 'a, (u64, u64)>> {
+            t.checked(p)?;
+            assert_eq!(p.phase(), DurablePhase::Commit);
+            assert!(p.original().is_some());
+            assert!(p.same_ledger(&g));
+            g.release_checked()?;
+            self.commits.set(self.commits.get() + 1);
+            if self.session_fault.get() != 3 {
+                self.writer_active.set(false);
+            }
+            Ok(DurableObservation::from_owner(
+                p,
+                if self.session_fault.get() == 3 {
+                    DurableDisposition::DecidedUnpublished
+                } else {
+                    DurableDisposition::Completed((t.child, t.stages))
+                },
+            ))
+        }
+        fn abort_session<'p>(
+            &self,
+            p: &'p DurableChildCleanupPermit<'p, 'a>,
+            _: &u64,
+            t: SessionToken,
+        ) -> Result<DurableAbortObservation<'p, 'a, u64>> {
+            t.cleanup(p)?;
+            assert!(p.original().is_some());
+            if self.drain.get() {
+                self.writer_active.set(false);
+            }
+            Ok(DurableAbortObservation::from_owner(
+                p,
+                self.drain.get(),
+                DurableDisposition::Completed(t.child),
+            ))
+        }
+    }
+    fn budget(n: u64) -> Quantities {
+        Quantities::ZERO
+            .with(Dimension::MemoryBytes, n)
+            .with(Dimension::RetainedBytes, n)
+            .with(Dimension::WorkUnits, n)
+            .with(Dimension::InputBytes, n)
+    }
+    fn grant(l: &ResourceLedger) -> RequestGrant<'_> {
+        l.admit(Estimate::known(budget(10000))).unwrap()
+    }
+    #[test]
+    fn pending_mode3_open_original_resolve_and_counted_cleanup() {
+        let ledger = ResourceLedger::new(budget(1_000_000));
+        let mut registry = Registry::new(grant(&ledger), 4).unwrap();
+        let mut authority = registry.bootstrap().unwrap();
+        let owner = Owner {
+            ready: Cell::new(false),
+            drain: Cell::new(true),
+            reserve_unresolved: Cell::new(true),
+            resolves: Cell::new(0),
+            session_fault: Cell::new(0),
+            commits: Cell::new(0),
+            writer_active: Cell::new(false),
+        };
+        let d = Descriptor::local_d1c_id1([2; 32], [3; 32], [4; 32]);
+        let local = LocalScope::from_reviewed_label([1; 16]);
+        let facts = D1cConformanceEvidence {
+            provider_qualification: [4; 32],
+            exact_identity: true,
+            fenced_writer: true,
+            recovery: true,
+            durable_barrier: true,
+            exact_cleanup: true,
+        };
+        let record = ReviewedD1cStaticRecord::new(&owner, d, local, facts);
+        let approved = authority
+            .prepare_d1c_static(&owner, d, local, record)
+            .unwrap();
+        let binding = authority.bind_approved_static(approved, 0).unwrap();
+        let store = StoreId::new([8; 16]).unwrap();
+        let scope = DurableScope::new([1; 16], [2; 16], 1).unwrap();
+        let request = DurableOpenRequest {
+            descriptor: d,
+            expected_store: store,
+            scope,
+            local_scope: local,
+            version: DurableVersion::mode3(),
+            ceiling: budget(10000),
+            child_capacity: 2,
+        };
+        let mut g = grant(&ledger);
+        assert!(DurableOpenContext::validate(
+            authority.view().unwrap(),
+            DurableOpenRequest {
+                version: DurableVersion {
+                    mode: 2,
+                    ..request.version
+                },
+                ..request
+            },
+            &mut g
+        )
+        .is_err());
+        let ctx = DurableOpenContext::validate(authority.view().unwrap(), request, &mut g).unwrap();
+        let p = binding
+            .acquire(
+                ctx.view(),
+                ctx.offer(),
+                Role::LocalDurableEnginePort,
+                local,
+                grant(&ledger),
+            )
+            .unwrap();
+        assert!(open_durable(ctx, p, g).is_err());
+        assert_eq!(authority.usage().unwrap().pending, 0);
+        owner.ready.set(true);
+        let mut g = grant(&ledger);
+        let ctx = DurableOpenContext::validate(authority.view().unwrap(), request, &mut g).unwrap();
+        let p = binding
+            .acquire(
+                ctx.view(),
+                ctx.offer(),
+                Role::LocalDurableEnginePort,
+                local,
+                grant(&ledger),
+            )
+            .unwrap();
+        let mut db = open_durable(ctx, p, g).unwrap();
+        assert_eq!(db.opening_descriptor().frontier, Some(4));
+        let original =
+            OriginalOperation::new(store, scope, 1, "d1c.create", b"exact", [3; 32]).unwrap();
+        let old = db.identity().incarnation();
+        assert!(matches!(
+            db.reserve((), original, grant(&ledger)).unwrap(),
+            DurableDisposition::Unresolved
+        ));
+        assert!(db.write((), Some(original), grant(&ledger)).is_err());
+        owner.drain.set(false);
+        assert_eq!(db.close().unwrap(), DrainObservation::DrainIncomplete);
+        assert_eq!(authority.usage().unwrap().adopted, 1);
+        assert!(!db.opening_descriptor().capabilities.effective());
+        owner.drain.set(true);
+        assert_eq!(db.close().unwrap(), DrainObservation::Closed);
+        assert_eq!(db.close().unwrap(), DrainObservation::Closed);
+        assert_eq!(authority.usage().unwrap().adopted, 0);
+        let mut g = grant(&ledger);
+        let ctx = DurableOpenContext::validate(authority.view().unwrap(), request, &mut g).unwrap();
+        let p = binding
+            .acquire(
+                ctx.view(),
+                ctx.offer(),
+                Role::LocalDurableEnginePort,
+                local,
+                grant(&ledger),
+            )
+            .unwrap();
+        let mut db = open_durable(ctx, p, g).unwrap();
+        assert_ne!(db.identity().incarnation(), old);
+        let foreign = OriginalOperation::new(
+            StoreId::new([7; 16]).unwrap(),
+            scope,
+            1,
+            "d1c.create",
+            b"exact",
+            [3; 32],
+        )
+        .unwrap();
+        assert!(db.resolve(foreign, grant(&ledger)).is_err());
+        assert_eq!(owner.resolves.get(), 0);
+        assert!(matches!(
+            db.resolve(original, grant(&ledger)).unwrap(),
+            DurableDisposition::Completed(DurableResolveResult::Unknown)
+        ));
+        assert_eq!(owner.resolves.get(), 1);
+        assert!(matches!(
+            db.write((), Some(original), grant(&ledger)).unwrap(),
+            DurableDisposition::Unresolved
+        ));
+        assert!(db.read((), grant(&ledger)).is_err());
+        assert_eq!(db.close().unwrap(), DrainObservation::Closed);
+    }
+    #[test]
+    fn actual_consuming_durable_sessions_and_exact_original_debt() {
+        let foreign_ledger = ResourceLedger::new(budget(10000));
+        let ledger = ResourceLedger::new(budget(1_000_000));
+        let mut registry = Registry::new(grant(&ledger), 4).unwrap();
+        let mut authority = registry.bootstrap().unwrap();
+        let owner = Owner {
+            ready: Cell::new(true),
+            drain: Cell::new(true),
+            reserve_unresolved: Cell::new(false),
+            resolves: Cell::new(0),
+            session_fault: Cell::new(0),
+            commits: Cell::new(0),
+            writer_active: Cell::new(false),
+        };
+        let d = Descriptor::local_d1c_id1([2; 32], [3; 32], [4; 32]);
+        let local = LocalScope::from_reviewed_label([1; 16]);
+        let facts = D1cConformanceEvidence {
+            provider_qualification: [4; 32],
+            exact_identity: true,
+            fenced_writer: true,
+            recovery: true,
+            durable_barrier: true,
+            exact_cleanup: true,
+        };
+        let record = ReviewedD1cStaticRecord::new(&owner, d, local, facts);
+        let approved = authority
+            .prepare_d1c_static(&owner, d, local, record)
+            .unwrap();
+        let binding = authority.bind_approved_static(approved, 0).unwrap();
+        let store = StoreId::new([8; 16]).unwrap();
+        let scope = DurableScope::new([1; 16], [2; 16], 1).unwrap();
+        let request = DurableOpenRequest {
+            descriptor: d,
+            expected_store: store,
+            scope,
+            local_scope: local,
+            version: DurableVersion::mode3(),
+            ceiling: budget(10000),
+            child_capacity: 2,
+        };
+        let original =
+            OriginalOperation::new(store, scope, 1, "d1c.write", b"exact", [3; 32]).unwrap();
+        let open = || {
+            let mut g = grant(&ledger);
+            let ctx =
+                DurableOpenContext::validate(authority.view().unwrap(), request, &mut g).unwrap();
+            let p = binding
+                .acquire(
+                    ctx.view(),
+                    ctx.offer(),
+                    Role::LocalDurableEnginePort,
+                    local,
+                    grant(&ledger),
+                )
+                .unwrap();
+            open_durable(ctx, p, g).unwrap()
+        };
+        let db = open();
+        // Same original read token, distinct monotonic dispatch and positive end.
+        let DurableDisposition::Completed(mut r) =
+            db.begin_read(ReadMode::Snapshot, grant(&ledger)).unwrap()
+        else {
+            panic!("begin read")
+        };
+        assert!(r.read((), grant(&foreign_ledger)).is_err());
+        assert_eq!(foreign_ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        assert!(matches!(
+            r.read((), grant(&ledger)).unwrap(),
+            DurableDisposition::Completed(())
+        ));
+        assert!(matches!(
+            r.read((), grant(&ledger)).unwrap(),
+            DurableDisposition::Completed(())
+        ));
+        r.end().unwrap();
+        let foreign = OriginalOperation::new(
+            StoreId::new([9; 16]).unwrap(),
+            scope,
+            1,
+            "d1c.write",
+            b"exact",
+            [3; 32],
+        )
+        .unwrap();
+        assert!(db.begin_write(foreign, grant(&ledger)).is_err());
+        let stale_scope = DurableScope::new([1; 16], [2; 16], 2).unwrap();
+        let stale =
+            OriginalOperation::new(store, stale_scope, 1, "d1c.write", b"exact", [3; 32]).unwrap();
+        assert!(db.begin_write(stale, grant(&ledger)).is_err());
+
+        let DurableDisposition::Completed(mut w) =
+            db.begin_write(original, grant(&ledger)).unwrap()
+        else {
+            panic!("begin writer")
+        };
+        assert!(matches!(
+            w.stage((), grant(&ledger)).unwrap(),
+            DurableStageDisposition::Staged(1)
+        ));
+        assert!(matches!(
+            w.stage((), grant(&ledger)).unwrap(),
+            DurableStageDisposition::Staged(2)
+        ));
+        assert!(
+            matches!(db.begin_write(original,grant(&ledger)).unwrap(),DurableDisposition::Refused(e) if e.code()==ErrorCode::Busy)
+        );
+        let DurableDisposition::Completed(mut overlapping) =
+            db.begin_read(ReadMode::Snapshot, grant(&ledger)).unwrap()
+        else {
+            panic!()
+        };
+        assert!(matches!(
+            overlapping.read((), grant(&ledger)).unwrap(),
+            DurableDisposition::Completed(())
+        ));
+        assert_eq!(owner.commits.get(), 0);
+        assert!(matches!(
+            w.commit(grant(&ledger)).unwrap(),
+            DurableDisposition::Completed((_, 2))
+        ));
+        assert!(w.commit(grant(&ledger)).is_err());
+        assert!(w.stage((), grant(&ledger)).is_err());
+        drop(w);
+        assert!(matches!(
+            overlapping.read((), grant(&ledger)).unwrap(),
+            DurableDisposition::Completed(())
+        ));
+        overlapping.end().unwrap();
+        assert_eq!(owner.commits.get(), 1);
+        let DurableDisposition::Completed(mut w) =
+            db.begin_write(original, grant(&ledger)).unwrap()
+        else {
+            panic!("begin writer")
+        };
+        assert!(matches!(
+            w.abort().unwrap(),
+            DurableDisposition::Completed(_)
+        ));
+        assert!(w.abort().is_err());
+        drop(w);
+        assert_eq!(db.close().unwrap(), DrainObservation::Closed);
+        assert_eq!(authority.usage().unwrap().adopted, 0);
+
+        // Two simultaneous reads: test-only token swap simulates wrong owner
+        // token; real caller cannot access token. Refuse and retain exact debt.
+        let db = open();
+        let DurableDisposition::Completed(mut r1) =
+            db.begin_read(ReadMode::Snapshot, grant(&ledger)).unwrap()
+        else {
+            panic!()
+        };
+        let DurableDisposition::Completed(mut r2) =
+            db.begin_read(ReadMode::Snapshot, grant(&ledger)).unwrap()
+        else {
+            panic!()
+        };
+        assert!(db.begin_read(ReadMode::Snapshot, grant(&ledger)).is_err());
+
+        let p1 = db.child_cleanup(r1.child, None);
+        let p2 = db.child_cleanup(r2.child, None);
+        let drain = DurableChildDrainObservation::from_owner(&p1, true);
+        assert!(!drain.matches(&p2));
+        core::mem::swap(&mut r1.token, &mut r2.token);
+        assert!(matches!(
+            r1.read((), grant(&ledger)).unwrap(),
+            DurableDisposition::Unresolved
+        ));
+        assert!(r2.read((), grant(&ledger)).is_err());
+        drop(r1);
+        drop(r2);
+        owner.drain.set(false);
+        assert_eq!(db.close().unwrap(), DrainObservation::DrainIncomplete);
+        assert_eq!(authority.usage().unwrap().adopted, 1);
+        owner.drain.set(true);
+        assert_eq!(db.close().unwrap(), DrainObservation::Closed);
+
+        // Stale/replayed dispatch observation cannot publish even with same child.
+        let mut db = open();
+        let DurableDisposition::Completed(mut r) =
+            db.begin_read(ReadMode::Snapshot, grant(&ledger)).unwrap()
+        else {
+            panic!()
+        };
+        owner.session_fault.set(1);
+        assert!(matches!(
+            r.read((), grant(&ledger)).unwrap(),
+            DurableDisposition::Unresolved
+        ));
+        drop(r);
+        owner.session_fault.set(0);
+        assert!(db.read((), grant(&ledger)).is_err());
+        assert_eq!(db.close().unwrap(), DrainObservation::Closed);
+
+        // Unknown stage followed by cleanup cannot expose terminal success.
+        let db = open();
+        let DurableDisposition::Completed(mut w) =
+            db.begin_write(original, grant(&ledger)).unwrap()
+        else {
+            panic!()
+        };
+        owner.session_fault.set(2);
+        assert!(matches!(
+            w.stage((), grant(&ledger)).unwrap(),
+            DurableStageDisposition::Unresolved
+        ));
+        assert!(w.commit(grant(&ledger)).is_err());
+        assert!(matches!(
+            w.abort().unwrap(),
+            DurableDisposition::DecidedUnpublished
+        ));
+        drop(w);
+        owner.session_fault.set(0);
+        assert_eq!(owner.commits.get(), 1);
+        owner.drain.set(false);
+        assert_eq!(db.close().unwrap(), DrainObservation::DrainIncomplete);
+        owner.drain.set(true);
+        assert_eq!(db.close().unwrap(), DrainObservation::Closed);
+        let mut db = open();
+        assert!(matches!(
+            db.resolve(original, grant(&ledger)).unwrap(),
+            DurableDisposition::Completed(DurableResolveResult::Unknown)
+        ));
+        let DurableDisposition::Completed(mut w) =
+            db.begin_write(original, grant(&ledger)).unwrap()
+        else {
+            panic!()
+        };
+        owner.drain.set(false);
+        assert!(matches!(w.abort().unwrap(), DurableDisposition::Unresolved));
+        drop(w);
+        assert_eq!(db.close().unwrap(), DrainObservation::DrainIncomplete);
+        owner.drain.set(true);
+        assert_eq!(db.close().unwrap(), DrainObservation::Closed);
+        assert_eq!(authority.usage().unwrap().adopted, 0);
+        // Actual close admission can run while the exact child is live, and
+        // waits for its independently verified cleanup rather than removing it.
+        let db = open();
+        let DurableDisposition::Completed(mut r) =
+            db.begin_read(ReadMode::Snapshot, grant(&ledger)).unwrap()
+        else {
+            panic!()
+        };
+        assert_eq!(db.close().unwrap(), DrainObservation::DrainIncomplete);
+        assert!(r.read((), grant(&ledger)).is_err());
+        assert!(db.begin_read(ReadMode::Snapshot, grant(&ledger)).is_err());
+        r.end().unwrap();
+        assert_eq!(db.close().unwrap(), DrainObservation::Closed);
+        let db = open();
+        let DurableDisposition::Completed(mut w) =
+            db.begin_write(original, grant(&ledger)).unwrap()
+        else {
+            panic!()
+        };
+        assert_eq!(db.close().unwrap(), DrainObservation::DrainIncomplete);
+        assert!(w.commit(grant(&ledger)).is_err());
+        assert!(matches!(
+            w.abort().unwrap(),
+            DurableDisposition::DecidedUnpublished
+        ));
+        drop(w);
+        assert_eq!(db.close().unwrap(), DrainObservation::Closed);
+        let db = open();
+        let DurableDisposition::Completed(mut w) =
+            db.begin_write(original, grant(&ledger)).unwrap()
+        else {
+            panic!()
+        };
+        owner.session_fault.set(3);
+        assert!(matches!(
+            w.commit(grant(&ledger)).unwrap(),
+            DurableDisposition::DecidedUnpublished
+        ));
+        assert!(w.commit(grant(&ledger)).is_err());
+        drop(w);
+        owner.session_fault.set(0);
+        assert_eq!(db.close().unwrap(), DrainObservation::Closed);
+        assert_eq!(authority.usage().unwrap().adopted, 0);
+    }
+}
+
+/// Exact original child cleanup. A root-close permit or another child cannot
+/// be substituted. No new effect or operation admission follows.
+#[cfg(feature = "d1c-id1")]
+pub struct DurableChildCleanupPermit<'p, 'a> {
+    identity: DurableIdentity<'p, 'a>,
+    scope: crate::context::DurableScope,
+    original: Option<OriginalOperation<'p>>,
+    gate: &'p Gate<'a>,
+    child: ChildId,
+}
+#[cfg(feature = "d1c-id1")]
+impl<'p, 'a> DurableChildCleanupPermit<'p, 'a> {
+    pub const fn identity(&self) -> &DurableIdentity<'p, 'a> {
+        &self.identity
+    }
+    pub const fn scope(&self) -> crate::context::DurableScope {
+        self.scope
+    }
+    pub const fn original(&self) -> Option<OriginalOperation<'p>> {
+        self.original
+    }
+    pub const fn sequence(&self) -> u64 {
+        self.child.sequence
+    }
+    pub fn validate_cleanup(&self) -> Result<()> {
+        self.gate.validate_cleanup(self.child)
+    }
+}
+
+/// Exact positive original child drain; cannot attest a different child or
+/// upgrade drain into a durable receipt.
+#[cfg(feature = "d1c-id1")]
+pub struct DurableChildDrainObservation<'p, 'a> {
+    permit: &'p DurableChildCleanupPermit<'p, 'a>,
+    complete: bool,
+}
+#[cfg(feature = "d1c-id1")]
+impl<'p, 'a> DurableChildDrainObservation<'p, 'a> {
+    pub fn from_owner(permit: &'p DurableChildCleanupPermit<'p, 'a>, complete: bool) -> Self {
+        Self { permit, complete }
+    }
+    fn matches(&self, p: &DurableChildCleanupPermit<'_, 'a>) -> bool {
+        core::ptr::eq(self.permit, p) && self.permit.child == p.child && self.complete
+    }
+}
+
+/// Owner's original durable abort observation, independently paired with
+/// actual child drain. No terminal result can be derived from drain alone.
+#[cfg(feature = "d1c-id1")]
+pub struct DurableAbortObservation<'p, 'a, T> {
+    drain: DurableChildDrainObservation<'p, 'a>,
+    disposition: DurableDisposition<T>,
+}
+#[cfg(feature = "d1c-id1")]
+impl<'p, 'a, T> DurableAbortObservation<'p, 'a, T> {
+    pub fn from_owner(
+        permit: &'p DurableChildCleanupPermit<'p, 'a>,
+        complete: bool,
+        disposition: DurableDisposition<T>,
+    ) -> Self {
+        Self {
+            drain: DurableChildDrainObservation::from_owner(permit, complete),
+            disposition,
+        }
+    }
+}
+
+/// Consuming session extension of the existing static D1C owner contract.
+/// Existing one-call operations remain owner-qualified one-call semantics;
+/// stage here is not a second commit path. Each operation must check the
+/// exact parent token, current permit and its fresh dispatch before effects.
+#[cfg(feature = "d1c-id1")]
+pub trait DurableSessionPort<'a>: DurableEnginePort<'a> {
+    type ReadToken;
+    type WriteToken;
+    type StageResult;
+    type CommitResult;
+    type AbortResult;
+    fn begin_read_session<'p>(
+        &self,
+        p: &'p DurableAttempt<'p, 'a>,
+        i: &Self::InstanceToken,
+        mode: ReadMode,
+        g: RequestGrant<'a>,
+    ) -> Result<DurableObservation<'p, 'a, Self::ReadToken>>;
+    fn read_session<'p>(
+        &self,
+        p: &'p DurableAttempt<'p, 'a>,
+        i: &Self::InstanceToken,
+        token: &Self::ReadToken,
+        request: Self::ReadRequest,
+        g: RequestGrant<'a>,
+    ) -> Result<DurableObservation<'p, 'a, Self::ReadResult>>;
+    fn end_read_session<'p>(
+        &self,
+        p: &'p DurableChildCleanupPermit<'p, 'a>,
+        i: &Self::InstanceToken,
+        token: Self::ReadToken,
+    ) -> Result<DurableChildDrainObservation<'p, 'a>>;
+    fn begin_write_session<'p>(
+        &self,
+        p: &'p DurableAttempt<'p, 'a>,
+        i: &Self::InstanceToken,
+        g: RequestGrant<'a>,
+    ) -> Result<DurableObservation<'p, 'a, Self::WriteToken>>;
+    fn stage_session<'p>(
+        &self,
+        p: &'p DurableAttempt<'p, 'a>,
+        i: &Self::InstanceToken,
+        token: &mut Self::WriteToken,
+        request: Self::WriteRequest,
+        g: RequestGrant<'a>,
+    ) -> Result<DurableObservation<'p, 'a, Self::StageResult>>;
+    /// Consumed original token: Completed/Refused must attest complete
+    /// original child cleanup. The owner retains any unresolved obligations.
+    fn commit_session<'p>(
+        &self,
+        p: &'p DurableAttempt<'p, 'a>,
+        i: &Self::InstanceToken,
+        token: Self::WriteToken,
+        g: RequestGrant<'a>,
+    ) -> Result<DurableObservation<'p, 'a, Self::CommitResult>>;
+    fn abort_session<'p>(
+        &self,
+        p: &'p DurableChildCleanupPermit<'p, 'a>,
+        i: &Self::InstanceToken,
+        token: Self::WriteToken,
+    ) -> Result<DurableAbortObservation<'p, 'a, Self::AbortResult>>;
+}
+
+#[cfg(feature = "d1c-id1")]
+pub enum DurableStageDisposition<T> {
+    Staged(T),
+    Refused(G1vError),
+    Unresolved,
+}
+
+/// Core owns the exact counted parent and never exposes the raw read token.
+/// Dropping without a verified end marks debt, not automatic success.
+/// ```compile_fail
+/// fn duplicate<'d,'h,'a,P:samueldb_core::DurableSessionPort<'a>>(t:&samueldb_core::DurableReadTxn<'d,'h,'a,P>) { let _ = t.token; }
+/// ```
+#[cfg(feature = "d1c-id1")]
+#[must_use]
+pub struct DurableReadTxn<'d, 'h, 'a, P: DurableSessionPort<'a>> {
+    db: &'d DurableDatabase<'h, 'a, P>,
+    child: ChildId,
+    dispatch_sequence: u64,
+    token: Option<P::ReadToken>,
+}
+/// Core-owned unique writer wrapper. Stage cannot return a terminal receipt.
+/// ```compile_fail
+/// fn duplicate<'d,'h,'a,P:samueldb_core::DurableSessionPort<'a>>(t:&samueldb_core::DurableWriteTxn<'d,'h,'a,P>) { let _ = t.token; }
+/// ```
+#[cfg(feature = "d1c-id1")]
+#[must_use]
+pub struct DurableWriteTxn<'d, 'h, 'a, P: DurableSessionPort<'a>> {
+    db: &'d DurableDatabase<'h, 'a, P>,
+    child: ChildId,
+    original: OriginalOperation<'d>,
+    dispatch_sequence: u64,
+    token: Option<P::WriteToken>,
+}
+
+#[cfg(feature = "d1c-id1")]
+impl<'h, 'a, P: DurableSessionPort<'a>> DurableDatabase<'h, 'a, P> {
+    fn validate_session_grant(
+        &self,
+        original: Option<OriginalOperation<'_>>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.gate.ready()?;
+        if !self.same_ledger(grant)? || !grant.held().fits(self.context.ceiling) {
+            return Err(denied());
+        }
+        if let Some(o) = original {
+            if o.store_id() != self.identity.store_id() || o.scope() != self.context.scope {
+                return Err(denied());
+            }
+            let work = u64::try_from(o.kind().len())
+                .map_err(|_| denied())?
+                .checked_add(u64::try_from(o.key().len()).map_err(|_| denied())?)
+                .ok_or_else(denied)?;
+            grant.check_input_bytes(work)?;
+            grant.consume_work(work)?;
+        }
+        self.adapter_live()?;
+        Ok(())
+    }
+    fn new_session(&self, grant: &mut RequestGrant<'a>) -> Result<ChildId> {
+        let child = self.gate.reserve_child(grant)?;
+        if let Err(e) = self.gate.activate(child) {
+            self.gate.finish_child(child)?;
+            return Err(e);
+        }
+        Ok(child)
+    }
+    fn child_cleanup<'d>(
+        &'d self,
+        child: ChildId,
+        original: Option<OriginalOperation<'d>>,
+    ) -> DurableChildCleanupPermit<'d, 'a> {
+        DurableChildCleanupPermit {
+            identity: self.identity.project_same_instance(),
+            scope: self.context.scope,
+            original,
+            gate: &self.gate,
+            child,
+        }
+    }
+    fn session_dispatch<T>(
+        &self,
+        child: ChildId,
+        sequence: u64,
+        phase: DurablePhase,
+        original: Option<OriginalOperation<'_>>,
+        grant: RequestGrant<'a>,
+        dispatch: impl for<'p> FnOnce(
+            &'p DurableAttempt<'p, 'a>,
+            &P,
+            &P::InstanceToken,
+            RequestGrant<'a>,
+        ) -> Result<DurableObservation<'p, 'a, T>>,
+    ) -> Result<DurableDisposition<T>> {
+        // All predispatch refusals leave child/token intact. The caller decides
+        // whether it owns a still-unopened begin or an existing live session.
+        self.gate.validate_operation(child)?;
+        let adapter = self.adapter_live()?;
+        let mut grant = grant;
+        let (owned, lineage) = grant.split_attempt(grant.held())?;
+        grant.release_checked()?;
+        let live = || self.adapter_live().map(|_| ());
+        let permit = DurableAttempt {
+            identity: self.identity.project_same_instance(),
+            scope: self.context.scope,
+            original,
+            phase,
+            dispatch_sequence: sequence,
+            gate: &self.gate,
+            child,
+            lineage,
+            live: &live,
+        };
+        permit.validate_current()?;
+        let result = dispatch(&permit, adapter, &self.instance, owned);
+        match result {
+            Ok(o)
+                if core::ptr::eq(o.identity, permit.identity())
+                    && o.sequence == child.sequence
+                    && o.dispatch_sequence == sequence
+                    && o.phase == phase =>
+            {
+                match o.disposition {
+                    DurableDisposition::Completed(v) => {
+                        if permit.validate_current().is_err() {
+                            drop(v);
+                            self.gate.unresolved(child);
+                            return Ok(if phase == DurablePhase::Commit {
+                                DurableDisposition::DecidedUnpublished
+                            } else {
+                                DurableDisposition::Unresolved
+                            });
+                        }
+                        Ok(DurableDisposition::Completed(v))
+                    }
+                    DurableDisposition::Refused(e)
+                        if e.disposition() == EffectDisposition::NoNewPublication
+                            && e.retry_advice() == samueldb_error::RetryAdvice::Never
+                            && permit.validate_current().is_ok() =>
+                    {
+                        Ok(DurableDisposition::Refused(e))
+                    }
+                    DurableDisposition::DecidedUnpublished => {
+                        self.gate.unresolved(child);
+                        Ok(if phase == DurablePhase::Commit {
+                            DurableDisposition::DecidedUnpublished
+                        } else {
+                            DurableDisposition::Unresolved
+                        })
+                    }
+                    _ => {
+                        self.gate.unresolved(child);
+                        Ok(DurableDisposition::Unresolved)
+                    }
+                }
+            }
+            _ => {
+                self.gate.unresolved(child);
+                Ok(DurableDisposition::Unresolved)
+            }
+        }
+    }
+    pub fn begin_read(
+        &self,
+        mode: ReadMode,
+        mut grant: RequestGrant<'a>,
+    ) -> Result<DurableDisposition<DurableReadTxn<'_, 'h, 'a, P>>> {
+        self.validate_session_grant(None, &mut grant)?;
+        let child = self.new_session(&mut grant)?;
+        match self.session_dispatch(
+            child,
+            1,
+            DurablePhase::BeginRead,
+            None,
+            grant,
+            |p, a, i, g| a.begin_read_session(p, i, mode, g),
+        ) {
+            Ok(DurableDisposition::Completed(token)) => {
+                Ok(DurableDisposition::Completed(DurableReadTxn {
+                    db: self,
+                    child,
+                    dispatch_sequence: 1,
+                    token: Some(token),
+                }))
+            }
+            Ok(DurableDisposition::Refused(e)) => {
+                self.gate.finish_child(child)?;
+                Ok(DurableDisposition::Refused(e))
+            }
+            Ok(DurableDisposition::Unresolved | DurableDisposition::DecidedUnpublished) => {
+                Ok(DurableDisposition::Unresolved)
+            }
+            Err(e) => {
+                self.gate.finish_child(child)?;
+                Err(e)
+            }
+        }
+    }
+    pub fn begin_write<'d>(
+        &'d self,
+        original: OriginalOperation<'d>,
+        mut grant: RequestGrant<'a>,
+    ) -> Result<DurableDisposition<DurableWriteTxn<'d, 'h, 'a, P>>> {
+        self.validate_session_grant(Some(original), &mut grant)?;
+        let child = self.new_session(&mut grant)?;
+        match self.session_dispatch(
+            child,
+            1,
+            DurablePhase::BeginWrite,
+            Some(original),
+            grant,
+            |p, a, i, g| a.begin_write_session(p, i, g),
+        ) {
+            Ok(DurableDisposition::Completed(token)) => {
+                Ok(DurableDisposition::Completed(DurableWriteTxn {
+                    db: self,
+                    child,
+                    original,
+                    dispatch_sequence: 1,
+                    token: Some(token),
+                }))
+            }
+            Ok(DurableDisposition::Refused(e)) => {
+                self.gate.finish_child(child)?;
+                Ok(DurableDisposition::Refused(e))
+            }
+            Ok(DurableDisposition::Unresolved | DurableDisposition::DecidedUnpublished) => {
+                Ok(DurableDisposition::Unresolved)
+            }
+            Err(e) => {
+                self.gate.finish_child(child)?;
+                Err(e)
+            }
+        }
+    }
+}
+
+#[cfg(feature = "d1c-id1")]
+impl<'a, P: DurableSessionPort<'a>> DurableReadTxn<'_, '_, 'a, P> {
+    pub fn read(
+        &mut self,
+        request: P::ReadRequest,
+        mut grant: RequestGrant<'a>,
+    ) -> Result<DurableDisposition<P::ReadResult>> {
+        let token = self.token.as_ref().ok_or_else(denied)?;
+        self.db.validate_session_grant(None, &mut grant)?;
+        let next = self.dispatch_sequence.checked_add(1).ok_or_else(denied)?;
+        self.dispatch_sequence = next;
+        self.db.session_dispatch(
+            self.child,
+            next,
+            DurablePhase::Read,
+            None,
+            grant,
+            |p, a, i, g| a.read_session(p, i, token, request, g),
+        )
+    }
+    pub fn end(mut self) -> Result<()> {
+        let token = self.token.take().ok_or_else(denied)?;
+        let p = self.db.child_cleanup(self.child, None);
+        let result = (|| {
+            p.validate_cleanup()?;
+            let a = self.db.adapter_cleanup()?;
+            let result = a.end_read_session(&p, &self.db.instance, token)?;
+            if !result.matches(&p) {
+                return Err(unavailable());
+            }
+            self.db.gate.finish_child(self.child)
+        })();
+        if result.is_err() {
+            self.db.gate.unresolved(self.child);
+        }
+        result
+    }
+}
+#[cfg(feature = "d1c-id1")]
+impl<'a, P: DurableSessionPort<'a>> Drop for DurableReadTxn<'_, '_, 'a, P> {
+    fn drop(&mut self) {
+        if self.token.is_some() {
+            self.db.gate.unresolved(self.child);
+        }
+    }
+}
+
+#[cfg(feature = "d1c-id1")]
+impl<'a, P: DurableSessionPort<'a>> DurableWriteTxn<'_, '_, 'a, P> {
+    pub fn stage(
+        &mut self,
+        request: P::WriteRequest,
+        mut grant: RequestGrant<'a>,
+    ) -> Result<DurableStageDisposition<P::StageResult>> {
+        let token = self.token.as_mut().ok_or_else(denied)?;
+        self.db
+            .validate_session_grant(Some(self.original), &mut grant)?;
+        let next = self.dispatch_sequence.checked_add(1).ok_or_else(denied)?;
+        self.dispatch_sequence = next;
+        let result = self.db.session_dispatch(
+            self.child,
+            next,
+            DurablePhase::Stage,
+            Some(self.original),
+            grant,
+            |p, a, i, g| a.stage_session(p, i, token, request, g),
+        )?;
+        Ok(match result {
+            DurableDisposition::Completed(v) => DurableStageDisposition::Staged(v),
+            DurableDisposition::Refused(e) => DurableStageDisposition::Refused(e),
+            _ => DurableStageDisposition::Unresolved,
+        })
+    }
+    /// Terminalizes the original token only after all predispatch checks pass.
+    /// If preflight refuses, it is still available for explicit abort.
+    pub fn commit(
+        &mut self,
+        mut grant: RequestGrant<'a>,
+    ) -> Result<DurableDisposition<P::CommitResult>> {
+        if self.token.is_none() {
+            return Err(denied());
+        }
+        self.db
+            .validate_session_grant(Some(self.original), &mut grant)?;
+        let next = self.dispatch_sequence.checked_add(1).ok_or_else(denied)?;
+        self.dispatch_sequence = next;
+        let token = &mut self.token;
+        let result = self.db.session_dispatch(
+            self.child,
+            next,
+            DurablePhase::Commit,
+            Some(self.original),
+            grant,
+            |p, a, i, g| a.commit_session(p, i, token.take().ok_or_else(denied)?, g),
+        )?;
+        if matches!(
+            &result,
+            DurableDisposition::Completed(_) | DurableDisposition::Refused(_)
+        ) && self.db.gate.finish_durable_current(self.child).is_err()
+        {
+            self.db.gate.unresolved(self.child);
+            return Ok(if matches!(result, DurableDisposition::Completed(_)) {
+                DurableDisposition::DecidedUnpublished
+            } else {
+                DurableDisposition::Unresolved
+            });
+        }
+        Ok(result)
+    }
+    /// Explicit original owner abort is separate from drain, including after
+    /// new admission is fenced. Only completed original-owner disposition
+    /// with exact child drain can leave this boundary.
+    pub fn abort(&mut self) -> Result<DurableDisposition<P::AbortResult>> {
+        let token = self.token.take().ok_or_else(denied)?;
+        let p = self.db.child_cleanup(self.child, Some(self.original));
+        let result = (|| {
+            p.validate_cleanup()?;
+            let a = self.db.adapter_cleanup()?;
+            let o = a.abort_session(&p, &self.db.instance, token)?;
+            if !o.drain.matches(&p) {
+                return Err(unavailable());
+            }
+            // Cleanup permission is not release permission. If the original
+            // serving lease/scope is no longer current, keep the exact debt
+            // for a separately authorized later Resolve instead of exposing
+            // a durable terminal result through this cleanup route.
+            if self.db.gate.ready().is_err() || self.db.adapter_live().is_err() {
+                self.db.gate.unresolved(self.child);
+                return Ok(match o.disposition {
+                    DurableDisposition::Completed(_) | DurableDisposition::DecidedUnpublished => {
+                        DurableDisposition::DecidedUnpublished
+                    }
+                    _ => DurableDisposition::Unresolved,
+                });
+            }
+            match o.disposition {
+                DurableDisposition::Completed(v) => {
+                    if self.db.gate.finish_durable_current(self.child).is_err() {
+                        self.db.gate.unresolved(self.child);
+                        return Ok(DurableDisposition::DecidedUnpublished);
+                    }
+                    Ok(DurableDisposition::Completed(v))
+                }
+                DurableDisposition::Refused(e)
+                    if e.disposition() == EffectDisposition::NoNewPublication
+                        && e.retry_advice() == samueldb_error::RetryAdvice::Never =>
+                {
+                    self.db.gate.finish_durable_current(self.child)?;
+                    Ok(DurableDisposition::Refused(e))
+                }
+                DurableDisposition::DecidedUnpublished => {
+                    self.db.gate.unresolved(self.child);
+                    Ok(DurableDisposition::DecidedUnpublished)
+                }
+                _ => {
+                    self.db.gate.unresolved(self.child);
+                    Ok(DurableDisposition::Unresolved)
+                }
+            }
+        })();
+        match result {
+            Ok(o) => Ok(o),
+            Err(_) => {
+                self.db.gate.unresolved(self.child);
+                Ok(DurableDisposition::Unresolved)
+            }
+        }
+    }
+}
+#[cfg(feature = "d1c-id1")]
+impl<'a, P: DurableSessionPort<'a>> Drop for DurableWriteTxn<'_, '_, 'a, P> {
+    fn drop(&mut self) {
+        if self.token.is_some() {
+            self.db.gate.unresolved(self.child);
+        }
+    }
+}

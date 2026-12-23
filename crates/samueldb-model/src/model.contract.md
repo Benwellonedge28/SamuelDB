@@ -3,8 +3,8 @@ document_id: "SDB-DOC-48B02F858582AB3087A0"
 title: "Rust contract: crates/samueldb-model/src/model.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 194
+revision: 9
+package_revision: 229
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/model.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-48B02F858582AB3087A0-813FFB0E44","REQ-48B02F858582AB3087A0-6D2BA34116","REQ-48B02F858582AB3087A0-R153-01","REQ-48B02F858582AB3087A0-R153-02","REQ-48B02F858582AB3087A0-R156-01","REQ-48B02F858582AB3087A0-R157-01","REQ-48B02F858582AB3087A0-R194-01"]
-test_ids: ["TEST-48B02F858582AB3087A0-A2E94225D0","TEST-48B02F858582AB3087A0-55116AEEF9","TEST-48B02F858582AB3087A0-83E15902D6","TEST-48B02F858582AB3087A0-R153-01","TEST-48B02F858582AB3087A0-R153-02","TEST-48B02F858582AB3087A0-R156-01","TEST-48B02F858582AB3087A0-R157-01","TEST-48B02F858582AB3087A0-R194-01"]
+requirement_ids: ["REQ-48B02F858582AB3087A0-813FFB0E44","REQ-48B02F858582AB3087A0-6D2BA34116","REQ-48B02F858582AB3087A0-R153-01","REQ-48B02F858582AB3087A0-R153-02","REQ-48B02F858582AB3087A0-R156-01","REQ-48B02F858582AB3087A0-R157-01","REQ-48B02F858582AB3087A0-R194-01","REQ-48B02F858582AB3087A0-R216-01","REQ-48B02F858582AB3087A0-R228-01","REQ-48B02F858582AB3087A0-R229-01"]
+test_ids: ["TEST-48B02F858582AB3087A0-A2E94225D0","TEST-48B02F858582AB3087A0-55116AEEF9","TEST-48B02F858582AB3087A0-83E15902D6","TEST-48B02F858582AB3087A0-R153-01","TEST-48B02F858582AB3087A0-R153-02","TEST-48B02F858582AB3087A0-R156-01","TEST-48B02F858582AB3087A0-R157-01","TEST-48B02F858582AB3087A0-R194-01","TEST-48B02F858582AB3087A0-R216-01","TEST-48B02F858582AB3087A0-R228-01","TEST-48B02F858582AB3087A0-R229-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39"]
 prior_document_sha256: "782f9e17592795a3dd54434af0b1e66509df05a8edc44e1609e5ac6d2e8622ae"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "2e01c379ea157d1a122759f32b7acf78c2c549acf281c1887ddf7ae0f405e20b"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-48B02F858582AB3087A0-813FFB0E44","REQ-48B02F858582AB3087A0-6D2BA34116"],"dependency":["TEST-48B02F858582AB3087A0-83E15902D6"],"verification":["TEST-48B02F858582AB3087A0-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-48B02F858582AB3087A0-R153-01","test":"TEST-48B02F858582AB3087A0-R153-01","status":"NotRun"},{"requirement":"REQ-48B02F858582AB3087A0-R153-02","test":"TEST-48B02F858582AB3087A0-R153-02","status":"NotRun"},{"requirement":"REQ-48B02F858582AB3087A0-R156-01","test":"TEST-48B02F858582AB3087A0-R156-01","status":"NotRun"},{"requirement":"REQ-48B02F858582AB3087A0-R157-01","test":"TEST-48B02F858582AB3087A0-R157-01","status":"NotRun"},{"requirement":"REQ-48B02F858582AB3087A0-R194-01","test":"TEST-48B02F858582AB3087A0-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-48B02F858582AB3087A0-R153-01","test":"TEST-48B02F858582AB3087A0-R153-01","status":"NotRun"},{"requirement":"REQ-48B02F858582AB3087A0-R153-02","test":"TEST-48B02F858582AB3087A0-R153-02","status":"NotRun"},{"requirement":"REQ-48B02F858582AB3087A0-R156-01","test":"TEST-48B02F858582AB3087A0-R156-01","status":"NotRun"},{"requirement":"REQ-48B02F858582AB3087A0-R157-01","test":"TEST-48B02F858582AB3087A0-R157-01","status":"NotRun"},{"requirement":"REQ-48B02F858582AB3087A0-R194-01","test":"TEST-48B02F858582AB3087A0-R194-01","status":"NotRun"},{"requirement":"REQ-48B02F858582AB3087A0-R216-01","test":"TEST-48B02F858582AB3087A0-R216-01","status":"NotRun"},{"requirement":"REQ-48B02F858582AB3087A0-R228-01","test":"TEST-48B02F858582AB3087A0-R228-01","status":"NotRun"},{"requirement":"REQ-48B02F858582AB3087A0-R229-01","test":"TEST-48B02F858582AB3087A0-R229-01","status":"NotRun"}]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 ---
 
@@ -272,3 +272,23 @@ Controlling design references: [model.md](../../../docs/implementation/crates/mo
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+## Revision 216 — native inline typed carrier
+
+**REQ-48B02F858582AB3087A0-R216-01.** Expanded exact static review identity MUST not cause uncharged indirection in existing G1-V RowOrValue or G1vWriteRequest carriers. Keep original finite native inline ownership and charged variable backing; narrowly allow size-variant lint on these two explicit inline enums. No change to request semantics, physical encoding, key authority or runtime capacity policy.
+
+**TEST-48B02F858582AB3087A0-R216-01 (NotRun; verifies REQ-48B02F858582AB3087A0-R216-01).** Run baseline and explicit Q0 native all-target strict Clippy and existing exact typed read/write and model tests. No external allocation introduced. Separate register records actual execution.
+
+
+## Rev228 — private typed history and successive create inventory
+
+**REQ-48B02F858582AB3087A0-R228-01.** MUST keep the exact fixed privately installed Catalog candidate under exclusive ownership for the typed candidate history; no future Catalog mutations or public query authority inferred. Validate exact current attempt and same ledger, valid descriptor identity present at fixed catalog cut, exact current key custody and domain, full ordered relation shape and nullable field types, exact primary equality; KV exact nonnull value type. A private put insert or replace and delete tombstone must match expected visible old position and exact current frontier. Checked successor and explicit prepaid capacity preflight; copy charged immutable values, retain all candidate versions, no hidden trim, future/prior-base cuts refuse. Old version lookup selects last exact key/object version <= requested cut under original retained owner; tombstone is not a Null row. Private append token borrows current attempt and exclusively owns history; discard settles candidate without advancing frontier; successful private push no allocation, distinct actual owner authorization and durable terminal not inferred.
+
+**TEST-48B02F858582AB3087A0-R228-01 (NotRun in design; verifies REQ-48B02F858582AB3087A0-R228-01).** Actual Core-bound owner fixture uses separate current Security lookup/action and exact object checks; exact two typed Catalog candidates, KV insert A/update B/delete at distinct cuts, prior historical A/B and tombstone, relation Integer primary, nullable Decimal field and replacement, wrong old/object/type/primary/missing field/cut/capacity refuse, exact charged release. Actual data owner/WAL/production temporal query NotRun. Exact same-value/no-net-effect batch refusal remains a Transaction owner qualification gate: an inert private version candidate is not a decision that this logical request qualifies for durable commit. Actual scoped local evidence separately registered.
+
+
+## Rev229 — atomic private typed batch and original custody
+
+**REQ-48B02F858582AB3087A0-R229-01.** MUST preflight a nonempty list of final selected row effects against one exact original base and one checked successor. Refuse duplicate same object/typed key, invalid old visible position, absent delete, wrong domain/primary/row shape, and same-value replacement (exact normalized domain equality). No hidden last-write-wins or silently omitted effects; Transaction owns collecting overlay and canonical physical ordering/serialization. Each private typed immutable version shares the one next position. Copy all charged values into temporary prepaid backing and preflight root capacity before submission; an exclusive private batch move installs all at once, failed current owner/ledger/work/capacity pre-move retains unchanged root and returns original token to the coordinator branch. Explicitly settle detached empty envelope after transfer. Unknown submission fences root/candidates and all nested charges rather than synthesizing abort. Prior cuts remain immutable. No durable public result without actual independent Transaction/Storage/MVCC owner and exact publication.
+
+**TEST-48B02F858582AB3087A0-R229-01 (NotRun in design; verifies REQ-48B02F858582AB3087A0-R229-01).** Actual linked Core private fixture checks three two-effect batches, identical Decimal normalized equality, empty/duplicate/late malformed/type/primary/old/no-op refusals, exact old and new snapshots, tombstone and capacity, explicit discard and work refusal before transfer. Actual terminal qualification independently registered. Actual scoped local evidence separately registered.

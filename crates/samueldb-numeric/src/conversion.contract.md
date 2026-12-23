@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8392ACC49D5F011211CD"
 title: "Rust contract: crates/samueldb-numeric/src/conversion.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 148
+revision: 3
+package_revision: 214
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/conversion.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8392ACC49D5F011211CD-813FFB0E44","REQ-8392ACC49D5F011211CD-6D2BA34116","REQ-8392ACC49D5F011211CD-R148-01","REQ-8392ACC49D5F011211CD-R148-02"]
-test_ids: ["TEST-8392ACC49D5F011211CD-A2E94225D0","TEST-8392ACC49D5F011211CD-8DBAC4B228","TEST-8392ACC49D5F011211CD-36E14C9B42","TEST-8392ACC49D5F011211CD-R148-01","TEST-8392ACC49D5F011211CD-R148-02"]
+requirement_ids: ["REQ-8392ACC49D5F011211CD-813FFB0E44","REQ-8392ACC49D5F011211CD-6D2BA34116","REQ-8392ACC49D5F011211CD-R148-01","REQ-8392ACC49D5F011211CD-R148-02","REQ-8392ACC49D5F011211CD-R214-01"]
+test_ids: ["TEST-8392ACC49D5F011211CD-A2E94225D0","TEST-8392ACC49D5F011211CD-8DBAC4B228","TEST-8392ACC49D5F011211CD-36E14C9B42","TEST-8392ACC49D5F011211CD-R148-01","TEST-8392ACC49D5F011211CD-R148-02","TEST-8392ACC49D5F011211CD-R214-01"]
 referenced_requirement_ids: ["F05","F06","F07","F44","P099"]
-prior_document_sha256: "a980b2726848f0f5effd49d2adca8fe153a3aad281030da7e4a15a0aaa9b5c3a"
+prior_document_sha256: "50391d6beb3162d614be0b71a7c9fb99ece1b1a8ad4268345579f5c98aeed9cc"
 source_revision: "Rev145"
 coverage_status: "R148 scoped semantic clarification; D4 review pending"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "ce91b8d7e75fc8f27e33fe2cf4eb2feddc041f167bad783aaf0f2abad11ae950"
-paired_requirement_tests: [{"requirement":"REQ-8392ACC49D5F011211CD-R148-01","test":"TEST-8392ACC49D5F011211CD-R148-01","status":"NotRun"},{"requirement":"REQ-8392ACC49D5F011211CD-R148-02","test":"TEST-8392ACC49D5F011211CD-R148-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8392ACC49D5F011211CD-R148-01","test":"TEST-8392ACC49D5F011211CD-R148-01","status":"NotRun"},{"requirement":"REQ-8392ACC49D5F011211CD-R148-02","test":"TEST-8392ACC49D5F011211CD-R148-02","status":"NotRun"},{"requirement":"REQ-8392ACC49D5F011211CD-R214-01","test":"TEST-8392ACC49D5F011211CD-R214-01","status":"Pass"}]
+r214_evidence: {"scope":"G1-V N10 explicit HalfEven refusal only","status":"Pass","positive_rounded_profile":"NotRun","broader_maturity":"unchanged"}
 ---
 
 # Rust contract: crates/samueldb-numeric/src/conversion.rs
@@ -242,3 +243,12 @@ Numeric returns a candidate exact result; types/schema/binder own cast permissio
 **Open before D4:** Concrete DECINT1 binding, resource estimate and final exactness status need targeted run; optional rounded context separately qualified.
 
 **Revision history:** R148 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## R214 — Named N10 exact-only refusal
+
+**REQ-8392ACC49D5F011211CD-R214-01.** The exact-only native G1-V owner exposes the typed request variant DecimalQuantizationRequest::HalfEven { value: &BigDecimal, quantum: &BigInt }, where quantum is the exponent of the target power of ten, and quantize_decimal(request, &mut RequestGrant) -> Result<BigDecimal>. This is only an explicitly named capability-refusal boundary, not a positive rounding algorithm. Selection of this variant MUST return ErrorCode::Unsupported in OperationPhase::Scope before reading either borrowed value or quantum, checking mathematical contents, consuming work, acquiring backing, or calling any exact or rounded operation. No output or rounding flags exist on the refusal; the error projection is NoNewPublication with no reason. Resource, grant and original operand custody remain unchanged. The prior exact rational_to_decimal_exact pathway is independent; 1/3 still proves NonTerminating under sufficient grant.
+
+**TEST-8392ACC49D5F011211CD-R214-01 (Pass; verifies REQ-8392ACC49D5F011211CD-R214-01).** Observed numeric unit n10_named_half_even_refused_before_payload_or_resource_work: 2.5, 3.5, -2.5, -3.5, 2.4 and -2.6 at exact quantum zero under sufficient and zero work/output grant each return Unsupported, Scope, NoNewPublication and no reason. Compare full ledger and original grant snapshots before/after plus original signed coefficient/exponent and quantum. Existing exact decimal tie and Rational conversion tests remain separate.
+
+Full-document historical statuses remain independent of this scoped native observation. No positive quantization or rounded status is qualified.

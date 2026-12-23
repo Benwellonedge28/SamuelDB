@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/mvcc.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D1D4FDFF2AC458B6DB97-813FFB0E44","REQ-D1D4FDFF2AC458B6DB97-6D2BA34116","REQ-D1D4FDFF2AC458B6DB97-R150-01","REQ-D1D4FDFF2AC458B6DB97-R150-02","REQ-D1D4FDFF2AC458B6DB97-R193-01","REQ-D1D4FDFF2AC458B6DB97-R196-01","REQ-D1D4FDFF2AC458B6DB97-R197-01"]
-test_ids: ["TEST-D1D4FDFF2AC458B6DB97-A2E94225D0","TEST-D1D4FDFF2AC458B6DB97-054E306228","TEST-D1D4FDFF2AC458B6DB97-A565AFE1CA","TEST-D1D4FDFF2AC458B6DB97-R150-01","TEST-D1D4FDFF2AC458B6DB97-R150-02","TEST-D1D4FDFF2AC458B6DB97-R193-01","TEST-D1D4FDFF2AC458B6DB97-R196-01","TEST-D1D4FDFF2AC458B6DB97-R197-01"]
+requirement_ids: ["REQ-D1D4FDFF2AC458B6DB97-813FFB0E44","REQ-D1D4FDFF2AC458B6DB97-6D2BA34116","REQ-D1D4FDFF2AC458B6DB97-R150-01","REQ-D1D4FDFF2AC458B6DB97-R150-02","REQ-D1D4FDFF2AC458B6DB97-R193-01","REQ-D1D4FDFF2AC458B6DB97-R196-01","REQ-D1D4FDFF2AC458B6DB97-R197-01","REQ-D1D4FDFF2AC458B6DB97-R222-01"]
+test_ids: ["TEST-D1D4FDFF2AC458B6DB97-A2E94225D0","TEST-D1D4FDFF2AC458B6DB97-054E306228","TEST-D1D4FDFF2AC458B6DB97-A565AFE1CA","TEST-D1D4FDFF2AC458B6DB97-R150-01","TEST-D1D4FDFF2AC458B6DB97-R150-02","TEST-D1D4FDFF2AC458B6DB97-R193-01","TEST-D1D4FDFF2AC458B6DB97-R196-01","TEST-D1D4FDFF2AC458B6DB97-R197-01","TEST-D1D4FDFF2AC458B6DB97-R222-01"]
 referenced_requirement_ids: ["F65","P099"]
 prior_document_sha256: "519a282b2d6b54e53ec136da5871a0a0450d0a66560d28ba8984c9b231cb1a99"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "06c9da123bf19bcec53f5dff2a18065d3b9066640b833f4307fbeddf258ec553"
-paired_requirement_tests: [{"requirement":"REQ-D1D4FDFF2AC458B6DB97-R150-01","test":"TEST-D1D4FDFF2AC458B6DB97-R150-01","status":"NotRun"},{"requirement":"REQ-D1D4FDFF2AC458B6DB97-R150-02","test":"TEST-D1D4FDFF2AC458B6DB97-R150-02","status":"NotRun"},{"requirement":"REQ-D1D4FDFF2AC458B6DB97-R193-01","test":"TEST-D1D4FDFF2AC458B6DB97-R193-01","status":"NotRun"},{"requirement":"REQ-D1D4FDFF2AC458B6DB97-R196-01","test":"TEST-D1D4FDFF2AC458B6DB97-R196-01","status":"NotRun"},{"requirement":"REQ-D1D4FDFF2AC458B6DB97-R197-01","test":"TEST-D1D4FDFF2AC458B6DB97-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D1D4FDFF2AC458B6DB97-R150-01","test":"TEST-D1D4FDFF2AC458B6DB97-R150-01","status":"NotRun"},{"requirement":"REQ-D1D4FDFF2AC458B6DB97-R150-02","test":"TEST-D1D4FDFF2AC458B6DB97-R150-02","status":"NotRun"},{"requirement":"REQ-D1D4FDFF2AC458B6DB97-R193-01","test":"TEST-D1D4FDFF2AC458B6DB97-R193-01","status":"NotRun"},{"requirement":"REQ-D1D4FDFF2AC458B6DB97-R196-01","test":"TEST-D1D4FDFF2AC458B6DB97-R196-01","status":"NotRun"},{"requirement":"REQ-D1D4FDFF2AC458B6DB97-R197-01","test":"TEST-D1D4FDFF2AC458B6DB97-R197-01","status":"NotRun"},{"requirement":"REQ-D1D4FDFF2AC458B6DB97-R222-01","test":"TEST-D1D4FDFF2AC458B6DB97-R222-01","status":"NotRun"}]
 r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact isolated branch/writer authority, retained base-sharing versus copy profile, residency and lifecycle semantics unselected."}
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure branch-base and retention plan approval pending; actual branch isolated authority, native conditional removal, physical erasure and distributed/tenant handling remain separate."}
 approved_design_scopes: ["MVCC-PLAN-V1: D4 scoped; runtime NotRun"]
@@ -260,3 +260,10 @@ Controlling design references: [mvcc.md](../../../docs/implementation/crates/mvc
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 222 — MVCC-PLAN-V1 scoped local implementation
+
+**REQ-D1D4FDFF2AC458B6DB97-R222-01.** Retained branch fixture checks complete immutable independently supplied sorted stable row IDs/value observations, exact parent scope/identity/generation/cut/catalog epoch and explicit separate branch isolation. Retained result borrows the exact original fixture/observation. Copy preholds the exact row vector through Resource, copies complete original rows, independently compares every copied row with original, and allows a detached CopiedBase without original lifetime. Valid zero-row fixture is permitted; checked cancellation, resource refusal, stale identity, missing evidence and duplicate/unsorted rows return no partial result. No live pin or writer authority.
+
+**TEST-D1D4FDFF2AC458B6DB97-R222-01 (verifies REQ-D1D4FDFF2AC458B6DB97-R222-01).** mv02_exact_retained_and_detached_copy, mv02_refuses_stale_duplicate_incomplete_and_cancel and mv02_copy_one_short_work_and_memory_no_partial exercise exact no-fallback, independent comparator, pointer separation, copy lifetime, stale/denied/cancel and one-short budget; checked resource settlement. Local selected-source evidence lives in the separate revision register; D0 metadata retains runtime NotRun, and production activation remains excluded.

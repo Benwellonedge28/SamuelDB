@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F801630D54F40DAD4578"
 title: "Rust contract: crates/samueldb-catalog/src/transaction.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 160
+revision: 11
+package_revision: 228
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-catalog/src/transaction.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/catalog.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F801630D54F40DAD4578-9E73E878F3","REQ-F801630D54F40DAD4578-53D0C7ED15","REQ-F801630D54F40DAD4578-R149-01","REQ-F801630D54F40DAD4578-R149-02","REQ-F801630D54F40DAD4578-R156-01","REQ-F801630D54F40DAD4578-R159-01","REQ-F801630D54F40DAD4578-R160-01"]
-test_ids: ["TEST-F801630D54F40DAD4578-2B1D6194EB","TEST-F801630D54F40DAD4578-9F652EF53E","TEST-F801630D54F40DAD4578-36E14C9B42","TEST-F801630D54F40DAD4578-R149-01","TEST-F801630D54F40DAD4578-R149-02","TEST-F801630D54F40DAD4578-R156-01","TEST-F801630D54F40DAD4578-R159-01","TEST-F801630D54F40DAD4578-R160-01"]
+requirement_ids: ["REQ-F801630D54F40DAD4578-9E73E878F3","REQ-F801630D54F40DAD4578-53D0C7ED15","REQ-F801630D54F40DAD4578-R149-01","REQ-F801630D54F40DAD4578-R149-02","REQ-F801630D54F40DAD4578-R156-01","REQ-F801630D54F40DAD4578-R159-01","REQ-F801630D54F40DAD4578-R160-01","REQ-F801630D54F40DAD4578-R223-01","REQ-F801630D54F40DAD4578-R225-01","REQ-F801630D54F40DAD4578-R226-01","REQ-F801630D54F40DAD4578-R227-01","REQ-F801630D54F40DAD4578-R228-01"]
+test_ids: ["TEST-F801630D54F40DAD4578-2B1D6194EB","TEST-F801630D54F40DAD4578-9F652EF53E","TEST-F801630D54F40DAD4578-36E14C9B42","TEST-F801630D54F40DAD4578-R149-01","TEST-F801630D54F40DAD4578-R149-02","TEST-F801630D54F40DAD4578-R156-01","TEST-F801630D54F40DAD4578-R159-01","TEST-F801630D54F40DAD4578-R160-01","TEST-F801630D54F40DAD4578-R223-01","TEST-F801630D54F40DAD4578-R225-01","TEST-F801630D54F40DAD4578-R226-01","TEST-F801630D54F40DAD4578-R227-01","TEST-F801630D54F40DAD4578-R228-01"]
 referenced_requirement_ids: ["F14","F73"]
 prior_document_sha256: "dd9a6081d20c27becd71c023bcf590f3f73143ed6bb0082691e36b804c69f55d"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 externa
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "3c5ed33052453c04cd470ce97ec6ddad114fddde17643191638b29f21f30fa09"
-paired_requirement_tests: [{"requirement":"REQ-F801630D54F40DAD4578-R149-01","test":"TEST-F801630D54F40DAD4578-R149-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R149-02","test":"TEST-F801630D54F40DAD4578-R149-02","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R156-01","test":"TEST-F801630D54F40DAD4578-R156-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R159-01","test":"TEST-F801630D54F40DAD4578-R159-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R160-01","test":"TEST-F801630D54F40DAD4578-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F801630D54F40DAD4578-R149-01","test":"TEST-F801630D54F40DAD4578-R149-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R149-02","test":"TEST-F801630D54F40DAD4578-R149-02","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R156-01","test":"TEST-F801630D54F40DAD4578-R156-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R159-01","test":"TEST-F801630D54F40DAD4578-R159-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R160-01","test":"TEST-F801630D54F40DAD4578-R160-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R223-01","test":"TEST-F801630D54F40DAD4578-R223-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R225-01","test":"TEST-F801630D54F40DAD4578-R225-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R226-01","test":"TEST-F801630D54F40DAD4578-R226-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R227-01","test":"TEST-F801630D54F40DAD4578-R227-01","status":"NotRun"},{"requirement":"REQ-F801630D54F40DAD4578-R228-01","test":"TEST-F801630D54F40DAD4578-R228-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-catalog/src/transaction.rs
@@ -265,3 +265,38 @@ Controlling design references: [71-d1c-catalog-records.md](../../../docs/impleme
 **TEST-F801630D54F40DAD4578-R160-01 (NotRun; verifies REQ-F801630D54F40DAD4578-R160-01).** NotRun: At epoch E=0 and frontier 0 preserve a reachable reservation without TxBegin. Reopen with empty logical catalog and H=2; matching replay key does not allocate or manufacture abort; mismatching digest conflicts.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Rev223 — D1C-ID1 shared typed prerequisite
+
+**REQ-F801630D54F40DAD4578-R223-01.** Explicit volatile allocator profile guard preserves prior behavior and refuses using a durable or other context for rollbackable volatile ID allocation. Actual immutable descriptor staging and mode3 terminal publication remain held until separately admitted reservation, commit and owner root evidence.
+
+**TEST-F801630D54F40DAD4578-R223-01 (verifies REQ-F801630D54F40DAD4578-R223-01).** Original volatile tests; d1c selected compilation and guard verification, no mode3 allocation receipt or publication claimed. Actual integrated evidence is recorded separately.
+
+
+## Rev225 selected D1C-ID1 authority prerequisite
+
+REQ-F801630D54F40DAD4578-R225-01: The separate durable scope MUST use the original Core open instance, root, store, provider, generation, scope and current request ledger. Preparation MUST bind exact original d1c.create key, digest, window and child; validate complete reported name inventory and exact typed creation; refuse duplicate names, malformed inventory, stale epoch, missing coverage and unsupported keys before a private candidate is returned. H+1 is arithmetic only. The exact fields and key bytes remain charged and must be released or transferred by their owner. Raw metadata cannot authorize publication; committed descriptor projection remains held until nonforgeable owner proof exists.
+
+TEST-F801630D54F40DAD4578-R225-01: Exercise selected profile and prior independent profiles, including scope mismatch and incomplete/invalid observation controls applicable to this owner. Exact local run evidence is retained separately; full durable integration and physical recovery acceptance remain NotRun.
+
+
+## Rev226 — private typed descriptor projection
+
+**REQ-F801630D54F40DAD4578-R226-01.** Expose exact ordered typed descriptor inputs only under the original current Stage or Write permit, checked successor catalog epoch, original ledger, and projected sequential nonzero field IDs. Relation primary identity is exact and nonnullable admitted key; KV has no primary. Borrow the candidate and attempt; no byte encoding, logical installation, issued ObjectID, or receipt. The coordinator must revalidate at use boundaries.
+
+**TEST-F801630D54F40DAD4578-R226-01 (NotRun in design; verifies REQ-F801630D54F40DAD4578-R226-01).** Independently exercise current Core owner private relation and KV candidate descriptor projection; exact user candidate 2 and successor epoch 1, literal names and FieldIDs in creation order, verified primary/nullable/type code; deny foreign/expired attempt and preserve original H/F/E. Recover actual encoding golden bytes through Encoding/Transaction integration rather than duplicate the codec here. Actual local verification separately registered.
+
+
+## Rev227 — private original custody and historical candidate inventory
+
+**REQ-F801630D54F40DAD4578-R227-01.** MUST capture original Stage/Write child and dispatch; exact-origin revalidation compares both and capture phase. A later Reserve/Commit/Write revalidation compares exact live original owner/scope/instance/ledger/key/window/digest, monotone child or later same-child dispatch; not a stage-token, durable reserve, terminal, or installation proof. Private closed-create candidate inventory starts with inert genesis F0/E0/H1, checks full prior coordinates and unique exact ID/name/original key+window, prepaid capacity, and checked successor before exposing private exclusive append token. Installation moves ownership only into preallocated storage with no allocations, updates planned coordinates together; failed preparation returns original charged candidate, discard keeps root unchanged, uncertainty preserves original nested charges. History inventory retains exact typed entries, historical cut hides later entries; no positive committed descriptor exists and no actual provider or recovery qualification. Closed create lane only: allocation holes, row effects and imported history remain held.
+
+**TEST-F801630D54F40DAD4578-R227-01 (NotRun in design; verifies REQ-F801630D54F40DAD4578-R227-01).** Actual static Core bound owner verifies same dispatch rejected for later carry, foreign original rejected, later exact original accepted while old stage revalidation refuses; pre-submit discard preserves coordinates, two typed private candidate additions, historical cut and future refusal, exact prepaid capacity refusal with returned original; policy/ledger remain owner-bound. Full terminal owner adoption and public historical read NotRun. Actual scoped local verification separately registered.
+
+
+## Rev228 — private typed history and successive create inventory
+
+**REQ-F801630D54F40DAD4578-R228-01.** MUST derive next private create name inventory from every actual retained candidate entry under exact owner and ledger, with charged borrowed exact UTF-8 names, exact ID and creation epoch. Independent prepaid capacity refusal before possible reserve; recheck append slot. Every failed inventory walk after allocation explicitly settles its exact temporary retained backing. Historical private descriptor validates exact originating owner and ledger; no fabricated durable installed authority.
+
+**TEST-F801630D54F40DAD4578-R228-01 (NotRun in design; verifies REQ-F801630D54F40DAD4578-R228-01).** Actual Core fixture checks successive privately installed relation and KV from scoped inventory, old root historical discipline, capacity precheck, exact names, and short-work refusal after allocation with successful explicit cleanup. Actual multi-create durable transaction owner evidence separately registered. Actual scoped local evidence separately registered.

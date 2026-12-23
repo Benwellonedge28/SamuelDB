@@ -3,8 +3,8 @@ document_id: "SDB-DOC-06FADE06A74CA81C6978"
 title: "Rust contract: crates/samueldb-storage-api/src/batch.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 163
+revision: 7
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-api/src/batch.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-06FADE06A74CA81C6978-813FFB0E44","REQ-06FADE06A74CA81C6978-6D2BA34116","REQ-06FADE06A74CA81C6978-R150-01","REQ-06FADE06A74CA81C6978-R150-02","REQ-06FADE06A74CA81C6978-R156-01","REQ-06FADE06A74CA81C6978-R157-01","REQ-06FADE06A74CA81C6978-R160-01","REQ-06FADE06A74CA81C6978-R163-01"]
-test_ids: ["TEST-06FADE06A74CA81C6978-A2E94225D0","TEST-06FADE06A74CA81C6978-8B424E012D","TEST-06FADE06A74CA81C6978-988B5DEC8E","TEST-06FADE06A74CA81C6978-R150-01","TEST-06FADE06A74CA81C6978-R150-02","TEST-06FADE06A74CA81C6978-R156-01","TEST-06FADE06A74CA81C6978-R157-01","TEST-06FADE06A74CA81C6978-R160-01","TEST-06FADE06A74CA81C6978-R163-01"]
+requirement_ids: ["REQ-06FADE06A74CA81C6978-813FFB0E44","REQ-06FADE06A74CA81C6978-6D2BA34116","REQ-06FADE06A74CA81C6978-R150-01","REQ-06FADE06A74CA81C6978-R150-02","REQ-06FADE06A74CA81C6978-R156-01","REQ-06FADE06A74CA81C6978-R157-01","REQ-06FADE06A74CA81C6978-R160-01","REQ-06FADE06A74CA81C6978-R163-01","REQ-06FADE06A74CA81C6978-R223-01"]
+test_ids: ["TEST-06FADE06A74CA81C6978-A2E94225D0","TEST-06FADE06A74CA81C6978-8B424E012D","TEST-06FADE06A74CA81C6978-988B5DEC8E","TEST-06FADE06A74CA81C6978-R150-01","TEST-06FADE06A74CA81C6978-R150-02","TEST-06FADE06A74CA81C6978-R156-01","TEST-06FADE06A74CA81C6978-R157-01","TEST-06FADE06A74CA81C6978-R160-01","TEST-06FADE06A74CA81C6978-R163-01","TEST-06FADE06A74CA81C6978-R223-01"]
 referenced_requirement_ids: ["F03","F09","F49","F79","P099"]
 prior_document_sha256: "4a51fab565bc664b1759226f85c972f1c3986961fc8abd7dac348cb201696c25"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "06212a86a4edc77754a01285262d25af69d7233437e13474dc62cdee0eaec97e"
-paired_requirement_tests: [{"requirement":"REQ-06FADE06A74CA81C6978-R150-01","test":"TEST-06FADE06A74CA81C6978-R150-01","status":"NotRun"},{"requirement":"REQ-06FADE06A74CA81C6978-R150-02","test":"TEST-06FADE06A74CA81C6978-R150-02","status":"NotRun"},{"requirement":"REQ-06FADE06A74CA81C6978-R156-01","test":"TEST-06FADE06A74CA81C6978-R156-01","status":"NotRun"},{"requirement":"REQ-06FADE06A74CA81C6978-R157-01","test":"TEST-06FADE06A74CA81C6978-R157-01","status":"NotRun"},{"requirement":"REQ-06FADE06A74CA81C6978-R160-01","test":"TEST-06FADE06A74CA81C6978-R160-01","status":"NotRun"},{"requirement":"REQ-06FADE06A74CA81C6978-R163-01","test":"TEST-06FADE06A74CA81C6978-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-06FADE06A74CA81C6978-R150-01","test":"TEST-06FADE06A74CA81C6978-R150-01","status":"NotRun"},{"requirement":"REQ-06FADE06A74CA81C6978-R150-02","test":"TEST-06FADE06A74CA81C6978-R150-02","status":"NotRun"},{"requirement":"REQ-06FADE06A74CA81C6978-R156-01","test":"TEST-06FADE06A74CA81C6978-R156-01","status":"NotRun"},{"requirement":"REQ-06FADE06A74CA81C6978-R157-01","test":"TEST-06FADE06A74CA81C6978-R157-01","status":"NotRun"},{"requirement":"REQ-06FADE06A74CA81C6978-R160-01","test":"TEST-06FADE06A74CA81C6978-R160-01","status":"NotRun"},{"requirement":"REQ-06FADE06A74CA81C6978-R163-01","test":"TEST-06FADE06A74CA81C6978-R163-01","status":"NotRun"},{"requirement":"REQ-06FADE06A74CA81C6978-R223-01","test":"TEST-06FADE06A74CA81C6978-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-api/src/batch.rs
@@ -270,3 +270,12 @@ Controlling design references: [engine.contract.md](engine.contract.md) · [tran
 **TEST-06FADE06A74CA81C6978-R163-01 (NotRun; verifies REQ-06FADE06A74CA81C6978-R163-01).** Proposed NotRun: synthetic batch records cover three required ranges but auth evidence is absent on the middle reserve-only observation; expected physical coverage is incomplete, regardless of equal row counts.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Rev223 — exact D1C physical interface prerequisite
+
+**REQ-06FADE06A74CA81C6978-R223-01.** PreparedPhysicalWrite binds exact original Core attempt, checked physical extent and current grant; admits complete source extent and retained buffer before submission, checks input/work and current state, releases candidate on refusal. No logical ObjectID minted or advanced, no actual provider call here.
+
+**TEST-06FADE06A74CA81C6978-R223-01 (NotRun in documentary design; verifies REQ-06FADE06A74CA81C6978-R223-01).** Actual separately compiled Core owner fixture checks exact 64-byte admission, mismatch 63 refuses and retained cleanup, then provider-current fence refusal before submission.
+
+Actual selected local evidence in separate register. No operational StorageNative provider, actual durable transaction or power-loss qualification is asserted.

@@ -1,0 +1,1046 @@
+//! Exact typed native intents/results. Transaction supplies opaque cursor C;
+//! no interpretation, comparison or cursor issuance here.
+use crate::{CheckedText, CreationSpec, DeclaredType, FieldDeclaration, ObjectRef, Record, Value};
+use core::cmp::Ordering;
+use samueldb_core::{ChargedBuffer, RequestGrant};
+use samueldb_error::Result;
+use samueldb_types::TypeDescriptor;
+
+/// The original canonical value carrier with owner key-role validation.
+pub type Key<'a> = Value<'a>;
+
+// Preserve inline original typed ownership; boxing would allocate uncharged
+// backing or require another fallible boundary in the existing carrier.
+#[allow(clippy::large_enum_variant)]
+pub enum RowOrValue<'p, 'a> {
+    Row(Record<'p, 'a>),
+    Value(Value<'a>),
+}
+pub struct Range<'a> {
+    lower: Key<'a>,
+    upper: Key<'a>,
+}
+impl<'a> Range<'a> {
+    pub fn new(lower: Key<'a>, upper: Key<'a>) -> Self {
+        Self { lower, upper }
+    }
+    pub fn lower(&self) -> &Key<'a> {
+        &self.lower
+    }
+    pub fn upper(&self) -> &Key<'a> {
+        &self.upper
+    }
+    pub fn validate(&self, key: TypeDescriptor, g: &mut RequestGrant<'a>) -> Result<Ordering> {
+        if !self.lower.same_ledger(g) || !self.upper.same_ledger(g) {
+            return Err(crate::invalid());
+        }
+        let ord = crate::compare_keys(key, &self.lower, &self.upper, g)?;
+        if ord == Ordering::Greater {
+            return Err(crate::invalid());
+        }
+        Ok(ord)
+    }
+}
+// Fixed-size native stack carrier; variable backing retains owner charges.
+// No hidden, infallible boxed allocation to reduce enum variant size.
+#[allow(clippy::large_enum_variant)]
+pub enum G1vReadRequest<'p, 'a, C> {
+    Get {
+        object: ObjectRef<'p, 'a>,
+        key: Key<'a>,
+    },
+    Scan {
+        object: ObjectRef<'p, 'a>,
+        range: Range<'a>,
+        requested_page_size: u64,
+        continuation: Option<C>,
+    },
+}
+/// Charged request-owned copy of exact original Catalog declaration inputs.
+/// Does not allocate ObjectID/FieldID or replace catalog preflight. A
+/// short-lived caller name can be copied before EnginePort dispatch.
+pub struct OwnedCreationSpec<'a> {
+    name: CheckedText<'a>,
+    shape: CreationShape<'a>,
+}
+struct OwnedField<'a> {
+    name: CheckedText<'a>,
+    declared: DeclaredType,
+    nullable: bool,
+    primary: bool,
+}
+enum CreationShape<'a> {
+    Relation(ChargedBuffer<'a, Vec<OwnedField<'a>>>),
+    Kv {
+        key: DeclaredType,
+        value: DeclaredType,
+    },
+}
+impl<'a> OwnedCreationSpec<'a> {
+    pub fn copy_from(spec: CreationSpec<'_>, g: &mut RequestGrant<'a>) -> Result<Self> {
+        match spec {
+            CreationSpec::Relation { name, fields } => {
+                let count = u64::try_from(fields.len()).map_err(|_| crate::exhausted())?;
+                samueldb_schema::RelationSpec::check_input_extent(fields, name.len(), g)?;
+                let name = CheckedText::from_str(name, g)?;
+                let mut out = g.try_retained_vector::<OwnedField<'a>>(count)?;
+                for f in fields {
+                    let name = CheckedText::from_str(f.name(), g)?;
+                    let field = OwnedField {
+                        name,
+                        declared: f.declared(),
+                        nullable: f.nullable(),
+                        primary: f.primary(),
+                    };
+                    out.try_push_owned(field).map_err(|_| crate::exhausted())?;
+                }
+                Ok(Self {
+                    name,
+                    shape: CreationShape::Relation(out),
+                })
+            }
+            CreationSpec::Kv { name, key, value } => Ok(Self {
+                name: CheckedText::from_str(name, g)?,
+                shape: CreationShape::Kv { key, value },
+            }),
+        }
+    }
+    pub fn kind(&self) -> crate::ModelKind {
+        match self.shape {
+            CreationShape::Relation(_) => crate::ModelKind::Relation,
+            CreationShape::Kv { .. } => crate::ModelKind::Kv,
+        }
+    }
+    /// Recreate exactly the original borrowed owner declaration for one
+    /// bounded synchronous invocation. Charged field-reference backing cannot
+    /// escape this call and carries no live owner authority.
+    pub fn with_borrowed<T>(
+        &self,
+        g: &mut RequestGrant<'a>,
+        use_spec: impl for<'s> FnOnce(CreationSpec<'s>, &mut RequestGrant<'a>) -> Result<T>,
+    ) -> Result<T> {
+        if !self.name.same_ledger(g) {
+            return Err(crate::denied());
+        }
+        let name = self.name.as_str(g)?;
+        match &self.shape {
+            CreationShape::Kv { key, value } => use_spec(
+                CreationSpec::Kv {
+                    name,
+                    key: *key,
+                    value: *value,
+                },
+                g,
+            ),
+            CreationShape::Relation(fields) => {
+                if !fields.same_ledger(g) {
+                    return Err(crate::denied());
+                }
+                let count =
+                    u64::try_from(fields.as_slice().len()).map_err(|_| crate::exhausted())?;
+                let mut borrowed = g.try_retained_vector::<FieldDeclaration<'_>>(count)?;
+                for f in fields.as_slice() {
+                    g.consume_work(1)?;
+                    let decl = FieldDeclaration::new(
+                        f.name.as_str(g)?,
+                        f.declared,
+                        f.nullable,
+                        f.primary,
+                    )?;
+                    borrowed.try_push(decl)?;
+                }
+                use_spec(
+                    CreationSpec::Relation {
+                        name,
+                        fields: borrowed.as_slice(),
+                    },
+                    g,
+                )
+            }
+        }
+    }
+}
+// Preserve inline original typed ownership; boxing would allocate uncharged
+// backing or require another fallible boundary in the existing carrier.
+#[allow(clippy::large_enum_variant)]
+pub enum G1vWriteRequest<'p, 'a, C> {
+    CreateRelation {
+        spec: OwnedCreationSpec<'a>,
+        expected_epoch: u64,
+    },
+    CreateKV {
+        spec: OwnedCreationSpec<'a>,
+        expected_epoch: u64,
+    },
+    Put {
+        object: ObjectRef<'p, 'a>,
+        key: Key<'a>,
+        row_or_value: RowOrValue<'p, 'a>,
+    },
+    Delete {
+        object: ObjectRef<'p, 'a>,
+        key: Key<'a>,
+    },
+    Get {
+        object: ObjectRef<'p, 'a>,
+        key: Key<'a>,
+    },
+    Scan {
+        object: ObjectRef<'p, 'a>,
+        range: Range<'a>,
+        requested_page_size: u64,
+        continuation: Option<C>,
+    },
+}
+impl<'p, 'a, C> G1vWriteRequest<'p, 'a, C> {
+    /// Ensure a mismatched DDL kind refuses; actual declaration and all staging
+    /// checks belong to catalog and transaction. No implicit DDL alternative.
+    pub fn check_creation_kind(&self) -> Result<()> {
+        match self {
+            Self::CreateRelation { spec, .. } if spec.kind() == crate::ModelKind::Relation => {
+                Ok(())
+            }
+            Self::CreateKV { spec, .. } if spec.kind() == crate::ModelKind::Kv => Ok(()),
+            Self::CreateRelation { .. } | Self::CreateKV { .. } => Err(crate::invalid()),
+            _ => Err(crate::unsupported()),
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum Visibility {
+    Committed(u64),
+    Staged,
+}
+/// Inert owner-supplied observed cut; current pin and writer identity remain
+/// coordinator requirements. A staged observation can never satisfy Reader.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum ReadCut {
+    Reader {
+        frontier: u64,
+    },
+    Writer {
+        base_frontier: u64,
+        overlay_generation: u64,
+    },
+}
+impl ReadCut {
+    pub(crate) fn validate(self, v: Visibility) -> Result<()> {
+        match (self, v) {
+            (Self::Reader { frontier }, Visibility::Committed(pos))
+                if pos > 0 && pos <= frontier =>
+            {
+                Ok(())
+            }
+            (Self::Writer { base_frontier, .. }, Visibility::Committed(pos))
+                if pos > 0 && pos <= base_frontier =>
+            {
+                Ok(())
+            }
+            (
+                Self::Writer {
+                    overlay_generation, ..
+                },
+                Visibility::Staged,
+            ) if overlay_generation > 0 => Ok(()),
+            _ => Err(crate::invalid()),
+        }
+    }
+}
+
+/// The model does not expose independent constructor of validated entries.
+pub struct Entry<'p, 'a> {
+    pub(crate) key: Key<'a>,
+    pub(crate) row_or_value: RowOrValue<'p, 'a>,
+    pub(crate) visibility: Visibility,
+}
+impl<'p, 'a> Entry<'p, 'a> {
+    pub const fn key(&self) -> &Key<'a> {
+        &self.key
+    }
+    pub const fn value(&self) -> &RowOrValue<'p, 'a> {
+        &self.row_or_value
+    }
+    pub const fn visibility(&self) -> Visibility {
+        self.visibility
+    }
+    pub fn into_parts(self) -> (Key<'a>, RowOrValue<'p, 'a>, Visibility) {
+        (self.key, self.row_or_value, self.visibility)
+    }
+}
+pub enum PageTerminal<C> {
+    Complete,
+    More(C),
+}
+pub struct Page<'p, 'a, C> {
+    pub(crate) entries: ChargedBuffer<'a, Vec<Entry<'p, 'a>>>,
+    pub(crate) terminal: PageTerminal<C>,
+}
+impl<'p, 'a, C> Page<'p, 'a, C> {
+    pub fn entries(&self) -> &[Entry<'p, 'a>] {
+        self.entries.as_slice()
+    }
+    pub fn terminal(&self) -> &PageTerminal<C> {
+        &self.terminal
+    }
+    pub fn into_parts(self) -> (ChargedBuffer<'a, Vec<Entry<'p, 'a>>>, PageTerminal<C>) {
+        (self.entries, self.terminal)
+    }
+}
+
+/// No independent successful staged receipt or commit authority. The
+/// transaction owner supplies exact operation-local effect and generation.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct StagedEffect {
+    effect: u64,
+    overlay_generation: u64,
+}
+impl StagedEffect {
+    pub fn from_owner_observation(effect: u64, overlay_generation: u64) -> Result<Self> {
+        if effect == 0 || overlay_generation == 0 {
+            return Err(crate::invalid());
+        }
+        Ok(Self {
+            effect,
+            overlay_generation,
+        })
+    }
+    pub const fn effect(self) -> u64 {
+        self.effect
+    }
+    pub const fn overlay_generation(self) -> u64 {
+        self.overlay_generation
+    }
+}
+/// A read-only public result cannot contain a writer-staged observation.
+/// Validation never manufactures a cut: real proof remains the owner gate.
+pub struct CommittedEntry<'p, 'a>(Entry<'p, 'a>);
+impl<'p, 'a> CommittedEntry<'p, 'a> {
+    pub fn from_checked(entry: Entry<'p, 'a>, frontier: u64) -> Result<Self> {
+        ReadCut::Reader { frontier }.validate(entry.visibility())?;
+        Ok(Self(entry))
+    }
+    pub fn entry(&self) -> &Entry<'p, 'a> {
+        &self.0
+    }
+    pub fn into_entry(self) -> Entry<'p, 'a> {
+        self.0
+    }
+}
+pub struct CommittedPage<'p, 'a, C>(Page<'p, 'a, C>);
+impl<'p, 'a, C> CommittedPage<'p, 'a, C> {
+    pub fn from_checked(
+        page: Page<'p, 'a, C>,
+        frontier: u64,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Self> {
+        if !page.entries.same_ledger(g) {
+            return Err(crate::denied());
+        }
+        for entry in page.entries() {
+            g.consume_work(1)?;
+            ReadCut::Reader { frontier }.validate(entry.visibility())?;
+        }
+        Ok(Self(page))
+    }
+    pub fn entries(&self) -> &[Entry<'p, 'a>] {
+        self.0.entries()
+    }
+    pub fn terminal(&self) -> &PageTerminal<C> {
+        self.0.terminal()
+    }
+    pub fn into_page(self) -> Page<'p, 'a, C> {
+        self.0
+    }
+}
+// Fixed-size native stack carrier; variable backing retains owner charges.
+// No hidden, infallible boxed allocation to reduce enum variant size.
+#[allow(clippy::large_enum_variant)]
+pub enum G1vReadResult<'p, 'a, C> {
+    Found(CommittedEntry<'p, 'a>),
+    NotFound,
+    Page(CommittedPage<'p, 'a, C>),
+}
+// Fixed-size native stack carrier; variable backing retains owner charges.
+// No hidden, infallible boxed allocation to reduce enum variant size.
+#[allow(clippy::large_enum_variant)]
+pub enum G1vWriteResult<'p, 'a, C> {
+    Found(Entry<'p, 'a>),
+    NotFound,
+    Page(Page<'p, 'a, C>),
+    Staged(StagedEffect),
+}
+
+/// Exact positional complete input to the narrow durable Model candidate.
+/// Each cell belongs to the current attempt; this does not authorize an object.
+#[cfg(feature = "d1c-id1")]
+#[derive(Clone, Copy)]
+pub enum DurableRowInput<'v, 'a> {
+    Kv(&'v Value<'a>),
+    Relation(&'v [Value<'a>]),
+}
+/// Retained typed value backing. A private tombstone is separate from Null.
+#[cfg(feature = "d1c-id1")]
+#[allow(clippy::large_enum_variant)] // No uncharged heap allocation.
+pub enum DurablePrivateRow<'a> {
+    Kv(Value<'a>),
+    Relation(ChargedBuffer<'a, Vec<Value<'a>>>),
+}
+#[cfg(feature = "d1c-id1")]
+impl DurablePrivateRow<'_> {
+    fn retain_unresolved(&mut self) {
+        match self {
+            Self::Kv(v) => v.retain_unresolved(),
+            Self::Relation(rows) => {
+                for v in rows.as_mut_slice() {
+                    v.retain_unresolved();
+                }
+                rows.retain_unresolved();
+            }
+        }
+    }
+    fn release_checked(self) -> Result<()> {
+        match self {
+            Self::Kv(v) => v.release_checked(),
+            Self::Relation(mut rows) => {
+                let mut status = Ok(());
+                while let Some(v) = rows.swap_remove_owned(0) {
+                    let observed = v.release_checked();
+                    if status.is_ok() {
+                        status = observed;
+                    }
+                }
+                status.and(rows.release_checked())
+            }
+        }
+    }
+}
+
+/// One immutable candidate version. No public construction from raw positions.
+#[cfg(feature = "d1c-id1")]
+struct DurablePrivateVersion<'a> {
+    object: [u8; 16],
+    key: Value<'a>,
+    row: Option<DurablePrivateRow<'a>>,
+    position: u64,
+    old: Option<u64>,
+}
+#[cfg(feature = "d1c-id1")]
+impl DurablePrivateVersion<'_> {
+    fn retain_unresolved(&mut self) {
+        self.key.retain_unresolved();
+        if let Some(row) = self.row.as_mut() {
+            row.retain_unresolved();
+        }
+    }
+    fn release_checked(self) -> Result<()> {
+        let settled = self.key.release_checked();
+        settled.and(self.row.map_or(Ok(()), DurablePrivateRow::release_checked))
+    }
+}
+/// Borrowed historical candidate result. Not a durable query result.
+#[cfg(feature = "d1c-id1")]
+pub struct DurableHistoricalRow<'v, 'a>(&'v DurablePrivateVersion<'a>);
+#[cfg(feature = "d1c-id1")]
+impl<'a> DurableHistoricalRow<'_, 'a> {
+    pub fn position(&self) -> u64 {
+        self.0.position
+    }
+    pub fn old_position(&self) -> Option<u64> {
+        self.0.old
+    }
+    pub fn row(&self) -> Option<&DurablePrivateRow<'a>> {
+        self.0.row.as_ref()
+    }
+}
+
+/// Fixed-catalog private candidate history. Consume one exact retained
+/// Catalog inventory to exclude catalog changes during this lane. Starting
+/// rowlessness and candidate installations do not prove a recovered or live
+/// durable store. Transaction/MVCC/Storage still own actual admission,
+/// coherent visibility, durability, pin retention and publication.
+#[cfg(feature = "d1c-id1")]
+pub struct DurableModelHistory<'h, 'a> {
+    catalog: samueldb_catalog::DurableCatalogCandidate<'h, 'a>,
+    base: u64,
+    frontier: u64,
+    rows: ChargedBuffer<'a, Vec<DurablePrivateVersion<'a>>>,
+}
+/// Prepaid private row append, borrowing the exact history and current attempt.
+/// No owner terminal proof and no publication of a durable query result.
+#[cfg(feature = "d1c-id1")]
+pub struct DurableRowAppend<'s, 'h, 'p, 'a> {
+    root: &'s mut DurableModelHistory<'h, 'a>,
+    attempt: &'s samueldb_core::context::DurableAttempt<'p, 'a>,
+    entry: DurablePrivateVersion<'a>,
+}
+#[cfg(feature = "d1c-id1")]
+impl<'a> DurableRowAppend<'_, '_, '_, 'a> {
+    pub fn position(&self) -> u64 {
+        self.entry.position
+    }
+    pub fn discard_before_submission(self) -> Result<()> {
+        self.entry.release_checked()
+    }
+    /// Only private installation with a prepaid slot. There was no physical
+    /// submission; on a refusal return the exact error and settle custody.
+    pub fn install_private(self) -> Result<()> {
+        if let Err(e) = self.attempt.validate_current() {
+            self.entry.release_checked()?;
+            return Err(e);
+        }
+        let position = self.entry.position;
+        if let Err(entry) = self.root.rows.try_push_owned(self.entry) {
+            entry.release_checked()?;
+            return Err(crate::exhausted());
+        }
+        self.root.frontier = position;
+        Ok(())
+    }
+}
+
+/// One typed selected row effect, borrowed from the exact current attempt.
+/// Physical ordering and canonical bytes belong to Transaction/Encoding.
+#[cfg(feature = "d1c-id1")]
+pub struct DurableRowMutation<'v, 'a> {
+    pub object: [u8; 16],
+    pub key: &'v Value<'a>,
+    pub expected_old: Option<u64>,
+    pub input: Option<DurableRowInput<'v, 'a>>,
+}
+#[cfg(feature = "d1c-id1")]
+pub struct DurableRowMutationView<'v, 'a>(&'v DurablePrivateVersion<'a>);
+#[cfg(feature = "d1c-id1")]
+impl<'a> DurableRowMutationView<'_, 'a> {
+    pub fn object(&self) -> [u8; 16] {
+        self.0.object
+    }
+    pub fn key(&self) -> &Value<'a> {
+        &self.0.key
+    }
+    pub fn old_position(&self) -> Option<u64> {
+        self.0.old
+    }
+    pub fn row(&self) -> Option<&DurablePrivateRow<'a>> {
+        self.0.row.as_ref()
+    }
+    pub fn position(&self) -> u64 {
+        self.0.position
+    }
+}
+/// Detached empty original staging envelope after entire private install.
+/// Settle outside the logical install; a cleanup refusal is not a rollback.
+#[cfg(feature = "d1c-id1")]
+pub struct DurableBatchDisposal<'a>(ChargedBuffer<'a, Vec<DurablePrivateVersion<'a>>>);
+#[cfg(feature = "d1c-id1")]
+impl DurableBatchDisposal<'_> {
+    pub fn release_checked(self) -> Result<()> {
+        self.0.release_checked()
+    }
+}
+#[cfg(feature = "d1c-id1")]
+fn release_private_versions(
+    mut entries: ChargedBuffer<'_, Vec<DurablePrivateVersion<'_>>>,
+) -> Result<()> {
+    let mut status = Ok(());
+    while let Some(entry) = entries.swap_remove_owned(0) {
+        let observed = entry.release_checked();
+        if status.is_ok() {
+            status = observed;
+        }
+    }
+    status.and(entries.release_checked())
+}
+/// One preallocated atomic private row batch. Exact original attempt and
+/// exclusive history borrow, all entries share one checked successor.
+#[cfg(feature = "d1c-id1")]
+pub struct DurableRowBatchAppend<'s, 'h, 'p, 'a> {
+    root: &'s mut DurableModelHistory<'h, 'a>,
+    attempt: &'s samueldb_core::context::DurableAttempt<'p, 'a>,
+    entries: ChargedBuffer<'a, Vec<DurablePrivateVersion<'a>>>,
+    position: u64,
+}
+#[cfg(feature = "d1c-id1")]
+impl<'a> DurableRowBatchAppend<'_, '_, '_, 'a> {
+    pub fn position(&self) -> u64 {
+        self.position
+    }
+    pub fn count(&self) -> usize {
+        self.entries.as_slice().len()
+    }
+    pub fn mutation(&self, index: usize) -> Option<DurableRowMutationView<'_, 'a>> {
+        self.entries
+            .as_slice()
+            .get(index)
+            .map(DurableRowMutationView)
+    }
+    pub fn discard_before_submission(self) -> Result<()> {
+        release_private_versions(self.entries)
+    }
+    /// All initialized exact entries transfer into prepaid backing in one
+    /// checked move; any refusal before that transfer retains original root.
+    /// No physical WAL, durable proof or public query publication here.
+    pub fn install_private(self, g: &mut RequestGrant<'a>) -> Result<DurableBatchDisposal<'a>> {
+        match self.try_install_private(g) {
+            Ok(disposal) => Ok(disposal),
+            Err((e, original)) => {
+                original.discard_before_submission()?;
+                Err(e)
+            }
+        }
+    }
+    /// Coordinator branch after independently established native terminal
+    /// evidence. On a pre-move refusal return the exact original prepaid
+    /// token so caller can retain unresolved instead of synthesizing abort.
+    #[allow(clippy::result_large_err)] // Preserve original charged custody, no Box.
+    pub fn try_install_private(
+        mut self,
+        g: &mut RequestGrant<'a>,
+    ) -> core::result::Result<DurableBatchDisposal<'a>, (samueldb_error::G1vError, Self)> {
+        if let Err(e) = self.root.validate_private(self.attempt, g) {
+            return Err((e, self));
+        }
+        if let Err(e) = self.entries.move_all_into(&mut self.root.rows, g) {
+            return Err((e, self));
+        }
+        self.root.frontier = self.position;
+        Ok(DurableBatchDisposal(self.entries))
+    }
+    /// After possible submission, fence the original root and every exact
+    /// charged candidate member. No automatic refund or abort inference.
+    pub fn retain_unresolved(mut self) {
+        self.root.retain_unresolved();
+        for entry in self.entries.as_mut_slice() {
+            entry.retain_unresolved();
+        }
+        self.entries.retain_unresolved();
+    }
+}
+
+#[cfg(feature = "d1c-id1")]
+impl<'h, 'a> DurableModelHistory<'h, 'a> {
+    #[allow(clippy::result_large_err)] // Return original prepaid root without hidden allocation.
+    pub fn empty_private(
+        catalog: samueldb_catalog::DurableCatalogCandidate<'h, 'a>,
+        attempt: &samueldb_core::context::DurableAttempt<'_, 'a>,
+        capacity: u64,
+        g: &mut RequestGrant<'a>,
+    ) -> core::result::Result<
+        Self,
+        (
+            samueldb_error::G1vError,
+            samueldb_catalog::DurableCatalogCandidate<'h, 'a>,
+        ),
+    > {
+        if let Err(e) = catalog.validate_private(attempt, g) {
+            return Err((e, catalog));
+        }
+        let (base, _, _) = catalog.coordinates();
+        match g.try_retained_vector(capacity) {
+            Ok(rows) => Ok(Self {
+                catalog,
+                base,
+                frontier: base,
+                rows,
+            }),
+            Err(e) => Err((e, catalog)),
+        }
+    }
+    pub const fn candidate_frontier(&self) -> u64 {
+        self.frontier
+    }
+    fn validate_private(
+        &self,
+        attempt: &samueldb_core::context::DurableAttempt<'_, 'a>,
+        g: &RequestGrant<'a>,
+    ) -> Result<()> {
+        self.catalog.validate_private(attempt, g)?;
+        if !self.rows.same_ledger(g) {
+            return Err(crate::denied());
+        }
+        Ok(())
+    }
+    fn key_domain(
+        shape: &samueldb_catalog::DurablePreparedShape<'_>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<DeclaredType> {
+        use samueldb_catalog::DurablePreparedShape;
+        match shape {
+            DurablePreparedShape::Kv { key, .. } => Ok(*key),
+            DurablePreparedShape::Relation(fields) => {
+                let mut primary = None;
+                for field in fields.as_slice() {
+                    g.consume_work(1)?;
+                    let spec = field.spec();
+                    if spec.primary() {
+                        if primary.is_some() || spec.nullable() || !spec.declared().supports_key() {
+                            return Err(crate::invalid());
+                        }
+                        primary = Some(spec.declared());
+                    }
+                }
+                primary.ok_or_else(crate::invalid)
+            }
+        }
+    }
+    fn lookup_version<'v>(
+        &'v self,
+        descriptor: &samueldb_types::DurableTypeDescriptor<'_, '_, 'a>,
+        cut: u64,
+        id: [u8; 16],
+        key: &Value<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Option<&'v DurablePrivateVersion<'a>>> {
+        use samueldb_types::compare_retained_durable_key;
+        let mut found = None;
+        for entry in self.rows.as_slice() {
+            descriptor.revalidate(g)?;
+            g.consume_work(1)?;
+            if entry.object == id
+                && entry.position <= cut
+                && compare_retained_durable_key(descriptor, &entry.key, key, g)? == Ordering::Equal
+            {
+                found = Some(entry);
+            }
+        }
+        Ok(found)
+    }
+    /// Read an exact historical version (including its tombstone, if any).
+    /// No stale/future/foreign cut or object proof is inferred from numbers.
+    /// This is an inert owner-local candidate, never a public query endpoint.
+    pub fn candidate_at<'v>(
+        &'v self,
+        attempt: &'v samueldb_core::context::DurableAttempt<'_, 'a>,
+        cut: u64,
+        id: [u8; 16],
+        key: &Value<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Option<DurableHistoricalRow<'v, 'a>>> {
+        self.validate_private(attempt, g)?;
+        if cut < self.base || cut > self.frontier {
+            return Err(crate::denied());
+        }
+        let object = self
+            .catalog
+            .candidate_at(attempt, self.base, id, g)?
+            .ok_or_else(crate::denied)?;
+        object.validate_private(attempt, g)?;
+        let kd = samueldb_types::DurableTypeDescriptor::bind(
+            attempt,
+            Self::key_domain(object.shape(), g)?,
+            samueldb_types::TypeRole::Key,
+        )?;
+        samueldb_types::validate_durable_key(&kd, key, g)?;
+        let result = self
+            .lookup_version(&kd, cut, id, key, g)?
+            .map(DurableHistoricalRow);
+        self.validate_private(attempt, g)?;
+        Ok(result)
+    }
+    /// Current open owner and checked capacity before any candidate copying.
+    fn preflight_batch(
+        &self,
+        attempt: &samueldb_core::context::DurableAttempt<'_, 'a>,
+        expected_frontier: u64,
+        count: usize,
+        g: &RequestGrant<'a>,
+    ) -> Result<u64> {
+        use samueldb_core::context::DurablePhase;
+        self.validate_private(attempt, g)?;
+        if !matches!(attempt.phase(), DurablePhase::Stage | DurablePhase::Write)
+            || attempt.original().is_none_or(|o| o.kind() != "d1c.write")
+            || expected_frontier != self.frontier
+        {
+            return Err(crate::denied());
+        }
+        if count == 0 {
+            return Err(crate::invalid());
+        }
+        let total = self
+            .rows
+            .as_slice()
+            .len()
+            .checked_add(count)
+            .ok_or_else(crate::exhausted)?;
+        if total > self.rows.capacity() {
+            return Err(crate::exhausted());
+        }
+        self.frontier.checked_add(1).ok_or_else(crate::exhausted)
+    }
+
+    /// One exact final effect retained for the existing private append API.
+    #[allow(clippy::too_many_arguments)]
+    pub fn prepare<'s, 'p>(
+        &'s mut self,
+        attempt: &'s samueldb_core::context::DurableAttempt<'p, 'a>,
+        expected_frontier: u64,
+        id: [u8; 16],
+        key: &Value<'a>,
+        expected_old: Option<u64>,
+        input: Option<DurableRowInput<'_, 'a>>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<DurableRowAppend<'s, 'h, 'p, 'a>> {
+        let position = self.preflight_batch(attempt, expected_frontier, 1, g)?;
+        let entry = self.prepare_version(attempt, position, id, key, expected_old, input, g)?;
+        Ok(DurableRowAppend {
+            root: self,
+            attempt,
+            entry,
+        })
+    }
+
+    /// All-effects preflight against the same original base cut. Caller
+    /// provides already selected final effects; duplicates and identical
+    /// replacements refuse rather than silently altering the frozen request.
+    pub fn prepare_batch<'s, 'p>(
+        &'s mut self,
+        attempt: &'s samueldb_core::context::DurableAttempt<'p, 'a>,
+        expected_frontier: u64,
+        mutations: &[DurableRowMutation<'_, 'a>],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<DurableRowBatchAppend<'s, 'h, 'p, 'a>> {
+        let position = self.preflight_batch(attempt, expected_frontier, mutations.len(), g)?;
+        let mut entries =
+            g.try_retained_vector(u64::try_from(mutations.len()).map_err(|_| crate::exhausted())?)?;
+        let checked = (|| -> Result<()> {
+            for (index, m) in mutations.iter().enumerate() {
+                attempt.validate_current()?;
+                g.consume_work(1)?;
+                let object = self
+                    .catalog
+                    .candidate_at(attempt, self.base, m.object, g)?
+                    .ok_or_else(crate::denied)?;
+                let desc = samueldb_types::DurableTypeDescriptor::bind(
+                    attempt,
+                    Self::key_domain(object.shape(), g)?,
+                    samueldb_types::TypeRole::Key,
+                )?;
+                for old in &mutations[..index] {
+                    g.consume_work(1)?;
+                    if old.object == m.object
+                        && samueldb_types::compare_durable_keys(&desc, old.key, m.key, g)?
+                            == Ordering::Equal
+                    {
+                        return Err(crate::invalid());
+                    }
+                }
+                let entry = self.prepare_version(
+                    attempt,
+                    position,
+                    m.object,
+                    m.key,
+                    m.expected_old,
+                    m.input,
+                    g,
+                )?;
+                if let Err(entry) = entries.try_push_owned(entry) {
+                    entry.release_checked()?;
+                    return Err(crate::exhausted());
+                }
+            }
+            self.validate_private(attempt, g)
+        })();
+        if let Err(e) = checked {
+            release_private_versions(entries)?;
+            return Err(e);
+        }
+        Ok(DurableRowBatchAppend {
+            root: self,
+            attempt,
+            entries,
+            position,
+        })
+    }
+    /// Exact private fixed Catalog inventory; not an independently published descriptor.
+    pub fn catalog(&self) -> &samueldb_catalog::DurableCatalogCandidate<'h, 'a> {
+        &self.catalog
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn prepare_version(
+        &self,
+        attempt: &samueldb_core::context::DurableAttempt<'_, 'a>,
+        position: u64,
+        id: [u8; 16],
+        key: &Value<'a>,
+        expected_old: Option<u64>,
+        input: Option<DurableRowInput<'_, 'a>>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<DurablePrivateVersion<'a>> {
+        use samueldb_catalog::DurablePreparedShape;
+        use samueldb_types::{
+            compare_durable_keys, validate_durable_key, validate_durable_value,
+            DurableTypeDescriptor, TypeRole,
+        };
+        let object = self
+            .catalog
+            .candidate_at(attempt, self.base, id, g)?
+            .ok_or_else(crate::denied)?;
+        object.validate_private(attempt, g)?;
+        if object.candidate_position() >= position {
+            return Err(crate::denied());
+        }
+        let key_descriptor = DurableTypeDescriptor::bind(
+            attempt,
+            Self::key_domain(object.shape(), g)?,
+            TypeRole::Key,
+        )?;
+        validate_durable_key(&key_descriptor, key, g)?;
+        let visible = self
+            .lookup_version(&key_descriptor, self.frontier, id, key, g)?
+            .filter(|v| v.row.is_some());
+        let visible_position = visible.map(|v| v.position);
+        if visible_position != expected_old || (input.is_none() && visible_position.is_none()) {
+            return Err(samueldb_error::G1vError::refusal(
+                samueldb_error::ErrorCode::Serialization,
+                samueldb_error::OperationPhase::Validation,
+            ));
+        }
+        // Complete domain and primary-key validation precedes all owning copies.
+        let row = match (object.shape(), input) {
+            (_, None) => None,
+            (DurablePreparedShape::Kv { value, .. }, Some(DurableRowInput::Kv(v))) => {
+                let desc = DurableTypeDescriptor::bind(attempt, *value, TypeRole::KvValue)?;
+                validate_durable_value(&desc, v, g)?;
+                if let Some(old) = visible {
+                    let Some(DurablePrivateRow::Kv(previous)) = &old.row else {
+                        return Err(crate::invalid());
+                    };
+                    if samueldb_types::equal_retained_durable_value(&desc, previous, v, g)? {
+                        return Err(crate::invalid());
+                    }
+                }
+                Some(DurablePrivateRow::Kv(v.copy_charged(g)?))
+            }
+            (DurablePreparedShape::Relation(fields), Some(DurableRowInput::Relation(values))) => {
+                if fields.as_slice().len() != values.len() {
+                    return Err(crate::invalid());
+                }
+                let previous = match visible.map(|v| v.row.as_ref()) {
+                    None => None,
+                    Some(Some(DurablePrivateRow::Relation(cells)))
+                        if cells.as_slice().len() == values.len() =>
+                    {
+                        Some(cells.as_slice())
+                    }
+                    _ => return Err(crate::invalid()),
+                };
+                let mut unchanged = previous.is_some();
+                for (index, (f, v)) in fields.as_slice().iter().zip(values).enumerate() {
+                    attempt.validate_current()?;
+                    g.consume_work(1)?;
+                    let spec = f.spec();
+                    let desc = DurableTypeDescriptor::bind(
+                        attempt,
+                        spec.declared(),
+                        TypeRole::Field {
+                            nullable: spec.nullable(),
+                        },
+                    )?;
+                    validate_durable_value(&desc, v, g)?;
+                    if let Some(previous) = previous {
+                        let equal = samueldb_types::equal_retained_durable_value(
+                            &desc,
+                            &previous[index],
+                            v,
+                            g,
+                        )?;
+                        unchanged &= equal;
+                    }
+                    if spec.primary()
+                        && compare_durable_keys(&key_descriptor, key, v, g)? != Ordering::Equal
+                    {
+                        return Err(crate::invalid());
+                    }
+                }
+                if unchanged {
+                    return Err(crate::invalid());
+                }
+                let mut retained = g.try_retained_vector(
+                    u64::try_from(values.len()).map_err(|_| crate::exhausted())?,
+                )?;
+                for v in values {
+                    let owned = match v.copy_charged(g) {
+                        Ok(owned) => owned,
+                        Err(e) => {
+                            DurablePrivateRow::Relation(retained).release_checked()?;
+                            return Err(e);
+                        }
+                    };
+                    if let Err(owned) = retained.try_push_owned(owned) {
+                        owned.release_checked()?;
+                        while let Some(old) = retained.swap_remove_owned(0) {
+                            old.release_checked()?;
+                        }
+                        retained.release_checked()?;
+                        return Err(crate::exhausted());
+                    }
+                }
+                Some(DurablePrivateRow::Relation(retained))
+            }
+            _ => return Err(crate::invalid()),
+        };
+        let key = match key.copy_charged(g) {
+            Ok(key) => key,
+            Err(e) => {
+                if let Some(row) = row {
+                    row.release_checked()?;
+                }
+                return Err(e);
+            }
+        };
+        let entry = DurablePrivateVersion {
+            object: id,
+            key,
+            row,
+            position,
+            old: visible_position,
+        };
+        if let Err(e) = self.validate_private(attempt, g) {
+            entry.release_checked()?;
+            return Err(e);
+        }
+        Ok(entry)
+    }
+    /// Preserve this exact pending private root after unknown owner custody.
+    pub fn retain_unresolved(&mut self) {
+        self.catalog.retain_unresolved();
+        for entry in self.rows.as_mut_slice() {
+            entry.retain_unresolved();
+        }
+        self.rows.retain_unresolved();
+    }
+    /// Release exact detached private history after independent owner drain.
+    pub fn release_checked(mut self) -> Result<()> {
+        let mut status = Ok(());
+        while let Some(entry) = self.rows.swap_remove_owned(0) {
+            let observed = entry.release_checked();
+            if status.is_ok() {
+                status = observed;
+            }
+        }
+        status
+            .and(self.rows.release_checked())
+            .and(self.catalog.release_checked())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn visibility_never_conflates_staged_and_committed() {
+        let r = ReadCut::Reader { frontier: 2 };
+        assert!(r.validate(Visibility::Committed(2)).is_ok());
+        assert!(r.validate(Visibility::Committed(0)).is_err());
+        assert!(r.validate(Visibility::Committed(3)).is_err());
+        assert!(r.validate(Visibility::Staged).is_err());
+        let w = ReadCut::Writer {
+            base_frontier: 2,
+            overlay_generation: 1,
+        };
+        assert!(w.validate(Visibility::Staged).is_ok());
+        assert!(w.validate(Visibility::Committed(3)).is_err());
+        assert!(StagedEffect::from_owner_observation(1, 0).is_err());
+    }
+}

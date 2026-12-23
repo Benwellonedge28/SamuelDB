@@ -1,0 +1,1827 @@
+//! Current same-instance operation narrowing, then name/owner-object check.
+//! A lookup decision is not a permit for an unchecked resolved object; this
+//! crate has no catalog or provider dependencies.
+
+use crate::permission::ObjectConstraint;
+use crate::{denied, units, Action, LocalPrincipal};
+use samueldb_core::context::{OperationPermit, PortPhase};
+#[cfg(feature = "q0-read-extension")]
+use samueldb_core::context::{Q0AttemptIdentity, Q0AttemptPermit};
+use samueldb_core::database_id::InstanceIdentity;
+use samueldb_core::SnapshotStamp;
+use samueldb_error::Result;
+use samueldb_resource::RequestGrant;
+use samueldb_types::{FieldSpec, LayoutIdentity, RecordLayout, TypeContext};
+
+/// Narrow local action evidence borrowing the original opaque invocation.
+/// This is neither a transaction grant, public credential, result publication
+/// nor an externally serializable token. Its borrow cannot outlive the
+/// original principal/permit invocation.
+#[must_use]
+pub struct AuthorizedUse<'operation, 'permit, 'owner> {
+    permit: &'operation OperationPermit<'permit, 'owner>,
+    action: Action,
+    target: UseTarget<'operation>,
+}
+
+enum UseTarget<'scope> {
+    Namespace,
+    // This intermediate variant is held only inside AuthorizedLookup.
+    LookupOnly,
+    Object { name: &'scope str, id: [u8; 16] },
+}
+
+impl<'owner> AuthorizedUse<'_, '_, 'owner> {
+    pub const fn action(&self) -> Action {
+        self.action
+    }
+
+    /// Check current Core lifecycle immediately at the next owner boundary.
+    /// This alone is not an atomic external publication gate; the transaction
+    /// or effect owner must independently recheck under its owning boundary.
+    pub fn validate_current(&self) -> Result<()> {
+        self.permit.validate_current()
+    }
+
+    /// Inert projection of the exact already-authorized target.
+    pub fn object_binding(&self) -> Option<(&str, [u8; 16])> {
+        match self.target {
+            UseTarget::Object { name, id } => Some((name, id)),
+            _ => None,
+        }
+    }
+
+    /// Recheck the specific namespace operation, not merely an available token.
+    pub fn check_namespace(&self, action: Action) -> Result<()> {
+        if self.action != action || !matches!(self.target, UseTarget::Namespace) {
+            return Err(denied());
+        }
+        self.validate_current()
+    }
+
+    /// Recheck the exact bound action/object at an owning operation boundary.
+    /// This remains separate from the owner's atomic publication decision.
+    pub fn check_object(
+        &self,
+        action: Action,
+        observed_owner: &InstanceIdentity<'_, 'owner>,
+        observed_name: &str,
+        observed_id: [u8; 16],
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        if self.action != action || !self.permit.identity().same_instance(observed_owner) {
+            return Err(denied());
+        }
+        self.validate_current()?;
+        let UseTarget::Object { name, id } = self.target else {
+            return Err(denied());
+        };
+        if id != observed_id {
+            return Err(denied());
+        }
+        grant.consume_work(units(name.len().min(observed_name.len()))?)?;
+        if name != observed_name {
+            return Err(denied());
+        }
+        self.validate_current()
+    }
+}
+
+/// Immutable exact field request prepared before any scan. Projection order
+/// is preserved; predicate fields include all branches, not just those reached
+/// by a particular row. The primary ordering field is taken from owner layout.
+#[derive(Clone, Copy)]
+pub struct Q0FieldRequest<'r> {
+    pub projection: &'r [[u8; 16]],
+    pub predicate: &'r [[u8; 16]],
+}
+
+/// Trusted coordinator's inert exact descriptor/cut observation. It does not
+/// create pin, attempt, use authorization, or final transfer authority.
+#[derive(Clone, Copy)]
+pub struct Q0OwnerView<'r, 'identity, 'owner, 'layout, 'fields> {
+    pub owner: &'r InstanceIdentity<'identity, 'owner>,
+    pub name: &'r str,
+    pub stamp: SnapshotStamp,
+    pub layout: &'r RecordLayout<'layout, 'owner, 'fields>,
+}
+
+/// Scope-bound field preauthorization for the original current Read
+/// invocation, not an Attempt/ReadPin/transfer witness. An eventual Q0
+/// adapter must also bind exact registered attempt+pin before scanning and
+/// revalidate the owner revision at Core's sole transfer gate.
+///
+/// ```compile_fail
+/// use samueldb_security::AuthorizedQ0Fields;
+/// fn duplicate<'o,'p,'a>(grant: AuthorizedQ0Fields<'o,'p,'a>) {
+///     let _ = grant.clone();
+/// }
+/// ```
+#[must_use]
+pub struct AuthorizedQ0Fields<'operation, 'permit, 'owner> {
+    use_: AuthorizedUse<'operation, 'permit, 'owner>,
+    stamp: SnapshotStamp,
+    relation: [u8; 16],
+    primary: [u8; 16],
+    request: Q0FieldRequest<'operation>,
+    fields: &'operation [FieldSpec],
+    types: TypeContext,
+}
+impl<'owner> AuthorizedQ0Fields<'_, '_, 'owner> {
+    pub const fn stamp(&self) -> SnapshotStamp {
+        self.stamp
+    }
+    pub const fn relation(&self) -> [u8; 16] {
+        self.relation
+    }
+    pub const fn primary_order_field(&self) -> [u8; 16] {
+        self.primary
+    }
+    pub const fn request(&self) -> Q0FieldRequest<'_> {
+        self.request
+    }
+    /// Whole exact current authorization check, using the original Core
+    /// invocation and independently supplied coherent descriptor/cut. This
+    /// method cannot admit another invocation, select a pin or release output.
+    pub fn check_current(
+        &self,
+        permit: &OperationPermit<'_, 'owner>,
+        view: Q0OwnerView<'_, '_, 'owner, '_, '_>,
+        request: Q0FieldRequest<'_>,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        let Q0OwnerView {
+            owner: observed_owner,
+            name: observed_name,
+            stamp,
+            layout,
+        } = view;
+        if !core::ptr::eq(self.use_.permit, permit)
+            || permit.phase() != PortPhase::Read
+            || stamp != self.stamp
+            || layout.identity().parent() != self.relation
+            || layout.primary().field_id() != self.primary
+        {
+            return Err(denied());
+        }
+        self.use_.check_object(
+            Action::Scan,
+            observed_owner,
+            observed_name,
+            self.relation,
+            grant,
+        )?;
+        check_q0_layout(permit, observed_owner, stamp, layout, self.types)?;
+        if self.fields.len() != layout.fields().len() {
+            return Err(denied());
+        }
+        grant.consume_work(units(self.fields.len())?)?;
+        if self.fields != layout.fields() {
+            return Err(denied());
+        }
+        // Compare complete ordered request roles before treating this
+        // preauthorization as sufficient. Meter exact finite field lists.
+        for (held, wanted) in [
+            (self.request.projection, request.projection),
+            (self.request.predicate, request.predicate),
+        ] {
+            if held.len() != wanted.len() {
+                return Err(denied());
+            }
+            grant.consume_work(units(held.len())?)?;
+            if held != wanted {
+                return Err(denied());
+            }
+        }
+        self.use_.validate_current()
+    }
+}
+/// Complete field-use authorization for one exact owner-issued Q0 attempt.
+/// The opaque identity projection cannot drive or complete that attempt. The
+/// already admitted Transaction owner must verify its real provider pin and
+/// inventory before every physical access. Neither this token nor its cutting
+/// coordinates authorize final transfer, reconstruct a result, or replace the
+/// owner's current gate.
+///
+/// ```compile_fail
+/// use samueldb_security::AuthorizedQ0AttemptFields;
+/// fn duplicate<'o,'p,'a>(grant: AuthorizedQ0AttemptFields<'o,'p,'a>) {
+///     let _ = grant.clone();
+/// }
+/// ```
+#[cfg(feature = "q0-read-extension")]
+#[must_use]
+pub struct AuthorizedQ0AttemptFields<'operation, 'permit, 'owner> {
+    fields: AuthorizedQ0Fields<'operation, 'permit, 'owner>,
+    attempt: Q0AttemptIdentity<'permit, 'owner>,
+}
+#[cfg(feature = "q0-read-extension")]
+impl<'owner> AuthorizedQ0AttemptFields<'_, '_, 'owner> {
+    pub const fn stamp(&self) -> SnapshotStamp {
+        self.fields.stamp()
+    }
+    pub const fn relation(&self) -> [u8; 16] {
+        self.fields.relation()
+    }
+    pub const fn primary_order_field(&self) -> [u8; 16] {
+        self.fields.primary_order_field()
+    }
+    pub const fn request(&self) -> Q0FieldRequest<'_> {
+        self.fields.request()
+    }
+
+    /// Verify the exact original attempt as well as the immutable field-use
+    /// grant. A second attempt on the same child and historical cut cannot
+    /// reuse this grant. Recheck live provider pin separately; this does not
+    /// call a provider or attest physical access or final release.
+    pub fn check_current_attempt(
+        &self,
+        permit: &OperationPermit<'_, 'owner>,
+        attempt: &Q0AttemptPermit<'_, 'owner>,
+        view: Q0OwnerView<'_, '_, 'owner, '_, '_>,
+        request: Q0FieldRequest<'_>,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        if attempt.is_q0_join_reference()
+            || attempt.is_k1_point_reference()
+            || !attempt.matches_operation(permit)
+            || !attempt.matches_identity(&self.attempt)
+            || !attempt.lineage().matches_grant(grant)
+            || attempt.stamp() != self.fields.stamp()
+            || attempt.stamp() != view.stamp
+        {
+            return Err(denied());
+        }
+        attempt.validate_current(permit)?;
+        self.fields.check_current(permit, view, request, grant)?;
+        attempt.validate_current(permit)
+    }
+}
+
+/// Immutable unique field operands for an AGG0 reduction. An empty list
+/// means only COUNT(*) needs rows; it is not an ordinary empty projection.
+#[cfg(feature = "q0-read-extension")]
+#[derive(Clone, Copy)]
+pub struct Q0AggregateFieldRequest<'r> {
+    pub operands: &'r [[u8; 16]],
+}
+
+/// Complete, attempt-bound aggregate-only authorization. The private
+/// witness cannot be borrowed as an ordinary projection proof, cloned,
+/// converted to a pin, serialized, or used for result publication.
+/// ```compile_fail
+/// use samueldb_security::AuthorizedQ0AggregateAttemptFields;
+/// fn duplicate<'o,'p,'a>(grant: AuthorizedQ0AggregateAttemptFields<'o,'p,'a>) {
+///     let _ = grant.clone();
+/// }
+/// ```
+/// ```compile_fail
+/// use samueldb_security::{AuthorizedQ0AggregateAttemptFields,AuthorizedQ0AttemptFields};
+/// fn widen<'o,'p,'a>(grant: AuthorizedQ0AggregateAttemptFields<'o,'p,'a>)
+///     -> AuthorizedQ0AttemptFields<'o,'p,'a> { grant }
+/// ```
+/// ```compile_fail
+/// use samueldb_security::AuthorizedQ0AggregateAttemptFields;
+/// fn extract<'o,'p,'a>(grant: AuthorizedQ0AggregateAttemptFields<'o,'p,'a>) {
+///     let _ = grant.attempt;
+/// }
+/// ```
+#[cfg(feature = "q0-read-extension")]
+#[must_use]
+pub struct AuthorizedQ0AggregateAttemptFields<'operation, 'permit, 'owner> {
+    use_: AuthorizedUse<'operation, 'permit, 'owner>,
+    stamp: SnapshotStamp,
+    relation: [u8; 16],
+    primary: [u8; 16],
+    request: Q0AggregateFieldRequest<'operation>,
+    fields: &'operation [FieldSpec],
+    types: TypeContext,
+    attempt: Q0AttemptIdentity<'permit, 'owner>,
+}
+#[cfg(feature = "q0-read-extension")]
+impl<'owner> AuthorizedQ0AggregateAttemptFields<'_, '_, 'owner> {
+    pub const fn stamp(&self) -> SnapshotStamp {
+        self.stamp
+    }
+    pub const fn relation(&self) -> [u8; 16] {
+        self.relation
+    }
+    pub const fn primary_order_field(&self) -> [u8; 16] {
+        self.primary
+    }
+    pub const fn request(&self) -> Q0AggregateFieldRequest<'_> {
+        self.request
+    }
+
+    /// Recheck the same original operation, enrolled attempt, resource
+    /// lineage, immutable descriptor and ordered aggregate-only role list.
+    /// The scanner must independently retain its actual pinned inventory.
+    pub fn check_current_attempt(
+        &self,
+        permit: &OperationPermit<'_, 'owner>,
+        attempt: &Q0AttemptPermit<'_, 'owner>,
+        view: Q0OwnerView<'_, '_, 'owner, '_, '_>,
+        request: Q0AggregateFieldRequest<'_>,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        if attempt.is_q0_join_reference()
+            || attempt.is_k1_point_reference()
+            || !core::ptr::eq(self.use_.permit, permit)
+            || !attempt.matches_operation(permit)
+            || !attempt.matches_identity(&self.attempt)
+            || !attempt.lineage().matches_grant(grant)
+            || attempt.stamp() != self.stamp
+            || attempt.stamp() != view.stamp
+            || permit.phase() != PortPhase::Read
+            || view.layout.identity().parent() != self.relation
+            || view.layout.primary().field_id() != self.primary
+        {
+            return Err(denied());
+        }
+        attempt.validate_current(permit)?;
+        self.use_
+            .check_object(Action::Scan, view.owner, view.name, self.relation, grant)?;
+        check_q0_layout(permit, view.owner, view.stamp, view.layout, self.types)?;
+        if self.fields.len() != view.layout.fields().len() {
+            return Err(denied());
+        }
+        grant.consume_work(units(self.fields.len())?)?;
+        if self.fields != view.layout.fields() {
+            return Err(denied());
+        }
+        if self.request.operands.len() != request.operands.len() {
+            return Err(denied());
+        }
+        grant.consume_work(units(self.request.operands.len())?)?;
+        if self.request.operands != request.operands {
+            return Err(denied());
+        }
+        self.use_.validate_current()?;
+        attempt.validate_current(permit)
+    }
+}
+
+/// Immutable complete role request for GROUP0; inert IDs are not authority.
+#[cfg(feature = "q0-read-extension")]
+#[derive(Clone, Copy)]
+pub struct Q0GroupedFieldRequest<'r> {
+    pub group_key: [u8; 16],
+    pub operands: &'r [[u8; 16]],
+}
+
+/// Complete, attempt-bound GROUP0 authorization. The private
+/// witness cannot be borrowed as an ordinary projection proof, cloned,
+/// converted to a pin, serialized, or used for result publication.
+/// ```compile_fail
+/// use samueldb_security::AuthorizedQ0GroupedAttemptFields;
+/// fn duplicate<'o,'p,'a>(grant: AuthorizedQ0GroupedAttemptFields<'o,'p,'a>) {
+///     let _ = grant.clone();
+/// }
+/// ```
+/// ```compile_fail
+/// use samueldb_security::{AuthorizedQ0GroupedAttemptFields,AuthorizedQ0AttemptFields};
+/// fn widen<'o,'p,'a>(grant: AuthorizedQ0GroupedAttemptFields<'o,'p,'a>)
+///     -> AuthorizedQ0AttemptFields<'o,'p,'a> { grant }
+/// ```
+/// ```compile_fail
+/// use samueldb_security::{AuthorizedQ0GroupedAttemptFields,AuthorizedQ0AggregateAttemptFields};
+/// fn global<'o,'p,'a>(grant: AuthorizedQ0GroupedAttemptFields<'o,'p,'a>)
+///     -> AuthorizedQ0AggregateAttemptFields<'o,'p,'a> { grant }
+/// ```
+/// ```compile_fail
+/// use samueldb_security::AuthorizedQ0GroupedAttemptFields;
+/// fn extract<'o,'p,'a>(grant: AuthorizedQ0GroupedAttemptFields<'o,'p,'a>) {
+///     let _ = grant.attempt;
+/// }
+/// ```
+#[cfg(feature = "q0-read-extension")]
+#[must_use]
+pub struct AuthorizedQ0GroupedAttemptFields<'operation, 'permit, 'owner> {
+    use_: AuthorizedUse<'operation, 'permit, 'owner>,
+    stamp: SnapshotStamp,
+    relation: [u8; 16],
+    primary: [u8; 16],
+    request: Q0GroupedFieldRequest<'operation>,
+    fields: &'operation [FieldSpec],
+    types: TypeContext,
+    attempt: Q0AttemptIdentity<'permit, 'owner>,
+}
+#[cfg(feature = "q0-read-extension")]
+impl<'owner> AuthorizedQ0GroupedAttemptFields<'_, '_, 'owner> {
+    pub const fn stamp(&self) -> SnapshotStamp {
+        self.stamp
+    }
+    pub const fn relation(&self) -> [u8; 16] {
+        self.relation
+    }
+    pub const fn primary_order_field(&self) -> [u8; 16] {
+        self.primary
+    }
+    pub const fn request(&self) -> Q0GroupedFieldRequest<'_> {
+        self.request
+    }
+
+    /// Recheck the same original operation, enrolled attempt, resource
+    /// lineage, immutable descriptor and ordered exact role list.
+    /// The scanner must independently retain its actual pinned inventory.
+    pub fn check_current_attempt(
+        &self,
+        permit: &OperationPermit<'_, 'owner>,
+        attempt: &Q0AttemptPermit<'_, 'owner>,
+        view: Q0OwnerView<'_, '_, 'owner, '_, '_>,
+        request: Q0GroupedFieldRequest<'_>,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        if attempt.is_q0_join_reference()
+            || attempt.is_k1_point_reference()
+            || !core::ptr::eq(self.use_.permit, permit)
+            || !attempt.matches_operation(permit)
+            || !attempt.matches_identity(&self.attempt)
+            || !attempt.lineage().matches_grant(grant)
+            || attempt.stamp() != self.stamp
+            || attempt.stamp() != view.stamp
+            || permit.phase() != PortPhase::Read
+            || view.layout.identity().parent() != self.relation
+            || view.layout.primary().field_id() != self.primary
+        {
+            return Err(denied());
+        }
+        attempt.validate_current(permit)?;
+        self.use_
+            .check_object(Action::Scan, view.owner, view.name, self.relation, grant)?;
+        check_q0_layout(permit, view.owner, view.stamp, view.layout, self.types)?;
+        if self.fields.len() != view.layout.fields().len() {
+            return Err(denied());
+        }
+        grant.consume_work(units(self.fields.len())?)?;
+        if self.fields != view.layout.fields() {
+            return Err(denied());
+        }
+        grant.consume_work(1)?;
+        if self.request.group_key != request.group_key
+            || self.request.operands.len() != request.operands.len()
+        {
+            return Err(denied());
+        }
+        grant.consume_work(units(self.request.operands.len())?)?;
+        if self.request.operands != request.operands {
+            return Err(denied());
+        }
+        self.use_.validate_current()?;
+        attempt.validate_current(permit)
+    }
+}
+
+/// Immutable complete role request for Q0-ORDER1; inert IDs are not authority.
+#[cfg(feature = "q0-read-extension")]
+#[derive(Clone, Copy)]
+pub struct Q0OrderFieldRequest<'r> {
+    pub projection: &'r [[u8; 16]],
+    pub predicate: &'r [[u8; 16]],
+    pub ranking_key: [u8; 16],
+}
+
+/// Complete, attempt-bound Q0-ORDER1 authorization. The private
+/// witness cannot be borrowed as an ordinary projection proof, cloned,
+/// converted to a pin, serialized, or used for result publication.
+/// ```compile_fail
+/// use samueldb_security::AuthorizedQ0OrderAttemptFields;
+/// fn duplicate<'o,'p,'a>(grant: AuthorizedQ0OrderAttemptFields<'o,'p,'a>) {
+///     let _ = grant.clone();
+/// }
+/// ```
+/// ```compile_fail
+/// use samueldb_security::{AuthorizedQ0OrderAttemptFields,AuthorizedQ0AttemptFields};
+/// fn widen<'o,'p,'a>(grant: AuthorizedQ0OrderAttemptFields<'o,'p,'a>)
+///     -> AuthorizedQ0AttemptFields<'o,'p,'a> { grant }
+/// ```
+/// ```compile_fail
+/// use samueldb_security::AuthorizedQ0OrderAttemptFields;
+/// fn extract<'o,'p,'a>(grant: AuthorizedQ0OrderAttemptFields<'o,'p,'a>) {
+///     let _ = grant.attempt;
+/// }
+/// ```
+#[cfg(feature = "q0-read-extension")]
+#[must_use]
+pub struct AuthorizedQ0OrderAttemptFields<'operation, 'permit, 'owner> {
+    use_: AuthorizedUse<'operation, 'permit, 'owner>,
+    stamp: SnapshotStamp,
+    relation: [u8; 16],
+    primary: [u8; 16],
+    request: Q0OrderFieldRequest<'operation>,
+    fields: &'operation [FieldSpec],
+    types: TypeContext,
+    attempt: Q0AttemptIdentity<'permit, 'owner>,
+}
+#[cfg(feature = "q0-read-extension")]
+impl<'owner> AuthorizedQ0OrderAttemptFields<'_, '_, 'owner> {
+    pub const fn stamp(&self) -> SnapshotStamp {
+        self.stamp
+    }
+    pub const fn relation(&self) -> [u8; 16] {
+        self.relation
+    }
+    pub const fn primary_order_field(&self) -> [u8; 16] {
+        self.primary
+    }
+    pub const fn request(&self) -> Q0OrderFieldRequest<'_> {
+        self.request
+    }
+
+    /// Recheck the same original operation, enrolled attempt, resource
+    /// lineage, immutable descriptor and ordered exact role list.
+    /// The scanner must independently retain its actual pinned inventory.
+    pub fn check_current_attempt(
+        &self,
+        permit: &OperationPermit<'_, 'owner>,
+        attempt: &Q0AttemptPermit<'_, 'owner>,
+        view: Q0OwnerView<'_, '_, 'owner, '_, '_>,
+        request: Q0OrderFieldRequest<'_>,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        if attempt.is_q0_join_reference()
+            || attempt.is_k1_point_reference()
+            || !core::ptr::eq(self.use_.permit, permit)
+            || !attempt.matches_operation(permit)
+            || !attempt.matches_identity(&self.attempt)
+            || !attempt.lineage().matches_grant(grant)
+            || attempt.stamp() != self.stamp
+            || attempt.stamp() != view.stamp
+            || permit.phase() != PortPhase::Read
+            || view.layout.identity().parent() != self.relation
+            || view.layout.primary().field_id() != self.primary
+        {
+            return Err(denied());
+        }
+        attempt.validate_current(permit)?;
+        self.use_
+            .check_object(Action::Scan, view.owner, view.name, self.relation, grant)?;
+        check_q0_layout(permit, view.owner, view.stamp, view.layout, self.types)?;
+        if self.fields.len() != view.layout.fields().len() {
+            return Err(denied());
+        }
+        grant.consume_work(units(self.fields.len())?)?;
+        if self.fields != view.layout.fields() {
+            return Err(denied());
+        }
+        grant.consume_work(1)?;
+        if self.request.ranking_key != request.ranking_key {
+            return Err(denied());
+        }
+        for (held, wanted) in [
+            (self.request.projection, request.projection),
+            (self.request.predicate, request.predicate),
+        ] {
+            if held.len() != wanted.len() {
+                return Err(denied());
+            }
+            grant.consume_work(units(held.len())?)?;
+            if held != wanted {
+                return Err(denied());
+            }
+        }
+        self.use_.validate_current()?;
+        attempt.validate_current(permit)
+    }
+}
+
+/// Exact role-specific field purposes, not raw row authority.
+#[cfg(feature = "q0-read-extension")]
+#[derive(Clone, Copy)]
+pub struct Q0JoinFieldRequest<'r> {
+    pub role: crate::JoinRole,
+    pub equality: [u8; 16],
+    pub residual: &'r [[u8; 16]],
+    pub predicate: &'r [[u8; 16]],
+    pub projection: &'r [[u8; 16]],
+    pub left_join: bool,
+}
+
+/// Scoped role occurrence proof; private original attempt and exact fields.
+/// Distinct from the ordinary and aggregate proofs.
+/// ```compile_fail
+/// use samueldb_security::{AuthorizedQ0JoinAttemptFields, AuthorizedQ0AttemptFields};
+/// fn convert<'o,'p,'a>(proof: AuthorizedQ0JoinAttemptFields<'o,'p,'a>) -> AuthorizedQ0AttemptFields<'o,'p,'a> { proof }
+/// ```
+/// ```compile_fail
+/// use samueldb_security::AuthorizedQ0JoinAttemptFields;
+/// fn forge(proof: AuthorizedQ0JoinAttemptFields<'_, '_, '_>) { let _ = proof.attempt; }
+/// ```
+#[cfg(feature = "q0-read-extension")]
+#[must_use]
+pub struct AuthorizedQ0JoinAttemptFields<'operation, 'permit, 'owner> {
+    use_: AuthorizedUse<'operation, 'permit, 'owner>,
+    stamp: SnapshotStamp,
+    relation: [u8; 16],
+    primary: [u8; 16],
+    request: Q0JoinFieldRequest<'operation>,
+    fields: &'operation [FieldSpec],
+    types: TypeContext,
+    attempt: Q0AttemptIdentity<'permit, 'owner>,
+}
+#[cfg(feature = "q0-read-extension")]
+impl<'owner> AuthorizedQ0JoinAttemptFields<'_, '_, 'owner> {
+    pub const fn stamp(&self) -> SnapshotStamp {
+        self.stamp
+    }
+    pub const fn relation(&self) -> [u8; 16] {
+        self.relation
+    }
+    pub const fn primary_order_field(&self) -> [u8; 16] {
+        self.primary
+    }
+    pub const fn request(&self) -> Q0JoinFieldRequest<'_> {
+        self.request
+    }
+
+    /// Recheck the same original operation, enrolled attempt, resource
+    /// lineage, immutable descriptor and ordered exact role list.
+    /// The scanner must independently retain its actual pinned inventory.
+    pub fn check_current_attempt(
+        &self,
+        permit: &OperationPermit<'_, 'owner>,
+        attempt: &Q0AttemptPermit<'_, 'owner>,
+        view: Q0OwnerView<'_, '_, 'owner, '_, '_>,
+        request: Q0JoinFieldRequest<'_>,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        if !core::ptr::eq(self.use_.permit, permit)
+            || !attempt.is_q0_join_reference()
+            || !attempt.matches_operation(permit)
+            || !attempt.matches_identity(&self.attempt)
+            || !attempt.lineage().matches_grant(grant)
+            || attempt.stamp() != self.stamp
+            || attempt.stamp() != view.stamp
+            || permit.phase() != PortPhase::Read
+            || view.layout.identity().parent() != self.relation
+            || view.layout.primary().field_id() != self.primary
+        {
+            return Err(denied());
+        }
+        attempt.validate_current(permit)?;
+        self.use_
+            .check_object(Action::Scan, view.owner, view.name, self.relation, grant)?;
+        check_q0_layout(permit, view.owner, view.stamp, view.layout, self.types)?;
+        if self.fields.len() != view.layout.fields().len() {
+            return Err(denied());
+        }
+        grant.consume_work(units(self.fields.len())?)?;
+        if self.fields != view.layout.fields() {
+            return Err(denied());
+        }
+        grant.consume_work(1)?;
+        if self.request.equality != request.equality
+            || self.request.role != request.role
+            || self.request.left_join != request.left_join
+        {
+            return Err(denied());
+        }
+        for (held, wanted) in [
+            (self.request.projection, request.projection),
+            (self.request.predicate, request.predicate),
+            (self.request.residual, request.residual),
+        ] {
+            if held.len() != wanted.len() {
+                return Err(denied());
+            }
+            grant.consume_work(units(held.len())?)?;
+            if held != wanted {
+                return Err(denied());
+            }
+        }
+        self.use_.validate_current()?;
+        attempt.validate_current(permit)
+    }
+}
+
+/// Opaque borrowed K1-only authorization of a trusted coordinator's exact
+/// owner-verified namespace. Never proves key resolution, absence or release.
+/// ```compile_fail
+/// use samueldb_security::AuthorizedK1Point;
+/// fn forge(proof: AuthorizedK1Point<'_, '_, '_>) { let _ = proof.attempt; }
+/// ```
+/// ```compile_fail
+/// use samueldb_security::{AuthorizedK1Point, AuthorizedQ0AttemptFields};
+/// fn convert<'o,'p,'a>(proof: AuthorizedK1Point<'o,'p,'a>) -> AuthorizedQ0AttemptFields<'o,'p,'a> { proof }
+/// ```
+#[cfg(feature = "q0-read-extension")]
+#[must_use]
+pub struct AuthorizedK1Point<'operation, 'permit, 'owner> {
+    use_: AuthorizedUse<'operation, 'permit, 'owner>,
+    stamp: SnapshotStamp,
+    namespace: [u8; 16],
+    attempt: Q0AttemptIdentity<'permit, 'owner>,
+}
+#[cfg(feature = "q0-read-extension")]
+impl<'owner> AuthorizedK1Point<'_, '_, 'owner> {
+    pub const fn stamp(&self) -> SnapshotStamp {
+        self.stamp
+    }
+    pub const fn namespace(&self) -> [u8; 16] {
+        self.namespace
+    }
+    /// This borrow carries the original exact Get object capability only.
+    /// The point proof still requires the enrolled immutable K1 attempt.
+    pub const fn authorized_use(&self) -> &AuthorizedUse<'_, '_, 'owner> {
+        &self.use_
+    }
+    #[allow(clippy::too_many_arguments)]
+    pub fn check_current_attempt(
+        &self,
+        permit: &OperationPermit<'_, 'owner>,
+        attempt: &Q0AttemptPermit<'_, 'owner>,
+        observed_owner: &InstanceIdentity<'_, 'owner>,
+        name: &str,
+        id: [u8; 16],
+        stamp: SnapshotStamp,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        if !core::ptr::eq(self.use_.permit, permit)
+            || !attempt.matches_operation(permit)
+            || !attempt.matches_identity(&self.attempt)
+            || !attempt.lineage().matches_grant(grant)
+            || !attempt.is_k1_point_reference()
+            || attempt.stamp() != self.stamp
+            || stamp != self.stamp
+            || id != self.namespace
+            || permit.phase() != PortPhase::Read
+        {
+            return Err(denied());
+        }
+        attempt.validate_current(permit)?;
+        self.use_
+            .check_object(Action::Get, observed_owner, name, id, grant)?;
+        attempt.validate_current(permit)
+    }
+}
+
+fn check_q0_layout<'owner>(
+    permit: &OperationPermit<'_, 'owner>,
+    observed_owner: &InstanceIdentity<'_, 'owner>,
+    stamp: SnapshotStamp,
+    layout: &RecordLayout<'_, 'owner, '_>,
+    types: TypeContext,
+) -> Result<()> {
+    if permit.phase() != PortPhase::Read
+        || !permit.identity().same_instance(observed_owner)
+        || stamp.database_id() != observed_owner.database_id()
+        || stamp.scope_revision() != permit.local().scope_revision()
+        || stamp.catalog_epoch() != layout.identity().catalog_epoch()
+        || layout.identity().context() != types
+    {
+        return Err(denied());
+    }
+    let expected = LayoutIdentity::projected(
+        observed_owner,
+        types,
+        layout.identity().parent(),
+        stamp.catalog_epoch(),
+    )
+    .map_err(|_| denied())?;
+    if !layout.identity().same_layout(&expected) {
+        return Err(denied());
+    }
+    permit.validate_current()
+}
+fn check_q0_fields(
+    layout: &RecordLayout<'_, '_, '_>,
+    request: Q0FieldRequest<'_>,
+    grant: &mut RequestGrant<'_>,
+) -> Result<()> {
+    if request.projection.is_empty() {
+        return Err(crate::invalid());
+    }
+    // The trusted model owns a complete admitted relation layout. Unknown
+    // field identity is nondisclosing refusal; never try a name/latest lookup.
+    for ids in [request.projection, request.predicate] {
+        for field in ids {
+            grant.consume_work(1)?;
+            let mut found = false;
+            for spec in layout.fields() {
+                grant.consume_work(1)?;
+                if spec.field_id() == *field {
+                    found = true;
+                }
+            }
+            if !found {
+                return Err(denied());
+            }
+        }
+    }
+    for (i, field) in request.projection.iter().enumerate() {
+        for prior in &request.projection[..i] {
+            grant.consume_work(1)?;
+            if prior == field {
+                return Err(crate::invalid());
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Validate selected aggregate operands only after role preauthorization.
+/// Missing and hidden fields refuse; duplicates are invalid after all roles
+/// and presence are checked, never a permission bypass or extra reduction.
+#[cfg(feature = "q0-read-extension")]
+fn check_q0_aggregate_fields(
+    layout: &RecordLayout<'_, '_, '_>,
+    request: Q0AggregateFieldRequest<'_>,
+    grant: &mut RequestGrant<'_>,
+) -> Result<()> {
+    for operand in request.operands {
+        grant.consume_work(1)?;
+        let mut found = false;
+        for spec in layout.fields() {
+            grant.consume_work(1)?;
+            if spec.field_id() == *operand {
+                found = true;
+            }
+        }
+        if !found {
+            return Err(denied());
+        }
+    }
+    for (i, field) in request.operands.iter().enumerate() {
+        for prior in &request.operands[..i] {
+            grant.consume_work(1)?;
+            if prior == field {
+                return Err(crate::invalid());
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Complete descriptor membership for an independently preauthorized key.
+#[cfg(feature = "q0-read-extension")]
+fn check_q0_single_field(
+    layout: &RecordLayout<'_, '_, '_>,
+    field: [u8; 16],
+    grant: &mut RequestGrant<'_>,
+) -> Result<()> {
+    let mut found = false;
+    for spec in layout.fields() {
+        grant.consume_work(1)?;
+        found |= spec.field_id() == field;
+    }
+    if found {
+        Ok(())
+    } else {
+        Err(denied())
+    }
+}
+/// Metadata/type shape is checked only after all policy roles authorize.
+#[cfg(feature = "q0-read-extension")]
+fn check_q0_grouped_fields(
+    layout: &RecordLayout<'_, '_, '_>,
+    request: Q0GroupedFieldRequest<'_>,
+    grant: &mut RequestGrant<'_>,
+) -> Result<()> {
+    check_q0_single_field(layout, request.group_key, grant)?;
+    check_q0_aggregate_fields(
+        layout,
+        Q0AggregateFieldRequest {
+            operands: request.operands,
+        },
+        grant,
+    )
+}
+
+/// Metadata/type shape is checked only after all policy roles authorize.
+#[cfg(feature = "q0-read-extension")]
+fn check_q0_order_fields(
+    layout: &RecordLayout<'_, '_, '_>,
+    request: Q0OrderFieldRequest<'_>,
+    grant: &mut RequestGrant<'_>,
+) -> Result<()> {
+    check_q0_single_field(layout, request.ranking_key, grant)?;
+    check_q0_fields(
+        layout,
+        Q0FieldRequest {
+            projection: request.projection,
+            predicate: request.predicate,
+        },
+        grant,
+    )
+}
+
+/// Already authorized namespace/name lookup only. Before any typed row/key
+/// or provider read, the owning adapter must supply its verified resolved
+/// descriptor and same-incarnation observation for the second gate.
+#[must_use]
+pub struct AuthorizedLookup<'operation, 'permit, 'owner> {
+    allowed: AuthorizedUse<'operation, 'permit, 'owner>,
+    name: &'operation str,
+    constraint: ObjectConstraint,
+}
+
+impl<'operation, 'permit, 'owner> AuthorizedLookup<'operation, 'permit, 'owner> {
+    pub const fn name(&self) -> &str {
+        self.name
+    }
+
+    /// Revalidate before a private name lookup or authorized absence return.
+    /// This does not authorize any resolved object access by itself.
+    pub fn validate_current(&self) -> Result<()> {
+        self.allowed.validate_current()
+    }
+
+    /// Validate the inert expected stable ID against the already qualified
+    /// exact policy-name selection before Catalog owner reference lookup.
+    /// This does not authorize a descriptor or prove its existence.
+    pub fn validate_expected_id(&self, expected: [u8; 16]) -> Result<()> {
+        self.allowed.validate_current()?;
+        if !self.constraint.accepts(expected) {
+            return Err(denied());
+        }
+        self.allowed.validate_current()
+    }
+
+    /// Consumes lookup evidence and checks the private resolved observation
+    /// from the existing catalog/model owner. The caller may not treat an
+    /// arbitrary raw user ID as a verified descriptor; that authority stays
+    /// with the owner. This function binds its exact observed name/id to the
+    /// requested action and original same-incarnation opaque Core permit.
+    pub fn authorize_resolved(
+        self,
+        observed_owner: &InstanceIdentity<'_, 'owner>,
+        observed_name: &str,
+        observed_id: [u8; 16],
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<AuthorizedUse<'operation, 'permit, 'owner>> {
+        if !self.allowed.permit.identity().same_instance(observed_owner) {
+            return Err(denied());
+        }
+        self.allowed.validate_current()?;
+        grant.consume_work(units(self.name.len().min(observed_name.len()))?)?;
+        if observed_name != self.name || !self.constraint.accepts(observed_id) {
+            return Err(denied());
+        }
+        self.allowed.validate_current()?;
+        let mut allowed = self.allowed;
+        allowed.target = UseTarget::Object {
+            name: self.name,
+            id: observed_id,
+        };
+        Ok(allowed)
+    }
+}
+
+/// Internal opaque full-root maintenance authorization: never a user data
+/// read, result disclosure, or mutation permission. The selected first
+/// local profile conservatively refuses restricted object policies here.
+#[must_use]
+pub struct AuthorizedMaintenance<'operation, 'permit, 'owner> {
+    permit: &'operation OperationPermit<'permit, 'owner>,
+}
+impl AuthorizedMaintenance<'_, '_, '_> {
+    pub fn validate_current(&self) -> Result<()> {
+        self.permit.validate_current()
+    }
+}
+
+impl<'host, 'owner, 'scope> LocalPrincipal<'host, 'owner, 'scope> {
+    /// Independent Q0 relation-selection prerequisite before direct ID lookup.
+    /// Checks current original permit and explicit relation membership without
+    /// touching owner metadata. No field or scan authority is returned.
+    pub fn precheck_q0_reference(
+        &self,
+        permit: &OperationPermit<'_, 'owner>,
+        expected: [u8; 16],
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        self.check_current(permit, Action::Scan)?;
+        if permit.phase() != PortPhase::Read {
+            return Err(denied());
+        }
+        self.policy()
+            .q0_fields()
+            .ok_or_else(denied)?
+            .require_relation(expected, grant)?;
+        self.check_current(permit, Action::Scan)
+    }
+    /// Exact aggregate membership before a stable-ID lookup. This is an
+    /// admission prerequisite only; no descriptor, field or result right
+    /// is issued. Generic Scan and ordinary projection are not enough.
+    #[cfg(feature = "q0-read-extension")]
+    pub fn precheck_q0_aggregate_reference(
+        &self,
+        permit: &OperationPermit<'_, 'owner>,
+        expected: [u8; 16],
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        self.check_current(permit, Action::Scan)?;
+        if permit.phase() != PortPhase::Read {
+            return Err(denied());
+        }
+        self.policy()
+            .q0_fields()
+            .ok_or_else(denied)?
+            .require_aggregate_relation(expected, grant)?;
+        self.check_current(permit, Action::Scan)
+    }
+
+    /// Narrow an already permitted, policy-only name selection before the
+    /// trusted Catalog lookup. An exact-name policy carries an internal
+    /// expected ID; check its aggregate eligibility without projecting that
+    /// ID publicly. AllMain has no exact ID, so check that at least one
+    /// aggregate relation exists in the policy, then require the separately
+    /// observed exact ID before detailed descriptor projection.
+    #[cfg(feature = "q0-read-extension")]
+    pub fn precheck_q0_aggregate_lookup(
+        &self,
+        lookup: &AuthorizedLookup<'_, '_, 'owner>,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        let permit = lookup.allowed.permit;
+        if lookup.allowed.action != Action::Scan
+            || !matches!(lookup.allowed.target, UseTarget::LookupOnly)
+            || permit.phase() != PortPhase::Read
+        {
+            return Err(denied());
+        }
+        self.check_current(permit, Action::Scan)?;
+        let fields = self.policy().q0_fields().ok_or_else(denied)?;
+        match lookup.constraint {
+            ObjectConstraint::Exact(id) => fields.require_aggregate_relation(id, grant)?,
+            ObjectConstraint::AnyInCurrentMain => fields.require_any_aggregate_relation(grant)?,
+        }
+        self.check_current(permit, Action::Scan)
+    }
+
+    /// Exact grouped membership before a stable-ID lookup. This is an
+    /// admission prerequisite only; no descriptor, field or result right
+    /// is issued. Generic Scan and ordinary projection are not enough.
+    #[cfg(feature = "q0-read-extension")]
+    pub fn precheck_q0_grouped_reference(
+        &self,
+        permit: &OperationPermit<'_, 'owner>,
+        expected: [u8; 16],
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        self.check_current(permit, Action::Scan)?;
+        if permit.phase() != PortPhase::Read {
+            return Err(denied());
+        }
+        self.policy()
+            .q0_fields()
+            .ok_or_else(denied)?
+            .require_grouped_relation(expected, grant)?;
+        self.check_current(permit, Action::Scan)
+    }
+
+    /// Narrow an already permitted, policy-only name selection before the
+    /// trusted Catalog lookup. An exact-name policy carries an internal
+    /// expected ID; check its grouped eligibility without projecting that
+    /// ID publicly. AllMain has no exact ID, so check that at least one
+    /// grouped relation exists in the policy, then require the separately
+    /// observed exact ID before detailed descriptor projection.
+    #[cfg(feature = "q0-read-extension")]
+    pub fn precheck_q0_grouped_lookup(
+        &self,
+        lookup: &AuthorizedLookup<'_, '_, 'owner>,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        let permit = lookup.allowed.permit;
+        if lookup.allowed.action != Action::Scan
+            || !matches!(lookup.allowed.target, UseTarget::LookupOnly)
+            || permit.phase() != PortPhase::Read
+        {
+            return Err(denied());
+        }
+        self.check_current(permit, Action::Scan)?;
+        let fields = self.policy().q0_fields().ok_or_else(denied)?;
+        match lookup.constraint {
+            ObjectConstraint::Exact(id) => fields.require_grouped_relation(id, grant)?,
+            ObjectConstraint::AnyInCurrentMain => fields.require_any_grouped_relation(grant)?,
+        }
+        self.check_current(permit, Action::Scan)
+    }
+
+    /// Exact order membership before a stable-ID lookup. This is an
+    /// admission prerequisite only; no descriptor, field or result right
+    /// is issued. Generic Scan and ordinary projection are not enough.
+    #[cfg(feature = "q0-read-extension")]
+    pub fn precheck_q0_order_reference(
+        &self,
+        permit: &OperationPermit<'_, 'owner>,
+        expected: [u8; 16],
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        self.check_current(permit, Action::Scan)?;
+        if permit.phase() != PortPhase::Read {
+            return Err(denied());
+        }
+        self.policy()
+            .q0_fields()
+            .ok_or_else(denied)?
+            .require_order_relation(expected, grant)?;
+        self.check_current(permit, Action::Scan)
+    }
+
+    /// Narrow an already permitted, policy-only name selection before the
+    /// trusted Catalog lookup. An exact-name policy carries an internal
+    /// expected ID; check its order eligibility without projecting that
+    /// ID publicly. AllMain has no exact ID, so check that at least one
+    /// order relation exists in the policy, then require the separately
+    /// observed exact ID before detailed descriptor projection.
+    #[cfg(feature = "q0-read-extension")]
+    pub fn precheck_q0_order_lookup(
+        &self,
+        lookup: &AuthorizedLookup<'_, '_, 'owner>,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        let permit = lookup.allowed.permit;
+        if lookup.allowed.action != Action::Scan
+            || !matches!(lookup.allowed.target, UseTarget::LookupOnly)
+            || permit.phase() != PortPhase::Read
+        {
+            return Err(denied());
+        }
+        self.check_current(permit, Action::Scan)?;
+        let fields = self.policy().q0_fields().ok_or_else(denied)?;
+        match lookup.constraint {
+            ObjectConstraint::Exact(id) => fields.require_order_relation(id, grant)?,
+            ObjectConstraint::AnyInCurrentMain => fields.require_any_order_relation(grant)?,
+        }
+        self.check_current(permit, Action::Scan)
+    }
+
+    /// Exact join occurrence membership before a stable-ID lookup. This is an
+    /// admission prerequisite only; no descriptor, field or result right
+    /// is issued. Generic Scan and ordinary projection are not enough.
+    #[cfg(feature = "q0-read-extension")]
+    pub fn precheck_q0_join_reference(
+        &self,
+        permit: &OperationPermit<'_, 'owner>,
+        expected: [u8; 16],
+        role: crate::JoinRole,
+        left_join: bool,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        self.check_current(permit, Action::Scan)?;
+        if permit.phase() != PortPhase::Read {
+            return Err(denied());
+        }
+        self.policy()
+            .q0_fields()
+            .ok_or_else(denied)?
+            .require_join_relation(expected, role, left_join, grant)?;
+        self.check_current(permit, Action::Scan)
+    }
+
+    /// Narrow an already permitted, policy-only name selection before the
+    /// trusted Catalog lookup. An exact-name policy carries an internal
+    /// expected ID; check its join occurrence eligibility without projecting that
+    /// ID publicly. AllMain has no exact ID, so check that at least one
+    /// join occurrence relation exists in the policy, then require the separately
+    /// observed exact ID before detailed descriptor projection.
+    #[cfg(feature = "q0-read-extension")]
+    pub fn precheck_q0_join_lookup(
+        &self,
+        lookup: &AuthorizedLookup<'_, '_, 'owner>,
+        role: crate::JoinRole,
+        left_join: bool,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        let permit = lookup.allowed.permit;
+        if lookup.allowed.action != Action::Scan
+            || !matches!(lookup.allowed.target, UseTarget::LookupOnly)
+            || permit.phase() != PortPhase::Read
+        {
+            return Err(denied());
+        }
+        self.check_current(permit, Action::Scan)?;
+        let fields = self.policy().q0_fields().ok_or_else(denied)?;
+        match lookup.constraint {
+            ObjectConstraint::Exact(id) => {
+                fields.require_join_relation(id, role, left_join, grant)?
+            }
+            ObjectConstraint::AnyInCurrentMain => {
+                fields.require_any_join_relation(role, left_join, grant)?
+            }
+        }
+        self.check_current(permit, Action::Scan)
+    }
+
+    /// No descriptor or native access before explicit K1 namespace rights.
+    #[cfg(feature = "q0-read-extension")]
+    pub fn precheck_k1_reference(
+        &self,
+        permit: &OperationPermit<'_, 'owner>,
+        expected: [u8; 16],
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        self.check_current(permit, Action::Get)?;
+        if permit.phase() != PortPhase::Read {
+            return Err(denied());
+        }
+        self.policy()
+            .q0_fields()
+            .ok_or_else(denied)?
+            .require_k1_namespace(expected, grant)?;
+        self.check_current(permit, Action::Get)
+    }
+    /// Additional policy-only gate; a name lookup grant does not permit Get.
+    #[cfg(feature = "q0-read-extension")]
+    pub fn precheck_k1_lookup(
+        &self,
+        lookup: &AuthorizedLookup<'_, '_, 'owner>,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<()> {
+        let permit = lookup.allowed.permit;
+        if lookup.allowed.action != Action::Get
+            || !matches!(lookup.allowed.target, UseTarget::LookupOnly)
+            || permit.phase() != PortPhase::Read
+        {
+            return Err(denied());
+        }
+        self.check_current(permit, Action::Get)?;
+        let rights = self.policy().q0_fields().ok_or_else(denied)?;
+        match lookup.constraint {
+            ObjectConstraint::Exact(id) => rights.require_k1_namespace(id, grant)?,
+            ObjectConstraint::AnyInCurrentMain => rights.require_any_k1_namespace(grant)?,
+        }
+        self.check_current(permit, Action::Get)
+    }
+
+    /// Binds only the trusted descriptor's exact opaque namespace and
+    /// pinned cut to the originally registered K1 point attempt. Model
+    /// owns key/value type/codec and native key resolution; Core owns final
+    /// completion. A namespace authorization is not a reusable Get result.
+    #[cfg(feature = "q0-read-extension")]
+    #[allow(clippy::too_many_arguments)]
+    pub fn authorize_k1_point<'operation, 'permit>(
+        &'operation self,
+        permit: &'operation OperationPermit<'permit, 'owner>,
+        attempt: &Q0AttemptPermit<'permit, 'owner>,
+        observed_owner: &InstanceIdentity<'_, 'owner>,
+        name: &'operation str,
+        id: [u8; 16],
+        stamp: SnapshotStamp,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<AuthorizedK1Point<'operation, 'permit, 'owner>> {
+        if !attempt.matches_operation(permit)
+            || !attempt.is_k1_point_reference()
+            || attempt.stamp() != stamp
+            || attempt.local() != permit.local()
+            || !attempt.lineage().matches_grant(grant)
+            || !permit.identity().same_instance(observed_owner)
+            || stamp.database_id() != observed_owner.database_id()
+            || stamp.scope_revision() != permit.local().scope_revision()
+        {
+            return Err(denied());
+        }
+        attempt.validate_current(permit)?;
+        self.precheck_k1_reference(permit, id, grant)?;
+        let use_ =
+            self.authorize_owner_object(permit, Action::Get, observed_owner, name, id, grant)?;
+        use_.validate_current()?;
+        attempt.validate_current(permit)?;
+        Ok(AuthorizedK1Point {
+            use_,
+            stamp,
+            namespace: id,
+            attempt: attempt.identity_witness(),
+        })
+    }
+    /// Complete independent Security field-use check. Trusted coordinator
+    /// supplies the already-qualified owner relation and immutable pinned cut;
+    /// the structural layout and raw IDs alone never create a grant. Existing
+    /// LocalPolicy without explicit Q0 permission always refuses this call.
+    pub fn authorize_q0_fields<'operation, 'permit>(
+        &'operation self,
+        permit: &'operation OperationPermit<'permit, 'owner>,
+        view: Q0OwnerView<'operation, '_, 'owner, '_, '_>,
+        request: Q0FieldRequest<'operation>,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<AuthorizedQ0Fields<'operation, 'permit, 'owner>> {
+        let Q0OwnerView {
+            owner: observed_owner,
+            name: observed_name,
+            stamp,
+            layout,
+        } = view;
+        self.check_current(permit, Action::Scan)?;
+        if permit.phase() != PortPhase::Read {
+            return Err(denied());
+        }
+        let fields = self.policy().q0_fields().ok_or_else(denied)?;
+        let relation = layout.identity().parent();
+        let use_ = self.authorize_owner_object(
+            permit,
+            Action::Scan,
+            observed_owner,
+            observed_name,
+            relation,
+            grant,
+        )?;
+        let types = self.q0_types().ok_or_else(denied)?;
+        check_q0_layout(permit, observed_owner, stamp, layout, types)?;
+        let primary = layout.primary().field_id();
+        // Authorize every requested field-use against inert host policy
+        // before searching owner descriptor fields. Ungranted hidden fields
+        // do not reveal existence or shape.
+        fields.require(
+            relation,
+            primary,
+            request.predicate,
+            request.projection,
+            grant,
+        )?;
+        check_q0_fields(layout, request, grant)?;
+        use_.validate_current()?;
+        Ok(AuthorizedQ0Fields {
+            use_,
+            stamp,
+            relation,
+            primary,
+            request,
+            fields: layout.fields(),
+            types,
+        })
+    }
+
+    /// Authorize complete field uses against an exact registered Q0 attempt.
+    /// Registration comes from Core's static owner bridge; this function never
+    /// obtains or mints a provider pin, begins a scan, or transfers output.
+    #[cfg(feature = "q0-read-extension")]
+    pub fn authorize_q0_attempt_fields<'operation, 'permit>(
+        &'operation self,
+        permit: &'operation OperationPermit<'permit, 'owner>,
+        attempt: &Q0AttemptPermit<'permit, 'owner>,
+        view: Q0OwnerView<'operation, '_, 'owner, '_, '_>,
+        request: Q0FieldRequest<'operation>,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<AuthorizedQ0AttemptFields<'operation, 'permit, 'owner>> {
+        if attempt.is_q0_join_reference()
+            || attempt.is_k1_point_reference()
+            || !attempt.matches_operation(permit)
+            || attempt.stamp() != view.stamp
+            || attempt.local() != permit.local()
+            || !attempt.lineage().matches_grant(grant)
+        {
+            return Err(denied());
+        }
+        attempt.validate_current(permit)?;
+        let fields = self.authorize_q0_fields(permit, view, request, grant)?;
+        attempt.validate_current(permit)?;
+        Ok(AuthorizedQ0AttemptFields {
+            fields,
+            attempt: attempt.identity_witness(),
+        })
+    }
+
+    /// Authorize the whole distinct aggregate operation before any physical
+    /// member borrow. A projection grant, raw layout, matching ID or old
+    /// ordinary attempt proof cannot produce this scoped token.
+    #[cfg(feature = "q0-read-extension")]
+    pub fn authorize_q0_aggregate_attempt_fields<'operation, 'permit>(
+        &'operation self,
+        permit: &'operation OperationPermit<'permit, 'owner>,
+        attempt: &Q0AttemptPermit<'permit, 'owner>,
+        view: Q0OwnerView<'operation, '_, 'owner, '_, '_>,
+        request: Q0AggregateFieldRequest<'operation>,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<AuthorizedQ0AggregateAttemptFields<'operation, 'permit, 'owner>> {
+        if attempt.is_q0_join_reference()
+            || attempt.is_k1_point_reference()
+            || !attempt.matches_operation(permit)
+            || attempt.stamp() != view.stamp
+            || attempt.local() != permit.local()
+            || !attempt.lineage().matches_grant(grant)
+        {
+            return Err(denied());
+        }
+        attempt.validate_current(permit)?;
+        let Q0OwnerView {
+            owner: observed_owner,
+            name: observed_name,
+            stamp,
+            layout,
+        } = view;
+        self.check_current(permit, Action::Scan)?;
+        if permit.phase() != PortPhase::Read {
+            return Err(denied());
+        }
+        let fields = self.policy().q0_fields().ok_or_else(denied)?;
+        let relation = layout.identity().parent();
+        let use_ = self.authorize_owner_object(
+            permit,
+            Action::Scan,
+            observed_owner,
+            observed_name,
+            relation,
+            grant,
+        )?;
+        let types = self.q0_types().ok_or_else(denied)?;
+        check_q0_layout(permit, observed_owner, stamp, layout, types)?;
+        let primary = layout.primary().field_id();
+        fields.require_aggregate(relation, primary, request.operands, grant)?;
+        check_q0_aggregate_fields(layout, request, grant)?;
+        use_.validate_current()?;
+        attempt.validate_current(permit)?;
+        Ok(AuthorizedQ0AggregateAttemptFields {
+            use_,
+            stamp,
+            relation,
+            primary,
+            request,
+            fields: layout.fields(),
+            types,
+            attempt: attempt.identity_witness(),
+        })
+    }
+
+    /// Authorize the whole distinct GROUP0 operation before any physical
+    /// member borrow. A projection grant, raw layout, matching ID or old
+    /// ordinary attempt proof cannot produce this scoped token.
+    #[cfg(feature = "q0-read-extension")]
+    pub fn authorize_q0_grouped_attempt_fields<'operation, 'permit>(
+        &'operation self,
+        permit: &'operation OperationPermit<'permit, 'owner>,
+        attempt: &Q0AttemptPermit<'permit, 'owner>,
+        view: Q0OwnerView<'operation, '_, 'owner, '_, '_>,
+        request: Q0GroupedFieldRequest<'operation>,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<AuthorizedQ0GroupedAttemptFields<'operation, 'permit, 'owner>> {
+        if attempt.is_q0_join_reference()
+            || attempt.is_k1_point_reference()
+            || !attempt.matches_operation(permit)
+            || attempt.stamp() != view.stamp
+            || attempt.local() != permit.local()
+            || !attempt.lineage().matches_grant(grant)
+        {
+            return Err(denied());
+        }
+        attempt.validate_current(permit)?;
+        let Q0OwnerView {
+            owner: observed_owner,
+            name: observed_name,
+            stamp,
+            layout,
+        } = view;
+        self.check_current(permit, Action::Scan)?;
+        if permit.phase() != PortPhase::Read {
+            return Err(denied());
+        }
+        let fields = self.policy().q0_fields().ok_or_else(denied)?;
+        let relation = layout.identity().parent();
+        let use_ = self.authorize_owner_object(
+            permit,
+            Action::Scan,
+            observed_owner,
+            observed_name,
+            relation,
+            grant,
+        )?;
+        let types = self.q0_types().ok_or_else(denied)?;
+        check_q0_layout(permit, observed_owner, stamp, layout, types)?;
+        let primary = layout.primary().field_id();
+        fields.require_grouped(
+            relation,
+            primary,
+            request.group_key,
+            request.operands,
+            grant,
+        )?;
+        check_q0_grouped_fields(layout, request, grant)?;
+        use_.validate_current()?;
+        attempt.validate_current(permit)?;
+        Ok(AuthorizedQ0GroupedAttemptFields {
+            use_,
+            stamp,
+            relation,
+            primary,
+            request,
+            fields: layout.fields(),
+            types,
+            attempt: attempt.identity_witness(),
+        })
+    }
+
+    /// Authorize the whole distinct Q0-ORDER1 operation before any physical
+    /// member borrow. A projection grant, raw layout, matching ID or old
+    /// ordinary attempt proof cannot produce this scoped token.
+    #[cfg(feature = "q0-read-extension")]
+    pub fn authorize_q0_order_attempt_fields<'operation, 'permit>(
+        &'operation self,
+        permit: &'operation OperationPermit<'permit, 'owner>,
+        attempt: &Q0AttemptPermit<'permit, 'owner>,
+        view: Q0OwnerView<'operation, '_, 'owner, '_, '_>,
+        request: Q0OrderFieldRequest<'operation>,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<AuthorizedQ0OrderAttemptFields<'operation, 'permit, 'owner>> {
+        if attempt.is_q0_join_reference()
+            || attempt.is_k1_point_reference()
+            || !attempt.matches_operation(permit)
+            || attempt.stamp() != view.stamp
+            || attempt.local() != permit.local()
+            || !attempt.lineage().matches_grant(grant)
+        {
+            return Err(denied());
+        }
+        attempt.validate_current(permit)?;
+        let Q0OwnerView {
+            owner: observed_owner,
+            name: observed_name,
+            stamp,
+            layout,
+        } = view;
+        self.check_current(permit, Action::Scan)?;
+        if permit.phase() != PortPhase::Read {
+            return Err(denied());
+        }
+        let fields = self.policy().q0_fields().ok_or_else(denied)?;
+        let relation = layout.identity().parent();
+        let use_ = self.authorize_owner_object(
+            permit,
+            Action::Scan,
+            observed_owner,
+            observed_name,
+            relation,
+            grant,
+        )?;
+        let types = self.q0_types().ok_or_else(denied)?;
+        check_q0_layout(permit, observed_owner, stamp, layout, types)?;
+        let primary = layout.primary().field_id();
+        fields.require_order(
+            relation,
+            primary,
+            request.predicate,
+            request.projection,
+            request.ranking_key,
+            grant,
+        )?;
+        check_q0_order_fields(layout, request, grant)?;
+        use_.validate_current()?;
+        attempt.validate_current(permit)?;
+        Ok(AuthorizedQ0OrderAttemptFields {
+            use_,
+            stamp,
+            relation,
+            primary,
+            request,
+            fields: layout.fields(),
+            types,
+            attempt: attempt.identity_witness(),
+        })
+    }
+
+    /// Authorize the whole distinct SQL-J1 role operation before any physical
+    /// member borrow. A projection grant, raw layout, matching ID or old
+    /// ordinary attempt proof cannot produce this scoped token.
+    #[cfg(feature = "q0-read-extension")]
+    pub fn authorize_q0_join_attempt_fields<'operation, 'permit>(
+        &'operation self,
+        permit: &'operation OperationPermit<'permit, 'owner>,
+        attempt: &Q0AttemptPermit<'permit, 'owner>,
+        view: Q0OwnerView<'operation, '_, 'owner, '_, '_>,
+        request: Q0JoinFieldRequest<'operation>,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<AuthorizedQ0JoinAttemptFields<'operation, 'permit, 'owner>> {
+        if !attempt.is_q0_join_reference()
+            || !attempt.matches_operation(permit)
+            || attempt.stamp() != view.stamp
+            || attempt.local() != permit.local()
+            || !attempt.lineage().matches_grant(grant)
+        {
+            return Err(denied());
+        }
+        attempt.validate_current(permit)?;
+        let Q0OwnerView {
+            owner: observed_owner,
+            name: observed_name,
+            stamp,
+            layout,
+        } = view;
+        self.check_current(permit, Action::Scan)?;
+        if permit.phase() != PortPhase::Read {
+            return Err(denied());
+        }
+        let fields = self.policy().q0_fields().ok_or_else(denied)?;
+        let relation = layout.identity().parent();
+        let use_ = self.authorize_owner_object(
+            permit,
+            Action::Scan,
+            observed_owner,
+            observed_name,
+            relation,
+            grant,
+        )?;
+        let types = self.q0_types().ok_or_else(denied)?;
+        check_q0_layout(permit, observed_owner, stamp, layout, types)?;
+        let primary = layout.primary().field_id();
+        fields.require_join(relation, primary, request, grant)?;
+        // Empty per-side projection is valid. Duplicates and type/equality
+        // diagnostics belong to the whole two-role binder after both proofs.
+        check_q0_single_field(layout, request.equality, grant)?;
+        for field in [request.residual, request.predicate, request.projection]
+            .into_iter()
+            .flatten()
+        {
+            check_q0_single_field(layout, *field, grant)?;
+        }
+        use_.validate_current()?;
+        attempt.validate_current(permit)?;
+        Ok(AuthorizedQ0JoinAttemptFields {
+            use_,
+            stamp,
+            relation,
+            primary,
+            request,
+            fields: layout.fields(),
+            types,
+            attempt: attempt.identity_witness(),
+        })
+    }
+
+    /// Explicitly authorize opaque maintenance-copy on this admitted Commit
+    /// invocation. AllMain is independently checked; exact-subset policies
+    /// remain unavailable for whole-root copying until separately qualified.
+    pub fn authorize_maintenance_copy<'operation, 'permit>(
+        &'operation self,
+        permit: &'operation OperationPermit<'permit, 'owner>,
+    ) -> Result<AuthorizedMaintenance<'operation, 'permit, 'owner>> {
+        self.check_current(permit, Action::CommitWrite)?;
+        if !matches!(
+            self.policy().permissions().objects(),
+            crate::ObjectScope::AllMain
+        ) {
+            return Err(denied());
+        }
+        Ok(AuthorizedMaintenance { permit })
+    }
+
+    /// Namespace-only actions (including create-in-main, not an object that
+    /// doesn't yet exist) require their own explicit permission.
+    pub fn authorize_namespace<'operation, 'permit>(
+        &'operation self,
+        permit: &'operation OperationPermit<'permit, 'owner>,
+        action: Action,
+    ) -> Result<AuthorizedUse<'operation, 'permit, 'owner>> {
+        if !action.namespace_action() {
+            return Err(denied());
+        }
+        self.check_current(permit, action)?;
+        Ok(AuthorizedUse {
+            permit,
+            action,
+            target: UseTarget::Namespace,
+        })
+    }
+
+    /// Gate the exact name/action before a catalog lookup. An outside-scope
+    /// exact name and unknown foreign name both refuse with the same Denied.
+    pub fn authorize_name_lookup<'operation, 'permit>(
+        &'operation self,
+        permit: &'operation OperationPermit<'permit, 'owner>,
+        action: Action,
+        name: &'operation str,
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<AuthorizedLookup<'operation, 'permit, 'owner>> {
+        if !action.is_object_action() {
+            return Err(denied());
+        }
+        self.check_current(permit, action)?;
+        let constraint = self.policy().permissions().name_constraint(name, grant)?;
+        self.check_current(permit, action)?;
+        Ok(AuthorizedLookup {
+            allowed: AuthorizedUse {
+                permit,
+                action,
+                target: UseTarget::LookupOnly,
+            },
+            name,
+            constraint,
+        })
+    }
+
+    /// Entry for an opaque object handle after the existing catalog/model
+    /// owner has verified that handle's incarnation, kind and object identity.
+    /// No constructor from raw user ID, handle validation, or lookup here.
+    /// Compare the independently verified immutable observation against this
+    /// exact current policy and Core permit before provider data access.
+    pub fn authorize_owner_object<'operation, 'permit>(
+        &'operation self,
+        permit: &'operation OperationPermit<'permit, 'owner>,
+        action: Action,
+        observed_owner: &InstanceIdentity<'_, 'owner>,
+        observed_name: &'operation str,
+        observed_id: [u8; 16],
+        grant: &mut RequestGrant<'owner>,
+    ) -> Result<AuthorizedUse<'operation, 'permit, 'owner>> {
+        if !action.is_object_action() {
+            return Err(denied());
+        }
+        self.check_current(permit, action)?;
+        if !permit.identity().same_instance(observed_owner) {
+            return Err(denied());
+        }
+        let constraint = self
+            .policy()
+            .permissions()
+            .name_constraint(observed_name, grant)?;
+        if !constraint.accepts(observed_id) {
+            return Err(denied());
+        }
+        self.check_current(permit, action)?;
+        Ok(AuthorizedUse {
+            permit,
+            action,
+            target: UseTarget::Object {
+                name: observed_name,
+                id: observed_id,
+            },
+        })
+    }
+}
+
+/// A current exact durable permission borrows both the original owner policy
+/// and the unforgeable original operation. It cannot survive revoke/replay.
+/// No catalog lookup or receipt disclosure is performed here.
+#[cfg(feature = "d1c-id1")]
+pub struct DurableAuthorization<'x, 'p, 'h, 'a, 's> {
+    principal: &'x crate::DurablePrincipal<'h, 'a, 's>,
+    attempt: &'x samueldb_core::context::DurableAttempt<'p, 'a>,
+    action: crate::DurableAction,
+    object: Option<(&'x str, crate::permission::ObjectConstraint)>,
+}
+#[cfg(feature = "d1c-id1")]
+impl<'h, 'a, 's> crate::DurablePrincipal<'h, 'a, 's> {
+    pub fn authorize<'x, 'p>(
+        &'x self,
+        attempt: &'x samueldb_core::context::DurableAttempt<'p, 'a>,
+        action: crate::DurableAction,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<DurableAuthorization<'x, 'p, 'h, 'a, 's>> {
+        if action.object_action() {
+            return Err(denied());
+        }
+        self.check_current(attempt, action, grant)?;
+        grant.consume_work(1)?;
+        Ok(DurableAuthorization {
+            principal: self,
+            attempt,
+            action,
+            object: None,
+        })
+    }
+    pub fn authorize_lookup<'x, 'p>(
+        &'x self,
+        attempt: &'x samueldb_core::context::DurableAttempt<'p, 'a>,
+        action: crate::DurableAction,
+        name: &'x str,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<DurableAuthorization<'x, 'p, 'h, 'a, 's>> {
+        if !action.object_action() {
+            return Err(denied());
+        }
+        self.check_current(attempt, action, grant)?;
+        let extent = u64::try_from(name.len()).map_err(|_| denied())?;
+        grant.check_input_bytes(extent)?;
+        grant.consume_work(extent)?;
+        if name.is_empty() || name.as_bytes().contains(&0) {
+            return Err(denied());
+        }
+        let constraint = self.object_constraint(name, grant)?;
+        self.check_current(attempt, action, grant)?;
+        Ok(DurableAuthorization {
+            principal: self,
+            attempt,
+            action,
+            object: Some((name, constraint)),
+        })
+    }
+}
+#[cfg(feature = "d1c-id1")]
+impl<'a> DurableAuthorization<'_, '_, '_, 'a, '_> {
+    pub fn revalidate(
+        &self,
+        attempt: &samueldb_core::context::DurableAttempt<'_, 'a>,
+        grant: &RequestGrant<'a>,
+    ) -> Result<()> {
+        if !core::ptr::eq(self.attempt, attempt) {
+            return Err(denied());
+        }
+        self.principal.check_current(attempt, self.action, grant)
+    }
+    /// Exact catalog owner supplies observed ID/name only after scoped name
+    /// precheck. Matching raw labels alone do not qualify a different object.
+    pub fn check_object(
+        &self,
+        attempt: &samueldb_core::context::DurableAttempt<'_, 'a>,
+        name: &str,
+        id: [u8; 16],
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.revalidate(attempt, grant)?;
+        let (requested, constraint) = self.object.ok_or_else(denied)?;
+        grant
+            .consume_work(u64::try_from(requested.len().min(name.len())).map_err(|_| denied())?)?;
+        if requested != name || u128::from_be_bytes(id) < 2 || !constraint.accepts(id) {
+            return Err(denied());
+        }
+        self.revalidate(attempt, grant)
+    }
+}

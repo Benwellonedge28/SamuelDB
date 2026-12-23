@@ -3,10 +3,10 @@ document_id: "SDB-DOC-68555148D57D9DF79BD5"
 title: "Contract: crates/languages/samueldb-sdl/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 9
+package_revision: 221
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/languages/samueldb-sdl/src/lib.rs"
 contract_level: 4
 design_path: "crates/languages/samueldb-sdl/src/lib.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-68555148D57D9DF79BD5-51038F76EB","REQ-68555148D57D9DF79BD5-R153-01","REQ-68555148D57D9DF79BD5-R153-02","REQ-68555148D57D9DF79BD5-R168-01","REQ-68555148D57D9DF79BD5-R169-01","REQ-68555148D57D9DF79BD5-R194-01","REQ-68555148D57D9DF79BD5-R197-01"]
-test_ids: ["TEST-68555148D57D9DF79BD5-0021C35443","TEST-68555148D57D9DF79BD5-25F34F3EB6","TEST-68555148D57D9DF79BD5-78BE544D20","TEST-68555148D57D9DF79BD5-R153-01","TEST-68555148D57D9DF79BD5-R153-02","TEST-68555148D57D9DF79BD5-R168-01","TEST-68555148D57D9DF79BD5-R169-01","TEST-68555148D57D9DF79BD5-R194-01","TEST-68555148D57D9DF79BD5-R197-01"]
+requirement_ids: ["REQ-68555148D57D9DF79BD5-51038F76EB","REQ-68555148D57D9DF79BD5-R153-01","REQ-68555148D57D9DF79BD5-R153-02","REQ-68555148D57D9DF79BD5-R168-01","REQ-68555148D57D9DF79BD5-R169-01","REQ-68555148D57D9DF79BD5-R194-01","REQ-68555148D57D9DF79BD5-R197-01","REQ-68555148D57D9DF79BD5-R219-01","REQ-68555148D57D9DF79BD5-R221-01"]
+test_ids: ["TEST-68555148D57D9DF79BD5-0021C35443","TEST-68555148D57D9DF79BD5-25F34F3EB6","TEST-68555148D57D9DF79BD5-78BE544D20","TEST-68555148D57D9DF79BD5-R153-01","TEST-68555148D57D9DF79BD5-R153-02","TEST-68555148D57D9DF79BD5-R168-01","TEST-68555148D57D9DF79BD5-R169-01","TEST-68555148D57D9DF79BD5-R194-01","TEST-68555148D57D9DF79BD5-R197-01","TEST-68555148D57D9DF79BD5-R219-01","TEST-68555148D57D9DF79BD5-R221-01"]
 referenced_requirement_ids: ["P059"]
 prior_document_sha256: "4d298a953b3cc56961e48bc4a70a79110ca56108f240954f077e22060607fe5a"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f4c0e2372850ebd4d830b2e14552bbfa3c6ac6604614ccffe8b63db6fd9c07d9"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-68555148D57D9DF79BD5-51038F76EB","TEST-68555148D57D9DF79BD5-0021C35443"],"dependency":["TEST-68555148D57D9DF79BD5-78BE544D20"],"verification":["TEST-68555148D57D9DF79BD5-78BE544D20"]}}
-paired_requirement_tests: [{"requirement":"REQ-68555148D57D9DF79BD5-R153-01","test":"TEST-68555148D57D9DF79BD5-R153-01","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R153-02","test":"TEST-68555148D57D9DF79BD5-R153-02","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R168-01","test":"TEST-68555148D57D9DF79BD5-R168-01","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R169-01","test":"TEST-68555148D57D9DF79BD5-R169-01","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R194-01","test":"TEST-68555148D57D9DF79BD5-R194-01","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R197-01","test":"TEST-68555148D57D9DF79BD5-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-68555148D57D9DF79BD5-R153-01","test":"TEST-68555148D57D9DF79BD5-R153-01","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R153-02","test":"TEST-68555148D57D9DF79BD5-R153-02","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R168-01","test":"TEST-68555148D57D9DF79BD5-R168-01","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R169-01","test":"TEST-68555148D57D9DF79BD5-R169-01","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R194-01","test":"TEST-68555148D57D9DF79BD5-R194-01","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R197-01","test":"TEST-68555148D57D9DF79BD5-R197-01","status":"NotRun"},{"requirement":"REQ-68555148D57D9DF79BD5-R219-01","test":"TEST-68555148D57D9DF79BD5-R219-01","status":"Pass"},{"requirement":"REQ-68555148D57D9DF79BD5-R221-01","test":"TEST-68555148D57D9DF79BD5-R221-01","status":"NotRun"}]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only."}
 ---
@@ -272,3 +272,19 @@ Controlling design references: [sdl.md](../../../../docs/implementation/crates/s
 **Remaining gate:** Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 219 candidate — isolated SDL-neutral syntax lane
+
+**REQ-68555148D57D9DF79BD5-R219-01.** The local selected syntax module MUST preserve its owner boundary and the stated scoped behaviour. One explicit default-off sdl0-q0 frontend facade; no other frontend route. sdl0_refuses_malformed_and_broader_without_lowering and selected/off builds passed.
+
+**TEST-68555148D57D9DF79BD5-R219-01 (Pass; verifies REQ-68555148D57D9DF79BD5-R219-01, isolated syntax/graph only).** Exact two-crate selected/off local x86_64-unknown-linux-gnu Rust 1.97.1 checks, six targeted unit tests and selected all-target Clippy passed. No host, Query, transaction, provider, authorization or runtime result qualification.
+
+Existing parent contracts and historical statuses remain unchanged. Public inert construction never creates parser provenance or permission; full SDL0-Q0 ingress remains held. No protected CI or repository publication.
+
+
+## Revision 221 — exact local SDL-K1 source candidate
+
+**REQ-68555148D57D9DF79BD5-R221-01.** Expose parse_sdl_k1 and ParsedK1 only under explicit sdl-k1-local. Shared scanner/parser/AST roles remain separate from SDL0 relation parsing; no execution or typed owner authority.
+
+**TEST-68555148D57D9DF79BD5-R221-01 (NotRun for full acceptance; executed scoped evidence recorded separately).** Exact fixed local K1 source checks, independent original SDL0 regression and selected host point outcome tests are individually recorded in separate evidence. No hosted CI, broader grammar, runtime profile or unobserved point-failure claims.

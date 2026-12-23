@@ -1,0 +1,59 @@
+//! # Ownership
+//! G1-V local host evidence and fallible charged byte backing.
+//! # Does not own
+//! Provider registry admission, durable storage, networking, cryptography,
+//! native/accelerated execution, transaction authority or resource ledgers.
+//! # Invariants
+//! Only the explicitly selected volatile module set is reachable.
+//! # Integration
+//! Host owner → local volatile qualification → resource-backed memory provider.
+//! # Testing
+//! Actual bounded allocation, identity mismatch and feature/extent refusal.
+
+#![forbid(unsafe_code)]
+
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+mod capabilities;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+mod memory;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+mod memory_provider;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+mod platform;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+mod provider;
+
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub use capabilities::{Capability, HostCapabilities, HostDescriptor, HostIdentity};
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub use memory::{checked_byte_layout, ByteBuffer};
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub use memory_provider::{MemoryCandidate, VolatileMemoryProvider};
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub use platform::VolatileHost;
+#[cfg(any(feature = "g1-v", feature = "d1c-id1"))]
+pub use provider::{ProviderEvidence, ProviderRole};
+
+#[cfg(all(feature = "d1c-id1", feature = "g1-v"))]
+compile_error!("select only one Platform cell");
+#[cfg(all(
+    feature = "d1c-id1",
+    not(all(
+        target_arch = "x86_64",
+        target_os = "linux",
+        target_env = "gnu",
+        target_pointer_width = "64"
+    ))
+))]
+compile_error!("D1C-ID1 fixture platform is native x86_64-unknown-linux-gnu only");
+#[cfg(feature = "d1c-id1")]
+mod filesystem;
+#[cfg(feature = "d1c-id1")]
+pub use filesystem::{
+    ActiveWal, AppendBarrier, AppendProgress, ConfirmedAppend, ExistingMember, Fence, FixtureRoot,
+    FixtureScope, MechanicsEvidence, Name, OperationReceipt, Parent, PreparedReplace, ReadOutcome,
+    RetiredWal, RootWitness, Slot, WalWitness,
+};
+
+#[cfg(feature = "d1c-id1")]
+pub use capabilities::Mode3Requirements;

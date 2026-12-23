@@ -3,8 +3,8 @@ document_id: "SDB-DOC-518C3ABE7706A62CABEC"
 title: "Build contract: crates/samueldb-storage-native/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 9
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: ["storage-api","encoding","platform","security","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-518C3ABE7706A62CABEC-074848E0F6","REQ-518C3ABE7706A62CABEC-2649C12C29","REQ-518C3ABE7706A62CABEC-39988937F7","REQ-518C3ABE7706A62CABEC-BBFC16FDE3","REQ-518C3ABE7706A62CABEC-8BDBFFB283","REQ-518C3ABE7706A62CABEC-5831A23246","REQ-518C3ABE7706A62CABEC-FA19F47C71","REQ-518C3ABE7706A62CABEC-R151-01","REQ-518C3ABE7706A62CABEC-R151-02","REQ-518C3ABE7706A62CABEC-R160-01","REQ-518C3ABE7706A62CABEC-R162-01","REQ-518C3ABE7706A62CABEC-R195-01","REQ-518C3ABE7706A62CABEC-R196-01","REQ-518C3ABE7706A62CABEC-R197-01","REQ-518C3ABE7706A62CABEC-R197-02"]
-test_ids: ["TEST-518C3ABE7706A62CABEC-9A8163E88B","TEST-518C3ABE7706A62CABEC-R151-01","TEST-518C3ABE7706A62CABEC-R151-02","TEST-518C3ABE7706A62CABEC-R160-01","TEST-518C3ABE7706A62CABEC-R162-01","TEST-518C3ABE7706A62CABEC-R195-01","TEST-518C3ABE7706A62CABEC-R196-01","TEST-518C3ABE7706A62CABEC-R197-01","TEST-518C3ABE7706A62CABEC-R197-02"]
+requirement_ids: ["REQ-518C3ABE7706A62CABEC-074848E0F6","REQ-518C3ABE7706A62CABEC-2649C12C29","REQ-518C3ABE7706A62CABEC-39988937F7","REQ-518C3ABE7706A62CABEC-BBFC16FDE3","REQ-518C3ABE7706A62CABEC-8BDBFFB283","REQ-518C3ABE7706A62CABEC-5831A23246","REQ-518C3ABE7706A62CABEC-FA19F47C71","REQ-518C3ABE7706A62CABEC-R151-01","REQ-518C3ABE7706A62CABEC-R151-02","REQ-518C3ABE7706A62CABEC-R160-01","REQ-518C3ABE7706A62CABEC-R162-01","REQ-518C3ABE7706A62CABEC-R195-01","REQ-518C3ABE7706A62CABEC-R196-01","REQ-518C3ABE7706A62CABEC-R197-01","REQ-518C3ABE7706A62CABEC-R197-02","REQ-518C3ABE7706A62CABEC-R222-01","REQ-518C3ABE7706A62CABEC-R224-01"]
+test_ids: ["TEST-518C3ABE7706A62CABEC-9A8163E88B","TEST-518C3ABE7706A62CABEC-R151-01","TEST-518C3ABE7706A62CABEC-R151-02","TEST-518C3ABE7706A62CABEC-R160-01","TEST-518C3ABE7706A62CABEC-R162-01","TEST-518C3ABE7706A62CABEC-R195-01","TEST-518C3ABE7706A62CABEC-R196-01","TEST-518C3ABE7706A62CABEC-R197-01","TEST-518C3ABE7706A62CABEC-R197-02","TEST-518C3ABE7706A62CABEC-R222-01","TEST-518C3ABE7706A62CABEC-R224-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "eba816dc905b0ae2f5abec84b3de2b5c543faba86535919cf14e8ecbcf13cb31"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "266195ba512376bb4f7147b6d0025d1c68c4056e60e3e3f823f25e8fe57ff337"
-paired_requirement_tests: [{"requirement":"REQ-518C3ABE7706A62CABEC-R151-01","test":"TEST-518C3ABE7706A62CABEC-R151-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R151-02","test":"TEST-518C3ABE7706A62CABEC-R151-02","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R160-01","test":"TEST-518C3ABE7706A62CABEC-R160-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R162-01","test":"TEST-518C3ABE7706A62CABEC-R162-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R195-01","test":"TEST-518C3ABE7706A62CABEC-R195-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R196-01","test":"TEST-518C3ABE7706A62CABEC-R196-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R197-01","test":"TEST-518C3ABE7706A62CABEC-R197-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R197-02","test":"TEST-518C3ABE7706A62CABEC-R197-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-518C3ABE7706A62CABEC-R151-01","test":"TEST-518C3ABE7706A62CABEC-R151-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R151-02","test":"TEST-518C3ABE7706A62CABEC-R151-02","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R160-01","test":"TEST-518C3ABE7706A62CABEC-R160-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R162-01","test":"TEST-518C3ABE7706A62CABEC-R162-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R195-01","test":"TEST-518C3ABE7706A62CABEC-R195-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R196-01","test":"TEST-518C3ABE7706A62CABEC-R196-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R197-01","test":"TEST-518C3ABE7706A62CABEC-R197-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R197-02","test":"TEST-518C3ABE7706A62CABEC-R197-02","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R222-01","test":"TEST-518C3ABE7706A62CABEC-R222-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R224-01","test":"TEST-518C3ABE7706A62CABEC-R224-01","status":"NotRun"}]
 r195_review: {"disposition":"Scoped pure graph proposal","remaining_gate":"Pure synthetic extent/identity inventory candidate pending owner review; no host removal, real native page/format, file allocator, durable ID issuance or storage activation."}
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure opaque native page view fixture pending scope approval; actual native page registry/checksum/host/provider/protected frame format remained held, prior native extent/D1C unchanged."}
 r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"JOINT owner approval of P1R1-FRAME0 isolated structural owner scope and this exact private test attachment. Actual protected AEAD/tag authentication, key custody, freshness/root, manifest barrier, protected writer/repair and real provider selection remain held. Rust NotRun."}
@@ -258,3 +258,17 @@ Controlling design references: [storage-native.md](../../docs/implementation/cra
 **Remaining gate:** JOINT owner approval of P1R1-FRAME0 isolated structural owner scope and this exact private test attachment. Actual protected AEAD/tag authentication, key custody, freshness/root, manifest barrier, protected writer/repair and real provider selection remain held. Rust NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 222 — Scoped synthetic native implementation
+
+**REQ-518C3ABE7706A62CABEC-R222-01.** The exact independently selected default-off NATIVE-EXTENT-V1 and NATIVE-PAGE-V1 build cells use only existing Resource/Error g1-v foundational interfaces, no provider, build/dev dependency or host target. Combined selector refuses.
+
+**TEST-518C3ABE7706A62CABEC-R222-01 (verifies REQ-518C3ABE7706A62CABEC-R222-01).** Run selected locked native tests and strict Clippy; default-off builds inert, combined selector fails. Local verification evidence is recorded separately; actual host, durable and production qualification remain NotRun.
+
+
+## Revision 224 — Exact plain native physical fixture implementation
+
+**REQ-518C3ABE7706A62CABEC-R224-01.** D1C-ID1 selects exact StorageApi, Encoding, Platform, Resource and Error direct normal edges with explicit d1c-id1 only; both previously approved isolated native-page and native-extent feature scopes remain separate and union refuses. No new target/dependency package, no protected/native runtime qualification follows.
+
+**TEST-518C3ABE7706A62CABEC-R224-01 (verifies REQ-518C3ABE7706A62CABEC-R224-01).** Actual locked offline selected graph and strict native tests; prior pure cells regression, default-off and mixed refusal. Observed scoped local evidence is separately recorded. Production/host qualification, generic reopen/rotation and hosted CI remain NotRun.

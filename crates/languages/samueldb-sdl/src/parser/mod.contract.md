@@ -3,10 +3,10 @@ document_id: "SDB-DOC-14B128F20CC8CE45B8C3"
 title: "Contract: crates/languages/samueldb-sdl/src/parser/mod.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 197
+revision: 7
+package_revision: 221
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/languages/samueldb-sdl/src/parser/mod.rs"
 contract_level: 4
 design_path: "crates/languages/samueldb-sdl/src/parser/mod.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-14B128F20CC8CE45B8C3-7F3E86DD5E","REQ-14B128F20CC8CE45B8C3-R153-01","REQ-14B128F20CC8CE45B8C3-R153-02","REQ-14B128F20CC8CE45B8C3-R194-01","REQ-14B128F20CC8CE45B8C3-R197-01"]
-test_ids: ["TEST-14B128F20CC8CE45B8C3-822A5B4516","TEST-14B128F20CC8CE45B8C3-CA0B7888D9","TEST-14B128F20CC8CE45B8C3-9F9797D6C9","TEST-14B128F20CC8CE45B8C3-R153-01","TEST-14B128F20CC8CE45B8C3-R153-02","TEST-14B128F20CC8CE45B8C3-R194-01","TEST-14B128F20CC8CE45B8C3-R197-01"]
+requirement_ids: ["REQ-14B128F20CC8CE45B8C3-7F3E86DD5E","REQ-14B128F20CC8CE45B8C3-R153-01","REQ-14B128F20CC8CE45B8C3-R153-02","REQ-14B128F20CC8CE45B8C3-R194-01","REQ-14B128F20CC8CE45B8C3-R197-01","REQ-14B128F20CC8CE45B8C3-R219-01","REQ-14B128F20CC8CE45B8C3-R221-01"]
+test_ids: ["TEST-14B128F20CC8CE45B8C3-822A5B4516","TEST-14B128F20CC8CE45B8C3-CA0B7888D9","TEST-14B128F20CC8CE45B8C3-9F9797D6C9","TEST-14B128F20CC8CE45B8C3-R153-01","TEST-14B128F20CC8CE45B8C3-R153-02","TEST-14B128F20CC8CE45B8C3-R194-01","TEST-14B128F20CC8CE45B8C3-R197-01","TEST-14B128F20CC8CE45B8C3-R219-01","TEST-14B128F20CC8CE45B8C3-R221-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "a75c4d05e7d19642fea2a46f1b3bf5526f48ce007b96fe26676cf53ee7914e1e"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "26c7d0044b2ec94b781de7fd4cebd91d17cd2bd106c89f8f29bef2158699db12"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-14B128F20CC8CE45B8C3-7F3E86DD5E","TEST-14B128F20CC8CE45B8C3-822A5B4516"],"dependency":["TEST-14B128F20CC8CE45B8C3-9F9797D6C9"],"verification":["TEST-14B128F20CC8CE45B8C3-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-14B128F20CC8CE45B8C3-R153-01","test":"TEST-14B128F20CC8CE45B8C3-R153-01","status":"NotRun"},{"requirement":"REQ-14B128F20CC8CE45B8C3-R153-02","test":"TEST-14B128F20CC8CE45B8C3-R153-02","status":"NotRun"},{"requirement":"REQ-14B128F20CC8CE45B8C3-R194-01","test":"TEST-14B128F20CC8CE45B8C3-R194-01","status":"NotRun"},{"requirement":"REQ-14B128F20CC8CE45B8C3-R197-01","test":"TEST-14B128F20CC8CE45B8C3-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-14B128F20CC8CE45B8C3-R153-01","test":"TEST-14B128F20CC8CE45B8C3-R153-01","status":"NotRun"},{"requirement":"REQ-14B128F20CC8CE45B8C3-R153-02","test":"TEST-14B128F20CC8CE45B8C3-R153-02","status":"NotRun"},{"requirement":"REQ-14B128F20CC8CE45B8C3-R194-01","test":"TEST-14B128F20CC8CE45B8C3-R194-01","status":"NotRun"},{"requirement":"REQ-14B128F20CC8CE45B8C3-R197-01","test":"TEST-14B128F20CC8CE45B8C3-R197-01","status":"NotRun"},{"requirement":"REQ-14B128F20CC8CE45B8C3-R219-01","test":"TEST-14B128F20CC8CE45B8C3-R219-01","status":"Pass"},{"requirement":"REQ-14B128F20CC8CE45B8C3-R221-01","test":"TEST-14B128F20CC8CE45B8C3-R221-01","status":"NotRun"}]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only."}
 ---
@@ -244,3 +244,19 @@ Controlling design references: [sdl.md](../../../../../docs/implementation/crate
 **Remaining gate:** Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 219 candidate — isolated SDL-neutral syntax lane
+
+**REQ-14B128F20CC8CE45B8C3-R219-01.** The local selected syntax module MUST preserve its owner boundary and the stated scoped behaviour. Precheck input and lexical work, iterative depth bound and no secondary frontend. sdl0_checked_depth_resource_and_foreign_ledger and sdl0_refuses_malformed_and_broader_without_lowering passed.
+
+**TEST-14B128F20CC8CE45B8C3-R219-01 (Pass; verifies REQ-14B128F20CC8CE45B8C3-R219-01, isolated syntax/graph only).** Exact two-crate selected/off local x86_64-unknown-linux-gnu Rust 1.97.1 checks, six targeted unit tests and selected all-target Clippy passed. No host, Query, transaction, provider, authorization or runtime result qualification.
+
+Existing parent contracts and historical statuses remain unchanged. Public inert construction never creates parser provenance or permission; full SDL0-Q0 ingress remains held. No protected CI or repository publication.
+
+
+## Revision 221 — exact local SDL-K1 source candidate
+
+**REQ-14B128F20CC8CE45B8C3-R221-01.** Add separately selected key_lookup module and exact parser export. Existing parser state/scanner/advance/expect and resource/error helpers reused; SDL0 relation path and nesting policy independently selected unchanged.
+
+**TEST-14B128F20CC8CE45B8C3-R221-01 (NotRun for full acceptance; executed scoped evidence recorded separately).** Exact fixed local K1 source checks, independent original SDL0 regression and selected host point outcome tests are individually recorded in separate evidence. No hosted CI, broader grammar, runtime profile or unobserved point-failure claims.

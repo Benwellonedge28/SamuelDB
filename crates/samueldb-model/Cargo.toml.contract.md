@@ -3,8 +3,8 @@ document_id: "SDB-DOC-4DCD15462091E48B88BC"
 title: "Build contract: crates/samueldb-model/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 8
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: ["types","schema","catalog","core","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-4DCD15462091E48B88BC-074848E0F6","REQ-4DCD15462091E48B88BC-2649C12C29","REQ-4DCD15462091E48B88BC-39988937F7","REQ-4DCD15462091E48B88BC-BBFC16FDE3","REQ-4DCD15462091E48B88BC-8BDBFFB283","REQ-4DCD15462091E48B88BC-5831A23246","REQ-4DCD15462091E48B88BC-FA19F47C71","REQ-4DCD15462091E48B88BC-R153-01","REQ-4DCD15462091E48B88BC-R153-02","REQ-4DCD15462091E48B88BC-R160-01","REQ-4DCD15462091E48B88BC-R195-01","REQ-4DCD15462091E48B88BC-R196-01","REQ-4DCD15462091E48B88BC-R196-02"]
-test_ids: ["TEST-4DCD15462091E48B88BC-9A8163E88B","TEST-4DCD15462091E48B88BC-R153-01","TEST-4DCD15462091E48B88BC-R153-02","TEST-4DCD15462091E48B88BC-R160-01","TEST-4DCD15462091E48B88BC-R195-01","TEST-4DCD15462091E48B88BC-R196-01","TEST-4DCD15462091E48B88BC-R196-02"]
+requirement_ids: ["REQ-4DCD15462091E48B88BC-074848E0F6","REQ-4DCD15462091E48B88BC-2649C12C29","REQ-4DCD15462091E48B88BC-39988937F7","REQ-4DCD15462091E48B88BC-BBFC16FDE3","REQ-4DCD15462091E48B88BC-8BDBFFB283","REQ-4DCD15462091E48B88BC-5831A23246","REQ-4DCD15462091E48B88BC-FA19F47C71","REQ-4DCD15462091E48B88BC-R153-01","REQ-4DCD15462091E48B88BC-R153-02","REQ-4DCD15462091E48B88BC-R160-01","REQ-4DCD15462091E48B88BC-R195-01","REQ-4DCD15462091E48B88BC-R196-01","REQ-4DCD15462091E48B88BC-R196-02","REQ-4DCD15462091E48B88BC-R223-01"]
+test_ids: ["TEST-4DCD15462091E48B88BC-9A8163E88B","TEST-4DCD15462091E48B88BC-R153-01","TEST-4DCD15462091E48B88BC-R153-02","TEST-4DCD15462091E48B88BC-R160-01","TEST-4DCD15462091E48B88BC-R195-01","TEST-4DCD15462091E48B88BC-R196-01","TEST-4DCD15462091E48B88BC-R196-02","TEST-4DCD15462091E48B88BC-R223-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "272498ec255ade0b557a1f5a09d81161306b0e5fcc7d81f28fa1018a55711bec"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "55632d48cfa02519d7da7275950df886783e8b2f83154fea3ada62f924ad5b40"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-4DCD15462091E48B88BC-074848E0F6","REQ-4DCD15462091E48B88BC-2649C12C29"],"requirements":["REQ-4DCD15462091E48B88BC-39988937F7","REQ-4DCD15462091E48B88BC-BBFC16FDE3"],"dependency":["REQ-4DCD15462091E48B88BC-074848E0F6","REQ-4DCD15462091E48B88BC-2649C12C29"],"failure":["REQ-4DCD15462091E48B88BC-5831A23246","REQ-4DCD15462091E48B88BC-FA19F47C71"],"verification":["TEST-4DCD15462091E48B88BC-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-4DCD15462091E48B88BC-R153-01","test":"TEST-4DCD15462091E48B88BC-R153-01","status":"NotRun"},{"requirement":"REQ-4DCD15462091E48B88BC-R153-02","test":"TEST-4DCD15462091E48B88BC-R153-02","status":"NotRun"},{"requirement":"REQ-4DCD15462091E48B88BC-R160-01","test":"TEST-4DCD15462091E48B88BC-R160-01","status":"NotRun"},{"requirement":"REQ-4DCD15462091E48B88BC-R195-01","test":"TEST-4DCD15462091E48B88BC-R195-01","status":"NotRun"},{"requirement":"REQ-4DCD15462091E48B88BC-R196-01","test":"TEST-4DCD15462091E48B88BC-R196-01","status":"NotRun"},{"requirement":"REQ-4DCD15462091E48B88BC-R196-02","test":"TEST-4DCD15462091E48B88BC-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-4DCD15462091E48B88BC-R153-01","test":"TEST-4DCD15462091E48B88BC-R153-01","status":"NotRun"},{"requirement":"REQ-4DCD15462091E48B88BC-R153-02","test":"TEST-4DCD15462091E48B88BC-R153-02","status":"NotRun"},{"requirement":"REQ-4DCD15462091E48B88BC-R160-01","test":"TEST-4DCD15462091E48B88BC-R160-01","status":"NotRun"},{"requirement":"REQ-4DCD15462091E48B88BC-R195-01","test":"TEST-4DCD15462091E48B88BC-R195-01","status":"NotRun"},{"requirement":"REQ-4DCD15462091E48B88BC-R196-01","test":"TEST-4DCD15462091E48B88BC-R196-01","status":"NotRun"},{"requirement":"REQ-4DCD15462091E48B88BC-R196-02","test":"TEST-4DCD15462091E48B88BC-R196-02","status":"NotRun"},{"requirement":"REQ-4DCD15462091E48B88BC-R223-01","test":"TEST-4DCD15462091E48B88BC-R223-01","status":"NotRun"}]
 r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature. Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature. Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature. Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature. Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature. Explicit approval of exact MODEL-GRAPH1-path-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held. Explicit approval of exact MODEL-MEDIA1-range-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held. Explicit approval of exact MODEL-TEMP1-overlap-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held. Explicit approval of exact MODEL-COO1-lookup-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held. Explicit approval of exact MODEL-EVENT1-candidate-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
 r196_review: {"disposition":"New verification-only unit composition proposal; separate approval pending","remaining_gate":"Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun."}
 ---
@@ -316,3 +316,10 @@ Controlling design references: [model.md](../../docs/implementation/crates/model
 **Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev223 — D1C-ID1 shared typed prerequisite
+
+**REQ-4DCD15462091E48B88BC-R223-01.** Select explicit default-off d1c-id1 using the existing R160 direct normal edge set, forwarding only d1c-id1 to each direct dependency. No new package edge, dev/build dependency, external/native linkage, or provider activation. G1-V selection unchanged.
+
+**TEST-4DCD15462091E48B88BC-R223-01 (verifies REQ-4DCD15462091E48B88BC-R223-01).** Locked offline graph, default-off and both independently selected crate test and strict Clippy checks. Actual whole durable storage/provider conformance remains held. Actual integrated evidence is recorded separately.

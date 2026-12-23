@@ -3,8 +3,8 @@ document_id: "SDB-DOC-106247E8A1533200566F"
 title: "Rust contract: crates/samueldb-catalog/src/object_id.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 160
+revision: 7
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-catalog/src/object_id.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/catalog.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-106247E8A1533200566F-813FFB0E44","REQ-106247E8A1533200566F-6D2BA34116","REQ-106247E8A1533200566F-R149-01","REQ-106247E8A1533200566F-R149-02","REQ-106247E8A1533200566F-R156-01","REQ-106247E8A1533200566F-R156-02","REQ-106247E8A1533200566F-R157-01","REQ-106247E8A1533200566F-R159-01","REQ-106247E8A1533200566F-R160-01"]
-test_ids: ["TEST-106247E8A1533200566F-A2E94225D0","TEST-106247E8A1533200566F-BD8C88C062","TEST-106247E8A1533200566F-3C46EDE415","TEST-106247E8A1533200566F-R149-01","TEST-106247E8A1533200566F-R149-02","TEST-106247E8A1533200566F-R156-01","TEST-106247E8A1533200566F-R156-02","TEST-106247E8A1533200566F-R157-01","TEST-106247E8A1533200566F-R159-01","TEST-106247E8A1533200566F-R160-01"]
+requirement_ids: ["REQ-106247E8A1533200566F-813FFB0E44","REQ-106247E8A1533200566F-6D2BA34116","REQ-106247E8A1533200566F-R149-01","REQ-106247E8A1533200566F-R149-02","REQ-106247E8A1533200566F-R156-01","REQ-106247E8A1533200566F-R156-02","REQ-106247E8A1533200566F-R157-01","REQ-106247E8A1533200566F-R159-01","REQ-106247E8A1533200566F-R160-01","REQ-106247E8A1533200566F-R223-01"]
+test_ids: ["TEST-106247E8A1533200566F-A2E94225D0","TEST-106247E8A1533200566F-BD8C88C062","TEST-106247E8A1533200566F-3C46EDE415","TEST-106247E8A1533200566F-R149-01","TEST-106247E8A1533200566F-R149-02","TEST-106247E8A1533200566F-R156-01","TEST-106247E8A1533200566F-R156-02","TEST-106247E8A1533200566F-R157-01","TEST-106247E8A1533200566F-R159-01","TEST-106247E8A1533200566F-R160-01","TEST-106247E8A1533200566F-R223-01"]
 referenced_requirement_ids: ["F14","F73"]
 prior_document_sha256: "d7248c2790d06ec85fb815b71edaa53d086b6e4bc7249753da0bf0fbc802720e"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 externa
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "fba8a6efdf6f7bfd69c6de959adafe632b9c8c60b00d0e75b8a57509b71fa817"
-paired_requirement_tests: [{"requirement":"REQ-106247E8A1533200566F-R149-01","test":"TEST-106247E8A1533200566F-R149-01","status":"NotRun"},{"requirement":"REQ-106247E8A1533200566F-R149-02","test":"TEST-106247E8A1533200566F-R149-02","status":"NotRun"},{"requirement":"REQ-106247E8A1533200566F-R156-01","test":"TEST-106247E8A1533200566F-R156-01","status":"NotRun"},{"requirement":"REQ-106247E8A1533200566F-R156-02","test":"TEST-106247E8A1533200566F-R156-02","status":"NotRun"},{"requirement":"REQ-106247E8A1533200566F-R157-01","test":"TEST-106247E8A1533200566F-R157-01","status":"NotRun"},{"requirement":"REQ-106247E8A1533200566F-R159-01","test":"TEST-106247E8A1533200566F-R159-01","status":"NotRun"},{"requirement":"REQ-106247E8A1533200566F-R160-01","test":"TEST-106247E8A1533200566F-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-106247E8A1533200566F-R149-01","test":"TEST-106247E8A1533200566F-R149-01","status":"NotRun"},{"requirement":"REQ-106247E8A1533200566F-R149-02","test":"TEST-106247E8A1533200566F-R149-02","status":"NotRun"},{"requirement":"REQ-106247E8A1533200566F-R156-01","test":"TEST-106247E8A1533200566F-R156-01","status":"NotRun"},{"requirement":"REQ-106247E8A1533200566F-R156-02","test":"TEST-106247E8A1533200566F-R156-02","status":"NotRun"},{"requirement":"REQ-106247E8A1533200566F-R157-01","test":"TEST-106247E8A1533200566F-R157-01","status":"NotRun"},{"requirement":"REQ-106247E8A1533200566F-R159-01","test":"TEST-106247E8A1533200566F-R159-01","status":"NotRun"},{"requirement":"REQ-106247E8A1533200566F-R160-01","test":"TEST-106247E8A1533200566F-R160-01","status":"NotRun"},{"requirement":"REQ-106247E8A1533200566F-R223-01","test":"TEST-106247E8A1533200566F-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-catalog/src/object_id.rs
@@ -265,3 +265,10 @@ Controlling design references: [70-d1c-typed-embedded-profile.md](../../../docs/
 **TEST-106247E8A1533200566F-R160-01 (NotRun; verifies REQ-106247E8A1533200566F-R160-01).** NotRun: Start clean, qualify reservation for ...02, lose reply and recover reserve-only; opening proves H=2 and next different eligible operation proposes ...03. An unproven prefix fences; H=u128::MAX rejects before reservation.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Rev223 — D1C-ID1 shared typed prerequisite
+
+**REQ-106247E8A1533200566F-R223-01.** Pure mode3 H+1 candidate computes checked big-endian bytes from independently admitted H>=1, including max boundary. Candidate is deliberately distinct from ObjectId; no ID minted, persisted or burned by this function. Actual burn requires exact standalone reservation barrier and authoritative reachability; unknown owner state remains held.
+
+**TEST-106247E8A1533200566F-R223-01 (verifies REQ-106247E8A1533200566F-R223-01).** Exact H=1 => bytes 2; H=max-1 => max; H=0 and H=max refuse. Original volatile allocation tests retained. Actual integrated evidence is recorded separately.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D88103E17B71DB249997"
 title: "Rust contract: crates/samueldb-recovery/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 14
+package_revision: 229
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-recovery/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/recovery.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D88103E17B71DB249997-813FFB0E44","REQ-D88103E17B71DB249997-6D2BA34116","REQ-D88103E17B71DB249997-R151-01","REQ-D88103E17B71DB249997-R151-02","REQ-D88103E17B71DB249997-R159-01","REQ-D88103E17B71DB249997-R162-01","REQ-D88103E17B71DB249997-R196-01","REQ-D88103E17B71DB249997-R197-01"]
-test_ids: ["TEST-D88103E17B71DB249997-A2E94225D0","TEST-D88103E17B71DB249997-E3641F06A0","TEST-D88103E17B71DB249997-765BC025D7","TEST-D88103E17B71DB249997-R151-01","TEST-D88103E17B71DB249997-R151-02","TEST-D88103E17B71DB249997-R159-01","TEST-D88103E17B71DB249997-R162-01","TEST-D88103E17B71DB249997-R196-01","TEST-D88103E17B71DB249997-R197-01"]
+requirement_ids: ["REQ-D88103E17B71DB249997-813FFB0E44","REQ-D88103E17B71DB249997-6D2BA34116","REQ-D88103E17B71DB249997-R151-01","REQ-D88103E17B71DB249997-R151-02","REQ-D88103E17B71DB249997-R159-01","REQ-D88103E17B71DB249997-R162-01","REQ-D88103E17B71DB249997-R196-01","REQ-D88103E17B71DB249997-R197-01","REQ-D88103E17B71DB249997-R222-01","REQ-D88103E17B71DB249997-R224-01","REQ-D88103E17B71DB249997-R225-01","REQ-D88103E17B71DB249997-R226-01","REQ-D88103E17B71DB249997-R227-REOPEN-01","REQ-D88103E17B71DB249997-R228-TYPED-HISTORY-01"]
+test_ids: ["TEST-D88103E17B71DB249997-A2E94225D0","TEST-D88103E17B71DB249997-E3641F06A0","TEST-D88103E17B71DB249997-765BC025D7","TEST-D88103E17B71DB249997-R151-01","TEST-D88103E17B71DB249997-R151-02","TEST-D88103E17B71DB249997-R159-01","TEST-D88103E17B71DB249997-R162-01","TEST-D88103E17B71DB249997-R196-01","TEST-D88103E17B71DB249997-R197-01","TEST-D88103E17B71DB249997-R222-01","TEST-D88103E17B71DB249997-R224-01","TEST-D88103E17B71DB249997-R225-01","TEST-D88103E17B71DB249997-R226-01","TEST-D88103E17B71DB249997-R227-REOPEN-01","TEST-D88103E17B71DB249997-R228-TYPED-HISTORY-01"]
 referenced_requirement_ids: ["F11","F19","F75"]
 prior_document_sha256: "fd0b0b455d2ac7d2680722c2fd7c29eaf8fa41e1fadf4089415d835f8e5db20a"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "b4102080328168439ed4dd3ee804ab9eb84eb3113d0075a3f84e8109bbc1c928"
-paired_requirement_tests: [{"requirement":"REQ-D88103E17B71DB249997-R151-01","test":"TEST-D88103E17B71DB249997-R151-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R151-02","test":"TEST-D88103E17B71DB249997-R151-02","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R159-01","test":"TEST-D88103E17B71DB249997-R159-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R162-01","test":"TEST-D88103E17B71DB249997-R162-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R196-01","test":"TEST-D88103E17B71DB249997-R196-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R197-01","test":"TEST-D88103E17B71DB249997-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D88103E17B71DB249997-R151-01","test":"TEST-D88103E17B71DB249997-R151-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R151-02","test":"TEST-D88103E17B71DB249997-R151-02","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R159-01","test":"TEST-D88103E17B71DB249997-R159-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R162-01","test":"TEST-D88103E17B71DB249997-R162-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R196-01","test":"TEST-D88103E17B71DB249997-R196-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R197-01","test":"TEST-D88103E17B71DB249997-R197-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R222-01","test":"TEST-D88103E17B71DB249997-R222-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R224-01","test":"TEST-D88103E17B71DB249997-R224-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R226-01","test":"TEST-D88103E17B71DB249997-R226-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R227-REOPEN-01","test":"TEST-D88103E17B71DB249997-R227-REOPEN-01","status":"NotRun"},{"requirement":"REQ-D88103E17B71DB249997-R228-TYPED-HISTORY-01","test":"TEST-D88103E17B71DB249997-R228-TYPED-HISTORY-01","status":"NotRun"}]
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure evidence reconciliation/scrub fixture scope approval pending; real key, authentication, external freshness, provider/root activation, repair and actual recovered authority remain held."}
 r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"Owner approval exact provider-independent P011 structural parser/match and private test scope. Real P1R1 cipher, detached authenticated root/current freshness provider, key custody, live open and restore remain held; actual source/runtime NotRun."}
 ---
@@ -275,3 +275,52 @@ Controlling design references: [recovery.md](../../../docs/implementation/crates
 **Remaining gate:** Owner approval exact provider-independent P011 structural parser/match and private test scope. Real P1R1 cipher, detached authenticated root/current freshness provider, key custody, live open and restore remain held; actual source/runtime NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev222 — REC-EVIDENCE-V1 scoped reference implementation
+
+**REQ-D88103E17B71DB249997-R222-01.** The feature-gated facade reexports only synthetic evidence, comparison reports, inert receipt cursor proposals and caller-held scrub slots/budget. Default-off is inert. No writer, root, provider or repair API is exported; report promotion is a compile-negative test.
+
+**TEST-D88103E17B71DB249997-R222-01 (verifies REQ-D88103E17B71DB249997-R222-01).** Run selected unit and compile-negative doc tests, default-off check, and graph comparison. Hosted and operational recovery tests remain NotRun. Final integrated evidence remains in the separate register; this does not activate broader profiles.
+
+
+## Rev224 — D1C-ID1 checked recovery candidate
+
+**REQ-D88103E17B71DB249997-R224-01.** Exact R160 D1C selected roles analysis, recovery_state, redo, replay, undo and validation in the owning facade. Pure structural checkpoint/WAL/Transaction candidate only; no real native open, repair, protected profile, credential, or Ready handoff.
+
+**TEST-D88103E17B71DB249997-R224-01 (verifies REQ-D88103E17B71DB249997-R224-01).** Selected crate graph/test and old rec-evidence-v1 regression. No writer readiness inferred. Actual integrated evidence is recorded in the separate register.
+
+
+## Rev225 — Exact inert terminal and physical evidence controls
+
+**REQ-D88103E17B71DB249997-R225-01.** The selected D1C-ID1 exports a read-only inert TerminalInventory, never an original operation receipt or writer readiness. Old rec-evidence-v1 selection and dependency graph unchanged.
+
+**TEST-D88103E17B71DB249997-R225-01 (verifies REQ-D88103E17B71DB249997-R225-01).** Selected positive and compile-negative test suites and both isolated profile strict Clippy; linked exact terminal fixture.
+
+
+## Rev226 — borrowed materialization and recovery proof
+
+**REQ-D88103E17B71DB249997-R226-01.** Expose replay_materialized_candidate and its inert private proof carrier only in selected D1C-ID1 module graph. No writer, root, receipt or result mint from structural replay.
+
+**TEST-D88103E17B71DB249997-R226-01 (NotRun in design; verifies REQ-D88103E17B71DB249997-R226-01).** Compile-negative constructor and selected linked tests, older rec-evidence and default-off compatibility. Actual local scoped execution recorded separately.
+
+
+## Rev227 — provider-borrowed reopened comparison
+
+**REQ-D88103E17B71DB249997-R227-REOPEN-01.** Export only selected D1C-ID1 read-only reopened comparison and private candidate through existing module graph; no added dependency, qualified provider or live writer.
+
+**TEST-D88103E17B71DB249997-R227-REOPEN-01 (NotRun in design; verifies REQ-D88103E17B71DB249997-R227-REOPEN-01).** Selected compilation and native linked comparison; default-off and prior rec-evidence regression. Scoped runtime evidence archived separately.
+
+
+## Rev228 — selected canonical allocated-create history
+
+**REQ-D88103E17B71DB249997-R228-TYPED-HISTORY-01.** Expose selected typed reopened comparison and its private candidate in existing D1C-ID1 module graph, keeping prior structural diagnostic API. No new edges, native adoption, read authority or receipt issuance.
+
+**TEST-D88103E17B71DB249997-R228-TYPED-HISTORY-01 (NotRun in design; verifies REQ-D88103E17B71DB249997-R228-TYPED-HISTORY-01).** Selected compile-negative and linked typed native tests, older rec-evidence/default-off compatibility. Scoped runtime evidence archived separately.
+
+
+## Revision 229 — Mixed recovery export
+
+**REQ-D88103E17B71DB249997-R229-MIXED-01.** Expose distinct private-constructed read-only mixed candidate, never RecoveryState writer or publication capability. Preserve default-off and prior profiles. References: implementation/56 terminal evidence, 72 transaction execution and 73 typed keys and rows. Complete-retention slice continues to require exact historical version objects including tombstones, not compaction. Actual native fixture setup is non-production, no publication or receipt authority.
+
+**TEST-D88103E17B71DB249997-R229-MIXED-01 (NotRun in design; verifies REQ-D88103E17B71DB249997-R229-MIXED-01).** Linked actual retained Native fixture with two typed creates, one allocated abort, four exact row commits including put/update/delete/reinsert and one independent standalone row abort. Check H4/F6/E2, eight terminal identities, three allocation records, complete row history including tombstone, and checked resource cleanup. Independently reconstructed stale old-version and original digest substitution must refuse typed comparison. Legacy create-only checkpoint selection remains separate. Scoped measured evidence archived separately.

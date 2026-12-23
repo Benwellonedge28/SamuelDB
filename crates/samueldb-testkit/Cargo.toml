@@ -1,0 +1,26 @@
+[package]
+name = "samueldb-testkit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+[lib]
+path = "src/lib.rs"
+[features]
+default = []
+g1-v = ["dep:samueldb-core", "samueldb-core/g1-v", "dep:samueldb-platform", "samueldb-platform/g1-v", "dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-storage-memory", "samueldb-storage-memory/g1-v", "dep:samueldb-types", "samueldb-types/g1-v", "dep:samueldb-numeric", "samueldb-numeric/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
+[dependencies]
+samueldb-core = { path = "../samueldb-core", default-features = false, optional = true }
+samueldb-platform = { path = "../samueldb-platform", default-features = false, optional = true }
+samueldb-resource = { path = "../samueldb-resource", default-features = false, optional = true }
+samueldb-storage-memory = { path = "../samueldb-storage-memory", default-features = false, optional = true }
+samueldb-types = { path = "../samueldb-types", default-features = false, optional = true }
+samueldb-numeric = { path = "../samueldb-numeric", default-features = false, optional = true }
+samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }
+[lints]
+workspace = true

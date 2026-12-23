@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EDBD56E9BE88499CE136"
 title: "Rust contract: crates/samueldb-numeric/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 195
+revision: 10
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/lib.rs"
@@ -15,18 +15,19 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-EDBD56E9BE88499CE136-813FFB0E44","REQ-EDBD56E9BE88499CE136-6D2BA34116","REQ-EDBD56E9BE88499CE136-R148-01","REQ-EDBD56E9BE88499CE136-R148-02","REQ-EDBD56E9BE88499CE136-R194-01","REQ-EDBD56E9BE88499CE136-R195-01"]
-test_ids: ["TEST-EDBD56E9BE88499CE136-A2E94225D0","TEST-EDBD56E9BE88499CE136-DCB9B47944","TEST-EDBD56E9BE88499CE136-73CFC5ACB1","TEST-EDBD56E9BE88499CE136-R148-01","TEST-EDBD56E9BE88499CE136-R148-02","TEST-EDBD56E9BE88499CE136-R194-01","TEST-EDBD56E9BE88499CE136-R195-01"]
+requirement_ids: ["REQ-EDBD56E9BE88499CE136-813FFB0E44","REQ-EDBD56E9BE88499CE136-6D2BA34116","REQ-EDBD56E9BE88499CE136-R148-01","REQ-EDBD56E9BE88499CE136-R148-02","REQ-EDBD56E9BE88499CE136-R194-01","REQ-EDBD56E9BE88499CE136-R195-01","REQ-EDBD56E9BE88499CE136-R214-01","REQ-EDBD56E9BE88499CE136-R216-01","REQ-EDBD56E9BE88499CE136-R223-01"]
+test_ids: ["TEST-EDBD56E9BE88499CE136-A2E94225D0","TEST-EDBD56E9BE88499CE136-DCB9B47944","TEST-EDBD56E9BE88499CE136-73CFC5ACB1","TEST-EDBD56E9BE88499CE136-R148-01","TEST-EDBD56E9BE88499CE136-R148-02","TEST-EDBD56E9BE88499CE136-R194-01","TEST-EDBD56E9BE88499CE136-R195-01","TEST-EDBD56E9BE88499CE136-R214-01","TEST-EDBD56E9BE88499CE136-R216-01","TEST-EDBD56E9BE88499CE136-R223-01"]
 referenced_requirement_ids: ["F05","F06","F07","F44","P003","P004","P006","P099"]
-prior_document_sha256: "766403303a5b67dcb1d3d09a807af9f0ee2ac7ca37a27c653ef5fe73c6c4b2ab"
+prior_document_sha256: "d5036c0f15d4ff009e39ec9f4bd155599ca0a51d5663b4a9905f4213dfc63cba"
 source_revision: "Rev145"
 coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "2970ed9120289ffe3e2ea5a5e68e38dfe1ff75ad2b440d3082c026dc78b79e11"
-paired_requirement_tests: [{"requirement":"REQ-EDBD56E9BE88499CE136-R148-01","test":"TEST-EDBD56E9BE88499CE136-R148-01","status":"NotRun"},{"requirement":"REQ-EDBD56E9BE88499CE136-R148-02","test":"TEST-EDBD56E9BE88499CE136-R148-02","status":"NotRun"},{"requirement":"REQ-EDBD56E9BE88499CE136-R194-01","test":"TEST-EDBD56E9BE88499CE136-R194-01","status":"NotRun"},{"requirement":"REQ-EDBD56E9BE88499CE136-R195-01","test":"TEST-EDBD56E9BE88499CE136-R195-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-EDBD56E9BE88499CE136-R148-01","test":"TEST-EDBD56E9BE88499CE136-R148-01","status":"NotRun"},{"requirement":"REQ-EDBD56E9BE88499CE136-R148-02","test":"TEST-EDBD56E9BE88499CE136-R148-02","status":"NotRun"},{"requirement":"REQ-EDBD56E9BE88499CE136-R194-01","test":"TEST-EDBD56E9BE88499CE136-R194-01","status":"NotRun"},{"requirement":"REQ-EDBD56E9BE88499CE136-R195-01","test":"TEST-EDBD56E9BE88499CE136-R195-01","status":"NotRun"},{"requirement":"REQ-EDBD56E9BE88499CE136-R214-01","test":"TEST-EDBD56E9BE88499CE136-R214-01","status":"Pass"},{"requirement":"REQ-EDBD56E9BE88499CE136-R216-01","test":"TEST-EDBD56E9BE88499CE136-R216-01","status":"NotRun"},{"requirement":"REQ-EDBD56E9BE88499CE136-R223-01","test":"TEST-EDBD56E9BE88499CE136-R223-01","status":"NotRun"}]
 r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
+r214_evidence: {"scope":"G1-V N10 explicit HalfEven refusal only","status":"Pass","positive_rounded_profile":"NotRun","broader_maturity":"unchanged"}
 ---
 
 # Rust contract: crates/samueldb-numeric/src/lib.rs
@@ -285,3 +286,28 @@ Controlling design references: [numeric.md](../../../docs/implementation/crates/
 **Remaining gate:** Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## R214 — Named N10 exact-only refusal
+
+**REQ-EDBD56E9BE88499CE136-R214-01.** Under the existing default-off g1-v feature, re-export only conversion::{DecimalQuantizationRequest, quantize_decimal} for the dedicated N10 refusal and retain all existing exact kernel exports. MUST NOT include rounding.rs or expose rounded value/flags, another profile selector, a Core capability change or any new dependency edge. No new source path, manifest or optional feature is introduced. A typed operation intent is not a supported capability offer.
+
+**TEST-EDBD56E9BE88499CE136-R214-01 (Pass; verifies REQ-EDBD56E9BE88499CE136-R214-01).** Observed public owner import of DecimalQuantizationRequest and quantize_decimal from the existing named Cargo integration target numeric_roundtrip; the explicit HalfEven request executes the unsupported boundary, not an approximation. Native Numeric target (27 unit tests, one compile-fail doctest) and strict Clippy on Numeric and embedded all-targets pass at R214. Other optional numeric profiles remain NotRun.
+
+Full-document historical statuses remain independent of this scoped native observation. No positive quantization or rounded status is qualified.
+
+
+## Revision 216 — Numeric owner exact nested custody observation
+
+**REQ-EDBD56E9BE88499CE136-R216-01.** The existing Numeric façade MUST expose the read-only exact-attempt comparison on selected BigInt/BigDecimal/BigRational owner values, recurse through all retained child tickets and keep canonical zero distinction precise. Resource owns AttemptLineage; Numeric may compare its own backing but MUST NOT mint result envelope, authorize transfer or use same-ledger identity as replacement. No graph/wire/default/compute profile change.
+
+**TEST-EDBD56E9BE88499CE136-R216-01.** Actual `tests::exact_attempt_lineage_rejects_same_ledger_mixed_numeric_members` verifies genuine descendant, sibling, mixed compound, foreign and zero distinctions with unchanged comparisons and checked explicit cleanup. Scoped unit and strict Clippy run independently; broad runtime evidence remains NotRun.
+
+The specific scoped local checks do not assert overall production qualification or mutate existing profile activation; broad runtime evidence remains NotRun.
+
+
+## Revision 223 — Scoped D1C-ID1 foundation candidate
+
+**REQ-EDBD56E9BE88499CE136-R223-01.** D1C-ID1 selects existing exact Integer, Decimal and Rational kernels with unchanged canonical values, strict ASCII input, fallible arithmetic and original grant custody; wider type/rounding branches remain absent. No new semantic limits or durable identity issuance. Existing test module now runs under both exact independent selectors.
+
+**TEST-EDBD56E9BE88499CE136-R223-01 (verifies REQ-EDBD56E9BE88499CE136-R223-01).** Run existing wide arithmetic, exact normalization, parse/format and resource refusal fixtures under d1c-id1 and g1-v; no duplicate implementation. Runtime/host qualification and actual durable transaction acceptance remain NotRun.

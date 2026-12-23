@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E62DDD5E7C7C9807F0BB"
 title: "Contract: crates/languages/samueldb-sdl/src/lexer/scanner.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 197
+revision: 9
+package_revision: 219
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-sdl/src/lexer/scanner.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E62DDD5E7C7C9807F0BB-7F3E86DD5E","REQ-E62DDD5E7C7C9807F0BB-R153-01","REQ-E62DDD5E7C7C9807F0BB-R153-02","REQ-E62DDD5E7C7C9807F0BB-R165-01","REQ-E62DDD5E7C7C9807F0BB-R168-01","REQ-E62DDD5E7C7C9807F0BB-R169-01","REQ-E62DDD5E7C7C9807F0BB-R194-01","REQ-E62DDD5E7C7C9807F0BB-R197-01"]
-test_ids: ["TEST-E62DDD5E7C7C9807F0BB-822A5B4516","TEST-E62DDD5E7C7C9807F0BB-E2D51FA9E8","TEST-E62DDD5E7C7C9807F0BB-9F9797D6C9","TEST-E62DDD5E7C7C9807F0BB-R153-01","TEST-E62DDD5E7C7C9807F0BB-R153-02","TEST-E62DDD5E7C7C9807F0BB-R165-01","TEST-E62DDD5E7C7C9807F0BB-R168-01","TEST-E62DDD5E7C7C9807F0BB-R169-01","TEST-E62DDD5E7C7C9807F0BB-R194-01","TEST-E62DDD5E7C7C9807F0BB-R197-01"]
+requirement_ids: ["REQ-E62DDD5E7C7C9807F0BB-7F3E86DD5E","REQ-E62DDD5E7C7C9807F0BB-R153-01","REQ-E62DDD5E7C7C9807F0BB-R153-02","REQ-E62DDD5E7C7C9807F0BB-R165-01","REQ-E62DDD5E7C7C9807F0BB-R168-01","REQ-E62DDD5E7C7C9807F0BB-R169-01","REQ-E62DDD5E7C7C9807F0BB-R194-01","REQ-E62DDD5E7C7C9807F0BB-R197-01","REQ-E62DDD5E7C7C9807F0BB-R219-01"]
+test_ids: ["TEST-E62DDD5E7C7C9807F0BB-822A5B4516","TEST-E62DDD5E7C7C9807F0BB-E2D51FA9E8","TEST-E62DDD5E7C7C9807F0BB-9F9797D6C9","TEST-E62DDD5E7C7C9807F0BB-R153-01","TEST-E62DDD5E7C7C9807F0BB-R153-02","TEST-E62DDD5E7C7C9807F0BB-R165-01","TEST-E62DDD5E7C7C9807F0BB-R168-01","TEST-E62DDD5E7C7C9807F0BB-R169-01","TEST-E62DDD5E7C7C9807F0BB-R194-01","TEST-E62DDD5E7C7C9807F0BB-R197-01","TEST-E62DDD5E7C7C9807F0BB-R219-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "5cf5ad0aabb9c4c47b7af75d0b34bde4c8755003ce5515f798a2db0a9d41a876"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "3aee34a824e945cbe502893aac5c1e366db9c6aae19affe65bea512e1c4ee672"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-E62DDD5E7C7C9807F0BB-7F3E86DD5E","TEST-E62DDD5E7C7C9807F0BB-822A5B4516"],"dependency":["TEST-E62DDD5E7C7C9807F0BB-9F9797D6C9"],"verification":["TEST-E62DDD5E7C7C9807F0BB-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R153-01","test":"TEST-E62DDD5E7C7C9807F0BB-R153-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R153-02","test":"TEST-E62DDD5E7C7C9807F0BB-R153-02","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R165-01","test":"TEST-E62DDD5E7C7C9807F0BB-R165-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R168-01","test":"TEST-E62DDD5E7C7C9807F0BB-R168-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R169-01","test":"TEST-E62DDD5E7C7C9807F0BB-R169-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R194-01","test":"TEST-E62DDD5E7C7C9807F0BB-R194-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R197-01","test":"TEST-E62DDD5E7C7C9807F0BB-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R153-01","test":"TEST-E62DDD5E7C7C9807F0BB-R153-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R153-02","test":"TEST-E62DDD5E7C7C9807F0BB-R153-02","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R165-01","test":"TEST-E62DDD5E7C7C9807F0BB-R165-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R168-01","test":"TEST-E62DDD5E7C7C9807F0BB-R168-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R169-01","test":"TEST-E62DDD5E7C7C9807F0BB-R169-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R194-01","test":"TEST-E62DDD5E7C7C9807F0BB-R194-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R197-01","test":"TEST-E62DDD5E7C7C9807F0BB-R197-01","status":"NotRun"},{"requirement":"REQ-E62DDD5E7C7C9807F0BB-R219-01","test":"TEST-E62DDD5E7C7C9807F0BB-R219-01","status":"Pass"}]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only."}
 ---
@@ -294,3 +294,12 @@ Controlling design references: [sdl.md](../../../../../docs/implementation/crate
 **Remaining gate:** Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 219 candidate — isolated SDL-neutral syntax lane
+
+**REQ-E62DDD5E7C7C9807F0BB-R219-01.** The local selected syntax module MUST preserve its owner boundary and the stated scoped behaviour. Borrowed UTF-8 traversal preserves exact delimiter doubling, byte spans and longest accepted != comparison, refuses <>. sdl0_tags_quotes_and_named_spans_remain_inert and sdl0_refuses_malformed_and_broader_without_lowering passed.
+
+**TEST-E62DDD5E7C7C9807F0BB-R219-01 (Pass; verifies REQ-E62DDD5E7C7C9807F0BB-R219-01, isolated syntax/graph only).** Exact two-crate selected/off local x86_64-unknown-linux-gnu Rust 1.97.1 checks, six targeted unit tests and selected all-target Clippy passed. No host, Query, transaction, provider, authorization or runtime result qualification.
+
+Existing parent contracts and historical statuses remain unchanged. Public inert construction never creates parser provenance or permission; full SDL0-Q0 ingress remains held. No protected CI or repository publication.

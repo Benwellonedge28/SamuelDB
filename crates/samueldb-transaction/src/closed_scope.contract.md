@@ -3,8 +3,8 @@ document_id: "SDB-DOC-766CBA6FDADB16E72CF2"
 title: "Rust contract: crates/samueldb-transaction/src/closed_scope.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 160
+revision: 5
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-transaction/src/closed_scope.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-766CBA6FDADB16E72CF2-813FFB0E44","REQ-766CBA6FDADB16E72CF2-6D2BA34116","REQ-766CBA6FDADB16E72CF2-R150-01","REQ-766CBA6FDADB16E72CF2-R150-02","REQ-766CBA6FDADB16E72CF2-R159-01","REQ-766CBA6FDADB16E72CF2-R160-01"]
-test_ids: ["TEST-766CBA6FDADB16E72CF2-A2E94225D0","TEST-766CBA6FDADB16E72CF2-55116AEEF9","TEST-766CBA6FDADB16E72CF2-66BC268FF8","TEST-766CBA6FDADB16E72CF2-R150-01","TEST-766CBA6FDADB16E72CF2-R150-02","TEST-766CBA6FDADB16E72CF2-R159-01","TEST-766CBA6FDADB16E72CF2-R160-01"]
+requirement_ids: ["REQ-766CBA6FDADB16E72CF2-813FFB0E44","REQ-766CBA6FDADB16E72CF2-6D2BA34116","REQ-766CBA6FDADB16E72CF2-R150-01","REQ-766CBA6FDADB16E72CF2-R150-02","REQ-766CBA6FDADB16E72CF2-R159-01","REQ-766CBA6FDADB16E72CF2-R160-01","REQ-766CBA6FDADB16E72CF2-R224-01"]
+test_ids: ["TEST-766CBA6FDADB16E72CF2-A2E94225D0","TEST-766CBA6FDADB16E72CF2-55116AEEF9","TEST-766CBA6FDADB16E72CF2-66BC268FF8","TEST-766CBA6FDADB16E72CF2-R150-01","TEST-766CBA6FDADB16E72CF2-R150-02","TEST-766CBA6FDADB16E72CF2-R159-01","TEST-766CBA6FDADB16E72CF2-R160-01","TEST-766CBA6FDADB16E72CF2-R224-01"]
 referenced_requirement_ids: ["F76"]
-prior_document_sha256: "fe1f49484f39b9f18203f357af6a46a95ca41d436246a19800a9b2c6951541ba"
+prior_document_sha256: "14d20ac49830b200e42544116025b261268cc59de4417599745f355909279fd0"
 source_revision: "Rev145"
 coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "346dc5f931879fd5a88de9f79391bce2625e03c57aba9c3f75c1ffe3cd12895b"
-paired_requirement_tests: [{"requirement":"REQ-766CBA6FDADB16E72CF2-R150-01","test":"TEST-766CBA6FDADB16E72CF2-R150-01","status":"NotRun"},{"requirement":"REQ-766CBA6FDADB16E72CF2-R150-02","test":"TEST-766CBA6FDADB16E72CF2-R150-02","status":"NotRun"},{"requirement":"REQ-766CBA6FDADB16E72CF2-R159-01","test":"TEST-766CBA6FDADB16E72CF2-R159-01","status":"NotRun"},{"requirement":"REQ-766CBA6FDADB16E72CF2-R160-01","test":"TEST-766CBA6FDADB16E72CF2-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-766CBA6FDADB16E72CF2-R150-01","test":"TEST-766CBA6FDADB16E72CF2-R150-01","status":"NotRun"},{"requirement":"REQ-766CBA6FDADB16E72CF2-R150-02","test":"TEST-766CBA6FDADB16E72CF2-R150-02","status":"NotRun"},{"requirement":"REQ-766CBA6FDADB16E72CF2-R159-01","test":"TEST-766CBA6FDADB16E72CF2-R159-01","status":"NotRun"},{"requirement":"REQ-766CBA6FDADB16E72CF2-R160-01","test":"TEST-766CBA6FDADB16E72CF2-R160-01","status":"NotRun"},{"requirement":"REQ-766CBA6FDADB16E72CF2-R224-01","test":"TEST-766CBA6FDADB16E72CF2-R224-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-transaction/src/closed_scope.rs
@@ -226,3 +226,10 @@ Controlling design references: [56-terminal-outcome-and-wal-decision-format.md](
 **TEST-766CBA6FDADB16E72CF2-R160-01 (NotRun; verifies REQ-766CBA6FDADB16E72CF2-R160-01).** NotRun: Close attempted creator after complete proved reserve2, retry exact scope returns unresolved; rejected foreign scope cannot observe existence; W handle reuse yields no second append.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Rev224 — D1C-ID1 transaction replay and stage prerequisite
+
+**REQ-766CBA6FDADB16E72CF2-R224-01.** Candidate historical retired-window check on exact independent tenant/client/kind and inclusive epoch fence. No old handle reopening, no new execution, no current authorization or external disclosure.
+
+**TEST-766CBA6FDADB16E72CF2-R224-01 (verifies REQ-766CBA6FDADB16E72CF2-R224-01).** Candidate checkpoint retirement prevents fresh plan in closed window; exact identity and foreign scope checked by retry owner. Exact local scoped evidence recorded separately; whole-provider and production qualification remain NotRun.

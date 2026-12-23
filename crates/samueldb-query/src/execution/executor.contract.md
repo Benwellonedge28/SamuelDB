@@ -3,10 +3,10 @@ document_id: "SDB-DOC-D4BCB38F7E97111A9646"
 title: "Rust contract: crates/samueldb-query/src/execution/executor.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 14
-package_revision: 194
+revision: 20
+package_revision: 221
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-query/src/execution/executor.rs"
 contract_level: 4
 design_path: "crates/samueldb-query/src/execution/executor.contract.md"
@@ -15,19 +15,21 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D4BCB38F7E97111A9646-9E73E878F3","REQ-D4BCB38F7E97111A9646-53D0C7ED15","REQ-D4BCB38F7E97111A9646-R153-01","REQ-D4BCB38F7E97111A9646-R153-02","REQ-D4BCB38F7E97111A9646-R164-01","REQ-D4BCB38F7E97111A9646-R165-01","REQ-D4BCB38F7E97111A9646-R166-01","REQ-D4BCB38F7E97111A9646-R167-01","REQ-D4BCB38F7E97111A9646-R170-01","REQ-D4BCB38F7E97111A9646-R171-01","REQ-D4BCB38F7E97111A9646-R172-01","REQ-D4BCB38F7E97111A9646-R186-01","REQ-D4BCB38F7E97111A9646-R188-01","REQ-D4BCB38F7E97111A9646-R192-01","REQ-D4BCB38F7E97111A9646-R194-01"]
-test_ids: ["TEST-D4BCB38F7E97111A9646-2B1D6194EB","TEST-D4BCB38F7E97111A9646-0719D03BE4","TEST-D4BCB38F7E97111A9646-12CF22F625","TEST-D4BCB38F7E97111A9646-R153-01","TEST-D4BCB38F7E97111A9646-R153-02","TEST-D4BCB38F7E97111A9646-R164-01","TEST-D4BCB38F7E97111A9646-R165-01","TEST-D4BCB38F7E97111A9646-R166-01","TEST-D4BCB38F7E97111A9646-R167-01","TEST-D4BCB38F7E97111A9646-R170-01","TEST-D4BCB38F7E97111A9646-R171-01","TEST-D4BCB38F7E97111A9646-R172-01","TEST-D4BCB38F7E97111A9646-R186-01","TEST-D4BCB38F7E97111A9646-R188-01","TEST-D4BCB38F7E97111A9646-R192-01","TEST-D4BCB38F7E97111A9646-R194-01"]
+requirement_ids: ["REQ-D4BCB38F7E97111A9646-9E73E878F3","REQ-D4BCB38F7E97111A9646-53D0C7ED15","REQ-D4BCB38F7E97111A9646-R153-01","REQ-D4BCB38F7E97111A9646-R153-02","REQ-D4BCB38F7E97111A9646-R164-01","REQ-D4BCB38F7E97111A9646-R165-01","REQ-D4BCB38F7E97111A9646-R166-01","REQ-D4BCB38F7E97111A9646-R167-01","REQ-D4BCB38F7E97111A9646-R170-01","REQ-D4BCB38F7E97111A9646-R171-01","REQ-D4BCB38F7E97111A9646-R172-01","REQ-D4BCB38F7E97111A9646-R186-01","REQ-D4BCB38F7E97111A9646-R188-01","REQ-D4BCB38F7E97111A9646-R192-01","REQ-D4BCB38F7E97111A9646-R194-01","REQ-D4BCB38F7E97111A9646-R216-01","REQ-D4BCB38F7E97111A9646-R218-01","REQ-D4BCB38F7E97111A9646-R219-01","REQ-D4BCB38F7E97111A9646-R219-AGG-01","REQ-D4BCB38F7E97111A9646-R220-01","REQ-D4BCB38F7E97111A9646-R220-02","REQ-D4BCB38F7E97111A9646-R221-JOIN-01","REQ-D4BCB38F7E97111A9646-R221-01"]
+test_ids: ["TEST-D4BCB38F7E97111A9646-2B1D6194EB","TEST-D4BCB38F7E97111A9646-0719D03BE4","TEST-D4BCB38F7E97111A9646-12CF22F625","TEST-D4BCB38F7E97111A9646-R153-01","TEST-D4BCB38F7E97111A9646-R153-02","TEST-D4BCB38F7E97111A9646-R164-01","TEST-D4BCB38F7E97111A9646-R165-01","TEST-D4BCB38F7E97111A9646-R166-01","TEST-D4BCB38F7E97111A9646-R167-01","TEST-D4BCB38F7E97111A9646-R170-01","TEST-D4BCB38F7E97111A9646-R171-01","TEST-D4BCB38F7E97111A9646-R172-01","TEST-D4BCB38F7E97111A9646-R186-01","TEST-D4BCB38F7E97111A9646-R188-01","TEST-D4BCB38F7E97111A9646-R192-01","TEST-D4BCB38F7E97111A9646-R194-01","TEST-D4BCB38F7E97111A9646-R216-01","TEST-D4BCB38F7E97111A9646-R218-01","TEST-D4BCB38F7E97111A9646-R219-01","TEST-D4BCB38F7E97111A9646-R219-AGG-01","TEST-D4BCB38F7E97111A9646-R220-01","TEST-D4BCB38F7E97111A9646-R220-02","TEST-D4BCB38F7E97111A9646-R221-JOIN-01","TEST-D4BCB38F7E97111A9646-R221-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
-prior_document_sha256: "7457bc6305eb9ba25167f36114b2dd1ac531aed228e8ef72670fea31f624be30"
+prior_document_sha256: "9cc20b3ab0819de12b340059dc60ef6cc711e4420e88950b0237835cacf8b740"
 source_revision: "Rev145"
 coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "7ba3e9c1200a37e8adf5ee6e3f2da7f6f7e2164d291b99504e0f29ff9af48aec"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-D4BCB38F7E97111A9646-9E73E878F3","REQ-D4BCB38F7E97111A9646-53D0C7ED15"],"dependency":["TEST-D4BCB38F7E97111A9646-12CF22F625"],"verification":["TEST-D4BCB38F7E97111A9646-12CF22F625"]}}
-paired_requirement_tests: [{"requirement":"REQ-D4BCB38F7E97111A9646-R153-01","test":"TEST-D4BCB38F7E97111A9646-R153-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R153-02","test":"TEST-D4BCB38F7E97111A9646-R153-02","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R164-01","test":"TEST-D4BCB38F7E97111A9646-R164-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R165-01","test":"TEST-D4BCB38F7E97111A9646-R165-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R166-01","test":"TEST-D4BCB38F7E97111A9646-R166-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R167-01","test":"TEST-D4BCB38F7E97111A9646-R167-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R170-01","test":"TEST-D4BCB38F7E97111A9646-R170-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R171-01","test":"TEST-D4BCB38F7E97111A9646-R171-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R172-01","test":"TEST-D4BCB38F7E97111A9646-R172-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R186-01","test":"TEST-D4BCB38F7E97111A9646-R186-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R188-01","test":"TEST-D4BCB38F7E97111A9646-R188-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R192-01","test":"TEST-D4BCB38F7E97111A9646-R192-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R194-01","test":"TEST-D4BCB38F7E97111A9646-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D4BCB38F7E97111A9646-R153-01","test":"TEST-D4BCB38F7E97111A9646-R153-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R153-02","test":"TEST-D4BCB38F7E97111A9646-R153-02","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R164-01","test":"TEST-D4BCB38F7E97111A9646-R164-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R165-01","test":"TEST-D4BCB38F7E97111A9646-R165-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R166-01","test":"TEST-D4BCB38F7E97111A9646-R166-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R167-01","test":"TEST-D4BCB38F7E97111A9646-R167-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R170-01","test":"TEST-D4BCB38F7E97111A9646-R170-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R171-01","test":"TEST-D4BCB38F7E97111A9646-R171-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R172-01","test":"TEST-D4BCB38F7E97111A9646-R172-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R186-01","test":"TEST-D4BCB38F7E97111A9646-R186-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R188-01","test":"TEST-D4BCB38F7E97111A9646-R188-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R192-01","test":"TEST-D4BCB38F7E97111A9646-R192-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R194-01","test":"TEST-D4BCB38F7E97111A9646-R194-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R216-01","test":"TEST-D4BCB38F7E97111A9646-R216-01","status":"Pass"},{"requirement":"REQ-D4BCB38F7E97111A9646-R218-01","test":"TEST-D4BCB38F7E97111A9646-R218-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R219-01","test":"TEST-D4BCB38F7E97111A9646-R219-01","status":"Pass"},{"requirement":"REQ-D4BCB38F7E97111A9646-R219-AGG-01","test":"TEST-D4BCB38F7E97111A9646-R219-AGG-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R220-01","test":"TEST-D4BCB38F7E97111A9646-R220-01","status":"NotRun"},{"requirement":"REQ-D4BCB38F7E97111A9646-R220-02","test":"TEST-D4BCB38F7E97111A9646-R220-02","status":"Pass"},{"requirement":"REQ-D4BCB38F7E97111A9646-R221-JOIN-01","test":"TEST-D4BCB38F7E97111A9646-R221-JOIN-01","status":"Pass"},{"requirement":"REQ-D4BCB38F7E97111A9646-R221-01","test":"TEST-D4BCB38F7E97111A9646-R221-01","status":"NotRun"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r216_evidence: {"scope":"explicit local q0-reference selected source","status":"Pass","broader_maturity":"unchanged"}
+r218_prior_document_sha256: "807f51d2f5fec10530d922c8d3e042f32af3b2a93e6fdc6c0d5fa25d97b215f3"
 ---
 
 # Rust contract: crates/samueldb-query/src/execution/executor.rs
@@ -406,3 +408,75 @@ Controlling design references: [query.md](../../../../docs/implementation/crates
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## R216 — Owner-approved immutable local Q0 static binding
+
+**REQ-D4BCB38F7E97111A9646-R216-01.** Implement immutable stateless Q0ReferenceExecutor as Transaction-owned Q0Evaluator; no Core direct edge or public owner authority. The trusted static adapter alone admits the original restricted scanner and can seal candidate after exhaustive physical drain. Collect all syntactic role IDs. Following actual field-use preauthorization, the fixed validate hook MUST bind the complete typed AST, parameters and exact original immutable owner layout before Transaction mark_scan_started, physical ObjectData begin_members or inventory_len. Once the owner starts the original one scanner, execute rederives only local borrowed structural state from the same immutable request/layout (neither a lookup nor a second scan), then explicitly settles own derived binding/manifest before returning private staging. Cleanup failure must reject result; Core alone transfers.
+
+**TEST-D4BCB38F7E97111A9646-R216-01 (Pass; verifies REQ-D4BCB38F7E97111A9646-R216-01).** Observed actual q0_real_owner_exact_order_pinned_cut_and_independent_charged_attempts and actual_q0_released_value_retains_charge_after_close_and_original_read_end through registered statically linked adapter + actual owner gate. Close-first and post-drain-close/clock controls refuse without result. The latter owner gates are implemented outside Query; not a claim that Query publishes. Additional actual host q0_invalid_typed_predicate_precedes_member_resource_refusal confirms type failure precedence before the configured member-budget failure on otherwise equivalent attempts; direct provider access count was not instrumented.
+
+The exact static evaluator design was owner approved; document-level historical statuses and unsupported optional profiles remain unchanged. No release, hosted CI or global runtime qualification follows merely from selected local build.
+
+
+## Revision 218 — exact local SQL0-Q0 owner binding
+
+**REQ-D4BCB38F7E97111A9646-R218-01.** The one fixed Q0ReferenceExecutor uses owner-lent exact metadata for inert SQL name binding only after object authorization. Parsed syntax and grant-owner checks happen before scope access; complete predicate/projection field roles are authorized before typed parameter/literal validation. The same existing native logical-plan validation and scan pipeline is reused, not a second parser/evaluator/scan or a result transfer gate. Operation-local SQL scratch is settled before the derived candidate passes to Transaction; failure disposes the unpublished nested row result. Native Q0 uses prior early structural manifest admission.
+
+**TEST-D4BCB38F7E97111A9646-R218-01 (NotRun for full acceptance; scoped executed evidence recorded separately).** Selected Query all-target Clippy with sql0-q0 and q0-reference passed; concrete SQL host tests execute exact scalar comparisons and prior cancellation path, while wider runtime qualification NotRun.
+
+No new package edges, Core gate, provider activation, runtime release, durable/wire format or general query compatibility is granted by this scoped safe-Rust candidate. Prior clauses and design maturity outside this exact profile remain unchanged.
+
+
+## Revision 219 — owner-approved untrusted neutral SDL0 ingress
+
+**REQ-D4BCB38F7E97111A9646-R219-01.** The same statically selected Q0ReferenceExecutor MUST check neutral preflight, resolve one expected pinned descriptor, return complete projection and syntax-deduplicated predicate roles for actual Security, and only then materialize temporary typed Statement under original attempt grant. Use existing native validate/execute and sole Core final gate; explicitly release all charged scratch and dispose candidate if settlement fails. No alternate executor, provider, snapshot, authority source or manual cancellation release.
+
+**TEST-D4BCB38F7E97111A9646-R219-01 (Pass; verifies REQ-D4BCB38F7E97111A9646-R219-01, selected local scope only).** Actual host SDL local numeric/parameter/cut tests, atomic private refusal and all four cancellation schedules passed. Query SDL and SQL-only tests/Clippy passed. No durable/remote or broader SDL capability qualified.
+
+No broader design maturity, hosted CI, durable/remote execution or source publication follows from this scoped evidence.
+
+
+## Revision 219 — typed AGG0 approved owner interface
+
+**REQ-D4BCB38F7E97111A9646-R219-AGG-01.** Agg0ReferenceExecutor implements the approved Q0AggregateEvaluator static role, not a new Core/provider path. It consumes the aggregate-specific narrow scanner, unique authorized operand inventory and exact lineage comparison marker. It derives typed bindings from the pinned owner layout before any member access, executes one scan and stages charged CompleteAggregate while Transaction performs actual EOF/drain/clock and original seal. Output validation checks exact synthetic width/type/position and nested lineage; checked disposal precedes ticket settlement. Ordinary Q0 evaluator and its SQL0 adaptation are unchanged.
+
+**TEST-D4BCB38F7E97111A9646-R219-AGG-01 (NotRun; verifies REQ-D4BCB38F7E97111A9646-R219-AGG-01).** Actual native aggregate host with page limit one, denial before scan, original cancellation before/during/after drain, snapshot isolation and exact custody. No standalone Query test can qualify those owner gates.
+
+This is the narrow approved typed local global aggregate cell. Broader GROUP0, parallel, spill, SQL/SDL aggregate, durable and hosted evidence remain separate.
+
+
+## Revision 220 — exact GROUP0 narrow typed owner handoff
+
+**REQ-D4BCB38F7E97111A9646-R220-01.** Group0ReferenceExecutor implements Q0GroupedEvaluator with separately owned Group0Prepared. The typed grouped table is measured and charged before Transaction opens source, on already-authorized original lineage. The prepared value is consumed once or checked-disposed if source-open refuses. Execute reads one narrow grouped scanner (key and authorized operand roles, never physical count), settles lending rows before checkpoints, stages a disjoint CompleteGroupedAggregate. Only original Transaction proves scan exhaustion/drain and current clock and only original Core gate transfers. Output verification confirms full ordered synthetic schema, strictly ascending keys with Null last, exact count/SUM domains and every nested charge lineage; checked disposal outside gate.
+
+**TEST-D4BCB38F7E97111A9646-R220-01 (NotRun; verifies REQ-D4BCB38F7E97111A9646-R220-01; scoped).** Actual grouped host original cut, capacity failures without a prefix, denial before scan, empty qualified result vs cancellation before/after drain, and final one-shot release/custody must pass. Query kernel evidence alone is not owner qualification.
+
+Broader grouped SQL/SDL, window, sorting, spill, remote/durable, parallel and hosted CI/release remain separately gated.
+
+
+## Revision 220 — selected Q0-ORDER1 fixed measured permutation implementation
+
+**REQ-D4BCB38F7E97111A9646-R220-02.** Order1ReferenceExecutor MUST keep the original static Transaction-registered read route; validate actual Integer ranking field and existing native predicate/projection after complete owner admission. Reserve measured fixed stage and separate index and output entitlements before begin_members; collect one owner stream, explicitly settle every lending row, then return opaque private OrderStage. Only original Transaction after exact EOF and confirmed drain invokes materialize with check-only current scope; no new source or transfer. Explicit cleanup on every refusal and only full projection-only charged output can reach original Core gate.
+
+**TEST-D4BCB38F7E97111A9646-R220-02 (Pass; verifies REQ-D4BCB38F7E97111A9646-R220-02, selected Query scope only).** Selected compile and all-target Clippy passed with existing Transaction prepare_stage/stage/materialize trait. Four private exact sort fixtures passed; actual scan, drain, live cancel and final transfer remain separately observed via host.
+
+No wider ordering capability, durable/remote provider, hosted CI or repository publication follows from this evidence. Prior broad historical maturity/runtime status unchanged.
+
+
+## Revision 221 — exact local SQL-J1 owner integration
+
+**REQ-D4BCB38F7E97111A9646-R221-JOIN-01.** SqlJ1ReferenceExecutor implements exact Q0JoinEvaluator. It checks complete syntax/ledger/input extent before metadata, maps explicitly selected two pinned descriptors to disjoint role inventories; Security preauthorizes both roles and every equality/residual/WHERE/projection use before typed validation and any scan. Query consumes original owner narrow join scanner and its exact right EOF/drain ordinal before LEFT extension. A disjoint typed CompleteJoin is verified for synthetic role-aware labels/domain and nested exact lineage; result path uses original one-attempt Core gate and checked disposal outside it. No data-row streaming or caller callback.
+
+**TEST-D4BCB38F7E97111A9646-R221-JOIN-01 (Pass; verifies REQ-D4BCB38F7E97111A9646-R221-JOIN-01; local scope).** Actual registered host verifies reversed equality orientation, same-object two aliases, INNER/LEFT and ON vs WHERE, empty-left both-role authority, old-cut right replay and cancellation/no-prefix after scan/drain. Query-local unit evidence is not proof of those owner gates.
+
+Actual selected host actual_sqlj1_lj1_to_lj6_exact_order_null_extension_and_same_cut, actual_sqlj1_self_join_different_roles_and_replay_refusal, actual_sqlj1_cancellation_keeps_one_original_transfer_and_restores_backing, actual_sqlj1_role_denials_even_empty_left_and_broader_refusal pass. Native synthetic embedded same-cut self-join passes. No broader durable, ORDER/LIMIT or hosted qualifier.
+
+Broader SQL-J1 ORDER/LIMIT, cross model, remote/durable, optimizer, partial outputs and hosted publication/CI remain separately gated.
+
+
+## Revision 221 — exact local SDL-K1 source candidate
+
+**REQ-D4BCB38F7E97111A9646-R221-01.** K1ReferenceExecutor implements separate static K1Evaluator with inert expected ID, independent preflight and owner-issued opaque handle/descriptor typed key binding only. Transaction owns original pinned descriptor lookup, native point and drain; Core owns sole charged result delivery. Query executes zero Q0 scanners or intermediate native Get. Existing projection/aggregate/order executors remain exactly independent.
+
+**TEST-D4BCB38F7E97111A9646-R221-01 (NotRun for full acceptance; executed scoped evidence recorded separately).** Exact fixed local K1 source checks, independent original SDL0 regression and selected host point outcome tests are individually recorded in separate evidence. No hosted CI, broader grammar, runtime profile or unobserved point-failure claims.

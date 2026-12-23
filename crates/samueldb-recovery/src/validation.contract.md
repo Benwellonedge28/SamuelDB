@@ -3,8 +3,8 @@ document_id: "SDB-DOC-7624D720B58A9EFB446B"
 title: "Rust contract: crates/samueldb-recovery/src/validation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 163
+revision: 7
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-recovery/src/validation.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/recovery.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-7624D720B58A9EFB446B-813FFB0E44","REQ-7624D720B58A9EFB446B-6D2BA34116","REQ-7624D720B58A9EFB446B-R151-01","REQ-7624D720B58A9EFB446B-R151-02","REQ-7624D720B58A9EFB446B-R159-01","REQ-7624D720B58A9EFB446B-R160-01","REQ-7624D720B58A9EFB446B-R162-01","REQ-7624D720B58A9EFB446B-R163-01"]
-test_ids: ["TEST-7624D720B58A9EFB446B-A2E94225D0","TEST-7624D720B58A9EFB446B-BD8C88C062","TEST-7624D720B58A9EFB446B-765BC025D7","TEST-7624D720B58A9EFB446B-R151-01","TEST-7624D720B58A9EFB446B-R151-02","TEST-7624D720B58A9EFB446B-R159-01","TEST-7624D720B58A9EFB446B-R160-01","TEST-7624D720B58A9EFB446B-R162-01","TEST-7624D720B58A9EFB446B-R163-01"]
+requirement_ids: ["REQ-7624D720B58A9EFB446B-813FFB0E44","REQ-7624D720B58A9EFB446B-6D2BA34116","REQ-7624D720B58A9EFB446B-R151-01","REQ-7624D720B58A9EFB446B-R151-02","REQ-7624D720B58A9EFB446B-R159-01","REQ-7624D720B58A9EFB446B-R160-01","REQ-7624D720B58A9EFB446B-R162-01","REQ-7624D720B58A9EFB446B-R163-01","REQ-7624D720B58A9EFB446B-R224-01"]
+test_ids: ["TEST-7624D720B58A9EFB446B-A2E94225D0","TEST-7624D720B58A9EFB446B-BD8C88C062","TEST-7624D720B58A9EFB446B-765BC025D7","TEST-7624D720B58A9EFB446B-R151-01","TEST-7624D720B58A9EFB446B-R151-02","TEST-7624D720B58A9EFB446B-R159-01","TEST-7624D720B58A9EFB446B-R160-01","TEST-7624D720B58A9EFB446B-R162-01","TEST-7624D720B58A9EFB446B-R163-01","TEST-7624D720B58A9EFB446B-R224-01"]
 referenced_requirement_ids: ["F11","F19","F75"]
 prior_document_sha256: "108a8040cb733b16e5492be11d8846da3b311e6257bd7bd5f7d778bfac5ec318"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "b7f70d401ebb0d20518f6ae5ad695cd6d395bf5aa929a2ee3b2cd2d4d0eff7a2"
-paired_requirement_tests: [{"requirement":"REQ-7624D720B58A9EFB446B-R151-01","test":"TEST-7624D720B58A9EFB446B-R151-01","status":"NotRun"},{"requirement":"REQ-7624D720B58A9EFB446B-R151-02","test":"TEST-7624D720B58A9EFB446B-R151-02","status":"NotRun"},{"requirement":"REQ-7624D720B58A9EFB446B-R159-01","test":"TEST-7624D720B58A9EFB446B-R159-01","status":"NotRun"},{"requirement":"REQ-7624D720B58A9EFB446B-R160-01","test":"TEST-7624D720B58A9EFB446B-R160-01","status":"NotRun"},{"requirement":"REQ-7624D720B58A9EFB446B-R162-01","test":"TEST-7624D720B58A9EFB446B-R162-01","status":"NotRun"},{"requirement":"REQ-7624D720B58A9EFB446B-R163-01","test":"TEST-7624D720B58A9EFB446B-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-7624D720B58A9EFB446B-R151-01","test":"TEST-7624D720B58A9EFB446B-R151-01","status":"NotRun"},{"requirement":"REQ-7624D720B58A9EFB446B-R151-02","test":"TEST-7624D720B58A9EFB446B-R151-02","status":"NotRun"},{"requirement":"REQ-7624D720B58A9EFB446B-R159-01","test":"TEST-7624D720B58A9EFB446B-R159-01","status":"NotRun"},{"requirement":"REQ-7624D720B58A9EFB446B-R160-01","test":"TEST-7624D720B58A9EFB446B-R160-01","status":"NotRun"},{"requirement":"REQ-7624D720B58A9EFB446B-R162-01","test":"TEST-7624D720B58A9EFB446B-R162-01","status":"NotRun"},{"requirement":"REQ-7624D720B58A9EFB446B-R163-01","test":"TEST-7624D720B58A9EFB446B-R163-01","status":"NotRun"},{"requirement":"REQ-7624D720B58A9EFB446B-R224-01","test":"TEST-7624D720B58A9EFB446B-R224-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-recovery/src/validation.rs
@@ -252,3 +252,10 @@ Controlling design references: [170-p1r1-authority-backup-and-restore.md](../../
 **TEST-7624D720B58A9EFB446B-R163-01 (NotRun; verifies REQ-7624D720B58A9EFB446B-R163-01).** NotRun: Same root-generation policy and H, but wrong StoreID or a missing aborted reservation member; refuse without fallback.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Rev224 — D1C-ID1 checked recovery candidate
+
+**REQ-7624D720B58A9EFB446B-R224-01.** Physical coordinates require nonzero original writer/file and checked ordinal successor; corruption, denied scope, unavailability and checked exhaustion distinct. No predecessor by filename/ordinal coincidence.
+
+**TEST-7624D720B58A9EFB446B-R224-01 (verifies REQ-7624D720B58A9EFB446B-R224-01).** Exact writer/file/ordinal and scanned chain checks from replay; provider proof NotRun. Actual integrated evidence is recorded in the separate register.

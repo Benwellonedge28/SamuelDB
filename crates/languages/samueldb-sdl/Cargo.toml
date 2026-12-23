@@ -1,0 +1,25 @@
+[package]
+name = "samueldb-sdl"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins=false
+autoexamples=false
+autotests=false
+autobenches=false
+build=false
+
+[lib]
+path="src/lib.rs"
+
+[lints]
+workspace=true
+[features]
+default=[]
+sdl0-q0=["dep:samueldb-language-api","samueldb-language-api/neutral-sdl0-q0","dep:samueldb-error","samueldb-error/g1-v","dep:samueldb-resource","samueldb-resource/g1-v"]
+sdl-k1-local=["dep:samueldb-language-api","samueldb-language-api/neutral-sdl-k1-local","dep:samueldb-error","samueldb-error/g1-v","dep:samueldb-resource","samueldb-resource/g1-v"]
+[dependencies]
+samueldb-language-api={path="../samueldb-language-api",default-features=false,optional=true}
+samueldb-error={path="../../samueldb-error",default-features=false,optional=true}
+samueldb-resource={path="../../samueldb-resource",default-features=false,optional=true}

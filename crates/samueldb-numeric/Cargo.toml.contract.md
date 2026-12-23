@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8D3F267C5B7EDF0E9835"
 title: "Build contract: crates/samueldb-numeric/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 8
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: ["resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-8D3F267C5B7EDF0E9835-074848E0F6","REQ-8D3F267C5B7EDF0E9835-2649C12C29","REQ-8D3F267C5B7EDF0E9835-39988937F7","REQ-8D3F267C5B7EDF0E9835-BBFC16FDE3","REQ-8D3F267C5B7EDF0E9835-8BDBFFB283","REQ-8D3F267C5B7EDF0E9835-5831A23246","REQ-8D3F267C5B7EDF0E9835-FA19F47C71","REQ-8D3F267C5B7EDF0E9835-R148-01","REQ-8D3F267C5B7EDF0E9835-R148-02","REQ-8D3F267C5B7EDF0E9835-R160-01","REQ-8D3F267C5B7EDF0E9835-R194-01","REQ-8D3F267C5B7EDF0E9835-R195-01","REQ-8D3F267C5B7EDF0E9835-R196-01"]
-test_ids: ["TEST-8D3F267C5B7EDF0E9835-9A8163E88B","TEST-8D3F267C5B7EDF0E9835-R148-01","TEST-8D3F267C5B7EDF0E9835-R148-02","TEST-8D3F267C5B7EDF0E9835-R160-01","TEST-8D3F267C5B7EDF0E9835-R194-01","TEST-8D3F267C5B7EDF0E9835-R195-01","TEST-8D3F267C5B7EDF0E9835-R196-01"]
+requirement_ids: ["REQ-8D3F267C5B7EDF0E9835-074848E0F6","REQ-8D3F267C5B7EDF0E9835-2649C12C29","REQ-8D3F267C5B7EDF0E9835-39988937F7","REQ-8D3F267C5B7EDF0E9835-BBFC16FDE3","REQ-8D3F267C5B7EDF0E9835-8BDBFFB283","REQ-8D3F267C5B7EDF0E9835-5831A23246","REQ-8D3F267C5B7EDF0E9835-FA19F47C71","REQ-8D3F267C5B7EDF0E9835-R148-01","REQ-8D3F267C5B7EDF0E9835-R148-02","REQ-8D3F267C5B7EDF0E9835-R160-01","REQ-8D3F267C5B7EDF0E9835-R194-01","REQ-8D3F267C5B7EDF0E9835-R195-01","REQ-8D3F267C5B7EDF0E9835-R196-01","REQ-8D3F267C5B7EDF0E9835-R223-01"]
+test_ids: ["TEST-8D3F267C5B7EDF0E9835-9A8163E88B","TEST-8D3F267C5B7EDF0E9835-R148-01","TEST-8D3F267C5B7EDF0E9835-R148-02","TEST-8D3F267C5B7EDF0E9835-R160-01","TEST-8D3F267C5B7EDF0E9835-R194-01","TEST-8D3F267C5B7EDF0E9835-R195-01","TEST-8D3F267C5B7EDF0E9835-R196-01","TEST-8D3F267C5B7EDF0E9835-R223-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "d61b49c06373a04119f5cdca0ea180cdb30470a3740e2eb76469e65c39bf3b7d"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f7dc65ad16c65828e42e1fbb3104893fd82e0bbc0fa403cb53b0ce4672ee69db"
-paired_requirement_tests: [{"requirement":"REQ-8D3F267C5B7EDF0E9835-R148-01","test":"TEST-8D3F267C5B7EDF0E9835-R148-01","status":"NotRun"},{"requirement":"REQ-8D3F267C5B7EDF0E9835-R148-02","test":"TEST-8D3F267C5B7EDF0E9835-R148-02","status":"NotRun"},{"requirement":"REQ-8D3F267C5B7EDF0E9835-R160-01","test":"TEST-8D3F267C5B7EDF0E9835-R160-01","status":"NotRun"},{"requirement":"REQ-8D3F267C5B7EDF0E9835-R194-01","test":"TEST-8D3F267C5B7EDF0E9835-R194-01","status":"NotRun"},{"requirement":"REQ-8D3F267C5B7EDF0E9835-R195-01","test":"TEST-8D3F267C5B7EDF0E9835-R195-01","status":"NotRun"},{"requirement":"REQ-8D3F267C5B7EDF0E9835-R196-01","test":"TEST-8D3F267C5B7EDF0E9835-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8D3F267C5B7EDF0E9835-R148-01","test":"TEST-8D3F267C5B7EDF0E9835-R148-01","status":"NotRun"},{"requirement":"REQ-8D3F267C5B7EDF0E9835-R148-02","test":"TEST-8D3F267C5B7EDF0E9835-R148-02","status":"NotRun"},{"requirement":"REQ-8D3F267C5B7EDF0E9835-R160-01","test":"TEST-8D3F267C5B7EDF0E9835-R160-01","status":"NotRun"},{"requirement":"REQ-8D3F267C5B7EDF0E9835-R194-01","test":"TEST-8D3F267C5B7EDF0E9835-R194-01","status":"NotRun"},{"requirement":"REQ-8D3F267C5B7EDF0E9835-R195-01","test":"TEST-8D3F267C5B7EDF0E9835-R195-01","status":"NotRun"},{"requirement":"REQ-8D3F267C5B7EDF0E9835-R196-01","test":"TEST-8D3F267C5B7EDF0E9835-R196-01","status":"NotRun"},{"requirement":"REQ-8D3F267C5B7EDF0E9835-R223-01","test":"TEST-8D3F267C5B7EDF0E9835-R223-01","status":"NotRun"}]
 r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
 r196_review: {"disposition":"New verification-only unit composition proposal; separate approval pending","remaining_gate":"Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun."}
@@ -243,3 +243,10 @@ Controlling design references: [numeric.md](../../docs/implementation/crates/num
 **Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 223 — Scoped D1C-ID1 foundation candidate
+
+**REQ-8D3F267C5B7EDF0E9835-R223-01.** Default-off d1c-id1 explicitly forwards only existing Error and Resource normal edges under their d1c-id1 features; same thirteen role source closure as G1V, no additional feature or dependency.
+
+**TEST-8D3F267C5B7EDF0E9835-R223-01 (verifies REQ-8D3F267C5B7EDF0E9835-R223-01).** Compare actual exact selected graph and old G1V. Runtime/host qualification and actual durable transaction acceptance remain NotRun.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F9EB5FFFEAC5D8CA96FB"
 title: "Rust contract: crates/samueldb-numeric/src/bigdecimal.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 172
+revision: 7
+package_revision: 229
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/bigdecimal.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F9EB5FFFEAC5D8CA96FB-9E73E878F3","REQ-F9EB5FFFEAC5D8CA96FB-53D0C7ED15","REQ-F9EB5FFFEAC5D8CA96FB-R148-01","REQ-F9EB5FFFEAC5D8CA96FB-R148-02","REQ-F9EB5FFFEAC5D8CA96FB-R158-01","REQ-F9EB5FFFEAC5D8CA96FB-R171-01","REQ-F9EB5FFFEAC5D8CA96FB-R172-01"]
-test_ids: ["TEST-F9EB5FFFEAC5D8CA96FB-2B1D6194EB","TEST-F9EB5FFFEAC5D8CA96FB-48C4A42302","TEST-F9EB5FFFEAC5D8CA96FB-B707C7B799","TEST-F9EB5FFFEAC5D8CA96FB-R148-01","TEST-F9EB5FFFEAC5D8CA96FB-R148-02","TEST-F9EB5FFFEAC5D8CA96FB-R158-01","TEST-F9EB5FFFEAC5D8CA96FB-R171-01","TEST-F9EB5FFFEAC5D8CA96FB-R172-01"]
+requirement_ids: ["REQ-F9EB5FFFEAC5D8CA96FB-9E73E878F3","REQ-F9EB5FFFEAC5D8CA96FB-53D0C7ED15","REQ-F9EB5FFFEAC5D8CA96FB-R148-01","REQ-F9EB5FFFEAC5D8CA96FB-R148-02","REQ-F9EB5FFFEAC5D8CA96FB-R158-01","REQ-F9EB5FFFEAC5D8CA96FB-R171-01","REQ-F9EB5FFFEAC5D8CA96FB-R172-01","REQ-F9EB5FFFEAC5D8CA96FB-R216-01","REQ-F9EB5FFFEAC5D8CA96FB-R229-01"]
+test_ids: ["TEST-F9EB5FFFEAC5D8CA96FB-2B1D6194EB","TEST-F9EB5FFFEAC5D8CA96FB-48C4A42302","TEST-F9EB5FFFEAC5D8CA96FB-B707C7B799","TEST-F9EB5FFFEAC5D8CA96FB-R148-01","TEST-F9EB5FFFEAC5D8CA96FB-R148-02","TEST-F9EB5FFFEAC5D8CA96FB-R158-01","TEST-F9EB5FFFEAC5D8CA96FB-R171-01","TEST-F9EB5FFFEAC5D8CA96FB-R172-01","TEST-F9EB5FFFEAC5D8CA96FB-R216-01","TEST-F9EB5FFFEAC5D8CA96FB-R229-01"]
 referenced_requirement_ids: ["F06","P099"]
 prior_document_sha256: "c7dbae0b1bbe75f9870a2e48b7ba05237af5b8acebfb47b926f162bf97c54364"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R172 GROUP0 typed Integer grouped design; actual runtime NotRu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "0c33839d20ea87afad75a1ae81ea458636876ddfd64f73340591cfb154eaacfa"
-paired_requirement_tests: [{"requirement":"REQ-F9EB5FFFEAC5D8CA96FB-R148-01","test":"TEST-F9EB5FFFEAC5D8CA96FB-R148-01","status":"NotRun"},{"requirement":"REQ-F9EB5FFFEAC5D8CA96FB-R148-02","test":"TEST-F9EB5FFFEAC5D8CA96FB-R148-02","status":"NotRun"},{"requirement":"REQ-F9EB5FFFEAC5D8CA96FB-R158-01","test":"TEST-F9EB5FFFEAC5D8CA96FB-R158-01","status":"NotRun"},{"requirement":"REQ-F9EB5FFFEAC5D8CA96FB-R171-01","test":"TEST-F9EB5FFFEAC5D8CA96FB-R171-01","status":"NotRun"},{"requirement":"REQ-F9EB5FFFEAC5D8CA96FB-R172-01","test":"TEST-F9EB5FFFEAC5D8CA96FB-R172-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F9EB5FFFEAC5D8CA96FB-R148-01","test":"TEST-F9EB5FFFEAC5D8CA96FB-R148-01","status":"NotRun"},{"requirement":"REQ-F9EB5FFFEAC5D8CA96FB-R148-02","test":"TEST-F9EB5FFFEAC5D8CA96FB-R148-02","status":"NotRun"},{"requirement":"REQ-F9EB5FFFEAC5D8CA96FB-R158-01","test":"TEST-F9EB5FFFEAC5D8CA96FB-R158-01","status":"NotRun"},{"requirement":"REQ-F9EB5FFFEAC5D8CA96FB-R171-01","test":"TEST-F9EB5FFFEAC5D8CA96FB-R171-01","status":"NotRun"},{"requirement":"REQ-F9EB5FFFEAC5D8CA96FB-R172-01","test":"TEST-F9EB5FFFEAC5D8CA96FB-R172-01","status":"NotRun"},{"requirement":"REQ-F9EB5FFFEAC5D8CA96FB-R216-01","test":"TEST-F9EB5FFFEAC5D8CA96FB-R216-01","status":"NotRun"},{"requirement":"REQ-F9EB5FFFEAC5D8CA96FB-R229-01","test":"TEST-F9EB5FFFEAC5D8CA96FB-R229-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-numeric/src/bigdecimal.rs
@@ -300,3 +300,19 @@ Controlling design references: [86-g1v-exact-numeric-kernels.md](../../../docs/i
 **TEST-F9EB5FFFEAC5D8CA96FB-R172-01 (NotRun; verifies REQ-F9EB5FFFEAC5D8CA96FB-R172-01).** NotRun: For [1e100000000000000000000,1,−1e100000000000000000000], final mathematical sum is 1 but the first alignment cannot fit a deliberately bounded grant. Refuse exact execution; do not reorder to cancel first or report 1. This fixture is outside initial Integer SUM.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 216 — Exact attempt lineage of both decimal members
+
+**REQ-F9EB5FFFEAC5D8CA96FB-R216-01.** `matches_attempt` MUST require both coefficient and exponent to match original Resource-owned AttemptLineage independently. Same canonical numeric value and same ledger are insufficient; a canonical mixed pair can be valid under existing same-ledger constructor but not qualify any exact attempt result. Canonical decimal zero retains neither child backing and is neutral. Existing checked release settles each numeric child; no new rounding, format or permission semantics.
+
+**TEST-F9EB5FFFEAC5D8CA96FB-R216-01.** Actual `tests::exact_attempt_lineage_rejects_same_ledger_mixed_numeric_members` compares genuine attempt-owned coefficient/exponent, mixed same-ledger siblings and zero; matching does not change accounting. Actual standalone Value fixture validates decimal charged copy into independent attempt.
+
+The specific scoped local checks do not assert overall production qualification or mutate existing profile activation; broad runtime evidence remains NotRun.
+
+
+## Rev229 — atomic private typed batch and original custody
+
+**REQ-F9EB5FFFEAC5D8CA96FB-R229-01.** MUST preserve independently charged canonical coefficient and exponent unresolved by original BigInt owner. No refund, recomputation or terminal proof.
+
+**TEST-F9EB5FFFEAC5D8CA96FB-R229-01 (NotRun in design; verifies REQ-F9EB5FFFEAC5D8CA96FB-R229-01).** Actual scalar custody fixture: exact Decimal retained backing with coefficient/exponent, later release/admission/snapshot refused. Prior numeric regression. Actual scoped local evidence separately registered.

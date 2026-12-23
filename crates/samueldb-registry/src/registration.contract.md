@@ -3,8 +3,8 @@ document_id: "SDB-DOC-333B12F65B39806C79AD"
 title: "Rust contract: crates/samueldb-registry/src/registration.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 161
+revision: 9
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-registry/src/registration.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/registry.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-333B12F65B39806C79AD-813FFB0E44","REQ-333B12F65B39806C79AD-6D2BA34116","REQ-333B12F65B39806C79AD-R149-01","REQ-333B12F65B39806C79AD-R149-02","REQ-333B12F65B39806C79AD-R158-01","REQ-333B12F65B39806C79AD-R161-01"]
-test_ids: ["TEST-333B12F65B39806C79AD-A2E94225D0","TEST-333B12F65B39806C79AD-9FC8F8A341","TEST-333B12F65B39806C79AD-462CB555EF","TEST-333B12F65B39806C79AD-R149-01","TEST-333B12F65B39806C79AD-R149-02","TEST-333B12F65B39806C79AD-R158-01","TEST-333B12F65B39806C79AD-R161-01"]
+requirement_ids: ["REQ-333B12F65B39806C79AD-813FFB0E44","REQ-333B12F65B39806C79AD-6D2BA34116","REQ-333B12F65B39806C79AD-R149-01","REQ-333B12F65B39806C79AD-R149-02","REQ-333B12F65B39806C79AD-R158-01","REQ-333B12F65B39806C79AD-R161-01","REQ-333B12F65B39806C79AD-R216-01","REQ-333B12F65B39806C79AD-R219-01","REQ-333B12F65B39806C79AD-R220-GROUP-01","REQ-333B12F65B39806C79AD-R220-ORDER-01","REQ-333B12F65B39806C79AD-R221-JOIN-01","REQ-333B12F65B39806C79AD-R221-K1-01","REQ-333B12F65B39806C79AD-R223-01"]
+test_ids: ["TEST-333B12F65B39806C79AD-A2E94225D0","TEST-333B12F65B39806C79AD-9FC8F8A341","TEST-333B12F65B39806C79AD-462CB555EF","TEST-333B12F65B39806C79AD-R149-01","TEST-333B12F65B39806C79AD-R149-02","TEST-333B12F65B39806C79AD-R158-01","TEST-333B12F65B39806C79AD-R161-01","TEST-333B12F65B39806C79AD-R216-01","TEST-333B12F65B39806C79AD-R219-01","TEST-333B12F65B39806C79AD-R220-GROUP-01","TEST-333B12F65B39806C79AD-R220-ORDER-01","TEST-333B12F65B39806C79AD-R221-JOIN-01","TEST-333B12F65B39806C79AD-R221-K1-01","TEST-333B12F65B39806C79AD-R223-01"]
 referenced_requirement_ids: ["F01","F53","P099"]
-prior_document_sha256: "55f061dcc7af91cd8239ab7036a93f73078bc4c09336f1f44d2fdbf663aa6339"
+prior_document_sha256: "422c06b696e1a8d6b209f581a688980371f9a70518dd84656fff4c958868a811"
 source_revision: "Rev145"
-coverage_status: "R161 D1C-ID1 scoped module reconciliation; D4 design disposition separately recorded"
+coverage_status: "R216 owner-approved Q0 static qualification; selected owner tests Pass; whole-runtime/host qualification separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "e8114bd784a73c79aa4034a0ea5d6ebec0fffbdc3fd716cc35d632770c120edf"
-paired_requirement_tests: [{"requirement":"REQ-333B12F65B39806C79AD-R149-01","test":"TEST-333B12F65B39806C79AD-R149-01","status":"NotRun"},{"requirement":"REQ-333B12F65B39806C79AD-R149-02","test":"TEST-333B12F65B39806C79AD-R149-02","status":"NotRun"},{"requirement":"REQ-333B12F65B39806C79AD-R158-01","test":"TEST-333B12F65B39806C79AD-R158-01","status":"NotRun"},{"requirement":"REQ-333B12F65B39806C79AD-R161-01","test":"TEST-333B12F65B39806C79AD-R161-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-333B12F65B39806C79AD-R149-01","test":"TEST-333B12F65B39806C79AD-R149-01","status":"NotRun"},{"requirement":"REQ-333B12F65B39806C79AD-R149-02","test":"TEST-333B12F65B39806C79AD-R149-02","status":"NotRun"},{"requirement":"REQ-333B12F65B39806C79AD-R158-01","test":"TEST-333B12F65B39806C79AD-R158-01","status":"NotRun"},{"requirement":"REQ-333B12F65B39806C79AD-R161-01","test":"TEST-333B12F65B39806C79AD-R161-01","status":"NotRun"},{"requirement":"REQ-333B12F65B39806C79AD-R216-01","test":"TEST-333B12F65B39806C79AD-R216-01","status":"Pass"},{"requirement":"REQ-333B12F65B39806C79AD-R219-01","test":"TEST-333B12F65B39806C79AD-R219-01","status":"Pass"},{"requirement":"REQ-333B12F65B39806C79AD-R220-GROUP-01","test":"TEST-333B12F65B39806C79AD-R220-GROUP-01","status":"Pass"},{"requirement":"REQ-333B12F65B39806C79AD-R220-ORDER-01","test":"TEST-333B12F65B39806C79AD-R220-ORDER-01","status":"Pass"},{"requirement":"REQ-333B12F65B39806C79AD-R221-JOIN-01","test":"TEST-333B12F65B39806C79AD-R221-JOIN-01","status":"Pass"},{"requirement":"REQ-333B12F65B39806C79AD-R221-K1-01","test":"TEST-333B12F65B39806C79AD-R221-K1-01","status":"Pass"},{"requirement":"REQ-333B12F65B39806C79AD-R223-01","test":"TEST-333B12F65B39806C79AD-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-registry/src/registration.rs
@@ -238,3 +238,71 @@ Controlling design references: [registry.contract.md](registry.contract.md) · [
 **TEST-333B12F65B39806C79AD-R161-01 (NotRun; verifies REQ-333B12F65B39806C79AD-R161-01).** Proposed NotRun: submit a valid inert mode3 registration with absent active owner binding or mismatched provider proof; record only candidate/refusal, no acquired port or Ready.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+## Revision 216 — Exact trusted static Q0 review input
+
+Samuel approved the Rev215 static Q0 binding direction. This amendment records the selected native owner implementation and narrow evidence; all unqualified broader runtime/hosting/cryptographic claims and older NotRun evidence remain distinct.
+
+**REQ-333B12F65B39806C79AD-R216-01.** ReviewedQ0StaticRecord borrows the exact original statically assembled adapter and captures descriptor/scope, ordinary read/write/order facts and distinct field-rights, exact-drain, final-transfer and no-pre-release-disclosure evidence. Construction of this input is not qualification; the existing private BootstrapAuthority MUST check it. It MUST NOT equate ordinary reviewed static records, copied inert labels or distinct equal-looking adapters with approval. No public minting, replay format, durable evidence or cryptographic certification. Adapter references with zero-sized representations cannot prove distinct live identity and MUST refuse at specialized preparation.
+
+**TEST-333B12F65B39806C79AD-R216-01.** Actual Registry unit q0_review_refuses_ordinary_missing_foreign_and_mismatched_assembly passed, including distinct equal-valued adapters, zero-sized reference alias risk, missing specialized fact each, invalid scope and descriptor. Compile-fail ApprovedStaticBinding external-field construction also passed.
+
+Prior document SHA-256 before this amendment: `3ccc640b38f37f1d5d0915bc6369907afa648ea00090bac61a1253038228c1f5`.
+
+
+## Revision 219 — Separate original aggregate review input
+
+Owner-approved narrow native AGG0 integration, not hosted or production qualification. Existing design text and historical NotRun scopes retained.
+
+**REQ-333B12F65B39806C79AD-R219-01.** ReviewedQ0AggregateStaticRecord MUST borrow the exact original nonzero-size concrete adapter plus descriptor/scope and existing read/write/order semantics. Q0AggregateConformanceEvidence requires all six facts: operand/output permission separation, zero-operand count-only enumeration, exact drain, disjoint envelope custody, final transfer, no pre-release disclosure. It is a distinct reviewed-input type with no conversion from ReviewedQ0StaticRecord and no authority apart from trusted bootstrap qualification. The internal ReviewedSpecializedAssembly common fields retain exact lifetime/identity, not a second mint or lock.
+
+**TEST-333B12F65B39806C79AD-R219-01 (Pass for the named local controls only; verifies REQ-333B12F65B39806C79AD-R219-01).** Actual aggregate_review_refuses_cross_specialization_and_incomplete_exact_evidence passed every individually missing fact and baseline semantic, distinct equal-valued adapters, wrong scope and zero-size assembly. The compile-fail ReviewedQ0AggregateStaticRecord conversion fixture passed; an ordinary reviewed projection record cannot be returned as the aggregate type. These are local review-input controls, not execution attestation.
+
+Prior document SHA-256 before this amendment: `7b1807262a84f3a589d91e759ea9d665bb47354aca27c38505aa005f6b8b50be`.
+
+
+## Revision 220 — Independent original GROUP0 review input
+
+Owner-approved narrow native GROUP0 static qualification only. Original contract body and historical readiness/NotRun scopes retained.
+
+**REQ-333B12F65B39806C79AD-R220-GROUP-01.** ReviewedQ0GroupedStaticRecord MUST bind exact original adapter borrow, descriptor, scope and baseline read/write/order facts PLUS its six independently reviewed conformance facts: grouping operand/output permission separation, nullable key exact order, exact drain, disjoint envelope custody, final transfer and no pre-release disclosure. It cannot be borrowed from global aggregation, projection or the other reference class review record. Shared internal borrowed assembly fields are not a runtime witness, new authority or substitute for exact original qualification. Input construction remains inert until trusted bootstrap.
+
+**TEST-333B12F65B39806C79AD-R220-GROUP-01 (Pass for named local controls only; verifies REQ-333B12F65B39806C79AD-R220-GROUP-01).** Actual grouped_review_refuses_cross_specialization_and_incomplete_exact_evidence passed all six individually omitted facts, all three individually omitted baseline semantics, wrong scope, separate equal-valued adapter and zero-size identity. Two explicit compile-fail doctests for ReviewedQ0GroupedStaticRecord reject conversions from global aggregate and the peer class.
+
+
+## Revision 220 — Independent original Q0-ORDER1 review input
+
+Owner-approved narrow native Q0-ORDER1 static qualification only. Original contract body and historical readiness/NotRun scopes retained.
+
+**REQ-333B12F65B39806C79AD-R220-ORDER-01.** ReviewedQ0OrderedStaticRecord MUST bind exact original adapter borrow, descriptor, scope and baseline read/write/order facts PLUS its six independently reviewed conformance facts: ordering operand/output permission separation, exact stable NULL-last order, exact drain, disjoint envelope custody, final transfer and no pre-release disclosure. It cannot be borrowed from global aggregation, projection or the other reference class review record. Shared internal borrowed assembly fields are not a runtime witness, new authority or substitute for exact original qualification. Input construction remains inert until trusted bootstrap.
+
+**TEST-333B12F65B39806C79AD-R220-ORDER-01 (Pass for named local controls only; verifies REQ-333B12F65B39806C79AD-R220-ORDER-01).** Actual ordered_review_refuses_cross_specialization_and_incomplete_exact_evidence passed all six individually omitted facts, all three individually omitted baseline semantics, wrong scope, separate equal-valued adapter and zero-size identity. Two explicit compile-fail doctests for ReviewedQ0OrderedStaticRecord reject conversions from global aggregate and the peer class.
+
+Prior document SHA-256 before both amendments: `e8a9d8a0ba90ff294a81f29b156fb715eb945c72e6afab80cbccbd7daef4d6aa`.
+
+
+## Revision 221 — Separate trusted original SQL-J1 assembly review input
+
+Owner-approved narrow local native scope. Existing contract body and historical NotRun/runtime status retained.
+
+**REQ-333B12F65B39806C79AD-R221-JOIN-01.** ReviewedQ0JoinStaticRecord MUST borrow exact original adapter, descriptor/scope and baseline read/write/order facts plus independent conformance facts: distinct role permission separation; exact role pass completion; exact drain; disjoint envelope custody; final transfer; no pre-release disclosure. No conversion from projection or peer record. Inert host assertions and fingerprints are not a runtime witness or cryptographic attestation; common internal borrowed assembly fields do not grant authority.
+
+**TEST-333B12F65B39806C79AD-R221-JOIN-01 (Pass for named local owner controls only; verifies REQ-333B12F65B39806C79AD-R221-JOIN-01).** Actual join_review_refuses_cross_specialization_and_incomplete_exact_evidence passes each independently false specialized and baseline fact, wrong scope, distinct equal-content adapter, and zero-size original refusal. Two explicit compile-negative review conversion doctests pass from ordinary Q0 and the peer class.
+
+
+## Revision 221 — Separate trusted original SDL-K1 assembly review input
+
+Owner-approved narrow local native scope. Existing contract body and historical NotRun/runtime status retained.
+
+**REQ-333B12F65B39806C79AD-R221-K1-01.** ReviewedK1PointStaticRecord MUST borrow exact original adapter, descriptor/scope and baseline read/write/order facts plus independent conformance facts: exact descriptor/key rights; exact single point resolution; distinct point-child drain; disjoint envelope custody; final transfer; no pre-release disclosure. No conversion from projection or peer record. Inert host assertions and fingerprints are not a runtime witness or cryptographic attestation; common internal borrowed assembly fields do not grant authority.
+
+**TEST-333B12F65B39806C79AD-R221-K1-01 (Pass for named local owner controls only; verifies REQ-333B12F65B39806C79AD-R221-K1-01).** Actual point_review_refuses_cross_specialization_and_incomplete_exact_evidence passes each independently false specialized and baseline fact, wrong scope, distinct equal-content adapter, and zero-size original refusal. Two explicit compile-negative review conversion doctests pass from ordinary Q0 and the peer class.
+
+Prior document SHA-256 before this amendment: `422c06b696e1a8d6b209f581a688980371f9a70518dd84656fff4c958868a811`.
+
+
+## Revision 223 — Scoped D1C-ID1 static Registry qualification
+
+**REQ-333B12F65B39806C79AD-R223-01.** ReviewedD1cStaticRecord holds original nonzero-size adapter borrow, exact descriptor/scope and separate inert independent evidence fields for identity, fenced writer, recovery, durable barrier and cleanup with exact qualification reference. No provider method invocation. Opaque ApprovedStaticBinding privately captures original root and predecessor generation after review; binding cannot carry stale approval after retirement.
+
+**TEST-333B12F65B39806C79AD-R223-01 (verifies REQ-333B12F65B39806C79AD-R223-01).** exact_adapter_independent_facts_scope_and_predecessor: identical content distinct adapter denied, zero-sized/incorrect scopes denied, every missing independent evidence refused, stale predecessor rejected. Independent final evidence is recorded separately; real provider qualification, actual durable recovery, runtime and hosted activation remain NotRun.

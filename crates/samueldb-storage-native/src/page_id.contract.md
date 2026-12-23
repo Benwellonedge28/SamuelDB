@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3D2B3633482A2AD8E71F"
 title: "Rust contract: crates/samueldb-storage-native/src/page_id.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 222
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/page_id.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3D2B3633482A2AD8E71F-813FFB0E44","REQ-3D2B3633482A2AD8E71F-6D2BA34116","REQ-3D2B3633482A2AD8E71F-R151-01","REQ-3D2B3633482A2AD8E71F-R151-02","REQ-3D2B3633482A2AD8E71F-R193-01","REQ-3D2B3633482A2AD8E71F-R195-01","REQ-3D2B3633482A2AD8E71F-R196-01"]
-test_ids: ["TEST-3D2B3633482A2AD8E71F-A2E94225D0","TEST-3D2B3633482A2AD8E71F-E3641F06A0","TEST-3D2B3633482A2AD8E71F-765BC025D7","TEST-3D2B3633482A2AD8E71F-R151-01","TEST-3D2B3633482A2AD8E71F-R151-02","TEST-3D2B3633482A2AD8E71F-R193-01","TEST-3D2B3633482A2AD8E71F-R195-01","TEST-3D2B3633482A2AD8E71F-R196-01"]
+requirement_ids: ["REQ-3D2B3633482A2AD8E71F-813FFB0E44","REQ-3D2B3633482A2AD8E71F-6D2BA34116","REQ-3D2B3633482A2AD8E71F-R151-01","REQ-3D2B3633482A2AD8E71F-R151-02","REQ-3D2B3633482A2AD8E71F-R193-01","REQ-3D2B3633482A2AD8E71F-R195-01","REQ-3D2B3633482A2AD8E71F-R196-01","REQ-3D2B3633482A2AD8E71F-R222-01"]
+test_ids: ["TEST-3D2B3633482A2AD8E71F-A2E94225D0","TEST-3D2B3633482A2AD8E71F-E3641F06A0","TEST-3D2B3633482A2AD8E71F-765BC025D7","TEST-3D2B3633482A2AD8E71F-R151-01","TEST-3D2B3633482A2AD8E71F-R151-02","TEST-3D2B3633482A2AD8E71F-R193-01","TEST-3D2B3633482A2AD8E71F-R195-01","TEST-3D2B3633482A2AD8E71F-R196-01","TEST-3D2B3633482A2AD8E71F-R222-01"]
 referenced_requirement_ids: ["F09","F10","F22"]
 prior_document_sha256: "26ed600fc45f6de1f8e984126657acd1747c896278d27c66fcc5a4ead2f3e2a5"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "81c833a742bdf37ff250f33fabc9ca2acfac3bfa9a11f695a46dcfc6c7b9d334"
-paired_requirement_tests: [{"requirement":"REQ-3D2B3633482A2AD8E71F-R151-01","test":"TEST-3D2B3633482A2AD8E71F-R151-01","status":"NotRun"},{"requirement":"REQ-3D2B3633482A2AD8E71F-R151-02","test":"TEST-3D2B3633482A2AD8E71F-R151-02","status":"NotRun"},{"requirement":"REQ-3D2B3633482A2AD8E71F-R193-01","test":"TEST-3D2B3633482A2AD8E71F-R193-01","status":"NotRun"},{"requirement":"REQ-3D2B3633482A2AD8E71F-R195-01","test":"TEST-3D2B3633482A2AD8E71F-R195-01","status":"NotRun"},{"requirement":"REQ-3D2B3633482A2AD8E71F-R196-01","test":"TEST-3D2B3633482A2AD8E71F-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3D2B3633482A2AD8E71F-R151-01","test":"TEST-3D2B3633482A2AD8E71F-R151-01","status":"NotRun"},{"requirement":"REQ-3D2B3633482A2AD8E71F-R151-02","test":"TEST-3D2B3633482A2AD8E71F-R151-02","status":"NotRun"},{"requirement":"REQ-3D2B3633482A2AD8E71F-R193-01","test":"TEST-3D2B3633482A2AD8E71F-R193-01","status":"NotRun"},{"requirement":"REQ-3D2B3633482A2AD8E71F-R195-01","test":"TEST-3D2B3633482A2AD8E71F-R195-01","status":"NotRun"},{"requirement":"REQ-3D2B3633482A2AD8E71F-R196-01","test":"TEST-3D2B3633482A2AD8E71F-R196-01","status":"NotRun"},{"requirement":"REQ-3D2B3633482A2AD8E71F-R222-01","test":"TEST-3D2B3633482A2AD8E71F-R222-01","status":"NotRun"}]
 r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact selected page locator identity layout and provider authority/generation lifecycle still held."}
 r195_review: {"disposition":"Scoped pure locator candidate","remaining_gate":"Pure synthetic extent/identity inventory candidate pending owner review; no host removal, real native page/format, file allocator, durable ID issuance or storage activation."}
 approved_design_scopes: ["NATIVE-EXTENT-V1: D4 scoped; runtime NotRun"]
@@ -255,3 +255,10 @@ Controlling design references: [storage-native.md](../../../docs/implementation/
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 222 — Scoped synthetic native implementation
+
+**REQ-3D2B3633482A2AD8E71F-R222-01.** The exact synthetic locator is all identity, generation, occupant, span, medium size and fixed page-fixture role. Only an Active row of the admitted immutable original ledger yields an opaque borrowed locator; matching successor offset alone is not sufficient.
+
+**TEST-3D2B3633482A2AD8E71F-R222-01 (verifies REQ-3D2B3633482A2AD8E71F-R222-01).** NE-03 rejects wrong generation and foreign medium, retired old locator fails after new occupant at same offset. Local verification evidence is recorded separately; actual host, durable and production qualification remain NotRun.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-6A18CB77574FBD397254"
 title: "Rust contract: crates/samueldb-query/src/execution/pipeline.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 12
-package_revision: 194
+revision: 14
+package_revision: 217
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/execution/pipeline.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-6A18CB77574FBD397254-813FFB0E44","REQ-6A18CB77574FBD397254-6D2BA34116","REQ-6A18CB77574FBD397254-R153-01","REQ-6A18CB77574FBD397254-R153-02","REQ-6A18CB77574FBD397254-R164-01","REQ-6A18CB77574FBD397254-R165-01","REQ-6A18CB77574FBD397254-R167-01","REQ-6A18CB77574FBD397254-R170-01","REQ-6A18CB77574FBD397254-R171-01","REQ-6A18CB77574FBD397254-R172-01","REQ-6A18CB77574FBD397254-R189-01","REQ-6A18CB77574FBD397254-R192-01","REQ-6A18CB77574FBD397254-R194-01"]
-test_ids: ["TEST-6A18CB77574FBD397254-A2E94225D0","TEST-6A18CB77574FBD397254-275DA258E8","TEST-6A18CB77574FBD397254-D309996E76","TEST-6A18CB77574FBD397254-R153-01","TEST-6A18CB77574FBD397254-R153-02","TEST-6A18CB77574FBD397254-R164-01","TEST-6A18CB77574FBD397254-R165-01","TEST-6A18CB77574FBD397254-R167-01","TEST-6A18CB77574FBD397254-R170-01","TEST-6A18CB77574FBD397254-R171-01","TEST-6A18CB77574FBD397254-R172-01","TEST-6A18CB77574FBD397254-R189-01","TEST-6A18CB77574FBD397254-R192-01","TEST-6A18CB77574FBD397254-R194-01"]
+requirement_ids: ["REQ-6A18CB77574FBD397254-813FFB0E44","REQ-6A18CB77574FBD397254-6D2BA34116","REQ-6A18CB77574FBD397254-R153-01","REQ-6A18CB77574FBD397254-R153-02","REQ-6A18CB77574FBD397254-R164-01","REQ-6A18CB77574FBD397254-R165-01","REQ-6A18CB77574FBD397254-R167-01","REQ-6A18CB77574FBD397254-R170-01","REQ-6A18CB77574FBD397254-R171-01","REQ-6A18CB77574FBD397254-R172-01","REQ-6A18CB77574FBD397254-R189-01","REQ-6A18CB77574FBD397254-R192-01","REQ-6A18CB77574FBD397254-R194-01","REQ-6A18CB77574FBD397254-R216-01","REQ-6A18CB77574FBD397254-R217-01"]
+test_ids: ["TEST-6A18CB77574FBD397254-A2E94225D0","TEST-6A18CB77574FBD397254-275DA258E8","TEST-6A18CB77574FBD397254-D309996E76","TEST-6A18CB77574FBD397254-R153-01","TEST-6A18CB77574FBD397254-R153-02","TEST-6A18CB77574FBD397254-R164-01","TEST-6A18CB77574FBD397254-R165-01","TEST-6A18CB77574FBD397254-R167-01","TEST-6A18CB77574FBD397254-R170-01","TEST-6A18CB77574FBD397254-R171-01","TEST-6A18CB77574FBD397254-R172-01","TEST-6A18CB77574FBD397254-R189-01","TEST-6A18CB77574FBD397254-R192-01","TEST-6A18CB77574FBD397254-R194-01","TEST-6A18CB77574FBD397254-R216-01","TEST-6A18CB77574FBD397254-R217-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
 prior_document_sha256: "eeb8dd2038df79eb6bbe64bc9cfa5880d09ec279bfdbd7d877f8fcd942895f6b"
 source_revision: "Rev145"
@@ -25,9 +25,11 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "2801c2d443bf1e83d8c138766ac48a5a8dee24fa0db6578b97e324bbd0ff061b"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-6A18CB77574FBD397254-813FFB0E44","REQ-6A18CB77574FBD397254-6D2BA34116"],"dependency":["TEST-6A18CB77574FBD397254-D309996E76"],"verification":["TEST-6A18CB77574FBD397254-D309996E76"]}}
-paired_requirement_tests: [{"requirement":"REQ-6A18CB77574FBD397254-R153-01","test":"TEST-6A18CB77574FBD397254-R153-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R153-02","test":"TEST-6A18CB77574FBD397254-R153-02","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R164-01","test":"TEST-6A18CB77574FBD397254-R164-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R165-01","test":"TEST-6A18CB77574FBD397254-R165-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R167-01","test":"TEST-6A18CB77574FBD397254-R167-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R170-01","test":"TEST-6A18CB77574FBD397254-R170-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R171-01","test":"TEST-6A18CB77574FBD397254-R171-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R172-01","test":"TEST-6A18CB77574FBD397254-R172-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R189-01","test":"TEST-6A18CB77574FBD397254-R189-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R192-01","test":"TEST-6A18CB77574FBD397254-R192-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R194-01","test":"TEST-6A18CB77574FBD397254-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-6A18CB77574FBD397254-R153-01","test":"TEST-6A18CB77574FBD397254-R153-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R153-02","test":"TEST-6A18CB77574FBD397254-R153-02","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R164-01","test":"TEST-6A18CB77574FBD397254-R164-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R165-01","test":"TEST-6A18CB77574FBD397254-R165-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R167-01","test":"TEST-6A18CB77574FBD397254-R167-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R170-01","test":"TEST-6A18CB77574FBD397254-R170-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R171-01","test":"TEST-6A18CB77574FBD397254-R171-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R172-01","test":"TEST-6A18CB77574FBD397254-R172-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R189-01","test":"TEST-6A18CB77574FBD397254-R189-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R192-01","test":"TEST-6A18CB77574FBD397254-R192-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R194-01","test":"TEST-6A18CB77574FBD397254-R194-01","status":"NotRun"},{"requirement":"REQ-6A18CB77574FBD397254-R216-01","test":"TEST-6A18CB77574FBD397254-R216-01","status":"Pass"},{"requirement":"REQ-6A18CB77574FBD397254-R217-01","test":"TEST-6A18CB77574FBD397254-R217-01","status":"Pass"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r216_evidence: {"scope":"explicit local q0-reference selected source","status":"Pass","broader_maturity":"unchanged"}
+r217_evidence: {"scope":"Q0 original owner cooperative evaluator checkpoints and private candidate cleanup","status":"Pass","broader_maturity":"unchanged"}
 ---
 
 # Rust contract: crates/samueldb-query/src/execution/pipeline.rs
@@ -345,3 +347,19 @@ Controlling design references: [query.md](../../../../docs/implementation/crates
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## R216 — Owner-approved immutable local Q0 static binding
+
+**REQ-6A18CB77574FBD397254-R216-01.** Reserve checked finite backing from the exact owner-provided inventory cardinality, not a semantic row cap. Charge outer result metadata even for genuinely zero source rows. Consume restricted rows in original scanner order, settle each row-reference backing before another source access, track observed cardinality without substituting count for authoritative EOF/drain. Failure releases only own private result; owner separately drains and Core alone publishes.
+
+**TEST-6A18CB77574FBD397254-R216-01 (Pass; verifies REQ-6A18CB77574FBD397254-R216-01).** execution::pipeline::tests::empty_candidate_keeps_positive_metadata_charge passed; empty output retains exact positive metadata, insufficient metadata budget refuses, exact restoration. Full scanner closure and release acceptance are separate owner/host tests.
+
+The exact static evaluator design was owner approved; document-level historical statuses and unsupported optional profiles remain unchanged. No release, hosted CI or global runtime qualification follows merely from selected local build.
+
+
+## R217 — Cooperative original-attempt cancellation boundary
+
+**REQ-6A18CB77574FBD397254-R217-01.** Query MUST ask the existing Transaction-owned scanner checkpoint before reading the inventory cardinality for result staging or acquiring result backing, after each lending row has been explicitly settled before appending a detached prepared projection, and after exact EOF/cardinality completion immediately before returning private candidate staging. The checkpoint is an observation of the original attempt; it creates no cancellation permit, substitutes no recorded flag, opens no second scanner, and does not decide whether a release won. If a checkpoint refuses after row preparation, dispose all detached projected scalar and row tickets through the canonical checked Transaction cleanup, then discard all prior private result backing. Cleanup failure supersedes the ordinary refusal. No prefix, cursor, or result is returned. A cancellation arriving during the pure computation of one row is cooperatively observed at the next specified safe point; no arbitrary asynchronous interruption or maximum cancellation latency is asserted. The actual pre-registered move-only cancellation permit and atomic winner are Core-owned, and the independent Transaction scanner owns physical source drain.
+
+**TEST-6A18CB77574FBD397254-R217-01 (Pass; verifies REQ-6A18CB77574FBD397254-R217-01).** Observed native unit cases passed: owner_checkpoint_refusal_precedes_candidate_reservation uses a refusal-only test scanner with zero resource grant and panic controls on bound/source access; owner_checkpoint_refusal_discards_detached_projection prepares a real charged private text projection, injects cancellation at the checkpoint, and checks original value and complete held-quantity restoration. All 13 Query unit cases and strict full dependency Clippy passed on the selected local Q0 graph. Actual cancellation authority/race and final release outcomes require separate real host/Core evidence. Document-wide statuses remain unchanged.

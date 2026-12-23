@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F067FC113CDC73FF5257"
 title: "Rust contract: crates/samueldb-types/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 10
+package_revision: 229
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F067FC113CDC73FF5257-813FFB0E44","REQ-F067FC113CDC73FF5257-6D2BA34116","REQ-F067FC113CDC73FF5257-R148-01","REQ-F067FC113CDC73FF5257-R148-02","REQ-F067FC113CDC73FF5257-R195-01","REQ-F067FC113CDC73FF5257-R196-01"]
-test_ids: ["TEST-F067FC113CDC73FF5257-A2E94225D0","TEST-F067FC113CDC73FF5257-9FC8F8A341","TEST-F067FC113CDC73FF5257-462CB555EF","TEST-F067FC113CDC73FF5257-R148-01","TEST-F067FC113CDC73FF5257-R148-02","TEST-F067FC113CDC73FF5257-R195-01","TEST-F067FC113CDC73FF5257-R196-01"]
+requirement_ids: ["REQ-F067FC113CDC73FF5257-813FFB0E44","REQ-F067FC113CDC73FF5257-6D2BA34116","REQ-F067FC113CDC73FF5257-R148-01","REQ-F067FC113CDC73FF5257-R148-02","REQ-F067FC113CDC73FF5257-R195-01","REQ-F067FC113CDC73FF5257-R196-01","REQ-F067FC113CDC73FF5257-R223-01","REQ-F067FC113CDC73FF5257-R228-01","REQ-F067FC113CDC73FF5257-R229-01"]
+test_ids: ["TEST-F067FC113CDC73FF5257-A2E94225D0","TEST-F067FC113CDC73FF5257-9FC8F8A341","TEST-F067FC113CDC73FF5257-462CB555EF","TEST-F067FC113CDC73FF5257-R148-01","TEST-F067FC113CDC73FF5257-R148-02","TEST-F067FC113CDC73FF5257-R195-01","TEST-F067FC113CDC73FF5257-R196-01","TEST-F067FC113CDC73FF5257-R223-01","TEST-F067FC113CDC73FF5257-R228-01","TEST-F067FC113CDC73FF5257-R229-01"]
 referenced_requirement_ids: ["F08","F43","F68","P099"]
 prior_document_sha256: "25fad913d9c90c5ccf1df01a989bef9bb300ce3560e875c57fc2c6de10393ecf"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "b6696e379c62b0163b9f00aec0220b69f1914cdbb8e3361ee331c895539883dc"
-paired_requirement_tests: [{"requirement":"REQ-F067FC113CDC73FF5257-R148-01","test":"TEST-F067FC113CDC73FF5257-R148-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R148-02","test":"TEST-F067FC113CDC73FF5257-R148-02","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R195-01","test":"TEST-F067FC113CDC73FF5257-R195-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R196-01","test":"TEST-F067FC113CDC73FF5257-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F067FC113CDC73FF5257-R148-01","test":"TEST-F067FC113CDC73FF5257-R148-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R148-02","test":"TEST-F067FC113CDC73FF5257-R148-02","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R195-01","test":"TEST-F067FC113CDC73FF5257-R195-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R196-01","test":"TEST-F067FC113CDC73FF5257-R196-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R223-01","test":"TEST-F067FC113CDC73FF5257-R223-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R228-01","test":"TEST-F067FC113CDC73FF5257-R228-01","status":"NotRun"},{"requirement":"REQ-F067FC113CDC73FF5257-R229-01","test":"TEST-F067FC113CDC73FF5257-R229-01","status":"NotRun"}]
 r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun."}
 ---
@@ -287,3 +287,24 @@ Controlling design references: [types.md](../../../docs/implementation/crates/ty
 **Remaining gate:** Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev223 — D1C-ID1 shared typed prerequisite
+
+**REQ-F067FC113CDC73FF5257-R223-01.** Expose only the exact existing R160 source role set through the new distinct selector. Shared native structural algorithms reuse existing source; volatile-specific methods require original volatile owner permits which must not be issued by the mode3 cell, and neither the compiled module set nor those methods establish mode3 durable authority. The new mode3-only owner interfaces are scoped structural/proposal roles, not recovered root admission.
+
+**TEST-F067FC113CDC73FF5257-R223-01 (verifies REQ-F067FC113CDC73FF5257-R223-01).** Independent d1c-id1 and original G1-V build/test, exact compiled role audit; real mode3 logical mutation, provider and recovery remain NotRun. Actual integrated evidence is recorded separately.
+
+
+## Rev228 — private typed history and successive create inventory
+
+**REQ-F067FC113CDC73FF5257-R228-01.** Export compare_retained_durable_key only in selected mode3; no changed volatile role and no new edge, authorization or public visibility.
+
+**TEST-F067FC113CDC73FF5257-R228-01 (NotRun in design; verifies REQ-F067FC113CDC73FF5257-R228-01).** Selected/default-off/G1-V independent compilation and actual cross-call Model history comparator. Actual scoped local evidence separately registered.
+
+
+## Rev229 — atomic private typed batch and original custody
+
+**REQ-F067FC113CDC73FF5257-R229-01.** Export selected mode3 exact retained/current typed equality helper only; no new dependency or authorization.
+
+**TEST-F067FC113CDC73FF5257-R229-01 (NotRun in design; verifies REQ-F067FC113CDC73FF5257-R229-01).** Check selected, default-off and G1-V profiles; actual Model batch no-op refusal. Actual scoped local evidence separately registered.

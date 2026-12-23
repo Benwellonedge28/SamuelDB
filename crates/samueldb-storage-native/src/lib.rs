@@ -1,0 +1,86 @@
+//! Native scoped fixture models and exact plain ID1 mechanics; not a qualified production provider.
+#![forbid(unsafe_code)]
+#[cfg(all(feature = "native-page-v1", feature = "native-extent-v1"))]
+compile_error!("Select exactly one private native storage profile");
+#[cfg(feature = "native-extent-v1")]
+mod free_space;
+#[cfg(feature = "native-extent-v1")]
+mod page_id;
+#[cfg(feature = "native-extent-v1")]
+pub use free_space::{Allocation, Extent, ExtentLedger, ExtentState, RemovalReceipt, Retirement};
+#[cfg(feature = "native-extent-v1")]
+pub use page_id::{ExactLocator, Locator, Medium};
+#[cfg(feature = "native-page-v1")]
+mod page;
+#[cfg(feature = "native-page-v1")]
+pub use page::{CheckedPage, PageFixture};
+#[cfg(any(
+    feature = "native-page-v1",
+    feature = "native-extent-v1",
+    feature = "d1c-id1"
+))]
+use samueldb_error::{ErrorCode, G1vError, OperationPhase};
+#[cfg(any(
+    feature = "native-page-v1",
+    feature = "native-extent-v1",
+    feature = "d1c-id1"
+))]
+fn invalid() -> G1vError {
+    G1vError::refusal(ErrorCode::InvalidValue, OperationPhase::Validation)
+}
+#[cfg(any(
+    feature = "native-page-v1",
+    feature = "native-extent-v1",
+    feature = "d1c-id1"
+))]
+fn refused() -> G1vError {
+    G1vError::refusal(ErrorCode::Denied, OperationPhase::Scope)
+}
+#[cfg(any(
+    feature = "native-page-v1",
+    feature = "native-extent-v1",
+    feature = "d1c-id1"
+))]
+fn indeterminate() -> G1vError {
+    G1vError::unavailable_fence(OperationPhase::Validation)
+}
+#[cfg(any(
+    feature = "native-page-v1",
+    feature = "native-extent-v1",
+    feature = "d1c-id1"
+))]
+fn overflow() -> G1vError {
+    G1vError::checked_bound_overflow(OperationPhase::Admission)
+}
+
+#[cfg(all(
+    feature = "d1c-id1",
+    any(feature = "native-page-v1", feature = "native-extent-v1")
+))]
+compile_error!("select exactly one Native Storage cell");
+#[cfg(feature = "d1c-id1")]
+mod allocator;
+#[cfg(feature = "d1c-id1")]
+mod checksum;
+#[cfg(feature = "d1c-id1")]
+mod file;
+#[cfg(feature = "d1c-id1")]
+mod io;
+#[cfg(feature = "d1c-id1")]
+mod manifest;
+#[cfg(feature = "d1c-id1")]
+mod recovery;
+#[cfg(feature = "d1c-id1")]
+mod segment;
+#[cfg(feature = "d1c-id1")]
+pub use allocator::{FilePair, PhysicalName};
+#[cfg(feature = "d1c-id1")]
+pub use file::{CurrentDescriptor, NativeFence, NativeObject, RetiredNativeWal, StoreMeta};
+#[cfg(feature = "d1c-id1")]
+pub use io::{NativeInstance, NativeObservation, NativePort};
+#[cfg(feature = "d1c-id1")]
+pub use manifest::{verify_manifest, ManifestView, ObjectDescriptor, SealedDescriptor};
+#[cfg(feature = "d1c-id1")]
+pub use recovery::{scan_physical, PhysicalScan, ReopenInspection, StagedInput, StagedRotation};
+#[cfg(feature = "d1c-id1")]
+pub use segment::verify_immutable;

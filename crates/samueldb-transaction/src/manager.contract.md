@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BA6A2FB6728DBDA7EE97"
 title: "Rust contract: crates/samueldb-transaction/src/manager.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 11
-package_revision: 194
+revision: 12
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-transaction/src/manager.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-BA6A2FB6728DBDA7EE97-813FFB0E44","REQ-BA6A2FB6728DBDA7EE97-6D2BA34116","REQ-BA6A2FB6728DBDA7EE97-R150-01","REQ-BA6A2FB6728DBDA7EE97-R150-02","REQ-BA6A2FB6728DBDA7EE97-R156-01","REQ-BA6A2FB6728DBDA7EE97-R156-02","REQ-BA6A2FB6728DBDA7EE97-R157-01","REQ-BA6A2FB6728DBDA7EE97-R159-01","REQ-BA6A2FB6728DBDA7EE97-R160-01","REQ-BA6A2FB6728DBDA7EE97-R161-01","REQ-BA6A2FB6728DBDA7EE97-R163-01","REQ-BA6A2FB6728DBDA7EE97-R167-01","REQ-BA6A2FB6728DBDA7EE97-R170-01","REQ-BA6A2FB6728DBDA7EE97-R194-01"]
-test_ids: ["TEST-BA6A2FB6728DBDA7EE97-A2E94225D0","TEST-BA6A2FB6728DBDA7EE97-BA52C79176","TEST-BA6A2FB6728DBDA7EE97-F65CC7DFC2","TEST-BA6A2FB6728DBDA7EE97-R150-01","TEST-BA6A2FB6728DBDA7EE97-R150-02","TEST-BA6A2FB6728DBDA7EE97-R156-01","TEST-BA6A2FB6728DBDA7EE97-R156-02","TEST-BA6A2FB6728DBDA7EE97-R157-01","TEST-BA6A2FB6728DBDA7EE97-R159-01","TEST-BA6A2FB6728DBDA7EE97-R160-01","TEST-BA6A2FB6728DBDA7EE97-R161-01","TEST-BA6A2FB6728DBDA7EE97-R163-01","TEST-BA6A2FB6728DBDA7EE97-R167-01","TEST-BA6A2FB6728DBDA7EE97-R170-01","TEST-BA6A2FB6728DBDA7EE97-R194-01"]
+requirement_ids: ["REQ-BA6A2FB6728DBDA7EE97-813FFB0E44","REQ-BA6A2FB6728DBDA7EE97-6D2BA34116","REQ-BA6A2FB6728DBDA7EE97-R150-01","REQ-BA6A2FB6728DBDA7EE97-R150-02","REQ-BA6A2FB6728DBDA7EE97-R156-01","REQ-BA6A2FB6728DBDA7EE97-R156-02","REQ-BA6A2FB6728DBDA7EE97-R157-01","REQ-BA6A2FB6728DBDA7EE97-R159-01","REQ-BA6A2FB6728DBDA7EE97-R160-01","REQ-BA6A2FB6728DBDA7EE97-R161-01","REQ-BA6A2FB6728DBDA7EE97-R163-01","REQ-BA6A2FB6728DBDA7EE97-R167-01","REQ-BA6A2FB6728DBDA7EE97-R170-01","REQ-BA6A2FB6728DBDA7EE97-R194-01","REQ-BA6A2FB6728DBDA7EE97-R224-01"]
+test_ids: ["TEST-BA6A2FB6728DBDA7EE97-A2E94225D0","TEST-BA6A2FB6728DBDA7EE97-BA52C79176","TEST-BA6A2FB6728DBDA7EE97-F65CC7DFC2","TEST-BA6A2FB6728DBDA7EE97-R150-01","TEST-BA6A2FB6728DBDA7EE97-R150-02","TEST-BA6A2FB6728DBDA7EE97-R156-01","TEST-BA6A2FB6728DBDA7EE97-R156-02","TEST-BA6A2FB6728DBDA7EE97-R157-01","TEST-BA6A2FB6728DBDA7EE97-R159-01","TEST-BA6A2FB6728DBDA7EE97-R160-01","TEST-BA6A2FB6728DBDA7EE97-R161-01","TEST-BA6A2FB6728DBDA7EE97-R163-01","TEST-BA6A2FB6728DBDA7EE97-R167-01","TEST-BA6A2FB6728DBDA7EE97-R170-01","TEST-BA6A2FB6728DBDA7EE97-R194-01","TEST-BA6A2FB6728DBDA7EE97-R224-01"]
 referenced_requirement_ids: ["F04","F05","F11","F13","F67","P099"]
-prior_document_sha256: "feccde9cd4c49cb583526a884ce6e0ec64aa9f80fab384f2f1aa608f54ccf56c"
+prior_document_sha256: "e1dc9e7319f876f6af81600f8dd6848d3375ef1346c5dc6eeaea63d8f8f01fb6"
 source_revision: "Rev145"
 coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "5587a4f4363c8e881d726a5a3e47b5ad968fadca87576639b03b01bc49c59099"
-paired_requirement_tests: [{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R150-01","test":"TEST-BA6A2FB6728DBDA7EE97-R150-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R150-02","test":"TEST-BA6A2FB6728DBDA7EE97-R150-02","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R156-01","test":"TEST-BA6A2FB6728DBDA7EE97-R156-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R156-02","test":"TEST-BA6A2FB6728DBDA7EE97-R156-02","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R157-01","test":"TEST-BA6A2FB6728DBDA7EE97-R157-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R159-01","test":"TEST-BA6A2FB6728DBDA7EE97-R159-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R160-01","test":"TEST-BA6A2FB6728DBDA7EE97-R160-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R161-01","test":"TEST-BA6A2FB6728DBDA7EE97-R161-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R163-01","test":"TEST-BA6A2FB6728DBDA7EE97-R163-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R167-01","test":"TEST-BA6A2FB6728DBDA7EE97-R167-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R170-01","test":"TEST-BA6A2FB6728DBDA7EE97-R170-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R194-01","test":"TEST-BA6A2FB6728DBDA7EE97-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R150-01","test":"TEST-BA6A2FB6728DBDA7EE97-R150-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R150-02","test":"TEST-BA6A2FB6728DBDA7EE97-R150-02","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R156-01","test":"TEST-BA6A2FB6728DBDA7EE97-R156-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R156-02","test":"TEST-BA6A2FB6728DBDA7EE97-R156-02","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R157-01","test":"TEST-BA6A2FB6728DBDA7EE97-R157-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R159-01","test":"TEST-BA6A2FB6728DBDA7EE97-R159-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R160-01","test":"TEST-BA6A2FB6728DBDA7EE97-R160-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R161-01","test":"TEST-BA6A2FB6728DBDA7EE97-R161-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R163-01","test":"TEST-BA6A2FB6728DBDA7EE97-R163-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R167-01","test":"TEST-BA6A2FB6728DBDA7EE97-R167-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R170-01","test":"TEST-BA6A2FB6728DBDA7EE97-R170-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R194-01","test":"TEST-BA6A2FB6728DBDA7EE97-R194-01","status":"NotRun"},{"requirement":"REQ-BA6A2FB6728DBDA7EE97-R224-01","test":"TEST-BA6A2FB6728DBDA7EE97-R224-01","status":"NotRun"}]
 r194_review: {"disposition":"SDL-K1 local scoped design candidate; existing G1-V paths remain unchanged","remaining_gate":"Owner approval of complete separate SDL-K1-local design scope; actual implementation, resolved build graph and runtime remain NotRun."}
 ---
 
@@ -352,3 +352,10 @@ Controlling design references: [transaction.md](../../../docs/implementation/cra
 **Remaining gate:** Owner approval of complete separate SDL-K1-local design scope; actual implementation, resolved build graph and runtime remain NotRun..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Rev224 — D1C-ID1 transaction replay and stage prerequisite
+
+**REQ-BA6A2FB6728DBDA7EE97-R224-01.** Inert H+1 allocation candidate uses existing catalog owner checked big-endian nonzero identity planning; no issuance or actual admission, no implicit capacity enlargement. Candidate retry preflights retained original identity and scope fence before generating next distinct ID bytes.
+
+**TEST-BA6A2FB6728DBDA7EE97-R224-01 (verifies REQ-BA6A2FB6728DBDA7EE97-R224-01).** Exact WAL reserve increments candidate H only; reserve-only duplicate plan refuses, new original proposes next inert bytes; checked arithmetic/catalog owner fixture covers exhaustion. Exact local scoped evidence recorded separately; whole-provider and production qualification remain NotRun.

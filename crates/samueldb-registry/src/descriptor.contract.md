@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3C047BAF1F3DAA06DCED"
 title: "Rust contract: crates/samueldb-registry/src/descriptor.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 149
+revision: 7
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-registry/src/descriptor.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/registry.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3C047BAF1F3DAA06DCED-813FFB0E44","REQ-3C047BAF1F3DAA06DCED-6D2BA34116","REQ-3C047BAF1F3DAA06DCED-R149-01","REQ-3C047BAF1F3DAA06DCED-R149-02"]
-test_ids: ["TEST-3C047BAF1F3DAA06DCED-A2E94225D0","TEST-3C047BAF1F3DAA06DCED-1559B87472","TEST-3C047BAF1F3DAA06DCED-462CB555EF","TEST-3C047BAF1F3DAA06DCED-R149-01","TEST-3C047BAF1F3DAA06DCED-R149-02"]
+requirement_ids: ["REQ-3C047BAF1F3DAA06DCED-813FFB0E44","REQ-3C047BAF1F3DAA06DCED-6D2BA34116","REQ-3C047BAF1F3DAA06DCED-R149-01","REQ-3C047BAF1F3DAA06DCED-R149-02","REQ-3C047BAF1F3DAA06DCED-R216-01","REQ-3C047BAF1F3DAA06DCED-R219-01","REQ-3C047BAF1F3DAA06DCED-R220-GROUP-01","REQ-3C047BAF1F3DAA06DCED-R220-ORDER-01","REQ-3C047BAF1F3DAA06DCED-R221-JOIN-01","REQ-3C047BAF1F3DAA06DCED-R221-K1-01","REQ-3C047BAF1F3DAA06DCED-R223-01"]
+test_ids: ["TEST-3C047BAF1F3DAA06DCED-A2E94225D0","TEST-3C047BAF1F3DAA06DCED-1559B87472","TEST-3C047BAF1F3DAA06DCED-462CB555EF","TEST-3C047BAF1F3DAA06DCED-R149-01","TEST-3C047BAF1F3DAA06DCED-R149-02","TEST-3C047BAF1F3DAA06DCED-R216-01","TEST-3C047BAF1F3DAA06DCED-R219-01","TEST-3C047BAF1F3DAA06DCED-R220-GROUP-01","TEST-3C047BAF1F3DAA06DCED-R220-ORDER-01","TEST-3C047BAF1F3DAA06DCED-R221-JOIN-01","TEST-3C047BAF1F3DAA06DCED-R221-K1-01","TEST-3C047BAF1F3DAA06DCED-R223-01"]
 referenced_requirement_ids: ["F01","F53","P099"]
-prior_document_sha256: "2e352d77955b60d37588ae452c3aed482e14e3064c6de95c6498f24bb7daabba"
+prior_document_sha256: "466041cb4256b89dd8d18f72aa59fc79bd45196de990873c0841f07a28945a80"
 source_revision: "Rev145"
-coverage_status: "R149 scoped semantic clarification; D4 review pending"
+coverage_status: "R216 owner-approved Q0 static qualification; selected owner tests Pass; whole-runtime/host qualification separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "4c76024b5108b7ad576a8d16f52bcbecf548bd0a99a41e4ea2d4359f371d5ef4"
-paired_requirement_tests: [{"requirement":"REQ-3C047BAF1F3DAA06DCED-R149-01","test":"TEST-3C047BAF1F3DAA06DCED-R149-01","status":"NotRun"},{"requirement":"REQ-3C047BAF1F3DAA06DCED-R149-02","test":"TEST-3C047BAF1F3DAA06DCED-R149-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3C047BAF1F3DAA06DCED-R149-01","test":"TEST-3C047BAF1F3DAA06DCED-R149-01","status":"NotRun"},{"requirement":"REQ-3C047BAF1F3DAA06DCED-R149-02","test":"TEST-3C047BAF1F3DAA06DCED-R149-02","status":"NotRun"},{"requirement":"REQ-3C047BAF1F3DAA06DCED-R216-01","test":"TEST-3C047BAF1F3DAA06DCED-R216-01","status":"Pass"},{"requirement":"REQ-3C047BAF1F3DAA06DCED-R219-01","test":"TEST-3C047BAF1F3DAA06DCED-R219-01","status":"Pass"},{"requirement":"REQ-3C047BAF1F3DAA06DCED-R220-GROUP-01","test":"TEST-3C047BAF1F3DAA06DCED-R220-GROUP-01","status":"Pass"},{"requirement":"REQ-3C047BAF1F3DAA06DCED-R220-ORDER-01","test":"TEST-3C047BAF1F3DAA06DCED-R220-ORDER-01","status":"Pass"},{"requirement":"REQ-3C047BAF1F3DAA06DCED-R221-JOIN-01","test":"TEST-3C047BAF1F3DAA06DCED-R221-JOIN-01","status":"Pass"},{"requirement":"REQ-3C047BAF1F3DAA06DCED-R221-K1-01","test":"TEST-3C047BAF1F3DAA06DCED-R221-K1-01","status":"Pass"},{"requirement":"REQ-3C047BAF1F3DAA06DCED-R223-01","test":"TEST-3C047BAF1F3DAA06DCED-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-registry/src/descriptor.rs
@@ -206,3 +206,71 @@ Static G1-V descriptor evidence may be constructed from pre-approved injected pr
 **Open before D4:** Freeze supported descriptor version/field vocabulary, required effects and immutable identity representation under the existing manifest/format registries before implementation; trust and qualification evidence from owning crates and exact tests remain NotRun.
 
 **Revision history:** R149 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+## Revision 216 — Native specialization identity
+
+Samuel approved the Rev215 static Q0 binding direction. This amendment records the selected native owner implementation and narrow evidence; all unqualified broader runtime/hosting/cryptographic claims and older NotRun evidence remain distinct.
+
+**REQ-3C047BAF1F3DAA06DCED-R216-01.** The immutable G1V descriptor MUST distinguish absent specialization (baseline) from Q0Reference with exact nonzero identity, assembly artifact, executor and combined provider-clock fingerprints. The inert constructor may represent incomplete input, but specialized preparation MUST reject a zero fingerprint. Edition G1V and existing LocalEnginePort role remain unchanged. Native fingerprints are trusted-review identity labels, not content authentication, runtime capability, wire encoding or a substitute for exact live owner/adapter binding. No new serialized tag or edition is assigned.
+
+**TEST-3C047BAF1F3DAA06DCED-R216-01.** The actual Registry unit q0_review_refuses_ordinary_missing_foreign_and_mismatched_assembly passed: same G1V baseline has None specialization; four individually changed and four individually zero fingerprints cannot qualify; specialized inert labels cannot qualify ordinary preparation.
+
+Prior document SHA-256 before this amendment: `4239f08d8f322ba361bb101866bf3686d01f4e95782c8ad06b62d60687dbec46`.
+
+
+## Revision 219 — Distinct inert static aggregate identity
+
+Owner-approved narrow native AGG0 integration, not hosted or production qualification. Existing design text and historical NotRun scopes retained.
+
+**REQ-3C047BAF1F3DAA06DCED-R219-01.** The existing G1V LocalEnginePort MUST differentiate no specialization, Q0Reference projection and Q0AggregateReference. The aggregate constructor takes the same four inert fingerprint categories, not copied projection conformance; the exact separate kind is part of descriptor equality and all four fingerprints must be nonzero at specialized preparation. No new wire representation, edition, provider, capability or dependency. The internal fingerprint completeness path is shared while the specialization predicates remain disjoint.
+
+**TEST-3C047BAF1F3DAA06DCED-R219-01 (Pass for the named local controls only; verifies REQ-3C047BAF1F3DAA06DCED-R219-01).** Actual aggregate_review_refuses_cross_specialization_and_incomplete_exact_evidence passed: equal fingerprint bytes do not equate projection and aggregate classes; separately changed and separately zero identity, artifact, executor and provider-clock labels each refuse. Ordinary compare and prepare_static cannot qualify aggregate labels. Selected g1-v and q0-read-extension suites cover this case.
+
+Prior document SHA-256 before this amendment: `40861bbf423ee29cb1d26d6e626638c7074180a3e7b835d8696fcd2ee9b2f76a`.
+
+
+## Revision 220 — Distinct inert static GROUP0 identity
+
+Owner-approved narrow native GROUP0 static qualification only. Original contract body and historical readiness/NotRun scopes retained.
+
+**REQ-3C047BAF1F3DAA06DCED-R220-GROUP-01.** The G1V LocalEnginePort descriptor MUST differentiate Q0GroupedReference from absent, projection, global aggregate and the other new query reference specialization. Exact descriptor equality includes specialization class, identity, artifact, executor and combined provider-clock fingerprints; each of the four fingerprints must be nonzero for this class. Existing specialized preparation predicate invokes shared completeness logic without treating another kind as evidence. No wire assignment, new edition/role, provider or authority from an inert label.
+
+**TEST-3C047BAF1F3DAA06DCED-R220-GROUP-01 (Pass for named local controls only; verifies REQ-3C047BAF1F3DAA06DCED-R220-GROUP-01).** Actual grouped_review_refuses_cross_specialization_and_incomplete_exact_evidence passed under ordinary g1-v and selected Q0, including all four changed and all four zero fingerprint checks, wrong class despite equal label bytes, ordinary comparison refusal and cross-class review refusal.
+
+
+## Revision 220 — Distinct inert static Q0-ORDER1 identity
+
+Owner-approved narrow native Q0-ORDER1 static qualification only. Original contract body and historical readiness/NotRun scopes retained.
+
+**REQ-3C047BAF1F3DAA06DCED-R220-ORDER-01.** The G1V LocalEnginePort descriptor MUST differentiate Q0OrderedReference from absent, projection, global aggregate and the other new query reference specialization. Exact descriptor equality includes specialization class, identity, artifact, executor and combined provider-clock fingerprints; each of the four fingerprints must be nonzero for this class. Existing specialized preparation predicate invokes shared completeness logic without treating another kind as evidence. No wire assignment, new edition/role, provider or authority from an inert label.
+
+**TEST-3C047BAF1F3DAA06DCED-R220-ORDER-01 (Pass for named local controls only; verifies REQ-3C047BAF1F3DAA06DCED-R220-ORDER-01).** Actual ordered_review_refuses_cross_specialization_and_incomplete_exact_evidence passed under ordinary g1-v and selected Q0, including all four changed and all four zero fingerprint checks, wrong class despite equal label bytes, ordinary comparison refusal and cross-class review refusal.
+
+Prior document SHA-256 before both amendments: `61d649f97a6c980b8a08a31570bc5a2e6fa3b2c1572a9d1805ae43f93e3bedad`.
+
+
+## Revision 221 — Separate static SQL-J1 identity
+
+Owner-approved narrow local native scope. Existing contract body and historical NotRun/runtime status retained.
+
+**REQ-3C047BAF1F3DAA06DCED-R221-JOIN-01.** The existing G1V LocalEnginePort specialization MUST distinguish Q0JoinReference from no specialization, all previous Q0 reference classes and its peer. Inert descriptor labels retain identity, artifact, executor and combined provider-clock fingerprints; all four nonzero and class+labels exact at independently reviewed preparation. No new wire ID, edition, provider or authority from class or equal fingerprint labels.
+
+**TEST-3C047BAF1F3DAA06DCED-R221-JOIN-01 (Pass for named local owner controls only; verifies REQ-3C047BAF1F3DAA06DCED-R221-JOIN-01).** Actual join_review_refuses_cross_specialization_and_incomplete_exact_evidence passes exact independent per-fingerprint changes/zeros, cross-class refusal even with equal labels, ordinary comparison and wrong specialization refusal.
+
+
+## Revision 221 — Separate static SDL-K1 identity
+
+Owner-approved narrow local native scope. Existing contract body and historical NotRun/runtime status retained.
+
+**REQ-3C047BAF1F3DAA06DCED-R221-K1-01.** The existing G1V LocalEnginePort specialization MUST distinguish K1PointReference from no specialization, all previous Q0 reference classes and its peer. Inert descriptor labels retain identity, artifact, executor and combined provider-clock fingerprints; all four nonzero and class+labels exact at independently reviewed preparation. No new wire ID, edition, provider or authority from class or equal fingerprint labels.
+
+**TEST-3C047BAF1F3DAA06DCED-R221-K1-01 (Pass for named local owner controls only; verifies REQ-3C047BAF1F3DAA06DCED-R221-K1-01).** Actual point_review_refuses_cross_specialization_and_incomplete_exact_evidence passes exact independent per-fingerprint changes/zeros, cross-class refusal even with equal labels, ordinary comparison and wrong specialization refusal.
+
+Prior document SHA-256 before this amendment: `466041cb4256b89dd8d18f72aa59fc79bd45196de990873c0841f07a28945a80`.
+
+
+## Revision 223 — Scoped D1C-ID1 static Registry qualification
+
+**REQ-3C047BAF1F3DAA06DCED-R223-01.** Mode3 StaticEdition::D1cId1 and Role::LocalDurableEnginePort are explicitly distinct. Descriptor::local_d1c_id1 carries nonzero exact compiled identity, artifact, provider qualification label and no query specialization; getter returns only inert reviewed provider label. No generation, live writer or root authority from descriptor alone.
+
+**TEST-3C047BAF1F3DAA06DCED-R223-01 (verifies REQ-3C047BAF1F3DAA06DCED-R223-01).** exact_adapter_independent_facts_scope_and_predecessor: wrong artifact, zero identity, mismatched provider and non-mode3 negotiation refuse. Independent final evidence is recorded separately; real provider qualification, actual durable recovery, runtime and hosted activation remain NotRun.

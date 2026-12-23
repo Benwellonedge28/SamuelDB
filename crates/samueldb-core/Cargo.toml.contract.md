@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A5DB309D1B6B5B76B446"
 title: "Build contract: crates/samueldb-core/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 194
+revision: 9
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-core/Cargo.toml"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "owner crate"
 dependencies: ["error","resource","registry"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-A5DB309D1B6B5B76B446-074848E0F6","REQ-A5DB309D1B6B5B76B446-2649C12C29","REQ-A5DB309D1B6B5B76B446-39988937F7","REQ-A5DB309D1B6B5B76B446-BBFC16FDE3","REQ-A5DB309D1B6B5B76B446-8BDBFFB283","REQ-A5DB309D1B6B5B76B446-5831A23246","REQ-A5DB309D1B6B5B76B446-FA19F47C71","REQ-A5DB309D1B6B5B76B446-R149-01","REQ-A5DB309D1B6B5B76B446-R149-02","REQ-A5DB309D1B6B5B76B446-R160-01","REQ-A5DB309D1B6B5B76B446-R166-01","REQ-A5DB309D1B6B5B76B446-R194-01"]
-test_ids: ["TEST-A5DB309D1B6B5B76B446-9A8163E88B","TEST-A5DB309D1B6B5B76B446-R149-01","TEST-A5DB309D1B6B5B76B446-R149-02","TEST-A5DB309D1B6B5B76B446-R160-01","TEST-A5DB309D1B6B5B76B446-R166-01","TEST-A5DB309D1B6B5B76B446-R194-01"]
+requirement_ids: ["REQ-A5DB309D1B6B5B76B446-074848E0F6","REQ-A5DB309D1B6B5B76B446-2649C12C29","REQ-A5DB309D1B6B5B76B446-39988937F7","REQ-A5DB309D1B6B5B76B446-BBFC16FDE3","REQ-A5DB309D1B6B5B76B446-8BDBFFB283","REQ-A5DB309D1B6B5B76B446-5831A23246","REQ-A5DB309D1B6B5B76B446-FA19F47C71","REQ-A5DB309D1B6B5B76B446-R149-01","REQ-A5DB309D1B6B5B76B446-R149-02","REQ-A5DB309D1B6B5B76B446-R160-01","REQ-A5DB309D1B6B5B76B446-R166-01","REQ-A5DB309D1B6B5B76B446-R194-01","REQ-A5DB309D1B6B5B76B446-R215-01","REQ-A5DB309D1B6B5B76B446-R221-K1-01","REQ-A5DB309D1B6B5B76B446-R223-01"]
+test_ids: ["TEST-A5DB309D1B6B5B76B446-9A8163E88B","TEST-A5DB309D1B6B5B76B446-R149-01","TEST-A5DB309D1B6B5B76B446-R149-02","TEST-A5DB309D1B6B5B76B446-R160-01","TEST-A5DB309D1B6B5B76B446-R166-01","TEST-A5DB309D1B6B5B76B446-R194-01","TEST-A5DB309D1B6B5B76B446-R215-01","TEST-A5DB309D1B6B5B76B446-R221-K1-01","TEST-A5DB309D1B6B5B76B446-R223-01"]
 referenced_requirement_ids: []
-prior_document_sha256: "64fac8affc22578e9b4449ab33165ac117e84f82f8eaf24097e326548f5fae4a"
+prior_document_sha256: "f15ec56ef50f3a844e587898e4ca120749ad75487bfac931ba8316c5f6981605"
 source_revision: "Rev145"
 coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "358fbf6228b738862067e4856551d14b899ea927ace123f0453f2b014d0a69f9"
-paired_requirement_tests: [{"requirement":"REQ-A5DB309D1B6B5B76B446-R149-01","test":"TEST-A5DB309D1B6B5B76B446-R149-01","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R149-02","test":"TEST-A5DB309D1B6B5B76B446-R149-02","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R160-01","test":"TEST-A5DB309D1B6B5B76B446-R160-01","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R166-01","test":"TEST-A5DB309D1B6B5B76B446-R166-01","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R194-01","test":"TEST-A5DB309D1B6B5B76B446-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A5DB309D1B6B5B76B446-R149-01","test":"TEST-A5DB309D1B6B5B76B446-R149-01","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R149-02","test":"TEST-A5DB309D1B6B5B76B446-R149-02","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R160-01","test":"TEST-A5DB309D1B6B5B76B446-R160-01","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R166-01","test":"TEST-A5DB309D1B6B5B76B446-R166-01","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R194-01","test":"TEST-A5DB309D1B6B5B76B446-R194-01","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R215-01","test":"TEST-A5DB309D1B6B5B76B446-R215-01","status":"NotRun"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R221-K1-01","test":"TEST-A5DB309D1B6B5B76B446-R221-K1-01","status":"Pass"},{"requirement":"REQ-A5DB309D1B6B5B76B446-R223-01","test":"TEST-A5DB309D1B6B5B76B446-R223-01","status":"NotRun"}]
 r194_review: {"disposition":"SDL-K1 local scoped design candidate; existing G1-V paths remain unchanged","remaining_gate":"Owner approval of complete separate SDL-K1-local design scope; actual implementation, resolved build graph and runtime remain NotRun."}
 ---
 
@@ -214,3 +214,30 @@ Controlling design references: [core.md](../../docs/implementation/crates/core.m
 **Remaining gate:** Owner approval of complete separate SDL-K1-local design scope; actual implementation, resolved build graph and runtime remain NotRun..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 215 — Core extension selector
+
+**REQ-A5DB309D1B6B5B76B446-R215-01.** The local candidate MUST expose only an opt-in q0-read-extension feature selecting existing g1-v; default features and dependency edges remain unchanged. This selector alone does not register a qualified adapter, mint Q0 authority or activate Query execution.
+
+**TEST-A5DB309D1B6B5B76B446-R215-01 (NotRun for full acceptance; scoped evidence below).** Confirmed strict workspace all-targets Clippy using g1-v plus explicit Core selector on the isolated candidate; full qualified Q0 integration remains NotRun.
+
+This candidate retains all previous contract text and leaves broader maturity, runtime and provider approval unchanged. No public Q0 path, format, durable profile, dependency or remote change is asserted.
+
+
+## Revision 221 — Separate default-off K1 extension over existing Q0 owner machinery
+
+Owner-approved narrow local native scope. Existing contract body and historical NotRun/runtime status retained.
+
+**REQ-A5DB309D1B6B5B76B446-R221-K1-01.** The Core manifest MUST expose explicit k1-read-extension implying only the already selected q0-read-extension and consequently existing g1-v. K1-specific Point class drive/witness methods/types compile only on this selector; Q0-only extension remains sufficient for all scan profiles but cannot qualify K1 point TypedQuery without explicit K1 selection. Existing Core source modules and exact direct deps unchanged, no new crate, graph edge, dev/build/proc macro or default feature.
+
+**TEST-A5DB309D1B6B5B76B446-R221-K1-01 (Pass for named local owner controls only; verifies REQ-A5DB309D1B6B5B76B446-R221-K1-01).** Actual local Core/Registry suites compile/test under ordinary g1-v, q0-read-extension and k1-read-extension and default-off check passes; point_reference_is_selected_only_by_exact_review_and_explicit_typed_query passes requiring K1 specifically. Native strict Clippy in all selected cells and selected K1 rustdoc pass.
+
+Prior document SHA-256 before this amendment: `e5fc755206273013f8248561ac31780e71569b7ea597a9f913e4d6f80b4727eb`.
+
+
+## Rev223 — selected D1C-ID1 Core owner seam
+
+**REQ-A5DB309D1B6B5B76B446-R223-01.** Default-off d1c-id1 selects exactly existing Error/Resource/Registry owner edges and their distinct d1c-id1 features, no new package edges or targets. Simultaneous g1-v refuses. Existing volatile modules may supply shared inert structural types needed by approved consumers; volatile open explicitly refuses unless g1-v independently selected.
+
+**TEST-A5DB309D1B6B5B76B446-R223-01 (verifies REQ-A5DB309D1B6B5B76B446-R223-01).** Compare exact selected metadata and mixed selector refusal; independently compile previous volatile/Q0/K1 modes. Exact local execution evidence separate; full provider, release and production qualification remain NotRun.

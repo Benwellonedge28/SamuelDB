@@ -3,8 +3,8 @@ document_id: "SDB-DOC-25AF52E8F0F83DC3B413"
 title: "Rust contract: crates/samueldb-storage-native/src/io.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 162
+revision: 10
+package_revision: 229
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/io.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-25AF52E8F0F83DC3B413-9E73E878F3","REQ-25AF52E8F0F83DC3B413-53D0C7ED15","REQ-25AF52E8F0F83DC3B413-R151-01","REQ-25AF52E8F0F83DC3B413-R151-02","REQ-25AF52E8F0F83DC3B413-R159-01","REQ-25AF52E8F0F83DC3B413-R160-01","REQ-25AF52E8F0F83DC3B413-R162-01"]
-test_ids: ["TEST-25AF52E8F0F83DC3B413-2B1D6194EB","TEST-25AF52E8F0F83DC3B413-8DBAC4B228","TEST-25AF52E8F0F83DC3B413-36E14C9B42","TEST-25AF52E8F0F83DC3B413-R151-01","TEST-25AF52E8F0F83DC3B413-R151-02","TEST-25AF52E8F0F83DC3B413-R159-01","TEST-25AF52E8F0F83DC3B413-R160-01","TEST-25AF52E8F0F83DC3B413-R162-01"]
+requirement_ids: ["REQ-25AF52E8F0F83DC3B413-9E73E878F3","REQ-25AF52E8F0F83DC3B413-53D0C7ED15","REQ-25AF52E8F0F83DC3B413-R151-01","REQ-25AF52E8F0F83DC3B413-R151-02","REQ-25AF52E8F0F83DC3B413-R159-01","REQ-25AF52E8F0F83DC3B413-R160-01","REQ-25AF52E8F0F83DC3B413-R162-01","REQ-25AF52E8F0F83DC3B413-R224-01","REQ-25AF52E8F0F83DC3B413-R225-01","REQ-25AF52E8F0F83DC3B413-R227-01","REQ-25AF52E8F0F83DC3B413-R228-01","REQ-25AF52E8F0F83DC3B413-R229-01"]
+test_ids: ["TEST-25AF52E8F0F83DC3B413-2B1D6194EB","TEST-25AF52E8F0F83DC3B413-8DBAC4B228","TEST-25AF52E8F0F83DC3B413-36E14C9B42","TEST-25AF52E8F0F83DC3B413-R151-01","TEST-25AF52E8F0F83DC3B413-R151-02","TEST-25AF52E8F0F83DC3B413-R159-01","TEST-25AF52E8F0F83DC3B413-R160-01","TEST-25AF52E8F0F83DC3B413-R162-01","TEST-25AF52E8F0F83DC3B413-R224-01","TEST-25AF52E8F0F83DC3B413-R225-01","TEST-25AF52E8F0F83DC3B413-R227-01","TEST-25AF52E8F0F83DC3B413-R228-01","TEST-25AF52E8F0F83DC3B413-R229-01"]
 referenced_requirement_ids: ["F09","F10","F22","P099"]
 prior_document_sha256: "e7b59c42218ff78f341d2409c820af355f0ff3a166a1411f3c222c0f16fdfea3"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped 
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "ac8c71dec5995b5a379224f47dec53131f2d99b48368d8bc28ab1c167cf2badf"
-paired_requirement_tests: [{"requirement":"REQ-25AF52E8F0F83DC3B413-R151-01","test":"TEST-25AF52E8F0F83DC3B413-R151-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R151-02","test":"TEST-25AF52E8F0F83DC3B413-R151-02","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R159-01","test":"TEST-25AF52E8F0F83DC3B413-R159-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R160-01","test":"TEST-25AF52E8F0F83DC3B413-R160-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R162-01","test":"TEST-25AF52E8F0F83DC3B413-R162-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-25AF52E8F0F83DC3B413-R151-01","test":"TEST-25AF52E8F0F83DC3B413-R151-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R151-02","test":"TEST-25AF52E8F0F83DC3B413-R151-02","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R159-01","test":"TEST-25AF52E8F0F83DC3B413-R159-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R160-01","test":"TEST-25AF52E8F0F83DC3B413-R160-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R162-01","test":"TEST-25AF52E8F0F83DC3B413-R162-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R224-01","test":"TEST-25AF52E8F0F83DC3B413-R224-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R225-01","test":"TEST-25AF52E8F0F83DC3B413-R225-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R227-01","test":"TEST-25AF52E8F0F83DC3B413-R227-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R228-01","test":"TEST-25AF52E8F0F83DC3B413-R228-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R229-01","test":"TEST-25AF52E8F0F83DC3B413-R229-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-native/src/io.rs
@@ -253,3 +253,38 @@ Controlling design references: [79-d1c-restore-and-promotion.md](../../../docs/i
 **TEST-25AF52E8F0F83DC3B413-R162-01 (NotRun; verifies REQ-25AF52E8F0F83DC3B413-R162-01).** File sync is proved for staging A while supplied publication barrier refers to sibling staging B; withhold qualified output even though readback bytes match.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 224 — Exact plain native physical fixture implementation
+
+**REQ-25AF52E8F0F83DC3B413-R224-01.** NativePort implements actual DurableStorePort original binding from exact full Core instance, live opaque physical root and WAL identity, separate actual field pair writer16/u64 and independent physical object16; original attempt lineage/sequence and checked extent. Synchronous append only at exact current offset with positively confirmed prefix, consume checked candidate; no previous unresolved append may retarget. Positive complete submission retains private exact append token; separate original file barrier and actual already reachable parent evidence before positive stage. Uncertain or retired binding never becomes terminal/absence or safe retry. Pending abandonment fences original fixture.
+
+**TEST-25AF52E8F0F83DC3B413-R224-01 (verifies REQ-25AF52E8F0F83DC3B413-R224-01).** Actual Platform partial/unknown and exact file barrier controls; owner integration tests exercise real original binding and wrong writer/number refusal, no logical receipt implied. Observed scoped local evidence is separately recorded. Production/host qualification, generic reopen/rotation and hosted CI remain NotRun.
+
+
+## Revision 225 — Original prefix and physical reopen/staging prerequisite
+
+**REQ-25AF52E8F0F83DC3B413-R225-01.** Actual DurableStorePort check_exact_prefix verifies exact current original instance, physical WAL coordinate/fence, no pending append and exact extent offset, then compares all original actual prefix bytes with Platform current original file check. Read-only check neither advances physical operation sequence nor invalidates a previously observed append barrier. Same Core attempt rechecked.
+
+**TEST-25AF52E8F0F83DC3B413-R225-01 (verifies REQ-25AF52E8F0F83DC3B413-R225-01).** Actual Platform prefix tamper/short refusal and prior barrier preservation, independent original Core/WAL fixture uses actual owner prefix check; no inferred terminal readiness. Actual scoped local evidence is recorded separately; production/host qualification, positive non-genesis slot publication and writable reopen remain NotRun.
+
+
+## Rev227 — original durable host identity and post-barrier reinspection
+
+**REQ-25AF52E8F0F83DC3B413-R227-01.** Native fixture sole stable identity binding may project the original opening permit or first exact physical attempt onto independently retained identical host-root identity, rather than extend any attempt lifetime. Preserve exact durable scope, persisted store, full provider, generation, incarnation, native root and media. Every actual operation still requires its own live attempt and physical binding, exact same scope/object, independently checked dispatch_sequence as well as child sequence and lineage. New exact written-prefix check MUST use private origin from successful original barrier; clear prior origin before possible subsequent submission, require exact end length, current original root and content. Refuse stale/foreign/current incorrect evidence; no logical authority or writable reopen.
+
+**TEST-25AF52E8F0F83DC3B413-R227-01 (NotRun in design; verifies REQ-25AF52E8F0F83DC3B413-R227-01).** Selected actual write+readback fixture uses same original separate barrier, exact bytes and negative controls; separate host integration must obtain new Core permit per dispatch and retain same physical owner; no receipt/production claimed. Actual execution evidence is recorded separately.
+
+
+## Rev228 — actual genesis anchor and first physical reserve
+
+**REQ-25AF52E8F0F83DC3B413-R228-01.** Native owner binding requires retained actual private genesis receipt (not caller Boolean); mutable provider operations independently revalidate immutable genesis anchor and original active WAL header under same live fixture root/media/instance. For first Reserve additionally require offset 64, no prior provider sequence/pending/successful append and exact actual header-only prefix. Subsequent provider prefix/submit/barrier/written-prefix require exact current binding and same genesis anchor, with possible-submission anchor failure fenced as original unknown rather than logical receipt. No positive writable recovery or CURRENT successor publication.
+
+**TEST-25AF52E8F0F83DC3B413-R228-01 (NotRun in design; verifies REQ-25AF52E8F0F83DC3B413-R228-01).** Independent actual Reserve fixture checks original positive before first submission, bad metadata/occupied B denied; prior and post-append checks distinguish exact written prefix and lack of clean-genesis status. Strict selected and prior-profile regression. Actual execution evidence is separate.
+
+
+## Rev229 — exact original uncertainty fencing
+
+**REQ-25AF52E8F0F83DC3B413-R229-01.** Implement exact original uncertainty disposal through existing StorageApi edge. Require NativeInstance exact same retained host root and scope, full media/object and original live cell, private last possible original provider sequence and attempt/dispatch/lineage match. Native must not require a still-live append permit solely for original disposal because cancellation or prior poison may retire it. No false absence proof; repeat same origin is idempotent poison only, stale/foreign or known-absent cannot poison successor. Clear last successful barrier and mark actual retained root unresolved; prevent another physical workflow from proceeding, preserve original pending evidence.
+
+**TEST-25AF52E8F0F83DC3B413-R229-01 (NotRun in design; verifies REQ-25AF52E8F0F83DC3B413-R229-01).** Actual two private filesystem cases: possible complete append then independent genesis parity loss before barrier; actual barrier then failed complete readback; exact same original unknown poison repeated; wrong sequence must refuse without poisoning healthy original; direct physical bytes remain after closure with no reacquisition. State is physical only. Actual execution evidence is separate.

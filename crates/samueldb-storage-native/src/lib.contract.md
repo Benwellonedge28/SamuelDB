@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A04BFFB13C740138EE7C"
 title: "Rust contract: crates/samueldb-storage-native/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 11
+package_revision: 226
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A04BFFB13C740138EE7C-813FFB0E44","REQ-A04BFFB13C740138EE7C-6D2BA34116","REQ-A04BFFB13C740138EE7C-R151-01","REQ-A04BFFB13C740138EE7C-R151-02","REQ-A04BFFB13C740138EE7C-R195-01","REQ-A04BFFB13C740138EE7C-R196-01","REQ-A04BFFB13C740138EE7C-R197-01"]
-test_ids: ["TEST-A04BFFB13C740138EE7C-A2E94225D0","TEST-A04BFFB13C740138EE7C-1559B87472","TEST-A04BFFB13C740138EE7C-988B5DEC8E","TEST-A04BFFB13C740138EE7C-R151-01","TEST-A04BFFB13C740138EE7C-R151-02","TEST-A04BFFB13C740138EE7C-R195-01","TEST-A04BFFB13C740138EE7C-R196-01","TEST-A04BFFB13C740138EE7C-R197-01"]
+requirement_ids: ["REQ-A04BFFB13C740138EE7C-813FFB0E44","REQ-A04BFFB13C740138EE7C-6D2BA34116","REQ-A04BFFB13C740138EE7C-R151-01","REQ-A04BFFB13C740138EE7C-R151-02","REQ-A04BFFB13C740138EE7C-R195-01","REQ-A04BFFB13C740138EE7C-R196-01","REQ-A04BFFB13C740138EE7C-R197-01","REQ-A04BFFB13C740138EE7C-R222-01","REQ-A04BFFB13C740138EE7C-R224-01","REQ-A04BFFB13C740138EE7C-R225-01","REQ-A04BFFB13C740138EE7C-R226-01"]
+test_ids: ["TEST-A04BFFB13C740138EE7C-A2E94225D0","TEST-A04BFFB13C740138EE7C-1559B87472","TEST-A04BFFB13C740138EE7C-988B5DEC8E","TEST-A04BFFB13C740138EE7C-R151-01","TEST-A04BFFB13C740138EE7C-R151-02","TEST-A04BFFB13C740138EE7C-R195-01","TEST-A04BFFB13C740138EE7C-R196-01","TEST-A04BFFB13C740138EE7C-R197-01","TEST-A04BFFB13C740138EE7C-R222-01","TEST-A04BFFB13C740138EE7C-R224-01","TEST-A04BFFB13C740138EE7C-R225-01","TEST-A04BFFB13C740138EE7C-R226-01"]
 referenced_requirement_ids: ["F09","F10","F22","P099"]
 prior_document_sha256: "0db3911eb77b492a32e0a4cd6b4482d9c64a626e3415b57eec025a322abfeabb"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "14a332181ca72f43963ec715845574e823f93270781639637b0bae108ad5062f"
-paired_requirement_tests: [{"requirement":"REQ-A04BFFB13C740138EE7C-R151-01","test":"TEST-A04BFFB13C740138EE7C-R151-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R151-02","test":"TEST-A04BFFB13C740138EE7C-R151-02","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R195-01","test":"TEST-A04BFFB13C740138EE7C-R195-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R196-01","test":"TEST-A04BFFB13C740138EE7C-R196-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R197-01","test":"TEST-A04BFFB13C740138EE7C-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A04BFFB13C740138EE7C-R151-01","test":"TEST-A04BFFB13C740138EE7C-R151-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R151-02","test":"TEST-A04BFFB13C740138EE7C-R151-02","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R195-01","test":"TEST-A04BFFB13C740138EE7C-R195-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R196-01","test":"TEST-A04BFFB13C740138EE7C-R196-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R197-01","test":"TEST-A04BFFB13C740138EE7C-R197-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R222-01","test":"TEST-A04BFFB13C740138EE7C-R222-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R224-01","test":"TEST-A04BFFB13C740138EE7C-R224-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R225-01","test":"TEST-A04BFFB13C740138EE7C-R225-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R226-01","test":"TEST-A04BFFB13C740138EE7C-R226-01","status":"NotRun"}]
 r195_review: {"disposition":"Scoped pure interface candidate; previous approved scope unchanged","remaining_gate":"Pure synthetic extent/identity inventory candidate pending owner review; no host removal, real native page/format, file allocator, durable ID issuance or storage activation."}
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure opaque native page view fixture pending scope approval; actual native page registry/checksum/host/provider/protected frame format remained held, prior native extent/D1C unchanged."}
 r197_review: {"disposition":"Scoped positive P1R1-FRAME0 structural design candidate; approval pending, actual provider/runtime NotRun","remaining_gate":"P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed."}
@@ -281,3 +281,31 @@ Controlling design references: [storage-native.md](../../../docs/implementation/
 **Remaining gate:** P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 222 — Scoped synthetic native implementation
+
+**REQ-A04BFFB13C740138EE7C-R222-01.** The selected private synthetic facade admits exact immutable native extent proposals or exact opaque page fixtures separately. No provider, raw host root, or production format capability follows.
+
+**TEST-A04BFFB13C740138EE7C-R222-01 (verifies REQ-A04BFFB13C740138EE7C-R222-01).** NE-02 and NP-01 selected smoke fixtures exercise only their respective modules, mixed feature compilation refuses. Local verification evidence is recorded separately; actual host, durable and production qualification remain NotRun.
+
+
+## Revision 224 — Exact plain native physical fixture implementation
+
+**REQ-A04BFFB13C740138EE7C-R224-01.** Exact eight selected existing D1C-ID1 source roles allocator/checksum/file/io/lib/manifest/recovery/segment. Plain native synthetic fixture mechanics only; incompatible independently selected pure pages/extents refuse; no logical Ready, actual reopen, protected storage, arbitrary recovery/retirement, or a production provider claim.
+
+**TEST-A04BFFB13C740138EE7C-R224-01 (verifies REQ-A04BFFB13C740138EE7C-R224-01).** Actual selected compiler source inventory and fixture tests. Observed scoped local evidence is separately recorded. Production/host qualification, generic reopen/rotation and hosted CI remain NotRun.
+
+
+## Revision 225 — Original prefix and physical reopen/staging prerequisite
+
+**REQ-A04BFFB13C740138EE7C-R225-01.** Existing exact D1C-ID1 source set now exposes ReopenInspection, retained physical manifest/candidate observations and StagedRotation (immutable staging only); no writable NativeFence conversion or positive rotation publication. Existing prior pure models remain gated; same exact dependency graph.
+
+**TEST-A04BFFB13C740138EE7C-R225-01 (verifies REQ-A04BFFB13C740138EE7C-R225-01).** Native selected actual fixture reopen/rotation staging tests, prior feature controls. Actual scoped local evidence is recorded separately; production/host qualification, positive non-genesis slot publication and writable reopen remain NotRun.
+
+
+## Rev226 — exact physical retirement and reinspection
+
+**REQ-A04BFFB13C740138EE7C-R226-01.** Export only opaque RetiredNativeWal under existing selected D1C-ID1 cell with no new dependencies or feature unions; distinguish physical retirement from semantic sealing and publication.
+
+**TEST-A04BFFB13C740138EE7C-R226-01 (NotRun in design; verifies REQ-A04BFFB13C740138EE7C-R226-01).** Strict selected and old isolated native profiles, default-off and mixed-feature refusal. Actual execution evidence is held separately.

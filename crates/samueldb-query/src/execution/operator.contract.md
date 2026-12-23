@@ -3,8 +3,8 @@ document_id: "SDB-DOC-86DC509C2D02EB513864"
 title: "Rust contract: crates/samueldb-query/src/execution/operator.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 9
-package_revision: 194
+revision: 11
+package_revision: 216
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/execution/operator.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-86DC509C2D02EB513864-813FFB0E44","REQ-86DC509C2D02EB513864-6D2BA34116","REQ-86DC509C2D02EB513864-R153-01","REQ-86DC509C2D02EB513864-R153-02","REQ-86DC509C2D02EB513864-R164-01","REQ-86DC509C2D02EB513864-R170-01","REQ-86DC509C2D02EB513864-R171-01","REQ-86DC509C2D02EB513864-R172-01","REQ-86DC509C2D02EB513864-R192-01","REQ-86DC509C2D02EB513864-R194-01"]
-test_ids: ["TEST-86DC509C2D02EB513864-A2E94225D0","TEST-86DC509C2D02EB513864-E3641F06A0","TEST-86DC509C2D02EB513864-765BC025D7","TEST-86DC509C2D02EB513864-R153-01","TEST-86DC509C2D02EB513864-R153-02","TEST-86DC509C2D02EB513864-R164-01","TEST-86DC509C2D02EB513864-R170-01","TEST-86DC509C2D02EB513864-R171-01","TEST-86DC509C2D02EB513864-R172-01","TEST-86DC509C2D02EB513864-R192-01","TEST-86DC509C2D02EB513864-R194-01"]
+requirement_ids: ["REQ-86DC509C2D02EB513864-813FFB0E44","REQ-86DC509C2D02EB513864-6D2BA34116","REQ-86DC509C2D02EB513864-R153-01","REQ-86DC509C2D02EB513864-R153-02","REQ-86DC509C2D02EB513864-R164-01","REQ-86DC509C2D02EB513864-R170-01","REQ-86DC509C2D02EB513864-R171-01","REQ-86DC509C2D02EB513864-R172-01","REQ-86DC509C2D02EB513864-R192-01","REQ-86DC509C2D02EB513864-R194-01","REQ-86DC509C2D02EB513864-R215-01","REQ-86DC509C2D02EB513864-R216-01"]
+test_ids: ["TEST-86DC509C2D02EB513864-A2E94225D0","TEST-86DC509C2D02EB513864-E3641F06A0","TEST-86DC509C2D02EB513864-765BC025D7","TEST-86DC509C2D02EB513864-R153-01","TEST-86DC509C2D02EB513864-R153-02","TEST-86DC509C2D02EB513864-R164-01","TEST-86DC509C2D02EB513864-R170-01","TEST-86DC509C2D02EB513864-R171-01","TEST-86DC509C2D02EB513864-R172-01","TEST-86DC509C2D02EB513864-R192-01","TEST-86DC509C2D02EB513864-R194-01","TEST-86DC509C2D02EB513864-R215-01","TEST-86DC509C2D02EB513864-R216-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
 prior_document_sha256: "07e2d122c029199eff22d852502ec76e24282af1cf9d07657ae5e31464cc3f6b"
 source_revision: "Rev145"
@@ -25,9 +25,11 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "4d5f5b638e1d853eb293c1f6a4c8878b9124ecb959ea1cace097df4d0afd6145"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-86DC509C2D02EB513864-813FFB0E44","REQ-86DC509C2D02EB513864-6D2BA34116"],"dependency":["TEST-86DC509C2D02EB513864-765BC025D7"],"verification":["TEST-86DC509C2D02EB513864-765BC025D7"]}}
-paired_requirement_tests: [{"requirement":"REQ-86DC509C2D02EB513864-R153-01","test":"TEST-86DC509C2D02EB513864-R153-01","status":"NotRun"},{"requirement":"REQ-86DC509C2D02EB513864-R153-02","test":"TEST-86DC509C2D02EB513864-R153-02","status":"NotRun"},{"requirement":"REQ-86DC509C2D02EB513864-R164-01","test":"TEST-86DC509C2D02EB513864-R164-01","status":"NotRun"},{"requirement":"REQ-86DC509C2D02EB513864-R170-01","test":"TEST-86DC509C2D02EB513864-R170-01","status":"NotRun"},{"requirement":"REQ-86DC509C2D02EB513864-R171-01","test":"TEST-86DC509C2D02EB513864-R171-01","status":"NotRun"},{"requirement":"REQ-86DC509C2D02EB513864-R172-01","test":"TEST-86DC509C2D02EB513864-R172-01","status":"NotRun"},{"requirement":"REQ-86DC509C2D02EB513864-R192-01","test":"TEST-86DC509C2D02EB513864-R192-01","status":"NotRun"},{"requirement":"REQ-86DC509C2D02EB513864-R194-01","test":"TEST-86DC509C2D02EB513864-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-86DC509C2D02EB513864-R153-01","test":"TEST-86DC509C2D02EB513864-R153-01","status":"NotRun"},{"requirement":"REQ-86DC509C2D02EB513864-R153-02","test":"TEST-86DC509C2D02EB513864-R153-02","status":"NotRun"},{"requirement":"REQ-86DC509C2D02EB513864-R164-01","test":"TEST-86DC509C2D02EB513864-R164-01","status":"NotRun"},{"requirement":"REQ-86DC509C2D02EB513864-R170-01","test":"TEST-86DC509C2D02EB513864-R170-01","status":"NotRun"},{"requirement":"REQ-86DC509C2D02EB513864-R171-01","test":"TEST-86DC509C2D02EB513864-R171-01","status":"NotRun"},{"requirement":"REQ-86DC509C2D02EB513864-R172-01","test":"TEST-86DC509C2D02EB513864-R172-01","status":"NotRun"},{"requirement":"REQ-86DC509C2D02EB513864-R192-01","test":"TEST-86DC509C2D02EB513864-R192-01","status":"NotRun"},{"requirement":"REQ-86DC509C2D02EB513864-R194-01","test":"TEST-86DC509C2D02EB513864-R194-01","status":"NotRun"},{"requirement":"REQ-86DC509C2D02EB513864-R215-01","test":"TEST-86DC509C2D02EB513864-R215-01","status":"Pass"},{"requirement":"REQ-86DC509C2D02EB513864-R216-01","test":"TEST-86DC509C2D02EB513864-R216-01","status":"Pass"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r215_evidence: {"scope":"independent private Q0 structural source fixture; no active Query package","status":"Pass","live_Q0_runtime":"NotRun","broader_maturity":"unchanged"}
+r216_evidence: {"scope":"explicit local q0-reference selected source","status":"Pass","broader_maturity":"unchanged"}
 ---
 
 # Rust contract: crates/samueldb-query/src/execution/operator.rs
@@ -304,3 +306,21 @@ Controlling design references: [query.md](../../../../docs/implementation/crates
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## R215 — Independent private Q0 source candidate
+
+**REQ-86DC509C2D02EB513864-R215-01.** Prepare ordered projection only from matching allowed cell identities and exact domains. Validate complete list and duplicates before copying; require same original ledger and budget all owned output backing. On failure dispose private partial copies; never expose rows, EOF, result or final authorization.
+
+**TEST-86DC509C2D02EB513864-R215-01 (Pass; verifies REQ-86DC509C2D02EB513864-R215-01).** Observed in the independent Rust test harness against the exact Rev214 owner libraries: projection_exact_roles_and_resource_refusal; projection_second_copy_failure_refunds_all_private_backing; original_layout_frozen_roles_reference_filter_then_projection. Reordered/wrong, missing, null-for-nonnullable, foreign and duplicate inputs refuse. Exact separate allocated Text/Integer copies preserve canonical value and order. Bound admits outer slots and first copy but refuses second; after scope cleanup held quantities exactly restored, and independent sufficiently charged projection works.
+
+This is evidence for the stated local structural/evaluation helper only, not a live Q0 read, policy or attempt admission, complete result publication, runtime qualification, provider readiness, or a new build/profile selection. Existing document-level NotRun, historical requirements and outstanding gates remain unchanged. The private candidate source and its associated contract are colocated; the separate scratch test harness is not part of the repository source graph.
+
+
+## R216 — Owner-approved immutable local Q0 static binding
+
+**REQ-86DC509C2D02EB513864-R216-01.** Validate exact requested ordered projection and cell domains before copying from owner-supplied authorized projected values. Copy charged values into original attempt grant descendants, no unrelated field. On partial copy failure release all nested scalar and outer row tickets by canonical Transaction helper.
+
+**TEST-86DC509C2D02EB513864-R216-01 (Pass; verifies REQ-86DC509C2D02EB513864-R216-01).** execution::operator::tests::projected_nested_partial_copy_refusal_restores_original_ledger passed for outer capacity plus first child then insufficient second child, exact held restoration, and independent adequate copy.
+
+The exact static evaluator design was owner approved; document-level historical statuses and unsupported optional profiles remain unchanged. No release, hosted CI or global runtime qualification follows merely from selected local build.

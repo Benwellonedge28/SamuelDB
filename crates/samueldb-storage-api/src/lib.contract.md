@@ -3,8 +3,8 @@ document_id: "SDB-DOC-046EE5B2C082AB25F41C"
 title: "Rust contract: crates/samueldb-storage-api/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 162
+revision: 11
+package_revision: 229
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-api/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-046EE5B2C082AB25F41C-813FFB0E44","REQ-046EE5B2C082AB25F41C-6D2BA34116","REQ-046EE5B2C082AB25F41C-R150-01","REQ-046EE5B2C082AB25F41C-R150-02","REQ-046EE5B2C082AB25F41C-R162-01"]
-test_ids: ["TEST-046EE5B2C082AB25F41C-A2E94225D0","TEST-046EE5B2C082AB25F41C-1559B87472","TEST-046EE5B2C082AB25F41C-988B5DEC8E","TEST-046EE5B2C082AB25F41C-R150-01","TEST-046EE5B2C082AB25F41C-R150-02","TEST-046EE5B2C082AB25F41C-R162-01"]
+requirement_ids: ["REQ-046EE5B2C082AB25F41C-813FFB0E44","REQ-046EE5B2C082AB25F41C-6D2BA34116","REQ-046EE5B2C082AB25F41C-R150-01","REQ-046EE5B2C082AB25F41C-R150-02","REQ-046EE5B2C082AB25F41C-R162-01","REQ-046EE5B2C082AB25F41C-R223-01","REQ-046EE5B2C082AB25F41C-R224-01","REQ-046EE5B2C082AB25F41C-R226-01","REQ-046EE5B2C082AB25F41C-R227-01","REQ-046EE5B2C082AB25F41C-R227-02","REQ-046EE5B2C082AB25F41C-R227-REOPEN-01","REQ-046EE5B2C082AB25F41C-R228-01","REQ-046EE5B2C082AB25F41C-R229-01"]
+test_ids: ["TEST-046EE5B2C082AB25F41C-A2E94225D0","TEST-046EE5B2C082AB25F41C-1559B87472","TEST-046EE5B2C082AB25F41C-988B5DEC8E","TEST-046EE5B2C082AB25F41C-R150-01","TEST-046EE5B2C082AB25F41C-R150-02","TEST-046EE5B2C082AB25F41C-R162-01","TEST-046EE5B2C082AB25F41C-R223-01","TEST-046EE5B2C082AB25F41C-R224-01","TEST-046EE5B2C082AB25F41C-R226-01","TEST-046EE5B2C082AB25F41C-R227-01","TEST-046EE5B2C082AB25F41C-R227-02","TEST-046EE5B2C082AB25F41C-R227-REOPEN-01","TEST-046EE5B2C082AB25F41C-R228-01","TEST-046EE5B2C082AB25F41C-R229-01"]
 referenced_requirement_ids: ["F03","F09","F49","F79","P099"]
 prior_document_sha256: "5a81a4cceb13368dab178354284952cf57a786bfe8ebe75cad5283d182ef6886"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped 
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "553b579ca9650aa17fc0e47a7732f0319ccb3890485387a0b723d172107cc1ae"
-paired_requirement_tests: [{"requirement":"REQ-046EE5B2C082AB25F41C-R150-01","test":"TEST-046EE5B2C082AB25F41C-R150-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R150-02","test":"TEST-046EE5B2C082AB25F41C-R150-02","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R162-01","test":"TEST-046EE5B2C082AB25F41C-R162-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-046EE5B2C082AB25F41C-R150-01","test":"TEST-046EE5B2C082AB25F41C-R150-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R150-02","test":"TEST-046EE5B2C082AB25F41C-R150-02","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R162-01","test":"TEST-046EE5B2C082AB25F41C-R162-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R223-01","test":"TEST-046EE5B2C082AB25F41C-R223-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R224-01","test":"TEST-046EE5B2C082AB25F41C-R224-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R226-01","test":"TEST-046EE5B2C082AB25F41C-R226-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R227-01","test":"TEST-046EE5B2C082AB25F41C-R227-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R227-02","test":"TEST-046EE5B2C082AB25F41C-R227-02","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R227-REOPEN-01","test":"TEST-046EE5B2C082AB25F41C-R227-REOPEN-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R228-01","test":"TEST-046EE5B2C082AB25F41C-R228-01","status":"NotRun"},{"requirement":"REQ-046EE5B2C082AB25F41C-R229-01","test":"TEST-046EE5B2C082AB25F41C-R229-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-api/src/lib.rs
@@ -241,3 +241,63 @@ Controlling design references: [engine.contract.md](engine.contract.md) · [lib.
 **TEST-046EE5B2C082AB25F41C-R162-01 (NotRun; verifies REQ-046EE5B2C082AB25F41C-R162-01).** NotRun: compile the separate backup cell using forwarded roles and no backup→encoding dependency; compare independent B1 bundle digest, reject arbitrary domain or stale scope, and never create writable EnginePort or duplicate SHA implementation.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Rev223 — exact D1C physical interface prerequisite
+
+**REQ-046EE5B2C082AB25F41C-R223-01.** Facade selects the precise mode3 existing physical port and inert media/extent carriers, exposes owner Encoding F1 structural functions, no volatile port exports in D1C-only selection. No WAL parse or terminal receipt.
+
+**TEST-046EE5B2C082AB25F41C-R223-01 (NotRun in documentary design; verifies REQ-046EE5B2C082AB25F41C-R223-01).** Compile isolated d1c-id1, check exact ten module names and prior G1-V regression; ensure no raw positive PhysicalStage constructor.
+
+Actual selected local evidence in separate register. No operational StorageNative provider, actual durable transaction or power-loss qualification is asserted.
+
+
+## Rev224 — shared durable owner handoff
+
+**REQ-046EE5B2C082AB25F41C-R224-01.** Reexport the existing opaque D1C Core identity and attempt types through existing Storage API edge so native owner can compare same instance and original attempt lineage without a direct Core dependency. No raw authority constructor.
+
+**TEST-046EE5B2C082AB25F41C-R224-01 (NotRun in design; verifies REQ-046EE5B2C082AB25F41C-R224-01).** Compile exact native dependency graph; refuse foreign original/instance or unrelated receipt, no new Core direct edge on native owner. Actual independent local verification in separate register. No production storage qualification.
+
+The exact selected D1C structural CV1 atom helpers are also forwarded from Encoding through the existing Storage API dependency for checkpoint/recovery owners; no direct extra edge or duplicate wire grammar.
+
+
+## Rev226 — canonical durable create bytes
+
+**REQ-046EE5B2C082AB25F41C-R226-01.** Forward selected Encoding canonical helpers and initial D1C create descriptor/preimage encode/verify role over existing Storage API → Encoding edge. Storage owns neither canonical wire semantics nor allocation, digest authority, logical publication or readiness.
+
+**TEST-046EE5B2C082AB25F41C-R226-01 (NotRun in design; verifies REQ-046EE5B2C082AB25F41C-R226-01).** Compile exact unchanged normal edges; independent transaction owner handoff verifies raw ID1 vectors, nested exact mismatch and resource refusal; no new Storage API authority. Actual selected local evidence in separate register. No production qualification.
+
+
+## Rev227 — exact borrowed durable descriptor and typed record verification
+
+**REQ-046EE5B2C082AB25F41C-R227-01.** Forward only Encoding owner borrowed descriptor projection, fields, exact key/row and original create decoder through existing selected StorageAPI dependency. StorageAPI owns no semantic wire codec, typed data install, logical authority, result receipt, namespace or catalog mutation.
+
+**TEST-046EE5B2C082AB25F41C-R227-01 (NotRun in design; verifies REQ-046EE5B2C082AB25F41C-R227-01).** Verify selected exact crate graph and existing profiles; independently linked consumers use the same exact codec and no invented dependency. Actual scoped local evidence in separate register. No production qualification.
+
+
+## Rev227 — original durable host identity and post-barrier reinspection
+
+**REQ-046EE5B2C082AB25F41C-R227-02.** Expose narrow Core host/instance identity, DurableOpenPermit and DurableScope through existing StorageApi edge under selected D1C-ID1 only, to permit independently retained host-root projection. No new dependency or caller raw authority.
+
+**TEST-046EE5B2C082AB25F41C-R227-02 (NotRun in design; verifies REQ-046EE5B2C082AB25F41C-R227-02).** Exact direct graph / default-off / selected build and preexisting profiles verified. Actual execution evidence is recorded separately.
+
+
+## Rev227 — provider-borrowed reopened comparison
+
+**REQ-046EE5B2C082AB25F41C-R227-REOPEN-01.** Export ReopenedMaterialization only under d1c-id1 using existing storage-api dependencies; no direct dependency or native authority constructor.
+
+**TEST-046EE5B2C082AB25F41C-R227-REOPEN-01 (NotRun in design; verifies REQ-046EE5B2C082AB25F41C-R227-REOPEN-01).** Selected native/recovery linked tests and default-off; prior feature graph stays isolated. Scoped runtime evidence archived separately.
+
+
+## Rev228 — exact row-only durable request codec
+
+**REQ-046EE5B2C082AB25F41C-R228-01.** Forward selected Encoding row-only exact request codec and inert row mutation/effect, descriptor binding and cursor types through existing Storage API dependency. Neither raw descriptor labels nor request digest qualifies provider, actual row visibility/version, transaction retry/outcome, logical publication or receipt. Actual row-only outcomes require separately reviewed nonallocation ledger semantics.
+
+**TEST-046EE5B2C082AB25F41C-R228-01 (NotRun in design; verifies REQ-046EE5B2C082AB25F41C-R228-01).** Compile exact unchanged direct edges, actual selected Doc74 V8/V9 golden and invalid sequence semantics, prior profiles unchanged. Actual scoped local evidence in separate register. No production qualification.
+
+
+## Rev229 — selected typed durable value bridge
+
+**REQ-046EE5B2C082AB25F41C-R229-01.** Forward selected Encoding-owned typed key/KV/row bridge and private charged decoded row/field carriers over the existing StorageAPI→Encoding edge. No duplicate codec or data mutation/visibility/authorization; moving owner-qualified values and publication remains with actual Model/Transaction.
+
+**TEST-046EE5B2C082AB25F41C-R229-01 (NotRun in design; verifies REQ-046EE5B2C082AB25F41C-R229-01).** Compile exact graph, use equivalent Doc74 typed value byte vectors and strict refusal/budget controls; prior profiles unchanged. Actual scoped local evidence in separate register. No production qualification.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-600D0FF3A4F88E2FDCB0"
 title: "Rust contract: crates/samueldb-transaction/src/rollback.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 160
+revision: 6
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-transaction/src/rollback.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-600D0FF3A4F88E2FDCB0-813FFB0E44","REQ-600D0FF3A4F88E2FDCB0-6D2BA34116","REQ-600D0FF3A4F88E2FDCB0-R150-01","REQ-600D0FF3A4F88E2FDCB0-R150-02","REQ-600D0FF3A4F88E2FDCB0-R158-01","REQ-600D0FF3A4F88E2FDCB0-R159-01","REQ-600D0FF3A4F88E2FDCB0-R160-01"]
-test_ids: ["TEST-600D0FF3A4F88E2FDCB0-A2E94225D0","TEST-600D0FF3A4F88E2FDCB0-CC6A21A591","TEST-600D0FF3A4F88E2FDCB0-B707C7B799","TEST-600D0FF3A4F88E2FDCB0-R150-01","TEST-600D0FF3A4F88E2FDCB0-R150-02","TEST-600D0FF3A4F88E2FDCB0-R158-01","TEST-600D0FF3A4F88E2FDCB0-R159-01","TEST-600D0FF3A4F88E2FDCB0-R160-01"]
+requirement_ids: ["REQ-600D0FF3A4F88E2FDCB0-813FFB0E44","REQ-600D0FF3A4F88E2FDCB0-6D2BA34116","REQ-600D0FF3A4F88E2FDCB0-R150-01","REQ-600D0FF3A4F88E2FDCB0-R150-02","REQ-600D0FF3A4F88E2FDCB0-R158-01","REQ-600D0FF3A4F88E2FDCB0-R159-01","REQ-600D0FF3A4F88E2FDCB0-R160-01","REQ-600D0FF3A4F88E2FDCB0-R224-01"]
+test_ids: ["TEST-600D0FF3A4F88E2FDCB0-A2E94225D0","TEST-600D0FF3A4F88E2FDCB0-CC6A21A591","TEST-600D0FF3A4F88E2FDCB0-B707C7B799","TEST-600D0FF3A4F88E2FDCB0-R150-01","TEST-600D0FF3A4F88E2FDCB0-R150-02","TEST-600D0FF3A4F88E2FDCB0-R158-01","TEST-600D0FF3A4F88E2FDCB0-R159-01","TEST-600D0FF3A4F88E2FDCB0-R160-01","TEST-600D0FF3A4F88E2FDCB0-R224-01"]
 referenced_requirement_ids: ["F04","F11","F13","F67","P099"]
-prior_document_sha256: "846d1d140286f939d3e8d2da3c67ca96ff56f386caf4f2ee616f0f1b9f3cead9"
+prior_document_sha256: "6b4ade6136fa4ee641fc9e692f1d57a320f1eb80d975d7060cd17deac0c93ab0"
 source_revision: "Rev145"
 coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "ef8e81a951305bc5b314a597632491b9005e48f091e43fdfe4bbd1b125dca3ca"
-paired_requirement_tests: [{"requirement":"REQ-600D0FF3A4F88E2FDCB0-R150-01","test":"TEST-600D0FF3A4F88E2FDCB0-R150-01","status":"NotRun"},{"requirement":"REQ-600D0FF3A4F88E2FDCB0-R150-02","test":"TEST-600D0FF3A4F88E2FDCB0-R150-02","status":"NotRun"},{"requirement":"REQ-600D0FF3A4F88E2FDCB0-R158-01","test":"TEST-600D0FF3A4F88E2FDCB0-R158-01","status":"NotRun"},{"requirement":"REQ-600D0FF3A4F88E2FDCB0-R159-01","test":"TEST-600D0FF3A4F88E2FDCB0-R159-01","status":"NotRun"},{"requirement":"REQ-600D0FF3A4F88E2FDCB0-R160-01","test":"TEST-600D0FF3A4F88E2FDCB0-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-600D0FF3A4F88E2FDCB0-R150-01","test":"TEST-600D0FF3A4F88E2FDCB0-R150-01","status":"NotRun"},{"requirement":"REQ-600D0FF3A4F88E2FDCB0-R150-02","test":"TEST-600D0FF3A4F88E2FDCB0-R150-02","status":"NotRun"},{"requirement":"REQ-600D0FF3A4F88E2FDCB0-R158-01","test":"TEST-600D0FF3A4F88E2FDCB0-R158-01","status":"NotRun"},{"requirement":"REQ-600D0FF3A4F88E2FDCB0-R159-01","test":"TEST-600D0FF3A4F88E2FDCB0-R159-01","status":"NotRun"},{"requirement":"REQ-600D0FF3A4F88E2FDCB0-R160-01","test":"TEST-600D0FF3A4F88E2FDCB0-R160-01","status":"NotRun"},{"requirement":"REQ-600D0FF3A4F88E2FDCB0-R224-01","test":"TEST-600D0FF3A4F88E2FDCB0-R224-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-transaction/src/rollback.rs
@@ -255,3 +255,10 @@ Controlling design references: [56-terminal-outcome-and-wal-decision-format.md](
 **TEST-600D0FF3A4F88E2FDCB0-R160-01 (NotRun; verifies REQ-600D0FF3A4F88E2FDCB0-R160-01).** NotRun: Barrier reserve2, cancel before begin, lose evidence access: no abort response and never reuse2. Independently qualify permitted same-scope outcome-only abort and verify next reservation uses3, frontier unchanged.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Rev224 — D1C-ID1 transaction replay and stage prerequisite
+
+**REQ-600D0FF3A4F88E2FDCB0-R224-01.** Named abort candidate reason restricted to existing WAL registry 1..5, matching exact retained original allocation and optional exact active Begin. Abort never rewinds retained H or advances F/E, no cleanup-derived terminal output.
+
+**TEST-600D0FF3A4F88E2FDCB0-R224-01 (verifies REQ-600D0FF3A4F88E2FDCB0-R224-01).** Actual WAL named abort preserves H and original candidate terminal while exact wrong key/digest conflicts; no actual receipt. Exact local scoped evidence recorded separately; whole-provider and production qualification remain NotRun.

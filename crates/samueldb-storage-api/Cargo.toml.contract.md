@@ -3,8 +3,8 @@ document_id: "SDB-DOC-4F254235D074DB894567"
 title: "Build contract: crates/samueldb-storage-api/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 162
+revision: 6
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-api/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-api.md"
 parent_basis: "owner crate"
 dependencies: ["core","encoding","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-4F254235D074DB894567-074848E0F6","REQ-4F254235D074DB894567-2649C12C29","REQ-4F254235D074DB894567-39988937F7","REQ-4F254235D074DB894567-BBFC16FDE3","REQ-4F254235D074DB894567-8BDBFFB283","REQ-4F254235D074DB894567-5831A23246","REQ-4F254235D074DB894567-FA19F47C71","REQ-4F254235D074DB894567-R150-01","REQ-4F254235D074DB894567-R150-02","REQ-4F254235D074DB894567-R160-01","REQ-4F254235D074DB894567-R162-01"]
-test_ids: ["TEST-4F254235D074DB894567-9A8163E88B","TEST-4F254235D074DB894567-R150-01","TEST-4F254235D074DB894567-R150-02","TEST-4F254235D074DB894567-R160-01","TEST-4F254235D074DB894567-R162-01"]
+requirement_ids: ["REQ-4F254235D074DB894567-074848E0F6","REQ-4F254235D074DB894567-2649C12C29","REQ-4F254235D074DB894567-39988937F7","REQ-4F254235D074DB894567-BBFC16FDE3","REQ-4F254235D074DB894567-8BDBFFB283","REQ-4F254235D074DB894567-5831A23246","REQ-4F254235D074DB894567-FA19F47C71","REQ-4F254235D074DB894567-R150-01","REQ-4F254235D074DB894567-R150-02","REQ-4F254235D074DB894567-R160-01","REQ-4F254235D074DB894567-R162-01","REQ-4F254235D074DB894567-R223-01"]
+test_ids: ["TEST-4F254235D074DB894567-9A8163E88B","TEST-4F254235D074DB894567-R150-01","TEST-4F254235D074DB894567-R150-02","TEST-4F254235D074DB894567-R160-01","TEST-4F254235D074DB894567-R162-01","TEST-4F254235D074DB894567-R223-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "dc98ac60f5502a7d1f55e1b5c553cb4b99595a74d4cc3b8bae8102cedcdbab16"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped 
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "1ab57bb050779b8179f5039ff7d7d29d2b6d854e5533959655625f0da12fda53"
-paired_requirement_tests: [{"requirement":"REQ-4F254235D074DB894567-R150-01","test":"TEST-4F254235D074DB894567-R150-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R150-02","test":"TEST-4F254235D074DB894567-R150-02","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R160-01","test":"TEST-4F254235D074DB894567-R160-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R162-01","test":"TEST-4F254235D074DB894567-R162-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-4F254235D074DB894567-R150-01","test":"TEST-4F254235D074DB894567-R150-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R150-02","test":"TEST-4F254235D074DB894567-R150-02","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R160-01","test":"TEST-4F254235D074DB894567-R160-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R162-01","test":"TEST-4F254235D074DB894567-R162-01","status":"NotRun"},{"requirement":"REQ-4F254235D074DB894567-R223-01","test":"TEST-4F254235D074DB894567-R223-01","status":"NotRun"}]
 ---
 
 # Ownership
@@ -196,3 +196,12 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **TEST-4F254235D074DB894567-R162-01 (NotRun; verifies REQ-4F254235D074DB894567-R162-01).** Proposed NotRun: Supply a source range whose declared length exceeds authorized input; reject inert verification before digest output. Add an unselected archive-format or migration dependency and reject altered graph.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Rev223 — exact D1C physical interface prerequisite
+
+**REQ-4F254235D074DB894567-R223-01.** D1C-ID1 explicitly forwards only Core, Encoding, Resource and Error d1c-id1, defaults disabled; no G1-V feature forwarding, no dev/build edges, no direct Registry or Platform edge and no provider install. Exact ten selected owner source roles.
+
+**TEST-4F254235D074DB894567-R223-01 (NotRun in documentary design; verifies REQ-4F254235D074DB894567-R223-01).** Independently resolve selected Cargo package graph and compiler dep-info; block unexpected owner edge, mode/feature union or new target. Previous G1-V selection remains independent.
+
+Actual selected local evidence in separate register. No operational StorageNative provider, actual durable transaction or power-loss qualification is asserted.

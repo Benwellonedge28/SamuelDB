@@ -3,10 +3,10 @@ document_id: "SDB-DOC-F02D51EB99ED50E403C5"
 title: "Rust contract: crates/samueldb-query/src/profile.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 12
-package_revision: 194
+revision: 17
+package_revision: 221
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-query/src/profile.rs"
 contract_level: 4
 design_path: "crates/samueldb-query/src/profile.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F02D51EB99ED50E403C5-813FFB0E44","REQ-F02D51EB99ED50E403C5-6D2BA34116","REQ-F02D51EB99ED50E403C5-R153-01","REQ-F02D51EB99ED50E403C5-R153-02","REQ-F02D51EB99ED50E403C5-R164-01","REQ-F02D51EB99ED50E403C5-R168-01","REQ-F02D51EB99ED50E403C5-R169-01","REQ-F02D51EB99ED50E403C5-R170-01","REQ-F02D51EB99ED50E403C5-R171-01","REQ-F02D51EB99ED50E403C5-R172-01","REQ-F02D51EB99ED50E403C5-R187-01","REQ-F02D51EB99ED50E403C5-R192-01","REQ-F02D51EB99ED50E403C5-R194-01"]
-test_ids: ["TEST-F02D51EB99ED50E403C5-A2E94225D0","TEST-F02D51EB99ED50E403C5-E56B962EE5","TEST-F02D51EB99ED50E403C5-F6E841C861","TEST-F02D51EB99ED50E403C5-R153-01","TEST-F02D51EB99ED50E403C5-R153-02","TEST-F02D51EB99ED50E403C5-R164-01","TEST-F02D51EB99ED50E403C5-R168-01","TEST-F02D51EB99ED50E403C5-R169-01","TEST-F02D51EB99ED50E403C5-R170-01","TEST-F02D51EB99ED50E403C5-R171-01","TEST-F02D51EB99ED50E403C5-R172-01","TEST-F02D51EB99ED50E403C5-R187-01","TEST-F02D51EB99ED50E403C5-R192-01","TEST-F02D51EB99ED50E403C5-R194-01"]
+requirement_ids: ["REQ-F02D51EB99ED50E403C5-813FFB0E44","REQ-F02D51EB99ED50E403C5-6D2BA34116","REQ-F02D51EB99ED50E403C5-R153-01","REQ-F02D51EB99ED50E403C5-R153-02","REQ-F02D51EB99ED50E403C5-R164-01","REQ-F02D51EB99ED50E403C5-R168-01","REQ-F02D51EB99ED50E403C5-R169-01","REQ-F02D51EB99ED50E403C5-R170-01","REQ-F02D51EB99ED50E403C5-R171-01","REQ-F02D51EB99ED50E403C5-R172-01","REQ-F02D51EB99ED50E403C5-R187-01","REQ-F02D51EB99ED50E403C5-R192-01","REQ-F02D51EB99ED50E403C5-R194-01","REQ-F02D51EB99ED50E403C5-R215-01","REQ-F02D51EB99ED50E403C5-R216-01","REQ-F02D51EB99ED50E403C5-R219-01","REQ-F02D51EB99ED50E403C5-R220-01","REQ-F02D51EB99ED50E403C5-R220-02","REQ-F02D51EB99ED50E403C5-R221-01"]
+test_ids: ["TEST-F02D51EB99ED50E403C5-A2E94225D0","TEST-F02D51EB99ED50E403C5-E56B962EE5","TEST-F02D51EB99ED50E403C5-F6E841C861","TEST-F02D51EB99ED50E403C5-R153-01","TEST-F02D51EB99ED50E403C5-R153-02","TEST-F02D51EB99ED50E403C5-R164-01","TEST-F02D51EB99ED50E403C5-R168-01","TEST-F02D51EB99ED50E403C5-R169-01","TEST-F02D51EB99ED50E403C5-R170-01","TEST-F02D51EB99ED50E403C5-R171-01","TEST-F02D51EB99ED50E403C5-R172-01","TEST-F02D51EB99ED50E403C5-R187-01","TEST-F02D51EB99ED50E403C5-R192-01","TEST-F02D51EB99ED50E403C5-R194-01","TEST-F02D51EB99ED50E403C5-R215-01","TEST-F02D51EB99ED50E403C5-R216-01","TEST-F02D51EB99ED50E403C5-R219-01","TEST-F02D51EB99ED50E403C5-R220-01","TEST-F02D51EB99ED50E403C5-R220-02","TEST-F02D51EB99ED50E403C5-R221-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
 prior_document_sha256: "57640674a0db577702671d7e3b2d6d21eed84bda92ec740485b9ec5a515a730e"
 source_revision: "Rev145"
@@ -25,9 +25,11 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a68b41127fedb94946525fcff18b647d6321919311241d8c0d53b3655aa1936b"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-F02D51EB99ED50E403C5-813FFB0E44","REQ-F02D51EB99ED50E403C5-6D2BA34116"],"dependency":["TEST-F02D51EB99ED50E403C5-F6E841C861"],"verification":["TEST-F02D51EB99ED50E403C5-F6E841C861"]}}
-paired_requirement_tests: [{"requirement":"REQ-F02D51EB99ED50E403C5-R153-01","test":"TEST-F02D51EB99ED50E403C5-R153-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R153-02","test":"TEST-F02D51EB99ED50E403C5-R153-02","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R164-01","test":"TEST-F02D51EB99ED50E403C5-R164-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R168-01","test":"TEST-F02D51EB99ED50E403C5-R168-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R169-01","test":"TEST-F02D51EB99ED50E403C5-R169-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R170-01","test":"TEST-F02D51EB99ED50E403C5-R170-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R171-01","test":"TEST-F02D51EB99ED50E403C5-R171-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R172-01","test":"TEST-F02D51EB99ED50E403C5-R172-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R187-01","test":"TEST-F02D51EB99ED50E403C5-R187-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R192-01","test":"TEST-F02D51EB99ED50E403C5-R192-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R194-01","test":"TEST-F02D51EB99ED50E403C5-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F02D51EB99ED50E403C5-R153-01","test":"TEST-F02D51EB99ED50E403C5-R153-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R153-02","test":"TEST-F02D51EB99ED50E403C5-R153-02","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R164-01","test":"TEST-F02D51EB99ED50E403C5-R164-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R168-01","test":"TEST-F02D51EB99ED50E403C5-R168-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R169-01","test":"TEST-F02D51EB99ED50E403C5-R169-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R170-01","test":"TEST-F02D51EB99ED50E403C5-R170-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R171-01","test":"TEST-F02D51EB99ED50E403C5-R171-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R172-01","test":"TEST-F02D51EB99ED50E403C5-R172-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R187-01","test":"TEST-F02D51EB99ED50E403C5-R187-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R192-01","test":"TEST-F02D51EB99ED50E403C5-R192-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R194-01","test":"TEST-F02D51EB99ED50E403C5-R194-01","status":"NotRun"},{"requirement":"REQ-F02D51EB99ED50E403C5-R215-01","test":"TEST-F02D51EB99ED50E403C5-R215-01","status":"Pass"},{"requirement":"REQ-F02D51EB99ED50E403C5-R216-01","test":"TEST-F02D51EB99ED50E403C5-R216-01","status":"Pass"},{"requirement":"REQ-F02D51EB99ED50E403C5-R219-01","test":"TEST-F02D51EB99ED50E403C5-R219-01","status":"Pass"},{"requirement":"REQ-F02D51EB99ED50E403C5-R220-01","test":"TEST-F02D51EB99ED50E403C5-R220-01","status":"Pass"},{"requirement":"REQ-F02D51EB99ED50E403C5-R220-02","test":"TEST-F02D51EB99ED50E403C5-R220-02","status":"Pass"},{"requirement":"REQ-F02D51EB99ED50E403C5-R221-01","test":"TEST-F02D51EB99ED50E403C5-R221-01","status":"NotRun"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r215_evidence: {"scope":"independent private Q0 structural source fixture; no active Query package","status":"Pass","live_Q0_runtime":"NotRun","broader_maturity":"unchanged"}
+r216_evidence: {"scope":"explicit local q0-reference selected source","status":"Pass","broader_maturity":"unchanged"}
 ---
 
 # Rust contract: crates/samueldb-query/src/profile.rs
@@ -345,3 +347,57 @@ Controlling design references: [query.md](../../../docs/implementation/crates/qu
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## R215 — Independent private Q0 source candidate
+
+**REQ-F02D51EB99ED50E403C5-R215-01.** Recognize only the literal inert q0-reference selector; mismatch returns Unsupported without activating another profile or deriving a grant.
+
+**TEST-F02D51EB99ED50E403C5-R215-01 (Pass; verifies REQ-F02D51EB99ED50E403C5-R215-01).** Observed in the independent Rust test harness against the exact Rev214 owner libraries: profile::tests::exact_opt_in_no_fallback. Explicit typed intent and exact selector succeed; neighboring profiles, casing, suffix and union variants refuse.
+
+This is evidence for the stated local structural/evaluation helper only, not a live Q0 read, policy or attempt admission, complete result publication, runtime qualification, provider readiness, or a new build/profile selection. Existing document-level NotRun, historical requirements and outstanding gates remain unchanged. The private candidate source and its associated contract are colocated; the separate scratch test harness is not part of the repository source graph.
+
+
+## R216 — Owner-approved immutable local Q0 static binding
+
+**REQ-F02D51EB99ED50E403C5-R216-01.** Retain exact literal selector q0-reference, with no auto-selection or fallback from unrelated profile strings. Exposed Q0Intent is inert and cannot admit, open or release a query.
+
+**TEST-F02D51EB99ED50E403C5-R216-01 (Pass; verifies REQ-F02D51EB99ED50E403C5-R216-01).** profile::tests::exact_opt_in_no_fallback passed; adjacent spellings and union selectors refuse.
+
+The exact static evaluator design was owner approved; document-level historical statuses and unsupported optional profiles remain unchanged. No release, hosted CI or global runtime qualification follows merely from selected local build.
+
+
+## Revision 219 — typed AGG0 approved owner interface
+
+**REQ-F02D51EB99ED50E403C5-R219-01.** Agg0Intent is a separate private marker constructible from the exact selector agg0-global only; never accept ordinary typed or textual Q0, whitespace/case normalization, grouped or implicit modes as this intent. Construction remains inert.
+
+**TEST-F02D51EB99ED50E403C5-R219-01 (Pass; verifies REQ-F02D51EB99ED50E403C5-R219-01; local scope).** The actual agg0_exact_intent_and_synthetic_backing_shape_are_disjoint unit test checks exact alternate selector refusal; host static registration remains separate.
+
+Pass: actual agg0_exact_intent_and_synthetic_backing_shape_are_disjoint explicitly rejects empty, ordinary Q0, grouped, case and whitespace labels; exact agg0-global selected. Owner static registration remains independently qualified.
+
+This is the narrow approved typed local global aggregate cell. Broader GROUP0, parallel, spill, SQL/SDL aggregate, durable and hosted evidence remain separate.
+
+
+## Revision 220 — exact GROUP0 narrow typed owner handoff
+
+**REQ-F02D51EB99ED50E403C5-R220-01.** Group0Intent is a separate private marker constructible only from the exact agg0-grouped selector. No global/textual fallback or normalized spelling, no implicit grouped mode. Construction conveys inert intent only.
+
+**TEST-F02D51EB99ED50E403C5-R220-01 (Pass; verifies REQ-F02D51EB99ED50E403C5-R220-01; scoped).** group0_request_exact_selector_and_separate_same_key_operand passed exact selector acceptance and empty/global/Q0/SQL0/uppercase/trailing-space refusal. Static registration and owner authorization are separate.
+
+Broader grouped SQL/SDL, window, sorting, spill, remote/durable, parallel and hosted CI/release remain separately gated.
+
+
+## Revision 220 — selected Q0-ORDER1 fixed measured permutation implementation
+
+**REQ-F02D51EB99ED50E403C5-R220-02.** Order1Intent MUST accept exact q0-order1 selector only, never infer from native query text, alternate profile or wider ordering operation; the selected host must separately register the immutable ordered evaluator and independently qualify authority.
+
+**TEST-F02D51EB99ED50E403C5-R220-02 (Pass; verifies REQ-F02D51EB99ED50E403C5-R220-02, selected Query scope only).** Selected compile and independent Query sort tests passed. The exact host-selector and actual static adapter checks remain separately assessed under the host/Core/Registry scope.
+
+No wider ordering capability, durable/remote provider, hosted CI or repository publication follows from this evidence. Prior broad historical maturity/runtime status unchanged.
+
+
+## Revision 221 — exact local SDL-K1 source candidate
+
+**REQ-F02D51EB99ED50E403C5-R221-01.** Explicit exact K1Intent admits only sdl-k1-local selected cell; mixed SQL0, SDL0, AGG0, GROUP0 or ORDER1 features reject rather than selecting silently. Intent inert, not effective capability or authority.
+
+**TEST-F02D51EB99ED50E403C5-R221-01 (NotRun for full acceptance; executed scoped evidence recorded separately).** Exact fixed local K1 source checks, independent original SDL0 regression and selected host point outcome tests are individually recorded in separate evidence. No hosted CI, broader grammar, runtime profile or unobserved point-failure claims.

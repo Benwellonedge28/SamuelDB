@@ -3,8 +3,8 @@ document_id: "SDB-DOC-4D35ADA55A7AA5FF2866"
 title: "Rust contract: crates/samueldb-types/src/type_descriptor.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 196
+revision: 5
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/type_descriptor.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-4D35ADA55A7AA5FF2866-813FFB0E44","REQ-4D35ADA55A7AA5FF2866-6D2BA34116","REQ-4D35ADA55A7AA5FF2866-R148-01","REQ-4D35ADA55A7AA5FF2866-R148-02","REQ-4D35ADA55A7AA5FF2866-R158-01","REQ-4D35ADA55A7AA5FF2866-R196-01"]
-test_ids: ["TEST-4D35ADA55A7AA5FF2866-A2E94225D0","TEST-4D35ADA55A7AA5FF2866-1559B87472","TEST-4D35ADA55A7AA5FF2866-FCECD3959D","TEST-4D35ADA55A7AA5FF2866-R148-01","TEST-4D35ADA55A7AA5FF2866-R148-02","TEST-4D35ADA55A7AA5FF2866-R158-01","TEST-4D35ADA55A7AA5FF2866-R196-01"]
+requirement_ids: ["REQ-4D35ADA55A7AA5FF2866-813FFB0E44","REQ-4D35ADA55A7AA5FF2866-6D2BA34116","REQ-4D35ADA55A7AA5FF2866-R148-01","REQ-4D35ADA55A7AA5FF2866-R148-02","REQ-4D35ADA55A7AA5FF2866-R158-01","REQ-4D35ADA55A7AA5FF2866-R196-01","REQ-4D35ADA55A7AA5FF2866-R223-01"]
+test_ids: ["TEST-4D35ADA55A7AA5FF2866-A2E94225D0","TEST-4D35ADA55A7AA5FF2866-1559B87472","TEST-4D35ADA55A7AA5FF2866-FCECD3959D","TEST-4D35ADA55A7AA5FF2866-R148-01","TEST-4D35ADA55A7AA5FF2866-R148-02","TEST-4D35ADA55A7AA5FF2866-R158-01","TEST-4D35ADA55A7AA5FF2866-R196-01","TEST-4D35ADA55A7AA5FF2866-R223-01"]
 referenced_requirement_ids: ["F08","F43","F68","P003","P099"]
 prior_document_sha256: "2b344940d904cad0207800c271dd30cea6b3adea988554025e5e10c3d1b23b9b"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "bedd3fa3c41a58ad181ea846142153752cea93cf0cc7db7049d5c7c0ec5b8553"
-paired_requirement_tests: [{"requirement":"REQ-4D35ADA55A7AA5FF2866-R148-01","test":"TEST-4D35ADA55A7AA5FF2866-R148-01","status":"NotRun"},{"requirement":"REQ-4D35ADA55A7AA5FF2866-R148-02","test":"TEST-4D35ADA55A7AA5FF2866-R148-02","status":"NotRun"},{"requirement":"REQ-4D35ADA55A7AA5FF2866-R158-01","test":"TEST-4D35ADA55A7AA5FF2866-R158-01","status":"NotRun"},{"requirement":"REQ-4D35ADA55A7AA5FF2866-R196-01","test":"TEST-4D35ADA55A7AA5FF2866-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-4D35ADA55A7AA5FF2866-R148-01","test":"TEST-4D35ADA55A7AA5FF2866-R148-01","status":"NotRun"},{"requirement":"REQ-4D35ADA55A7AA5FF2866-R148-02","test":"TEST-4D35ADA55A7AA5FF2866-R148-02","status":"NotRun"},{"requirement":"REQ-4D35ADA55A7AA5FF2866-R158-01","test":"TEST-4D35ADA55A7AA5FF2866-R158-01","status":"NotRun"},{"requirement":"REQ-4D35ADA55A7AA5FF2866-R196-01","test":"TEST-4D35ADA55A7AA5FF2866-R196-01","status":"NotRun"},{"requirement":"REQ-4D35ADA55A7AA5FF2866-R223-01","test":"TEST-4D35ADA55A7AA5FF2866-R223-01","status":"NotRun"}]
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun."}
 ---
 
@@ -257,3 +257,10 @@ Controlling design references: [types.md](../../../docs/implementation/crates/ty
 **Remaining gate:** Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev223 — D1C-ID1 shared typed prerequisite
+
+**REQ-4D35ADA55A7AA5FF2866-R223-01.** Separate DurableTypeDescriptor borrows exact current Core DurableAttempt with independently qualified durable capability, explicit declared type and role; rejects historical Resolve and unavailable authority. Caller must independently admit actual descriptor shape and scope; this is a structural binding only, no actual Catalog layout or permission. G1-V EffectiveCapabilities accepts only exact selected volatile profile, role and edition, never converts to durable. Private descriptor fields deny caller fabrication.
+
+**TEST-4D35ADA55A7AA5FF2866-R223-01 (verifies REQ-4D35ADA55A7AA5FF2866-R223-01).** Compile-negative forged descriptor; selected mode3 compilation with actual Core accessors, original G1V regression. Actual provider-authorized durable layout and native execution are held. Actual integrated evidence is recorded separately.

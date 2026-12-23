@@ -3,8 +3,8 @@ document_id: "SDB-DOC-085C3F70C6928651452C"
 title: "Build contract: crates/samueldb-platform/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-platform/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/platform.md"
 parent_basis: "owner crate"
 dependencies: ["error","resource"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-085C3F70C6928651452C-074848E0F6","REQ-085C3F70C6928651452C-2649C12C29","REQ-085C3F70C6928651452C-39988937F7","REQ-085C3F70C6928651452C-BBFC16FDE3","REQ-085C3F70C6928651452C-8BDBFFB283","REQ-085C3F70C6928651452C-5831A23246","REQ-085C3F70C6928651452C-FA19F47C71","REQ-085C3F70C6928651452C-R153-01","REQ-085C3F70C6928651452C-R153-02","REQ-085C3F70C6928651452C-R160-01","REQ-085C3F70C6928651452C-R196-01"]
-test_ids: ["TEST-085C3F70C6928651452C-9A8163E88B","TEST-085C3F70C6928651452C-R153-01","TEST-085C3F70C6928651452C-R153-02","TEST-085C3F70C6928651452C-R160-01","TEST-085C3F70C6928651452C-R196-01"]
+requirement_ids: ["REQ-085C3F70C6928651452C-074848E0F6","REQ-085C3F70C6928651452C-2649C12C29","REQ-085C3F70C6928651452C-39988937F7","REQ-085C3F70C6928651452C-BBFC16FDE3","REQ-085C3F70C6928651452C-8BDBFFB283","REQ-085C3F70C6928651452C-5831A23246","REQ-085C3F70C6928651452C-FA19F47C71","REQ-085C3F70C6928651452C-R153-01","REQ-085C3F70C6928651452C-R153-02","REQ-085C3F70C6928651452C-R160-01","REQ-085C3F70C6928651452C-R196-01","REQ-085C3F70C6928651452C-R223-01"]
+test_ids: ["TEST-085C3F70C6928651452C-9A8163E88B","TEST-085C3F70C6928651452C-R153-01","TEST-085C3F70C6928651452C-R153-02","TEST-085C3F70C6928651452C-R160-01","TEST-085C3F70C6928651452C-R196-01","TEST-085C3F70C6928651452C-R223-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "c0c5bda00638903eed7fe773eb44c3594847728d7e3628eb5cfe01ab8aca12f5"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "7b38808bb5cee7a8199406e4e07630eb85ffea840a12a5bdbaaca396fa21440e"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-085C3F70C6928651452C-074848E0F6","REQ-085C3F70C6928651452C-2649C12C29"],"requirements":["REQ-085C3F70C6928651452C-39988937F7","REQ-085C3F70C6928651452C-BBFC16FDE3"],"dependency":["REQ-085C3F70C6928651452C-074848E0F6","REQ-085C3F70C6928651452C-2649C12C29"],"failure":["REQ-085C3F70C6928651452C-5831A23246","REQ-085C3F70C6928651452C-FA19F47C71"],"verification":["TEST-085C3F70C6928651452C-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-085C3F70C6928651452C-R153-01","test":"TEST-085C3F70C6928651452C-R153-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R153-02","test":"TEST-085C3F70C6928651452C-R153-02","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R160-01","test":"TEST-085C3F70C6928651452C-R160-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R196-01","test":"TEST-085C3F70C6928651452C-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-085C3F70C6928651452C-R153-01","test":"TEST-085C3F70C6928651452C-R153-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R153-02","test":"TEST-085C3F70C6928651452C-R153-02","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R160-01","test":"TEST-085C3F70C6928651452C-R160-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R196-01","test":"TEST-085C3F70C6928651452C-R196-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R223-01","test":"TEST-085C3F70C6928651452C-R223-01","status":"NotRun"}]
 r196_review: {"disposition":"PLAT0-QUALIFIED-METADATA scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
@@ -225,3 +225,10 @@ Controlling design references: [platform.md](../../docs/implementation/crates/pl
 **Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 223 — Native closed fixture mechanics prerequisite
+
+**REQ-085C3F70C6928651452C-R223-01.** Independently selected default-off d1c-id1 forwards only existing Error and Resource d1c-id1 features; no G1-V union, package, dev, build, syscall dependency or runtime target added. Native x86_64 Linux GNU target is required; existing G1-V bytes and dependency selection retained.
+
+**TEST-085C3F70C6928651452C-R223-01 (verifies REQ-085C3F70C6928651452C-R223-01).** Locked offline native selected graph, strict Clippy, default-off and G1-V control; mixed features refuse. The actual scoped observations are recorded in the separate verification register; production durability, hosted CI and D1C activation remain NotRun.

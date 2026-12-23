@@ -3,8 +3,8 @@ document_id: "SDB-DOC-888154A10EF81E6A8CAC"
 title: "Rust contract: crates/samueldb-recovery/src/replay.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 163
+revision: 13
+package_revision: 229
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-recovery/src/replay.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/recovery.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-888154A10EF81E6A8CAC-9E73E878F3","REQ-888154A10EF81E6A8CAC-53D0C7ED15","REQ-888154A10EF81E6A8CAC-R151-01","REQ-888154A10EF81E6A8CAC-R151-02","REQ-888154A10EF81E6A8CAC-R159-01","REQ-888154A10EF81E6A8CAC-R160-01","REQ-888154A10EF81E6A8CAC-R161-01","REQ-888154A10EF81E6A8CAC-R162-01","REQ-888154A10EF81E6A8CAC-R163-01"]
-test_ids: ["TEST-888154A10EF81E6A8CAC-2B1D6194EB","TEST-888154A10EF81E6A8CAC-8DBAC4B228","TEST-888154A10EF81E6A8CAC-36E14C9B42","TEST-888154A10EF81E6A8CAC-R151-01","TEST-888154A10EF81E6A8CAC-R151-02","TEST-888154A10EF81E6A8CAC-R159-01","TEST-888154A10EF81E6A8CAC-R160-01","TEST-888154A10EF81E6A8CAC-R161-01","TEST-888154A10EF81E6A8CAC-R162-01","TEST-888154A10EF81E6A8CAC-R163-01"]
+requirement_ids: ["REQ-888154A10EF81E6A8CAC-9E73E878F3","REQ-888154A10EF81E6A8CAC-53D0C7ED15","REQ-888154A10EF81E6A8CAC-R151-01","REQ-888154A10EF81E6A8CAC-R151-02","REQ-888154A10EF81E6A8CAC-R159-01","REQ-888154A10EF81E6A8CAC-R160-01","REQ-888154A10EF81E6A8CAC-R161-01","REQ-888154A10EF81E6A8CAC-R162-01","REQ-888154A10EF81E6A8CAC-R163-01","REQ-888154A10EF81E6A8CAC-R224-01","REQ-888154A10EF81E6A8CAC-R225-01","REQ-888154A10EF81E6A8CAC-R226-01","REQ-888154A10EF81E6A8CAC-R227-REOPEN-01","REQ-888154A10EF81E6A8CAC-R228-TYPED-HISTORY-01"]
+test_ids: ["TEST-888154A10EF81E6A8CAC-2B1D6194EB","TEST-888154A10EF81E6A8CAC-8DBAC4B228","TEST-888154A10EF81E6A8CAC-36E14C9B42","TEST-888154A10EF81E6A8CAC-R151-01","TEST-888154A10EF81E6A8CAC-R151-02","TEST-888154A10EF81E6A8CAC-R159-01","TEST-888154A10EF81E6A8CAC-R160-01","TEST-888154A10EF81E6A8CAC-R161-01","TEST-888154A10EF81E6A8CAC-R162-01","TEST-888154A10EF81E6A8CAC-R163-01","TEST-888154A10EF81E6A8CAC-R224-01","TEST-888154A10EF81E6A8CAC-R225-01","TEST-888154A10EF81E6A8CAC-R226-01","TEST-888154A10EF81E6A8CAC-R227-REOPEN-01","TEST-888154A10EF81E6A8CAC-R228-TYPED-HISTORY-01"]
 referenced_requirement_ids: ["F11","F19","F75"]
 prior_document_sha256: "44f64d95d79500054df4b5077f665c4d253068ecee958ea592a6466216dc9b2a"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "b039fbd448b66bec9e8f83932ba188cf8b80d0ec4fd89ad0ec2b94279b58bf4b"
-paired_requirement_tests: [{"requirement":"REQ-888154A10EF81E6A8CAC-R151-01","test":"TEST-888154A10EF81E6A8CAC-R151-01","status":"NotRun"},{"requirement":"REQ-888154A10EF81E6A8CAC-R151-02","test":"TEST-888154A10EF81E6A8CAC-R151-02","status":"NotRun"},{"requirement":"REQ-888154A10EF81E6A8CAC-R159-01","test":"TEST-888154A10EF81E6A8CAC-R159-01","status":"NotRun"},{"requirement":"REQ-888154A10EF81E6A8CAC-R160-01","test":"TEST-888154A10EF81E6A8CAC-R160-01","status":"NotRun"},{"requirement":"REQ-888154A10EF81E6A8CAC-R161-01","test":"TEST-888154A10EF81E6A8CAC-R161-01","status":"NotRun"},{"requirement":"REQ-888154A10EF81E6A8CAC-R162-01","test":"TEST-888154A10EF81E6A8CAC-R162-01","status":"NotRun"},{"requirement":"REQ-888154A10EF81E6A8CAC-R163-01","test":"TEST-888154A10EF81E6A8CAC-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-888154A10EF81E6A8CAC-R151-01","test":"TEST-888154A10EF81E6A8CAC-R151-01","status":"NotRun"},{"requirement":"REQ-888154A10EF81E6A8CAC-R151-02","test":"TEST-888154A10EF81E6A8CAC-R151-02","status":"NotRun"},{"requirement":"REQ-888154A10EF81E6A8CAC-R159-01","test":"TEST-888154A10EF81E6A8CAC-R159-01","status":"NotRun"},{"requirement":"REQ-888154A10EF81E6A8CAC-R160-01","test":"TEST-888154A10EF81E6A8CAC-R160-01","status":"NotRun"},{"requirement":"REQ-888154A10EF81E6A8CAC-R161-01","test":"TEST-888154A10EF81E6A8CAC-R161-01","status":"NotRun"},{"requirement":"REQ-888154A10EF81E6A8CAC-R162-01","test":"TEST-888154A10EF81E6A8CAC-R162-01","status":"NotRun"},{"requirement":"REQ-888154A10EF81E6A8CAC-R163-01","test":"TEST-888154A10EF81E6A8CAC-R163-01","status":"NotRun"},{"requirement":"REQ-888154A10EF81E6A8CAC-R224-01","test":"TEST-888154A10EF81E6A8CAC-R224-01","status":"NotRun"},{"requirement":"REQ-888154A10EF81E6A8CAC-R226-01","test":"TEST-888154A10EF81E6A8CAC-R226-01","status":"NotRun"},{"requirement":"REQ-888154A10EF81E6A8CAC-R227-REOPEN-01","test":"TEST-888154A10EF81E6A8CAC-R227-REOPEN-01","status":"NotRun"},{"requirement":"REQ-888154A10EF81E6A8CAC-R228-TYPED-HISTORY-01","test":"TEST-888154A10EF81E6A8CAC-R228-TYPED-HISTORY-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-recovery/src/replay.rs
@@ -290,3 +290,45 @@ Controlling design references: [protected_authority.contract.md](protected_autho
 **TEST-888154A10EF81E6A8CAC-R163-01 (NotRun; verifies REQ-888154A10EF81E6A8CAC-R163-01).** NotRun: Current root covers R8; R9 is structurally valid and flushed beyond that exact boundary. Replay H=8 only; preserve R9 evidence without inferring failure or applying effects.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Rev224 — D1C-ID1 checked recovery candidate
+
+**REQ-888154A10EF81E6A8CAC-R224-01.** Requires private PreparedCheckpoint with independent exact publication observation and current matching comparison, exact selected manifest and media tuple, scoped original WAL observations with independent barrier/reachability and actual exact raw-byte digest comparison. Validate complete declared retained sealed chain and active identity separately from commit coordinates; Chain starts from genesis (trimmed prefix held). Missing/torn/uncertain source returns only held seed metadata and never applies observed partial suffix. Before any replay, checkpoint owner revalidates the newly observed exact original prefix including all allocation and outcome records through inclusive physical coverage. Genesis may have grown complete active suffix. Skip only exact covered coordinate, apply remainder via Transaction and exact chain segment transition; final H/F/E and physical position must equal independently required target. Any excess or conflicting data refuses; missing exact target unavailable. Cancellation cleans private candidate and all checked temporary charges. No physical authority or real typed terminal application inferred.
+
+**TEST-888154A10EF81E6A8CAC-R224-01 (verifies REQ-888154A10EF81E6A8CAC-R224-01).** Independent golden mode3 externally linked replay verifies reserve-only H2/F0/E0 and torn/missing-barrier controls; local selected compile/Clippy. Actual live provider, root adoption and terminal application remain NotRun. Actual integrated evidence is recorded in the separate register.
+
+
+## Rev225 — Exact inert terminal and physical evidence controls
+
+**REQ-888154A10EF81E6A8CAC-R225-01.** Every separately observed structured WAL file must use its distinct physical object identity. Compare prior objects under charged work before accepting observations. An older-candidate authority does not replay without independent continuity proof, which this API cannot supply. Exact selected current manifest, original inclusive coverage and all physical observations remain required. Do not derive a native provider proof from a public tuple, file reopen, matching digest or current append-only check. Terminal evidence is syntactically replayed through Transaction; every terminal in this selected create-only profile requires one original allocation and exact key, TxID, digest and prior reservation. Outcome-only abort without allocation is broader and remains held (no invented reservation). Semantic application and original provider-bound adoption remain held.
+
+**TEST-888154A10EF81E6A8CAC-R225-01 (verifies REQ-888154A10EF81E6A8CAC-R225-01).** Independent linked actual encoded commit/abort and reserve-only fixtures verify exact cuts, unknown terminal distinction, invalid raw digest, older-candidate refusal, torn/missing barrier and duplicate physical object identity controls. Local tests passed; actual logical root adoption, production provider and crash qualification NotRun.
+
+
+## Rev226 — borrowed materialization and recovery proof
+
+**REQ-888154A10EF81E6A8CAC-R226-01.** Require exact borrowed checkpoint and every scan from MaterializedCutProof and same ledger before replay. Refuse incomplete materialization, missing or separately parsed scan, unknown terminal or missing barrier, wrong ledger; successful replay keeps original proof borrowed and returns only inert MaterializedRecoveryProof with private constructor, no authority adoption. Synthetic physical input tuples remain diagnostics only; live native proof is held.
+
+**TEST-888154A10EF81E6A8CAC-R226-01 (NotRun in design; verifies REQ-888154A10EF81E6A8CAC-R226-01).** Independent linked exact allocated Commit+Abort H3/F1/E1, complete known terminal inventory, no writer, checked resource release; wrong manifest/outcome, absent scan, same bytes but distinct scan object, foreign ledger all refuse; private constructor compile-negative. Actual local scoped execution recorded separately.
+
+
+## Rev227 — provider-borrowed reopened comparison
+
+**REQ-888154A10EF81E6A8CAC-R227-REOPEN-01.** One shared private logical replay reducer for independently verified synthetic evidence and provider-backed comparison. replay_reopened_candidate accepts no synthetic publication/barrier success tuples; requires exact checkpoint proof, actual provider rechecks before/after and complete known original terminal set and exact requested cut. Return private borrowed source candidate with only inert logical state, explicit recheck and checked release. Trait implementation alone does not qualify live native adoption. No writer, receipt, publication, or repair from this candidate.
+
+**TEST-888154A10EF81E6A8CAC-R227-REOPEN-01 (NotRun in design; verifies REQ-888154A10EF81E6A8CAC-R227-REOPEN-01).** Actual linked native historical materialization H3/F1/E1 exact commit/abort, stale CURRENT invalidates recheck, wrong fence/order/cut refuse, all charged resources released. Compile-negative private candidate mint and pre-existing torn/fenced/older synthetic replay regressions. Scoped runtime evidence archived separately.
+
+
+## Rev228 — selected canonical allocated-create history
+
+**REQ-888154A10EF81E6A8CAC-R228-TYPED-HISTORY-01.** New replay_reopened_typed_candidate independently compares validated canonical full-history descriptor/allocated outcomes to exact borrowed native provider and structural independent replay H/F/E and per-outcome counts before returning private TypedReopenedCandidate. Require same original materialization and actual provider rechecks. Preserve prior explicitly structural diagnostic entry paths; a structural positive result cannot prove typed selected semantics. Row-only unallocated outcomes are held until separate approved owner ledger; no invented allocation or terminal, publication, installed model view or writer readiness.
+
+**TEST-888154A10EF81E6A8CAC-R228-TYPED-HISTORY-01 (NotRun in design; verifies REQ-888154A10EF81E6A8CAC-R228-TYPED-HISTORY-01).** Actual linked selected H4/F2/E2 with two committed typed descriptors and one aborted allocation, no writer; exact recovered bytes. Duplicate canonical name, rehashed contradictory descriptor and row-only create-allocation misuse refuse while structural diagnostics remain separately testable. Compile-negative typed private candidate constructor. Scoped runtime evidence archived separately.
+
+
+## Revision 229 — Reopened mixed typed historical evidence
+
+**REQ-888154A10EF81E6A8CAC-R229-MIXED-01.** Compare exact reopened retained bytes before and after independently reconstructing the mixed ledger. Require exact requested H/F/E and physical inclusive position including sealed End, refuse unknown operation even though allocation remains burned; no public owner-state constructor, no ordinary writer or repair. Standalone outcome-only row abort is retained historical evidence, not independently authorized current receipt. References: implementation/56 terminal evidence, 72 transaction execution and 73 typed keys and rows. Complete-retention slice continues to require exact historical version objects including tombstones, not compaction. Actual native fixture setup is non-production, no publication or receipt authority.
+
+**TEST-888154A10EF81E6A8CAC-R229-MIXED-01 (NotRun in design; verifies REQ-888154A10EF81E6A8CAC-R229-MIXED-01).** Linked actual retained Native fixture with two typed creates, one allocated abort, four exact row commits including put/update/delete/reinsert and one independent standalone row abort. Check H4/F6/E2, eight terminal identities, three allocation records, complete row history including tombstone, and checked resource cleanup. Independently reconstructed stale old-version and original digest substitution must refuse typed comparison. Legacy create-only checkpoint selection remains separate. Scoped measured evidence archived separately.

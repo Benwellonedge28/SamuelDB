@@ -3,8 +3,8 @@ document_id: "SDB-DOC-327FCE96BFB73EF300DF"
 title: "Rust contract: crates/samueldb-platform/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 10
+package_revision: 226
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-platform/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/platform.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-327FCE96BFB73EF300DF-813FFB0E44","REQ-327FCE96BFB73EF300DF-6D2BA34116","REQ-327FCE96BFB73EF300DF-R153-01","REQ-327FCE96BFB73EF300DF-R153-02","REQ-327FCE96BFB73EF300DF-R196-01"]
-test_ids: ["TEST-327FCE96BFB73EF300DF-A2E94225D0","TEST-327FCE96BFB73EF300DF-55116AEEF9","TEST-327FCE96BFB73EF300DF-83E15902D6","TEST-327FCE96BFB73EF300DF-R153-01","TEST-327FCE96BFB73EF300DF-R153-02","TEST-327FCE96BFB73EF300DF-R196-01"]
+requirement_ids: ["REQ-327FCE96BFB73EF300DF-813FFB0E44","REQ-327FCE96BFB73EF300DF-6D2BA34116","REQ-327FCE96BFB73EF300DF-R153-01","REQ-327FCE96BFB73EF300DF-R153-02","REQ-327FCE96BFB73EF300DF-R196-01","REQ-327FCE96BFB73EF300DF-R223-01","REQ-327FCE96BFB73EF300DF-R224-01","REQ-327FCE96BFB73EF300DF-R225-01","REQ-327FCE96BFB73EF300DF-R226-01"]
+test_ids: ["TEST-327FCE96BFB73EF300DF-A2E94225D0","TEST-327FCE96BFB73EF300DF-55116AEEF9","TEST-327FCE96BFB73EF300DF-83E15902D6","TEST-327FCE96BFB73EF300DF-R153-01","TEST-327FCE96BFB73EF300DF-R153-02","TEST-327FCE96BFB73EF300DF-R196-01","TEST-327FCE96BFB73EF300DF-R223-01","TEST-327FCE96BFB73EF300DF-R224-01","TEST-327FCE96BFB73EF300DF-R225-01","TEST-327FCE96BFB73EF300DF-R226-01"]
 referenced_requirement_ids: ["F03","F20","F50","F79"]
 prior_document_sha256: "4683b5e2b541d38bcd77724aa53dd0cbf03c2e0576cad31662b124eb5e13a9f8"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "3ea3bbb9f832209e8231ea738448873f2a74d72d5bb487a52ee85a5b7f6c55d8"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-327FCE96BFB73EF300DF-813FFB0E44","REQ-327FCE96BFB73EF300DF-6D2BA34116"],"dependency":["TEST-327FCE96BFB73EF300DF-83E15902D6"],"verification":["TEST-327FCE96BFB73EF300DF-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-327FCE96BFB73EF300DF-R153-01","test":"TEST-327FCE96BFB73EF300DF-R153-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R153-02","test":"TEST-327FCE96BFB73EF300DF-R153-02","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R196-01","test":"TEST-327FCE96BFB73EF300DF-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-327FCE96BFB73EF300DF-R153-01","test":"TEST-327FCE96BFB73EF300DF-R153-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R153-02","test":"TEST-327FCE96BFB73EF300DF-R153-02","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R196-01","test":"TEST-327FCE96BFB73EF300DF-R196-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R223-01","test":"TEST-327FCE96BFB73EF300DF-R223-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R224-01","test":"TEST-327FCE96BFB73EF300DF-R224-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R225-01","test":"TEST-327FCE96BFB73EF300DF-R225-01","status":"NotRun"},{"requirement":"REQ-327FCE96BFB73EF300DF-R226-01","test":"TEST-327FCE96BFB73EF300DF-R226-01","status":"NotRun"}]
 r196_review: {"disposition":"PLAT0-QUALIFIED-METADATA scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
@@ -262,3 +262,31 @@ Controlling design references: [platform.md](../../../docs/implementation/crates
 **Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 223 — Native closed fixture mechanics prerequisite
+
+**REQ-327FCE96BFB73EF300DF-R223-01.** D1C-ID1 selects exact seven existing source roles capabilities/filesystem/lib/memory/memory_provider/platform/provider. Filesystem exposes only synthetic private mechanics, not actual durable capability; same safe memory backing retained. Explicit incompatible feature/target refusal; no activation of network, accelerator, processor or crypto.
+
+**TEST-327FCE96BFB73EF300DF-R223-01 (verifies REQ-327FCE96BFB73EF300DF-R223-01).** Actual selected compiler dep-info and strict tests; G1-V regression and unselected facade. The actual scoped observations are recorded in the separate verification register; production durability, hosted CI and D1C activation remain NotRun.
+
+
+## Revision 224 — Exact plain native physical fixture implementation
+
+**REQ-327FCE96BFB73EF300DF-R224-01.** Existing mode3-only filesystem facade adds opaque active WAL receipt/root/WAL witnesses, original append prefix and distinct file barrier APIs. Other profile modules and dependency graph unchanged.
+
+**TEST-327FCE96BFB73EF300DF-R224-01 (verifies REQ-327FCE96BFB73EF300DF-R224-01).** Actual native selected tests, prior G1-V and isolated profile checks, no new provider role. Observed scoped local evidence is separately recorded. Production/host qualification, generic reopen/rotation and hosted CI remain NotRun.
+
+
+## Revision 225 — Original prefix and physical reopen/staging prerequisite
+
+**REQ-327FCE96BFB73EF300DF-R225-01.** Mode3-only facade exposes ExistingMember as independent actual retained file/name/bytes observation under original root/fence, not write or production capability; exact prefix compare remains readonly and does not mint/alter append barrier. No scope/edge/target additions.
+
+**TEST-327FCE96BFB73EF300DF-R225-01 (verifies REQ-327FCE96BFB73EF300DF-R225-01).** Selected native tests include actual prefix match/mismatch and retained member stale fence recheck, existing G1-V unchanged. Actual scoped local evidence is recorded separately; production/host qualification, positive non-genesis slot publication and writable reopen remain NotRun.
+
+
+## Rev226 — exact physical retirement and reinspection
+
+**REQ-327FCE96BFB73EF300DF-R226-01.** Selected D1C-only RetiredWal export is opaque read-only physical evidence; no logical proof or append resurrection authority. Existing volatile exports/feature graph unchanged.
+
+**TEST-327FCE96BFB73EF300DF-R226-01 (NotRun in design; verifies REQ-327FCE96BFB73EF300DF-R226-01).** Selected and G1-V independent build, test, strict Clippy; private proof compile-negative. Actual execution evidence is held separately.

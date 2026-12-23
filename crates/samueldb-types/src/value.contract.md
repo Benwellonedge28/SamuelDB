@@ -3,8 +3,8 @@ document_id: "SDB-DOC-DB17C371201E099CD593"
 title: "Rust contract: crates/samueldb-types/src/value.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 8
+package_revision: 229
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/value.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-DB17C371201E099CD593-813FFB0E44","REQ-DB17C371201E099CD593-6D2BA34116","REQ-DB17C371201E099CD593-R148-01","REQ-DB17C371201E099CD593-R148-02","REQ-DB17C371201E099CD593-R155-01","REQ-DB17C371201E099CD593-R158-01","REQ-DB17C371201E099CD593-R190-01","REQ-DB17C371201E099CD593-R196-01"]
-test_ids: ["TEST-DB17C371201E099CD593-A2E94225D0","TEST-DB17C371201E099CD593-9FC8F8A341","TEST-DB17C371201E099CD593-FCECD3959D","TEST-DB17C371201E099CD593-R148-01","TEST-DB17C371201E099CD593-R148-02","TEST-DB17C371201E099CD593-R155-01","TEST-DB17C371201E099CD593-R158-01","TEST-DB17C371201E099CD593-R190-01","TEST-DB17C371201E099CD593-R196-01"]
+requirement_ids: ["REQ-DB17C371201E099CD593-813FFB0E44","REQ-DB17C371201E099CD593-6D2BA34116","REQ-DB17C371201E099CD593-R148-01","REQ-DB17C371201E099CD593-R148-02","REQ-DB17C371201E099CD593-R155-01","REQ-DB17C371201E099CD593-R158-01","REQ-DB17C371201E099CD593-R190-01","REQ-DB17C371201E099CD593-R196-01","REQ-DB17C371201E099CD593-R216-01","REQ-DB17C371201E099CD593-R229-01"]
+test_ids: ["TEST-DB17C371201E099CD593-A2E94225D0","TEST-DB17C371201E099CD593-9FC8F8A341","TEST-DB17C371201E099CD593-FCECD3959D","TEST-DB17C371201E099CD593-R148-01","TEST-DB17C371201E099CD593-R148-02","TEST-DB17C371201E099CD593-R155-01","TEST-DB17C371201E099CD593-R158-01","TEST-DB17C371201E099CD593-R190-01","TEST-DB17C371201E099CD593-R196-01","TEST-DB17C371201E099CD593-R216-01","TEST-DB17C371201E099CD593-R229-01"]
 referenced_requirement_ids: ["F08","F43","F68"]
 prior_document_sha256: "59ffe12796adf38b69dbaae782b9e37762342abcb11829c4a03fa5c5037f2175"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f95f063c8d9d07fb58f67fd176cc9f29fb66cdcf41eaf6370370ff50671a2aba"
-paired_requirement_tests: [{"requirement":"REQ-DB17C371201E099CD593-R148-01","test":"TEST-DB17C371201E099CD593-R148-01","status":"NotRun"},{"requirement":"REQ-DB17C371201E099CD593-R148-02","test":"TEST-DB17C371201E099CD593-R148-02","status":"NotRun"},{"requirement":"REQ-DB17C371201E099CD593-R155-01","test":"TEST-DB17C371201E099CD593-R155-01","status":"NotRun"},{"requirement":"REQ-DB17C371201E099CD593-R158-01","test":"TEST-DB17C371201E099CD593-R158-01","status":"NotRun"},{"requirement":"REQ-DB17C371201E099CD593-R190-01","test":"TEST-DB17C371201E099CD593-R190-01","status":"NotRun"},{"requirement":"REQ-DB17C371201E099CD593-R196-01","test":"TEST-DB17C371201E099CD593-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DB17C371201E099CD593-R148-01","test":"TEST-DB17C371201E099CD593-R148-01","status":"NotRun"},{"requirement":"REQ-DB17C371201E099CD593-R148-02","test":"TEST-DB17C371201E099CD593-R148-02","status":"NotRun"},{"requirement":"REQ-DB17C371201E099CD593-R155-01","test":"TEST-DB17C371201E099CD593-R155-01","status":"NotRun"},{"requirement":"REQ-DB17C371201E099CD593-R158-01","test":"TEST-DB17C371201E099CD593-R158-01","status":"NotRun"},{"requirement":"REQ-DB17C371201E099CD593-R190-01","test":"TEST-DB17C371201E099CD593-R190-01","status":"NotRun"},{"requirement":"REQ-DB17C371201E099CD593-R196-01","test":"TEST-DB17C371201E099CD593-R196-01","status":"NotRun"},{"requirement":"REQ-DB17C371201E099CD593-R216-01","test":"TEST-DB17C371201E099CD593-R216-01","status":"NotRun"},{"requirement":"REQ-DB17C371201E099CD593-R229-01","test":"TEST-DB17C371201E099CD593-R229-01","status":"NotRun"}]
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun."}
 ---
 
@@ -280,3 +280,19 @@ Controlling design references: [types.md](../../../docs/implementation/crates/ty
 **Remaining gate:** Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 216 — Transitively exact scalar result custody
+
+**REQ-DB17C371201E099CD593-R216-01.** `Value::matches_attempt` MUST dispatch to every nested owner scalar comparison: Numeric checks both decimal/rational children, integer checks magnitude, Text/Bytes check exact retained buffer even empty. Null/Boolean carry no backing and are neutral for nested comparison only. No row/result envelope inherits an authority from neutral scalar values; Transaction/Core must independently verify exact outer row and result lineage and current release gate. Existing Value::release_checked delegates explicit disposal to owning scalar; no raw extraction, serialization, policy or owner transfer is added.
+
+**TEST-DB17C371201E099CD593-R216-01.** Actual standalone fixture `nested_value_lineage_distinguishes_zero_empty_mixed_and_foreign` covers all variants, canonical mixed-rational/foreign and empty-backing controls, destination charged copies, no accounting change during comparisons and exact full held settlement. Scope is scalar backing verification, not an actual provider scan or final result transfer.
+
+The specific scoped local checks do not assert overall production qualification or mutate existing profile activation; broad runtime evidence remains NotRun.
+
+
+## Rev229 — atomic private typed batch and original custody
+
+**REQ-DB17C371201E099CD593-R229-01.** Preserve all exact retained scalar backing reservations after uncertain custody through original nested Numeric and scalar owners. Null/Boolean have no retained backing. No cloning, release refund, or authorization.
+
+**TEST-DB17C371201E099CD593-R229-01 (NotRun in design; verifies REQ-DB17C371201E099CD593-R229-01).** Standalone actual five retained scalar families fixture verifies positive retained charge pre-fence and refusal of subsequent release/admission/snapshot. No production terminal proof. Actual scoped local evidence separately registered.

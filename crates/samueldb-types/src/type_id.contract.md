@@ -3,8 +3,8 @@ document_id: "SDB-DOC-75472DECA0F1CCC00967"
 title: "Rust contract: crates/samueldb-types/src/type_id.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 161
+revision: 5
+package_revision: 227
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/type_id.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-75472DECA0F1CCC00967-813FFB0E44","REQ-75472DECA0F1CCC00967-6D2BA34116","REQ-75472DECA0F1CCC00967-R148-01","REQ-75472DECA0F1CCC00967-R148-02","REQ-75472DECA0F1CCC00967-R161-01"]
-test_ids: ["TEST-75472DECA0F1CCC00967-A2E94225D0","TEST-75472DECA0F1CCC00967-9FC8F8A341","TEST-75472DECA0F1CCC00967-FCECD3959D","TEST-75472DECA0F1CCC00967-R148-01","TEST-75472DECA0F1CCC00967-R148-02","TEST-75472DECA0F1CCC00967-R161-01"]
+requirement_ids: ["REQ-75472DECA0F1CCC00967-813FFB0E44","REQ-75472DECA0F1CCC00967-6D2BA34116","REQ-75472DECA0F1CCC00967-R148-01","REQ-75472DECA0F1CCC00967-R148-02","REQ-75472DECA0F1CCC00967-R161-01","REQ-75472DECA0F1CCC00967-R227-01"]
+test_ids: ["TEST-75472DECA0F1CCC00967-A2E94225D0","TEST-75472DECA0F1CCC00967-9FC8F8A341","TEST-75472DECA0F1CCC00967-FCECD3959D","TEST-75472DECA0F1CCC00967-R148-01","TEST-75472DECA0F1CCC00967-R148-02","TEST-75472DECA0F1CCC00967-R161-01","TEST-75472DECA0F1CCC00967-R227-01"]
 referenced_requirement_ids: ["F08","F43","F68","P099"]
 prior_document_sha256: "3a894fcbc01be7b4b90cea635cfbc23a5f5e8f0d4316909949b12d90ceaa89b0"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R161 D1C-ID1 scoped module reconciliation; D4 design dispositi
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "783d338fca1bd2d6704dedef4576ef6df0d33e75563f616a5a288935bbf94bb1"
-paired_requirement_tests: [{"requirement":"REQ-75472DECA0F1CCC00967-R148-01","test":"TEST-75472DECA0F1CCC00967-R148-01","status":"NotRun"},{"requirement":"REQ-75472DECA0F1CCC00967-R148-02","test":"TEST-75472DECA0F1CCC00967-R148-02","status":"NotRun"},{"requirement":"REQ-75472DECA0F1CCC00967-R161-01","test":"TEST-75472DECA0F1CCC00967-R161-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-75472DECA0F1CCC00967-R148-01","test":"TEST-75472DECA0F1CCC00967-R148-01","status":"NotRun"},{"requirement":"REQ-75472DECA0F1CCC00967-R148-02","test":"TEST-75472DECA0F1CCC00967-R148-02","status":"NotRun"},{"requirement":"REQ-75472DECA0F1CCC00967-R161-01","test":"TEST-75472DECA0F1CCC00967-R161-01","status":"NotRun"},{"requirement":"REQ-75472DECA0F1CCC00967-R227-01","test":"TEST-75472DECA0F1CCC00967-R227-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-types/src/type_id.rs
@@ -236,3 +236,10 @@ Controlling design references: [65-wal-payload-and-chain-encoding.md](../../../d
 **TEST-75472DECA0F1CCC00967-R161-01 (NotRun; verifies REQ-75472DECA0F1CCC00967-R161-01).** NotRun: Register logical object ending 02 and separately use profile-local type identifier 02. Present allocation record to type lookup; no descriptor/charge emitted and existing registry unchanged.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Rev227 — exact borrowed durable descriptor and typed record verification
+
+**REQ-75472DECA0F1CCC00967-R227-01.** Reuse existing private six-code inverse dictionary through narrow d1c-id1 decode_d1c_code(u8) for neutral verification. Returned DeclaredType is inert; only exact independently live owner descriptor/operation can establish permission. This adds neither datatype nor new alias or authority.
+
+**TEST-75472DECA0F1CCC00967-R227-01 (NotRun in design; verifies REQ-75472DECA0F1CCC00967-R227-01).** Exercise the same six known codes and key-role mapping, reject 0,7 and invalid; prior G1V and selected D1C compile and tests. Actual scoped local evidence in separate register. No production qualification.

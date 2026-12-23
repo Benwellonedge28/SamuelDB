@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3A2585F96DD742715B58"
 title: "Rust contract: crates/samueldb-wal/src/sequence.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 160
+revision: 5
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-wal/src/sequence.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/wal.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3A2585F96DD742715B58-813FFB0E44","REQ-3A2585F96DD742715B58-6D2BA34116","REQ-3A2585F96DD742715B58-R151-01","REQ-3A2585F96DD742715B58-R151-02","REQ-3A2585F96DD742715B58-R159-01","REQ-3A2585F96DD742715B58-R160-01"]
-test_ids: ["TEST-3A2585F96DD742715B58-A2E94225D0","TEST-3A2585F96DD742715B58-8B424E012D","TEST-3A2585F96DD742715B58-FCECD3959D","TEST-3A2585F96DD742715B58-R151-01","TEST-3A2585F96DD742715B58-R151-02","TEST-3A2585F96DD742715B58-R159-01","TEST-3A2585F96DD742715B58-R160-01"]
+requirement_ids: ["REQ-3A2585F96DD742715B58-813FFB0E44","REQ-3A2585F96DD742715B58-6D2BA34116","REQ-3A2585F96DD742715B58-R151-01","REQ-3A2585F96DD742715B58-R151-02","REQ-3A2585F96DD742715B58-R159-01","REQ-3A2585F96DD742715B58-R160-01","REQ-3A2585F96DD742715B58-R224-01"]
+test_ids: ["TEST-3A2585F96DD742715B58-A2E94225D0","TEST-3A2585F96DD742715B58-8B424E012D","TEST-3A2585F96DD742715B58-FCECD3959D","TEST-3A2585F96DD742715B58-R151-01","TEST-3A2585F96DD742715B58-R151-02","TEST-3A2585F96DD742715B58-R159-01","TEST-3A2585F96DD742715B58-R160-01","TEST-3A2585F96DD742715B58-R224-01"]
 referenced_requirement_ids: ["F09","F11","P099"]
 prior_document_sha256: "91fae5158456888ea482bbaf1b3c165f5dccc9ba87750aa23c11569e0fdb89d0"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 externa
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "b4f942cbeddd3d051d4aad064ee3f554ecba2407ecb64e54d3b9385efc9a149c"
-paired_requirement_tests: [{"requirement":"REQ-3A2585F96DD742715B58-R151-01","test":"TEST-3A2585F96DD742715B58-R151-01","status":"NotRun"},{"requirement":"REQ-3A2585F96DD742715B58-R151-02","test":"TEST-3A2585F96DD742715B58-R151-02","status":"NotRun"},{"requirement":"REQ-3A2585F96DD742715B58-R159-01","test":"TEST-3A2585F96DD742715B58-R159-01","status":"NotRun"},{"requirement":"REQ-3A2585F96DD742715B58-R160-01","test":"TEST-3A2585F96DD742715B58-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3A2585F96DD742715B58-R151-01","test":"TEST-3A2585F96DD742715B58-R151-01","status":"NotRun"},{"requirement":"REQ-3A2585F96DD742715B58-R151-02","test":"TEST-3A2585F96DD742715B58-R151-02","status":"NotRun"},{"requirement":"REQ-3A2585F96DD742715B58-R159-01","test":"TEST-3A2585F96DD742715B58-R159-01","status":"NotRun"},{"requirement":"REQ-3A2585F96DD742715B58-R160-01","test":"TEST-3A2585F96DD742715B58-R160-01","status":"NotRun"},{"requirement":"REQ-3A2585F96DD742715B58-R224-01","test":"TEST-3A2585F96DD742715B58-R224-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-wal/src/sequence.rs
@@ -232,3 +232,10 @@ Controlling design references: [56-terminal-outcome-and-wal-decision-format.md](
 **TEST-3A2585F96DD742715B58-R160-01 (NotRun; verifies REQ-3A2585F96DD742715B58-R160-01).** NotRun: In one fixture reserve2 then abort with qualified barrier; ordinal grows twice, commit frontier unchanged, qualified next create privately proposes3. Torn case authorizes neither next ordinal nor next issued object.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 224 — D1C-ID1 scoped WAL implementation
+
+**REQ-3A2585F96DD742715B58-R224-01.** Physical WAL locator ordinal and object file identity are separate u64 coordinates; checked successor never wraps. Candidate allocation high-water uses opaque BE u128 and checked successor independently of commit frontier. No receipt, allocator authority or physical ID conversion.
+
+**TEST-3A2585F96DD742715B58-R224-01 (verifies REQ-3A2585F96DD742715B58-R224-01).** High-water at max refuses; segment ordinal monotonic and terminal positions separately tested. Final exact local evidence is separate; full runtime, provider crash/restart qualification and stable public format approval remain NotRun.

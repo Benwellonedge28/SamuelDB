@@ -1,0 +1,101 @@
+[package]
+name = "samueldb-example-embedded"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+
+[[bin]]
+name = "embedded"
+path = "src/main.rs"
+required-features = ["g1-v"]
+
+[features]
+default = []
+g1-v = ["dep:samueldb-core", "samueldb-core/g1-v", "dep:samueldb-registry", "samueldb-registry/g1-v", "dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-error", "samueldb-error/g1-v", "dep:samueldb-transaction", "samueldb-transaction/g1-v", "dep:samueldb-storage-memory", "samueldb-storage-memory/g1-v", "dep:samueldb-types", "samueldb-types/g1-v", "dep:samueldb-numeric", "samueldb-numeric/g1-v", "dep:samueldb-model", "samueldb-model/g1-v", "dep:samueldb-schema", "samueldb-schema/g1-v", "dep:samueldb-security", "samueldb-security/g1-v", "dep:samueldb-platform", "samueldb-platform/g1-v", "dep:samueldb-storage-api", "samueldb-storage-api/g1-v"]
+
+q0-reference = ["g1-v", "samueldb-core/q0-read-extension", "samueldb-transaction/q0-read-extension", "dep:samueldb-query", "samueldb-query/q0-reference"]
+sql0-q0 = ["q0-reference", "samueldb-query/sql0-q0"]
+sdl0-q0 = ["q0-reference", "samueldb-query/sdl0-q0", "dep:samueldb-sdl", "samueldb-sdl/sdl0-q0", "sdl-conformance-fixture"]
+sdl-conformance-fixture = []
+sdl-k1-local = ["q0-reference", "samueldb-core/k1-read-extension", "samueldb-transaction/k1-read-extension", "samueldb-query/sdl-k1-local", "dep:samueldb-sdl", "samueldb-sdl/sdl-k1-local", "sdl-conformance-fixture"]
+agg0-global = ["q0-reference", "samueldb-query/agg0-global"]
+agg0-grouped = ["q0-reference", "samueldb-query/agg0-grouped"]
+q0-order1 = ["q0-reference", "samueldb-query/q0-order1"]
+sqlj1-local = ["q0-reference", "samueldb-query/sqlj1-local", "samueldb-transaction/join-read-extension"]
+
+[dependencies]
+samueldb-core = { path = "../../crates/samueldb-core", default-features = false, optional = true }
+samueldb-registry = { path = "../../crates/samueldb-registry", default-features = false, optional = true }
+samueldb-resource = { path = "../../crates/samueldb-resource", default-features = false, optional = true }
+samueldb-error = { path = "../../crates/samueldb-error", default-features = false, optional = true }
+samueldb-transaction = { path = "../../crates/samueldb-transaction", default-features = false, optional = true }
+samueldb-storage-memory = { path = "../../crates/samueldb-storage-memory", default-features = false, optional = true }
+samueldb-types = { path = "../../crates/samueldb-types", default-features = false, optional = true }
+samueldb-numeric = { path = "../../crates/samueldb-numeric", default-features = false, optional = true }
+samueldb-model = { path = "../../crates/samueldb-model", default-features = false, optional = true }
+samueldb-schema = { path = "../../crates/samueldb-schema", default-features = false, optional = true }
+samueldb-security = { path = "../../crates/samueldb-security", default-features = false, optional = true }
+samueldb-platform = { path = "../../crates/samueldb-platform", default-features = false, optional = true }
+samueldb-storage-api = { path = "../../crates/samueldb-storage-api", default-features = false, optional = true }
+
+samueldb-query = { path = "../../crates/samueldb-query", default-features = false, optional = true }
+
+samueldb-sdl = { path = "../../crates/languages/samueldb-sdl", default-features = false, optional = true }
+
+[dev-dependencies]
+samueldb-testkit = { path = "../../crates/samueldb-testkit", default-features = false, features = ["g1-v"] }
+samueldb-encoding = { path = "../../crates/samueldb-encoding", default-features = false, features = ["g1-v"] }
+
+[[test]]
+name = "numeric_roundtrip"
+path = "../../tests/integration/numeric_roundtrip.rs"
+required-features = ["g1-v"]
+
+[[test]]
+name = "database_lifecycle"
+path = "../../tests/integration/database_lifecycle.rs"
+required-features = ["g1-v"]
+
+[[test]]
+name = "isolation"
+path = "../../tests/integration/isolation.rs"
+required-features = ["g1-v"]
+
+[[test]]
+name = "transaction_atomicity"
+path = "../../tests/integration/transaction_atomicity.rs"
+required-features = ["g1-v"]
+
+[[test]]
+name = "resource_isolation"
+path = "../../tests/integration/resource_isolation.rs"
+required-features = ["g1-v"]
+
+[[test]]
+name = "security_isolation"
+path = "../../tests/integration/security_isolation.rs"
+required-features = ["q0-reference"]
+
+[[test]]
+name = "live_authorization"
+path = "../../tests/fault/live_authorization.rs"
+required-features = ["q0-reference"]
+
+[[test]]
+name = "sdl_conformance"
+path = "../../tests/integration/sdl_conformance.rs"
+required-features = ["sdl-conformance-fixture"]
+
+[[test]]
+name = "composition_profiles"
+path = "../../tests/integration/composition_profiles.rs"
+required-features = ["q0-order1"]
+
+[lints]
+workspace = true

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2649B6376DE87BEFBCC3"
 title: "Rust contract: crates/samueldb-wal/src/record.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-wal/src/record.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/wal.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2649B6376DE87BEFBCC3-813FFB0E44","REQ-2649B6376DE87BEFBCC3-6D2BA34116","REQ-2649B6376DE87BEFBCC3-R151-01","REQ-2649B6376DE87BEFBCC3-R151-02","REQ-2649B6376DE87BEFBCC3-R159-01","REQ-2649B6376DE87BEFBCC3-R160-01","REQ-2649B6376DE87BEFBCC3-R163-01","REQ-2649B6376DE87BEFBCC3-R197-01"]
-test_ids: ["TEST-2649B6376DE87BEFBCC3-A2E94225D0","TEST-2649B6376DE87BEFBCC3-045C4D0ACB","TEST-2649B6376DE87BEFBCC3-FCECD3959D","TEST-2649B6376DE87BEFBCC3-R151-01","TEST-2649B6376DE87BEFBCC3-R151-02","TEST-2649B6376DE87BEFBCC3-R159-01","TEST-2649B6376DE87BEFBCC3-R160-01","TEST-2649B6376DE87BEFBCC3-R163-01","TEST-2649B6376DE87BEFBCC3-R197-01"]
+requirement_ids: ["REQ-2649B6376DE87BEFBCC3-813FFB0E44","REQ-2649B6376DE87BEFBCC3-6D2BA34116","REQ-2649B6376DE87BEFBCC3-R151-01","REQ-2649B6376DE87BEFBCC3-R151-02","REQ-2649B6376DE87BEFBCC3-R159-01","REQ-2649B6376DE87BEFBCC3-R160-01","REQ-2649B6376DE87BEFBCC3-R163-01","REQ-2649B6376DE87BEFBCC3-R197-01","REQ-2649B6376DE87BEFBCC3-R224-01"]
+test_ids: ["TEST-2649B6376DE87BEFBCC3-A2E94225D0","TEST-2649B6376DE87BEFBCC3-045C4D0ACB","TEST-2649B6376DE87BEFBCC3-FCECD3959D","TEST-2649B6376DE87BEFBCC3-R151-01","TEST-2649B6376DE87BEFBCC3-R151-02","TEST-2649B6376DE87BEFBCC3-R159-01","TEST-2649B6376DE87BEFBCC3-R160-01","TEST-2649B6376DE87BEFBCC3-R163-01","TEST-2649B6376DE87BEFBCC3-R197-01","TEST-2649B6376DE87BEFBCC3-R224-01"]
 referenced_requirement_ids: ["F09","F11","P099"]
 prior_document_sha256: "1b560e8cc5b6e3770805df5c92b44359efb85107725ffd1ee36b588cd35cc318"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "fe9901c04b8a239beacf4b06253073d191c4b7bdd3d53b05877d29cde864e8bd"
-paired_requirement_tests: [{"requirement":"REQ-2649B6376DE87BEFBCC3-R151-01","test":"TEST-2649B6376DE87BEFBCC3-R151-01","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R151-02","test":"TEST-2649B6376DE87BEFBCC3-R151-02","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R159-01","test":"TEST-2649B6376DE87BEFBCC3-R159-01","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R160-01","test":"TEST-2649B6376DE87BEFBCC3-R160-01","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R163-01","test":"TEST-2649B6376DE87BEFBCC3-R163-01","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R197-01","test":"TEST-2649B6376DE87BEFBCC3-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2649B6376DE87BEFBCC3-R151-01","test":"TEST-2649B6376DE87BEFBCC3-R151-01","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R151-02","test":"TEST-2649B6376DE87BEFBCC3-R151-02","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R159-01","test":"TEST-2649B6376DE87BEFBCC3-R159-01","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R160-01","test":"TEST-2649B6376DE87BEFBCC3-R160-01","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R163-01","test":"TEST-2649B6376DE87BEFBCC3-R163-01","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R197-01","test":"TEST-2649B6376DE87BEFBCC3-R197-01","status":"NotRun"},{"requirement":"REQ-2649B6376DE87BEFBCC3-R224-01","test":"TEST-2649B6376DE87BEFBCC3-R224-01","status":"NotRun"}]
 r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"F1 unsealed-versus-sealed history recovery classification and actual crash/replay/provider proof remain independently held; no WAL replay implementation implied."}
 ---
 
@@ -274,3 +274,15 @@ Controlling design references: [wal.md](../../../docs/implementation/crates/wal.
 **Remaining gate:** F1 unsealed-versus-sealed history recovery classification and actual crash/replay/provider proof remain independently held; no WAL replay implementation implied..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 224 — D1C-ID1 scoped WAL implementation
+
+**REQ-2649B6376DE87BEFBCC3-R224-01.** Parse exact F1 via Encoding owner. Standalone mode3 0x0016 body StoreID, TxID, BE ObjectID, retry epoch1, CV1 OperationKey d1c.create and exact original D32, no trailing. Independently owner-validated structural TxBegin, Mutation (including known ChunkRef structural count/sum, no actual chunks), Intent, Commit inclusive range/count, End, TxAbort reason/optional fields. CV1 Text/Bytes atom envelope is borrowed from Encoding, not a second decoder; typed mutation meaning remains Model/Transaction owner. Checked monotone cursor and fixed checked lengths, source extent and work charged. Exact R198 private fuzz role only cfg(test), no independent target.
+
+**TEST-2649B6376DE87BEFBCC3-R224-01 (verifies REQ-2649B6376DE87BEFBCC3-R224-01).** Doc67 independent ID1-F exact record plus exact every-byte truncation, retained CRC corruption, extra octet and insufficient budget. Final exact local evidence is separate; full runtime, provider crash/restart qualification and stable public format approval remain NotRun.
+
+
+## Rev225 exact record Bytes atom projection
+
+`decode_bytes_atom` invokes the existing Encoding-owned exact canonical Bytes envelope verifier with cancellation and caller grant, preserving the original borrowed payload. WAL does not infer a logical target ID, schema, authorization, or catalogue applicability from that payload; Transaction/Catalog independently compare it with the qualified identity. No duplicated CV1 grammar or dependency admission.

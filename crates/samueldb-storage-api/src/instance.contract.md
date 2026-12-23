@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A62829745A06017DCCD1"
 title: "Rust contract: crates/samueldb-storage-api/src/instance.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 163
+revision: 8
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-api/src/instance.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A62829745A06017DCCD1-813FFB0E44","REQ-A62829745A06017DCCD1-6D2BA34116","REQ-A62829745A06017DCCD1-R150-01","REQ-A62829745A06017DCCD1-R150-02","REQ-A62829745A06017DCCD1-R159-01","REQ-A62829745A06017DCCD1-R160-01","REQ-A62829745A06017DCCD1-R162-01","REQ-A62829745A06017DCCD1-R163-01"]
-test_ids: ["TEST-A62829745A06017DCCD1-A2E94225D0","TEST-A62829745A06017DCCD1-FEAEA5B23F","TEST-A62829745A06017DCCD1-765BC025D7","TEST-A62829745A06017DCCD1-R150-01","TEST-A62829745A06017DCCD1-R150-02","TEST-A62829745A06017DCCD1-R159-01","TEST-A62829745A06017DCCD1-R160-01","TEST-A62829745A06017DCCD1-R162-01","TEST-A62829745A06017DCCD1-R163-01"]
+requirement_ids: ["REQ-A62829745A06017DCCD1-813FFB0E44","REQ-A62829745A06017DCCD1-6D2BA34116","REQ-A62829745A06017DCCD1-R150-01","REQ-A62829745A06017DCCD1-R150-02","REQ-A62829745A06017DCCD1-R159-01","REQ-A62829745A06017DCCD1-R160-01","REQ-A62829745A06017DCCD1-R162-01","REQ-A62829745A06017DCCD1-R163-01","REQ-A62829745A06017DCCD1-R223-01","REQ-A62829745A06017DCCD1-R224-01"]
+test_ids: ["TEST-A62829745A06017DCCD1-A2E94225D0","TEST-A62829745A06017DCCD1-FEAEA5B23F","TEST-A62829745A06017DCCD1-765BC025D7","TEST-A62829745A06017DCCD1-R150-01","TEST-A62829745A06017DCCD1-R150-02","TEST-A62829745A06017DCCD1-R159-01","TEST-A62829745A06017DCCD1-R160-01","TEST-A62829745A06017DCCD1-R162-01","TEST-A62829745A06017DCCD1-R163-01","TEST-A62829745A06017DCCD1-R223-01","TEST-A62829745A06017DCCD1-R224-01"]
 referenced_requirement_ids: ["F03","F09","F49","F79"]
 prior_document_sha256: "92356d05ed0a1b2b04b32d9e7831dac978e70f1061ae1fa4cc38e43a1d19fb62"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "714dcab2e8df1fdac808efb7b0179d199617f1030e13ead7b3c974eda0468013"
-paired_requirement_tests: [{"requirement":"REQ-A62829745A06017DCCD1-R150-01","test":"TEST-A62829745A06017DCCD1-R150-01","status":"NotRun"},{"requirement":"REQ-A62829745A06017DCCD1-R150-02","test":"TEST-A62829745A06017DCCD1-R150-02","status":"NotRun"},{"requirement":"REQ-A62829745A06017DCCD1-R159-01","test":"TEST-A62829745A06017DCCD1-R159-01","status":"NotRun"},{"requirement":"REQ-A62829745A06017DCCD1-R160-01","test":"TEST-A62829745A06017DCCD1-R160-01","status":"NotRun"},{"requirement":"REQ-A62829745A06017DCCD1-R162-01","test":"TEST-A62829745A06017DCCD1-R162-01","status":"NotRun"},{"requirement":"REQ-A62829745A06017DCCD1-R163-01","test":"TEST-A62829745A06017DCCD1-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A62829745A06017DCCD1-R150-01","test":"TEST-A62829745A06017DCCD1-R150-01","status":"NotRun"},{"requirement":"REQ-A62829745A06017DCCD1-R150-02","test":"TEST-A62829745A06017DCCD1-R150-02","status":"NotRun"},{"requirement":"REQ-A62829745A06017DCCD1-R159-01","test":"TEST-A62829745A06017DCCD1-R159-01","status":"NotRun"},{"requirement":"REQ-A62829745A06017DCCD1-R160-01","test":"TEST-A62829745A06017DCCD1-R160-01","status":"NotRun"},{"requirement":"REQ-A62829745A06017DCCD1-R162-01","test":"TEST-A62829745A06017DCCD1-R162-01","status":"NotRun"},{"requirement":"REQ-A62829745A06017DCCD1-R163-01","test":"TEST-A62829745A06017DCCD1-R163-01","status":"NotRun"},{"requirement":"REQ-A62829745A06017DCCD1-R223-01","test":"TEST-A62829745A06017DCCD1-R223-01","status":"NotRun"},{"requirement":"REQ-A62829745A06017DCCD1-R224-01","test":"TEST-A62829745A06017DCCD1-R224-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-api/src/instance.rs
@@ -252,3 +252,19 @@ Controlling design references: [engine.contract.md](engine.contract.md) · [tran
 **TEST-A62829745A06017DCCD1-R163-01 (NotRun; verifies REQ-A62829745A06017DCCD1-R163-01).** Proposed NotRun: two synthetic readiness observations share StoreID and structural hash but refer to different fenced runtime instances; no adoption of the substituted instance.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Rev223 — exact D1C physical interface prerequisite
+
+**REQ-A62829745A06017DCCD1-R223-01.** PhysicalBinding compares exact original live Core attempt/store/incarnation/provider/generation, same grant and original operation, distinct physical object ID and checked extent and ordered sequence. This is inert correspondence; actual provider validates its current physical fence and namespace before raw calls.
+
+**TEST-A62829745A06017DCCD1-R223-01 (NotRun in documentary design; verifies REQ-A62829745A06017DCCD1-R223-01).** Actual registered synthetic Core Reserve fixture binds a known original and exact extent; mismatched length/physical provider-fence loss cannot dispatch valid work.
+
+Actual selected local evidence in separate register. No operational StorageNative provider, actual durable transaction or power-loss qualification is asserted.
+
+
+## Rev224 — shared durable owner handoff
+
+**REQ-A62829745A06017DCCD1-R224-01.** PhysicalBinding admits original live Reserve/Write or complete Commit-phase attempt only (never Stage or Read) with original operation, same grant, checked extent and exact scope. Actual native provider rechecks independent current physical binding and fence.
+
+**TEST-A62829745A06017DCCD1-R224-01 (NotRun in design; verifies REQ-A62829745A06017DCCD1-R224-01).** Test actual consuming D1C lifecycle and old one-call profiles; stage cannot reach durable submission, original commit scope retained. Actual independent local verification in separate register. No production storage qualification.

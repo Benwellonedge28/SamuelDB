@@ -3,10 +3,10 @@ document_id: "SDB-DOC-A4FC8FC23346E5301D13"
 title: "Rust contract: crates/samueldb-query/src/statement.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 12
-package_revision: 194
+revision: 19
+package_revision: 221
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-query/src/statement.rs"
 contract_level: 4
 design_path: "crates/samueldb-query/src/statement.contract.md"
@@ -15,19 +15,22 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A4FC8FC23346E5301D13-C6867AC191","REQ-A4FC8FC23346E5301D13-7DB322AFFE","REQ-A4FC8FC23346E5301D13-R153-01","REQ-A4FC8FC23346E5301D13-R153-02","REQ-A4FC8FC23346E5301D13-R164-01","REQ-A4FC8FC23346E5301D13-R168-01","REQ-A4FC8FC23346E5301D13-R169-01","REQ-A4FC8FC23346E5301D13-R170-01","REQ-A4FC8FC23346E5301D13-R171-01","REQ-A4FC8FC23346E5301D13-R172-01","REQ-A4FC8FC23346E5301D13-R189-01","REQ-A4FC8FC23346E5301D13-R192-01","REQ-A4FC8FC23346E5301D13-R194-01"]
-test_ids: ["TEST-A4FC8FC23346E5301D13-1190F25CA0","TEST-A4FC8FC23346E5301D13-E6702D6CA5","TEST-A4FC8FC23346E5301D13-362E510359","TEST-A4FC8FC23346E5301D13-R153-01","TEST-A4FC8FC23346E5301D13-R153-02","TEST-A4FC8FC23346E5301D13-R164-01","TEST-A4FC8FC23346E5301D13-R168-01","TEST-A4FC8FC23346E5301D13-R169-01","TEST-A4FC8FC23346E5301D13-R170-01","TEST-A4FC8FC23346E5301D13-R171-01","TEST-A4FC8FC23346E5301D13-R172-01","TEST-A4FC8FC23346E5301D13-R189-01","TEST-A4FC8FC23346E5301D13-R192-01","TEST-A4FC8FC23346E5301D13-R194-01"]
+requirement_ids: ["REQ-A4FC8FC23346E5301D13-C6867AC191","REQ-A4FC8FC23346E5301D13-7DB322AFFE","REQ-A4FC8FC23346E5301D13-R153-01","REQ-A4FC8FC23346E5301D13-R153-02","REQ-A4FC8FC23346E5301D13-R164-01","REQ-A4FC8FC23346E5301D13-R168-01","REQ-A4FC8FC23346E5301D13-R169-01","REQ-A4FC8FC23346E5301D13-R170-01","REQ-A4FC8FC23346E5301D13-R171-01","REQ-A4FC8FC23346E5301D13-R172-01","REQ-A4FC8FC23346E5301D13-R189-01","REQ-A4FC8FC23346E5301D13-R192-01","REQ-A4FC8FC23346E5301D13-R194-01","REQ-A4FC8FC23346E5301D13-R215-01","REQ-A4FC8FC23346E5301D13-R216-01","REQ-A4FC8FC23346E5301D13-R218-01","REQ-A4FC8FC23346E5301D13-R219-01","REQ-A4FC8FC23346E5301D13-R219-AGG-01","REQ-A4FC8FC23346E5301D13-R220-01","REQ-A4FC8FC23346E5301D13-R220-02","REQ-A4FC8FC23346E5301D13-R221-JOIN-01","REQ-A4FC8FC23346E5301D13-R221-01"]
+test_ids: ["TEST-A4FC8FC23346E5301D13-1190F25CA0","TEST-A4FC8FC23346E5301D13-E6702D6CA5","TEST-A4FC8FC23346E5301D13-362E510359","TEST-A4FC8FC23346E5301D13-R153-01","TEST-A4FC8FC23346E5301D13-R153-02","TEST-A4FC8FC23346E5301D13-R164-01","TEST-A4FC8FC23346E5301D13-R168-01","TEST-A4FC8FC23346E5301D13-R169-01","TEST-A4FC8FC23346E5301D13-R170-01","TEST-A4FC8FC23346E5301D13-R171-01","TEST-A4FC8FC23346E5301D13-R172-01","TEST-A4FC8FC23346E5301D13-R189-01","TEST-A4FC8FC23346E5301D13-R192-01","TEST-A4FC8FC23346E5301D13-R194-01","TEST-A4FC8FC23346E5301D13-R215-01","TEST-A4FC8FC23346E5301D13-R216-01","TEST-A4FC8FC23346E5301D13-R218-01","TEST-A4FC8FC23346E5301D13-R219-01","TEST-A4FC8FC23346E5301D13-R219-AGG-01","TEST-A4FC8FC23346E5301D13-R220-01","TEST-A4FC8FC23346E5301D13-R220-02","TEST-A4FC8FC23346E5301D13-R221-JOIN-01","TEST-A4FC8FC23346E5301D13-R221-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66","P055","P056","P099"]
-prior_document_sha256: "3fd994a71f1676f43fd3f15be31553f93242c865748d392096cf19c7e7f205c3"
+prior_document_sha256: "130e597c9e5796aa4bdc9ab8b353269fb53621e94dca9b7bb31cc5417e4e6075"
 source_revision: "Rev145"
 coverage_status: "R194 bounded design closure candidate; approval and runtime separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "0e8ba3a5deb9497fd8ef20dff1b2a01f736e238af2bc02fd3bdb97ec392478f4"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-A4FC8FC23346E5301D13-C6867AC191","REQ-A4FC8FC23346E5301D13-7DB322AFFE"],"dependency":["TEST-A4FC8FC23346E5301D13-362E510359"],"verification":["TEST-A4FC8FC23346E5301D13-362E510359"]}}
-paired_requirement_tests: [{"requirement":"REQ-A4FC8FC23346E5301D13-R153-01","test":"TEST-A4FC8FC23346E5301D13-R153-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R153-02","test":"TEST-A4FC8FC23346E5301D13-R153-02","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R164-01","test":"TEST-A4FC8FC23346E5301D13-R164-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R168-01","test":"TEST-A4FC8FC23346E5301D13-R168-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R169-01","test":"TEST-A4FC8FC23346E5301D13-R169-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R170-01","test":"TEST-A4FC8FC23346E5301D13-R170-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R171-01","test":"TEST-A4FC8FC23346E5301D13-R171-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R172-01","test":"TEST-A4FC8FC23346E5301D13-R172-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R189-01","test":"TEST-A4FC8FC23346E5301D13-R189-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R192-01","test":"TEST-A4FC8FC23346E5301D13-R192-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R194-01","test":"TEST-A4FC8FC23346E5301D13-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A4FC8FC23346E5301D13-R153-01","test":"TEST-A4FC8FC23346E5301D13-R153-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R153-02","test":"TEST-A4FC8FC23346E5301D13-R153-02","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R164-01","test":"TEST-A4FC8FC23346E5301D13-R164-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R168-01","test":"TEST-A4FC8FC23346E5301D13-R168-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R169-01","test":"TEST-A4FC8FC23346E5301D13-R169-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R170-01","test":"TEST-A4FC8FC23346E5301D13-R170-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R171-01","test":"TEST-A4FC8FC23346E5301D13-R171-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R172-01","test":"TEST-A4FC8FC23346E5301D13-R172-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R189-01","test":"TEST-A4FC8FC23346E5301D13-R189-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R192-01","test":"TEST-A4FC8FC23346E5301D13-R192-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R194-01","test":"TEST-A4FC8FC23346E5301D13-R194-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R215-01","test":"TEST-A4FC8FC23346E5301D13-R215-01","status":"Pass"},{"requirement":"REQ-A4FC8FC23346E5301D13-R216-01","test":"TEST-A4FC8FC23346E5301D13-R216-01","status":"Pass"},{"requirement":"REQ-A4FC8FC23346E5301D13-R218-01","test":"TEST-A4FC8FC23346E5301D13-R218-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R219-01","test":"TEST-A4FC8FC23346E5301D13-R219-01","status":"Pass"},{"requirement":"REQ-A4FC8FC23346E5301D13-R219-AGG-01","test":"TEST-A4FC8FC23346E5301D13-R219-AGG-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R220-01","test":"TEST-A4FC8FC23346E5301D13-R220-01","status":"NotRun"},{"requirement":"REQ-A4FC8FC23346E5301D13-R220-02","test":"TEST-A4FC8FC23346E5301D13-R220-02","status":"Pass"},{"requirement":"REQ-A4FC8FC23346E5301D13-R221-JOIN-01","test":"TEST-A4FC8FC23346E5301D13-R221-JOIN-01","status":"Pass"},{"requirement":"REQ-A4FC8FC23346E5301D13-R221-01","test":"TEST-A4FC8FC23346E5301D13-R221-01","status":"NotRun"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r215_evidence: {"scope":"independent private Q0 structural source fixture; no active Query package","status":"Pass","live_Q0_runtime":"NotRun","broader_maturity":"unchanged"}
+r216_evidence: {"scope":"explicit local q0-reference selected source","status":"Pass","broader_maturity":"unchanged"}
+r218_prior_document_sha256: "1e92f904b6e4dc7997c84db85d3634ce4f729eb7cf5f6136f3b4d47a957302ab"
 ---
 
 # Rust contract: crates/samueldb-query/src/statement.rs
@@ -359,3 +362,91 @@ Controlling design references: [query.md](../../../docs/implementation/crates/qu
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## R215 — Independent private Q0 source candidate
+
+**REQ-A4FC8FC23346E5301D13-R215-01.** Construct only inert one-object explicit projection with optional typed frozen predicate. Reject empty, duplicate or zero projected IDs and impossible parameter clause without predicate. Collect every syntactic predicate field-use in stable first encounter order before any descriptor lookup; do not resolve names or establish permissions.
+
+**TEST-A4FC8FC23346E5301D13-R215-01 (Pass; verifies REQ-A4FC8FC23346E5301D13-R215-01).** Observed in the independent Rust test harness against the exact Rev214 owner libraries: original_layout_frozen_roles_reference_filter_then_projection; structural_projection_duplicate_unknown_and_unguarded_absence_refuse. A guarded never-evaluated role is still present once; requested output order is preserved and empty/duplicate projection, unknown or missing role cannot progress into a valid derived layout. Independent complete_pre_authorization_inventory_and_exact_parameter_ownership covers repeated references in lexical order [role3,role2,role4], zero identities and parameters with absent predicate.
+
+This is evidence for the stated local structural/evaluation helper only, not a live Q0 read, policy or attempt admission, complete result publication, runtime qualification, provider readiness, or a new build/profile selection. Existing document-level NotRun, historical requirements and outstanding gates remain unchanged. The private candidate source and its associated contract are colocated; the separate scratch test harness is not part of the repository source graph.
+
+
+## R216 — Owner-approved immutable local Q0 static binding
+
+**REQ-A4FC8FC23346E5301D13-R216-01.** Public Q0Statement accepts immutable one-object, nonempty explicit ordered projection and optional typed predicate only; it provides frozen structural intent, not a source token. The fixed executor asks the complete preauthorization field-use inventory before owner descriptor access; guard evaluation never suppresses requested role coverage.
+
+**TEST-A4FC8FC23346E5301D13-R216-01 (Pass; verifies REQ-A4FC8FC23346E5301D13-R216-01).** statement::tests::collects_all_roles_before_binding_guarded_or_repeated_references passed, including duplicate, zero and empty projection, missing predicate for parameters, exact encounter-order guarded roles. Live owner scope check independent.
+
+The exact static evaluator design was owner approved; document-level historical statuses and unsupported optional profiles remain unchanged. No release, hosted CI or global runtime qualification follows merely from selected local build.
+
+
+## Revision 218 — exact local SQL0-Q0 owner binding
+
+**REQ-A4FC8FC23346E5301D13-R218-01.** Under the default-off sql0-q0 selector, from_sql0 accepts an independent inert ObjectRef and expected stable relation ID plus complete eligible ParsedSql and borrowed typed parameters. It rejects excluded complete syntax before owner admission and retains no raw metadata or credential. The ID is checked again against the actual pinned descriptor, never authority. Typed Q0Statement::new and query_q0 remain unchanged.
+
+**TEST-A4FC8FC23346E5301D13-R218-01 (NotRun for full acceptance; scoped executed evidence recorded separately).** Existing selected host tests exercise explicit construction, valid and unsupported syntax, wrong stable ID, aliases and typed Q0 regression. Broader SQL/SDL/API qualification NotRun.
+
+No new package edges, Core gate, provider activation, runtime release, durable/wire format or general query compatibility is granted by this scoped safe-Rust candidate. Prior clauses and design maturity outside this exact profile remain unchanged.
+
+
+## Revision 219 — owner-approved untrusted neutral SDL0 ingress
+
+**REQ-A4FC8FC23346E5301D13-R219-01.** The explicit from_sdl0_neutral constructor MUST retain the original borrowed selected relation, expected stable identity, neutral source and separate named typed argument borrow. Reject nonrelation/zero or mismatched handle identity and mixed SQL/SDL scope without reaching metadata. No new typed values, owner capabilities or row result authority from neutral construction; Query preflight rechecks exact entire admitted source ranges, shape and lexical markers.
+
+**TEST-A4FC8FC23346E5301D13-R219-01 (Pass; verifies REQ-A4FC8FC23346E5301D13-R219-01, selected local scope only).** Actual host tests exercised static SDL entry and typed Q0 result, missing/extra/duplicate arguments, named ordering, denial and cancellation; Query tests sdl_rechecks_forged_tags_operator_and_omitted_source and sdl_neutral_uses_no_unchecked_source_extent_or_foreign_ranges independently refused forged data.
+
+No broader design maturity, hosted CI, durable/remote execution or source publication follows from this scoped evidence.
+
+
+## Revision 219 — typed AGG0 approved owner interface
+
+**REQ-A4FC8FC23346E5301D13-R219-AGG-01.** Agg0Statement borrows an explicit existing relation selector and nonempty ordered Agg0Reducer list, no predicate, arguments, SQL/SDL or ordinary projection. Construct unique operand IDs by first occurrence using checked work and charged backing; CountRows requests no operand; reject zero operand ID before scanner. Duplicate reducers remain separate results. Owner preauthorizes the exact aggregate role before descriptor binding; schema/field identity is not permission.
+
+**TEST-A4FC8FC23346E5301D13-R219-AGG-01 (NotRun; verifies REQ-A4FC8FC23346E5301D13-R219-AGG-01).** agg0_exact_intent_and_synthetic_backing_shape_are_disjoint verifies one operand ID across repeated requests; actual aggregate owner acceptance and invalid/hidden request tests independently verify pre-scan refusal.
+
+Local charged first-occurrence operand test passed; real authority and pre-scan denial remain separate owner evidence.
+
+This is the narrow approved typed local global aggregate cell. Broader GROUP0, parallel, spill, SQL/SDL aggregate, durable and hosted evidence remain separate.
+
+
+## Revision 220 — exact GROUP0 narrow typed owner handoff
+
+**REQ-A4FC8FC23346E5301D13-R220-01.** Group0Statement borrows exactly one existing relation selector and one nonzero grouping field ID, nonempty ordered reducer list, and explicit per-attempt table capacity hint C. No predicate, parameters, ORDER BY, SQL/SDL, wildcard or grouping combinations. The grouped-only selector does not enable global. COUNT(*) has no operand, and a key independently requested as COUNT(key) or SUM(key) stays in the unique operand role inventory; duplicate reducer outputs remain ordered and separate. Group key type is checked against the authorized pinned nullable Integer descriptor; table capacity is a measured resource reservation under the exact original attempt, not a semantic cap. Mixed aggregate/text selections are refused rather than reinterpreted.
+
+**TEST-A4FC8FC23346E5301D13-R220-01 (NotRun; verifies REQ-A4FC8FC23346E5301D13-R220-01; scoped).** Local group0_request_exact_selector_and_separate_same_key_operand passed malformed grouping key and empty reducer refusal, exact selector, COUNT(*) empty operand inventory and same-key explicit operand inventory. Actual Security role denial/pre-scan type check and mixed-host evidence remain independently required.
+
+Broader grouped SQL/SDL, window, sorting, spill, remote/durable, parallel and hosted CI/release remain separately gated.
+
+
+## Revision 220 — selected Q0-ORDER1 fixed measured permutation implementation
+
+**REQ-A4FC8FC23346E5301D13-R220-02.** Order1Statement MUST carry one borrowed native relation request, one nonzero ranking FieldID, nonempty ordered projection and optional native Q0 predicate/parameters; fixed ASC NULLS LAST. Explicit finite accepted-stage capacity and separate output Quantities are resource hints, never LIMIT/semantic cap. No generic comparison function, aggregation, SQL/SDL, index or new authority. Mixed optional language/aggregate/ordered ingress refuses without altering typed Q0 base.
+
+**TEST-A4FC8FC23346E5301D13-R220-02 (Pass; verifies REQ-A4FC8FC23346E5301D13-R220-02, selected Query scope only).** Selected q0-order1 compile, private sort unit fixtures and all-target Clippy passed. Actual host pre-scan scope and ranking-policy controls remain separately assessed.
+
+No wider ordering capability, durable/remote provider, hosted CI or repository publication follows from this evidence. Prior broad historical maturity/runtime status unchanged.
+
+**Combined optional scope:** all five optional constructors explicitly refuse any of the other four selected feature cells before scope or metadata access; ordinary typed Q0 remains independent. No union graph is qualified.
+
+
+## Revision 221 — exact local SQL-J1 owner integration
+
+**REQ-A4FC8FC23346E5301D13-R221-JOIN-01.** SqlJ1Statement is one inert borrowed complete eligible join AST, two explicit object selectors/expected stable IDs and the existing ordered typed argument list; relation names in parsed FROM never become lookup selectors. Exact same stable object ID may denote two nonaliasing role bindings. Explicit AS roles mandatory and distinct, LEFT/INNER only, no ORDER/LIMIT or feature combination. All six optional constructors reject other selected feature cells; existing ordinary typed Q0 unchanged.
+
+**TEST-A4FC8FC23346E5301D13-R221-JOIN-01 (Pass; verifies REQ-A4FC8FC23346E5301D13-R221-JOIN-01; local scope).** Local join_both_predicates_share_exact_parameter_inventory_and_validate_unreachable_branch and join_same_field_bytes_in_distinct_roles_and_left_output_schema passed. Actual scoped owner preflight evidence follows.
+
+Actual selected native host actual_sqlj1_role_denials_even_empty_left_and_broader_refusal, actual_sqlj1_typed_slot_projection_and_budget_refusals, actual_sqlj1_distinct_hidden_absent_pairs_keep_equal_budget_and_custody pass; role/metadata/slot refusals preserve original read and no output.
+
+Broader SQL-J1 ORDER/LIMIT, cross model, remote/durable, optimizer, partial outputs and hosted publication/CI remain separately gated.
+
+
+## Revision 221 — exact local SDL-K1 source candidate
+
+**REQ-A4FC8FC23346E5301D13-R221-01.** K1Statement carries expected nonzero nonreserved stable KV ID, one inert LocalLookup and existing exact named typed argument slice. No caller ObjectRef or raw-name fallback is admitted; Transaction alone mints an exact opaque handle from original captured authorized KV descriptor. Construction confers no authorization and has no scan/predicate/schema or result path.
+
+**TEST-A4FC8FC23346E5301D13-R221-01 (NotRun for full acceptance; executed scoped evidence recorded separately).** Exact fixed local K1 source checks, independent original SDL0 regression and selected host point outcome tests are individually recorded in separate evidence. No hosted CI, broader grammar, runtime profile or unobserved point-failure claims.
+
+
+**Combined Rev221 optional scope:** SQL-J1 and SDL-K1-local selected constructors reject each other and every other optional cell; all five prior optional constructors now reject either new feature before scope/metadata. Native typed Q0 remains the shared foundation. K1 request no longer carries a caller ObjectRef; actual opaque issued handle comes from Transaction and is checked by Query binding.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-AFB4496BE36F7565040C"
 title: "Rust contract: crates/samueldb-types/src/type_version.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 158
+revision: 4
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/type_version.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-AFB4496BE36F7565040C-813FFB0E44","REQ-AFB4496BE36F7565040C-6D2BA34116","REQ-AFB4496BE36F7565040C-R148-01","REQ-AFB4496BE36F7565040C-R148-02"]
-test_ids: ["TEST-AFB4496BE36F7565040C-A2E94225D0","TEST-AFB4496BE36F7565040C-054E306228","TEST-AFB4496BE36F7565040C-462CB555EF","TEST-AFB4496BE36F7565040C-R148-01","TEST-AFB4496BE36F7565040C-R148-02"]
+requirement_ids: ["REQ-AFB4496BE36F7565040C-813FFB0E44","REQ-AFB4496BE36F7565040C-6D2BA34116","REQ-AFB4496BE36F7565040C-R148-01","REQ-AFB4496BE36F7565040C-R148-02","REQ-AFB4496BE36F7565040C-R223-01"]
+test_ids: ["TEST-AFB4496BE36F7565040C-A2E94225D0","TEST-AFB4496BE36F7565040C-054E306228","TEST-AFB4496BE36F7565040C-462CB555EF","TEST-AFB4496BE36F7565040C-R148-01","TEST-AFB4496BE36F7565040C-R148-02","TEST-AFB4496BE36F7565040C-R223-01"]
 referenced_requirement_ids: ["F08","F43","F68","P099"]
 prior_document_sha256: "f02dfcd8c2323bd70bff46da57331da8ddf84419f81d309aa8872a521d9e9b06"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R158 G1-V scoped semantic reconciliation; D4 disposition separ
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f95ac6ee4da0749b15c9a983ed3fe0436819bdc64feb43d0350b6e3ed3b06f8a"
-paired_requirement_tests: [{"requirement":"REQ-AFB4496BE36F7565040C-R148-01","test":"TEST-AFB4496BE36F7565040C-R148-01","status":"NotRun"},{"requirement":"REQ-AFB4496BE36F7565040C-R148-02","test":"TEST-AFB4496BE36F7565040C-R148-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-AFB4496BE36F7565040C-R148-01","test":"TEST-AFB4496BE36F7565040C-R148-01","status":"NotRun"},{"requirement":"REQ-AFB4496BE36F7565040C-R148-02","test":"TEST-AFB4496BE36F7565040C-R148-02","status":"NotRun"},{"requirement":"REQ-AFB4496BE36F7565040C-R223-01","test":"TEST-AFB4496BE36F7565040C-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-types/src/type_version.rs
@@ -222,3 +222,10 @@ For selected G1-V built-in scalar roles require the single exact reviewed static
 Controlling design references: [type_descriptor.contract.md](type_descriptor.contract.md) · [type_id.contract.md](type_id.contract.md) · [registry.contract.md](../../samueldb-registry/src/registry.contract.md) · [85-g1v-embedded-api-and-snapshots.md](../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md).
 
 This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Rev223 — D1C-ID1 shared typed prerequisite
+
+**REQ-AFB4496BE36F7565040C-R223-01.** Bind G1-V version only under exact volatile edition; durable type descriptor carries separate registry StaticEdition::D1cId1; no alias or reuse of volatile effective evidence.
+
+**TEST-AFB4496BE36F7565040C-R223-01 (verifies REQ-AFB4496BE36F7565040C-R223-01).** Both independently selected compile/tests; no provider qualification claimed. Actual integrated evidence is recorded separately.

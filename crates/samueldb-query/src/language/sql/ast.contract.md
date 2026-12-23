@@ -3,8 +3,8 @@ document_id: "SDB-DOC-0A1DBA2E2BAE1EF01911"
 title: "Rust contract: crates/samueldb-query/src/language/sql/ast.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 170
+revision: 7
+package_revision: 221
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/language/sql/ast.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-0A1DBA2E2BAE1EF01911-813FFB0E44","REQ-0A1DBA2E2BAE1EF01911-6D2BA34116","REQ-0A1DBA2E2BAE1EF01911-R153-01","REQ-0A1DBA2E2BAE1EF01911-R153-02","REQ-0A1DBA2E2BAE1EF01911-R168-01","REQ-0A1DBA2E2BAE1EF01911-R170-01"]
-test_ids: ["TEST-0A1DBA2E2BAE1EF01911-A2E94225D0","TEST-0A1DBA2E2BAE1EF01911-55116AEEF9","TEST-0A1DBA2E2BAE1EF01911-8FD252933C","TEST-0A1DBA2E2BAE1EF01911-R153-01","TEST-0A1DBA2E2BAE1EF01911-R153-02","TEST-0A1DBA2E2BAE1EF01911-R168-01","TEST-0A1DBA2E2BAE1EF01911-R170-01"]
+requirement_ids: ["REQ-0A1DBA2E2BAE1EF01911-813FFB0E44","REQ-0A1DBA2E2BAE1EF01911-6D2BA34116","REQ-0A1DBA2E2BAE1EF01911-R153-01","REQ-0A1DBA2E2BAE1EF01911-R153-02","REQ-0A1DBA2E2BAE1EF01911-R168-01","REQ-0A1DBA2E2BAE1EF01911-R170-01","REQ-0A1DBA2E2BAE1EF01911-R218-01","REQ-0A1DBA2E2BAE1EF01911-R221-01"]
+test_ids: ["TEST-0A1DBA2E2BAE1EF01911-A2E94225D0","TEST-0A1DBA2E2BAE1EF01911-55116AEEF9","TEST-0A1DBA2E2BAE1EF01911-8FD252933C","TEST-0A1DBA2E2BAE1EF01911-R153-01","TEST-0A1DBA2E2BAE1EF01911-R153-02","TEST-0A1DBA2E2BAE1EF01911-R168-01","TEST-0A1DBA2E2BAE1EF01911-R170-01","TEST-0A1DBA2E2BAE1EF01911-R218-01","TEST-0A1DBA2E2BAE1EF01911-R221-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
 prior_document_sha256: "9e74bd30d86b55bf37f7b2c2866b23159b77a2f0a33369fc0ee8726d60b99b02"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "969a7f4b2f46a6342df4a039a2bc685bfdce563420b0d619ef51f6bdb91fb36d"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-0A1DBA2E2BAE1EF01911-813FFB0E44","REQ-0A1DBA2E2BAE1EF01911-6D2BA34116"],"dependency":["TEST-0A1DBA2E2BAE1EF01911-8FD252933C"],"verification":["TEST-0A1DBA2E2BAE1EF01911-8FD252933C"]}}
-paired_requirement_tests: [{"requirement":"REQ-0A1DBA2E2BAE1EF01911-R153-01","test":"TEST-0A1DBA2E2BAE1EF01911-R153-01","status":"NotRun"},{"requirement":"REQ-0A1DBA2E2BAE1EF01911-R153-02","test":"TEST-0A1DBA2E2BAE1EF01911-R153-02","status":"NotRun"},{"requirement":"REQ-0A1DBA2E2BAE1EF01911-R168-01","test":"TEST-0A1DBA2E2BAE1EF01911-R168-01","status":"NotRun"},{"requirement":"REQ-0A1DBA2E2BAE1EF01911-R170-01","test":"TEST-0A1DBA2E2BAE1EF01911-R170-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-0A1DBA2E2BAE1EF01911-R153-01","test":"TEST-0A1DBA2E2BAE1EF01911-R153-01","status":"NotRun"},{"requirement":"REQ-0A1DBA2E2BAE1EF01911-R153-02","test":"TEST-0A1DBA2E2BAE1EF01911-R153-02","status":"NotRun"},{"requirement":"REQ-0A1DBA2E2BAE1EF01911-R168-01","test":"TEST-0A1DBA2E2BAE1EF01911-R168-01","status":"NotRun"},{"requirement":"REQ-0A1DBA2E2BAE1EF01911-R170-01","test":"TEST-0A1DBA2E2BAE1EF01911-R170-01","status":"NotRun"},{"requirement":"REQ-0A1DBA2E2BAE1EF01911-R218-01","test":"TEST-0A1DBA2E2BAE1EF01911-R218-01","status":"Pass"},{"requirement":"REQ-0A1DBA2E2BAE1EF01911-R221-01","test":"TEST-0A1DBA2E2BAE1EF01911-R221-01","status":"Pass"}]
 ---
 
 # Rust contract: crates/samueldb-query/src/language/sql/ast.rs
@@ -248,3 +248,19 @@ Controlling design references: [101-sqlj1-dialect-and-binding.md](../../../../..
 **TEST-0A1DBA2E2BAE1EF01911-R170-01 (NotRun; verifies REQ-0A1DBA2E2BAE1EF01911-R170-01).** NotRun: Compare a residual on an unmatched LEFT row with the same predicate appearing as WHERE in a second AST. Keep both structure and spans distinct; preserve explicit LIMIT 0 in a third AST without local admission.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 218 — selected SQL0-Q0 syntax implementation
+
+**REQ-0A1DBA2E2BAE1EF01911-R218-01.** ParsedSql MUST borrow exact original UTF-8 text and retain ordered named projection or wildcard, optional ORDER BY key and ASC span, LIMIT operand and clause span, optional terminator, and flat postorder expressions with backwards-only child indices. Identifier/atom spans include original exact delimiter family; integers/decimal and parameter tokens are not narrowed or decoded during parsing. Both charged syntax buffers must match the original resource ledger before binding and explicitly settle on disposal. Syntax contains no stable object ID, field ID, policy evidence or execution handle.
+
+**TEST-0A1DBA2E2BAE1EF01911-R218-01 (Pass; verifies REQ-0A1DBA2E2BAE1EF01911-R218-01, selected local syntax only).** language::sql::parser::tests::sql0_parser_exact_precedence_utf8_and_whole_statement, sql0_parser_distinct_broader_shapes_and_incomplete_clauses and sql0_parser_charge_lineage_and_settlement passed: quoted raw UTF-8/doubled delimiters, exact spans and reference grouping retained; wildcard/ORDER/LIMIT never removed; same-ledger true and foreign ledger false, both owners empty after settlement. Binding and result custody remain separately assessed.
+
+Historical broad design maturity and runtime statuses remain unchanged. No publication, durable/server execution, remote or SQL-J1 capability follows from this scoped implementation.
+
+
+## Revision 221 — local SQL-J1 syntax candidate
+
+**REQ-0A1DBA2E2BAE1EF01911-R221-01.** ParsedJoin MUST retain original UTF-8 borrowed spans and charged disjoint qualified projection, ON residual and WHERE arrays under the original ledger; no stable IDs, bindings, execution authority or serialized plan. Join role and equality source spelling remain separate, syntactically broader order/limit spans remain inert, and checked disposal settles all three buffers.
+
+**TEST-0A1DBA2E2BAE1EF01911-R221-01 (Pass; verifies REQ-0A1DBA2E2BAE1EF01911-R221-01; scoped isolated parser/helper source fixture).** sqlj1_qualified_roles_residual_and_where_keep_separate_postorders, sqlj1_complete_broader_order_and_limit_refusal, sqlj1_shared_name_slot_and_literal_helpers_preserve_exactness passed; verifies independent indexes, exact spans and foreign ledger rejection/settlement. This is parser/helper-only evidence; actual role admission, execution and protected CI are not certified by this test. Historical broader design status is unchanged.

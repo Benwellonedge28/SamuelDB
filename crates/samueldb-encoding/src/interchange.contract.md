@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E39CBB7F9B19EACE0E2A"
 title: "Rust contract: crates/samueldb-encoding/src/interchange.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 197
+revision: 6
+package_revision: 222
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/interchange.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E39CBB7F9B19EACE0E2A-813FFB0E44","REQ-E39CBB7F9B19EACE0E2A-6D2BA34116","REQ-E39CBB7F9B19EACE0E2A-R148-01","REQ-E39CBB7F9B19EACE0E2A-R148-02","REQ-E39CBB7F9B19EACE0E2A-R193-01","REQ-E39CBB7F9B19EACE0E2A-R196-01","REQ-E39CBB7F9B19EACE0E2A-R197-01"]
-test_ids: ["TEST-E39CBB7F9B19EACE0E2A-A2E94225D0","TEST-E39CBB7F9B19EACE0E2A-BD8C88C062","TEST-E39CBB7F9B19EACE0E2A-765BC025D7","TEST-E39CBB7F9B19EACE0E2A-R148-01","TEST-E39CBB7F9B19EACE0E2A-R148-02","TEST-E39CBB7F9B19EACE0E2A-R193-01","TEST-E39CBB7F9B19EACE0E2A-R196-01","TEST-E39CBB7F9B19EACE0E2A-R197-01"]
+requirement_ids: ["REQ-E39CBB7F9B19EACE0E2A-813FFB0E44","REQ-E39CBB7F9B19EACE0E2A-6D2BA34116","REQ-E39CBB7F9B19EACE0E2A-R148-01","REQ-E39CBB7F9B19EACE0E2A-R148-02","REQ-E39CBB7F9B19EACE0E2A-R193-01","REQ-E39CBB7F9B19EACE0E2A-R196-01","REQ-E39CBB7F9B19EACE0E2A-R197-01","REQ-E39CBB7F9B19EACE0E2A-R222-01"]
+test_ids: ["TEST-E39CBB7F9B19EACE0E2A-A2E94225D0","TEST-E39CBB7F9B19EACE0E2A-BD8C88C062","TEST-E39CBB7F9B19EACE0E2A-765BC025D7","TEST-E39CBB7F9B19EACE0E2A-R148-01","TEST-E39CBB7F9B19EACE0E2A-R148-02","TEST-E39CBB7F9B19EACE0E2A-R193-01","TEST-E39CBB7F9B19EACE0E2A-R196-01","TEST-E39CBB7F9B19EACE0E2A-R197-01","TEST-E39CBB7F9B19EACE0E2A-R222-01"]
 referenced_requirement_ids: ["F61"]
 prior_document_sha256: "be90873923f7bed0490dac05a16223eab9ed55a8526a753a1383931501d22771"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "fdfd34f17dc9ff63016cf9d2dae847bfa6bc977f07b351f9dec6948c62b2ba6a"
-paired_requirement_tests: [{"requirement":"REQ-E39CBB7F9B19EACE0E2A-R148-01","test":"TEST-E39CBB7F9B19EACE0E2A-R148-01","status":"NotRun"},{"requirement":"REQ-E39CBB7F9B19EACE0E2A-R148-02","test":"TEST-E39CBB7F9B19EACE0E2A-R148-02","status":"NotRun"},{"requirement":"REQ-E39CBB7F9B19EACE0E2A-R193-01","test":"TEST-E39CBB7F9B19EACE0E2A-R193-01","status":"NotRun"},{"requirement":"REQ-E39CBB7F9B19EACE0E2A-R196-01","test":"TEST-E39CBB7F9B19EACE0E2A-R196-01","status":"NotRun"},{"requirement":"REQ-E39CBB7F9B19EACE0E2A-R197-01","test":"TEST-E39CBB7F9B19EACE0E2A-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E39CBB7F9B19EACE0E2A-R148-01","test":"TEST-E39CBB7F9B19EACE0E2A-R148-01","status":"NotRun"},{"requirement":"REQ-E39CBB7F9B19EACE0E2A-R148-02","test":"TEST-E39CBB7F9B19EACE0E2A-R148-02","status":"NotRun"},{"requirement":"REQ-E39CBB7F9B19EACE0E2A-R193-01","test":"TEST-E39CBB7F9B19EACE0E2A-R193-01","status":"NotRun"},{"requirement":"REQ-E39CBB7F9B19EACE0E2A-R196-01","test":"TEST-E39CBB7F9B19EACE0E2A-R196-01","status":"NotRun"},{"requirement":"REQ-E39CBB7F9B19EACE0E2A-R197-01","test":"TEST-E39CBB7F9B19EACE0E2A-R197-01","status":"NotRun"},{"requirement":"REQ-E39CBB7F9B19EACE0E2A-R222-01","test":"TEST-E39CBB7F9B19EACE0E2A-R222-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Per-carrier versioned mapping registry and exact inverse oracle are still required."}
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
 approved_design_scopes: ["CV1-MAP-LOCAL1: D4 scoped; runtime NotRun"]
@@ -265,3 +265,12 @@ Controlling design references: [encoding.md](../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 222 — Scoped private CV1 map candidate
+
+**REQ-E39CBB7F9B19EACE0E2A-R222-01.** CV1-MAP-LOCAL1 requires independent caller-admitted source and target full inventories under exact owner LayoutIdentity; FieldRole must match its associated layout, and stable IDs plus source ordinal must form a duplicate-free bijection. Type descriptor role/version, optionality, exact comparator and Decimal display scale are separately checked. Display scale is an exact canonical nonnegative Integer frame (no machine integer conversion), absent for non-Decimal. An explicit input Absent is permitted only for optional fields; a Present canonical Null frame is distinct and validated by nullable TypeDescriptor. Reuse the exact typed CV1 decoder and bound provider encoder on original and target descriptor, require exact roundtrip bytes, and retain only a fully staged target-ordered list with borrowed immutable declaration metadata and original charged frames. The owner-supplied checkpoint is required before work, each mapping/field and whole private result; no independent permission or destination-write authority. Every variable allocation uses the original Resource grant; checked release disposes nested buffers before outer stage. No new serialization format, conversion, IO or provider activation.
+
+**TEST-E39CBB7F9B19EACE0E2A-R222-01 (verifies REQ-E39CBB7F9B19EACE0E2A-R222-01).** External synthetic exact native host fixture checks CM01 Rational1/3, optional absent, nullable explicit Null and Decimal12.30 with canonical scale 2; actual target reordered, final cancellation and missing scale, swapped same-name type, malformed frame and nonoptional absence refuse with exact held settlement. Integration evidence separately recorded. Local source and verification candidate only; wider interoperability, hosted CI, provider and runtime release remain NotRun.
+
+R222 cooperative checkpoints occur at each individual inspected declaration and duplicate comparison in both inventories/input, every ordinal mapping and searched input position, before allocation, between source and target codec operations and before releasing the complete private stage. Constant-size inspection/lookup work and both variable scale extents are charged; existing decoder/encoder account exact scalar framing and arithmetic.

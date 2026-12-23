@@ -3,8 +3,8 @@ document_id: "SDB-DOC-70DF4BF3760DDB58D79D"
 title: "Rust contract: crates/samueldb-core/src/lifecycle.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 167
+revision: 12
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-core/src/lifecycle.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-70DF4BF3760DDB58D79D-813FFB0E44","REQ-70DF4BF3760DDB58D79D-6D2BA34116","REQ-70DF4BF3760DDB58D79D-R149-01","REQ-70DF4BF3760DDB58D79D-R149-02","REQ-70DF4BF3760DDB58D79D-R158-01","REQ-70DF4BF3760DDB58D79D-R161-01","REQ-70DF4BF3760DDB58D79D-R167-01"]
-test_ids: ["TEST-70DF4BF3760DDB58D79D-A2E94225D0","TEST-70DF4BF3760DDB58D79D-7D0995E982","TEST-70DF4BF3760DDB58D79D-R149-01","TEST-70DF4BF3760DDB58D79D-R149-02","TEST-70DF4BF3760DDB58D79D-R158-01","TEST-70DF4BF3760DDB58D79D-R161-01","TEST-70DF4BF3760DDB58D79D-R167-01"]
+requirement_ids: ["REQ-70DF4BF3760DDB58D79D-813FFB0E44","REQ-70DF4BF3760DDB58D79D-6D2BA34116","REQ-70DF4BF3760DDB58D79D-R149-01","REQ-70DF4BF3760DDB58D79D-R149-02","REQ-70DF4BF3760DDB58D79D-R158-01","REQ-70DF4BF3760DDB58D79D-R161-01","REQ-70DF4BF3760DDB58D79D-R167-01","REQ-70DF4BF3760DDB58D79D-R214-01","REQ-70DF4BF3760DDB58D79D-R215-01","REQ-70DF4BF3760DDB58D79D-R216-01","REQ-70DF4BF3760DDB58D79D-R217-01","REQ-70DF4BF3760DDB58D79D-R217-02","REQ-70DF4BF3760DDB58D79D-R221-JOIN-01","REQ-70DF4BF3760DDB58D79D-R221-K1-01","REQ-70DF4BF3760DDB58D79D-R223-01","REQ-70DF4BF3760DDB58D79D-R224-01"]
+test_ids: ["TEST-70DF4BF3760DDB58D79D-A2E94225D0","TEST-70DF4BF3760DDB58D79D-7D0995E982","TEST-70DF4BF3760DDB58D79D-R149-01","TEST-70DF4BF3760DDB58D79D-R149-02","TEST-70DF4BF3760DDB58D79D-R158-01","TEST-70DF4BF3760DDB58D79D-R161-01","TEST-70DF4BF3760DDB58D79D-R167-01","TEST-70DF4BF3760DDB58D79D-R214-01","TEST-70DF4BF3760DDB58D79D-R215-01","TEST-70DF4BF3760DDB58D79D-R216-01","TEST-70DF4BF3760DDB58D79D-R217-01","TEST-70DF4BF3760DDB58D79D-R217-02","TEST-70DF4BF3760DDB58D79D-R221-JOIN-01","TEST-70DF4BF3760DDB58D79D-R221-K1-01","TEST-70DF4BF3760DDB58D79D-R223-01","TEST-70DF4BF3760DDB58D79D-R224-01"]
 referenced_requirement_ids: ["F01","F04","F20","P099"]
-prior_document_sha256: "fead3007b7872dc73ab86873fc357cdccca3a0077153977f66b252c224a72c5d"
+prior_document_sha256: "c7814a79f6306b65f68a0f6ecbd6533a6c2ace302a2940053634514df43d85f7"
 source_revision: "Rev145"
 coverage_status: "R167 Q0 scoped D4 handoff and adjacent design boundaries; actual runtime NotRun"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "0cdd190e95c00486c10aa9ba888026ea9a48abfce008a4d9a7f8d2bfd8b34845"
-paired_requirement_tests: [{"requirement":"REQ-70DF4BF3760DDB58D79D-R149-01","test":"TEST-70DF4BF3760DDB58D79D-R149-01","status":"NotRun"},{"requirement":"REQ-70DF4BF3760DDB58D79D-R149-02","test":"TEST-70DF4BF3760DDB58D79D-R149-02","status":"NotRun"},{"requirement":"REQ-70DF4BF3760DDB58D79D-R158-01","test":"TEST-70DF4BF3760DDB58D79D-R158-01","status":"NotRun"},{"requirement":"REQ-70DF4BF3760DDB58D79D-R161-01","test":"TEST-70DF4BF3760DDB58D79D-R161-01","status":"NotRun"},{"requirement":"REQ-70DF4BF3760DDB58D79D-R167-01","test":"TEST-70DF4BF3760DDB58D79D-R167-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-70DF4BF3760DDB58D79D-R149-01","test":"TEST-70DF4BF3760DDB58D79D-R149-01","status":"NotRun"},{"requirement":"REQ-70DF4BF3760DDB58D79D-R149-02","test":"TEST-70DF4BF3760DDB58D79D-R149-02","status":"NotRun"},{"requirement":"REQ-70DF4BF3760DDB58D79D-R158-01","test":"TEST-70DF4BF3760DDB58D79D-R158-01","status":"NotRun"},{"requirement":"REQ-70DF4BF3760DDB58D79D-R161-01","test":"TEST-70DF4BF3760DDB58D79D-R161-01","status":"NotRun"},{"requirement":"REQ-70DF4BF3760DDB58D79D-R167-01","test":"TEST-70DF4BF3760DDB58D79D-R167-01","status":"NotRun"},{"requirement":"REQ-70DF4BF3760DDB58D79D-R214-01","test":"TEST-70DF4BF3760DDB58D79D-R214-01","status":"NotRun"},{"requirement":"REQ-70DF4BF3760DDB58D79D-R215-01","test":"TEST-70DF4BF3760DDB58D79D-R215-01","status":"NotRun"},{"requirement":"REQ-70DF4BF3760DDB58D79D-R216-01","test":"TEST-70DF4BF3760DDB58D79D-R216-01","status":"NotRun"},{"requirement":"REQ-70DF4BF3760DDB58D79D-R217-01","test":"TEST-70DF4BF3760DDB58D79D-R217-01","status":"NotRun"},{"requirement":"REQ-70DF4BF3760DDB58D79D-R217-02","test":"TEST-70DF4BF3760DDB58D79D-R217-02","status":"NotRun"},{"requirement":"REQ-70DF4BF3760DDB58D79D-R221-JOIN-01","test":"TEST-70DF4BF3760DDB58D79D-R221-JOIN-01","status":"Pass"},{"requirement":"REQ-70DF4BF3760DDB58D79D-R221-K1-01","test":"TEST-70DF4BF3760DDB58D79D-R221-K1-01","status":"Pass"},{"requirement":"REQ-70DF4BF3760DDB58D79D-R223-01","test":"TEST-70DF4BF3760DDB58D79D-R223-01","status":"NotRun"},{"requirement":"REQ-70DF4BF3760DDB58D79D-R224-01","test":"TEST-70DF4BF3760DDB58D79D-R224-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-core/src/lifecycle.rs
@@ -248,3 +248,77 @@ Controlling design references: [database.contract.md](database.contract.md) · [
 **TEST-70DF4BF3760DDB58D79D-R167-01 (NotRun; verifies REQ-70DF4BF3760DDB58D79D-R167-01).** NotRun: Compile a proposed negative borrow fixture attempting to consume ReadTxn while its attempt borrows it; reject. In an independent owner-close simulation, race close with escrow transfer and check only one ordered outcome.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+## Revision 214 — Original child eligibility for writer cancellation
+
+**REQ-70DF4BF3760DDB58D79D-R214-01.** The original child gate MUST check the exact recorded Active ChildId before current Ready generation; stale slot or non-active child refuses, and closed/fenced admission refuses. An accepted commit does not itself remove the counted Active child; a previously issued cancellation ticket may observe the actual provider state until that child drains. This check does not mark cancellation/applied or release any hold. Provider cancellation vs publication is linearized at its original provider gate, not a second Core publication authority.
+
+**TEST-70DF4BF3760DDB58D79D-R214-01.** With actual volatile writer, prove stale retained cancel right after exact drain cannot reach a replacement, and pre-issued post-publication right preserves known success. Close winning the Core gate forbids new admission; no cancellation may revive Ready. Refer to the matching verified-file register for actual executed subsets; broader production and durable claims remain NotRun.
+
+
+## Revision 215 — Private Q0 final gate candidate
+
+**REQ-70DF4BF3760DDB58D79D-R215-01.** The private final gate primitive MUST compare the original gate pointer and child/attempt identity, active current generation, recorded snapshot/scope, exact Resource lineage and exact designated buffer ticket (not another sibling), and bound deadlines. One atomic read of the bound Resource synthetic cell is passed to ClockState under the same mutex as cancellation/close/transfer; clock failure fences, deadline or cancellation refuses. Move the sole staged value exactly once under that mutex; no dynamic callback, allocation, unrelated mutex, or payload destructor. Residual settlement occurs outside the gate and cannot recall a transferred value. The proof constructor exists only in tests; no production bridge can claim drain from raw metadata.
+
+**TEST-70DF4BF3760DDB58D79D-R215-01 (NotRun for full acceptance; scoped evidence below).** Local lifecycle::q0_gate_tests::synthetic_exact_cut_clock_cancel_close_and_single_escrow_move passed six deterministic schedules: predeadline success and later close/cancel, exact deadline, cancellation, close, unavailable, regression; sibling and repeat refused; original held charge restored after disposal. The candidate fixture explicitly simulates already-drained source proof, not an actual Transaction proof or independent concurrent close/barrier exercise. Live Q0 gate admission, genuine bound owner clock qualification and actual source/field proof NotRun.
+
+This candidate retains all previous contract text and leaves broader maturity, runtime and provider approval unchanged. No public Q0 path, format, durable profile, dependency or remote change is asserted.
+
+
+## Revision 216 — Actual Q0 final gate, clock and observer
+
+**REQ-70DF4BF3760DDB58D79D-R216-01.** The actual registered owner MUST preserve the one attempt until exact final completion or known disposal. The live gate orders exact ready generation, original active child, source stamp, scope, exact lineage and selected retained ticket, clock/lifetime/deadline and transfer. The same provider clock supplies the authenticated last observation floor and a fresh nonallocating current load under the real gate; a shared Core actual-observation floor prevents cross-attempt regressions. Move the exact private escrow once under the gate, no callback, allocation, arbitrary destructor or other mutex. Explicit nested disposal and registration settlement are outside gate; no public result before known settlement. The optional host-bound synthetic observer is claimed once, uses bounded one-shot latches before transfer and after known settlement outside gate, exposes only inert original attempt metadata; pretimeout refuses, posttimeout cannot recall known result. No caller-selected observer or evaluator at execution. Independent live cancellation remains a separate checked issuance decision; only private ordering is presently fixture-tested.
+
+**TEST-70DF4BF3760DDB58D79D-R216-01 (NotRun for full acceptance; scoped executed evidence below).** Core actual_gate_clock_floor_cannot_regress_across_attempts and synthetic_exact_cut_clock_cancel_close_and_single_escrow_move passed; actual host live_authorization observer tests confirm close-first, clock-unavailable-first and transfer-first result retention before return/after End. The fixture cancellation state is not a public live cancellation API. Real platform clock and production qualification NotRun.
+
+The selected local candidate is default-off; prior G1-V and all existing contract text remain intact. No durable, parser, network, production clock or hosted CI acceptance is asserted.
+
+
+## Revision 217 — One owner gate, exact cancellation and bounded terminal observation
+
+**REQ-70DF4BF3760DDB58D79D-R217-01.** Core MUST issue the original cancellation-only right once from its pre-registered charged attempt. Compare exact parent slot/sequence/generation and non-reused attempt serial under the same gate as release. Registered or Prepared may mark cancellation before transfer; transfer winner is immutable and cancellation after it returns TransferAlreadyWon as ordering evidence only, not public result or settlement proof. After known settlement retain only the original last transfer key inline in that charged child (no unbounded tombstones or separate heap record); next actual successful attempt registration clears it, original End removes it. Stale/replacement/foreign handles refuse without touching other attempts. Cancellation cannot revive closed admission, dispose original read or reclaim an already-moved result. No provider/Resource settlement calls, arbitrary destructor, evaluator or callback execute under the gate. The claimed host-only synthetic scan latch uses bounded one-shot wait outside Core/provider gates after actual private page custody has been settled with original source borrow counted; it exposes only inert witness and orders a subsequent current checkpoint. Timeout refuses before result, not arbitrary mid-copy preemption.
+
+**TEST-70DF4BF3760DDB58D79D-R217-01 (NotRun for full acceptance; scoped executed evidence below).** Core six fixture schedules now use actual cancellation-handle issuance, duplicate issuance refusal and after-settled-transfer observation; Core selected unit suite passed. Actual host cancel-before-transfer, transfer-before-late-cancel, stale and abandonment controls passed. Actual host actual_q0_cancel_during_native_member_scan_drains_and_preserves_parent and actual_q0_cancel_and_unavailable_clock_preserve_clock_precedence passed; cancellation at counted source between pages returns Cancelled with exact cleanup, while original unavailable clock at the final gate returns Unavailable before cancellation. Production clock, durability and external runtime acceptance remain NotRun.
+
+This amendment changes only the approved native local candidate. No public durable receipt, source format, production qualification, dependency or remote operation is introduced.
+
+
+### Synthetic observer timeout cannot override current authority
+
+**REQ-70DF4BF3760DDB58D79D-R217-02.** An already-refused actual attempt MUST NOT reach a synthetic scan or pre-transfer latch. Before and after the scan latch and before a transfer latch, test exact live current authority. If a latch refuses or times out, recheck actual original clock, cancellation, current generation and deadline; the real owner refusal takes precedence over synthetic latch failure. The check-only transfer path cannot move candidate or mark transfer-won. The successful transfer still rechecks atomically with the move. All checked disposal remains outside the owner gate.
+
+**TEST-70DF4BF3760DDB58D79D-R217-02 (NotRun for full acceptance; scoped executed evidence).** Core synthetic_latches_cannot_mask_actual_gate_refusals passed four schedules: prior-cancel scan never reaches Armed latch, cancel during bounded scan latch timeout returns Cancelled, cancel during bounded pre-transfer timeout returns Cancelled, cancel plus unavailable original clock during pre-transfer timeout returns Unavailable. Both refusal paths restore exact held baseline and never release a candidate. The synthetic unit fixture is not a real provider scan, distinct from actual host mid-scan and final release tests.
+
+
+## Revision 221 — One counted original join class and ordinary complete scan transfer
+
+Owner-approved narrow local native scope. Existing contract body and historical NotRun/runtime status retained.
+
+**REQ-70DF4BF3760DDB58D79D-R221-JOIN-01.** The single existing owner record, attempt identity, staged candidate and private prepared gate witness MUST all retain exact checked original class with the original key, cut, scope and custody; different class cannot release it. The join-specific owner attests complete actual logical left exhaustion, each required right pass and positive checked drain before ordinary scan seal. Core does not infer role completion from source count or grant. Existing same gate closes/cancels and atomically moves at most one exact prepared candidate, no new locks/gates or destructive resource operation under gate.
+
+**TEST-70DF4BF3760DDB58D79D-R221-JOIN-01 (Pass for named local owner controls only; verifies REQ-70DF4BF3760DDB58D79D-R221-JOIN-01).** Actual expanded concrete binding class refusal/matching tests and existing same-gate/cancel/closure/clock/custody tests pass under q0-read-extension and k1-read-extension. Actual join pass semantics are separately measured by host/Transaction.
+
+
+## Revision 221 — Separate point-resolution and point-child-drained witnesses within original gate
+
+Owner-approved narrow local native scope. Existing contract body and historical NotRun/runtime status retained.
+
+**REQ-70DF4BF3760DDB58D79D-R221-K1-01.** Point registration MUST choose the PointStarted drive state once; scan start/progress/drain/seal cannot authorize point completion, point witness methods cannot authorize any scan class. After actual independently typed Found/authorized NotFound (not failure/unknown), attest_point_resolved binds exact original attempt+class and candidate custody/lineage to one move-only private PointResolved. Only actual positive point-child drain yields separate same-attempt PointChildDrained with provider-observed floor. seal_point consumes both witnesses, matches original operation/class/branch/custody/lineage and seals one private Point completion. Missing, stale, mismatched or another same-lineage candidate refuses. mark_point_failed_drained is positive cleanup only, never seal/NotFound; outstanding/unresolved cleanup remains counted and fences on registration loss. The same original prepared witness record stores class/completion, old clock/deadline/cancel/custody logic and sole exact transfer gate; no public point payload or second gate/owner read.
+
+**TEST-70DF4BF3760DDB58D79D-R221-K1-01 (Pass for named local owner controls only; verifies REQ-70DF4BF3760DDB58D79D-R221-K1-01).** Actual point_witnesses_are_disjoint_and_original_gate_orders_transfer tests separate Found/NotFound gated completion, impossible scan seal, duplicate start/resolve/drain refusal, same-lineage sibling custody refusal, cancelled or unavailable actual clock before release refusing output, success transfer survives later cancel, explicit failed cleanup settles without result. Actual point_witnesses_cannot_rebind_to_successor_attempt_in_same_parent rejects old resolution/drain proof against successor same parent and refuses point start from scan. Actual unresolved_point_child_remains_counted_and_fences_parent proves outstanding child registration loss remains counted/unavailable on parent End. Both point witness compile-fail Clone cases pass. These are native synthetic Core authority/gate tests, not provider or query semantics.
+
+Prior document SHA-256 before this amendment: `d1386a6686b0f67aaa8259e4b7442c0541084b59459271d74bebfbb1af4747f2`.
+
+
+## Rev223 — selected D1C-ID1 Core owner seam
+
+**REQ-70DF4BF3760DDB58D79D-R223-01.** Mode3 uses existing charged child book and admission fence only through new durable open/run/close seam. Unresolved durable child remains counted across close or wrapper loss; complete retirement attestation required to discharge original child and lease, no durable commit/abort implied. Volatile-only tests retain separate selection.
+
+**TEST-70DF4BF3760DDB58D79D-R223-01 (verifies REQ-70DF4BF3760DDB58D79D-R223-01).** Unresolved reserve and unavailable refusal retain debt; incomplete close retains adopted count, exact later drain discharges once and repeated close inert. Exact local execution evidence separate; full provider, release and production qualification remain NotRun.
+
+
+## Revision 224 — Scoped D1C consuming session owner candidate
+
+**REQ-70DF4BF3760DDB58D79D-R224-01.** The D1C-only final durable consuming completion linearizes on the existing admission mutex: exact original Active child, ready generation and same gate, move out original held reservation then settle outside lock. If close/fence wins first refuse final release and retain original unresolved obligation. No provider I/O, callback, semantic durability observation or accounting settlement under the gate. Existing generic cleanup and G1V gates unchanged.
+
+**TEST-70DF4BF3760DDB58D79D-R224-01 (verifies REQ-70DF4BF3760DDB58D79D-R224-01).** Actual native synthetic owner close while read/write child active; preserve exact counted obligation and reject public operation, drain only by exact original owner. Known decided-unpublished terminal does not become a success receipt; close waits independently qualified retirement. Actual provider/host and wider D1C integrated qualification remain NotRun.

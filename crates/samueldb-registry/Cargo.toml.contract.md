@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3D396D0CE541A54F3B47"
 title: "Build contract: crates/samueldb-registry/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-registry/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/registry.md"
 parent_basis: "owner crate"
 dependencies: ["error","resource"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-3D396D0CE541A54F3B47-074848E0F6","REQ-3D396D0CE541A54F3B47-2649C12C29","REQ-3D396D0CE541A54F3B47-39988937F7","REQ-3D396D0CE541A54F3B47-BBFC16FDE3","REQ-3D396D0CE541A54F3B47-8BDBFFB283","REQ-3D396D0CE541A54F3B47-5831A23246","REQ-3D396D0CE541A54F3B47-FA19F47C71","REQ-3D396D0CE541A54F3B47-R149-01","REQ-3D396D0CE541A54F3B47-R149-02","REQ-3D396D0CE541A54F3B47-R160-01","REQ-3D396D0CE541A54F3B47-R196-01"]
-test_ids: ["TEST-3D396D0CE541A54F3B47-9A8163E88B","TEST-3D396D0CE541A54F3B47-R149-01","TEST-3D396D0CE541A54F3B47-R149-02","TEST-3D396D0CE541A54F3B47-R160-01","TEST-3D396D0CE541A54F3B47-R196-01"]
+requirement_ids: ["REQ-3D396D0CE541A54F3B47-074848E0F6","REQ-3D396D0CE541A54F3B47-2649C12C29","REQ-3D396D0CE541A54F3B47-39988937F7","REQ-3D396D0CE541A54F3B47-BBFC16FDE3","REQ-3D396D0CE541A54F3B47-8BDBFFB283","REQ-3D396D0CE541A54F3B47-5831A23246","REQ-3D396D0CE541A54F3B47-FA19F47C71","REQ-3D396D0CE541A54F3B47-R149-01","REQ-3D396D0CE541A54F3B47-R149-02","REQ-3D396D0CE541A54F3B47-R160-01","REQ-3D396D0CE541A54F3B47-R196-01","REQ-3D396D0CE541A54F3B47-R223-01"]
+test_ids: ["TEST-3D396D0CE541A54F3B47-9A8163E88B","TEST-3D396D0CE541A54F3B47-R149-01","TEST-3D396D0CE541A54F3B47-R149-02","TEST-3D396D0CE541A54F3B47-R160-01","TEST-3D396D0CE541A54F3B47-R196-01","TEST-3D396D0CE541A54F3B47-R223-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "1be5e979c53ef538ca30c84faee76414196d63893203b21c4a4204e232d20901"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "7b2f7d9f1dfaebf3c856af22d1168470f4d7e3712301c3b1f8538a0ef96e4a21"
-paired_requirement_tests: [{"requirement":"REQ-3D396D0CE541A54F3B47-R149-01","test":"TEST-3D396D0CE541A54F3B47-R149-01","status":"NotRun"},{"requirement":"REQ-3D396D0CE541A54F3B47-R149-02","test":"TEST-3D396D0CE541A54F3B47-R149-02","status":"NotRun"},{"requirement":"REQ-3D396D0CE541A54F3B47-R160-01","test":"TEST-3D396D0CE541A54F3B47-R160-01","status":"NotRun"},{"requirement":"REQ-3D396D0CE541A54F3B47-R196-01","test":"TEST-3D396D0CE541A54F3B47-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3D396D0CE541A54F3B47-R149-01","test":"TEST-3D396D0CE541A54F3B47-R149-01","status":"NotRun"},{"requirement":"REQ-3D396D0CE541A54F3B47-R149-02","test":"TEST-3D396D0CE541A54F3B47-R149-02","status":"NotRun"},{"requirement":"REQ-3D396D0CE541A54F3B47-R160-01","test":"TEST-3D396D0CE541A54F3B47-R160-01","status":"NotRun"},{"requirement":"REQ-3D396D0CE541A54F3B47-R196-01","test":"TEST-3D396D0CE541A54F3B47-R196-01","status":"NotRun"},{"requirement":"REQ-3D396D0CE541A54F3B47-R223-01","test":"TEST-3D396D0CE541A54F3B47-R223-01","status":"NotRun"}]
 r196_review: {"disposition":"REG0-OBSERVATION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
@@ -201,3 +201,10 @@ Controlling design references: [registry.md](../../docs/implementation/crates/re
 **Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 223 — Scoped D1C-ID1 static Registry qualification
+
+**REQ-3D396D0CE541A54F3B47-R223-01.** Select d1c-id1 explicitly default-off with exact normal Error/Resource edges and matching d1c-id1 features only. D1C and G1-V mixed selection refuses; no added package, edge, target or runtime discovery.
+
+**TEST-3D396D0CE541A54F3B47-R223-01 (verifies REQ-3D396D0CE541A54F3B47-R223-01).** Check locked native d1c-id1, g1-v, default-off; verify exact metadata/dep-info and mixed-profile compile refusal. Independent final evidence is recorded separately; real provider qualification, actual durable recovery, runtime and hosted activation remain NotRun.

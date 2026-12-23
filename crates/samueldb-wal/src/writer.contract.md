@@ -3,8 +3,8 @@ document_id: "SDB-DOC-920B0B895E6565F4108E"
 title: "Rust contract: crates/samueldb-wal/src/writer.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 163
+revision: 7
+package_revision: 226
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-wal/src/writer.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/wal.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-920B0B895E6565F4108E-813FFB0E44","REQ-920B0B895E6565F4108E-6D2BA34116","REQ-920B0B895E6565F4108E-R151-01","REQ-920B0B895E6565F4108E-R151-02","REQ-920B0B895E6565F4108E-R159-01","REQ-920B0B895E6565F4108E-R160-01","REQ-920B0B895E6565F4108E-R163-01"]
-test_ids: ["TEST-920B0B895E6565F4108E-A2E94225D0","TEST-920B0B895E6565F4108E-1865E8E7DD","TEST-920B0B895E6565F4108E-7D0995E982","TEST-920B0B895E6565F4108E-R151-01","TEST-920B0B895E6565F4108E-R151-02","TEST-920B0B895E6565F4108E-R159-01","TEST-920B0B895E6565F4108E-R160-01","TEST-920B0B895E6565F4108E-R163-01"]
+requirement_ids: ["REQ-920B0B895E6565F4108E-813FFB0E44","REQ-920B0B895E6565F4108E-6D2BA34116","REQ-920B0B895E6565F4108E-R151-01","REQ-920B0B895E6565F4108E-R151-02","REQ-920B0B895E6565F4108E-R159-01","REQ-920B0B895E6565F4108E-R160-01","REQ-920B0B895E6565F4108E-R163-01","REQ-920B0B895E6565F4108E-R224-01","REQ-920B0B895E6565F4108E-R226-01"]
+test_ids: ["TEST-920B0B895E6565F4108E-A2E94225D0","TEST-920B0B895E6565F4108E-1865E8E7DD","TEST-920B0B895E6565F4108E-7D0995E982","TEST-920B0B895E6565F4108E-R151-01","TEST-920B0B895E6565F4108E-R151-02","TEST-920B0B895E6565F4108E-R159-01","TEST-920B0B895E6565F4108E-R160-01","TEST-920B0B895E6565F4108E-R163-01","TEST-920B0B895E6565F4108E-R224-01","TEST-920B0B895E6565F4108E-R226-01"]
 referenced_requirement_ids: ["F09","F11","P099"]
 prior_document_sha256: "d6e72aebe1c734b8ca409601c746784511ea9a6aa8ee2dd3d7d4aa879ddeee04"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "1919a84257677977f749798dd24f1e3b7117cc1cbe99e97f48167b5abdcaab5e"
-paired_requirement_tests: [{"requirement":"REQ-920B0B895E6565F4108E-R151-01","test":"TEST-920B0B895E6565F4108E-R151-01","status":"NotRun"},{"requirement":"REQ-920B0B895E6565F4108E-R151-02","test":"TEST-920B0B895E6565F4108E-R151-02","status":"NotRun"},{"requirement":"REQ-920B0B895E6565F4108E-R159-01","test":"TEST-920B0B895E6565F4108E-R159-01","status":"NotRun"},{"requirement":"REQ-920B0B895E6565F4108E-R160-01","test":"TEST-920B0B895E6565F4108E-R160-01","status":"NotRun"},{"requirement":"REQ-920B0B895E6565F4108E-R163-01","test":"TEST-920B0B895E6565F4108E-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-920B0B895E6565F4108E-R151-01","test":"TEST-920B0B895E6565F4108E-R151-01","status":"NotRun"},{"requirement":"REQ-920B0B895E6565F4108E-R151-02","test":"TEST-920B0B895E6565F4108E-R151-02","status":"NotRun"},{"requirement":"REQ-920B0B895E6565F4108E-R159-01","test":"TEST-920B0B895E6565F4108E-R159-01","status":"NotRun"},{"requirement":"REQ-920B0B895E6565F4108E-R160-01","test":"TEST-920B0B895E6565F4108E-R160-01","status":"NotRun"},{"requirement":"REQ-920B0B895E6565F4108E-R163-01","test":"TEST-920B0B895E6565F4108E-R163-01","status":"NotRun"},{"requirement":"REQ-920B0B895E6565F4108E-R224-01","test":"TEST-920B0B895E6565F4108E-R224-01","status":"NotRun"},{"requirement":"REQ-920B0B895E6565F4108E-R226-01","test":"TEST-920B0B895E6565F4108E-R226-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-wal/src/writer.rs
@@ -249,3 +249,17 @@ Controlling design references: [protected_authority.contract.md](../../samueldb-
 **TEST-920B0B895E6565F4108E-R163-01 (NotRun; verifies REQ-920B0B895E6565F4108E-R163-01).** NotRun: Provide local mode3 authority but no protected selection: no submission. Then a qualified fixture loses staging/publication observation: preserve original key and no replacement append.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 224 — D1C-ID1 scoped WAL implementation
+
+**REQ-920B0B895E6565F4108E-R224-01.** Exact frozen request D32 computed with Encoding SDB1/request domain; reservation body assembled via Encoding CV1 atom outputs and exact LE LP lengths, then exact F1. End framing independent prefix digest and raw logical payload frame encoding all rechecked as syntax. No caller-supplied raw framing, native receipt, ID issuance or barrier implied. Work charged before measured assembly, cancellation checked in chunks. Terminal physical preparation requires checked complete candidate SegmentScan; typed model semantics and original already persisted prefix independently qualified by owner.
+
+**TEST-920B0B895E6565F4108E-R224-01 (verifies REQ-920B0B895E6565F4108E-R224-01).** Independent Doc67 digest and byte-for-byte ID1-F/G reencoding, checked commit/abort frame validation; no activation. Final exact local evidence is separate; full runtime, provider crash/restart qualification and stable public format approval remain NotRun.
+
+
+## Rev226 — typed exact WAL writer and shared batch digest
+
+**REQ-920B0B895E6565F4108E-R226-01.** Typed WAL framing consumes typed Begin, Mutation, Intent, Commit and Abort records through exact canonical CV1 atoms and bounded checked little-endian payload assembly, revalidated via the existing record parser before output. Optional fields preserve canonical presence byte; dynamic values preserve exact already validated bytes, without introducing a parallel CV1 or descriptor codec. Batch digest validates an exact consecutive Begin-led sequence with matching transaction and ordinal, Intent local ordinal monotone, no terminal frames; shared internal checked_batch_digest defines the exact single byte-order domain algorithm used by both typed producer and existing reader. Neither digest nor frame independently grants physical submission, semantic authorization, stable identity, logical receipt, or End rotation. Resource grants cover measured prefix, frame and retained custody; cancellation releases temporaries and refuses before returning candidate.
+
+**TEST-920B0B895E6565F4108E-R226-01 (NotRun in design; verifies REQ-920B0B895E6565F4108E-R226-01).** Round-trip exact independently pinned Begin/Mutation/Commit/Abort goldens; typed Intent and traced Abort round-trip exact; shared digest equals independent expected Commit batch digest and reader; reordered, wrong ordinal, wrong tx, terminal in batch, invalid optional field, and cancellation refuse. Grant released with no retained charges. Actual local evidence separately recorded.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-17CDE9451D30A8003868"
 title: "Rust contract: crates/samueldb-registry/src/provider.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 167
+revision: 7
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-registry/src/provider.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/registry.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-17CDE9451D30A8003868-813FFB0E44","REQ-17CDE9451D30A8003868-6D2BA34116","REQ-17CDE9451D30A8003868-R149-01","REQ-17CDE9451D30A8003868-R149-02","REQ-17CDE9451D30A8003868-R156-01","REQ-17CDE9451D30A8003868-R157-01","REQ-17CDE9451D30A8003868-R161-01","REQ-17CDE9451D30A8003868-R167-01"]
-test_ids: ["TEST-17CDE9451D30A8003868-A2E94225D0","TEST-17CDE9451D30A8003868-E3641F06A0","TEST-17CDE9451D30A8003868-3C46EDE415","TEST-17CDE9451D30A8003868-R149-01","TEST-17CDE9451D30A8003868-R149-02","TEST-17CDE9451D30A8003868-R156-01","TEST-17CDE9451D30A8003868-R157-01","TEST-17CDE9451D30A8003868-R161-01","TEST-17CDE9451D30A8003868-R167-01"]
+requirement_ids: ["REQ-17CDE9451D30A8003868-813FFB0E44","REQ-17CDE9451D30A8003868-6D2BA34116","REQ-17CDE9451D30A8003868-R149-01","REQ-17CDE9451D30A8003868-R149-02","REQ-17CDE9451D30A8003868-R156-01","REQ-17CDE9451D30A8003868-R157-01","REQ-17CDE9451D30A8003868-R161-01","REQ-17CDE9451D30A8003868-R167-01","REQ-17CDE9451D30A8003868-R223-01"]
+test_ids: ["TEST-17CDE9451D30A8003868-A2E94225D0","TEST-17CDE9451D30A8003868-E3641F06A0","TEST-17CDE9451D30A8003868-3C46EDE415","TEST-17CDE9451D30A8003868-R149-01","TEST-17CDE9451D30A8003868-R149-02","TEST-17CDE9451D30A8003868-R156-01","TEST-17CDE9451D30A8003868-R157-01","TEST-17CDE9451D30A8003868-R161-01","TEST-17CDE9451D30A8003868-R167-01","TEST-17CDE9451D30A8003868-R223-01"]
 referenced_requirement_ids: ["F01","F53"]
 prior_document_sha256: "bc772fd952a7d6bcfbf8aa42372ef6ef0cd8facc584c1c3a38174c91010fffec"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R167 Q0 scoped D4 handoff and adjacent design boundaries; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "2dc220d45764ebfd8fa94f38eae43357884c9d12d2cdc8c5abb1fac699cffe2f"
-paired_requirement_tests: [{"requirement":"REQ-17CDE9451D30A8003868-R149-01","test":"TEST-17CDE9451D30A8003868-R149-01","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R149-02","test":"TEST-17CDE9451D30A8003868-R149-02","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R156-01","test":"TEST-17CDE9451D30A8003868-R156-01","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R157-01","test":"TEST-17CDE9451D30A8003868-R157-01","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R161-01","test":"TEST-17CDE9451D30A8003868-R161-01","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R167-01","test":"TEST-17CDE9451D30A8003868-R167-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-17CDE9451D30A8003868-R149-01","test":"TEST-17CDE9451D30A8003868-R149-01","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R149-02","test":"TEST-17CDE9451D30A8003868-R149-02","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R156-01","test":"TEST-17CDE9451D30A8003868-R156-01","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R157-01","test":"TEST-17CDE9451D30A8003868-R157-01","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R161-01","test":"TEST-17CDE9451D30A8003868-R161-01","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R167-01","test":"TEST-17CDE9451D30A8003868-R167-01","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R223-01","test":"TEST-17CDE9451D30A8003868-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-registry/src/provider.rs
@@ -258,3 +258,10 @@ Controlling design references: [registry.contract.md](registry.contract.md) · [
 **TEST-17CDE9451D30A8003868-R167-01 (NotRun; verifies REQ-17CDE9451D30A8003868-R167-01).** NotRun: Install two synthetic adapter instances with equal labels and differing exact registrations; only adopted one may be used. Retire it after admission; no substitution, nested registry gate, or claim that retirement authorizes a result.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 223 — Scoped D1C-ID1 static Registry qualification
+
+**REQ-17CDE9451D30A8003868-R223-01.** Existing borrowed ActiveBinding and non-clone QualifiedPort lifecycle is reused without introducing provider callbacks. Pending validation and single adoption depend on exact original root, mode3 descriptor, scope and counted record; retirement blocks pending live use and adoption but cleanup retains exact original adapter reference. Only trusted Core owner after actual drain may release exact reservation once; no live token serialization or physical writer authority.
+
+**TEST-17CDE9451D30A8003868-R223-01 (verifies REQ-17CDE9451D30A8003868-R223-01).** retirement_cancellation_counts_original_obligation_and_reuse_refuses: foreign registry/ledger, scope, retirement-before-adoption, duplicate adoption, exact cleanup/release, old offer and slot reuse refuse. Independent final evidence is recorded separately; real provider qualification, actual durable recovery, runtime and hosted activation remain NotRun.

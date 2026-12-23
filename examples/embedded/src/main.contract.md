@@ -3,10 +3,10 @@ document_id: "SDB-DOC-0D78C1C262BB59D75B1A"
 title: "Rust contract: examples/embedded/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 18
-package_revision: 195
+revision: 26
+package_revision: 221
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "examples/embedded/src/main.rs"
 contract_level: 4
 design_path: "examples/embedded/src/main.contract.md"
@@ -15,19 +15,22 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-0D78C1C262BB59D75B1A-813FFB0E44","REQ-0D78C1C262BB59D75B1A-6D2BA34116","REQ-0D78C1C262BB59D75B1A-R149-01","REQ-0D78C1C262BB59D75B1A-R149-02","REQ-0D78C1C262BB59D75B1A-R158-01","REQ-0D78C1C262BB59D75B1A-R159-01","REQ-0D78C1C262BB59D75B1A-R160-01","REQ-0D78C1C262BB59D75B1A-R164-01","REQ-0D78C1C262BB59D75B1A-R165-01","REQ-0D78C1C262BB59D75B1A-R166-01","REQ-0D78C1C262BB59D75B1A-R167-01","REQ-0D78C1C262BB59D75B1A-R168-01","REQ-0D78C1C262BB59D75B1A-R169-01","REQ-0D78C1C262BB59D75B1A-R170-01","REQ-0D78C1C262BB59D75B1A-R171-01","REQ-0D78C1C262BB59D75B1A-R172-01","REQ-0D78C1C262BB59D75B1A-R189-01","REQ-0D78C1C262BB59D75B1A-R193-01","REQ-0D78C1C262BB59D75B1A-R194-01","REQ-0D78C1C262BB59D75B1A-R195-01"]
-test_ids: ["TEST-0D78C1C262BB59D75B1A-A2E94225D0","TEST-0D78C1C262BB59D75B1A-4F0E64211D","TEST-0D78C1C262BB59D75B1A-3C46EDE415","TEST-0D78C1C262BB59D75B1A-R149-01","TEST-0D78C1C262BB59D75B1A-R149-02","TEST-0D78C1C262BB59D75B1A-R158-01","TEST-0D78C1C262BB59D75B1A-R159-01","TEST-0D78C1C262BB59D75B1A-R160-01","TEST-0D78C1C262BB59D75B1A-R164-01","TEST-0D78C1C262BB59D75B1A-R165-01","TEST-0D78C1C262BB59D75B1A-R166-01","TEST-0D78C1C262BB59D75B1A-R167-01","TEST-0D78C1C262BB59D75B1A-R168-01","TEST-0D78C1C262BB59D75B1A-R169-01","TEST-0D78C1C262BB59D75B1A-R170-01","TEST-0D78C1C262BB59D75B1A-R171-01","TEST-0D78C1C262BB59D75B1A-R172-01","TEST-0D78C1C262BB59D75B1A-R189-01","TEST-0D78C1C262BB59D75B1A-R193-01","TEST-0D78C1C262BB59D75B1A-R194-01","TEST-0D78C1C262BB59D75B1A-R195-01"]
+requirement_ids: ["REQ-0D78C1C262BB59D75B1A-813FFB0E44","REQ-0D78C1C262BB59D75B1A-6D2BA34116","REQ-0D78C1C262BB59D75B1A-R149-01","REQ-0D78C1C262BB59D75B1A-R149-02","REQ-0D78C1C262BB59D75B1A-R158-01","REQ-0D78C1C262BB59D75B1A-R159-01","REQ-0D78C1C262BB59D75B1A-R160-01","REQ-0D78C1C262BB59D75B1A-R164-01","REQ-0D78C1C262BB59D75B1A-R165-01","REQ-0D78C1C262BB59D75B1A-R166-01","REQ-0D78C1C262BB59D75B1A-R167-01","REQ-0D78C1C262BB59D75B1A-R168-01","REQ-0D78C1C262BB59D75B1A-R169-01","REQ-0D78C1C262BB59D75B1A-R170-01","REQ-0D78C1C262BB59D75B1A-R171-01","REQ-0D78C1C262BB59D75B1A-R172-01","REQ-0D78C1C262BB59D75B1A-R189-01","REQ-0D78C1C262BB59D75B1A-R193-01","REQ-0D78C1C262BB59D75B1A-R194-01","REQ-0D78C1C262BB59D75B1A-R195-01","REQ-0D78C1C262BB59D75B1A-R213-01","REQ-0D78C1C262BB59D75B1A-R216-01","REQ-0D78C1C262BB59D75B1A-R218-01","REQ-0D78C1C262BB59D75B1A-R219-01","REQ-0D78C1C262BB59D75B1A-R219-AGG-01","REQ-0D78C1C262BB59D75B1A-R220-GROUP-01","REQ-0D78C1C262BB59D75B1A-R220-ORDER-01","REQ-0D78C1C262BB59D75B1A-R221-01","REQ-0D78C1C262BB59D75B1A-R221-K1-01"]
+test_ids: ["TEST-0D78C1C262BB59D75B1A-A2E94225D0","TEST-0D78C1C262BB59D75B1A-4F0E64211D","TEST-0D78C1C262BB59D75B1A-3C46EDE415","TEST-0D78C1C262BB59D75B1A-R149-01","TEST-0D78C1C262BB59D75B1A-R149-02","TEST-0D78C1C262BB59D75B1A-R158-01","TEST-0D78C1C262BB59D75B1A-R159-01","TEST-0D78C1C262BB59D75B1A-R160-01","TEST-0D78C1C262BB59D75B1A-R164-01","TEST-0D78C1C262BB59D75B1A-R165-01","TEST-0D78C1C262BB59D75B1A-R166-01","TEST-0D78C1C262BB59D75B1A-R167-01","TEST-0D78C1C262BB59D75B1A-R168-01","TEST-0D78C1C262BB59D75B1A-R169-01","TEST-0D78C1C262BB59D75B1A-R170-01","TEST-0D78C1C262BB59D75B1A-R171-01","TEST-0D78C1C262BB59D75B1A-R172-01","TEST-0D78C1C262BB59D75B1A-R189-01","TEST-0D78C1C262BB59D75B1A-R193-01","TEST-0D78C1C262BB59D75B1A-R194-01","TEST-0D78C1C262BB59D75B1A-R195-01","TEST-0D78C1C262BB59D75B1A-R213-01","TEST-0D78C1C262BB59D75B1A-R216-01","TEST-0D78C1C262BB59D75B1A-R218-01","TEST-0D78C1C262BB59D75B1A-R219-01","TEST-0D78C1C262BB59D75B1A-R219-AGG-01","TEST-0D78C1C262BB59D75B1A-R220-GROUP-01","TEST-0D78C1C262BB59D75B1A-R220-ORDER-01","TEST-0D78C1C262BB59D75B1A-R221-01","TEST-0D78C1C262BB59D75B1A-R221-K1-01"]
 referenced_requirement_ids: ["F01","F03","F20"]
-prior_document_sha256: "92240d15de71c3b5a5942226b9f71207c5ea2385b4e1f3c2cafc781f9a5d9a85"
+prior_document_sha256: "bfee87d6072de03c0a8827b420815739c7a9aa362e89d493325238ae32cf1096"
 source_revision: "Rev145"
 coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "4d383c2bee800d0db4491f2bd7b1465a1b3ede532403a3f2b59604ac032cc111"
-paired_requirement_tests: [{"requirement":"REQ-0D78C1C262BB59D75B1A-R149-01","test":"TEST-0D78C1C262BB59D75B1A-R149-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R149-02","test":"TEST-0D78C1C262BB59D75B1A-R149-02","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R158-01","test":"TEST-0D78C1C262BB59D75B1A-R158-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R159-01","test":"TEST-0D78C1C262BB59D75B1A-R159-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R160-01","test":"TEST-0D78C1C262BB59D75B1A-R160-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R164-01","test":"TEST-0D78C1C262BB59D75B1A-R164-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R165-01","test":"TEST-0D78C1C262BB59D75B1A-R165-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R166-01","test":"TEST-0D78C1C262BB59D75B1A-R166-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R167-01","test":"TEST-0D78C1C262BB59D75B1A-R167-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R168-01","test":"TEST-0D78C1C262BB59D75B1A-R168-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R169-01","test":"TEST-0D78C1C262BB59D75B1A-R169-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R170-01","test":"TEST-0D78C1C262BB59D75B1A-R170-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R171-01","test":"TEST-0D78C1C262BB59D75B1A-R171-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R172-01","test":"TEST-0D78C1C262BB59D75B1A-R172-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R189-01","test":"TEST-0D78C1C262BB59D75B1A-R189-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R193-01","test":"TEST-0D78C1C262BB59D75B1A-R193-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R194-01","test":"TEST-0D78C1C262BB59D75B1A-R194-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R195-01","test":"TEST-0D78C1C262BB59D75B1A-R195-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-0D78C1C262BB59D75B1A-R149-01","test":"TEST-0D78C1C262BB59D75B1A-R149-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R149-02","test":"TEST-0D78C1C262BB59D75B1A-R149-02","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R158-01","test":"TEST-0D78C1C262BB59D75B1A-R158-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R159-01","test":"TEST-0D78C1C262BB59D75B1A-R159-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R160-01","test":"TEST-0D78C1C262BB59D75B1A-R160-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R164-01","test":"TEST-0D78C1C262BB59D75B1A-R164-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R165-01","test":"TEST-0D78C1C262BB59D75B1A-R165-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R166-01","test":"TEST-0D78C1C262BB59D75B1A-R166-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R167-01","test":"TEST-0D78C1C262BB59D75B1A-R167-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R168-01","test":"TEST-0D78C1C262BB59D75B1A-R168-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R169-01","test":"TEST-0D78C1C262BB59D75B1A-R169-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R170-01","test":"TEST-0D78C1C262BB59D75B1A-R170-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R171-01","test":"TEST-0D78C1C262BB59D75B1A-R171-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R172-01","test":"TEST-0D78C1C262BB59D75B1A-R172-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R189-01","test":"TEST-0D78C1C262BB59D75B1A-R189-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R193-01","test":"TEST-0D78C1C262BB59D75B1A-R193-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R194-01","test":"TEST-0D78C1C262BB59D75B1A-R194-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R195-01","test":"TEST-0D78C1C262BB59D75B1A-R195-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R213-01","test":"TEST-0D78C1C262BB59D75B1A-R213-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R216-01","test":"TEST-0D78C1C262BB59D75B1A-R216-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R218-01","test":"TEST-0D78C1C262BB59D75B1A-R218-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R219-01","test":"TEST-0D78C1C262BB59D75B1A-R219-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R219-AGG-01","test":"TEST-0D78C1C262BB59D75B1A-R219-AGG-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R220-GROUP-01","test":"TEST-0D78C1C262BB59D75B1A-R220-GROUP-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R220-ORDER-01","test":"TEST-0D78C1C262BB59D75B1A-R220-ORDER-01","status":"NotRun"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R221-01","test":"TEST-0D78C1C262BB59D75B1A-R221-01","status":"Pass"},{"requirement":"REQ-0D78C1C262BB59D75B1A-R221-K1-01","test":"TEST-0D78C1C262BB59D75B1A-R221-K1-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Existing host candidate is design scoped; actual qualified embedded target and persistence provider not run."}
 r194_review: {"disposition":"D4 scoped documentary handoff for inherited G1-V host only; runtime NotRun","remaining_gate":"Broader roles remain outside this scoped D4: Other durable and optional host branches must retain their independently selected profile-specific contracts; no wider runtime or backend selection. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute."}
 approved_design_scopes: ["SDL-K1-local: D4 scoped; runtime NotRun","G1-V host: D4 scoped; runtime NotRun"]
+r213_owner_approved_scope: "G1-V embedded host only; Platform and Storage API direct normal edges; runtime evidence separately recorded"
+r213_prior_document_sha256: "c7979138480ece160d1c5e60f9b5e620257d9559bb219b0019ecf20f90eafccf"
+r221_integrated_host_review: {"join_document":"0e7976019eaedcbe13aae03413391f7f55d659f1852e22bfab7de78ca5b74487","k1_document":"e7496c2dc7ee06b5868a6336350b5806c648e14c9c05ac03dc02cc923995c48b","scope":"Prior body and both selected owner clauses preserved; reciprocal mixed host selection refused; local fixture evidence distinct from CI/production."}
 ---
 
 # Rust contract: examples/embedded/src/main.rs
@@ -425,3 +428,91 @@ Controlling design references: [core.md](../../../docs/implementation/crates/cor
 **Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+## Revision 213 — Owner-approved embedded host edge clarification
+
+The owner's two-edge clarification authorizes this existing G1-V host to import Platform and Storage API directly, alongside the prior 11 normal host dependencies. Use Platform `VolatileHost::qualify` with exact reviewed synthetic local descriptor and `memory_provider()`; inject Storage API `BoundG1vEncoder::new` to the actual Transaction adapter over actual MemoryStore. No hidden provider, fake EnginePort, transitive import, Testkit runtime role or optional feature/command. Root Registry, synthetic clock/capacities and resource grants are explicitly local fixture inputs, not production trust qualification. Use existing Core public Open/Begin/Write/Read/Commit/End/Close and exact same root metadata projection for inert typed relation input layout; actual catalog and Security owners independently validate it.
+
+The implemented selected synthetic branch creates items at F1/E1, stages and reads 9007199254740993 with Decimal(1230,-2) normalized to coefficient 123, exponent -1, confirms prior reader absence, actual CommittedVolatile F2/E1 and fresh reader result, ends exact owners and closes. A separately created same-label Registry/MemoryStore incarnation is empty F0/E0 and does not share authority. Required durability/network capability requests must refuse before lease acquisition with unchanged registry counts; no fallback or historical receipt. Fixed synthetic console output occurs only after both retirements; no arbitrary user payload/input, filesystem/network or persistent provider. Unknown program arguments refuse before setup. No qualified host clock or broader LV5/N10/hosted evidence is implied. All future independently selected advanced host branches remain design-only.
+
+**REQ-0D78C1C262BB59D75B1A-R213-01.** MUST enforce the exact reviewed host-only direct-edge/feature/target boundary and preserve all earlier independent designs.
+
+**TEST-0D78C1C262BB59D75B1A-R213-01 (separate local evidence; documentary NotRun).** Run exact selected binary with no args; compare actual typed observations (wide limbs, Decimal canonical value, old/new visibility and exact commit frontier/epoch, closed registry owners and distinct fresh identity) before fixed bounded output. Unsupported required durability/network leave lease counters unchanged. Repeat unexpected argument (nonzero, no stdout) and omitted feature (Cargo target unavailable). Actual execution evidence belongs to the separate local register; no hosted/release/durable Pass inferred.
+
+
+## Revision 216 — approved static local Q0 owner integration candidate
+
+Host assembles concrete Memory provider with original borrowed synthetic Resource clock, reviewed native Registry binding, immutable Security field policy and Transaction-owned Q0Adapter wrapping the fixed Query Q0ReferenceExecutor. The explicitly selected q0-reference branch requests TypedQuery as required before open, never silently chooses baseline. Static Q0 review carries separate fixed synthetic descriptor/artifact/executor/provider-clock labels, not production evidence. No callback selected by caller, raw page, private read token or alternate owner gate. Existing G1-V branch and unsupported durability/network refusal remain unchanged. The demonstration creates Relation, commits actual exact wide Integer key and Decimal 12.3, proves old reader and new reader separation, queries explicit projected price with exact Integer predicate over original pinned Read, emits only fixed checked completion text after both independent owners close. No semantic maximum, platform-clock qualification, persistence, external I/O beyond fixed console output or production deployment.
+
+**REQ-0D78C1C262BB59D75B1A-R216-01.** MUST Use immutable statically reviewed Q0 composition and one complete result per request without weakening existing host scope.
+
+**TEST-0D78C1C262BB59D75B1A-R216-01 (NotRun; verifies REQ-0D78C1C262BB59D75B1A-R216-01).** Run actual embedded selected cells and verify exact old/new pinned observations; wider runtime status stays NotRun.
+
+**Independent local execution evidence (Pass, scoped to actual named checks only):** Actual local embedded binary compiled and ran in both selected G1-V and explicit q0-reference. Actual Q0 old reader produced complete empty result, later pinned reader exactly one projected normalized Decimal value 12.3. The contract does not equate this success with proof of authentication, general timing noninterference, or production static review; those are outside local fixture evidence.
+
+
+## Revision 218 — local SQL0-Q0 implementation candidate
+
+Under explicit sql0-q0, the existing single embedded executable checks textual projection against its own original old and fresh borrowed reads of the synthetic items relation, separately selected using exact name and expected stable ID. SQL syntax earns no authority, cannot create or reopen a transaction, and shares the existing Q0 result gate. The embedded fixture verifies empty old pin, exact normalized decimal 12.3 from fresh pin, and LIMIT-0 refusal before dispatch. Original host-owned End and close remain unchanged. No user-input mode, durable/server/network or other language activation.
+
+**REQ-0D78C1C262BB59D75B1A-R218-01.** MUST preserve the exact R168 local bridge and original independent header scope.
+
+**TEST-0D78C1C262BB59D75B1A-R218-01 (NotRun; verifies REQ-0D78C1C262BB59D75B1A-R218-01).** Run the existing embedded executable under its explicit sql0-q0 feature. Require verified fixed output only after both original host-owned closes, with old pinned result empty, qualified fresh projection decimal 12.3 and LIMIT 0 refused. Check prior modes separately.
+
+**Independent local evidence (Pass, exact named execution only):** actual locked offline explicit SQL0-Q0 embedded binary emitted fixed checked output `synthetic SQL0-Q0: exact projected decimal=12.3; old pinned result empty; LIMIT refused` after existing verified G1-V/Q0 outputs and original two owner closes. No user data/network or remote result and no durable support. Earlier modes and hosted qualification remain independently scoped.
+
+
+## Revision 219 — Owner-approved SDL0 integration
+
+**REQ-0D78C1C262BB59D75B1A-R219-01.** The selected synthetic SDL text route retains the parsed source and charged frontend until lower/Query execution finishes; the neutral caller data is inert, not origin or permission proof. It preserves original selected relation, exact single pinned Q0 execution, old empty result, current exact Decimal projection and valid LIMIT refusal without scan.
+
+**TEST-0D78C1C262BB59D75B1A-R219-01 (NotRun; verifies REQ-0D78C1C262BB59D75B1A-R219-01).** Run native selected embedded main and check fixed verified output; compare independently selected ordinary and SQL main.
+
+Existing broad maturity and historical evidence remain unchanged.
+
+
+## Revision 219 — approved exact typed global aggregate local candidate
+
+Under explicit agg0-global the fixed synthetic example assembles the distinct reviewed Aggregate adapter, using aggregate row/disclosure facts and operand permission on the primary Integer field, without normal projection disclosure. Existing typed source creation and one original Read per snapshot remain host-owned. Check old empty snapshot one positional row [0, typed Null, 0, typed Null]; current single-row exact integer [1, 9007199254740993, 1, 9007199254740993] with ordinal nonnullable COUNT and nullable SUM descriptors. Checked receiver disposal and original read/close order are retained. No SQL/SDL/join/grouped/parallel/spill/durable activation and no runtime user input.
+
+**REQ-0D78C1C262BB59D75B1A-R219-AGG-01.** MUST preserve original independently approved owner boundaries and establish exact local R171 behavior only.
+
+**TEST-0D78C1C262BB59D75B1A-R219-AGG-01 (NotRun; verifies REQ-0D78C1C262BB59D75B1A-R219-AGG-01).** Run existing embedded binary under explicit agg0-global and require only fixed verified output after both original owner closes. Check exact typed empty and fresh aggregate descriptors and wide sums; prior G1-V/Q0/SQL host cells independently selected.
+
+**Local observed evidence (Pass, exact selected execution):** locked offline native run under agg0-global emitted fixed `synthetic AGG0: empty [0,NULL,0,NULL]; current [1,9007199254740993,1,9007199254740993]; complete owner result` after both original owners closed. Actual separately registered aggregate-only typed rights and checked receiver release; no ordinary row projection or textual language selected. Other modes and hosted CI remain separate.
+
+
+## Revision 220 — Separate native GROUP candidate
+
+**REQ-0D78C1C262BB59D75B1A-R220-GROUP-01.** Group mode retains the original checked synthetic host and adds only its local nullable Integer bucket declaration. Phase-specific original result checks cover zero-group schema and Null-key count with exact wide Integer sum; all output after original close.
+
+**TEST-0D78C1C262BB59D75B1A-R220-GROUP-01 (scoped executed evidence; full inherited acceptance remains NotRun; verifies REQ-0D78C1C262BB59D75B1A-R220-GROUP-01).** Actual selected embedded binary passed fixed GROUP0 line after verified original two closes.
+
+Prior design and broad maturity remain unchanged.
+
+
+## Revision 220 — Separate native ORDER candidate
+
+**REQ-0D78C1C262BB59D75B1A-R220-ORDER-01.** ORDER1 mode uses the original selected immutable read and separately admitted rank field, projection only, fixed per-attempt staging and output grant. Existing two pinned reads verify empty old result and exact fresh normalized Decimal without hidden rank key and only print after both owner closes.
+
+**TEST-0D78C1C262BB59D75B1A-R220-ORDER-01 (scoped executed evidence; full inherited acceptance remains NotRun; verifies REQ-0D78C1C262BB59D75B1A-R220-ORDER-01).** Actual selected embedded main emitted fixed scoped ORDER1 verified result.
+
+Prior design and broad maturity remain unchanged.
+
+
+## Revision 221 — actual local SQL-J1 selected host
+
+**REQ-0D78C1C262BB59D75B1A-R221-01.** The selected synthetic host MUST bind only the matching ReviewedQ0JoinStaticRecord to the matching static Q0JoinAdapter and exact SqlJ1ReferenceExecutor, never fallback to projection Q0; role-specific independently granted rights, original read, statically parsed same-instance self join and checked output envelope disposal. Fixture caps are explicit resource bounds, not semantic limits. Both owner retirements and old-pin emptiness preserve the exact verified G1-V demonstration; all profile selection is build-time.
+
+**TEST-0D78C1C262BB59D75B1A-R221-01 (Pass; verifies REQ-0D78C1C262BB59D75B1A-R221-01; scoped synthetic local runtime only).** Local actual embedded demo printed same-cut two-role self join, old pin empty and exactly 12.3 decimal projections after all original owner retirement checks; no live host, durability or production provider qualification. Historical broader statuses remain unchanged.
+
+## R221-K1 exact selected host
+
+**REQ-0D78C1C262BB59D75B1A-R221-K1-01.** Exact SDL-K1 synthetic host independently selects K1 registration, obtains owner-qualified original Read, creates typed KV Text→Rational, commits 1/3, checks old pinned absence and new Found with exact key/value/version, explicitly disposes privately charged point and parser and closes original owner before successful fixed output. No runtime selector, alternate provider, scan or public intermediate Get. Caller ID is an inert expectation; no raw name fallback.
+
+**TEST-0D78C1C262BB59D75B1A-R221-K1-01 (NotRun for full acceptance).** Selected local execution and existing regressions recorded independently, no broader qualification or hosted CI claimed.
+
+
+### Joint Rev221 host integration
+
+SQL-J1 and SDL-K1 are independently selected synthetic profiles. The existing embedded manifest and main explicitly reject mixing any two optional profiles, including this pair; neither profile activates the other. The existing isolation and SDL conformance targets exercise their respective actual owner paths without adding a new target. Prior fixture semantics and separate hosted or production qualification gates remain intact.

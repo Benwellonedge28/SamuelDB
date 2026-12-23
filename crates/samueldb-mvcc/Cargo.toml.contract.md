@@ -3,8 +3,8 @@ document_id: "SDB-DOC-90C6ED2E25505BBA6619"
 title: "Build contract: crates/samueldb-mvcc/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-mvcc/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/mvcc.md"
 parent_basis: "owner crate"
 dependencies: ["core","types","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-90C6ED2E25505BBA6619-074848E0F6","REQ-90C6ED2E25505BBA6619-2649C12C29","REQ-90C6ED2E25505BBA6619-39988937F7","REQ-90C6ED2E25505BBA6619-BBFC16FDE3","REQ-90C6ED2E25505BBA6619-8BDBFFB283","REQ-90C6ED2E25505BBA6619-5831A23246","REQ-90C6ED2E25505BBA6619-FA19F47C71","REQ-90C6ED2E25505BBA6619-R150-01","REQ-90C6ED2E25505BBA6619-R150-02","REQ-90C6ED2E25505BBA6619-R160-01","REQ-90C6ED2E25505BBA6619-R196-01","REQ-90C6ED2E25505BBA6619-R197-01"]
-test_ids: ["TEST-90C6ED2E25505BBA6619-9A8163E88B","TEST-90C6ED2E25505BBA6619-R150-01","TEST-90C6ED2E25505BBA6619-R150-02","TEST-90C6ED2E25505BBA6619-R160-01","TEST-90C6ED2E25505BBA6619-R196-01","TEST-90C6ED2E25505BBA6619-R197-01"]
+requirement_ids: ["REQ-90C6ED2E25505BBA6619-074848E0F6","REQ-90C6ED2E25505BBA6619-2649C12C29","REQ-90C6ED2E25505BBA6619-39988937F7","REQ-90C6ED2E25505BBA6619-BBFC16FDE3","REQ-90C6ED2E25505BBA6619-8BDBFFB283","REQ-90C6ED2E25505BBA6619-5831A23246","REQ-90C6ED2E25505BBA6619-FA19F47C71","REQ-90C6ED2E25505BBA6619-R150-01","REQ-90C6ED2E25505BBA6619-R150-02","REQ-90C6ED2E25505BBA6619-R160-01","REQ-90C6ED2E25505BBA6619-R196-01","REQ-90C6ED2E25505BBA6619-R197-01","REQ-90C6ED2E25505BBA6619-R222-01","REQ-90C6ED2E25505BBA6619-R223-01"]
+test_ids: ["TEST-90C6ED2E25505BBA6619-9A8163E88B","TEST-90C6ED2E25505BBA6619-R150-01","TEST-90C6ED2E25505BBA6619-R150-02","TEST-90C6ED2E25505BBA6619-R160-01","TEST-90C6ED2E25505BBA6619-R196-01","TEST-90C6ED2E25505BBA6619-R197-01","TEST-90C6ED2E25505BBA6619-R222-01","TEST-90C6ED2E25505BBA6619-R223-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "6a88aeb05a88f05ba2aedf48d5f1b66638e510d16926be31c0f52aaf2ab78977"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "5c1b1dffaa5b08e57057ec536f8f2de6422823b7f60dbc9ea23e8b64067bda88"
-paired_requirement_tests: [{"requirement":"REQ-90C6ED2E25505BBA6619-R150-01","test":"TEST-90C6ED2E25505BBA6619-R150-01","status":"NotRun"},{"requirement":"REQ-90C6ED2E25505BBA6619-R150-02","test":"TEST-90C6ED2E25505BBA6619-R150-02","status":"NotRun"},{"requirement":"REQ-90C6ED2E25505BBA6619-R160-01","test":"TEST-90C6ED2E25505BBA6619-R160-01","status":"NotRun"},{"requirement":"REQ-90C6ED2E25505BBA6619-R196-01","test":"TEST-90C6ED2E25505BBA6619-R196-01","status":"NotRun"},{"requirement":"REQ-90C6ED2E25505BBA6619-R197-01","test":"TEST-90C6ED2E25505BBA6619-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-90C6ED2E25505BBA6619-R150-01","test":"TEST-90C6ED2E25505BBA6619-R150-01","status":"NotRun"},{"requirement":"REQ-90C6ED2E25505BBA6619-R150-02","test":"TEST-90C6ED2E25505BBA6619-R150-02","status":"NotRun"},{"requirement":"REQ-90C6ED2E25505BBA6619-R160-01","test":"TEST-90C6ED2E25505BBA6619-R160-01","status":"NotRun"},{"requirement":"REQ-90C6ED2E25505BBA6619-R196-01","test":"TEST-90C6ED2E25505BBA6619-R196-01","status":"NotRun"},{"requirement":"REQ-90C6ED2E25505BBA6619-R197-01","test":"TEST-90C6ED2E25505BBA6619-R197-01","status":"NotRun"},{"requirement":"REQ-90C6ED2E25505BBA6619-R222-01","test":"TEST-90C6ED2E25505BBA6619-R222-01","status":"NotRun"},{"requirement":"REQ-90C6ED2E25505BBA6619-R223-01","test":"TEST-90C6ED2E25505BBA6619-R223-01","status":"NotRun"}]
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure branch-base and retention plan approval pending; actual branch isolated authority, native conditional removal, physical erasure and distributed/tenant handling remain separate."}
 r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of the independent P021 exact fixture conflict evaluator/verification selector. Actual LOCAL-OCC1 multiwriter reservation, retained real journal, serialized decision, WAL/recovery and typed comparator activation remain unqualified."}
 ---
@@ -220,3 +220,17 @@ Controlling design references: [mvcc.md](../../docs/implementation/crates/mvcc.m
 **Remaining gate:** Owner approval of the independent P021 exact fixture conflict evaluator/verification selector. Actual LOCAL-OCC1 multiwriter reservation, retained real journal, serialized decision, WAL/recovery and typed comparator activation remain unqualified..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 222 — MVCC-PLAN-V1 scoped local implementation
+
+**REQ-90C6ED2E25505BBA6619-R222-01.** Separate default-off mvcc-plan-v1 selects exactly lib.rs, branch_base.rs and vacuum.rs, forwarding only existing Resource/g1-v and Error/g1-v optional edges. Existing G1-V selection unchanged. This is not a native branch or maintenance capability.
+
+**TEST-90C6ED2E25505BBA6619-R222-01 (verifies REQ-90C6ED2E25505BBA6619-R222-01).** Verify exact isolated selected graph and default-off source; separately run the seven legacy G1-V tests with strict Clippy. Local selected-source evidence lives in the separate revision register; D0 metadata retains runtime NotRun, and production activation remains excluded.
+
+
+## Rev223 — D1C-ID1 shared typed prerequisite
+
+**REQ-90C6ED2E25505BBA6619-R223-01.** Select explicit default-off d1c-id1 using the existing R160 direct normal edge set, forwarding only d1c-id1 to each direct dependency. No new package edge, dev/build dependency, external/native linkage, or provider activation. G1-V selection unchanged.
+
+**TEST-90C6ED2E25505BBA6619-R223-01 (verifies REQ-90C6ED2E25505BBA6619-R223-01).** Locked offline graph, default-off and both independently selected crate test and strict Clippy checks. Actual whole durable storage/provider conformance remains held. Actual integrated evidence is recorded separately.

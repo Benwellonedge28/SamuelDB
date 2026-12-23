@@ -3,8 +3,8 @@ document_id: "SDB-DOC-5A6869CE09F80D57B602"
 title: "Rust contract: crates/samueldb-registry/src/negotiation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 149
+revision: 3
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-registry/src/negotiation.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/registry.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-5A6869CE09F80D57B602-813FFB0E44","REQ-5A6869CE09F80D57B602-6D2BA34116","REQ-5A6869CE09F80D57B602-R149-01","REQ-5A6869CE09F80D57B602-R149-02"]
-test_ids: ["TEST-5A6869CE09F80D57B602-A2E94225D0","TEST-5A6869CE09F80D57B602-55116AEEF9","TEST-5A6869CE09F80D57B602-3C46EDE415","TEST-5A6869CE09F80D57B602-R149-01","TEST-5A6869CE09F80D57B602-R149-02"]
+requirement_ids: ["REQ-5A6869CE09F80D57B602-813FFB0E44","REQ-5A6869CE09F80D57B602-6D2BA34116","REQ-5A6869CE09F80D57B602-R149-01","REQ-5A6869CE09F80D57B602-R149-02","REQ-5A6869CE09F80D57B602-R223-01"]
+test_ids: ["TEST-5A6869CE09F80D57B602-A2E94225D0","TEST-5A6869CE09F80D57B602-55116AEEF9","TEST-5A6869CE09F80D57B602-3C46EDE415","TEST-5A6869CE09F80D57B602-R149-01","TEST-5A6869CE09F80D57B602-R149-02","TEST-5A6869CE09F80D57B602-R223-01"]
 referenced_requirement_ids: ["F01","F53"]
 prior_document_sha256: "6a9e564c578a3a304dd534354f72eeda236a79e26a5ba57877b09615aacede2c"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R149 scoped semantic clarification; D4 review pending"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f58f7870e0e85da81eb1b171984480b0a01a99eb80d454d2a4ca8af992d5fcb9"
-paired_requirement_tests: [{"requirement":"REQ-5A6869CE09F80D57B602-R149-01","test":"TEST-5A6869CE09F80D57B602-R149-01","status":"NotRun"},{"requirement":"REQ-5A6869CE09F80D57B602-R149-02","test":"TEST-5A6869CE09F80D57B602-R149-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-5A6869CE09F80D57B602-R149-01","test":"TEST-5A6869CE09F80D57B602-R149-01","status":"NotRun"},{"requirement":"REQ-5A6869CE09F80D57B602-R149-02","test":"TEST-5A6869CE09F80D57B602-R149-02","status":"NotRun"},{"requirement":"REQ-5A6869CE09F80D57B602-R223-01","test":"TEST-5A6869CE09F80D57B602-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-registry/src/negotiation.rs
@@ -200,3 +200,10 @@ Static G1-V uses explicit volatile profile and prequalified memory binding only 
 **Open before D4:** Review exact feature IDs/version-policy ordering, effect tuple composition and bounded selection policy; no new wire fields, runtime activation or implicit support claims. Actual first-profile negotiation acceptance remains NotRun.
 
 **Revision history:** R149 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Revision 223 — Scoped D1C-ID1 static Registry qualification
+
+**REQ-5A6869CE09F80D57B602-R223-01.** RequestedProfile::D1cId1 selects only the exact existing current root view binding and local durable role under captured scope. G1V and former Durable, Network, Protected requests refuse without fallback. Offer remains inert; exact view root, generation, descriptor, scope and provider borrow still independently validated by original counted acquisition.
+
+**TEST-5A6869CE09F80D57B602-R223-01 (verifies REQ-5A6869CE09F80D57B602-R223-01).** exact_adapter_independent_facts_scope_and_predecessor and retirement_cancellation_counts_original_obligation_and_reuse_refuses. Independent final evidence is recorded separately; real provider qualification, actual durable recovery, runtime and hosted activation remain NotRun.

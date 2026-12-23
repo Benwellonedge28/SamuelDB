@@ -3,8 +3,8 @@ document_id: "SDB-DOC-AC4CA99B08147EA72C05"
 title: "Rust contract: crates/samueldb-core/src/version.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 149
+revision: 3
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-core/src/version.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-AC4CA99B08147EA72C05-813FFB0E44","REQ-AC4CA99B08147EA72C05-6D2BA34116","REQ-AC4CA99B08147EA72C05-R149-01","REQ-AC4CA99B08147EA72C05-R149-02"]
-test_ids: ["TEST-AC4CA99B08147EA72C05-A2E94225D0","TEST-AC4CA99B08147EA72C05-8B424E012D","TEST-AC4CA99B08147EA72C05-A565AFE1CA","TEST-AC4CA99B08147EA72C05-R149-01","TEST-AC4CA99B08147EA72C05-R149-02"]
+requirement_ids: ["REQ-AC4CA99B08147EA72C05-813FFB0E44","REQ-AC4CA99B08147EA72C05-6D2BA34116","REQ-AC4CA99B08147EA72C05-R149-01","REQ-AC4CA99B08147EA72C05-R149-02","REQ-AC4CA99B08147EA72C05-R223-01"]
+test_ids: ["TEST-AC4CA99B08147EA72C05-A2E94225D0","TEST-AC4CA99B08147EA72C05-8B424E012D","TEST-AC4CA99B08147EA72C05-A565AFE1CA","TEST-AC4CA99B08147EA72C05-R149-01","TEST-AC4CA99B08147EA72C05-R149-02","TEST-AC4CA99B08147EA72C05-R223-01"]
 referenced_requirement_ids: ["F01","F04","F20","P099"]
-prior_document_sha256: "41bd3b4c4a8ecf0a674f824f4ac27197dd243d26eee1e0f2892b8268d22e43d5"
+prior_document_sha256: "b21d2ce65d8212639530f9330b228246923b6dcb68acfe0a5f24c64e592c596f"
 source_revision: "Rev145"
 coverage_status: "R149 scoped semantic clarification; D4 review pending"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a6cc1e2ba7e783b0289999ad089d51073e466a8e19085449f44130b363793dc1"
-paired_requirement_tests: [{"requirement":"REQ-AC4CA99B08147EA72C05-R149-01","test":"TEST-AC4CA99B08147EA72C05-R149-01","status":"NotRun"},{"requirement":"REQ-AC4CA99B08147EA72C05-R149-02","test":"TEST-AC4CA99B08147EA72C05-R149-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-AC4CA99B08147EA72C05-R149-01","test":"TEST-AC4CA99B08147EA72C05-R149-01","status":"NotRun"},{"requirement":"REQ-AC4CA99B08147EA72C05-R149-02","test":"TEST-AC4CA99B08147EA72C05-R149-02","status":"NotRun"},{"requirement":"REQ-AC4CA99B08147EA72C05-R223-01","test":"TEST-AC4CA99B08147EA72C05-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-core/src/version.rs
@@ -206,3 +206,10 @@ Format interpretation remains with qualified provider/encoding; registry approve
 **Open before D4:** Actual version tuples, directional table, migration approval evidence and supported targets need profile qualification. No new versions or persistent data migration are admitted.
 
 **Revision history:** R149 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+
+## Rev223 — selected D1C-ID1 Core owner seam
+
+**REQ-AC4CA99B08147EA72C05-R223-01.** DurableVersion is inert declaration requiring exact mode3, capability mask 7 and reservation bit. No numeric mode coercion or fallback; no physical format qualification from version fields.
+
+**TEST-AC4CA99B08147EA72C05-R223-01 (verifies REQ-AC4CA99B08147EA72C05-R223-01).** Mode2 synthetic request refusal before provider initialize; exact mode3 still requires owner proof. Exact local execution evidence separate; full provider, release and production qualification remain NotRun.

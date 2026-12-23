@@ -3,10 +3,10 @@ document_id: "SDB-DOC-FCDD48502AC6CA333DC8"
 title: "Rust contract: crates/samueldb-security/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 196
+revision: 15
+package_revision: 225
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-security/src/lib.rs"
 contract_level: 4
 design_path: "crates/samueldb-security/src/lib.contract.md"
@@ -15,19 +15,21 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-FCDD48502AC6CA333DC8-813FFB0E44","REQ-FCDD48502AC6CA333DC8-6D2BA34116","REQ-FCDD48502AC6CA333DC8-R153-01","REQ-FCDD48502AC6CA333DC8-R153-02","REQ-FCDD48502AC6CA333DC8-R162-01","REQ-FCDD48502AC6CA333DC8-R195-01","REQ-FCDD48502AC6CA333DC8-R196-01"]
-test_ids: ["TEST-FCDD48502AC6CA333DC8-A2E94225D0","TEST-FCDD48502AC6CA333DC8-9FC8F8A341","TEST-FCDD48502AC6CA333DC8-FCECD3959D","TEST-FCDD48502AC6CA333DC8-R153-01","TEST-FCDD48502AC6CA333DC8-R153-02","TEST-FCDD48502AC6CA333DC8-R162-01","TEST-FCDD48502AC6CA333DC8-R195-01","TEST-FCDD48502AC6CA333DC8-R196-01"]
+requirement_ids: ["REQ-FCDD48502AC6CA333DC8-813FFB0E44","REQ-FCDD48502AC6CA333DC8-6D2BA34116","REQ-FCDD48502AC6CA333DC8-R153-01","REQ-FCDD48502AC6CA333DC8-R153-02","REQ-FCDD48502AC6CA333DC8-R162-01","REQ-FCDD48502AC6CA333DC8-R195-01","REQ-FCDD48502AC6CA333DC8-R196-01","REQ-FCDD48502AC6CA333DC8-R215-01","REQ-FCDD48502AC6CA333DC8-R216-01","REQ-FCDD48502AC6CA333DC8-R219-01","REQ-FCDD48502AC6CA333DC8-R220-01","REQ-FCDD48502AC6CA333DC8-R220-02","REQ-FCDD48502AC6CA333DC8-R221-01","REQ-FCDD48502AC6CA333DC8-R221-02","REQ-FCDD48502AC6CA333DC8-R223-01","REQ-FCDD48502AC6CA333DC8-R225-01"]
+test_ids: ["TEST-FCDD48502AC6CA333DC8-A2E94225D0","TEST-FCDD48502AC6CA333DC8-9FC8F8A341","TEST-FCDD48502AC6CA333DC8-FCECD3959D","TEST-FCDD48502AC6CA333DC8-R153-01","TEST-FCDD48502AC6CA333DC8-R153-02","TEST-FCDD48502AC6CA333DC8-R162-01","TEST-FCDD48502AC6CA333DC8-R195-01","TEST-FCDD48502AC6CA333DC8-R196-01","TEST-FCDD48502AC6CA333DC8-R215-01","TEST-FCDD48502AC6CA333DC8-R216-01","TEST-FCDD48502AC6CA333DC8-R219-01","TEST-FCDD48502AC6CA333DC8-R220-01","TEST-FCDD48502AC6CA333DC8-R220-02","TEST-FCDD48502AC6CA333DC8-R221-01","TEST-FCDD48502AC6CA333DC8-R221-02","TEST-FCDD48502AC6CA333DC8-R223-01","TEST-FCDD48502AC6CA333DC8-R225-01"]
 referenced_requirement_ids: ["F21","F22","F23","F70","P099"]
-prior_document_sha256: "104edc5e6f5b9a878f34ce35dfa70f0a39d4fcd75fc1f857f7dec463d06879e8"
+prior_document_sha256: "1076f62d8877d38bff7a4fdf73cd4d277fd5d716550b57c6073319befc24929a"
 source_revision: "Rev145"
 coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a39e754a29dda02a0f9c076f3cc690972306eb94fc536b2db4a9bf03c90b7ceb"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-FCDD48502AC6CA333DC8-813FFB0E44","REQ-FCDD48502AC6CA333DC8-6D2BA34116"],"dependency":["TEST-FCDD48502AC6CA333DC8-FCECD3959D"],"verification":["TEST-FCDD48502AC6CA333DC8-FCECD3959D"]}}
-paired_requirement_tests: [{"requirement":"REQ-FCDD48502AC6CA333DC8-R153-01","test":"TEST-FCDD48502AC6CA333DC8-R153-01","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R153-02","test":"TEST-FCDD48502AC6CA333DC8-R153-02","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R162-01","test":"TEST-FCDD48502AC6CA333DC8-R162-01","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R195-01","test":"TEST-FCDD48502AC6CA333DC8-R195-01","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R196-01","test":"TEST-FCDD48502AC6CA333DC8-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-FCDD48502AC6CA333DC8-R153-01","test":"TEST-FCDD48502AC6CA333DC8-R153-01","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R153-02","test":"TEST-FCDD48502AC6CA333DC8-R153-02","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R162-01","test":"TEST-FCDD48502AC6CA333DC8-R162-01","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R195-01","test":"TEST-FCDD48502AC6CA333DC8-R195-01","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R196-01","test":"TEST-FCDD48502AC6CA333DC8-R196-01","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R215-01","test":"TEST-FCDD48502AC6CA333DC8-R215-01","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R216-01","test":"TEST-FCDD48502AC6CA333DC8-R216-01","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R219-01","test":"TEST-FCDD48502AC6CA333DC8-R219-01","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R220-01","test":"TEST-FCDD48502AC6CA333DC8-R220-01","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R220-02","test":"TEST-FCDD48502AC6CA333DC8-R220-02","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R221-01","test":"TEST-FCDD48502AC6CA333DC8-R221-01","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R221-02","test":"TEST-FCDD48502AC6CA333DC8-R221-02","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R223-01","test":"TEST-FCDD48502AC6CA333DC8-R223-01","status":"NotRun"},{"requirement":"REQ-FCDD48502AC6CA333DC8-R225-01","test":"TEST-FCDD48502AC6CA333DC8-R225-01","status":"NotRun"}]
 r195_review: {"disposition":"SEC0-FACT-PROJECTION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 r196_review: {"disposition":"SEC1-LOCAL-CUSTODY scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
+r219_prior_document_sha256: "5422714640f46c9264cbb189bfc9f1c8cc1524a27af56951f2e797be0619ff42"
+r220_prior_document_sha256: "83174e7ecd509364beda0ab82bb8a987f51d62ed9185bc769d0727fe0ef6849f"
 ---
 
 # Rust contract: crates/samueldb-security/src/lib.rs
@@ -301,3 +303,80 @@ Controlling design references: [security.md](../../../docs/implementation/crates
 **Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 215 — Separate inert Q0 declarations from live authority
+
+**REQ-FCDD48502AC6CA333DC8-R215-01.** Export only owner-local typed inert field-policy metadata and explicit borrowed opaque field preauthorization under existing selected G1-V library surface. Neither these additions nor their import activate `q0-reference`, TypedQuery capability admission, new dependency edge, storage lookup, hosted issuer or result publication. Actual grant finality needs original attempt/pin and independently ordered Core gate. Public wire formats, protected security, credential handling and other unselected modes remain excluded.
+
+**TEST-FCDD48502AC6CA333DC8-R215-01.** Actual selected Security unit/doctest build exercises the finite role distinctions, opaque principal and non-cloneable preauthorization. The standalone exact original Core/Registry invocation fixture checks absent optional policy and authorized roles, with no provider reads. Default-off and broader runtime/hosted acceptance are separate; whole Q0 acceptance remains NotRun.
+
+This scoped local implementation candidate does not qualify the complete Q0 profile or alter previous source/path/owner decisions. Broad runtime evidence remains NotRun.
+
+
+## Revision 216 — Static Q0-only attempt authorization export
+
+**REQ-FCDD48502AC6CA333DC8-R216-01.** Expose only `AuthorizedQ0AttemptFields` through explicitly selected `q0-read-extension`; all existing G1-V owner-local inert declarations/preauthorization remain unchanged. The additional export is opaque, scoped, non-cloneable field authorization for a qualified Core attempt, not scan ownership, public typed query dispatch, host issuer, credential provider, security policy engine, result builder, attempt settlement or final release. Default-off/G1-V-only build MUST NOT expose this new wrapper. No edge or optional external runtime profile is activated implicitly.
+
+**TEST-FCDD48502AC6CA333DC8-R216-01.** Selected compile-fail test checks attempt field grant is not Clone; explicit selected build exercises the exact owner boundary, and default-off/G1-V-only closure must retain absence of the new attempt export. Actual broader runtime and production acceptance remain NotRun.
+
+This refinement applies only to the approved explicitly selected static synthetic Q0 owner. Existing G1-V semantics, document identities and unqualified profiles remain unchanged.
+
+
+## Revision 219 — exact local AGG0 aggregate authority
+
+**REQ-FCDD48502AC6CA333DC8-R219-01.** The facade MUST expose Q0AggregateFieldRequest and AuthorizedQ0AggregateAttemptFields only under existing q0-read-extension. The inert AggregateOperand role and with_aggregate_rights may be declared through the ordinary local host policy types without granting or activating an operation; old constructor aggregate facts default false. Existing Q0FieldRequest and AuthorizedQ0AttemptFields retain their types and API. No new crate dependency or feature selection, serialization format, provider or permission authority is introduced by the facade.
+
+**TEST-FCDD48502AC6CA333DC8-R219-01 (NotRun for full acceptance; scoped executed evidence recorded separately).** Security compiled and passed warnings-as-errors Clippy for the explicit q0-read-extension and ordinary g1-v selection, with the scope-distinct proof compile-fail doctests and policy unit tests recorded on their owners. Integrated host/build qualification remains separate; broad runtime NotRun.
+
+This amendment applies only to the approved local typed AGG0 selector and same original Q0 final gate. Prior clauses remain intact; GROUP0, SQL/SDL aggregate syntax, durable modes, remote policy, cryptography, provider and hosted activation remain outside scope.
+
+
+## Revision 220 — exact local GROUP0 Security owner
+
+**REQ-FCDD48502AC6CA333DC8-R220-01.** Under existing q0-read-extension expose only distinct inert Q0GroupedFieldRequest and opaque AuthorizedQ0GroupedAttemptFields proof; no new crate, package edge or active profile from the facade. Inert GroupingKey and with_grouped_rights extend declared host policy but cannot mint authority. Prior Q0/AGG0 types remain stable.
+
+**TEST-FCDD48502AC6CA333DC8-R220-01 (NotRun for full acceptance; scoped executed evidence recorded separately).** Security selected q0-read-extension and ordinary g1-v compiled under warnings-as-errors lint; selected unit and privacy doctests passed. Runtime remains independently scoped.
+
+This amendment applies only to the approved local typed GROUP0 selector and the same original Q0 final gate. Prior owner clauses and other selectors remain intact; no new format, provider, hosting, policy issuer or general production qualification.
+
+
+## Revision 220 — exact local Q0-ORDER1 Security owner
+
+**REQ-FCDD48502AC6CA333DC8-R220-02.** Under existing q0-read-extension expose only distinct inert Q0OrderFieldRequest and opaque AuthorizedQ0OrderAttemptFields proof. Inert RankingKey and with_order_rights extend declared policy without enabling a runtime or granting any rights. Original Q0/AGG0 types and package edges unchanged.
+
+**TEST-FCDD48502AC6CA333DC8-R220-02 (NotRun for full acceptance; scoped executed evidence recorded separately).** Security selected q0-read-extension and ordinary g1-v compiled with warnings-as-errors lint; selected policy and compile-negative doctests passed. Actual host and final transfer qualification remain separate.
+
+This amendment applies only to the approved local typed Q0-ORDER1 selector and the same original Q0 final gate. Prior owner clauses and other selectors remain intact; no new format, provider, hosting, policy issuer or general production qualification.
+
+
+## Revision 221 — SQL-J1 Security facade
+
+**REQ-FCDD48502AC6CA333DC8-R221-01.** Export JoinRole, Q0JoinRoleGrant, Q0JoinFieldGrant, Q0JoinFieldUse and Q0JoinFieldUses as inert host facts. Under the existing q0-read-extension expose distinct Q0JoinFieldRequest and opaque AuthorizedQ0JoinAttemptFields only. No public constructor or serialization for authorization, no new dependency edge or default feature, no cross-class conversion.
+
+**TEST-FCDD48502AC6CA333DC8-R221-01 (NotRun for full acceptance; scope-specific evidence separate).** Selected-feature compile-negative controls reject ordinary proof conversion and private witness extraction; default and G1-V-only build checks preserve feature boundaries.
+
+Applies only to the selected local synthetic volatile scope, preserving prior contracts. No production, durable, remote, credential, cryptographic or hosted activation.
+
+
+## Revision 221 — SDL-K1 Security facade
+
+**REQ-FCDD48502AC6CA333DC8-R221-02.** Expose AuthorizedK1Point under the existing q0-read-extension, with actual proof issuance conditional on the exact registered point class. When K1 registration is not selected the Core class check is false; the API cannot authorize an unrelated read. Existing declarative Q0FieldPolicy carrier retains independent default-false K1 rights, not a dynamic provider or any new capability.
+
+**TEST-FCDD48502AC6CA333DC8-R221-02 (NotRun for full acceptance; scope-specific evidence separate).** Selected compile-negative controls reject conversion and raw witness extraction, and base/selected Clippy checks exercise no new dependency edge. Full production qualification remains NotRun.
+
+Applies only to the selected local synthetic volatile scope, preserving prior contracts. No production, durable, remote, credential, cryptographic or hosted activation.
+
+
+## Rev223 — D1C-ID1 shared typed prerequisite
+
+**REQ-FCDD48502AC6CA333DC8-R223-01.** Expose only the exact existing R160 source role set through the new distinct selector. Shared native structural algorithms reuse existing source; volatile-specific methods require original volatile owner permits which must not be issued by the mode3 cell, and neither the compiled module set nor those methods establish mode3 durable authority. The new mode3-only owner interfaces are scoped structural/proposal roles, not recovered root admission.
+
+**TEST-FCDD48502AC6CA333DC8-R223-01 (verifies REQ-FCDD48502AC6CA333DC8-R223-01).** Independent d1c-id1 and original G1-V build/test, exact compiled role audit; real mode3 logical mutation, provider and recovery remain NotRun. Actual integrated evidence is recorded separately.
+
+
+## Rev225 selected D1C-ID1 authority prerequisite
+
+REQ-FCDD48502AC6CA333DC8-R225-01: Expose separate durable permission, policy, principal and authorization projections under d1c-id1; volatile or query authority does not substitute for them.
+
+TEST-FCDD48502AC6CA333DC8-R225-01: Exercise selected profile and prior independent profiles, including scope mismatch and incomplete/invalid observation controls applicable to this owner. Exact local run evidence is retained separately; full durable integration and physical recovery acceptance remain NotRun.

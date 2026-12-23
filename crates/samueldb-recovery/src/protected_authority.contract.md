@@ -3,8 +3,8 @@ document_id: "SDB-DOC-95236197B7A7C7F74F5D"
 title: "Contract: crates/samueldb-recovery/src/protected_authority.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 8
+package_revision: 222
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-recovery/src/protected_authority.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/recovery.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-95236197B7A7C7F74F5D-R151-01","REQ-95236197B7A7C7F74F5D-R151-02","REQ-95236197B7A7C7F74F5D-R163-01","REQ-95236197B7A7C7F74F5D-R165-01","REQ-95236197B7A7C7F74F5D-R193-01","REQ-95236197B7A7C7F74F5D-R196-01","REQ-95236197B7A7C7F74F5D-R197-01","REQ-95236197B7A7C7F74F5D-R197-02"]
-test_ids: ["TEST-95236197B7A7C7F74F5D-1307838DCB","TEST-95236197B7A7C7F74F5D-80780B3686","TEST-95236197B7A7C7F74F5D-R151-01","TEST-95236197B7A7C7F74F5D-R151-02","TEST-95236197B7A7C7F74F5D-R163-01","TEST-95236197B7A7C7F74F5D-R165-01","TEST-95236197B7A7C7F74F5D-R193-01","TEST-95236197B7A7C7F74F5D-R196-01","TEST-95236197B7A7C7F74F5D-R197-01","TEST-95236197B7A7C7F74F5D-R197-02"]
+requirement_ids: ["REQ-95236197B7A7C7F74F5D-R151-01","REQ-95236197B7A7C7F74F5D-R151-02","REQ-95236197B7A7C7F74F5D-R163-01","REQ-95236197B7A7C7F74F5D-R165-01","REQ-95236197B7A7C7F74F5D-R193-01","REQ-95236197B7A7C7F74F5D-R196-01","REQ-95236197B7A7C7F74F5D-R197-01","REQ-95236197B7A7C7F74F5D-R197-02","REQ-95236197B7A7C7F74F5D-R222-01"]
+test_ids: ["TEST-95236197B7A7C7F74F5D-1307838DCB","TEST-95236197B7A7C7F74F5D-80780B3686","TEST-95236197B7A7C7F74F5D-R151-01","TEST-95236197B7A7C7F74F5D-R151-02","TEST-95236197B7A7C7F74F5D-R163-01","TEST-95236197B7A7C7F74F5D-R165-01","TEST-95236197B7A7C7F74F5D-R193-01","TEST-95236197B7A7C7F74F5D-R196-01","TEST-95236197B7A7C7F74F5D-R197-01","TEST-95236197B7A7C7F74F5D-R197-02","TEST-95236197B7A7C7F74F5D-R222-01"]
 referenced_requirement_ids: ["P011","P012","P099"]
 prior_document_sha256: "bd9e8436def4ee33487e59181776914a469949fb68082c55d35c7ed5db6ef507"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "3b50aeb06f3d7527516150f615e59bb0944484ac35f90585ee110da1a01c8fd3"
-paired_requirement_tests: [{"requirement":"REQ-95236197B7A7C7F74F5D-R151-01","test":"TEST-95236197B7A7C7F74F5D-R151-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R151-02","test":"TEST-95236197B7A7C7F74F5D-R151-02","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R163-01","test":"TEST-95236197B7A7C7F74F5D-R163-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R165-01","test":"TEST-95236197B7A7C7F74F5D-R165-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R193-01","test":"TEST-95236197B7A7C7F74F5D-R193-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R196-01","test":"TEST-95236197B7A7C7F74F5D-R196-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R197-01","test":"TEST-95236197B7A7C7F74F5D-R197-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R197-02","test":"TEST-95236197B7A7C7F74F5D-R197-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-95236197B7A7C7F74F5D-R151-01","test":"TEST-95236197B7A7C7F74F5D-R151-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R151-02","test":"TEST-95236197B7A7C7F74F5D-R151-02","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R163-01","test":"TEST-95236197B7A7C7F74F5D-R163-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R165-01","test":"TEST-95236197B7A7C7F74F5D-R165-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R193-01","test":"TEST-95236197B7A7C7F74F5D-R193-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R196-01","test":"TEST-95236197B7A7C7F74F5D-R196-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R197-01","test":"TEST-95236197B7A7C7F74F5D-R197-01","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R197-02","test":"TEST-95236197B7A7C7F74F5D-R197-02","status":"NotRun"},{"requirement":"REQ-95236197B7A7C7F74F5D-R222-01","test":"TEST-95236197B7A7C7F74F5D-R222-01","status":"NotRun"}]
 r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Selected protected provider/authority and current freshness/writer proof prerequisites still held; no new cryptographic construction."}
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure evidence reconciliation/scrub fixture scope approval pending; real key, authentication, external freshness, provider/root activation, repair and actual recovered authority remain held."}
 r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"Owner approval exact provider-independent P011 structural parser/match and private test scope. Real P1R1 cipher, detached authenticated root/current freshness provider, key custody, live open and restore remain held; actual source/runtime NotRun."}
@@ -297,3 +297,12 @@ Controlling design references: [recovery.md](../../../docs/implementation/crates
 **Remaining gate:** Owner approval exact provider-independent P011 structural parser/match and private test scope. Real P1R1 cipher, detached authenticated root/current freshness provider, key custody, live open and restore remain held; actual source/runtime NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev222 — REC-EVIDENCE-V1 scoped reference implementation
+
+**REQ-95236197B7A7C7F74F5D-R222-01.** The synthetic FixtureBank supplies independent full tuples for bootstrap, frame/manifest, freshness, writer lease and outcome; freshness and lease include explicit historical/current purpose. Fixed report independently distinguishes 11 dimension statuses and 5 source statuses. Every required source and dimension MUST agree for evidence_match; Unknown/Refused cannot match; historical evidence cannot satisfy CurrentLive. The separate non-clone RewrapCursor admits an exact original tuple, target epoch and receipt ID once; replay reports already proposed and a different wrapper remains unresolved. No allocation, I/O, signatures, actual key or recovered authority.
+
+**TEST-95236197B7A7C7F74F5D-R222-01 (verifies REQ-95236197B7A7C7F74F5D-R222-01).** Local exact tuple and current-purpose tests, 55 single-source mutations (11 dimensions x 5) and exact original replay/unknown/later epoch test pass. Operational P1R1 proof and freshness qualification remain NotRun. Final integrated evidence remains in the separate register; this does not activate broader profiles.
+
+Rev222 independent audit correction: the report has private status fields and read-only accessors; callers cannot forge an all-Match report via a public literal. Compile-negative facade test covers this boundary.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-99694CEC9F6D60576BE8"
 title: "Rust contract: crates/samueldb-wal/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 8
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-wal/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/wal.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-99694CEC9F6D60576BE8-813FFB0E44","REQ-99694CEC9F6D60576BE8-6D2BA34116","REQ-99694CEC9F6D60576BE8-R151-01","REQ-99694CEC9F6D60576BE8-R151-02","REQ-99694CEC9F6D60576BE8-R159-01","REQ-99694CEC9F6D60576BE8-R162-01","REQ-99694CEC9F6D60576BE8-R196-01"]
-test_ids: ["TEST-99694CEC9F6D60576BE8-A2E94225D0","TEST-99694CEC9F6D60576BE8-E3641F06A0","TEST-99694CEC9F6D60576BE8-765BC025D7","TEST-99694CEC9F6D60576BE8-R151-01","TEST-99694CEC9F6D60576BE8-R151-02","TEST-99694CEC9F6D60576BE8-R159-01","TEST-99694CEC9F6D60576BE8-R162-01","TEST-99694CEC9F6D60576BE8-R196-01"]
+requirement_ids: ["REQ-99694CEC9F6D60576BE8-813FFB0E44","REQ-99694CEC9F6D60576BE8-6D2BA34116","REQ-99694CEC9F6D60576BE8-R151-01","REQ-99694CEC9F6D60576BE8-R151-02","REQ-99694CEC9F6D60576BE8-R159-01","REQ-99694CEC9F6D60576BE8-R162-01","REQ-99694CEC9F6D60576BE8-R196-01","REQ-99694CEC9F6D60576BE8-R222-01","REQ-99694CEC9F6D60576BE8-R224-01"]
+test_ids: ["TEST-99694CEC9F6D60576BE8-A2E94225D0","TEST-99694CEC9F6D60576BE8-E3641F06A0","TEST-99694CEC9F6D60576BE8-765BC025D7","TEST-99694CEC9F6D60576BE8-R151-01","TEST-99694CEC9F6D60576BE8-R151-02","TEST-99694CEC9F6D60576BE8-R159-01","TEST-99694CEC9F6D60576BE8-R162-01","TEST-99694CEC9F6D60576BE8-R196-01","TEST-99694CEC9F6D60576BE8-R222-01","TEST-99694CEC9F6D60576BE8-R224-01"]
 referenced_requirement_ids: ["F09","F11"]
 prior_document_sha256: "e3dbf3594215309b10b762251626951408299523ea0ad2695a895032fa8b0b29"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "22e8203d42c97b71572d09530071c10ffacba66a756a57087a944b30b746a15c"
-paired_requirement_tests: [{"requirement":"REQ-99694CEC9F6D60576BE8-R151-01","test":"TEST-99694CEC9F6D60576BE8-R151-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R151-02","test":"TEST-99694CEC9F6D60576BE8-R151-02","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R159-01","test":"TEST-99694CEC9F6D60576BE8-R159-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R162-01","test":"TEST-99694CEC9F6D60576BE8-R162-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R196-01","test":"TEST-99694CEC9F6D60576BE8-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-99694CEC9F6D60576BE8-R151-01","test":"TEST-99694CEC9F6D60576BE8-R151-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R151-02","test":"TEST-99694CEC9F6D60576BE8-R151-02","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R159-01","test":"TEST-99694CEC9F6D60576BE8-R159-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R162-01","test":"TEST-99694CEC9F6D60576BE8-R162-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R196-01","test":"TEST-99694CEC9F6D60576BE8-R196-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R222-01","test":"TEST-99694CEC9F6D60576BE8-R222-01","status":"NotRun"},{"requirement":"REQ-99694CEC9F6D60576BE8-R224-01","test":"TEST-99694CEC9F6D60576BE8-R224-01","status":"NotRun"}]
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure WAL diagnostic projection scope approval pending; real sink, operational field classification, WAL append/replay/decision authority remain unchanged."}
 ---
 
@@ -258,3 +258,17 @@ Controlling design references: [wal.md](../../../docs/implementation/crates/wal.
 **Remaining gate:** Pure WAL diagnostic projection scope approval pending; real sink, operational field classification, WAL append/replay/decision authority remain unchanged..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 222 — WAL-DIAG-V1 scoped implementation
+
+**REQ-99694CEC9F6D60576BE8-R222-01.** R222 exposes only a bounded synthetic diagnostic projection and its independent fixture admission/evidence inputs. No actual WAL read/write, replay, qualified provider, sink or outcome authority; default module inert.
+
+**TEST-99694CEC9F6D60576BE8-R222-01 (verifies REQ-99694CEC9F6D60576BE8-R222-01).** Verify selected projection and default-off compile; reject absent writer/replay capability and unsupported stage. This companion preserves earlier design claims and keeps wider runtime/release qualification NotRun.
+
+
+## Revision 224 — D1C-ID1 scoped WAL implementation
+
+**REQ-99694CEC9F6D60576BE8-R224-01.** Exact mode3 roles record, sequence, reader, validation, writer, flush and lib only. Export inert record, candidate segment, physical stage and original-context interfaces, no archive, replay/transaction authority, dynamic provider or production format claim. wal-diag-v1 keeps existing private log source independent.
+
+**TEST-99694CEC9F6D60576BE8-R224-01 (verifies REQ-99694CEC9F6D60576BE8-R224-01).** Check actual compiler roles and selected public facade tests. Final exact local evidence is separate; full runtime, provider crash/restart qualification and stable public format approval remain NotRun.

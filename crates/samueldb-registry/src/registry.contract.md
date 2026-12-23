@@ -3,8 +3,8 @@ document_id: "SDB-DOC-5F6CB0377C7BBFAEEF32"
 title: "Rust contract: crates/samueldb-registry/src/registry.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 167
+revision: 13
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-registry/src/registry.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/registry.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-5F6CB0377C7BBFAEEF32-813FFB0E44","REQ-5F6CB0377C7BBFAEEF32-6D2BA34116","REQ-5F6CB0377C7BBFAEEF32-R149-01","REQ-5F6CB0377C7BBFAEEF32-R149-02","REQ-5F6CB0377C7BBFAEEF32-R156-01","REQ-5F6CB0377C7BBFAEEF32-R157-01","REQ-5F6CB0377C7BBFAEEF32-R158-01","REQ-5F6CB0377C7BBFAEEF32-R161-01","REQ-5F6CB0377C7BBFAEEF32-R167-01"]
-test_ids: ["TEST-5F6CB0377C7BBFAEEF32-A2E94225D0","TEST-5F6CB0377C7BBFAEEF32-E3641F06A0","TEST-5F6CB0377C7BBFAEEF32-83E15902D6","TEST-5F6CB0377C7BBFAEEF32-R149-01","TEST-5F6CB0377C7BBFAEEF32-R149-02","TEST-5F6CB0377C7BBFAEEF32-R156-01","TEST-5F6CB0377C7BBFAEEF32-R157-01","TEST-5F6CB0377C7BBFAEEF32-R158-01","TEST-5F6CB0377C7BBFAEEF32-R161-01","TEST-5F6CB0377C7BBFAEEF32-R167-01"]
+requirement_ids: ["REQ-5F6CB0377C7BBFAEEF32-813FFB0E44","REQ-5F6CB0377C7BBFAEEF32-6D2BA34116","REQ-5F6CB0377C7BBFAEEF32-R149-01","REQ-5F6CB0377C7BBFAEEF32-R149-02","REQ-5F6CB0377C7BBFAEEF32-R156-01","REQ-5F6CB0377C7BBFAEEF32-R157-01","REQ-5F6CB0377C7BBFAEEF32-R158-01","REQ-5F6CB0377C7BBFAEEF32-R161-01","REQ-5F6CB0377C7BBFAEEF32-R167-01","REQ-5F6CB0377C7BBFAEEF32-R213-01","REQ-5F6CB0377C7BBFAEEF32-R216-01","REQ-5F6CB0377C7BBFAEEF32-R219-01","REQ-5F6CB0377C7BBFAEEF32-R220-GROUP-01","REQ-5F6CB0377C7BBFAEEF32-R220-ORDER-01","REQ-5F6CB0377C7BBFAEEF32-R221-JOIN-01","REQ-5F6CB0377C7BBFAEEF32-R221-K1-01","REQ-5F6CB0377C7BBFAEEF32-R223-01"]
+test_ids: ["TEST-5F6CB0377C7BBFAEEF32-A2E94225D0","TEST-5F6CB0377C7BBFAEEF32-E3641F06A0","TEST-5F6CB0377C7BBFAEEF32-83E15902D6","TEST-5F6CB0377C7BBFAEEF32-R149-01","TEST-5F6CB0377C7BBFAEEF32-R149-02","TEST-5F6CB0377C7BBFAEEF32-R156-01","TEST-5F6CB0377C7BBFAEEF32-R157-01","TEST-5F6CB0377C7BBFAEEF32-R158-01","TEST-5F6CB0377C7BBFAEEF32-R161-01","TEST-5F6CB0377C7BBFAEEF32-R167-01","TEST-5F6CB0377C7BBFAEEF32-R213-01","TEST-5F6CB0377C7BBFAEEF32-R216-01","TEST-5F6CB0377C7BBFAEEF32-R219-01","TEST-5F6CB0377C7BBFAEEF32-R220-GROUP-01","TEST-5F6CB0377C7BBFAEEF32-R220-ORDER-01","TEST-5F6CB0377C7BBFAEEF32-R221-JOIN-01","TEST-5F6CB0377C7BBFAEEF32-R221-K1-01","TEST-5F6CB0377C7BBFAEEF32-R223-01"]
 referenced_requirement_ids: ["F01","F53"]
-prior_document_sha256: "1e79e899ca71af7330deee4a2cdbdc63a204f95449f1392151292fc078476672"
+prior_document_sha256: "45f34382f802ace47903bb1b7b665d6798805386b16e75b820d10a8c03473db2"
 source_revision: "Rev145"
-coverage_status: "R167 Q0 scoped D4 handoff and adjacent design boundaries; actual runtime NotRun"
+coverage_status: "R216 owner-approved Q0 static qualification; selected owner tests Pass; whole-runtime/host qualification separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "149ada107e73343f35eddae9acfa332f454457cc5027e6ef58a30faac592aced"
-paired_requirement_tests: [{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R149-01","test":"TEST-5F6CB0377C7BBFAEEF32-R149-01","status":"NotRun"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R149-02","test":"TEST-5F6CB0377C7BBFAEEF32-R149-02","status":"NotRun"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R156-01","test":"TEST-5F6CB0377C7BBFAEEF32-R156-01","status":"NotRun"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R157-01","test":"TEST-5F6CB0377C7BBFAEEF32-R157-01","status":"NotRun"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R158-01","test":"TEST-5F6CB0377C7BBFAEEF32-R158-01","status":"NotRun"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R161-01","test":"TEST-5F6CB0377C7BBFAEEF32-R161-01","status":"NotRun"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R167-01","test":"TEST-5F6CB0377C7BBFAEEF32-R167-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R149-01","test":"TEST-5F6CB0377C7BBFAEEF32-R149-01","status":"NotRun"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R149-02","test":"TEST-5F6CB0377C7BBFAEEF32-R149-02","status":"NotRun"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R156-01","test":"TEST-5F6CB0377C7BBFAEEF32-R156-01","status":"NotRun"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R157-01","test":"TEST-5F6CB0377C7BBFAEEF32-R157-01","status":"NotRun"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R158-01","test":"TEST-5F6CB0377C7BBFAEEF32-R158-01","status":"NotRun"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R161-01","test":"TEST-5F6CB0377C7BBFAEEF32-R161-01","status":"NotRun"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R167-01","test":"TEST-5F6CB0377C7BBFAEEF32-R167-01","status":"NotRun"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R213-01","test":"TEST-5F6CB0377C7BBFAEEF32-R213-01","status":"Pass"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R216-01","test":"TEST-5F6CB0377C7BBFAEEF32-R216-01","status":"Pass"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R219-01","test":"TEST-5F6CB0377C7BBFAEEF32-R219-01","status":"Pass"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R220-GROUP-01","test":"TEST-5F6CB0377C7BBFAEEF32-R220-GROUP-01","status":"Pass"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R220-ORDER-01","test":"TEST-5F6CB0377C7BBFAEEF32-R220-ORDER-01","status":"Pass"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R221-JOIN-01","test":"TEST-5F6CB0377C7BBFAEEF32-R221-JOIN-01","status":"Pass"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R221-K1-01","test":"TEST-5F6CB0377C7BBFAEEF32-R221-K1-01","status":"Pass"},{"requirement":"REQ-5F6CB0377C7BBFAEEF32-R223-01","test":"TEST-5F6CB0377C7BBFAEEF32-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-registry/src/registry.rs
@@ -269,3 +269,82 @@ Controlling design references: [provider.contract.md](provider.contract.md) · [
 **TEST-5F6CB0377C7BBFAEEF32-R167-01 (NotRun; verifies REQ-5F6CB0377C7BBFAEEF32-R167-01).** NotRun: Retire a binding while a synthetic attempt retains the adopted pin; another attempt cannot adopt it, and the original finishes only if its independently ordered owner scope permits. No registry callback under Core gate.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 213 — Owner-approved terminal local-registry retirement
+
+The owner explicitly approved terminal retirement without generation wrap, preserving exact already-adopted lease identity and exact cleanup while refusing every later acquisition and Pending adoption. For selected native G1-V, retirement of the matching active generation under the existing Registry gate advances by one when representable. At an active `u64::MAX` generation it atomically clears the active binding without advancing and returns success `Ok(u64::MAX)`. Maximum generation with no active binding is permanently retired for this original registry root; binding replacement retains the existing checked-increment rule and refuses with ResourceExhausted, never reuses MAX or wraps. Wrong-generation or duplicate retirement still refuses Unavailable with no owner state change. Numeric equality of an old active MAX view and the new inactive MAX view does not establish eligibility: the original active binding identity must match current state under the gate. A stale view may still describe its inert cached offer but cannot acquire, initialize or adopt a lease. Pending records remain counted and cleanup-accessible; adopted records retain their original adapter/lease/ledger and remain eligible for existing owner-controlled use and cleanup, with exact release and settlement once only. No additional cleanup authority, provider call, allocation or resource callback is introduced inside the gate.
+
+**REQ-5F6CB0377C7BBFAEEF32-R213-01.** At the maximum active generation, Registry MUST fence successful retirement atomically without wrap, with all later Pending insertion and adoption refused, all already counted lease obligations preserved until exact owner-attested disposal, and no terminal-generation replacement or reissuance. Lower-generation retirement rules remain unchanged.
+
+**TEST-5F6CB0377C7BBFAEEF32-R213-01 (Pass; verifies REQ-5F6CB0377C7BBFAEEF32-R213-01).** Actual test `registry::tests::terminal_retirement_fences_new_and_pending_but_preserves_adopted_cleanup` accelerates only the private generation allocator to MAX−1, then obtains the real binding, view, offer, two leases and pre-reserved candidate through actual owner methods. It verifies wrong-generation refusal, successful terminal fence, unchanged generation with inactive state, an old cached offer unable to insert or adopt, an inactive current view unable to negotiate or admit, no new ordinal, unchanged counted retained charge, exact original Pending cleanup and Adopted access, replacement and repeat-retirement refusals, separately proven exact release and duplicate refusal, baseline ledger held charge after drain, and permanent rebind refusal even when both records are gone.
+
+Selected local verification: `cargo test --offline --locked -p samueldb-registry --features g1-v` (12 unit and 2 compile-fail doctests passed), `cargo clippy --offline --locked -p samueldb-registry --features g1-v --all-targets -- -D warnings` (passed), and `cargo test --offline --locked -p samueldb-registry --no-default-features` (default-off, zero selected tests, passed). Earlier lower-generation and concurrent retirement/adoption regression tests passed in the same suite. This is a narrow implementation regression, not global D5 or durable/distributed/Q0 runtime qualification. Historical source-absence and NotRun statements above refer to their design revision only. Prior document SHA-256 before this amendment: `99fcde9d184fcecf368641fbbab5c2ce63aba4d53ef52d14be66eec867a95a9d`.
+
+## Revision 216 — Specialized approval and counted lease lifecycle
+
+Samuel approved the Rev215 static Q0 binding direction. This amendment records the selected native owner implementation and narrow evidence; all unqualified broader runtime/hosting/cryptographic claims and older NotRun evidence remain distinct.
+
+**REQ-5F6CB0377C7BBFAEEF32-R216-01.** The existing trusted host bootstrap MUST reject ordinary prepare_static for any specialized descriptor. prepare_q0_static checks exact reviewed descriptor, scope, nonzero fingerprint inventory, original adapter borrow, baseline facts and all four specialized conformance facts before minting the same opaque ApprovedStaticBinding. No provider callback, allocation, resource operation or ledger mutation occurs on these checks; checked current generation and root identity still govern binding and counted acquisition. Existing generation terminal retirement, Pending refusal, Adopted original ability and exact cleanup remain unchanged. The larger native descriptor is charged through existing checked computed lease/book extents; no fixed count or semantic cap introduced. Live Q0 query release authority belongs to Core, not Registry, and retirement does not revoke adopted state by inference.
+
+**TEST-5F6CB0377C7BBFAEEF32-R216-01.** Actual Registry units q0_review_refuses_ordinary_missing_foreign_and_mismatched_assembly and q0_review_original_adoption_and_retirement_keep_exact_lease passed, including exact unchanged accounting on preparation refusal, cross-root approved input refused, stale generation refused, actual pending/adopted counts, adopted original adapter preserved, pending cannot adopt after retirement, exact cleanup refund. All twelve prior Registry units also passed, including R213 terminal MAX case.
+
+Prior document SHA-256 before this amendment: `942df13f7a491b98156b4aff0cd0587cf58f6e1410b0cf57d00b5d81d7bba3c6`.
+
+
+## Revision 219 — Disjoint specialized preparation, one counted lease path
+
+Owner-approved narrow native AGG0 integration, not hosted or production qualification. Existing design text and historical NotRun scopes retained.
+
+**REQ-5F6CB0377C7BBFAEEF32-R219-01.** prepare_q0_aggregate_static MUST require exact aggregate-kind fingerprint completeness and every aggregate fact before the existing shared static specialization preparation checks original reference/scope/descriptor and baseline semantic evidence. prepare_q0_static MUST remain projection-only; prepare_static refuses either specialization. No reservation, mutation, callback, allocation or cleanup under preparation; mint only the original opaque ApprovedStaticBinding, whose root/generation and counted Pending/Adopted lease path is unchanged. Wrong scope/original adapter refuses Denied; incorrect kind or incomplete semantic/fingerprint evidence refuses Unsupported. Retirement and exact original adapter retention/cleanup continue unchanged.
+
+**TEST-5F6CB0377C7BBFAEEF32-R219-01 (Pass for the named local controls only; verifies REQ-5F6CB0377C7BBFAEEF32-R219-01).** Actual aggregate_review_refuses_cross_specialization_and_incomplete_exact_evidence and aggregate_review_uses_same_exact_counted_lease_adoption_and_retirement passed in both feature selections: all cross-kind and missing evidence refusal cases preserve exact usage and ledger; foreign bootstrap cannot bind original review; actual counted offer/adoption retains original adapter after retirement and refuses stale acquisition, exact cleanup returns held extent. Existing original projection unit tests also pass.
+
+Prior document SHA-256 before this amendment: `0dbbaaca07035f73ef47acf926939f4ddf64597ac92c9cd5b041b743752b0a57`.
+
+
+## Revision 220 — One counted lease path with distinct GROUP0 static qualification
+
+Owner-approved narrow native GROUP0 static qualification only. Original contract body and historical readiness/NotRun scopes retained.
+
+**REQ-5F6CB0377C7BBFAEEF32-R220-GROUP-01.** prepare_q0_grouped_static MUST check exact class, complete independent facts, original nonzero-size adapter pointer, scope and full descriptor + baseline semantics through the same common static preparation before minting the original opaque ApprovedStaticBinding. Neither ordinary static preparation, projection review, global aggregate review nor other class review accepts even equal fingerprint labels. Wrong original scope or pointer refuses Denied; wrong/incomplete class review refuses Unsupported. No extra provider callback, ledger mutation, allocation or lock before approval. Existing root/generation, original counted pending/adopted lease, exact retirement and cleanup remain unchanged.
+
+**TEST-5F6CB0377C7BBFAEEF32-R220-GROUP-01 (Pass for named local controls only; verifies REQ-5F6CB0377C7BBFAEEF32-R220-GROUP-01).** Actual grouped_review_refuses_cross_specialization_and_incomplete_exact_evidence and grouped_review_uses_same_exact_counted_lease_adoption_and_retirement pass: refusals preserve ledger/registry usage, foreign bootstrap rejects original binding, genuine acquisition/adoption retains original adapter after retirement, stale acquisition refuses and release settles exact held extent.
+
+
+## Revision 220 — One counted lease path with distinct Q0-ORDER1 static qualification
+
+Owner-approved narrow native Q0-ORDER1 static qualification only. Original contract body and historical readiness/NotRun scopes retained.
+
+**REQ-5F6CB0377C7BBFAEEF32-R220-ORDER-01.** prepare_q0_ordered_static MUST check exact class, complete independent facts, original nonzero-size adapter pointer, scope and full descriptor + baseline semantics through the same common static preparation before minting the original opaque ApprovedStaticBinding. Neither ordinary static preparation, projection review, global aggregate review nor other class review accepts even equal fingerprint labels. Wrong original scope or pointer refuses Denied; wrong/incomplete class review refuses Unsupported. No extra provider callback, ledger mutation, allocation or lock before approval. Existing root/generation, original counted pending/adopted lease, exact retirement and cleanup remain unchanged.
+
+**TEST-5F6CB0377C7BBFAEEF32-R220-ORDER-01 (Pass for named local controls only; verifies REQ-5F6CB0377C7BBFAEEF32-R220-ORDER-01).** Actual ordered_review_refuses_cross_specialization_and_incomplete_exact_evidence and ordered_review_uses_same_exact_counted_lease_adoption_and_retirement pass: refusals preserve ledger/registry usage, foreign bootstrap rejects original binding, genuine acquisition/adoption retains original adapter after retirement, stale acquisition refuses and release settles exact held extent.
+
+Prior document SHA-256 before both amendments: `6b2c37ace38cd9068bc55b74dac976ee2686a724f0ae20dba3c36624e5faec30`.
+
+
+## Revision 221 — Exact SQL-J1 preparation through original counted lease path
+
+Owner-approved narrow local native scope. Existing contract body and historical NotRun/runtime status retained.
+
+**REQ-5F6CB0377C7BBFAEEF32-R221-JOIN-01.** prepare_q0_join_static MUST require exact separately reviewed class, complete independent facts, original nonzero-size exact adapter pointer, scope, full descriptor equality and baseline semantics before the same opaque ApprovedStaticBinding is issued. Ordinary static, Q0 projection, global aggregate, grouped, ordered or peer review must never qualify SQL-J1. Wrong original adapter/scope refuses Denied, incorrect specialization or missing facts Unsupported. No new gate, owner callback, accounting or allocation during preparation; actual root, generation, Pending/Adopted lease, retirement and original cleanup retain existing guarantees.
+
+**TEST-5F6CB0377C7BBFAEEF32-R221-JOIN-01 (Pass for named local owner controls only; verifies REQ-5F6CB0377C7BBFAEEF32-R221-JOIN-01).** Actual join_review_refuses_cross_specialization_and_incomplete_exact_evidence and join_review_uses_same_exact_counted_lease_adoption_and_retirement passed; all refusal cases preserve original usage/ledger, foreign bootstrap refuses approved original, actual lease adopted, retire preserves original borrowed adapter and stale acquisition refuses, exact cleanup releases retained charge.
+
+
+## Revision 221 — Exact SDL-K1 preparation through original counted lease path
+
+Owner-approved narrow local native scope. Existing contract body and historical NotRun/runtime status retained.
+
+**REQ-5F6CB0377C7BBFAEEF32-R221-K1-01.** prepare_k1_point_static MUST require exact separately reviewed class, complete independent facts, original nonzero-size exact adapter pointer, scope, full descriptor equality and baseline semantics before the same opaque ApprovedStaticBinding is issued. Ordinary static, Q0 projection, global aggregate, grouped, ordered or peer review must never qualify SDL-K1. Wrong original adapter/scope refuses Denied, incorrect specialization or missing facts Unsupported. No new gate, owner callback, accounting or allocation during preparation; actual root, generation, Pending/Adopted lease, retirement and original cleanup retain existing guarantees.
+
+**TEST-5F6CB0377C7BBFAEEF32-R221-K1-01 (Pass for named local owner controls only; verifies REQ-5F6CB0377C7BBFAEEF32-R221-K1-01).** Actual point_review_refuses_cross_specialization_and_incomplete_exact_evidence and point_review_uses_same_exact_counted_lease_adoption_and_retirement passed; all refusal cases preserve original usage/ledger, foreign bootstrap refuses approved original, actual lease adopted, retire preserves original borrowed adapter and stale acquisition refuses, exact cleanup releases retained charge.
+
+Prior document SHA-256 before this amendment: `45f34382f802ace47903bb1b7b665d6798805386b16e75b820d10a8c03473db2`.
+
+
+## Revision 223 — Scoped D1C-ID1 static Registry qualification
+
+**REQ-5F6CB0377C7BBFAEEF32-R223-01.** BootstrapAuthority::prepare_d1c_static checks exact original borrowed adapter pointer, nonzero size, scope, complete distinct D1C eligibility reference and full descriptor; captures original predecessor generation. bind_approved_static verifies exact original root and predecessor again before incrementing generation. Shared fixed preheld lease book retains exact Pending/Adopted record under original gate, retirement and adoption serialize, no allocation/provider callback/physical authority under gate. Cancellation cleanup is owner-attested only after original dependent drain; dropped token retains obligation and nonreuse remains checked.
+
+**TEST-5F6CB0377C7BBFAEEF32-R223-01 (verifies REQ-5F6CB0377C7BBFAEEF32-R223-01).** exact_adapter_independent_facts_scope_and_predecessor; retirement_cancellation_counts_original_obligation_and_reuse_refuses. Test same-value foreign adapter and ledger, all review fields, wrong scope, unsupported profiles, stale approval/offer, pending retirement, adoption-first cleanup, duplicate release and slot nonreuse. Independent final evidence is recorded separately; real provider qualification, actual durable recovery, runtime and hosted activation remain NotRun.
