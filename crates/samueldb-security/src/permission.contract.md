@@ -387,3 +387,7 @@ Controlling proposal: [Temporal master](../../samueldb-temporal/SAMUELDB-TEMPORA
 ## Rev258 private target purpose separation
 
 `PrivateSettlementRights` represents independently supplied settlement and successor-review rights, both required to authorize private handoff. MUST NOT inherit ordinary DurableAction, restore target create/write/import, source/archive or historical privileges. Missing either right refuses. The successor-review right is not actual successor admission, and grants no publication or ordinary action. Exercise all four combinations; no cross-purpose conversion.
+
+## Rev259 separate successor execution rights
+
+Private successor-admission and future-dispatch purposes are independently provisioned; neither converts from original settlement/ordinary/source/restore/history rights, nor from one another. Actual S5 admission right alone cannot authorize dispatch; future-dispatch review does not grant any effect or writer. Test all four combinations and one-way revoke.

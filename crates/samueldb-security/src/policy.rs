@@ -1544,3 +1544,285 @@ mod private_settlement_policy_tests {
         assert_eq!(l.snapshot().unwrap().held(), Quantities::ZERO);
     }
 }
+
+/// Exact independently reviewed target successor scope. Reuses the inert
+/// earlier settlement coordinates (not its policy or authority) and the exact
+/// full owner-record bytes. A separate successor subject/revision and exact
+/// fresh lease incarnation are mandatory. No ordinary action or receipt.
+#[cfg(feature = "private-staging-successor-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub struct PrivateExecutionScope<'s> {
+    pub handoff: PrivateSettlementScope<'s>,
+    pub record: &'s [u8],
+    pub original_provider: [u8; 32],
+    pub original_generation: u64,
+    pub successor_incarnation: u64,
+    pub successor_principal: [u8; 16],
+    pub successor_policy_revision: u64,
+}
+#[cfg(feature = "private-staging-successor-fixture")]
+impl PrivateExecutionScope<'_> {
+    fn validate(&self, g: &mut samueldb_resource::RequestGrant<'_>) -> Result<()> {
+        self.handoff.validate(g)?;
+        let n = crate::units(self.record.len())?;
+        g.check_input_bytes(n)?;
+        g.consume_work(n.checked_add(1).ok_or_else(denied)?)?;
+        let old = u64::from_be_bytes(
+            self.handoff.settlement_id[..8]
+                .try_into()
+                .map_err(|_| denied())?,
+        );
+        let child = u64::from_be_bytes(
+            self.handoff.settlement_id[8..]
+                .try_into()
+                .map_err(|_| denied())?,
+        );
+        if old == 0
+            || child == 0
+            || self.successor_incarnation <= old
+            || self.successor_principal == [0; 16]
+            || self.original_provider == [0; 32]
+            || self.original_generation >= self.handoff.successor_generation
+            || self.record.is_empty()
+        {
+            return Err(denied());
+        }
+        Ok(())
+    }
+}
+
+/// Independently provisioned successor-only policy. Exact policy scope alone
+/// is inert before genuine selected S5 authority binds it. Revocation is
+/// independent from original settlement and ordinary/archived credentials.
+#[cfg(feature = "private-staging-successor-fixture")]
+pub struct PrivateExecutionPolicy<'s> {
+    scope: PrivateExecutionScope<'s>,
+    rights: crate::PrivateExecutionRights,
+    revoked: std::sync::atomic::AtomicBool,
+    bound: std::sync::atomic::AtomicBool,
+}
+#[cfg(feature = "private-staging-successor-fixture")]
+impl<'s> PrivateExecutionPolicy<'s> {
+    pub fn new(
+        scope: PrivateExecutionScope<'s>,
+        rights: crate::PrivateExecutionRights,
+        grant: &mut samueldb_resource::RequestGrant<'_>,
+    ) -> Result<Self> {
+        scope.validate(grant)?;
+        Ok(Self {
+            scope,
+            rights,
+            revoked: std::sync::atomic::AtomicBool::new(false),
+            bound: std::sync::atomic::AtomicBool::new(false),
+        })
+    }
+    pub fn revoke(&self) {
+        self.revoked
+            .store(true, std::sync::atomic::Ordering::Release);
+    }
+    pub(crate) fn current(&self, dispatch: bool) -> Result<()> {
+        if self.revoked.load(std::sync::atomic::Ordering::Acquire)
+            || (dispatch && !self.rights.permits_dispatch())
+            || (!dispatch && !self.rights.permits_admission())
+        {
+            Err(denied())
+        } else {
+            Ok(())
+        }
+    }
+    pub(crate) fn bind_once(&self) -> Result<()> {
+        self.current(false)?;
+        self.bound
+            .compare_exchange(
+                false,
+                true,
+                std::sync::atomic::Ordering::AcqRel,
+                std::sync::atomic::Ordering::Acquire,
+            )
+            .map_err(|_| denied())?;
+        self.current(false)
+    }
+    pub(crate) fn check_scope(
+        &self,
+        observed: PrivateExecutionScope<'_>,
+        dispatch: bool,
+        grant: &mut samueldb_resource::RequestGrant<'_>,
+    ) -> Result<()> {
+        self.current(dispatch)?;
+        observed.validate(grant)?;
+        if self.scope != observed {
+            return Err(denied());
+        }
+        self.current(dispatch)
+    }
+}
+
+#[cfg(all(test, feature = "private-staging-successor-fixture"))]
+mod private_execution_policy_tests {
+    use super::*;
+    use crate::PrivateExecutionRights;
+    use samueldb_core::{
+        context::{DurableScope, OriginalOperation},
+        database_id::StoreId,
+    };
+    use samueldb_resource::{Dimension, Estimate, Quantities, ResourceLedger};
+    fn scope() -> PrivateExecutionScope<'static> {
+        let store = StoreId::new([1; 16]).unwrap();
+        let d = DurableScope::new([2; 16], [3; 16], 4).unwrap();
+        let mut settlement = [0; 16];
+        settlement[..8].copy_from_slice(&1u64.to_be_bytes());
+        settlement[8..].copy_from_slice(&2u64.to_be_bytes());
+        PrivateExecutionScope {
+            handoff: PrivateSettlementScope {
+                source_store: StoreId::new([4; 16]).unwrap(),
+                original: OriginalOperation::new(store, d, 1, "d1c.create", b"old", [5; 32])
+                    .unwrap(),
+                import_id: [6; 16],
+                settlement_id: settlement,
+                successor: OriginalOperation::new(store, d, 2, "d1c.write", b"new", [7; 32])
+                    .unwrap(),
+                successor_owner: [8; 32],
+                successor_generation: 3,
+                plan: b"complete reviewed plan",
+                plan_digest: [9; 32],
+                principal: [10; 16],
+                policy_revision: 2,
+            },
+            record: b"full prior original settlement record",
+            original_provider: [11; 32],
+            original_generation: 1,
+            successor_incarnation: 2,
+            successor_principal: [12; 16],
+            successor_policy_revision: 3,
+        }
+    }
+    fn budget(n: u64) -> Quantities {
+        Quantities::ZERO
+            .with(Dimension::InputBytes, n)
+            .with(Dimension::WorkUnits, n)
+    }
+    #[test]
+    fn separate_admission_dispatch_rights_no_ordinary_conversion_one_bind_and_revoke() {
+        let l = ResourceLedger::new(budget(10000));
+        let mut g = l.admit(Estimate::known(budget(10000))).unwrap();
+        for (a, d) in [(false, false), (true, false), (false, true), (true, true)] {
+            let p = PrivateExecutionPolicy::new(scope(), PrivateExecutionRights::new(a, d), &mut g)
+                .unwrap();
+            assert_eq!(p.check_scope(scope(), false, &mut g).is_ok(), a);
+            assert_eq!(p.check_scope(scope(), true, &mut g).is_ok(), d);
+            assert_eq!(p.bind_once().is_ok(), a);
+            assert!(p.bind_once().is_err());
+            p.revoke();
+            assert!(p.check_scope(scope(), false, &mut g).is_err());
+            assert!(p.check_scope(scope(), true, &mut g).is_err());
+        }
+        g.release_checked().unwrap();
+        assert_eq!(l.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[test]
+    fn exact_s5_scope_refuses_old_identity_source_alias_and_changed_record() {
+        let l = ResourceLedger::new(budget(10000));
+        let mut g = l.admit(Estimate::known(budget(10000))).unwrap();
+        let s = scope();
+        let h = s.handoff;
+        let rights = PrivateExecutionRights::new(true, true);
+        let p = PrivateExecutionPolicy::new(s, rights, &mut g).unwrap();
+        for changed in [
+            PrivateExecutionScope {
+                successor_principal: h.principal,
+                ..s
+            },
+            PrivateExecutionScope {
+                successor_policy_revision: 2,
+                ..s
+            },
+            PrivateExecutionScope {
+                successor_incarnation: 3,
+                ..s
+            },
+            PrivateExecutionScope {
+                successor_incarnation: 1,
+                ..s
+            },
+            PrivateExecutionScope {
+                original_provider: [13; 32],
+                ..s
+            },
+            PrivateExecutionScope {
+                original_generation: 2,
+                ..s
+            },
+            PrivateExecutionScope {
+                record: b"full prior original settlement recorD",
+                ..s
+            },
+            PrivateExecutionScope {
+                handoff: PrivateSettlementScope {
+                    source_store: h.original.store_id(),
+                    ..h
+                },
+                ..s
+            },
+            PrivateExecutionScope {
+                handoff: PrivateSettlementScope {
+                    plan: b"complete reviewed plaN",
+                    ..h
+                },
+                ..s
+            },
+            PrivateExecutionScope {
+                handoff: PrivateSettlementScope {
+                    plan_digest: [13; 32],
+                    ..h
+                },
+                ..s
+            },
+            PrivateExecutionScope {
+                handoff: PrivateSettlementScope {
+                    settlement_id: [13; 16],
+                    ..h
+                },
+                ..s
+            },
+            PrivateExecutionScope {
+                handoff: PrivateSettlementScope {
+                    successor: h.original,
+                    ..h
+                },
+                ..s
+            },
+            PrivateExecutionScope {
+                handoff: PrivateSettlementScope {
+                    successor: OriginalOperation::new(
+                        h.successor.store_id(),
+                        h.successor.scope(),
+                        2,
+                        "d1c.write",
+                        b"NEW",
+                        h.successor.digest(),
+                    )
+                    .unwrap(),
+                    ..h
+                },
+                ..s
+            },
+        ] {
+            assert!(p.check_scope(changed, false, &mut g).is_err());
+            assert!(p.check_scope(changed, true, &mut g).is_err());
+        }
+        assert!(PrivateExecutionPolicy::new(
+            PrivateExecutionScope { record: b"", ..s },
+            rights,
+            &mut g
+        )
+        .is_err());
+        assert!(p.check_scope(s, false, &mut g).is_ok());
+        let small = ResourceLedger::new(budget(1));
+        let mut sg = small.admit(Estimate::known(budget(1))).unwrap();
+        assert!(p.check_scope(s, false, &mut sg).is_err());
+        sg.release_checked().unwrap();
+        assert_eq!(small.snapshot().unwrap().held(), Quantities::ZERO);
+        g.release_checked().unwrap();
+        assert_eq!(l.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+}

@@ -115,3 +115,6 @@ pub use registry::relocation;
 
 #[cfg(feature = "private-staging-settlement-fixture")]
 pub use registry::{PrivateHandoff, PrivateHandoffReservation};
+
+#[cfg(feature = "private-staging-successor-fixture")]
+pub use registry::PrivateSuccessorSelection;

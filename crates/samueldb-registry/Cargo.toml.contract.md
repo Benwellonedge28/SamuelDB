@@ -222,3 +222,9 @@ relocation-fixture implies existing d1c-id1 only; no new dependency edge, no def
 Separate default-off private-staging-settlement-fixture forwards existing D1C and Resource disposal selector; no ordinary provider activation or new dependency.
 
 Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately recorded, production and S5 NotRun.
+
+## Revision 259 — selected nonserving successor custody
+
+Selected private-staging-successor-fixture is default-off and forwards selected private settlement; no new dependency or ordinary provider behavior.
+
+Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance. Scoped fixture custody evidence separately recorded; actual private write/StageNext, production and publication NotRun.

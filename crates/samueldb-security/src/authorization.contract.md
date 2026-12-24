@@ -558,3 +558,7 @@ Only the exact genuine move-only terminal marker from the eligible paired disclo
 ## Rev258 selected authorization prerequisite implementation note
 
 Exact selected private settlement policy checking is implemented only in the original `DurablePrincipal` and separately provisioned `PrivateSettlementPolicy` owners, not this ordinary authorization module. It verifies actual selected Core permit lineage and complete exact reviewed private target scope and current owner revocation. It supplies no ordinary `DurableAction`, source authority, original physical proof, accounting outcome or successor admission. Doc79 S5, publication and production proof remain held.
+
+## Rev259 successor-only current policy refinement
+
+Actual selected private successor Security authorization belongs to independent policy and opaque successor binding, not this ordinary authorization module. It reuses exact inert previous handoff context but cannot transfer original or source authority. S5 current checks establish only local private non-serving qualification prerequisite; future dispatch requires its own current permit and authorization, no public receipt/writer or production proof.

@@ -406,3 +406,9 @@ Intent SDBRLI01: magic8, expected/next lengths u32 LE, exact canonical predecess
 S1 records exact original lease, selected child, settlement id and full charged basis plus separately reviewed successor binding and precharged successor reservation. S3 accepts matching child escrow receipt before moving old lease, then requires matching old lease receipt. S4 replaces one existing claim in one Registry gate, retains original immutable provenance and fresh ordinal, moves reserved successor grant to nonserving PendingPrivateSuccessor, no vacancy. Ordinary release/live/claim and relocation refuse original private mark; lost reply resolves only same exact old rooted token/full record. No runtime S5 or production authority.
 
 Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately recorded, production and S5 NotRun.
+
+## Revision 259 — selected nonserving successor custody
+
+Selected exact completed S4 pending-private claim is nonreused and never vacant. One-use QualificationPending retains fresh exact private child identity, same root/old/successor/full record and active distinct reviewed static binding; qualification requires same exact held child and separately verified concrete owner custody. QualifiedPrivateCustody remains PendingPrivateSuccessor accounting, without ordinary live/release/adopt or writer. Unknown selection retains claim and child, repeated qualification refused; original S4 lookup remains diagnostic against exact predecessor/successor record only. No activation of actual append owner or public state.
+
+Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance. Scoped fixture custody evidence separately recorded; actual private write/StageNext, production and publication NotRun.

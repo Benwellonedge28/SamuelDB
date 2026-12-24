@@ -1990,3 +1990,28 @@ impl PrivateSettlementRights {
         self.settlement && self.successor
     }
 }
+
+/// Separately provisioned private successor purpose rights. Neither original
+/// settlement, ordinary action, restore/import nor source/archive rights
+/// convert into these distinct selected admission and dispatch purposes.
+#[cfg(feature = "private-staging-successor-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct PrivateExecutionRights {
+    admission: bool,
+    dispatch: bool,
+}
+#[cfg(feature = "private-staging-successor-fixture")]
+impl PrivateExecutionRights {
+    pub const fn new(admission: bool, dispatch: bool) -> Self {
+        Self {
+            admission,
+            dispatch,
+        }
+    }
+    pub(crate) const fn permits_admission(self) -> bool {
+        self.admission
+    }
+    pub(crate) const fn permits_dispatch(self) -> bool {
+        self.dispatch
+    }
+}

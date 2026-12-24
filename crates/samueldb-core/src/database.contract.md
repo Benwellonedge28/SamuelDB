@@ -633,3 +633,9 @@ Existing adopted D1C fixture can register explicit HistoryFixtureB1Point through
 The selected private settlement path independently invokes static owner preflight before S1, then exact owner dependency disposal, then separately current authorization recheck before S4. It precharges immutable full record copies and exact disposal escrows; verifies actual child and lease checked receipts, permanently excludes original ordinary gate and returns only inert successor ordinal. Pending successor physical writer admission S5 remains unavailable. Same-original rooted lookup requires full exact record, no effect replay.
 
 Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately recorded, production and S5 NotRun.
+
+## Revision 259 — selected nonserving successor custody
+
+The explicit S4-for-successor path preserves the actual move-only rooted S4 handoff; ordinary selected S4 remains diagnostic and lost-reply readback cannot reconstruct admission. Selected qualification requires exact old root, same original Core settled record, independently reviewed distinct fresh active owner, exact complete plan and next target operation, fresh same-ledger counted private child. A static successor must consume actual exclusive physical custody and independently verify current policy and typed replay/intent, return its exact move-only custody, then recheck before local nonserving qualification. Failed selected attempt retains fresh counted private child and quarantined Registry claim; dropping qualified custody fences unresolved resources and cannot infer success. No real writer/StageNext, ordinary discovery, public receipt or production promotion.
+
+Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance. Scoped fixture custody evidence separately recorded; actual private write/StageNext, production and publication NotRun.

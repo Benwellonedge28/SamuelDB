@@ -65,8 +65,8 @@ pub use filesystem::{
 
 #[cfg(feature = "d1c-process-crash-verify")]
 pub use filesystem::{
-    CapturedFixtureRead, DisposableReadParent, FixtureReadInspection, FixtureReadMember,
-    FixtureReadTarget,
+    CapturedFixtureRead, DisposableReadParent, FixtureAppendCustody, FixtureAppendEvidence,
+    FixtureReadInspection, FixtureReadMember, FixtureReadTarget,
 };
 
 #[cfg(feature = "d1c-id1")]

@@ -600,6 +600,10 @@ enum PrivateHandoffState {
     LeaseDisposal,
     LeaseSettled,
     Transferred,
+    #[cfg(feature = "private-staging-successor-fixture")]
+    QualificationPending,
+    #[cfg(feature = "private-staging-successor-fixture")]
+    QualifiedPrivateCustody,
 }
 
 #[cfg(feature = "private-staging-settlement-fixture")]
@@ -614,6 +618,26 @@ struct PrivateHandoffRecord<'a> {
     disposal: PrivateDisposalExpectation<'a>,
     child_disposal: PrivateDisposalExpectation<'a>,
     state: PrivateHandoffState,
+    #[cfg(feature = "private-staging-successor-fixture")]
+    qualification_child: Option<PrivateDisposalIdentity<'a>>,
+}
+
+#[cfg(feature = "private-staging-settlement-fixture")]
+impl PrivateHandoffRecord<'_> {
+    fn transferred(&self) -> bool {
+        if self.state == PrivateHandoffState::Transferred {
+            return true;
+        }
+        #[cfg(feature = "private-staging-successor-fixture")]
+        if matches!(
+            self.state,
+            PrivateHandoffState::QualificationPending
+                | PrivateHandoffState::QualifiedPrivateCustody
+        ) {
+            return true;
+        }
+        false
+    }
 }
 
 /// Only trusted Core prepares this local nonserving reservation. No ordinary
@@ -796,6 +820,8 @@ impl<'a> Registry<'a> {
             disposal: preparation.disposal,
             child_disposal: preparation.child_disposal,
             state: PrivateHandoffState::Reserved,
+            #[cfg(feature = "private-staging-successor-fixture")]
+            qualification_child: None,
         });
         s.next_lease = next;
         Ok(PrivateHandoff {
@@ -835,7 +861,7 @@ impl<'a> Registry<'a> {
         let h = r.handoff.as_ref().ok_or_else(unavailable)?;
         if h.old_id != token.lease_id
             || h.old_key != token.key
-            || h.state != PrivateHandoffState::Transferred
+            || !h.transferred()
             || h.settlement != settlement
             || h.basis.as_slice() != basis
             || r.id != h.successor_id
@@ -932,6 +958,188 @@ impl<'a> PrivateHandoff<'_, 'a> {
         s.pending = pending;
         s.adopted = adopted;
         Ok(self.successor_id)
+    }
+}
+
+/// One-use private qualification selection from an actual exact completed S4
+/// handoff. It cannot be constructed from diagnostic ordinal/record bytes.
+/// No ordinary live adapter, adoption, release or writer token.
+#[cfg(feature = "private-staging-successor-fixture")]
+pub struct PrivateSuccessorSelection<'r, 'a, Q> {
+    root: &'r Registry<'a>,
+    adapter: &'r Q,
+    key: BindingKey,
+    slot: usize,
+    old_id: u64,
+    successor_id: u64,
+    settlement: [u8; 16],
+    child: PrivateDisposalIdentity<'a>,
+}
+
+#[cfg(feature = "private-staging-successor-fixture")]
+impl<'a> Registry<'a> {
+    pub(crate) fn preflight_private_successor<P, Q>(
+        &self,
+        original: &QualifiedPort<'_, 'a, P>,
+        handoff: &PrivateHandoff<'_, 'a>,
+        successor: &ActiveBinding<'_, 'a, Q>,
+        grant: &RequestGrant<'a>,
+    ) -> Result<()> {
+        if original.released
+            || !core::ptr::eq(self, original.root)
+            || !core::ptr::eq(self, handoff.root)
+            || !core::ptr::eq(self, successor.root)
+            || original.slot != handoff.slot
+            || original.lease_id != handoff.old_id
+            || core::ptr::from_ref(original.adapter).cast::<()>()
+                == core::ptr::from_ref(successor.adapter).cast::<()>()
+        {
+            return Err(unavailable());
+        }
+        let mut s = self.lock()?;
+        if s.active != Some(successor.key) || !s.book.same_ledger(grant) {
+            return Err(unavailable());
+        }
+        let r = handoff.record(&mut s)?;
+        let h = r.handoff.as_ref().ok_or_else(unavailable)?;
+        if h.state != PrivateHandoffState::Transferred
+            || h.qualification_child.is_some()
+            || h.old_key != original.key
+            || r.id != handoff.successor_id
+            || r.key != successor.key
+            || h.successor_key != successor.key
+            || r.phase != LeaseState::PendingPrivateSuccessor
+            || r.grant.is_none()
+        {
+            return Err(unavailable());
+        }
+        Ok(())
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn select_private_successor<'r, P, Q>(
+        &'r self,
+        original: &QualifiedPort<'_, 'a, P>,
+        handoff: &PrivateHandoff<'r, 'a>,
+        successor: &ActiveBinding<'r, 'a, Q>,
+        settlement: [u8; 16],
+        exact: &[u8],
+        child: &RequestGrant<'a>,
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivateSuccessorSelection<'r, 'a, Q>> {
+        self.preflight_private_successor(original, handoff, successor, grant)?;
+        if !lineage.matches_root_grant(grant)
+            || !lineage.matches_grant(child)
+            || lineage.matches_root_grant(child)
+            || original.released
+            || !core::ptr::eq(self, original.root)
+            || !core::ptr::eq(self, handoff.root)
+            || !core::ptr::eq(self, successor.root)
+            || original.slot != handoff.slot
+            || original.lease_id != handoff.old_id
+            || settlement != handoff.settlement
+        {
+            return Err(unavailable());
+        }
+        let length = u64::try_from(exact.len()).map_err(|_| overflow())?;
+        {
+            let s = self.lock()?;
+            if !s.book.same_ledger(grant) || !s.book.same_ledger(child) {
+                return Err(unavailable());
+            }
+        }
+        grant.check_input_bytes(length)?;
+        grant.consume_work(length)?;
+        let child_id = child.private_disposal_identity();
+        let mut s = self.lock()?;
+        if s.active != Some(successor.key) {
+            return Err(unavailable());
+        }
+        let r = handoff.record(&mut s)?;
+        let h = r.handoff.as_mut().ok_or_else(unavailable)?;
+        if h.state != PrivateHandoffState::Transferred
+            || h.qualification_child.is_some()
+            || h.old_key != original.key
+            || r.id != handoff.successor_id
+            || r.key != successor.key
+            || h.successor_key != successor.key
+            || r.phase != LeaseState::PendingPrivateSuccessor
+            || h.basis.as_slice() != exact
+            || r.grant
+                .as_ref()
+                .is_none_or(|lease| child_id.matches_grant(lease))
+            || h.disposal.matches_original(&child_id)
+            || h.child_disposal.matches_original(&child_id)
+            || child.held().get(Dimension::RetainedBytes) == 0
+        {
+            return Err(unavailable());
+        }
+        h.qualification_child = Some(child_id);
+        h.state = PrivateHandoffState::QualificationPending;
+        Ok(PrivateSuccessorSelection {
+            root: self,
+            adapter: successor.adapter,
+            key: successor.key,
+            slot: handoff.slot,
+            old_id: handoff.old_id,
+            successor_id: handoff.successor_id,
+            settlement,
+            child: child_id,
+        })
+    }
+}
+
+#[cfg(feature = "private-staging-successor-fixture")]
+impl<'r, 'a, Q> PrivateSuccessorSelection<'r, 'a, Q> {
+    fn record<'s>(&self, s: &'s mut State<'a>) -> Result<&'s mut PrivateHandoffRecord<'a>> {
+        if s.active != Some(self.key) {
+            return Err(unavailable());
+        }
+        let r = s
+            .book
+            .as_mut_slice()
+            .get_mut(self.slot)
+            .and_then(Option::as_mut)
+            .ok_or_else(unavailable)?;
+        if r.id != self.successor_id
+            || r.key != self.key
+            || r.phase != LeaseState::PendingPrivateSuccessor
+            || r.grant.is_none()
+        {
+            return Err(unavailable());
+        }
+        let h = r.handoff.as_mut().ok_or_else(unavailable)?;
+        if h.old_id != self.old_id
+            || h.successor_id != self.successor_id
+            || h.settlement != self.settlement
+            || h.successor_key != self.key
+            || h.qualification_child != Some(self.child)
+            || h.state != PrivateHandoffState::QualificationPending
+        {
+            return Err(unavailable());
+        }
+        Ok(h)
+    }
+    /// Only for the independently reviewed static private qualification
+    /// callback. This is not a QualifiedPort or ordinary DurableOpenPermit.
+    pub fn adapter_for_qualification(&self) -> Result<&'r Q> {
+        self.validate_current()?;
+        Ok(self.adapter)
+    }
+    pub fn validate_current(&self) -> Result<()> {
+        let mut s = self.root.lock()?;
+        self.record(&mut s).map(|_| ())
+    }
+    /// Nonserving custody only. Exact fresh resource child still held by
+    /// Core and actual qualified owner's typed custody verified outside gate.
+    pub fn qualify_nonserving(self, child: &RequestGrant<'a>) -> Result<()> {
+        if !self.child.matches_grant(child) {
+            return Err(unavailable());
+        }
+        let mut s = self.root.lock()?;
+        self.record(&mut s)?.state = PrivateHandoffState::QualifiedPrivateCustody;
+        Ok(())
     }
 }
 
@@ -3181,6 +3389,8 @@ mod d1c_tests {
     fn private_handoff_preserves_claim_and_requires_original_child_receipt() {
         use samueldb_resource::PrivateDisposalEscrow;
         let l = ledger();
+        #[cfg(feature = "private-staging-successor-fixture")]
+        let foreign = ledger();
         let mut r = root(&l, 3);
         let mut owner = r.bootstrap().unwrap();
         let a = 17u8;
@@ -3313,6 +3523,106 @@ mod d1c_tests {
                 .unwrap(),
             successor
         );
+        #[cfg(feature = "private-staging-successor-fixture")]
+        {
+            let foreign_grant = grant(&foreign, 3);
+            assert!(original
+                .preflight_private_successor(&handoff, &next, &foreign_grant)
+                .is_err());
+            let mut attempt_parent = l
+                .admit(Estimate::known(
+                    Quantities::ZERO
+                        .with(Dimension::InputBytes, 100)
+                        .with(Dimension::WorkUnits, 100)
+                        .with(Dimension::RetainedBytes, 1000),
+                ))
+                .unwrap();
+            let (mut attempt, lineage) =
+                attempt_parent.split_attempt(attempt_parent.held()).unwrap();
+            let mut successor_child = attempt
+                .split(Quantities::ZERO.with(Dimension::RetainedBytes, 64))
+                .unwrap();
+            let unrelated = grant(&l, 3);
+            assert!(original
+                .select_private_successor(
+                    &handoff,
+                    &next,
+                    id,
+                    b"plan",
+                    &unrelated,
+                    lineage,
+                    &mut attempt
+                )
+                .is_err());
+            assert!(original
+                .select_private_successor(
+                    &handoff,
+                    &next,
+                    id,
+                    b"wrong",
+                    &successor_child,
+                    lineage,
+                    &mut attempt
+                )
+                .is_err());
+            let selection = original
+                .select_private_successor(
+                    &handoff,
+                    &next,
+                    id,
+                    b"plan",
+                    &successor_child,
+                    lineage,
+                    &mut attempt,
+                )
+                .unwrap();
+            assert_eq!(*selection.adapter_for_qualification().unwrap(), 19);
+            assert!(original
+                .select_private_successor(
+                    &handoff,
+                    &next,
+                    id,
+                    b"plan",
+                    &successor_child,
+                    lineage,
+                    &mut attempt
+                )
+                .is_err());
+            assert!(ordinary
+                .claim_durable_store(&v, [8; 16], &mut claim)
+                .is_err());
+            selection.qualify_nonserving(&successor_child).unwrap();
+            assert!(original
+                .select_private_successor(
+                    &handoff,
+                    &next,
+                    id,
+                    b"plan",
+                    &successor_child,
+                    lineage,
+                    &mut attempt
+                )
+                .is_err());
+            assert_eq!(
+                original
+                    .resolve_private_handoff(id, b"plan", &mut attempt)
+                    .unwrap(),
+                successor
+            );
+            assert_eq!(
+                (
+                    owner.usage().unwrap().pending,
+                    owner.usage().unwrap().adopted
+                ),
+                (2, 0)
+            );
+            assert!(ordinary
+                .claim_durable_store(&v, [8; 16], &mut claim)
+                .is_err());
+            // Losing the actual private child has no ordinary cleanup or
+            // inferred release; the selected claim remains nonserving.
+            successor_child.retain_unresolved();
+        }
         ordinary
             .release_after_owner_drain()
             .unwrap()

@@ -752,6 +752,113 @@ impl FixtureReadMember<'_, '_, '_, '_> {
             .and(self.name.into_charged().release_checked())
     }
 }
+/// Borrowed exact inputs to privately qualify an exclusive observation.
+/// All present targets must correspond to the supplied members in target
+/// roster order. These fields themselves confer no authority.
+#[cfg(feature = "d1c-process-crash-verify")]
+pub struct FixtureAppendEvidence<'s, 'c, 'r, 'p, 'a> {
+    pub targets: &'s [&'s FixtureReadTarget<'c, 'r, 'p, 'a>],
+    pub members: &'s [&'s FixtureReadMember<'c, 'r, 'p, 'a>],
+    pub original: &'s FixtureReadTarget<'c, 'r, 'p, 'a>,
+    pub prior: WalWitness,
+    pub actual: &'s FixtureReadMember<'c, 'r, 'p, 'a>,
+    pub exact: &'s [u8],
+}
+#[cfg(feature = "d1c-process-crash-verify")]
+struct FixtureAppendBinding<'a> {
+    target_name: samueldb_resource::BufferCustody<'a>,
+    member: Option<(
+        samueldb_resource::BufferCustody<'a>,
+        samueldb_resource::BufferCustody<'a>,
+    )>,
+}
+/// Move-only private exclusive read-only append *candidate custody*. This is
+/// an inert prerequisite, never a writer, provider or append/receipt authority.
+/// ```compile_fail
+/// use samueldb_platform::{FixtureAppendCustody, Fence};
+/// fn no_writer<'c,'r,'p,'a>(c: FixtureAppendCustody<'c,'r,'p,'a>) -> Fence<'r,'p> { c }
+/// ```
+#[cfg(feature = "d1c-process-crash-verify")]
+pub struct FixtureAppendCustody<'c, 'r, 'p, 'a> {
+    inspection: FixtureReadInspection<'c, 'r, 'p>,
+    bindings: ChargedBuffer<'a, Vec<FixtureAppendBinding<'a>>>,
+    prior: WalWitness,
+    wal_target: usize,
+    failed: AtomicBool,
+}
+#[cfg(feature = "d1c-process-crash-verify")]
+impl<'c, 'r, 'p, 'a> FixtureAppendCustody<'c, 'r, 'p, 'a> {
+    pub fn recheck(
+        &self,
+        evidence: FixtureAppendEvidence<'_, 'c, 'r, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if !self.bindings.same_ledger(g) || self.failed.load(Ordering::Acquire) {
+            return Err(denied());
+        }
+        let result = (|| {
+            if evidence.prior != self.prior
+                || evidence.targets.len() != self.bindings.as_slice().len()
+                || !evidence
+                    .targets
+                    .get(self.wal_target)
+                    .is_some_and(|target| core::ptr::eq(*target, evidence.original))
+            {
+                return Err(denied());
+            }
+            let mut members = evidence.members.iter().copied();
+            for (target, binding) in evidence.targets.iter().zip(self.bindings.as_slice()) {
+                if !target.name.matches_original_custody(binding.target_name) {
+                    return Err(denied());
+                }
+                if let Some((name, bytes)) = binding.member {
+                    let member = members.next().ok_or_else(denied)?;
+                    if !member.name.matches_original_custody(name)
+                        || !member.bytes.matches_original_custody(bytes)
+                    {
+                        return Err(denied());
+                    }
+                }
+            }
+            if members.next().is_some() {
+                return Err(denied());
+            }
+            self.inspection
+                .validate_private_append(&evidence, g)
+                .map(|_| ())
+        })();
+        if result.is_err() {
+            self.failed.store(true, Ordering::Release);
+        }
+        result
+    }
+    /// Owner must already settle dependent captured targets/readback. No
+    /// checked terminal success on a failed or foreign binding.
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        let Self {
+            inspection,
+            mut bindings,
+            failed,
+            ..
+        } = self;
+        let matching = bindings.same_ledger(g);
+        let settlement = if matching {
+            bindings.release_checked()
+        } else {
+            bindings.retain_unresolved();
+            Err(denied())
+        };
+        let validation = if failed.load(Ordering::Acquire) {
+            Err(unresolved())
+        } else {
+            Ok(())
+        };
+        settlement
+            .and(validation)
+            .and(inspection.release_read_checked(g))
+    }
+}
+
 #[cfg(feature = "d1c-process-crash-verify")]
 impl<'c, 'r, 'p> FixtureReadInspection<'c, 'r, 'p> {
     /// Indicates exclusively acquired original anchor read-only custody,
@@ -765,6 +872,108 @@ impl<'c, 'r, 'p> FixtureReadInspection<'c, 'r, 'p> {
         let validation = self.validate(g);
         let unlock = self.lock.unlock().map_err(io);
         validation.and(unlock)
+    }
+    /// Consuming qualification; on refusal return exact original inspection
+    /// so its owner can settle dependent charged members before checked unlock.
+    pub fn into_private_append_custody<'a>(
+        self,
+        evidence: FixtureAppendEvidence<'_, 'c, 'r, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> core::result::Result<FixtureAppendCustody<'c, 'r, 'p, 'a>, (Self, G1vError)> {
+        let wal_target = match self.validate_private_append(&evidence, g) {
+            Ok(index) => index,
+            Err(e) => return Err((self, e)),
+        };
+        let count = match units(evidence.targets.len()) {
+            Ok(n) => n,
+            Err(e) => return Err((self, e)),
+        };
+        let mut bindings = match g.try_retained_vector(count) {
+            Ok(v) => v,
+            Err(e) => return Err((self, e)),
+        };
+        let captured = (|| {
+            let mut members = evidence.members.iter().copied();
+            for target in evidence.targets {
+                g.consume_work(1)?;
+                let member = if target.present() {
+                    let member = members.next().ok_or_else(denied)?;
+                    Some((
+                        member.name.original_custody(),
+                        member.bytes.original_custody(),
+                    ))
+                } else {
+                    None
+                };
+                let binding = FixtureAppendBinding {
+                    target_name: target.name.original_custody(),
+                    member,
+                };
+                bindings.try_push_owned(binding).map_err(|_| overflow())?;
+            }
+            if members.next().is_some() {
+                return Err(denied());
+            }
+            self.validate_private_append(&evidence, g)?;
+            Ok(())
+        })();
+        if let Err(e) = captured {
+            let error = bindings.release_checked().err().unwrap_or(e);
+            return Err((self, error));
+        }
+        Ok(FixtureAppendCustody {
+            inspection: self,
+            bindings,
+            prior: evidence.prior,
+            wal_target,
+            failed: AtomicBool::new(false),
+        })
+    }
+    fn validate_private_append<'a>(
+        &self,
+        evidence: &FixtureAppendEvidence<'_, 'c, 'r, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<usize> {
+        if !self.is_exclusive_observation() {
+            return Err(denied());
+        }
+        self.recheck_exact_captured_roster(evidence.targets, g)?;
+        self.matches_prior_wal(evidence.original, evidence.prior, g)?;
+        let mut wal_target = None;
+        let mut members = evidence.members.iter().copied();
+        for (idx, target) in evidence.targets.iter().enumerate() {
+            if !target.present() {
+                continue;
+            }
+            let member = members.next().ok_or_else(denied)?;
+            if target.parent != member.parent
+                || target.name.as_slice() != member.name.as_slice()
+                || !target
+                    .original
+                    .as_ref()
+                    .is_some_and(|(_, id)| *id == member.id)
+            {
+                return Err(denied());
+            }
+            self.recheck(member, g)?;
+            if core::ptr::eq(*target, evidence.original)
+                && (!core::ptr::eq(member, evidence.actual) || wal_target.replace(idx).is_some())
+            {
+                return Err(denied());
+            }
+        }
+        if members.next().is_some() {
+            return Err(denied());
+        }
+        let length = units(evidence.exact.len())?;
+        g.check_input_bytes(length)?;
+        g.consume_work(length)?;
+        if evidence.actual.bytes() != evidence.exact {
+            return Err(denied());
+        }
+        self.recheck_exact_captured_roster(evidence.targets, g)?;
+        self.matches_prior_wal(evidence.original, evidence.prior, g)?;
+        wal_target.ok_or_else(denied)
     }
     /// Compare only the explicitly captured synthetic fixture provider label.
     /// This does not certify a media/provider tuple or writable authority.
@@ -7907,6 +8116,147 @@ mod tests {
 
     #[cfg(feature = "d1c-process-crash-verify")]
     #[test]
+    fn selected_private_append_custody_binds_exact_moved_read_owners_without_writer() {
+        for mode in 0..3 {
+            let parent = TestPath::new();
+            let bound = bounds()
+                .with(Dimension::MemoryBytes, 1_000_000)
+                .with(Dimension::RetainedBytes, 1_000_000)
+                .with(Dimension::WorkUnits, 2_000_000);
+            let ledger = ResourceLedger::new(bound);
+            let foreign_ledger = ResourceLedger::new(bound);
+            let mut foreign = foreign_ledger.admit(Estimate::known(bound)).unwrap();
+            let mut g = ledger.admit(Estimate::known(bound)).unwrap();
+            let read_parent = DisposableReadParent::create(&parent.0, scope(), &mut g).unwrap();
+            let path = parent.0.join("store");
+            let mut root = FixtureRoot::provision(&path, scope(), &mut g).unwrap();
+            let mut fence = root.acquire(&mut g).unwrap();
+            let name = Name::immutable(Parent::Wal, "wal0").unwrap();
+            let wal = fence.create_active_wal(name, b"exact wal", &mut g).unwrap();
+            let prior = wal.witness();
+            fence
+                .create_immutable(Name::store_meta(), b"meta", &mut g)
+                .unwrap();
+            let captured = read_parent.capture_live(&mut g).unwrap();
+            let target = captured.capture_target(name, &mut g).unwrap();
+            let absent = captured.capture_slot(Slot::B, &mut g).unwrap();
+            let meta = captured.capture_target(Name::store_meta(), &mut g).unwrap();
+            drop(wal);
+            let root_witness = fence.root_witness();
+            fence.release_read_checked(root_witness, &mut g).unwrap();
+            let shared = captured.acquire_read(&mut g).unwrap();
+            let actual = shared.read_captured(&target, &mut g).unwrap().unwrap();
+            let metadata = shared.read_captured(&meta, &mut g).unwrap().unwrap();
+            let evidence = FixtureAppendEvidence {
+                targets: &[&meta, &absent, &target],
+                members: &[&metadata, &actual],
+                original: &target,
+                prior,
+                actual: &actual,
+                exact: b"exact wal",
+            };
+            let shared = match shared.into_private_append_custody(evidence, &mut g) {
+                Err((returned, _)) => returned,
+                Ok(_) => panic!("shared cannot qualify"),
+            };
+            assert!(captured.acquire_exclusive_observation(&mut g).is_err());
+            actual.release_checked().unwrap();
+            metadata.release_checked().unwrap();
+            shared.release_read_checked(&mut g).unwrap();
+            let exclusive = captured.acquire_exclusive_observation(&mut g).unwrap();
+            let actual = exclusive.read_captured(&target, &mut g).unwrap().unwrap();
+            let metadata = exclusive.read_captured(&meta, &mut g).unwrap().unwrap();
+            let replacement = exclusive.read_captured(&target, &mut g).unwrap().unwrap();
+            let evidence = FixtureAppendEvidence {
+                targets: &[&meta, &absent, &target],
+                members: &[&metadata, &actual],
+                original: &target,
+                prior,
+                actual: &actual,
+                exact: b"wrong wal",
+            };
+            let exclusive = match exclusive.into_private_append_custody(evidence, &mut g) {
+                Err((returned, _)) => returned,
+                Ok(_) => panic!("wrong prefix cannot qualify"),
+            };
+            assert!(captured.acquire_read(&mut g).is_err());
+            let evidence = FixtureAppendEvidence {
+                targets: &[&meta, &absent, &target],
+                members: &[&metadata, &actual],
+                original: &target,
+                prior,
+                actual: &actual,
+                exact: b"exact wal",
+            };
+            let custody = match exclusive.into_private_append_custody(evidence, &mut g) {
+                Ok(c) => c,
+                Err(_) => panic!("exact original owner should qualify"),
+            };
+            // Move all original target/read owners. Resource custody identity,
+            // unlike stack address, remains the exact original backing.
+            let targets = [meta, absent, target];
+            let members = [metadata, actual];
+            let roster_refs = [&targets[0], &targets[1], &targets[2]];
+            let member_refs = [&members[0], &members[1]];
+            let evidence = || FixtureAppendEvidence {
+                targets: &roster_refs,
+                members: &member_refs,
+                original: &targets[2],
+                prior,
+                actual: &members[1],
+                exact: b"exact wal",
+            };
+            assert!(custody.recheck(evidence(), &mut foreign).is_err());
+            custody.recheck(evidence(), &mut g).unwrap();
+            assert!(captured.acquire_read(&mut g).is_err());
+            assert!(root.acquire(&mut g).is_err());
+            if mode == 1 {
+                let substituted = [&members[0], &replacement];
+                assert!(custody
+                    .recheck(
+                        FixtureAppendEvidence {
+                            targets: &roster_refs,
+                            members: &substituted,
+                            original: &targets[2],
+                            prior,
+                            actual: &replacement,
+                            exact: b"exact wal"
+                        },
+                        &mut g
+                    )
+                    .is_err());
+                assert!(custody.recheck(evidence(), &mut g).is_err());
+            } else if mode == 2 {
+                let original = path.join("wal/wal0");
+                fs::remove_file(&original).unwrap();
+                fs::write(&original, b"exact wal").unwrap();
+                fs::set_permissions(&original, fs::Permissions::from_mode(0o600)).unwrap();
+                assert!(custody.recheck(evidence(), &mut g).is_err());
+                assert!(custody.recheck(evidence(), &mut g).is_err());
+            }
+            replacement.release_checked().unwrap();
+            for member in members {
+                member.release_checked().unwrap();
+            }
+            for target in targets {
+                target.release_checked().unwrap();
+            }
+            if mode == 0 {
+                custody.release_checked(&mut g).unwrap();
+            } else {
+                assert!(custody.release_checked(&mut g).is_err());
+            }
+            let read = captured.acquire_read(&mut g).unwrap();
+            read.release_read_checked(&mut g).unwrap();
+            g.release_checked().unwrap();
+            foreign.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+            assert_eq!(foreign_ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[cfg(feature = "d1c-process-crash-verify")]
+    #[test]
     fn selected_read_only_exact_roster_and_exclusive_observation() {
         let parent = TestPath::new();
         let bound = bounds()
@@ -8093,8 +8443,37 @@ mod tests {
             .recheck_exact_captured_roster(&roster, &mut g)
             .unwrap();
         exclusive.matches_prior_wal(&target, old, &mut g).unwrap();
+        let actual = exclusive.read_captured(&target, &mut g).unwrap().unwrap();
+        let custody = match exclusive.into_private_append_custody(
+            FixtureAppendEvidence {
+                targets: &roster,
+                members: &[&actual],
+                original: &target,
+                prior: old,
+                actual: &actual,
+                exact: b"original",
+            },
+            &mut g,
+        ) {
+            Ok(c) => c,
+            Err(_) => panic!("exact original custody must qualify"),
+        };
         assert_eq!(child("busy"), Some(79));
-        exclusive.release_read_checked(&mut g).unwrap();
+        custody
+            .recheck(
+                FixtureAppendEvidence {
+                    targets: &roster,
+                    members: &[&actual],
+                    original: &target,
+                    prior: old,
+                    actual: &actual,
+                    exact: b"original",
+                },
+                &mut g,
+            )
+            .unwrap();
+        actual.release_checked().unwrap();
+        custody.release_checked(&mut g).unwrap();
         assert_eq!(child("replace"), Some(78));
         let exclusive = captured.acquire_exclusive_observation(&mut g).unwrap();
         assert!(exclusive

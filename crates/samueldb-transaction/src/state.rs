@@ -2015,3 +2015,227 @@ impl<'a> PreparedPrivateImportPlan<'a> {
         })
     }
 }
+
+/// Selected pending-private successor intent, not a writer or a submitted
+/// operation. Owns exact retained prospective roster and the current reviewed
+/// full basis after one-use logical admission; no Core permit, provider object,
+/// append token, terminal result or publication authority is retained.
+#[cfg(feature = "private-staging-successor-fixture")]
+pub struct PrivateNextStageIntent<'h, 'a> {
+    plan: PreparedPrivateImportPlan<'a>,
+    basis: samueldb_resource::ChargedBuffer<'a, Vec<u8>>,
+    successor: samueldb_core::database_id::InstanceIdentity<'h, 'a>,
+    original: samueldb_core::database_id::InstanceIdentity<'h, 'a>,
+    store: samueldb_core::database_id::StoreId,
+    successor_provider: [u8; 32],
+    successor_generation: u64,
+    original_provider: [u8; 32],
+    original_generation: u64,
+    original_scope: samueldb_core::context::DurableScope,
+    next_scope: samueldb_core::context::DurableScope,
+    settlement: [u8; 16],
+    child: u64,
+    terminal: samueldb_core::PrivateStageCommitCoordinates,
+}
+#[cfg(feature = "private-staging-successor-fixture")]
+impl<'h, 'a> PrivateNextStageIntent<'h, 'a> {
+    /// The exact selected first operation remains inert. Whole roster and
+    /// basis stay privately owned; later stages are not admitted here.
+    pub fn operation(&self) -> &PlannedPrivateImportOperation<'a> {
+        &self.plan.operations()[0]
+    }
+    pub fn base_coordinates(&self) -> (u64, u64, u128) {
+        self.plan.base_coordinates()
+    }
+    pub fn proposed_coordinates(&self) -> (u64, u64, u128) {
+        let (_, e, h) = self.plan.base_coordinates();
+        (self.operation().proposed_position(), e, h)
+    }
+    pub fn successor_sequence(&self) -> u64 {
+        self.successor.sequence()
+    }
+    pub fn settlement_id(&self) -> [u8; 16] {
+        self.settlement
+    }
+    /// Recheck the same pending owner lineage and complete actual physical
+    /// typed logical base while the actual selected S5 permit is current.
+    pub fn recheck(
+        &self,
+        permit: &samueldb_core::PrivateSuccessorPermit<'_, 'a>,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<()> {
+        permit.validate_current()?;
+        let id = permit.identity();
+        let old = permit.original_identity();
+        if !permit.same_ledger(g)
+            || !self.basis.same_ledger(g)
+            || !self.successor.same_instance(id.instance())
+            || !self.original.same_instance(old.instance())
+            || id.store_id() != self.store
+            || old.store_id() != self.store
+            || id.provider() != self.successor_provider
+            || id.generation() != self.successor_generation
+            || old.provider() != self.original_provider
+            || old.generation() != self.original_generation
+            || permit.original().scope() != self.original_scope
+            || permit.next().scope() != self.next_scope
+            || permit.child_sequence() != self.child
+            || permit.settlement_id() != self.settlement
+            || permit.terminal() != self.terminal
+        {
+            return Err(crate::replay_denied());
+        }
+        self.plan
+            .validate_successor_intent(permit, current, self.basis.as_slice(), g, c)
+    }
+    pub fn release_checked(self) -> samueldb_error::Result<()> {
+        self.plan
+            .release_checked()
+            .and(self.basis.release_checked())
+    }
+}
+
+#[cfg(feature = "private-staging-successor-fixture")]
+impl<'a> PreparedPrivateImportPlan<'a> {
+    /// Validate the exact current pending owner, actual original settled base,
+    /// complete retained reviewed roster, and distinct first successor intent
+    /// in the same target scope without consuming the plan or creating a writer.
+    fn validate_successor_intent(
+        &self,
+        permit: &samueldb_core::PrivateSuccessorPermit<'_, 'a>,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        expected_basis: &[u8],
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<()> {
+        permit.validate_current()?;
+        import_cancel(c)?;
+        let old = permit.original_identity();
+        let next_id = permit.identity();
+        let original = permit.original();
+        let next = permit.next();
+        if !permit.same_ledger(g)
+            || old.same_instance(next_id)
+            || old.instance().sequence() == next_id.instance().sequence()
+            || old.store_id() != next_id.store_id()
+            || old.store_id() != original.store_id()
+            || next_id.store_id() != next.store_id()
+            || next_id.store_id().bytes() != self.context.store
+            || permit.child_sequence() == 0
+            || permit.settlement_id() == [0; 16]
+            || !import_bytes_equal(expected_basis, permit.basis(), g, c)?
+        {
+            return Err(crate::replay_denied());
+        }
+        let actual = self.verify_original_terminal(original, current, g, c)?;
+        let binding = actual.binding();
+        let physical = samueldb_core::PrivateStageCommitCoordinates {
+            transaction: binding.tx,
+            object: binding.object,
+            position: actual.position(),
+            wal_writer: actual.location().writer,
+            wal_object: actual.location().object,
+            wal_ordinal: actual.location().ordinal,
+        };
+        if physical != permit.terminal() || actual.coordinates() != self.base_coordinates() {
+            return Err(crate::replay_denied());
+        }
+        let op = self.operations().first().ok_or_else(crate::replay_denied)?;
+        let b = op.binding();
+        let f = self.base_coordinates().0;
+        let ordinal = current
+            .records()
+            .last()
+            .ok_or_else(crate::replay_corrupt)?
+            .ordinal();
+        if next.store_id().bytes() != b.key.store
+            || next.scope().tenant() != b.key.tenant
+            || next.scope().client() != b.key.client
+            || next.window() != b.key.window
+            || next.kind() != b.key.kind
+            || next.digest() != b.digest
+            || !import_bytes_equal(next.key(), b.key.key, g, c)?
+            || b.key.store != self.context.store
+            || b.tx == binding.tx
+            || op.position != f.checked_add(1).ok_or_else(crate::replay_exhausted)?
+            || op.first != ordinal.checked_add(1).ok_or_else(crate::replay_exhausted)?
+            || op.terminal <= op.first
+            || samueldb_wal::request_digest(op.request(), g, c)? != b.digest
+        {
+            return Err(crate::replay_denied());
+        }
+        let len = u64::from_le_bytes(
+            expected_basis
+                .get(..8)
+                .ok_or_else(crate::replay_denied)?
+                .try_into()
+                .map_err(|_| crate::replay_denied())?,
+        );
+        let end = usize::try_from(len)
+            .map_err(|_| crate::replay_exhausted())?
+            .checked_add(8)
+            .ok_or_else(crate::replay_exhausted)?;
+        if end >= expected_basis.len() {
+            return Err(crate::replay_denied());
+        }
+        self.match_settlement_basis(
+            expected_basis
+                .get(8..end)
+                .ok_or_else(crate::replay_denied)?,
+            g,
+            c,
+        )?;
+        permit.validate_current()?;
+        import_cancel(c)
+    }
+
+    /// One-use selected logical intent preparation. Refusal before the slot
+    /// is consumed preserves the exact prior retained successor plan and
+    /// returns no intent. Physical custody, current policy, Registry S5
+    /// admission, future append/barrier and visibility remain other owners.
+    #[allow(clippy::too_many_arguments)]
+    pub fn prepare_successor_admission<'h>(
+        slot: &mut Option<Self>,
+        permit: &samueldb_core::PrivateSuccessorPermit<'_, 'a>,
+        host: &samueldb_core::database_id::HostRootIdentity<'h, 'a>,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        expected_basis: &[u8],
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<PrivateNextStageIntent<'h, 'a>> {
+        let plan = slot.as_ref().ok_or_else(crate::replay_denied)?;
+        plan.validate_successor_intent(permit, current, expected_basis, g, c)?;
+        let id = permit.identity();
+        let old = permit.original_identity();
+        let successor = id.instance().project_to_host(host)?;
+        let original = old.instance().project_to_host(host)?;
+        let basis = copy_import_bytes(expected_basis, g, c)?;
+        let checked = permit.validate_current().and(import_cancel(c));
+        if let Err(e) = checked {
+            basis.release_checked()?;
+            return Err(e);
+        }
+        let Some(plan) = slot.take() else {
+            basis.release_checked()?;
+            return Err(crate::replay_denied());
+        };
+        Ok(PrivateNextStageIntent {
+            plan,
+            basis,
+            successor,
+            original,
+            store: id.store_id(),
+            successor_provider: id.provider(),
+            successor_generation: id.generation(),
+            original_provider: old.provider(),
+            original_generation: old.generation(),
+            original_scope: permit.original().scope(),
+            next_scope: permit.next().scope(),
+            settlement: permit.settlement_id(),
+            child: permit.child_sequence(),
+            terminal: permit.terminal(),
+        })
+    }
+}

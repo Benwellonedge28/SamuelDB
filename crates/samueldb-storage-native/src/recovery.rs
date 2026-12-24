@@ -348,6 +348,64 @@ impl<'c, 'r, 'p, 'a> ReadOnlyGenesisInspection<'c, 'r, 'p, 'a> {
         }
         checked
     }
+    /// Fresh actual exclusive read-only successor custody for the separately
+    /// reviewed new-store private owner. It consumes the exact original drain
+    /// and independent read disposition, retaining physical ownership without
+    /// an unlock/reopen gap. No activation or append methods are issued.
+    pub fn qualify_private_successor_fixture(
+        self,
+        disposed: NativePrivateReadDisposed,
+        drained: crate::NativeSourceDrained,
+        exact: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<NativePrivateSuccessorCustody<'c, 'r, 'p, 'a>> {
+        // Same-store journal-mediated relocation is a separate mode.
+        let checked = if drained.authority_generation().is_some() {
+            Err(crate::refused())
+        } else {
+            self.verify_private_exclusive_fixture(&disposed, &drained, exact, g)
+        };
+        if let Err(e) = checked {
+            self.release_read_observation_checked(g)?;
+            return Err(e);
+        }
+        let Self {
+            platform,
+            captured,
+            members,
+            ..
+        } = self;
+        let targets = captured.targets.each_ref();
+        let observed = members.each_ref();
+        let evidence = samueldb_platform::FixtureAppendEvidence {
+            targets: &targets,
+            members: &observed,
+            original: &captured.targets[4],
+            prior: drained.prior_wal,
+            actual: &members[3],
+            exact,
+        };
+        let custody = match platform.into_private_append_custody(evidence, g) {
+            Ok(custody) => custody,
+            Err((platform, e)) => {
+                let mut result = Ok(());
+                for member in members {
+                    result = result.and(member.release_checked());
+                }
+                result = result.and(captured.release_checked());
+                result.and(platform.release_read_checked(g))?;
+                return Err(e);
+            }
+        };
+        Ok(NativePrivateSuccessorCustody {
+            platform: custody,
+            captured,
+            members,
+            drained,
+            disposed,
+            failed: core::cell::Cell::new(false),
+        })
+    }
     // Settle all actual independent member and captured-target custody while
     // preserving original Platform observation lock until final disposition.
     fn dispose_read_members(
@@ -421,6 +479,108 @@ impl NativePrivateReadDisposed {
             && self.authority_generation == drained.authority_generation()
     }
 }
+/// New-store selected, nonserving physical successor custody. Owns the
+/// actual exclusive original lock and exact retained four-member observation,
+/// original drained receipt and independent checked read disposition. No
+/// conversion to NativeFence, ordinary writer, ActiveWal or public authority.
+/// ```compile_fail
+/// fn bypass<'c,'r,'p,'a>(custody: samueldb_storage_native::NativePrivateSuccessorCustody<'c,'r,'p,'a>)
+///     -> samueldb_storage_native::NativeFence<'r,'p,'a> { custody.into() }
+/// ```
+#[cfg(feature = "d1c-process-crash-verify")]
+pub struct NativePrivateSuccessorCustody<'c, 'r, 'p, 'a> {
+    platform: samueldb_platform::FixtureAppendCustody<'c, 'r, 'p, 'a>,
+    captured: ReadOnlyGenesisCapture<'c, 'r, 'p, 'a>,
+    members: [samueldb_platform::FixtureReadMember<'c, 'r, 'p, 'a>; 4],
+    drained: crate::NativeSourceDrained,
+    disposed: NativePrivateReadDisposed,
+    failed: core::cell::Cell<bool>,
+}
+#[cfg(feature = "d1c-process-crash-verify")]
+impl<'a> NativePrivateSuccessorCustody<'_, '_, '_, 'a> {
+    pub fn original_drain(&self) -> &crate::NativeSourceDrained {
+        &self.drained
+    }
+    pub fn original_disposition(&self) -> &NativePrivateReadDisposed {
+        &self.disposed
+    }
+    /// Recheck actual exclusive original custody including all original
+    /// captured and retained read buffers, complete inventory and exact bytes.
+    /// The checked independent expected prefix was compared at qualification;
+    /// this retained original read member is the subsequent physical basis.
+    pub fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
+        if self.failed.get() {
+            return Err(crate::refused());
+        }
+        let checked = (|| {
+            let targets = self.captured.targets.each_ref();
+            let observed = self.members.each_ref();
+            self.platform.recheck(
+                samueldb_platform::FixtureAppendEvidence {
+                    targets: &targets,
+                    members: &observed,
+                    original: &self.captured.targets[4],
+                    prior: self.drained.prior_wal,
+                    actual: &self.members[3],
+                    exact: self.members[3].bytes(),
+                },
+                g,
+            )?;
+            if !self.disposed.matches_drained(&self.drained) {
+                return Err(crate::refused());
+            }
+            Ok(())
+        })();
+        if checked.is_err() {
+            self.failed.set(true);
+        }
+        checked
+    }
+    /// Bind an independently retained full expected prior plan/prefix again
+    /// without ever substituting it for actual current physical bytes.
+    pub fn check_exact_expected(&self, exact: &[u8], g: &mut RequestGrant<'a>) -> Result<()> {
+        self.recheck(g)?;
+        let checked = (|| {
+            let n = u64::try_from(exact.len()).map_err(|_| crate::overflow())?;
+            g.check_input_bytes(n)?;
+            g.consume_work(n)?;
+            if n != self.drained.length() || exact != self.members[3].bytes() {
+                return Err(crate::refused());
+            }
+            self.recheck(g)
+        })();
+        if checked.is_err() {
+            self.failed.set(true);
+        }
+        checked
+    }
+    pub fn read(&self, g: &mut RequestGrant<'a>) -> Result<NativeDrainedReadView<'_>> {
+        self.recheck(g)?;
+        Ok(NativeDrainedReadView {
+            meta: self.members[0].bytes(),
+            current: self.members[1].bytes(),
+            manifest: self.members[2].bytes(),
+            active: self.members[3].bytes(),
+        })
+    }
+    /// Explicit owner disposition; no writer, claim release or positive
+    /// physical admission follows. Keep exclusive lock until read custody
+    /// settles, including earlier failures.
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        let mut result = Ok(());
+        for member in self.members {
+            result = result.and(member.release_checked());
+        }
+        result = result.and(self.captured.release_checked());
+        let closed = self.platform.release_checked(g);
+        result.and(closed)?;
+        if self.failed.get() {
+            return Err(crate::indeterminate());
+        }
+        Ok(())
+    }
+}
+
 /// Move-only original-bound shared-read evidence. The exact inspection
 /// cannot be consumed while this evidence is borrowed by a replay owner.
 /// No public construction or semantic result.
@@ -5087,14 +5247,14 @@ mod reopen_tests {
     fn actual_private_complete_inventory_disposition_and_exclusive_recheck_refuse_extra_members() {
         use samueldb_platform::DisposableReadParent;
         let bound = q()
-            .with(Dimension::WorkUnits, 20_000_000)
-            .with(Dimension::InputBytes, 1_000_000)
+            .with(Dimension::WorkUnits, 50_000_000)
+            .with(Dimension::InputBytes, 2_000_000)
             .with(Dimension::MemoryBytes, 1_000_000)
             .with(Dimension::RetainedBytes, 1_000_000);
-        let ledger = ResourceLedger::new(bound);
-        let mut g = ledger.admit(Estimate::known(bound)).unwrap();
         let mut known: Option<NativePrivateReadDisposed> = None;
-        for mode in 0..3 {
+        for mode in 0..7 {
+            let ledger = ResourceLedger::new(bound);
+            let mut g = ledger.admit(Estimate::known(bound)).unwrap();
             let p = Temp::new();
             let parent = DisposableReadParent::create(&p.0, scope(), &mut g).unwrap();
             let path = p.0.join("store");
@@ -5164,6 +5324,8 @@ mod reopen_tests {
                     .unwrap();
                 contender.try_lock().unwrap();
                 contender.unlock().unwrap();
+                g.release_checked().unwrap();
+                assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
                 continue;
             }
             let proof = read
@@ -5207,6 +5369,78 @@ mod reopen_tests {
             exclusive
                 .verify_private_exclusive_fixture(&disposed, &drained, &header, &mut g)
                 .unwrap();
+            if mode >= 2 {
+                let mut wrong = header;
+                wrong[0] ^= 1;
+                if mode == 4 {
+                    assert!(exclusive
+                        .qualify_private_successor_fixture(disposed, drained, &wrong, &mut g)
+                        .is_err());
+                    contender.try_lock().unwrap();
+                    contender.unlock().unwrap();
+                    g.release_checked().unwrap();
+                    assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+                    continue;
+                }
+                let custody = exclusive
+                    .qualify_private_successor_fixture(disposed, drained, &header, &mut g)
+                    .unwrap();
+                assert!(matches!(
+                    contender.try_lock(),
+                    Err(std::fs::TryLockError::WouldBlock)
+                ));
+                assert!(custody
+                    .original_disposition()
+                    .matches_drained(custody.original_drain()));
+                custody.check_exact_expected(&header, &mut g).unwrap();
+                let observed = custody.read(&mut g).unwrap();
+                assert_eq!(observed.store_meta_bytes(), meta().encode(&mut g).unwrap());
+                assert_eq!(
+                    observed.current_descriptor_bytes(),
+                    descriptor.encode(&mut g).unwrap()
+                );
+                assert_eq!(observed.manifest_bytes(), manifest);
+                assert_eq!(observed.active_bytes(), header);
+                if mode == 2 {
+                    std::fs::write(&existing, b"unexpected-custody-member").unwrap();
+                    assert!(custody.recheck(&mut g).is_err());
+                    std::fs::remove_file(&existing).unwrap();
+                } else if mode == 3 {
+                    assert!(custody.check_exact_expected(&wrong, &mut g).is_err());
+                } else if mode == 6 {
+                    let active_path = path.join("wal").join(physical.text());
+                    std::fs::write(&active_path, wrong).unwrap();
+                    assert!(custody.recheck(&mut g).is_err());
+                    std::fs::write(&active_path, header).unwrap();
+                }
+                if mode == 5 {
+                    custody.recheck(&mut g).unwrap();
+                } else {
+                    assert!(custody.read(&mut g).is_err());
+                }
+                assert!(matches!(
+                    contender.try_lock(),
+                    Err(std::fs::TryLockError::WouldBlock)
+                ));
+                if mode == 5 {
+                    custody.release_checked(&mut g).unwrap();
+                } else {
+                    assert!(custody.release_checked(&mut g).is_err());
+                }
+                contender.try_lock().unwrap();
+                contender.unlock().unwrap();
+                assert_eq!(
+                    std::fs::read(path.join("CURRENT.A")).unwrap(),
+                    descriptor.encode(&mut g).unwrap()
+                );
+                assert_eq!(
+                    std::fs::read(path.join("wal").join(physical.text())).unwrap(),
+                    header
+                );
+                g.release_checked().unwrap();
+                assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+                continue;
+            }
             // Check fresh actual complete namespace under exclusive custody.
             std::fs::write(&existing, b"unexpected-current-member").unwrap();
             assert!(exclusive
@@ -5228,8 +5462,8 @@ mod reopen_tests {
                 header
             );
             known = Some(disposed);
+            g.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
         }
-        g.release_checked().unwrap();
-        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
     }
 }

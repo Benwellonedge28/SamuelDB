@@ -3108,6 +3108,43 @@ impl<'h, 'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, '
     where
         P: PrivateSettlementPort<'a, E>,
     {
+        self.settle_private_stage_inner(successor, basis, evidence, successor_grant, grant)
+            .map(|(result, _)| result)
+    }
+
+    /// Explicit S4 route preserving its actual move-only rooted handoff for
+    /// later selected nonserving qualification. Diagnostic lost-reply lookup
+    /// cannot reconstruct this capability.
+    #[cfg(feature = "private-staging-successor-fixture")]
+    pub fn settle_private_stage_for_successor<E, Q>(
+        &self,
+        successor: &samueldb_registry::ActiveBinding<'h, 'a, Q>,
+        basis: &[u8],
+        evidence: &mut E,
+        successor_grant: RequestGrant<'a>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivatePendingSuccessor<'h, 'a>>
+    where
+        P: PrivateSettlementPort<'a, E>,
+    {
+        self.settle_private_stage_inner(successor, basis, evidence, successor_grant, grant)
+            .map(|(result, handoff)| PrivatePendingSuccessor {
+                ordinal: result.successor,
+                handoff,
+            })
+    }
+
+    fn settle_private_stage_inner<E, Q>(
+        &self,
+        successor: &samueldb_registry::ActiveBinding<'h, 'a, Q>,
+        basis: &[u8],
+        evidence: &mut E,
+        successor_grant: RequestGrant<'a>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<(PrivateSettlement, samueldb_registry::PrivateHandoff<'h, 'a>)>
+    where
+        P: PrivateSettlementPort<'a, E>,
+    {
         use samueldb_resource::PrivateDisposalEscrow;
         let db = self.database;
         if basis.is_empty()
@@ -3234,7 +3271,280 @@ impl<'h, 'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, '
         owned.release_checked()?;
         let successor = handoff.transfer(compare.as_slice())?;
         compare.release_checked()?;
-        Ok(PrivateSettlement { successor })
+        Ok((PrivateSettlement { successor }, handoff))
+    }
+}
+
+/// Actual original completed S4 handoff, opaque and move-only. Dropping it
+/// leaves the nonserving pending claim counted; no diagnostic can recreate it.
+/// ```compile_fail
+/// fn forge<'h,'a>() -> samueldb_core::PrivatePendingSuccessor<'h,'a>{
+///     samueldb_core::PrivatePendingSuccessor{ordinal:1,handoff:todo!()}
+/// }
+/// ```
+#[cfg(feature = "private-staging-successor-fixture")]
+#[must_use]
+pub struct PrivatePendingSuccessor<'h, 'a> {
+    ordinal: u64,
+    handoff: samueldb_registry::PrivateHandoff<'h, 'a>,
+}
+#[cfg(feature = "private-staging-successor-fixture")]
+impl PrivatePendingSuccessor<'_, '_> {
+    pub const fn successor_ordinal(&self) -> u64 {
+        self.ordinal
+    }
+}
+
+/// Exact fresh selected private successor admission. Not ordinary open,
+/// DurableAttempt, public read/write permit, or source-scoped authorization.
+/// The fresh owner must independently verify actual exclusive custody and
+/// the original complete physical/replay plan before nonserving qualification.
+/// ```compile_fail
+/// fn forged<'p,'a>() -> samueldb_core::PrivateSuccessorPermit<'p,'a>{
+///     samueldb_core::PrivateSuccessorPermit{identity:todo!(),original_identity:todo!(),original:todo!(),
+///       next:todo!(),terminal:todo!(),settlement:todo!(),basis:todo!(),record:todo!(),lineage:todo!(),current:todo!()}
+/// }
+/// ```
+#[cfg(feature = "private-staging-successor-fixture")]
+pub struct PrivateSuccessorPermit<'p, 'a> {
+    identity: DurableIdentity<'p, 'a>,
+    original_identity: DurableIdentity<'p, 'a>,
+    original: OriginalOperation<'p>,
+    next: OriginalOperation<'p>,
+    terminal: PrivateStageCommitCoordinates,
+    settlement: [u8; 16],
+    basis: &'p [u8],
+    record: &'p [u8],
+    lineage: samueldb_resource::AttemptLineage<'a>,
+    current: &'p dyn Fn() -> Result<()>,
+}
+#[cfg(feature = "private-staging-successor-fixture")]
+impl<'p, 'a> PrivateSuccessorPermit<'p, 'a> {
+    pub const fn identity(&self) -> &DurableIdentity<'p, 'a> {
+        &self.identity
+    }
+    pub const fn original_identity(&self) -> &DurableIdentity<'p, 'a> {
+        &self.original_identity
+    }
+    pub const fn original(&self) -> OriginalOperation<'p> {
+        self.original
+    }
+    pub const fn next(&self) -> OriginalOperation<'p> {
+        self.next
+    }
+    pub const fn terminal(&self) -> PrivateStageCommitCoordinates {
+        self.terminal
+    }
+    pub const fn settlement_id(&self) -> [u8; 16] {
+        self.settlement
+    }
+    pub const fn child_sequence(&self) -> u64 {
+        1
+    }
+    pub const fn basis(&self) -> &[u8] {
+        self.basis
+    }
+    pub const fn record(&self) -> &[u8] {
+        self.record
+    }
+    pub fn same_ledger(&self, grant: &RequestGrant<'a>) -> bool {
+        self.lineage.matches_grant(grant)
+    }
+    pub fn validate_current(&self) -> Result<()> {
+        (self.current)()
+    }
+}
+
+/// Exact selected static owner's actual move-only custody product. Owner
+/// must retain independently rechecked physical exclusive custody, verified
+/// first private plan intent and independently current execution policy.
+/// No ordinary result or generic boolean can satisfy this interface.
+#[cfg(feature = "private-staging-successor-fixture")]
+pub struct PrivateSuccessorObservation<'p, 'a, C> {
+    permit: &'p PrivateSuccessorPermit<'p, 'a>,
+    custody: C,
+}
+#[cfg(feature = "private-staging-successor-fixture")]
+impl<'p, 'a, C> PrivateSuccessorObservation<'p, 'a, C> {
+    pub fn from_owner(
+        permit: &'p PrivateSuccessorPermit<'p, 'a>,
+        proven_next: OriginalOperation<'_>,
+        custody: C,
+    ) -> Result<Self> {
+        if proven_next != permit.next {
+            return Err(denied());
+        }
+        permit.validate_current()?;
+        Ok(Self { permit, custody })
+    }
+}
+
+/// Separately reviewed fresh successor static owner, not the original
+/// retired writer. Custody is an associated concrete move-only product;
+/// no actual append or ordinary Open is authorized by this qualification.
+#[cfg(feature = "private-staging-successor-fixture")]
+pub trait PrivateSuccessorPort<'a, E> {
+    type Custody;
+    fn qualify_private_successor<'p>(
+        &self,
+        permit: &'p PrivateSuccessorPermit<'p, 'a>,
+        evidence: E,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivateSuccessorObservation<'p, 'a, Self::Custody>>;
+    fn recheck_private_successor(
+        &self,
+        permit: &PrivateSuccessorPermit<'_, 'a>,
+        custody: &mut Self::Custody,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()>;
+}
+
+#[cfg(feature = "private-staging-successor-fixture")]
+struct PrivateSuccessorChild<'a> {
+    grant: RequestGrant<'a>,
+}
+#[cfg(feature = "private-staging-successor-fixture")]
+impl Drop for PrivateSuccessorChild<'_> {
+    fn drop(&mut self) {
+        self.grant.retain_unresolved();
+    }
+}
+
+/// New distinct counted selected nonserving custody. No ordinary or private
+/// writer, output, receipt or admission capability is exposed. Dropping
+/// cannot infer physical disposal or clear the counted private claim.
+/// ```compile_fail
+/// fn write<'h,'a,C>(q: samueldb_core::QualifiedPrivateSuccessor<'h,'a,C>){
+///     q.write((),todo!(),todo!()).unwrap();
+/// }
+/// ```
+#[cfg(feature = "private-staging-successor-fixture")]
+#[must_use]
+pub struct QualifiedPrivateSuccessor<'h, 'a, C> {
+    identity: DurableIdentity<'h, 'a>,
+    _custody: C,
+    _child: PrivateSuccessorChild<'a>,
+}
+#[cfg(feature = "private-staging-successor-fixture")]
+impl<'h, 'a, C> QualifiedPrivateSuccessor<'h, 'a, C> {
+    pub const fn identity(&self) -> &DurableIdentity<'h, 'a> {
+        &self.identity
+    }
+    pub const fn child_sequence(&self) -> u64 {
+        1
+    }
+}
+
+#[cfg(feature = "private-staging-successor-fixture")]
+impl<'h, 'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, 'h, 'a, '_, P> {
+    /// Exact one-use selected qualification of the actual pending S4 claim.
+    /// Requires same original root and retained record, actual new owner
+    /// active binding, distinct fresh operation and resource lineage.
+    /// Failure before selection keeps pending token; any failure afterward
+    /// retains the exact new counted private child and Registry quarantine.
+    #[allow(clippy::too_many_arguments)]
+    pub fn qualify_private_successor<E, Q>(
+        &self,
+        pending: &mut Option<PrivatePendingSuccessor<'h, 'a>>,
+        successor: &samueldb_registry::ActiveBinding<'h, 'a, Q>,
+        terminal: PrivateStageCommitCoordinates,
+        next: OriginalOperation<'_>,
+        basis: &[u8],
+        record: &[u8],
+        evidence: E,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<QualifiedPrivateSuccessor<'h, 'a, Q::Custody>>
+    where
+        Q: PrivateSuccessorPort<'a, E>,
+    {
+        use samueldb_resource::{Dimension, Quantities};
+        let db = self.database;
+        let proposed = pending.as_ref().ok_or_else(denied)?;
+        if next.store_id() != self.original.store_id()
+            || next.scope() != self.original.scope()
+            || (next.window() == self.original.window()
+                && next.kind() == self.original.kind()
+                && next.key() == self.original.key())
+            || proposed.ordinal == db.identity.incarnation()
+            || !grant.held().fits(db.context.ceiling)
+        {
+            return Err(denied());
+        }
+        db.with_port(|p| p.preflight_private_successor(&proposed.handoff, successor, grant))?;
+        let expected = self.private_settlement_record(successor, terminal, basis, grant)?;
+        if expected.as_slice() != record {
+            return Err(denied());
+        }
+        let bytes = u64::try_from(record.len()).map_err(|_| denied())?;
+        grant.consume_work(bytes)?;
+        db.gate
+            .verify_settled_record(self.child, self.private_settlement_id(), record)?;
+        expected.release_checked()?;
+        let (mut owned, lineage) = grant.split_attempt(grant.held())?;
+        let child = owned.split(Quantities::ZERO.with(
+            Dimension::RetainedBytes,
+            crate::lifecycle::required_child_retained_bytes()?,
+        ))?;
+        let selection = db.with_port(|p| {
+            p.select_private_successor(
+                &proposed.handoff,
+                successor,
+                self.private_settlement_id(),
+                record,
+                &child,
+                lineage,
+                &mut owned,
+            )
+        });
+        let selection = match selection {
+            Ok(v) => v,
+            Err(e) => {
+                child.release_checked()?;
+                owned.release_checked()?;
+                return Err(e);
+            }
+        };
+        let child = PrivateSuccessorChild { grant: child };
+        let selected = pending.take().ok_or_else(unavailable)?;
+        let identity = DurableIdentity::new(
+            crate::database_id::InstanceIdentity::new(
+                &db.context.view,
+                DatabaseId::from_lease_sequence(selected.ordinal),
+                db.identity.scope(),
+            ),
+            self.original.store_id(),
+            successor.descriptor().provider_qualification(),
+            successor.generation(),
+        );
+        let owner = selection.adapter_for_qualification()?;
+        let current = || selection.validate_current();
+        let permit = PrivateSuccessorPermit {
+            identity: identity.project_same_instance(),
+            original_identity: db.identity.project_same_instance(),
+            original: self.original,
+            next,
+            terminal,
+            settlement: self.private_settlement_id(),
+            basis,
+            record,
+            lineage,
+            current: &current,
+        };
+        let observed = owner.qualify_private_successor(&permit, evidence, &mut owned)?;
+        if !core::ptr::eq(observed.permit, &permit) {
+            return Err(denied());
+        }
+        let mut custody = observed.custody;
+        permit.validate_current()?;
+        owner.recheck_private_successor(&permit, &mut custody, &mut owned)?;
+        permit.validate_current()?;
+        owned.release_checked()?;
+        selection.qualify_nonserving(&child.grant)?;
+        Ok(QualifiedPrivateSuccessor {
+            identity,
+            _custody: custody,
+            _child: child,
+        })
     }
 }
 

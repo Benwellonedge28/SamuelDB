@@ -373,3 +373,9 @@ Core reexports only Registry inert selected relocation coordinates under relocat
 Exports exact selected private settlement permit, static owner contract, private disposition observation and inert pending-successor result only with selected settlement feature. No public receipt or serving port.
 
 Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately recorded, production and S5 NotRun.
+
+## Revision 259 — selected nonserving successor custody
+
+Exports move-only actual pending S4 handoff, selected private successor qualification permit, static owner custody product and opaque nonserving qualification. No ordinary open/dispatch, receipt, or append capability.
+
+Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance. Scoped fixture custody evidence separately recorded; actual private write/StageNext, production and publication NotRun.

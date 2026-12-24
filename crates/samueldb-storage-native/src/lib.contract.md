@@ -386,3 +386,7 @@ Re-export NativeDrainedRead and NativeDrainedReadView only under the existing pr
 ## Rev258 selected physical disposition result
 
 Expose NativePrivateReadDisposed only under the existing selected process-verification profile. Its original exact opaque comparison is inert physical read-owner disposition (not a Core/Registry claim transfer, authorization, private writer, logical receipt or Resource settlement for another owner). No dependency or default feature activation. Exclusive read-only recheck remains independently selected and does not confer any writer capability.
+
+## Rev259 nonserving private successor custody export
+
+Expose opaque NativePrivateSuccessorCustody only under existing selected process-verification profile. It owns a genuine independently observed exclusive original physical lock, all original charged read observations and checked prior physical dispositions, without conversion to NativeFence or public writer. It is not Core/Registry adoption, typed policy or plan authority, actual append or production qualification. No dependency or default feature activation.

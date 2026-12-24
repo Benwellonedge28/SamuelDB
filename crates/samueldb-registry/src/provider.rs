@@ -141,6 +141,32 @@ impl<'h, 'a, P> QualifiedPort<'h, 'a, P> {
         self.root
             .resolve_private_handoff(self, settlement, basis, grant)
     }
+    #[cfg(feature = "private-staging-successor-fixture")]
+    pub fn preflight_private_successor<Q>(
+        &self,
+        handoff: &crate::PrivateHandoff<'h, 'a>,
+        successor: &ActiveBinding<'h, 'a, Q>,
+        grant: &RequestGrant<'a>,
+    ) -> Result<()> {
+        self.root
+            .preflight_private_successor(self, handoff, successor, grant)
+    }
+    #[cfg(feature = "private-staging-successor-fixture")]
+    #[allow(clippy::too_many_arguments)]
+    pub fn select_private_successor<Q>(
+        &self,
+        handoff: &crate::PrivateHandoff<'h, 'a>,
+        successor: &ActiveBinding<'h, 'a, Q>,
+        settlement: [u8; 16],
+        exact: &[u8],
+        child: &RequestGrant<'a>,
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<crate::PrivateSuccessorSelection<'h, 'a, Q>> {
+        self.root.select_private_successor(
+            self, handoff, successor, settlement, exact, child, lineage, grant,
+        )
+    }
     pub fn adopt_pending(&mut self, view: &RegistryView<'_, 'a>) -> Result<()> {
         self.root.adopt_pending(self, view)
     }

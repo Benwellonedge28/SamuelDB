@@ -306,3 +306,7 @@ SQL-J1 and SDL-K1 remain separate, default-off statically reviewed roles on the 
 ## Rev258 — independent default-off settlement-only selected profile
 
 **REQ-DC702A958671CB70FB58-R258-01.** New private-staging-settlement-fixture forwards existing private-staging-retirement-fixture plus the existing Core dependency's separate same-name selected feature. No new direct dependency, lockfile change or default activation. Ordinary d1c-id1, prior retirement and volatile/synthetic feature exclusions remain unchanged.
+
+## Rev259 — separate selected private successor feature
+
+**REQ-DC702A958671CB70FB58-R259-01.** New default-off private-staging-successor-fixture forwards existing private-staging-settlement-fixture plus existing Core dependency's separate same-name selector. No new direct dependency, lockfile change, default activation, ordinary serving or physical write qualification.

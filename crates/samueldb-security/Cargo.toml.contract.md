@@ -304,3 +304,7 @@ Older contract body preserved. Local scoped actual verification evidence is sepa
 ## Rev258 selected private settlement authority
 
 The explicit default-off `private-staging-settlement-fixture` forwards existing `d1c-id1` and the existing direct Core edge's `private-staging-settlement-fixture` only; no new dependency, version or default. It exposes the exact selected current private target policy prerequisite and does not activate any ordinary or production authority. Verify independent selected graph and unchanged preexisting ordinary graphs.
+
+## Rev259 selected successor Security prerequisite
+
+The default-off `private-staging-successor-fixture` forwards only the existing selected private settlement prerequisite and Core's new exact successor-only feature on an existing edge. No dependency/default/ordinary authority expansion; prior selected graphs unchanged. Verify separate profile and mixed selected local owner fixture.

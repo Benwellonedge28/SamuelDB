@@ -413,3 +413,121 @@ impl<'a> BoundPrivateSettlementPolicy<'_, 'a, '_, '_> {
         permit.validate_current()
     }
 }
+
+/// Opaque independently bound, currently revocable private successor policy.
+/// It is deliberately not the old DurablePrincipal, settlement policy or a
+/// portable credential; it cannot mint a writer or operation permit.
+/// ```compile_fail
+/// use samueldb_security::BoundPrivateExecutionPolicy;
+/// fn forge<'h,'a,'s>() -> BoundPrivateExecutionPolicy<'h,'a,'s> {
+///     BoundPrivateExecutionPolicy { successor: todo!(), original: todo!(), policy: todo!() }
+/// }
+/// ```
+#[cfg(feature = "private-staging-successor-fixture")]
+pub struct BoundPrivateExecutionPolicy<'h, 'a, 's> {
+    successor: InstanceIdentity<'h, 'a>,
+    original: InstanceIdentity<'h, 'a>,
+    policy: &'s crate::PrivateExecutionPolicy<'s>,
+}
+#[cfg(feature = "private-staging-successor-fixture")]
+impl<'h, 'a, 's> BoundPrivateExecutionPolicy<'h, 'a, 's> {
+    /// Bind once to the exact genuine selected S5 Core invocation and its
+    /// independently reviewed successor policy. Both original and successor
+    /// identities must project onto this independently retained same root.
+    pub fn bind(
+        policy: &'s crate::PrivateExecutionPolicy<'s>,
+        permit: &samueldb_core::PrivateSuccessorPermit<'_, 'a>,
+        host: &HostRootIdentity<'h, 'a>,
+        observed: crate::PrivateExecutionScope<'_>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<Self> {
+        policy.current(false)?;
+        permit.validate_current()?;
+        if !permit.same_ledger(grant) {
+            return Err(denied());
+        }
+        let successor = permit.identity().instance().project_to_host(host)?;
+        let original = permit
+            .original_identity()
+            .instance()
+            .project_to_host(host)?;
+        if successor.same_instance(&original) {
+            return Err(denied());
+        }
+        let bound = Self {
+            successor,
+            original,
+            policy,
+        };
+        bound.authorize_admission(permit, observed, grant)?;
+        policy.bind_once()?;
+        permit.validate_current()?;
+        policy.current(false)?;
+        Ok(bound)
+    }
+    fn check(
+        &self,
+        permit: &samueldb_core::PrivateSuccessorPermit<'_, 'a>,
+        observed: crate::PrivateExecutionScope<'_>,
+        dispatch: bool,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.policy.current(dispatch)?;
+        permit.validate_current()?;
+        let id = permit.identity();
+        let old = permit.original_identity();
+        let h = observed.handoff;
+        if !permit.same_ledger(grant)
+            || !self.successor.same_instance(id.instance())
+            || !self.original.same_instance(old.instance())
+            || self.successor.same_instance(&self.original)
+            || id.store_id() != h.original.store_id()
+            || old.store_id() != id.store_id()
+            || id.incarnation() != observed.successor_incarnation
+            || old.incarnation() >= id.incarnation()
+            || old.provider() != observed.original_provider
+            || old.generation() != observed.original_generation
+            || id.provider() != h.successor_owner
+            || id.generation() != h.successor_generation
+            || h.original != permit.original()
+            || h.successor != permit.next()
+            || h.settlement_id != permit.settlement_id()
+        {
+            return Err(denied());
+        }
+        let n = crate::units(permit.basis().len())?
+            .checked_add(crate::units(permit.record().len())?)
+            .ok_or_else(denied)?;
+        grant.check_input_bytes(n)?;
+        grant.consume_work(n)?;
+        if permit.basis() != h.plan || permit.record() != observed.record {
+            return Err(denied());
+        }
+        self.policy.check_scope(observed, dispatch, grant)?;
+        permit.validate_current()?;
+        self.policy.current(dispatch)
+    }
+    /// Current exact S5 private qualification check. Repeat before the
+    /// selected transition; local revocation observation is not atomic with
+    /// future physical writes or any public result.
+    pub fn authorize_admission(
+        &self,
+        permit: &samueldb_core::PrivateSuccessorPermit<'_, 'a>,
+        observed: crate::PrivateExecutionScope<'_>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.check(permit, observed, false, grant)
+    }
+    /// Only a current selected S5 review of independent future dispatch
+    /// entitlement. No actual next effect can be authorized by this S5
+    /// permit; future dispatch requires own genuine current attempt and
+    /// independent authorization recheck.
+    pub fn check_dispatch_precondition(
+        &self,
+        permit: &samueldb_core::PrivateSuccessorPermit<'_, 'a>,
+        observed: crate::PrivateExecutionScope<'_>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.check(permit, observed, true, grant)
+    }
+}

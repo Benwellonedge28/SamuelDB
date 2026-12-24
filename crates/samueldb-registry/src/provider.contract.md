@@ -285,3 +285,9 @@ The selected D1C adopt_pending path requires the original preexisting Registry S
 Original exact adopted private selected child mark prevents ordinary release/live use. Only separately reviewed fresh active same-root binding can reserve successor. Exact original child and old lease escrow expectations bind narrow selected trusted-Core transitions. Original stale token can only resolve exact transfer record, never serve successor.
 
 Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately recorded, production and S5 NotRun.
+
+## Revision 259 — selected nonserving successor custody
+
+Preflight selected qualification authenticates original stale rooted token, actual move-only completed handoff and distinct independently reviewed current successor adapter before work charge. Exact separate fresh Resource attempt root and descendant child are mandatory; no release or serving adoption.
+
+Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance. Scoped fixture custody evidence separately recorded; actual private write/StageNext, production and publication NotRun.

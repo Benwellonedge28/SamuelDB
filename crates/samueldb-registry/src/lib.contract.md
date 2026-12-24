@@ -322,3 +322,9 @@ Only explicit relocation-fixture selects public inert relocation record/candidat
 Selected exports opaque nonserving private handoff/reservation only. No ordinary QualifiedPort is minted for pending successor.
 
 Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately recorded, production and S5 NotRun.
+
+## Revision 259 — selected nonserving successor custody
+
+Exports only selected private successor selection from actual original S4 handoff; no diagnostic reconstruction or ordinary port.
+
+Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance. Scoped fixture custody evidence separately recorded; actual private write/StageNext, production and publication NotRun.

@@ -262,3 +262,9 @@ relocation-authority-fixture selects existing d1c-id1 and forwards Registry relo
 Separate default-off private-staging-settlement-fixture forwards only already owned Registry private claim and Resource escrow selectors and the earlier retirement prerequisite. No new direct dependency, ordinary D1C mode or writer activation.
 
 Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately recorded, production and S5 NotRun.
+
+## Revision 259 — selected nonserving successor custody
+
+Separate default-off private-staging-successor-fixture forwards existing private settlement and Registry successor selector; ordinary and prior S4 selectors remain independent. No new dependency, writer or production activation.
+
+Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance. Scoped fixture custody evidence separately recorded; actual private write/StageNext, production and publication NotRun.

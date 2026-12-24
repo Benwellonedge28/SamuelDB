@@ -107,6 +107,17 @@ impl<'grant> ByteBuffer<'grant> {
     pub fn same_ledger(&self, grant: &RequestGrant<'grant>) -> bool {
         self.backing.same_ledger(grant)
     }
+    #[cfg(feature = "d1c-process-crash-verify")]
+    pub(crate) fn original_custody(&self) -> samueldb_resource::BufferCustody<'grant> {
+        self.backing.custody()
+    }
+    #[cfg(feature = "d1c-process-crash-verify")]
+    pub(crate) fn matches_original_custody(
+        &self,
+        custody: samueldb_resource::BufferCustody<'grant>,
+    ) -> bool {
+        custody.matches(&self.backing)
+    }
 
     pub fn as_slice(&self) -> &[u8] {
         self.backing.as_slice()

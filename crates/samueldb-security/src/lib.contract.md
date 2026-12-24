@@ -438,3 +438,7 @@ Older contract body preserved. Local scoped actual verification evidence is sepa
 ## Rev258 exact selected private policy surface
 
 Only `private-staging-settlement-fixture` exposes the inert `PrivateSettlementScope`, independently provisioned `PrivateSettlementPolicy`, explicit `PrivateSettlementRights`, and non-copyable `BoundPrivateSettlementPolicy`. Binding requires the actual original Core selected invocation and original DurablePrincipal; this is not a new ordinary action, source/archive entitlement, writer or settlement receipt. Owner checks and physical/accounting settlement remain separate. Verify default-off isolation, selected compilation, opaque construction refusal and actual selected static host.
+
+## Rev259 private execution surface
+
+Only the explicit successor fixture exposes `PrivateExecutionScope`, `PrivateExecutionPolicy`, `PrivateExecutionRights` and `BoundPrivateExecutionPolicy`. Inert prior handoff metadata reused without transferring old policy or credentials. The opaque policy requires genuine S5 permit bound to exact current successor and original root; no ordinary API, writer, receipt, or execution activation. Actual dispatch needs independent future current attempt and further authorization.

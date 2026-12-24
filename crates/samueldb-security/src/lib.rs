@@ -236,3 +236,10 @@ pub use permission::PrivateSettlementRights;
 pub use policy::{PrivateSettlementPolicy, PrivateSettlementScope};
 #[cfg(feature = "private-staging-settlement-fixture")]
 pub use principal::BoundPrivateSettlementPolicy;
+
+#[cfg(feature = "private-staging-successor-fixture")]
+pub use permission::PrivateExecutionRights;
+#[cfg(feature = "private-staging-successor-fixture")]
+pub use policy::{PrivateExecutionPolicy, PrivateExecutionScope};
+#[cfg(feature = "private-staging-successor-fixture")]
+pub use principal::BoundPrivateExecutionPolicy;

@@ -252,3 +252,9 @@ Controlling design references: [361-r053-query-implementation-handoff.md](../../
 **REQ-27B3D11B3D89C417DD7D-R190-01.** The volatile memory design MUST preserve measured logical capacity qualification and refuse unqualified allocation without asserting physical caps.
 
 **TEST-27B3D11B3D89C417DD7D-R190-01 (NotRun; verifies REQ-27B3D11B3D89C417DD7D-R190-01).** O-40: receive measurable 12 logical units against pre-held 8 and distinguish held 8, observed 12 and excess 4; no adoption or assertion of RSS limit.
+
+## Revision 259 — selected observation of exact original charged backing identity
+
+**REQ-27B3D11B3D89C417DD7D-R259-CUSTODY-01.** Under existing default-off d1c-process-crash-verify only, internal ByteBuffer may obtain its Resource BufferCustody and compare an inert exact original custody to its own backing. This distinguishes independently allocated equal sibling bytes while permitting ordinary moves of original owning backing. Does not expose allocation, raw Vec, resource mutation/refund, permission or writer. No new dependency or default feature.
+
+**TEST-27B3D11B3D89C417DD7D-R259-CUSTODY-01 (NotRun in contract; execution evidence separately).** Selected actual Platform candidate recheck retains original target/read-member name and byte Resource identities across moves, rejects separately reread identical sibling backing, settles all owned charges to zero, ordinary profile regression and strict Clippy.

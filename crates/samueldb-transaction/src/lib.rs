@@ -481,6 +481,8 @@ pub use retry::{
 };
 #[cfg(feature = "private-staging-settlement-fixture")]
 pub use state::PrivateImportSettlementDisposition;
+#[cfg(feature = "private-staging-successor-fixture")]
+pub use state::PrivateNextStageIntent;
 #[cfg(feature = "d1c-id1")]
 pub use state::{
     PlannedPrivateImportOperation, PreparedPrivateImportPlan, PrivateCreateTerminal,

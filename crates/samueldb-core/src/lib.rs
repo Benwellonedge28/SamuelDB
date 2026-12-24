@@ -96,3 +96,9 @@ pub use database::{
 pub use database::{
     PrivateSettlement, PrivateSettlementObservation, PrivateSettlementPermit, PrivateSettlementPort,
 };
+
+#[cfg(feature = "private-staging-successor-fixture")]
+pub use database::{
+    PrivatePendingSuccessor, PrivateSuccessorObservation, PrivateSuccessorPermit,
+    PrivateSuccessorPort, QualifiedPrivateSuccessor,
+};

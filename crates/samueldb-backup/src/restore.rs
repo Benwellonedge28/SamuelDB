@@ -2530,6 +2530,47 @@ impl PlannedCopyComparison<'_> {
         self.target_digest
     }
 }
+/// Neutral intended first operation derived by the original Transaction
+/// plan owner. The host independently binds current selected review/policy.
+#[cfg(feature = "archive-typed-fixture")]
+pub struct CopyNextRequest<'e> {
+    pub operation: &'e CopyTargetOperation<'e>,
+    pub request: &'e [u8],
+}
+
+/// Inert exact intended first operation comparison against the fully
+/// checked selected source inventory and independently inspected image.
+/// No authority, admission, write result, receipt, or later-op readiness.
+#[cfg(feature = "archive-typed-fixture")]
+pub struct CopyNextRequestComparison<'p, 'e> {
+    planned: PlannedCopyComparison<'p>,
+    request: &'e [u8],
+    position: u64,
+    origin: samueldb_checkpoint::WalCoordinate,
+    terminal: samueldb_checkpoint::WalCoordinate,
+    row_count: u64,
+}
+#[cfg(feature = "archive-typed-fixture")]
+impl CopyNextRequestComparison<'_, '_> {
+    pub fn planned(&self) -> &PlannedCopyComparison<'_> {
+        &self.planned
+    }
+    pub fn matches_request_input(&self, request: &[u8]) -> bool {
+        core::ptr::eq(self.request, request)
+    }
+    pub fn position(&self) -> u64 {
+        self.position
+    }
+    pub fn origin(&self) -> samueldb_checkpoint::WalCoordinate {
+        self.origin
+    }
+    pub fn terminal(&self) -> samueldb_checkpoint::WalCoordinate {
+        self.terminal
+    }
+    pub fn row_count(&self) -> u64 {
+        self.row_count
+    }
+}
 #[cfg(feature = "archive-typed-fixture")]
 impl<'a> DetachedImportSelection<'_, '_, '_, '_, 'a> {
     /// Compare complete target history from a fresh independent active
@@ -2709,6 +2750,72 @@ impl<'a> DetachedImportSelection<'_, '_, '_, '_, 'a> {
         })
     }
 
+    /// Verify exactly the first planned row-operation preimage and its
+    /// complete ordered typed effects, not a later same-shaped operation.
+    /// This rechecks the entire source and prospective mapping first, then
+    /// delegates request decode and semantic history replay to their owners.
+    /// Source policy and current actual retained custody remain separate
+    /// static owner checks; a diagnostic result cannot authorize StageNext.
+    pub fn compare_private_copy_next_request<'p, 'e>(
+        &self,
+        base: IndependentCopyPrefix<'_, '_, 'a, '_>,
+        prospective: IndependentCopyPrefix<'_, '_, 'a, '_>,
+        planned: &'p [u8],
+        intended: CopyNextRequest<'e>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<CopyNextRequestComparison<'p, 'e>> {
+        let index = base.expected.operations.len();
+        let expected = prospective.expected;
+        let first = expected.operations.get(index).ok_or_else(invalid)?;
+        let next = intended.operation;
+        step(g, c, 1)?;
+        if first.object.is_some()
+            || next.object.is_some()
+            || first.key.kind != "d1c.write"
+            || first.position != base.expected.frontier.checked_add(1).ok_or_else(shortage)?
+            || first.position != next.position
+            || first.tx != next.tx
+            || first.window != next.window
+            || first.digest != next.digest
+            || first.origin != next.origin
+            || first.terminal != next.terminal
+            || first.key.tenant != next.key.tenant
+            || first.key.client != next.key.client
+        {
+            return Err(invalid());
+        }
+        compare_import_bytes(first.key.kind.as_bytes(), next.key.kind.as_bytes(), g, c)?;
+        compare_import_bytes(first.key.key, next.key.key, g, c)?;
+        let actual = prospective.first;
+        let report = self.compare_private_copy_planned_image(base, prospective, planned, g, c)?;
+        let history = samueldb_checkpoint::verify_genesis_active_fixture(
+            actual,
+            expected.context,
+            expected.digest,
+            g,
+            c,
+        )?;
+        let result = match history.rows_for_operation(index) {
+            Some(rows) if !rows.is_empty() => {
+                compare_next_request_rows(rows, expected, next, intended.request, g, c)
+            }
+            _ => Err(invalid()),
+        };
+        history.release_checked()?;
+        let row_count = result?;
+        self.recheck(g, c)?;
+        step(g, c, 0)?;
+        Ok(CopyNextRequestComparison {
+            planned: report,
+            request: intended.request,
+            position: next.position,
+            origin: next.origin,
+            terminal: next.terminal,
+            row_count,
+        })
+    }
+
     fn compare_target_history(
         &self,
         history: &samueldb_checkpoint::SelectedMixedHistory<'_, 'a>,
@@ -2815,6 +2922,84 @@ impl<'a> DetachedImportSelection<'_, '_, '_, '_, 'a> {
             rows,
         })
     }
+}
+
+#[cfg(feature = "archive-typed-fixture")]
+fn compare_next_request_rows<'a>(
+    rows: &[samueldb_checkpoint::HistoricalRow<'_>],
+    expected: &CopyTargetExpectation<'_>,
+    operation: &CopyTargetOperation<'_>,
+    request: &[u8],
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+) -> Result<u64> {
+    use samueldb_storage_api::{
+        decode_d1c_descriptor, decode_d1c_write_request, D1cObjectDescriptor, D1cRowEffect,
+    };
+    let mut views = g.try_retained_vector(n(expected.objects.len())?)?;
+    let prepared = (|| {
+        for object in expected.objects {
+            step(g, c, 1)?;
+            let view = decode_d1c_descriptor(object.descriptor, g, c)?;
+            push(&mut views, view)?;
+        }
+        Ok(())
+    })();
+    if let Err(e) = prepared {
+        views.release_checked()?;
+        return Err(e);
+    }
+    let mut bindings = match g.try_retained_vector(n(expected.objects.len())?) {
+        Ok(v) => v,
+        Err(e) => {
+            views.release_checked()?;
+            return Err(e);
+        }
+    };
+    let result = (|| {
+        for (object, view) in expected.objects.iter().zip(views.as_slice()) {
+            step(g, c, 1)?;
+            push(
+                &mut bindings,
+                D1cObjectDescriptor {
+                    object_id: object.target_object,
+                    descriptor: view,
+                },
+            )?;
+        }
+        let decoded = decode_d1c_write_request(request, bindings.as_slice(), g, c)?;
+        if decoded.store() != expected.context.store
+            || decoded.tenant() != operation.key.tenant
+            || decoded.epoch() != expected.epoch
+            || decoded.digest(g, c)? != operation.digest
+        {
+            return Err(invalid());
+        }
+        let mut cursor = decoded.mutations();
+        for row in rows {
+            step(g, c, 1)?;
+            let mutation = cursor.next(g, c)?.ok_or_else(invalid)?;
+            if mutation.object_id != row.object
+                || row.position != operation.position
+                || mutation.old_position.is_some()
+            {
+                return Err(invalid());
+            }
+            compare_import_bytes(mutation.key, row.key, g, c)?;
+            let D1cRowEffect::Put(value) = mutation.effect else {
+                return Err(invalid());
+            };
+            compare_import_bytes(value, row.value.ok_or_else(invalid)?, g, c)?;
+        }
+        if cursor.next(g, c)?.is_some() {
+            return Err(invalid());
+        }
+        cursor.finish()?;
+        step(g, c, 0)?;
+        n(rows.len())
+    })();
+    bindings.release_checked().and(views.release_checked())?;
+    result
 }
 
 /// Existing Checkpoint live inventory is strictly lexicographically ordered

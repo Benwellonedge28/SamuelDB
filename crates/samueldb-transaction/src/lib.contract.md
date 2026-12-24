@@ -406,3 +406,7 @@ This append-only design adds owner-private candidate scope only. Runtime evidenc
 ## Rev258 — private-only selected original logical disposition exports
 
 **REQ-089B5A02FD931DE60462-R258-01.** Only default-off private-staging-settlement-fixture exports PrivateOriginalLogicalDrain and PrivateImportSettlementDisposition; both are inert exact selected proof inputs/outputs, no constructor from caller labels, no child/lease release authority or public receipt. Original actual Catalog/replay disposal, full roster preflight and checked once-only old diagnostic/marker disposal own source details in [transaction.contract.md](transaction.contract.md) and [state.contract.md](state.contract.md).
+
+## Rev259 — selected private successor intent export
+
+**REQ-089B5A02FD931DE60462-R259-01.** Only separate default-off private-staging-successor-fixture exports PrivateNextStageIntent. This is one-use immutable first proposed stage and complete retained roster custody, not writer admission, actual terminal, receipt or ordinary Core operation. Source detail and current-owner boundaries: [state.contract.md](state.contract.md).
