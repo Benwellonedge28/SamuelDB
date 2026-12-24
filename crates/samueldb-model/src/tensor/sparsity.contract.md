@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8425E7ADE6B90C151616"
 title: "Rust contract: crates/samueldb-model/src/tensor/sparsity.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 8
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/tensor/sparsity.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8425E7ADE6B90C151616-9E73E878F3","REQ-8425E7ADE6B90C151616-53D0C7ED15","REQ-8425E7ADE6B90C151616-R153-01","REQ-8425E7ADE6B90C151616-R153-02","REQ-8425E7ADE6B90C151616-R165-01","REQ-8425E7ADE6B90C151616-R193-01","REQ-8425E7ADE6B90C151616-R195-01","REQ-8425E7ADE6B90C151616-R196-01","REQ-8425E7ADE6B90C151616-R196-02"]
-test_ids: ["TEST-8425E7ADE6B90C151616-2B1D6194EB","TEST-8425E7ADE6B90C151616-30DEB9A871","TEST-8425E7ADE6B90C151616-85D3849F55","TEST-8425E7ADE6B90C151616-R153-01","TEST-8425E7ADE6B90C151616-R153-02","TEST-8425E7ADE6B90C151616-R165-01","TEST-8425E7ADE6B90C151616-R193-01","TEST-8425E7ADE6B90C151616-R195-01","TEST-8425E7ADE6B90C151616-R196-01","TEST-8425E7ADE6B90C151616-R196-02"]
+requirement_ids: ["REQ-8425E7ADE6B90C151616-9E73E878F3","REQ-8425E7ADE6B90C151616-53D0C7ED15","REQ-8425E7ADE6B90C151616-R153-01","REQ-8425E7ADE6B90C151616-R153-02","REQ-8425E7ADE6B90C151616-R165-01","REQ-8425E7ADE6B90C151616-R193-01","REQ-8425E7ADE6B90C151616-R195-01","REQ-8425E7ADE6B90C151616-R196-01","REQ-8425E7ADE6B90C151616-R196-02","REQ-8425E7ADE6B90C151616-R234-01"]
+test_ids: ["TEST-8425E7ADE6B90C151616-2B1D6194EB","TEST-8425E7ADE6B90C151616-30DEB9A871","TEST-8425E7ADE6B90C151616-85D3849F55","TEST-8425E7ADE6B90C151616-R153-01","TEST-8425E7ADE6B90C151616-R153-02","TEST-8425E7ADE6B90C151616-R165-01","TEST-8425E7ADE6B90C151616-R193-01","TEST-8425E7ADE6B90C151616-R195-01","TEST-8425E7ADE6B90C151616-R196-01","TEST-8425E7ADE6B90C151616-R196-02","TEST-8425E7ADE6B90C151616-R234-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P039","P099"]
 prior_document_sha256: "5e68f98a0d9beaeb7c673707624ed477d4da5676e1006e123c43d0eb9e308881"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "868205248ffda80d9f115e6e484c3355bf4cfc15dbfff2f075c4406b13985455"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-8425E7ADE6B90C151616-9E73E878F3","REQ-8425E7ADE6B90C151616-53D0C7ED15"],"dependency":["TEST-8425E7ADE6B90C151616-85D3849F55"],"verification":["TEST-8425E7ADE6B90C151616-85D3849F55"]}}
-paired_requirement_tests: [{"requirement":"REQ-8425E7ADE6B90C151616-R153-01","test":"TEST-8425E7ADE6B90C151616-R153-01","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R153-02","test":"TEST-8425E7ADE6B90C151616-R153-02","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R165-01","test":"TEST-8425E7ADE6B90C151616-R165-01","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R193-01","test":"TEST-8425E7ADE6B90C151616-R193-01","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R195-01","test":"TEST-8425E7ADE6B90C151616-R195-01","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R196-01","test":"TEST-8425E7ADE6B90C151616-R196-01","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R196-02","test":"TEST-8425E7ADE6B90C151616-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8425E7ADE6B90C151616-R153-01","test":"TEST-8425E7ADE6B90C151616-R153-01","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R153-02","test":"TEST-8425E7ADE6B90C151616-R153-02","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R165-01","test":"TEST-8425E7ADE6B90C151616-R165-01","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R193-01","test":"TEST-8425E7ADE6B90C151616-R193-01","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R195-01","test":"TEST-8425E7ADE6B90C151616-R195-01","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R196-01","test":"TEST-8425E7ADE6B90C151616-R196-01","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R196-02","test":"TEST-8425E7ADE6B90C151616-R196-02","status":"NotRun"},{"requirement":"REQ-8425E7ADE6B90C151616-R234-01","test":"TEST-8425E7ADE6B90C151616-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Sparse fill policy and coverage identity exact profile"}
 r195_review: {"disposition":"Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification","remaining_gate":"Explicit approval of exact MODEL-COO1-lookup-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
 r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
@@ -331,3 +331,16 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R234 isolated pure Model source candidate
+
+**REQ-8425E7ADE6B90C151616-R234-01.** Complete caller-supplied exact canonical increasing COO coordinates, typed value/declared fill equality rejects stored fill; no duplicate tuple, binary lookup returns exact borrowed explicit or fill only after complete validation. Resource custody stays original through existing Core reexports; no direct Numeric/Resource, live provider, public data release or new default feature. Candidate root/manifest changes are isolated verification evidence, not active source handoff. Earlier scope exclusions remain unchanged.
+
+**TEST-8425E7ADE6B90C151616-R234-01 (NotRun in documentary register; separate actual external host fixture evidence).** Actual explicit9, fill7, duplicate and stored-fill refusal, out-of-shape rejection, >128-bit axes lookup without dense allocation. External host supplies exact owner Resource and typed value constructors without adding Model dev/normal dependency. Private unit child attachment remains separately held where its owner fixture cannot be supplied within the selected unchanged graph.
+
+
+## Revision 237 — approved fixture-only graph correction
+
+Attach exactly existing tests/integration/sparse_views_and_ocr_exports.rs only as private cfg(test) child under model-coo1-lookup-pure + explicit model-fixture-verification; ordinary graph and public exports unchanged.
+
+The explicit owner-approved verification graph is separate from ordinary and default selections. Local execution evidence remains separate from release qualification (NotRun). No live authority, unsupported scope or new production capability.

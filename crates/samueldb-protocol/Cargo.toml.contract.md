@@ -3,8 +3,8 @@ document_id: "SDB-DOC-924794401085ED40D716"
 title: "Build contract: crates/samueldb-protocol/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 8
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-protocol/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/protocol.md"
 parent_basis: "owner crate"
 dependencies: ["encoding","core","types","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-924794401085ED40D716-074848E0F6","REQ-924794401085ED40D716-2649C12C29","REQ-924794401085ED40D716-39988937F7","REQ-924794401085ED40D716-BBFC16FDE3","REQ-924794401085ED40D716-8BDBFFB283","REQ-924794401085ED40D716-5831A23246","REQ-924794401085ED40D716-FA19F47C71","REQ-924794401085ED40D716-R154-01","REQ-924794401085ED40D716-R154-02","REQ-924794401085ED40D716-R194-01","REQ-924794401085ED40D716-R195-01","REQ-924794401085ED40D716-R195-02","REQ-924794401085ED40D716-R196-01"]
-test_ids: ["TEST-924794401085ED40D716-9A8163E88B","TEST-924794401085ED40D716-R154-01","TEST-924794401085ED40D716-R154-02","TEST-924794401085ED40D716-R194-01","TEST-924794401085ED40D716-R195-01","TEST-924794401085ED40D716-R195-02","TEST-924794401085ED40D716-R196-01"]
+requirement_ids: ["REQ-924794401085ED40D716-074848E0F6","REQ-924794401085ED40D716-2649C12C29","REQ-924794401085ED40D716-39988937F7","REQ-924794401085ED40D716-BBFC16FDE3","REQ-924794401085ED40D716-8BDBFFB283","REQ-924794401085ED40D716-5831A23246","REQ-924794401085ED40D716-FA19F47C71","REQ-924794401085ED40D716-R154-01","REQ-924794401085ED40D716-R154-02","REQ-924794401085ED40D716-R194-01","REQ-924794401085ED40D716-R195-01","REQ-924794401085ED40D716-R195-02","REQ-924794401085ED40D716-R196-01","REQ-924794401085ED40D716-R235-01","REQ-924794401085ED40D716-R237-01"]
+test_ids: ["TEST-924794401085ED40D716-9A8163E88B","TEST-924794401085ED40D716-R154-01","TEST-924794401085ED40D716-R154-02","TEST-924794401085ED40D716-R194-01","TEST-924794401085ED40D716-R195-01","TEST-924794401085ED40D716-R195-02","TEST-924794401085ED40D716-R196-01","TEST-924794401085ED40D716-R235-01","TEST-924794401085ED40D716-R237-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "5fea74a49faa2b7142d487b740d4816f8d9be679da64a5930bd3a1b0aaeb5efe"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "9190dd11e9aff2d0769ff5910982904b34745b823c40d1e652c1bdb98e5484b0"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-924794401085ED40D716-074848E0F6","REQ-924794401085ED40D716-2649C12C29"],"requirements":["REQ-924794401085ED40D716-39988937F7","REQ-924794401085ED40D716-BBFC16FDE3"],"dependency":["REQ-924794401085ED40D716-074848E0F6","REQ-924794401085ED40D716-2649C12C29"],"failure":["REQ-924794401085ED40D716-5831A23246","REQ-924794401085ED40D716-FA19F47C71"],"verification":["TEST-924794401085ED40D716-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-924794401085ED40D716-R154-01","test":"TEST-924794401085ED40D716-R154-01","status":"NotRun"},{"requirement":"REQ-924794401085ED40D716-R154-02","test":"TEST-924794401085ED40D716-R154-02","status":"NotRun"},{"requirement":"REQ-924794401085ED40D716-R194-01","test":"TEST-924794401085ED40D716-R194-01","status":"NotRun"},{"requirement":"REQ-924794401085ED40D716-R195-01","test":"TEST-924794401085ED40D716-R195-01","status":"NotRun"},{"requirement":"REQ-924794401085ED40D716-R195-02","test":"TEST-924794401085ED40D716-R195-02","status":"NotRun"},{"requirement":"REQ-924794401085ED40D716-R196-01","test":"TEST-924794401085ED40D716-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-924794401085ED40D716-R154-01","test":"TEST-924794401085ED40D716-R154-01","status":"NotRun"},{"requirement":"REQ-924794401085ED40D716-R154-02","test":"TEST-924794401085ED40D716-R154-02","status":"NotRun"},{"requirement":"REQ-924794401085ED40D716-R194-01","test":"TEST-924794401085ED40D716-R194-01","status":"NotRun"},{"requirement":"REQ-924794401085ED40D716-R195-01","test":"TEST-924794401085ED40D716-R195-01","status":"NotRun"},{"requirement":"REQ-924794401085ED40D716-R195-02","test":"TEST-924794401085ED40D716-R195-02","status":"NotRun"},{"requirement":"REQ-924794401085ED40D716-R196-01","test":"TEST-924794401085ED40D716-R196-01","status":"NotRun"},{"requirement":"REQ-924794401085ED40D716-R235-01","test":"TEST-924794401085ED40D716-R235-01","status":"NotRun"},{"requirement":"REQ-924794401085ED40D716-R237-01","test":"TEST-924794401085ED40D716-R237-01","status":"NotRun"}]
 r194_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit","remaining_gate":"Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun"}
 r195_review: {"disposition":"Proposed design declaration only, existing owner scopes retained; exact new verification target authorization required","remaining_gate":"Owner review and approval of target matrix, implementation/actual selected unit evidence NotRun."}
 r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
@@ -256,3 +256,17 @@ Controlling design references: [protocol.md](../../docs/implementation/crates/pr
 **Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 local fixture source and selected workspace candidate
+
+REQ-924794401085ED40D716-R235-01: Materialize the exact approved existing local fixture package candidate as non-default workspace member under its selected default-off feature and explicit single library root. Root admission separately reconciles all internal lock identities; no automatic targets, external/dev/build/proc-macro additions or runtime profile activation. Preserve the exact earlier named role and dependency ceilings.
+
+TEST-924794401085ED40D716-R235-01: Independently inspect selected package Cargo tree, source dep-info, default-off and exact feature test/Clippy. For multi-cell Protocol reject mixed selectors; index family evidence retains prior external host fixtures where direct Platform/Registry edges excluded. Separate exact actual local build/graph/test register; no hosted CI, live network, public authority or deployment evidence.
+
+
+## Revision 237 — Selected inert verification attachment
+
+**REQ-924794401085ED40D716-R237-01.** Admit exactly the two previously scoped explicit native standard integration test targets driver_protocol and w1_scoped_sessions with required w1-inert-reference only; no new normal/development/build dependencies, default remains empty, and no live session, wire payload, provider or executable authority. Their exact own contracts define fixed independent expected observations.
+
+**TEST-924794401085ED40D716-R237-01 (NotRun in design; verifies REQ-924794401085ED40D716-R237-01).** Compile the exact approved native selected unit graph and execute the fixed positive/refusal fixtures with independent expected values and measured resource settlement. Actual selected local evidence is indexed separately; no production qualification.

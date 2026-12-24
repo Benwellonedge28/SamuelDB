@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C678E1C40DDC585FB889"
 title: "Rust contract: crates/samueldb-core/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 160
+revision: 13
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-core/src/lib.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C678E1C40DDC585FB889-813FFB0E44","REQ-C678E1C40DDC585FB889-6D2BA34116","REQ-C678E1C40DDC585FB889-R149-01","REQ-C678E1C40DDC585FB889-R149-02","REQ-C678E1C40DDC585FB889-R155-01","REQ-C678E1C40DDC585FB889-R156-01","REQ-C678E1C40DDC585FB889-R158-01"]
-test_ids: ["TEST-C678E1C40DDC585FB889-A2E94225D0","TEST-C678E1C40DDC585FB889-9FC8F8A341","TEST-C678E1C40DDC585FB889-A565AFE1CA","TEST-C678E1C40DDC585FB889-R149-01","TEST-C678E1C40DDC585FB889-R149-02","TEST-C678E1C40DDC585FB889-R155-01","TEST-C678E1C40DDC585FB889-R156-01","TEST-C678E1C40DDC585FB889-R158-01"]
+requirement_ids: ["REQ-C678E1C40DDC585FB889-813FFB0E44","REQ-C678E1C40DDC585FB889-6D2BA34116","REQ-C678E1C40DDC585FB889-R149-01","REQ-C678E1C40DDC585FB889-R149-02","REQ-C678E1C40DDC585FB889-R155-01","REQ-C678E1C40DDC585FB889-R156-01","REQ-C678E1C40DDC585FB889-R158-01","REQ-C678E1C40DDC585FB889-R214-01","REQ-C678E1C40DDC585FB889-R216-01","REQ-C678E1C40DDC585FB889-R217-01","REQ-C678E1C40DDC585FB889-R221-K1-01","REQ-C678E1C40DDC585FB889-R223-01","REQ-C678E1C40DDC585FB889-R224-01","REQ-C678E1C40DDC585FB889-R243-01","REQ-C678E1C40DDC585FB889-R244-01","REQ-C678E1C40DDC585FB889-R245-01","REQ-C678E1C40DDC585FB889-R246-01","REQ-C678E1C40DDC585FB889-R247-01","REQ-C678E1C40DDC585FB889-R248-01"]
+test_ids: ["TEST-C678E1C40DDC585FB889-A2E94225D0","TEST-C678E1C40DDC585FB889-9FC8F8A341","TEST-C678E1C40DDC585FB889-A565AFE1CA","TEST-C678E1C40DDC585FB889-R149-01","TEST-C678E1C40DDC585FB889-R149-02","TEST-C678E1C40DDC585FB889-R155-01","TEST-C678E1C40DDC585FB889-R156-01","TEST-C678E1C40DDC585FB889-R158-01","TEST-C678E1C40DDC585FB889-R214-01","TEST-C678E1C40DDC585FB889-R216-01","TEST-C678E1C40DDC585FB889-R217-01","TEST-C678E1C40DDC585FB889-R221-K1-01","TEST-C678E1C40DDC585FB889-R223-01","TEST-C678E1C40DDC585FB889-R224-01","TEST-C678E1C40DDC585FB889-R243-01","TEST-C678E1C40DDC585FB889-R244-01","TEST-C678E1C40DDC585FB889-R245-01","TEST-C678E1C40DDC585FB889-R246-01","TEST-C678E1C40DDC585FB889-R247-01","TEST-C678E1C40DDC585FB889-R248-01"]
 referenced_requirement_ids: ["F01","F04","F20","P099"]
-prior_document_sha256: "1d041f94e5a7887998698353584e59aa4f144533f2359b0b70a33fbd187b3d1c"
+prior_document_sha256: "5238b686ad8a393f02733a8f7a97cc27cd667904e6d05e87f4bea8d5c092f5f7"
 source_revision: "Rev145"
 coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "6308f8dbd3d284856009e65a507b7b1703a2fe4368c0b6265aea717f14592991"
-paired_requirement_tests: [{"requirement":"REQ-C678E1C40DDC585FB889-R149-01","test":"TEST-C678E1C40DDC585FB889-R149-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R149-02","test":"TEST-C678E1C40DDC585FB889-R149-02","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R155-01","test":"TEST-C678E1C40DDC585FB889-R155-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R156-01","test":"TEST-C678E1C40DDC585FB889-R156-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R158-01","test":"TEST-C678E1C40DDC585FB889-R158-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C678E1C40DDC585FB889-R149-01","test":"TEST-C678E1C40DDC585FB889-R149-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R149-02","test":"TEST-C678E1C40DDC585FB889-R149-02","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R155-01","test":"TEST-C678E1C40DDC585FB889-R155-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R156-01","test":"TEST-C678E1C40DDC585FB889-R156-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R158-01","test":"TEST-C678E1C40DDC585FB889-R158-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R214-01","test":"TEST-C678E1C40DDC585FB889-R214-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R216-01","test":"TEST-C678E1C40DDC585FB889-R216-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R217-01","test":"TEST-C678E1C40DDC585FB889-R217-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R221-K1-01","test":"TEST-C678E1C40DDC585FB889-R221-K1-01","status":"Pass"},{"requirement":"REQ-C678E1C40DDC585FB889-R223-01","test":"TEST-C678E1C40DDC585FB889-R223-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R224-01","test":"TEST-C678E1C40DDC585FB889-R224-01","status":"NotRun"},{"requirement":"REQ-C678E1C40DDC585FB889-R243-01","test":"TEST-C678E1C40DDC585FB889-R243-01","status":"Pass"},{"requirement":"REQ-C678E1C40DDC585FB889-R244-01","test":"TEST-C678E1C40DDC585FB889-R244-01","status":"Pass"},{"requirement":"REQ-C678E1C40DDC585FB889-R245-01","test":"TEST-C678E1C40DDC585FB889-R245-01","status":"Pass"},{"requirement":"REQ-C678E1C40DDC585FB889-R246-01","test":"TEST-C678E1C40DDC585FB889-R246-01","status":"Pass"},{"requirement":"REQ-C678E1C40DDC585FB889-R247-01","test":"TEST-C678E1C40DDC585FB889-R247-01","status":"Pass"},{"requirement":"REQ-C678E1C40DDC585FB889-R248-01","test":"TEST-C678E1C40DDC585FB889-R248-01","status":"Pass"}]
 ---
 
 # Rust contract: crates/samueldb-core/src/lib.rs
@@ -269,3 +269,137 @@ The exact scoped mode3 library source module set (relative to src, all existing 
 Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [capability.contract.md](capability.contract.md) · [context.contract.md](context.contract.md) · [database.contract.md](database.contract.md) · [database_builder.contract.md](database_builder.contract.md) · [database_descriptor.contract.md](database_descriptor.contract.md) · [database_id.contract.md](database_id.contract.md) · [identity.contract.md](identity.contract.md) · [lifecycle.contract.md](lifecycle.contract.md) · [prelude.contract.md](prelude.contract.md) · [version.contract.md](version.contract.md).
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+## Revision 214 — Scoped cancellation facade
+
+**REQ-C678E1C40DDC585FB889-R214-01.** Reexport only the exact owner-defined WriterCancel type and CancellationObservation from the existing Core database module under g1-v. No raw permit factory, generic cancellation service, durable lookup or activated new profile.
+
+**TEST-C678E1C40DDC585FB889-R214-01.** Compile public G1-V owner-host path using named cancellation rights, check default-off exclusion and negative Clone; no source or graph activation outside g1-v. Refer to the matching verified-file register for actual executed subsets; broader production and durable claims remain NotRun.
+
+
+## Revision 216 — Default-off static Q0 extension facade
+
+**REQ-C678E1C40DDC585FB889-R216-01.** The existing Core facade MUST reexport only the exact Resource AttemptLineage identity observation and the optional Core-owned checked extension types Q0EnginePort, Q0Binding, Q0AttemptIdentity, Q0AttemptPermit, Q0Staged and synthetic observer/witness under q0-read-extension. Exports are behavior contracts and inert comparisons or owner-issued private-field capabilities, not public authority construction. Query callers receive only a complete checked result through the statically qualified adapter; no Core dependency to Query, no new normal edge, no wire format. Core and Transaction bound static review remains mandatory.
+
+**TEST-C678E1C40DDC585FB889-R216-01 (NotRun for full acceptance; scoped executed evidence below).** Local Core selected tests (19 units and two compile-fail) passed, and actual selected host tests exercise the bound adapter. Default/off and complete graph verification are recorded separately; no broader D5/production claim.
+
+The selected local candidate is default-off; prior G1-V and all existing contract text remain intact. No durable, parser, network, production clock or hosted CI acceptance is asserted.
+
+
+## Revision 217 — Opt-in move-only Q0 cancellation facade
+
+**REQ-C678E1C40DDC585FB889-R217-01.** The default-off Core facade MUST expose Q0Execution, Q0Cancel and Q0CancellationObservation only under the existing q0-read-extension selector alongside the qualified static owner interface. Names denote one once-consumable ticket, non-retargetable cancellation-only right and inert ordering observation. No constructor from raw metadata, existing profile or extra dependency is authorized. Existing one-shot and G1-V caller contracts remain intact.
+
+**TEST-C678E1C40DDC585FB889-R217-01 (NotRun for full acceptance; scoped executed evidence below).** Selected Core 19 units and four compile-fail doctests passed; 14 host selected actual live-authorization controls passed; final integrated graph and additional tests are reported in the verified-file register. Broader runtime/hosted release evidence remains NotRun.
+
+This amendment changes only the approved native local candidate. No public durable receipt, source format, production qualification, dependency or remote operation is introduced.
+
+
+## Revision 221 — Narrow owner-only point witness type facade
+
+Owner-approved narrow local native scope. Existing contract body and historical NotRun/runtime status retained.
+
+**REQ-C678E1C40DDC585FB889-R221-K1-01.** The existing Core facade MUST export PointResolution (inert Found/NotFound discriminant), PointResolved and PointChildDrained only with explicit k1-read-extension. Witness fields are private and move-only, issued exclusively through exact bound owner Q0AttemptPermit and validated against actual original attempt+custody/discriminant. No public Get, new callback, public raw point result or new gate. Prior Q0 types, semantics and default-off scope unchanged.
+
+**TEST-C678E1C40DDC585FB889-R221-K1-01 (Pass for named local owner controls only; verifies REQ-C678E1C40DDC585FB889-R221-K1-01).** K1-specific exact point gate and move-only witness compile-fail tests pass; ordinary g1-v and Q0-selected suites compile/test without point types or activation. Strict native checks and rustdoc passed in local selected cells.
+
+Prior document SHA-256 before this amendment: `d0246c3148abadc1a0b41d693fd6131c0dd442d4979811ea66529ac428268316`.
+
+
+## Rev223 — selected D1C-ID1 Core owner seam
+
+**REQ-C678E1C40DDC585FB889-R223-01.** Mode3 exports exact existing modules and a separate DurableEnginePort/Database and owner observation types; no storage dependency, physical proof construction or actual provider selection. Shared resource and inert typed vocabulary do not activate G1V.
+
+**TEST-C678E1C40DDC585FB889-R223-01 (verifies REQ-C678E1C40DDC585FB889-R223-01).** Compile selected durable owner fixture and original independent volatile regressions; mixed selector refused. Exact local execution evidence separate; full provider, release and production qualification remain NotRun.
+
+
+## Revision 224 — Scoped D1C consuming session owner candidate
+
+**REQ-C678E1C40DDC585FB889-R224-01.** Keep previous exact D1C and G1V selected source graphs; D1C-only session extension exposes move-only typed read/write wrappers, nonterminal stage result, exact child cleanup/drain/abort observation; existing one-call owner trait retained. No new feature, module or edge.
+
+**TEST-C678E1C40DDC585FB889-R224-01 (verifies REQ-C678E1C40DDC585FB889-R224-01).** Compile selected and prior G1V/Q0/K1; compile-fail raw owner token access and permit forgery. Actual provider/host and wider D1C integrated qualification remain NotRun.
+
+## Rev243 linked diagnostic gate
+**REQ-C678E1C40DDC585FB889-R243-01.** Only existing `d1c-historical-release-fixture` exports HistoryFixturePoint, HistoricalFixtureRegistration, HistoryFixtureAttempt, HistoryFixtureCancel, HistoryFixturePolicySlot, HistoryFixtureSourceSlot, HistoryFixturePrepared and HistoryFixtureDisposition. No root export by ordinary D1C or G1-V/default. Opaque fixture tokens are move-only and borrow the exact original counted gate; raw point structure is inert. Diagnostic transfer returns no row or authority. No live host role, dependency or qualifier changes.
+**TEST-C678E1C40DDC585FB889-R243-01 (Pass, local selector and negative import).** Selected actual linked diagnostic fixtures and ordinary D1C/Q0/off regression; nonselected HistoryFixtureAttempt import E0432. Production historical result is NotRun.
+
+## Rev244 original local source-work debt and settlement
+**REQ-C678E1C40DDC585FB889-R244-01.** HistoryFixtureSourceWork is exported only by existing selected d1c-historical-release-fixture. Its private fields and move-only semantics prohibit raw constructor or duplication. It conveys local diagnostic source-work obligation only, never physical provider drain or production result. No new feature/manifest/dependency edges.
+**TEST-C678E1C40DDC585FB889-R244-01 (Pass, local selector).** Selected fixture tests and token clone/fabrication compile-fail docs; ordinary D1C import E0432, existing Q0/default regression and strict Clippy.
+
+## Rev245 independently enrolled provider diagnostic accounting
+**REQ-C678E1C40DDC585FB889-R245-01.** HistoryFixtureProviderWork root export exists only under current default-off d1c-historical-release-fixture. Move-only exact diagnostic accounting token with no public fields, distinct from existing source-work token. Cannot mint ordinary source authority or provide real physical drain proof. No new graph edge.
+**TEST-C678E1C40DDC585FB889-R245-01 (Pass, local selected/default-off).** Actual selected staged diagnostics and ordinary D1C/Q0/off regression, strict lint; nonselected import refused.
+
+## Rev246 original retained-source diagnostic obligation
+**REQ-C678E1C40DDC585FB889-R246-01.** Explicit existing d1c-historical-release-fixture alone exports HistoryFixtureRetentionWork and HistoryFixtureRetentionRelease. Move-only diagnostic original Core gate tokens with no public positive constructor, no ordinary result bytes, source authority or provider production qualification. Native may use the separately selected existing StorageAPI reexport without a new direct dependency.
+**TEST-C678E1C40DDC585FB889-R246-01 (Pass, local selector).** Selected Core retained diagnostic tests and raw release token construction compile-fail; ordinary D1C token import E0432, Q0/default regression and strict Clippy.
+
+## Rev247 exact paired diagnostic comparison gate
+**REQ-C678E1C40DDC585FB889-R247-01.** Existing selected d1c-historical-release-fixture alone exports HistoryFixtureComparison, HistoryFixtureComparisonAdmission and HistoryFixtureComparisonSide. Pair token and prepared operands cannot construct production source authority or ordinary comparison data. No new dependency/profile/role or runtime activation.
+**TEST-C678E1C40DDC585FB889-R247-01 (Pass, local selector).** Selected actual Core/Registry gate diagnostics and raw pair constructor compile-fail, normal D1C import E0432, ordinary Q0/default regression and strict Clippy.
+
+## Rev248 exact known paired diagnostic refusal
+**REQ-C678E1C40DDC585FB889-R248-01.** Only existing selected d1c-historical-release-fixture exports HistoryFixtureComparisonRefusalSide; its original typed registration/prepared/retention references allow only explicitly known Refused disposition through original pair gate. Omitting an owed candidate/retention never constitutes positive evidence; no new direct dependency, ordinary feature, role or data result.
+**TEST-C678E1C40DDC585FB889-R248-01 (Pass, local selector).** Selected actual Core and pair known/unknown refusal tests, ordinary D1C/Q0/off regression, strict Clippy and ordinary import E0432.
+
+## Rev249 selected comparison entitlement gate provenance
+The selected default-off comparison fixture can enroll exactly one original derived-disclosure slot before either paired attempt. The slot binds the exact original gate and ordered distinct child identities; neither the slot nor its terminal marker is a Security entitlement, physical pin proof, ordinary result, or authorization to release arbitrary data. Security separately owns independent explicit comparison disclosure rights and original owner rechecks. Query owns privately charged typed comparison custody and must use the exact Security-owned slot and original static selected host, never substitute an ordinary diagnostic disposition. Both current original source roles and separately enrolled slot revocation compete under one original Core mutex. A legacy pair finish cannot bypass enrolled slot; revoked source/slot, cancellation or close first refuses the known pair, disposes candidate accounting outside the gate, and preserves both original retention work obligations until checked terminal release. Foreign/missing/premature/unknown custody remains fail-closed. The marker is move-only, private construction, references the exact slot; it contains no comparison bit or bytes. No Core→Security dependency, public historical result API or production authority added. Production static owner registration and independent semantic source retention remain NotRun.
+
+## Rev250 selected single retained point provenance
+Selected original prepared point can consume exact original policy slot, original grant and still-owned retention charge in the existing terminal gate. Require independently completed local source work and provider diagnostic accounting, original current policy/source/cancel/close state and exact candidate custody. Core returns only move-only exact slot-borrowed terminal provenance after existing checked candidate disposal, never typed data or a Security entitlement. Known refusal yields no marker and retains separate postterminal retention work for known independent checked release. Actual Security and Query private selected host must independently prove rights, typed result custody, original concrete Native identity/retention and dispose each original accounting obligation. No public ordinary historical reads, source semantic pin, restore promotion or writer authority qualified; external/static production integration NotRun.
+
+## Rev252 explicit B1 and narrow inert relocation record forwarding
+Core reexports only Registry inert selected relocation coordinates under relocation-authority-fixture, no transfer authority. Existing selected historical fixture separately exposes typed HistoryFixtureB1Point and immutable PointKind distinguishing H1 and B1; raw historical_fixture_registration remains H1-only, separate B1 entry checkpoint-only, paired H1-only. No ordinary read or restore admission.
+
+## Rev254 selected private staging owner retirement
+**REQ-C678E1C40DDC585FB889-R254-01.** The default-off private-staging-retirement-fixture exports only PrivateStagingInspection and PrivateStagingDrain. Witness private construction, lifetime bound to exact original database and complete borrowed operation; status is only local provider-retirement observation while original unresolved child and Registry claim stay held. No new provider or dependency, receipt or release authority.
+**TEST-C678E1C40DDC585FB889-R254-01 (Pass, local selected fixture).** selected_private_staging_owner_drain_retains_original_child_and_claim: wrong original store leaves Ready; exact actual owner DecidedUnpublished can retain original operation witness; incomplete retire refuses; exact owner drain confirms local provider retirement while original claim/debt remain; ordinary close/readmission/new dispatch refuse before owner initialization, dropped witness retains custody. Unknown, stale owner dispatch and unexpected Completed return no selected witness. Private witness construction compile-negative. Physical Native inspection, independent held-target replay, next writer admission, external authority and production qualification are separately owned; no production qualification asserted.
+
+## Rev255 exact selected private staging owner consume/drain bridge
+**REQ-C678E1C40DDC585FB889-R255-01.** The existing private-staging-retirement-fixture now additionally exports PrivateStagingCleanupPermit, PrivateStagingDrainObservation and PrivateStagingRetirementPort. These selected-only exact owner types do not change ordinary DurableEnginePort, feature graph or dependencies. Private permit construction requires actual original Core selection, exact current local gate and fresh cleanup attempt lineage; no ordinary drain callback may stand in for selected owner physical retirement.
+**TEST-C678E1C40DDC585FB889-R255-01 (Pass, local Core fixture).** selected_private_staging_owner_drain_retains_original_child_and_claim: complete original operation and selected current cleanup permit, fresh exact cleanup grant lineage, foreign ledger nonmutation, exact pre-effect incomplete→positive, prior observation without callback replay, uncertain selected callback blocks all retries even after apparent owner repair; caller cannot construct permit or substitute ordinary trait, original unresolved child and adopted Registry claim never settle. Actual Native checked physical drain and independent physical reopen are separately linked owner evidence; no production authority/ordinary writer.
+
+## Rev256 exact selected one-use post-drain diagnostic continuation review
+**REQ-C678E1C40DDC585FB889-R256-01.** The existing private-staging-retirement-fixture exports distinct PrivateContinuationReviewPermit, PrivateContinuationReviewObservation, PrivateContinuationReviewPort and inert PrivateContinuationReview status. No feature/dependency/default change. Permit cannot be constructed by caller; static bound owner must validate concrete independently retained actual read-only proof and typed replay. Status never grants ordinary operation or writer admission, resolves original unknown debt or releases Registry claim.
+**TEST-C678E1C40DDC585FB889-R256-01 (Pass, local Core fixture).** selected_private_staging_owner_drain_retains_original_child_and_claim: review before actual provider drain and after uncertain retirement refuse without owner callback; independent foreign ledger refuses; exact original selected positive review at most once, failed review permanently held without callback replay; original unresolved child and adopted Registry claim remain held on all paths, no ordinary close/reopen/row dispatch. Private permit construction compile-negative. Actual retained shared physical target/typed replay integration separately recorded; external writer/production qualification NotRun.
+
+## Rev257 exact original private-stage terminal observation
+**REQ-C678E1C40DDC585FB889-R257-01.** The existing default-off selected private staging feature exports opaque PrivateStageResolution, PrivateStageResolutionPermit, PrivateStageResolutionObservation, PrivateStageResolutionPort and inert coordinates/nonpositive classification. These typed diagnostics do not change ordinary EnginePort, feature graph, dependency or authority. Only exact original selected owner permit and matching independent typed terminal observation may create a positive opaque result; no ordinary receipt or writer.
+**TEST-C678E1C40DDC585FB889-R257-01 (Pass, local Core fixture).** selected_private_staging_owner_drain_retains_original_child_and_claim: positive actual selected owner diagnostic exact original physical coordinates; explicit absent/incomplete/conflicting/unknown retain unresolved; wrong independently observed original key and zero commit position or terminal ordinal refuse; pre-review and after uncertain review/retirement refuse without callback, foreign ledger nonmutation; every selected observation at most once; original child/claim held, ordinary writer/close/reopen denied; opaque result and permit construction compile-negative. Actual Native/Transaction linked current original terminal verification separately recorded. Production settlement/transfer not qualified.
+
+## Revision 258 — selected private settlement
+
+Exports exact selected private settlement permit, static owner contract, private disposition observation and inert pending-successor result only with selected settlement feature. No public receipt or serving port.
+
+Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately recorded, production and S5 NotRun.
+
+## Revision 259 — selected nonserving successor custody
+
+Exports move-only actual pending S4 handoff, selected private successor qualification permit, static owner custody product and opaque nonserving qualification. No ordinary open/dispatch, receipt, or append capability.
+
+Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance. Scoped fixture custody evidence separately recorded; actual private write/StageNext, production and publication NotRun.
+
+## Revision 260 — selected exact private dispatch
+
+Selected exports genuine fresh private dispatch permit/phase, static reviewed successor owner trait, row-specific terminal coordinates and inert private outcome; no ordinary operation, receipt, further stage or Model serving install.
+
+Traceability: Doc79 CONT-02/05/06/07. Selected fixture evidence separately recorded; production, serving Model adoption, subsequent stages and PublishImport NotRun.
+
+## Revision 261 — exact post-row recovery and owner retirement
+
+Selected exact known-private-row Recovery/Retirement permits, distinct owner traits/observations and actual recovered private ownership wrapper; no public read/write, ordinary result, or next operation admission.
+
+Traceability: Doc79 CONT-06/07; actual selected local owner recovery/disposition evidence separately recorded, new next-operation owner and production/publication NotRun.
+
+### Rev262 exact post-retirement whole-plan disposition (selected local fixture)
+
+**REQ-R262-PRIVATE-PLAN-DISPOSITION-01.** Default-off `private-staging-plan-disposition-fixture` extends the exact preceding private row recovery selector only through existing Core → Registry dependency. The actual original `RowRetiredClaimHeld` record, unchanged rooted binding/StoreID, completed original child and lease disposal receipts, exact prior operation and retained full approved basis/record MUST be checked before a distinct nonreused charged review attempt is selected. Current owner MUST independently re-observe complete real physical bytes, complete exact typed replay and immutable full reviewed plan, and revalidate current independent disposition policy. Complete and remaining are separate nonserving terminal review dispositions; counts do not themselves prove coverage. Remaining MUST preserve the exact independently derived first unsubmitted scoped operation's full canonical identity in a charged original lineage buffer, never a hash-only substitute or newly generated request. No ordinary vacancy, serving lease, receipt, publication, new writer, second append or external authority is created. Unknown selected review or final recheck failure remains sticky and holds original claim and unresolved debt; stale binding, foreign attempt, prior operation reuse, duplicate selection and differing exact record MUST refuse. Actual subsequent-stage custody/publication requires distinct approved and qualified owner transition; no automatic activation. Verification requires actual independent linked fixture and strict selected/ordinary tests; source evidence only, no production claim.
+
+### Rev263 actual next private owner admission (selected local fixture)
+
+**REQ-R263-PRIVATE-NEXT-OWNER-01.** Separate default-off `private-staging-next-owner-fixture` extends exact prior plan disposition only via existing Core → Registry dependency. Fresh static reviewed adapter binding MUST have strictly greater generation and distinct runtime owner/lease sequence, while same original StoreID and scope stay continuously held. Original S4/create and first-row disposition, immutable reviewed full plan and exact previously selected first unsubmitted operation record remain unchanged. Exact old PlanRemainingHeld one committed stage and nonempty suffix, exact original typed terminal and full record, genuine current separately reviewed active binding, distinct grant root, separately charged lease and child MUST be checked before one gate changes the existing counted nonserving slot to fresh pending-private owner. Prior lease identities are never reused; ordinary store claim remains unavailable. Actual static owner MUST independently retain and recheck exact physical current read custody, current independent authorization and original full semantic roster, exact new next-only intent; no append or writer capability. Typed actual custody is moved only after exact current permit and observed next identity validation; produced custody and exact new child/lease remain held when any later result is unknown. Stale, foreign, complete, duplicate, changed record or operation, revoked current proof cannot yield new positive qualification. No public receipt, ordinary open, second stage execution, or production authority. Separate future dispatch and subsequent-stage owner recovery/retirement require independently qualified owner interfaces. Tests cover actual linked remaining and hostile controls; source evidence only, not production validation.
+
+### Rev264 exact distinct next private dispatch (selected local fixture)
+
+**REQ-R264-PRIVATE-NEXT-DISPATCH-01.** Separate default-off `private-staging-next-dispatch-fixture` extends exact qualified next-owner selector on existing Core → Registry dependency. Exact fresh selected owner/child/lease, previous retired row and original create identities, immutable retained full S4/plan and exact independently reviewed first unsubmitted operation record MUST match before any selected preparation. Distinct fresh one-use Resource dispatch lineage MUST enter DispatchPrepared before owner preparation; checked current provider-only custody and independent current authorization MUST precede DispatchPending and actual side effect. Actual typed owner MUST verify exact same physical WAL writer/object and original complete current prefix, append only approved next canonical extent, checked independent same-FD barrier and actual distinct readback/typed replay, separate current final authorization. Next transaction must differ from both original create and previous committed row transaction; position previous+1, terminal ordinal previous+positive effect count+2, checked arithmetic and unchanged pair. Known private committed vs independently proven NoSubmission are distinct; neither grants ordinary serving, new dispatch, public receipt or recovered Model ownership. Any selected unknown or current policy/record/physical failure remains sticky and preserves exact fresh counted lease, child and actual owner custody. No retry/new operation or inferred abort; only exact original effect resolution may proceed under a separately approved future lifecycle. Verification uses real linked fixture and strict selected/ordinary tests, no production qualification.

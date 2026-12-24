@@ -1,0 +1,30 @@
+[package]
+name = "samueldb-platform"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+[lib]
+path = "src/lib.rs"
+[features]
+default = []
+plat0-qualified-metadata = []
+g1-v = ["dep:samueldb-error", "samueldb-error/g1-v", "dep:samueldb-resource", "samueldb-resource/g1-v"]
+d1c-id1 = ["dep:samueldb-error", "samueldb-error/d1c-id1", "dep:samueldb-resource", "samueldb-resource/d1c-id1"]
+d1c-process-crash-verify = ["d1c-id1"]
+private-staging-dispatch-fixture = ["d1c-process-crash-verify"]
+private-staging-row-recovery-fixture = ["private-staging-dispatch-fixture"]
+private-staging-plan-disposition-fixture = ["private-staging-row-recovery-fixture"]
+private-staging-next-owner-fixture = ["private-staging-plan-disposition-fixture"]
+private-staging-next-dispatch-fixture = ["private-staging-next-owner-fixture"]
+relocation-authority-fixture = ["d1c-id1"]
+[dependencies]
+samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }
+samueldb-resource = { path = "../samueldb-resource", default-features = false, optional = true }
+[lints]
+workspace = true

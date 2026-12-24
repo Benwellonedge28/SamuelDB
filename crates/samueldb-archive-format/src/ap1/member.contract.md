@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F1A0FA40D8C63887057E"
 title: "Contract: crates/samueldb-archive-format/src/ap1/member.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 16
-package_revision: 197
+revision: 17
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-archive-format/src/ap1/member.rs"
@@ -390,3 +390,10 @@ Controlling design references: [archive-format.md](../../../../docs/implementati
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 — Exact selected inert fixture implementation
+
+**REQ-F1A0FA40D8C63887057E-R235-FIXTURE-01.** Exact original member name and stored byte extent/framing, raw whole stored-byte SHA256 via separate Encoding approved digest wrapper, every update charged, no typed interpretation. Prior broader runtime and protected cryptographic activation remain held.
+
+**TEST-F1A0FA40D8C63887057E-R235-FIXTURE-01 (NotRun in design; verifies REQ-F1A0FA40D8C63887057E-R235-FIXTURE-01).** Execute selected approved fixture positive and exact mismatch/coverage/scope controls, check charged cleanup and no partial result. Actual selected graph and runtime evidence recorded separately.

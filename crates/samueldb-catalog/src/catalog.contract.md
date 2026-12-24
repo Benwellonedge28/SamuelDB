@@ -3,10 +3,10 @@ document_id: "SDB-DOC-F14D73A8CE42DD07DF5F"
 title: "Rust contract: crates/samueldb-catalog/src/catalog.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 172
+revision: 8
+package_revision: 219
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-catalog/src/catalog.rs"
 contract_level: 4
 design_path: "crates/samueldb-catalog/src/catalog.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/catalog.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F14D73A8CE42DD07DF5F-813FFB0E44","REQ-F14D73A8CE42DD07DF5F-6D2BA34116","REQ-F14D73A8CE42DD07DF5F-R149-01","REQ-F14D73A8CE42DD07DF5F-R149-02","REQ-F14D73A8CE42DD07DF5F-R164-01","REQ-F14D73A8CE42DD07DF5F-R168-01","REQ-F14D73A8CE42DD07DF5F-R170-01","REQ-F14D73A8CE42DD07DF5F-R172-01"]
-test_ids: ["TEST-F14D73A8CE42DD07DF5F-A2E94225D0","TEST-F14D73A8CE42DD07DF5F-1559B87472","TEST-F14D73A8CE42DD07DF5F-FCECD3959D","TEST-F14D73A8CE42DD07DF5F-R149-01","TEST-F14D73A8CE42DD07DF5F-R149-02","TEST-F14D73A8CE42DD07DF5F-R164-01","TEST-F14D73A8CE42DD07DF5F-R168-01","TEST-F14D73A8CE42DD07DF5F-R170-01","TEST-F14D73A8CE42DD07DF5F-R172-01"]
+requirement_ids: ["REQ-F14D73A8CE42DD07DF5F-813FFB0E44","REQ-F14D73A8CE42DD07DF5F-6D2BA34116","REQ-F14D73A8CE42DD07DF5F-R149-01","REQ-F14D73A8CE42DD07DF5F-R149-02","REQ-F14D73A8CE42DD07DF5F-R164-01","REQ-F14D73A8CE42DD07DF5F-R168-01","REQ-F14D73A8CE42DD07DF5F-R170-01","REQ-F14D73A8CE42DD07DF5F-R172-01","REQ-F14D73A8CE42DD07DF5F-R218-01","REQ-F14D73A8CE42DD07DF5F-R219-01"]
+test_ids: ["TEST-F14D73A8CE42DD07DF5F-A2E94225D0","TEST-F14D73A8CE42DD07DF5F-1559B87472","TEST-F14D73A8CE42DD07DF5F-FCECD3959D","TEST-F14D73A8CE42DD07DF5F-R149-01","TEST-F14D73A8CE42DD07DF5F-R149-02","TEST-F14D73A8CE42DD07DF5F-R164-01","TEST-F14D73A8CE42DD07DF5F-R168-01","TEST-F14D73A8CE42DD07DF5F-R170-01","TEST-F14D73A8CE42DD07DF5F-R172-01","TEST-F14D73A8CE42DD07DF5F-R218-01","TEST-F14D73A8CE42DD07DF5F-R219-01"]
 referenced_requirement_ids: ["F14","F73","P099"]
 prior_document_sha256: "e57ee38c5b52eecde370129f32252994b754a1edd6437687dc051c43ce8f35cb"
 source_revision: "Rev145"
@@ -24,7 +24,9 @@ coverage_status: "R172 GROUP0 typed Integer grouped design; actual runtime NotRu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "af82d8296a12ac06cee5fbebeadbf68de2f0c2251829866a6c27c563d6260cfc"
-paired_requirement_tests: [{"requirement":"REQ-F14D73A8CE42DD07DF5F-R149-01","test":"TEST-F14D73A8CE42DD07DF5F-R149-01","status":"NotRun"},{"requirement":"REQ-F14D73A8CE42DD07DF5F-R149-02","test":"TEST-F14D73A8CE42DD07DF5F-R149-02","status":"NotRun"},{"requirement":"REQ-F14D73A8CE42DD07DF5F-R164-01","test":"TEST-F14D73A8CE42DD07DF5F-R164-01","status":"NotRun"},{"requirement":"REQ-F14D73A8CE42DD07DF5F-R168-01","test":"TEST-F14D73A8CE42DD07DF5F-R168-01","status":"NotRun"},{"requirement":"REQ-F14D73A8CE42DD07DF5F-R170-01","test":"TEST-F14D73A8CE42DD07DF5F-R170-01","status":"NotRun"},{"requirement":"REQ-F14D73A8CE42DD07DF5F-R172-01","test":"TEST-F14D73A8CE42DD07DF5F-R172-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F14D73A8CE42DD07DF5F-R149-01","test":"TEST-F14D73A8CE42DD07DF5F-R149-01","status":"NotRun"},{"requirement":"REQ-F14D73A8CE42DD07DF5F-R149-02","test":"TEST-F14D73A8CE42DD07DF5F-R149-02","status":"NotRun"},{"requirement":"REQ-F14D73A8CE42DD07DF5F-R164-01","test":"TEST-F14D73A8CE42DD07DF5F-R164-01","status":"NotRun"},{"requirement":"REQ-F14D73A8CE42DD07DF5F-R168-01","test":"TEST-F14D73A8CE42DD07DF5F-R168-01","status":"NotRun"},{"requirement":"REQ-F14D73A8CE42DD07DF5F-R170-01","test":"TEST-F14D73A8CE42DD07DF5F-R170-01","status":"NotRun"},{"requirement":"REQ-F14D73A8CE42DD07DF5F-R172-01","test":"TEST-F14D73A8CE42DD07DF5F-R172-01","status":"NotRun"},{"requirement":"REQ-F14D73A8CE42DD07DF5F-R218-01","test":"TEST-F14D73A8CE42DD07DF5F-R218-01","status":"NotRun"},{"requirement":"REQ-F14D73A8CE42DD07DF5F-R219-01","test":"TEST-F14D73A8CE42DD07DF5F-R219-01","status":"NotRun"}]
+r218_prior_document_sha256: "c343dab25d3bdbda1d6a7b57a83a9176f02af25289da8d9eddd8e37e823ad381"
+r219_prior_document_sha256: "76d49b278a1f171f713d9555453230708ffb7ff4363890c2a00efbf6fe1f139a"
 ---
 
 # Rust contract: crates/samueldb-catalog/src/catalog.rs
@@ -258,3 +260,21 @@ Controlling design references: [aggregation.contract.md](../../samueldb-query/sr
 **TEST-F14D73A8CE42DD07DF5F-R172-01 (NotRun; verifies REQ-F14D73A8CE42DD07DF5F-R172-01).** NotRun: Probe a grouped request with a stale/fabricated descriptor whose display fields agree with the current relation. Refuse before traversal and leave catalog epoch, read pin and source unchanged.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 218 — exact local SQL0-Q0 owner binding
+
+**REQ-F14D73A8CE42DD07DF5F-R218-01.** An explicit stable byte ID must be only an inert exact-reference selector. The original Read permit, captured epoch, exact instance/root and grant owner check precede the complete charged comparison walk. The method issues no IDs, lists no names, and neither authorizes nor publishes an object. It returns at most the one matching owner view to the already registered caller.
+
+**TEST-F14D73A8CE42DD07DF5F-R218-01 (NotRun for full acceptance; scoped executed evidence recorded separately).** Direct exact stable-ID integration tests use mismatched ID/name and authorized ID. Full runtime source/qualification outside SQL0-Q0 remains NotRun.
+
+No new package edges, Core gate, provider activation, runtime release, durable/wire format or general query compatibility is granted by this scoped safe-Rust candidate. Prior clauses and design maturity outside this exact profile remain unchanged.
+
+
+## Revision 219 — static AGG0 owner interface and shared read lifecycle
+
+**REQ-F14D73A8CE42DD07DF5F-R219-01.** The narrow aggregate owner exact-name lookup uses the retained original Read permit, captured epoch and exact root/ledger checks. It charges the complete existing name inventory walk rather than returning on the first matching name. At most one observed descriptor view may be returned to the admitted coordinator. The lookup issues no ObjectID, exposes no list of names, and provides neither policy authority nor source row visibility. Existing SQL exact-ID selection and ordinary native name lookup remain unchanged.
+
+**TEST-F14D73A8CE42DD07DF5F-R219-01 (NotRun for full acceptance; scoped executed evidence recorded separately).** AGG0 original-reader actual protected and missing relation refusal fixtures use the complete exact-name lookup; no claim of generic timing equivalence or broader catalog qualification. Targeted native Transaction clippy selected and ordinary passed; wider runtime acceptance remains NotRun.
+
+This exact native volatile candidate changes no package edges, source formats, Core gate, external service, runtime activation or wider profile maturity. Earlier clauses remain authoritative outside this scoped refinement.

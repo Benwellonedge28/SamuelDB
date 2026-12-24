@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B021F52B0B885C5EC9E4"
 title: "Rust contract: crates/samueldb-encoding/src/canonical.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 13
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/canonical.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B021F52B0B885C5EC9E4-813FFB0E44","REQ-B021F52B0B885C5EC9E4-6D2BA34116","REQ-B021F52B0B885C5EC9E4-R148-01","REQ-B021F52B0B885C5EC9E4-R148-02","REQ-B021F52B0B885C5EC9E4-R158-01","REQ-B021F52B0B885C5EC9E4-R161-01","REQ-B021F52B0B885C5EC9E4-R196-01"]
-test_ids: ["TEST-B021F52B0B885C5EC9E4-A2E94225D0","TEST-B021F52B0B885C5EC9E4-054E306228","TEST-B021F52B0B885C5EC9E4-FCECD3959D","TEST-B021F52B0B885C5EC9E4-R148-01","TEST-B021F52B0B885C5EC9E4-R148-02","TEST-B021F52B0B885C5EC9E4-R158-01","TEST-B021F52B0B885C5EC9E4-R161-01","TEST-B021F52B0B885C5EC9E4-R196-01"]
+requirement_ids: ["REQ-B021F52B0B885C5EC9E4-813FFB0E44","REQ-B021F52B0B885C5EC9E4-6D2BA34116","REQ-B021F52B0B885C5EC9E4-R148-01","REQ-B021F52B0B885C5EC9E4-R148-02","REQ-B021F52B0B885C5EC9E4-R158-01","REQ-B021F52B0B885C5EC9E4-R161-01","REQ-B021F52B0B885C5EC9E4-R196-01","REQ-B021F52B0B885C5EC9E4-R224-01","REQ-B021F52B0B885C5EC9E4-R226-01","REQ-B021F52B0B885C5EC9E4-R227-01","REQ-B021F52B0B885C5EC9E4-R228-01","REQ-B021F52B0B885C5EC9E4-R229-01","REQ-B021F52B0B885C5EC9E4-R230-01","REQ-B021F52B0B885C5EC9E4-R231-01","REQ-B021F52B0B885C5EC9E4-R235-01"]
+test_ids: ["TEST-B021F52B0B885C5EC9E4-A2E94225D0","TEST-B021F52B0B885C5EC9E4-054E306228","TEST-B021F52B0B885C5EC9E4-FCECD3959D","TEST-B021F52B0B885C5EC9E4-R148-01","TEST-B021F52B0B885C5EC9E4-R148-02","TEST-B021F52B0B885C5EC9E4-R158-01","TEST-B021F52B0B885C5EC9E4-R161-01","TEST-B021F52B0B885C5EC9E4-R196-01","TEST-B021F52B0B885C5EC9E4-R224-01","TEST-B021F52B0B885C5EC9E4-R226-01","TEST-B021F52B0B885C5EC9E4-R227-01","TEST-B021F52B0B885C5EC9E4-R228-01","TEST-B021F52B0B885C5EC9E4-R229-01","TEST-B021F52B0B885C5EC9E4-R230-01","TEST-B021F52B0B885C5EC9E4-R231-01","TEST-B021F52B0B885C5EC9E4-R235-01"]
 referenced_requirement_ids: ["F08","F09","F61","F64","P099"]
 prior_document_sha256: "8cf046ae7a1d8504ce7f0b03c8cf1e2a6656aa822418999674049ca624d02a24"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "d745ad338e9af990464e89f383b1e7e36e2d74bbeebbcbd1c42b6ed581bcbc78"
-paired_requirement_tests: [{"requirement":"REQ-B021F52B0B885C5EC9E4-R148-01","test":"TEST-B021F52B0B885C5EC9E4-R148-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R148-02","test":"TEST-B021F52B0B885C5EC9E4-R148-02","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R158-01","test":"TEST-B021F52B0B885C5EC9E4-R158-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R161-01","test":"TEST-B021F52B0B885C5EC9E4-R161-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R196-01","test":"TEST-B021F52B0B885C5EC9E4-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B021F52B0B885C5EC9E4-R148-01","test":"TEST-B021F52B0B885C5EC9E4-R148-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R148-02","test":"TEST-B021F52B0B885C5EC9E4-R148-02","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R158-01","test":"TEST-B021F52B0B885C5EC9E4-R158-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R161-01","test":"TEST-B021F52B0B885C5EC9E4-R161-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R196-01","test":"TEST-B021F52B0B885C5EC9E4-R196-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R224-01","test":"TEST-B021F52B0B885C5EC9E4-R224-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R226-01","test":"TEST-B021F52B0B885C5EC9E4-R226-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R227-01","test":"TEST-B021F52B0B885C5EC9E4-R227-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R228-01","test":"TEST-B021F52B0B885C5EC9E4-R228-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R229-01","test":"TEST-B021F52B0B885C5EC9E4-R229-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R230-01","test":"TEST-B021F52B0B885C5EC9E4-R230-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R231-01","test":"TEST-B021F52B0B885C5EC9E4-R231-01","status":"NotRun"},{"requirement":"REQ-B021F52B0B885C5EC9E4-R235-01","test":"TEST-B021F52B0B885C5EC9E4-R235-01","status":"NotRun"}]
 r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 ---
 
@@ -261,3 +261,65 @@ Controlling design references: [encoding.md](../../../docs/implementation/crates
 **Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev224 — shared durable owner handoff
+
+**REQ-B021F52B0B885C5EC9E4-R224-01.** D1C borrowed structural CV1 envelope verifier reuses the exact canonical unsigned LEB frame grammar. Explicit expected tag, exact complete extent, Text validation delegated to Types and Bytes literal. Numeric/Row/Map body semantics remain independently owner-validated; structural tag9 does not certify a canonical map. Text/Bytes encode single complete charged canonical atom via the same header writer and cancellation, no duplicate WAL codec.
+
+**TEST-B021F52B0B885C5EC9E4-R224-01 (NotRun in design; verifies REQ-B021F52B0B885C5EC9E4-R224-01).** Golden 127/128 frame lengths, text exact UTF8, overlong length, trailing/wrong tag, malformed Text, unsupported encoder tag, cancellation and exact charge settlement. Actual independent local verification in separate register. No production storage qualification.
+
+
+## Rev226 — canonical durable create bytes
+
+**REQ-B021F52B0B885C5EC9E4-R226-01.** Exact selected mode3 creation descriptor and D1C.1 frozen request are encoded from independently validated owner projections. Use full minimal canonical unsigned CV1 Integer for explicitly bounded u64 slots only, distinct zero-length Boolean and Null, and complete nested Sequence extent with no coercion. The selected create shape fixes FieldID 1..n in declaration order as big-endian opaque bytes, requires a nonnullable admitted primary with exact type and unique exact UTF8 names, or a KV admitted key/value pair. Enclosing descriptor is five slots, with logical ObjectID in the separate catalog key; the request encloses its reserved target1 Put, complete encoded proposed ObjectID as nested Bytes key, absent old version, value kind1 and exact descriptor Bytes. The prior epoch successor and StoreID-derived tenant match; complete nested verification precedes request construction, no fabricated digest, reservation or logical root authority. No arbitrary row/map or schema-evolution grammar. All work/length/copy allocations are checked under the original grant with cancellation and release on failure.
+
+**TEST-B021F52B0B885C5EC9E4-R226-01 (NotRun in design; verifies REQ-B021F52B0B885C5EC9E4-R226-01).** Reproduce Doc67 ID1-B and ID1-C bytes and domain digest ID1-D exactly; reject malformed nested field, wrong epoch or scope, target1 as user object, nonminimal unsigned integer, negative/zero-padding, nullable primary, zero/gapped/reordered fields, wrong key code, truncation and cancellation. Verify full original grant settlement. Actual selected local evidence in separate register. No production qualification.
+
+
+## Rev227 — exact borrowed durable descriptor and typed record verification
+
+**REQ-B021F52B0B885C5EC9E4-R227-01.** Selected mode3 descriptor bytes decode to inert immutable borrowed name, resulting epoch and exact selected shape through the same verifier, with private field cursor conserving its position on refusal. Each field is checked for exact ID, type code and nullability; no Catalog adoption or live descriptor. Exact typed key and KV value or complete relation row verification uses the original selected descriptor, existing Types dictionary and shared canonical scalar decoder; primary field complete bytes must match separate key and no missing/surplus fields, null coercion, signed-number normalization, or cross-domain alias. Charge exact work, nested depth of scalar and enclosing row, and explicitly release materialized validation-only values before returning no logical value. Original D1C.1 one-create request decoder requires exact five-slot document and one seven-slot reserved-target mutation only, correct StoreID-derived tenant, requested epoch, proposed ObjectID, absent old version, exact descriptor and no surplus. Digest hashes the original verified full preimage through existing Request domain; no new epoch, receipt, grant, or fresh request reconstruction. Wider row-write request grammar and provider authority remain separately held.
+
+**TEST-B021F52B0B885C5EC9E4-R227-01 (NotRun in design; verifies REQ-B021F52B0B885C5EC9E4-R227-01).** Reproduce Doc67 ID1-C projection and existing digest D; complete original re-encode C, every truncated prefix, extra byte, foreign scope and tamper refusal; valid changed bytes generate different digest. Decode exact primary ordered fields and cursor cancellation; exact arbitrary precision >2^53 key, mismatch, noncanonical Integer, wrong key/field type, null/missing/surplus row, short nesting grant, UTF8 and non-reduced Rational controls. Validate resource return to zero. Actual scoped local evidence in separate register. No production qualification.
+
+
+## Rev228 — exact row-only durable request codec
+
+**REQ-B021F52B0B885C5EC9E4-R228-01.** Implement one nonempty row-only D1C.1 request over exact owner supplied immutable mode3 descriptor projections, with explicit logical StoreID-derived tenant and expected catalog epoch. Each mutation has the exact seven CV1 slots per Doc72: user ObjectID Bytes (reserved target1/zero excluded), minimal Integer Put/Delete kind, Bytes(complete canonical typed key), Boolean old-present and positive Integer old-position or absent Null, Integer value kind, Bytes(complete canonical typed physical value; empty for Delete). Delete requires positive old version; Put permits absent or positive. A supplied coordinate is not visibility/freshness evidence; actual Transaction/MVCC must independently validate. Require exactly one matching descriptor for each used object and its creation epoch no later than the expected cut; Catalog and security separately own binding, authorization and complete inventory. Reuse exact key/row/KV validator; raw ObjectID then complete CV1 key-byte strict order, reject duplicate/reordered or empty/mixed catalog batch; no implicit order/coalescing, no implicit retry or dynamic schema. Preflight full aggregate input key/value bytes, exact checked output and work under original grant, cancellation and exact cleanup. The original checked borrowed decoder returns inert candidate mutations, preserving cursor on failed read; existing Request domain hashes exact original preimage. It does not issue receipts, persist effects, authorize any storage/profile or prove frontier continuity.
+
+**TEST-B021F52B0B885C5EC9E4-R228-01 (NotRun in design; verifies REQ-B021F52B0B885C5EC9E4-R228-01).** Reproduce Doc74 historical V8/V9 request and digest byte-for-byte using equivalent mode3 ID1-B descriptor shape (do not import old mode2 field IDs). Reject truncated/extra/foreign scope, mixed/catalog reserved target, missing/duplicated/wrong epoch descriptor, empty/reordered/duplicate batch, wrong key/value domain, missing/zero Delete coordinate, independently re-encoded duplicate/out-of-order frames. Exact u64 max coordinate, 300-byte key distinction after 200, aggregate input/work/output exhaustion and cancellation; exact resource settlement. Actual scoped local evidence in separate register. No production qualification.
+
+
+## Rev229 — selected typed durable value bridge
+
+**REQ-B021F52B0B885C5EC9E4-R229-01.** Selected D1C typed Value to exact canonical key, KV scalar and complete relation row bridge must use the same existing scalar writer and strict scalar decoder. The caller supplies independently checked immutable descriptor projection and typed field IDs. Check exact same ledger backing, declared domain, non-null key/KV role, explicit nullable fields, exact field creation order and ID count, depth, measured output and exact canonical primary key frame equality. No missing/default/coercion, no numerical conversion or source normalization. Preserve cancellation and checked private key/row disposal on refusal. Decoding original typed data creates privately charged ordered scalar fields under exact admitted grant; check complete row, key equality and type, release each nested value and outer vector on refusal. Moving those values into Model/Catalog/Transaction requires separate current authorization, pin/cut and actor/lifetime custody; codec grants no logical row or result authority. Existing validate-only path shares exact selector/walker and releases decoded values.
+
+**TEST-B021F52B0B885C5EC9E4-R229-01 (NotRun in design; verifies REQ-B021F52B0B885C5EC9E4-R229-01).** Actual typed Doc74 V5/V6 from assigned mode3 ID1-B equivalent field shape, exact wide integer and decimal roundtrip, explicit null, all strict row prefixes, wrong primary/order/ID/type/missing, foreign backing, late short-output after private key and decode partial-row depth refusal with exact settlement. Exact >machine-width signed integer, reduced Rational, UTF8 exact Text, opaque Bytes, Boolean and noncanonical wire refusal. Actual scoped local evidence in separate register. No production qualification.
+
+
+## R230 selected typed receive and retained settlement
+
+Selected multi-row D1C.1 receive and typed projection MUST preserve descriptor creation order even when the primary field is last. Distinct complete canonical key bytes and ObjectID form the physical mutation tuple; the same tuple MUST NOT occur twice even with differing kind or old coordinate. A late row mismatch, truncation, malformed numeric child or cancellation MUST NOT publish a partial typed row or batch; retained nested owners and their outer vector settle independently. This does not grant current descriptor identity, authorization, mutation, or retry authority.
+
+Acceptance: exercise two concurrently retained relation rows having a Decimal preceding a Text primary, re-encode each to exact independent byte fixtures, refuse a Put/Delete duplicate tuple and malformed late batch whose lengths remain correct, and verify the isolated grant equals ledger-held quantities immediately after a late row refusal before releasing the grant. Numeric materialization polls cancellation inside limb receive; exact subsequent scalar and row checks still gate the result.
+
+REQ-B021F52B0B885C5EC9E4-R230-01 / TEST-B021F52B0B885C5EC9E4-R230-01 — runtime observation remains separate from this contract.
+
+
+## R231 selected historical point identity and aggregate admission
+
+Direct D1C point record validation and owning relation row decode MUST check cancellation and the checked sum of actual complete key and row/value input extents before frame/body inspection or any materialization; individual maxima MUST NOT substitute for the single admitted aggregate. The standalone typed key/KV-value decode remains independently scoped; caller Model/Transaction must establish exact authorized descriptor, selected historic record and combined extent when transferring both separately. Refusal settles retained scratch and never asserts point presence or old-cut coverage.
+
+The same canonical key bridge preserves exact Integer, Text and Bytes domain identity and byte re-encoding; neither canonical frame length prefixes nor signed magnitude octets supply semantic order. Types/Numeric own mathematical Integer order and raw-UTF8/Bytes lexicographic order. No new comparator, ordering authority or duplicate codec is created here. Unknown/null key domain, alternate numeric encoding, malformed framing, foreign retained backing or cancellation refuses. No public historical read or scan authority arises from validated packets.
+
+Acceptance: independent canonical keys for −2^64, −1, 0, 1, 2^64 round-trip and preserve Numeric order, which disagrees with wire order. Exact Text and Bytes “aa”/“z” exhibit the inverse frame-prefix order while typed payloads preserve logical order. Verify foreign, null and wrong domain, nonminimal integer, length and trailing frame refusals. A 130-byte Text primary and complete row must refuse one less than aggregate original input before grant consumption and admit the exact extent; one work unit below the measured complete receive must refuse without lingering nested output. Current cut/lineage/policy and complete scan ordering are separately evidenced by their owners.
+
+REQ-B021F52B0B885C5EC9E4-R231-01 / TEST-B021F52B0B885C5EC9E4-R231-01 — runtime observation remains separate from this contract.
+
+
+## R235 actual selected local owner integration
+
+The existing bounded frame parser admits a separate narrow Hello role (tags 03,06,08,09 only and exact expected tags independently supplied) under approved structural selector; no general CV1 graph or semantic normalization. Reuse shortest length and exact enclosing extent with per-octet and full original span proof. A pure prechecked frame length helper is used only after immutable complete aggregate writer sizing proof; no new unchecked raw-buffer constructor. Existing generic scalar/row/D1C code remains separately cfg-excluded and prior fixtures retain behavior.
+
+REQ-B021F52B0B885C5EC9E4-R235-01 / TEST-B021F52B0B885C5EC9E4-R235-01 — runtime observation remains separate from this contract.

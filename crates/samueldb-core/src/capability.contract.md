@@ -3,8 +3,8 @@ document_id: "SDB-DOC-CB0189D547719E11BA3F"
 title: "Rust contract: crates/samueldb-core/src/capability.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 189
+revision: 10
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-core/src/capability.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-CB0189D547719E11BA3F-813FFB0E44","REQ-CB0189D547719E11BA3F-6D2BA34116","REQ-CB0189D547719E11BA3F-R149-01","REQ-CB0189D547719E11BA3F-R149-02","REQ-CB0189D547719E11BA3F-R161-01","REQ-CB0189D547719E11BA3F-R164-01","REQ-CB0189D547719E11BA3F-R189-01"]
-test_ids: ["TEST-CB0189D547719E11BA3F-A2E94225D0","TEST-CB0189D547719E11BA3F-9FC8F8A341","TEST-CB0189D547719E11BA3F-FCECD3959D","TEST-CB0189D547719E11BA3F-R149-01","TEST-CB0189D547719E11BA3F-R149-02","TEST-CB0189D547719E11BA3F-R161-01","TEST-CB0189D547719E11BA3F-R164-01","TEST-CB0189D547719E11BA3F-R189-01"]
+requirement_ids: ["REQ-CB0189D547719E11BA3F-813FFB0E44","REQ-CB0189D547719E11BA3F-6D2BA34116","REQ-CB0189D547719E11BA3F-R149-01","REQ-CB0189D547719E11BA3F-R149-02","REQ-CB0189D547719E11BA3F-R161-01","REQ-CB0189D547719E11BA3F-R164-01","REQ-CB0189D547719E11BA3F-R189-01","REQ-CB0189D547719E11BA3F-R216-01","REQ-CB0189D547719E11BA3F-R219-01","REQ-CB0189D547719E11BA3F-R220-GROUP-01","REQ-CB0189D547719E11BA3F-R220-ORDER-01","REQ-CB0189D547719E11BA3F-R221-JOIN-01","REQ-CB0189D547719E11BA3F-R221-K1-01","REQ-CB0189D547719E11BA3F-R223-01"]
+test_ids: ["TEST-CB0189D547719E11BA3F-A2E94225D0","TEST-CB0189D547719E11BA3F-9FC8F8A341","TEST-CB0189D547719E11BA3F-FCECD3959D","TEST-CB0189D547719E11BA3F-R149-01","TEST-CB0189D547719E11BA3F-R149-02","TEST-CB0189D547719E11BA3F-R161-01","TEST-CB0189D547719E11BA3F-R164-01","TEST-CB0189D547719E11BA3F-R189-01","TEST-CB0189D547719E11BA3F-R216-01","TEST-CB0189D547719E11BA3F-R219-01","TEST-CB0189D547719E11BA3F-R220-GROUP-01","TEST-CB0189D547719E11BA3F-R220-ORDER-01","TEST-CB0189D547719E11BA3F-R221-JOIN-01","TEST-CB0189D547719E11BA3F-R221-K1-01","TEST-CB0189D547719E11BA3F-R223-01"]
 referenced_requirement_ids: ["F01","F04","F20","P099"]
-prior_document_sha256: "8ce3c27279592a7d2e263de282460fe5e1d91919970e7919645df6d0e0234b01"
+prior_document_sha256: "25067cb7af32e5500fae676b7d4d9827668b1e937f9c1c3e229f23bab54b5260"
 source_revision: "Rev145"
-coverage_status: "Q0-ORDER1 proposal; baseline unchanged"
+coverage_status: "R216 owner-approved Q0 static qualification; selected owner tests Pass; whole-runtime/host qualification separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "22a0b7fb22b05ae4de0f64f27ff1a2353778b5f6d2b174f809f1fe0831325938"
-paired_requirement_tests: [{"requirement":"REQ-CB0189D547719E11BA3F-R149-01","test":"TEST-CB0189D547719E11BA3F-R149-01","status":"NotRun"},{"requirement":"REQ-CB0189D547719E11BA3F-R149-02","test":"TEST-CB0189D547719E11BA3F-R149-02","status":"NotRun"},{"requirement":"REQ-CB0189D547719E11BA3F-R161-01","test":"TEST-CB0189D547719E11BA3F-R161-01","status":"NotRun"},{"requirement":"REQ-CB0189D547719E11BA3F-R164-01","test":"TEST-CB0189D547719E11BA3F-R164-01","status":"NotRun"},{"requirement":"REQ-CB0189D547719E11BA3F-R189-01","test":"TEST-CB0189D547719E11BA3F-R189-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-CB0189D547719E11BA3F-R149-01","test":"TEST-CB0189D547719E11BA3F-R149-01","status":"NotRun"},{"requirement":"REQ-CB0189D547719E11BA3F-R149-02","test":"TEST-CB0189D547719E11BA3F-R149-02","status":"NotRun"},{"requirement":"REQ-CB0189D547719E11BA3F-R161-01","test":"TEST-CB0189D547719E11BA3F-R161-01","status":"NotRun"},{"requirement":"REQ-CB0189D547719E11BA3F-R164-01","test":"TEST-CB0189D547719E11BA3F-R164-01","status":"NotRun"},{"requirement":"REQ-CB0189D547719E11BA3F-R189-01","test":"TEST-CB0189D547719E11BA3F-R189-01","status":"NotRun"},{"requirement":"REQ-CB0189D547719E11BA3F-R216-01","test":"TEST-CB0189D547719E11BA3F-R216-01","status":"Pass"},{"requirement":"REQ-CB0189D547719E11BA3F-R219-01","test":"TEST-CB0189D547719E11BA3F-R219-01","status":"Pass"},{"requirement":"REQ-CB0189D547719E11BA3F-R220-GROUP-01","test":"TEST-CB0189D547719E11BA3F-R220-GROUP-01","status":"Pass"},{"requirement":"REQ-CB0189D547719E11BA3F-R220-ORDER-01","test":"TEST-CB0189D547719E11BA3F-R220-ORDER-01","status":"Pass"},{"requirement":"REQ-CB0189D547719E11BA3F-R221-JOIN-01","test":"TEST-CB0189D547719E11BA3F-R221-JOIN-01","status":"Pass"},{"requirement":"REQ-CB0189D547719E11BA3F-R221-K1-01","test":"TEST-CB0189D547719E11BA3F-R221-K1-01","status":"Pass"},{"requirement":"REQ-CB0189D547719E11BA3F-R223-01","test":"TEST-CB0189D547719E11BA3F-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-core/src/capability.rs
@@ -243,3 +243,71 @@ Controlling design references: [361-r053-query-implementation-handoff.md](../../
 **REQ-CB0189D547719E11BA3F-R189-01.** Core capability MUST keep requested ordered profile distinct from qualified runtime selection.
 
 **TEST-CB0189D547719E11BA3F-R189-01 (NotRun; verifies REQ-CB0189D547719E11BA3F-R189-01).** O-37: proposed metadata advertises ordering but measured backing eligibility absent; no admitted ordered attempt.
+
+## Revision 216 — TypedQuery selected capability without baseline widening
+
+Samuel approved the Rev215 static Q0 binding direction. This amendment records the selected native owner implementation and narrow evidence; all unqualified broader runtime/hosting/cryptographic claims and older NotRun evidence remain distinct.
+
+**REQ-CB0189D547719E11BA3F-R216-01.** Core MUST project TypedQuery only when q0-read-extension is explicitly compiled, the actual Registry view comes from a separately reviewed Q0-specialized binding, and the exact capability is present in required or optional requested lists. A missing selector or baseline binding MUST refuse required TypedQuery as Unsupported and leave optional absent. A Q0-specialized descriptor claim cannot directly construct EffectiveCapabilities or mint a Registry view. The inert projection MUST not establish live permission: original same-root/current view acquisition, adopted exact lease, child and final Q0 release gate are independent obligations. OrderedQuery, SQL, SDL, durable, network, protected and other unsupported modes do not become available. Ordinary capability support/optional order and checked original list work remain unchanged. No additional Core-to-Registry graph edge or fixed request-count ceiling.
+
+**TEST-CB0189D547719E11BA3F-R216-01.** Actual Core capability tests required_refusal_and_optional_absence_preserve_original_order and q0_requires_specialized_review_and_explicit_selection each passed in isolated composition of the exact restored Rev215 baseline plus six owner changes with g1-v only and with q0-read-extension. Baseline required query refused both; reviewed specialized binding required query passed only with selected extension, optional result respected feature/request, no-query request remains absent, SQL/OrderedQuery absent, stale view cannot acquire after retirement. Default-off selected zero modules/tests and passed; final real query gate/host not inferred from these tests.
+
+Prior document SHA-256 before this amendment: `4ac90f5f5a27951421cb31405f175835e60c25af3cb5fb88623236c165d7eb81`.
+
+
+## Revision 219 — TypedQuery recognizes exact disjoint reviewed specializations
+
+Owner-approved narrow native AGG0 integration, not hosted or production qualification. Existing design text and historical NotRun scopes retained.
+
+**REQ-CB0189D547719E11BA3F-R219-01.** Core MUST preserve ordinary TypedQuery gating: explicit q0-read-extension, actual Registry view from Q0Reference or Q0AggregateReference separately reviewed binding, and explicit capability request. The inert is_q0_projection_reference and is_q0_aggregate_reference predicates report only disjoint exact descriptor class, never permission or runtime enablement. A class match is independently rechecked on original adapter binding before registering any query. Ordinary G1-V with no extension and any missing required/optional TypedQuery still refuses/omits it respectively. Optional SQL, SDL, OrderedQuery and unrelated capabilities remain unsupported. No new capability or graph edge.
+
+**TEST-CB0189D547719E11BA3F-R219-01 (Pass for the named local controls only; verifies REQ-CB0189D547719E11BA3F-R219-01).** Actual aggregate_reference_is_selected_only_by_exact_review_and_explicit_typed_query passed in both ordinary g1-v and q0-read-extension: genuine registered aggregate descriptor class is distinct, no explicit request omits TypedQuery, required/optional selected only under original extension, other capability classes absent. Existing projection negotiation tests also pass.
+
+Prior document SHA-256 before this amendment: `666e97d73577c4f3810c588df439f7d73671250ad76c5e5663aaf5ce38b09e1c`.
+
+
+## Revision 220 — Existing TypedQuery selection recognizes separately reviewed GROUP0
+
+Owner-approved narrow native GROUP0 static qualification only. Original contract body and historical readiness/NotRun scopes retained.
+
+**REQ-CB0189D547719E11BA3F-R220-GROUP-01.** Core MUST project TypedQuery only when q0-read-extension is selected, existing actual Registry view comes from separately reviewed binding of the declared class, and exact TypedQuery capability was requested. is_q0_grouped_reference reports solely disjoint inert descriptor class, not permission, adapter availability, or request authorization. No automatic class activation from existing projection or global aggregate review; original adopted lease and concrete binding class match independently before registration. No additional public capability. SQL, SDL, OrderedQuery and other broader capabilities remain unsupported; the grouped/ordered named typed subsets do not widen them.
+
+**TEST-CB0189D547719E11BA3F-R220-GROUP-01 (Pass for named local controls only; verifies REQ-CB0189D547719E11BA3F-R220-GROUP-01).** Actual grouped_reference_is_selected_only_by_exact_review_and_explicit_typed_query passed ordinary and selected feature cells: class flag disjoint, required TypedQuery unsupported and optional absent without compiled extension, both explicitly requested forms selected only under original extension, no-query request, SQL/SDL/OrderedQuery absent.
+
+
+## Revision 220 — Existing TypedQuery selection recognizes separately reviewed Q0-ORDER1
+
+Owner-approved narrow native Q0-ORDER1 static qualification only. Original contract body and historical readiness/NotRun scopes retained.
+
+**REQ-CB0189D547719E11BA3F-R220-ORDER-01.** Core MUST project TypedQuery only when q0-read-extension is selected, existing actual Registry view comes from separately reviewed binding of the declared class, and exact TypedQuery capability was requested. is_q0_ordered_reference reports solely disjoint inert descriptor class, not permission, adapter availability, or request authorization. No automatic class activation from existing projection or global aggregate review; original adopted lease and concrete binding class match independently before registration. No additional public capability. SQL, SDL, OrderedQuery and other broader capabilities remain unsupported; the grouped/ordered named typed subsets do not widen them.
+
+**TEST-CB0189D547719E11BA3F-R220-ORDER-01 (Pass for named local controls only; verifies REQ-CB0189D547719E11BA3F-R220-ORDER-01).** Actual ordered_reference_is_selected_only_by_exact_review_and_explicit_typed_query passed ordinary and selected feature cells: class flag disjoint, required TypedQuery unsupported and optional absent without compiled extension, both explicitly requested forms selected only under original extension, no-query request, SQL/SDL/OrderedQuery absent.
+
+Prior document SHA-256 before both amendments: `d8e97c16ab1fa2319d32216efcbcc7b46ffe2cac84c6abd0a77a6a37cf8c0306`.
+
+
+## Revision 221 — Exact existing TypedQuery selection for SQL-J1 only
+
+Owner-approved narrow local native scope. Existing contract body and historical NotRun/runtime status retained.
+
+**REQ-CB0189D547719E11BA3F-R221-JOIN-01.** Core MUST project TypedQuery only from the original live registered specialized view, explicit existing capability request and compiled owning extension (q0-read-extension). is_q0_join_reference reports exact inert descriptor kind, never permission or a successful owner invocation. No new public capability or broader SQL/SDL/OrderedQuery support; ordinary G1-V and prior Q0 class/selection unchanged. Point cannot activate with Q0 extension alone. Exact adopted lease and concrete binding class checks remain mandatory.
+
+**TEST-CB0189D547719E11BA3F-R221-JOIN-01 (Pass for named local owner controls only; verifies REQ-CB0189D547719E11BA3F-R221-JOIN-01).** Actual join_reference_is_selected_only_by_exact_review_and_explicit_typed_query passed ordinary g1-v, q0-read-extension, and k1-read-extension builds; no-query absent, qualified required/optional only under exact owning extension, unrelated capability absence and distinct class metadata.
+
+
+## Revision 221 — Exact existing TypedQuery selection for SDL-K1 only
+
+Owner-approved narrow local native scope. Existing contract body and historical NotRun/runtime status retained.
+
+**REQ-CB0189D547719E11BA3F-R221-K1-01.** Core MUST project TypedQuery only from the original live registered specialized view, explicit existing capability request and compiled owning extension (k1-read-extension). is_k1_point_reference reports exact inert descriptor kind, never permission or a successful owner invocation. No new public capability or broader SQL/SDL/OrderedQuery support; ordinary G1-V and prior Q0 class/selection unchanged. Point cannot activate with Q0 extension alone. Exact adopted lease and concrete binding class checks remain mandatory.
+
+**TEST-CB0189D547719E11BA3F-R221-K1-01 (Pass for named local owner controls only; verifies REQ-CB0189D547719E11BA3F-R221-K1-01).** Actual point_reference_is_selected_only_by_exact_review_and_explicit_typed_query passed ordinary g1-v, q0-read-extension, and k1-read-extension builds; no-query absent, qualified required/optional only under exact owning extension, unrelated capability absence and distinct class metadata.
+
+Prior document SHA-256 before this amendment: `bf9ce2d0e416660da0bf9372b8834904321772a93d815501bc64ff08d8711b7d`.
+
+
+## Rev223 — selected D1C-ID1 Core owner seam
+
+**REQ-CB0189D547719E11BA3F-R223-01.** DurableCapabilities separates inert declared DurableVersion from effective current qualification. Only original admitted database/attempt with live Core and registry state produces qualified observation; current owner separately checks actual physical fence and authorization, not guaranteed by this inert capability report.
+
+**TEST-CB0189D547719E11BA3F-R223-01 (verifies REQ-CB0189D547719E11BA3F-R223-01).** Mode2/owner qualification refusal, live observation, unavailable after unresolved owner fence; no fallback. Exact local execution evidence separate; full provider, release and production qualification remain NotRun.

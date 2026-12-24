@@ -3,8 +3,8 @@ document_id: "SDB-DOC-FD5AE0EE334129353763"
 title: "Build contract: crates/samueldb-backup/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 9
+package_revision: 243
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-backup/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/backup.md"
 parent_basis: "owner crate"
 dependencies: ["storage-api","checkpoint","wal","recovery","security","core","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-FD5AE0EE334129353763-074848E0F6","REQ-FD5AE0EE334129353763-2649C12C29","REQ-FD5AE0EE334129353763-39988937F7","REQ-FD5AE0EE334129353763-BBFC16FDE3","REQ-FD5AE0EE334129353763-8BDBFFB283","REQ-FD5AE0EE334129353763-5831A23246","REQ-FD5AE0EE334129353763-FA19F47C71","REQ-FD5AE0EE334129353763-R154-01","REQ-FD5AE0EE334129353763-R154-02","REQ-FD5AE0EE334129353763-R162-01","REQ-FD5AE0EE334129353763-R196-01","REQ-FD5AE0EE334129353763-R197-01"]
-test_ids: ["TEST-FD5AE0EE334129353763-9A8163E88B","TEST-FD5AE0EE334129353763-R154-01","TEST-FD5AE0EE334129353763-R154-02","TEST-FD5AE0EE334129353763-R162-01","TEST-FD5AE0EE334129353763-R196-01","TEST-FD5AE0EE334129353763-R197-01"]
+requirement_ids: ["REQ-FD5AE0EE334129353763-074848E0F6","REQ-FD5AE0EE334129353763-2649C12C29","REQ-FD5AE0EE334129353763-39988937F7","REQ-FD5AE0EE334129353763-BBFC16FDE3","REQ-FD5AE0EE334129353763-8BDBFFB283","REQ-FD5AE0EE334129353763-5831A23246","REQ-FD5AE0EE334129353763-FA19F47C71","REQ-FD5AE0EE334129353763-R154-01","REQ-FD5AE0EE334129353763-R154-02","REQ-FD5AE0EE334129353763-R162-01","REQ-FD5AE0EE334129353763-R196-01","REQ-FD5AE0EE334129353763-R197-01","REQ-FD5AE0EE334129353763-R242-01","REQ-FD5AE0EE334129353763-R243-HISTORY-01"]
+test_ids: ["TEST-FD5AE0EE334129353763-9A8163E88B","TEST-FD5AE0EE334129353763-R154-01","TEST-FD5AE0EE334129353763-R154-02","TEST-FD5AE0EE334129353763-R162-01","TEST-FD5AE0EE334129353763-R196-01","TEST-FD5AE0EE334129353763-R197-01","TEST-FD5AE0EE334129353763-R242-01","TEST-FD5AE0EE334129353763-R243-HISTORY-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "fc4aab9a4717eaac44afebce2c63fb63108f06badcdc9527ad61954f097ac853"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "99edf1709bec61c00c0fae3bdb429443b4396b88d223909d1cf928eb80f333d3"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-FD5AE0EE334129353763-074848E0F6","REQ-FD5AE0EE334129353763-2649C12C29"],"requirements":["REQ-FD5AE0EE334129353763-39988937F7","REQ-FD5AE0EE334129353763-BBFC16FDE3"],"dependency":["REQ-FD5AE0EE334129353763-074848E0F6","REQ-FD5AE0EE334129353763-2649C12C29"],"failure":["REQ-FD5AE0EE334129353763-5831A23246","REQ-FD5AE0EE334129353763-FA19F47C71"],"verification":["TEST-FD5AE0EE334129353763-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-FD5AE0EE334129353763-R154-01","test":"TEST-FD5AE0EE334129353763-R154-01","status":"NotRun"},{"requirement":"REQ-FD5AE0EE334129353763-R154-02","test":"TEST-FD5AE0EE334129353763-R154-02","status":"NotRun"},{"requirement":"REQ-FD5AE0EE334129353763-R162-01","test":"TEST-FD5AE0EE334129353763-R162-01","status":"NotRun"},{"requirement":"REQ-FD5AE0EE334129353763-R196-01","test":"TEST-FD5AE0EE334129353763-R196-01","status":"NotRun"},{"requirement":"REQ-FD5AE0EE334129353763-R197-01","test":"TEST-FD5AE0EE334129353763-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-FD5AE0EE334129353763-R154-01","test":"TEST-FD5AE0EE334129353763-R154-01","status":"NotRun"},{"requirement":"REQ-FD5AE0EE334129353763-R154-02","test":"TEST-FD5AE0EE334129353763-R154-02","status":"NotRun"},{"requirement":"REQ-FD5AE0EE334129353763-R162-01","test":"TEST-FD5AE0EE334129353763-R162-01","status":"NotRun"},{"requirement":"REQ-FD5AE0EE334129353763-R196-01","test":"TEST-FD5AE0EE334129353763-R196-01","status":"NotRun"},{"requirement":"REQ-FD5AE0EE334129353763-R197-01","test":"TEST-FD5AE0EE334129353763-R197-01","status":"NotRun"},{"requirement":"REQ-FD5AE0EE334129353763-R242-01","test":"TEST-FD5AE0EE334129353763-R242-01","status":"NotRun"},{"requirement":"REQ-FD5AE0EE334129353763-R243-HISTORY-01","test":"TEST-FD5AE0EE334129353763-R243-HISTORY-01","status":"NotRun"}]
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure admitted cut-plan fixture requires exact scope approval; real distributed coordinator, authenticated protected key custody, cold restore, archive layout and actual recoverability held."}
 r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"Owner approval exact verification-only attachment to approved BKP-CUT-V1. Actual protected restore, physical replica repair, media extraction, cryptographic digest/tag/key custody and real reader adoption remain unqualified. Rust NotRun."}
 ---
@@ -233,3 +233,46 @@ Controlling design references: [backup.md](../../docs/implementation/crates/back
 **Remaining gate:** Owner approval exact verification-only attachment to approved BKP-CUT-V1. Actual protected restore, physical replica repair, media extraction, cryptographic digest/tag/key custody and real reader adoption remain unqualified. Rust NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 — Exact default-off package declaration
+
+**REQ-FD5AE0EE334129353763-R235-MANIFEST-01.** Local default-off package manifest binds only the previously selected exact fixture profiles bkp-cut-v1 and declared normal dependency edges error, resource; g1-v selectors only and dependency defaults disabled. Root workspace membership and lock are separately reconciled, not release or live capability authority. No build/dev/native/external edge or extra Cargo target. Preserve private selected test children only.
+
+**TEST-FD5AE0EE334129353763-R235-MANIFEST-01 (NotRun in design; verifies REQ-FD5AE0EE334129353763-R235-MANIFEST-01).** Verify actual member metadata, separate selected graphs, resource and error feature closure, default-off build, strict Clippy and scoped tests; rejection of forbidden union where applicable. Actual measured evidence archived separately.
+
+
+## Revision 238 — Detached B1/H1 exact reference fixture
+
+Rev238 exact explicit default-off archive-id1 over d1c-id1, using already registered StorageApi/archive-id1 and WAL/archive-id1 forwarding, Checkpoint, Recovery, Security, Core, Resource and Error d1c-id1 normal edges only. No provider/direct Encoding/Native/Platform or dev/build edges, no unrelated feature union; original BKP-CUT-V1 preserved. Real local selected graph and tests separately recorded. No host deployment, encryption or publication authority.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.
+
+## Rev241 — archive typed genesis fixture selector
+
+The default-off `archive-typed-fixture` selector forwards only existing `archive-id1` and the existing approved Recovery owner edge's `archive-typed-fixture` selector. No added dependency, default feature, direct Encoding/native/provider edge or publishing authority. Independent BKP-CUT-V1 remains mutually exclusive with D1C. The exact fixture selector shall be built and tested independently under the locked graph. This selector does not qualify live backup source enrollment, physical destination restore, retention, temporal authorization, receipt, or protected/encrypted media.
+
+
+## Revision 242 — Concrete selected historical point fixture adapter
+
+**REQ-FD5AE0EE334129353763-R242-01.** A separately selected default-off archive-history-point-fixture marker forwards archive-typed-fixture and the existing StorageAPI history-point-fixture feature only. No new direct dependency, source path, package, durable activation or cross-crate authority interface. Ordinary archive and default-off remain distinct. The existing Backup→StorageAPI edge carries neutral detached facts; never add a Query→Backup/Recovery edge.
+
+**TEST-FD5AE0EE334129353763-R242-01 (NotRun in design; verifies REQ-FD5AE0EE334129353763-R242-01).** Run selected archive-history-point-fixture and previous archive-typed-fixture/archive-id1/bkp-cut-v1 independently, strict Clippy and default-off, graph verifies only explicit marker forwarding on old edge. Mixed G1-V/durable profiles refuse.
+
+Actual scoped fixture evidence is recorded separately. No historical publication or production qualification.
+
+
+## Revision 243 — Concrete fixture source lease feature
+
+**REQ-FD5AE0EE334129353763-R243-HISTORY-01.** Default-off archive-history-source-fixture forwards only already selected Backup→Core historical-release fixture and Backup→Security historical-point-policy fixture on existing direct edges, plus archive-history-point-fixture. No runtime activation, new dependency, source path, production lease, role or ordinary profile union.
+
+**TEST-FD5AE0EE334129353763-R243-HISTORY-01 (NotRun as full design evidence; verifies REQ-FD5AE0EE334129353763-R243-HISTORY-01).** Selected archive-history-source-fixture actual owner-host integration, strict Clippy, separate prior archive fixture and default-off checks. No new edges or root lock changes in this overlay.
+
+Actual selected diagnostic evidence is separate; production source, policy and release qualification remain held.
+
+## Rev262 — Selected whole-plan disposition comparison
+
+Default-off `private-staging-plan-disposition-fixture` selects existing `archive-typed-fixture` only. No new direct dependency, no new security, dispatch, transaction, native or ordinary execution authority edge; old archive typed profiles do not expose the new full-roster observation APIs. Actual current scoped authority remains independently required of static host. No default activation.

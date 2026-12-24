@@ -3,8 +3,8 @@ document_id: "SDB-DOC-085C3F70C6928651452C"
 title: "Build contract: crates/samueldb-platform/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 9
+package_revision: 252
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-platform/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/platform.md"
 parent_basis: "owner crate"
 dependencies: ["error","resource"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-085C3F70C6928651452C-074848E0F6","REQ-085C3F70C6928651452C-2649C12C29","REQ-085C3F70C6928651452C-39988937F7","REQ-085C3F70C6928651452C-BBFC16FDE3","REQ-085C3F70C6928651452C-8BDBFFB283","REQ-085C3F70C6928651452C-5831A23246","REQ-085C3F70C6928651452C-FA19F47C71","REQ-085C3F70C6928651452C-R153-01","REQ-085C3F70C6928651452C-R153-02","REQ-085C3F70C6928651452C-R160-01","REQ-085C3F70C6928651452C-R196-01"]
-test_ids: ["TEST-085C3F70C6928651452C-9A8163E88B","TEST-085C3F70C6928651452C-R153-01","TEST-085C3F70C6928651452C-R153-02","TEST-085C3F70C6928651452C-R160-01","TEST-085C3F70C6928651452C-R196-01"]
+requirement_ids: ["REQ-085C3F70C6928651452C-074848E0F6","REQ-085C3F70C6928651452C-2649C12C29","REQ-085C3F70C6928651452C-39988937F7","REQ-085C3F70C6928651452C-BBFC16FDE3","REQ-085C3F70C6928651452C-8BDBFFB283","REQ-085C3F70C6928651452C-5831A23246","REQ-085C3F70C6928651452C-FA19F47C71","REQ-085C3F70C6928651452C-R153-01","REQ-085C3F70C6928651452C-R153-02","REQ-085C3F70C6928651452C-R160-01","REQ-085C3F70C6928651452C-R196-01","REQ-085C3F70C6928651452C-R223-01","REQ-085C3F70C6928651452C-R252-AUTHORITY-JOURNAL-01"]
+test_ids: ["TEST-085C3F70C6928651452C-9A8163E88B","TEST-085C3F70C6928651452C-R153-01","TEST-085C3F70C6928651452C-R153-02","TEST-085C3F70C6928651452C-R160-01","TEST-085C3F70C6928651452C-R196-01","TEST-085C3F70C6928651452C-R223-01","TEST-085C3F70C6928651452C-R252-AUTHORITY-JOURNAL-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "c0c5bda00638903eed7fe773eb44c3594847728d7e3628eb5cfe01ab8aca12f5"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "7b38808bb5cee7a8199406e4e07630eb85ffea840a12a5bdbaaca396fa21440e"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-085C3F70C6928651452C-074848E0F6","REQ-085C3F70C6928651452C-2649C12C29"],"requirements":["REQ-085C3F70C6928651452C-39988937F7","REQ-085C3F70C6928651452C-BBFC16FDE3"],"dependency":["REQ-085C3F70C6928651452C-074848E0F6","REQ-085C3F70C6928651452C-2649C12C29"],"failure":["REQ-085C3F70C6928651452C-5831A23246","REQ-085C3F70C6928651452C-FA19F47C71"],"verification":["TEST-085C3F70C6928651452C-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-085C3F70C6928651452C-R153-01","test":"TEST-085C3F70C6928651452C-R153-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R153-02","test":"TEST-085C3F70C6928651452C-R153-02","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R160-01","test":"TEST-085C3F70C6928651452C-R160-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R196-01","test":"TEST-085C3F70C6928651452C-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-085C3F70C6928651452C-R153-01","test":"TEST-085C3F70C6928651452C-R153-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R153-02","test":"TEST-085C3F70C6928651452C-R153-02","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R160-01","test":"TEST-085C3F70C6928651452C-R160-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R196-01","test":"TEST-085C3F70C6928651452C-R196-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R223-01","test":"TEST-085C3F70C6928651452C-R223-01","status":"NotRun"},{"requirement":"REQ-085C3F70C6928651452C-R252-AUTHORITY-JOURNAL-01","test":"TEST-085C3F70C6928651452C-R252-AUTHORITY-JOURNAL-01","status":"NotRun"}]
 r196_review: {"disposition":"PLAT0-QUALIFIED-METADATA scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
@@ -225,3 +225,61 @@ Controlling design references: [platform.md](../../docs/implementation/crates/pl
 **Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 223 — Native closed fixture mechanics prerequisite
+
+**REQ-085C3F70C6928651452C-R223-01.** Independently selected default-off d1c-id1 forwards only existing Error and Resource d1c-id1 features; no G1-V union, package, dev, build, syscall dependency or runtime target added. Native x86_64 Linux GNU target is required; existing G1-V bytes and dependency selection retained.
+
+**TEST-085C3F70C6928651452C-R223-01 (verifies REQ-085C3F70C6928651452C-R223-01).** Locked offline native selected graph, strict Clippy, default-off and G1-V control; mixed features refuse. The actual scoped observations are recorded in the separate verification register; production durability, hosted CI and D1C activation remain NotRun.
+
+
+## Revision 235 — Local workspace integration
+
+The previously tested exact plat0-qualified-metadata owner cell now has an explicit, default-off manifest selector and private module selection in the local workspace candidate. It provides inert exact path/parity/credit facts only; incompatible D1C/G1-V unions refuse (schema-draft1 explicitly inherits the approved G1-V base). Existing runtime/default scope and dependency edges unchanged; no public capability, runtime/provider activation, new dependency or production qualification. Exact graph and tests recorded in the separate verification register.
+
+
+## Revision 239 — Selected existing real partial-write fixture
+
+The default-off d1c-process-crash-verify selector inherits only the exact already selected d1c-id1 Platform graph. It introduces no dependency declaration, external package, new source path or ordinary runtime capability. The existing filesystem role alone exposes the narrowly gated partial submission control.
+
+**REQ-085C3F70C6928651452C-R239-01.** Preserve the stated isolated original process verification boundaries and refuse unqualified runtime or receipt promotion.
+
+**TEST-085C3F70C6928651452C-R239-01 (NotRun in contract; actual local verification recorded separately).** Select ordinary d1c-id1 with no interruption entry, then the exact process verification adjunct and compare source/dependency units; verify mixed G1-V/D1C remains refused.
+
+
+## Revision 252 — selected local independent authority journal mechanics
+
+**REQ-085C3F70C6928651452C-R252-AUTHORITY-JOURNAL-01.** Add explicit default-off relocation-authority-fixture = ["d1c-id1"] selecting local private actual journal mechanics, no dependency, workspace/lock or existing profile behavior change. Tests under the intersection with d1c-process-crash-verify allow private isolated serial child interruptions only. Native may forward through existing first-party dependency in selected fixture; no ordinary activation.
+
+**TEST-085C3F70C6928651452C-R252-AUTHORITY-JOURNAL-01 (NotRun in contract; local actual evidence separately).** Explicit selected default-off ordinary profile boundaries, distinct actual endpoint/third-root identities, full predecessor/generation comparison, actual competing lock, stale/wrong equal generation, torn/pending/foreign and same-byte original/predecessor replacement, removed latest/root/endpoint refusal. Trusted-parent exact retained original journal process controller performs independent actual contender and child interruptions with partial pending, complete synced pending, dual names, synced no-pending before observation, and lost reply after current exact record verified; parent resolves exact complete original next and refuses stale/wrong predecessor, incomplete earlier states. Controller and private child ignored ordinary enumeration, controller explicitly serial. No production authority or power-loss claim.
+
+## Revision 260 — separate default-off private staging dispatch fixture
+
+**REQ-085C3F70C6928651452C-R260-PRIVATE-APPEND-01.** Add explicit private-staging-dispatch-fixture = ["d1c-process-crash-verify"] selecting only approved local exact provider-only original-WAL adoption and one physical suffix scope; no new dependency or Cargo.lock change. Previous d1c-process-crash-verify selector retains independent read-only inspection/custody and must not expose new actual writable APIs. Native forwards via its existing first-party selected Platform edge only; ordinary G1-V, D1C, defaults and production activation remain unchanged.
+
+**TEST-085C3F70C6928651452C-R260-PRIVATE-APPEND-01 (NotRun in contract; actual verification separately).** Existing six selected profiles and separate new private fixture test/strict Clippy, intersection with relocation authority only explicitly selected, actual four private process interruption boundaries and no ordinary writer conversion.
+
+## Revision 261 — separate selected physical row recovery witness
+
+**REQ-085C3F70C6928651452C-R261-POSTAPPEND-WITNESS-01.** Explicit default-off private-staging-row-recovery-fixture = ["private-staging-dispatch-fixture"] gates independent actual confirmed postappend physical witness/retirement and fresh exclusive verification only. Forward via existing approved Native feature edge. Previous private dispatch and all earlier profiles retain their existing behavior. No external dependency, Cargo.lock or default activation.
+
+**TEST-085C3F70C6928651452C-R261-POSTAPPEND-WITNESS-01 (NotRun in contract; execution evidence separately).** Earlier selected original profiles plus selected new row recovery and explicit authority intersection tests/strict Clippy, genuine independent process post-retirement original observation and same-byte replacement refusal, no new writer or production authority.
+
+## Revision 262 — separate selected private plan disposition observation
+
+**REQ-085C3F70C6928651452C-R262-HELD-SUCCESSOR-01.** Explicit default-off private-staging-plan-disposition-fixture = ["private-staging-row-recovery-fixture"] gates only consuming held fresh read-only successor observation after exact prior checked physical retirement. Inherit existing qualified physical fixture graph and forward via existing Native edge. No dependency or Cargo.lock change, old row-recovery one-shot API and earlier profiles unchanged, no new effect/writer or ordinary activation.
+
+**TEST-085C3F70C6928651452C-R262-HELD-SUCCESSOR-01 (NotRun in contract; actual evidence separately).** Preserve all previous ten selected scopes, two new selected plan profiles with explicit authority intersection, actual old/fresh lock/process/physical replacement controls, compile-negative conversion and strict Clippy.
+
+## Revision 263 — separate selected next owner fixture
+
+**REQ-085C3F70C6928651452C-R263-NEXT-OWNER-01.** Explicit default-off private-staging-next-owner-fixture = ["private-staging-plan-disposition-fixture"] selects only move-only exact physical nonserving next-owner binding over prior held exclusive read-only postimage. Native forwards via its existing first-party owner edge. No dependency/lock change, previous twelve scopes retain old ownership and no ordinary provider activation or new effect.
+
+**TEST-085C3F70C6928651452C-R263-NEXT-OWNER-01 (NotRun in contract; actual evidence separately).** Previous selected profiles and two new next-owner profiles including explicit authority intersection, strict Clippy, actual transferred lock contender and physical mutation/replacement controls, no ordinary writer conversion.
+
+## Revision 264 — separately selected next private dispatch fixture
+
+**REQ-085C3F70C6928651452C-R264-NEXT-APPEND-01.** Explicit default-off private-staging-next-dispatch-fixture = ["private-staging-next-owner-fixture"] selects provider-only exact next same-inode physical append after prior qualified nonserving custody. Native forwards only via existing first-party selected Platform edge. No new dependency, Cargo.lock change, ordinary activation or writer authority; previous next-owner remains read-only and earlier selected profiles preserve checks.
+
+**TEST-085C3F70C6928651452C-R264-NEXT-APPEND-01 (NotRun in contract; actual evidence separately).** Prior fourteen selected profiles and two new exact next-dispatch profiles including authority intersection, strict Clippy, genuine actual second stage process interruption boundaries and no general writer.

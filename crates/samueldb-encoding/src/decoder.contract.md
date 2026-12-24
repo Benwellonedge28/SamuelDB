@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8359099BF0DB3E9A2016"
 title: "Rust contract: crates/samueldb-encoding/src/decoder.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 12
-package_revision: 197
+revision: 14
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/decoder.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8359099BF0DB3E9A2016-813FFB0E44","REQ-8359099BF0DB3E9A2016-6D2BA34116","REQ-8359099BF0DB3E9A2016-R148-01","REQ-8359099BF0DB3E9A2016-R148-02","REQ-8359099BF0DB3E9A2016-R155-01","REQ-8359099BF0DB3E9A2016-R156-01","REQ-8359099BF0DB3E9A2016-R157-01","REQ-8359099BF0DB3E9A2016-R159-01","REQ-8359099BF0DB3E9A2016-R160-01","REQ-8359099BF0DB3E9A2016-R161-01","REQ-8359099BF0DB3E9A2016-R162-01","REQ-8359099BF0DB3E9A2016-R163-01","REQ-8359099BF0DB3E9A2016-R196-01","REQ-8359099BF0DB3E9A2016-R197-01"]
-test_ids: ["TEST-8359099BF0DB3E9A2016-A2E94225D0","TEST-8359099BF0DB3E9A2016-53324E2052","TEST-8359099BF0DB3E9A2016-F6E841C861","TEST-8359099BF0DB3E9A2016-R148-01","TEST-8359099BF0DB3E9A2016-R148-02","TEST-8359099BF0DB3E9A2016-R155-01","TEST-8359099BF0DB3E9A2016-R156-01","TEST-8359099BF0DB3E9A2016-R157-01","TEST-8359099BF0DB3E9A2016-R159-01","TEST-8359099BF0DB3E9A2016-R160-01","TEST-8359099BF0DB3E9A2016-R161-01","TEST-8359099BF0DB3E9A2016-R162-01","TEST-8359099BF0DB3E9A2016-R163-01","TEST-8359099BF0DB3E9A2016-R196-01","TEST-8359099BF0DB3E9A2016-R197-01"]
+requirement_ids: ["REQ-8359099BF0DB3E9A2016-813FFB0E44","REQ-8359099BF0DB3E9A2016-6D2BA34116","REQ-8359099BF0DB3E9A2016-R148-01","REQ-8359099BF0DB3E9A2016-R148-02","REQ-8359099BF0DB3E9A2016-R155-01","REQ-8359099BF0DB3E9A2016-R156-01","REQ-8359099BF0DB3E9A2016-R157-01","REQ-8359099BF0DB3E9A2016-R159-01","REQ-8359099BF0DB3E9A2016-R160-01","REQ-8359099BF0DB3E9A2016-R161-01","REQ-8359099BF0DB3E9A2016-R162-01","REQ-8359099BF0DB3E9A2016-R163-01","REQ-8359099BF0DB3E9A2016-R196-01","REQ-8359099BF0DB3E9A2016-R197-01","REQ-8359099BF0DB3E9A2016-R226-01","REQ-8359099BF0DB3E9A2016-R235-01"]
+test_ids: ["TEST-8359099BF0DB3E9A2016-A2E94225D0","TEST-8359099BF0DB3E9A2016-53324E2052","TEST-8359099BF0DB3E9A2016-F6E841C861","TEST-8359099BF0DB3E9A2016-R148-01","TEST-8359099BF0DB3E9A2016-R148-02","TEST-8359099BF0DB3E9A2016-R155-01","TEST-8359099BF0DB3E9A2016-R156-01","TEST-8359099BF0DB3E9A2016-R157-01","TEST-8359099BF0DB3E9A2016-R159-01","TEST-8359099BF0DB3E9A2016-R160-01","TEST-8359099BF0DB3E9A2016-R161-01","TEST-8359099BF0DB3E9A2016-R162-01","TEST-8359099BF0DB3E9A2016-R163-01","TEST-8359099BF0DB3E9A2016-R196-01","TEST-8359099BF0DB3E9A2016-R197-01","TEST-8359099BF0DB3E9A2016-R226-01","TEST-8359099BF0DB3E9A2016-R235-01"]
 referenced_requirement_ids: ["F08","F09","F61","F64"]
 prior_document_sha256: "2acadad846e018f339a64a85d69440f5bac1830c805595e4e4bdacd0603c7672"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "35a704bcb8bb07f6676a8642f466fcea75237b8e9abf579e5ed85068e7c56645"
-paired_requirement_tests: [{"requirement":"REQ-8359099BF0DB3E9A2016-R148-01","test":"TEST-8359099BF0DB3E9A2016-R148-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R148-02","test":"TEST-8359099BF0DB3E9A2016-R148-02","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R155-01","test":"TEST-8359099BF0DB3E9A2016-R155-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R156-01","test":"TEST-8359099BF0DB3E9A2016-R156-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R157-01","test":"TEST-8359099BF0DB3E9A2016-R157-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R159-01","test":"TEST-8359099BF0DB3E9A2016-R159-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R160-01","test":"TEST-8359099BF0DB3E9A2016-R160-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R161-01","test":"TEST-8359099BF0DB3E9A2016-R161-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R162-01","test":"TEST-8359099BF0DB3E9A2016-R162-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R163-01","test":"TEST-8359099BF0DB3E9A2016-R163-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R196-01","test":"TEST-8359099BF0DB3E9A2016-R196-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R197-01","test":"TEST-8359099BF0DB3E9A2016-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8359099BF0DB3E9A2016-R148-01","test":"TEST-8359099BF0DB3E9A2016-R148-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R148-02","test":"TEST-8359099BF0DB3E9A2016-R148-02","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R155-01","test":"TEST-8359099BF0DB3E9A2016-R155-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R156-01","test":"TEST-8359099BF0DB3E9A2016-R156-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R157-01","test":"TEST-8359099BF0DB3E9A2016-R157-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R159-01","test":"TEST-8359099BF0DB3E9A2016-R159-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R160-01","test":"TEST-8359099BF0DB3E9A2016-R160-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R161-01","test":"TEST-8359099BF0DB3E9A2016-R161-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R162-01","test":"TEST-8359099BF0DB3E9A2016-R162-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R163-01","test":"TEST-8359099BF0DB3E9A2016-R163-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R196-01","test":"TEST-8359099BF0DB3E9A2016-R196-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R197-01","test":"TEST-8359099BF0DB3E9A2016-R197-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R226-01","test":"TEST-8359099BF0DB3E9A2016-R226-01","status":"NotRun"},{"requirement":"REQ-8359099BF0DB3E9A2016-R235-01","test":"TEST-8359099BF0DB3E9A2016-R235-01","status":"NotRun"}]
 r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Generic raw schema grammar parser, schema DDL and SCHEMA-DRAFT1 migration authority remain distinct; typed descriptor validation beyond selected codec belongs to owner."}
 ---
@@ -367,3 +367,17 @@ Controlling design references: [encoding.md](../../../docs/implementation/crates
 **Remaining gate:** Generic raw schema grammar parser, schema DDL and SCHEMA-DRAFT1 migration authority remain distinct; typed descriptor validation beyond selected codec belongs to owner..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev226 — canonical durable create bytes
+
+**REQ-8359099BF0DB3E9A2016-R226-01.** The exact approved schema_parse.rs is now a single private cfg(test) child of decoder.rs under d1c-id1. Ordinary module graph unchanged. The decoder fixture uses Encoding owner verify_d1c_descriptor, which verifies complete selected create shape, not authorized catalog recovery.
+
+**TEST-8359099BF0DB3E9A2016-R226-01 (NotRun in design; verifies REQ-8359099BF0DB3E9A2016-R226-01).** Check test target dependency includes only exact registered private path, ordinary dependency excludes it; fixture original Doc67 ID1-B length/hash and every strict prefix, appended byte, overlong outer LEB, invalid tag and cancellation. Actual selected local evidence in separate register. No production qualification.
+
+
+## R235 actual selected local owner integration
+
+Selected HELLO decode_hello_map delegates exact structural bounded map validation to the owner composite helper and returns an immutable view over original complete payload, no protocol field registry, typed row/value, or unchecked constructor. Ordinary G1-V/D1C decoder and existing private schema corpus remain separately gated.
+
+REQ-8359099BF0DB3E9A2016-R235-01 / TEST-8359099BF0DB3E9A2016-R235-01 — runtime observation remains separate from this contract.

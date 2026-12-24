@@ -3,10 +3,10 @@ document_id: "SDB-DOC-7FCFBA72BDD201B74A6B"
 title: "Build contract: crates/samueldb-governance/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-governance/Cargo.toml"
 contract_level: 4
 design_path: "crates/samueldb-governance/Cargo.toml.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/governance.md"
 parent_basis: "owner crate"
 dependencies: ["core","types","security","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-7FCFBA72BDD201B74A6B-074848E0F6","REQ-7FCFBA72BDD201B74A6B-2649C12C29","REQ-7FCFBA72BDD201B74A6B-39988937F7","REQ-7FCFBA72BDD201B74A6B-BBFC16FDE3","REQ-7FCFBA72BDD201B74A6B-8BDBFFB283","REQ-7FCFBA72BDD201B74A6B-5831A23246","REQ-7FCFBA72BDD201B74A6B-FA19F47C71","REQ-7FCFBA72BDD201B74A6B-R153-01","REQ-7FCFBA72BDD201B74A6B-R153-02","REQ-7FCFBA72BDD201B74A6B-R195-01","REQ-7FCFBA72BDD201B74A6B-R196-01","REQ-7FCFBA72BDD201B74A6B-R196-02"]
-test_ids: ["TEST-7FCFBA72BDD201B74A6B-9A8163E88B","TEST-7FCFBA72BDD201B74A6B-R153-01","TEST-7FCFBA72BDD201B74A6B-R153-02","TEST-7FCFBA72BDD201B74A6B-R195-01","TEST-7FCFBA72BDD201B74A6B-R196-01","TEST-7FCFBA72BDD201B74A6B-R196-02"]
+requirement_ids: ["REQ-7FCFBA72BDD201B74A6B-074848E0F6","REQ-7FCFBA72BDD201B74A6B-2649C12C29","REQ-7FCFBA72BDD201B74A6B-39988937F7","REQ-7FCFBA72BDD201B74A6B-BBFC16FDE3","REQ-7FCFBA72BDD201B74A6B-8BDBFFB283","REQ-7FCFBA72BDD201B74A6B-5831A23246","REQ-7FCFBA72BDD201B74A6B-FA19F47C71","REQ-7FCFBA72BDD201B74A6B-R153-01","REQ-7FCFBA72BDD201B74A6B-R153-02","REQ-7FCFBA72BDD201B74A6B-R195-01","REQ-7FCFBA72BDD201B74A6B-R196-01","REQ-7FCFBA72BDD201B74A6B-R196-02","REQ-7FCFBA72BDD201B74A6B-R235-01"]
+test_ids: ["TEST-7FCFBA72BDD201B74A6B-9A8163E88B","TEST-7FCFBA72BDD201B74A6B-R153-01","TEST-7FCFBA72BDD201B74A6B-R153-02","TEST-7FCFBA72BDD201B74A6B-R195-01","TEST-7FCFBA72BDD201B74A6B-R196-01","TEST-7FCFBA72BDD201B74A6B-R196-02","TEST-7FCFBA72BDD201B74A6B-R235-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "77a94ddad3a4a0ee1e94c1b49864081bde48bafc2c324e8981bb83b2b64b614b"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "5d5e50b3ded190f1aa18d06e70cd7b9c3f31be6275a988033221d0100a40d8e1"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-7FCFBA72BDD201B74A6B-074848E0F6","REQ-7FCFBA72BDD201B74A6B-2649C12C29"],"requirements":["REQ-7FCFBA72BDD201B74A6B-39988937F7","REQ-7FCFBA72BDD201B74A6B-BBFC16FDE3"],"dependency":["REQ-7FCFBA72BDD201B74A6B-074848E0F6","REQ-7FCFBA72BDD201B74A6B-2649C12C29"],"failure":["REQ-7FCFBA72BDD201B74A6B-5831A23246","REQ-7FCFBA72BDD201B74A6B-FA19F47C71"],"verification":["TEST-7FCFBA72BDD201B74A6B-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-7FCFBA72BDD201B74A6B-R153-01","test":"TEST-7FCFBA72BDD201B74A6B-R153-01","status":"NotRun"},{"requirement":"REQ-7FCFBA72BDD201B74A6B-R153-02","test":"TEST-7FCFBA72BDD201B74A6B-R153-02","status":"NotRun"},{"requirement":"REQ-7FCFBA72BDD201B74A6B-R195-01","test":"TEST-7FCFBA72BDD201B74A6B-R195-01","status":"NotRun"},{"requirement":"REQ-7FCFBA72BDD201B74A6B-R196-01","test":"TEST-7FCFBA72BDD201B74A6B-R196-01","status":"NotRun"},{"requirement":"REQ-7FCFBA72BDD201B74A6B-R196-02","test":"TEST-7FCFBA72BDD201B74A6B-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-7FCFBA72BDD201B74A6B-R153-01","test":"TEST-7FCFBA72BDD201B74A6B-R153-01","status":"NotRun"},{"requirement":"REQ-7FCFBA72BDD201B74A6B-R153-02","test":"TEST-7FCFBA72BDD201B74A6B-R153-02","status":"NotRun"},{"requirement":"REQ-7FCFBA72BDD201B74A6B-R195-01","test":"TEST-7FCFBA72BDD201B74A6B-R195-01","status":"NotRun"},{"requirement":"REQ-7FCFBA72BDD201B74A6B-R196-01","test":"TEST-7FCFBA72BDD201B74A6B-R196-01","status":"NotRun"},{"requirement":"REQ-7FCFBA72BDD201B74A6B-R196-02","test":"TEST-7FCFBA72BDD201B74A6B-R196-02","status":"NotRun"},{"requirement":"REQ-7FCFBA72BDD201B74A6B-R235-01","test":"TEST-7FCFBA72BDD201B74A6B-R235-01","status":"NotRun"}]
 r195_review: {"disposition":"GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 r196_review: {"disposition":"New verification-only unit composition proposal; separate approval pending","remaining_gate":"Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun."}
 ---
@@ -236,3 +236,11 @@ Controlling design references: [governance.md](../../docs/implementation/crates/
 **Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 235 — Actual default-off governance crate manifest
+
+**REQ-7FCFBA72BDD201B74A6B-R235-01.** Integrate the exact prior selected source and approved feature/edge graph into the repository manifest, default features empty, no implicit all-features union or new activation. Select gov0-evidence and gov1-release-resolve (independent, combined refusal); preserve root governance, exact edition/toolchain, no extra dev/build dependency or automatic target.
+
+**TEST-7FCFBA72BDD201B74A6B-R235-01 (NotRun; verifies REQ-7FCFBA72BDD201B74A6B-R235-01).** Build/test selected actual crate from workspace with locked offline graph and strict Clippy; default-off remains inactive, no production release.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

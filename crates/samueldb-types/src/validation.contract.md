@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F71BC5E2C3594C30A706"
 title: "Rust contract: crates/samueldb-types/src/validation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 158
+revision: 9
+package_revision: 247
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/validation.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F71BC5E2C3594C30A706-813FFB0E44","REQ-F71BC5E2C3594C30A706-6D2BA34116","REQ-F71BC5E2C3594C30A706-R148-01","REQ-F71BC5E2C3594C30A706-R148-02"]
-test_ids: ["TEST-F71BC5E2C3594C30A706-A2E94225D0","TEST-F71BC5E2C3594C30A706-4F0E64211D","TEST-F71BC5E2C3594C30A706-3C46EDE415","TEST-F71BC5E2C3594C30A706-R148-01","TEST-F71BC5E2C3594C30A706-R148-02"]
+requirement_ids: ["REQ-F71BC5E2C3594C30A706-813FFB0E44","REQ-F71BC5E2C3594C30A706-6D2BA34116","REQ-F71BC5E2C3594C30A706-R148-01","REQ-F71BC5E2C3594C30A706-R148-02","REQ-F71BC5E2C3594C30A706-R223-01","REQ-F71BC5E2C3594C30A706-R228-01","REQ-F71BC5E2C3594C30A706-R229-01","REQ-F71BC5E2C3594C30A706-R231-01","REQ-F71BC5E2C3594C30A706-R236-01","REQ-F71BC5E2C3594C30A706-R247-01"]
+test_ids: ["TEST-F71BC5E2C3594C30A706-A2E94225D0","TEST-F71BC5E2C3594C30A706-4F0E64211D","TEST-F71BC5E2C3594C30A706-3C46EDE415","TEST-F71BC5E2C3594C30A706-R148-01","TEST-F71BC5E2C3594C30A706-R148-02","TEST-F71BC5E2C3594C30A706-R223-01","TEST-F71BC5E2C3594C30A706-R228-01","TEST-F71BC5E2C3594C30A706-R229-01","TEST-F71BC5E2C3594C30A706-R231-01","TEST-F71BC5E2C3594C30A706-R236-01","TEST-F71BC5E2C3594C30A706-R247-01"]
 referenced_requirement_ids: ["F08","F43","F68"]
 prior_document_sha256: "c234c0663ea60f34f6c32afd36e039e3ed34bd533876d8efd554536b2ed24eac"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R158 G1-V scoped semantic reconciliation; D4 disposition separ
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "9ad19329604cf04b268061f0c7d1121e2d4dc33efbd94e4290962e2750e05533"
-paired_requirement_tests: [{"requirement":"REQ-F71BC5E2C3594C30A706-R148-01","test":"TEST-F71BC5E2C3594C30A706-R148-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R148-02","test":"TEST-F71BC5E2C3594C30A706-R148-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F71BC5E2C3594C30A706-R148-01","test":"TEST-F71BC5E2C3594C30A706-R148-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R148-02","test":"TEST-F71BC5E2C3594C30A706-R148-02","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R223-01","test":"TEST-F71BC5E2C3594C30A706-R223-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R228-01","test":"TEST-F71BC5E2C3594C30A706-R228-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R229-01","test":"TEST-F71BC5E2C3594C30A706-R229-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R231-01","test":"TEST-F71BC5E2C3594C30A706-R231-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R236-01","test":"TEST-F71BC5E2C3594C30A706-R236-01","status":"NotRun"},{"requirement":"REQ-F71BC5E2C3594C30A706-R247-01","test":"TEST-F71BC5E2C3594C30A706-R247-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-types/src/validation.rs
@@ -215,3 +215,44 @@ First G1-V typed validation consumes admitted Value/Record candidates and exact 
 Controlling design references: [value.contract.md](value.contract.md) · [record.contract.md](record.contract.md) · [type_descriptor.contract.md](type_descriptor.contract.md) · [87-g1v-resources-errors-and-cv1.md](../../../docs/implementation/87-g1v-resources-errors-and-cv1.md) · [73-d1c-rows-keys-and-reads.md](../../../docs/implementation/73-d1c-rows-keys-and-reads.md) · [validation.contract.md](../../samueldb-encoding/src/validation.contract.md) · [validation.contract.md](../../samueldb-schema/src/validation.contract.md).
 
 This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Rev223 — D1C-ID1 shared typed prerequisite
+
+**REQ-F71BC5E2C3594C30A706-R223-01.** Durable structural role/value/key checks validate current exact original attempt and grant before inspecting values, then revalidate before success. Nested retained Values must match the exact attempt lineage; explicit Null only nullable field; no Boolean/Decimal/Rational key. Exact Integer/Text/Bytes comparator uses existing Numeric and byte comparisons under the original grant. No layout/current row presence or permission inferred.
+
+**TEST-F71BC5E2C3594C30A706-R223-01 (verifies REQ-F71BC5E2C3594C30A706-R223-01).** Selected compile and existing logical scalar regression tests; actual protected durable descriptor-binding runtime remains held. Actual integrated evidence is recorded separately.
+
+
+## Rev228 — private typed history and successive create inventory
+
+**REQ-F71BC5E2C3594C30A706-R228-01.** Compare selected owner-retained same-ledger key to exact current-attempt query key only under same current durable descriptor. Current key must match exact current attempt lineage and key domain; old key must match same ledger and same domain; existing Numeric/lexicographic exact comparators reused. Caller alone proves retained historical owner and policy; helper never grants permission or chooses retained record.
+
+**TEST-F71BC5E2C3594C30A706-R228-01 (NotRun in design; verifies REQ-F71BC5E2C3594C30A706-R228-01).** Actual linked Model history across distinct Core operations verifies retained Bytes and Integer keys with current inputs; wrong key type and stale cut refuse; prior profiles remain unchanged. Actual scoped local evidence separately registered.
+
+
+## Rev229 — atomic private typed batch and original custody
+
+**REQ-F71BC5E2C3594C30A706-R229-01.** MUST compare same declared domain and nullable policy: current input requires exact current attempt; retained value same ledger and caller-selected original immutable owner history. Null differs from all nonnull values. Use exact Numeric canonical integer components for Integer/Decimal/Rational equality without coercion or new normalization; exact Text/Bytes octets and Boolean. Revalidate descriptor before success. No retained data selection or permission here.
+
+**TEST-F71BC5E2C3594C30A706-R229-01 (NotRun in design; verifies REQ-F71BC5E2C3594C30A706-R229-01).** Actual linked Model batch identical KV/Relation and normalized Decimal same-value refusals; wrong shape/domain refusal. Prior profile regressions. Actual scoped local evidence separately registered.
+
+## R231 comparison of historical owner-selected key pairs
+
+REQ-F71BC5E2C3594C30A706-R231-01: `compare_retained_durable_keys` MUST compare only two actual owner-selected historical retained keys under a live immutable declared key descriptor and same original resource ledger. Verify both declared domains, key role and current attempt; meter exact Numeric integer or payload octet comparison, recheck current descriptor; no conversion, copy, CV1-byte ordering, historical membership or authorization inferred. Model independently establishes exact cut membership and security owner authorization stays outside Types.
+
+TEST-F71BC5E2C3594C30A706-R231-01 (NotRun): Actual Model range uses prior retained keys (-1, 2, 256, 9007199254740993), Text `aa` and `z`, Bytes empty and 00. Verify signed numeric and lexical payload order, no unauthorized comparison or stale/foreign result authority. Current typed bound comparison remains unchanged.
+
+
+## R236 actual selected owner integration
+
+Separate model-exact-arithmetic owner seam for already approved pure Model VEC/TS/QDATA/SCI exact operations. Accept existing G1-V TypeDescriptor for exact declared Integer or Rational domain, charge role/type inspection and reject Null/foreign retained backing using original grant, no current policy or transaction authority implied. Integer add/subtract/multiply/DivRem and Rational exact compare delegate directly to existing Numeric kernels; both quotient and remainder moved only on complete success, no duplicate arithmetic, approximation, coercion, implicit rounding or arbitrary callback. Old G1-V/D1C reexports unchanged. External original workspace numeric_roundtrip target fixture independently verifies −29/6→(−4,−5), 129-bit input square exact limbs, signed Rational ordering and denied foreign/type/Null/divisor/zero-work controls; complete output ownership settled. Fixture addition scratch only until an approved permanent test attachment, Model's existing selected fixture graph remains its owner.
+
+REQ-F71BC5E2C3594C30A706-R236-01 / TEST-F71BC5E2C3594C30A706-R236-01 — runtime observation remains separate from this contract.
+
+
+## Revision 247 — Exact comparison with independently admitted backing
+
+**REQ-F71BC5E2C3594C30A706-R247-01.** Share existing private exact scalar equality (normalized Numeric integer coefficient/exponent or numerator/denominator, exact UTF8/Bytes, Boolean and Null); no new comparator or coercion. `equal_historical_fixture_values` validates both exact original historical descriptors/backings and grants independently, checks same actual instance/scope and distinct lineages and cross-ledger backing equality, then compares under charged exact owner and rechecks both attempts. No source/cut/projection authority or release.
+
+**TEST-F71BC5E2C3594C30A706-R247-01 (NotRun in design; verifies REQ-F71BC5E2C3594C30A706-R247-01).** Verify F3 versus F4 exact price 12.3 versus 12.5 changed, F3 versus F6 same exact price and wide key equal, wrong domain/grant/role refusals; ordinary D1C Types regression and strict Clippy. Other scalar domains retain prior shared implementation tests.

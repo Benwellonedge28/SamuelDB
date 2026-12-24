@@ -3,10 +3,10 @@ document_id: "SDB-DOC-566ECD85760BED8A5AA4"
 title: "Rust contract: crates/samueldb-query/src/language/sql/validation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 170
+revision: 9
+package_revision: 221
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-query/src/language/sql/validation.rs"
 contract_level: 4
 design_path: "crates/samueldb-query/src/language/sql/validation.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-566ECD85760BED8A5AA4-C6867AC191","REQ-566ECD85760BED8A5AA4-7DB322AFFE","REQ-566ECD85760BED8A5AA4-R153-01","REQ-566ECD85760BED8A5AA4-R153-02","REQ-566ECD85760BED8A5AA4-R167-01","REQ-566ECD85760BED8A5AA4-R168-01","REQ-566ECD85760BED8A5AA4-R170-01"]
-test_ids: ["TEST-566ECD85760BED8A5AA4-1190F25CA0","TEST-566ECD85760BED8A5AA4-DC70548C24","TEST-566ECD85760BED8A5AA4-36E14C9B42","TEST-566ECD85760BED8A5AA4-R153-01","TEST-566ECD85760BED8A5AA4-R153-02","TEST-566ECD85760BED8A5AA4-R167-01","TEST-566ECD85760BED8A5AA4-R168-01","TEST-566ECD85760BED8A5AA4-R170-01"]
+requirement_ids: ["REQ-566ECD85760BED8A5AA4-C6867AC191","REQ-566ECD85760BED8A5AA4-7DB322AFFE","REQ-566ECD85760BED8A5AA4-R153-01","REQ-566ECD85760BED8A5AA4-R153-02","REQ-566ECD85760BED8A5AA4-R167-01","REQ-566ECD85760BED8A5AA4-R168-01","REQ-566ECD85760BED8A5AA4-R170-01","REQ-566ECD85760BED8A5AA4-R218-01","REQ-566ECD85760BED8A5AA4-R219-01","REQ-566ECD85760BED8A5AA4-R221-01"]
+test_ids: ["TEST-566ECD85760BED8A5AA4-1190F25CA0","TEST-566ECD85760BED8A5AA4-DC70548C24","TEST-566ECD85760BED8A5AA4-36E14C9B42","TEST-566ECD85760BED8A5AA4-R153-01","TEST-566ECD85760BED8A5AA4-R153-02","TEST-566ECD85760BED8A5AA4-R167-01","TEST-566ECD85760BED8A5AA4-R168-01","TEST-566ECD85760BED8A5AA4-R170-01","TEST-566ECD85760BED8A5AA4-R218-01","TEST-566ECD85760BED8A5AA4-R219-01","TEST-566ECD85760BED8A5AA4-R221-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66","P099"]
 prior_document_sha256: "fb61ecfa1235c9c12af3d3e289f4be53856ac896b175f8226e61e826ecf12460"
 source_revision: "Rev145"
@@ -25,7 +25,8 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "356a7e31801f3a39cf5a41c7e4512cccb427ea3de732e4dc62f3ee78b833013f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-566ECD85760BED8A5AA4-C6867AC191","REQ-566ECD85760BED8A5AA4-7DB322AFFE"],"dependency":["TEST-566ECD85760BED8A5AA4-36E14C9B42"],"verification":["TEST-566ECD85760BED8A5AA4-36E14C9B42"]}}
-paired_requirement_tests: [{"requirement":"REQ-566ECD85760BED8A5AA4-R153-01","test":"TEST-566ECD85760BED8A5AA4-R153-01","status":"NotRun"},{"requirement":"REQ-566ECD85760BED8A5AA4-R153-02","test":"TEST-566ECD85760BED8A5AA4-R153-02","status":"NotRun"},{"requirement":"REQ-566ECD85760BED8A5AA4-R167-01","test":"TEST-566ECD85760BED8A5AA4-R167-01","status":"NotRun"},{"requirement":"REQ-566ECD85760BED8A5AA4-R168-01","test":"TEST-566ECD85760BED8A5AA4-R168-01","status":"NotRun"},{"requirement":"REQ-566ECD85760BED8A5AA4-R170-01","test":"TEST-566ECD85760BED8A5AA4-R170-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-566ECD85760BED8A5AA4-R153-01","test":"TEST-566ECD85760BED8A5AA4-R153-01","status":"NotRun"},{"requirement":"REQ-566ECD85760BED8A5AA4-R153-02","test":"TEST-566ECD85760BED8A5AA4-R153-02","status":"NotRun"},{"requirement":"REQ-566ECD85760BED8A5AA4-R167-01","test":"TEST-566ECD85760BED8A5AA4-R167-01","status":"NotRun"},{"requirement":"REQ-566ECD85760BED8A5AA4-R168-01","test":"TEST-566ECD85760BED8A5AA4-R168-01","status":"NotRun"},{"requirement":"REQ-566ECD85760BED8A5AA4-R170-01","test":"TEST-566ECD85760BED8A5AA4-R170-01","status":"NotRun"},{"requirement":"REQ-566ECD85760BED8A5AA4-R218-01","test":"TEST-566ECD85760BED8A5AA4-R218-01","status":"NotRun"},{"requirement":"REQ-566ECD85760BED8A5AA4-R219-01","test":"TEST-566ECD85760BED8A5AA4-R219-01","status":"Pass"},{"requirement":"REQ-566ECD85760BED8A5AA4-R221-01","test":"TEST-566ECD85760BED8A5AA4-R221-01","status":"Pass"}]
+r218_prior_document_sha256: "b4d8b3b3c8718695913e523003ceaf227a7418ac3defb97809e56cf279fba44a"
 ---
 
 # Rust contract: crates/samueldb-query/src/language/sql/validation.rs
@@ -286,3 +287,28 @@ Controlling design references: [98-sql0-binding-and-exact-predicates.md](../../.
 **TEST-566ECD85760BED8A5AA4-R170-01 (NotRun; verifies REQ-566ECD85760BED8A5AA4-R170-01).** NotRun: Use same-object self-join with aliases l and r, then replace right binding with stale catalog cut and a false guard hiding a denied projection. Reject both mismatches before opening either iterator.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 218 — exact local SQL0-Q0 owner binding
+
+**REQ-566ECD85760BED8A5AA4-R218-01.** Bind FROM only against the independently selected exact owner relation; no parsed name is a Catalog lookup key. Map complete projected and guarded predicate names to stable IDs with ASCII-only fold or exact quoted UTF-8 and doubled-quote escapes. Missing names use reserved zero sentinel and syntactic normalized spelling dedup ensures the binding work and inventory do not vary by resolved ID. Security authorizes exact roles before duplicate projection, literal conversion or typed checks. A separate typed materialization delegates integer/decimal normalization to Numeric, exact decoded Text to Types, uses the same ordered parameter list and native Q0 predicate validation (typed NULL comparison, untyped NULL context only where legal). Allocation is grant-funded; no hard-coded result/digit limit or host floats. Re-derive the immutable native request for the same one scanner, settle original scratch, and let Core transfer the only complete result.
+
+**TEST-566ECD85760BED8A5AA4-R218-01 (NotRun for full acceptance; scoped executed evidence recorded separately).** Scoped host tests cover exact predicate, large Integer, decimal, quoted UTF-8, NULL and guarded hidden/missing reference. A constrained-budget independent privacy test is separate; no general timing/private-meta equivalence or full SQL support claim. Broader acceptance NotRun.
+
+No new package edges, Core gate, provider activation, runtime release, durable/wire format or general query compatibility is granted by this scoped safe-Rust candidate. Prior clauses and design maturity outside this exact profile remain unchanged.
+
+
+## Revision 219 — owner-approved untrusted neutral SDL0 ingress
+
+**REQ-566ECD85760BED8A5AA4-R219-01.** SQL lexical bridge MUST continue the prior exact SQL0 semantics with the shared Query-owned private language_values helpers for leading-zero normalization, exact Decimal and SQL single-quoted Text decoding; no SDL parser or neutral source selection in SQL-only lane. SQL Text still refuses NUL and escapes only doubled single quotes; SDL branches do not widen grammar.
+
+**TEST-566ECD85760BED8A5AA4-R219-01 (Pass; verifies REQ-566ECD85760BED8A5AA4-R219-01, selected local scope only).** Independent SQL-only full Query tests and selected all-target Clippy passed after factoring common value helpers into existing validation.rs. Prior SQL0 full host acceptance remains separately repeated by root.
+
+No broader design maturity, hosted CI, durable/remote execution or source publication follows from this scoped evidence.
+
+
+## Revision 221 — local SQL-J1 syntax candidate
+
+**REQ-566ECD85760BED8A5AA4-R221-01.** Shared exact identifier canonical comparison, identifier-to-metadata matching, positional-slot parsing and exact literal construction MUST be reused by local join binding. These helpers own no access or row semantics; Qualified is never a scalar literal. The SQL0 binder itself is separately compiled only when SQL0 is selected; join-specific role inventory, two-snapshot rejection, typing and execution are owned elsewhere.
+
+**TEST-566ECD85760BED8A5AA4-R221-01 (Pass; verifies REQ-566ECD85760BED8A5AA4-R221-01; scoped isolated parser/helper source fixture).** sqlj1_shared_name_slot_and_literal_helpers_preserve_exactness passed: folded aliases, doubled quoted UTF-8 names, exact slot 12, qualified atom refusal as literal, original/foreign ledger distinction and checked release. This is parser/helper-only evidence; actual role admission, execution and protected CI are not certified by this test. Historical broader design status is unchanged.

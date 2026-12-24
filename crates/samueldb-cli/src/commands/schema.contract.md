@@ -3,10 +3,10 @@ document_id: "SDB-DOC-CCA6399810B538061029"
 title: "Rust contract: crates/samueldb-cli/src/commands/schema.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-cli/src/commands/schema.rs"
 contract_level: 4
 design_path: "crates/samueldb-cli/src/commands/schema.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/cli.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-CCA6399810B538061029-813FFB0E44","REQ-CCA6399810B538061029-6D2BA34116","REQ-CCA6399810B538061029-R154-01","REQ-CCA6399810B538061029-R154-02","REQ-CCA6399810B538061029-R193-01","REQ-CCA6399810B538061029-R195-01","REQ-CCA6399810B538061029-R196-01","REQ-CCA6399810B538061029-R196-02"]
-test_ids: ["TEST-CCA6399810B538061029-A2E94225D0","TEST-CCA6399810B538061029-8B424E012D","TEST-CCA6399810B538061029-988B5DEC8E","TEST-CCA6399810B538061029-R154-01","TEST-CCA6399810B538061029-R154-02","TEST-CCA6399810B538061029-R193-01","TEST-CCA6399810B538061029-R195-01","TEST-CCA6399810B538061029-R196-01","TEST-CCA6399810B538061029-R196-02"]
+requirement_ids: ["REQ-CCA6399810B538061029-813FFB0E44","REQ-CCA6399810B538061029-6D2BA34116","REQ-CCA6399810B538061029-R154-01","REQ-CCA6399810B538061029-R154-02","REQ-CCA6399810B538061029-R193-01","REQ-CCA6399810B538061029-R195-01","REQ-CCA6399810B538061029-R196-01","REQ-CCA6399810B538061029-R196-02","REQ-CCA6399810B538061029-R235-01"]
+test_ids: ["TEST-CCA6399810B538061029-A2E94225D0","TEST-CCA6399810B538061029-8B424E012D","TEST-CCA6399810B538061029-988B5DEC8E","TEST-CCA6399810B538061029-R154-01","TEST-CCA6399810B538061029-R154-02","TEST-CCA6399810B538061029-R193-01","TEST-CCA6399810B538061029-R195-01","TEST-CCA6399810B538061029-R196-01","TEST-CCA6399810B538061029-R196-02","TEST-CCA6399810B538061029-R235-01"]
 referenced_requirement_ids: ["F20","F26","F55","F58","P099"]
 prior_document_sha256: "fa964b186cec2eac9aaa3568bc9bfbfcde2ae3757384094c9da5f2710af6f39a"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "df184e17df9ae2e72271e2d048747f696085cf6bfd3f393b195d2da2d6bb42f8"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-CCA6399810B538061029-813FFB0E44","REQ-CCA6399810B538061029-6D2BA34116"],"dependency":["TEST-CCA6399810B538061029-988B5DEC8E"],"verification":["TEST-CCA6399810B538061029-988B5DEC8E"]}}
-paired_requirement_tests: [{"requirement":"REQ-CCA6399810B538061029-R154-01","test":"TEST-CCA6399810B538061029-R154-01","status":"NotRun"},{"requirement":"REQ-CCA6399810B538061029-R154-02","test":"TEST-CCA6399810B538061029-R154-02","status":"NotRun"},{"requirement":"REQ-CCA6399810B538061029-R193-01","test":"TEST-CCA6399810B538061029-R193-01","status":"NotRun"},{"requirement":"REQ-CCA6399810B538061029-R195-01","test":"TEST-CCA6399810B538061029-R195-01","status":"NotRun"},{"requirement":"REQ-CCA6399810B538061029-R196-01","test":"TEST-CCA6399810B538061029-R196-01","status":"NotRun"},{"requirement":"REQ-CCA6399810B538061029-R196-02","test":"TEST-CCA6399810B538061029-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-CCA6399810B538061029-R154-01","test":"TEST-CCA6399810B538061029-R154-01","status":"NotRun"},{"requirement":"REQ-CCA6399810B538061029-R154-02","test":"TEST-CCA6399810B538061029-R154-02","status":"NotRun"},{"requirement":"REQ-CCA6399810B538061029-R193-01","test":"TEST-CCA6399810B538061029-R193-01","status":"NotRun"},{"requirement":"REQ-CCA6399810B538061029-R195-01","test":"TEST-CCA6399810B538061029-R195-01","status":"NotRun"},{"requirement":"REQ-CCA6399810B538061029-R196-01","test":"TEST-CCA6399810B538061029-R196-01","status":"NotRun"},{"requirement":"REQ-CCA6399810B538061029-R196-02","test":"TEST-CCA6399810B538061029-R196-02","status":"NotRun"},{"requirement":"REQ-CCA6399810B538061029-R235-01","test":"TEST-CCA6399810B538061029-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact migration request and revision binding schema plus owner migration qualification."}
 r195_review: {"disposition":"CLI0-CATALOG scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 r196_review: {"disposition":"CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
@@ -302,3 +302,11 @@ Controlling design references: [cli.md](../../../../docs/implementation/crates/c
 **Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 235 — Exact static schema catalogue descriptor
+
+**REQ-CCA6399810B538061029-R235-01.** Only the selected closed schema group maps to SchemaChange and exact ordered Inspect/Preview/Apply/Resolve mode slice. The descriptor is immutable, executable=false, never a real operation or grant; no provider or raw caller input.
+
+**TEST-CCA6399810B538061029-R235-01 (NotRun; verifies REQ-CCA6399810B538061029-R235-01).** All nine native selected catalogue groups are compared to exact group/category/mode order including schema, no executable path.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

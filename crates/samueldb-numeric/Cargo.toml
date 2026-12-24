@@ -1,0 +1,28 @@
+[package]
+name = "samueldb-numeric"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+[lib]
+path = "src/lib.rs"
+[features]
+default = []
+d1c-id1 = ["dep:samueldb-error", "dep:samueldb-resource", "samueldb-error/d1c-id1", "samueldb-resource/d1c-id1"]
+g1-v = ["dep:samueldb-error", "dep:samueldb-resource", "samueldb-error/g1-v", "samueldb-resource/g1-v"]
+numeric-rnd-q1 = ["g1-v"]
+numeric-crat-local1 = ["g1-v"]
+numeric-irat-local1 = ["g1-v"]
+numeric-unit-meas-local1 = ["g1-v"]
+numeric-dag-ad-local1 = ["g1-v"]
+numeric-bf-local1 = ["g1-v"]
+[dependencies]
+samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }
+samueldb-resource = { path = "../samueldb-resource", default-features = false, optional = true }
+[lints]
+workspace = true

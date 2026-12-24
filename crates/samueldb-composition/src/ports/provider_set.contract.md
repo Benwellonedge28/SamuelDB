@@ -3,10 +3,10 @@ document_id: "SDB-DOC-9D04F9A610B2CFF212EB"
 title: "Contract: crates/samueldb-composition/src/ports/provider_set.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 161
+revision: 7
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-composition/src/ports/provider_set.rs"
 contract_level: 4
 design_path: "crates/samueldb-composition/src/ports/provider_set.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/composition.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-9D04F9A610B2CFF212EB-R153-01","REQ-9D04F9A610B2CFF212EB-R153-02","REQ-9D04F9A610B2CFF212EB-R159-01","REQ-9D04F9A610B2CFF212EB-R160-01","REQ-9D04F9A610B2CFF212EB-R161-01"]
-test_ids: ["TEST-9D04F9A610B2CFF212EB-2A70AFFECD","TEST-9D04F9A610B2CFF212EB-BDA2FF574D","TEST-9D04F9A610B2CFF212EB-R153-01","TEST-9D04F9A610B2CFF212EB-R153-02","TEST-9D04F9A610B2CFF212EB-R159-01","TEST-9D04F9A610B2CFF212EB-R160-01","TEST-9D04F9A610B2CFF212EB-R161-01"]
+requirement_ids: ["REQ-9D04F9A610B2CFF212EB-R153-01","REQ-9D04F9A610B2CFF212EB-R153-02","REQ-9D04F9A610B2CFF212EB-R159-01","REQ-9D04F9A610B2CFF212EB-R160-01","REQ-9D04F9A610B2CFF212EB-R161-01","REQ-9D04F9A610B2CFF212EB-R235-01"]
+test_ids: ["TEST-9D04F9A610B2CFF212EB-2A70AFFECD","TEST-9D04F9A610B2CFF212EB-BDA2FF574D","TEST-9D04F9A610B2CFF212EB-R153-01","TEST-9D04F9A610B2CFF212EB-R153-02","TEST-9D04F9A610B2CFF212EB-R159-01","TEST-9D04F9A610B2CFF212EB-R160-01","TEST-9D04F9A610B2CFF212EB-R161-01","TEST-9D04F9A610B2CFF212EB-R235-01"]
 referenced_requirement_ids: ["F02","P099"]
 prior_document_sha256: "42eb12ec256a9aaac5190d4cadaab077154a1765f834f5b058a4cf44910346c0"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "669aae9e3cb95a42d545c5e5c56d6ef813c2192c5123e5e2c7a1c4301d27d7ac"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-9D04F9A610B2CFF212EB-BDA2FF574D"],"verification":["TEST-9D04F9A610B2CFF212EB-BDA2FF574D"]}}
-paired_requirement_tests: [{"requirement":"REQ-9D04F9A610B2CFF212EB-R153-01","test":"TEST-9D04F9A610B2CFF212EB-R153-01","status":"NotRun"},{"requirement":"REQ-9D04F9A610B2CFF212EB-R153-02","test":"TEST-9D04F9A610B2CFF212EB-R153-02","status":"NotRun"},{"requirement":"REQ-9D04F9A610B2CFF212EB-R159-01","test":"TEST-9D04F9A610B2CFF212EB-R159-01","status":"NotRun"},{"requirement":"REQ-9D04F9A610B2CFF212EB-R160-01","test":"TEST-9D04F9A610B2CFF212EB-R160-01","status":"NotRun"},{"requirement":"REQ-9D04F9A610B2CFF212EB-R161-01","test":"TEST-9D04F9A610B2CFF212EB-R161-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-9D04F9A610B2CFF212EB-R153-01","test":"TEST-9D04F9A610B2CFF212EB-R153-01","status":"NotRun"},{"requirement":"REQ-9D04F9A610B2CFF212EB-R153-02","test":"TEST-9D04F9A610B2CFF212EB-R153-02","status":"NotRun"},{"requirement":"REQ-9D04F9A610B2CFF212EB-R159-01","test":"TEST-9D04F9A610B2CFF212EB-R159-01","status":"NotRun"},{"requirement":"REQ-9D04F9A610B2CFF212EB-R160-01","test":"TEST-9D04F9A610B2CFF212EB-R160-01","status":"NotRun"},{"requirement":"REQ-9D04F9A610B2CFF212EB-R161-01","test":"TEST-9D04F9A610B2CFF212EB-R161-01","status":"NotRun"},{"requirement":"REQ-9D04F9A610B2CFF212EB-R235-01","test":"TEST-9D04F9A610B2CFF212EB-R235-01","status":"NotRun"}]
 ---
 
 # Contract: crates/samueldb-composition/src/ports/provider_set.rs
@@ -251,3 +251,11 @@ Controlling design references: [builder.contract.md](../builder.contract.md) · 
 **TEST-9D04F9A610B2CFF212EB-R161-01 (NotRun; verifies REQ-9D04F9A610B2CFF212EB-R161-01).** Proposed NotRun: create two abstract provider-reference identities with equal descriptors and root labels; recover instance A, return B to assembly, require no adoption/Ready and original A liability remains charged until actual drain.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+## Revision 235 — Coherent exact Registry offer and media tuple
+
+**REQ-9D04F9A610B2CFF212EB-R235-01.** Match descriptor edition/role, requested scope and complete offer; config MediaTuple and independently compared MediaReview exactly equal, StoreID/provider fingerprint and generation match. No claim that inert review qualifies actual physical media. ProviderSet carries no live binding or duplicate lease.
+
+**TEST-9D04F9A610B2CFF212EB-R235-01 (NotRun; verifies REQ-9D04F9A610B2CFF212EB-R235-01).** Wrong fence or mismatching review fails; exact same tuple and offer required at consume.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

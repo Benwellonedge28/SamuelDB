@@ -232,3 +232,12 @@ The included first-profile facade routes only the admitted catalog-published bas
 Controlling design references: [table.contract.md](table.contract.md) · [row.contract.md](row.contract.md) · [model.contract.md](../model.contract.md) · [object.contract.md](../../../samueldb-catalog/src/object.contract.md) · [85-g1v-embedded-api-and-snapshots.md](../../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md).
 
 This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 237 — exact selected native implementation handoff
+
+Expose owner-local inert view baseline/successor fixture only under query-view1-delta-fixture.
+
+**REQ-R237-CRATES-SAMUELDB-MODEL-SRC-RELATIONAL-MOD-RS-01.** Preserve the scoped owner obligation above, fail closed on mismatched supplied identity or graph, and do not promote fixture evidence to live authority.
+
+**TEST-R237-CRATES-SAMUELDB-MODEL-SRC-RELATIONAL-MOD-RS-01 (NotRun pending independent release qualification).** Validate exact selected graph and real local scoped fixture output; verify incompatible selection or input refuses without authoritative result. Actual selected native execution evidence is tracked separately from design status.

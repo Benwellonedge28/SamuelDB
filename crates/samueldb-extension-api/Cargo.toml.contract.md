@@ -3,10 +3,10 @@ document_id: "SDB-DOC-AC9E32BBA38FA9330189"
 title: "Build contract: crates/samueldb-extension-api/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-extension-api/Cargo.toml"
 contract_level: 4
 design_path: "crates/samueldb-extension-api/Cargo.toml.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/extension-api.md"
 parent_basis: "owner crate"
 dependencies: ["registry","types","core","security","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-AC9E32BBA38FA9330189-074848E0F6","REQ-AC9E32BBA38FA9330189-2649C12C29","REQ-AC9E32BBA38FA9330189-39988937F7","REQ-AC9E32BBA38FA9330189-BBFC16FDE3","REQ-AC9E32BBA38FA9330189-8BDBFFB283","REQ-AC9E32BBA38FA9330189-5831A23246","REQ-AC9E32BBA38FA9330189-FA19F47C71","REQ-AC9E32BBA38FA9330189-R153-01","REQ-AC9E32BBA38FA9330189-R153-02","REQ-AC9E32BBA38FA9330189-R195-01","REQ-AC9E32BBA38FA9330189-R196-01","REQ-AC9E32BBA38FA9330189-R196-02"]
-test_ids: ["TEST-AC9E32BBA38FA9330189-9A8163E88B","TEST-AC9E32BBA38FA9330189-R153-01","TEST-AC9E32BBA38FA9330189-R153-02","TEST-AC9E32BBA38FA9330189-R195-01","TEST-AC9E32BBA38FA9330189-R196-01","TEST-AC9E32BBA38FA9330189-R196-02"]
+requirement_ids: ["REQ-AC9E32BBA38FA9330189-074848E0F6","REQ-AC9E32BBA38FA9330189-2649C12C29","REQ-AC9E32BBA38FA9330189-39988937F7","REQ-AC9E32BBA38FA9330189-BBFC16FDE3","REQ-AC9E32BBA38FA9330189-8BDBFFB283","REQ-AC9E32BBA38FA9330189-5831A23246","REQ-AC9E32BBA38FA9330189-FA19F47C71","REQ-AC9E32BBA38FA9330189-R153-01","REQ-AC9E32BBA38FA9330189-R153-02","REQ-AC9E32BBA38FA9330189-R195-01","REQ-AC9E32BBA38FA9330189-R196-01","REQ-AC9E32BBA38FA9330189-R196-02","REQ-AC9E32BBA38FA9330189-R235-01"]
+test_ids: ["TEST-AC9E32BBA38FA9330189-9A8163E88B","TEST-AC9E32BBA38FA9330189-R153-01","TEST-AC9E32BBA38FA9330189-R153-02","TEST-AC9E32BBA38FA9330189-R195-01","TEST-AC9E32BBA38FA9330189-R196-01","TEST-AC9E32BBA38FA9330189-R196-02","TEST-AC9E32BBA38FA9330189-R235-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "99a2bb2a7bb45bb986a154cf619afd223b7eed4da77f1bd4107e4b16f57fabe1"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "79fca34add35f7fdc5fc682967a60110438bb362451f75559f4d73d7e0eb3e58"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-AC9E32BBA38FA9330189-074848E0F6","REQ-AC9E32BBA38FA9330189-2649C12C29"],"requirements":["REQ-AC9E32BBA38FA9330189-39988937F7","REQ-AC9E32BBA38FA9330189-BBFC16FDE3"],"dependency":["REQ-AC9E32BBA38FA9330189-074848E0F6","REQ-AC9E32BBA38FA9330189-2649C12C29"],"failure":["REQ-AC9E32BBA38FA9330189-5831A23246","REQ-AC9E32BBA38FA9330189-FA19F47C71"],"verification":["TEST-AC9E32BBA38FA9330189-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-AC9E32BBA38FA9330189-R153-01","test":"TEST-AC9E32BBA38FA9330189-R153-01","status":"NotRun"},{"requirement":"REQ-AC9E32BBA38FA9330189-R153-02","test":"TEST-AC9E32BBA38FA9330189-R153-02","status":"NotRun"},{"requirement":"REQ-AC9E32BBA38FA9330189-R195-01","test":"TEST-AC9E32BBA38FA9330189-R195-01","status":"NotRun"},{"requirement":"REQ-AC9E32BBA38FA9330189-R196-01","test":"TEST-AC9E32BBA38FA9330189-R196-01","status":"NotRun"},{"requirement":"REQ-AC9E32BBA38FA9330189-R196-02","test":"TEST-AC9E32BBA38FA9330189-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-AC9E32BBA38FA9330189-R153-01","test":"TEST-AC9E32BBA38FA9330189-R153-01","status":"NotRun"},{"requirement":"REQ-AC9E32BBA38FA9330189-R153-02","test":"TEST-AC9E32BBA38FA9330189-R153-02","status":"NotRun"},{"requirement":"REQ-AC9E32BBA38FA9330189-R195-01","test":"TEST-AC9E32BBA38FA9330189-R195-01","status":"NotRun"},{"requirement":"REQ-AC9E32BBA38FA9330189-R196-01","test":"TEST-AC9E32BBA38FA9330189-R196-01","status":"NotRun"},{"requirement":"REQ-AC9E32BBA38FA9330189-R196-02","test":"TEST-AC9E32BBA38FA9330189-R196-02","status":"NotRun"},{"requirement":"REQ-AC9E32BBA38FA9330189-R235-01","test":"TEST-AC9E32BBA38FA9330189-R235-01","status":"NotRun"}]
 r195_review: {"disposition":"EXT0-BOOL-DESC scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 r196_review: {"disposition":"New verification-only unit composition proposal; separate approval pending","remaining_gate":"Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun."}
 ---
@@ -236,3 +236,11 @@ Controlling design references: [extension-api.md](../../docs/implementation/crat
 **Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 235 — Actual default-off extension-api crate manifest
+
+**REQ-AC9E32BBA38FA9330189-R235-01.** Integrate the exact prior selected source and approved feature/edge graph into the repository manifest, default features empty, no implicit all-features union or new activation. Select ext0-bool-desc and ext1-metadata-plan (independent, combined refusal); preserve root governance, exact edition/toolchain, no extra dev/build dependency or automatic target.
+
+**TEST-AC9E32BBA38FA9330189-R235-01 (NotRun; verifies REQ-AC9E32BBA38FA9330189-R235-01).** Build/test selected actual crate from workspace with locked offline graph and strict Clippy; default-off remains inactive, no production release.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-168D30E553B0A74F9AA8"
 title: "Rust contract: tests/security/tenant_isolation.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 196
+revision: 9
+package_revision: 236
 status: "draft"
 implementation_status: "not-started"
 component: "tests/security/tenant_isolation.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-168D30E553B0A74F9AA8-813FFB0E44","REQ-168D30E553B0A74F9AA8-6D2BA34116","REQ-168D30E553B0A74F9AA8-R153-01","REQ-168D30E553B0A74F9AA8-R153-02","REQ-168D30E553B0A74F9AA8-R163-01","REQ-168D30E553B0A74F9AA8-R165-01","REQ-168D30E553B0A74F9AA8-R193-01","REQ-168D30E553B0A74F9AA8-R195-01","REQ-168D30E553B0A74F9AA8-R196-01"]
-test_ids: ["TEST-168D30E553B0A74F9AA8-A2E94225D0","TEST-168D30E553B0A74F9AA8-8B424E012D","TEST-168D30E553B0A74F9AA8-462CB555EF","TEST-168D30E553B0A74F9AA8-R153-01","TEST-168D30E553B0A74F9AA8-R153-02","TEST-168D30E553B0A74F9AA8-R163-01","TEST-168D30E553B0A74F9AA8-R165-01","TEST-168D30E553B0A74F9AA8-R193-01","TEST-168D30E553B0A74F9AA8-R195-01","TEST-168D30E553B0A74F9AA8-R196-01"]
+requirement_ids: ["REQ-168D30E553B0A74F9AA8-813FFB0E44","REQ-168D30E553B0A74F9AA8-6D2BA34116","REQ-168D30E553B0A74F9AA8-R153-01","REQ-168D30E553B0A74F9AA8-R153-02","REQ-168D30E553B0A74F9AA8-R163-01","REQ-168D30E553B0A74F9AA8-R165-01","REQ-168D30E553B0A74F9AA8-R193-01","REQ-168D30E553B0A74F9AA8-R195-01","REQ-168D30E553B0A74F9AA8-R196-01","REQ-168D30E553B0A74F9AA8-R236-01"]
+test_ids: ["TEST-168D30E553B0A74F9AA8-A2E94225D0","TEST-168D30E553B0A74F9AA8-8B424E012D","TEST-168D30E553B0A74F9AA8-462CB555EF","TEST-168D30E553B0A74F9AA8-R153-01","TEST-168D30E553B0A74F9AA8-R153-02","TEST-168D30E553B0A74F9AA8-R163-01","TEST-168D30E553B0A74F9AA8-R165-01","TEST-168D30E553B0A74F9AA8-R193-01","TEST-168D30E553B0A74F9AA8-R195-01","TEST-168D30E553B0A74F9AA8-R196-01","TEST-168D30E553B0A74F9AA8-R236-01"]
 referenced_requirement_ids: ["F21","F23","F28","P099"]
 prior_document_sha256: "67ea615838ce53380f5b82cfe4940a4a4c4871608e617e373cb0a3c5c1bda6ae"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "e318f31385db08da99b176941350665e1a6a2da38dad99e78d189a43ef7da55a"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-168D30E553B0A74F9AA8-813FFB0E44","REQ-168D30E553B0A74F9AA8-6D2BA34116"],"dependency":["TEST-168D30E553B0A74F9AA8-462CB555EF"],"verification":["TEST-168D30E553B0A74F9AA8-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-168D30E553B0A74F9AA8-R153-01","test":"TEST-168D30E553B0A74F9AA8-R153-01","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R153-02","test":"TEST-168D30E553B0A74F9AA8-R153-02","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R163-01","test":"TEST-168D30E553B0A74F9AA8-R163-01","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R165-01","test":"TEST-168D30E553B0A74F9AA8-R165-01","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R193-01","test":"TEST-168D30E553B0A74F9AA8-R193-01","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R195-01","test":"TEST-168D30E553B0A74F9AA8-R195-01","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R196-01","test":"TEST-168D30E553B0A74F9AA8-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-168D30E553B0A74F9AA8-R153-01","test":"TEST-168D30E553B0A74F9AA8-R153-01","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R153-02","test":"TEST-168D30E553B0A74F9AA8-R153-02","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R163-01","test":"TEST-168D30E553B0A74F9AA8-R163-01","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R165-01","test":"TEST-168D30E553B0A74F9AA8-R165-01","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R193-01","test":"TEST-168D30E553B0A74F9AA8-R193-01","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R195-01","test":"TEST-168D30E553B0A74F9AA8-R195-01","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R196-01","test":"TEST-168D30E553B0A74F9AA8-R196-01","status":"NotRun"},{"requirement":"REQ-168D30E553B0A74F9AA8-R236-01","test":"TEST-168D30E553B0A74F9AA8-R236-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified selected tenant isolation across owner-specific surfaces, no shared-scope fallback."}
 r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Production tenant service, cache/shared backup and remote scope equivalence"}
 approved_design_scopes: ["VERIFY-EMBEDDED-g1-v: D4 scoped; runtime NotRun"]
@@ -308,3 +308,12 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 — Selected local implementation
+
+Two independent scoped real local owner instances with identical fixture labels hold distinct items/7 values 12 and 99. Foreign ledger grant and foreign typed request both refuse; old closed handle cannot read; each owner closes independently. No shared tenant service, portable token, runtime credentials or cross-instance grant minting.
+
+**REQ-168D30E553B0A74F9AA8-R236-01.** Preserve the original approved scoped owner path and fail closed outside its selected contract.
+
+**TEST-168D30E553B0A74F9AA8-R236-01 (NotRun contractual register; verifies REQ-168D30E553B0A74F9AA8-R236-01).** Reproduce the exact selected and negative observations above against actual owners. Local execution evidence is recorded separately; this amendment makes no production/hosted readiness assertion.

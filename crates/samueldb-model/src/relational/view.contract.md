@@ -300,3 +300,12 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — exact selected native implementation handoff
+
+Validate exact original descriptor scope, version, Integer aggregate and same owner custody. Successor is checked frontier +1 only. Return independently charged replacement; no Query delta calculation, receipt, state mutation or authoritative current report.
+
+**REQ-R237-CRATES-SAMUELDB-MODEL-SRC-RELATIONAL-VIEW-RS-01.** Preserve the scoped owner obligation above, fail closed on mismatched supplied identity or graph, and do not promote fixture evidence to live authority.
+
+**TEST-R237-CRATES-SAMUELDB-MODEL-SRC-RELATIONAL-VIEW-RS-01 (NotRun pending independent release qualification).** Validate exact selected graph and real local scoped fixture output; verify incompatible selection or input refuses without authoritative result. Actual selected native execution evidence is tracked separately from design status.

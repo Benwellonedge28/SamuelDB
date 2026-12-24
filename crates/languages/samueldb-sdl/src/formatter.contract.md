@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B0359267D52523BDEC73"
 title: "Contract: crates/languages/samueldb-sdl/src/formatter.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 8
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-sdl/src/formatter.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B0359267D52523BDEC73-51038F76EB","REQ-B0359267D52523BDEC73-R153-01","REQ-B0359267D52523BDEC73-R153-02","REQ-B0359267D52523BDEC73-R165-01","REQ-B0359267D52523BDEC73-R193-01","REQ-B0359267D52523BDEC73-R195-01","REQ-B0359267D52523BDEC73-R196-01","REQ-B0359267D52523BDEC73-R196-02"]
-test_ids: ["TEST-B0359267D52523BDEC73-0021C35443","TEST-B0359267D52523BDEC73-09F73F86A2","TEST-B0359267D52523BDEC73-1D05290986","TEST-B0359267D52523BDEC73-R153-01","TEST-B0359267D52523BDEC73-R153-02","TEST-B0359267D52523BDEC73-R165-01","TEST-B0359267D52523BDEC73-R193-01","TEST-B0359267D52523BDEC73-R195-01","TEST-B0359267D52523BDEC73-R196-01","TEST-B0359267D52523BDEC73-R196-02"]
+requirement_ids: ["REQ-B0359267D52523BDEC73-51038F76EB","REQ-B0359267D52523BDEC73-R153-01","REQ-B0359267D52523BDEC73-R153-02","REQ-B0359267D52523BDEC73-R165-01","REQ-B0359267D52523BDEC73-R193-01","REQ-B0359267D52523BDEC73-R195-01","REQ-B0359267D52523BDEC73-R196-01","REQ-B0359267D52523BDEC73-R196-02","REQ-B0359267D52523BDEC73-R237-01"]
+test_ids: ["TEST-B0359267D52523BDEC73-0021C35443","TEST-B0359267D52523BDEC73-09F73F86A2","TEST-B0359267D52523BDEC73-1D05290986","TEST-B0359267D52523BDEC73-R153-01","TEST-B0359267D52523BDEC73-R153-02","TEST-B0359267D52523BDEC73-R165-01","TEST-B0359267D52523BDEC73-R193-01","TEST-B0359267D52523BDEC73-R195-01","TEST-B0359267D52523BDEC73-R196-01","TEST-B0359267D52523BDEC73-R196-02","TEST-B0359267D52523BDEC73-R237-01"]
 referenced_requirement_ids: ["P058"]
 prior_document_sha256: "b9bf216defeabf1f6191073befee7e705aca2a342625fcabeb28f6031e8196e7"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "fc4b92fc2faae9f0aa11f82b81c967674b6ca6f9f38e501dd43428a185b2ab0f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-B0359267D52523BDEC73-51038F76EB","TEST-B0359267D52523BDEC73-0021C35443"],"dependency":["TEST-B0359267D52523BDEC73-1D05290986"],"verification":["TEST-B0359267D52523BDEC73-1D05290986"]}}
-paired_requirement_tests: [{"requirement":"REQ-B0359267D52523BDEC73-R153-01","test":"TEST-B0359267D52523BDEC73-R153-01","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R153-02","test":"TEST-B0359267D52523BDEC73-R153-02","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R165-01","test":"TEST-B0359267D52523BDEC73-R165-01","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R193-01","test":"TEST-B0359267D52523BDEC73-R193-01","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R195-01","test":"TEST-B0359267D52523BDEC73-R195-01","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R196-01","test":"TEST-B0359267D52523BDEC73-R196-01","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R196-02","test":"TEST-B0359267D52523BDEC73-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B0359267D52523BDEC73-R153-01","test":"TEST-B0359267D52523BDEC73-R153-01","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R153-02","test":"TEST-B0359267D52523BDEC73-R153-02","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R165-01","test":"TEST-B0359267D52523BDEC73-R165-01","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R193-01","test":"TEST-B0359267D52523BDEC73-R193-01","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R195-01","test":"TEST-B0359267D52523BDEC73-R195-01","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R196-01","test":"TEST-B0359267D52523BDEC73-R196-01","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R196-02","test":"TEST-B0359267D52523BDEC73-R196-02","status":"NotRun"},{"requirement":"REQ-B0359267D52523BDEC73-R237-01","test":"TEST-B0359267D52523BDEC73-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"P058 qualified trivia/escaping and canonical format edition"}
 r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
 r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
@@ -308,3 +308,10 @@ Controlling design references: [sdl.md](../../../../docs/implementation/crates/s
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — scoped native candidate
+
+REQ-B0359267D52523BDEC73-R237-01: This role MUST preserve complete Q0 parse and private charged token layout/map, exact token kinds/bytes and independently reparsed AST structure, output only after work and checked custody; never apply edits. It MUST remain within the exact approved syntax selector and preexisting owner obligations. The output is inert and cannot establish query, model, storage, transaction, security or provider authority. Keep checked, grant-backed custody and preserve original UTF-8 spans and explicit errors.
+
+TEST-B0359267D52523BDEC73-R237-01: Run the exact independently selected native fixture for the role, including the governing complete-source positive and applicable malformed/trailing or unbound negative controls. Verify selected ordinary and test source membership, default-off isolation, original lexemes and settled resource custody; existing prior profiles must continue to pass. Actual evidence is collected separately; this documentary obligation remains NotRun.

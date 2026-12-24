@@ -3,8 +3,8 @@ document_id: "SDB-DOC-40F4DEEA9AA4BADC664B"
 title: "Rust contract: crates/samueldb-core/src/prelude.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 2
-package_revision: 149
+revision: 4
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-core/src/prelude.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-40F4DEEA9AA4BADC664B-813FFB0E44","REQ-40F4DEEA9AA4BADC664B-6D2BA34116","REQ-40F4DEEA9AA4BADC664B-R149-01","REQ-40F4DEEA9AA4BADC664B-R149-02"]
-test_ids: ["TEST-40F4DEEA9AA4BADC664B-A2E94225D0","TEST-40F4DEEA9AA4BADC664B-55116AEEF9","TEST-40F4DEEA9AA4BADC664B-66BC268FF8","TEST-40F4DEEA9AA4BADC664B-R149-01","TEST-40F4DEEA9AA4BADC664B-R149-02"]
+requirement_ids: ["REQ-40F4DEEA9AA4BADC664B-813FFB0E44","REQ-40F4DEEA9AA4BADC664B-6D2BA34116","REQ-40F4DEEA9AA4BADC664B-R149-01","REQ-40F4DEEA9AA4BADC664B-R149-02","REQ-40F4DEEA9AA4BADC664B-R214-01","REQ-40F4DEEA9AA4BADC664B-R223-01"]
+test_ids: ["TEST-40F4DEEA9AA4BADC664B-A2E94225D0","TEST-40F4DEEA9AA4BADC664B-55116AEEF9","TEST-40F4DEEA9AA4BADC664B-66BC268FF8","TEST-40F4DEEA9AA4BADC664B-R149-01","TEST-40F4DEEA9AA4BADC664B-R149-02","TEST-40F4DEEA9AA4BADC664B-R214-01","TEST-40F4DEEA9AA4BADC664B-R223-01"]
 referenced_requirement_ids: ["F01","F04","F20"]
-prior_document_sha256: "935828d4a6cf915efb1ca7ab68c5a319415c41e2f4e4784bed41828d7cff52ea"
+prior_document_sha256: "f2cf4bf438984881b4d144548fab72e99aea3b0dc8df3fd57d8eb898d376822b"
 source_revision: "Rev145"
 coverage_status: "R149 scoped semantic clarification; D4 review pending"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "c3d92eb7387f1971ba6111f4b959afe197efc566892c76aceb563ce73032134d"
-paired_requirement_tests: [{"requirement":"REQ-40F4DEEA9AA4BADC664B-R149-01","test":"TEST-40F4DEEA9AA4BADC664B-R149-01","status":"NotRun"},{"requirement":"REQ-40F4DEEA9AA4BADC664B-R149-02","test":"TEST-40F4DEEA9AA4BADC664B-R149-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-40F4DEEA9AA4BADC664B-R149-01","test":"TEST-40F4DEEA9AA4BADC664B-R149-01","status":"NotRun"},{"requirement":"REQ-40F4DEEA9AA4BADC664B-R149-02","test":"TEST-40F4DEEA9AA4BADC664B-R149-02","status":"NotRun"},{"requirement":"REQ-40F4DEEA9AA4BADC664B-R214-01","test":"TEST-40F4DEEA9AA4BADC664B-R214-01","status":"NotRun"},{"requirement":"REQ-40F4DEEA9AA4BADC664B-R223-01","test":"TEST-40F4DEEA9AA4BADC664B-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-core/src/prelude.rs
@@ -200,3 +200,16 @@ Prelude is ergonomic namespace only; not provider factory, registry approval, tr
 **Open before D4:** Reviewed concrete export set and compile-time identity tests, actual feature activation graph and compatibility baselines remain pending.
 
 **Revision history:** R149 adds two scoped mandatory requirements and their paired future acceptance cases. Previous IDs, content and all paths are retained.
+
+## Revision 214 — Scoped cancellation type aliases
+
+**REQ-40F4DEEA9AA4BADC664B-R214-01.** The ergonomic prelude MUST reexport the same Core writer cancellation and observation types without a parallel implementation, default-on feature, factory, implicit authority or new dependencies.
+
+**TEST-40F4DEEA9AA4BADC664B-R214-01.** Check ordinary g1-v prelude uses exact owner types; default-off compilation retains absence, and no authorization follows from import. Refer to the matching verified-file register for actual executed subsets; broader production and durable claims remain NotRun.
+
+
+## Rev223 — selected D1C-ID1 Core owner seam
+
+**REQ-40F4DEEA9AA4BADC664B-R223-01.** Mode3 named typed durable interface exports alongside shared inert structural types; importing any does not create policy, provider or lease.
+
+**TEST-40F4DEEA9AA4BADC664B-R223-01 (verifies REQ-40F4DEEA9AA4BADC664B-R223-01).** Selected graph compilation, original independently selected Q0/G1V prelude tests. Exact local execution evidence separate; full provider, release and production qualification remain NotRun.

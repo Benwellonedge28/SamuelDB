@@ -3,8 +3,8 @@ document_id: "SDB-DOC-6908BE8955DC34063280"
 title: "Rust contract: crates/samueldb-storage-native/src/manifest.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 163
+revision: 8
+package_revision: 225
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/manifest.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-6908BE8955DC34063280-813FFB0E44","REQ-6908BE8955DC34063280-6D2BA34116","REQ-6908BE8955DC34063280-R151-01","REQ-6908BE8955DC34063280-R151-02","REQ-6908BE8955DC34063280-R159-01","REQ-6908BE8955DC34063280-R160-01","REQ-6908BE8955DC34063280-R161-01","REQ-6908BE8955DC34063280-R163-01"]
-test_ids: ["TEST-6908BE8955DC34063280-A2E94225D0","TEST-6908BE8955DC34063280-C5E10E3BB0","TEST-6908BE8955DC34063280-D1764D4AC7","TEST-6908BE8955DC34063280-R151-01","TEST-6908BE8955DC34063280-R151-02","TEST-6908BE8955DC34063280-R159-01","TEST-6908BE8955DC34063280-R160-01","TEST-6908BE8955DC34063280-R161-01","TEST-6908BE8955DC34063280-R163-01"]
+requirement_ids: ["REQ-6908BE8955DC34063280-813FFB0E44","REQ-6908BE8955DC34063280-6D2BA34116","REQ-6908BE8955DC34063280-R151-01","REQ-6908BE8955DC34063280-R151-02","REQ-6908BE8955DC34063280-R159-01","REQ-6908BE8955DC34063280-R160-01","REQ-6908BE8955DC34063280-R161-01","REQ-6908BE8955DC34063280-R163-01","REQ-6908BE8955DC34063280-R224-01","REQ-6908BE8955DC34063280-R225-01"]
+test_ids: ["TEST-6908BE8955DC34063280-A2E94225D0","TEST-6908BE8955DC34063280-C5E10E3BB0","TEST-6908BE8955DC34063280-D1764D4AC7","TEST-6908BE8955DC34063280-R151-01","TEST-6908BE8955DC34063280-R151-02","TEST-6908BE8955DC34063280-R159-01","TEST-6908BE8955DC34063280-R160-01","TEST-6908BE8955DC34063280-R161-01","TEST-6908BE8955DC34063280-R163-01","TEST-6908BE8955DC34063280-R224-01","TEST-6908BE8955DC34063280-R225-01"]
 referenced_requirement_ids: ["F09","F11"]
 prior_document_sha256: "0d82298669a335bdeede60ecbcab59559d05eed019689f2be97bc31364aacd6e"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "e7e680e5995ba3e2619129a9b10a0b10c65270f0207ddb1a98e86afd5f3e03b4"
-paired_requirement_tests: [{"requirement":"REQ-6908BE8955DC34063280-R151-01","test":"TEST-6908BE8955DC34063280-R151-01","status":"NotRun"},{"requirement":"REQ-6908BE8955DC34063280-R151-02","test":"TEST-6908BE8955DC34063280-R151-02","status":"NotRun"},{"requirement":"REQ-6908BE8955DC34063280-R159-01","test":"TEST-6908BE8955DC34063280-R159-01","status":"NotRun"},{"requirement":"REQ-6908BE8955DC34063280-R160-01","test":"TEST-6908BE8955DC34063280-R160-01","status":"NotRun"},{"requirement":"REQ-6908BE8955DC34063280-R161-01","test":"TEST-6908BE8955DC34063280-R161-01","status":"NotRun"},{"requirement":"REQ-6908BE8955DC34063280-R163-01","test":"TEST-6908BE8955DC34063280-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-6908BE8955DC34063280-R151-01","test":"TEST-6908BE8955DC34063280-R151-01","status":"NotRun"},{"requirement":"REQ-6908BE8955DC34063280-R151-02","test":"TEST-6908BE8955DC34063280-R151-02","status":"NotRun"},{"requirement":"REQ-6908BE8955DC34063280-R159-01","test":"TEST-6908BE8955DC34063280-R159-01","status":"NotRun"},{"requirement":"REQ-6908BE8955DC34063280-R160-01","test":"TEST-6908BE8955DC34063280-R160-01","status":"NotRun"},{"requirement":"REQ-6908BE8955DC34063280-R161-01","test":"TEST-6908BE8955DC34063280-R161-01","status":"NotRun"},{"requirement":"REQ-6908BE8955DC34063280-R163-01","test":"TEST-6908BE8955DC34063280-R163-01","status":"NotRun"},{"requirement":"REQ-6908BE8955DC34063280-R224-01","test":"TEST-6908BE8955DC34063280-R224-01","status":"NotRun"},{"requirement":"REQ-6908BE8955DC34063280-R225-01","test":"TEST-6908BE8955DC34063280-R225-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-native/src/manifest.rs
@@ -264,3 +264,17 @@ Controlling design references: [64-store-bootstrap-and-authority-slots.md](../..
 **TEST-6908BE8955DC34063280-R163-01 (NotRun; verifies REQ-6908BE8955DC34063280-R163-01).** NotRun: Archived manifest advertises same logical frontier but independently sourced protected scope and different store allocation ledgers. No root published, fallback manifest selection or WAL reclaim.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 224 — Exact plain native physical fixture implementation
+
+**REQ-6908BE8955DC34063280-R224-01.** Exact full F1 Manifest descriptor/storage identity and payload digest, checked object and sealed count/extent, sorted unique typed physical pairs, exact sealed descriptors and predecessor relationships, active separate. Outcome reference must name exact outcome object unless clean genesis structural shape; position-zero non-genesis absent outcome refuses. Structural view alone cannot qualify retained allocation/terminal coverage or publish non-genesis.
+
+**TEST-6908BE8955DC34063280-R224-01 (verifies REQ-6908BE8955DC34063280-R224-01).** Exact true clean genesis fixture and wrong digest/CRC; non-genesis position-zero absence refused despite valid F1 and digest. Observed scoped local evidence is separately recorded. Production/host qualification, generic reopen/rotation and hosted CI remain NotRun.
+
+
+## Revision 225 — Original prefix and physical reopen/staging prerequisite
+
+**REQ-6908BE8955DC34063280-R225-01.** Verified structural manifest exposes exact predecessor digest, active predecessor and checked original sealed object descriptors/first-last commit coordinate/previous digest, allowing physical reopen/immutable staging checks without granting semantic terminal or outcome coverage. Candidate retains existing checkpoint position/catalog/policy and all prior exact object and sealed history references; successor predecessor and prior seal bytes must match.
+
+**TEST-6908BE8955DC34063280-R225-01 (verifies REQ-6908BE8955DC34063280-R225-01).** Actual fresh header-only candidate physically stages new required outcome-shaped member, new writer header and next immutable manifest without altering CURRENT; non-genesis position-zero missing actual outcome ref refuses. Actual scoped local evidence is recorded separately; production/host qualification, positive non-genesis slot publication and writable reopen remain NotRun.

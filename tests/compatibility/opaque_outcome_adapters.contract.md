@@ -3,8 +3,8 @@ document_id: "SDB-DOC-45AE7946D41B276FBBE8"
 title: "Contract: tests/compatibility/opaque_outcome_adapters.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "tests/compatibility/opaque_outcome_adapters.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-45AE7946D41B276FBBE8-R154-01","REQ-45AE7946D41B276FBBE8-R154-02","REQ-45AE7946D41B276FBBE8-R193-01","REQ-45AE7946D41B276FBBE8-R196-01","REQ-45AE7946D41B276FBBE8-R197-01"]
-test_ids: ["TEST-45AE7946D41B276FBBE8-C0E03918EF","TEST-45AE7946D41B276FBBE8-9A4EC0A2BE","TEST-45AE7946D41B276FBBE8-BE6F09720D","TEST-45AE7946D41B276FBBE8-R154-01","TEST-45AE7946D41B276FBBE8-R154-02","TEST-45AE7946D41B276FBBE8-R193-01","TEST-45AE7946D41B276FBBE8-R196-01","TEST-45AE7946D41B276FBBE8-R197-01"]
+requirement_ids: ["REQ-45AE7946D41B276FBBE8-R154-01","REQ-45AE7946D41B276FBBE8-R154-02","REQ-45AE7946D41B276FBBE8-R193-01","REQ-45AE7946D41B276FBBE8-R196-01","REQ-45AE7946D41B276FBBE8-R197-01","REQ-45AE7946D41B276FBBE8-R237-01"]
+test_ids: ["TEST-45AE7946D41B276FBBE8-C0E03918EF","TEST-45AE7946D41B276FBBE8-9A4EC0A2BE","TEST-45AE7946D41B276FBBE8-BE6F09720D","TEST-45AE7946D41B276FBBE8-R154-01","TEST-45AE7946D41B276FBBE8-R154-02","TEST-45AE7946D41B276FBBE8-R193-01","TEST-45AE7946D41B276FBBE8-R196-01","TEST-45AE7946D41B276FBBE8-R197-01","TEST-45AE7946D41B276FBBE8-R237-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "b5e92bbc107c9a787ebfb94eccbf60ee74cfc6c420d6625933bd260b7c5783fb"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "73f8cc5772f3e9ce5317f3e3e60c5bf9ab9def696d78330826c4cfa7218f4b6d"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-45AE7946D41B276FBBE8-BE6F09720D"],"verification":["TEST-45AE7946D41B276FBBE8-BE6F09720D"]}}
-paired_requirement_tests: [{"requirement":"REQ-45AE7946D41B276FBBE8-R154-01","test":"TEST-45AE7946D41B276FBBE8-R154-01","status":"NotRun"},{"requirement":"REQ-45AE7946D41B276FBBE8-R154-02","test":"TEST-45AE7946D41B276FBBE8-R154-02","status":"NotRun"},{"requirement":"REQ-45AE7946D41B276FBBE8-R193-01","test":"TEST-45AE7946D41B276FBBE8-R193-01","status":"NotRun"},{"requirement":"REQ-45AE7946D41B276FBBE8-R196-01","test":"TEST-45AE7946D41B276FBBE8-R196-01","status":"NotRun"},{"requirement":"REQ-45AE7946D41B276FBBE8-R197-01","test":"TEST-45AE7946D41B276FBBE8-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-45AE7946D41B276FBBE8-R154-01","test":"TEST-45AE7946D41B276FBBE8-R154-01","status":"NotRun"},{"requirement":"REQ-45AE7946D41B276FBBE8-R154-02","test":"TEST-45AE7946D41B276FBBE8-R154-02","status":"NotRun"},{"requirement":"REQ-45AE7946D41B276FBBE8-R193-01","test":"TEST-45AE7946D41B276FBBE8-R193-01","status":"NotRun"},{"requirement":"REQ-45AE7946D41B276FBBE8-R196-01","test":"TEST-45AE7946D41B276FBBE8-R196-01","status":"NotRun"},{"requirement":"REQ-45AE7946D41B276FBBE8-R197-01","test":"TEST-45AE7946D41B276FBBE8-R197-01","status":"NotRun"},{"requirement":"REQ-45AE7946D41B276FBBE8-R237-01","test":"TEST-45AE7946D41B276FBBE8-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Approved durable operation ledger, exact versioned SDK/CLI/REST adapters."}
 r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"actual opaque cross-language adapters, live receipts and SDK transport remain held."}
 approved_design_scopes: ["VERIFY-OPAQUE_OUTCOME_ADAPTERS: D4 scoped; runtime NotRun"]
@@ -255,3 +255,10 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Selected inert verification attachment
+
+**REQ-45AE7946D41B276FBBE8-R237-01.** Exercise actual resolve_original through private selected owner child with independently frozen original scope/key/digest/owner tuple, both terminal decisions, unresolved marker, changed digest conflict, forbidden marker and scope/owner/key mismatch nondisclosure, exhausted work refusal, zero retained grant. Pure comparison only: no real receipts, cross-language adapter or engine dispatch.
+
+**TEST-45AE7946D41B276FBBE8-R237-01 (NotRun in design; verifies REQ-45AE7946D41B276FBBE8-R237-01).** Compile the exact approved native selected unit graph and execute the fixed positive/refusal fixtures with independent expected values and measured resource settlement. Actual selected local evidence is indexed separately; no production qualification.

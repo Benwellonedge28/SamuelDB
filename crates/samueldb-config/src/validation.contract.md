@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2006354824B341FE13F3"
 title: "Rust contract: crates/samueldb-config/src/validation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 195
+revision: 7
+package_revision: 233
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-config/src/validation.rs"
@@ -296,3 +296,10 @@ Controlling design references: [config.md](../../../docs/implementation/crates/c
 **Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 233 — Fixed borrowed layer normalization
+
+**REQ-2006354824B341FE13F3-R233-CFG-01.** Normalize each deployment/session/operation layer in order using two optional slots; overlength before entry visit, unsupported before duplicate, then require both caps before numerical composition. Explicit zero versus omission, no hidden projection bypass. CFG1 valid parsed entries do not bypass this validation. Scope remains the previously approved CFG0-BUDGET-INSPECT and/or CFG1-FIXTURE-TRANSITION exact local candidate only. No actual repository Cargo activation or deployment qualification.
+
+**TEST-2006354824B341FE13F3-R233-CFG-01 (NotRun in design; verifies REQ-2006354824B341FE13F3-R233-CFG-01).** Shape ordering, unsupported and duplicate, missing cap versus widening, reversed order preserved, invalid Neither rejects. Standalone isolated exact source and feature build evidence recorded separately from this design.

@@ -3,10 +3,10 @@ document_id: "SDB-DOC-16A8FC509347363FE410"
 title: "Rust contract: crates/samueldb-cli/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-cli/src/lib.rs"
 contract_level: 4
 design_path: "crates/samueldb-cli/src/lib.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/cli.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-16A8FC509347363FE410-813FFB0E44","REQ-16A8FC509347363FE410-6D2BA34116","REQ-16A8FC509347363FE410-R154-01","REQ-16A8FC509347363FE410-R154-02","REQ-16A8FC509347363FE410-R193-01","REQ-16A8FC509347363FE410-R195-01","REQ-16A8FC509347363FE410-R196-01","REQ-16A8FC509347363FE410-R196-02"]
-test_ids: ["TEST-16A8FC509347363FE410-A2E94225D0","TEST-16A8FC509347363FE410-E3641F06A0","TEST-16A8FC509347363FE410-83E15902D6","TEST-16A8FC509347363FE410-R154-01","TEST-16A8FC509347363FE410-R154-02","TEST-16A8FC509347363FE410-R193-01","TEST-16A8FC509347363FE410-R195-01","TEST-16A8FC509347363FE410-R196-01","TEST-16A8FC509347363FE410-R196-02"]
+requirement_ids: ["REQ-16A8FC509347363FE410-813FFB0E44","REQ-16A8FC509347363FE410-6D2BA34116","REQ-16A8FC509347363FE410-R154-01","REQ-16A8FC509347363FE410-R154-02","REQ-16A8FC509347363FE410-R193-01","REQ-16A8FC509347363FE410-R195-01","REQ-16A8FC509347363FE410-R196-01","REQ-16A8FC509347363FE410-R196-02","REQ-16A8FC509347363FE410-R235-01"]
+test_ids: ["TEST-16A8FC509347363FE410-A2E94225D0","TEST-16A8FC509347363FE410-E3641F06A0","TEST-16A8FC509347363FE410-83E15902D6","TEST-16A8FC509347363FE410-R154-01","TEST-16A8FC509347363FE410-R154-02","TEST-16A8FC509347363FE410-R193-01","TEST-16A8FC509347363FE410-R195-01","TEST-16A8FC509347363FE410-R196-01","TEST-16A8FC509347363FE410-R196-02","TEST-16A8FC509347363FE410-R235-01"]
 referenced_requirement_ids: ["F20","F26","F55","F58"]
 prior_document_sha256: "270f899c8456e55a8921c9d85b0feb4c5eee42350e600fb741e8ddaae1051f34"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "39bd29108390aee2a8ab67e64c22ca090cf33a12c24e18b85c8075a8e499be1f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-16A8FC509347363FE410-813FFB0E44","REQ-16A8FC509347363FE410-6D2BA34116"],"dependency":["TEST-16A8FC509347363FE410-83E15902D6"],"verification":["TEST-16A8FC509347363FE410-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-16A8FC509347363FE410-R154-01","test":"TEST-16A8FC509347363FE410-R154-01","status":"NotRun"},{"requirement":"REQ-16A8FC509347363FE410-R154-02","test":"TEST-16A8FC509347363FE410-R154-02","status":"NotRun"},{"requirement":"REQ-16A8FC509347363FE410-R193-01","test":"TEST-16A8FC509347363FE410-R193-01","status":"NotRun"},{"requirement":"REQ-16A8FC509347363FE410-R195-01","test":"TEST-16A8FC509347363FE410-R195-01","status":"NotRun"},{"requirement":"REQ-16A8FC509347363FE410-R196-01","test":"TEST-16A8FC509347363FE410-R196-01","status":"NotRun"},{"requirement":"REQ-16A8FC509347363FE410-R196-02","test":"TEST-16A8FC509347363FE410-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-16A8FC509347363FE410-R154-01","test":"TEST-16A8FC509347363FE410-R154-01","status":"NotRun"},{"requirement":"REQ-16A8FC509347363FE410-R154-02","test":"TEST-16A8FC509347363FE410-R154-02","status":"NotRun"},{"requirement":"REQ-16A8FC509347363FE410-R193-01","test":"TEST-16A8FC509347363FE410-R193-01","status":"NotRun"},{"requirement":"REQ-16A8FC509347363FE410-R195-01","test":"TEST-16A8FC509347363FE410-R195-01","status":"NotRun"},{"requirement":"REQ-16A8FC509347363FE410-R196-01","test":"TEST-16A8FC509347363FE410-R196-01","status":"NotRun"},{"requirement":"REQ-16A8FC509347363FE410-R196-02","test":"TEST-16A8FC509347363FE410-R196-02","status":"NotRun"},{"requirement":"REQ-16A8FC509347363FE410-R235-01","test":"TEST-16A8FC509347363FE410-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact selected public export inventory and safe graph/profile closure."}
 r195_review: {"disposition":"CLI0-CATALOG scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 r196_review: {"disposition":"CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
@@ -296,3 +296,11 @@ Controlling design references: [cli.md](../../../docs/implementation/crates/cli.
 **Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 235 — Selected CLI0 catalogue library
+
+**REQ-16A8FC509347363FE410-R235-01.** Default off, only named existing catalogue parser/static descriptor modules, no dependency or operational effect. CLI1 is separate explicit bin feature requiring CLI0; library exposes no sink or actual dispatch.
+
+**TEST-16A8FC509347363FE410-R235-01 (NotRun; verifies REQ-16A8FC509347363FE410-R235-01).** All nine fixtures actual selected library plus native bin tests under separate selector.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

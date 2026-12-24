@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F6515CD76E8AB0943FF2"
 title: "Contract: crates/languages/samueldb-language-api/src/frontend.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 194
+revision: 9
+package_revision: 219
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-language-api/src/frontend.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/language-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F6515CD76E8AB0943FF2-7F3E86DD5E","REQ-F6515CD76E8AB0943FF2-R153-01","REQ-F6515CD76E8AB0943FF2-R153-02","REQ-F6515CD76E8AB0943FF2-R165-01","REQ-F6515CD76E8AB0943FF2-R167-01","REQ-F6515CD76E8AB0943FF2-R168-01","REQ-F6515CD76E8AB0943FF2-R169-01","REQ-F6515CD76E8AB0943FF2-R194-01"]
-test_ids: ["TEST-F6515CD76E8AB0943FF2-822A5B4516","TEST-F6515CD76E8AB0943FF2-4BFABAB3C1","TEST-F6515CD76E8AB0943FF2-25D4EFB865","TEST-F6515CD76E8AB0943FF2-R153-01","TEST-F6515CD76E8AB0943FF2-R153-02","TEST-F6515CD76E8AB0943FF2-R165-01","TEST-F6515CD76E8AB0943FF2-R167-01","TEST-F6515CD76E8AB0943FF2-R168-01","TEST-F6515CD76E8AB0943FF2-R169-01","TEST-F6515CD76E8AB0943FF2-R194-01"]
+requirement_ids: ["REQ-F6515CD76E8AB0943FF2-7F3E86DD5E","REQ-F6515CD76E8AB0943FF2-R153-01","REQ-F6515CD76E8AB0943FF2-R153-02","REQ-F6515CD76E8AB0943FF2-R165-01","REQ-F6515CD76E8AB0943FF2-R167-01","REQ-F6515CD76E8AB0943FF2-R168-01","REQ-F6515CD76E8AB0943FF2-R169-01","REQ-F6515CD76E8AB0943FF2-R194-01","REQ-F6515CD76E8AB0943FF2-R219-01"]
+test_ids: ["TEST-F6515CD76E8AB0943FF2-822A5B4516","TEST-F6515CD76E8AB0943FF2-4BFABAB3C1","TEST-F6515CD76E8AB0943FF2-25D4EFB865","TEST-F6515CD76E8AB0943FF2-R153-01","TEST-F6515CD76E8AB0943FF2-R153-02","TEST-F6515CD76E8AB0943FF2-R165-01","TEST-F6515CD76E8AB0943FF2-R167-01","TEST-F6515CD76E8AB0943FF2-R168-01","TEST-F6515CD76E8AB0943FF2-R169-01","TEST-F6515CD76E8AB0943FF2-R194-01","TEST-F6515CD76E8AB0943FF2-R219-01"]
 referenced_requirement_ids: ["P099"]
 prior_document_sha256: "a5eaf9f13bfbdcc4b05515074bc95b4848673ff9901f8b35cfa1b9fb02c38723"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "77f4dc286ea117c8c70169167ac515bef59a0eec63a0ffe4f80c73a856f9999f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-F6515CD76E8AB0943FF2-7F3E86DD5E","TEST-F6515CD76E8AB0943FF2-822A5B4516"],"dependency":["TEST-F6515CD76E8AB0943FF2-25D4EFB865"],"verification":["TEST-F6515CD76E8AB0943FF2-25D4EFB865"]}}
-paired_requirement_tests: [{"requirement":"REQ-F6515CD76E8AB0943FF2-R153-01","test":"TEST-F6515CD76E8AB0943FF2-R153-01","status":"NotRun"},{"requirement":"REQ-F6515CD76E8AB0943FF2-R153-02","test":"TEST-F6515CD76E8AB0943FF2-R153-02","status":"NotRun"},{"requirement":"REQ-F6515CD76E8AB0943FF2-R165-01","test":"TEST-F6515CD76E8AB0943FF2-R165-01","status":"NotRun"},{"requirement":"REQ-F6515CD76E8AB0943FF2-R167-01","test":"TEST-F6515CD76E8AB0943FF2-R167-01","status":"NotRun"},{"requirement":"REQ-F6515CD76E8AB0943FF2-R168-01","test":"TEST-F6515CD76E8AB0943FF2-R168-01","status":"NotRun"},{"requirement":"REQ-F6515CD76E8AB0943FF2-R169-01","test":"TEST-F6515CD76E8AB0943FF2-R169-01","status":"NotRun"},{"requirement":"REQ-F6515CD76E8AB0943FF2-R194-01","test":"TEST-F6515CD76E8AB0943FF2-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F6515CD76E8AB0943FF2-R153-01","test":"TEST-F6515CD76E8AB0943FF2-R153-01","status":"NotRun"},{"requirement":"REQ-F6515CD76E8AB0943FF2-R153-02","test":"TEST-F6515CD76E8AB0943FF2-R153-02","status":"NotRun"},{"requirement":"REQ-F6515CD76E8AB0943FF2-R165-01","test":"TEST-F6515CD76E8AB0943FF2-R165-01","status":"NotRun"},{"requirement":"REQ-F6515CD76E8AB0943FF2-R167-01","test":"TEST-F6515CD76E8AB0943FF2-R167-01","status":"NotRun"},{"requirement":"REQ-F6515CD76E8AB0943FF2-R168-01","test":"TEST-F6515CD76E8AB0943FF2-R168-01","status":"NotRun"},{"requirement":"REQ-F6515CD76E8AB0943FF2-R169-01","test":"TEST-F6515CD76E8AB0943FF2-R169-01","status":"NotRun"},{"requirement":"REQ-F6515CD76E8AB0943FF2-R194-01","test":"TEST-F6515CD76E8AB0943FF2-R194-01","status":"NotRun"},{"requirement":"REQ-F6515CD76E8AB0943FF2-R219-01","test":"TEST-F6515CD76E8AB0943FF2-R219-01","status":"Pass"}]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 ---
 
@@ -284,3 +284,12 @@ Controlling design references: [language-api.md](../../../../docs/implementation
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 219 candidate — isolated SDL-neutral syntax lane
+
+**REQ-F6515CD76E8AB0943FF2-R219-01.** The local selected syntax module MUST preserve its owner boundary and the stated scoped behaviour. Exact immutable borrowed source view stores original string identity and checks UTF-8 range bounds. sdl0_diagnostic_stale_and_mid_scalar_span_are_excluded passed for mid-scalar and stale-view exclusions.
+
+**TEST-F6515CD76E8AB0943FF2-R219-01 (Pass; verifies REQ-F6515CD76E8AB0943FF2-R219-01, isolated syntax/graph only).** Exact two-crate selected/off local x86_64-unknown-linux-gnu Rust 1.97.1 checks, six targeted unit tests and selected all-target Clippy passed. No host, Query, transaction, provider, authorization or runtime result qualification.
+
+Existing parent contracts and historical statuses remain unchanged. Public inert construction never creates parser provenance or permission; full SDL0-Q0 ingress remains held. No protected CI or repository publication.

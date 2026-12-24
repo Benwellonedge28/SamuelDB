@@ -3,10 +3,10 @@ document_id: "SDB-DOC-DA19B0AF2EB523FC77D1"
 title: "Rust contract: crates/samueldb-cli/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-cli/src/main.rs"
 contract_level: 4
 design_path: "crates/samueldb-cli/src/main.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/cli.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-DA19B0AF2EB523FC77D1-813FFB0E44","REQ-DA19B0AF2EB523FC77D1-6D2BA34116","REQ-DA19B0AF2EB523FC77D1-R154-01","REQ-DA19B0AF2EB523FC77D1-R154-02","REQ-DA19B0AF2EB523FC77D1-R193-01","REQ-DA19B0AF2EB523FC77D1-R196-01","REQ-DA19B0AF2EB523FC77D1-R197-01"]
-test_ids: ["TEST-DA19B0AF2EB523FC77D1-A2E94225D0","TEST-DA19B0AF2EB523FC77D1-054E306228","TEST-DA19B0AF2EB523FC77D1-FCECD3959D","TEST-DA19B0AF2EB523FC77D1-R154-01","TEST-DA19B0AF2EB523FC77D1-R154-02","TEST-DA19B0AF2EB523FC77D1-R193-01","TEST-DA19B0AF2EB523FC77D1-R196-01","TEST-DA19B0AF2EB523FC77D1-R197-01"]
+requirement_ids: ["REQ-DA19B0AF2EB523FC77D1-813FFB0E44","REQ-DA19B0AF2EB523FC77D1-6D2BA34116","REQ-DA19B0AF2EB523FC77D1-R154-01","REQ-DA19B0AF2EB523FC77D1-R154-02","REQ-DA19B0AF2EB523FC77D1-R193-01","REQ-DA19B0AF2EB523FC77D1-R196-01","REQ-DA19B0AF2EB523FC77D1-R197-01","REQ-DA19B0AF2EB523FC77D1-R235-01"]
+test_ids: ["TEST-DA19B0AF2EB523FC77D1-A2E94225D0","TEST-DA19B0AF2EB523FC77D1-054E306228","TEST-DA19B0AF2EB523FC77D1-FCECD3959D","TEST-DA19B0AF2EB523FC77D1-R154-01","TEST-DA19B0AF2EB523FC77D1-R154-02","TEST-DA19B0AF2EB523FC77D1-R193-01","TEST-DA19B0AF2EB523FC77D1-R196-01","TEST-DA19B0AF2EB523FC77D1-R197-01","TEST-DA19B0AF2EB523FC77D1-R235-01"]
 referenced_requirement_ids: ["F20","F26","F55","F58","P099"]
 prior_document_sha256: "7b17d8bdf919bedc28882a0bf3096ed600d46c72b718d0c1c07e8597bb3c6883"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "58fb6d3cc208043b46b948908a8681539517dfa2ca91648337d58c885e7d99b9"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-DA19B0AF2EB523FC77D1-813FFB0E44","REQ-DA19B0AF2EB523FC77D1-6D2BA34116"],"dependency":["TEST-DA19B0AF2EB523FC77D1-FCECD3959D"],"verification":["TEST-DA19B0AF2EB523FC77D1-FCECD3959D"]}}
-paired_requirement_tests: [{"requirement":"REQ-DA19B0AF2EB523FC77D1-R154-01","test":"TEST-DA19B0AF2EB523FC77D1-R154-01","status":"NotRun"},{"requirement":"REQ-DA19B0AF2EB523FC77D1-R154-02","test":"TEST-DA19B0AF2EB523FC77D1-R154-02","status":"NotRun"},{"requirement":"REQ-DA19B0AF2EB523FC77D1-R193-01","test":"TEST-DA19B0AF2EB523FC77D1-R193-01","status":"NotRun"},{"requirement":"REQ-DA19B0AF2EB523FC77D1-R196-01","test":"TEST-DA19B0AF2EB523FC77D1-R196-01","status":"NotRun"},{"requirement":"REQ-DA19B0AF2EB523FC77D1-R197-01","test":"TEST-DA19B0AF2EB523FC77D1-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DA19B0AF2EB523FC77D1-R154-01","test":"TEST-DA19B0AF2EB523FC77D1-R154-01","status":"NotRun"},{"requirement":"REQ-DA19B0AF2EB523FC77D1-R154-02","test":"TEST-DA19B0AF2EB523FC77D1-R154-02","status":"NotRun"},{"requirement":"REQ-DA19B0AF2EB523FC77D1-R193-01","test":"TEST-DA19B0AF2EB523FC77D1-R193-01","status":"NotRun"},{"requirement":"REQ-DA19B0AF2EB523FC77D1-R196-01","test":"TEST-DA19B0AF2EB523FC77D1-R196-01","status":"NotRun"},{"requirement":"REQ-DA19B0AF2EB523FC77D1-R197-01","test":"TEST-DA19B0AF2EB523FC77D1-R197-01","status":"NotRun"},{"requirement":"REQ-DA19B0AF2EB523FC77D1-R235-01","test":"TEST-DA19B0AF2EB523FC77D1-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact arguments grammar, exit mapping, target opener interface and selected CLI build."}
 r196_review: {"disposition":"CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 approved_design_scopes: ["CLI1-CATALOG-BIN: D4 scoped; runtime NotRun"]
@@ -293,3 +293,11 @@ Controlling design references: [cli.md](../../../docs/implementation/crates/cli.
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 235 — Native CLI1 catalogue front door
+
+**REQ-DA19B0AF2EB523FC77D1-R235-01.** Explicit selected binary accepts exactly two OS args excluding program; arity before UTF-8, strict catalogue parser; static output record fragments, no raw echo. Bounded write progress, zero/interrupted/error or flush failure code7; successful delivery code0, static syntax diagnostic complete code2. Std argv startup extent qualifies independently; no fallible std allocation guarantee, no provider or operational authority.
+
+**TEST-DA19B0AF2EB523FC77D1-R235-01 (NotRun; verifies REQ-DA19B0AF2EB523FC77D1-R235-01).** Native actual restore output, unknown/invalid token/refusal, wrong arity, interrupted short delivery and flush failures.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

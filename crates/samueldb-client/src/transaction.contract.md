@@ -3,8 +3,8 @@ document_id: "SDB-DOC-08E529A20AEA7E4143F6"
 title: "Rust contract: crates/samueldb-client/src/transaction.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 7
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-client/src/transaction.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/client.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-08E529A20AEA7E4143F6-9E73E878F3","REQ-08E529A20AEA7E4143F6-53D0C7ED15","REQ-08E529A20AEA7E4143F6-R152-01","REQ-08E529A20AEA7E4143F6-R152-02","REQ-08E529A20AEA7E4143F6-R193-01","REQ-08E529A20AEA7E4143F6-R195-01","REQ-08E529A20AEA7E4143F6-R196-01","REQ-08E529A20AEA7E4143F6-R196-02"]
-test_ids: ["TEST-08E529A20AEA7E4143F6-2B1D6194EB","TEST-08E529A20AEA7E4143F6-6272067425","TEST-08E529A20AEA7E4143F6-BE4445D0AB","TEST-08E529A20AEA7E4143F6-R152-01","TEST-08E529A20AEA7E4143F6-R152-02","TEST-08E529A20AEA7E4143F6-R193-01","TEST-08E529A20AEA7E4143F6-R195-01","TEST-08E529A20AEA7E4143F6-R196-01","TEST-08E529A20AEA7E4143F6-R196-02"]
+requirement_ids: ["REQ-08E529A20AEA7E4143F6-9E73E878F3","REQ-08E529A20AEA7E4143F6-53D0C7ED15","REQ-08E529A20AEA7E4143F6-R152-01","REQ-08E529A20AEA7E4143F6-R152-02","REQ-08E529A20AEA7E4143F6-R193-01","REQ-08E529A20AEA7E4143F6-R195-01","REQ-08E529A20AEA7E4143F6-R196-01","REQ-08E529A20AEA7E4143F6-R196-02","REQ-08E529A20AEA7E4143F6-R235-01","REQ-08E529A20AEA7E4143F6-R237-01"]
+test_ids: ["TEST-08E529A20AEA7E4143F6-2B1D6194EB","TEST-08E529A20AEA7E4143F6-6272067425","TEST-08E529A20AEA7E4143F6-BE4445D0AB","TEST-08E529A20AEA7E4143F6-R152-01","TEST-08E529A20AEA7E4143F6-R152-02","TEST-08E529A20AEA7E4143F6-R193-01","TEST-08E529A20AEA7E4143F6-R195-01","TEST-08E529A20AEA7E4143F6-R196-01","TEST-08E529A20AEA7E4143F6-R196-02","TEST-08E529A20AEA7E4143F6-R235-01","TEST-08E529A20AEA7E4143F6-R237-01"]
 referenced_requirement_ids: ["F24","F25","F54","P099"]
 prior_document_sha256: "faeed27a12b1509c201e5c7a7d44b176b4a0e2c6b837e057109ff5dad5aef66f"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "3647d1570f2ebb0dfb6c58d8507d05e03694ce75afaa0f2eff880f73aa4c23ac"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-08E529A20AEA7E4143F6-9E73E878F3","REQ-08E529A20AEA7E4143F6-53D0C7ED15"],"dependency":["TEST-08E529A20AEA7E4143F6-BE4445D0AB"],"verification":["TEST-08E529A20AEA7E4143F6-BE4445D0AB"]}}
-paired_requirement_tests: [{"requirement":"REQ-08E529A20AEA7E4143F6-R152-01","test":"TEST-08E529A20AEA7E4143F6-R152-01","status":"NotRun"},{"requirement":"REQ-08E529A20AEA7E4143F6-R152-02","test":"TEST-08E529A20AEA7E4143F6-R152-02","status":"NotRun"},{"requirement":"REQ-08E529A20AEA7E4143F6-R193-01","test":"TEST-08E529A20AEA7E4143F6-R193-01","status":"NotRun"},{"requirement":"REQ-08E529A20AEA7E4143F6-R195-01","test":"TEST-08E529A20AEA7E4143F6-R195-01","status":"NotRun"},{"requirement":"REQ-08E529A20AEA7E4143F6-R196-01","test":"TEST-08E529A20AEA7E4143F6-R196-01","status":"NotRun"},{"requirement":"REQ-08E529A20AEA7E4143F6-R196-02","test":"TEST-08E529A20AEA7E4143F6-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-08E529A20AEA7E4143F6-R152-01","test":"TEST-08E529A20AEA7E4143F6-R152-01","status":"NotRun"},{"requirement":"REQ-08E529A20AEA7E4143F6-R152-02","test":"TEST-08E529A20AEA7E4143F6-R152-02","status":"NotRun"},{"requirement":"REQ-08E529A20AEA7E4143F6-R193-01","test":"TEST-08E529A20AEA7E4143F6-R193-01","status":"NotRun"},{"requirement":"REQ-08E529A20AEA7E4143F6-R195-01","test":"TEST-08E529A20AEA7E4143F6-R195-01","status":"NotRun"},{"requirement":"REQ-08E529A20AEA7E4143F6-R196-01","test":"TEST-08E529A20AEA7E4143F6-R196-01","status":"NotRun"},{"requirement":"REQ-08E529A20AEA7E4143F6-R196-02","test":"TEST-08E529A20AEA7E4143F6-R196-02","status":"NotRun"},{"requirement":"REQ-08E529A20AEA7E4143F6-R235-01","test":"TEST-08E529A20AEA7E4143F6-R235-01","status":"NotRun"},{"requirement":"REQ-08E529A20AEA7E4143F6-R237-01","test":"TEST-08E529A20AEA7E4143F6-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact durable operation journal/resolution profile and owner proof interface remain open."}
 r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
@@ -319,3 +319,17 @@ Controlling design references: [client.md](../../../docs/implementation/crates/c
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 local fixture source and selected workspace candidate
+
+REQ-08E529A20AEA7E4143F6-R235-01: Original scope/owner/key/digest and permission checked independent of response; changed digest conflict, denied nondisclosing, existing known or unknown only.
+
+TEST-08E529A20AEA7E4143F6-R235-01: CE0-04 original permitted terminal, digest conflict and permission refusal. Separate exact actual local build/graph/test register; no hosted CI, live network, public authority or deployment evidence.
+
+
+## Revision 237 — Selected inert verification attachment
+
+**REQ-08E529A20AEA7E4143F6-R237-01.** Attach exactly the approved opaque_outcome_adapters private cfg(test) child only in client-exchange0-reference, no ordinary build inclusion or dependency. Compare independently frozen original tuple scope/key/digest/owner with synthetic current permitted outcome marker. No submit or provider interface.
+
+**TEST-08E529A20AEA7E4143F6-R237-01 (NotRun in design; verifies REQ-08E529A20AEA7E4143F6-R237-01).** Compile the exact approved native selected unit graph and execute the fixed positive/refusal fixtures with independent expected values and measured resource settlement. Actual selected local evidence is indexed separately; no production qualification.

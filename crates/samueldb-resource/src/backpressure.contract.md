@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8D8AF26E554484A14C79"
 title: "Rust contract: crates/samueldb-resource/src/backpressure.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 182
+revision: 6
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-resource/src/backpressure.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/resource.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8D8AF26E554484A14C79-813FFB0E44","REQ-8D8AF26E554484A14C79-6D2BA34116","REQ-8D8AF26E554484A14C79-R147-01","REQ-8D8AF26E554484A14C79-R147-02","REQ-8D8AF26E554484A14C79-R155-01","REQ-8D8AF26E554484A14C79-R161-01","REQ-8D8AF26E554484A14C79-R182-01"]
-test_ids: ["TEST-8D8AF26E554484A14C79-A2E94225D0","TEST-8D8AF26E554484A14C79-1865E8E7DD","TEST-8D8AF26E554484A14C79-D7459C4D65","TEST-8D8AF26E554484A14C79-R147-01","TEST-8D8AF26E554484A14C79-R147-02","TEST-8D8AF26E554484A14C79-R155-01","TEST-8D8AF26E554484A14C79-R161-01","TEST-8D8AF26E554484A14C79-R182-01"]
+requirement_ids: ["REQ-8D8AF26E554484A14C79-813FFB0E44","REQ-8D8AF26E554484A14C79-6D2BA34116","REQ-8D8AF26E554484A14C79-R147-01","REQ-8D8AF26E554484A14C79-R147-02","REQ-8D8AF26E554484A14C79-R155-01","REQ-8D8AF26E554484A14C79-R161-01","REQ-8D8AF26E554484A14C79-R182-01","REQ-8D8AF26E554484A14C79-R223-01"]
+test_ids: ["TEST-8D8AF26E554484A14C79-A2E94225D0","TEST-8D8AF26E554484A14C79-1865E8E7DD","TEST-8D8AF26E554484A14C79-D7459C4D65","TEST-8D8AF26E554484A14C79-R147-01","TEST-8D8AF26E554484A14C79-R147-02","TEST-8D8AF26E554484A14C79-R155-01","TEST-8D8AF26E554484A14C79-R161-01","TEST-8D8AF26E554484A14C79-R182-01","TEST-8D8AF26E554484A14C79-R223-01"]
 referenced_requirement_ids: ["F02","P099"]
 prior_document_sha256: "a277a8c9476670c13b625f992cd06a2132a14600027b34322b2225c37dd8189d"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "U1-F source owner handoff; proposed scope only, no activation"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "318dab5f64222f96925abad845086df6444244ba9913e36d6d98f61cedcbd30e"
-paired_requirement_tests: [{"requirement":"REQ-8D8AF26E554484A14C79-R147-01","test":"TEST-8D8AF26E554484A14C79-R147-01","status":"NotRun"},{"requirement":"REQ-8D8AF26E554484A14C79-R147-02","test":"TEST-8D8AF26E554484A14C79-R147-02","status":"NotRun"},{"requirement":"REQ-8D8AF26E554484A14C79-R155-01","test":"TEST-8D8AF26E554484A14C79-R155-01","status":"NotRun"},{"requirement":"REQ-8D8AF26E554484A14C79-R161-01","test":"TEST-8D8AF26E554484A14C79-R161-01","status":"NotRun"},{"requirement":"REQ-8D8AF26E554484A14C79-R182-01","test":"TEST-8D8AF26E554484A14C79-R182-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8D8AF26E554484A14C79-R147-01","test":"TEST-8D8AF26E554484A14C79-R147-01","status":"NotRun"},{"requirement":"REQ-8D8AF26E554484A14C79-R147-02","test":"TEST-8D8AF26E554484A14C79-R147-02","status":"NotRun"},{"requirement":"REQ-8D8AF26E554484A14C79-R155-01","test":"TEST-8D8AF26E554484A14C79-R155-01","status":"NotRun"},{"requirement":"REQ-8D8AF26E554484A14C79-R161-01","test":"TEST-8D8AF26E554484A14C79-R161-01","status":"NotRun"},{"requirement":"REQ-8D8AF26E554484A14C79-R182-01","test":"TEST-8D8AF26E554484A14C79-R182-01","status":"NotRun"},{"requirement":"REQ-8D8AF26E554484A14C79-R223-01","test":"TEST-8D8AF26E554484A14C79-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-resource/src/backpressure.rs
@@ -263,3 +263,10 @@ Controlling design references: [reader.contract.md](../../../apps/samueldb-archi
 **REQ-8D8AF26E554484A14C79-R182-01.** Backpressure MUST stop before ungranted accumulation and retain the original attempt for owner settlement; a report sink failure MUST NOT re-enter source intake or change a settled verification result.
 
 **TEST-8D8AF26E554484A14C79-R182-01 (NotRun; verifies REQ-8D8AF26E554484A14C79-R182-01).** fill staged diagnostic storage before closure and deny new grant: no partial verdict. Separately fail report sink after settled success, with zero new source opens and unchanged structural evidence.
+
+
+## Revision 223 — Scoped D1C-ID1 foundation candidate
+
+**REQ-8D8AF26E554484A14C79-R223-01.** The D1C preflight accepts distinct checked owner estimates for transient append and prospective allocation evidence, requires positive retained bytes and retained record slots using existing dimensions (RetainedBytes, BufferedRows), sums with checked per-dimension bounds before whole ledger admission, and transfers exact retained charge to child ticket. No unknown/synthesized zero or cross-dimension borrow. If split fails original grant cleans up without provider call.
+
+**TEST-8D8AF26E554484A14C79-R223-01 (verifies REQ-8D8AF26E554484A14C79-R223-01).** Reject insufficient retained count despite append capacity, zero retained bounds and overflow; demonstrate pre/post-submission cancellation and exact retained hold after transient drain. Runtime/host qualification and actual durable transaction acceptance remain NotRun.

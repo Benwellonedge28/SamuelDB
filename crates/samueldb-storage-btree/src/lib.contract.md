@@ -277,3 +277,10 @@ Controlling design references: [storage-btree.md](../../../docs/implementation/c
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev234 — isolated registered structural source
+
+**REQ-14E63900DE57F81C985B-R234-01.** Default-off BT-V1 facade admits opaque native-independent complete source and private candidate, Resource/Error only. Scope remains isolated pure reference only; no active provider, durable format, general logical transaction, physical reorganization or root-workspace activation.
+
+**TEST-14E63900DE57F81C985B-R234-01 (NotRun in design; verifies REQ-14E63900DE57F81C985B-R234-01).** Selected exact scoped owner fixtures verify valid candidate and refusal; preserve local execution, source graph, budget and cleanup evidence separately. No production/hosted qualification.

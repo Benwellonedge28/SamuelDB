@@ -3,8 +3,8 @@ document_id: "SDB-DOC-9D2AE5480D46B62ED2B3"
 title: "Rust contract: crates/samueldb-checkpoint/src/checkpoint.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 162
+revision: 6
+package_revision: 226
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-checkpoint/src/checkpoint.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/checkpoint.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-9D2AE5480D46B62ED2B3-813FFB0E44","REQ-9D2AE5480D46B62ED2B3-6D2BA34116","REQ-9D2AE5480D46B62ED2B3-R151-01","REQ-9D2AE5480D46B62ED2B3-R151-02","REQ-9D2AE5480D46B62ED2B3-R159-01","REQ-9D2AE5480D46B62ED2B3-R160-01","REQ-9D2AE5480D46B62ED2B3-R162-01"]
-test_ids: ["TEST-9D2AE5480D46B62ED2B3-A2E94225D0","TEST-9D2AE5480D46B62ED2B3-BD8C88C062","TEST-9D2AE5480D46B62ED2B3-8FD252933C","TEST-9D2AE5480D46B62ED2B3-R151-01","TEST-9D2AE5480D46B62ED2B3-R151-02","TEST-9D2AE5480D46B62ED2B3-R159-01","TEST-9D2AE5480D46B62ED2B3-R160-01","TEST-9D2AE5480D46B62ED2B3-R162-01"]
+requirement_ids: ["REQ-9D2AE5480D46B62ED2B3-813FFB0E44","REQ-9D2AE5480D46B62ED2B3-6D2BA34116","REQ-9D2AE5480D46B62ED2B3-R151-01","REQ-9D2AE5480D46B62ED2B3-R151-02","REQ-9D2AE5480D46B62ED2B3-R159-01","REQ-9D2AE5480D46B62ED2B3-R160-01","REQ-9D2AE5480D46B62ED2B3-R162-01","REQ-9D2AE5480D46B62ED2B3-R224-CKP-01","REQ-9D2AE5480D46B62ED2B3-R225-CKP-01","REQ-9D2AE5480D46B62ED2B3-R226-01"]
+test_ids: ["TEST-9D2AE5480D46B62ED2B3-A2E94225D0","TEST-9D2AE5480D46B62ED2B3-BD8C88C062","TEST-9D2AE5480D46B62ED2B3-8FD252933C","TEST-9D2AE5480D46B62ED2B3-R151-01","TEST-9D2AE5480D46B62ED2B3-R151-02","TEST-9D2AE5480D46B62ED2B3-R159-01","TEST-9D2AE5480D46B62ED2B3-R160-01","TEST-9D2AE5480D46B62ED2B3-R162-01","TEST-9D2AE5480D46B62ED2B3-R224-CKP-01","TEST-9D2AE5480D46B62ED2B3-R225-CKP-01","TEST-9D2AE5480D46B62ED2B3-R226-01"]
 referenced_requirement_ids: ["F11","F19"]
 prior_document_sha256: "cdde98afedd6a01504e1d525d130e7bd48954a8a7af3368e42adab7a436b90d3"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped 
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "6cd68fc9e0074206574dc2c9ae4d3adbdfc66716d5bd757e9ad76fef47a16037"
-paired_requirement_tests: [{"requirement":"REQ-9D2AE5480D46B62ED2B3-R151-01","test":"TEST-9D2AE5480D46B62ED2B3-R151-01","status":"NotRun"},{"requirement":"REQ-9D2AE5480D46B62ED2B3-R151-02","test":"TEST-9D2AE5480D46B62ED2B3-R151-02","status":"NotRun"},{"requirement":"REQ-9D2AE5480D46B62ED2B3-R159-01","test":"TEST-9D2AE5480D46B62ED2B3-R159-01","status":"NotRun"},{"requirement":"REQ-9D2AE5480D46B62ED2B3-R160-01","test":"TEST-9D2AE5480D46B62ED2B3-R160-01","status":"NotRun"},{"requirement":"REQ-9D2AE5480D46B62ED2B3-R162-01","test":"TEST-9D2AE5480D46B62ED2B3-R162-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-9D2AE5480D46B62ED2B3-R151-01","test":"TEST-9D2AE5480D46B62ED2B3-R151-01","status":"NotRun"},{"requirement":"REQ-9D2AE5480D46B62ED2B3-R151-02","test":"TEST-9D2AE5480D46B62ED2B3-R151-02","status":"NotRun"},{"requirement":"REQ-9D2AE5480D46B62ED2B3-R159-01","test":"TEST-9D2AE5480D46B62ED2B3-R159-01","status":"NotRun"},{"requirement":"REQ-9D2AE5480D46B62ED2B3-R160-01","test":"TEST-9D2AE5480D46B62ED2B3-R160-01","status":"NotRun"},{"requirement":"REQ-9D2AE5480D46B62ED2B3-R162-01","test":"TEST-9D2AE5480D46B62ED2B3-R162-01","status":"NotRun"},{"requirement":"REQ-9D2AE5480D46B62ED2B3-R224-CKP-01","test":"TEST-9D2AE5480D46B62ED2B3-R224-CKP-01","status":"NotRun"},{"requirement":"REQ-9D2AE5480D46B62ED2B3-R225-CKP-01","test":"TEST-9D2AE5480D46B62ED2B3-R225-CKP-01","status":"NotRun"},{"requirement":"REQ-9D2AE5480D46B62ED2B3-R226-01","test":"TEST-9D2AE5480D46B62ED2B3-R226-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-checkpoint/src/checkpoint.rs
@@ -239,3 +239,26 @@ Controlling design references: [66-manifest-and-checkpoint-payloads.md](../../..
 **TEST-9D2AE5480D46B62ED2B3-R162-01 (NotRun; verifies REQ-9D2AE5480D46B62ED2B3-R162-01).** NotRun: Stage a verified mode3 checkpoint with one reserve-only allocation and no archive destination. Hand off cut and custody only; F/E unchanged and no backup Published result.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 224 — Scoped D1C-ID1 checkpoint implementation
+
+**REQ-9D2AE5480D46B62ED2B3-R224-CKP-01.** Parse exact F1 Outcome root and ordered terminal/allocation frames, typed canonical operation atoms via owner-forwarded Encoding, exact checked H−1 allocation count and positive IDs in order 2..H. Allocation body validated via WAL owner parser, reject duplicate tx/scoped retry tuples or origin; retain exact original reservation bytes and WAL locator. Terminal entries retain scope/client/epoch/kind/key/digest/tx/class/position or reason/origin; exact sorted identity and distinct terminal tx/origin; all counts and buffers checked. Structural parse alone is not receipt/ledger authority; nonempty fences remain held from actual checkpoint qualification until independently proved expiry/trimmed prefix admission.
+
+**TEST-9D2AE5480D46B62ED2B3-R224-CKP-01 (verifies REQ-9D2AE5480D46B62ED2B3-R224-CKP-01).** Doc67 Outcome N H2 position0 one allocation, original scope and allocation payload compare; valid CRC mutated TxID rejected by source matching; truncated input and resource failures settle charges. Actual local structural evidence is recorded separately; runtime NotRun is retained in D0 metadata.
+
+
+## Revision 225 — Terminal checkpoint and coherent materialization candidate
+
+**REQ-9D2AE5480D46B62ED2B3-R225-CKP-01.** Encode exact mode3 OutcomeRoot and ordered terminal/retained allocation frames with checked H−1 count, independent declared coverage and F, zero fences only for this scope. Exact outcome terminal frame carries committed position or abort reason, complete original key/digest/tx/locator. Allocation entry uses checked WAL reservation body and exact original origin locator. Prehold full measured output, bounded per-frame scratch, independent exact reparse; any denied input or resource fails without partial bytes. The result is structural, not a known durable receipt.
+
+**TEST-9D2AE5480D46B62ED2B3-R225-CKP-01 (verifies REQ-9D2AE5480D46B62ED2B3-R225-CKP-01).** Terminal fixture exact H3/F1 with two distinct original terminal states (Commit 1, allocated Abort reason1), two allocations object2/3 and inclusive End coverage; missing original terminal refuses prepare, selective reissue does not become valid. Local scoped verification evidence is recorded separately; D0 runtime NotRun preserved.
+
+Selected create-only reconciliation requires every terminal (including an abort without Begin) to match an exact original previously observed allocation under the same transaction, tenant/client/kind/key/window/digest; unknown reservations stay burned. Structurally well-formed unallocated outcome-only abort syntax does not enter PreparedCheckpoint. Paired fixture independently rebuilds sealed WAL, active chain, OutcomeRoot, terminal and manifest CRC/digest without ID3 reservation: structural bytes parse but checkpoint preparation refuses; positive allocated ID2 commit plus ID3 abort yields H3/F1/E1.
+
+
+## Rev226 — borrowed materialization and recovery proof
+
+**REQ-9D2AE5480D46B62ED2B3-R226-01.** Provide crate-private same-ledger consistency of all charged outcome inventory components for materialization qualification; never transfer allocation or outcome authority across grants or reinterpret original bytes.
+
+**TEST-9D2AE5480D46B62ED2B3-R226-01 (NotRun in design; verifies REQ-9D2AE5480D46B62ED2B3-R226-01).** Foreign-ledger materialization refusal and existing outcome exact roundtrip; all released custody accounted. Actual local scoped execution recorded separately.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-7EE59D83022514DA56B6"
 title: "Contract: tests/integration/exact_units_and_comparison.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/exact_units_and_comparison.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-7EE59D83022514DA56B6-R154-01","REQ-7EE59D83022514DA56B6-R154-02","REQ-7EE59D83022514DA56B6-R193-01","REQ-7EE59D83022514DA56B6-R196-01","REQ-7EE59D83022514DA56B6-R197-01"]
-test_ids: ["TEST-7EE59D83022514DA56B6-440AC05233","TEST-7EE59D83022514DA56B6-C0A1699B44","TEST-7EE59D83022514DA56B6-E92D4DB7BD","TEST-7EE59D83022514DA56B6-R154-01","TEST-7EE59D83022514DA56B6-R154-02","TEST-7EE59D83022514DA56B6-R193-01","TEST-7EE59D83022514DA56B6-R196-01","TEST-7EE59D83022514DA56B6-R197-01"]
+requirement_ids: ["REQ-7EE59D83022514DA56B6-R154-01","REQ-7EE59D83022514DA56B6-R154-02","REQ-7EE59D83022514DA56B6-R193-01","REQ-7EE59D83022514DA56B6-R196-01","REQ-7EE59D83022514DA56B6-R197-01","REQ-7EE59D83022514DA56B6-R234-01"]
+test_ids: ["TEST-7EE59D83022514DA56B6-440AC05233","TEST-7EE59D83022514DA56B6-C0A1699B44","TEST-7EE59D83022514DA56B6-E92D4DB7BD","TEST-7EE59D83022514DA56B6-R154-01","TEST-7EE59D83022514DA56B6-R154-02","TEST-7EE59D83022514DA56B6-R193-01","TEST-7EE59D83022514DA56B6-R196-01","TEST-7EE59D83022514DA56B6-R197-01","TEST-7EE59D83022514DA56B6-R234-01"]
 referenced_requirement_ids: ["P007","P008","P009"]
 prior_document_sha256: "d0359e3e709ed24281cc4330ade1641fce0c36b001def1a202533dd1c76b1580"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "c9b652e5e6c60c6e5aad1f75cb6b58aad1540a2e97c6fbe17f376cf366679b06"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-7EE59D83022514DA56B6-E92D4DB7BD"],"verification":["TEST-7EE59D83022514DA56B6-E92D4DB7BD"]}}
-paired_requirement_tests: [{"requirement":"REQ-7EE59D83022514DA56B6-R154-01","test":"TEST-7EE59D83022514DA56B6-R154-01","status":"NotRun"},{"requirement":"REQ-7EE59D83022514DA56B6-R154-02","test":"TEST-7EE59D83022514DA56B6-R154-02","status":"NotRun"},{"requirement":"REQ-7EE59D83022514DA56B6-R193-01","test":"TEST-7EE59D83022514DA56B6-R193-01","status":"NotRun"},{"requirement":"REQ-7EE59D83022514DA56B6-R196-01","test":"TEST-7EE59D83022514DA56B6-R196-01","status":"NotRun"},{"requirement":"REQ-7EE59D83022514DA56B6-R197-01","test":"TEST-7EE59D83022514DA56B6-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-7EE59D83022514DA56B6-R154-01","test":"TEST-7EE59D83022514DA56B6-R154-01","status":"NotRun"},{"requirement":"REQ-7EE59D83022514DA56B6-R154-02","test":"TEST-7EE59D83022514DA56B6-R154-02","status":"NotRun"},{"requirement":"REQ-7EE59D83022514DA56B6-R193-01","test":"TEST-7EE59D83022514DA56B6-R193-01","status":"NotRun"},{"requirement":"REQ-7EE59D83022514DA56B6-R196-01","test":"TEST-7EE59D83022514DA56B6-R196-01","status":"NotRun"},{"requirement":"REQ-7EE59D83022514DA56B6-R197-01","test":"TEST-7EE59D83022514DA56B6-R197-01","status":"NotRun"},{"requirement":"REQ-7EE59D83022514DA56B6-R234-01","test":"TEST-7EE59D83022514DA56B6-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P007–P009 exact calibration, dimension registry and comparison profile."}
 r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"P007 nonlinear, P008 public dimensions, P009 cross-type public comparison held."}
 approved_design_scopes: ["VERIFY-EXACT_UNITS_AND_COMPARISON: D4 scoped; runtime NotRun"]
@@ -266,3 +266,10 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R234 actual private selected candidate boundary
+
+Implemented approved private U01 fixture at exact registered path. Selected only units.rs cfg(test) child under UNIT-MEAS-LOCAL1 scratch graph; checked exact positive affine point/displacement conversion, difference/addition and original witness IDs, incompatible reference/role refusal and whole resource disposal. No independent integration target or runtime dispatch.
+
+REQ-7EE59D83022514DA56B6-R234-01 / TEST-7EE59D83022514DA56B6-R234-01 — runtime observation remains separate from this contract.

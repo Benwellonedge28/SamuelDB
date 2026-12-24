@@ -3,8 +3,8 @@ document_id: "SDB-DOC-DCABB975D5F2916A825F"
 title: "Rust contract: crates/samueldb-storage-api/src/transaction.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 9
-package_revision: 163
+revision: 11
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-api/src/transaction.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-DCABB975D5F2916A825F-813FFB0E44","REQ-DCABB975D5F2916A825F-6D2BA34116","REQ-DCABB975D5F2916A825F-R150-01","REQ-DCABB975D5F2916A825F-R150-02","REQ-DCABB975D5F2916A825F-R155-01","REQ-DCABB975D5F2916A825F-R156-01","REQ-DCABB975D5F2916A825F-R159-01","REQ-DCABB975D5F2916A825F-R160-01","REQ-DCABB975D5F2916A825F-R161-01","REQ-DCABB975D5F2916A825F-R163-01"]
-test_ids: ["TEST-DCABB975D5F2916A825F-A2E94225D0","TEST-DCABB975D5F2916A825F-BD8C88C062","TEST-DCABB975D5F2916A825F-765BC025D7","TEST-DCABB975D5F2916A825F-R150-01","TEST-DCABB975D5F2916A825F-R150-02","TEST-DCABB975D5F2916A825F-R155-01","TEST-DCABB975D5F2916A825F-R156-01","TEST-DCABB975D5F2916A825F-R159-01","TEST-DCABB975D5F2916A825F-R160-01","TEST-DCABB975D5F2916A825F-R161-01","TEST-DCABB975D5F2916A825F-R163-01"]
+requirement_ids: ["REQ-DCABB975D5F2916A825F-813FFB0E44","REQ-DCABB975D5F2916A825F-6D2BA34116","REQ-DCABB975D5F2916A825F-R150-01","REQ-DCABB975D5F2916A825F-R150-02","REQ-DCABB975D5F2916A825F-R155-01","REQ-DCABB975D5F2916A825F-R156-01","REQ-DCABB975D5F2916A825F-R159-01","REQ-DCABB975D5F2916A825F-R160-01","REQ-DCABB975D5F2916A825F-R161-01","REQ-DCABB975D5F2916A825F-R163-01","REQ-DCABB975D5F2916A825F-R223-01","REQ-DCABB975D5F2916A825F-R224-01"]
+test_ids: ["TEST-DCABB975D5F2916A825F-A2E94225D0","TEST-DCABB975D5F2916A825F-BD8C88C062","TEST-DCABB975D5F2916A825F-765BC025D7","TEST-DCABB975D5F2916A825F-R150-01","TEST-DCABB975D5F2916A825F-R150-02","TEST-DCABB975D5F2916A825F-R155-01","TEST-DCABB975D5F2916A825F-R156-01","TEST-DCABB975D5F2916A825F-R159-01","TEST-DCABB975D5F2916A825F-R160-01","TEST-DCABB975D5F2916A825F-R161-01","TEST-DCABB975D5F2916A825F-R163-01","TEST-DCABB975D5F2916A825F-R223-01","TEST-DCABB975D5F2916A825F-R224-01"]
 referenced_requirement_ids: ["F03","F09","F49","F79"]
 prior_document_sha256: "be508f294d4d3ed1142cd9e34c7fc1ebc44ae8033c57eaa3cb52f6b35d827f63"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "cd214ecb926dc4c11ffe70a43e27eac67930638e1e2ffdc7162e7fe557b069b9"
-paired_requirement_tests: [{"requirement":"REQ-DCABB975D5F2916A825F-R150-01","test":"TEST-DCABB975D5F2916A825F-R150-01","status":"NotRun"},{"requirement":"REQ-DCABB975D5F2916A825F-R150-02","test":"TEST-DCABB975D5F2916A825F-R150-02","status":"NotRun"},{"requirement":"REQ-DCABB975D5F2916A825F-R155-01","test":"TEST-DCABB975D5F2916A825F-R155-01","status":"NotRun"},{"requirement":"REQ-DCABB975D5F2916A825F-R156-01","test":"TEST-DCABB975D5F2916A825F-R156-01","status":"NotRun"},{"requirement":"REQ-DCABB975D5F2916A825F-R159-01","test":"TEST-DCABB975D5F2916A825F-R159-01","status":"NotRun"},{"requirement":"REQ-DCABB975D5F2916A825F-R160-01","test":"TEST-DCABB975D5F2916A825F-R160-01","status":"NotRun"},{"requirement":"REQ-DCABB975D5F2916A825F-R161-01","test":"TEST-DCABB975D5F2916A825F-R161-01","status":"NotRun"},{"requirement":"REQ-DCABB975D5F2916A825F-R163-01","test":"TEST-DCABB975D5F2916A825F-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DCABB975D5F2916A825F-R150-01","test":"TEST-DCABB975D5F2916A825F-R150-01","status":"NotRun"},{"requirement":"REQ-DCABB975D5F2916A825F-R150-02","test":"TEST-DCABB975D5F2916A825F-R150-02","status":"NotRun"},{"requirement":"REQ-DCABB975D5F2916A825F-R155-01","test":"TEST-DCABB975D5F2916A825F-R155-01","status":"NotRun"},{"requirement":"REQ-DCABB975D5F2916A825F-R156-01","test":"TEST-DCABB975D5F2916A825F-R156-01","status":"NotRun"},{"requirement":"REQ-DCABB975D5F2916A825F-R159-01","test":"TEST-DCABB975D5F2916A825F-R159-01","status":"NotRun"},{"requirement":"REQ-DCABB975D5F2916A825F-R160-01","test":"TEST-DCABB975D5F2916A825F-R160-01","status":"NotRun"},{"requirement":"REQ-DCABB975D5F2916A825F-R161-01","test":"TEST-DCABB975D5F2916A825F-R161-01","status":"NotRun"},{"requirement":"REQ-DCABB975D5F2916A825F-R163-01","test":"TEST-DCABB975D5F2916A825F-R163-01","status":"NotRun"},{"requirement":"REQ-DCABB975D5F2916A825F-R223-01","test":"TEST-DCABB975D5F2916A825F-R223-01","status":"NotRun"},{"requirement":"REQ-DCABB975D5F2916A825F-R224-01","test":"TEST-DCABB975D5F2916A825F-R224-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-api/src/transaction.rs
@@ -287,3 +287,19 @@ Controlling design references: [engine.contract.md](engine.contract.md) · [batc
 **TEST-DCABB975D5F2916A825F-R163-01 (NotRun; verifies REQ-DCABB975D5F2916A825F-R163-01).** Proposed NotRun: synthetic allocation-only physical coverage is confirmed but terminal observation absent; report physical evidence only and no terminal/receipt or logical frontier increment.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Rev223 — exact D1C physical interface prerequisite
+
+**REQ-DCABB975D5F2916A825F-R223-01.** PhysicalStage has private constructor; non-overridable reconcile checks original operation, attempt sequence, tuple, object extent and provider provenance/currentness, grant and current Core scope. Distinct NoSubmission, exact prefix, original UnknownPossibleSubmission and exact-file barrier; stale or insufficient proof never yields terminal/issued result. No public raw stage constructor; structural facts alone inert.
+
+**TEST-DCABB975D5F2916A825F-R223-01 (NotRun in documentary design; verifies REQ-DCABB975D5F2916A825F-R223-01).** Exact [64,128) fixture 16-byte confirmation retains Unknown(80); full exact barrier with reachable original requires both independent facts; mismatched extent, missing parent, or stale current fence refuses positive proof; actual external owner fixture demonstrates all.
+
+Actual selected local evidence in separate register. No operational StorageNative provider, actual durable transaction or power-loss qualification is asserted.
+
+
+## Rev224 — shared durable owner handoff
+
+**REQ-DCABB975D5F2916A825F-R224-01.** For independently verified original observation after provider retirement, preserve an in-range known confirmed prefix and exact matching old file extent/sequence evidence as UnknownPossibleSubmission with confirmed end. Never publish positive current barrier, retry eligibility or logical terminal. Mismatched or malformed extent/receipt cannot prove progress.
+
+**TEST-DCABB975D5F2916A825F-R224-01 (NotRun in design; verifies REQ-DCABB975D5F2916A825F-R224-01).** Verify old exact 16-byte prefix retained, stale matching exact-file barrier retains only confirmed end as unknown, out-of-range falls back to initial offset; no positive release. Actual independent local verification in separate register. No production storage qualification.

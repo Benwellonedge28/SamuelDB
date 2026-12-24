@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3071422547DD313B0CAC"
 title: "Rust contract: crates/samueldb-cdc/src/retention.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-cdc/src/retention.rs"
@@ -286,3 +286,10 @@ Controlling design references: [cdc.md](../../../docs/implementation/crates/cdc.
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Exact scoped inert reference source
+
+**REQ-3071422547DD313B0CAC-R234-CDC-01.** Conservative minimum inclusive required frontier across exact scoped sorted active CDC/backup/recovery pins, independent monotone fixture tick, exclude expired only owned CDC or independently retired pin. Failed replacement admission cannot release old reference; no actual retention authority. Existing broader operational profiles and source ownership remain held. No active workspace/lock or provider activation.
+
+**TEST-3071422547DD313B0CAC-R234-CDC-01 (NotRun in design; verifies REQ-3071422547DD313B0CAC-R234-CDC-01).** Independently execute named CF0 or C1S fixture obligations under exact isolated selected graph, positive and malformed scope/bytes/coverage/grant controls. Compiler, selected graph and actual runtime evidence recorded separately from the design.

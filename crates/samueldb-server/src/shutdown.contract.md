@@ -3,8 +3,8 @@ document_id: "SDB-DOC-DEA922B37FF2B6BDD76E"
 title: "Rust contract: crates/samueldb-server/src/shutdown.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 8
+package_revision: 236
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-server/src/shutdown.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/server.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-DEA922B37FF2B6BDD76E-813FFB0E44","REQ-DEA922B37FF2B6BDD76E-6D2BA34116","REQ-DEA922B37FF2B6BDD76E-R154-01","REQ-DEA922B37FF2B6BDD76E-R154-02","REQ-DEA922B37FF2B6BDD76E-R193-01","REQ-DEA922B37FF2B6BDD76E-R195-01","REQ-DEA922B37FF2B6BDD76E-R196-01","REQ-DEA922B37FF2B6BDD76E-R196-02"]
-test_ids: ["TEST-DEA922B37FF2B6BDD76E-A2E94225D0","TEST-DEA922B37FF2B6BDD76E-53324E2052","TEST-DEA922B37FF2B6BDD76E-D309996E76","TEST-DEA922B37FF2B6BDD76E-R154-01","TEST-DEA922B37FF2B6BDD76E-R154-02","TEST-DEA922B37FF2B6BDD76E-R193-01","TEST-DEA922B37FF2B6BDD76E-R195-01","TEST-DEA922B37FF2B6BDD76E-R196-01","TEST-DEA922B37FF2B6BDD76E-R196-02"]
+requirement_ids: ["REQ-DEA922B37FF2B6BDD76E-813FFB0E44","REQ-DEA922B37FF2B6BDD76E-6D2BA34116","REQ-DEA922B37FF2B6BDD76E-R154-01","REQ-DEA922B37FF2B6BDD76E-R154-02","REQ-DEA922B37FF2B6BDD76E-R193-01","REQ-DEA922B37FF2B6BDD76E-R195-01","REQ-DEA922B37FF2B6BDD76E-R196-01","REQ-DEA922B37FF2B6BDD76E-R196-02","REQ-DEA922B37FF2B6BDD76E-R235-01","REQ-DEA922B37FF2B6BDD76E-R236-01"]
+test_ids: ["TEST-DEA922B37FF2B6BDD76E-A2E94225D0","TEST-DEA922B37FF2B6BDD76E-53324E2052","TEST-DEA922B37FF2B6BDD76E-D309996E76","TEST-DEA922B37FF2B6BDD76E-R154-01","TEST-DEA922B37FF2B6BDD76E-R154-02","TEST-DEA922B37FF2B6BDD76E-R193-01","TEST-DEA922B37FF2B6BDD76E-R195-01","TEST-DEA922B37FF2B6BDD76E-R196-01","TEST-DEA922B37FF2B6BDD76E-R196-02","TEST-DEA922B37FF2B6BDD76E-R235-01","TEST-DEA922B37FF2B6BDD76E-R236-01"]
 referenced_requirement_ids: ["F01","F26"]
 prior_document_sha256: "7d4bada4e930769910ba8b9a861f5e6902ed9e3fa05edcf4bbc3a04c35bbb575"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "c2f2dcf019bc4d8f68dd6c7f758909f7897d3034d814fd3f992a4ab3c959ec48"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-DEA922B37FF2B6BDD76E-813FFB0E44","REQ-DEA922B37FF2B6BDD76E-6D2BA34116"],"dependency":["TEST-DEA922B37FF2B6BDD76E-D309996E76"],"verification":["TEST-DEA922B37FF2B6BDD76E-D309996E76"]}}
-paired_requirement_tests: [{"requirement":"REQ-DEA922B37FF2B6BDD76E-R154-01","test":"TEST-DEA922B37FF2B6BDD76E-R154-01","status":"NotRun"},{"requirement":"REQ-DEA922B37FF2B6BDD76E-R154-02","test":"TEST-DEA922B37FF2B6BDD76E-R154-02","status":"NotRun"},{"requirement":"REQ-DEA922B37FF2B6BDD76E-R193-01","test":"TEST-DEA922B37FF2B6BDD76E-R193-01","status":"NotRun"},{"requirement":"REQ-DEA922B37FF2B6BDD76E-R195-01","test":"TEST-DEA922B37FF2B6BDD76E-R195-01","status":"NotRun"},{"requirement":"REQ-DEA922B37FF2B6BDD76E-R196-01","test":"TEST-DEA922B37FF2B6BDD76E-R196-01","status":"NotRun"},{"requirement":"REQ-DEA922B37FF2B6BDD76E-R196-02","test":"TEST-DEA922B37FF2B6BDD76E-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DEA922B37FF2B6BDD76E-R154-01","test":"TEST-DEA922B37FF2B6BDD76E-R154-01","status":"NotRun"},{"requirement":"REQ-DEA922B37FF2B6BDD76E-R154-02","test":"TEST-DEA922B37FF2B6BDD76E-R154-02","status":"NotRun"},{"requirement":"REQ-DEA922B37FF2B6BDD76E-R193-01","test":"TEST-DEA922B37FF2B6BDD76E-R193-01","status":"NotRun"},{"requirement":"REQ-DEA922B37FF2B6BDD76E-R195-01","test":"TEST-DEA922B37FF2B6BDD76E-R195-01","status":"NotRun"},{"requirement":"REQ-DEA922B37FF2B6BDD76E-R196-01","test":"TEST-DEA922B37FF2B6BDD76E-R196-01","status":"NotRun"},{"requirement":"REQ-DEA922B37FF2B6BDD76E-R196-02","test":"TEST-DEA922B37FF2B6BDD76E-R196-02","status":"NotRun"},{"requirement":"REQ-DEA922B37FF2B6BDD76E-R235-01","test":"TEST-DEA922B37FF2B6BDD76E-R235-01","status":"NotRun"},{"requirement":"REQ-DEA922B37FF2B6BDD76E-R236-01","test":"TEST-DEA922B37FF2B6BDD76E-R236-01","status":"NotRun"}]
 r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact bounded scheduling/clock adapter, cancellation and drain evidence interface remain open."}
 r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun."}
@@ -302,3 +302,19 @@ Controlling design references: [server.md](../../../docs/implementation/crates/s
 **Remaining gate:** Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 local fixture source and selected workspace candidate
+
+REQ-DEA922B37FF2B6BDD76E-R235-01: Drain closes admission first; exact cleanup generation and no pending physical/owner markers before Stopped. Unknown or unresolved remains NeedsRecovery.
+
+TEST-DEA922B37FF2B6BDD76E-R235-01: SL0-04 drain, unresolved, stale cleanup and exact settlement. Separate exact actual local build/graph/test register; no hosted CI, live network, public authority or deployment evidence.
+
+
+## Revision 236 — Selected local implementation
+
+Fence service admission before owner Close. Return Closed only when owner confirmed Closed and no withheld private result, otherwise NeedsRecovery or DrainIncomplete. No manufactured abort or automatic reopen.
+
+**REQ-DEA922B37FF2B6BDD76E-R236-01.** Preserve the original approved scoped owner path and fail closed outside its selected contract.
+
+**TEST-DEA922B37FF2B6BDD76E-R236-01 (NotRun contractual register; verifies REQ-DEA922B37FF2B6BDD76E-R236-01).** Reproduce the exact selected and negative observations above against actual owners. Local execution evidence is recorded separately; this amendment makes no production/hosted readiness assertion.

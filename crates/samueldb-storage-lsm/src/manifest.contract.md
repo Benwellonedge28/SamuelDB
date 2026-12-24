@@ -283,3 +283,10 @@ Controlling design references: [storage-lsm.md](../../../docs/implementation/cra
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev234 — isolated registered structural source
+
+**REQ-DD0AA4AD2DB6EB78100A-R234-01.** Complete ordered same-generation inventory and caller synthetic retention facts, full duplicate proof before exposing; compacted run minimum floor cannot be silently lowered; even explicitly empty inventory retains zero-capacity charged owner identity and rejects foreign grant. Scope remains isolated pure reference only; no active provider, durable format, general logical transaction, physical reorganization or root-workspace activation.
+
+**TEST-DD0AA4AD2DB6EB78100A-R234-01 (NotRun in design; verifies REQ-DD0AA4AD2DB6EB78100A-R234-01).** Selected exact scoped owner fixtures verify valid candidate and refusal; preserve local execution, source graph, budget and cleanup evidence separately. No production/hosted qualification.

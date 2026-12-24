@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1701E4DCDE151C5DBC0F"
 title: "Rust contract: fuzz/fuzz_targets/encoding_decode.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "fuzz/fuzz_targets/encoding_decode.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1701E4DCDE151C5DBC0F-813FFB0E44","REQ-1701E4DCDE151C5DBC0F-6D2BA34116","REQ-1701E4DCDE151C5DBC0F-R148-01","REQ-1701E4DCDE151C5DBC0F-R148-02","REQ-1701E4DCDE151C5DBC0F-R193-01","REQ-1701E4DCDE151C5DBC0F-R195-01","REQ-1701E4DCDE151C5DBC0F-R196-01"]
-test_ids: ["TEST-1701E4DCDE151C5DBC0F-A2E94225D0","TEST-1701E4DCDE151C5DBC0F-C5E10E3BB0","TEST-1701E4DCDE151C5DBC0F-D1764D4AC7","TEST-1701E4DCDE151C5DBC0F-R148-01","TEST-1701E4DCDE151C5DBC0F-R148-02","TEST-1701E4DCDE151C5DBC0F-R193-01","TEST-1701E4DCDE151C5DBC0F-R195-01","TEST-1701E4DCDE151C5DBC0F-R196-01"]
+requirement_ids: ["REQ-1701E4DCDE151C5DBC0F-813FFB0E44","REQ-1701E4DCDE151C5DBC0F-6D2BA34116","REQ-1701E4DCDE151C5DBC0F-R148-01","REQ-1701E4DCDE151C5DBC0F-R148-02","REQ-1701E4DCDE151C5DBC0F-R193-01","REQ-1701E4DCDE151C5DBC0F-R195-01","REQ-1701E4DCDE151C5DBC0F-R196-01","REQ-1701E4DCDE151C5DBC0F-R237-01"]
+test_ids: ["TEST-1701E4DCDE151C5DBC0F-A2E94225D0","TEST-1701E4DCDE151C5DBC0F-C5E10E3BB0","TEST-1701E4DCDE151C5DBC0F-D1764D4AC7","TEST-1701E4DCDE151C5DBC0F-R148-01","TEST-1701E4DCDE151C5DBC0F-R148-02","TEST-1701E4DCDE151C5DBC0F-R193-01","TEST-1701E4DCDE151C5DBC0F-R195-01","TEST-1701E4DCDE151C5DBC0F-R196-01","TEST-1701E4DCDE151C5DBC0F-R237-01"]
 referenced_requirement_ids: ["F02","F08","P099"]
 prior_document_sha256: "b10ac7bc8fa9d8e0d3fbb650c1f1992df240b043edebdac676802f700bbe96f7"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "1e31a0ef0916ca044432a230684640a72f97ce39b648d5c4c4f56d078c6cf680"
-paired_requirement_tests: [{"requirement":"REQ-1701E4DCDE151C5DBC0F-R148-01","test":"TEST-1701E4DCDE151C5DBC0F-R148-01","status":"NotRun"},{"requirement":"REQ-1701E4DCDE151C5DBC0F-R148-02","test":"TEST-1701E4DCDE151C5DBC0F-R148-02","status":"NotRun"},{"requirement":"REQ-1701E4DCDE151C5DBC0F-R193-01","test":"TEST-1701E4DCDE151C5DBC0F-R193-01","status":"NotRun"},{"requirement":"REQ-1701E4DCDE151C5DBC0F-R195-01","test":"TEST-1701E4DCDE151C5DBC0F-R195-01","status":"NotRun"},{"requirement":"REQ-1701E4DCDE151C5DBC0F-R196-01","test":"TEST-1701E4DCDE151C5DBC0F-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1701E4DCDE151C5DBC0F-R148-01","test":"TEST-1701E4DCDE151C5DBC0F-R148-01","status":"NotRun"},{"requirement":"REQ-1701E4DCDE151C5DBC0F-R148-02","test":"TEST-1701E4DCDE151C5DBC0F-R148-02","status":"NotRun"},{"requirement":"REQ-1701E4DCDE151C5DBC0F-R193-01","test":"TEST-1701E4DCDE151C5DBC0F-R193-01","status":"NotRun"},{"requirement":"REQ-1701E4DCDE151C5DBC0F-R195-01","test":"TEST-1701E4DCDE151C5DBC0F-R195-01","status":"NotRun"},{"requirement":"REQ-1701E4DCDE151C5DBC0F-R196-01","test":"TEST-1701E4DCDE151C5DBC0F-R196-01","status":"NotRun"},{"requirement":"REQ-1701E4DCDE151C5DBC0F-R237-01","test":"TEST-1701E4DCDE151C5DBC0F-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified Safe Rust fuzz host and selected exact decoder; F1 tests separate."}
 r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"general map/F1, durable physical formats and protected codec remain excluded"}
 approved_design_scopes: ["FUZZ-ENCODING_DECODE: D4 scoped; runtime NotRun"]
@@ -277,3 +277,10 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Exact CV1 verification graph
+
+**REQ-1701E4DCDE151C5DBC0F-R237-01.** Execute actual public typed scalar decoder under real Registry reviewed static inert fixture and Core negotiation, while original fixture remains live; no provider or engine calls. Fixed literal Integer zero, 9007199254740993, Rational 1/3, Text ab exact independently specified limbs/sign/value. All prefixes and trailing byte, nonminimal length, alternate zero and unsupported generic-map route; one-bit mutations require no panic, full exact extent on success, no leaked backing, not independent validity coverage. Undergrant input refuses. Charge bounded synthetic generation work, settle actual resource ledger every case.
+
+**TEST-1701E4DCDE151C5DBC0F-R237-01 (NotRun in design; verifies REQ-1701E4DCDE151C5DBC0F-R237-01).** Selected native compiler graph, independent fixtures and budgets, negative feature composition, no runtime authority. Actual local evidence indexed separately.

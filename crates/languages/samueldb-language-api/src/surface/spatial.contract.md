@@ -3,8 +3,8 @@ document_id: "SDB-DOC-85C46520E9173A988D9F"
 title: "Contract: crates/languages/samueldb-language-api/src/surface/spatial.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 236
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-language-api/src/surface/spatial.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/language-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-85C46520E9173A988D9F-R153-01","REQ-85C46520E9173A988D9F-R153-02","REQ-85C46520E9173A988D9F-R193-01","REQ-85C46520E9173A988D9F-R195-01","REQ-85C46520E9173A988D9F-R196-01"]
-test_ids: ["TEST-85C46520E9173A988D9F-6FF1BE9AF5","TEST-85C46520E9173A988D9F-108F977BCC","TEST-85C46520E9173A988D9F-R153-01","TEST-85C46520E9173A988D9F-R153-02","TEST-85C46520E9173A988D9F-R193-01","TEST-85C46520E9173A988D9F-R195-01","TEST-85C46520E9173A988D9F-R196-01"]
+requirement_ids: ["REQ-85C46520E9173A988D9F-R153-01","REQ-85C46520E9173A988D9F-R153-02","REQ-85C46520E9173A988D9F-R193-01","REQ-85C46520E9173A988D9F-R195-01","REQ-85C46520E9173A988D9F-R196-01","REQ-85C46520E9173A988D9F-R236-01"]
+test_ids: ["TEST-85C46520E9173A988D9F-6FF1BE9AF5","TEST-85C46520E9173A988D9F-108F977BCC","TEST-85C46520E9173A988D9F-R153-01","TEST-85C46520E9173A988D9F-R153-02","TEST-85C46520E9173A988D9F-R193-01","TEST-85C46520E9173A988D9F-R195-01","TEST-85C46520E9173A988D9F-R196-01","TEST-85C46520E9173A988D9F-R236-01"]
 referenced_requirement_ids: ["P099"]
 prior_document_sha256: "45d5a291516021a982c3edc810bcf270ed8ba23a5a694f2df3cd998c03c228ad"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "8d8c5f38d76bbc1f9701764b10a2c3d2ca1659c77789904e2d5a1e14f2f7c15f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-85C46520E9173A988D9F-108F977BCC"],"verification":["TEST-85C46520E9173A988D9F-108F977BCC"]}}
-paired_requirement_tests: [{"requirement":"REQ-85C46520E9173A988D9F-R153-01","test":"TEST-85C46520E9173A988D9F-R153-01","status":"NotRun"},{"requirement":"REQ-85C46520E9173A988D9F-R153-02","test":"TEST-85C46520E9173A988D9F-R153-02","status":"NotRun"},{"requirement":"REQ-85C46520E9173A988D9F-R193-01","test":"TEST-85C46520E9173A988D9F-R193-01","status":"NotRun"},{"requirement":"REQ-85C46520E9173A988D9F-R195-01","test":"TEST-85C46520E9173A988D9F-R195-01","status":"NotRun"},{"requirement":"REQ-85C46520E9173A988D9F-R196-01","test":"TEST-85C46520E9173A988D9F-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-85C46520E9173A988D9F-R153-01","test":"TEST-85C46520E9173A988D9F-R153-01","status":"NotRun"},{"requirement":"REQ-85C46520E9173A988D9F-R153-02","test":"TEST-85C46520E9173A988D9F-R153-02","status":"NotRun"},{"requirement":"REQ-85C46520E9173A988D9F-R193-01","test":"TEST-85C46520E9173A988D9F-R193-01","status":"NotRun"},{"requirement":"REQ-85C46520E9173A988D9F-R195-01","test":"TEST-85C46520E9173A988D9F-R195-01","status":"NotRun"},{"requirement":"REQ-85C46520E9173A988D9F-R196-01","test":"TEST-85C46520E9173A988D9F-R196-01","status":"NotRun"},{"requirement":"REQ-85C46520E9173A988D9F-R236-01","test":"TEST-85C46520E9173A988D9F-R236-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"SP1 descriptor-space and scope admission"}
 r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
 approved_design_scopes: ["SDL-SP1-syntax: D4 scoped; runtime NotRun"]
@@ -265,3 +265,10 @@ Controlling design references: [language-api.md](../../../../../docs/implementat
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 independently selected syntax-only candidate
+
+REQ-85C46520E9173A988D9F-R236-01: This role MUST preserve one explicit spatial clause and separately parenthesized residual predicate; no CRS conversion or geometry evaluation. It MUST use the approved syntax-only selector, exact source identity and existing owner boundaries; no semantic model resolution, execution, provider, persistence or host authority follows from this candidate. Resource and error obligations remain unchanged.
+
+TEST-85C46520E9173A988D9F-R236-01: Independently select the relevant syntax cell and verify the exact registered source graph, native positive/negative syntax fixture, original-source spans, foreign-grant refusal, resource-exhaustion refusal and settled custody. Prior SDL0 and K1 must remain isolated and unchanged in observable behaviour; mixed new selectors must refuse at compile time. Actual run results belong in the external evidence register; contract evidence remains NotRun until independently reconciled.

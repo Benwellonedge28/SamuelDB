@@ -326,3 +326,12 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 237 — exact selected native implementation handoff
+
+Exact named SQL-J1-local verification target receives original six real native host cases formerly attached to isolation; local synthetic relational join, not cross-model production qualification. Preserve literal golden outputs, one pinned parent, typed slots, security nondisclosure, cancellation custody and actual owner transfer. Existing host fixture utility subset local; no new dependency.
+
+**REQ-R237-TESTS-INTEGRATION-MODEL_INTEROPERABILITY-RS-01.** Preserve the scoped owner obligation above, fail closed on mismatched supplied identity or graph, and do not promote fixture evidence to live authority.
+
+**TEST-R237-TESTS-INTEGRATION-MODEL_INTEROPERABILITY-RS-01 (NotRun pending independent release qualification).** Validate exact selected graph and real local scoped fixture output; verify incompatible selection or input refuses without authoritative result. Actual selected native execution evidence is tracked separately from design status.

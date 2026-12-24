@@ -197,3 +197,8 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **Remaining gate:** Owner approval of new isolated example target and explicit one approved DT1-LEDGER0 direct edge only. True distributed consensus, storage durability and strong-read authorization remain outside..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Approved fixture dependency correction and selected implementation
+
+Owner approved minimal fixture dependency correction on 2026-12-23. Exact independent demo-dt1-ledger0 selected direct graph now adds the existing optional Resource/g1-v host-only edge to Distributed/dt1-ledger0-reference: actual owner APIs need genuine RequestGrant, which cannot be minted by the earlier one-edge manifest. No new transitive package, ordinary default, provider, network or external dependency. The original native selected source graph of Distributed and Resource stays unchanged.

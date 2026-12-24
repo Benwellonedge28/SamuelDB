@@ -3,10 +3,10 @@ document_id: "SDB-DOC-8C60C0E4E5FA521C5EA5"
 title: "Contract: crates/samueldb-composition/src/profile/negotiation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 160
+revision: 4
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-composition/src/profile/negotiation.rs"
 contract_level: 4
 design_path: "crates/samueldb-composition/src/profile/negotiation.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/composition.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8C60C0E4E5FA521C5EA5-R152-01","REQ-8C60C0E4E5FA521C5EA5-R152-02","REQ-8C60C0E4E5FA521C5EA5-R160-01"]
-test_ids: ["TEST-8C60C0E4E5FA521C5EA5-A598AE4C71","TEST-8C60C0E4E5FA521C5EA5-2785C312E5","TEST-8C60C0E4E5FA521C5EA5-R152-01","TEST-8C60C0E4E5FA521C5EA5-R152-02","TEST-8C60C0E4E5FA521C5EA5-R160-01"]
+requirement_ids: ["REQ-8C60C0E4E5FA521C5EA5-R152-01","REQ-8C60C0E4E5FA521C5EA5-R152-02","REQ-8C60C0E4E5FA521C5EA5-R160-01","REQ-8C60C0E4E5FA521C5EA5-R235-01"]
+test_ids: ["TEST-8C60C0E4E5FA521C5EA5-A598AE4C71","TEST-8C60C0E4E5FA521C5EA5-2785C312E5","TEST-8C60C0E4E5FA521C5EA5-R152-01","TEST-8C60C0E4E5FA521C5EA5-R152-02","TEST-8C60C0E4E5FA521C5EA5-R160-01","TEST-8C60C0E4E5FA521C5EA5-R235-01"]
 referenced_requirement_ids: ["P099"]
 prior_document_sha256: "e65b4914586e8a0f99d6703761c04952b6bfdcc89117b359bf2a5f6dadd7b2eb"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "61513278827c8915aac4ecfce86286003d327854f237fe3c71fd7ea9a0b484a9"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-8C60C0E4E5FA521C5EA5-2785C312E5"],"verification":["TEST-8C60C0E4E5FA521C5EA5-2785C312E5"]}}
-paired_requirement_tests: [{"requirement":"REQ-8C60C0E4E5FA521C5EA5-R152-01","test":"TEST-8C60C0E4E5FA521C5EA5-R152-01","status":"NotRun"},{"requirement":"REQ-8C60C0E4E5FA521C5EA5-R152-02","test":"TEST-8C60C0E4E5FA521C5EA5-R152-02","status":"NotRun"},{"requirement":"REQ-8C60C0E4E5FA521C5EA5-R160-01","test":"TEST-8C60C0E4E5FA521C5EA5-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8C60C0E4E5FA521C5EA5-R152-01","test":"TEST-8C60C0E4E5FA521C5EA5-R152-01","status":"NotRun"},{"requirement":"REQ-8C60C0E4E5FA521C5EA5-R152-02","test":"TEST-8C60C0E4E5FA521C5EA5-R152-02","status":"NotRun"},{"requirement":"REQ-8C60C0E4E5FA521C5EA5-R160-01","test":"TEST-8C60C0E4E5FA521C5EA5-R160-01","status":"NotRun"},{"requirement":"REQ-8C60C0E4E5FA521C5EA5-R235-01","test":"TEST-8C60C0E4E5FA521C5EA5-R235-01","status":"NotRun"}]
 ---
 
 # Contract: crates/samueldb-composition/src/profile/negotiation.rs
@@ -221,3 +221,11 @@ Controlling design references: [mod.contract.md](mod.contract.md) · [provider_s
 **TEST-8C60C0E4E5FA521C5EA5-R160-01 (NotRun; verifies REQ-8C60C0E4E5FA521C5EA5-R160-01).** Proposed NotRun: two inert offers carry mode-2 support and a detached mode-3 metadata descriptor respectively; neither constitutes the full current mode-3 offer.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+## Revision 235 — Current exact Registry and Core context selection
+
+**REQ-8C60C0E4E5FA521C5EA5-R235-01.** Select D1cId1 only using fresh actual owner view; delegate required version/role/descriptor and grant checks to existing Core DurableOpenContext::validate. No fallback or new provider qualification.
+
+**TEST-8C60C0E4E5FA521C5EA5-R235-01 (NotRun; verifies REQ-8C60C0E4E5FA521C5EA5-R235-01).** Actual active Registry mode3 exact offer accepted, G1V request unsupported, retired generation lacks eligible current offer.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

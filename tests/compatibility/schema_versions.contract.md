@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8B8D71C14540A5E61176"
 title: "Rust contract: tests/compatibility/schema_versions.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "tests/compatibility/schema_versions.rs"
@@ -260,3 +260,8 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 — Actual integrated G1-V acceptance source
+
+The registered explicit host test invokes actual Core, Registry, Security, Model, Types, Schema, Transaction and volatile Memory owners: create relation at F1/E1 with exact Integer primary and nullable Decimal, original (7, Null) row at F2/E1, compare exact layout against same-identity different field ID and narrowed nullability, refuse malformed current-row write and unsupported ALTER, abort without mutation, then read original F2 value. Actual test and strict compiler/Clippy evidence in separate register. This is selected immutable fixture evidence, not schema evolution, production or hosted qualification.

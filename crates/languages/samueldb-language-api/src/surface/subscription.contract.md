@@ -3,8 +3,8 @@ document_id: "SDB-DOC-73A66CE699E79613FCCA"
 title: "Contract: crates/languages/samueldb-language-api/src/surface/subscription.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 236
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-language-api/src/surface/subscription.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/language-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-73A66CE699E79613FCCA-R153-01","REQ-73A66CE699E79613FCCA-R153-02","REQ-73A66CE699E79613FCCA-R193-01","REQ-73A66CE699E79613FCCA-R195-01","REQ-73A66CE699E79613FCCA-R196-01"]
-test_ids: ["TEST-73A66CE699E79613FCCA-6FF1BE9AF5","TEST-73A66CE699E79613FCCA-108F977BCC","TEST-73A66CE699E79613FCCA-R153-01","TEST-73A66CE699E79613FCCA-R153-02","TEST-73A66CE699E79613FCCA-R193-01","TEST-73A66CE699E79613FCCA-R195-01","TEST-73A66CE699E79613FCCA-R196-01"]
+requirement_ids: ["REQ-73A66CE699E79613FCCA-R153-01","REQ-73A66CE699E79613FCCA-R153-02","REQ-73A66CE699E79613FCCA-R193-01","REQ-73A66CE699E79613FCCA-R195-01","REQ-73A66CE699E79613FCCA-R196-01","REQ-73A66CE699E79613FCCA-R236-01"]
+test_ids: ["TEST-73A66CE699E79613FCCA-6FF1BE9AF5","TEST-73A66CE699E79613FCCA-108F977BCC","TEST-73A66CE699E79613FCCA-R153-01","TEST-73A66CE699E79613FCCA-R153-02","TEST-73A66CE699E79613FCCA-R193-01","TEST-73A66CE699E79613FCCA-R195-01","TEST-73A66CE699E79613FCCA-R196-01","TEST-73A66CE699E79613FCCA-R236-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "f282bca4d8f80586a07904d74db2f9a8d7dd90c68c8298b823dcd81543b932ed"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "7e263f10751cf6b2b7ccf054a5de70bcf585a7397ecbbea33ad80b1c5c66adce"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-73A66CE699E79613FCCA-108F977BCC"],"verification":["TEST-73A66CE699E79613FCCA-108F977BCC"]}}
-paired_requirement_tests: [{"requirement":"REQ-73A66CE699E79613FCCA-R153-01","test":"TEST-73A66CE699E79613FCCA-R153-01","status":"NotRun"},{"requirement":"REQ-73A66CE699E79613FCCA-R153-02","test":"TEST-73A66CE699E79613FCCA-R153-02","status":"NotRun"},{"requirement":"REQ-73A66CE699E79613FCCA-R193-01","test":"TEST-73A66CE699E79613FCCA-R193-01","status":"NotRun"},{"requirement":"REQ-73A66CE699E79613FCCA-R195-01","test":"TEST-73A66CE699E79613FCCA-R195-01","status":"NotRun"},{"requirement":"REQ-73A66CE699E79613FCCA-R196-01","test":"TEST-73A66CE699E79613FCCA-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-73A66CE699E79613FCCA-R153-01","test":"TEST-73A66CE699E79613FCCA-R153-01","status":"NotRun"},{"requirement":"REQ-73A66CE699E79613FCCA-R153-02","test":"TEST-73A66CE699E79613FCCA-R153-02","status":"NotRun"},{"requirement":"REQ-73A66CE699E79613FCCA-R193-01","test":"TEST-73A66CE699E79613FCCA-R193-01","status":"NotRun"},{"requirement":"REQ-73A66CE699E79613FCCA-R195-01","test":"TEST-73A66CE699E79613FCCA-R195-01","status":"NotRun"},{"requirement":"REQ-73A66CE699E79613FCCA-R196-01","test":"TEST-73A66CE699E79613FCCA-R196-01","status":"NotRun"},{"requirement":"REQ-73A66CE699E79613FCCA-R236-01","test":"TEST-73A66CE699E79613FCCA-R236-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"STREAM1 atomic start frontier and live acknowledged cursor"}
 r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
 approved_design_scopes: ["SDL-STREAM1-syntax: D4 scoped; runtime NotRun"]
@@ -265,3 +265,10 @@ Controlling design references: [language-api.md](../../../../../docs/implementat
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 independently selected syntax-only candidate
+
+REQ-73A66CE699E79613FCCA-R236-01: This role MUST preserve explicit stream subscription shape with its registered source, selector and checkpoint parameter; no stream creation or checkpoint validation. It MUST use the approved syntax-only selector, exact source identity and existing owner boundaries; no semantic model resolution, execution, provider, persistence or host authority follows from this candidate. Resource and error obligations remain unchanged.
+
+TEST-73A66CE699E79613FCCA-R236-01: Independently select the relevant syntax cell and verify the exact registered source graph, native positive/negative syntax fixture, original-source spans, foreign-grant refusal, resource-exhaustion refusal and settled custody. Prior SDL0 and K1 must remain isolated and unchanged in observable behaviour; mixed new selectors must refuse at compile time. Actual run results belong in the external evidence register; contract evidence remains NotRun until independently reconciled.

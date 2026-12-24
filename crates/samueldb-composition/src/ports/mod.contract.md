@@ -3,10 +3,10 @@ document_id: "SDB-DOC-9631A3921B98AD4F22A9"
 title: "Contract: crates/samueldb-composition/src/ports/mod.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 160
+revision: 5
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-composition/src/ports/mod.rs"
 contract_level: 4
 design_path: "crates/samueldb-composition/src/ports/mod.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/composition.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-9631A3921B98AD4F22A9-R153-01","REQ-9631A3921B98AD4F22A9-R153-02","REQ-9631A3921B98AD4F22A9-R160-01"]
-test_ids: ["TEST-9631A3921B98AD4F22A9-C1C70FE99F","TEST-9631A3921B98AD4F22A9-EE18F1FF61","TEST-9631A3921B98AD4F22A9-R153-01","TEST-9631A3921B98AD4F22A9-R153-02","TEST-9631A3921B98AD4F22A9-R160-01"]
+requirement_ids: ["REQ-9631A3921B98AD4F22A9-R153-01","REQ-9631A3921B98AD4F22A9-R153-02","REQ-9631A3921B98AD4F22A9-R160-01","REQ-9631A3921B98AD4F22A9-R235-01"]
+test_ids: ["TEST-9631A3921B98AD4F22A9-C1C70FE99F","TEST-9631A3921B98AD4F22A9-EE18F1FF61","TEST-9631A3921B98AD4F22A9-R153-01","TEST-9631A3921B98AD4F22A9-R153-02","TEST-9631A3921B98AD4F22A9-R160-01","TEST-9631A3921B98AD4F22A9-R235-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "b1bfbadd2886255533160dd193e38664ef84b3550081f95d59aff3b08fe7b99b"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "dcf39a7d1c4e3e7a15826714582fa44f87869ea72eac4f9e82d577b86cecfbeb"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-9631A3921B98AD4F22A9-EE18F1FF61"],"verification":["TEST-9631A3921B98AD4F22A9-EE18F1FF61"]}}
-paired_requirement_tests: [{"requirement":"REQ-9631A3921B98AD4F22A9-R153-01","test":"TEST-9631A3921B98AD4F22A9-R153-01","status":"NotRun"},{"requirement":"REQ-9631A3921B98AD4F22A9-R153-02","test":"TEST-9631A3921B98AD4F22A9-R153-02","status":"NotRun"},{"requirement":"REQ-9631A3921B98AD4F22A9-R160-01","test":"TEST-9631A3921B98AD4F22A9-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-9631A3921B98AD4F22A9-R153-01","test":"TEST-9631A3921B98AD4F22A9-R153-01","status":"NotRun"},{"requirement":"REQ-9631A3921B98AD4F22A9-R153-02","test":"TEST-9631A3921B98AD4F22A9-R153-02","status":"NotRun"},{"requirement":"REQ-9631A3921B98AD4F22A9-R160-01","test":"TEST-9631A3921B98AD4F22A9-R160-01","status":"NotRun"},{"requirement":"REQ-9631A3921B98AD4F22A9-R235-01","test":"TEST-9631A3921B98AD4F22A9-R235-01","status":"NotRun"}]
 ---
 
 # Contract: crates/samueldb-composition/src/ports/mod.rs
@@ -219,3 +219,11 @@ Controlling design references: [lib.contract.md](../lib.contract.md) · [provide
 **TEST-9631A3921B98AD4F22A9-R160-01 (NotRun; verifies REQ-9631A3921B98AD4F22A9-R160-01).** Proposed NotRun: supply a metadata-only role plus an unselected index adapter; selected port set refuses index activation while leaving metadata distinct.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+## Revision 235 — Private provider correspondence boundary
+
+**REQ-9631A3921B98AD4F22A9-R235-01.** Only existing selected provider set module, no provider implementation, no widened handle/role. Match exact current owner offer and inert media review; actual provider adoption remains Core/Registry.
+
+**TEST-9631A3921B98AD4F22A9-R235-01 (NotRun; verifies REQ-9631A3921B98AD4F22A9-R235-01).** Wrong requested profile/role, mismatched media rejected before any actual invocation.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

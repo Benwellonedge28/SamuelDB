@@ -289,3 +289,10 @@ Controlling design references: [storage-lsm.md](../../../docs/implementation/cra
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev234 — isolated registered structural source
+
+**REQ-CFA2DFCD7645EA12E9C0-R234-01.** Two-pass deterministic charged k-way merge with equal duplicate coalescing, conflicting identities refuse, preserve all records at/above floor and first predecessor including tombstone. Scope remains isolated pure reference only; no active provider, durable format, general logical transaction, physical reorganization or root-workspace activation.
+
+**TEST-CFA2DFCD7645EA12E9C0-R234-01 (NotRun in design; verifies REQ-CFA2DFCD7645EA12E9C0-R234-01).** Selected exact scoped owner fixtures verify valid candidate and refusal; preserve local execution, source graph, budget and cleanup evidence separately. No production/hosted qualification.

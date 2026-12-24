@@ -3,8 +3,8 @@ document_id: "SDB-DOC-25AF52E8F0F83DC3B413"
 title: "Rust contract: crates/samueldb-storage-native/src/io.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 162
+revision: 11
+package_revision: 252
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/io.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-25AF52E8F0F83DC3B413-9E73E878F3","REQ-25AF52E8F0F83DC3B413-53D0C7ED15","REQ-25AF52E8F0F83DC3B413-R151-01","REQ-25AF52E8F0F83DC3B413-R151-02","REQ-25AF52E8F0F83DC3B413-R159-01","REQ-25AF52E8F0F83DC3B413-R160-01","REQ-25AF52E8F0F83DC3B413-R162-01"]
-test_ids: ["TEST-25AF52E8F0F83DC3B413-2B1D6194EB","TEST-25AF52E8F0F83DC3B413-8DBAC4B228","TEST-25AF52E8F0F83DC3B413-36E14C9B42","TEST-25AF52E8F0F83DC3B413-R151-01","TEST-25AF52E8F0F83DC3B413-R151-02","TEST-25AF52E8F0F83DC3B413-R159-01","TEST-25AF52E8F0F83DC3B413-R160-01","TEST-25AF52E8F0F83DC3B413-R162-01"]
+requirement_ids: ["REQ-25AF52E8F0F83DC3B413-9E73E878F3","REQ-25AF52E8F0F83DC3B413-53D0C7ED15","REQ-25AF52E8F0F83DC3B413-R151-01","REQ-25AF52E8F0F83DC3B413-R151-02","REQ-25AF52E8F0F83DC3B413-R159-01","REQ-25AF52E8F0F83DC3B413-R160-01","REQ-25AF52E8F0F83DC3B413-R162-01","REQ-25AF52E8F0F83DC3B413-R224-01","REQ-25AF52E8F0F83DC3B413-R225-01","REQ-25AF52E8F0F83DC3B413-R227-01","REQ-25AF52E8F0F83DC3B413-R228-01","REQ-25AF52E8F0F83DC3B413-R229-01"]
+test_ids: ["TEST-25AF52E8F0F83DC3B413-2B1D6194EB","TEST-25AF52E8F0F83DC3B413-8DBAC4B228","TEST-25AF52E8F0F83DC3B413-36E14C9B42","TEST-25AF52E8F0F83DC3B413-R151-01","TEST-25AF52E8F0F83DC3B413-R151-02","TEST-25AF52E8F0F83DC3B413-R159-01","TEST-25AF52E8F0F83DC3B413-R160-01","TEST-25AF52E8F0F83DC3B413-R162-01","TEST-25AF52E8F0F83DC3B413-R224-01","TEST-25AF52E8F0F83DC3B413-R225-01","TEST-25AF52E8F0F83DC3B413-R227-01","TEST-25AF52E8F0F83DC3B413-R228-01","TEST-25AF52E8F0F83DC3B413-R229-01"]
 referenced_requirement_ids: ["F09","F10","F22","P099"]
 prior_document_sha256: "e7b59c42218ff78f341d2409c820af355f0ff3a166a1411f3c222c0f16fdfea3"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped 
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "ac8c71dec5995b5a379224f47dec53131f2d99b48368d8bc28ab1c167cf2badf"
-paired_requirement_tests: [{"requirement":"REQ-25AF52E8F0F83DC3B413-R151-01","test":"TEST-25AF52E8F0F83DC3B413-R151-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R151-02","test":"TEST-25AF52E8F0F83DC3B413-R151-02","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R159-01","test":"TEST-25AF52E8F0F83DC3B413-R159-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R160-01","test":"TEST-25AF52E8F0F83DC3B413-R160-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R162-01","test":"TEST-25AF52E8F0F83DC3B413-R162-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-25AF52E8F0F83DC3B413-R151-01","test":"TEST-25AF52E8F0F83DC3B413-R151-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R151-02","test":"TEST-25AF52E8F0F83DC3B413-R151-02","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R159-01","test":"TEST-25AF52E8F0F83DC3B413-R159-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R160-01","test":"TEST-25AF52E8F0F83DC3B413-R160-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R162-01","test":"TEST-25AF52E8F0F83DC3B413-R162-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R224-01","test":"TEST-25AF52E8F0F83DC3B413-R224-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R225-01","test":"TEST-25AF52E8F0F83DC3B413-R225-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R227-01","test":"TEST-25AF52E8F0F83DC3B413-R227-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R228-01","test":"TEST-25AF52E8F0F83DC3B413-R228-01","status":"NotRun"},{"requirement":"REQ-25AF52E8F0F83DC3B413-R229-01","test":"TEST-25AF52E8F0F83DC3B413-R229-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-native/src/io.rs
@@ -253,3 +253,90 @@ Controlling design references: [79-d1c-restore-and-promotion.md](../../../docs/i
 **TEST-25AF52E8F0F83DC3B413-R162-01 (NotRun; verifies REQ-25AF52E8F0F83DC3B413-R162-01).** File sync is proved for staging A while supplied publication barrier refers to sibling staging B; withhold qualified output even though readback bytes match.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 224 — Exact plain native physical fixture implementation
+
+**REQ-25AF52E8F0F83DC3B413-R224-01.** NativePort implements actual DurableStorePort original binding from exact full Core instance, live opaque physical root and WAL identity, separate actual field pair writer16/u64 and independent physical object16; original attempt lineage/sequence and checked extent. Synchronous append only at exact current offset with positively confirmed prefix, consume checked candidate; no previous unresolved append may retarget. Positive complete submission retains private exact append token; separate original file barrier and actual already reachable parent evidence before positive stage. Uncertain or retired binding never becomes terminal/absence or safe retry. Pending abandonment fences original fixture.
+
+**TEST-25AF52E8F0F83DC3B413-R224-01 (verifies REQ-25AF52E8F0F83DC3B413-R224-01).** Actual Platform partial/unknown and exact file barrier controls; owner integration tests exercise real original binding and wrong writer/number refusal, no logical receipt implied. Observed scoped local evidence is separately recorded. Production/host qualification, generic reopen/rotation and hosted CI remain NotRun.
+
+
+## Revision 225 — Original prefix and physical reopen/staging prerequisite
+
+**REQ-25AF52E8F0F83DC3B413-R225-01.** Actual DurableStorePort check_exact_prefix verifies exact current original instance, physical WAL coordinate/fence, no pending append and exact extent offset, then compares all original actual prefix bytes with Platform current original file check. Read-only check neither advances physical operation sequence nor invalidates a previously observed append barrier. Same Core attempt rechecked.
+
+**TEST-25AF52E8F0F83DC3B413-R225-01 (verifies REQ-25AF52E8F0F83DC3B413-R225-01).** Actual Platform prefix tamper/short refusal and prior barrier preservation, independent original Core/WAL fixture uses actual owner prefix check; no inferred terminal readiness. Actual scoped local evidence is recorded separately; production/host qualification, positive non-genesis slot publication and writable reopen remain NotRun.
+
+
+## Rev227 — original durable host identity and post-barrier reinspection
+
+**REQ-25AF52E8F0F83DC3B413-R227-01.** Native fixture sole stable identity binding may project the original opening permit or first exact physical attempt onto independently retained identical host-root identity, rather than extend any attempt lifetime. Preserve exact durable scope, persisted store, full provider, generation, incarnation, native root and media. Every actual operation still requires its own live attempt and physical binding, exact same scope/object, independently checked dispatch_sequence as well as child sequence and lineage. New exact written-prefix check MUST use private origin from successful original barrier; clear prior origin before possible subsequent submission, require exact end length, current original root and content. Refuse stale/foreign/current incorrect evidence; no logical authority or writable reopen.
+
+**TEST-25AF52E8F0F83DC3B413-R227-01 (NotRun in design; verifies REQ-25AF52E8F0F83DC3B413-R227-01).** Selected actual write+readback fixture uses same original separate barrier, exact bytes and negative controls; separate host integration must obtain new Core permit per dispatch and retain same physical owner; no receipt/production claimed. Actual execution evidence is recorded separately.
+
+
+## Rev228 — actual genesis anchor and first physical reserve
+
+**REQ-25AF52E8F0F83DC3B413-R228-01.** Native owner binding requires retained actual private genesis receipt (not caller Boolean); mutable provider operations independently revalidate immutable genesis anchor and original active WAL header under same live fixture root/media/instance. For first Reserve additionally require offset 64, no prior provider sequence/pending/successful append and exact actual header-only prefix. Subsequent provider prefix/submit/barrier/written-prefix require exact current binding and same genesis anchor, with possible-submission anchor failure fenced as original unknown rather than logical receipt. No positive writable recovery or CURRENT successor publication.
+
+**TEST-25AF52E8F0F83DC3B413-R228-01 (NotRun in design; verifies REQ-25AF52E8F0F83DC3B413-R228-01).** Independent actual Reserve fixture checks original positive before first submission, bad metadata/occupied B denied; prior and post-append checks distinguish exact written prefix and lack of clean-genesis status. Strict selected and prior-profile regression. Actual execution evidence is separate.
+
+
+## Rev229 — exact original uncertainty fencing
+
+**REQ-25AF52E8F0F83DC3B413-R229-01.** Implement exact original uncertainty disposal through existing StorageApi edge. Require NativeInstance exact same retained host root and scope, full media/object and original live cell, private last possible original provider sequence and attempt/dispatch/lineage match. Native must not require a still-live append permit solely for original disposal because cancellation or prior poison may retire it. No false absence proof; repeat same origin is idempotent poison only, stale/foreign or known-absent cannot poison successor. Clear last successful barrier and mark actual retained root unresolved; prevent another physical workflow from proceeding, preserve original pending evidence.
+
+**TEST-25AF52E8F0F83DC3B413-R229-01 (NotRun in design; verifies REQ-25AF52E8F0F83DC3B413-R229-01).** Actual two private filesystem cases: possible complete append then independent genesis parity loss before barrier; actual barrier then failed complete readback; exact same original unknown poison repeated; wrong sequence must refuse without poisoning healthy original; direct physical bytes remain after closure with no reacquisition. State is physical only. Actual execution evidence is separate.
+
+
+## Rev231 — exact live read-side confirmed prefix
+
+**REQ-25AF52E8F0F83DC3B413-R231-01.** Implement fresh-read exact confirmed-prefix observation using the current nonconstructible Core Read permit and matching resource lineage, no borrowed earlier writer permit, independent exact stable native instance and scope/media/root/coordinate checks, sole current complete prior postbarrier digest and original sequence. Charge existing Encoding structural digest over caller bytes; compare private original digest, recheck actual genesis anchors and exact full WAL bytes with no suffix, then repeat current Core and native identity/provenance checks. No logical commit interpretation, snapshot pin, terminal receipt, namespace publication or writable reopen.
+
+**TEST-25AF52E8F0F83DC3B413-R231-01 (NotRun in design; verifies REQ-25AF52E8F0F83DC3B413-R231-01).** Actual current Read dispatch confirms original physical bytes and refuses changed byte, wrong pair, sequence, shorter prefix, wrong grant, no confirmed prior barrier, external suffix and unexpected parity. No production or hosted evidence. Actual execution evidence is recorded separately.
+
+
+## Rev232 — exact retained retirement origin
+
+**REQ-25AF52E8F0F83DC3B413-R232-01.** Private Origin supplies immutable comparison for a consumed retirement candidate against the retained physical media, actual object and platform WAL witness, latest physical sequence and complete extent end. Both original last possible and successful barrier coordinates must agree. This is an internal inert comparison used with the exact retained digest and actual current filesystem proof; it cannot extend or manufacture logical authorization or terminal status.
+
+**TEST-25AF52E8F0F83DC3B413-R232-01 (NotRun in design; verifies REQ-25AF52E8F0F83DC3B413-R232-01).** Independent cross-linked exact completed original append retirement and barrier-only refusal, valid-but-substituted bytes, external extension and original parity loss controls. Actual execution evidence is recorded separately.
+
+
+## Revision 239 — Exact original provider interruption boundaries
+
+The selected process verification constructor accepts one narrowly typed private first-reserve cut (partial append with positive subextent, or full submitted append before file barrier) and a marker/pause callback without provider, object, grant or receipt access. Admit only actual original checked fresh genesis, first sequence, Reserve phase and exact bound head64. Partial: call actual Platform limited write loop; pause only on UnknownPossibleSubmission at precisely the requested physical cutoff, while the original provider invocation and its resource ownership are live. Lost-barrier: require exact original retained pending append and live binding; fence it unresolved and pause before file sync. No positive barrier or ordinary writer authority. If either pause returns, preserve original uncertainty, known eligible scratch cleanup, no confirmed prefix or new append admission. Existing NativePort::new remains ordinary even within selected test build.
+
+**REQ-25AF52E8F0F83DC3B413-R239-01.** Preserve the stated isolated original process verification boundaries and refuse unqualified runtime or receipt promotion.
+
+**TEST-25AF52E8F0F83DC3B413-R239-01 (NotRun in contract; actual local verification recorded separately).** Actual SIGKILL while each original call is paused; parent exact 80/163 bytes or complete 163 readable bytes and no claimed completed barrier, callback-return control proves unresolved transaction/resource and refused root reacquire, ordinary owner regressions.
+
+
+## Revision 252 — Actual source-assigned local journal-mediated physical effects
+
+NativeAuthorityFence consumes the exact ordinary freshly provisioned selected fixture NativeFence before any possible append, after exact clean genesis setup, and retains a borrow of the exclusive actual independent third-root LocalAuthorityGuard until disposition. The record is canonical Registry inert typed state, not authority by itself: require exact actual guard generation, exact StoreID, SourceAssigned, full actual projected root identity, same witnessed root and exact original object writer/file witness, and full provider identity. Distinguish external generation from local Core incarnation, qualification and fence sequence. TargetAssigned, FrozenSource, NoWriter and TargetPrepared all refuse here; no new successor-writer qualification. The original physical owner is private, cannot be extracted or passed to ordinary NativePort. The separately selected NativeAuthorityPort is the existing DurableStorePort with this distinct fence type and delegates actual existing Native I/O methods; prior ordinary D1C remains separate.
+
+**REQ-IO-RELOCATION-252-01.** Before and after actual submit, file barrier and exact mutable prefix checks require current actual independent journal/namespace/record and same original ledger plus original attempt binding and physical fence. Exact static observations cannot substitute these checked I/O verification steps. Foreign/mismatched binding refuses before dispatch. If original authority becomes unresolved before dispatch, settle accepted prepared write and refuse; after possible submission preserve original unknown observation, clear positive barrier truth and fence actual original cell, never infer abort or known no-submission. A late fail must not make already-written bytes disappear. Readback refuses and explicitly settles actual charged output on invalid final recheck. No journal generation transition is dispatched by Native. Guard borrow prevents checked release or compare-append through normal Rust owner path until actual selected physical owner disposition. This local closed cooperative fixture is not global production writer exclusion, cannot supervise arbitrary ordinary D1C/OS writers or prove durable restart fencing, and no writable restoration, live target activation, publication, lease, public receipt, or new package edge.
+
+**TEST-IO-RELOCATION-252-01 (NotRun in design; verifies REQ-IO-RELOCATION-252-01).** Linked actual Core/Registry/Platform/Native/WAL/Transaction fixture: source-assigned external generation9 actual reservation and file barrier yield exact golden 227-byte WAL; distinct physical equal StoreID/provider/WAL target cannot bind. Original third-root lock competitor and stale generation request refuse. Mutate actual journal after original prefix read and before typed preflight: actual WAL remains original header64 and same owner refuses even after restoring journal bytes. Mutate actual journal after successful original append before barrier through external test-only delegating port; exact 227 written bytes remain, coordinator explicitly reports Uncertain, no completed Core result or positive barrier and original physical fence unresolved. Compile-negative extraction to ordinary NativeFence. Scoped actual local evidence separate; no genuine transfer or target promotion.
+
+## Rev255 original authority-mediated physical source disposal
+
+Under the existing selected relocation-authority-fixture only, drain_source_fixture consumes the exact NativeAuthorityFence and NativeObject. Require the original SourceAssigned record and actual immutable journal generation, endpoint and concrete active WAL binding before accepting. Use the shared file owner disposal under the same borrowed guard, recheck exact authority/record while the retired member and original physical lock remain held, settle original member before checked lock release, then recheck the original guard again. Return only inert local physical-disposition facts including the original authority generation; no authority CAS, semantic End, old-writer exclusion or new writer handle. A failed journal or physical check cannot return affirmative evidence.
+
+TEST: actual original cooperative source lock blocks independent contender; the checked drain consumes the original concrete owner and retained custody, releases the lock and preserves the unchanged current generation 9 journal under its original guard. Ordinary source dispatch, pending-append poison and separate barrier rules remain unchanged.
+
+## Rev259 approved exact private append effect interface — design only
+
+**REQ-25AF52E8F0F83DC3B413-R259-CONT-01.** Future distinct selected private append port MUST bind actual exclusive original adopted provider-only FD and exact fresh rooted Registry private claim, new Core runtime instance/provider/fence/attempt and one counted dispatch identity, original actual confirmed append/barrier/last sequence provenance and immutable full prefix, current independent Security dispatch proof, complete actual typed original terminal and independently canonical exact first next private operation. No old grant/fence/ordinary NativePort, generic boolean, generic write, raw FD or ordinary conversion. Fresh runtime append sequence checked within a distinct new session anchored to original old sequence/prefix extent and actual last verified persisted frame ordinal; never reset physical ordinal or recreate genesis. Before first possible byte, exact current private selection becomes DispatchPending; verify current complete physical prefix/inventory, new exact owner and independent policy/plan at actual effect. Append only canonical suffix at exact original end, checked resulting extent, no prefix replay or rewrite; independent actual same-FD synchronization and complete full resulting readback, exact original and next typed replay/outcome via authoritative Transaction/Recovery. No ordinary Completed or public receipt.
+
+**REQ-25AF52E8F0F83DC3B413-R259-CONT-02.** NoSubmission must be independently known, distinct from partial/possible append or lost barrier/replay/accounting reply. Any possible effect/failed check keeps exact fresh original next operation, dispatch/sequence/offset/ordinal, confirmed observed prefix only and current private owner/debt fenced; no new operation, retry, inferred absence/abort, truncate, rollback, ordinary release or new stage. Resolve only exact original independently qualified physical/typed/accounting evidence; unknown remains held. No production persistence qualification from local cooperative lock.
+
+**TEST-25AF52E8F0F83DC3B413-R259-CONT-01 (NotRun).** Exact next original canonical suffix physically submitted on captured same inode under unique private sequence and continuous ordinal, actual same-file barrier and full actual typed replay; hostile preflight, partial/lost reply, stale original owner, duplicate private dispatch, post-barrier mutation and unknown accounting controls. Maps to Doc79 CONT-02/04–07.
+
+## Rev260 selected actual private append interface
+
+Under new separate default-off private-staging-dispatch-fixture, the Native physical continuation consumes exact nonserving prior exclusive custody only with Prepared actual opaque Core PrivateDispatchPermit, projects original and fresh exact same host root identities, verifies prior actual old confirmed append/commit physical terminal pair/ordinal, old media and full current original prefix, and retains checked charged complete S4 basis/record and operation identity bytes in separate private owner. Same physical object writer/header, original prefix and current namespace; independent fresh runtime incarnation/provider and one-use private session/dispatch identity remain distinct from old physical sequence. Platform independently adopts only exact existing same inode under same lock; no ordinary NativeFence/ActiveWal/raw writer conversion or bootstrap recreation.
+
+Precharge exact physically framed Begin, one or more Mutation and Commit suffix in Prepared phase; exact continuation ordinal and separately expected terminal ordinal, checked append offset/end; Transaction owns canonical typed request, current semantic replay and full plan; Security actual current independent policy is verified by statically reviewed owner before effect. Native append_once, separate same-FD barrier and fresh retained actual readback require genuine exact current DispatchPending permit, exact fresh/old projected identities and complete immutable original/next operation basis on each operation. Post-semantics recheck_confirmed compares retained actual full bytes to independently expected full image and current actual same-file complete readback, before owner reports private semantic result. No semantic result or public receipt from Native. Failure after possible effect latches original selected physical stage; no replay/new submission/new operation, ordinary writer or release claim. Explicit checked member/buffer and Platform release preserves prior failed/unknown status, no affirmative disposition. Doc79 CONT-02/04/05/06/07. Linked actual composition and process interruption evidence reported separately, production remains NotRun.

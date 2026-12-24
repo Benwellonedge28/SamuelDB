@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A901820808E33B9666AB"
 title: "Rust contract: crates/samueldb-checkpoint/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 160
+revision: 10
+package_revision: 240
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-checkpoint/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/checkpoint.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A901820808E33B9666AB-813FFB0E44","REQ-A901820808E33B9666AB-6D2BA34116","REQ-A901820808E33B9666AB-R151-01","REQ-A901820808E33B9666AB-R151-02","REQ-A901820808E33B9666AB-R159-01"]
-test_ids: ["TEST-A901820808E33B9666AB-A2E94225D0","TEST-A901820808E33B9666AB-BD8C88C062","TEST-A901820808E33B9666AB-8FD252933C","TEST-A901820808E33B9666AB-R151-01","TEST-A901820808E33B9666AB-R151-02","TEST-A901820808E33B9666AB-R159-01"]
+requirement_ids: ["REQ-A901820808E33B9666AB-813FFB0E44","REQ-A901820808E33B9666AB-6D2BA34116","REQ-A901820808E33B9666AB-R151-01","REQ-A901820808E33B9666AB-R151-02","REQ-A901820808E33B9666AB-R159-01","REQ-A901820808E33B9666AB-R224-CKP-01","REQ-A901820808E33B9666AB-R225-CKP-01","REQ-A901820808E33B9666AB-R226-01","REQ-A901820808E33B9666AB-R228-TYPED-HISTORY-01","REQ-A901820808E33B9666AB-R240-01"]
+test_ids: ["TEST-A901820808E33B9666AB-A2E94225D0","TEST-A901820808E33B9666AB-BD8C88C062","TEST-A901820808E33B9666AB-8FD252933C","TEST-A901820808E33B9666AB-R151-01","TEST-A901820808E33B9666AB-R151-02","TEST-A901820808E33B9666AB-R159-01","TEST-A901820808E33B9666AB-R224-CKP-01","TEST-A901820808E33B9666AB-R225-CKP-01","TEST-A901820808E33B9666AB-R226-01","TEST-A901820808E33B9666AB-R228-TYPED-HISTORY-01","TEST-A901820808E33B9666AB-R240-01"]
 referenced_requirement_ids: ["F11","F19"]
 prior_document_sha256: "352c970d63eae21d1ebd09114247185e835006808810457935860b1f789ce104"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 externa
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "8d0a56047d60c39c78049f353a31b205b25e5c2a6693fdc212859a6cbbfc9a77"
-paired_requirement_tests: [{"requirement":"REQ-A901820808E33B9666AB-R151-01","test":"TEST-A901820808E33B9666AB-R151-01","status":"NotRun"},{"requirement":"REQ-A901820808E33B9666AB-R151-02","test":"TEST-A901820808E33B9666AB-R151-02","status":"NotRun"},{"requirement":"REQ-A901820808E33B9666AB-R159-01","test":"TEST-A901820808E33B9666AB-R159-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A901820808E33B9666AB-R151-01","test":"TEST-A901820808E33B9666AB-R151-01","status":"NotRun"},{"requirement":"REQ-A901820808E33B9666AB-R151-02","test":"TEST-A901820808E33B9666AB-R151-02","status":"NotRun"},{"requirement":"REQ-A901820808E33B9666AB-R159-01","test":"TEST-A901820808E33B9666AB-R159-01","status":"NotRun"},{"requirement":"REQ-A901820808E33B9666AB-R224-CKP-01","test":"TEST-A901820808E33B9666AB-R224-CKP-01","status":"NotRun"},{"requirement":"REQ-A901820808E33B9666AB-R225-CKP-01","test":"TEST-A901820808E33B9666AB-R225-CKP-01","status":"NotRun"},{"requirement":"REQ-A901820808E33B9666AB-R226-01","test":"TEST-A901820808E33B9666AB-R226-01","status":"NotRun"},{"requirement":"REQ-A901820808E33B9666AB-R228-TYPED-HISTORY-01","test":"TEST-A901820808E33B9666AB-R228-TYPED-HISTORY-01","status":"NotRun"},{"requirement":"REQ-A901820808E33B9666AB-R240-01","test":"TEST-A901820808E33B9666AB-R240-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-checkpoint/src/lib.rs
@@ -224,3 +224,71 @@ The exact scoped mode3 library source module set (relative to src, all existing 
 Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [checkpoint.contract.md](checkpoint.contract.md) · [coordinator.contract.md](coordinator.contract.md) · [metadata.contract.md](metadata.contract.md) · [validation.contract.md](validation.contract.md).
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 224 — Scoped D1C-ID1 checkpoint implementation
+
+**REQ-A901820808E33B9666AB-R224-CKP-01.** Expose only checked borrowed and charged synthetic mode3 Manifest, OutcomeSnapshot, and PreparedCheckpoint structural candidate with exact original cut and inclusive WAL proof; separate inert publication comparison. No authoritative direct receipt, lock, pin, detachment, reclamation, or provider activation. Separate C1 CDC acknowledgement scope unchanged.
+
+**TEST-A901820808E33B9666AB-R224-CKP-01 (verifies REQ-A901820808E33B9666AB-R224-CKP-01).** Doc67 genesis J and reserve-only H/I/N/O byte exact roundtrip, independent physical barrier comparison, incomplete cut and invalid WAL source refusal. Actual local structural evidence is recorded separately; runtime NotRun is retained in D0 metadata.
+
+Recovery may revalidate a previously prepared exact structural prefix against complete freshly parsed WAL scans. An originally clean genesis can have a later matching active suffix without being manufactured anew; a non-genesis checkpoint still requires original inclusive exact coverage. Rev224 actual fixture exercises both repetition and original-clean-genesis with later reservation. No live authority gate is inferred.
+
+
+## Revision 225 — Terminal checkpoint and coherent materialization candidate
+
+**REQ-A901820808E33B9666AB-R225-CKP-01.** Selected existing mode3 checkpoint role exposes exact ManifestDraft/OutcomeDraft writers and materialization revalidation. Both writers complete measured private bytes and independently reparse before return; draft or structure does not publish. No new dependencies or source roles. The first complete-history terminal checkpoint requires all original committed mutation versions, including nonterminal allocation and terminal outcomes; no discarded historical versions, fences, chunk-reference, unkeyed mutating or provider activation in this cell.
+
+**TEST-A901820808E33B9666AB-R225-CKP-01 (verifies REQ-A901820808E33B9666AB-R225-CKP-01).** Four selected scoped tests include exact source bytes terminal H3/F1/E1, known abort, missing terminal and substituted materialized segment refusal; previous reserve-only and clean genesis unchanged. Local scoped verification evidence is recorded separately; D0 runtime NotRun preserved.
+
+Selected create-only reconciliation requires every terminal (including an abort without Begin) to match an exact original previously observed allocation under the same transaction, tenant/client/kind/key/window/digest; unknown reservations stay burned. Structurally well-formed unallocated outcome-only abort syntax does not enter PreparedCheckpoint. Paired fixture independently rebuilds sealed WAL, active chain, OutcomeRoot, terminal and manifest CRC/digest without ID3 reservation: structural bytes parse but checkpoint preparation refuses; positive allocated ID2 commit plus ID3 abort yields H3/F1/E1.
+
+
+## Rev226 — borrowed materialization and recovery proof
+
+**REQ-A901820808E33B9666AB-R226-01.** Expose ObservedMaterialization and MaterializedCutProof only in selected D1C-ID1 profile through existing checkpoint module graph; no raw public constructor or source of native writer readiness.
+
+**TEST-A901820808E33B9666AB-R226-01 (NotRun in design; verifies REQ-A901820808E33B9666AB-R226-01).** Compile-negative private proof constructor; selected build and default-off regression. Actual local scoped execution recorded separately.
+
+
+## Rev228 — selected canonical allocated-create history
+
+**REQ-A901820808E33B9666AB-R228-TYPED-HISTORY-01.** Expose selected historical allocation and derived typed-create history only in default-off D1C-ID1 existing module graph. No new edges, row semantics, live model pin or writer.
+
+**TEST-A901820808E33B9666AB-R228-TYPED-HISTORY-01 (NotRun in design; verifies REQ-A901820808E33B9666AB-R228-TYPED-HISTORY-01).** D1C selected tests and independent linked native typed history, default-off compatibility. Scoped runtime evidence archived separately.
+
+
+## Revision 229 — Mixed checkpoint exports
+
+**REQ-A901820808E33B9666AB-R229-MIXED-01.** Expose selected separate mixed preparation, inert checked mixed history, typed distinct Created/Written/Aborted/Unknown outcome and historical row projection only. No new dependency, no runtime defaults, no source of live authority. References: implementation/56 terminal evidence, 72 transaction execution and 73 typed keys and rows. Complete-retention slice continues to require exact historical version objects including tombstones, not compaction. Actual native fixture setup is non-production, no publication or receipt authority.
+
+**TEST-A901820808E33B9666AB-R229-MIXED-01 (NotRun in design; verifies REQ-A901820808E33B9666AB-R229-MIXED-01).** Linked actual retained Native fixture with two typed creates, one allocated abort, four exact row commits including put/update/delete/reinsert and one independent standalone row abort. Check H4/F6/E2, eight terminal identities, three allocation records, complete row history including tombstone, and checked resource cleanup. Independently reconstructed stale old-version and original digest substitution must refuse typed comparison. Legacy create-only checkpoint selection remains separate. Scoped measured evidence archived separately.
+
+
+## Revision 231 — Export original historical descriptor evidence
+
+**REQ-A901820808E33B9666AB-R231-HISTCUT-01.** Expose inert HistoricalDescriptor exact original object, creation position, epoch, coordinate and canonical bytes only. This record has no live installation authority or model access. Preserve previous selected checkpoint and recovery profiles and default-off behavior.
+
+**TEST-A901820808E33B9666AB-R231-HISTCUT-01 (NotRun in design; verifies REQ-A901820808E33B9666AB-R231-HISTCUT-01).** Actual retained Native fixture with exact two distinct create descriptors and allocated abort, four two-model row batches, and standalone row abort. CommitThrough(1) at ordinal3 H2/F1/E1 excludes allocated abort at ordinal5 H3/F1/E1; CommitThrough(2) selects actual later descriptor; CommitThrough(6) excludes standalone abort at unchanged F6. Verify earlier absent object, row absence, typed live and tombstone evidence; wrong terminal kind/End/future position/foreign coordinate unavailable; changed scope incomparable; malformed key refuses; after actual selected CURRENT change original historical handle refuses new projections and reselection. Compiled private handle construction refusal. No B1/H1/SDL/Temporal or production qualification claimed; measured evidence delivered separately.
+
+
+## Revision 232 — Historical inventory exports
+
+**REQ-A901820808E33B9666AB-R232-HISTINV-01.** Expose separately charged HistoricalCatalog and HistoricalInventory candidate bodies with explicit checked release. Metadata and borrowed typed bytes are inert; no installed catalog, live MVCC pin, writer or public query authority. Preserve prior exact D1C and default-off exports.
+
+**TEST-A901820808E33B9666AB-R232-HISTINV-01 (NotRun in design; verifies REQ-A901820808E33B9666AB-R232-HISTINV-01).** Actual retained Native fixture has two exact committed descriptors, four three-effect row batches and scoped aborts. At first create, complete catalog contains only first name; later name absent, exact case match, correct catalog epoch. At earlier existing empty cut, inventory is present and empty; after mixed commits, expected positive/negative KV keys appear in canonical physical (not numeric) order; tombstone suppresses only its key and reinsert returns latest live value. Resource-short grant, cancellation, stale actual CURRENT and incomplete rehashed member image refuse without partial result; all known resources settled. Scoped measured evidence delivered separately.
+
+
+## Revision 240 — separate synthetic typed archive genesis fixture candidate
+
+REQ-A901820808E33B9666AB-R240-01: Expose distinct private-field SealedGenesisFixtureHistory plus checked genesis fixture verifier only under archive-typed-fixture, not a materialized-cut proof or writer authority.
+
+TEST-A901820808E33B9666AB-R240-01 (NotRun documentary obligation): Actual independently linked three-sealed-member typed Create, reserve/Abort, two multi-row commits and later pending reservation, verify seven exact independently expected cuts, scoped original outcomes, retained row values/deletion and no future exposure. Require exact member/target/provenance mismatch, stale old-version despite canonical original request, changed later payload with recomputed framing, foreign grant, cancellation and full checked release. Existing d1c-id1 regression and compile-failure proof isolation; no source/provider enrollment or destination materialization/production qualification. Actual local fixture evidence separate; proposed fixture selector does not activate broader H1 or Query graph.
+
+## Rev251 — detached selected archive entry export
+
+Existing d1c-id1 coordinator export `verify_selected_archive_readonly` admits the independently supplied complete archived selected manifest, outcome and physical history to the existing read-only mixed semantic validation. It is distinct from prepared checkpoint or live materialized proof and creates neither a root nor a writer. No new crate edge, feature or stable public archive activation; Backup independently verifies exact archive identity and expected cut/digest, and concrete provider custody stays outside this owner.
+
+## Rev253 — Feature-gated active prefix comparison export
+
+Expose only the existing validation owner's inert complete genesis-prefix verification under archive-typed-fixture. No additional dependency or default feature. This export is not a checkpoint or target authorization, and does not authorize row release, write admission, or publication. Validation and resource requirements are inherited from validation.contract.md.

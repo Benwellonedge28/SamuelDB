@@ -3,8 +3,8 @@ document_id: "SDB-DOC-AB1BCDE09C628CAD5223"
 title: "Rust contract: crates/samueldb-index-btree/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 8
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-index-btree/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/index-btree.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-AB1BCDE09C628CAD5223-813FFB0E44","REQ-AB1BCDE09C628CAD5223-6D2BA34116","REQ-AB1BCDE09C628CAD5223-R153-01","REQ-AB1BCDE09C628CAD5223-R153-02","REQ-AB1BCDE09C628CAD5223-R164-01","REQ-AB1BCDE09C628CAD5223-R193-01","REQ-AB1BCDE09C628CAD5223-R196-01","REQ-AB1BCDE09C628CAD5223-R197-01","REQ-AB1BCDE09C628CAD5223-R197-02"]
-test_ids: ["TEST-AB1BCDE09C628CAD5223-A2E94225D0","TEST-AB1BCDE09C628CAD5223-054E306228","TEST-AB1BCDE09C628CAD5223-65BCA1FC25","TEST-AB1BCDE09C628CAD5223-R153-01","TEST-AB1BCDE09C628CAD5223-R153-02","TEST-AB1BCDE09C628CAD5223-R164-01","TEST-AB1BCDE09C628CAD5223-R193-01","TEST-AB1BCDE09C628CAD5223-R196-01","TEST-AB1BCDE09C628CAD5223-R197-01","TEST-AB1BCDE09C628CAD5223-R197-02"]
+requirement_ids: ["REQ-AB1BCDE09C628CAD5223-813FFB0E44","REQ-AB1BCDE09C628CAD5223-6D2BA34116","REQ-AB1BCDE09C628CAD5223-R153-01","REQ-AB1BCDE09C628CAD5223-R153-02","REQ-AB1BCDE09C628CAD5223-R164-01","REQ-AB1BCDE09C628CAD5223-R193-01","REQ-AB1BCDE09C628CAD5223-R196-01","REQ-AB1BCDE09C628CAD5223-R197-01","REQ-AB1BCDE09C628CAD5223-R197-02","REQ-AB1BCDE09C628CAD5223-R234-01"]
+test_ids: ["TEST-AB1BCDE09C628CAD5223-A2E94225D0","TEST-AB1BCDE09C628CAD5223-054E306228","TEST-AB1BCDE09C628CAD5223-65BCA1FC25","TEST-AB1BCDE09C628CAD5223-R153-01","TEST-AB1BCDE09C628CAD5223-R153-02","TEST-AB1BCDE09C628CAD5223-R164-01","TEST-AB1BCDE09C628CAD5223-R193-01","TEST-AB1BCDE09C628CAD5223-R196-01","TEST-AB1BCDE09C628CAD5223-R197-01","TEST-AB1BCDE09C628CAD5223-R197-02","TEST-AB1BCDE09C628CAD5223-R234-01"]
 referenced_requirement_ids: ["F18","P099"]
 prior_document_sha256: "3dcdf8b1a36f7879c64932ce9eda596e73f199b2e25edbc5eea524bed7b1bae1"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "11999f9bb7924e37fde3571694cbbd7b4723244bfcc0a678c37239758b304b13"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-AB1BCDE09C628CAD5223-813FFB0E44","REQ-AB1BCDE09C628CAD5223-6D2BA34116"],"dependency":["TEST-AB1BCDE09C628CAD5223-65BCA1FC25"],"verification":["TEST-AB1BCDE09C628CAD5223-65BCA1FC25"]}}
-paired_requirement_tests: [{"requirement":"REQ-AB1BCDE09C628CAD5223-R153-01","test":"TEST-AB1BCDE09C628CAD5223-R153-01","status":"NotRun"},{"requirement":"REQ-AB1BCDE09C628CAD5223-R153-02","test":"TEST-AB1BCDE09C628CAD5223-R153-02","status":"NotRun"},{"requirement":"REQ-AB1BCDE09C628CAD5223-R164-01","test":"TEST-AB1BCDE09C628CAD5223-R164-01","status":"NotRun"},{"requirement":"REQ-AB1BCDE09C628CAD5223-R193-01","test":"TEST-AB1BCDE09C628CAD5223-R193-01","status":"NotRun"},{"requirement":"REQ-AB1BCDE09C628CAD5223-R196-01","test":"TEST-AB1BCDE09C628CAD5223-R196-01","status":"NotRun"},{"requirement":"REQ-AB1BCDE09C628CAD5223-R197-01","test":"TEST-AB1BCDE09C628CAD5223-R197-01","status":"NotRun"},{"requirement":"REQ-AB1BCDE09C628CAD5223-R197-02","test":"TEST-AB1BCDE09C628CAD5223-R197-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-AB1BCDE09C628CAD5223-R153-01","test":"TEST-AB1BCDE09C628CAD5223-R153-01","status":"NotRun"},{"requirement":"REQ-AB1BCDE09C628CAD5223-R153-02","test":"TEST-AB1BCDE09C628CAD5223-R153-02","status":"NotRun"},{"requirement":"REQ-AB1BCDE09C628CAD5223-R164-01","test":"TEST-AB1BCDE09C628CAD5223-R164-01","status":"NotRun"},{"requirement":"REQ-AB1BCDE09C628CAD5223-R193-01","test":"TEST-AB1BCDE09C628CAD5223-R193-01","status":"NotRun"},{"requirement":"REQ-AB1BCDE09C628CAD5223-R196-01","test":"TEST-AB1BCDE09C628CAD5223-R196-01","status":"NotRun"},{"requirement":"REQ-AB1BCDE09C628CAD5223-R197-01","test":"TEST-AB1BCDE09C628CAD5223-R197-01","status":"NotRun"},{"requirement":"REQ-AB1BCDE09C628CAD5223-R197-02","test":"TEST-AB1BCDE09C628CAD5223-R197-02","status":"NotRun"},{"requirement":"REQ-AB1BCDE09C628CAD5223-R234-01","test":"TEST-AB1BCDE09C628CAD5223-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Select node/page split and immutable-generation format with exact comparator and complete scan witness."}
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
 r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"Owner approval exact private test attachment to approved IX-BTREE-F1. Real commit-aligned P071 capture, physical page update/CAS, root authority, generation pins and quarantine remain independently held. Rust NotRun."}
@@ -319,3 +319,15 @@ Controlling design references: [index-btree.md](../../../docs/implementation/cra
 **Remaining gate:** Owner approval exact private test attachment to approved IX-BTREE-F1. Real commit-aligned P071 capture, physical page update/CAS, root authority, generation pins and quarantine remain independently held. Rust NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 selected immutable fixture source candidate
+
+REQ-AB1BCDE09C628CAD5223-R234-01: Immutable typed Text tree using actual Encoding CV1 key evidence and Types logical comparator; charged stable insertion, configurable page slots≥2, bounded contiguous leaf/branch tree and explicit stack traversal across duplicate boundaries.
+
+TEST-AB1BCDE09C628CAD5223-R234-01: IB01 actual host-linked CV1, duplicate b in adjacent leaves, [b,c), equal/reversed range, incomplete/stale cut and independently supplied W4/W6 snapshots. External test host only; source-local online-cutover fixture remains held pending exact host construction seam. Local independently selected build evidence is separate. No live provider, public query result, new external dependency, workspace activation, persistence or cutover claim.
+
+
+## Revision 237 — Owner-approved actual Btree fixture verification
+
+Exact private cfg(test) child tests/fault/online_index_cutover.rs selected only by verify-online-index-fixture-cuts. Actual unchanged public fixture build and seek consume real typed charged values and authorized local bound encoder; no live P071 activation or new owner edge outside explicit verification selector.

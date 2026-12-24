@@ -3,10 +3,10 @@ document_id: "SDB-DOC-7E8EF17E90B4BBD77C1E"
 title: "Rust contract: crates/samueldb-model/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 9
-package_revision: 196
+revision: 12
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-model/src/lib.rs"
 contract_level: 4
 design_path: "crates/samueldb-model/src/lib.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-7E8EF17E90B4BBD77C1E-813FFB0E44","REQ-7E8EF17E90B4BBD77C1E-6D2BA34116","REQ-7E8EF17E90B4BBD77C1E-R153-01","REQ-7E8EF17E90B4BBD77C1E-R153-02","REQ-7E8EF17E90B4BBD77C1E-R158-01","REQ-7E8EF17E90B4BBD77C1E-R194-01","REQ-7E8EF17E90B4BBD77C1E-R195-01","REQ-7E8EF17E90B4BBD77C1E-R196-01"]
-test_ids: ["TEST-7E8EF17E90B4BBD77C1E-A2E94225D0","TEST-7E8EF17E90B4BBD77C1E-55116AEEF9","TEST-7E8EF17E90B4BBD77C1E-83E15902D6","TEST-7E8EF17E90B4BBD77C1E-R153-01","TEST-7E8EF17E90B4BBD77C1E-R153-02","TEST-7E8EF17E90B4BBD77C1E-R158-01","TEST-7E8EF17E90B4BBD77C1E-R194-01","TEST-7E8EF17E90B4BBD77C1E-R195-01","TEST-7E8EF17E90B4BBD77C1E-R196-01"]
+requirement_ids: ["REQ-7E8EF17E90B4BBD77C1E-813FFB0E44","REQ-7E8EF17E90B4BBD77C1E-6D2BA34116","REQ-7E8EF17E90B4BBD77C1E-R153-01","REQ-7E8EF17E90B4BBD77C1E-R153-02","REQ-7E8EF17E90B4BBD77C1E-R158-01","REQ-7E8EF17E90B4BBD77C1E-R194-01","REQ-7E8EF17E90B4BBD77C1E-R195-01","REQ-7E8EF17E90B4BBD77C1E-R196-01","REQ-7E8EF17E90B4BBD77C1E-R218-01","REQ-7E8EF17E90B4BBD77C1E-R223-01","REQ-7E8EF17E90B4BBD77C1E-R235-01"]
+test_ids: ["TEST-7E8EF17E90B4BBD77C1E-A2E94225D0","TEST-7E8EF17E90B4BBD77C1E-55116AEEF9","TEST-7E8EF17E90B4BBD77C1E-83E15902D6","TEST-7E8EF17E90B4BBD77C1E-R153-01","TEST-7E8EF17E90B4BBD77C1E-R153-02","TEST-7E8EF17E90B4BBD77C1E-R158-01","TEST-7E8EF17E90B4BBD77C1E-R194-01","TEST-7E8EF17E90B4BBD77C1E-R195-01","TEST-7E8EF17E90B4BBD77C1E-R196-01","TEST-7E8EF17E90B4BBD77C1E-R218-01","TEST-7E8EF17E90B4BBD77C1E-R223-01","TEST-7E8EF17E90B4BBD77C1E-R235-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39"]
 prior_document_sha256: "6439bb5d04d9beb92c7252424f0bce3da7413734f1ef5ab5bdef60462ca3f83f"
 source_revision: "Rev145"
@@ -25,10 +25,11 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "b328a8d4ad70e54cd1724dd134d9b9e6c0ea806f5c6c3dfcc82dea8d34c29709"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-7E8EF17E90B4BBD77C1E-813FFB0E44","REQ-7E8EF17E90B4BBD77C1E-6D2BA34116"],"dependency":["TEST-7E8EF17E90B4BBD77C1E-83E15902D6"],"verification":["TEST-7E8EF17E90B4BBD77C1E-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-7E8EF17E90B4BBD77C1E-R153-01","test":"TEST-7E8EF17E90B4BBD77C1E-R153-01","status":"NotRun"},{"requirement":"REQ-7E8EF17E90B4BBD77C1E-R153-02","test":"TEST-7E8EF17E90B4BBD77C1E-R153-02","status":"NotRun"},{"requirement":"REQ-7E8EF17E90B4BBD77C1E-R158-01","test":"TEST-7E8EF17E90B4BBD77C1E-R158-01","status":"NotRun"},{"requirement":"REQ-7E8EF17E90B4BBD77C1E-R194-01","test":"TEST-7E8EF17E90B4BBD77C1E-R194-01","status":"NotRun"},{"requirement":"REQ-7E8EF17E90B4BBD77C1E-R195-01","test":"TEST-7E8EF17E90B4BBD77C1E-R195-01","status":"NotRun"},{"requirement":"REQ-7E8EF17E90B4BBD77C1E-R196-01","test":"TEST-7E8EF17E90B4BBD77C1E-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-7E8EF17E90B4BBD77C1E-R153-01","test":"TEST-7E8EF17E90B4BBD77C1E-R153-01","status":"NotRun"},{"requirement":"REQ-7E8EF17E90B4BBD77C1E-R153-02","test":"TEST-7E8EF17E90B4BBD77C1E-R153-02","status":"NotRun"},{"requirement":"REQ-7E8EF17E90B4BBD77C1E-R158-01","test":"TEST-7E8EF17E90B4BBD77C1E-R158-01","status":"NotRun"},{"requirement":"REQ-7E8EF17E90B4BBD77C1E-R194-01","test":"TEST-7E8EF17E90B4BBD77C1E-R194-01","status":"NotRun"},{"requirement":"REQ-7E8EF17E90B4BBD77C1E-R195-01","test":"TEST-7E8EF17E90B4BBD77C1E-R195-01","status":"NotRun"},{"requirement":"REQ-7E8EF17E90B4BBD77C1E-R196-01","test":"TEST-7E8EF17E90B4BBD77C1E-R196-01","status":"NotRun"},{"requirement":"REQ-7E8EF17E90B4BBD77C1E-R218-01","test":"TEST-7E8EF17E90B4BBD77C1E-R218-01","status":"NotRun"},{"requirement":"REQ-7E8EF17E90B4BBD77C1E-R223-01","test":"TEST-7E8EF17E90B4BBD77C1E-R223-01","status":"NotRun"},{"requirement":"REQ-7E8EF17E90B4BBD77C1E-R235-01","test":"TEST-7E8EF17E90B4BBD77C1E-R235-01","status":"NotRun"}]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature. Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature. Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature. Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature. Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature. Explicit approval of exact MODEL-GRAPH1-path-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held. Explicit approval of exact MODEL-MEDIA1-range-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held. Explicit approval of exact MODEL-TEMP1-overlap-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held. Explicit approval of exact MODEL-COO1-lookup-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held. Explicit approval of exact MODEL-EVENT1-candidate-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
 r196_review: {"disposition":"Positive narrow typed synthetic scope candidate; no live authority","remaining_gate":"Owner approval of exact MODEL-QDATA1-histogram-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded. Owner approval of exact MODEL-SCI1-observation-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded. Owner approval of exact MODEL-SP-NODE1-split-proposal-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded."}
+r218_prior_document_sha256: "9724f2dd8c3b43ee76de1e14c445ae0c67a4d835f145a55dc170c2bbe156324b"
 ---
 
 # Rust contract: crates/samueldb-model/src/lib.rs
@@ -329,3 +330,54 @@ Controlling design references: [model.md](../../../docs/implementation/crates/mo
 **Remaining gate:** Owner approval of exact MODEL-QDATA1-histogram-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded. Owner approval of exact MODEL-SCI1-observation-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded. Owner approval of exact MODEL-SP-NODE1-split-proposal-pure pure fixture contract and exact source closure. Runtime/live semantic authority excluded..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 218 — exact local SQL0-Q0 owner binding
+
+**REQ-7E8EF17E90B4BBD77C1E-R218-01.** The owner facade exposes project_read_reference as an inert projection of the existing Catalog-issued descriptor view. It is not authority, general namespace enumeration, a parser or a new model dependency. The original Read and Q0 field policy still qualify every use.
+
+**TEST-7E8EF17E90B4BBD77C1E-R218-01 (NotRun for full acceptance; scoped executed evidence recorded separately).** Selected Query/Transaction builds and existing typed model/runtime host tests compile against the unchanged normal graph. General model qualification NotRun.
+
+No new package edges, Core gate, provider activation, runtime release, durable/wire format or general query compatibility is granted by this scoped safe-Rust candidate. Prior clauses and design maturity outside this exact profile remain unchanged.
+
+
+## Rev223 — D1C-ID1 shared typed prerequisite
+
+**REQ-7E8EF17E90B4BBD77C1E-R223-01.** Expose only the exact existing R160 source role set through the new distinct selector. Shared native structural algorithms reuse existing source; volatile-specific methods require original volatile owner permits which must not be issued by the mode3 cell, and neither the compiled module set nor those methods establish mode3 durable authority. The new mode3-only owner interfaces are scoped structural/proposal roles, not recovered root admission.
+
+**TEST-7E8EF17E90B4BBD77C1E-R223-01 (verifies REQ-7E8EF17E90B4BBD77C1E-R223-01).** Independent d1c-id1 and original G1-V build/test, exact compiled role audit; real mode3 logical mutation, provider and recovery remain NotRun. Actual integrated evidence is recorded separately.
+
+## R235 integrated isolated Model fixture candidate
+
+**REQ-7E8EF17E90B4BBD77C1E-R235-01.** Integrate nine independently selected default-off pure Model fixture cells (Graph, dense, COO, SP1, Event, Media range, Media lineage, temporal, SP-NODE1), compile-time mutually exclusive selection and D1C incompatibility. Existing G1-V/D1C exports unchanged; no live provider capability. Maintain original exact Model normal edges and no live provider authority, durable claim or source mutation. Original contract and prior scope remain controlling.
+
+**TEST-7E8EF17E90B4BBD77C1E-R235-01 (NotRun in documentary register; separate local evidence).** Nine selected build/strict Clippy; baseline/default off and mixed negatives; external owner fixture actual entry. External owner supplies exact typed inputs and original Resource custody without Model dev/build edge. Unavailable source roles and private unit children remain separately held.
+
+
+## Revision 236 — selected native fixture implementation
+
+Expose exact selected pure model fixture families only and enforce at most one cell; none grants EnginePort capability.
+
+**REQ-R236-SRC-LIB-RS-01.** Preserve the exact selected private fixture obligation above using approved owner interfaces and explicit checked grant custody; no live authority follows.
+
+**TEST-R236-SRC-LIB-RS-01 (NotRun pending independent release qualification).** Compare exact selected native graph, strict Clippy and direct fixture outcomes; verify refused scope, shape or malformed input retains no partial authoritative result. Local independent execution evidence is tracked separately; prior design and qualification states are preserved.
+
+
+## Revision 237 — exact selected native implementation handoff
+
+Include exact selected view role and guard independent pure selection; no live view publication.
+
+**REQ-R237-CRATES-SAMUELDB-MODEL-SRC-LIB-RS-01.** Preserve the scoped owner obligation above, fail closed on mismatched supplied identity or graph, and do not promote fixture evidence to live authority.
+
+**TEST-R237-CRATES-SAMUELDB-MODEL-SRC-LIB-RS-01 (NotRun pending independent release qualification).** Validate exact selected graph and real local scoped fixture output; verify incompatible selection or input refuses without authoritative result. Actual selected native execution evidence is tracked separately from design status.
+
+
+## Revision 237 — approved fixture-only graph correction
+
+Retain ordinary Model profile graph; private cfg(test)-only scope helper in explicitly approved fixture-verification selection uses actual Resource grant, reviewed Registry binding, Core negotiation and Types descriptor. No public factory or runtime capability.
+
+The explicit owner-approved verification graph is separate from ordinary and default selections. Local execution evidence remains separate from release qualification (NotRun). No live authority, unsupported scope or new production capability.
+
+## Rev261 — Selected actual post-stage Model recovery exports
+
+Existing default-off Model façade exports the private fixed-Catalog recovery owner, neutral borrowed field/row projections, and exact checked private row observation only under `private-staging-row-recovery-fixture`. These are not ordinary Model history, public row/query results, writer admission or physical terminal proof. Static Transaction owner independently binds actual current Native post-barrier replay and the fresh selected Core permit, and must explicitly settle or retain exact Model+Catalog charged custody. No additional public ordinary feature or wire API.

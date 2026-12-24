@@ -1,0 +1,39 @@
+[package]
+name = "samueldb-protocol"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+default = []
+w1-inert-reference = ["dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
+w1-hsstep0-reference = ["dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
+
+w1-hello-codec0-reference = ["dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-error", "samueldb-error/g1-v", "dep:samueldb-encoding", "samueldb-encoding/cv1-hello-map0-reference"]
+
+[dependencies]
+samueldb-encoding = { path = "../samueldb-encoding", default-features = false, optional = true }
+samueldb-resource = { path = "../samueldb-resource", default-features = false, optional = true }
+samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }
+
+[lints]
+workspace = true
+
+[[test]]
+name = "driver_protocol"
+path = "../../tests/compatibility/driver_protocol.rs"
+required-features = ["w1-inert-reference"]
+
+[[test]]
+name = "w1_scoped_sessions"
+path = "../../tests/compatibility/w1_scoped_sessions.rs"
+required-features = ["w1-inert-reference"]

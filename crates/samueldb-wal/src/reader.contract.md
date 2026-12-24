@@ -3,8 +3,8 @@ document_id: "SDB-DOC-5E138C768FBA52DD44CD"
 title: "Rust contract: crates/samueldb-wal/src/reader.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 163
+revision: 8
+package_revision: 226
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-wal/src/reader.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/wal.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-5E138C768FBA52DD44CD-813FFB0E44","REQ-5E138C768FBA52DD44CD-6D2BA34116","REQ-5E138C768FBA52DD44CD-R151-01","REQ-5E138C768FBA52DD44CD-R151-02","REQ-5E138C768FBA52DD44CD-R159-01","REQ-5E138C768FBA52DD44CD-R160-01","REQ-5E138C768FBA52DD44CD-R162-01","REQ-5E138C768FBA52DD44CD-R163-01"]
-test_ids: ["TEST-5E138C768FBA52DD44CD-A2E94225D0","TEST-5E138C768FBA52DD44CD-48C4A42302","TEST-5E138C768FBA52DD44CD-B707C7B799","TEST-5E138C768FBA52DD44CD-R151-01","TEST-5E138C768FBA52DD44CD-R151-02","TEST-5E138C768FBA52DD44CD-R159-01","TEST-5E138C768FBA52DD44CD-R160-01","TEST-5E138C768FBA52DD44CD-R162-01","TEST-5E138C768FBA52DD44CD-R163-01"]
+requirement_ids: ["REQ-5E138C768FBA52DD44CD-813FFB0E44","REQ-5E138C768FBA52DD44CD-6D2BA34116","REQ-5E138C768FBA52DD44CD-R151-01","REQ-5E138C768FBA52DD44CD-R151-02","REQ-5E138C768FBA52DD44CD-R159-01","REQ-5E138C768FBA52DD44CD-R160-01","REQ-5E138C768FBA52DD44CD-R162-01","REQ-5E138C768FBA52DD44CD-R163-01","REQ-5E138C768FBA52DD44CD-R224-01","REQ-5E138C768FBA52DD44CD-R226-01"]
+test_ids: ["TEST-5E138C768FBA52DD44CD-A2E94225D0","TEST-5E138C768FBA52DD44CD-48C4A42302","TEST-5E138C768FBA52DD44CD-B707C7B799","TEST-5E138C768FBA52DD44CD-R151-01","TEST-5E138C768FBA52DD44CD-R151-02","TEST-5E138C768FBA52DD44CD-R159-01","TEST-5E138C768FBA52DD44CD-R160-01","TEST-5E138C768FBA52DD44CD-R162-01","TEST-5E138C768FBA52DD44CD-R163-01","TEST-5E138C768FBA52DD44CD-R224-01","TEST-5E138C768FBA52DD44CD-R226-01"]
 referenced_requirement_ids: ["F64","P099"]
 prior_document_sha256: "74df6994d38409565314044cd588ecca1377d3c0ac939a01cd9594cecb8df64c"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "ffe86d59406a2055407e728480b63b9ab5ca0c7ccbf8757e6f8c1609f3ef4e33"
-paired_requirement_tests: [{"requirement":"REQ-5E138C768FBA52DD44CD-R151-01","test":"TEST-5E138C768FBA52DD44CD-R151-01","status":"NotRun"},{"requirement":"REQ-5E138C768FBA52DD44CD-R151-02","test":"TEST-5E138C768FBA52DD44CD-R151-02","status":"NotRun"},{"requirement":"REQ-5E138C768FBA52DD44CD-R159-01","test":"TEST-5E138C768FBA52DD44CD-R159-01","status":"NotRun"},{"requirement":"REQ-5E138C768FBA52DD44CD-R160-01","test":"TEST-5E138C768FBA52DD44CD-R160-01","status":"NotRun"},{"requirement":"REQ-5E138C768FBA52DD44CD-R162-01","test":"TEST-5E138C768FBA52DD44CD-R162-01","status":"NotRun"},{"requirement":"REQ-5E138C768FBA52DD44CD-R163-01","test":"TEST-5E138C768FBA52DD44CD-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-5E138C768FBA52DD44CD-R151-01","test":"TEST-5E138C768FBA52DD44CD-R151-01","status":"NotRun"},{"requirement":"REQ-5E138C768FBA52DD44CD-R151-02","test":"TEST-5E138C768FBA52DD44CD-R151-02","status":"NotRun"},{"requirement":"REQ-5E138C768FBA52DD44CD-R159-01","test":"TEST-5E138C768FBA52DD44CD-R159-01","status":"NotRun"},{"requirement":"REQ-5E138C768FBA52DD44CD-R160-01","test":"TEST-5E138C768FBA52DD44CD-R160-01","status":"NotRun"},{"requirement":"REQ-5E138C768FBA52DD44CD-R162-01","test":"TEST-5E138C768FBA52DD44CD-R162-01","status":"NotRun"},{"requirement":"REQ-5E138C768FBA52DD44CD-R163-01","test":"TEST-5E138C768FBA52DD44CD-R163-01","status":"NotRun"},{"requirement":"REQ-5E138C768FBA52DD44CD-R224-01","test":"TEST-5E138C768FBA52DD44CD-R224-01","status":"NotRun"},{"requirement":"REQ-5E138C768FBA52DD44CD-R226-01","test":"TEST-5E138C768FBA52DD44CD-R226-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-wal/src/reader.rs
@@ -279,3 +279,24 @@ Controlling design references: [protected_authority.contract.md](../../samueldb-
 **TEST-5E138C768FBA52DD44CD-R163-01 (NotRun; verifies REQ-5E138C768FBA52DD44CD-R163-01).** NotRun: Read valid reserve frame just beyond accepted endpoint; no accepted observation from that range and no earlier slot substituted when current verification fails.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 224 — D1C-ID1 scoped WAL implementation
+
+**REQ-5E138C768FBA52DD44CD-R224-01.** Verify exact expected store/writer/object and WAL header through Encoding; preflight declared extents without resynchronization; checked retained exact record count; full original ordinal sequence. Reject duplicate reservation/terminal and conflicting scope/tx associations, separately exact batch digest with ordered logical-frame preimage under independently recomputed header digest, exact range/count and next commit position. Validate End only at exact EOF and compare independent preceding digest, original full prefix hash and last local commit position; exact observed digest binds raw immutable bytes even torn, distinct from sealed digest. Complete means structurally complete extent, not physically reachable or terminal-authoritative. Torn reports valid complete prefix only, no inferred missing outcome or resumption. Typed ChunkRef and model semantics/physical completeness stay independent.
+
+**TEST-5E138C768FBA52DD44CD-R224-01 (verifies REQ-5E138C768FBA52DD44CD-R224-01).** Doc67 reserve-only E+F+G exact digest; independent constructed batch frame digest and abort, duplicate/stale/corruption/truncation and budget/cancel controls. Final exact local evidence is separate; full runtime, provider crash/restart qualification and stable public format approval remain NotRun.
+
+
+## Rev225 exact observed prefix / batch boundary
+
+The scan retains the structural open-Begin state as a private boolean exposed by `has_open_batch`. This does not assert a physical writer is quiescent, a transaction committed, or that an unresolved historical suffix has been repaired. Exact complete candidate suffix geometry derives offsets from scanned record extents and requires the last record end to equal the observed byte length; a torn or foreign-coordinate suffix cannot supply the append boundary. Prefix validation and provider durability remain separate.
+
+Acceptance: exact golden reservation/Begin/mutation/Commit fixture splits at the reservation ending offset 227, yields contiguous Begin through terminal ordinals 1 through 3; one-byte wrong offset/end or wrong first ordinal refuses; torn commit candidate refuses; scan of exact Begin-only prefix reports open batch; same exact standalone Abort suffix yields terminal ordinal 1. Actual owner unit tests run locally; live write admission and rotation are not inferred from a parser result.
+
+
+## Rev226 — typed exact WAL writer and shared batch digest
+
+**REQ-5E138C768FBA52DD44CD-R226-01.** Reader continues independent batch sequence/identity/coverage and commit position checks; exact canonical batch preimage byte assembly now delegates to the same checked-record digest helper as typed writer so no duplicate digest algorithm. Typed writer remains unable to issue read authorization or terminal receipts. Prior scanner End remains structural only; no live physical End append, authority publication or writable reopen.
+
+**TEST-5E138C768FBA52DD44CD-R226-01 (NotRun in design; verifies REQ-5E138C768FBA52DD44CD-R226-01).** Run previously independent golden and torn/invalid suffix tests, typed writer roundtrip, wrong tx/ordinal/terminal/Intent sequence checks, exact shared digest comparison, cancel/resource zero. Prior diagnostic profile remains isolated. Actual local evidence separately recorded.

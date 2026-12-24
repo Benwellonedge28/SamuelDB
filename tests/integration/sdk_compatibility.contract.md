@@ -3,8 +3,8 @@ document_id: "SDB-DOC-73316AD317505DACC76E"
 title: "Contract: tests/integration/sdk_compatibility.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 198
+revision: 7
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/sdk_compatibility.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-73316AD317505DACC76E-R154-01","REQ-73316AD317505DACC76E-R154-02","REQ-73316AD317505DACC76E-R193-01","REQ-73316AD317505DACC76E-R197-01","REQ-73316AD317505DACC76E-R198-01"]
-test_ids: ["TEST-73316AD317505DACC76E-440AC05233","TEST-73316AD317505DACC76E-7380118847","TEST-73316AD317505DACC76E-1AC4DDC351","TEST-73316AD317505DACC76E-R154-01","TEST-73316AD317505DACC76E-R154-02","TEST-73316AD317505DACC76E-R193-01","TEST-73316AD317505DACC76E-R197-01","TEST-73316AD317505DACC76E-R198-01"]
+requirement_ids: ["REQ-73316AD317505DACC76E-R154-01","REQ-73316AD317505DACC76E-R154-02","REQ-73316AD317505DACC76E-R193-01","REQ-73316AD317505DACC76E-R197-01","REQ-73316AD317505DACC76E-R198-01","REQ-73316AD317505DACC76E-R237-01"]
+test_ids: ["TEST-73316AD317505DACC76E-440AC05233","TEST-73316AD317505DACC76E-7380118847","TEST-73316AD317505DACC76E-1AC4DDC351","TEST-73316AD317505DACC76E-R154-01","TEST-73316AD317505DACC76E-R154-02","TEST-73316AD317505DACC76E-R193-01","TEST-73316AD317505DACC76E-R197-01","TEST-73316AD317505DACC76E-R198-01","TEST-73316AD317505DACC76E-R237-01"]
 referenced_requirement_ids: ["P061","P062","P063","P064","P065","P066","P099"]
 prior_document_sha256: "2392fc1c4d4989c30a401bbe97c8a9d8defd2f6b75a3c8f60faabfad73234196"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "7b24588cec05556fd4fbcf7ee8da416d5968c041c68cce6a3fdafb6f2c9bc999"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-73316AD317505DACC76E-1AC4DDC351"],"verification":["TEST-73316AD317505DACC76E-1AC4DDC351"]}}
-paired_requirement_tests: [{"requirement":"REQ-73316AD317505DACC76E-R154-01","test":"TEST-73316AD317505DACC76E-R154-01","status":"NotRun"},{"requirement":"REQ-73316AD317505DACC76E-R154-02","test":"TEST-73316AD317505DACC76E-R154-02","status":"NotRun"},{"requirement":"REQ-73316AD317505DACC76E-R193-01","test":"TEST-73316AD317505DACC76E-R193-01","status":"NotRun"},{"requirement":"REQ-73316AD317505DACC76E-R197-01","test":"TEST-73316AD317505DACC76E-R197-01","status":"NotRun"},{"requirement":"REQ-73316AD317505DACC76E-R198-01","test":"TEST-73316AD317505DACC76E-R198-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-73316AD317505DACC76E-R154-01","test":"TEST-73316AD317505DACC76E-R154-01","status":"NotRun"},{"requirement":"REQ-73316AD317505DACC76E-R154-02","test":"TEST-73316AD317505DACC76E-R154-02","status":"NotRun"},{"requirement":"REQ-73316AD317505DACC76E-R193-01","test":"TEST-73316AD317505DACC76E-R193-01","status":"NotRun"},{"requirement":"REQ-73316AD317505DACC76E-R197-01","test":"TEST-73316AD317505DACC76E-R197-01","status":"NotRun"},{"requirement":"REQ-73316AD317505DACC76E-R198-01","test":"TEST-73316AD317505DACC76E-R198-01","status":"NotRun"},{"requirement":"REQ-73316AD317505DACC76E-R237-01","test":"TEST-73316AD317505DACC76E-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P061–P066 exact SDK/transport profile, language host qualifications and retirement rule."}
 r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of exact native local Rust SDK public wrapper and separately selected same-owner compatibility verification target; no remote/W1/durable/cross-language SDK claim."}
 approved_design_scopes: ["RSDK-LOCAL1-VERIFY: D4 scoped; runtime NotRun"]
@@ -288,3 +288,12 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Approved minimal local fixture host graph and selected implementation
+
+Registered native SDK verification through actual two distinct owner stores, exact integer 9007199254740993 and key7, two true commits per owner F1/F2, authorized absence, second writer Busy with private staged key9 then Abort leaves key9 absent, foreign-grant refusal; Close while reader held fences new reads, then explicit End and final owner retirement both sides. No wire, remote, cross-language or durability claim.
+
+**REQ-73316AD317505DACC76E-R237-01.** Preserve exact owner-approved local fixture scope, first-party host-only dependency correction, and fail-closed runtime boundary.
+
+**TEST-73316AD317505DACC76E-R237-01 (NotRun contract register; verifies REQ-73316AD317505DACC76E-R237-01).** Independently reproduce the exact native selected fixture and graph checks; local evidence is recorded separately. No production or hosted activation follows.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F842A57D214F2F1FDE0E"
 title: "Contract: crates/languages/samueldb-sdl/src/parser/document_read.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-sdl/src/parser/document_read.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F842A57D214F2F1FDE0E-R153-01","REQ-F842A57D214F2F1FDE0E-R153-02","REQ-F842A57D214F2F1FDE0E-R193-01","REQ-F842A57D214F2F1FDE0E-R195-01","REQ-F842A57D214F2F1FDE0E-R196-01"]
-test_ids: ["TEST-F842A57D214F2F1FDE0E-BED7DE933A","TEST-F842A57D214F2F1FDE0E-F64E85B391","TEST-F842A57D214F2F1FDE0E-R153-01","TEST-F842A57D214F2F1FDE0E-R153-02","TEST-F842A57D214F2F1FDE0E-R193-01","TEST-F842A57D214F2F1FDE0E-R195-01","TEST-F842A57D214F2F1FDE0E-R196-01"]
+requirement_ids: ["REQ-F842A57D214F2F1FDE0E-R153-01","REQ-F842A57D214F2F1FDE0E-R153-02","REQ-F842A57D214F2F1FDE0E-R193-01","REQ-F842A57D214F2F1FDE0E-R195-01","REQ-F842A57D214F2F1FDE0E-R196-01","REQ-F842A57D214F2F1FDE0E-R237-01"]
+test_ids: ["TEST-F842A57D214F2F1FDE0E-BED7DE933A","TEST-F842A57D214F2F1FDE0E-F64E85B391","TEST-F842A57D214F2F1FDE0E-R153-01","TEST-F842A57D214F2F1FDE0E-R153-02","TEST-F842A57D214F2F1FDE0E-R193-01","TEST-F842A57D214F2F1FDE0E-R195-01","TEST-F842A57D214F2F1FDE0E-R196-01","TEST-F842A57D214F2F1FDE0E-R237-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "53407e7d880ec38ecaf157472a3a4438957dc01f9086a27506ecd86ad5278b79"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "92c37de6ffc20c89ee7728165c15b2a18d3e9e4bdf4fe8c6504693efb78a908b"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-F842A57D214F2F1FDE0E-F64E85B391"],"verification":["TEST-F842A57D214F2F1FDE0E-F64E85B391"]}}
-paired_requirement_tests: [{"requirement":"REQ-F842A57D214F2F1FDE0E-R153-01","test":"TEST-F842A57D214F2F1FDE0E-R153-01","status":"NotRun"},{"requirement":"REQ-F842A57D214F2F1FDE0E-R153-02","test":"TEST-F842A57D214F2F1FDE0E-R153-02","status":"NotRun"},{"requirement":"REQ-F842A57D214F2F1FDE0E-R193-01","test":"TEST-F842A57D214F2F1FDE0E-R193-01","status":"NotRun"},{"requirement":"REQ-F842A57D214F2F1FDE0E-R195-01","test":"TEST-F842A57D214F2F1FDE0E-R195-01","status":"NotRun"},{"requirement":"REQ-F842A57D214F2F1FDE0E-R196-01","test":"TEST-F842A57D214F2F1FDE0E-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F842A57D214F2F1FDE0E-R153-01","test":"TEST-F842A57D214F2F1FDE0E-R153-01","status":"NotRun"},{"requirement":"REQ-F842A57D214F2F1FDE0E-R153-02","test":"TEST-F842A57D214F2F1FDE0E-R153-02","status":"NotRun"},{"requirement":"REQ-F842A57D214F2F1FDE0E-R193-01","test":"TEST-F842A57D214F2F1FDE0E-R193-01","status":"NotRun"},{"requirement":"REQ-F842A57D214F2F1FDE0E-R195-01","test":"TEST-F842A57D214F2F1FDE0E-R195-01","status":"NotRun"},{"requirement":"REQ-F842A57D214F2F1FDE0E-R196-01","test":"TEST-F842A57D214F2F1FDE0E-R196-01","status":"NotRun"},{"requirement":"REQ-F842A57D214F2F1FDE0E-R237-01","test":"TEST-F842A57D214F2F1FDE0E-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"D1 parser and binder activation"}
 r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
 approved_design_scopes: ["SDL-D1-syntax: D4 scoped; runtime NotRun"]
@@ -259,3 +259,10 @@ Controlling design references: [sdl.md](../../../../../docs/implementation/crate
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — scoped native candidate
+
+REQ-F842A57D214F2F1FDE0E-R237-01: This role MUST preserve literal document root paths with exact quoted Member versus minimal Index; ordered path and output alias, duplicate aliases and foreign roots refuse. It MUST remain within the exact approved syntax selector and preexisting owner obligations. The output is inert and cannot establish query, model, storage, transaction, security or provider authority. Keep checked, grant-backed custody and preserve original UTF-8 spans and explicit errors.
+
+TEST-F842A57D214F2F1FDE0E-R237-01: Run the exact independently selected native fixture for the role, including the governing complete-source positive and applicable malformed/trailing or unbound negative controls. Verify selected ordinary and test source membership, default-off isolation, original lexemes and settled resource custody; existing prior profiles must continue to pass. Actual evidence is collected separately; this documentary obligation remains NotRun.

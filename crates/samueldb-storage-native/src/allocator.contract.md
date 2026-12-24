@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B08B44868B9F1C16E9AB"
 title: "Rust contract: crates/samueldb-storage-native/src/allocator.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 163
+revision: 5
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/allocator.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B08B44868B9F1C16E9AB-813FFB0E44","REQ-B08B44868B9F1C16E9AB-6D2BA34116","REQ-B08B44868B9F1C16E9AB-R151-01","REQ-B08B44868B9F1C16E9AB-R151-02","REQ-B08B44868B9F1C16E9AB-R160-01","REQ-B08B44868B9F1C16E9AB-R163-01"]
-test_ids: ["TEST-B08B44868B9F1C16E9AB-A2E94225D0","TEST-B08B44868B9F1C16E9AB-054E306228","TEST-B08B44868B9F1C16E9AB-988B5DEC8E","TEST-B08B44868B9F1C16E9AB-R151-01","TEST-B08B44868B9F1C16E9AB-R151-02","TEST-B08B44868B9F1C16E9AB-R160-01","TEST-B08B44868B9F1C16E9AB-R163-01"]
+requirement_ids: ["REQ-B08B44868B9F1C16E9AB-813FFB0E44","REQ-B08B44868B9F1C16E9AB-6D2BA34116","REQ-B08B44868B9F1C16E9AB-R151-01","REQ-B08B44868B9F1C16E9AB-R151-02","REQ-B08B44868B9F1C16E9AB-R160-01","REQ-B08B44868B9F1C16E9AB-R163-01","REQ-B08B44868B9F1C16E9AB-R224-01"]
+test_ids: ["TEST-B08B44868B9F1C16E9AB-A2E94225D0","TEST-B08B44868B9F1C16E9AB-054E306228","TEST-B08B44868B9F1C16E9AB-988B5DEC8E","TEST-B08B44868B9F1C16E9AB-R151-01","TEST-B08B44868B9F1C16E9AB-R151-02","TEST-B08B44868B9F1C16E9AB-R160-01","TEST-B08B44868B9F1C16E9AB-R163-01","TEST-B08B44868B9F1C16E9AB-R224-01"]
 referenced_requirement_ids: ["F09","F10","F22","P099"]
 prior_document_sha256: "1e4f8c57210a8ee4c7017cbcab6c1323fb2fd5d3f91f63a23946bafd38f522be"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "97c51a0b6a1625ed8880dbc594575085932f350b964874fffbdf48c5fdf81d4e"
-paired_requirement_tests: [{"requirement":"REQ-B08B44868B9F1C16E9AB-R151-01","test":"TEST-B08B44868B9F1C16E9AB-R151-01","status":"NotRun"},{"requirement":"REQ-B08B44868B9F1C16E9AB-R151-02","test":"TEST-B08B44868B9F1C16E9AB-R151-02","status":"NotRun"},{"requirement":"REQ-B08B44868B9F1C16E9AB-R160-01","test":"TEST-B08B44868B9F1C16E9AB-R160-01","status":"NotRun"},{"requirement":"REQ-B08B44868B9F1C16E9AB-R163-01","test":"TEST-B08B44868B9F1C16E9AB-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B08B44868B9F1C16E9AB-R151-01","test":"TEST-B08B44868B9F1C16E9AB-R151-01","status":"NotRun"},{"requirement":"REQ-B08B44868B9F1C16E9AB-R151-02","test":"TEST-B08B44868B9F1C16E9AB-R151-02","status":"NotRun"},{"requirement":"REQ-B08B44868B9F1C16E9AB-R160-01","test":"TEST-B08B44868B9F1C16E9AB-R160-01","status":"NotRun"},{"requirement":"REQ-B08B44868B9F1C16E9AB-R163-01","test":"TEST-B08B44868B9F1C16E9AB-R163-01","status":"NotRun"},{"requirement":"REQ-B08B44868B9F1C16E9AB-R224-01","test":"TEST-B08B44868B9F1C16E9AB-R224-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-native/src/allocator.rs
@@ -232,3 +232,10 @@ Controlling design references: [65-wal-payload-and-chain-encoding.md](../../../d
 **TEST-B08B44868B9F1C16E9AB-R163-01 (NotRun; verifies REQ-B08B44868B9F1C16E9AB-R163-01).** NotRun: Recover visible objects through ID2 but retained reachable reservation history refers to ID3. Combined profile remains unsupported; neither allocator emits ID3 or any new ID. Mode3-only checked reference scenario still burns ID3.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 224 — Exact plain native physical fixture implementation
+
+**REQ-B08B44868B9F1C16E9AB-R224-01.** PhysicalName uses only exact checked FilePair writer/object and fixed format maximum hexadecimal and decimal width; canonical log-/obj-/man- paths, no derivation of logical or issued object ID from physical path or reusable capacity. Independent 16-byte physical object identity remains owner supplied.
+
+**TEST-B08B44868B9F1C16E9AB-R224-01 (verifies REQ-B08B44868B9F1C16E9AB-R224-01).** Exact maximum u64 filename and nonzero writer/number checks. Observed scoped local evidence is separately recorded. Production/host qualification, generic reopen/rotation and hosted CI remain NotRun.

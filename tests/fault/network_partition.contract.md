@@ -286,3 +286,8 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Selected local implementation evidence
+
+Implemented exact private attachment. Actual both_majorities_and_incarnation_are_independent fixture verified exact independent (2/3,1/3), (2/3,2/3), stale C (1/3,1/3), release. Selected local tests passed; no actual partition or election.

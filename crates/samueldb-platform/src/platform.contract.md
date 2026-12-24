@@ -3,8 +3,8 @@ document_id: "SDB-DOC-41B7B9257ECA4DF06A60"
 title: "Rust contract: crates/samueldb-platform/src/platform.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 161
+revision: 6
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-platform/src/platform.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/platform.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-41B7B9257ECA4DF06A60-813FFB0E44","REQ-41B7B9257ECA4DF06A60-6D2BA34116","REQ-41B7B9257ECA4DF06A60-R153-01","REQ-41B7B9257ECA4DF06A60-R153-02","REQ-41B7B9257ECA4DF06A60-R160-01","REQ-41B7B9257ECA4DF06A60-R161-01"]
-test_ids: ["TEST-41B7B9257ECA4DF06A60-A2E94225D0","TEST-41B7B9257ECA4DF06A60-55116AEEF9","TEST-41B7B9257ECA4DF06A60-83E15902D6","TEST-41B7B9257ECA4DF06A60-R153-01","TEST-41B7B9257ECA4DF06A60-R153-02","TEST-41B7B9257ECA4DF06A60-R160-01","TEST-41B7B9257ECA4DF06A60-R161-01"]
+requirement_ids: ["REQ-41B7B9257ECA4DF06A60-813FFB0E44","REQ-41B7B9257ECA4DF06A60-6D2BA34116","REQ-41B7B9257ECA4DF06A60-R153-01","REQ-41B7B9257ECA4DF06A60-R153-02","REQ-41B7B9257ECA4DF06A60-R160-01","REQ-41B7B9257ECA4DF06A60-R161-01","REQ-41B7B9257ECA4DF06A60-R223-01"]
+test_ids: ["TEST-41B7B9257ECA4DF06A60-A2E94225D0","TEST-41B7B9257ECA4DF06A60-55116AEEF9","TEST-41B7B9257ECA4DF06A60-83E15902D6","TEST-41B7B9257ECA4DF06A60-R153-01","TEST-41B7B9257ECA4DF06A60-R153-02","TEST-41B7B9257ECA4DF06A60-R160-01","TEST-41B7B9257ECA4DF06A60-R161-01","TEST-41B7B9257ECA4DF06A60-R223-01"]
 referenced_requirement_ids: ["F03","F20","F50","F79"]
 prior_document_sha256: "ecaeb24749bf54f84ed2906b35d35a16060987b7eeaea121e4e085725c90e49e"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f3482456c079b631f1d21a6f9f82d01667fbc50a703e10f204c8372b5e2b4c24"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-41B7B9257ECA4DF06A60-813FFB0E44","REQ-41B7B9257ECA4DF06A60-6D2BA34116"],"dependency":["TEST-41B7B9257ECA4DF06A60-83E15902D6"],"verification":["TEST-41B7B9257ECA4DF06A60-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-41B7B9257ECA4DF06A60-R153-01","test":"TEST-41B7B9257ECA4DF06A60-R153-01","status":"NotRun"},{"requirement":"REQ-41B7B9257ECA4DF06A60-R153-02","test":"TEST-41B7B9257ECA4DF06A60-R153-02","status":"NotRun"},{"requirement":"REQ-41B7B9257ECA4DF06A60-R160-01","test":"TEST-41B7B9257ECA4DF06A60-R160-01","status":"NotRun"},{"requirement":"REQ-41B7B9257ECA4DF06A60-R161-01","test":"TEST-41B7B9257ECA4DF06A60-R161-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-41B7B9257ECA4DF06A60-R153-01","test":"TEST-41B7B9257ECA4DF06A60-R153-01","status":"NotRun"},{"requirement":"REQ-41B7B9257ECA4DF06A60-R153-02","test":"TEST-41B7B9257ECA4DF06A60-R153-02","status":"NotRun"},{"requirement":"REQ-41B7B9257ECA4DF06A60-R160-01","test":"TEST-41B7B9257ECA4DF06A60-R160-01","status":"NotRun"},{"requirement":"REQ-41B7B9257ECA4DF06A60-R161-01","test":"TEST-41B7B9257ECA4DF06A60-R161-01","status":"NotRun"},{"requirement":"REQ-41B7B9257ECA4DF06A60-R223-01","test":"TEST-41B7B9257ECA4DF06A60-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-platform/src/platform.rs
@@ -255,3 +255,10 @@ Controlling design references: [Cargo.toml.contract.md](../../../Cargo.toml.cont
 **TEST-41B7B9257ECA4DF06A60-R161-01 (NotRun; verifies REQ-41B7B9257ECA4DF06A60-R161-01).** NotRun: compare an ID1 candidate on 1.89.0 with one on 1.97.1; the former is blocked by declared package MSRV, the latter still requires exact observed source/target/host/linked inputs and provider proof.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 223 — Native closed fixture mechanics prerequisite
+
+**REQ-41B7B9257ECA4DF06A60-R223-01.** Existing VolatileHost remains an independently local memory assembly and never grants DurableStorage. D1C fixture scope and safe-file mechanics are separate from host capability qualification; no actual storage provider tuple admission is implied.
+
+**TEST-41B7B9257ECA4DF06A60-R223-01 (verifies REQ-41B7B9257ECA4DF06A60-R223-01).** Actual selected same native host tests preserve volatile-only and unsupported durable/network refusal; mode3 requirement recognition does not qualify host. The actual scoped observations are recorded in the separate verification register; production durability, hosted CI and D1C activation remain NotRun.

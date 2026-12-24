@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A1171CE64480A5763EFE"
 title: "Rust contract: crates/samueldb-storage-memory/src/store.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 157
+revision: 6
+package_revision: 214
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-memory/src/store.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-memory.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A1171CE64480A5763EFE-813FFB0E44","REQ-A1171CE64480A5763EFE-597B06EE15","REQ-A1171CE64480A5763EFE-R150-01","REQ-A1171CE64480A5763EFE-R150-02","REQ-A1171CE64480A5763EFE-R155-01","REQ-A1171CE64480A5763EFE-R156-01","REQ-A1171CE64480A5763EFE-R156-02","REQ-A1171CE64480A5763EFE-R157-01"]
-test_ids: ["TEST-A1171CE64480A5763EFE-77582D9E24","TEST-A1171CE64480A5763EFE-E40261D091","TEST-A1171CE64480A5763EFE-R150-01","TEST-A1171CE64480A5763EFE-R150-02","TEST-A1171CE64480A5763EFE-R155-01","TEST-A1171CE64480A5763EFE-R156-01","TEST-A1171CE64480A5763EFE-R156-02","TEST-A1171CE64480A5763EFE-R157-01"]
+requirement_ids: ["REQ-A1171CE64480A5763EFE-813FFB0E44","REQ-A1171CE64480A5763EFE-597B06EE15","REQ-A1171CE64480A5763EFE-R150-01","REQ-A1171CE64480A5763EFE-R150-02","REQ-A1171CE64480A5763EFE-R155-01","REQ-A1171CE64480A5763EFE-R156-01","REQ-A1171CE64480A5763EFE-R156-02","REQ-A1171CE64480A5763EFE-R157-01","REQ-A1171CE64480A5763EFE-R214-01"]
+test_ids: ["TEST-A1171CE64480A5763EFE-77582D9E24","TEST-A1171CE64480A5763EFE-E40261D091","TEST-A1171CE64480A5763EFE-R150-01","TEST-A1171CE64480A5763EFE-R150-02","TEST-A1171CE64480A5763EFE-R155-01","TEST-A1171CE64480A5763EFE-R156-01","TEST-A1171CE64480A5763EFE-R156-02","TEST-A1171CE64480A5763EFE-R157-01","TEST-A1171CE64480A5763EFE-R214-01"]
 referenced_requirement_ids: ["F03"]
 prior_document_sha256: "2ed3164151fc6e8d982acf1b348a55d65d098a59e9e815599e1f4f9f054e9bc4"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R157 G1-V scoped semantic reconciliation; D4 disposition separ
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "85e6bdc469e55bd848d186fe900b0212b6b842d7898224c7bf921add99c66b79"
-paired_requirement_tests: [{"requirement":"REQ-A1171CE64480A5763EFE-R150-01","test":"TEST-A1171CE64480A5763EFE-R150-01","status":"NotRun"},{"requirement":"REQ-A1171CE64480A5763EFE-R150-02","test":"TEST-A1171CE64480A5763EFE-R150-02","status":"NotRun"},{"requirement":"REQ-A1171CE64480A5763EFE-R155-01","test":"TEST-A1171CE64480A5763EFE-R155-01","status":"NotRun"},{"requirement":"REQ-A1171CE64480A5763EFE-R156-01","test":"TEST-A1171CE64480A5763EFE-R156-01","status":"NotRun"},{"requirement":"REQ-A1171CE64480A5763EFE-R156-02","test":"TEST-A1171CE64480A5763EFE-R156-02","status":"NotRun"},{"requirement":"REQ-A1171CE64480A5763EFE-R157-01","test":"TEST-A1171CE64480A5763EFE-R157-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A1171CE64480A5763EFE-R150-01","test":"TEST-A1171CE64480A5763EFE-R150-01","status":"NotRun"},{"requirement":"REQ-A1171CE64480A5763EFE-R150-02","test":"TEST-A1171CE64480A5763EFE-R150-02","status":"NotRun"},{"requirement":"REQ-A1171CE64480A5763EFE-R155-01","test":"TEST-A1171CE64480A5763EFE-R155-01","status":"NotRun"},{"requirement":"REQ-A1171CE64480A5763EFE-R156-01","test":"TEST-A1171CE64480A5763EFE-R156-01","status":"NotRun"},{"requirement":"REQ-A1171CE64480A5763EFE-R156-02","test":"TEST-A1171CE64480A5763EFE-R156-02","status":"NotRun"},{"requirement":"REQ-A1171CE64480A5763EFE-R157-01","test":"TEST-A1171CE64480A5763EFE-R157-01","status":"NotRun"},{"requirement":"REQ-A1171CE64480A5763EFE-R214-01","test":"TEST-A1171CE64480A5763EFE-R214-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-memory/src/store.rs
@@ -259,3 +259,13 @@ Controlling design references: [budget.contract.md](../../samueldb-resource/src/
 **TEST-A1171CE64480A5763EFE-R157-01 (NotRun; verifies REQ-A1171CE64480A5763EFE-R157-01).** NotRun: synthetic reserve returns capacity above the requested and held limit; verify no copy/install, no quota extension or success, provisional ticket retained until actual private disposal, scoped excess observation preserved. Separately require strict physical-cap policy without qualified bound; refusal occurs before allocator hook.
 
 This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 214 — original writer LV5 cancellation and synthetic observation
+
+### Original writer publication state
+Retain `WriterRecord { id, child, pin_slot, pin_id, root, publication }` in the existing exclusive writer registry and owner mutex, with exact counted base pin. Publication state is monotonic Open to Cancelled or Published for the lifetime of that nonreused writer. The Cancelled state forbids new writer staging or publication; Published confirms the existing known physical switch and prohibits a second switch. Release detaches the original writer and any still-private stage only once, outside-gate resource settlement after detachment. Never reset a flag for the same ordinal, release another writer's reservation, or convert the final state to a durable receipt. No independent writer mutex, cancellation registry, per-operation dynamic allocation or new resource authority.
+
+**REQ-A1171CE64480A5763EFE-R214-01.** The existing writer record MUST keep a single monotonic publication state under the exact root designation mutex, with exact original owner and base pin identity, and preserve canceled/installed state until original writer drain.
+
+**TEST-A1171CE64480A5763EFE-R214-01.** Observe actual cancel-before/publication-after LV5 and original cleanup; current root stays unchanged on pre-switch refusal, installed state stays known after swap, and a stale cancellation cannot affect a fresh writer. See verified-file register for executed subset.

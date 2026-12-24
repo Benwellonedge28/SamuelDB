@@ -3,8 +3,8 @@ document_id: "SDB-DOC-22C35EB30E78154914C7"
 title: "Contract: crates/languages/samueldb-sdl/src/ast/write.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-sdl/src/ast/write.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-22C35EB30E78154914C7-R153-01","REQ-22C35EB30E78154914C7-R153-02","REQ-22C35EB30E78154914C7-R193-01","REQ-22C35EB30E78154914C7-R195-01","REQ-22C35EB30E78154914C7-R196-01"]
-test_ids: ["TEST-22C35EB30E78154914C7-F7A86C685F","TEST-22C35EB30E78154914C7-BED7DE933A","TEST-22C35EB30E78154914C7-0DE88809FB","TEST-22C35EB30E78154914C7-R153-01","TEST-22C35EB30E78154914C7-R153-02","TEST-22C35EB30E78154914C7-R193-01","TEST-22C35EB30E78154914C7-R195-01","TEST-22C35EB30E78154914C7-R196-01"]
+requirement_ids: ["REQ-22C35EB30E78154914C7-R153-01","REQ-22C35EB30E78154914C7-R153-02","REQ-22C35EB30E78154914C7-R193-01","REQ-22C35EB30E78154914C7-R195-01","REQ-22C35EB30E78154914C7-R196-01","REQ-22C35EB30E78154914C7-R237-01"]
+test_ids: ["TEST-22C35EB30E78154914C7-F7A86C685F","TEST-22C35EB30E78154914C7-BED7DE933A","TEST-22C35EB30E78154914C7-0DE88809FB","TEST-22C35EB30E78154914C7-R153-01","TEST-22C35EB30E78154914C7-R153-02","TEST-22C35EB30E78154914C7-R193-01","TEST-22C35EB30E78154914C7-R195-01","TEST-22C35EB30E78154914C7-R196-01","TEST-22C35EB30E78154914C7-R237-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "d4e73049bfd680d0ebeb1323dc4c978e21f758cd1a18ce7ba797c4f416af025c"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "bd6b050a8d397c4419150acce8b2bd165fd2537e4b605afd26303a527549c117"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-22C35EB30E78154914C7-0DE88809FB"],"verification":["TEST-22C35EB30E78154914C7-0DE88809FB"]}}
-paired_requirement_tests: [{"requirement":"REQ-22C35EB30E78154914C7-R153-01","test":"TEST-22C35EB30E78154914C7-R153-01","status":"NotRun"},{"requirement":"REQ-22C35EB30E78154914C7-R153-02","test":"TEST-22C35EB30E78154914C7-R153-02","status":"NotRun"},{"requirement":"REQ-22C35EB30E78154914C7-R193-01","test":"TEST-22C35EB30E78154914C7-R193-01","status":"NotRun"},{"requirement":"REQ-22C35EB30E78154914C7-R195-01","test":"TEST-22C35EB30E78154914C7-R195-01","status":"NotRun"},{"requirement":"REQ-22C35EB30E78154914C7-R196-01","test":"TEST-22C35EB30E78154914C7-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-22C35EB30E78154914C7-R153-01","test":"TEST-22C35EB30E78154914C7-R153-01","status":"NotRun"},{"requirement":"REQ-22C35EB30E78154914C7-R153-02","test":"TEST-22C35EB30E78154914C7-R153-02","status":"NotRun"},{"requirement":"REQ-22C35EB30E78154914C7-R193-01","test":"TEST-22C35EB30E78154914C7-R193-01","status":"NotRun"},{"requirement":"REQ-22C35EB30E78154914C7-R195-01","test":"TEST-22C35EB30E78154914C7-R195-01","status":"NotRun"},{"requirement":"REQ-22C35EB30E78154914C7-R196-01","test":"TEST-22C35EB30E78154914C7-R196-01","status":"NotRun"},{"requirement":"REQ-22C35EB30E78154914C7-R237-01","test":"TEST-22C35EB30E78154914C7-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"W1 grammar qualification and bound write semantics"}
 r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
 approved_design_scopes: ["SDL-W1-syntax: D4 scoped; runtime NotRun"]
@@ -258,3 +258,10 @@ Controlling design references: [sdl.md](../../../../../docs/implementation/crate
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — scoped native candidate
+
+REQ-22C35EB30E78154914C7-R237-01: This role MUST preserve mutually exclusive create relation descriptor or complete transaction block, typed lexical values, assignments with optional binary +/- and point-equality guards; inert exact source only. It MUST remain within the exact approved syntax selector and preexisting owner obligations. The output is inert and cannot establish query, model, storage, transaction, security or provider authority. Keep checked, grant-backed custody and preserve original UTF-8 spans and explicit errors.
+
+TEST-22C35EB30E78154914C7-R237-01: Run the exact independently selected native fixture for the role, including the governing complete-source positive and applicable malformed/trailing or unbound negative controls. Verify selected ordinary and test source membership, default-off isolation, original lexemes and settled resource custody; existing prior profiles must continue to pass. Actual evidence is collected separately; this documentary obligation remains NotRun.

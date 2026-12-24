@@ -1,0 +1,28 @@
+[package]
+name = "samueldb-example-vector"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+[[bin]]
+name = "vector"
+path = "src/main.rs"
+required-features = ["model-vec1-l2-pure"]
+[features]
+default = []
+model-vec1-l2-pure = ["dep:samueldb-model", "samueldb-model/model-vec1-l2-pure", "dep:samueldb-types", "samueldb-types/g1-v", "dep:samueldb-core", "samueldb-core/g1-v", "dep:samueldb-numeric", "samueldb-numeric/g1-v", "dep:samueldb-registry", "samueldb-registry/g1-v", "dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
+[dependencies]
+samueldb-model = { path = "../../crates/samueldb-model", default-features = false, optional = true }
+samueldb-types = { path = "../../crates/samueldb-types", default-features = false, optional = true }
+samueldb-core = { path = "../../crates/samueldb-core", default-features = false, optional = true }
+samueldb-numeric = { path = "../../crates/samueldb-numeric", default-features = false, optional = true }
+samueldb-registry = { path = "../../crates/samueldb-registry", default-features = false, optional = true }
+samueldb-resource = { path = "../../crates/samueldb-resource", default-features = false, optional = true }
+samueldb-error = { path = "../../crates/samueldb-error", default-features = false, optional = true }
+[lints]
+workspace = true

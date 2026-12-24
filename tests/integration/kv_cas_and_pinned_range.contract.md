@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D03F68B632F36A3FDD55"
 title: "Contract: tests/integration/kv_cas_and_pinned_range.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 198
+revision: 8
+package_revision: 236
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/kv_cas_and_pinned_range.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D03F68B632F36A3FDD55-R154-01","REQ-D03F68B632F36A3FDD55-R154-02","REQ-D03F68B632F36A3FDD55-R159-01","REQ-D03F68B632F36A3FDD55-R193-01","REQ-D03F68B632F36A3FDD55-R197-01","REQ-D03F68B632F36A3FDD55-R198-01"]
-test_ids: ["TEST-D03F68B632F36A3FDD55-C0E03918EF","TEST-D03F68B632F36A3FDD55-C0A1699B44","TEST-D03F68B632F36A3FDD55-88B49A6CAB","TEST-D03F68B632F36A3FDD55-R154-01","TEST-D03F68B632F36A3FDD55-R154-02","TEST-D03F68B632F36A3FDD55-R159-01","TEST-D03F68B632F36A3FDD55-R193-01","TEST-D03F68B632F36A3FDD55-R197-01","TEST-D03F68B632F36A3FDD55-R198-01"]
+requirement_ids: ["REQ-D03F68B632F36A3FDD55-R154-01","REQ-D03F68B632F36A3FDD55-R154-02","REQ-D03F68B632F36A3FDD55-R159-01","REQ-D03F68B632F36A3FDD55-R193-01","REQ-D03F68B632F36A3FDD55-R197-01","REQ-D03F68B632F36A3FDD55-R198-01","REQ-D03F68B632F36A3FDD55-R236-01"]
+test_ids: ["TEST-D03F68B632F36A3FDD55-C0E03918EF","TEST-D03F68B632F36A3FDD55-C0A1699B44","TEST-D03F68B632F36A3FDD55-88B49A6CAB","TEST-D03F68B632F36A3FDD55-R154-01","TEST-D03F68B632F36A3FDD55-R154-02","TEST-D03F68B632F36A3FDD55-R159-01","TEST-D03F68B632F36A3FDD55-R193-01","TEST-D03F68B632F36A3FDD55-R197-01","TEST-D03F68B632F36A3FDD55-R198-01","TEST-D03F68B632F36A3FDD55-R236-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "d704551758c9662cb8164d9d017fccf571df38c809d1831cf365961e1d422d68"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "2ec631044b0ab01b6bb17a0a419e205e7e2ed2bc386abd39e534080b670985e8"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-D03F68B632F36A3FDD55-88B49A6CAB"],"verification":["TEST-D03F68B632F36A3FDD55-88B49A6CAB"]}}
-paired_requirement_tests: [{"requirement":"REQ-D03F68B632F36A3FDD55-R154-01","test":"TEST-D03F68B632F36A3FDD55-R154-01","status":"NotRun"},{"requirement":"REQ-D03F68B632F36A3FDD55-R154-02","test":"TEST-D03F68B632F36A3FDD55-R154-02","status":"NotRun"},{"requirement":"REQ-D03F68B632F36A3FDD55-R159-01","test":"TEST-D03F68B632F36A3FDD55-R159-01","status":"NotRun"},{"requirement":"REQ-D03F68B632F36A3FDD55-R193-01","test":"TEST-D03F68B632F36A3FDD55-R193-01","status":"NotRun"},{"requirement":"REQ-D03F68B632F36A3FDD55-R197-01","test":"TEST-D03F68B632F36A3FDD55-R197-01","status":"NotRun"},{"requirement":"REQ-D03F68B632F36A3FDD55-R198-01","test":"TEST-D03F68B632F36A3FDD55-R198-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D03F68B632F36A3FDD55-R154-01","test":"TEST-D03F68B632F36A3FDD55-R154-01","status":"NotRun"},{"requirement":"REQ-D03F68B632F36A3FDD55-R154-02","test":"TEST-D03F68B632F36A3FDD55-R154-02","status":"NotRun"},{"requirement":"REQ-D03F68B632F36A3FDD55-R159-01","test":"TEST-D03F68B632F36A3FDD55-R159-01","status":"NotRun"},{"requirement":"REQ-D03F68B632F36A3FDD55-R193-01","test":"TEST-D03F68B632F36A3FDD55-R193-01","status":"NotRun"},{"requirement":"REQ-D03F68B632F36A3FDD55-R197-01","test":"TEST-D03F68B632F36A3FDD55-R197-01","status":"NotRun"},{"requirement":"REQ-D03F68B632F36A3FDD55-R198-01","test":"TEST-D03F68B632F36A3FDD55-R198-01","status":"NotRun"},{"requirement":"REQ-D03F68B632F36A3FDD55-R236-01","test":"TEST-D03F68B632F36A3FDD55-R236-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"KV-CAS1 and KV-RANGE1 plus qualified revision/cut/authority."}
 r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Positive native local range only; P051/P194 CAS conditional write, KV-RANGE1 reverse/portable/restart/remote token and durable result remain unqualified."}
 approved_design_scopes: ["VERIFY-G1V-KV-PINNED-RANGE: D4 scoped; runtime NotRun"]
@@ -268,3 +268,12 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 — Selected local implementation
+
+Actual native G1-V Text/Integer KV range with exact [b,d), page1 b=7, independent commit updates c=99 and inserts bb=8, old opaque continuation returns c=9, fresh reader returns b7,bb8,c99. Cross-reader token denied; equal bounds empty, reversed bounds/zero capacity refused. Original Core/Model/Txn owner only; no CAS, portable cursor or durable capability.
+
+**REQ-D03F68B632F36A3FDD55-R236-01.** Preserve the original approved scoped owner path and fail closed outside its selected contract.
+
+**TEST-D03F68B632F36A3FDD55-R236-01 (NotRun contractual register; verifies REQ-D03F68B632F36A3FDD55-R236-01).** Reproduce the exact selected and negative observations above against actual owners. Local execution evidence is recorded separately; this amendment makes no production/hosted readiness assertion.

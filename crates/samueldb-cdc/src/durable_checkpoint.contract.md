@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F55A42DA69A19A124175"
 title: "Contract: crates/samueldb-cdc/src/durable_checkpoint.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-cdc/src/durable_checkpoint.rs"
@@ -257,3 +257,10 @@ Controlling design references: [cdc.md](../../../docs/implementation/crates/cdc.
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Exact scoped inert reference source
+
+**REQ-F55A42DA69A19A124175-R234-CDC-01.** Classify exact scope, parity, known generation, consecutive valid slots, newest custody and coverage; genesis only confirmed absent other with enrollment, unknown/non-genesis single needs evidence, missing newer blocks fallback, retirement preserves cutoff. Fixed copied descriptor result without allocation, no winning slot or publication. Existing broader operational profiles and source ownership remain held. No active workspace/lock or provider activation.
+
+**TEST-F55A42DA69A19A124175-R234-CDC-01 (NotRun in design; verifies REQ-F55A42DA69A19A124175-R234-CDC-01).** Independently execute named CF0 or C1S fixture obligations under exact isolated selected graph, positive and malformed scope/bytes/coverage/grant controls. Compiler, selected graph and actual runtime evidence recorded separately from the design.

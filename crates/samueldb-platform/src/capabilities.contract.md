@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B6A7DC29BA42378B3EC9"
 title: "Rust contract: crates/samueldb-platform/src/capabilities.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 160
+revision: 5
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-platform/src/capabilities.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/platform.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B6A7DC29BA42378B3EC9-813FFB0E44","REQ-B6A7DC29BA42378B3EC9-6D2BA34116","REQ-B6A7DC29BA42378B3EC9-R153-01","REQ-B6A7DC29BA42378B3EC9-R153-02","REQ-B6A7DC29BA42378B3EC9-R160-01"]
-test_ids: ["TEST-B6A7DC29BA42378B3EC9-A2E94225D0","TEST-B6A7DC29BA42378B3EC9-DCB9B47944","TEST-B6A7DC29BA42378B3EC9-374CE85C3B","TEST-B6A7DC29BA42378B3EC9-R153-01","TEST-B6A7DC29BA42378B3EC9-R153-02","TEST-B6A7DC29BA42378B3EC9-R160-01"]
+requirement_ids: ["REQ-B6A7DC29BA42378B3EC9-813FFB0E44","REQ-B6A7DC29BA42378B3EC9-6D2BA34116","REQ-B6A7DC29BA42378B3EC9-R153-01","REQ-B6A7DC29BA42378B3EC9-R153-02","REQ-B6A7DC29BA42378B3EC9-R160-01","REQ-B6A7DC29BA42378B3EC9-R223-01"]
+test_ids: ["TEST-B6A7DC29BA42378B3EC9-A2E94225D0","TEST-B6A7DC29BA42378B3EC9-DCB9B47944","TEST-B6A7DC29BA42378B3EC9-374CE85C3B","TEST-B6A7DC29BA42378B3EC9-R153-01","TEST-B6A7DC29BA42378B3EC9-R153-02","TEST-B6A7DC29BA42378B3EC9-R160-01","TEST-B6A7DC29BA42378B3EC9-R223-01"]
 referenced_requirement_ids: ["F01","F03","F20","F50","F79","P099"]
 prior_document_sha256: "c20af0b47e6ea368cededf7ef731189b106ac26f39fc1ed313a6f37978fc9029"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "357f39ce671705426c0b79f72ea84567b419401077422c0408b1d880bedd02af"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-B6A7DC29BA42378B3EC9-813FFB0E44","REQ-B6A7DC29BA42378B3EC9-6D2BA34116"],"dependency":["TEST-B6A7DC29BA42378B3EC9-374CE85C3B"],"verification":["TEST-B6A7DC29BA42378B3EC9-374CE85C3B"]}}
-paired_requirement_tests: [{"requirement":"REQ-B6A7DC29BA42378B3EC9-R153-01","test":"TEST-B6A7DC29BA42378B3EC9-R153-01","status":"NotRun"},{"requirement":"REQ-B6A7DC29BA42378B3EC9-R153-02","test":"TEST-B6A7DC29BA42378B3EC9-R153-02","status":"NotRun"},{"requirement":"REQ-B6A7DC29BA42378B3EC9-R160-01","test":"TEST-B6A7DC29BA42378B3EC9-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B6A7DC29BA42378B3EC9-R153-01","test":"TEST-B6A7DC29BA42378B3EC9-R153-01","status":"NotRun"},{"requirement":"REQ-B6A7DC29BA42378B3EC9-R153-02","test":"TEST-B6A7DC29BA42378B3EC9-R153-02","status":"NotRun"},{"requirement":"REQ-B6A7DC29BA42378B3EC9-R160-01","test":"TEST-B6A7DC29BA42378B3EC9-R160-01","status":"NotRun"},{"requirement":"REQ-B6A7DC29BA42378B3EC9-R223-01","test":"TEST-B6A7DC29BA42378B3EC9-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-platform/src/capabilities.rs
@@ -247,3 +247,10 @@ Controlling design references: [63-g2-durable-format-profile.md](../../../docs/i
 **TEST-B6A7DC29BA42378B3EC9-R160-01 (NotRun; verifies REQ-B6A7DC29BA42378B3EC9-R160-01).** NotRun: Return support for reading a candidate header but omit directory sync qualification; refuse durable admission despite recognised mode and advertised mask 7.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 223 — Native closed fixture mechanics prerequisite
+
+**REQ-B6A7DC29BA42378B3EC9-R223-01.** Mode3Requirements recognizes mode3 physical mask exactly 7 without claiming any durable support. Local VolatileHost remains only memory qualified; synthetic mechanics evidence does not substitute for an independent matching root/provider/media/cache/build dossier. No mode1/2 change.
+
+**TEST-B6A7DC29BA42378B3EC9-R223-01 (verifies REQ-B6A7DC29BA42378B3EC9-R223-01).** Recognized mode3/7 returns explicit unadmitted durable state; mode2/mask3 refuse; old volatile unsupported controls remain. The actual scoped observations are recorded in the separate verification register; production durability, hosted CI and D1C activation remain NotRun.

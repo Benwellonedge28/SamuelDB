@@ -3,10 +3,10 @@ document_id: "SDB-DOC-6B13432A67F6987CB97B"
 title: "Rust contract: crates/samueldb-query/src/validation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 12
-package_revision: 194
+revision: 16
+package_revision: 221
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-query/src/validation.rs"
 contract_level: 4
 design_path: "crates/samueldb-query/src/validation.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-6B13432A67F6987CB97B-F7DBDA700C","REQ-6B13432A67F6987CB97B-DBDCF8E3CB","REQ-6B13432A67F6987CB97B-R153-01","REQ-6B13432A67F6987CB97B-R153-02","REQ-6B13432A67F6987CB97B-R164-01","REQ-6B13432A67F6987CB97B-R168-01","REQ-6B13432A67F6987CB97B-R169-01","REQ-6B13432A67F6987CB97B-R170-01","REQ-6B13432A67F6987CB97B-R171-01","REQ-6B13432A67F6987CB97B-R172-01","REQ-6B13432A67F6987CB97B-R187-01","REQ-6B13432A67F6987CB97B-R192-01","REQ-6B13432A67F6987CB97B-R194-01"]
-test_ids: ["TEST-6B13432A67F6987CB97B-14F7D18269","TEST-6B13432A67F6987CB97B-25FC8B2EAD","TEST-6B13432A67F6987CB97B-7D0995E982","TEST-6B13432A67F6987CB97B-R153-01","TEST-6B13432A67F6987CB97B-R153-02","TEST-6B13432A67F6987CB97B-R164-01","TEST-6B13432A67F6987CB97B-R168-01","TEST-6B13432A67F6987CB97B-R169-01","TEST-6B13432A67F6987CB97B-R170-01","TEST-6B13432A67F6987CB97B-R171-01","TEST-6B13432A67F6987CB97B-R172-01","TEST-6B13432A67F6987CB97B-R187-01","TEST-6B13432A67F6987CB97B-R192-01","TEST-6B13432A67F6987CB97B-R194-01"]
+requirement_ids: ["REQ-6B13432A67F6987CB97B-F7DBDA700C","REQ-6B13432A67F6987CB97B-DBDCF8E3CB","REQ-6B13432A67F6987CB97B-R153-01","REQ-6B13432A67F6987CB97B-R153-02","REQ-6B13432A67F6987CB97B-R164-01","REQ-6B13432A67F6987CB97B-R168-01","REQ-6B13432A67F6987CB97B-R169-01","REQ-6B13432A67F6987CB97B-R170-01","REQ-6B13432A67F6987CB97B-R171-01","REQ-6B13432A67F6987CB97B-R172-01","REQ-6B13432A67F6987CB97B-R187-01","REQ-6B13432A67F6987CB97B-R192-01","REQ-6B13432A67F6987CB97B-R194-01","REQ-6B13432A67F6987CB97B-R215-01","REQ-6B13432A67F6987CB97B-R216-01","REQ-6B13432A67F6987CB97B-R219-01","REQ-6B13432A67F6987CB97B-R221-JOIN-01","REQ-6B13432A67F6987CB97B-R221-01"]
+test_ids: ["TEST-6B13432A67F6987CB97B-14F7D18269","TEST-6B13432A67F6987CB97B-25FC8B2EAD","TEST-6B13432A67F6987CB97B-7D0995E982","TEST-6B13432A67F6987CB97B-R153-01","TEST-6B13432A67F6987CB97B-R153-02","TEST-6B13432A67F6987CB97B-R164-01","TEST-6B13432A67F6987CB97B-R168-01","TEST-6B13432A67F6987CB97B-R169-01","TEST-6B13432A67F6987CB97B-R170-01","TEST-6B13432A67F6987CB97B-R171-01","TEST-6B13432A67F6987CB97B-R172-01","TEST-6B13432A67F6987CB97B-R187-01","TEST-6B13432A67F6987CB97B-R192-01","TEST-6B13432A67F6987CB97B-R194-01","TEST-6B13432A67F6987CB97B-R215-01","TEST-6B13432A67F6987CB97B-R216-01","TEST-6B13432A67F6987CB97B-R219-01","TEST-6B13432A67F6987CB97B-R221-JOIN-01","TEST-6B13432A67F6987CB97B-R221-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
 prior_document_sha256: "fe7977c40f8d40b11a6535e283ac632a5d9ab39209d027b472d199a20955102b"
 source_revision: "Rev145"
@@ -25,9 +25,11 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a18c9a332d78f3936b09ec2f40dbee64b8fe25dade20093fa299402faceefba3"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-6B13432A67F6987CB97B-F7DBDA700C","REQ-6B13432A67F6987CB97B-DBDCF8E3CB"],"dependency":["TEST-6B13432A67F6987CB97B-7D0995E982"],"verification":["TEST-6B13432A67F6987CB97B-7D0995E982"]}}
-paired_requirement_tests: [{"requirement":"REQ-6B13432A67F6987CB97B-R153-01","test":"TEST-6B13432A67F6987CB97B-R153-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R153-02","test":"TEST-6B13432A67F6987CB97B-R153-02","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R164-01","test":"TEST-6B13432A67F6987CB97B-R164-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R168-01","test":"TEST-6B13432A67F6987CB97B-R168-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R169-01","test":"TEST-6B13432A67F6987CB97B-R169-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R170-01","test":"TEST-6B13432A67F6987CB97B-R170-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R171-01","test":"TEST-6B13432A67F6987CB97B-R171-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R172-01","test":"TEST-6B13432A67F6987CB97B-R172-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R187-01","test":"TEST-6B13432A67F6987CB97B-R187-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R192-01","test":"TEST-6B13432A67F6987CB97B-R192-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R194-01","test":"TEST-6B13432A67F6987CB97B-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-6B13432A67F6987CB97B-R153-01","test":"TEST-6B13432A67F6987CB97B-R153-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R153-02","test":"TEST-6B13432A67F6987CB97B-R153-02","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R164-01","test":"TEST-6B13432A67F6987CB97B-R164-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R168-01","test":"TEST-6B13432A67F6987CB97B-R168-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R169-01","test":"TEST-6B13432A67F6987CB97B-R169-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R170-01","test":"TEST-6B13432A67F6987CB97B-R170-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R171-01","test":"TEST-6B13432A67F6987CB97B-R171-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R172-01","test":"TEST-6B13432A67F6987CB97B-R172-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R187-01","test":"TEST-6B13432A67F6987CB97B-R187-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R192-01","test":"TEST-6B13432A67F6987CB97B-R192-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R194-01","test":"TEST-6B13432A67F6987CB97B-R194-01","status":"NotRun"},{"requirement":"REQ-6B13432A67F6987CB97B-R215-01","test":"TEST-6B13432A67F6987CB97B-R215-01","status":"Pass"},{"requirement":"REQ-6B13432A67F6987CB97B-R216-01","test":"TEST-6B13432A67F6987CB97B-R216-01","status":"Pass"},{"requirement":"REQ-6B13432A67F6987CB97B-R219-01","test":"TEST-6B13432A67F6987CB97B-R219-01","status":"Pass"},{"requirement":"REQ-6B13432A67F6987CB97B-R221-JOIN-01","test":"TEST-6B13432A67F6987CB97B-R221-JOIN-01","status":"Pass"},{"requirement":"REQ-6B13432A67F6987CB97B-R221-01","test":"TEST-6B13432A67F6987CB97B-R221-01","status":"NotRun"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r215_evidence: {"scope":"independent private Q0 structural source fixture; no active Query package","status":"Pass","live_Q0_runtime":"NotRun","broader_maturity":"unchanged"}
+r216_evidence: {"scope":"explicit local q0-reference selected source","status":"Pass","broader_maturity":"unchanged"}
 ---
 
 # Rust contract: crates/samueldb-query/src/validation.rs
@@ -362,3 +364,46 @@ Controlling design references: [query.md](../../../docs/implementation/crates/qu
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## R215 — Independent private Q0 source candidate
+
+**REQ-6B13432A67F6987CB97B-R215-01.** Derive private typed projection and predicate bindings from the borrowed exact owner RecordLayout only after the actual owner has performed field-use preauthorization. Retain layout identity and order, exact type and nullability; validate complete frozen expression and check matched role inventory. No structural check grants a right to scan or reveal.
+
+**TEST-6B13432A67F6987CB97B-R215-01 (Pass; verifies REQ-6B13432A67F6987CB97B-R215-01).** Observed in the independent Rust test harness against the exact Rev214 owner libraries: original_layout_frozen_roles_reference_filter_then_projection; structural_projection_duplicate_unknown_and_unguarded_absence_refuse. Actual fixture owner-derived layout, source role 1, nullable Boolean role 2 and Text role 3 produce exact primary and selected role manifest. Missing projection/guarded predicate roles refuse. No live Security/source operation was used. Full Security owner admission is independently NotRun.
+
+This is evidence for the stated local structural/evaluation helper only, not a live Q0 read, policy or attempt admission, complete result publication, runtime qualification, provider readiness, or a new build/profile selection. Existing document-level NotRun, historical requirements and outstanding gates remain unchanged. The private candidate source and its associated contract are colocated; the separate scratch test harness is not part of the repository source graph.
+
+
+## R216 — Owner-approved immutable local Q0 static binding
+
+**REQ-6B13432A67F6987CB97B-R216-01.** The fixed evaluator derives exact typed field bindings from the owner-provided immutable original RecordLayout only after independent Transaction/Security preauthorization. Complete typed shape, parameter slots and expression binding MUST pass the fixed evaluator validate hook after field-use authorization and before Transaction marks scan started or opens physical ObjectData/count. Recomputed syntax role inventory, exact declaration and typed expression remain immutable; no new source/pin/permission. In execute, rederive only local borrowed plan state using the same immutable request and layout. Explicitly settle preflight scratch before physical admission and execution scratch before candidate transfer.
+
+**TEST-6B13432A67F6987CB97B-R216-01 (Pass; verifies REQ-6B13432A67F6987CB97B-R216-01).** Observed host q0_invalid_typed_predicate_precedes_member_resource_refusal: authorized Integer field compared with Boolean under short attempt grant, configured 100k member bound and 20k request grant. InvalidValue precedes provider bound refusal; same short grant with valid predicate returns ResourceExhausted, independent adequately funded request yields exact [10,20,30], held resources restored. Source order inspected: Security authorization then static validate then mark_scan_started then PhysicalInventory::open; no direct member-call counter observed.
+
+The exact static evaluator design was owner approved; document-level historical statuses and unsupported optional profiles remain unchanged. No release, hosted CI or global runtime qualification follows merely from selected local build.
+
+
+## Revision 219 — owner-approved untrusted neutral SDL0 ingress
+
+**REQ-6B13432A67F6987CB97B-R219-01.** The untrusted neutral SDL carrier MUST be revalidated under Query attempt input/work budget before owner metadata or scan: check same-source identity, finite complete backward tree, exact source coverage, each identifier/parameter/literal token and operator spelling, lexical numeric tags, and no omitted WHERE/ORDER/LIMIT or malformed adjacency. Resolved names derive stable IDs only from the existing admitted pinned descriptor, retain syntactic role inventory with absent sentinel independent of hidden identity, and authorize all projection/predicate/implicit PK roles before materializing exact typed values or parameter associations. Existing Numeric owner is sole canonical Integer/Decimal/Rational interpreter and Query reuses private common language value normalization for SQL and SDL without repeating numeric kernels. No caller-created neutral carrier can attest textual parser provenance.
+
+**TEST-6B13432A67F6987CB97B-R219-01 (Pass; verifies REQ-6B13432A67F6987CB97B-R219-01, selected local scope only).** Three independent SDL Query tests passed: forged operator/tag/omitted source and merged keyword refusal, wrong source/low input refusal, named z,x,z order and case mismatch. Actual host five named cases passed including exact numerics, named map, 702 hidden/absent budget comparisons, pre-scan failures and cancellation schedules. Independent SQL-only regression suite and Clippy passed after common helper refactor.
+
+No broader design maturity, hosted CI, durable/remote execution or source publication follows from this scoped evidence.
+
+
+## Revision 221 — exact local SQL-J1 owner integration
+
+**REQ-6B13432A67F6987CB97B-R221-JOIN-01.** The existing exact SQL/SDL language-values conversion helpers also compile under sqlj1-local, with existing canonical typed Decimal/Integer/text semantics, charged work and no new language package. Join-specific two-role prebind and predicate checks stay in execution/join.rs; no widening of ordinary SQL0 or SDL0 binder/authority, no numeric conversion fallback.
+
+**TEST-6B13432A67F6987CB97B-R221-JOIN-01 (Pass; verifies REQ-6B13432A67F6987CB97B-R221-JOIN-01; local scope).** Selected joined syntax helper case preserves exact names/slots/literals and existing typed Numeric cases; separate SQL0/SDL0 and ordinary typed Query tests passed. Real join descriptor and authorization evidence remains separately required.
+
+Broader SQL-J1 ORDER/LIMIT, cross model, remote/durable, optimizer, partial outputs and hosted publication/CI remain separately gated.
+
+
+## Revision 221 — exact local SDL-K1 source candidate
+
+**REQ-6B13432A67F6987CB97B-R221-01.** K1 independently rechecks full exact immutable source grammar, same-source spans, lexical atom boundaries and extent under original input/work grant; does not trust a public neutral constructor. Verify exact name and one nonnull typed named argument matching its case, original ledger ownership and admitted key domains. Bind against owner-lent authorized immutable KV descriptor and opaque handle minted by original Transaction owner; compare handle kind, ID and captured epoch, actual stable ID and exact ASCII-fold/quoted UTF-8 namespace, exact key type, copy typed key via existing Numeric/Types owners, reject mismatched key otherwise. No native point call, provider or result authority.
+
+**TEST-6B13432A67F6987CB97B-R221-01 (NotRun for full acceptance; executed scoped evidence recorded separately).** Exact fixed local K1 source checks, independent original SDL0 regression and selected host point outcome tests are individually recorded in separate evidence. No hosted CI, broader grammar, runtime profile or unobserved point-failure claims.

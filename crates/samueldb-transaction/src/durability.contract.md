@@ -3,8 +3,8 @@ document_id: "SDB-DOC-6E8ADD20EAEFF14B0E0C"
 title: "Rust contract: crates/samueldb-transaction/src/durability.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 163
+revision: 7
+package_revision: 225
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-transaction/src/durability.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-6E8ADD20EAEFF14B0E0C-813FFB0E44","REQ-6E8ADD20EAEFF14B0E0C-6D2BA34116","REQ-6E8ADD20EAEFF14B0E0C-R150-01","REQ-6E8ADD20EAEFF14B0E0C-R150-02","REQ-6E8ADD20EAEFF14B0E0C-R159-01","REQ-6E8ADD20EAEFF14B0E0C-R160-01","REQ-6E8ADD20EAEFF14B0E0C-R163-01"]
-test_ids: ["TEST-6E8ADD20EAEFF14B0E0C-A2E94225D0","TEST-6E8ADD20EAEFF14B0E0C-8E3B0DDDFA","TEST-6E8ADD20EAEFF14B0E0C-FB90353C69","TEST-6E8ADD20EAEFF14B0E0C-R150-01","TEST-6E8ADD20EAEFF14B0E0C-R150-02","TEST-6E8ADD20EAEFF14B0E0C-R159-01","TEST-6E8ADD20EAEFF14B0E0C-R160-01","TEST-6E8ADD20EAEFF14B0E0C-R163-01"]
+requirement_ids: ["REQ-6E8ADD20EAEFF14B0E0C-813FFB0E44","REQ-6E8ADD20EAEFF14B0E0C-6D2BA34116","REQ-6E8ADD20EAEFF14B0E0C-R150-01","REQ-6E8ADD20EAEFF14B0E0C-R150-02","REQ-6E8ADD20EAEFF14B0E0C-R159-01","REQ-6E8ADD20EAEFF14B0E0C-R160-01","REQ-6E8ADD20EAEFF14B0E0C-R163-01","REQ-6E8ADD20EAEFF14B0E0C-R224-01","REQ-6E8ADD20EAEFF14B0E0C-R225-01"]
+test_ids: ["TEST-6E8ADD20EAEFF14B0E0C-A2E94225D0","TEST-6E8ADD20EAEFF14B0E0C-8E3B0DDDFA","TEST-6E8ADD20EAEFF14B0E0C-FB90353C69","TEST-6E8ADD20EAEFF14B0E0C-R150-01","TEST-6E8ADD20EAEFF14B0E0C-R150-02","TEST-6E8ADD20EAEFF14B0E0C-R159-01","TEST-6E8ADD20EAEFF14B0E0C-R160-01","TEST-6E8ADD20EAEFF14B0E0C-R163-01","TEST-6E8ADD20EAEFF14B0E0C-R224-01","TEST-6E8ADD20EAEFF14B0E0C-R225-01"]
 referenced_requirement_ids: ["F09","F11","P099"]
-prior_document_sha256: "1090540dc9e83d54d4ee36c2bfaa08f1ff6d4c27bda8ecaca271429ee7d37a6a"
+prior_document_sha256: "b0eac3d93e240678387d3642b9546a02868a9da6ce3951d5792caf870975b69b"
 source_revision: "Rev145"
 coverage_status: "R163 protected security/authority candidate reconciliation; exact composition and provider gate pending"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a9d52f68b4331d5e69fc6f800720e384c373d96b93d3f2bf1833a290d5f0b6df"
-paired_requirement_tests: [{"requirement":"REQ-6E8ADD20EAEFF14B0E0C-R150-01","test":"TEST-6E8ADD20EAEFF14B0E0C-R150-01","status":"NotRun"},{"requirement":"REQ-6E8ADD20EAEFF14B0E0C-R150-02","test":"TEST-6E8ADD20EAEFF14B0E0C-R150-02","status":"NotRun"},{"requirement":"REQ-6E8ADD20EAEFF14B0E0C-R159-01","test":"TEST-6E8ADD20EAEFF14B0E0C-R159-01","status":"NotRun"},{"requirement":"REQ-6E8ADD20EAEFF14B0E0C-R160-01","test":"TEST-6E8ADD20EAEFF14B0E0C-R160-01","status":"NotRun"},{"requirement":"REQ-6E8ADD20EAEFF14B0E0C-R163-01","test":"TEST-6E8ADD20EAEFF14B0E0C-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-6E8ADD20EAEFF14B0E0C-R150-01","test":"TEST-6E8ADD20EAEFF14B0E0C-R150-01","status":"NotRun"},{"requirement":"REQ-6E8ADD20EAEFF14B0E0C-R150-02","test":"TEST-6E8ADD20EAEFF14B0E0C-R150-02","status":"NotRun"},{"requirement":"REQ-6E8ADD20EAEFF14B0E0C-R159-01","test":"TEST-6E8ADD20EAEFF14B0E0C-R159-01","status":"NotRun"},{"requirement":"REQ-6E8ADD20EAEFF14B0E0C-R160-01","test":"TEST-6E8ADD20EAEFF14B0E0C-R160-01","status":"NotRun"},{"requirement":"REQ-6E8ADD20EAEFF14B0E0C-R163-01","test":"TEST-6E8ADD20EAEFF14B0E0C-R163-01","status":"NotRun"},{"requirement":"REQ-6E8ADD20EAEFF14B0E0C-R224-01","test":"TEST-6E8ADD20EAEFF14B0E0C-R224-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-transaction/src/durability.rs
@@ -261,3 +261,17 @@ Controlling design references: [170-p1r1-authority-backup-and-restore.md](../../
 **TEST-6E8ADD20EAEFF14B0E0C-R163-01 (NotRun; verifies REQ-6E8ADD20EAEFF14B0E0C-R163-01).** NotRun: durable authenticated frame passes CRC and tag but authority unavailable before proof of allocation CAS; neither ID issuance nor known abort; local clean restart insufficient.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Rev224 — D1C-ID1 transaction replay and stage prerequisite
+
+**REQ-6E8ADD20EAEFF14B0E0C-R224-01.** Exact candidate physical ordinal progression binds writer/object; no wrap or skipped predecessor. Reservation stage assessment compares privately retained WAL frame identity, exact original Core attempt scope/ledger/key/digest, expected catalog H+1 and location; terminal assessment matches existing original allocation and exact terminal identity, checks next commit or named abort reason. Physical progress is only NoSubmission, Uncertain, or exact file barrier awaiting independently qualified provider/reachability/logical owner proof; no issued ObjectID, H increment or logical receipt.
+
+**TEST-6E8ADD20EAEFF14B0E0C-R224-01 (verifies REQ-6E8ADD20EAEFF14B0E0C-R224-01).** Compile checked real WAL/Storage API consumption interfaces and run exact candidate replay/ordinal fixtures; physical-native owner stage and actual coherent publish acceptance remain held. Exact local scoped evidence recorded separately; whole-provider and production qualification remain NotRun.
+
+
+## Rev225 — selected D1C-ID1 candidate custody
+
+**REQ-6E8ADD20EAEFF14B0E0C-R225-01.** Terminal observation MUST use exact Commit or one-call Write Core phase and start at the next selected candidate physical coordinate, not a detached terminal or another phase. Candidate reconciliation later additionally checks exact staged scan digest and first/last ordinals. The public result conveys no owner-issued logical decision.
+
+**TEST-6E8ADD20EAEFF14B0E0C-R225-01.** Pass: compilation and strict Clippy; native provider observation transition NotRun.

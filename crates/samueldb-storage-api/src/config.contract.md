@@ -3,8 +3,8 @@ document_id: "SDB-DOC-84F6D2D02B2EC8D57B44"
 title: "Rust contract: crates/samueldb-storage-api/src/config.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 163
+revision: 6
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-api/src/config.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-84F6D2D02B2EC8D57B44-813FFB0E44","REQ-84F6D2D02B2EC8D57B44-6D2BA34116","REQ-84F6D2D02B2EC8D57B44-R150-01","REQ-84F6D2D02B2EC8D57B44-R150-02","REQ-84F6D2D02B2EC8D57B44-R160-01","REQ-84F6D2D02B2EC8D57B44-R163-01"]
-test_ids: ["TEST-84F6D2D02B2EC8D57B44-A2E94225D0","TEST-84F6D2D02B2EC8D57B44-8B424E012D","TEST-84F6D2D02B2EC8D57B44-988B5DEC8E","TEST-84F6D2D02B2EC8D57B44-R150-01","TEST-84F6D2D02B2EC8D57B44-R150-02","TEST-84F6D2D02B2EC8D57B44-R160-01","TEST-84F6D2D02B2EC8D57B44-R163-01"]
+requirement_ids: ["REQ-84F6D2D02B2EC8D57B44-813FFB0E44","REQ-84F6D2D02B2EC8D57B44-6D2BA34116","REQ-84F6D2D02B2EC8D57B44-R150-01","REQ-84F6D2D02B2EC8D57B44-R150-02","REQ-84F6D2D02B2EC8D57B44-R160-01","REQ-84F6D2D02B2EC8D57B44-R163-01","REQ-84F6D2D02B2EC8D57B44-R223-01"]
+test_ids: ["TEST-84F6D2D02B2EC8D57B44-A2E94225D0","TEST-84F6D2D02B2EC8D57B44-8B424E012D","TEST-84F6D2D02B2EC8D57B44-988B5DEC8E","TEST-84F6D2D02B2EC8D57B44-R150-01","TEST-84F6D2D02B2EC8D57B44-R150-02","TEST-84F6D2D02B2EC8D57B44-R160-01","TEST-84F6D2D02B2EC8D57B44-R163-01","TEST-84F6D2D02B2EC8D57B44-R223-01"]
 referenced_requirement_ids: ["F03","F09","F49","F79","P099"]
 prior_document_sha256: "7eeac378728a28f1b79287988202bbd8fdfb60dfa662625955e9acce8e7a3ee2"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f33b1c29e451d099567ffd5a78c85393337528bd8ab61328f996a610524b2d3d"
-paired_requirement_tests: [{"requirement":"REQ-84F6D2D02B2EC8D57B44-R150-01","test":"TEST-84F6D2D02B2EC8D57B44-R150-01","status":"NotRun"},{"requirement":"REQ-84F6D2D02B2EC8D57B44-R150-02","test":"TEST-84F6D2D02B2EC8D57B44-R150-02","status":"NotRun"},{"requirement":"REQ-84F6D2D02B2EC8D57B44-R160-01","test":"TEST-84F6D2D02B2EC8D57B44-R160-01","status":"NotRun"},{"requirement":"REQ-84F6D2D02B2EC8D57B44-R163-01","test":"TEST-84F6D2D02B2EC8D57B44-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-84F6D2D02B2EC8D57B44-R150-01","test":"TEST-84F6D2D02B2EC8D57B44-R150-01","status":"NotRun"},{"requirement":"REQ-84F6D2D02B2EC8D57B44-R150-02","test":"TEST-84F6D2D02B2EC8D57B44-R150-02","status":"NotRun"},{"requirement":"REQ-84F6D2D02B2EC8D57B44-R160-01","test":"TEST-84F6D2D02B2EC8D57B44-R160-01","status":"NotRun"},{"requirement":"REQ-84F6D2D02B2EC8D57B44-R163-01","test":"TEST-84F6D2D02B2EC8D57B44-R163-01","status":"NotRun"},{"requirement":"REQ-84F6D2D02B2EC8D57B44-R223-01","test":"TEST-84F6D2D02B2EC8D57B44-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-api/src/config.rs
@@ -241,3 +241,12 @@ Controlling design references: [capability.contract.md](capability.contract.md) 
 **TEST-84F6D2D02B2EC8D57B44-R163-01 (NotRun; verifies REQ-84F6D2D02B2EC8D57B44-R163-01).** Proposed NotRun: synthetic explicit expected profile is absent while an observed protected label is present; preserve Unsupported/Blocked and zero adopted handle.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Rev223 — exact D1C physical interface prerequisite
+
+**REQ-84F6D2D02B2EC8D57B44-R223-01.** Explicit DurableConfig accepts only observed mode3 with exact inert expected tuple, no rewrite or mode2 fallback, no volatile configuration activation.
+
+**TEST-84F6D2D02B2EC8D57B44-R223-01 (NotRun in documentary design; verifies REQ-84F6D2D02B2EC8D57B44-R223-01).** Fixture mode2 and invalid zero tuples refuse and no private candidate submission occurs.
+
+Actual selected local evidence in separate register. No operational StorageNative provider, actual durable transaction or power-loss qualification is asserted.

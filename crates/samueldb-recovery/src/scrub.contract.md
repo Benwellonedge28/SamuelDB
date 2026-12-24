@@ -3,8 +3,8 @@ document_id: "SDB-DOC-98E4AE65106B90B27884"
 title: "Rust contract: crates/samueldb-recovery/src/scrub.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 222
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-recovery/src/scrub.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/recovery.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-98E4AE65106B90B27884-C6867AC191","REQ-98E4AE65106B90B27884-7DB322AFFE","REQ-98E4AE65106B90B27884-R151-01","REQ-98E4AE65106B90B27884-R151-02","REQ-98E4AE65106B90B27884-R159-01","REQ-98E4AE65106B90B27884-R193-01","REQ-98E4AE65106B90B27884-R196-01","REQ-98E4AE65106B90B27884-R197-01"]
-test_ids: ["TEST-98E4AE65106B90B27884-1190F25CA0","TEST-98E4AE65106B90B27884-8A66E5B011","TEST-98E4AE65106B90B27884-C62C5C0C20","TEST-98E4AE65106B90B27884-R151-01","TEST-98E4AE65106B90B27884-R151-02","TEST-98E4AE65106B90B27884-R159-01","TEST-98E4AE65106B90B27884-R193-01","TEST-98E4AE65106B90B27884-R196-01","TEST-98E4AE65106B90B27884-R197-01"]
+requirement_ids: ["REQ-98E4AE65106B90B27884-C6867AC191","REQ-98E4AE65106B90B27884-7DB322AFFE","REQ-98E4AE65106B90B27884-R151-01","REQ-98E4AE65106B90B27884-R151-02","REQ-98E4AE65106B90B27884-R159-01","REQ-98E4AE65106B90B27884-R193-01","REQ-98E4AE65106B90B27884-R196-01","REQ-98E4AE65106B90B27884-R197-01","REQ-98E4AE65106B90B27884-R222-01"]
+test_ids: ["TEST-98E4AE65106B90B27884-1190F25CA0","TEST-98E4AE65106B90B27884-8A66E5B011","TEST-98E4AE65106B90B27884-C62C5C0C20","TEST-98E4AE65106B90B27884-R151-01","TEST-98E4AE65106B90B27884-R151-02","TEST-98E4AE65106B90B27884-R159-01","TEST-98E4AE65106B90B27884-R193-01","TEST-98E4AE65106B90B27884-R196-01","TEST-98E4AE65106B90B27884-R197-01","TEST-98E4AE65106B90B27884-R222-01"]
 referenced_requirement_ids: ["F75","P016","P017","P099"]
 prior_document_sha256: "e7912ea01e956b56335298a14f0600f07ef852b7c93a48921fd9876f6b02abf9"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "b57e073230798ef09d9966d330537662c5c6aaffe3236abbd900ccb56e0c4ff1"
-paired_requirement_tests: [{"requirement":"REQ-98E4AE65106B90B27884-R151-01","test":"TEST-98E4AE65106B90B27884-R151-01","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R151-02","test":"TEST-98E4AE65106B90B27884-R151-02","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R159-01","test":"TEST-98E4AE65106B90B27884-R159-01","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R193-01","test":"TEST-98E4AE65106B90B27884-R193-01","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R196-01","test":"TEST-98E4AE65106B90B27884-R196-01","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R197-01","test":"TEST-98E4AE65106B90B27884-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-98E4AE65106B90B27884-R151-01","test":"TEST-98E4AE65106B90B27884-R151-01","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R151-02","test":"TEST-98E4AE65106B90B27884-R151-02","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R159-01","test":"TEST-98E4AE65106B90B27884-R159-01","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R193-01","test":"TEST-98E4AE65106B90B27884-R193-01","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R196-01","test":"TEST-98E4AE65106B90B27884-R196-01","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R197-01","test":"TEST-98E4AE65106B90B27884-R197-01","status":"NotRun"},{"requirement":"REQ-98E4AE65106B90B27884-R222-01","test":"TEST-98E4AE65106B90B27884-R222-01","status":"NotRun"}]
 r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact scrub inventory/expected digest and qualified provider/read identity contract not selected; repair remains separate."}
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure evidence reconciliation/scrub fixture scope approval pending; real key, authentication, external freshness, provider/root activation, repair and actual recovered authority remain held."}
 approved_design_scopes: ["REC-EVIDENCE-V1: D4 scoped; runtime NotRun"]
@@ -281,3 +281,14 @@ Controlling design references: [recovery.md](../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev222 — REC-EVIDENCE-V1 scoped reference implementation
+
+**REQ-98E4AE65106B90B27884-R222-01.** The scrub fixture checks independent original expected and observed coordinate-ordered byte spans with one generation, locally debiting work before metadata and byte-pair inspection. Caller supplies exclusive preheld slots sized to checked expected plus observed upper bound. Match needs complete exact bytes; observed differing length/byte is Damaged. Unknown comparison remains Unobserved; Missing/Extra require declared closed inventory and all comparisons completed, otherwise no Missing/Extra writes are performed, all unresolved slots remain Unobserved, and extras are withheld. Report contains only coordinate/status, no payload, writes, marker clear or repair. Invalid order/scope refuses; no capacity or semantic limit beyond caller backing.
+
+**TEST-98E4AE65106B90B27884-R222-01 (verifies REQ-98E4AE65106B90B27884-R222-01).** Local exact P1/P2/P3 coverage/damage, partial-work boundary, closed missing/extra, empty and length mismatch, duplicate/order/generation and insufficient-slot refusals all pass. Actual provider/scrub repair remains NotRun. Final integrated evidence remains in the separate register; this does not activate broader profiles.
+
+Rev222 independent audit correction: validate both observed and expected metadata without touching caller slots; then precharge the exact expected-slot initialization traversal. Known invalid inputs and any validation/initialization refusal leave all caller slots exactly unchanged. If observed validation is interrupted, an incomplete report requires the entire expected slot initialization to fit, otherwise refuse untouched. Missing/Extra writes are deferred until the complete closed comparison and exact additional coordinate-replay work precharge. No rollback scan is required; all_match is a cached private Boolean derived during the charged comparison and never rescans slots. The stop matrix covers the replay precharge boundary.
+
+Rev222 refusal atomicity test uses non-default sentinel slot contents, malformed second entries on both sides and work budgets across both validation and initialization; no refusal mutates any slot. Exact admitted replay succeeds at work 14 for the two-member gap fixture; zero expected members can report incomplete with no slot mutation.

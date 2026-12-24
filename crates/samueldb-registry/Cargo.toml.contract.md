@@ -3,8 +3,8 @@ document_id: "SDB-DOC-3D396D0CE541A54F3B47"
 title: "Build contract: crates/samueldb-registry/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-registry/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/registry.md"
 parent_basis: "owner crate"
 dependencies: ["error","resource"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-3D396D0CE541A54F3B47-074848E0F6","REQ-3D396D0CE541A54F3B47-2649C12C29","REQ-3D396D0CE541A54F3B47-39988937F7","REQ-3D396D0CE541A54F3B47-BBFC16FDE3","REQ-3D396D0CE541A54F3B47-8BDBFFB283","REQ-3D396D0CE541A54F3B47-5831A23246","REQ-3D396D0CE541A54F3B47-FA19F47C71","REQ-3D396D0CE541A54F3B47-R149-01","REQ-3D396D0CE541A54F3B47-R149-02","REQ-3D396D0CE541A54F3B47-R160-01","REQ-3D396D0CE541A54F3B47-R196-01"]
-test_ids: ["TEST-3D396D0CE541A54F3B47-9A8163E88B","TEST-3D396D0CE541A54F3B47-R149-01","TEST-3D396D0CE541A54F3B47-R149-02","TEST-3D396D0CE541A54F3B47-R160-01","TEST-3D396D0CE541A54F3B47-R196-01"]
+requirement_ids: ["REQ-3D396D0CE541A54F3B47-074848E0F6","REQ-3D396D0CE541A54F3B47-2649C12C29","REQ-3D396D0CE541A54F3B47-39988937F7","REQ-3D396D0CE541A54F3B47-BBFC16FDE3","REQ-3D396D0CE541A54F3B47-8BDBFFB283","REQ-3D396D0CE541A54F3B47-5831A23246","REQ-3D396D0CE541A54F3B47-FA19F47C71","REQ-3D396D0CE541A54F3B47-R149-01","REQ-3D396D0CE541A54F3B47-R149-02","REQ-3D396D0CE541A54F3B47-R160-01","REQ-3D396D0CE541A54F3B47-R196-01","REQ-3D396D0CE541A54F3B47-R223-01"]
+test_ids: ["TEST-3D396D0CE541A54F3B47-9A8163E88B","TEST-3D396D0CE541A54F3B47-R149-01","TEST-3D396D0CE541A54F3B47-R149-02","TEST-3D396D0CE541A54F3B47-R160-01","TEST-3D396D0CE541A54F3B47-R196-01","TEST-3D396D0CE541A54F3B47-R223-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "1be5e979c53ef538ca30c84faee76414196d63893203b21c4a4204e232d20901"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "7b2f7d9f1dfaebf3c856af22d1168470f4d7e3712301c3b1f8538a0ef96e4a21"
-paired_requirement_tests: [{"requirement":"REQ-3D396D0CE541A54F3B47-R149-01","test":"TEST-3D396D0CE541A54F3B47-R149-01","status":"NotRun"},{"requirement":"REQ-3D396D0CE541A54F3B47-R149-02","test":"TEST-3D396D0CE541A54F3B47-R149-02","status":"NotRun"},{"requirement":"REQ-3D396D0CE541A54F3B47-R160-01","test":"TEST-3D396D0CE541A54F3B47-R160-01","status":"NotRun"},{"requirement":"REQ-3D396D0CE541A54F3B47-R196-01","test":"TEST-3D396D0CE541A54F3B47-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3D396D0CE541A54F3B47-R149-01","test":"TEST-3D396D0CE541A54F3B47-R149-01","status":"NotRun"},{"requirement":"REQ-3D396D0CE541A54F3B47-R149-02","test":"TEST-3D396D0CE541A54F3B47-R149-02","status":"NotRun"},{"requirement":"REQ-3D396D0CE541A54F3B47-R160-01","test":"TEST-3D396D0CE541A54F3B47-R160-01","status":"NotRun"},{"requirement":"REQ-3D396D0CE541A54F3B47-R196-01","test":"TEST-3D396D0CE541A54F3B47-R196-01","status":"NotRun"},{"requirement":"REQ-3D396D0CE541A54F3B47-R223-01","test":"TEST-3D396D0CE541A54F3B47-R223-01","status":"NotRun"}]
 r196_review: {"disposition":"REG0-OBSERVATION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
@@ -201,3 +201,54 @@ Controlling design references: [registry.md](../../docs/implementation/crates/re
 **Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 223 — Scoped D1C-ID1 static Registry qualification
+
+**REQ-3D396D0CE541A54F3B47-R223-01.** Select d1c-id1 explicitly default-off with exact normal Error/Resource edges and matching d1c-id1 features only. D1C and G1-V mixed selection refuses; no added package, edge, target or runtime discovery.
+
+**TEST-3D396D0CE541A54F3B47-R223-01 (verifies REQ-3D396D0CE541A54F3B47-R223-01).** Check locked native d1c-id1, g1-v, default-off; verify exact metadata/dep-info and mixed-profile compile refusal. Independent final evidence is recorded separately; real provider qualification, actual durable recovery, runtime and hosted activation remain NotRun.
+
+
+## Revision 235 — Local workspace integration
+
+The previously tested exact reg0-observation owner cell now has an explicit, default-off manifest selector and private module selection in the local workspace candidate. It provides passive observation normalization only; incompatible D1C/G1-V unions refuse (schema-draft1 explicitly inherits the approved G1-V base). Existing runtime/default scope and dependency edges unchanged; no public capability, runtime/provider activation, new dependency or production qualification. Exact graph and tests recorded in the separate verification register.
+
+## Rev252 default-off relocation fixture selector
+relocation-fixture implies existing d1c-id1 only; no new dependency edge, no default selection or production admission. Actual canonical inert relocation reference is compiled only under this selected library profile (prior direct ordinary D1C tests also exercise reference without exposing module externally).
+
+## Revision 258 — selected private settlement
+
+Separate default-off private-staging-settlement-fixture forwards existing D1C and Resource disposal selector; no ordinary provider activation or new dependency.
+
+Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately recorded, production and S5 NotRun.
+
+## Revision 259 — selected nonserving successor custody
+
+Selected private-staging-successor-fixture is default-off and forwards selected private settlement; no new dependency or ordinary provider behavior.
+
+Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance. Scoped fixture custody evidence separately recorded; actual private write/StageNext, production and publication NotRun.
+
+## Revision 260 — selected exact private dispatch
+
+Selected default-off private dispatch forwards prior successor only; no new dependency or ordinary provider broadening.
+
+Traceability: Doc79 CONT-02/05/06/07. Selected fixture evidence separately recorded; production, serving Model adoption, subsequent stages and PublishImport NotRun.
+
+## Revision 261 — exact post-row recovery and owner retirement
+
+Separate selected post-row recovery fixture forwards existing dispatch only; no new dependency or ordinary access.
+
+Traceability: Doc79 CONT-06/07; actual selected local owner recovery/disposition evidence separately recorded, new next-operation owner and production/publication NotRun.
+
+### Rev262 exact post-retirement whole-plan disposition (selected local fixture)
+
+**REQ-R262-PRIVATE-PLAN-DISPOSITION-01.** Default-off `private-staging-plan-disposition-fixture` extends the exact preceding private row recovery selector only through existing Core → Registry dependency. The actual original `RowRetiredClaimHeld` record, unchanged rooted binding/StoreID, completed original child and lease disposal receipts, exact prior operation and retained full approved basis/record MUST be checked before a distinct nonreused charged review attempt is selected. Current owner MUST independently re-observe complete real physical bytes, complete exact typed replay and immutable full reviewed plan, and revalidate current independent disposition policy. Complete and remaining are separate nonserving terminal review dispositions; counts do not themselves prove coverage. Remaining MUST preserve the exact independently derived first unsubmitted scoped operation's full canonical identity in a charged original lineage buffer, never a hash-only substitute or newly generated request. No ordinary vacancy, serving lease, receipt, publication, new writer, second append or external authority is created. Unknown selected review or final recheck failure remains sticky and holds original claim and unresolved debt; stale binding, foreign attempt, prior operation reuse, duplicate selection and differing exact record MUST refuse. Actual subsequent-stage custody/publication requires distinct approved and qualified owner transition; no automatic activation. Verification requires actual independent linked fixture and strict selected/ordinary tests; source evidence only, no production claim.
+
+### Rev263 actual next private owner admission (selected local fixture)
+
+**REQ-R263-PRIVATE-NEXT-OWNER-01.** Separate default-off `private-staging-next-owner-fixture` extends exact prior plan disposition only via existing Core → Registry dependency. Fresh static reviewed adapter binding MUST have strictly greater generation and distinct runtime owner/lease sequence, while same original StoreID and scope stay continuously held. Original S4/create and first-row disposition, immutable reviewed full plan and exact previously selected first unsubmitted operation record remain unchanged. Exact old PlanRemainingHeld one committed stage and nonempty suffix, exact original typed terminal and full record, genuine current separately reviewed active binding, distinct grant root, separately charged lease and child MUST be checked before one gate changes the existing counted nonserving slot to fresh pending-private owner. Prior lease identities are never reused; ordinary store claim remains unavailable. Actual static owner MUST independently retain and recheck exact physical current read custody, current independent authorization and original full semantic roster, exact new next-only intent; no append or writer capability. Typed actual custody is moved only after exact current permit and observed next identity validation; produced custody and exact new child/lease remain held when any later result is unknown. Stale, foreign, complete, duplicate, changed record or operation, revoked current proof cannot yield new positive qualification. No public receipt, ordinary open, second stage execution, or production authority. Separate future dispatch and subsequent-stage owner recovery/retirement require independently qualified owner interfaces. Tests cover actual linked remaining and hostile controls; source evidence only, not production validation.
+
+### Rev264 exact distinct next private dispatch (selected local fixture)
+
+**REQ-R264-PRIVATE-NEXT-DISPATCH-01.** Separate default-off `private-staging-next-dispatch-fixture` extends exact qualified next-owner selector on existing Core → Registry dependency. Exact fresh selected owner/child/lease, previous retired row and original create identities, immutable retained full S4/plan and exact independently reviewed first unsubmitted operation record MUST match before any selected preparation. Distinct fresh one-use Resource dispatch lineage MUST enter DispatchPrepared before owner preparation; checked current provider-only custody and independent current authorization MUST precede DispatchPending and actual side effect. Actual typed owner MUST verify exact same physical WAL writer/object and original complete current prefix, append only approved next canonical extent, checked independent same-FD barrier and actual distinct readback/typed replay, separate current final authorization. Next transaction must differ from both original create and previous committed row transaction; position previous+1, terminal ordinal previous+positive effect count+2, checked arithmetic and unchanged pair. Known private committed vs independently proven NoSubmission are distinct; neither grants ordinary serving, new dispatch, public receipt or recovered Model ownership. Any selected unknown or current policy/record/physical failure remains sticky and preserves exact fresh counted lease, child and actual owner custody. No retry/new operation or inferred abort; only exact original effect resolution may proceed under a separately approved future lifecycle. Verification uses real linked fixture and strict selected/ordinary tests, no production qualification.

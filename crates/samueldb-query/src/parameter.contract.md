@@ -3,10 +3,10 @@ document_id: "SDB-DOC-F25DCB46D9EB6FEBBF98"
 title: "Rust contract: crates/samueldb-query/src/parameter.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 11
-package_revision: 194
+revision: 15
+package_revision: 221
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-query/src/parameter.rs"
 contract_level: 4
 design_path: "crates/samueldb-query/src/parameter.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F25DCB46D9EB6FEBBF98-813FFB0E44","REQ-F25DCB46D9EB6FEBBF98-6D2BA34116","REQ-F25DCB46D9EB6FEBBF98-R153-01","REQ-F25DCB46D9EB6FEBBF98-R153-02","REQ-F25DCB46D9EB6FEBBF98-R164-01","REQ-F25DCB46D9EB6FEBBF98-R165-01","REQ-F25DCB46D9EB6FEBBF98-R168-01","REQ-F25DCB46D9EB6FEBBF98-R169-01","REQ-F25DCB46D9EB6FEBBF98-R170-01","REQ-F25DCB46D9EB6FEBBF98-R171-01","REQ-F25DCB46D9EB6FEBBF98-R192-01","REQ-F25DCB46D9EB6FEBBF98-R194-01"]
-test_ids: ["TEST-F25DCB46D9EB6FEBBF98-A2E94225D0","TEST-F25DCB46D9EB6FEBBF98-53324E2052","TEST-F25DCB46D9EB6FEBBF98-F6E841C861","TEST-F25DCB46D9EB6FEBBF98-R153-01","TEST-F25DCB46D9EB6FEBBF98-R153-02","TEST-F25DCB46D9EB6FEBBF98-R164-01","TEST-F25DCB46D9EB6FEBBF98-R165-01","TEST-F25DCB46D9EB6FEBBF98-R168-01","TEST-F25DCB46D9EB6FEBBF98-R169-01","TEST-F25DCB46D9EB6FEBBF98-R170-01","TEST-F25DCB46D9EB6FEBBF98-R171-01","TEST-F25DCB46D9EB6FEBBF98-R192-01","TEST-F25DCB46D9EB6FEBBF98-R194-01"]
+requirement_ids: ["REQ-F25DCB46D9EB6FEBBF98-813FFB0E44","REQ-F25DCB46D9EB6FEBBF98-6D2BA34116","REQ-F25DCB46D9EB6FEBBF98-R153-01","REQ-F25DCB46D9EB6FEBBF98-R153-02","REQ-F25DCB46D9EB6FEBBF98-R164-01","REQ-F25DCB46D9EB6FEBBF98-R165-01","REQ-F25DCB46D9EB6FEBBF98-R168-01","REQ-F25DCB46D9EB6FEBBF98-R169-01","REQ-F25DCB46D9EB6FEBBF98-R170-01","REQ-F25DCB46D9EB6FEBBF98-R171-01","REQ-F25DCB46D9EB6FEBBF98-R192-01","REQ-F25DCB46D9EB6FEBBF98-R194-01","REQ-F25DCB46D9EB6FEBBF98-R215-01","REQ-F25DCB46D9EB6FEBBF98-R216-01","REQ-F25DCB46D9EB6FEBBF98-R219-01","REQ-F25DCB46D9EB6FEBBF98-R221-01"]
+test_ids: ["TEST-F25DCB46D9EB6FEBBF98-A2E94225D0","TEST-F25DCB46D9EB6FEBBF98-53324E2052","TEST-F25DCB46D9EB6FEBBF98-F6E841C861","TEST-F25DCB46D9EB6FEBBF98-R153-01","TEST-F25DCB46D9EB6FEBBF98-R153-02","TEST-F25DCB46D9EB6FEBBF98-R164-01","TEST-F25DCB46D9EB6FEBBF98-R165-01","TEST-F25DCB46D9EB6FEBBF98-R168-01","TEST-F25DCB46D9EB6FEBBF98-R169-01","TEST-F25DCB46D9EB6FEBBF98-R170-01","TEST-F25DCB46D9EB6FEBBF98-R171-01","TEST-F25DCB46D9EB6FEBBF98-R192-01","TEST-F25DCB46D9EB6FEBBF98-R194-01","TEST-F25DCB46D9EB6FEBBF98-R215-01","TEST-F25DCB46D9EB6FEBBF98-R216-01","TEST-F25DCB46D9EB6FEBBF98-R219-01","TEST-F25DCB46D9EB6FEBBF98-R221-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
 prior_document_sha256: "87beec249eef36f59f37aab3b846fefacd028fbf5e9a15fd8fa1d043af136ebc"
 source_revision: "Rev145"
@@ -25,9 +25,11 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a9787fa3f4cce0c2a2a4d8bedbf91873b27956aa63dc63c21795105fc6a05405"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-F25DCB46D9EB6FEBBF98-813FFB0E44","REQ-F25DCB46D9EB6FEBBF98-6D2BA34116"],"dependency":["TEST-F25DCB46D9EB6FEBBF98-F6E841C861"],"verification":["TEST-F25DCB46D9EB6FEBBF98-F6E841C861"]}}
-paired_requirement_tests: [{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R153-01","test":"TEST-F25DCB46D9EB6FEBBF98-R153-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R153-02","test":"TEST-F25DCB46D9EB6FEBBF98-R153-02","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R164-01","test":"TEST-F25DCB46D9EB6FEBBF98-R164-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R165-01","test":"TEST-F25DCB46D9EB6FEBBF98-R165-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R168-01","test":"TEST-F25DCB46D9EB6FEBBF98-R168-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R169-01","test":"TEST-F25DCB46D9EB6FEBBF98-R169-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R170-01","test":"TEST-F25DCB46D9EB6FEBBF98-R170-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R171-01","test":"TEST-F25DCB46D9EB6FEBBF98-R171-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R192-01","test":"TEST-F25DCB46D9EB6FEBBF98-R192-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R194-01","test":"TEST-F25DCB46D9EB6FEBBF98-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R153-01","test":"TEST-F25DCB46D9EB6FEBBF98-R153-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R153-02","test":"TEST-F25DCB46D9EB6FEBBF98-R153-02","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R164-01","test":"TEST-F25DCB46D9EB6FEBBF98-R164-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R165-01","test":"TEST-F25DCB46D9EB6FEBBF98-R165-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R168-01","test":"TEST-F25DCB46D9EB6FEBBF98-R168-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R169-01","test":"TEST-F25DCB46D9EB6FEBBF98-R169-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R170-01","test":"TEST-F25DCB46D9EB6FEBBF98-R170-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R171-01","test":"TEST-F25DCB46D9EB6FEBBF98-R171-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R192-01","test":"TEST-F25DCB46D9EB6FEBBF98-R192-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R194-01","test":"TEST-F25DCB46D9EB6FEBBF98-R194-01","status":"NotRun"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R215-01","test":"TEST-F25DCB46D9EB6FEBBF98-R215-01","status":"Pass"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R216-01","test":"TEST-F25DCB46D9EB6FEBBF98-R216-01","status":"Pass"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R219-01","test":"TEST-F25DCB46D9EB6FEBBF98-R219-01","status":"Pass"},{"requirement":"REQ-F25DCB46D9EB6FEBBF98-R221-01","test":"TEST-F25DCB46D9EB6FEBBF98-R221-01","status":"NotRun"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r215_evidence: {"scope":"independent private Q0 structural source fixture; no active Query package","status":"Pass","live_Q0_runtime":"NotRun","broader_maturity":"unchanged"}
+r216_evidence: {"scope":"explicit local q0-reference selected source","status":"Pass","broader_maturity":"unchanged"}
 ---
 
 # Rust contract: crates/samueldb-query/src/parameter.rs
@@ -345,3 +347,37 @@ Controlling design references: [query.md](../../../docs/implementation/crates/qu
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## R215 — Independent private Q0 source candidate
+
+**REQ-F25DCB46D9EB6FEBBF98-R215-01.** Bind the immutable exact parameter-domain vector in contiguous one-based slots; reject missing/extra/duplicate/mismatched slots or foreign charged backing. Use only explicit nullable Null; require every slot to be referenced in the checked expression.
+
+**TEST-F25DCB46D9EB6FEBBF98-R215-01 (Pass; verifies REQ-F25DCB46D9EB6FEBBF98-R215-01).** Observed in the independent Rust test harness against the exact Rev214 owner libraries: expression::ast_tests::malformed_tree_extra_parameter_and_null_domain_refused. Wrong slot, illegal null, unused slot and malformed expression refuse. Independent complete_pre_authorization_inventory_and_exact_parameter_ownership verifies missing, extra, duplicate, mismatched declared domain and genuinely foreign charged text refusal.
+
+This is evidence for the stated local structural/evaluation helper only, not a live Q0 read, policy or attempt admission, complete result publication, runtime qualification, provider readiness, or a new build/profile selection. Existing document-level NotRun, historical requirements and outstanding gates remain unchanged. The private candidate source and its associated contract are colocated; the separate scratch test harness is not part of the repository source graph.
+
+
+## R216 — Owner-approved immutable local Q0 static binding
+
+**REQ-F25DCB46D9EB6FEBBF98-R216-01.** Expose inert Q0Domain and Q0Argument; check exact one-based typed slot declarations, nullability, original ledger and complete referenced slot coverage. No coercive fallback or public executable parameter.
+
+**TEST-F25DCB46D9EB6FEBBF98-R216-01 (Pass; verifies REQ-F25DCB46D9EB6FEBBF98-R216-01).** expression::ast_tests::malformed_tree_extra_parameter_and_null_domain_refused passed. Other live request authority remains owner-controlled.
+
+The exact static evaluator design was owner approved; document-level historical statuses and unsupported optional profiles remain unchanged. No release, hosted CI or global runtime qualification follows merely from selected local build.
+
+
+## Revision 219 — owner-approved untrusted neutral SDL0 ingress
+
+**REQ-F25DCB46D9EB6FEBBF98-R219-01.** NamedArgument MUST be a host-owned immutable case-sensitive ASCII name (without dollar), declared Domain and borrowed exact Value; only selected SDL path exposes it. Query maps lexical first occurrence to contiguous one-based Q0 slots, preserves repeated name association, rejects missing/extra/duplicate/case mismatched binding and relies on existing FrozenParameters for grant ownership and domain validation after complete owner role authorization.
+
+**TEST-F25DCB46D9EB6FEBBF98-R219-01 (Pass; verifies REQ-F25DCB46D9EB6FEBBF98-R219-01, selected local scope only).** sdl_named_materialization_first_source_occurrence_and_exact_case passed: z,x,z occurrences map to 1,2,1 with x,z supplied order, original exact value borrow retained, Z refused. Actual host verified mismatched parameter type, missing, duplicate and extra binding refusal, and exact result.
+
+No broader design maturity, hosted CI, durable/remote execution or source publication follows from this scoped evidence.
+
+
+## Revision 221 — exact local SDL-K1 source candidate
+
+**REQ-F25DCB46D9EB6FEBBF98-R221-01.** Reuse original exact named argument shape in K1 under explicit separate feature: name without dollar, owner-held exact declared type and borrowed value. K1 validates one exact case-sensitive matched argument or none, nonnull Integer/Text/Bytes, same ledger, no additional argument or coercion.
+
+**TEST-F25DCB46D9EB6FEBBF98-R221-01 (NotRun for full acceptance; executed scoped evidence recorded separately).** Exact fixed local K1 source checks, independent original SDL0 regression and selected host point outcome tests are individually recorded in separate evidence. No hosted CI, broader grammar, runtime profile or unobserved point-failure claims.

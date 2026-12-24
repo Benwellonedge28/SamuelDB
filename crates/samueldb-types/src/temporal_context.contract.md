@@ -3,8 +3,8 @@ document_id: "SDB-DOC-B3812DDFFFA60B9DDF4E"
 title: "Rust contract: crates/samueldb-types/src/temporal_context.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 197
+revision: 6
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/temporal_context.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B3812DDFFFA60B9DDF4E-813FFB0E44","REQ-B3812DDFFFA60B9DDF4E-6D2BA34116","REQ-B3812DDFFFA60B9DDF4E-R148-01","REQ-B3812DDFFFA60B9DDF4E-R148-02","REQ-B3812DDFFFA60B9DDF4E-R193-01","REQ-B3812DDFFFA60B9DDF4E-R196-01","REQ-B3812DDFFFA60B9DDF4E-R197-01"]
-test_ids: ["TEST-B3812DDFFFA60B9DDF4E-A2E94225D0","TEST-B3812DDFFFA60B9DDF4E-E3C1872F0A","TEST-B3812DDFFFA60B9DDF4E-D7459C4D65","TEST-B3812DDFFFA60B9DDF4E-R148-01","TEST-B3812DDFFFA60B9DDF4E-R148-02","TEST-B3812DDFFFA60B9DDF4E-R193-01","TEST-B3812DDFFFA60B9DDF4E-R196-01","TEST-B3812DDFFFA60B9DDF4E-R197-01"]
+requirement_ids: ["REQ-B3812DDFFFA60B9DDF4E-813FFB0E44","REQ-B3812DDFFFA60B9DDF4E-6D2BA34116","REQ-B3812DDFFFA60B9DDF4E-R148-01","REQ-B3812DDFFFA60B9DDF4E-R148-02","REQ-B3812DDFFFA60B9DDF4E-R193-01","REQ-B3812DDFFFA60B9DDF4E-R196-01","REQ-B3812DDFFFA60B9DDF4E-R197-01","REQ-B3812DDFFFA60B9DDF4E-R235-01"]
+test_ids: ["TEST-B3812DDFFFA60B9DDF4E-A2E94225D0","TEST-B3812DDFFFA60B9DDF4E-E3C1872F0A","TEST-B3812DDFFFA60B9DDF4E-D7459C4D65","TEST-B3812DDFFFA60B9DDF4E-R148-01","TEST-B3812DDFFFA60B9DDF4E-R148-02","TEST-B3812DDFFFA60B9DDF4E-R193-01","TEST-B3812DDFFFA60B9DDF4E-R196-01","TEST-B3812DDFFFA60B9DDF4E-R197-01","TEST-B3812DDFFFA60B9DDF4E-R235-01"]
 referenced_requirement_ids: ["F68","P099"]
 prior_document_sha256: "0cf179096813d4d31a16c51dbe7f8b76cc27b3f85feee750d8d82b7597c2209a"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "439d6da8297a26c9c390c9f870ed154a32db265d7e37fb803542443ebe227d9c"
-paired_requirement_tests: [{"requirement":"REQ-B3812DDFFFA60B9DDF4E-R148-01","test":"TEST-B3812DDFFFA60B9DDF4E-R148-01","status":"NotRun"},{"requirement":"REQ-B3812DDFFFA60B9DDF4E-R148-02","test":"TEST-B3812DDFFFA60B9DDF4E-R148-02","status":"NotRun"},{"requirement":"REQ-B3812DDFFFA60B9DDF4E-R193-01","test":"TEST-B3812DDFFFA60B9DDF4E-R193-01","status":"NotRun"},{"requirement":"REQ-B3812DDFFFA60B9DDF4E-R196-01","test":"TEST-B3812DDFFFA60B9DDF4E-R196-01","status":"NotRun"},{"requirement":"REQ-B3812DDFFFA60B9DDF4E-R197-01","test":"TEST-B3812DDFFFA60B9DDF4E-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B3812DDFFFA60B9DDF4E-R148-01","test":"TEST-B3812DDFFFA60B9DDF4E-R148-01","status":"NotRun"},{"requirement":"REQ-B3812DDFFFA60B9DDF4E-R148-02","test":"TEST-B3812DDFFFA60B9DDF4E-R148-02","status":"NotRun"},{"requirement":"REQ-B3812DDFFFA60B9DDF4E-R193-01","test":"TEST-B3812DDFFFA60B9DDF4E-R193-01","status":"NotRun"},{"requirement":"REQ-B3812DDFFFA60B9DDF4E-R196-01","test":"TEST-B3812DDFFFA60B9DDF4E-R196-01","status":"NotRun"},{"requirement":"REQ-B3812DDFFFA60B9DDF4E-R197-01","test":"TEST-B3812DDFFFA60B9DDF4E-R197-01","status":"NotRun"},{"requirement":"REQ-B3812DDFFFA60B9DDF4E-R235-01","test":"TEST-B3812DDFFFA60B9DDF4E-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Approve exact calendar/zone rule identities, fold/gap selection policy, coordinate representation and temporal codec."}
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
 approved_design_scopes: ["TIME-RESOLVE1: D4 scoped; runtime NotRun"]
@@ -281,3 +281,10 @@ Controlling design references: [types.md](../../../docs/implementation/crates/ty
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R235 actual selected local owner integration
+
+Implement private exact synthetic rule-table resolution; validate expected source/zone/chronology/epoch/precision/edition, complete contiguous sorted observed rows and independent min/max offset bounds before candidate interpretation. Exact inclusive envelope must lie within verified half-open original coverage, otherwise IncompleteRules; no candidates only after coverage proof gives Gap. Compute L−offset per row, candidate iff in exact row interval; disjoint ordered UTC rows guarantee strict distinct candidate order. One candidate or explicit matching choice transfers original L, exact U/offset and original rule/edition plus retained complete candidates; multiple without choice returns Ambiguous candidates. No ambient timezone or public temporal format. Isolated TT01 verifies 4400/8000 ambiguity, selected 8000 offset0 and full witness, gap and missing coverage; no live provider activation.
+
+REQ-B3812DDFFFA60B9DDF4E-R235-01 / TEST-B3812DDFFFA60B9DDF4E-R235-01 — runtime observation remains separate from this contract.

@@ -3,10 +3,10 @@ document_id: "SDB-DOC-949424BBB8A094127BAA"
 title: "Rust contract: apps/samueldb-admin/src/workflow_runner.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "apps/samueldb-admin/src/workflow_runner.rs"
 contract_level: 4
 design_path: "apps/samueldb-admin/src/workflow_runner.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/cli.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-949424BBB8A094127BAA-813FFB0E44","REQ-949424BBB8A094127BAA-6D2BA34116","REQ-949424BBB8A094127BAA-R154-01","REQ-949424BBB8A094127BAA-R154-02","REQ-949424BBB8A094127BAA-R193-01","REQ-949424BBB8A094127BAA-R196-01","REQ-949424BBB8A094127BAA-R197-01"]
-test_ids: ["TEST-949424BBB8A094127BAA-A2E94225D0","TEST-949424BBB8A094127BAA-054E306228","TEST-949424BBB8A094127BAA-988B5DEC8E","TEST-949424BBB8A094127BAA-R154-01","TEST-949424BBB8A094127BAA-R154-02","TEST-949424BBB8A094127BAA-R193-01","TEST-949424BBB8A094127BAA-R196-01","TEST-949424BBB8A094127BAA-R197-01"]
+requirement_ids: ["REQ-949424BBB8A094127BAA-813FFB0E44","REQ-949424BBB8A094127BAA-6D2BA34116","REQ-949424BBB8A094127BAA-R154-01","REQ-949424BBB8A094127BAA-R154-02","REQ-949424BBB8A094127BAA-R193-01","REQ-949424BBB8A094127BAA-R196-01","REQ-949424BBB8A094127BAA-R197-01","REQ-949424BBB8A094127BAA-R235-01"]
+test_ids: ["TEST-949424BBB8A094127BAA-A2E94225D0","TEST-949424BBB8A094127BAA-054E306228","TEST-949424BBB8A094127BAA-988B5DEC8E","TEST-949424BBB8A094127BAA-R154-01","TEST-949424BBB8A094127BAA-R154-02","TEST-949424BBB8A094127BAA-R193-01","TEST-949424BBB8A094127BAA-R196-01","TEST-949424BBB8A094127BAA-R197-01","TEST-949424BBB8A094127BAA-R235-01"]
 referenced_requirement_ids: ["F67","P099"]
 prior_document_sha256: "07add9e5d2a13dc69625759a08ca27d3992aa16f63bbce5e2a9ab3b0ff0f3fe6"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f178264ee906a67fa38f1f6d4f6d1b2d01f739832bade68e34570151b68eef5f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-949424BBB8A094127BAA-813FFB0E44","REQ-949424BBB8A094127BAA-6D2BA34116"],"dependency":["TEST-949424BBB8A094127BAA-988B5DEC8E"],"verification":["TEST-949424BBB8A094127BAA-988B5DEC8E"]}}
-paired_requirement_tests: [{"requirement":"REQ-949424BBB8A094127BAA-R154-01","test":"TEST-949424BBB8A094127BAA-R154-01","status":"NotRun"},{"requirement":"REQ-949424BBB8A094127BAA-R154-02","test":"TEST-949424BBB8A094127BAA-R154-02","status":"NotRun"},{"requirement":"REQ-949424BBB8A094127BAA-R193-01","test":"TEST-949424BBB8A094127BAA-R193-01","status":"NotRun"},{"requirement":"REQ-949424BBB8A094127BAA-R196-01","test":"TEST-949424BBB8A094127BAA-R196-01","status":"NotRun"},{"requirement":"REQ-949424BBB8A094127BAA-R197-01","test":"TEST-949424BBB8A094127BAA-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-949424BBB8A094127BAA-R154-01","test":"TEST-949424BBB8A094127BAA-R154-01","status":"NotRun"},{"requirement":"REQ-949424BBB8A094127BAA-R154-02","test":"TEST-949424BBB8A094127BAA-R154-02","status":"NotRun"},{"requirement":"REQ-949424BBB8A094127BAA-R193-01","test":"TEST-949424BBB8A094127BAA-R193-01","status":"NotRun"},{"requirement":"REQ-949424BBB8A094127BAA-R196-01","test":"TEST-949424BBB8A094127BAA-R196-01","status":"NotRun"},{"requirement":"REQ-949424BBB8A094127BAA-R197-01","test":"TEST-949424BBB8A094127BAA-R197-01","status":"NotRun"},{"requirement":"REQ-949424BBB8A094127BAA-R235-01","test":"TEST-949424BBB8A094127BAA-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Durable job step encoding, workflow cursor publication protocol and owner fencing adapter remain undefined."}
 r196_review: {"disposition":"ADM0-WORKFLOW-PLAN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 approved_design_scopes: ["ADM0-WORKFLOW-PLAN: D4 scoped; runtime NotRun"]
@@ -282,3 +282,11 @@ Controlling design references: [cli.md](../../../docs/implementation/crates/cli.
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 235 — Exact inert original workflow next-step preview
+
+**REQ-949424BBB8A094127BAA-R235-01.** Validate nonzero IDs, exact expected step/cursor/lease and original operation before effect interpretation. NotSubmitted proposes dispatch only; Pending/Unknown resolve same original; committed checked next cursor proposal; Aborted known no advance; stale or overflow refuse. No durable state mutation or receipt.
+
+**TEST-949424BBB8A094127BAA-R235-01 (NotRun; verifies REQ-949424BBB8A094127BAA-R235-01).** Exact committed4→5, pending/unknown K9, stale lease, max cursor overflow refusal.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D37FBCC788F7CB96E063"
 title: "Rust contract: crates/samueldb-storage-native/src/file.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 162
+revision: 11
+package_revision: 229
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/file.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D37FBCC788F7CB96E063-813FFB0E44","REQ-D37FBCC788F7CB96E063-6D2BA34116","REQ-D37FBCC788F7CB96E063-R151-01","REQ-D37FBCC788F7CB96E063-R151-02","REQ-D37FBCC788F7CB96E063-R159-01","REQ-D37FBCC788F7CB96E063-R160-01","REQ-D37FBCC788F7CB96E063-R161-01","REQ-D37FBCC788F7CB96E063-R162-01"]
-test_ids: ["TEST-D37FBCC788F7CB96E063-A2E94225D0","TEST-D37FBCC788F7CB96E063-FEAEA5B23F","TEST-D37FBCC788F7CB96E063-3C46EDE415","TEST-D37FBCC788F7CB96E063-R151-01","TEST-D37FBCC788F7CB96E063-R151-02","TEST-D37FBCC788F7CB96E063-R159-01","TEST-D37FBCC788F7CB96E063-R160-01","TEST-D37FBCC788F7CB96E063-R161-01","TEST-D37FBCC788F7CB96E063-R162-01"]
+requirement_ids: ["REQ-D37FBCC788F7CB96E063-813FFB0E44","REQ-D37FBCC788F7CB96E063-6D2BA34116","REQ-D37FBCC788F7CB96E063-R151-01","REQ-D37FBCC788F7CB96E063-R151-02","REQ-D37FBCC788F7CB96E063-R159-01","REQ-D37FBCC788F7CB96E063-R160-01","REQ-D37FBCC788F7CB96E063-R161-01","REQ-D37FBCC788F7CB96E063-R162-01","REQ-D37FBCC788F7CB96E063-R224-01","REQ-D37FBCC788F7CB96E063-R226-01","REQ-D37FBCC788F7CB96E063-R227-01","REQ-D37FBCC788F7CB96E063-R228-01","REQ-D37FBCC788F7CB96E063-R229-01"]
+test_ids: ["TEST-D37FBCC788F7CB96E063-A2E94225D0","TEST-D37FBCC788F7CB96E063-FEAEA5B23F","TEST-D37FBCC788F7CB96E063-3C46EDE415","TEST-D37FBCC788F7CB96E063-R151-01","TEST-D37FBCC788F7CB96E063-R151-02","TEST-D37FBCC788F7CB96E063-R159-01","TEST-D37FBCC788F7CB96E063-R160-01","TEST-D37FBCC788F7CB96E063-R161-01","TEST-D37FBCC788F7CB96E063-R162-01","TEST-D37FBCC788F7CB96E063-R224-01","TEST-D37FBCC788F7CB96E063-R226-01","TEST-D37FBCC788F7CB96E063-R227-01","TEST-D37FBCC788F7CB96E063-R228-01","TEST-D37FBCC788F7CB96E063-R229-01"]
 referenced_requirement_ids: ["F09","F10","F22"]
 prior_document_sha256: "02635ae96209c98885ce2cf411d55e4c7d068b9b74ea7ef4c2394a017ef2ed36"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R162 B1-ID1/H1-ID1 read-only candidate reconciliation; scoped 
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "67718b20489649d4990525496e78a16e5651e67b1733a04a6227b6b6e41eed2b"
-paired_requirement_tests: [{"requirement":"REQ-D37FBCC788F7CB96E063-R151-01","test":"TEST-D37FBCC788F7CB96E063-R151-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R151-02","test":"TEST-D37FBCC788F7CB96E063-R151-02","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R159-01","test":"TEST-D37FBCC788F7CB96E063-R159-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R160-01","test":"TEST-D37FBCC788F7CB96E063-R160-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R161-01","test":"TEST-D37FBCC788F7CB96E063-R161-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R162-01","test":"TEST-D37FBCC788F7CB96E063-R162-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D37FBCC788F7CB96E063-R151-01","test":"TEST-D37FBCC788F7CB96E063-R151-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R151-02","test":"TEST-D37FBCC788F7CB96E063-R151-02","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R159-01","test":"TEST-D37FBCC788F7CB96E063-R159-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R160-01","test":"TEST-D37FBCC788F7CB96E063-R160-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R161-01","test":"TEST-D37FBCC788F7CB96E063-R161-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R162-01","test":"TEST-D37FBCC788F7CB96E063-R162-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R224-01","test":"TEST-D37FBCC788F7CB96E063-R224-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R226-01","test":"TEST-D37FBCC788F7CB96E063-R226-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R227-01","test":"TEST-D37FBCC788F7CB96E063-R227-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R228-01","test":"TEST-D37FBCC788F7CB96E063-R228-01","status":"NotRun"},{"requirement":"REQ-D37FBCC788F7CB96E063-R229-01","test":"TEST-D37FBCC788F7CB96E063-R229-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-native/src/file.rs
@@ -252,3 +252,78 @@ Controlling design references: [79-d1c-restore-and-promotion.md](../../../docs/i
 **TEST-D37FBCC788F7CB96E063-R162-01 (NotRun; verifies REQ-D37FBCC788F7CB96E063-R162-01).** Inject a member path alias of source file and cancel mid-copy; reject alias, remove only confirmed staging artifacts, and compare original source bytes unchanged.
 
 This amendment is limited to the proposed synthetic mode3 B1-ID1/H1-ID1 archive-id1 design. Rev158 G1-V, separate D1C-ID1 and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 224 — Exact plain native physical fixture implementation
+
+**REQ-D37FBCC788F7CB96E063-R224-01.** Mode3 Store.meta exact 68 bytes and CURRENT descriptor exact 100 bytes including immutable mask 7, mode3 and little-endian CRC. Actual fresh closed root and independent provider16/Core fingerprint mapping, one original active WAL header and one Core identity bind, content plus parent barrier. Clean genesis structural manifest physically published only under fresh unbound fixture, exact initial WAL header extent and owner-relative slot. No arbitrary existing root or logical Ready; non-genesis publication held pending independent required-member/outcome/history closure.
+
+**TEST-D37FBCC788F7CB96E063-R224-01 (verifies REQ-D37FBCC788F7CB96E063-R224-01).** Actual exclusive private fixture creates Store.meta, WAL, man-0 and CURRENT.A, validates original bytes, rejects wrong profiles/CRC, duplicate manifest publication and stale selection. Observed scoped local evidence is separately recorded. Production/host qualification, generic reopen/rotation and hosted CI remain NotRun.
+
+
+## Rev226 — exact physical retirement and reinspection
+
+**REQ-D37FBCC788F7CB96E063-R226-01.** Retirement consumes NativeObject from exact active NativeFence, irrevocably closes that native append cell before remaining fallible checks and prevents a second active object even after failure. Pending unresolved native append fences uncertainty. Verify complete physical F1 framing, actual header writer/object, exact complete bytes and original physical digest and same current platform root. The RetiredNativeWal is read-only, not semantic End or rotation authorization.
+
+**TEST-D37FBCC788F7CB96E063-R226-01 (NotRun in design; verifies REQ-D37FBCC788F7CB96E063-R226-01).** Actual closed private fixture consumes sole active handle, verifies exact header and digest, live recheck, denies successor in same retired cell, settles resources; no writable exception. Actual execution evidence is held separately.
+
+
+## Rev227 — original durable host identity and post-barrier reinspection
+
+**REQ-D37FBCC788F7CB96E063-R227-01.** NativeFence retains at most one exact private last-successful original barrier origin; invalidate before a new submission may occur. No positive proof from offset or sequence alone, pending/uncertain remains fenced, and native single active/retired cell stays unchanged.
+
+**TEST-D37FBCC788F7CB96E063-R227-01 (NotRun in design; verifies REQ-D37FBCC788F7CB96E063-R227-01).** Actual append then independently checked barrier with exact written-prefix verification, negative mismatched sequence and bytes, no submission before barrier; checked owner evidence not logical completion. Actual execution evidence is recorded separately.
+
+
+## Rev228 — actual genesis anchor and first physical reserve
+
+**REQ-D37FBCC788F7CB96E063-R228-01.** NativeFence retains private exact genesis anchor only after original actual clean-generation-zero immutable manifest publication and exact same-parent CURRENT.A replacement/barrier; retain exact file identity copies (no raw supplied flag), original bootstrap receipt. Reinspect exact actual Store.meta, selected slot and manifest bytes, active WAL header and same native owner, originally absent B remains absent. Failure after possible slot publication fences uncertainty, never implies clean retry. Retain anchor across same live fixture append cell, not mutable root truth or generic writable reopen.
+
+**TEST-D37FBCC788F7CB96E063-R228-01 (NotRun in design; verifies REQ-D37FBCC788F7CB96E063-R228-01).** Actual fixture denies unqualified bootstrap before publication, confirms exact physical genesis, independently corrupts same-length Store.meta, manifest and CURRENT and verifies refusal, rejects occupied B, separately verifies old scope and retirement. Actual execution evidence is separate.
+
+
+## Rev229 — exact original uncertainty fencing
+
+**REQ-D37FBCC788F7CB96E063-R229-01.** NativeFence retains exact last possible original submission coordinates independently of last successful barrier, clearing last-possible on known no-submission after checked disposal only. It records last possible before synchronous possible submission. Provider uncertainty disposal irrevocably fences same original closed fixture root, invalidates positive latest barrier authority and retains pending original information rather than treating unknown as absence. No retry or successor authority.
+
+**TEST-D37FBCC788F7CB96E063-R229-01 (NotRun in design; verifies REQ-D37FBCC788F7CB96E063-R229-01).** Actual selected Native fixture invokes uncertainty fence after real append and original file barrier, denies repeated active/read/another sequence and re-acquire; prior native genesis/retirement profiles unchanged. Actual execution evidence is separate.
+
+
+## Rev231 — exact live read-side confirmed prefix
+
+**REQ-D37FBCC788F7CB96E063-R231-01.** The retained private native fence stores an inert complete WAL-object digest from the exact original successful written-prefix comparison, only after actual original file barrier and current original reinspection. It MUST clear this digest before possible subsequent submission and uncertainty fencing; a repeat original comparison MUST NOT replace it with different bytes. This witness has no logical status, carries no new allocation, and MUST NOT survive root/fence retirement or actual namespace failure as positive evidence.
+
+**TEST-D37FBCC788F7CB96E063-R231-01 (NotRun in design; verifies REQ-D37FBCC788F7CB96E063-R231-01).** Actual retained-root readback after an original append compares original digest and exact extent; same-length replacement bytes cannot refresh the prior digest. Prior fixture uncertainty controls remain. Actual execution evidence is recorded separately.
+
+
+## Rev232 — original-confirmed physical retirement
+
+**REQ-D37FBCC788F7CB96E063-R232-01.** For the exact never-submitted original cell, only the 64-byte actual original header may be structurally retired. Once any native append sequence is used, retirement requires the retained original successful barrier coordinates, matching last possible original sequence, exact currently retained media/physical object/witness/extent and complete prior verified WAL-object digest, plus current original genesis anchor. A caller-supplied complete framing or recomputed digest after possible byte substitution is insufficient. Accepting the original handle irreversibly closes admission before remaining fallible validation. Clear active capability and positive digest on every consumed outcome. A failure fences the original physical root instead of producing false positive retirement; no semantic End or successor publication follows.
+
+**TEST-D37FBCC788F7CB96E063-R232-01 (NotRun in design; verifies REQ-D37FBCC788F7CB96E063-R232-01).** Actual closed native fixture retires exact original confirmed append; rejects substituted same-length physically valid frame (CRC recomputed), barrier without original full written-prefix check, external never-submitted extension and newly occupied original absent parity. Every failure consumes local append cell and prevents same-root reacquisition; original bytes and CURRENT remain unmodified by retirement. Actual execution evidence is separate.
+
+## Rev255 checked disposal of original physical append owner
+
+The sole original NativeFence retains its Platform Fence in private optional custody, accessible only via checked private borrows while owned. No ordinary method can take the Platform owner. The existing Native pending-Drop fence remains: any pending Native append poisons the still-retained Platform owner. The successful consuming path takes the Platform Fence only after original object consumption and checked retirement; no panic or unchecked extraction.
+
+The private staging drain MUST verify the actual original bootstrap/manifest/CURRENT and WAL anchor, consume the exact object through the existing retire_active_wal original barrier and exact confirmed prefix verification, independently recheck the retained retired WAL, dispose its read member and charged custody, then consume the exact Platform Fence through its checked read release. A refusal consumes original handles and holds the physical cell unresolved; no replacement, guessed terminal, replay, receipt or writer admission. The cleanup grant can be separate from the earlier append lineage; the original concrete object and actual established barrier/extent/digest remain mandatory. Caller composed Core/Transaction cleanup independently authorizes logical retirement; this component does not determine it.
+
+The NativeSourceDrained result is move-only inert local physical-disposition evidence with original media, pair, checked length, digest and optional local authority generation. It cannot mint any new handle, terminal meaning, Ready, permanent writer exclusion or durability promise.
+
+TEST: actual clean private staging genesis drain succeeds and contender cannot acquire its lock until disposal; wrong expected prefix and changed actual bytes both refuse and poison original local cell, no CURRENT change, exact Resource held zero after checked disposition. Compile-fail control refuses direct construction of the returned value. Actual nonempty append/terminal composition must be verified by the separate owner host.
+
+## Rev256 retained original physical coordinates for independent read-only verification
+
+In the existing explicitly selected process-verification profile, NativeSourceDrained MUST additionally retain private inert original Platform WalWitness, original checked StoreMeta and selected genesis CurrentDescriptor from the same consumed NativeFence. Capture witness before object consumption, retain original checked genesis descriptor only from that owner, and return these internal fields only after the already-required original object/member checked disposition and lock release. No new resource custody or opened handle is returned. The private fields permit comparison to an independently established read-only capture; they are not continuous physical retention, production freshness, global writer exclusion or reopen authority.
+
+## Rev259 approved exact private WAL continuation — physical owner design only
+
+**REQ-D37FBCC788F7CB96E063-R259-CONT-01.** The future selected fresh new-store private continuation MUST preserve exact original physical StoreID namespace/anchor, existing active WAL writer/object/header and original complete known prefix. Extend successful original retirement capture to retain inert exact old last acknowledged append + matching last-possible sequence, original dispatch/attempt coordinates, offset/end, physical witness, original separately verified same-file barrier and exact complete prefix digest before disabling the old cell. This augments prior NativeSourceDrained only after actual original checks; never reconstruct success from bytes or revive the old R231 live positive digest/fence. Original old owner remains irreversibly non-serving. Shared-read disposition and renewed exclusive capture must verify the full original prefix and roster independently. Unknown prior effect, incomplete provenance or unclosed batch/reservation prevents writable adoption.
+
+**REQ-D37FBCC788F7CB96E063-R259-CONT-02.** A distinct selected private append owner may consume only actual independently qualified exclusive original custody under fresh exact private runtime claim/instance/provider/fence and typed current authorization/plan. Platform alone independently reopens the captured exact existing original WAL as read/write under the SAME retained exclusive lock with verified current inode/namespace/parent and complete bytes, no create/truncate/O_APPEND. No NativeFence::fresh, fabricated GenesisAnchor/old operation receipts, ordinary ActiveWal/NativePort conversion, WAL header/file/WriterID replacement or CURRENT/manifest/Store.meta mutation. Same physical writer/object identity is not old runtime write authority; preserve current physical ordinal and separately anchor fresh checked runtime sequence to actual old last known sequence/extent. This is approved design only, no actual writable capability yet.
+
+**TEST-D37FBCC788F7CB96E063-R259-CONT-01 (NotRun).** Actual original append/barrier provenance, same original exclusive lock across adoption, contender blocked, wrong/changed/foreign/replaced root/WAL and stale prior owner refused, unchanged header and genesis inventory; actual known failure/no action or original unresolved custody, no ordinary writer. Maps to Doc79 CONT-01/03/04.
+
+## Rev260 exact original append provenance capture
+
+The original checked Native retirement now retains selected-process inert NativePriorAppendProvenance from the actual old last-successful and matching last-possible Origin before the retired cell clears live state, only with the original positively verified complete prefix digest and checked old sequence. Capture original media/physical WalWitness, extent, actual attempt/dispatch and physical sequence, exact digest and independently physically scanned last complete frame kind/ordinal. No provenance for never-submitted header-only cell. Successfully consumed old append/read/lock custody remains mandatory before returning original drain. No old identity gives new authorization. Native admission and subsequent physical evidence use this genuine opaque prior proof; no guessed sequence or barrier from valid-looking bytes. Doc79 CONT-01/03/04, actual linked nonempty evidence separately; ordinary writer semantics unchanged.

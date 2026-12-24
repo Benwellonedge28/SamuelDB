@@ -3,8 +3,8 @@ document_id: "SDB-DOC-95E0F979FD58CB70E671"
 title: "Build contract: examples/arbitrary_precision/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 195
+revision: 4
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "examples/arbitrary_precision/Cargo.toml"
@@ -175,3 +175,8 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **Remaining gate:** Public rounded/complex/interval types and wire encodings remain outside exact example; private Rev194 numeric cells do not expose public examples.
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 235 — Local workspace integration
+
+The exact EXAMPLE-ARBITRARY_PRECISION-G1V example package is now an explicit nondefault workspace candidate. Existing binary arbitrary_precision only, requires explicit g1-v, inherits workspace edition/toolchain/lints, exact Numeric/Resource/Error optional direct owners. No automatic discovery or host/provider. Actual selected evidence in separate register. Production release and hosted CI remain separately held.

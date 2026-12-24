@@ -3,8 +3,8 @@ document_id: "SDB-DOC-CE03E74C2BBDFAD2BA00"
 title: "Build contract: crates/samueldb-query/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 14
-package_revision: 197
+revision: 25
+package_revision: 250
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/Cargo.toml"
@@ -15,20 +15,21 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: ["catalog","types","numeric","model","transaction","index-api","security","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review; optional language-api edge only in R023 profile"
-requirement_ids: ["REQ-CE03E74C2BBDFAD2BA00-074848E0F6","REQ-CE03E74C2BBDFAD2BA00-2649C12C29","REQ-CE03E74C2BBDFAD2BA00-39988937F7","REQ-CE03E74C2BBDFAD2BA00-BBFC16FDE3","REQ-CE03E74C2BBDFAD2BA00-8BDBFFB283","REQ-CE03E74C2BBDFAD2BA00-5831A23246","REQ-CE03E74C2BBDFAD2BA00-FA19F47C71","REQ-CE03E74C2BBDFAD2BA00-R152-01","REQ-CE03E74C2BBDFAD2BA00-R152-02","REQ-CE03E74C2BBDFAD2BA00-R164-01","REQ-CE03E74C2BBDFAD2BA00-R166-01","REQ-CE03E74C2BBDFAD2BA00-R168-01","REQ-CE03E74C2BBDFAD2BA00-R169-01","REQ-CE03E74C2BBDFAD2BA00-R170-01","REQ-CE03E74C2BBDFAD2BA00-R171-01","REQ-CE03E74C2BBDFAD2BA00-R172-01","REQ-CE03E74C2BBDFAD2BA00-R189-01","REQ-CE03E74C2BBDFAD2BA00-R192-01","REQ-CE03E74C2BBDFAD2BA00-R194-01","REQ-CE03E74C2BBDFAD2BA00-R196-01","REQ-CE03E74C2BBDFAD2BA00-R196-02","REQ-CE03E74C2BBDFAD2BA00-R197-01"]
-test_ids: ["TEST-CE03E74C2BBDFAD2BA00-9A8163E88B","TEST-CE03E74C2BBDFAD2BA00-R152-01","TEST-CE03E74C2BBDFAD2BA00-R152-02","TEST-CE03E74C2BBDFAD2BA00-R164-01","TEST-CE03E74C2BBDFAD2BA00-R166-01","TEST-CE03E74C2BBDFAD2BA00-R168-01","TEST-CE03E74C2BBDFAD2BA00-R169-01","TEST-CE03E74C2BBDFAD2BA00-R170-01","TEST-CE03E74C2BBDFAD2BA00-R171-01","TEST-CE03E74C2BBDFAD2BA00-R172-01","TEST-CE03E74C2BBDFAD2BA00-R189-01","TEST-CE03E74C2BBDFAD2BA00-R192-01","TEST-CE03E74C2BBDFAD2BA00-R194-01","TEST-CE03E74C2BBDFAD2BA00-R196-01","TEST-CE03E74C2BBDFAD2BA00-R196-02","TEST-CE03E74C2BBDFAD2BA00-R197-01"]
+requirement_ids: ["REQ-CE03E74C2BBDFAD2BA00-074848E0F6","REQ-CE03E74C2BBDFAD2BA00-2649C12C29","REQ-CE03E74C2BBDFAD2BA00-39988937F7","REQ-CE03E74C2BBDFAD2BA00-BBFC16FDE3","REQ-CE03E74C2BBDFAD2BA00-8BDBFFB283","REQ-CE03E74C2BBDFAD2BA00-5831A23246","REQ-CE03E74C2BBDFAD2BA00-FA19F47C71","REQ-CE03E74C2BBDFAD2BA00-R152-01","REQ-CE03E74C2BBDFAD2BA00-R152-02","REQ-CE03E74C2BBDFAD2BA00-R164-01","REQ-CE03E74C2BBDFAD2BA00-R166-01","REQ-CE03E74C2BBDFAD2BA00-R168-01","REQ-CE03E74C2BBDFAD2BA00-R169-01","REQ-CE03E74C2BBDFAD2BA00-R170-01","REQ-CE03E74C2BBDFAD2BA00-R171-01","REQ-CE03E74C2BBDFAD2BA00-R172-01","REQ-CE03E74C2BBDFAD2BA00-R189-01","REQ-CE03E74C2BBDFAD2BA00-R192-01","REQ-CE03E74C2BBDFAD2BA00-R194-01","REQ-CE03E74C2BBDFAD2BA00-R196-01","REQ-CE03E74C2BBDFAD2BA00-R196-02","REQ-CE03E74C2BBDFAD2BA00-R197-01","REQ-CE03E74C2BBDFAD2BA00-R216-01","REQ-CE03E74C2BBDFAD2BA00-R218-01","REQ-CE03E74C2BBDFAD2BA00-R219-01","REQ-CE03E74C2BBDFAD2BA00-R219-AGG-01","REQ-CE03E74C2BBDFAD2BA00-R220-01","REQ-CE03E74C2BBDFAD2BA00-R220-02","REQ-CE03E74C2BBDFAD2BA00-R221-JOIN-01","REQ-CE03E74C2BBDFAD2BA00-R221-01","REQ-CE03E74C2BBDFAD2BA00-R240-01","REQ-CE03E74C2BBDFAD2BA00-R241-01","REQ-CE03E74C2BBDFAD2BA00-R247-01","REQ-CE03E74C2BBDFAD2BA00-R249-01","REQ-CE03E74C2BBDFAD2BA00-R250-01"]
+test_ids: ["TEST-CE03E74C2BBDFAD2BA00-9A8163E88B","TEST-CE03E74C2BBDFAD2BA00-R152-01","TEST-CE03E74C2BBDFAD2BA00-R152-02","TEST-CE03E74C2BBDFAD2BA00-R164-01","TEST-CE03E74C2BBDFAD2BA00-R166-01","TEST-CE03E74C2BBDFAD2BA00-R168-01","TEST-CE03E74C2BBDFAD2BA00-R169-01","TEST-CE03E74C2BBDFAD2BA00-R170-01","TEST-CE03E74C2BBDFAD2BA00-R171-01","TEST-CE03E74C2BBDFAD2BA00-R172-01","TEST-CE03E74C2BBDFAD2BA00-R189-01","TEST-CE03E74C2BBDFAD2BA00-R192-01","TEST-CE03E74C2BBDFAD2BA00-R194-01","TEST-CE03E74C2BBDFAD2BA00-R196-01","TEST-CE03E74C2BBDFAD2BA00-R196-02","TEST-CE03E74C2BBDFAD2BA00-R197-01","TEST-CE03E74C2BBDFAD2BA00-R216-01","TEST-CE03E74C2BBDFAD2BA00-R218-01","TEST-CE03E74C2BBDFAD2BA00-R219-01","TEST-CE03E74C2BBDFAD2BA00-R219-AGG-01","TEST-CE03E74C2BBDFAD2BA00-R220-01","TEST-CE03E74C2BBDFAD2BA00-R220-02","TEST-CE03E74C2BBDFAD2BA00-R221-JOIN-01","TEST-CE03E74C2BBDFAD2BA00-R221-01","TEST-CE03E74C2BBDFAD2BA00-R240-01","TEST-CE03E74C2BBDFAD2BA00-R241-01","TEST-CE03E74C2BBDFAD2BA00-R247-01","TEST-CE03E74C2BBDFAD2BA00-R249-01","TEST-CE03E74C2BBDFAD2BA00-R250-01"]
 referenced_requirement_ids: []
-prior_document_sha256: "7731edab4ff0828487353b91d5081f3720a2db46b82d7c28e1b7852bad417f20"
+prior_document_sha256: "c6603d04dcacc7e6382425bd41575ada13258f37747d24162a06393eac24ede3"
 source_revision: "Rev145"
 coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "e3c4585181a7dc201efa575602d6526cb58fb7d9bf8f1476af60912a2400a4fc"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-CE03E74C2BBDFAD2BA00-074848E0F6","REQ-CE03E74C2BBDFAD2BA00-2649C12C29"],"requirements":["REQ-CE03E74C2BBDFAD2BA00-39988937F7","REQ-CE03E74C2BBDFAD2BA00-BBFC16FDE3"],"dependency":["REQ-CE03E74C2BBDFAD2BA00-074848E0F6","REQ-CE03E74C2BBDFAD2BA00-2649C12C29"],"failure":["REQ-CE03E74C2BBDFAD2BA00-5831A23246","REQ-CE03E74C2BBDFAD2BA00-FA19F47C71"],"verification":["TEST-CE03E74C2BBDFAD2BA00-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R152-01","test":"TEST-CE03E74C2BBDFAD2BA00-R152-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R152-02","test":"TEST-CE03E74C2BBDFAD2BA00-R152-02","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R164-01","test":"TEST-CE03E74C2BBDFAD2BA00-R164-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R166-01","test":"TEST-CE03E74C2BBDFAD2BA00-R166-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R168-01","test":"TEST-CE03E74C2BBDFAD2BA00-R168-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R169-01","test":"TEST-CE03E74C2BBDFAD2BA00-R169-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R170-01","test":"TEST-CE03E74C2BBDFAD2BA00-R170-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R171-01","test":"TEST-CE03E74C2BBDFAD2BA00-R171-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R172-01","test":"TEST-CE03E74C2BBDFAD2BA00-R172-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R189-01","test":"TEST-CE03E74C2BBDFAD2BA00-R189-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R192-01","test":"TEST-CE03E74C2BBDFAD2BA00-R192-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R194-01","test":"TEST-CE03E74C2BBDFAD2BA00-R194-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R196-01","test":"TEST-CE03E74C2BBDFAD2BA00-R196-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R196-02","test":"TEST-CE03E74C2BBDFAD2BA00-R196-02","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R197-01","test":"TEST-CE03E74C2BBDFAD2BA00-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R152-01","test":"TEST-CE03E74C2BBDFAD2BA00-R152-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R152-02","test":"TEST-CE03E74C2BBDFAD2BA00-R152-02","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R164-01","test":"TEST-CE03E74C2BBDFAD2BA00-R164-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R166-01","test":"TEST-CE03E74C2BBDFAD2BA00-R166-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R168-01","test":"TEST-CE03E74C2BBDFAD2BA00-R168-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R169-01","test":"TEST-CE03E74C2BBDFAD2BA00-R169-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R170-01","test":"TEST-CE03E74C2BBDFAD2BA00-R170-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R171-01","test":"TEST-CE03E74C2BBDFAD2BA00-R171-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R172-01","test":"TEST-CE03E74C2BBDFAD2BA00-R172-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R189-01","test":"TEST-CE03E74C2BBDFAD2BA00-R189-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R192-01","test":"TEST-CE03E74C2BBDFAD2BA00-R192-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R194-01","test":"TEST-CE03E74C2BBDFAD2BA00-R194-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R196-01","test":"TEST-CE03E74C2BBDFAD2BA00-R196-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R196-02","test":"TEST-CE03E74C2BBDFAD2BA00-R196-02","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R197-01","test":"TEST-CE03E74C2BBDFAD2BA00-R197-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R216-01","test":"TEST-CE03E74C2BBDFAD2BA00-R216-01","status":"Pass"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R219-01","test":"TEST-CE03E74C2BBDFAD2BA00-R219-01","status":"Pass"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R219-AGG-01","test":"TEST-CE03E74C2BBDFAD2BA00-R219-AGG-01","status":"Pass"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R220-01","test":"TEST-CE03E74C2BBDFAD2BA00-R220-01","status":"Pass"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R220-02","test":"TEST-CE03E74C2BBDFAD2BA00-R220-02","status":"Pass"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R221-JOIN-01","test":"TEST-CE03E74C2BBDFAD2BA00-R221-JOIN-01","status":"Pass"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R221-01","test":"TEST-CE03E74C2BBDFAD2BA00-R221-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R240-01","test":"TEST-CE03E74C2BBDFAD2BA00-R240-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R241-01","test":"TEST-CE03E74C2BBDFAD2BA00-R241-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R247-01","test":"TEST-CE03E74C2BBDFAD2BA00-R247-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R249-01","test":"TEST-CE03E74C2BBDFAD2BA00-R249-01","status":"NotRun"},{"requirement":"REQ-CE03E74C2BBDFAD2BA00-R250-01","test":"TEST-CE03E74C2BBDFAD2BA00-R250-01","status":"NotRun"}]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 r196_review: {"disposition":"Joint private fixture inclusion proposal","remaining_gate":"Actual selected source and unit evidence NotRun."}
 r197_review: {"disposition":"Positive exact narrowly scoped private design candidate, not live authority or build evidence","remaining_gate":"Owner approval of exact QUERY-DIST1-fragment-merge-fixture private positive typed fixture role; Actual participant cut authority, transport/fanout, verified real fragment coverage and synchronized policy/result publication remain separately held; DIST-CUT0 fixture cannot certify them. Actual source/build/runtime NotRun. Owner approval of exact QUERY-FED1-observation-fixture private positive typed fixture role; Actual trusted connector, egress/identity/policy, remote capability/predicate coverage proof, transport/page digest authentication and global/live result release remain held; never claim connector bytes alone prove coverage. Actual source/build/runtime NotRun. Owner approval of exact QUERY-T1-base-fixture private positive typed fixture role; Actual sealed typed HistorySource, independently verified B1/H1 source/cut/catalog/lease and real current-policy release remain held; physical archive verification must not be mistaken for typed historical execution. Actual source/build/runtime NotRun. Owner approval of exact QUERY-SPILL0-volatile-run-fixture private positive typed fixture role; Real protected/persistent spill medium, encrypted physical framing, path authority, actual cleanup/recovery qualification remain held; volatile fixture scratch is independent opt-in and is never substituted under a denied persistent request. Actual source/build/runtime NotRun."}
+r216_evidence: {"scope":"explicit local q0-reference selected source","status":"Pass","broader_maturity":"unchanged"}
 ---
 
 # Ownership
@@ -426,3 +427,130 @@ Controlling design references: [query.md](../../docs/implementation/crates/query
 **Remaining gate:** Owner approval of exact QUERY-DIST1-fragment-merge-fixture private positive typed fixture role; Actual participant cut authority, transport/fanout, verified real fragment coverage and synchronized policy/result publication remain separately held; DIST-CUT0 fixture cannot certify them. Actual source/build/runtime NotRun. Owner approval of exact QUERY-FED1-observation-fixture private positive typed fixture role; Actual trusted connector, egress/identity/policy, remote capability/predicate coverage proof, transport/page digest authentication and global/live result release remain held; never claim connector bytes alone prove coverage. Actual source/build/runtime NotRun. Owner approval of exact QUERY-T1-base-fixture private positive typed fixture role; Actual sealed typed HistorySource, independently verified B1/H1 source/cut/catalog/lease and real current-policy release remain held; physical archive verification must not be mistaken for typed historical execution. Actual source/build/runtime NotRun. Owner approval of exact QUERY-SPILL0-volatile-run-fixture private positive typed fixture role; Real protected/persistent spill medium, encrypted physical framing, path authority, actual cleanup/recovery qualification remain held; volatile fixture scratch is independent opt-in and is never substituted under a denied persistent request. Actual source/build/runtime NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R216 — Owner-approved immutable local Q0 static binding
+
+**REQ-CE03E74C2BBDFAD2BA00-R216-01.** The default-off native library selects exactly q0-reference and eight normal internal dependency edges: Catalog, Types, Numeric, Model, Transaction (q0-read-extension), Security, Resource and Error. No external/build/dev dependency or direct Core/Platform/Storage/SQL/SDL edge.
+
+**TEST-CE03E74C2BBDFAD2BA00-R216-01 (Pass; verifies REQ-CE03E74C2BBDFAD2BA00-R216-01).** Actual locked offline Cargo test -p samueldb-query --no-default-features --features q0-reference compiled the exact reviewed dependency graph and executed eleven Query unit cases. No hosted CI, release or optional graph qualification.
+
+The exact static evaluator design was owner approved; document-level historical statuses and unsupported optional profiles remain unchanged. No release, hosted CI or global runtime qualification follows merely from selected local build.
+
+
+## Revision 218 — Explicit SQL0 selection
+
+**REQ-CE03E74C2BBDFAD2BA00-R218-01.** The existing SQL0-Q0 selector defaults off and implies q0-reference. No additional dependency, package, target or lock entry; existing Q0-only activation remains independent.
+
+**TEST-CE03E74C2BBDFAD2BA00-R218-01 (scoped evidence; verifies REQ-CE03E74C2BBDFAD2BA00-R218-01).** Local locked offline metadata verified the same 19 workspace members, 16 defaults, 86 normal and two dev edges; four mutated graph controls refused. Exact compiler source inventory and tests are recorded separately.
+
+
+## Revision 219 — owner-approved untrusted neutral SDL0 ingress
+
+**REQ-CE03E74C2BBDFAD2BA00-R219-01.** The default-off sdl0-q0 selector MUST add exactly one optional neutral-sdl0-q0 Language API normal edge to the existing q0-reference graph. Query SDL-only retains exactly the existing fifteen Q0 source roles; no SQL language namespace, direct SDL dependency, extra provider or default activation. Mixed language ingress refuses.
+
+**TEST-CE03E74C2BBDFAD2BA00-R219-01 (Pass; verifies REQ-CE03E74C2BBDFAD2BA00-R219-01, selected local scope only).** Local selected SDL and independent SQL-only Query tests and all-target Clippy passed. Exact graph activation and final host evidence are assessed separately in the workspace and host contracts.
+
+No broader design maturity, hosted CI, durable/remote execution or source publication follows from this scoped evidence.
+
+
+## Revision 219 — typed AGG0 approved owner interface
+
+**REQ-CE03E74C2BBDFAD2BA00-R219-AGG-01.** The explicit default-off agg0-global selector forwards q0-reference only. It adds exactly execution/aggregation.rs to the selected Query module paths, no normal/development/build dependency or additional selector, and cannot activate SQL0, SDL0, grouping or parallel evaluation. Existing q0-reference and sql0-q0 selectors remain unchanged.
+
+**TEST-CE03E74C2BBDFAD2BA00-R219-AGG-01 (Pass; verifies REQ-CE03E74C2BBDFAD2BA00-R219-AGG-01; local scope).** Capture selected cargo metadata, compare normal/build/development edges and source path sets across off/Q0/SQL0/AGG0, and execute the real aggregate host.
+
+Pass: independent selected cargo metadata shows exactly eight normal Query edges (Catalog, Error, Model, Numeric, Resource, Security, Transaction, Types), no dev/build edges and feature set [agg0-global, q0-reference]. Actual rustc unit dep-info: ordinary Q0 15 paths, AGG0 16, only execution/aggregation.rs added. Ordinary SQL0 retains the 8 edges; no-feature Query check passed. Aggregate host/full CI remains independently qualified.
+
+This is the narrow approved typed local global aggregate cell. Broader GROUP0, parallel, spill, SQL/SDL aggregate, durable and hosted evidence remain separate.
+
+
+## Revision 220 — exact GROUP0 narrow typed owner handoff
+
+**REQ-CE03E74C2BBDFAD2BA00-R220-01.** The explicit default-off agg0-grouped feature forwards q0-reference only. It selects the existing execution/aggregation.rs role with no agg0-global, SQL0, SDL0, optimizer, parallel or spill path/edge. The existing ordinary, global, SQL0 and SDL0 feature sets remain independently available.
+
+**TEST-CE03E74C2BBDFAD2BA00-R220-01 (Pass; verifies REQ-CE03E74C2BBDFAD2BA00-R220-01; scoped).** Actual rustc Query dep-info: ordinary Q0 15 paths; GROUP0 16, exactly aggregation.rs; AGG0 remains 16. Independent selected cargo metadata shows exactly eight unchanged normal Query edges, no dev/build, only agg0-grouped and q0-reference. SDL0 still has its separate ninth language-api edge. No-feature Query check passed. Host graph and broader runtime evidence remain separate.
+
+Broader grouped SQL/SDL, window, sorting, spill, remote/durable, parallel and hosted CI/release remain separately gated.
+
+
+## Revision 220 — selected Q0-ORDER1 fixed measured permutation implementation
+
+**REQ-CE03E74C2BBDFAD2BA00-R220-02.** The default-off q0-order1 selector MUST select q0-reference plus exactly the existing execution/sort.rs source role and no new dependency edge. Ordinary typed, SQL0, SDL0 and AGG0 selectors remain independent; mixed optional selectors refuse ordered ingress. No optimizer, spill, external comparator or public order-by text.
+
+**TEST-CE03E74C2BBDFAD2BA00-R220-02 (Pass; verifies REQ-CE03E74C2BBDFAD2BA00-R220-02, selected Query scope only).** Selected q0-order1 Query compile and all-target Clippy passed. Exact full native graph and host are separately verified.
+
+No wider ordering capability, durable/remote provider, hosted CI or repository publication follows from this evidence. Prior broad historical maturity/runtime status unchanged.
+
+
+## Revision 221 — exact local SQL-J1 owner integration
+
+**REQ-CE03E74C2BBDFAD2BA00-R221-JOIN-01.** The separate default-off sqlj1-local forwards q0-reference plus existing Transaction join-read-extension on that same edge. Compile the same six SQL syntax/binding positions behind the shared profile gate and the one existing execution/join.rs role. Do not imply sql0-q0 or sdl0-q0, or aggregate/order/optimizer provider paths, default activation, package or new graph edge.
+
+**TEST-CE03E74C2BBDFAD2BA00-R221-JOIN-01 (Pass; verifies REQ-CE03E74C2BBDFAD2BA00-R221-JOIN-01; local scope).** Selected cargo metadata exact two Query feature names q0-reference/sqlj1-local, eight existing Q0 normal edges and no build/development edge; actual rustc dep-info 15 base→22 selected Query source files, precisely the six SQL roles and join.rs. Local Q0, SQL0, SDL0, AGG0, GROUP0 and ORDER1 regression tests passed separately; no-feature Query check passed. Native host/CI evidence remains separate.
+
+Broader SQL-J1 ORDER/LIMIT, cross model, remote/durable, optimizer, partial outputs and hosted publication/CI remain separately gated.
+
+
+## Revision 221 — exact local SDL-K1 source candidate
+
+**REQ-CE03E74C2BBDFAD2BA00-R221-01.** Separate default-off sdl-k1-local selects existing q0-reference common roles, prior local optional language-api edge with neutral-sdl-k1-local, and existing Transaction normal edge's k1-read-extension. Exact fifteen Query roles; no Query-to-SDL, Core, provider or new package/dependency. SQL/SDL0/aggregate/order remain independently selected.
+
+**TEST-CE03E74C2BBDFAD2BA00-R221-01 (NotRun for full acceptance; executed scoped evidence recorded separately).** Exact fixed local K1 source checks, independent original SDL0 regression and selected host point outcome tests are individually recorded in separate evidence. No hosted CI, broader grammar, runtime profile or unobserved point-failure claims.
+
+
+## Rev236 — selected default-off Query fixture profiles
+
+**REQ-CE03E74C2BBDFAD2BA00-R236-01.** Select OPT1, REPRO1, DIST1, FED1, T1 BASE, SPILL0, REACH1, TENSOR1, MEDIA1 byte and STREAM1 transition as separate default-off named fixture cells. Keep exact earlier shared Q0 positions and original direct dependencies only; exact existing selected Model graph for REACH1/TENSOR1/MEDIA1. No neutral language, new dependency or live provider edge. Combined fixture/other executable feature admission refuses.
+
+**TEST-CE03E74C2BBDFAD2BA00-R236-01 (NotRun in design; verifies REQ-CE03E74C2BBDFAD2BA00-R236-01).** Compare effective individual graph and native exact fixture tests, strict lint and union refusal; actual execution evidence separate.
+
+
+## Revision 237 — Remaining selected fixture profiles
+
+Eight default-off scopes select exactly the previously registered Query leaves and existing Model/neutral syntax owner edges. No new direct dependency declaration, normal host/testkit, or provider. The media_search test child remains cfg(test)-only. Existing Q0 route refuses fixture selection.
+
+**REQ-CE03E74C2BBDFAD2BA00-R237-01.** Select one exact fixture scope, refuse scope union and preserve original dependency graph.
+
+**TEST-CE03E74C2BBDFAD2BA00-R237-01 (NotRun in contract).** Independently compile selected and default graphs, run strict lint and selected fixture acceptance; actual logs recorded separately.
+
+
+## Revision 240 — Narrow historical point design boundary
+
+**REQ-CE03E74C2BBDFAD2BA00-R240-01.** Design-only proposed independent default-off history-commit-point1 selects mode3 only. Direct normal Query edges proposed Core and StorageApi (new review required), Security/Types/Resource/Error existing D1C selected cells; no Numeric direct; no q0-reference, Model/Transaction/Catalog/language-api for immutable-ID point, no Backup/Recovery/WAL/Encoding/Native. Exact target/source and feature/graph review pending, no dev/build/external edge, current manifest untouched.
+
+**TEST-CE03E74C2BBDFAD2BA00-R240-01 (NotRun; verifies REQ-CE03E74C2BBDFAD2BA00-R240-01).** After approval exact graph unit/source proof, refusal against q0-reference/T1 BASE and old profile unions; existing G1V/BASE and D1C build regressions.
+
+Controlling proposal: [Temporal master](../samueldb-temporal/SAMUELDB-TEMPORAL.md). No actual source/feature/API approval, no runtime qualification or D4; earlier contracts preserved.
+
+
+## Revision 241 — Private historical typed point projection candidate
+
+**REQ-CE03E74C2BBDFAD2BA00-R241-01.** Approved isolated default-off history-point-projection-fixture attaches exact existing historical.rs test-only role to existing Query crate. Normal edges StorageApi/history-point-fixture, Types/Resource/Error d1c-id1, all existing packages, no dev/build/external. Only new Query direct StorageApi edge, no Core direct edge as unused. Do not select with G1-V/q0-reference/BASE. No ordinary query/public release or provider authority. Actual local evidence independent.
+
+**TEST-CE03E74C2BBDFAD2BA00-R241-01 (NotRun; verifies REQ-CE03E74C2BBDFAD2BA00-R241-01).** Exact selected native isolated graph, independent typed value oracles, refusal and measured original lineage/candidate settlement. Local actual evidence separately registered; ordinary G1V BASE and default-off regressions. No historical execution/publication/production qualification.
+
+### Rev241 owner decision and restored local candidate
+
+On 23 December 2026 the owner approved isolated historical query candidate and internal edges. Only the necessary optional Query-to-StorageAPI internal edge is introduced; no direct Core dependency or external package. The lock has exactly a single existing StorageAPI name added to Query. No production authorization, public result release, writable recovery, deployment, hosted CI or encryption activated. Earlier proposed-edge statements remain historical and are superseded only for the test-private local projection scope. Restored from the exact Rev240 baseline after interrupted working-disk reset, independently reverified before handoff.
+
+
+## Revision 247 — Default-off exact historical point comparison fixture
+
+**REQ-CE03E74C2BBDFAD2BA00-R247-01.** `history-point-comparison-fixture` extends `history-point-projection-fixture` and Types `history-comparison-fixture` on existing dependency edge only. No direct Query Core, Backup, Recovery, WAL, Native, language or external dependency and no default/profile union. Private test kernel only; separately composed scratch owner host does not register an ordinary Query target.
+
+**TEST-CE03E74C2BBDFAD2BA00-R247-01 (NotRun in design; verifies REQ-CE03E74C2BBDFAD2BA00-R247-01).** Selected Query prior point tests and strict all-target Clippy, ordinary D1C Types regression; actual linked dual point comparison separately verified. No production runtime or source eligibility.
+
+
+## Revision 249 — Selected local comparison output fixture
+
+**REQ-CE03E74C2BBDFAD2BA00-R249-01.** `history-point-comparison-output-fixture` extends existing point comparison fixture and forwards existing optional Query-to-Security dependency `historical-point-policy-fixture`. No new direct dependency, lock or default feature; D1C and G1-V mixed selection remains prohibited. Only private selected verification source, no runtime publication.
+
+**TEST-CE03E74C2BBDFAD2BA00-R249-01 (NotRun in design; verifies REQ-CE03E74C2BBDFAD2BA00-R249-01).** Selected workspace private Query unit tests, compile-negative public output import, strict all-target Clippy; actual linked dual retained Native owner host independently checked. Default/ordinary profile unchanged.
+
+
+## R250 Existing-edge independent selected single live-point output
+
+**REQ-CE03E74C2BBDFAD2BA00-R250-01.** The default-off `history-point-live-output-fixture` selects the existing `history-point-projection-fixture` and forwards only the existing optional Security owner `historical-point-policy-fixture`. No ordinary Query API, new dependency, root lock change, public historical result or production provider activation. Existing comparison output and ordinary Q0 selectors remain separate; the existing historical point versus Q0 refusal applies transitively.
+
+**TEST-CE03E74C2BBDFAD2BA00-R250-01 (NotRun; verifies REQ-CE03E74C2BBDFAD2BA00-R250-01).** Select alone, test exact private native single point and compile-fail public import; default and ordinary Query profiles remain unchanged. Actual selected source and host evidence tracked separately.

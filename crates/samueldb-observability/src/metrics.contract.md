@@ -310,3 +310,10 @@ Controlling design references: [observability.md](../../../docs/implementation/c
 **Remaining gate:** Owner approval of exact isolated REC-SLO-F1 local reducer and verification source. Real P010 accelerator/device parity, P019 signed/authenticated time-to-cut restore, actual P020 observer-clock/availability/SLO deployment qualification remain independent; Rust NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev233 — isolated registered synthetic source roles
+
+**REQ-1D1BD59F1989C9BD0350-R233-01.** OBS0 count preflights checked triangular work before inspecting complete immutable slice, suppresses ineligible events then exact generation and preceding Signal/id dedup. REC-SLO-F1 exact scope/edition and ordered independent expected ack and membership rosters, duplicate identical records no-op, conflict or unknown/missing means Unmeasurable. Earliest proved absent ack gives checked RPO; no real archive or observer authority. Source selected only in independent scratch graph; ordinary workspace activation is held.
+
+**TEST-1D1BD59F1989C9BD0350-R233-01 (NotRun in design; verifies REQ-1D1BD59F1989C9BD0350-R233-01).** Exercise matching selected local fixture and negative feature/custody controls; retain actual separate execution evidence. No hosted or production qualification.

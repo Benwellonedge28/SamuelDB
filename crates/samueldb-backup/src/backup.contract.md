@@ -267,3 +267,23 @@ Controlling design references: [170-p1r1-authority-backup-and-restore.md](../../
 **TEST-23FE265EA3EED52C6DF5-R163-01 (NotRun; verifies REQ-23FE265EA3EED52C6DF5-R163-01).** Candidate with complete visible rows and correct member totals lacks required allocation-history evidence: refuse publication, do not infer it from live IDs.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 238 — Detached B1/H1 exact reference fixture
+
+Actual private fixture serializer assembles byte-complete B1 header and ordered original exact member bytes with registered forwarded member/bundle digests, checks resulting full parse and independent snapshot expectation before handing back charged private bytes. No destination, actual capture lease, publication, overwrite, file barrier, receipt or authority. Wrong recomputed empty-state digest refuses even with self-consistent pack hashes; no live backup claim.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.
+
+
+## Revision 239 — Exact retained-source archive observation
+
+Rev239 assemble_reopened_b1 uses only retained original bytes through existing read-only StorageApi source seam and independent expected media/cut, verifies complete assembled archive and rechecks same source before exposure. Refuses missing original bootstrap/current, wrong expected state, stale actual physical view or nonempty unqualified typed state. Local separately composed actual native fixture produced exact independent 2009-byte Doc80 bundle H2/F0/E0 and refused stale CURRENT.B, wrong media/fence and state digest. No actual backup publication, destination creation or writer authority.
+
+
+## Revision 240 — Exact typed B1 state observation
+
+Rev240 assemble_reopened_typed_b1 privately assembles actual retained original mode3 member bytes and then calls exact typed verification against same-source accepted Checkpoint proof; no unqualified nonempty fallback. The existing reserve-only path remains restricted. Actual separately selected Native fixture uses two catalog descriptors, two live final rows, eight terminal outcomes, three allocations, F6/E2/H4 and exact original seal coverage WAL7 ordinal27; state digest matches independent literal 4ef391dfde2f377219f259e40cf45a6362a20dc53ca6e58ab10f6a5889fca98c. No live backup source-pin authority or output destination.

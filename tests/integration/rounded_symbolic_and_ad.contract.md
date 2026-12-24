@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8B0B57B49BE21B7439E7"
 title: "Contract: tests/integration/rounded_symbolic_and_ad.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/rounded_symbolic_and_ad.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8B0B57B49BE21B7439E7-R154-01","REQ-8B0B57B49BE21B7439E7-R154-02","REQ-8B0B57B49BE21B7439E7-R193-01","REQ-8B0B57B49BE21B7439E7-R196-01","REQ-8B0B57B49BE21B7439E7-R197-01"]
-test_ids: ["TEST-8B0B57B49BE21B7439E7-440AC05233","TEST-8B0B57B49BE21B7439E7-88F5CC3D8B","TEST-8B0B57B49BE21B7439E7-EE18F1FF61","TEST-8B0B57B49BE21B7439E7-R154-01","TEST-8B0B57B49BE21B7439E7-R154-02","TEST-8B0B57B49BE21B7439E7-R193-01","TEST-8B0B57B49BE21B7439E7-R196-01","TEST-8B0B57B49BE21B7439E7-R197-01"]
+requirement_ids: ["REQ-8B0B57B49BE21B7439E7-R154-01","REQ-8B0B57B49BE21B7439E7-R154-02","REQ-8B0B57B49BE21B7439E7-R193-01","REQ-8B0B57B49BE21B7439E7-R196-01","REQ-8B0B57B49BE21B7439E7-R197-01","REQ-8B0B57B49BE21B7439E7-R234-01"]
+test_ids: ["TEST-8B0B57B49BE21B7439E7-440AC05233","TEST-8B0B57B49BE21B7439E7-88F5CC3D8B","TEST-8B0B57B49BE21B7439E7-EE18F1FF61","TEST-8B0B57B49BE21B7439E7-R154-01","TEST-8B0B57B49BE21B7439E7-R154-02","TEST-8B0B57B49BE21B7439E7-R193-01","TEST-8B0B57B49BE21B7439E7-R196-01","TEST-8B0B57B49BE21B7439E7-R197-01","TEST-8B0B57B49BE21B7439E7-R234-01"]
 referenced_requirement_ids: ["P003","P005","P006","P099"]
 prior_document_sha256: "cf9a275abbfe6061f6caa275b77aeb09c8cb092727eec72cf07eaf9563a7f400"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "93c72dbf961cdaf1968617a44f1668217879a935ba21c89e16518c32012cd4aa"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-8B0B57B49BE21B7439E7-EE18F1FF61"],"verification":["TEST-8B0B57B49BE21B7439E7-EE18F1FF61"]}}
-paired_requirement_tests: [{"requirement":"REQ-8B0B57B49BE21B7439E7-R154-01","test":"TEST-8B0B57B49BE21B7439E7-R154-01","status":"NotRun"},{"requirement":"REQ-8B0B57B49BE21B7439E7-R154-02","test":"TEST-8B0B57B49BE21B7439E7-R154-02","status":"NotRun"},{"requirement":"REQ-8B0B57B49BE21B7439E7-R193-01","test":"TEST-8B0B57B49BE21B7439E7-R193-01","status":"NotRun"},{"requirement":"REQ-8B0B57B49BE21B7439E7-R196-01","test":"TEST-8B0B57B49BE21B7439E7-R196-01","status":"NotRun"},{"requirement":"REQ-8B0B57B49BE21B7439E7-R197-01","test":"TEST-8B0B57B49BE21B7439E7-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8B0B57B49BE21B7439E7-R154-01","test":"TEST-8B0B57B49BE21B7439E7-R154-01","status":"NotRun"},{"requirement":"REQ-8B0B57B49BE21B7439E7-R154-02","test":"TEST-8B0B57B49BE21B7439E7-R154-02","status":"NotRun"},{"requirement":"REQ-8B0B57B49BE21B7439E7-R193-01","test":"TEST-8B0B57B49BE21B7439E7-R193-01","status":"NotRun"},{"requirement":"REQ-8B0B57B49BE21B7439E7-R196-01","test":"TEST-8B0B57B49BE21B7439E7-R196-01","status":"NotRun"},{"requirement":"REQ-8B0B57B49BE21B7439E7-R197-01","test":"TEST-8B0B57B49BE21B7439E7-R197-01","status":"NotRun"},{"requirement":"REQ-8B0B57B49BE21B7439E7-R234-01","test":"TEST-8B0B57B49BE21B7439E7-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P003/P005/P006 qualified precision/rounding, symbolic canonicalization and forward AD."}
 r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"broader public rounded/symbolic carriers and independent BF selector not implied."}
 approved_design_scopes: ["VERIFY-ROUNDED_SYMBOLIC_AND_AD: D4 scoped; runtime NotRun"]
@@ -272,3 +272,10 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R234 actual private selected candidate boundary
+
+Implemented approved private DAG01/AD01 fixture at exact registered path, selected only expression.rs cfg(test) child under DAG-AD-LOCAL1 scratch graph. Exact independent integer-key/commutative symbol structural bytes, flatten and idempotence, repeated edges, inert division, graph refusals and exact primal/tangent fixtures; complete scoped late-work and cancel refusal, no retained result. No rounded public numeric operation, independent Cargo target, graph or production dispatch.
+
+REQ-8B0B57B49BE21B7439E7-R234-01 / TEST-8B0B57B49BE21B7439E7-R234-01 — runtime observation remains separate from this contract.

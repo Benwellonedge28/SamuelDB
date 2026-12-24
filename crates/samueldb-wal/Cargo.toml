@@ -1,0 +1,30 @@
+[package]
+name = "samueldb-wal"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+archive-id1 = ["d1c-id1", "samueldb-storage-api/archive-id1", "samueldb-encoding/archive-id1"]
+default = []
+d1c-id1 = ["dep:samueldb-storage-api", "samueldb-storage-api/d1c-id1", "dep:samueldb-encoding", "samueldb-encoding/d1c-id1", "dep:samueldb-core", "samueldb-core/d1c-id1", "dep:samueldb-resource", "samueldb-resource/d1c-id1", "dep:samueldb-error", "samueldb-error/d1c-id1"]
+wal-diag-v1 = ["dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
+
+[dependencies]
+samueldb-storage-api = { path = "../samueldb-storage-api", default-features = false, optional = true }
+samueldb-encoding = { path = "../samueldb-encoding", default-features = false, optional = true }
+samueldb-core = { path = "../samueldb-core", default-features = false, optional = true }
+samueldb-resource = { path = "../samueldb-resource", default-features = false, optional = true }
+samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }
+
+[lints]
+workspace = true

@@ -3,10 +3,10 @@ document_id: "SDB-DOC-A368C68A251B616DD47C"
 title: "Contract: crates/samueldb-composition/src/readiness.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 160
+revision: 6
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-composition/src/readiness.rs"
 contract_level: 4
 design_path: "crates/samueldb-composition/src/readiness.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/composition.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A368C68A251B616DD47C-R153-01","REQ-A368C68A251B616DD47C-R153-02","REQ-A368C68A251B616DD47C-R159-01","REQ-A368C68A251B616DD47C-R160-01"]
-test_ids: ["TEST-A368C68A251B616DD47C-1FF35D9FB2","TEST-A368C68A251B616DD47C-BDA2FF574D","TEST-A368C68A251B616DD47C-R153-01","TEST-A368C68A251B616DD47C-R153-02","TEST-A368C68A251B616DD47C-R159-01","TEST-A368C68A251B616DD47C-R160-01"]
+requirement_ids: ["REQ-A368C68A251B616DD47C-R153-01","REQ-A368C68A251B616DD47C-R153-02","REQ-A368C68A251B616DD47C-R159-01","REQ-A368C68A251B616DD47C-R160-01","REQ-A368C68A251B616DD47C-R235-01"]
+test_ids: ["TEST-A368C68A251B616DD47C-1FF35D9FB2","TEST-A368C68A251B616DD47C-BDA2FF574D","TEST-A368C68A251B616DD47C-R153-01","TEST-A368C68A251B616DD47C-R153-02","TEST-A368C68A251B616DD47C-R159-01","TEST-A368C68A251B616DD47C-R160-01","TEST-A368C68A251B616DD47C-R235-01"]
 referenced_requirement_ids: ["P099"]
 prior_document_sha256: "8f513ee5ff47d7b5d05d698e04316736b7e7b7bfa99d45690760a479465a077d"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "ae571db97e76b5519ba0ad7a8b0015133aa98eb41e0d14e7d0f1990cf7913020"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-A368C68A251B616DD47C-BDA2FF574D"],"verification":["TEST-A368C68A251B616DD47C-BDA2FF574D"]}}
-paired_requirement_tests: [{"requirement":"REQ-A368C68A251B616DD47C-R153-01","test":"TEST-A368C68A251B616DD47C-R153-01","status":"NotRun"},{"requirement":"REQ-A368C68A251B616DD47C-R153-02","test":"TEST-A368C68A251B616DD47C-R153-02","status":"NotRun"},{"requirement":"REQ-A368C68A251B616DD47C-R159-01","test":"TEST-A368C68A251B616DD47C-R159-01","status":"NotRun"},{"requirement":"REQ-A368C68A251B616DD47C-R160-01","test":"TEST-A368C68A251B616DD47C-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A368C68A251B616DD47C-R153-01","test":"TEST-A368C68A251B616DD47C-R153-01","status":"NotRun"},{"requirement":"REQ-A368C68A251B616DD47C-R153-02","test":"TEST-A368C68A251B616DD47C-R153-02","status":"NotRun"},{"requirement":"REQ-A368C68A251B616DD47C-R159-01","test":"TEST-A368C68A251B616DD47C-R159-01","status":"NotRun"},{"requirement":"REQ-A368C68A251B616DD47C-R160-01","test":"TEST-A368C68A251B616DD47C-R160-01","status":"NotRun"},{"requirement":"REQ-A368C68A251B616DD47C-R235-01","test":"TEST-A368C68A251B616DD47C-R235-01","status":"NotRun"}]
 ---
 
 # Contract: crates/samueldb-composition/src/readiness.rs
@@ -238,3 +238,11 @@ Controlling design references: [builder.contract.md](builder.contract.md) · [li
 **TEST-A368C68A251B616DD47C-R160-01 (NotRun; verifies REQ-A368C68A251B616DD47C-R160-01).** Proposed NotRun: provide a coherent logical receipt observation with allocation coverage missing at the same scope; report non-ready even if all ordinary data counts match.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+## Revision 235 — Preflight reporting explicitly non-ready
+
+**REQ-A368C68A251B616DD47C-R235-01.** Distinguish PreflightMatched and Unavailable sanitized metadata. Ordinary readiness always false in candidate preflight; only actual later Core owner lifecycle and coherent provider recovery can expose serving readiness. No effect, receipt or authority.
+
+**TEST-A368C68A251B616DD47C-R235-01 (NotRun; verifies REQ-A368C68A251B616DD47C-R235-01).** Successful preflight report remains false; no pending/adopted lease gained.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

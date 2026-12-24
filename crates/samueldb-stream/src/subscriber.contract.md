@@ -280,3 +280,10 @@ Controlling design references: [stream.md](../../../docs/implementation/crates/s
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered isolated synthetic reference
+
+**REQ-FB3CA94F0F8C84A08503-R235-01.** Exact current lease credit caps and checked atomic increment; current outstanding ACK only, exact last duplicate Existing, no replenishment. No actual transport, storage mutation, durable receipt or deployment authority.
+
+**TEST-FB3CA94F0F8C84A08503-R235-01 (NotRun in design; verifies REQ-FB3CA94F0F8C84A08503-R235-01).** Exact selected graph and independent local positive and negative fixture controls; actual local runtime evidence separately recorded.

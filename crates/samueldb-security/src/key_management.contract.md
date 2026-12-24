@@ -3,10 +3,10 @@ document_id: "SDB-DOC-82FCD9C7B36843B4ADA2"
 title: "Rust contract: crates/samueldb-security/src/key_management.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 8
+package_revision: 234
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-security/src/key_management.rs"
 contract_level: 4
 design_path: "crates/samueldb-security/src/key_management.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-82FCD9C7B36843B4ADA2-813FFB0E44","REQ-82FCD9C7B36843B4ADA2-6D2BA34116","REQ-82FCD9C7B36843B4ADA2-R153-01","REQ-82FCD9C7B36843B4ADA2-R153-02","REQ-82FCD9C7B36843B4ADA2-R163-01","REQ-82FCD9C7B36843B4ADA2-R193-01","REQ-82FCD9C7B36843B4ADA2-R196-01","REQ-82FCD9C7B36843B4ADA2-R197-01"]
-test_ids: ["TEST-82FCD9C7B36843B4ADA2-A2E94225D0","TEST-82FCD9C7B36843B4ADA2-DC70548C24","TEST-82FCD9C7B36843B4ADA2-C62C5C0C20","TEST-82FCD9C7B36843B4ADA2-R153-01","TEST-82FCD9C7B36843B4ADA2-R153-02","TEST-82FCD9C7B36843B4ADA2-R163-01","TEST-82FCD9C7B36843B4ADA2-R193-01","TEST-82FCD9C7B36843B4ADA2-R196-01","TEST-82FCD9C7B36843B4ADA2-R197-01"]
+requirement_ids: ["REQ-82FCD9C7B36843B4ADA2-813FFB0E44","REQ-82FCD9C7B36843B4ADA2-6D2BA34116","REQ-82FCD9C7B36843B4ADA2-R153-01","REQ-82FCD9C7B36843B4ADA2-R153-02","REQ-82FCD9C7B36843B4ADA2-R163-01","REQ-82FCD9C7B36843B4ADA2-R193-01","REQ-82FCD9C7B36843B4ADA2-R196-01","REQ-82FCD9C7B36843B4ADA2-R197-01","REQ-82FCD9C7B36843B4ADA2-R234-01"]
+test_ids: ["TEST-82FCD9C7B36843B4ADA2-A2E94225D0","TEST-82FCD9C7B36843B4ADA2-DC70548C24","TEST-82FCD9C7B36843B4ADA2-C62C5C0C20","TEST-82FCD9C7B36843B4ADA2-R153-01","TEST-82FCD9C7B36843B4ADA2-R153-02","TEST-82FCD9C7B36843B4ADA2-R163-01","TEST-82FCD9C7B36843B4ADA2-R193-01","TEST-82FCD9C7B36843B4ADA2-R196-01","TEST-82FCD9C7B36843B4ADA2-R197-01","TEST-82FCD9C7B36843B4ADA2-R234-01"]
 referenced_requirement_ids: ["F22"]
 prior_document_sha256: "4d69ceb5d22c29bcd8beca59f3492d82939a4d4104ad50c7c0bbe8d2fd76644c"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "e8ff51087748dfaabb1990a2895ec4f57ab07600a91ae3944305600329142f0e"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-82FCD9C7B36843B4ADA2-813FFB0E44","REQ-82FCD9C7B36843B4ADA2-6D2BA34116"],"dependency":["TEST-82FCD9C7B36843B4ADA2-C62C5C0C20"],"verification":["TEST-82FCD9C7B36843B4ADA2-C62C5C0C20"]}}
-paired_requirement_tests: [{"requirement":"REQ-82FCD9C7B36843B4ADA2-R153-01","test":"TEST-82FCD9C7B36843B4ADA2-R153-01","status":"NotRun"},{"requirement":"REQ-82FCD9C7B36843B4ADA2-R153-02","test":"TEST-82FCD9C7B36843B4ADA2-R153-02","status":"NotRun"},{"requirement":"REQ-82FCD9C7B36843B4ADA2-R163-01","test":"TEST-82FCD9C7B36843B4ADA2-R163-01","status":"NotRun"},{"requirement":"REQ-82FCD9C7B36843B4ADA2-R193-01","test":"TEST-82FCD9C7B36843B4ADA2-R193-01","status":"NotRun"},{"requirement":"REQ-82FCD9C7B36843B4ADA2-R196-01","test":"TEST-82FCD9C7B36843B4ADA2-R196-01","status":"NotRun"},{"requirement":"REQ-82FCD9C7B36843B4ADA2-R197-01","test":"TEST-82FCD9C7B36843B4ADA2-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-82FCD9C7B36843B4ADA2-R153-01","test":"TEST-82FCD9C7B36843B4ADA2-R153-01","status":"NotRun"},{"requirement":"REQ-82FCD9C7B36843B4ADA2-R153-02","test":"TEST-82FCD9C7B36843B4ADA2-R153-02","status":"NotRun"},{"requirement":"REQ-82FCD9C7B36843B4ADA2-R163-01","test":"TEST-82FCD9C7B36843B4ADA2-R163-01","status":"NotRun"},{"requirement":"REQ-82FCD9C7B36843B4ADA2-R193-01","test":"TEST-82FCD9C7B36843B4ADA2-R193-01","status":"NotRun"},{"requirement":"REQ-82FCD9C7B36843B4ADA2-R196-01","test":"TEST-82FCD9C7B36843B4ADA2-R196-01","status":"NotRun"},{"requirement":"REQ-82FCD9C7B36843B4ADA2-R197-01","test":"TEST-82FCD9C7B36843B4ADA2-R197-01","status":"NotRun"},{"requirement":"REQ-82FCD9C7B36843B4ADA2-R234-01","test":"TEST-82FCD9C7B36843B4ADA2-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact custody reference, generation/lease lifecycle and provider outcome-resolution protocol."}
 r196_review: {"disposition":"KEY0-METADATA scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 approved_design_scopes: ["KEY0-METADATA: D4 scoped; runtime NotRun"]
@@ -303,3 +303,11 @@ Controlling design references: [security.md](../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 234 — Original key-intent metadata resolver
+
+**REQ-82FCD9C7B36843B4ADA2-R234-01.** Match exact original intent tuple across pending/known lookup; changed operation content conflict; unavailable unresolved, pending resolve original, known scoped reference only with separate current Disclosure fact. True missing requires exact eligible current metadata and separate Use fact, ReadOnly prohibits Wrap. No key provider, material, retries or real cryptographic action.
+
+**TEST-82FCD9C7B36843B4ADA2-R234-01 (NotRun; verifies REQ-82FCD9C7B36843B4ADA2-R234-01).** Pending exact retains original, changed purpose conflicts, known receipt requires distinct disclosure not use; active exact missing prepare, ReadOnly Wrap refuses; raw plan constructor compile-negative.
+
+Source candidate and selected local test evidence are distinct from production qualification. Prior body is preserved; no root Cargo/lock or existing Security selector activation in this overlay.

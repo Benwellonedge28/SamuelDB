@@ -3,8 +3,8 @@ document_id: "SDB-DOC-2D875ADF7C50A4930385"
 title: "Rust contract: crates/samueldb-query/src/cancellation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 9
-package_revision: 194
+revision: 11
+package_revision: 217
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/cancellation.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-2D875ADF7C50A4930385-813FFB0E44","REQ-2D875ADF7C50A4930385-6D2BA34116","REQ-2D875ADF7C50A4930385-R153-01","REQ-2D875ADF7C50A4930385-R153-02","REQ-2D875ADF7C50A4930385-R164-01","REQ-2D875ADF7C50A4930385-R165-01","REQ-2D875ADF7C50A4930385-R167-01","REQ-2D875ADF7C50A4930385-R187-01","REQ-2D875ADF7C50A4930385-R192-01","REQ-2D875ADF7C50A4930385-R194-01"]
-test_ids: ["TEST-2D875ADF7C50A4930385-A2E94225D0","TEST-2D875ADF7C50A4930385-82B97136A0","TEST-2D875ADF7C50A4930385-D4C24235AF","TEST-2D875ADF7C50A4930385-R153-01","TEST-2D875ADF7C50A4930385-R153-02","TEST-2D875ADF7C50A4930385-R164-01","TEST-2D875ADF7C50A4930385-R165-01","TEST-2D875ADF7C50A4930385-R167-01","TEST-2D875ADF7C50A4930385-R187-01","TEST-2D875ADF7C50A4930385-R192-01","TEST-2D875ADF7C50A4930385-R194-01"]
+requirement_ids: ["REQ-2D875ADF7C50A4930385-813FFB0E44","REQ-2D875ADF7C50A4930385-6D2BA34116","REQ-2D875ADF7C50A4930385-R153-01","REQ-2D875ADF7C50A4930385-R153-02","REQ-2D875ADF7C50A4930385-R164-01","REQ-2D875ADF7C50A4930385-R165-01","REQ-2D875ADF7C50A4930385-R167-01","REQ-2D875ADF7C50A4930385-R187-01","REQ-2D875ADF7C50A4930385-R192-01","REQ-2D875ADF7C50A4930385-R194-01","REQ-2D875ADF7C50A4930385-R216-01","REQ-2D875ADF7C50A4930385-R217-01"]
+test_ids: ["TEST-2D875ADF7C50A4930385-A2E94225D0","TEST-2D875ADF7C50A4930385-82B97136A0","TEST-2D875ADF7C50A4930385-D4C24235AF","TEST-2D875ADF7C50A4930385-R153-01","TEST-2D875ADF7C50A4930385-R153-02","TEST-2D875ADF7C50A4930385-R164-01","TEST-2D875ADF7C50A4930385-R165-01","TEST-2D875ADF7C50A4930385-R167-01","TEST-2D875ADF7C50A4930385-R187-01","TEST-2D875ADF7C50A4930385-R192-01","TEST-2D875ADF7C50A4930385-R194-01","TEST-2D875ADF7C50A4930385-R216-01","TEST-2D875ADF7C50A4930385-R217-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
 prior_document_sha256: "0028e9381fa2e879870f330306c34a28f085e956bef1e6c007fdbbe118c50c7e"
 source_revision: "Rev145"
@@ -25,9 +25,10 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "0e4444ba3c32dc9c7e886bb6d1718ae1c9d1b3383ad58e2c744634f954adb046"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-2D875ADF7C50A4930385-813FFB0E44","REQ-2D875ADF7C50A4930385-6D2BA34116"],"dependency":["TEST-2D875ADF7C50A4930385-D4C24235AF"],"verification":["TEST-2D875ADF7C50A4930385-D4C24235AF"]}}
-paired_requirement_tests: [{"requirement":"REQ-2D875ADF7C50A4930385-R153-01","test":"TEST-2D875ADF7C50A4930385-R153-01","status":"NotRun"},{"requirement":"REQ-2D875ADF7C50A4930385-R153-02","test":"TEST-2D875ADF7C50A4930385-R153-02","status":"NotRun"},{"requirement":"REQ-2D875ADF7C50A4930385-R164-01","test":"TEST-2D875ADF7C50A4930385-R164-01","status":"NotRun"},{"requirement":"REQ-2D875ADF7C50A4930385-R165-01","test":"TEST-2D875ADF7C50A4930385-R165-01","status":"NotRun"},{"requirement":"REQ-2D875ADF7C50A4930385-R167-01","test":"TEST-2D875ADF7C50A4930385-R167-01","status":"NotRun"},{"requirement":"REQ-2D875ADF7C50A4930385-R187-01","test":"TEST-2D875ADF7C50A4930385-R187-01","status":"NotRun"},{"requirement":"REQ-2D875ADF7C50A4930385-R192-01","test":"TEST-2D875ADF7C50A4930385-R192-01","status":"NotRun"},{"requirement":"REQ-2D875ADF7C50A4930385-R194-01","test":"TEST-2D875ADF7C50A4930385-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-2D875ADF7C50A4930385-R153-01","test":"TEST-2D875ADF7C50A4930385-R153-01","status":"NotRun"},{"requirement":"REQ-2D875ADF7C50A4930385-R153-02","test":"TEST-2D875ADF7C50A4930385-R153-02","status":"NotRun"},{"requirement":"REQ-2D875ADF7C50A4930385-R164-01","test":"TEST-2D875ADF7C50A4930385-R164-01","status":"NotRun"},{"requirement":"REQ-2D875ADF7C50A4930385-R165-01","test":"TEST-2D875ADF7C50A4930385-R165-01","status":"NotRun"},{"requirement":"REQ-2D875ADF7C50A4930385-R167-01","test":"TEST-2D875ADF7C50A4930385-R167-01","status":"NotRun"},{"requirement":"REQ-2D875ADF7C50A4930385-R187-01","test":"TEST-2D875ADF7C50A4930385-R187-01","status":"NotRun"},{"requirement":"REQ-2D875ADF7C50A4930385-R192-01","test":"TEST-2D875ADF7C50A4930385-R192-01","status":"NotRun"},{"requirement":"REQ-2D875ADF7C50A4930385-R194-01","test":"TEST-2D875ADF7C50A4930385-R194-01","status":"NotRun"},{"requirement":"REQ-2D875ADF7C50A4930385-R216-01","test":"TEST-2D875ADF7C50A4930385-R216-01","status":"Pass"},{"requirement":"REQ-2D875ADF7C50A4930385-R217-01","test":"TEST-2D875ADF7C50A4930385-R217-01","status":"Pass"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r216_evidence: {"scope":"explicit local q0-reference selected source","status":"Pass","broader_maturity":"unchanged"}
 ---
 
 # Rust contract: crates/samueldb-query/src/cancellation.rs
@@ -310,3 +311,18 @@ Controlling design references: [query.md](../../../docs/implementation/crates/qu
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## R216 — Owner-approved immutable local Q0 static binding
+
+**REQ-2D875ADF7C50A4930385-R216-01.** On scalar/row/evaluation/resource/owner cancellation refusal, explicitly dispose only Query private staged rows by canonical Transaction nested cleanup. No caller Read End, independent provider close, refund of unproved source drain or partial result; preserve error when cleanup succeeds, fail if cleanup unavailable. Owner determines actual race ordering.
+
+**TEST-2D875ADF7C50A4930385-R216-01 (Pass; verifies REQ-2D875ADF7C50A4930385-R216-01).** cancellation::tests::cancel_private_rows_discards_nested_actual_tickets passed with two charged nested Text rows, retained metadata/row envelope release and original Cancelled error, zero held resources after grant release. Actual live before/after move races remain separate.
+
+The exact static evaluator design was owner approved; document-level historical statuses and unsupported optional profiles remain unchanged. No release, hosted CI or global runtime qualification follows merely from selected local build.
+
+## Revision 217 — approved exact independent Q0 cancellation
+
+**REQ-2D875ADF7C50A4930385-R217-01.** Query MUST retain private result disposal only; the pre-registered move-only execution ticket and independent cancellation-only handle belong exclusively to Core. A cancellation wins only at the exact original attempt gate. Query polls the statically bound Transaction scanner at cooperative checkpoints and explicitly disposes its original nested private projection/row backing upon refusal. Never reinterpret a cancel as parent Read close, source drain proof, durable abort or recipient recall; no additional Query API or dependency.
+
+**TEST-2D875ADF7C50A4930385-R217-01 (Pass; verifies REQ-2D875ADF7C50A4930385-R217-01, selected synthetic scope only).** Actual Query unit owner_checkpoint_refusal_discards_detached_projection and actual host actual_q0_cancel_during_native_member_scan_drains_and_preserves_parent: first private nonterminal page consumed and settled while exact physical inventory remains open, cancel wins, no result, exact held restoration, same Read successor [42,43]. Actual actual_q0_transfer_wins_before_late_cancel_preserves_recipient_custody verifies no recall or cancellation-side result refund. No claim of preemptive interruption within a physical copy/provider operation or hosted qualification.

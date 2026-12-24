@@ -306,3 +306,15 @@ Controlling design references: [cluster.md](../../../docs/implementation/crates/
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev234 — isolated registered Cluster reference
+
+**REQ-0074317F4C8844887228-R234-01.** Exact ordered unique old/new and evidence NodeKey sets, complete validation and separate current-group/epoch/term affirmative counts, strict majority comparison without multiplication overflow. Outsider and stale incarnation ignored. Checked Resource work and stop before observations, no allocation or actual authority.
+
+**TEST-0074317F4C8844887228-R234-01 (NotRun in design; verifies REQ-0074317F4C8844887228-R234-01).** Selected isolated fixture positive and negative work/identity controls; actual local execution evidence separately recorded. No hosted/runtime/consensus qualification.
+
+
+## Revision 237 — Selected local implementation evidence
+
+Attach existing registered frontier_and_membership.rs as private unit child, same exact joint-count0-reference ordinary graph. Independently compare complete topology and strict current voter counts; no takeover. Local actual selected tests and strict Clippy pass.

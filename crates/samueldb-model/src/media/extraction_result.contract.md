@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F93CC04E6E9DD1EE54CB"
 title: "Contract: crates/samueldb-model/src/media/extraction_result.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/media/extraction_result.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F93CC04E6E9DD1EE54CB-R153-01","REQ-F93CC04E6E9DD1EE54CB-R153-02","REQ-F93CC04E6E9DD1EE54CB-R193-01","REQ-F93CC04E6E9DD1EE54CB-R196-01","REQ-F93CC04E6E9DD1EE54CB-R196-02","REQ-F93CC04E6E9DD1EE54CB-R197-01"]
-test_ids: ["TEST-F93CC04E6E9DD1EE54CB-BED7DE933A","TEST-F93CC04E6E9DD1EE54CB-F3BC8883CC","TEST-F93CC04E6E9DD1EE54CB-R153-01","TEST-F93CC04E6E9DD1EE54CB-R153-02","TEST-F93CC04E6E9DD1EE54CB-R193-01","TEST-F93CC04E6E9DD1EE54CB-R196-01","TEST-F93CC04E6E9DD1EE54CB-R196-02","TEST-F93CC04E6E9DD1EE54CB-R197-01"]
+requirement_ids: ["REQ-F93CC04E6E9DD1EE54CB-R153-01","REQ-F93CC04E6E9DD1EE54CB-R153-02","REQ-F93CC04E6E9DD1EE54CB-R193-01","REQ-F93CC04E6E9DD1EE54CB-R196-01","REQ-F93CC04E6E9DD1EE54CB-R196-02","REQ-F93CC04E6E9DD1EE54CB-R197-01","REQ-F93CC04E6E9DD1EE54CB-R235-01"]
+test_ids: ["TEST-F93CC04E6E9DD1EE54CB-BED7DE933A","TEST-F93CC04E6E9DD1EE54CB-F3BC8883CC","TEST-F93CC04E6E9DD1EE54CB-R153-01","TEST-F93CC04E6E9DD1EE54CB-R153-02","TEST-F93CC04E6E9DD1EE54CB-R193-01","TEST-F93CC04E6E9DD1EE54CB-R196-01","TEST-F93CC04E6E9DD1EE54CB-R196-02","TEST-F93CC04E6E9DD1EE54CB-R197-01","TEST-F93CC04E6E9DD1EE54CB-R235-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "1bfb543ebf6a480e314ecfd4438d84bda5c5a7bbdd387beb7c0e412428b628b8"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "88694d41d52c01f21557504e67c913ad95372d72d29d61b95cb98c9a5f70aa7d"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-F93CC04E6E9DD1EE54CB-F3BC8883CC"],"verification":["TEST-F93CC04E6E9DD1EE54CB-F3BC8883CC"]}}
-paired_requirement_tests: [{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R153-01","test":"TEST-F93CC04E6E9DD1EE54CB-R153-01","status":"NotRun"},{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R153-02","test":"TEST-F93CC04E6E9DD1EE54CB-R153-02","status":"NotRun"},{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R193-01","test":"TEST-F93CC04E6E9DD1EE54CB-R193-01","status":"NotRun"},{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R196-01","test":"TEST-F93CC04E6E9DD1EE54CB-R196-01","status":"NotRun"},{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R196-02","test":"TEST-F93CC04E6E9DD1EE54CB-R196-02","status":"NotRun"},{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R197-01","test":"TEST-F93CC04E6E9DD1EE54CB-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R153-01","test":"TEST-F93CC04E6E9DD1EE54CB-R153-01","status":"NotRun"},{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R153-02","test":"TEST-F93CC04E6E9DD1EE54CB-R153-02","status":"NotRun"},{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R193-01","test":"TEST-F93CC04E6E9DD1EE54CB-R193-01","status":"NotRun"},{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R196-01","test":"TEST-F93CC04E6E9DD1EE54CB-R196-01","status":"NotRun"},{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R196-02","test":"TEST-F93CC04E6E9DD1EE54CB-R196-02","status":"NotRun"},{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R197-01","test":"TEST-F93CC04E6E9DD1EE54CB-R197-01","status":"NotRun"},{"requirement":"REQ-F93CC04E6E9DD1EE54CB-R235-01","test":"TEST-F93CC04E6E9DD1EE54CB-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Canonical extraction envelope, selector and coverage qualification"}
 r196_review: {"disposition":"Joint owner scope and private test attachment proposal","remaining_gate":"Actual source and test graph NotRun."}
 approved_design_scopes: ["MODEL-MEDIA-LINEAGE1-fixture: D4 scoped; runtime NotRun"]
@@ -281,3 +281,16 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R235 integrated isolated Model fixture candidate
+
+**REQ-F93CC04E6E9DD1EE54CB-R235-01.** Complete single-page literal UTF-8 scalar count and ordinal segments, bounded half-open pixel boxes, explicit coverage and exact typed Rational confidence via canonical numerator/positive denominator compared by existing Types Integer comparator. No publish. Maintain original exact Model normal edges and no live provider authority, durable claim or source mutation. Original contract and prior scope remain controlling.
+
+**TEST-F93CC04E6E9DD1EE54CB-R235-01 (NotRun in documentary register; separate local evidence).** Actual éa two scalars, overlapping boxes, 1/2 confidence, bad span/coverage refusal. External owner supplies exact typed inputs and original Resource custody without Model dev/build edge. Unavailable source roles and private unit children remain separately held.
+
+
+## Revision 237 — approved fixture-only graph correction
+
+Attach exactly existing tests/integration/media_extraction.rs only as private cfg(test) child under model-media-lineage1-fixture + explicit model-fixture-verification; ordinary graph and public exports unchanged.
+
+The explicit owner-approved verification graph is separate from ordinary and default selections. Local execution evidence remains separate from release qualification (NotRun). No live authority, unsupported scope or new production capability.

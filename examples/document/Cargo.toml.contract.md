@@ -197,3 +197,12 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **Remaining gate:** Actual document storage, query/Model path authority, protected/access policy and atomic patch remain outside example scope..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — exact selected native implementation handoff
+
+Exact approved DOC1 typed carrier host manifest: direct Types DOC1-TYPED and Core/Numeric/Registry/Resource/Error G1-V; default-off one named binary, no dev/build edges.
+
+**REQ-R237-EXAMPLES-DOCUMENT-CARGO-TOML-01.** Preserve the scoped owner obligation above, fail closed on mismatched supplied identity or graph, and do not promote fixture evidence to live authority.
+
+**TEST-R237-EXAMPLES-DOCUMENT-CARGO-TOML-01 (NotRun pending independent release qualification).** Validate exact selected graph and real local scoped fixture output; verify incompatible selection or input refuses without authoritative result. Actual selected native execution evidence is tracked separately from design status.

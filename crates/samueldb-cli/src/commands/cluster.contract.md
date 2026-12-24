@@ -3,10 +3,10 @@ document_id: "SDB-DOC-5582536D4B6568C3C789"
 title: "Rust contract: crates/samueldb-cli/src/commands/cluster.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-cli/src/commands/cluster.rs"
 contract_level: 4
 design_path: "crates/samueldb-cli/src/commands/cluster.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/cli.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-5582536D4B6568C3C789-813FFB0E44","REQ-5582536D4B6568C3C789-6D2BA34116","REQ-5582536D4B6568C3C789-R154-01","REQ-5582536D4B6568C3C789-R154-02","REQ-5582536D4B6568C3C789-R193-01","REQ-5582536D4B6568C3C789-R195-01","REQ-5582536D4B6568C3C789-R196-01","REQ-5582536D4B6568C3C789-R196-02"]
-test_ids: ["TEST-5582536D4B6568C3C789-A2E94225D0","TEST-5582536D4B6568C3C789-55116AEEF9","TEST-5582536D4B6568C3C789-66BC268FF8","TEST-5582536D4B6568C3C789-R154-01","TEST-5582536D4B6568C3C789-R154-02","TEST-5582536D4B6568C3C789-R193-01","TEST-5582536D4B6568C3C789-R195-01","TEST-5582536D4B6568C3C789-R196-01","TEST-5582536D4B6568C3C789-R196-02"]
+requirement_ids: ["REQ-5582536D4B6568C3C789-813FFB0E44","REQ-5582536D4B6568C3C789-6D2BA34116","REQ-5582536D4B6568C3C789-R154-01","REQ-5582536D4B6568C3C789-R154-02","REQ-5582536D4B6568C3C789-R193-01","REQ-5582536D4B6568C3C789-R195-01","REQ-5582536D4B6568C3C789-R196-01","REQ-5582536D4B6568C3C789-R196-02","REQ-5582536D4B6568C3C789-R235-01"]
+test_ids: ["TEST-5582536D4B6568C3C789-A2E94225D0","TEST-5582536D4B6568C3C789-55116AEEF9","TEST-5582536D4B6568C3C789-66BC268FF8","TEST-5582536D4B6568C3C789-R154-01","TEST-5582536D4B6568C3C789-R154-02","TEST-5582536D4B6568C3C789-R193-01","TEST-5582536D4B6568C3C789-R195-01","TEST-5582536D4B6568C3C789-R196-01","TEST-5582536D4B6568C3C789-R196-02","TEST-5582536D4B6568C3C789-R235-01"]
 referenced_requirement_ids: ["F20","F26","F55","F58"]
 prior_document_sha256: "8918a7cab7f62a600c67c1b6111e134d5bd1b26f184ee7233a112c2bcce23b7e"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "2af7508335dbfcf33c6232215f95b2188f4656f9eb736a9545f3a10cb514e50f"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-5582536D4B6568C3C789-813FFB0E44","REQ-5582536D4B6568C3C789-6D2BA34116"],"dependency":["TEST-5582536D4B6568C3C789-66BC268FF8"],"verification":["TEST-5582536D4B6568C3C789-66BC268FF8"]}}
-paired_requirement_tests: [{"requirement":"REQ-5582536D4B6568C3C789-R154-01","test":"TEST-5582536D4B6568C3C789-R154-01","status":"NotRun"},{"requirement":"REQ-5582536D4B6568C3C789-R154-02","test":"TEST-5582536D4B6568C3C789-R154-02","status":"NotRun"},{"requirement":"REQ-5582536D4B6568C3C789-R193-01","test":"TEST-5582536D4B6568C3C789-R193-01","status":"NotRun"},{"requirement":"REQ-5582536D4B6568C3C789-R195-01","test":"TEST-5582536D4B6568C3C789-R195-01","status":"NotRun"},{"requirement":"REQ-5582536D4B6568C3C789-R196-01","test":"TEST-5582536D4B6568C3C789-R196-01","status":"NotRun"},{"requirement":"REQ-5582536D4B6568C3C789-R196-02","test":"TEST-5582536D4B6568C3C789-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-5582536D4B6568C3C789-R154-01","test":"TEST-5582536D4B6568C3C789-R154-01","status":"NotRun"},{"requirement":"REQ-5582536D4B6568C3C789-R154-02","test":"TEST-5582536D4B6568C3C789-R154-02","status":"NotRun"},{"requirement":"REQ-5582536D4B6568C3C789-R193-01","test":"TEST-5582536D4B6568C3C789-R193-01","status":"NotRun"},{"requirement":"REQ-5582536D4B6568C3C789-R195-01","test":"TEST-5582536D4B6568C3C789-R195-01","status":"NotRun"},{"requirement":"REQ-5582536D4B6568C3C789-R196-01","test":"TEST-5582536D4B6568C3C789-R196-01","status":"NotRun"},{"requirement":"REQ-5582536D4B6568C3C789-R196-02","test":"TEST-5582536D4B6568C3C789-R196-02","status":"NotRun"},{"requirement":"REQ-5582536D4B6568C3C789-R235-01","test":"TEST-5582536D4B6568C3C789-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact topology proposal schema, durable resolution API and qualified cluster epoch authority."}
 r195_review: {"disposition":"CLI0-CATALOG scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 r196_review: {"disposition":"CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
@@ -296,3 +296,11 @@ Controlling design references: [cli.md](../../../../docs/implementation/crates/c
 **Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 235 — Exact static cluster catalogue descriptor
+
+**REQ-5582536D4B6568C3C789-R235-01.** Only the selected closed cluster group maps to TopologyProposal and exact ordered Inspect/Preview/Apply/Resolve mode slice. The descriptor is immutable, executable=false, never a real operation or grant; no provider or raw caller input.
+
+**TEST-5582536D4B6568C3C789-R235-01 (NotRun; verifies REQ-5582536D4B6568C3C789-R235-01).** All nine native selected catalogue groups are compared to exact group/category/mode order including cluster, no executable path.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

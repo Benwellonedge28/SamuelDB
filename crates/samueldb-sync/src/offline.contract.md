@@ -308,3 +308,15 @@ Controlling design references: [sync.md](../../../docs/implementation/crates/syn
 **Remaining gate:** Owner approval of the independent OFF1-EXPIRY0 scalar reference and exact existing fault test target. Actual signed grant verification, persistent anti-rollback/spend and reconnect authority remain held, no real offline admission..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered isolated synthetic reference
+
+**REQ-07AC68B0E7B86BC79210-R235-01.** Transfer acknowledgement and lost response classify original provisional/submitted/unknown, never terminal alone. No actual transport, storage mutation, durable receipt or deployment authority.
+
+**TEST-07AC68B0E7B86BC79210-R235-01 (NotRun in design; verifies REQ-07AC68B0E7B86BC79210-R235-01).** Exact selected graph and independent local positive and negative fixture controls; actual local runtime evidence separately recorded.
+
+
+## Revision 237 — Selected local implementation evidence
+
+Actual separately selected fixed-size scalar owner evaluator and typed immutable candidate. Scope/authorization/disclosure before state inspection; original Known replay unchanged, divergent digest conflict, Unknown hold; checked closed time uncertainty within half-open validity; simultaneous all-or-none usage. Separate synthetic exact completion marker only, same original resolution and replay, matching scope and all usage. No actual signature/clock/commit/authority. Three actual integration tests and strict Clippy passed; prior settlement tests pass.

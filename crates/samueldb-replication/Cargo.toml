@@ -1,0 +1,21 @@
+[package]
+name = "samueldb-replication"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+default = []
+repl-model0-reference = []
+
+[lints]
+workspace = true

@@ -3,10 +3,10 @@ document_id: "SDB-DOC-0BC8CCB4B54C3E1232AB"
 title: "Contract: tests/integration/policy_extension_profiles.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 233
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "tests/integration/policy_extension_profiles.rs"
 contract_level: 5
 design_path: "tests/integration/policy_extension_profiles.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-0BC8CCB4B54C3E1232AB-R154-01","REQ-0BC8CCB4B54C3E1232AB-R154-02","REQ-0BC8CCB4B54C3E1232AB-R193-01","REQ-0BC8CCB4B54C3E1232AB-R196-01","REQ-0BC8CCB4B54C3E1232AB-R197-01"]
-test_ids: ["TEST-0BC8CCB4B54C3E1232AB-F7A86C685F","TEST-0BC8CCB4B54C3E1232AB-60D661E9E1","TEST-0BC8CCB4B54C3E1232AB-6E05B205D0","TEST-0BC8CCB4B54C3E1232AB-R154-01","TEST-0BC8CCB4B54C3E1232AB-R154-02","TEST-0BC8CCB4B54C3E1232AB-R193-01","TEST-0BC8CCB4B54C3E1232AB-R196-01","TEST-0BC8CCB4B54C3E1232AB-R197-01"]
+requirement_ids: ["REQ-0BC8CCB4B54C3E1232AB-R154-01","REQ-0BC8CCB4B54C3E1232AB-R154-02","REQ-0BC8CCB4B54C3E1232AB-R193-01","REQ-0BC8CCB4B54C3E1232AB-R196-01","REQ-0BC8CCB4B54C3E1232AB-R197-01","REQ-0BC8CCB4B54C3E1232AB-R233-01"]
+test_ids: ["TEST-0BC8CCB4B54C3E1232AB-F7A86C685F","TEST-0BC8CCB4B54C3E1232AB-60D661E9E1","TEST-0BC8CCB4B54C3E1232AB-6E05B205D0","TEST-0BC8CCB4B54C3E1232AB-R154-01","TEST-0BC8CCB4B54C3E1232AB-R154-02","TEST-0BC8CCB4B54C3E1232AB-R193-01","TEST-0BC8CCB4B54C3E1232AB-R196-01","TEST-0BC8CCB4B54C3E1232AB-R197-01","TEST-0BC8CCB4B54C3E1232AB-R233-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "5a2b8b8b7d61df7b6c0e7eaae032c95a97258f3e1477deebd2e7e200684d361d"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "490882a54ca210be48c81741d1f3e27c5e17d1601ab9e2a98c17121a46bda7f2"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-0BC8CCB4B54C3E1232AB-6E05B205D0"],"verification":["TEST-0BC8CCB4B54C3E1232AB-6E05B205D0"]}}
-paired_requirement_tests: [{"requirement":"REQ-0BC8CCB4B54C3E1232AB-R154-01","test":"TEST-0BC8CCB4B54C3E1232AB-R154-01","status":"NotRun"},{"requirement":"REQ-0BC8CCB4B54C3E1232AB-R154-02","test":"TEST-0BC8CCB4B54C3E1232AB-R154-02","status":"NotRun"},{"requirement":"REQ-0BC8CCB4B54C3E1232AB-R193-01","test":"TEST-0BC8CCB4B54C3E1232AB-R193-01","status":"NotRun"},{"requirement":"REQ-0BC8CCB4B54C3E1232AB-R196-01","test":"TEST-0BC8CCB4B54C3E1232AB-R196-01","status":"NotRun"},{"requirement":"REQ-0BC8CCB4B54C3E1232AB-R197-01","test":"TEST-0BC8CCB4B54C3E1232AB-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-0BC8CCB4B54C3E1232AB-R154-01","test":"TEST-0BC8CCB4B54C3E1232AB-R154-01","status":"NotRun"},{"requirement":"REQ-0BC8CCB4B54C3E1232AB-R154-02","test":"TEST-0BC8CCB4B54C3E1232AB-R154-02","status":"NotRun"},{"requirement":"REQ-0BC8CCB4B54C3E1232AB-R193-01","test":"TEST-0BC8CCB4B54C3E1232AB-R193-01","status":"NotRun"},{"requirement":"REQ-0BC8CCB4B54C3E1232AB-R196-01","test":"TEST-0BC8CCB4B54C3E1232AB-R196-01","status":"NotRun"},{"requirement":"REQ-0BC8CCB4B54C3E1232AB-R197-01","test":"TEST-0BC8CCB4B54C3E1232AB-R197-01","status":"NotRun"},{"requirement":"REQ-0BC8CCB4B54C3E1232AB-R233-01","test":"TEST-0BC8CCB4B54C3E1232AB-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"AUTH1, policy lowering and extension profile qualification; inert fixture only."}
 r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"genuine SDL→AUTH1 lowering and policy invocation held."}
 approved_design_scopes: ["VERIFY-POLICY_EXTENSION_PROFILES: D4 scoped; runtime NotRun"]
@@ -262,3 +262,11 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 233 — Approved private EXT0 policy-boundary attachment
+
+**REQ-0BC8CCB4B54C3E1232AB-R233-01.** Exact existing test path is a private library child only in selected EXT0 unit. Scalar Boolean facts cannot mint policy grant or activate registration.
+
+**TEST-0BC8CCB4B54C3E1232AB-R233-01 (NotRun; verifies REQ-0BC8CCB4B54C3E1232AB-R233-01).** Evaluate true/false independently with one visit each; unsupported effects refuse before budgets change. Exact selected unit path, no independent integration target or AUTH1 result.
+
+Prior approved design body preserved. Local selected test evidence is tracked separately from design traceability; no production profile, registry, deployment or repository build activation follows.

@@ -3,10 +3,10 @@ document_id: "SDB-DOC-51902A0797B464C769EF"
 title: "Rust contract: crates/samueldb-transaction/src/isolation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 161
+revision: 14
+package_revision: 224
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-transaction/src/isolation.rs"
 contract_level: 4
 design_path: "crates/samueldb-transaction/src/isolation.contract.md"
@@ -15,16 +15,26 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-51902A0797B464C769EF-9E73E878F3","REQ-51902A0797B464C769EF-53D0C7ED15","REQ-51902A0797B464C769EF-R150-01","REQ-51902A0797B464C769EF-R150-02","REQ-51902A0797B464C769EF-R159-01","REQ-51902A0797B464C769EF-R161-01"]
-test_ids: ["TEST-51902A0797B464C769EF-2B1D6194EB","TEST-51902A0797B464C769EF-E095C56BC5","TEST-51902A0797B464C769EF-92A28466EA","TEST-51902A0797B464C769EF-R150-01","TEST-51902A0797B464C769EF-R150-02","TEST-51902A0797B464C769EF-R159-01","TEST-51902A0797B464C769EF-R161-01"]
+requirement_ids: ["REQ-51902A0797B464C769EF-9E73E878F3","REQ-51902A0797B464C769EF-53D0C7ED15","REQ-51902A0797B464C769EF-R150-01","REQ-51902A0797B464C769EF-R150-02","REQ-51902A0797B464C769EF-R159-01","REQ-51902A0797B464C769EF-R161-01","REQ-51902A0797B464C769EF-R209-01","REQ-51902A0797B464C769EF-R214-01","REQ-51902A0797B464C769EF-R215-01","REQ-51902A0797B464C769EF-R216-01","REQ-51902A0797B464C769EF-R217-01","REQ-51902A0797B464C769EF-R218-01","REQ-51902A0797B464C769EF-R219-01","REQ-51902A0797B464C769EF-R220-01","REQ-51902A0797B464C769EF-R220-02","REQ-51902A0797B464C769EF-R221-01","REQ-51902A0797B464C769EF-R221-K1-01","REQ-51902A0797B464C769EF-R224-01"]
+test_ids: ["TEST-51902A0797B464C769EF-2B1D6194EB","TEST-51902A0797B464C769EF-E095C56BC5","TEST-51902A0797B464C769EF-92A28466EA","TEST-51902A0797B464C769EF-R150-01","TEST-51902A0797B464C769EF-R150-02","TEST-51902A0797B464C769EF-R159-01","TEST-51902A0797B464C769EF-R161-01","TEST-51902A0797B464C769EF-R209-01","TEST-51902A0797B464C769EF-R214-01","TEST-51902A0797B464C769EF-R215-01","TEST-51902A0797B464C769EF-R216-01","TEST-51902A0797B464C769EF-R217-01","TEST-51902A0797B464C769EF-R218-01","TEST-51902A0797B464C769EF-R219-01","TEST-51902A0797B464C769EF-R220-01","TEST-51902A0797B464C769EF-R220-02","TEST-51902A0797B464C769EF-R221-01","TEST-51902A0797B464C769EF-R221-K1-01","TEST-51902A0797B464C769EF-R224-01"]
 referenced_requirement_ids: ["F12","F13","F76","P021","P099"]
-prior_document_sha256: "0c45d1e974d9c942a822aeb978a4026008052ef1e6cdbc8a57df901523ff0536"
+prior_document_sha256: "3672551ec68aaeff341f21cb5d11c696c4ea0c7666a73fa5b028764452fb6a40"
 source_revision: "Rev145"
-coverage_status: "R161 D1C-ID1 scoped module reconciliation; D4 design disposition separately recorded"
+coverage_status: "R209 local owner liveness refinement; scoped runtime evidence separately recorded"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "93fbd829ac03554198dd5cdf88440768e2b8b1dafc980ed9ed392293a05aad88"
-paired_requirement_tests: [{"requirement":"REQ-51902A0797B464C769EF-R150-01","test":"TEST-51902A0797B464C769EF-R150-01","status":"NotRun"},{"requirement":"REQ-51902A0797B464C769EF-R150-02","test":"TEST-51902A0797B464C769EF-R150-02","status":"NotRun"},{"requirement":"REQ-51902A0797B464C769EF-R159-01","test":"TEST-51902A0797B464C769EF-R159-01","status":"NotRun"},{"requirement":"REQ-51902A0797B464C769EF-R161-01","test":"TEST-51902A0797B464C769EF-R161-01","status":"NotRun"}]
+prior_msds_document_sha256: "22af8c317f934a5f296d6dd70557f70db0ef2428a50e8d7726ae153c5dcababc"
+paired_requirement_tests: [{"requirement":"REQ-51902A0797B464C769EF-R150-01","test":"TEST-51902A0797B464C769EF-R150-01","status":"NotRun"},{"requirement":"REQ-51902A0797B464C769EF-R150-02","test":"TEST-51902A0797B464C769EF-R150-02","status":"NotRun"},{"requirement":"REQ-51902A0797B464C769EF-R159-01","test":"TEST-51902A0797B464C769EF-R159-01","status":"NotRun"},{"requirement":"REQ-51902A0797B464C769EF-R161-01","test":"TEST-51902A0797B464C769EF-R161-01","status":"NotRun"},{"requirement":"REQ-51902A0797B464C769EF-R209-01","test":"TEST-51902A0797B464C769EF-R209-01","status":"NotRun"},{"requirement":"REQ-51902A0797B464C769EF-R214-01","test":"TEST-51902A0797B464C769EF-R214-01","status":"NotRun"},{"requirement":"REQ-51902A0797B464C769EF-R215-01","test":"TEST-51902A0797B464C769EF-R215-01","status":"NotRun"},{"requirement":"REQ-51902A0797B464C769EF-R216-01","test":"TEST-51902A0797B464C769EF-R216-01","status":"NotRun"},{"requirement":"REQ-51902A0797B464C769EF-R217-01","test":"TEST-51902A0797B464C769EF-R217-01","status":"NotRun"},{"requirement":"REQ-51902A0797B464C769EF-R218-01","test":"TEST-51902A0797B464C769EF-R218-01","status":"NotRun"},{"requirement":"REQ-51902A0797B464C769EF-R219-01","test":"TEST-51902A0797B464C769EF-R219-01","status":"NotRun"},{"requirement":"REQ-51902A0797B464C769EF-R220-01","test":"TEST-51902A0797B464C769EF-R220-01","status":"NotRun"},{"requirement":"REQ-51902A0797B464C769EF-R220-02","test":"TEST-51902A0797B464C769EF-R220-02","status":"NotRun"},{"requirement":"REQ-51902A0797B464C769EF-R221-01","test":"TEST-51902A0797B464C769EF-R221-01","status":"NotRun"},{"requirement":"REQ-51902A0797B464C769EF-R221-K1-01","test":"TEST-51902A0797B464C769EF-R221-K1-01","status":"NotRun"},{"requirement":"REQ-51902A0797B464C769EF-R224-01","test":"TEST-51902A0797B464C769EF-R224-01","status":"NotRun"}]
+r214_prior_document_sha256: "de99f294a1e3b4bad32ded8467048849722e954fa9694fde26c19fe6965d45d0"
+r215_prior_document_sha256: "b3b3e1b7fb7344f7b6aa56d0a72b5128860e7f93ae570d17df9fcdf35776f670"
+r216_prior_document_sha256: "90ea098fb3ee56283c8e236182e0407e91a58f6a1680cc2a3db720cc8ad08491"
+r217_prior_document_sha256: "e910e060048e06e4f9918ace94393599c77a56084df8a40a70aa277b56c9adf2"
+r218_prior_document_sha256: "b5d3c90245dbbcc5f31ef06f11512c9adb45c5add4cd8d549ebae469c4f297d4"
+r219_prior_document_sha256: "3ce0f0363a5490eb0cdaeefcf18353aa65896bbba543b3a530f18905fbf0b780"
+r220_prior_document_sha256: "e9e1e021e120797afdb9065153e0d1bbff3e88b17359eeb84ad2fdd55cc12a52"
+r221_prior_document_sha256: "baaeb867396cefdb6d682e262fd7f3edb29c44bcf4821e49887b02a754c1c7f1"
+r221_review: {"disposition":"local-source-compiled; integration separately assessed","remaining_gate":"Exact selected host integration and release/hosted qualification tracked separately; prior paired statuses preserved."}
+r221_integrated_review: {"join_source":"29d4fee2b3d408d1bc0cbabcb7e78b4fb9085f7a16f39531c40ebd1c09ef84ca","k1_source":"87b9a00eed9b50ebf0bcf8d0ac43d0829a9a49f5719e601e3078646863143c43","scope":"Original base contract preserved; both separately scoped implementation candidate clauses, paired tests, and build features retained. Actual host and release evidence recorded separately."}
 ---
 
 # Rust contract: crates/samueldb-transaction/src/isolation.rs
@@ -252,3 +262,111 @@ Controlling design references: [66-manifest-and-checkpoint-payloads.md](../../..
 **TEST-51902A0797B464C769EF-R161-01 (NotRun; verifies REQ-51902A0797B464C769EF-R161-01).** Reader at F=0 E=0 observes no object 02 after durable reservation alone; after qualified terminal plus coherent publication a fresh reader may see it.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+## Revision 209 — authorized empty results retain owner lifetime checks
+
+The selected G1-V transaction adapter MUST NOT classify a missing object, a private DDL-only descriptor's empty data set, or an equal-endpoint range as a successful read when the original physical pin or writer lifetime has expired. Scope and typed request validation remain the transaction/security/model owners' responsibilities; a denied read is not converted to an absence or a deadline oracle. Use the Storage API existing-owner pin validation described in [engine.contract.md](../../samueldb-storage-api/src/engine.contract.md) before acknowledging success on a no-content branch. No fresh pin, unrelated object traversal, public member inspection, new logical result authority, or extension of the active dependency graph is permitted. A physical check neither gives disclosure permission nor replaces the current Core operation/release boundary. Preserve original atomic cleanup and unchanged committed data when the original child expires.
+
+**REQ-51902A0797B464C769EF-R209-01.** Every otherwise successful no-content result remains subject to the exact existing pin's current liveness and deadline.
+
+**TEST-51902A0797B464C769EF-R209-01.** Compare healthy and expired same-scope reader missing Get/equal-range Scan and writer missing Get/private DDL Get/Scan. Assert typed Deadline rather than success after expiration and verify denied scope and exact original cleanup independently. Actual executed subsets are recorded in the separate verification register. No durable/production profile or full G1-V release is claimed here.
+
+## Revision 214 — Original writer final private staging checkpoint
+
+Under the approved writer-only LV5 scope, successful authorized Put/Delete must re-observe the original physical writer/base pin after the final typed owner authorization and complete relevant base lookup/comparison, before mutating the private overlay or returning a private staged/absent result. The actual provider's existing writer_base_pin gate checks exact identity, child, scope, fresh clock/deadline and now cancellation. This checkpoint observes the physical owner; no new pin, grant, callback under publication gate, or data publication occurs. Already observed cancellation refuses; no successful stage acknowledgement or committed result follows. A cancellation applied after this checkpoint may coexist with a private staged candidate; it still prevents publication if it wins the actual final provider gate. Disposal uses only exact original terminal cleanup. Existing base rows, comparison and stage allocation remain charged. No new provider/edge/profile; no claim that the checkpoint itself is a new atomic publication point.
+
+**REQ-51902A0797B464C769EF-R214-01.** MUST perform the fresh original writer provider checkpoint after authorized typed preflight, base lookup and comparison in both Put and Delete before private overlay effects/acknowledgement, preserving actual final Commit cancellation semantics.
+
+**TEST-51902A0797B464C769EF-R214-01 (separate local evidence; documentary NotRun).** Apply real original writer cancellation before an otherwise authorized Put/Delete; neither returns a successful staged result, explicit terminal writer drain succeeds, original committed value unchanged and fresh writer permitted. Confirm source ordering after last base access; the deterministic actual final publication boundary cases remain in the separate named LV5 transaction_atomicity control and are not replaced by this already-cancelled check.
+
+
+## Revision 215 — Private full relation verification
+
+**REQ-51902A0797B464C769EF-R215-01.** Given the exact current original read permit and pin, descriptor stamp and independent Security field-use grant, the private inspection MUST validate all roles before acquiring exactly one ObjectData child borrow. Enumerate the exact immutable count through budget-sized private pages, verify shape/extent and typed strict key order across page boundaries, check exact count and current field permission/pin on each page, and release every decoded entry. Reached EOF and actual exact provider end_members are separate obligations. Any failure drains or retains an unresolved obligation; only complete coverage plus successful drain creates the private closed observation. It does not create a registered Q0 attempt, result custody, public cursor or Core transfer authority. No callbacks, returned row references, whole-inventory collector or ordinary Scan dispatch.
+
+**TEST-51902A0797B464C769EF-R215-01 (NotRun for complete production contract).** Run synthetic separate request through actual Core operation permit, Transaction and Memory: old and empty pinned relation reports private 0/1; five observed rows across pages 2/2/1 reports 5/3; ungranted projection denied without inventory; physical page budget exhaustion returns no inspection and exact held ledger is restored; same original pinned reader can retry, close drains. This tests private inventory only; full Q0 predicate/projection delivery, attempt binding and Core final gate remain NotRun.
+
+
+## Revision 216 — Actual lending scan under registered attempt
+
+**REQ-51902A0797B464C769EF-R216-01.** A single PrivateRelationInventory MUST bind original reader/pin, coherent owner cut, complete Security field-use authorization and exact Core attempt lineage. A lending scanner supplies only authorized ordered predicate/projection Value references to the statically prebound evaluator; it never exposes the full decoded Record, primary key not granted as output, physical member token, or mutable authority. Validate immutable total count, shape/canonical decoding, committed position and strict key order across finite charged pages. Explicit source EOF from next(None) and exact end_members drain are distinct. Every page and nested row/value/role backing is settled before owner prepares candidate. Any refusal terminally stops scan; attempt mismatch, early compiler termination or resource failure cannot masquerade as normal empty result. No arbitrary per-call callback and no change to ordinary Scan.
+
+**TEST-51902A0797B464C769EF-R216-01 (NotRun for complete production contract).** Actual native Query fixture reads old/fresh pinned relation, exact primary order and projected fields, checks strict field roles, complete EOF and nested resource cleanup. Same original reader may retry a clean refusal; insufficient resource or incomplete scan cannot emit partial data. Independently verify LV5 baseline remains unchanged.
+
+
+## Revision 217 — Cooperative original-attempt checkpoints and exact open refusal drain
+
+**REQ-51902A0797B464C769EF-R217-01.** The original registered Q0 attempt MUST be checked before actual provider begin, after acquiring the exact child borrow and before count, before each new physical shape/copy and after decoded row work, at page completion, before and after lending role vectors, and before explicit EOF. These cooperative checkpoints use the Core attempt-specific cancellation/clock authority; never hold Core gate across provider locks or attempt to undo an already-in-flight physical copy. Cancellation at the next checkpoint terminally refuses private source progress, not absence/empty result. Owner cleanup always disposes its own exact original child and charged page/key backing independently of current cancellation. Pre-begin refusal proves no own borrow, so unrelated concurrent member activity on the same pin cannot convert a known no-borrow refusal to unresolved. A denied count after actual acquisition MUST end that exact borrow once; only successful checked end or positively proven failed-begin absence qualifies clean. Failed page/key/provider disposal is unresolved, never repaired by observing no current borrow. No original Read pin/registry close, writer cancellation or baseline Scan change.
+
+**TEST-51902A0797B464C769EF-R217-01 (NotRun for complete contract; actual scoped evidence recorded separately).** Actual Q0 cancellation test controls accepted before dispatch, after prepared output before transfer and after known transfer; source review demonstrates before/after member checkpoints. Controlled mid-scan cancellation remains NotRun unless a real bounded provider observation exists, not inferred from a final-gate latch. A failed begin/disposal must never forge a drained certificate. Verify original reader remains usable after known-clean cancellation and exact charges are restored.
+
+Approved synthetic mid-scan observation: after the trusted evaluator consumes a genuine nonempty private page, releases each lending row and the owner explicitly settles that decoded page, and strictly before another source page, the scanner may invoke the exact original attempt’s bounded static observer once. The counted provider borrow remains live; no provider/Core mutex, arbitrary callback, protected field/row/key data or public result is exposed. The observation is inert original-attempt metadata only. A one-page source may never reach this nonterminal checkpoint. Recheck authoritative cancellation immediately after the bounded wait; cancellation refuses further traversal and triggers exact drain and private result disposal. A test with two or more pages, actual pause and cancellation, independent original reader retry and exact charge restoration is required for controlled mid-scan evidence.
+
+Scoped controlled observation reported by the actual host integration test `actual_q0_cancel_during_native_member_scan_drains_and_preserves_parent`: F3/E1, two real rows, page limit 1, bounded first nonterminal page checkpoint; accepted cancel before next page yields Cancelled, original read remains eligible for a fresh independent result [42,43], and exact held ledger restoration. This is not evidence of interrupted in-flight copy, exact provider call count, distributed cancellation, or broader runtime qualification.
+
+
+## Revision 218 — exact local SQL0-Q0 owner binding
+
+**REQ-51902A0797B464C769EF-R218-01.** With_q0_selected_relation must bind exactly one original pinned relation, select by independently supplied inert stable ID, and check policy before the Catalog direct-ID lookup. An explicit ObjectRef::ExactName supplies only independent policy context; no Catalog name lookup occurs in this SQL branch. The observed Catalog name, identity and ID are checked before Model layout projection. Opaque handle selection retains original exact-incarnation and captured-epoch checks. Absent/mismatched scopes return the existing nondisclosing denial.
+
+**TEST-51902A0797B464C769EF-R218-01 (NotRun for full acceptance; scoped executed evidence recorded separately).** Original reader fixtures check exact projection, expected ID mismatch, hidden/absent field and SQL FROM mismatch. No live-source, durable or alternate-provider claim.
+
+No new package edges, Core gate, provider activation, runtime release, durable/wire format or general query compatibility is granted by this scoped safe-Rust candidate. Prior clauses and design maturity outside this exact profile remain unchanged.
+
+
+## Revision 219 — static AGG0 owner interface and shared read lifecycle
+
+**REQ-51902A0797B464C769EF-R219-01.** The existing private relation inventory takes disjoint original attempt-bound Security authorization variants. Projection retains exact predicate/projection role lending; aggregate lends only authorized operand references, never a Projection grant, and COUNT(*) has no per-row operand field vector/ticket/allocation. The aggregate scanner interface has only cooperative checkpoint/next, no physical cardinality accessor. Both variants consume the same actual ObjectData borrow, complete typed decode and strict canonical key order; exact EOF and successful provider drain remain independent requirements. Private aggregate exact-name selection first authorizes current policy name and aggregate relation prerequisites, walks the complete exact Catalog name comparison, uses reserved zero ID for absence in the independent aggregate-membership denial path, checks actual identity/name/ID authorization before detailed Model layout projection. Existing Handle branch verifies aggregate ID membership and original handle scope before source use. No second Read or provider source/count shortcut.
+
+**TEST-51902A0797B464C769EF-R219-01 (NotRun for full acceptance; scoped executed evidence recorded separately).** The selected Transaction scoped tests passed. Two independent compile-negative doctests deny public aggregate lending-row construction and use of a physical row count through the aggregate scanner interface. Actual registered host aggregate fixtures and reviewer controls reported separately. No D5/production or untested failure-injection claim.
+
+This exact native volatile candidate changes no package edges, source formats, Core gate, external service, runtime activation or wider profile maturity. Earlier clauses remain authoritative outside this scoped refinement.
+
+
+## Revision 220 — GROUP0 grouped owner integration
+
+**REQ-51902A0797B464C769EF-R220-01.** The one existing private relation inventory and RelationScanner accept the additional disjoint original-attempt grouped Security proof. GROUP0 selection uses the same full charged exact Catalog name walk and original handle checks as AGG0, but independent group-purpose prechecks, so global aggregate authorization alone cannot qualify a group. The group key and only exact authorized reducer operands are lent to the grouped evaluator; if the key is also an operand, reuse the same decoded value reference, with both field-use roles independently checked. No physical count, raw row, repeated key-field lookup, duplicate physical read, or projector result is exposed. The existing authoritative source primary-key order, typed decode, EOF, drain and actual provider clock checks remain shared. Grouping order is Query output semantics, not physical source order.
+
+**TEST-51902A0797B464C769EF-R220-01 (NotRun for full acceptance; scoped executed evidence recorded separately).** Actual GROUP0 registered-host tests, owner Security role refusals, and 2 new aggregate-group scanner/row compile-negative cases verify the scoped path. Full broader acceptance, fault injection beyond observed cases and production qualification remain NotRun.
+
+This exact local candidate changes no package edges, source format, Core gate, external service or wider profile maturity. Earlier clauses remain authoritative outside this scoped refinement.
+
+
+## Revision 220 — approved exact Q0-ORDER1 original owner handoff
+
+**REQ-51902A0797B464C769EF-R220-02.** One original typed inventory supports an ordered authorization variant; a shared prechecked exact-object lookup applies only the corresponding Aggregate or Ordered relation policy before Model projection, with complete exact-name Catalog walk and reserved absent-ID refusal. ORDER1 lends only the separately authorized predicate/projection cells and one ranking loan; rank is not a projection grant, not a source row or physical owner. The existing immutable member borrow, canonical primary-key traversal, decoded row qualification, exhaustive EOF and checked drain are shared. Rank loan cannot outlive the exact page; selected predicate/projection buffers retain their checked custody; no public raw cursor/metadata.
+
+**TEST-51902A0797B464C769EF-R220-02 (NotRun for full acceptance; scoped local evidence follows).** Selected Transaction 5 unit and 5 compile-fail doctests passed, including private ORDER1 row construction; actual independent host checks of permissions, current pinned snapshot and runtime order remain independently observed. No claim simultaneous writer publication during an outstanding metadata descriptor guard, only original cut preservation; lock is released before sort/final materialization.
+
+
+### Joint Rev220 integration note
+
+The GROUP0 and Q0-ORDER1 clauses above share the single inherited Transaction inventory/scan, explicit EOF, checked drain and Core transfer gate. The prechecked object selector now distinguishes Aggregate, Grouped and Ordered purpose variants without converting any one role to another. GROUP0 retains exact pre-scan charged preparation and single consumption; ORDER1 uses the distinct post-drain private materialization and cooperative current-attempt checkpoint. Each remains separately reviewed and activated, with no mixed request or new dependency.
+
+
+## Revision 221 — SQL-J1 local reference owner implementation
+
+**REQ-51902A0797B464C769EF-R221-01.** Authorize explicit role and original object before Model projection. Exact selected ID lookup stays on original Catalog, not parsed SQL name; original inert Handle validation is preserved. Reuse private RelationScanner and provider counted members, with separate Security Join role proof per descriptor. Freeze authorized equality, residual, predicate and projection values in charged owned row vectors; no raw physical row, ordinal or count leaves scanner. A checked u64 outer ordinal follows actual next left; one fresh right member borrow starts at same retained pin. Right None is allowed only after real terminal and checked drain; finish_outer consumes completion, next left requires that exact ordinal settled. Left None and final checked drain, all ordinals completed and no provider member obligations are required before candidate completion. On failure release both exact children; unknown closure cannot produce a stage. No physical-count shortcut or new provider edge.
+
+**TEST-51902A0797B464C769EF-R221-01.** Actual selected static host must verify right replay per left, self-join distinct roles, EOF and empty handling, cancellation and resource failure with zero partial output. Scope-specific runtime integration tracked separately; no standalone provider qualification inferred.
+
+
+## Rev221 — SDL-K1 transaction implementation
+
+**REQ-51902A0797B464C769EF-R221-K1-01.** K1 exact selection prechecks independently supplied stable KV id under current Get and point rights before catalog descriptor projection, never searches a parsed namespace name. The original immutable native Get validates one counted ObjectData membership borrow, same pin and exact canonical member order/cut, checks cancellation during member validation, and obtains exact found or complete absence. This volatile reference performs physical inventory validation, not an index probe and not a second logical scan. A moved Found entry retains original committed position and attempt-lineage typed key/value; other entries are disposed with checked release. No intermediate publication.
+
+**TEST-51902A0797B464C769EF-R221-K1-01 (verifies REQ-51902A0797B464C769EF-R221-K1-01).** Exercise authorized Found and absent; deny wrong model/name/identity/key type, disallow foreign attempt custody and corrupt/null stored value; failure during member observation/drain cannot infer absence. Independent final integration evidence is recorded in the separate verification register; hosted CI and production qualification remain NotRun.
+
+
+### Joint Rev221 integration note
+
+SQL-J1 and SDL-K1 remain separate, default-off statically reviewed roles on the same original Core transfer/cancellation gate. Join requires its exact same-pin left/right replay closure and may not substitute point evidence; K1 requires its exact single point child and may not substitute scan evidence. Both manifest feature selections can compile together without cross-admitting a request. No additional provider, publication gate, or dependency edge is introduced.
+
+Rev221 R194 exact selector clarification: the request supplies only an inert stable ID and neutral syntax, not a raw-name ObjectRef. The trusted registered adapter checks current rights and retrieves the exact immutable descriptor by stable ID under the original captured Catalog cut; Model mints its opaque ObjectRef::Handle locally before Query receives any descriptor/key binding. No second lookup, caller-minted handle, or raw-name fallback is admitted. The handle is not returned to the requestor.
+
+
+## Rev224 — D1C-ID1 transaction replay and stage prerequisite
+
+**REQ-51902A0797B464C769EF-R224-01.** Candidate cut refuses catalog epoch beyond decision frontier and reserved H=0. Reserve leaves decision frontier/catalog epoch untouched; candidate inspection does not become a reader visibility pin, actual applied state or writer authorization.
+
+**TEST-51902A0797B464C769EF-R224-01 (verifies REQ-51902A0797B464C769EF-R224-01).** Actual reserve-only and abort candidate retain prior cut; exact commit decision candidate advances independently of actual logical apply. Exact local scoped evidence recorded separately; whole-provider and production qualification remain NotRun.

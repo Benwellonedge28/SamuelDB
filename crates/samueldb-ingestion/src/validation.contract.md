@@ -3,8 +3,8 @@ document_id: "SDB-DOC-798803300106AB540985"
 title: "Rust contract: crates/samueldb-ingestion/src/validation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 8
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-ingestion/src/validation.rs"
@@ -296,3 +296,10 @@ Controlling design references: [ingestion.md](../../../docs/implementation/crate
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Scoped synthetic implementation
+
+**REQ-798803300106AB540985-R234-FIXTURE-01.** Exact ASCII TSV row ID and canonical nullable signed i128 boundaries incl MIN; strict LF, no plus, leading zero, CRLF or zero row ID; meter actual byte parsing. Existing broader roles remain held; no repository Cargo/lock activation, actual effect, graph expansion, or release.
+
+**TEST-798803300106AB540985-R234-FIXTURE-01 (NotRun in design; verifies REQ-798803300106AB540985-R234-FIXTURE-01).** Execute the exact previously approved private owner fixture acceptance in isolated selected graph, exercising positive complete scope, mismatch, cancellation/resource and cleanup where applicable. Measured compiler and runtime evidence is archived separately, not inferred from this design.

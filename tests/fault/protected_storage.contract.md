@@ -285,3 +285,8 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 — Isolated P1R1 structural fixture implementation
+
+Selected private test child executes three local tests: independent Doc168 original and alternative inert opaque tag fixture CRC/header SHA/AAD/nonce exact, foreign expected identity/ordinal/scope/slot, incomplete extent, wrong CRC, denied work/result and cancellation. Original held grant fully discharged. This is metadata-only, not authenticated ciphertext, live protected I/O fault, recovery or crypto qualification. All encryption remains held.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C58CE32FB43E89818187"
 title: "Rust contract: fuzz/fuzz_targets/wal_replay.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 198
+revision: 6
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "fuzz/fuzz_targets/wal_replay.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C58CE32FB43E89818187-813FFB0E44","REQ-C58CE32FB43E89818187-6D2BA34116","REQ-C58CE32FB43E89818187-R151-01","REQ-C58CE32FB43E89818187-R151-02","REQ-C58CE32FB43E89818187-R193-01","REQ-C58CE32FB43E89818187-R197-01","REQ-C58CE32FB43E89818187-R198-01"]
-test_ids: ["TEST-C58CE32FB43E89818187-A2E94225D0","TEST-C58CE32FB43E89818187-045C4D0ACB","TEST-C58CE32FB43E89818187-65BCA1FC25","TEST-C58CE32FB43E89818187-R151-01","TEST-C58CE32FB43E89818187-R151-02","TEST-C58CE32FB43E89818187-R193-01","TEST-C58CE32FB43E89818187-R197-01","TEST-C58CE32FB43E89818187-R198-01"]
+requirement_ids: ["REQ-C58CE32FB43E89818187-813FFB0E44","REQ-C58CE32FB43E89818187-6D2BA34116","REQ-C58CE32FB43E89818187-R151-01","REQ-C58CE32FB43E89818187-R151-02","REQ-C58CE32FB43E89818187-R193-01","REQ-C58CE32FB43E89818187-R197-01","REQ-C58CE32FB43E89818187-R198-01","REQ-C58CE32FB43E89818187-R224-01"]
+test_ids: ["TEST-C58CE32FB43E89818187-A2E94225D0","TEST-C58CE32FB43E89818187-045C4D0ACB","TEST-C58CE32FB43E89818187-65BCA1FC25","TEST-C58CE32FB43E89818187-R151-01","TEST-C58CE32FB43E89818187-R151-02","TEST-C58CE32FB43E89818187-R193-01","TEST-C58CE32FB43E89818187-R197-01","TEST-C58CE32FB43E89818187-R198-01","TEST-C58CE32FB43E89818187-R224-01"]
 referenced_requirement_ids: ["F02","F11","P099"]
 prior_document_sha256: "d125b9b33190e79de4b239b9ed844c6a39bd4cc42f92a8b2612fb2d6e0a0289b"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "Rev197 owner-approved scoped design; actual implementation and
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "b977a3d9abe21f324b0a1b399d02081f43e4416736a172b279035728df35d21c"
-paired_requirement_tests: [{"requirement":"REQ-C58CE32FB43E89818187-R151-01","test":"TEST-C58CE32FB43E89818187-R151-01","status":"NotRun"},{"requirement":"REQ-C58CE32FB43E89818187-R151-02","test":"TEST-C58CE32FB43E89818187-R151-02","status":"NotRun"},{"requirement":"REQ-C58CE32FB43E89818187-R193-01","test":"TEST-C58CE32FB43E89818187-R193-01","status":"NotRun"},{"requirement":"REQ-C58CE32FB43E89818187-R197-01","test":"TEST-C58CE32FB43E89818187-R197-01","status":"NotRun"},{"requirement":"REQ-C58CE32FB43E89818187-R198-01","test":"TEST-C58CE32FB43E89818187-R198-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C58CE32FB43E89818187-R151-01","test":"TEST-C58CE32FB43E89818187-R151-01","status":"NotRun"},{"requirement":"REQ-C58CE32FB43E89818187-R151-02","test":"TEST-C58CE32FB43E89818187-R151-02","status":"NotRun"},{"requirement":"REQ-C58CE32FB43E89818187-R193-01","test":"TEST-C58CE32FB43E89818187-R193-01","status":"NotRun"},{"requirement":"REQ-C58CE32FB43E89818187-R197-01","test":"TEST-C58CE32FB43E89818187-R197-01","status":"NotRun"},{"requirement":"REQ-C58CE32FB43E89818187-R198-01","test":"TEST-C58CE32FB43E89818187-R198-01","status":"NotRun"},{"requirement":"REQ-C58CE32FB43E89818187-R224-01","test":"TEST-C58CE32FB43E89818187-R224-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified journal frame/replay profile with fixture codec and isolated fuzz host."}
 r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"F1 unsealed-versus-sealed history recovery classification and actual crash/replay/provider proof remain independently held; no WAL replay implementation implied."}
 approved_design_scopes: ["FUZZ-WAL-ID1-RECORD: D4 scoped; runtime NotRun"]
@@ -260,3 +260,10 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 224 — D1C-ID1 scoped WAL implementation
+
+**REQ-C58CE32FB43E89818187-R224-01.** Approved exact private d1c-id1 cfg(test) record child only, no standalone fuzz target or runtime byte scan. Independent Doc67 ID1-F expected bytes; every truncation, corruption of each byte with remaining CRC, and extra byte refuse exact frame; insufficient resource refuses, original input unchanged and checked held restoration, reservation never terminal.
+
+**TEST-C58CE32FB43E89818187-R224-01 (verifies REQ-C58CE32FB43E89818187-R224-01).** id1_exact_record_every_truncation_and_corruption_refuses; compiler unit dep-info records exact original path. Final exact local evidence is separate; full runtime, provider crash/restart qualification and stable public format approval remain NotRun.

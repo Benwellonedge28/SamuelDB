@@ -3,8 +3,8 @@ document_id: "SDB-DOC-130547DA7006A5691924"
 title: "Rust contract: sdks/rust/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 198
+revision: 8
+package_revision: 236
 status: "draft"
 implementation_status: "not-started"
 component: "sdks/rust/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/client.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-130547DA7006A5691924-813FFB0E44","REQ-130547DA7006A5691924-6D2BA34116","REQ-130547DA7006A5691924-R154-01","REQ-130547DA7006A5691924-R154-02","REQ-130547DA7006A5691924-R165-01","REQ-130547DA7006A5691924-R193-01","REQ-130547DA7006A5691924-R197-01","REQ-130547DA7006A5691924-R198-01"]
-test_ids: ["TEST-130547DA7006A5691924-A2E94225D0","TEST-130547DA7006A5691924-C5E10E3BB0","TEST-130547DA7006A5691924-D1764D4AC7","TEST-130547DA7006A5691924-R154-01","TEST-130547DA7006A5691924-R154-02","TEST-130547DA7006A5691924-R165-01","TEST-130547DA7006A5691924-R193-01","TEST-130547DA7006A5691924-R197-01","TEST-130547DA7006A5691924-R198-01"]
+requirement_ids: ["REQ-130547DA7006A5691924-813FFB0E44","REQ-130547DA7006A5691924-6D2BA34116","REQ-130547DA7006A5691924-R154-01","REQ-130547DA7006A5691924-R154-02","REQ-130547DA7006A5691924-R165-01","REQ-130547DA7006A5691924-R193-01","REQ-130547DA7006A5691924-R197-01","REQ-130547DA7006A5691924-R198-01","REQ-130547DA7006A5691924-R236-01"]
+test_ids: ["TEST-130547DA7006A5691924-A2E94225D0","TEST-130547DA7006A5691924-C5E10E3BB0","TEST-130547DA7006A5691924-D1764D4AC7","TEST-130547DA7006A5691924-R154-01","TEST-130547DA7006A5691924-R154-02","TEST-130547DA7006A5691924-R165-01","TEST-130547DA7006A5691924-R193-01","TEST-130547DA7006A5691924-R197-01","TEST-130547DA7006A5691924-R198-01","TEST-130547DA7006A5691924-R236-01"]
 referenced_requirement_ids: ["F25","F54","F81","P099"]
 prior_document_sha256: "3e6a68288d6cfffe0f9e90c4a9e9185b476055972d23e129522d388c4cdf4728"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "e8926c2d8b29311f24b35a9fa4069c04800d3aa996380f4d124e6299256e6747"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-130547DA7006A5691924-813FFB0E44","REQ-130547DA7006A5691924-6D2BA34116"],"dependency":["TEST-130547DA7006A5691924-D1764D4AC7"],"verification":["TEST-130547DA7006A5691924-D1764D4AC7"]}}
-paired_requirement_tests: [{"requirement":"REQ-130547DA7006A5691924-R154-01","test":"TEST-130547DA7006A5691924-R154-01","status":"NotRun"},{"requirement":"REQ-130547DA7006A5691924-R154-02","test":"TEST-130547DA7006A5691924-R154-02","status":"NotRun"},{"requirement":"REQ-130547DA7006A5691924-R165-01","test":"TEST-130547DA7006A5691924-R165-01","status":"NotRun"},{"requirement":"REQ-130547DA7006A5691924-R193-01","test":"TEST-130547DA7006A5691924-R193-01","status":"NotRun"},{"requirement":"REQ-130547DA7006A5691924-R197-01","test":"TEST-130547DA7006A5691924-R197-01","status":"NotRun"},{"requirement":"REQ-130547DA7006A5691924-R198-01","test":"TEST-130547DA7006A5691924-R198-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-130547DA7006A5691924-R154-01","test":"TEST-130547DA7006A5691924-R154-01","status":"NotRun"},{"requirement":"REQ-130547DA7006A5691924-R154-02","test":"TEST-130547DA7006A5691924-R154-02","status":"NotRun"},{"requirement":"REQ-130547DA7006A5691924-R165-01","test":"TEST-130547DA7006A5691924-R165-01","status":"NotRun"},{"requirement":"REQ-130547DA7006A5691924-R193-01","test":"TEST-130547DA7006A5691924-R193-01","status":"NotRun"},{"requirement":"REQ-130547DA7006A5691924-R197-01","test":"TEST-130547DA7006A5691924-R197-01","status":"NotRun"},{"requirement":"REQ-130547DA7006A5691924-R198-01","test":"TEST-130547DA7006A5691924-R198-01","status":"NotRun"},{"requirement":"REQ-130547DA7006A5691924-R236-01","test":"TEST-130547DA7006A5691924-R236-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified W1/client typed SDK lifecycle and actual process/transport boundaries."}
 r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of exact native local Rust SDK public wrapper and separately selected same-owner compatibility verification target; no remote/W1/durable/cross-language SDK claim."}
 approved_design_scopes: ["RSDK-LOCAL1: D4 scoped; runtime NotRun","RSDK-LOCAL1-VERIFY: D4 scoped; runtime NotRun"]
@@ -313,3 +313,12 @@ Controlling design references: [client.md](../../../docs/implementation/crates/c
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 — Selected local implementation
+
+LocalDb::wrap_local consumes a genuine Ready owner handle; stale lifecycle refuses. BeginRead/BeginWrite, associated exact read/write results, consuming End/Commit/Abort, same Core close fence are directly delegated. Commit consumes the writer; original Core Drop performs terminal custody disposal without overriding the receipt or retrying. SDK adds no provider construction or representation conversion. Compile-negative borrowed read cannot outlive original database. Detached real host parity tested separately; native registered SDK compatibility target remains held pending host graph correction.
+
+**REQ-130547DA7006A5691924-R236-01.** Preserve the original approved scoped owner path and fail closed outside its selected contract.
+
+**TEST-130547DA7006A5691924-R236-01 (NotRun contractual register; verifies REQ-130547DA7006A5691924-R236-01).** Reproduce the exact selected and negative observations above against actual owners. Local execution evidence is recorded separately; this amendment makes no production/hosted readiness assertion.

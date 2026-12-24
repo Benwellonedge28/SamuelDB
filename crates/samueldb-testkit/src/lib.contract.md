@@ -3,8 +3,8 @@ document_id: "SDB-DOC-7737797D71B5B032ADF3"
 title: "Rust contract: crates/samueldb-testkit/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 160
+revision: 6
+package_revision: 238
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-testkit/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-7737797D71B5B032ADF3-813FFB0E44","REQ-7737797D71B5B032ADF3-6D2BA34116","REQ-7737797D71B5B032ADF3-R154-01","REQ-7737797D71B5B032ADF3-R154-02"]
-test_ids: ["TEST-7737797D71B5B032ADF3-A2E94225D0","TEST-7737797D71B5B032ADF3-1559B87472","TEST-7737797D71B5B032ADF3-988B5DEC8E","TEST-7737797D71B5B032ADF3-R154-01","TEST-7737797D71B5B032ADF3-R154-02"]
+requirement_ids: ["REQ-7737797D71B5B032ADF3-813FFB0E44","REQ-7737797D71B5B032ADF3-6D2BA34116","REQ-7737797D71B5B032ADF3-R154-01","REQ-7737797D71B5B032ADF3-R154-02","REQ-7737797D71B5B032ADF3-R238-01"]
+test_ids: ["TEST-7737797D71B5B032ADF3-A2E94225D0","TEST-7737797D71B5B032ADF3-1559B87472","TEST-7737797D71B5B032ADF3-988B5DEC8E","TEST-7737797D71B5B032ADF3-R154-01","TEST-7737797D71B5B032ADF3-R154-02","TEST-7737797D71B5B032ADF3-R238-01"]
 referenced_requirement_ids: ["F56","F82","P099"]
 prior_document_sha256: "10c7ec344fe87400fb17f4d405d6563d263bb34a80b1a6ec12e5ddec7b7a6a55"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "8c505b277345316582e4dfd210f9f40d01509b650e299ee0c016b44fc8702b40"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-7737797D71B5B032ADF3-813FFB0E44","REQ-7737797D71B5B032ADF3-6D2BA34116"],"dependency":["TEST-7737797D71B5B032ADF3-988B5DEC8E"],"verification":["TEST-7737797D71B5B032ADF3-988B5DEC8E"]}}
-paired_requirement_tests: [{"requirement":"REQ-7737797D71B5B032ADF3-R154-01","test":"TEST-7737797D71B5B032ADF3-R154-01","status":"NotRun"},{"requirement":"REQ-7737797D71B5B032ADF3-R154-02","test":"TEST-7737797D71B5B032ADF3-R154-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-7737797D71B5B032ADF3-R154-01","test":"TEST-7737797D71B5B032ADF3-R154-01","status":"NotRun"},{"requirement":"REQ-7737797D71B5B032ADF3-R154-02","test":"TEST-7737797D71B5B032ADF3-R154-02","status":"NotRun"},{"requirement":"REQ-7737797D71B5B032ADF3-R238-01","test":"TEST-7737797D71B5B032ADF3-R238-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-testkit/src/lib.rs
@@ -250,3 +250,17 @@ The exact scoped mode3 library source module set (relative to src, all existing 
 Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [contract_lint.contract.md](contract_lint.contract.md) · [database.contract.md](database.contract.md) · [fault_injection.contract.md](fault_injection.contract.md) · [fixtures.contract.md](fixtures.contract.md) · [property.contract.md](property.contract.md) · [recovery.contract.md](recovery.contract.md) · [safe_rust_gate.contract.md](safe_rust_gate.contract.md) · [storage.contract.md](storage.contract.md) · [transactions.contract.md](transactions.contract.md).
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 238 — Proposed private D1C verification fixture (pending grouped approval)
+
+Proposed pending grouped owner approval: select only recovery helper under distinct d1c-recovery-fixture; mixed G1V compile-refused; ordinary nine-role G1V verification helper group unchanged. No D1C runtime composition, no public receipt.
+
+**REQ-7737797D71B5B032ADF3-R238-01.** Preserve the exact scoped independent fixture and withheld public authority; no approval follows from tested draft.
+
+**TEST-7737797D71B5B032ADF3-R238-01 (NotRun contractual register; verifies REQ-7737797D71B5B032ADF3-R238-01).** Reproduce the named selected actual owner/private observations and independent negative cases; separately record local draft tests. No production or hosted readiness follows.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.

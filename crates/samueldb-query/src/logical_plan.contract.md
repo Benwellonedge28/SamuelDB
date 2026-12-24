@@ -3,8 +3,8 @@ document_id: "SDB-DOC-059AE7B9EEF16BB978DC"
 title: "Rust contract: crates/samueldb-query/src/logical_plan.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 12
-package_revision: 194
+revision: 14
+package_revision: 216
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/logical_plan.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-059AE7B9EEF16BB978DC-9E73E878F3","REQ-059AE7B9EEF16BB978DC-53D0C7ED15","REQ-059AE7B9EEF16BB978DC-R153-01","REQ-059AE7B9EEF16BB978DC-R153-02","REQ-059AE7B9EEF16BB978DC-R164-01","REQ-059AE7B9EEF16BB978DC-R168-01","REQ-059AE7B9EEF16BB978DC-R169-01","REQ-059AE7B9EEF16BB978DC-R170-01","REQ-059AE7B9EEF16BB978DC-R171-01","REQ-059AE7B9EEF16BB978DC-R172-01","REQ-059AE7B9EEF16BB978DC-R186-01","REQ-059AE7B9EEF16BB978DC-R192-01","REQ-059AE7B9EEF16BB978DC-R194-01"]
-test_ids: ["TEST-059AE7B9EEF16BB978DC-2B1D6194EB","TEST-059AE7B9EEF16BB978DC-48C4A42302","TEST-059AE7B9EEF16BB978DC-E7C1DD2897","TEST-059AE7B9EEF16BB978DC-R153-01","TEST-059AE7B9EEF16BB978DC-R153-02","TEST-059AE7B9EEF16BB978DC-R164-01","TEST-059AE7B9EEF16BB978DC-R168-01","TEST-059AE7B9EEF16BB978DC-R169-01","TEST-059AE7B9EEF16BB978DC-R170-01","TEST-059AE7B9EEF16BB978DC-R171-01","TEST-059AE7B9EEF16BB978DC-R172-01","TEST-059AE7B9EEF16BB978DC-R186-01","TEST-059AE7B9EEF16BB978DC-R192-01","TEST-059AE7B9EEF16BB978DC-R194-01"]
+requirement_ids: ["REQ-059AE7B9EEF16BB978DC-9E73E878F3","REQ-059AE7B9EEF16BB978DC-53D0C7ED15","REQ-059AE7B9EEF16BB978DC-R153-01","REQ-059AE7B9EEF16BB978DC-R153-02","REQ-059AE7B9EEF16BB978DC-R164-01","REQ-059AE7B9EEF16BB978DC-R168-01","REQ-059AE7B9EEF16BB978DC-R169-01","REQ-059AE7B9EEF16BB978DC-R170-01","REQ-059AE7B9EEF16BB978DC-R171-01","REQ-059AE7B9EEF16BB978DC-R172-01","REQ-059AE7B9EEF16BB978DC-R186-01","REQ-059AE7B9EEF16BB978DC-R192-01","REQ-059AE7B9EEF16BB978DC-R194-01","REQ-059AE7B9EEF16BB978DC-R215-01","REQ-059AE7B9EEF16BB978DC-R216-01"]
+test_ids: ["TEST-059AE7B9EEF16BB978DC-2B1D6194EB","TEST-059AE7B9EEF16BB978DC-48C4A42302","TEST-059AE7B9EEF16BB978DC-E7C1DD2897","TEST-059AE7B9EEF16BB978DC-R153-01","TEST-059AE7B9EEF16BB978DC-R153-02","TEST-059AE7B9EEF16BB978DC-R164-01","TEST-059AE7B9EEF16BB978DC-R168-01","TEST-059AE7B9EEF16BB978DC-R169-01","TEST-059AE7B9EEF16BB978DC-R170-01","TEST-059AE7B9EEF16BB978DC-R171-01","TEST-059AE7B9EEF16BB978DC-R172-01","TEST-059AE7B9EEF16BB978DC-R186-01","TEST-059AE7B9EEF16BB978DC-R192-01","TEST-059AE7B9EEF16BB978DC-R194-01","TEST-059AE7B9EEF16BB978DC-R215-01","TEST-059AE7B9EEF16BB978DC-R216-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66","P099"]
 prior_document_sha256: "9d900e0e8e7f2a04b10396be96571c5f2d73bba6c305534a3f37c8b7c62f425d"
 source_revision: "Rev145"
@@ -25,9 +25,11 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "4c0eaa2e7d3b025688e3beb49a9f53b7fef5baf11af3395fbb643aface3b16da"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-059AE7B9EEF16BB978DC-9E73E878F3","REQ-059AE7B9EEF16BB978DC-53D0C7ED15"],"dependency":["TEST-059AE7B9EEF16BB978DC-E7C1DD2897"],"verification":["TEST-059AE7B9EEF16BB978DC-E7C1DD2897"]}}
-paired_requirement_tests: [{"requirement":"REQ-059AE7B9EEF16BB978DC-R153-01","test":"TEST-059AE7B9EEF16BB978DC-R153-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R153-02","test":"TEST-059AE7B9EEF16BB978DC-R153-02","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R164-01","test":"TEST-059AE7B9EEF16BB978DC-R164-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R168-01","test":"TEST-059AE7B9EEF16BB978DC-R168-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R169-01","test":"TEST-059AE7B9EEF16BB978DC-R169-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R170-01","test":"TEST-059AE7B9EEF16BB978DC-R170-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R171-01","test":"TEST-059AE7B9EEF16BB978DC-R171-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R172-01","test":"TEST-059AE7B9EEF16BB978DC-R172-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R186-01","test":"TEST-059AE7B9EEF16BB978DC-R186-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R192-01","test":"TEST-059AE7B9EEF16BB978DC-R192-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R194-01","test":"TEST-059AE7B9EEF16BB978DC-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-059AE7B9EEF16BB978DC-R153-01","test":"TEST-059AE7B9EEF16BB978DC-R153-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R153-02","test":"TEST-059AE7B9EEF16BB978DC-R153-02","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R164-01","test":"TEST-059AE7B9EEF16BB978DC-R164-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R168-01","test":"TEST-059AE7B9EEF16BB978DC-R168-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R169-01","test":"TEST-059AE7B9EEF16BB978DC-R169-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R170-01","test":"TEST-059AE7B9EEF16BB978DC-R170-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R171-01","test":"TEST-059AE7B9EEF16BB978DC-R171-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R172-01","test":"TEST-059AE7B9EEF16BB978DC-R172-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R186-01","test":"TEST-059AE7B9EEF16BB978DC-R186-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R192-01","test":"TEST-059AE7B9EEF16BB978DC-R192-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R194-01","test":"TEST-059AE7B9EEF16BB978DC-R194-01","status":"NotRun"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R215-01","test":"TEST-059AE7B9EEF16BB978DC-R215-01","status":"Pass"},{"requirement":"REQ-059AE7B9EEF16BB978DC-R216-01","test":"TEST-059AE7B9EEF16BB978DC-R216-01","status":"Pass"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r215_evidence: {"scope":"independent private Q0 structural source fixture; no active Query package","status":"Pass","live_Q0_runtime":"NotRun","broader_maturity":"unchanged"}
+r216_evidence: {"scope":"explicit local q0-reference selected source","status":"Pass","broader_maturity":"unchanged"}
 ---
 
 # Rust contract: crates/samueldb-query/src/logical_plan.rs
@@ -368,3 +370,21 @@ Controlling design references: [query.md](../../../docs/implementation/crates/qu
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## R215 — Independent private Q0 source candidate
+
+**REQ-059AE7B9EEF16BB978DC-R215-01.** Retain one exact borrowed layout identity, its primary declaration, one explicit ordered projection and optional structurally checked predicate. No identity-only reconstruction, second source, plan rewrite, provider selection or public execution.
+
+**TEST-059AE7B9EEF16BB978DC-R215-01 (Pass; verifies REQ-059AE7B9EEF16BB978DC-R215-01).** Observed in the independent Rust test harness against the exact Rev214 owner libraries: original_layout_frozen_roles_reference_filter_then_projection. Actual owner-derived same layout remains matched, primary ID retained, explicit reordered projection remains [role3,role1], and private guard evaluation is independently checked.
+
+This is evidence for the stated local structural/evaluation helper only, not a live Q0 read, policy or attempt admission, complete result publication, runtime qualification, provider readiness, or a new build/profile selection. Existing document-level NotRun, historical requirements and outstanding gates remain unchanged. The private candidate source and its associated contract are colocated; the separate scratch test harness is not part of the repository source graph.
+
+
+## R216 — Owner-approved immutable local Q0 static binding
+
+**REQ-059AE7B9EEF16BB978DC-R216-01.** Retain exactly one original borrowed layout identity and primary declaration, explicit ordered projection and optional checked predicate. Lower no other mode, expression source, second relation or independent input.
+
+**TEST-059AE7B9EEF16BB978DC-R216-01 (Pass; verifies REQ-059AE7B9EEF16BB978DC-R216-01).** Observed host integration q0_real_owner_exact_order_pinned_cut_and_independent_charged_attempts: exact original pinned relation result, ordered requested projection and independent charged attempts preserve the original Read. No ordered supplemental profile or second relation qualified.
+
+The exact static evaluator design was owner approved; document-level historical statuses and unsupported optional profiles remain unchanged. No release, hosted CI or global runtime qualification follows merely from selected local build.

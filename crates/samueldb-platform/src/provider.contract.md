@@ -3,8 +3,8 @@ document_id: "SDB-DOC-03400A96B7AE0B1B9180"
 title: "Rust contract: crates/samueldb-platform/src/provider.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 160
+revision: 6
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-platform/src/provider.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/platform.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-03400A96B7AE0B1B9180-813FFB0E44","REQ-03400A96B7AE0B1B9180-6D2BA34116","REQ-03400A96B7AE0B1B9180-R153-01","REQ-03400A96B7AE0B1B9180-R153-02","REQ-03400A96B7AE0B1B9180-R158-01","REQ-03400A96B7AE0B1B9180-R160-01"]
-test_ids: ["TEST-03400A96B7AE0B1B9180-A2E94225D0","TEST-03400A96B7AE0B1B9180-9FC8F8A341","TEST-03400A96B7AE0B1B9180-462CB555EF","TEST-03400A96B7AE0B1B9180-R153-01","TEST-03400A96B7AE0B1B9180-R153-02","TEST-03400A96B7AE0B1B9180-R158-01","TEST-03400A96B7AE0B1B9180-R160-01"]
+requirement_ids: ["REQ-03400A96B7AE0B1B9180-813FFB0E44","REQ-03400A96B7AE0B1B9180-6D2BA34116","REQ-03400A96B7AE0B1B9180-R153-01","REQ-03400A96B7AE0B1B9180-R153-02","REQ-03400A96B7AE0B1B9180-R158-01","REQ-03400A96B7AE0B1B9180-R160-01","REQ-03400A96B7AE0B1B9180-R223-01"]
+test_ids: ["TEST-03400A96B7AE0B1B9180-A2E94225D0","TEST-03400A96B7AE0B1B9180-9FC8F8A341","TEST-03400A96B7AE0B1B9180-462CB555EF","TEST-03400A96B7AE0B1B9180-R153-01","TEST-03400A96B7AE0B1B9180-R153-02","TEST-03400A96B7AE0B1B9180-R158-01","TEST-03400A96B7AE0B1B9180-R160-01","TEST-03400A96B7AE0B1B9180-R223-01"]
 referenced_requirement_ids: ["F03","F20","F50","F79","P099"]
 prior_document_sha256: "3645580bf765bf8a42b674b65b4b20e26f395733867ed0019e8bd8217b861329"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "97f3a2830bccea3718df59d9f104c3b8f7fe0376e1d13bc42b8a57c95c88de3a"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-03400A96B7AE0B1B9180-813FFB0E44","REQ-03400A96B7AE0B1B9180-6D2BA34116"],"dependency":["TEST-03400A96B7AE0B1B9180-462CB555EF"],"verification":["TEST-03400A96B7AE0B1B9180-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-03400A96B7AE0B1B9180-R153-01","test":"TEST-03400A96B7AE0B1B9180-R153-01","status":"NotRun"},{"requirement":"REQ-03400A96B7AE0B1B9180-R153-02","test":"TEST-03400A96B7AE0B1B9180-R153-02","status":"NotRun"},{"requirement":"REQ-03400A96B7AE0B1B9180-R158-01","test":"TEST-03400A96B7AE0B1B9180-R158-01","status":"NotRun"},{"requirement":"REQ-03400A96B7AE0B1B9180-R160-01","test":"TEST-03400A96B7AE0B1B9180-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-03400A96B7AE0B1B9180-R153-01","test":"TEST-03400A96B7AE0B1B9180-R153-01","status":"NotRun"},{"requirement":"REQ-03400A96B7AE0B1B9180-R153-02","test":"TEST-03400A96B7AE0B1B9180-R153-02","status":"NotRun"},{"requirement":"REQ-03400A96B7AE0B1B9180-R158-01","test":"TEST-03400A96B7AE0B1B9180-R158-01","status":"NotRun"},{"requirement":"REQ-03400A96B7AE0B1B9180-R160-01","test":"TEST-03400A96B7AE0B1B9180-R160-01","status":"NotRun"},{"requirement":"REQ-03400A96B7AE0B1B9180-R223-01","test":"TEST-03400A96B7AE0B1B9180-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-platform/src/provider.rs
@@ -256,3 +256,10 @@ Controlling design references: [89-d1c-safe-provider-and-fencing.md](../../../do
 **TEST-03400A96B7AE0B1B9180-R160-01 (NotRun; verifies REQ-03400A96B7AE0B1B9180-R160-01).** NotRun: Stage an operation at fence 9, enqueue without submission, then retire fence 9 and acquire fence 10. Old queued work never reaches the target; its receipt cannot be minted by fence 10.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 223 — Native closed fixture mechanics prerequisite
+
+**REQ-03400A96B7AE0B1B9180-R223-01.** Physical receipt scope is owned by filesystem.rs; existing volatile ProviderEvidence remains unchanged. The move-only OperationReceipt binds root, provider, qualification generation, live fence, sequence, exact target/file extent and actual directory barrier; no nominal host, label or old queued operation can mint a new receipt. Rechecking yields private fixture observation only, not full durable provider admission.
+
+**TEST-03400A96B7AE0B1B9180-R223-01 (verifies REQ-03400A96B7AE0B1B9180-R223-01).** Actual filesystem tests reject stale queued request under successor generation and stale receipt after replacement and fence reacquire; existing volatile independent host identity test unchanged. The actual scoped observations are recorded in the separate verification register; production durability, hosted CI and D1C activation remain NotRun.

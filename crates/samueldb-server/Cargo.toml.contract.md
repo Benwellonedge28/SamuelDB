@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BF85979A54104D1C2B8A"
 title: "Build contract: crates/samueldb-server/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 7
+package_revision: 236
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-server/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/server.md"
 parent_basis: "owner crate"
 dependencies: ["core","config","protocol","query","transaction","recovery","security","platform","observability","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-BF85979A54104D1C2B8A-074848E0F6","REQ-BF85979A54104D1C2B8A-2649C12C29","REQ-BF85979A54104D1C2B8A-39988937F7","REQ-BF85979A54104D1C2B8A-BBFC16FDE3","REQ-BF85979A54104D1C2B8A-8BDBFFB283","REQ-BF85979A54104D1C2B8A-5831A23246","REQ-BF85979A54104D1C2B8A-FA19F47C71","REQ-BF85979A54104D1C2B8A-R154-01","REQ-BF85979A54104D1C2B8A-R154-02","REQ-BF85979A54104D1C2B8A-R195-01","REQ-BF85979A54104D1C2B8A-R196-01"]
-test_ids: ["TEST-BF85979A54104D1C2B8A-9A8163E88B","TEST-BF85979A54104D1C2B8A-R154-01","TEST-BF85979A54104D1C2B8A-R154-02","TEST-BF85979A54104D1C2B8A-R195-01","TEST-BF85979A54104D1C2B8A-R196-01"]
+requirement_ids: ["REQ-BF85979A54104D1C2B8A-074848E0F6","REQ-BF85979A54104D1C2B8A-2649C12C29","REQ-BF85979A54104D1C2B8A-39988937F7","REQ-BF85979A54104D1C2B8A-BBFC16FDE3","REQ-BF85979A54104D1C2B8A-8BDBFFB283","REQ-BF85979A54104D1C2B8A-5831A23246","REQ-BF85979A54104D1C2B8A-FA19F47C71","REQ-BF85979A54104D1C2B8A-R154-01","REQ-BF85979A54104D1C2B8A-R154-02","REQ-BF85979A54104D1C2B8A-R195-01","REQ-BF85979A54104D1C2B8A-R196-01","REQ-BF85979A54104D1C2B8A-R235-01","REQ-BF85979A54104D1C2B8A-R236-01"]
+test_ids: ["TEST-BF85979A54104D1C2B8A-9A8163E88B","TEST-BF85979A54104D1C2B8A-R154-01","TEST-BF85979A54104D1C2B8A-R154-02","TEST-BF85979A54104D1C2B8A-R195-01","TEST-BF85979A54104D1C2B8A-R196-01","TEST-BF85979A54104D1C2B8A-R235-01","TEST-BF85979A54104D1C2B8A-R236-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "c86bb75a10e717f46384957b3304652378a9aef18ac65e823cb007c8b3edd92c"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "047cf7d27cc0d9ab3b76907ad78a246409c54761f3ad802c08efd6e0dbd6fb72"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-BF85979A54104D1C2B8A-074848E0F6","REQ-BF85979A54104D1C2B8A-2649C12C29"],"requirements":["REQ-BF85979A54104D1C2B8A-39988937F7","REQ-BF85979A54104D1C2B8A-BBFC16FDE3"],"dependency":["REQ-BF85979A54104D1C2B8A-074848E0F6","REQ-BF85979A54104D1C2B8A-2649C12C29"],"failure":["REQ-BF85979A54104D1C2B8A-5831A23246","REQ-BF85979A54104D1C2B8A-FA19F47C71"],"verification":["TEST-BF85979A54104D1C2B8A-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-BF85979A54104D1C2B8A-R154-01","test":"TEST-BF85979A54104D1C2B8A-R154-01","status":"NotRun"},{"requirement":"REQ-BF85979A54104D1C2B8A-R154-02","test":"TEST-BF85979A54104D1C2B8A-R154-02","status":"NotRun"},{"requirement":"REQ-BF85979A54104D1C2B8A-R195-01","test":"TEST-BF85979A54104D1C2B8A-R195-01","status":"NotRun"},{"requirement":"REQ-BF85979A54104D1C2B8A-R196-01","test":"TEST-BF85979A54104D1C2B8A-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-BF85979A54104D1C2B8A-R154-01","test":"TEST-BF85979A54104D1C2B8A-R154-01","status":"NotRun"},{"requirement":"REQ-BF85979A54104D1C2B8A-R154-02","test":"TEST-BF85979A54104D1C2B8A-R154-02","status":"NotRun"},{"requirement":"REQ-BF85979A54104D1C2B8A-R195-01","test":"TEST-BF85979A54104D1C2B8A-R195-01","status":"NotRun"},{"requirement":"REQ-BF85979A54104D1C2B8A-R196-01","test":"TEST-BF85979A54104D1C2B8A-R196-01","status":"NotRun"},{"requirement":"REQ-BF85979A54104D1C2B8A-R235-01","test":"TEST-BF85979A54104D1C2B8A-R235-01","status":"NotRun"},{"requirement":"REQ-BF85979A54104D1C2B8A-R236-01","test":"TEST-BF85979A54104D1C2B8A-R236-01","status":"NotRun"}]
 r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun."}
 ---
@@ -219,3 +219,19 @@ Controlling design references: [server.md](../../docs/implementation/crates/serv
 **Remaining gate:** Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 local fixture source and selected workspace candidate
+
+REQ-BF85979A54104D1C2B8A-R235-01: Materialize the exact approved existing local fixture package candidate as non-default workspace member under its selected default-off feature and explicit single library root. Root admission separately reconciles all internal lock identities; no automatic targets, external/dev/build/proc-macro additions or runtime profile activation. Preserve the exact earlier named role and dependency ceilings.
+
+TEST-BF85979A54104D1C2B8A-R235-01: Independently inspect selected package Cargo tree, source dep-info, default-off and exact feature test/Clippy. For multi-cell Protocol reject mixed selectors; index family evidence retains prior external host fixtures where direct Platform/Registry edges excluded. Separate exact actual local build/graph/test register; no hosted CI, live network, public authority or deployment evidence.
+
+
+## Revision 236 — Selected local implementation
+
+Default-off independent server-local1-reference selects only Core/g1-v and Error/g1-v; original server-life0-reference has no dependency and retains original shape. Combined selectors compile-refuse. No listener/protocol/native/auth provider edge added.
+
+**REQ-BF85979A54104D1C2B8A-R236-01.** Preserve the original approved scoped owner path and fail closed outside its selected contract.
+
+**TEST-BF85979A54104D1C2B8A-R236-01 (NotRun contractual register; verifies REQ-BF85979A54104D1C2B8A-R236-01).** Reproduce the exact selected and negative observations above against actual owners. Local execution evidence is recorded separately; this amendment makes no production/hosted readiness assertion.

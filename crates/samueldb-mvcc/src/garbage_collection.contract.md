@@ -3,8 +3,8 @@ document_id: "SDB-DOC-7447D7FB7E2275C83553"
 title: "Rust contract: crates/samueldb-mvcc/src/garbage_collection.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 160
+revision: 5
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-mvcc/src/garbage_collection.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/mvcc.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-7447D7FB7E2275C83553-813FFB0E44","REQ-7447D7FB7E2275C83553-6D2BA34116","REQ-7447D7FB7E2275C83553-R150-01","REQ-7447D7FB7E2275C83553-R150-02","REQ-7447D7FB7E2275C83553-R159-01","REQ-7447D7FB7E2275C83553-R160-01"]
-test_ids: ["TEST-7447D7FB7E2275C83553-A2E94225D0","TEST-7447D7FB7E2275C83553-1865E8E7DD","TEST-7447D7FB7E2275C83553-3557EC113F","TEST-7447D7FB7E2275C83553-R150-01","TEST-7447D7FB7E2275C83553-R150-02","TEST-7447D7FB7E2275C83553-R159-01","TEST-7447D7FB7E2275C83553-R160-01"]
+requirement_ids: ["REQ-7447D7FB7E2275C83553-813FFB0E44","REQ-7447D7FB7E2275C83553-6D2BA34116","REQ-7447D7FB7E2275C83553-R150-01","REQ-7447D7FB7E2275C83553-R150-02","REQ-7447D7FB7E2275C83553-R159-01","REQ-7447D7FB7E2275C83553-R160-01","REQ-7447D7FB7E2275C83553-R223-01"]
+test_ids: ["TEST-7447D7FB7E2275C83553-A2E94225D0","TEST-7447D7FB7E2275C83553-1865E8E7DD","TEST-7447D7FB7E2275C83553-3557EC113F","TEST-7447D7FB7E2275C83553-R150-01","TEST-7447D7FB7E2275C83553-R150-02","TEST-7447D7FB7E2275C83553-R159-01","TEST-7447D7FB7E2275C83553-R160-01","TEST-7447D7FB7E2275C83553-R223-01"]
 referenced_requirement_ids: ["F12","F13","F65","P099"]
 prior_document_sha256: "898006f20fe56df24696f21408f565374d7ee1962546499d66a475c4e1f52f40"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 externa
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "c98abb6e651cf8b6096b5e08cfda2d39944b82b423e9ef64e52c384c75e84d23"
-paired_requirement_tests: [{"requirement":"REQ-7447D7FB7E2275C83553-R150-01","test":"TEST-7447D7FB7E2275C83553-R150-01","status":"NotRun"},{"requirement":"REQ-7447D7FB7E2275C83553-R150-02","test":"TEST-7447D7FB7E2275C83553-R150-02","status":"NotRun"},{"requirement":"REQ-7447D7FB7E2275C83553-R159-01","test":"TEST-7447D7FB7E2275C83553-R159-01","status":"NotRun"},{"requirement":"REQ-7447D7FB7E2275C83553-R160-01","test":"TEST-7447D7FB7E2275C83553-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-7447D7FB7E2275C83553-R150-01","test":"TEST-7447D7FB7E2275C83553-R150-01","status":"NotRun"},{"requirement":"REQ-7447D7FB7E2275C83553-R150-02","test":"TEST-7447D7FB7E2275C83553-R150-02","status":"NotRun"},{"requirement":"REQ-7447D7FB7E2275C83553-R159-01","test":"TEST-7447D7FB7E2275C83553-R159-01","status":"NotRun"},{"requirement":"REQ-7447D7FB7E2275C83553-R160-01","test":"TEST-7447D7FB7E2275C83553-R160-01","status":"NotRun"},{"requirement":"REQ-7447D7FB7E2275C83553-R223-01","test":"TEST-7447D7FB7E2275C83553-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-mvcc/src/garbage_collection.rs
@@ -236,3 +236,10 @@ Controlling design references: [57-restart-checkpoint-and-durability-evidence.md
 **TEST-7447D7FB7E2275C83553-R160-01 (NotRun; verifies REQ-7447D7FB7E2275C83553-R160-01).** New checkpoint carries H=2 and count1 but omitted origin for 02; retain old reserve WAL even when all view pins closed.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Rev223 — D1C-ID1 shared typed prerequisite
+
+**REQ-7447D7FB7E2275C83553-R223-01.** Pure mode3 assessment borrows original independently admitted complete successor tuple and allocation-origin tuple evidence without assigning a new byte format. A missing successor, missing/empty/mismatched origin or any unknown/present reader, child, writer, backup, outcome, range or uncertain custody protection retains original. All inspections are metered, and even positive result is eligible for original owner review only, not detachment, destruction, refund or replay authorization.
+
+**TEST-7447D7FB7E2275C83553-R223-01 (verifies REQ-7447D7FB7E2275C83553-R223-01).** Exact origin02 required even when all pins closed; no successor, omitted origin and each independent uncertain/live protection retain. Scoped fixture only, actual checkpoint and reclamation NotRun. Actual integrated evidence is recorded separately.

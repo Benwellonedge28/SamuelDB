@@ -3,8 +3,8 @@ document_id: "SDB-DOC-42C88C72F748FAF93247"
 title: "Rust contract: crates/samueldb-migration/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-migration/src/lib.rs"
@@ -294,3 +294,10 @@ Controlling design references: [migration.md](../../../docs/implementation/crate
 **Remaining gate:** Pure independent movement-plan scope approval pending. Actual AP1 typed import, destination publication, writer fence/reverse operational history held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Scoped synthetic implementation
+
+**REQ-42C88C72F748FAF93247-R234-FIXTURE-01.** Separate default-off mig-plan-v1 and mig-moveplan-v1, reject feature union; single Error-only normal edge, exact local source graph, only inert fixture proposals. Existing broader roles remain held; no repository Cargo/lock activation, actual effect, graph expansion, or release.
+
+**TEST-42C88C72F748FAF93247-R234-FIXTURE-01 (NotRun in design; verifies REQ-42C88C72F748FAF93247-R234-FIXTURE-01).** Execute the exact previously approved private owner fixture acceptance in isolated selected graph, exercising positive complete scope, mismatch, cancellation/resource and cleanup where applicable. Measured compiler and runtime evidence is archived separately, not inferred from this design.

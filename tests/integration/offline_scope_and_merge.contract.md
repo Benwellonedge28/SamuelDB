@@ -255,3 +255,10 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered isolated synthetic reference
+
+**REQ-54FAE70FB8425ADDC1A4-R235-01.** Exact selected private registered unit attachment for original synthetic state, identity, settlement/delivery and refusal fixtures, no actual network or store. No actual transport, storage mutation, durable receipt or deployment authority.
+
+**TEST-54FAE70FB8425ADDC1A4-R235-01 (NotRun in design; verifies REQ-54FAE70FB8425ADDC1A4-R235-01).** Exact selected graph and independent local positive and negative fixture controls; actual local runtime evidence separately recorded.

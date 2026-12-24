@@ -3,8 +3,8 @@ document_id: "SDB-DOC-CFD62689D20264D4DFB6"
 title: "Rust contract: crates/samueldb-transaction/src/savepoint.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 197
+revision: 6
+package_revision: 222
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-transaction/src/savepoint.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-CFD62689D20264D4DFB6-9E73E878F3","REQ-CFD62689D20264D4DFB6-53D0C7ED15","REQ-CFD62689D20264D4DFB6-R150-01","REQ-CFD62689D20264D4DFB6-R150-02","REQ-CFD62689D20264D4DFB6-R193-01","REQ-CFD62689D20264D4DFB6-R196-01","REQ-CFD62689D20264D4DFB6-R197-01"]
-test_ids: ["TEST-CFD62689D20264D4DFB6-2B1D6194EB","TEST-CFD62689D20264D4DFB6-A430D5F66D","TEST-CFD62689D20264D4DFB6-CC7556B990","TEST-CFD62689D20264D4DFB6-R150-01","TEST-CFD62689D20264D4DFB6-R150-02","TEST-CFD62689D20264D4DFB6-R193-01","TEST-CFD62689D20264D4DFB6-R196-01","TEST-CFD62689D20264D4DFB6-R197-01"]
+requirement_ids: ["REQ-CFD62689D20264D4DFB6-9E73E878F3","REQ-CFD62689D20264D4DFB6-53D0C7ED15","REQ-CFD62689D20264D4DFB6-R150-01","REQ-CFD62689D20264D4DFB6-R150-02","REQ-CFD62689D20264D4DFB6-R193-01","REQ-CFD62689D20264D4DFB6-R196-01","REQ-CFD62689D20264D4DFB6-R197-01","REQ-CFD62689D20264D4DFB6-R222-01"]
+test_ids: ["TEST-CFD62689D20264D4DFB6-2B1D6194EB","TEST-CFD62689D20264D4DFB6-A430D5F66D","TEST-CFD62689D20264D4DFB6-CC7556B990","TEST-CFD62689D20264D4DFB6-R150-01","TEST-CFD62689D20264D4DFB6-R150-02","TEST-CFD62689D20264D4DFB6-R193-01","TEST-CFD62689D20264D4DFB6-R196-01","TEST-CFD62689D20264D4DFB6-R197-01","TEST-CFD62689D20264D4DFB6-R222-01"]
 referenced_requirement_ids: ["F12","F76","P024","P099"]
-prior_document_sha256: "ea2c0e777c49be4171e6a3bfacc880fbba1b976b1bfda98c32854d946576c5c9"
+prior_document_sha256: "f71b36e4f1560505be12e2fcc5ada24a513de6ede90a955aba9718fe1ef83238"
 source_revision: "Rev145"
 coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "4dc7d3b6b92ce67e2c579b1213c72edb3ee8d882058acd132db24c2f056a9112"
-paired_requirement_tests: [{"requirement":"REQ-CFD62689D20264D4DFB6-R150-01","test":"TEST-CFD62689D20264D4DFB6-R150-01","status":"NotRun"},{"requirement":"REQ-CFD62689D20264D4DFB6-R150-02","test":"TEST-CFD62689D20264D4DFB6-R150-02","status":"NotRun"},{"requirement":"REQ-CFD62689D20264D4DFB6-R193-01","test":"TEST-CFD62689D20264D4DFB6-R193-01","status":"NotRun"},{"requirement":"REQ-CFD62689D20264D4DFB6-R196-01","test":"TEST-CFD62689D20264D4DFB6-R196-01","status":"NotRun"},{"requirement":"REQ-CFD62689D20264D4DFB6-R197-01","test":"TEST-CFD62689D20264D4DFB6-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-CFD62689D20264D4DFB6-R150-01","test":"TEST-CFD62689D20264D4DFB6-R150-01","status":"NotRun"},{"requirement":"REQ-CFD62689D20264D4DFB6-R150-02","test":"TEST-CFD62689D20264D4DFB6-R150-02","status":"NotRun"},{"requirement":"REQ-CFD62689D20264D4DFB6-R193-01","test":"TEST-CFD62689D20264D4DFB6-R193-01","status":"NotRun"},{"requirement":"REQ-CFD62689D20264D4DFB6-R196-01","test":"TEST-CFD62689D20264D4DFB6-R196-01","status":"NotRun"},{"requirement":"REQ-CFD62689D20264D4DFB6-R197-01","test":"TEST-CFD62689D20264D4DFB6-R197-01","status":"NotRun"},{"requirement":"REQ-CFD62689D20264D4DFB6-R222-01","test":"TEST-CFD62689D20264D4DFB6-R222-01","status":"NotRun"}]
 r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"SAVE-RES1 exact marker identity/ownership and nested drain composition need selected profile approval, separate from baseline."}
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure transaction decision-plan fixture pending scope approval. Real lock authority, durable receipts, root transaction/owner lease arbitration and actual resource release stay held."}
 approved_design_scopes: ["TX-PLAN-V1: D4 scoped; runtime NotRun"]
@@ -262,3 +262,10 @@ Controlling design references: [transaction.md](../../../docs/implementation/cra
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev222 — selected TX-PLAN-V1 implementation
+
+**REQ-CFD62689D20264D4DFB6-R222-01.** Pure candidate copies only staged prefix and retained markers under exact root incarnation, monotonic sequence and checked nonreused marker counter; all dependencies retained. Borrowers must be independently complete and bound to the same root incarnation and mutation sequence; foreign or stale borrower scope refuses. suggestions deduplicate tokens and exclude every surviving edit and live hold. Marker release affects only private plan; rollback retains target reusable and removes later markers. Proposal metadata is private with read-only accessors; no mutation of root identity or sequence after proposal. Borrowed cancellation is checked before every observation and final return. Root state immutable, no actual refund.
+
+**TEST-CFD62689D20264D4DFB6-R222-01 (verifies REQ-CFD62689D20264D4DFB6-R222-01).** TP-04: exact prefix, retained dependency, repeat rollback, release and stale rollback; unknown borrower conservatively holds. Actual owner arbitration and cleanup remain independently held. Actual local execution evidence is tracked separately; whole-program and production acceptance remain NotRun.

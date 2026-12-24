@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F8B9A899A0D1EEE428B5"
 title: "Rust contract: crates/samueldb-encoding/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 197
+revision: 15
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F8B9A899A0D1EEE428B5-813FFB0E44","REQ-F8B9A899A0D1EEE428B5-6D2BA34116","REQ-F8B9A899A0D1EEE428B5-R148-01","REQ-F8B9A899A0D1EEE428B5-R148-02","REQ-F8B9A899A0D1EEE428B5-R157-01","REQ-F8B9A899A0D1EEE428B5-R158-01","REQ-F8B9A899A0D1EEE428B5-R162-01","REQ-F8B9A899A0D1EEE428B5-R196-01","REQ-F8B9A899A0D1EEE428B5-R196-02","REQ-F8B9A899A0D1EEE428B5-R196-03","REQ-F8B9A899A0D1EEE428B5-R197-01"]
-test_ids: ["TEST-F8B9A899A0D1EEE428B5-A2E94225D0","TEST-F8B9A899A0D1EEE428B5-E3641F06A0","TEST-F8B9A899A0D1EEE428B5-765BC025D7","TEST-F8B9A899A0D1EEE428B5-R148-01","TEST-F8B9A899A0D1EEE428B5-R148-02","TEST-F8B9A899A0D1EEE428B5-R157-01","TEST-F8B9A899A0D1EEE428B5-R158-01","TEST-F8B9A899A0D1EEE428B5-R162-01","TEST-F8B9A899A0D1EEE428B5-R196-01","TEST-F8B9A899A0D1EEE428B5-R196-02","TEST-F8B9A899A0D1EEE428B5-R196-03","TEST-F8B9A899A0D1EEE428B5-R197-01"]
+requirement_ids: ["REQ-F8B9A899A0D1EEE428B5-813FFB0E44","REQ-F8B9A899A0D1EEE428B5-6D2BA34116","REQ-F8B9A899A0D1EEE428B5-R148-01","REQ-F8B9A899A0D1EEE428B5-R148-02","REQ-F8B9A899A0D1EEE428B5-R157-01","REQ-F8B9A899A0D1EEE428B5-R158-01","REQ-F8B9A899A0D1EEE428B5-R162-01","REQ-F8B9A899A0D1EEE428B5-R196-01","REQ-F8B9A899A0D1EEE428B5-R196-02","REQ-F8B9A899A0D1EEE428B5-R196-03","REQ-F8B9A899A0D1EEE428B5-R197-01","REQ-F8B9A899A0D1EEE428B5-R222-01","REQ-F8B9A899A0D1EEE428B5-R223-ENC-01","REQ-F8B9A899A0D1EEE428B5-R224-01","REQ-F8B9A899A0D1EEE428B5-R226-01","REQ-F8B9A899A0D1EEE428B5-R227-01","REQ-F8B9A899A0D1EEE428B5-R228-01","REQ-F8B9A899A0D1EEE428B5-R229-01","REQ-F8B9A899A0D1EEE428B5-R235-01"]
+test_ids: ["TEST-F8B9A899A0D1EEE428B5-A2E94225D0","TEST-F8B9A899A0D1EEE428B5-E3641F06A0","TEST-F8B9A899A0D1EEE428B5-765BC025D7","TEST-F8B9A899A0D1EEE428B5-R148-01","TEST-F8B9A899A0D1EEE428B5-R148-02","TEST-F8B9A899A0D1EEE428B5-R157-01","TEST-F8B9A899A0D1EEE428B5-R158-01","TEST-F8B9A899A0D1EEE428B5-R162-01","TEST-F8B9A899A0D1EEE428B5-R196-01","TEST-F8B9A899A0D1EEE428B5-R196-02","TEST-F8B9A899A0D1EEE428B5-R196-03","TEST-F8B9A899A0D1EEE428B5-R197-01","TEST-F8B9A899A0D1EEE428B5-R222-01","TEST-F8B9A899A0D1EEE428B5-R223-ENC-01","TEST-F8B9A899A0D1EEE428B5-R224-01","TEST-F8B9A899A0D1EEE428B5-R226-01","TEST-F8B9A899A0D1EEE428B5-R227-01","TEST-F8B9A899A0D1EEE428B5-R228-01","TEST-F8B9A899A0D1EEE428B5-R229-01","TEST-F8B9A899A0D1EEE428B5-R235-01"]
 referenced_requirement_ids: ["F08","F09","F61","F64"]
 prior_document_sha256: "683e49a1c6810daedbd338420ec06f94724c7ec30a2f7a52e7c5bb5aa11c9d23"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "b96b46eb5cd6d11c67f405f48e544fa97e872a87f9998d8ef6999b4b45d32d81"
-paired_requirement_tests: [{"requirement":"REQ-F8B9A899A0D1EEE428B5-R148-01","test":"TEST-F8B9A899A0D1EEE428B5-R148-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R148-02","test":"TEST-F8B9A899A0D1EEE428B5-R148-02","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R157-01","test":"TEST-F8B9A899A0D1EEE428B5-R157-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R158-01","test":"TEST-F8B9A899A0D1EEE428B5-R158-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R162-01","test":"TEST-F8B9A899A0D1EEE428B5-R162-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R196-01","test":"TEST-F8B9A899A0D1EEE428B5-R196-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R196-02","test":"TEST-F8B9A899A0D1EEE428B5-R196-02","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R196-03","test":"TEST-F8B9A899A0D1EEE428B5-R196-03","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R197-01","test":"TEST-F8B9A899A0D1EEE428B5-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F8B9A899A0D1EEE428B5-R148-01","test":"TEST-F8B9A899A0D1EEE428B5-R148-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R148-02","test":"TEST-F8B9A899A0D1EEE428B5-R148-02","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R157-01","test":"TEST-F8B9A899A0D1EEE428B5-R157-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R158-01","test":"TEST-F8B9A899A0D1EEE428B5-R158-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R162-01","test":"TEST-F8B9A899A0D1EEE428B5-R162-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R196-01","test":"TEST-F8B9A899A0D1EEE428B5-R196-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R196-02","test":"TEST-F8B9A899A0D1EEE428B5-R196-02","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R196-03","test":"TEST-F8B9A899A0D1EEE428B5-R196-03","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R197-01","test":"TEST-F8B9A899A0D1EEE428B5-R197-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R222-01","test":"TEST-F8B9A899A0D1EEE428B5-R222-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R223-ENC-01","test":"TEST-F8B9A899A0D1EEE428B5-R223-ENC-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R224-01","test":"TEST-F8B9A899A0D1EEE428B5-R224-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R226-01","test":"TEST-F8B9A899A0D1EEE428B5-R226-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R227-01","test":"TEST-F8B9A899A0D1EEE428B5-R227-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R228-01","test":"TEST-F8B9A899A0D1EEE428B5-R228-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R229-01","test":"TEST-F8B9A899A0D1EEE428B5-R229-01","status":"NotRun"},{"requirement":"REQ-F8B9A899A0D1EEE428B5-R235-01","test":"TEST-F8B9A899A0D1EEE428B5-R235-01","status":"NotRun"}]
 r196_review: {"disposition":"D4 candidate scoped private exact field mapping; owner approval pending","remaining_gate":"Owner approval precise local mapping design; actual graph/runtime NotRun."}
 r197_review: {"disposition":"Scoped positive P1R1-FRAME0 structural design candidate; approval pending, actual provider/runtime NotRun","remaining_gate":"P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed."}
 ---
@@ -336,3 +336,64 @@ Controlling design references: [encoding.md](../../../docs/implementation/crates
 **Remaining gate:** P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 222 — Scoped private CV1 map candidate
+
+**REQ-F8B9A899A0D1EEE428B5-R222-01.** The distinct cv1-map-local1 module reexports inert field declaration, scope-bound inventory/input and private staged result; no broader interchange, authority or storage surface.
+
+**TEST-F8B9A899A0D1EEE428B5-R222-01 (verifies REQ-F8B9A899A0D1EEE428B5-R222-01).** Confirm default-off and g1-v imports omit map while selected map compilation permits only reviewed additional module. Local source and verification candidate only; wider interoperability, hosted CI, provider and runtime release remain NotRun.
+
+
+## Revision 223 — D1C-ID1 structural encoding prerequisite
+
+**REQ-F8B9A899A0D1EEE428B5-R223-ENC-01.** D1C-ID1 source role selects exactly previous ten CV1 source files plus existing checksum.rs; no interchange scope, AP1/P1R1 or protected provider. Shared typed value/descriptor row roles remain unchanged. Separate structural_digest, crc32c, F1 encode/verify entry points rather than silent F1-to-CV1 dispatch. File family/header and single-frame checks are inert structural results, no chain/root/terminal/catalog/storage authority. Typed payload semantics and complete inventory are independent owners; no default fallback.
+
+**TEST-F8B9A899A0D1EEE428B5-R223-ENC-01 (verifies REQ-F8B9A899A0D1EEE428B5-R223-ENC-01).** Independent Doc67 ID1-A–P raw hash test, exact request-domain digest, four compound golden object structural header/frame roundtrips; reject legacy/unknown flags, wrong family/ordinal, damaged checksum, truncation and cancelled/over-budget work. Actual durable recovery and provider barrier qualification remain unrun. Actual local selected implementation evidence is recorded separately; D0 metadata preserves runtime NotRun.
+
+
+## Rev224 — shared durable owner handoff
+
+**REQ-F8B9A899A0D1EEE428B5-R224-01.** Expose only explicitly selected d1c-id1 shared canonical atom helpers for exact WAL/manifest LP framing, not logical values or new wire tags. Existing profiles remain unchanged.
+
+**TEST-F8B9A899A0D1EEE428B5-R224-01 (NotRun in design; verifies REQ-F8B9A899A0D1EEE428B5-R224-01).** Check D1C isolated exports and original G1-V/CV1-map regressions. Exact normal edges unchanged. Actual independent local verification in separate register. No production storage qualification.
+
+
+## Rev226 — canonical durable create bytes
+
+**REQ-F8B9A899A0D1EEE428B5-R226-01.** Expose selected d1c-id1 exact bounded CV1 unsigned/Boolean/Null and structural sequence helpers plus narrow selected descriptor encode/verify and D1C.1 create preimage writer. Field IDs are owner-projected logical identities, not issued by Encoding. No generic schema/parser, feature/dependency enlargement, transaction receipt or activation.
+
+**TEST-F8B9A899A0D1EEE428B5-R226-01 (NotRun in design; verifies REQ-F8B9A899A0D1EEE428B5-R226-01).** Check exact selected ordinary module graph and exports; compile default-off and previous G1-V and CV1 map profiles separately, with strict Clippy. Actual selected local evidence in separate register. No production qualification.
+
+
+## Rev227 — exact borrowed durable descriptor and typed record verification
+
+**REQ-F8B9A899A0D1EEE428B5-R227-01.** Expose only selected mode3 inert borrowed descriptor and field projection/iterator, exact typed row/key validation, exact original create request decoder and digest; no new module, external dependency, profile activation or actual authorized data read.
+
+**TEST-F8B9A899A0D1EEE428B5-R227-01 (NotRun in design; verifies REQ-F8B9A899A0D1EEE428B5-R227-01).** Selected compile with exact existing direct edges, prior feature checks and strict Clippy. Actual scoped local evidence in separate register. No production qualification.
+
+
+## Rev228 — exact row-only durable request codec
+
+**REQ-F8B9A899A0D1EEE428B5-R228-01.** Expose only selected native d1c-id1 row-only encode/decode, inert original request and row mutation/effect, descriptor binding and cursor types. Complete typed owner validation and canonical physical mutation order belong Encoding; visibility/cut, exact descriptor authority, replay and publication remain separate. No new external dependency, ordinary module, or runtime activation.
+
+**TEST-F8B9A899A0D1EEE428B5-R228-01 (NotRun in design; verifies REQ-F8B9A899A0D1EEE428B5-R228-01).** Selected strict compile, original G1V and CV1-map regressions, default-off and selected Rustdoc; verify legacy mode3 create codec unchanged. Actual scoped local evidence in separate register. No production qualification.
+
+
+## Rev229 — selected typed durable value bridge
+
+**REQ-F8B9A899A0D1EEE428B5-R229-01.** Export selected D1C typed key/KV value/complete row encode and decode with exact descriptor projection, typed field input and inert decoded charged field/row holders. No new module or dependency, authority, provider, receipt or runtime activation.
+
+**TEST-F8B9A899A0D1EEE428B5-R229-01 (NotRun in design; verifies REQ-F8B9A899A0D1EEE428B5-R229-01).** Selected compile with unchanged graph, prior G1-V/CV1-map tests, strict Clippy, default-off and selected Rustdoc. Actual scoped local evidence in separate register. No production qualification.
+
+
+## R235 actual selected local owner integration
+
+Expose only exact structural HELLO map/field/sequence view, UInt/Text primitive and prepared immutable metadata map writer via cv1-hello-map0-reference, selecting canonical,decoder,encoder,composite_encoding,numeric_encoding,validation plus lib. No broader format selector or typed row/scalar graph, no registry semantics. AP1-S1 separately exposes only checksum StoredByteDigest under independent selector. Old baseline reexports and tests preserved.
+
+REQ-F8B9A899A0D1EEE428B5-R235-01 / TEST-F8B9A899A0D1EEE428B5-R235-01 — runtime observation remains separate from this contract.
+
+
+## Revision 236 — Isolated P1R1 structural fixture implementation
+
+Actual selected P1R1 structural digest facade exports exactly header CRC, frame CRC and exact stored header100 raw SHA. No CV1 decoder, D1C digest, other selected profile, key, cipher or authenticated payload.

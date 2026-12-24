@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/mvcc.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-B66F6172965E5987A90A-813FFB0E44","REQ-B66F6172965E5987A90A-6D2BA34116","REQ-B66F6172965E5987A90A-R150-01","REQ-B66F6172965E5987A90A-R150-02","REQ-B66F6172965E5987A90A-R193-01","REQ-B66F6172965E5987A90A-R196-01","REQ-B66F6172965E5987A90A-R197-01"]
-test_ids: ["TEST-B66F6172965E5987A90A-A2E94225D0","TEST-B66F6172965E5987A90A-E3C1872F0A","TEST-B66F6172965E5987A90A-3557EC113F","TEST-B66F6172965E5987A90A-R150-01","TEST-B66F6172965E5987A90A-R150-02","TEST-B66F6172965E5987A90A-R193-01","TEST-B66F6172965E5987A90A-R196-01","TEST-B66F6172965E5987A90A-R197-01"]
+requirement_ids: ["REQ-B66F6172965E5987A90A-813FFB0E44","REQ-B66F6172965E5987A90A-6D2BA34116","REQ-B66F6172965E5987A90A-R150-01","REQ-B66F6172965E5987A90A-R150-02","REQ-B66F6172965E5987A90A-R193-01","REQ-B66F6172965E5987A90A-R196-01","REQ-B66F6172965E5987A90A-R197-01","REQ-B66F6172965E5987A90A-R222-01"]
+test_ids: ["TEST-B66F6172965E5987A90A-A2E94225D0","TEST-B66F6172965E5987A90A-E3C1872F0A","TEST-B66F6172965E5987A90A-3557EC113F","TEST-B66F6172965E5987A90A-R150-01","TEST-B66F6172965E5987A90A-R150-02","TEST-B66F6172965E5987A90A-R193-01","TEST-B66F6172965E5987A90A-R196-01","TEST-B66F6172965E5987A90A-R197-01","TEST-B66F6172965E5987A90A-R222-01"]
 referenced_requirement_ids: ["F12","F13","F65","P099"]
 prior_document_sha256: "8d572632080efa75731c529ac02a51b51fe3bcd4b072840a1ca4f0eaa97d1f1d"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "0b77e8bd51282b4f2bbdcbd0f802fa5fd33a399ffe67f8e926697f23c566f55c"
-paired_requirement_tests: [{"requirement":"REQ-B66F6172965E5987A90A-R150-01","test":"TEST-B66F6172965E5987A90A-R150-01","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R150-02","test":"TEST-B66F6172965E5987A90A-R150-02","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R193-01","test":"TEST-B66F6172965E5987A90A-R193-01","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R196-01","test":"TEST-B66F6172965E5987A90A-R196-01","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R197-01","test":"TEST-B66F6172965E5987A90A-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-B66F6172965E5987A90A-R150-01","test":"TEST-B66F6172965E5987A90A-R150-01","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R150-02","test":"TEST-B66F6172965E5987A90A-R150-02","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R193-01","test":"TEST-B66F6172965E5987A90A-R193-01","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R196-01","test":"TEST-B66F6172965E5987A90A-R196-01","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R197-01","test":"TEST-B66F6172965E5987A90A-R197-01","status":"NotRun"},{"requirement":"REQ-B66F6172965E5987A90A-R222-01","test":"TEST-B66F6172965E5987A90A-R222-01","status":"NotRun"}]
 r193_review: {"disposition":"Held — design refined, scoped D4 not asserted","remaining_gate":"Exact conditional reclamation/removal interface, retained horizon evidence and protected-resource publication composition not yet selected."}
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure branch-base and retention plan approval pending; actual branch isolated authority, native conditional removal, physical erasure and distributed/tenant handling remain separate."}
 approved_design_scopes: ["MVCC-PLAN-V1: D4 scoped; runtime NotRun"]
@@ -264,3 +264,69 @@ Controlling design references: [mvcc.md](../../../docs/implementation/crates/mvc
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 222 — MVCC-PLAN-V1 scoped local implementation
+
+**REQ-B66F6172965E5987A90A-R222-01.** Synthetic immutable inventory must be sorted by key ascending and version strictly descending per key with positive versions; consumption is linear checked. Compare independently supplied complete retention observations; verify the floor is the minimum of reader/history/backup reported minima (no reported minima conservatively keeps all at zero). Unknown overlap or incomplete evidence refuses. Two passes count exact identities, prehold both vectors and fill ordered kept and eligible-only omission sets, retaining all at or above floor plus newest predecessor even when tombstone. Exact original observation is stored and current proof revalidation rejects changed generation/floor/scope. No actual removal, capacity refund, erasure or publication authority.
+
+**TEST-B66F6172965E5987A90A-R222-01 (verifies REQ-B66F6172965E5987A90A-R222-01).** mv03_preserves_independent_visibility_all_horizons compares independent latest-version visibility for every fixture key and horizon at floors 0 through 12; mv03_unknown_overlap_and_bad_order_and_refusal checks malformed inventory, conflicting evidence, understated backup protection and cancellation; mv03_budget_refusal_settles_partial_plan checks midpass refusal and exact release. Local selected-source evidence lives in the separate revision register; D0 metadata retains runtime NotRun, and production activation remains excluded.
+
+## Rev254 — Exact synthetic temporal retention inventory revalidation
+
+The pre-existing metadata-only revalidation does not establish that original values, tombstones or membership are unchanged at the same claimed pin generation. A correlated same-generation substitution must not survive the exact inventory check. The selected MVCC-PLAN-V1 plan owns a private charged copy of the complete original sorted record roster (identity and effect) in addition to ordered kept/eligible-only identities. Both original dispositions and immutable record effects are retained; no new encoding, physical storage, pin authority or consumer is introduced.
+
+Before an owner can use this as an inert review candidate, `revalidate_inventory` compares the independently provided current observation and complete independent current roster with the entire retained original roster. A mismatched length, reorder, identity, value, tombstone, generation or independently observed disagreement refuses, even if both current inputs agree with each other. The legacy `revalidate` is explicitly metadata-only and cannot substitute for this check. The owner must separately qualify the real pin/record observations and actual conditional removal gate. A synthetic comparison produces no deletion, erase, durability or refund authority.
+
+Capture charges the exact original count before publication; revalidation uses one checked linear comparison pass and per-record work plus cancellation checks, independent of record count semantics. Budget refusal or cancellation returns no successful validation and retains original plan/custody until its owner releases all three charged buffers. No arbitrary semantic count limit. Scoped acceptance: keep the original six-record fixture and alter even omitted values, surviving predecessor/tombstone, identities, order, or roster count under unchanged generation; actual and independent observations may agree falsely but original mismatch still refuses. Change generation, cancel or exhaust work and require refusal and exact retained resource release. Actual scoped local tests and strict Clippy recorded separately; D0 runtime status and production GC remain unchanged.
+
+## Rev256 — Exact retained successor logical coverage
+
+**REQ-B66F6172965E5987A90A-R256-01.** The existing selected MVCC-PLAN-V1
+retained synthetic plan MUST verify the exact logical successor roster,
+not only retained identities or unchanged original pin metadata. Revalidate
+both complete original current observations against the independently held
+immutable original roster at the exact original retention generation.
+Require both proposed successor observations to contain exactly every
+ordered kept record and its original full effect (including predecessor,
+tombstone, and zero Put), without extra, missing, substituted, reordered,
+or omitted old-record contents. A same-generation correlated replacement
+or equal copied successor labels cannot establish original coverage.
+The selected check returns an inert logical success/error only, not a
+physical source, actual actor/read lease, erasure/deletion, current
+authorization, retention authority or visibility/publication witness.
+The actual source owner independently qualifies both physical observations
+and conditional removal; below-floor historical availability is not
+inferred. No new feature, dependency, source role or Temporal package.
+
+**REQ-B66F6172965E5987A90A-R256-02.** Both inventory revalidation and
+successor verification MUST reject a foreign Resource ledger before
+charging work. After complete original revalidation, scan the stored
+original roster and ordered kept identity subsequence once; one checked
+work unit per visited record, constant cursor space, checked cursor
+advance, no allocation or arbitrary semantic cardinality limit.
+Cancellation and budget failure return no success and preserve the
+original plan and exact retained charges until checked release.
+Metadata-only revalidation remains explicitly non-authoritative.
+
+**TEST-B66F6172965E5987A90A-R256-01 (Pass, scoped local selected fixture).**
+`mv03_exact_retained_successor_preserves_horizon_and_effect` compares
+exact logical winners at independent retained horizons (including max
+u64, missing keys and tombstones), refuses changed tombstone, predecessor
+effect, added/removed/reordered record, independently disagreeing
+successor and both current observations falsely agreeing with a changed
+original omitted record. Foreign ledger refusal leaves its allowance
+unchanged; cancellation refuses, exact original remains reusable and
+checked settlement returns both ledgers to zero. Explicit retained zero
+Put and an exactly empty qualified inventory also pass without conflating
+absence or permitting extra records. Existing 2,048-key/8,192-record
+sparse horizon test verifies all 6,144 exact retained effects and independent
+roster without arbitrary count caps.
+
+**TEST-B66F6172965E5987A90A-R256-02 (Pass, scoped local selected fixture).**
+`mv03_successor_midpass_work_refusal_keeps_exact_plan_and_charges` proves
+the original plan and all retained charges remain accounted after a
+budget failure mid-successor scan; exact checked release settles to
+zero. Existing selected owner tests and strict Clippy pass. Document
+frontmatter runtime evidence is unchanged (NotRun for comprehensive
+implementation); no physical-GC admission or D4 completeness asserted.

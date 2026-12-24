@@ -3,8 +3,8 @@ document_id: "SDB-DOC-854473BB90BF58634784"
 title: "Rust contract: crates/samueldb-ingestion/src/bulk.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 8
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-ingestion/src/bulk.rs"
@@ -293,3 +293,10 @@ Controlling design references: [ingestion.md](../../../docs/implementation/crate
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Scoped synthetic implementation
+
+**REQ-854473BB90BF58634784-R234-FIXTURE-01.** Produce complete checked contiguous fixed batch boundaries, admit K>0, zero complete input valid; scope synthetic receipt reconciliation to exact complete prefix with independent expected original records and increasing coordinates, no actual receipt. Existing broader roles remain held; no repository Cargo/lock activation, actual effect, graph expansion, or release.
+
+**TEST-854473BB90BF58634784-R234-FIXTURE-01 (NotRun in design; verifies REQ-854473BB90BF58634784-R234-FIXTURE-01).** Execute the exact previously approved private owner fixture acceptance in isolated selected graph, exercising positive complete scope, mismatch, cancellation/resource and cleanup where applicable. Measured compiler and runtime evidence is archived separately, not inferred from this design.

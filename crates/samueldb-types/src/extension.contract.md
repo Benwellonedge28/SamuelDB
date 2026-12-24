@@ -3,8 +3,8 @@ document_id: "SDB-DOC-39568B70B0C509450C27"
 title: "Rust contract: crates/samueldb-types/src/extension.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 197
+revision: 6
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/extension.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-39568B70B0C509450C27-813FFB0E44","REQ-39568B70B0C509450C27-6D2BA34116","REQ-39568B70B0C509450C27-R148-01","REQ-39568B70B0C509450C27-R148-02","REQ-39568B70B0C509450C27-R193-01","REQ-39568B70B0C509450C27-R196-01","REQ-39568B70B0C509450C27-R197-01"]
-test_ids: ["TEST-39568B70B0C509450C27-A2E94225D0","TEST-39568B70B0C509450C27-E3C1872F0A","TEST-39568B70B0C509450C27-D7459C4D65","TEST-39568B70B0C509450C27-R148-01","TEST-39568B70B0C509450C27-R148-02","TEST-39568B70B0C509450C27-R193-01","TEST-39568B70B0C509450C27-R196-01","TEST-39568B70B0C509450C27-R197-01"]
+requirement_ids: ["REQ-39568B70B0C509450C27-813FFB0E44","REQ-39568B70B0C509450C27-6D2BA34116","REQ-39568B70B0C509450C27-R148-01","REQ-39568B70B0C509450C27-R148-02","REQ-39568B70B0C509450C27-R193-01","REQ-39568B70B0C509450C27-R196-01","REQ-39568B70B0C509450C27-R197-01","REQ-39568B70B0C509450C27-R235-01"]
+test_ids: ["TEST-39568B70B0C509450C27-A2E94225D0","TEST-39568B70B0C509450C27-E3C1872F0A","TEST-39568B70B0C509450C27-D7459C4D65","TEST-39568B70B0C509450C27-R148-01","TEST-39568B70B0C509450C27-R148-02","TEST-39568B70B0C509450C27-R193-01","TEST-39568B70B0C509450C27-R196-01","TEST-39568B70B0C509450C27-R197-01","TEST-39568B70B0C509450C27-R235-01"]
 referenced_requirement_ids: ["F08","F43","F68","P099"]
 prior_document_sha256: "2ca1f3a9e7a1b3b17fcc69132eee0d07ce87a7ad9b4090ac3224bcd0402e4726"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "9762afad6cbc9ab5d79dfb4ce6ea9502dcf3a70543167f98f15d32435fd5e728"
-paired_requirement_tests: [{"requirement":"REQ-39568B70B0C509450C27-R148-01","test":"TEST-39568B70B0C509450C27-R148-01","status":"NotRun"},{"requirement":"REQ-39568B70B0C509450C27-R148-02","test":"TEST-39568B70B0C509450C27-R148-02","status":"NotRun"},{"requirement":"REQ-39568B70B0C509450C27-R193-01","test":"TEST-39568B70B0C509450C27-R193-01","status":"NotRun"},{"requirement":"REQ-39568B70B0C509450C27-R196-01","test":"TEST-39568B70B0C509450C27-R196-01","status":"NotRun"},{"requirement":"REQ-39568B70B0C509450C27-R197-01","test":"TEST-39568B70B0C509450C27-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-39568B70B0C509450C27-R148-01","test":"TEST-39568B70B0C509450C27-R148-01","status":"NotRun"},{"requirement":"REQ-39568B70B0C509450C27-R148-02","test":"TEST-39568B70B0C509450C27-R148-02","status":"NotRun"},{"requirement":"REQ-39568B70B0C509450C27-R193-01","test":"TEST-39568B70B0C509450C27-R193-01","status":"NotRun"},{"requirement":"REQ-39568B70B0C509450C27-R196-01","test":"TEST-39568B70B0C509450C27-R196-01","status":"NotRun"},{"requirement":"REQ-39568B70B0C509450C27-R197-01","test":"TEST-39568B70B0C509450C27-R197-01","status":"NotRun"},{"requirement":"REQ-39568B70B0C509450C27-R235-01","test":"TEST-39568B70B0C509450C27-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Approve exact extension/opaque descriptor registry, semantics/version policy and extension-owner admission integration."}
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
 approved_design_scopes: ["EXT-OPAQUE1: D4 scoped; runtime NotRun"]
@@ -280,3 +280,10 @@ Controlling design references: [types.md](../../../docs/implementation/crates/ty
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R235 actual selected local owner integration
+
+Implement private registered opaque carrier with original exact caller-admitted registration, permission, source provenance and separately charged CheckedBytes. Verify matching nonzero TypeID/edition/profile/scope/tenant/purpose and explicit opaque carriage before copying, recheck checkpoint before complete transfer; access and charged copy require exact matching original registration. No semantic provider, key compare, live registry, public type or codec. Isolated ET01 verifies 00 F0 01 exact transfer/copy, unregistered identity refusal and late revocation with no retained output. Scratch-only fixture evidence separate.
+
+REQ-39568B70B0C509450C27-R235-01 / TEST-39568B70B0C509450C27-R235-01 — runtime observation remains separate from this contract.

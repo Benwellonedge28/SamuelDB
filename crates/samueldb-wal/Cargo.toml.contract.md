@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1D21BAC53404BD2ACF29"
 title: "Build contract: crates/samueldb-wal/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 9
+package_revision: 238
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-wal/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/wal.md"
 parent_basis: "owner crate"
 dependencies: ["storage-api","encoding","platform","core","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-1D21BAC53404BD2ACF29-074848E0F6","REQ-1D21BAC53404BD2ACF29-2649C12C29","REQ-1D21BAC53404BD2ACF29-39988937F7","REQ-1D21BAC53404BD2ACF29-BBFC16FDE3","REQ-1D21BAC53404BD2ACF29-8BDBFFB283","REQ-1D21BAC53404BD2ACF29-5831A23246","REQ-1D21BAC53404BD2ACF29-FA19F47C71","REQ-1D21BAC53404BD2ACF29-R151-01","REQ-1D21BAC53404BD2ACF29-R151-02","REQ-1D21BAC53404BD2ACF29-R160-01","REQ-1D21BAC53404BD2ACF29-R162-01","REQ-1D21BAC53404BD2ACF29-R196-01","REQ-1D21BAC53404BD2ACF29-R197-01"]
-test_ids: ["TEST-1D21BAC53404BD2ACF29-9A8163E88B","TEST-1D21BAC53404BD2ACF29-R151-01","TEST-1D21BAC53404BD2ACF29-R151-02","TEST-1D21BAC53404BD2ACF29-R160-01","TEST-1D21BAC53404BD2ACF29-R162-01","TEST-1D21BAC53404BD2ACF29-R196-01","TEST-1D21BAC53404BD2ACF29-R197-01"]
+requirement_ids: ["REQ-1D21BAC53404BD2ACF29-074848E0F6","REQ-1D21BAC53404BD2ACF29-2649C12C29","REQ-1D21BAC53404BD2ACF29-39988937F7","REQ-1D21BAC53404BD2ACF29-BBFC16FDE3","REQ-1D21BAC53404BD2ACF29-8BDBFFB283","REQ-1D21BAC53404BD2ACF29-5831A23246","REQ-1D21BAC53404BD2ACF29-FA19F47C71","REQ-1D21BAC53404BD2ACF29-R151-01","REQ-1D21BAC53404BD2ACF29-R151-02","REQ-1D21BAC53404BD2ACF29-R160-01","REQ-1D21BAC53404BD2ACF29-R162-01","REQ-1D21BAC53404BD2ACF29-R196-01","REQ-1D21BAC53404BD2ACF29-R197-01","REQ-1D21BAC53404BD2ACF29-R222-01","REQ-1D21BAC53404BD2ACF29-R224-01","REQ-1D21BAC53404BD2ACF29-R238-01"]
+test_ids: ["TEST-1D21BAC53404BD2ACF29-9A8163E88B","TEST-1D21BAC53404BD2ACF29-R151-01","TEST-1D21BAC53404BD2ACF29-R151-02","TEST-1D21BAC53404BD2ACF29-R160-01","TEST-1D21BAC53404BD2ACF29-R162-01","TEST-1D21BAC53404BD2ACF29-R196-01","TEST-1D21BAC53404BD2ACF29-R197-01","TEST-1D21BAC53404BD2ACF29-R222-01","TEST-1D21BAC53404BD2ACF29-R224-01","TEST-1D21BAC53404BD2ACF29-R238-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "34fb8b26516c4da1dba8f1cfebea67eea3c0f7a4801d4a34c4bf591e10483316"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "353b5a2b3ba81471a2e2de4887d8fa25385fbb2db455791310683684c346ee58"
-paired_requirement_tests: [{"requirement":"REQ-1D21BAC53404BD2ACF29-R151-01","test":"TEST-1D21BAC53404BD2ACF29-R151-01","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R151-02","test":"TEST-1D21BAC53404BD2ACF29-R151-02","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R160-01","test":"TEST-1D21BAC53404BD2ACF29-R160-01","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R162-01","test":"TEST-1D21BAC53404BD2ACF29-R162-01","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R196-01","test":"TEST-1D21BAC53404BD2ACF29-R196-01","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R197-01","test":"TEST-1D21BAC53404BD2ACF29-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1D21BAC53404BD2ACF29-R151-01","test":"TEST-1D21BAC53404BD2ACF29-R151-01","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R151-02","test":"TEST-1D21BAC53404BD2ACF29-R151-02","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R160-01","test":"TEST-1D21BAC53404BD2ACF29-R160-01","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R162-01","test":"TEST-1D21BAC53404BD2ACF29-R162-01","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R196-01","test":"TEST-1D21BAC53404BD2ACF29-R196-01","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R197-01","test":"TEST-1D21BAC53404BD2ACF29-R197-01","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R222-01","test":"TEST-1D21BAC53404BD2ACF29-R222-01","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R224-01","test":"TEST-1D21BAC53404BD2ACF29-R224-01","status":"NotRun"},{"requirement":"REQ-1D21BAC53404BD2ACF29-R238-01","test":"TEST-1D21BAC53404BD2ACF29-R238-01","status":"NotRun"}]
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure WAL diagnostic projection scope approval pending; real sink, operational field classification, WAL append/replay/decision authority remain unchanged."}
 r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"F1 unsealed-versus-sealed history recovery classification and actual crash/replay/provider proof remain independently held; no WAL replay implementation implied."}
 ---
@@ -222,3 +222,29 @@ Controlling design references: [wal.md](../../docs/implementation/crates/wal.md)
 **Remaining gate:** F1 unsealed-versus-sealed history recovery classification and actual crash/replay/provider proof remain independently held; no WAL replay implementation implied..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 222 — WAL-DIAG-V1 scoped implementation
+
+**REQ-1D21BAC53404BD2ACF29-R222-01.** R222 selects the default-off wal-diag-v1 with exactly the existing lib.rs and log.rs. The only optional normal edges are Resource and Error with their current g1-v owner APIs; no default expansion, dev/build dependency, runtime writer, provider or sink.
+
+**TEST-1D21BAC53404BD2ACF29-R222-01 (verifies REQ-1D21BAC53404BD2ACF29-R222-01).** Check selected and default-off cargo metadata/source paths and strict compilation; independent verification records exact graph and test outcomes. This companion preserves earlier design claims and keeps wider runtime/release qualification NotRun.
+
+
+## Revision 224 — D1C-ID1 scoped WAL implementation
+
+**REQ-1D21BAC53404BD2ACF29-R224-01.** Default-off d1c-id1 selects exact Storage API, Encoding, Core, Resource and Error normal edges with same named leaf features; no new foreign or direct host/provider dependency, dev/build edges, target or default activation. Separate wal-diag-v1 and disallow mixed selection. Approved R198 private WAL fuzz record test child only in existing d1c-id1 unit build.
+
+**TEST-1D21BAC53404BD2ACF29-R224-01 (verifies REQ-1D21BAC53404BD2ACF29-R224-01).** Selected and disabled Cargo checks, strict Clippy, mixed refusal and exact source/owner graph. Final exact local evidence is separate; full runtime, provider crash/restart qualification and stable public format approval remain NotRun.
+
+
+## Revision 238 — Exact archive-id1 structural owner
+
+**REQ-1D21BAC53404BD2ACF29-R238-01.** Select default-off archive-id1 only atop existing d1c-id1 with archive-id1 forwarding through original StorageApi and Encoding edges. No new direct edges, development/build/package or provider activation; adds only registered archive.rs.
+
+**TEST-1D21BAC53404BD2ACF29-R238-01 (NotRun in design; verifies REQ-1D21BAC53404BD2ACF29-R238-01).** Native selected owner tests and independently computed literal sealed digest/chain fixtures; missing middle reservation member, wrong original header, existing base object reuse, truncation and corrupt later seal, wrong record kind or structural end locator, resource refusal/cancellation and measured grant settlement. Verify actual selected graph and ordinary d1c-id1 regression. Local evidence indexed separately; actual source enrollment/pins, B1/H1 complete semantic replay and publication remain independent.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.

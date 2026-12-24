@@ -3,8 +3,8 @@ document_id: "SDB-DOC-24EF303C4D3966223527"
 title: "Rust contract: crates/samueldb-core/src/context.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 167
+revision: 12
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-core/src/context.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-24EF303C4D3966223527-813FFB0E44","REQ-24EF303C4D3966223527-6D2BA34116","REQ-24EF303C4D3966223527-R149-01","REQ-24EF303C4D3966223527-R149-02","REQ-24EF303C4D3966223527-R158-01","REQ-24EF303C4D3966223527-R161-01","REQ-24EF303C4D3966223527-R167-01"]
-test_ids: ["TEST-24EF303C4D3966223527-A2E94225D0","TEST-24EF303C4D3966223527-C5E10E3BB0","TEST-24EF303C4D3966223527-D1764D4AC7","TEST-24EF303C4D3966223527-R149-01","TEST-24EF303C4D3966223527-R149-02","TEST-24EF303C4D3966223527-R158-01","TEST-24EF303C4D3966223527-R161-01","TEST-24EF303C4D3966223527-R167-01"]
+requirement_ids: ["REQ-24EF303C4D3966223527-813FFB0E44","REQ-24EF303C4D3966223527-6D2BA34116","REQ-24EF303C4D3966223527-R149-01","REQ-24EF303C4D3966223527-R149-02","REQ-24EF303C4D3966223527-R158-01","REQ-24EF303C4D3966223527-R161-01","REQ-24EF303C4D3966223527-R167-01","REQ-24EF303C4D3966223527-R214-01","REQ-24EF303C4D3966223527-R215-01","REQ-24EF303C4D3966223527-R216-01","REQ-24EF303C4D3966223527-R217-01","REQ-24EF303C4D3966223527-R221-JOIN-01","REQ-24EF303C4D3966223527-R221-K1-01","REQ-24EF303C4D3966223527-R223-01","REQ-24EF303C4D3966223527-R224-01"]
+test_ids: ["TEST-24EF303C4D3966223527-A2E94225D0","TEST-24EF303C4D3966223527-C5E10E3BB0","TEST-24EF303C4D3966223527-D1764D4AC7","TEST-24EF303C4D3966223527-R149-01","TEST-24EF303C4D3966223527-R149-02","TEST-24EF303C4D3966223527-R158-01","TEST-24EF303C4D3966223527-R161-01","TEST-24EF303C4D3966223527-R167-01","TEST-24EF303C4D3966223527-R214-01","TEST-24EF303C4D3966223527-R215-01","TEST-24EF303C4D3966223527-R216-01","TEST-24EF303C4D3966223527-R217-01","TEST-24EF303C4D3966223527-R221-JOIN-01","TEST-24EF303C4D3966223527-R221-K1-01","TEST-24EF303C4D3966223527-R223-01","TEST-24EF303C4D3966223527-R224-01"]
 referenced_requirement_ids: ["F01","F04","F20","P099"]
-prior_document_sha256: "551f2ecc5dca098a93e59a7109b6afc4be2473c4f359a29866d5d39ff60379c7"
+prior_document_sha256: "c0d42dafcee22ae79a6896d30cead5298748e183fb4307af915c542a454b6497"
 source_revision: "Rev145"
 coverage_status: "R167 Q0 scoped D4 handoff and adjacent design boundaries; actual runtime NotRun"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "ae8806a975faab936565367fae07a9b3f771875701727ee89ccdeccba65f3473"
-paired_requirement_tests: [{"requirement":"REQ-24EF303C4D3966223527-R149-01","test":"TEST-24EF303C4D3966223527-R149-01","status":"NotRun"},{"requirement":"REQ-24EF303C4D3966223527-R149-02","test":"TEST-24EF303C4D3966223527-R149-02","status":"NotRun"},{"requirement":"REQ-24EF303C4D3966223527-R158-01","test":"TEST-24EF303C4D3966223527-R158-01","status":"NotRun"},{"requirement":"REQ-24EF303C4D3966223527-R161-01","test":"TEST-24EF303C4D3966223527-R161-01","status":"NotRun"},{"requirement":"REQ-24EF303C4D3966223527-R167-01","test":"TEST-24EF303C4D3966223527-R167-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-24EF303C4D3966223527-R149-01","test":"TEST-24EF303C4D3966223527-R149-01","status":"NotRun"},{"requirement":"REQ-24EF303C4D3966223527-R149-02","test":"TEST-24EF303C4D3966223527-R149-02","status":"NotRun"},{"requirement":"REQ-24EF303C4D3966223527-R158-01","test":"TEST-24EF303C4D3966223527-R158-01","status":"NotRun"},{"requirement":"REQ-24EF303C4D3966223527-R161-01","test":"TEST-24EF303C4D3966223527-R161-01","status":"NotRun"},{"requirement":"REQ-24EF303C4D3966223527-R167-01","test":"TEST-24EF303C4D3966223527-R167-01","status":"NotRun"},{"requirement":"REQ-24EF303C4D3966223527-R214-01","test":"TEST-24EF303C4D3966223527-R214-01","status":"NotRun"},{"requirement":"REQ-24EF303C4D3966223527-R215-01","test":"TEST-24EF303C4D3966223527-R215-01","status":"NotRun"},{"requirement":"REQ-24EF303C4D3966223527-R216-01","test":"TEST-24EF303C4D3966223527-R216-01","status":"NotRun"},{"requirement":"REQ-24EF303C4D3966223527-R217-01","test":"TEST-24EF303C4D3966223527-R217-01","status":"NotRun"},{"requirement":"REQ-24EF303C4D3966223527-R221-JOIN-01","test":"TEST-24EF303C4D3966223527-R221-JOIN-01","status":"Pass"},{"requirement":"REQ-24EF303C4D3966223527-R221-K1-01","test":"TEST-24EF303C4D3966223527-R221-K1-01","status":"Pass"},{"requirement":"REQ-24EF303C4D3966223527-R223-01","test":"TEST-24EF303C4D3966223527-R223-01","status":"NotRun"},{"requirement":"REQ-24EF303C4D3966223527-R224-01","test":"TEST-24EF303C4D3966223527-R224-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-core/src/context.rs
@@ -251,3 +251,70 @@ Controlling design references: [database.contract.md](database.contract.md) · [
 **TEST-24EF303C4D3966223527-R167-01 (NotRun; verifies REQ-24EF303C4D3966223527-R167-01).** NotRun: Keep the root pinned and flip an independently changing grant between snapshot preparation and admission; refuse unsupported coherence before any attempt. With a locally ordered invalidation, denial does not refresh the cut.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+## Revision 214 — Cancellation-only invocation permit
+
+**REQ-24EF303C4D3966223527-R214-01.** CancelPermit MUST have private construction from the exact original Core-issued WriterCancel and retain original InstanceIdentity, LocalContext, private ChildId sequence/generation and gate. Its current validation checks exact original Active child and live generation; no grant creation, read/write, commit or cleanup projection, raw token reconstruction, serialization or independent provider qualification. The provider still checks its original writer and actual publication gate.
+
+**TEST-24EF303C4D3966223527-R214-01.** Try a second ticket, former child after exact drain/reuse, or caller manufactured permit; refuse before reaching owner. Independently admitted original child remains eligible for the provider to decide publication order until its counted lifecycle ends. Refer to the matching verified-file register for actual executed subsets; broader production and durable claims remain NotRun.
+
+
+## Revision 215 — Original parent Q0 registration
+
+**REQ-24EF303C4D3966223527-R215-01.** A private read-phase registration MUST match the original live Core gate/parent, exact InstanceIdentity, LocalContext and immutable SnapshotStamp. The child book retains one charged attempt slot with checked non-reused serial. An unstarted cancellation is cleanup only; an abandoned registration fences rather than silently refunding a live obligation. Existing writer cancellation permits retain their original semantics.
+
+**TEST-24EF303C4D3966223527-R215-01 (NotRun for full acceptance; scoped evidence below).** Local Core tests context::q0_tests::{exact_gate_parent_cut_and_single_attempt_registration,close_first_refuses_attempt_and_old_generation_cleanup_remains_eligible,abandoned_registration_fences_and_retains_real_charge} passed. Actual ReadTxn extension dispatch and authenticated scan proof remain NotRun.
+
+This candidate retains all previous contract text and leaves broader maturity, runtime and provider approval unchanged. No public Q0 path, format, durable profile, dependency or remote change is asserted.
+
+
+## Revision 216 — Exact one-shot Q0 invocation identity
+
+**REQ-24EF303C4D3966223527-R216-01.** The Q0 owner permit MUST borrow the exact originating OperationPermit and match its address, live gate, child, registered attempt, instance and local scope; other equal metadata or ordinary permits cannot substitute. An opaque attempt identity is an inert comparison witness only. The original attempt lineage must match the independently held resource grant. Static owner stage transitions cannot create a new parent or exported pin. The permit is privately constructed and no public ReadTxn caller can obtain it.
+
+**TEST-24EF303C4D3966223527-R216-01 (NotRun for full acceptance; scoped executed evidence below).** Core exact_originating_operation_and_resource_lineage_not_equal_metadata passed against a second equal-metadata permit on the same live Core child and same-ledger sibling grant. Existing foreign gate/root/stamp/registration and old-generation cleanup tests passed. Host selected Q0 tests verify the actual static invocation separately.
+
+The selected local candidate is default-off; prior G1-V and all existing contract text remain intact. No durable, parser, network, production clock or hosted CI acceptance is asserted.
+
+
+## Revision 217 — Independent exact attempt cancellation checkpoints
+
+**REQ-24EF303C4D3966223527-R217-01.** The already-authenticated Q0 operation/attempt owner MUST revalidate the exact original borrowed invocation, live generation, local context and registered attempt before cooperative work. The exact bound Resource synthetic cell is sampled under the Core gate; unavailable/regressed clock precedes cancellation, then lifetime/deadline. Cancellation is a flag on that attempt only, not on the borrowed ReadTxn, unrelated provider pin or replacement. The scan-start transition checks current authority before setting Scanning; subsequent actual member/row checkpoints enforce cancellation while allowing known original drain after cancellation/fence. The optional claimed synthetic scan observer operates only outside gates, exposing no row or source value.
+
+**TEST-24EF303C4D3966223527-R217-01 (NotRun for full acceptance; scoped executed evidence below).** Core exact originating permit and sibling lineage tests passed with actual clock checks; actual host tests actual_q0_cancel_before_execution_releases_exact_private_registration, actual_q0_foreign_same_label_cancel_does_not_retarget_bound_owner and actual_q0_stale_cancel_cannot_retarget_successor_same_read passed. Actual host actual_q0_cancel_during_native_member_scan_drains_and_preserves_parent passed after the first genuine private page custody was released with original source borrow still counted; original read subsequently returned [42,43]. No claim of preempting an individual native member copy.
+
+This amendment changes only the approved native local candidate. No public durable receipt, source format, production qualification, dependency or remote operation is introduced.
+
+
+## Revision 221 — Exact original joined-operation class in private registration
+
+Owner-approved narrow local native scope. Existing contract body and historical NotRun/runtime status retained.
+
+**REQ-24EF303C4D3966223527-R221-JOIN-01.** register_unstarted_q0_class MUST record the exact class from the already checked static adapter alongside original current read phase, database/parent identity, pinned cut and scope; permit operation matching and original class identity remain distinct from Security authorization. Join role-specific Security proof can check is_q0_join_reference without caller-supplied class or new owner authority.
+
+**TEST-24EF303C4D3966223527-R221-JOIN-01 (Pass for named local owner controls only; verifies REQ-24EF303C4D3966223527-R221-JOIN-01).** Actual exact_q0_reviewed_class_matches_concrete_owner_binding_before_registration passed original matching and all wrong concrete classes at zero and sufficient retained budget; opaque original gate/child identity registration tests still pass.
+
+
+## Revision 221 — Point-only operation identity and no scan proof substitution
+
+Owner-approved narrow local native scope. Existing contract body and historical NotRun/runtime status retained.
+
+**REQ-24EF303C4D3966223527-R221-K1-01.** Existing private read registration MUST record Point class only from actual already checked K1 adapter, and exact Q0AttemptPermit::is_k1_point_reference reads that original private class (false without feature). No new public Get, writer, datum capability, raw key, permission or provider scan. Original immutable cut/scope, identity/operation matching and trusted clock checks apply before point mark, independent typed authority checks remain in Transaction/Security.
+
+**TEST-24EF303C4D3966223527-R221-K1-01 (Pass for named local owner controls only; verifies REQ-24EF303C4D3966223527-R221-K1-01).** Actual point_witnesses_cannot_rebind_to_successor_attempt_in_same_parent passed stale point resolution/drain class/attempt rejection even same read/root/label/cut, and original scan registration refuses point start; existing context identity/lineage controls pass.
+
+Prior document SHA-256 before this amendment: `c3a3866693f0c26b5eb3fc4ab1e0fc9d3fe782d09a1999d4d037b19cad711def`.
+
+
+## Rev223 — selected D1C-ID1 Core owner seam
+
+**REQ-24EF303C4D3966223527-R223-01.** Core-owned nonconstructible DurableAttempt carries exact original live DurableIdentity, current tenant/client/scope revision, original durable StoreID/window/kind/key/digest, phase, nonreused child and exact charged attempt lineage. Historical Resolve uses original tenant/client and StoreID while current authorization is separately checked; changed historical scope revision is allowed only under current owner policy. Cleanup permit cannot mint operation authority. Current Core check evaluates admission child and exact registry lease; qualified provider owner independently rechecks actual physical fence and permission.
+
+**TEST-24EF303C4D3966223527-R223-01 (verifies REQ-24EF303C4D3966223527-R223-01).** Foreign StoreID refused before historical lookup, exact lineage check in owner fixture, unresolved fence prevents new operation, compile-fail private child field. Exact local execution evidence separate; full provider, release and production qualification remain NotRun.
+
+
+## Revision 224 — Scoped D1C consuming session owner candidate
+
+**REQ-24EF303C4D3966223527-R224-01.** D1C-only additional BeginRead/BeginWrite/Stage/Commit phases remain distinct from existing one-call Read/Write/Reserve/Resolve. Private original operation, counted child and fresh nonwrapping dispatch sequence identify each owner permit; scope/lineage checks stay typed. A plain phase value cannot mint a permit.
+
+**TEST-24EF303C4D3966223527-R224-01 (verifies REQ-24EF303C4D3966223527-R224-01).** Compiler-negative permit construction; actual synthetic session owner rejects mismatched child and dispatch; original store/scope and foreign grant refusals before dispatch. Actual provider/host and wider D1C integrated qualification remain NotRun.

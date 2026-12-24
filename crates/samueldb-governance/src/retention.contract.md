@@ -3,10 +3,10 @@ document_id: "SDB-DOC-3D179599FEF9A82EF1E2"
 title: "Rust contract: crates/samueldb-governance/src/retention.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 8
+package_revision: 251
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-governance/src/retention.rs"
 contract_level: 4
 design_path: "crates/samueldb-governance/src/retention.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/governance.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-3D179599FEF9A82EF1E2-F7DBDA700C","REQ-3D179599FEF9A82EF1E2-DBDCF8E3CB","REQ-3D179599FEF9A82EF1E2-R152-01","REQ-3D179599FEF9A82EF1E2-R152-02","REQ-3D179599FEF9A82EF1E2-R163-01","REQ-3D179599FEF9A82EF1E2-R193-01","REQ-3D179599FEF9A82EF1E2-R195-01","REQ-3D179599FEF9A82EF1E2-R196-01"]
-test_ids: ["TEST-3D179599FEF9A82EF1E2-14F7D18269","TEST-3D179599FEF9A82EF1E2-A8B18F0624","TEST-3D179599FEF9A82EF1E2-D207DD3773","TEST-3D179599FEF9A82EF1E2-R152-01","TEST-3D179599FEF9A82EF1E2-R152-02","TEST-3D179599FEF9A82EF1E2-R163-01","TEST-3D179599FEF9A82EF1E2-R193-01","TEST-3D179599FEF9A82EF1E2-R195-01","TEST-3D179599FEF9A82EF1E2-R196-01"]
+requirement_ids: ["REQ-3D179599FEF9A82EF1E2-F7DBDA700C","REQ-3D179599FEF9A82EF1E2-DBDCF8E3CB","REQ-3D179599FEF9A82EF1E2-R152-01","REQ-3D179599FEF9A82EF1E2-R152-02","REQ-3D179599FEF9A82EF1E2-R163-01","REQ-3D179599FEF9A82EF1E2-R193-01","REQ-3D179599FEF9A82EF1E2-R195-01","REQ-3D179599FEF9A82EF1E2-R196-01","REQ-3D179599FEF9A82EF1E2-R234-01","REQ-3D179599FEF9A82EF1E2-R251-01"]
+test_ids: ["TEST-3D179599FEF9A82EF1E2-14F7D18269","TEST-3D179599FEF9A82EF1E2-A8B18F0624","TEST-3D179599FEF9A82EF1E2-D207DD3773","TEST-3D179599FEF9A82EF1E2-R152-01","TEST-3D179599FEF9A82EF1E2-R152-02","TEST-3D179599FEF9A82EF1E2-R163-01","TEST-3D179599FEF9A82EF1E2-R193-01","TEST-3D179599FEF9A82EF1E2-R195-01","TEST-3D179599FEF9A82EF1E2-R196-01","TEST-3D179599FEF9A82EF1E2-R234-01","TEST-3D179599FEF9A82EF1E2-R251-01"]
 referenced_requirement_ids: ["F28","F51","F70","F71","P014","P015","P046","P099"]
 prior_document_sha256: "59a4a9c30a9cdd6a42beb1200ddb6841ea4000193584de1955e28c7970180ec5"
 source_revision: "Rev145"
@@ -25,10 +25,11 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "4c462e0b573b47238dc5a3669292de5e3982f7f0995d623ed0f7a620b29b9b25"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-3D179599FEF9A82EF1E2-F7DBDA700C","REQ-3D179599FEF9A82EF1E2-DBDCF8E3CB"],"dependency":["TEST-3D179599FEF9A82EF1E2-D207DD3773"],"verification":["TEST-3D179599FEF9A82EF1E2-D207DD3773"]}}
-paired_requirement_tests: [{"requirement":"REQ-3D179599FEF9A82EF1E2-R152-01","test":"TEST-3D179599FEF9A82EF1E2-R152-01","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R152-02","test":"TEST-3D179599FEF9A82EF1E2-R152-02","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R163-01","test":"TEST-3D179599FEF9A82EF1E2-R163-01","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R193-01","test":"TEST-3D179599FEF9A82EF1E2-R193-01","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R195-01","test":"TEST-3D179599FEF9A82EF1E2-R195-01","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R196-01","test":"TEST-3D179599FEF9A82EF1E2-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-3D179599FEF9A82EF1E2-R152-01","test":"TEST-3D179599FEF9A82EF1E2-R152-01","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R152-02","test":"TEST-3D179599FEF9A82EF1E2-R152-02","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R163-01","test":"TEST-3D179599FEF9A82EF1E2-R163-01","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R193-01","test":"TEST-3D179599FEF9A82EF1E2-R193-01","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R195-01","test":"TEST-3D179599FEF9A82EF1E2-R195-01","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R196-01","test":"TEST-3D179599FEF9A82EF1E2-R196-01","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R234-01","test":"TEST-3D179599FEF9A82EF1E2-R234-01","status":"NotRun"},{"requirement":"REQ-3D179599FEF9A82EF1E2-R251-01","test":"TEST-3D179599FEF9A82EF1E2-R251-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact copy-graph traversal and hold/fence evidence protocol, external legal policy not assumed."}
 r195_review: {"disposition":"GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 approved_design_scopes: ["GOV0-EVIDENCE: D4 scoped; runtime NotRun"]
+r251_prior_document_sha256: "eea5d844079989d9005db0330a02397b1c4ef1411ac8fb7c15623d4f84f6cc6c"
 ---
 
 # Rust contract: crates/samueldb-governance/src/retention.rs
@@ -307,3 +308,17 @@ Controlling design references: [governance.md](../../../docs/implementation/crat
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 234 — Hold/pin and all-copy closure evidence
+
+**REQ-3D179599FEF9A82EF1E2-R234-01.** Precharge complete copy list plus hold/pin; verify every exact basis, true hold or pin blocks, unknown/empty/incomplete unresolved, retained copy residual, only exact complete nonempty all removed clear holds/pins yields ObservedClosed. No deletion.
+
+**TEST-3D179599FEF9A82EF1E2-R234-01 (NotRun; verifies REQ-3D179599FEF9A82EF1E2-R234-01).** 162 exhaustive two-copy, hold/pin and completeness combinations, observed closure not erase.
+
+Source candidate and selected local test evidence are distinct from production qualification. Prior body is preserved; no root Cargo/lock or existing Security selector activation in this overlay.
+
+### Rev251 — exact active-hold continuity metadata for staged restore
+
+**REQ-3D179599FEF9A82EF1E2-R251-01.** Preserve existing disposal/closure reducer semantics; separate restore hold review does not infer preservation from deletion status. Require independently described current exact hold census digest (Known empty list only with known current census; Unknown never means no holds), same exact RestoreGovernanceScope including source/destination/current fence/lineage/hold scope, and source pin Retained metadata; Removed blocks, Unknown unresolved. For every expected current active hold bind original source member/version, exact retained target-copy locator/generation and original hold identity; exact ordered observed registration facts must match expected inventory. Explicit Missing registration blocks, Unknown or incomplete unresolved, duplicates/extra/substitution/foreign generation/fence refuse. Charge complete expected/observed extents, known checks and checked duplicate pair work, no mutation on shortage; known blocked overrides unknown. CandidateContinuity is inert metadata, never actual current census, physical retain/release, erasure/visibility suppression, source removal, active writer or publication proof. Independent Governance/Backup/Platform owners must verify actual current lineage, hidden-erasure suppression and target-copy registrations before separately qualified writer gate; no source pin release inferred from compatibility.
+
+**TEST-3D179599FEF9A82EF1E2-R251-01 (NotRun documentary obligation).** Known empty current census vs unknown, complete exact target hold registrations, missing/unknown/blocked precedence, source pin removed/unknown, missing/extra/duplicate/substituted member-version/target locator/generation/hold, stale governance fence/census, resource shortage preserves allowance. No physical custody or erasure/adoption authority.

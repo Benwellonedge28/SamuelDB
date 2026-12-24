@@ -3,10 +3,10 @@ document_id: "SDB-DOC-D39758F14D476F7A005E"
 title: "Rust contract: crates/samueldb-security/src/privacy.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 197
+revision: 9
+package_revision: 234
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-security/src/privacy.rs"
 contract_level: 4
 design_path: "crates/samueldb-security/src/privacy.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D39758F14D476F7A005E-813FFB0E44","REQ-D39758F14D476F7A005E-6D2BA34116","REQ-D39758F14D476F7A005E-R153-01","REQ-D39758F14D476F7A005E-R153-02","REQ-D39758F14D476F7A005E-R162-01","REQ-D39758F14D476F7A005E-R163-01","REQ-D39758F14D476F7A005E-R193-01","REQ-D39758F14D476F7A005E-R196-01","REQ-D39758F14D476F7A005E-R197-01"]
-test_ids: ["TEST-D39758F14D476F7A005E-A2E94225D0","TEST-D39758F14D476F7A005E-E2DCB101A1","TEST-D39758F14D476F7A005E-374CE85C3B","TEST-D39758F14D476F7A005E-R153-01","TEST-D39758F14D476F7A005E-R153-02","TEST-D39758F14D476F7A005E-R162-01","TEST-D39758F14D476F7A005E-R163-01","TEST-D39758F14D476F7A005E-R193-01","TEST-D39758F14D476F7A005E-R196-01","TEST-D39758F14D476F7A005E-R197-01"]
+requirement_ids: ["REQ-D39758F14D476F7A005E-813FFB0E44","REQ-D39758F14D476F7A005E-6D2BA34116","REQ-D39758F14D476F7A005E-R153-01","REQ-D39758F14D476F7A005E-R153-02","REQ-D39758F14D476F7A005E-R162-01","REQ-D39758F14D476F7A005E-R163-01","REQ-D39758F14D476F7A005E-R193-01","REQ-D39758F14D476F7A005E-R196-01","REQ-D39758F14D476F7A005E-R197-01","REQ-D39758F14D476F7A005E-R234-01"]
+test_ids: ["TEST-D39758F14D476F7A005E-A2E94225D0","TEST-D39758F14D476F7A005E-E2DCB101A1","TEST-D39758F14D476F7A005E-374CE85C3B","TEST-D39758F14D476F7A005E-R153-01","TEST-D39758F14D476F7A005E-R153-02","TEST-D39758F14D476F7A005E-R162-01","TEST-D39758F14D476F7A005E-R163-01","TEST-D39758F14D476F7A005E-R193-01","TEST-D39758F14D476F7A005E-R196-01","TEST-D39758F14D476F7A005E-R197-01","TEST-D39758F14D476F7A005E-R234-01"]
 referenced_requirement_ids: ["F21","F22","F23","F70","P099"]
 prior_document_sha256: "6af2e3edf14d945c3c990d0a7d2f80e52a75575379b79720038dbbf985b4e0f5"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "e378625b4f8c0c870bc8ad27b71ad0fa37410a8e22a492835b32f2981d820320"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-D39758F14D476F7A005E-813FFB0E44","REQ-D39758F14D476F7A005E-6D2BA34116"],"dependency":["TEST-D39758F14D476F7A005E-374CE85C3B"],"verification":["TEST-D39758F14D476F7A005E-374CE85C3B"]}}
-paired_requirement_tests: [{"requirement":"REQ-D39758F14D476F7A005E-R153-01","test":"TEST-D39758F14D476F7A005E-R153-01","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R153-02","test":"TEST-D39758F14D476F7A005E-R153-02","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R162-01","test":"TEST-D39758F14D476F7A005E-R162-01","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R163-01","test":"TEST-D39758F14D476F7A005E-R163-01","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R193-01","test":"TEST-D39758F14D476F7A005E-R193-01","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R196-01","test":"TEST-D39758F14D476F7A005E-R196-01","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R197-01","test":"TEST-D39758F14D476F7A005E-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D39758F14D476F7A005E-R153-01","test":"TEST-D39758F14D476F7A005E-R153-01","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R153-02","test":"TEST-D39758F14D476F7A005E-R153-02","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R162-01","test":"TEST-D39758F14D476F7A005E-R162-01","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R163-01","test":"TEST-D39758F14D476F7A005E-R163-01","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R193-01","test":"TEST-D39758F14D476F7A005E-R193-01","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R196-01","test":"TEST-D39758F14D476F7A005E-R196-01","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R197-01","test":"TEST-D39758F14D476F7A005E-R197-01","status":"NotRun"},{"requirement":"REQ-D39758F14D476F7A005E-R234-01","test":"TEST-D39758F14D476F7A005E-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact privacy mechanism, derivative policy and release interface."}
 r196_review: {"disposition":"SEC1-LOCAL-CUSTODY scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 approved_design_scopes: ["SEC1-LOCAL-CUSTODY: D4 scoped; runtime NotRun"]
@@ -314,3 +314,11 @@ Controlling design references: [security.md](../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 234 — Exact derivative evidence precedence
+
+**REQ-D39758F14D476F7A005E-R234-01.** Require independent exact current source and recipient observations plus matching nonzero projection ID; explicit negative/stale dominates unknown, else unknown unresolved, only all positive candidate. No actual privacy result.
+
+**TEST-D39758F14D476F7A005E-R234-01 (NotRun; verifies REQ-D39758F14D476F7A005E-R234-01).** Matching facts candidate, changed projection denied, unknown plus negative denied.
+
+Source candidate and selected local test evidence are distinct from production qualification. Prior body is preserved; no root Cargo/lock or existing Security selector activation in this overlay.

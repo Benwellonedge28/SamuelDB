@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BF30D4ED37B03773E165"
 title: "Rust contract: crates/samueldb-schema/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-schema/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/schema.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-BF30D4ED37B03773E165-813FFB0E44","REQ-BF30D4ED37B03773E165-6D2BA34116","REQ-BF30D4ED37B03773E165-R149-01","REQ-BF30D4ED37B03773E165-R149-02","REQ-BF30D4ED37B03773E165-R196-01"]
-test_ids: ["TEST-BF30D4ED37B03773E165-A2E94225D0","TEST-BF30D4ED37B03773E165-E3641F06A0","TEST-BF30D4ED37B03773E165-83E15902D6","TEST-BF30D4ED37B03773E165-R149-01","TEST-BF30D4ED37B03773E165-R149-02","TEST-BF30D4ED37B03773E165-R196-01"]
+requirement_ids: ["REQ-BF30D4ED37B03773E165-813FFB0E44","REQ-BF30D4ED37B03773E165-6D2BA34116","REQ-BF30D4ED37B03773E165-R149-01","REQ-BF30D4ED37B03773E165-R149-02","REQ-BF30D4ED37B03773E165-R196-01","REQ-BF30D4ED37B03773E165-R223-01"]
+test_ids: ["TEST-BF30D4ED37B03773E165-A2E94225D0","TEST-BF30D4ED37B03773E165-E3641F06A0","TEST-BF30D4ED37B03773E165-83E15902D6","TEST-BF30D4ED37B03773E165-R149-01","TEST-BF30D4ED37B03773E165-R149-02","TEST-BF30D4ED37B03773E165-R196-01","TEST-BF30D4ED37B03773E165-R223-01"]
 referenced_requirement_ids: ["F14","F15","F36"]
 prior_document_sha256: "63bd3ea395ac30464b9342a6b926fa8cc8dbc94fa8bdcfda0f5395601f731140"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "836fb0eab514f30cb712679ecb1e78450932af0bbab8ead6b68e50bb378fbe25"
-paired_requirement_tests: [{"requirement":"REQ-BF30D4ED37B03773E165-R149-01","test":"TEST-BF30D4ED37B03773E165-R149-01","status":"NotRun"},{"requirement":"REQ-BF30D4ED37B03773E165-R149-02","test":"TEST-BF30D4ED37B03773E165-R149-02","status":"NotRun"},{"requirement":"REQ-BF30D4ED37B03773E165-R196-01","test":"TEST-BF30D4ED37B03773E165-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-BF30D4ED37B03773E165-R149-01","test":"TEST-BF30D4ED37B03773E165-R149-01","status":"NotRun"},{"requirement":"REQ-BF30D4ED37B03773E165-R149-02","test":"TEST-BF30D4ED37B03773E165-R149-02","status":"NotRun"},{"requirement":"REQ-BF30D4ED37B03773E165-R196-01","test":"TEST-BF30D4ED37B03773E165-R196-01","status":"NotRun"},{"requirement":"REQ-BF30D4ED37B03773E165-R223-01","test":"TEST-BF30D4ED37B03773E165-R223-01","status":"NotRun"}]
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
 ---
 
@@ -240,3 +240,15 @@ Controlling design references: [schema.md](../../../docs/implementation/crates/s
 **Remaining gate:** Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev223 — D1C-ID1 shared typed prerequisite
+
+**REQ-BF30D4ED37B03773E165-R223-01.** Expose only the exact existing R160 source role set through the new distinct selector. Shared native structural algorithms reuse existing source; volatile-specific methods require original volatile owner permits which must not be issued by the mode3 cell, and neither the compiled module set nor those methods establish mode3 durable authority. The new mode3-only owner interfaces are scoped structural/proposal roles, not recovered root admission.
+
+**TEST-BF30D4ED37B03773E165-R223-01 (verifies REQ-BF30D4ED37B03773E165-R223-01).** Independent d1c-id1 and original G1-V build/test, exact compiled role audit; real mode3 logical mutation, provider and recovery remain NotRun. Actual integrated evidence is recorded separately.
+
+
+## Revision 235 — Local workspace integration
+
+The previously tested exact schema-draft1 owner cell now has an explicit, default-off manifest selector and private module selection in the local workspace candidate. It provides private schema draft and recipe only; incompatible D1C/G1-V unions refuse (schema-draft1 explicitly inherits the approved G1-V base). Existing runtime/default scope and dependency edges unchanged; no public capability, runtime/provider activation, new dependency or production qualification. Exact graph and tests recorded in the separate verification register.

@@ -3,10 +3,10 @@ document_id: "SDB-DOC-5742811AC38107DDCD43"
 title: "Contract: tests/integration/governance_authority.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 234
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "tests/integration/governance_authority.rs"
 contract_level: 5
 design_path: "tests/integration/governance_authority.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-5742811AC38107DDCD43-R154-01","REQ-5742811AC38107DDCD43-R154-02","REQ-5742811AC38107DDCD43-R193-01","REQ-5742811AC38107DDCD43-R196-01","REQ-5742811AC38107DDCD43-R197-01"]
-test_ids: ["TEST-5742811AC38107DDCD43-440AC05233","TEST-5742811AC38107DDCD43-F3BC1EB494","TEST-5742811AC38107DDCD43-F80537C58C","TEST-5742811AC38107DDCD43-R154-01","TEST-5742811AC38107DDCD43-R154-02","TEST-5742811AC38107DDCD43-R193-01","TEST-5742811AC38107DDCD43-R196-01","TEST-5742811AC38107DDCD43-R197-01"]
+requirement_ids: ["REQ-5742811AC38107DDCD43-R154-01","REQ-5742811AC38107DDCD43-R154-02","REQ-5742811AC38107DDCD43-R193-01","REQ-5742811AC38107DDCD43-R196-01","REQ-5742811AC38107DDCD43-R197-01","REQ-5742811AC38107DDCD43-R234-01"]
+test_ids: ["TEST-5742811AC38107DDCD43-440AC05233","TEST-5742811AC38107DDCD43-F3BC1EB494","TEST-5742811AC38107DDCD43-F80537C58C","TEST-5742811AC38107DDCD43-R154-01","TEST-5742811AC38107DDCD43-R154-02","TEST-5742811AC38107DDCD43-R193-01","TEST-5742811AC38107DDCD43-R196-01","TEST-5742811AC38107DDCD43-R197-01","TEST-5742811AC38107DDCD43-R234-01"]
 referenced_requirement_ids: ["P041","P042","P043","P044","P045","P046","P047","P048"]
 prior_document_sha256: "b6cfacff2b86a0f09b918dafc6993ab5cecc77a3a0f00770c8c4347231a01cb6"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "fe9d628d66d000e072aa28e0a31c9e69f3de25b55985e3be9736cd680bb83efb"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-5742811AC38107DDCD43-F80537C58C"],"verification":["TEST-5742811AC38107DDCD43-F80537C58C"]}}
-paired_requirement_tests: [{"requirement":"REQ-5742811AC38107DDCD43-R154-01","test":"TEST-5742811AC38107DDCD43-R154-01","status":"NotRun"},{"requirement":"REQ-5742811AC38107DDCD43-R154-02","test":"TEST-5742811AC38107DDCD43-R154-02","status":"NotRun"},{"requirement":"REQ-5742811AC38107DDCD43-R193-01","test":"TEST-5742811AC38107DDCD43-R193-01","status":"NotRun"},{"requirement":"REQ-5742811AC38107DDCD43-R196-01","test":"TEST-5742811AC38107DDCD43-R196-01","status":"NotRun"},{"requirement":"REQ-5742811AC38107DDCD43-R197-01","test":"TEST-5742811AC38107DDCD43-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-5742811AC38107DDCD43-R154-01","test":"TEST-5742811AC38107DDCD43-R154-01","status":"NotRun"},{"requirement":"REQ-5742811AC38107DDCD43-R154-02","test":"TEST-5742811AC38107DDCD43-R154-02","status":"NotRun"},{"requirement":"REQ-5742811AC38107DDCD43-R193-01","test":"TEST-5742811AC38107DDCD43-R193-01","status":"NotRun"},{"requirement":"REQ-5742811AC38107DDCD43-R196-01","test":"TEST-5742811AC38107DDCD43-R196-01","status":"NotRun"},{"requirement":"REQ-5742811AC38107DDCD43-R197-01","test":"TEST-5742811AC38107DDCD43-R197-01","status":"NotRun"},{"requirement":"REQ-5742811AC38107DDCD43-R234-01","test":"TEST-5742811AC38107DDCD43-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P041–P047 identity, key, classification, masking, approval, retention and erasure policies require independent qualification."}
 r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"actual key, identity, approval, retention and erasure owners held."}
 approved_design_scopes: ["VERIFY-GOVERNANCE_AUTHORITY: D4 scoped; runtime NotRun"]
@@ -259,3 +259,11 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 234 — Approved private GOV0 verification attachment
+
+**REQ-5742811AC38107DDCD43-R234-01.** Private exact GOV0 lib child only under selected unit; verify restrictive classification and unresolved copy closure as owner evidence, never authorization/erasure.
+
+**TEST-5742811AC38107DDCD43-R234-01 (NotRun; verifies REQ-5742811AC38107DDCD43-R234-01).** Native selected test actual path only in test graph, exact restrictive incomplete and unknown archive unresolved.
+
+Source candidate and selected local test evidence are distinct from production qualification. Prior body is preserved; no root Cargo/lock or existing Security selector activation in this overlay.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A04BFFB13C740138EE7C"
 title: "Rust contract: crates/samueldb-storage-native/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 17
+package_revision: 252
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A04BFFB13C740138EE7C-813FFB0E44","REQ-A04BFFB13C740138EE7C-6D2BA34116","REQ-A04BFFB13C740138EE7C-R151-01","REQ-A04BFFB13C740138EE7C-R151-02","REQ-A04BFFB13C740138EE7C-R195-01","REQ-A04BFFB13C740138EE7C-R196-01","REQ-A04BFFB13C740138EE7C-R197-01"]
-test_ids: ["TEST-A04BFFB13C740138EE7C-A2E94225D0","TEST-A04BFFB13C740138EE7C-1559B87472","TEST-A04BFFB13C740138EE7C-988B5DEC8E","TEST-A04BFFB13C740138EE7C-R151-01","TEST-A04BFFB13C740138EE7C-R151-02","TEST-A04BFFB13C740138EE7C-R195-01","TEST-A04BFFB13C740138EE7C-R196-01","TEST-A04BFFB13C740138EE7C-R197-01"]
+requirement_ids: ["REQ-A04BFFB13C740138EE7C-813FFB0E44","REQ-A04BFFB13C740138EE7C-6D2BA34116","REQ-A04BFFB13C740138EE7C-R151-01","REQ-A04BFFB13C740138EE7C-R151-02","REQ-A04BFFB13C740138EE7C-R195-01","REQ-A04BFFB13C740138EE7C-R196-01","REQ-A04BFFB13C740138EE7C-R197-01","REQ-A04BFFB13C740138EE7C-R222-01","REQ-A04BFFB13C740138EE7C-R224-01","REQ-A04BFFB13C740138EE7C-R225-01","REQ-A04BFFB13C740138EE7C-R226-01","REQ-A04BFFB13C740138EE7C-R245-01","REQ-A04BFFB13C740138EE7C-R246-01","REQ-A04BFFB13C740138EE7C-R249-01","REQ-A04BFFB13C740138EE7C-R250-01"]
+test_ids: ["TEST-A04BFFB13C740138EE7C-A2E94225D0","TEST-A04BFFB13C740138EE7C-1559B87472","TEST-A04BFFB13C740138EE7C-988B5DEC8E","TEST-A04BFFB13C740138EE7C-R151-01","TEST-A04BFFB13C740138EE7C-R151-02","TEST-A04BFFB13C740138EE7C-R195-01","TEST-A04BFFB13C740138EE7C-R196-01","TEST-A04BFFB13C740138EE7C-R197-01","TEST-A04BFFB13C740138EE7C-R222-01","TEST-A04BFFB13C740138EE7C-R224-01","TEST-A04BFFB13C740138EE7C-R225-01","TEST-A04BFFB13C740138EE7C-R226-01","TEST-A04BFFB13C740138EE7C-R245-01","TEST-A04BFFB13C740138EE7C-R246-01","TEST-A04BFFB13C740138EE7C-R249-01","TEST-A04BFFB13C740138EE7C-R250-01"]
 referenced_requirement_ids: ["F09","F10","F22","P099"]
 prior_document_sha256: "0db3911eb77b492a32e0a4cd6b4482d9c64a626e3415b57eec025a322abfeabb"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "14a332181ca72f43963ec715845574e823f93270781639637b0bae108ad5062f"
-paired_requirement_tests: [{"requirement":"REQ-A04BFFB13C740138EE7C-R151-01","test":"TEST-A04BFFB13C740138EE7C-R151-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R151-02","test":"TEST-A04BFFB13C740138EE7C-R151-02","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R195-01","test":"TEST-A04BFFB13C740138EE7C-R195-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R196-01","test":"TEST-A04BFFB13C740138EE7C-R196-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R197-01","test":"TEST-A04BFFB13C740138EE7C-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A04BFFB13C740138EE7C-R151-01","test":"TEST-A04BFFB13C740138EE7C-R151-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R151-02","test":"TEST-A04BFFB13C740138EE7C-R151-02","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R195-01","test":"TEST-A04BFFB13C740138EE7C-R195-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R196-01","test":"TEST-A04BFFB13C740138EE7C-R196-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R197-01","test":"TEST-A04BFFB13C740138EE7C-R197-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R222-01","test":"TEST-A04BFFB13C740138EE7C-R222-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R224-01","test":"TEST-A04BFFB13C740138EE7C-R224-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R225-01","test":"TEST-A04BFFB13C740138EE7C-R225-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R226-01","test":"TEST-A04BFFB13C740138EE7C-R226-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R245-01","test":"TEST-A04BFFB13C740138EE7C-R245-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R246-01","test":"TEST-A04BFFB13C740138EE7C-R246-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R249-01","test":"TEST-A04BFFB13C740138EE7C-R249-01","status":"NotRun"},{"requirement":"REQ-A04BFFB13C740138EE7C-R250-01","test":"TEST-A04BFFB13C740138EE7C-R250-01","status":"NotRun"}]
 r195_review: {"disposition":"Scoped pure interface candidate; previous approved scope unchanged","remaining_gate":"Pure synthetic extent/identity inventory candidate pending owner review; no host removal, real native page/format, file allocator, durable ID issuance or storage activation."}
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure opaque native page view fixture pending scope approval; actual native page registry/checksum/host/provider/protected frame format remained held, prior native extent/D1C unchanged."}
 r197_review: {"disposition":"Scoped positive P1R1-FRAME0 structural design candidate; approval pending, actual provider/runtime NotRun","remaining_gate":"P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed."}
@@ -281,3 +281,132 @@ Controlling design references: [storage-native.md](../../../docs/implementation/
 **Remaining gate:** P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 222 — Scoped synthetic native implementation
+
+**REQ-A04BFFB13C740138EE7C-R222-01.** The selected private synthetic facade admits exact immutable native extent proposals or exact opaque page fixtures separately. No provider, raw host root, or production format capability follows.
+
+**TEST-A04BFFB13C740138EE7C-R222-01 (verifies REQ-A04BFFB13C740138EE7C-R222-01).** NE-02 and NP-01 selected smoke fixtures exercise only their respective modules, mixed feature compilation refuses. Local verification evidence is recorded separately; actual host, durable and production qualification remain NotRun.
+
+
+## Revision 224 — Exact plain native physical fixture implementation
+
+**REQ-A04BFFB13C740138EE7C-R224-01.** Exact eight selected existing D1C-ID1 source roles allocator/checksum/file/io/lib/manifest/recovery/segment. Plain native synthetic fixture mechanics only; incompatible independently selected pure pages/extents refuse; no logical Ready, actual reopen, protected storage, arbitrary recovery/retirement, or a production provider claim.
+
+**TEST-A04BFFB13C740138EE7C-R224-01 (verifies REQ-A04BFFB13C740138EE7C-R224-01).** Actual selected compiler source inventory and fixture tests. Observed scoped local evidence is separately recorded. Production/host qualification, generic reopen/rotation and hosted CI remain NotRun.
+
+
+## Revision 225 — Original prefix and physical reopen/staging prerequisite
+
+**REQ-A04BFFB13C740138EE7C-R225-01.** Existing exact D1C-ID1 source set now exposes ReopenInspection, retained physical manifest/candidate observations and StagedRotation (immutable staging only); no writable NativeFence conversion or positive rotation publication. Existing prior pure models remain gated; same exact dependency graph.
+
+**TEST-A04BFFB13C740138EE7C-R225-01 (verifies REQ-A04BFFB13C740138EE7C-R225-01).** Native selected actual fixture reopen/rotation staging tests, prior feature controls. Actual scoped local evidence is recorded separately; production/host qualification, positive non-genesis slot publication and writable reopen remain NotRun.
+
+
+## Rev226 — exact physical retirement and reinspection
+
+**REQ-A04BFFB13C740138EE7C-R226-01.** Export only opaque RetiredNativeWal under existing selected D1C-ID1 cell with no new dependencies or feature unions; distinguish physical retirement from semantic sealing and publication.
+
+**TEST-A04BFFB13C740138EE7C-R226-01 (NotRun in design; verifies REQ-A04BFFB13C740138EE7C-R226-01).** Strict selected and old isolated native profiles, default-off and mixed-feature refusal. Actual execution evidence is held separately.
+
+
+## Revision 236 — Isolated P1R1 structural fixture implementation
+
+Exact isolated actual p1r1-frame0 graph contains only root, checksum forwarding and protected_frame private module; named private fault child only in selected cfg(test). No public frame payload, key, writer, provider, restore, or operational authority export. Default and preceding cells retained.
+
+
+## Revision 239 — Fixture-only scoped export
+
+Export ProcessCrashFixtureCut solely under the separately admitted d1c-process-crash-verify adjunct, from existing io owner. Ordinary NativePort API remains source- and authority-compatible; no callback constructor or interruption type in default/normal D1C. The selected fixture type cannot mint physical completion, semantic receipt, recovered writer or production provider qualification.
+
+**REQ-A04BFFB13C740138EE7C-R239-01.** Preserve the stated isolated original process verification boundaries and refuse unqualified runtime or receipt promotion.
+
+**TEST-A04BFFB13C740138EE7C-R239-01 (NotRun in contract; actual local verification recorded separately).** Compile exact isolated exported fixture call and negative ordinary D1C unselected import; verify original critical owner graph no new sources.
+
+
+## Revision 240 — Selected read-only genesis observation exports
+
+ReadOnlyGenesisCapture and ReadOnlyGenesisInspection exist only under the selected d1c-process-crash-verify adjunct and in the existing Native recovery role. They have no ordinary provider trait, MediaTuple, writer, rotation/installation or public durable receipt conversion. No changed default selector or direct dependency edge.
+
+**REQ-A04BFFB13C740138EE7C-R240-01.** Preserve the stated exact non-adopting selected read-only fixture boundary, refuse unqualified identity/content changes and confer no production provider or writable authority.
+
+**TEST-A04BFFB13C740138EE7C-R240-01 (NotRun in contract; actual local evidence recorded separately).** Selected process target compiles; normal D1C/default-off does not expose either type; selected compile-negative conversion to ordinary authority refuses.
+
+
+## Revision 245 — Concrete inert drain evidence export
+
+**REQ-A04BFFB13C740138EE7C-R245-01.** Export private-field NativeReadDrainIdentity and move-only NativeReadDrained for concrete ReopenInspection only. The inert diagnostic identity does not mint a source pin, writer, read permission, current release authority, OS close guarantee or receipt. Marker settlement method is default-off; Core may separately compare local diagnostic accounting result without a new Native edge.
+
+**TEST-A04BFFB13C740138EE7C-R245-01 (NotRun in design; verifies REQ-A04BFFB13C740138EE7C-R245-01).** Compile-negative forged NativeReadDrained; valid concrete source positive after terminal checked cleanup, independently recaptured label refuses pointer match; ordinary prior tests unchanged. Separate scoped actual evidence archived.
+
+
+## Revision 246 — Move-only concrete retained read façade
+
+**REQ-A04BFFB13C740138EE7C-R246-01.** Export NativeRetainedRead only under existing historical-diagnostic-drain-fixture. It retains concrete exact Platform read lock and independently charged retention marker, with no direct member-read or writer API, and can release positively only after consuming exact Core postterminal release dispatch through the narrow existing StorageAPI reexport.
+
+**TEST-A04BFFB13C740138EE7C-R246-01 (NotRun in design; verifies REQ-A04BFFB13C740138EE7C-R246-01).** Compile-negative private retained owner construction; actual local contender blocked while retained, foreign identity/attempt and mutation refuse. Scoped local actual evidence recorded separately.
+
+
+## Revision 249 — Local sealed-tail comparison façade
+
+**REQ-A04BFFB13C740138EE7C-R249-01.** Under existing default-off historical-diagnostic-drain-fixture expose only inert NativeSealedTailExpected and private-field borrowed NativeSealedTail. Do not expose a ready root, live writer seal, target reopen or authority; existing direct dependency set and ordinary D1C unchanged.
+
+**TEST-A04BFFB13C740138EE7C-R249-01 (NotRun in design; verifies REQ-A04BFFB13C740138EE7C-R249-01).** Compile-negative fabricated tail, actual selected owner source comparison, ordinary profile regression and strict Clippy. Scoped actual local evidence separately recorded.
+
+
+## Revision 250 — Selected-only Native read-only layout façade
+
+**REQ-A04BFFB13C740138EE7C-R250-01.** Export NativeReadonlyB1Layout only through existing default-off historical-diagnostic-drain-fixture. Private concrete target owner is never convertible to NativeFence, FixtureRoot, ordinary reopen, writer or publication. Existing package dependency graph unchanged.
+
+**TEST-A04BFFB13C740138EE7C-R250-01 (NotRun in design; verifies REQ-A04BFFB13C740138EE7C-R250-01).** Compile-negative conversion to NativeFence; actual fresh disjoint selected-only target and independent exact member reads, no ordinary writer open; ordinary D1C regression. Scoped actual local evidence recorded separately.
+
+
+## Revision 251 — Separate detached archive fixture façade
+
+**REQ-A04BFFB13C740138EE7C-R251-01.** Export NativeDetachedB1 and NativeDetachedB1Layout only under existing default-off historical-diagnostic-drain-fixture and through the existing Platform edge. Their exact independently pinned physically retained archive and selected-only target are private concrete read-only owners, not ordinary writable open, historical provenance, authority, or production publication. No new package/manifest edge.
+
+**TEST-A04BFFB13C740138EE7C-R251-01 (NotRun in design; verifies REQ-A04BFFB13C740138EE7C-R251-01).** Compile-negative detached target conversion and ordinary D1C regression; actual local independent detached archive and target role checks, sibling and alternative equal-byte source denied. Scoped local evidence recorded separately.
+
+
+## Revision 252 — Distinct selected authority writer fixture and retained detached read façade
+
+Export NativeAuthorityFence/NativeAuthorityPort only under relocation-authority-fixture forwarding existing Platform and StorageAPI selectors; no conversion from this concrete guarded owner to ordinary NativeFence. These expose only local source-assigned existing physical effect mediation, not writable restoration or global authority. Under existing historical-diagnostic-drain-fixture also export NativeRetainedDetachedB1, which retains exact original physical detached archive owner through terminal and exact postterminal checked disposition. Transient provider completion is not physical FD closure or authority.
+
+**TEST-NATIVE-LIB-252-01 (NotRun in design).** Separate selectors, ordinary D1C unaffected, compile-negative guarded fence unwrap, actual selected journal-mediated source operation and separate detached archive retention owner tests. Evidence separate.
+
+## Rev255 scoped physical drain result
+
+Expose NativeSourceDrained only as the opaque result of original Native owner checked disposal in the existing D1C fixture scope. It exposes inert comparison fields, not a writable object, platform fence, original cleanup permit or semantic authority. No new dependency or default profile is introduced. The selected journal-mediated method remains separately feature-gated through the existing relocation authority fixture. Direct external construction is compile-fail verified.
+
+## Rev257 selected original-bound read custody
+
+Re-export NativeDrainedRead and NativeDrainedReadView only under the existing process-verification feature. The proof borrows the exact original read owner, prior Native checked drain and independently expected bytes, and enables only rechecked access to actual retained four-member byte slices. The view is inert data and non-authoritative; no additional feature, dependency, writer provider, logical replay or claim-settlement entry point is introduced.
+
+## Rev258 selected physical disposition result
+
+Expose NativePrivateReadDisposed only under the existing selected process-verification profile. Its original exact opaque comparison is inert physical read-owner disposition (not a Core/Registry claim transfer, authorization, private writer, logical receipt or Resource settlement for another owner). No dependency or default feature activation. Exclusive read-only recheck remains independently selected and does not confer any writer capability.
+
+## Rev259 nonserving private successor custody export
+
+Expose opaque NativePrivateSuccessorCustody only under existing selected process-verification profile. It owns a genuine independently observed exclusive original physical lock, all original charged read observations and checked prior physical dispositions, without conversion to NativeFence or public writer. It is not Core/Registry adoption, typed policy or plan authority, actual append or production qualification. No dependency or default feature activation.
+
+## Rev260 selected private physical export
+
+Export inert NativePriorAppendProvenance only under existing process diagnostic scope, and NativePrivateWritableCustody / NativePrivateWalAppend only under the new separately selected private-staging-dispatch-fixture. Neither ordinary D1C nor process-only/relocation/historical observation gains writable adoption. Actual current private Core permit is forwarded solely via existing StorageAPI dependency, and actual selected Platform private provider via existing Platform edge. No general writer, raw descriptor, public effect receipt or production claim.
+
+## Rev261 exact private row retirement export
+
+Export `NativePrivateRowRetired` and distinct unresolved `NativePrivateRowRetirementHeld` only under the selected private row-recovery profile. An actual private stage must successfully pass the exact distinct postoutcome retirement permit, consume its owned checked actual Platform witness and release physical exclusive custody before this move-only inert provenance is returned. Neither its coordinates nor digest grant an ordinary or further private write. Compile-negative construction and exact linked host tests are distinct evidence.
+
+## Rev262 actual retained next-cut read export
+
+Export `NativePrivateNextRead` only within the separately selected plan-disposition fixture. Exact rooted prior retirement with separately precharged retained plan scope, actual independent fresh full bytes and actual exclusive original lock are required. Forward no ordinary Fence or next write API. Raw construction refuses, no proof solely from ordinal, digest or copied byte equality.
+
+## Rev263 selected actual retained nonserving next custody
+
+Export `NativePrivateNextCustody` solely under the new selected next-owner fixture. Construct only by consuming the existing exact actual fresh physical read owner under the distinct current new Core owner permit; retain unchanged original physical pair, same actual exclusive lock, new independent runtime qualification, and exact next operation. Raw construction and conversion to writable owner refuse; no ordinary dispatch or second append.
+
+## Rev264 exact one-use selected second append owner export
+
+Export `NativePrivateNextWalAppend` only under the separately selected next-dispatch fixture. Construct only from actual retained nonserving next custody and exact genuine Prepared permit with separately validated fresh dispatch lineage. Existing same original physical WAL inode and held exclusive lock persists through provider-only adoption, append/barrier/readback. Raw construction or conversion to general Native writable custody refused; no third operation or ordinary writer/public receipt.

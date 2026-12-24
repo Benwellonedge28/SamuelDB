@@ -3,8 +3,8 @@ document_id: "SDB-DOC-430D7A56D35F88351E35"
 title: "Rust contract: crates/samueldb-numeric/src/complex.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 233
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/complex.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-430D7A56D35F88351E35-9E73E878F3","REQ-430D7A56D35F88351E35-53D0C7ED15","REQ-430D7A56D35F88351E35-R148-01","REQ-430D7A56D35F88351E35-R148-02","REQ-430D7A56D35F88351E35-R193-01","REQ-430D7A56D35F88351E35-R194-01","REQ-430D7A56D35F88351E35-R195-01","REQ-430D7A56D35F88351E35-R196-01"]
-test_ids: ["TEST-430D7A56D35F88351E35-2B1D6194EB","TEST-430D7A56D35F88351E35-82B97136A0","TEST-430D7A56D35F88351E35-AB7845C4C1","TEST-430D7A56D35F88351E35-R148-01","TEST-430D7A56D35F88351E35-R148-02","TEST-430D7A56D35F88351E35-R193-01","TEST-430D7A56D35F88351E35-R194-01","TEST-430D7A56D35F88351E35-R195-01","TEST-430D7A56D35F88351E35-R196-01"]
+requirement_ids: ["REQ-430D7A56D35F88351E35-9E73E878F3","REQ-430D7A56D35F88351E35-53D0C7ED15","REQ-430D7A56D35F88351E35-R148-01","REQ-430D7A56D35F88351E35-R148-02","REQ-430D7A56D35F88351E35-R193-01","REQ-430D7A56D35F88351E35-R194-01","REQ-430D7A56D35F88351E35-R195-01","REQ-430D7A56D35F88351E35-R196-01","REQ-430D7A56D35F88351E35-R233-01"]
+test_ids: ["TEST-430D7A56D35F88351E35-2B1D6194EB","TEST-430D7A56D35F88351E35-82B97136A0","TEST-430D7A56D35F88351E35-AB7845C4C1","TEST-430D7A56D35F88351E35-R148-01","TEST-430D7A56D35F88351E35-R148-02","TEST-430D7A56D35F88351E35-R193-01","TEST-430D7A56D35F88351E35-R194-01","TEST-430D7A56D35F88351E35-R195-01","TEST-430D7A56D35F88351E35-R196-01","TEST-430D7A56D35F88351E35-R233-01"]
 referenced_requirement_ids: ["F44","P004","P099"]
 prior_document_sha256: "d1a7acabf372c87bfef3335ba52437906eb6687ccd2f158f0a3f6226d2238c61"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "4199a01f7178b3652e5bb7820f6d3d0fa082c7de917690527972dd896d85cbb8"
-paired_requirement_tests: [{"requirement":"REQ-430D7A56D35F88351E35-R148-01","test":"TEST-430D7A56D35F88351E35-R148-01","status":"NotRun"},{"requirement":"REQ-430D7A56D35F88351E35-R148-02","test":"TEST-430D7A56D35F88351E35-R148-02","status":"NotRun"},{"requirement":"REQ-430D7A56D35F88351E35-R193-01","test":"TEST-430D7A56D35F88351E35-R193-01","status":"NotRun"},{"requirement":"REQ-430D7A56D35F88351E35-R194-01","test":"TEST-430D7A56D35F88351E35-R194-01","status":"NotRun"},{"requirement":"REQ-430D7A56D35F88351E35-R195-01","test":"TEST-430D7A56D35F88351E35-R195-01","status":"NotRun"},{"requirement":"REQ-430D7A56D35F88351E35-R196-01","test":"TEST-430D7A56D35F88351E35-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-430D7A56D35F88351E35-R148-01","test":"TEST-430D7A56D35F88351E35-R148-01","status":"NotRun"},{"requirement":"REQ-430D7A56D35F88351E35-R148-02","test":"TEST-430D7A56D35F88351E35-R148-02","status":"NotRun"},{"requirement":"REQ-430D7A56D35F88351E35-R193-01","test":"TEST-430D7A56D35F88351E35-R193-01","status":"NotRun"},{"requirement":"REQ-430D7A56D35F88351E35-R194-01","test":"TEST-430D7A56D35F88351E35-R194-01","status":"NotRun"},{"requirement":"REQ-430D7A56D35F88351E35-R195-01","test":"TEST-430D7A56D35F88351E35-R195-01","status":"NotRun"},{"requirement":"REQ-430D7A56D35F88351E35-R196-01","test":"TEST-430D7A56D35F88351E35-R196-01","status":"NotRun"},{"requirement":"REQ-430D7A56D35F88351E35-R233-01","test":"TEST-430D7A56D35F88351E35-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Select admitted complex op/descriptor/codec set, zero-division mapping and pair budget qualification."}
 r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 approved_design_scopes: ["CRAT-LOCAL1: D4 scoped; runtime NotRun"]
@@ -294,3 +294,10 @@ Controlling design references: [numeric.md](../../../docs/implementation/crates/
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R233 actual private candidate implementation boundary
+
+An implemented private CRAT-LOCAL1 Cartesian pair leaf uses only canonical Rational copies, existing exact add/multiply/divide/comparison, charged sign-inverted copies for subtraction, and one checkpointed complete pair handoff. No public Complex type, mathematically ordered key, codec, transcendental, implicit conversion or activated public profile. A proved nonzero imaginary part refuses narrow as Inexact; proved zero pair divisor refuses division. Retain real while forming imaginary and settle on failed second stage; norm/narrow transfer one whole Rational. Attach the approved R197 numeric_extended_profiles.rs only as a private selected cfg(test) child; ordinary compilation must never include it. Acceptance: exact CR01–05 fixtures and −1/5−8/5i signed quotient, cancellation after real component and explicit four-byte second-component memory refusal with immediate retained charge observation. Actual selected local evidence separate; default manifest unchanged.
+
+REQ-430D7A56D35F88351E35-R233-01 / TEST-430D7A56D35F88351E35-R233-01 — runtime observation remains separate from this contract.

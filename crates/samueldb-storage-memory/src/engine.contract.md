@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A1008B3C9304725C9F08"
 title: "Rust contract: crates/samueldb-storage-memory/src/engine.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 167
+revision: 9
+package_revision: 216
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-memory/src/engine.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-memory.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-A1008B3C9304725C9F08-9E73E878F3","REQ-A1008B3C9304725C9F08-6D2BA34116","REQ-A1008B3C9304725C9F08-R150-01","REQ-A1008B3C9304725C9F08-R150-02","REQ-A1008B3C9304725C9F08-R155-01","REQ-A1008B3C9304725C9F08-R156-01","REQ-A1008B3C9304725C9F08-R156-02","REQ-A1008B3C9304725C9F08-R157-01","REQ-A1008B3C9304725C9F08-R157-02","REQ-A1008B3C9304725C9F08-R167-01"]
-test_ids: ["TEST-A1008B3C9304725C9F08-A2E94225D0","TEST-A1008B3C9304725C9F08-E5D679EA71","TEST-A1008B3C9304725C9F08-R150-01","TEST-A1008B3C9304725C9F08-R150-02","TEST-A1008B3C9304725C9F08-R155-01","TEST-A1008B3C9304725C9F08-R156-01","TEST-A1008B3C9304725C9F08-R156-02","TEST-A1008B3C9304725C9F08-R157-01","TEST-A1008B3C9304725C9F08-R157-02","TEST-A1008B3C9304725C9F08-R167-01"]
+requirement_ids: ["REQ-A1008B3C9304725C9F08-9E73E878F3","REQ-A1008B3C9304725C9F08-6D2BA34116","REQ-A1008B3C9304725C9F08-R150-01","REQ-A1008B3C9304725C9F08-R150-02","REQ-A1008B3C9304725C9F08-R155-01","REQ-A1008B3C9304725C9F08-R156-01","REQ-A1008B3C9304725C9F08-R156-02","REQ-A1008B3C9304725C9F08-R157-01","REQ-A1008B3C9304725C9F08-R157-02","REQ-A1008B3C9304725C9F08-R167-01","REQ-A1008B3C9304725C9F08-R214-01","REQ-A1008B3C9304725C9F08-R215-01","REQ-A1008B3C9304725C9F08-R216-01"]
+test_ids: ["TEST-A1008B3C9304725C9F08-A2E94225D0","TEST-A1008B3C9304725C9F08-E5D679EA71","TEST-A1008B3C9304725C9F08-R150-01","TEST-A1008B3C9304725C9F08-R150-02","TEST-A1008B3C9304725C9F08-R155-01","TEST-A1008B3C9304725C9F08-R156-01","TEST-A1008B3C9304725C9F08-R156-02","TEST-A1008B3C9304725C9F08-R157-01","TEST-A1008B3C9304725C9F08-R157-02","TEST-A1008B3C9304725C9F08-R167-01","TEST-A1008B3C9304725C9F08-R214-01","TEST-A1008B3C9304725C9F08-R215-01","TEST-A1008B3C9304725C9F08-R216-01"]
 referenced_requirement_ids: ["F03","P099"]
 prior_document_sha256: "d4e4532a72f466578ed1b9835df8df8a72dc05d610112dace664c2251f1fef32"
 source_revision: "Rev145"
@@ -24,7 +24,9 @@ coverage_status: "R167 Q0 scoped D4 handoff and adjacent design boundaries; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "d162cd8fca9cc530b074ac0ee23ffdfbf7c955641c74984f5f5a1b9e8870a4bf"
-paired_requirement_tests: [{"requirement":"REQ-A1008B3C9304725C9F08-R150-01","test":"TEST-A1008B3C9304725C9F08-R150-01","status":"NotRun"},{"requirement":"REQ-A1008B3C9304725C9F08-R150-02","test":"TEST-A1008B3C9304725C9F08-R150-02","status":"NotRun"},{"requirement":"REQ-A1008B3C9304725C9F08-R155-01","test":"TEST-A1008B3C9304725C9F08-R155-01","status":"NotRun"},{"requirement":"REQ-A1008B3C9304725C9F08-R156-01","test":"TEST-A1008B3C9304725C9F08-R156-01","status":"NotRun"},{"requirement":"REQ-A1008B3C9304725C9F08-R156-02","test":"TEST-A1008B3C9304725C9F08-R156-02","status":"NotRun"},{"requirement":"REQ-A1008B3C9304725C9F08-R157-01","test":"TEST-A1008B3C9304725C9F08-R157-01","status":"NotRun"},{"requirement":"REQ-A1008B3C9304725C9F08-R157-02","test":"TEST-A1008B3C9304725C9F08-R157-02","status":"NotRun"},{"requirement":"REQ-A1008B3C9304725C9F08-R167-01","test":"TEST-A1008B3C9304725C9F08-R167-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-A1008B3C9304725C9F08-R150-01","test":"TEST-A1008B3C9304725C9F08-R150-01","status":"NotRun"},{"requirement":"REQ-A1008B3C9304725C9F08-R150-02","test":"TEST-A1008B3C9304725C9F08-R150-02","status":"NotRun"},{"requirement":"REQ-A1008B3C9304725C9F08-R155-01","test":"TEST-A1008B3C9304725C9F08-R155-01","status":"NotRun"},{"requirement":"REQ-A1008B3C9304725C9F08-R156-01","test":"TEST-A1008B3C9304725C9F08-R156-01","status":"NotRun"},{"requirement":"REQ-A1008B3C9304725C9F08-R156-02","test":"TEST-A1008B3C9304725C9F08-R156-02","status":"NotRun"},{"requirement":"REQ-A1008B3C9304725C9F08-R157-01","test":"TEST-A1008B3C9304725C9F08-R157-01","status":"NotRun"},{"requirement":"REQ-A1008B3C9304725C9F08-R157-02","test":"TEST-A1008B3C9304725C9F08-R157-02","status":"NotRun"},{"requirement":"REQ-A1008B3C9304725C9F08-R167-01","test":"TEST-A1008B3C9304725C9F08-R167-01","status":"NotRun"},{"requirement":"REQ-A1008B3C9304725C9F08-R214-01","test":"TEST-A1008B3C9304725C9F08-R214-01","status":"NotRun"},{"requirement":"REQ-A1008B3C9304725C9F08-R215-01","test":"TEST-A1008B3C9304725C9F08-R215-01","status":"NotRun"},{"requirement":"REQ-A1008B3C9304725C9F08-R216-01","test":"TEST-A1008B3C9304725C9F08-R216-01","status":"NotRun"}]
+r215_prior_document_sha256: "cee6e6db8acfba32bed1eb3afd3a59139b279c46b0d0a901142b6458b1546e9b"
+r216_prior_document_sha256: "d1a60b5b14ce625646a12532ed885aba965a84894b1a62d0dd49ef1b128184c9"
 ---
 
 # Rust contract: crates/samueldb-storage-memory/src/engine.rs
@@ -285,3 +287,29 @@ Controlling design references: [database.contract.md](../../samueldb-core/src/da
 **TEST-A1008B3C9304725C9F08-R167-01 (NotRun; verifies REQ-A1008B3C9304725C9F08-R167-01).** NotRun: Race Core local invalidation against finish while backing guard is deliberately busy: logical winner obeys Core gate order without nested waits; independently mutable fake provider authorization refuses initial Q0 admission.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 214 — original writer LV5 cancellation and synthetic observation
+
+### Same-gate cancellation and explicit LV5 synthetic observer
+The new `cancel_writer` operation matches Core's exact original active child/instance/scope and provider's recorded live writer/base pin. If the original writer is Open, use current provider gate eligibility/fresh synthetic tick and deadline, then mark Cancelled under the publication mutex; if already Cancelled or Published and exact original scope is still valid, return the corresponding known physical observation. A foreign or stale control refuses without sampling another owner's clock. Existing writer reads/borrow/staging and final publish check exact owner, scope, current gate and clock before checking cancellation, then elapsed deadline. Final publication checks prepared/base/writer identities, samples fresh tick, observes cancellation before deadline and atomically sets writer Published together with current root designation. No fallible callback, allocation, resource settlement or owner drop between those assignments. A canceled candidate is detached via the original consumed prepared token and settled outside gate; inability to settle fences and retains uncertainty. A post-swap cancellation cannot undo or reclassify the known installation.
+
+Host verification may explicitly bind one `SyntheticPublicationObserver` using `MemoryStore::new_with_observer`; default construction has none. Observer has two independent fixed one-shot before/after latches and an explicit positive host-selected operational wait. The constructor reserves an unbound observer first, then claims the provider owner; a failed provider claim rolls back only its own invisible observer reservation. Arming requires the bound observer; no recycling used latch. Before latch records an actual exact prepared token/root/writer event under short metadata check, releases the provider mutex, then waits outside it. After latch records exact actual installed root/stamp after the designation mutex is released and before result delivery. Neither latch provides semantic authority, arbitrary callback or fake root. Controller and publisher waits are bounded; an abandoned/failed pre-switch latch refuses and follows original cleanup, while any after-switch observer failure cannot turn a known physical install into abort. Observations are inert synthetic metadata, not data access or a persistent audit API.
+
+**REQ-A1008B3C9304725C9F08-R214-01.** The Memory provider MUST arbitrate cancel versus root swap at the original owner mutex and preserve known post-swap results; an explicit synthetic observer MUST pause only on actual prepared/installed events outside that mutex with bounded one-shot binding.
+
+**TEST-A1008B3C9304725C9F08-R214-01.** Use actual named LV5 before/after latch delivery through the real Core and Transaction path; exact original child/writer/root, old versus new snapshots, consumed staged backing and stale control are independently observed. Separately verify latch binding, duplicate arm/release and timeout plumbing without crediting them as effect proof. See verified-file register for executed subset.
+
+
+## Revision 215 — Shared Resource clock identity
+
+**REQ-A1008B3C9304725C9F08-R215-01.** Memory MUST use the exact borrowed Resource-owned SyntheticClock input, not create a second sample or substitute a different clock. Existing host construction and Memory namespace re-export retain identical behavior; MAX means unavailable, fresh atomic tick reads remain under the physical gate. The re-export uses the existing Memory-to-Resource edge, without new dependencies. Q0 Core adoption remains separate.
+
+**TEST-A1008B3C9304725C9F08-R215-01 (NotRun for complete production contract).** Scoped baseline regression: execute real host cancellation, read deadline and publication tests through the existing clock alias. Verify that unavailable or regressing samples refuse and the existing owner remains exact. See register for actual run; shared Core-Q0 release qualification is NotRun.
+
+
+## Revision 216 — Original Memory clock and failed member drain
+
+**REQ-A1008B3C9304725C9F08-R216-01.** Memory MUST validate exact read permit, pin, original instance/child and physical scope under its provider gate before returning its original Resource-owned clock reference, checked relative operation deadline limited by original pin lifetime and actual current monotonic floor. The proof of failed member-borrow absence observes exact pin registry and no retained member on that pin; foreign/mismatched/inactive owner refuses. Do not inspect another pin, manufacture an EOF result, renew the first Core deadline or authorize logical output.
+
+**TEST-A1008B3C9304725C9F08-R216-01 (NotRun for complete production contract).** Run the actual static Q0 owner path and separate baseline LV5/cancellation tests. Current source refusal/expired pin or postscan clock fault produces no candidate result; existing provider operation contracts and original writer behavior are retained.

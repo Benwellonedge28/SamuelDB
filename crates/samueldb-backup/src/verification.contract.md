@@ -311,3 +311,18 @@ Controlling design references: [25-independent-archive-reader.md](../../../docs/
 **TEST-5CC3C7E83AC9AE3D3437-R173-01 (NotRun; verifies REQ-5CC3C7E83AC9AE3D3437-R173-01).** NotRun: All listed files close, but the claimed current extent is supplied only by the archive. Mark scope/freshness not established and do not qualify a restored view.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 238 — Detached B1/H1 exact reference fixture
+
+Independent physical member closure uses exact parsed mode3 metadata, selected CURRENT parity/manifest digest, manifest inventory and F1 owner checks. For zero frontier/catalog/terminal rows without segments, verify complete actual sealed WAL chain and each original reservation exact body plus origin locator, global H, physical coverage at last included seal, recompute exact registered catalog/rows/outcomes/ID1Allocation/ID1State preimage. Doc80 reserve-only H2 WAL7 allocation origin0 vs covered terminal seal1 state digest exactly reproduced. Unknown allocation does not create outcome. Other typed profiles remain structural only. No live authority, no signed/encrypted or restore validation.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.
+
+
+## Revision 240 — Exact typed B1 state observation
+
+Rev240 exact registered B1-ID1 state verification for nonempty owner-qualified mode3 base. Consume Checkpoint selected mixed history and its existing complete old-version/materialization/operation/terminal/allocated-ID checks; use exact sorted catalog descriptors, live row inventories (raw physical key order, exclude tombstones), original parsed F1 OutcomeEntry and AllocationEntry payloads and actual covered physical cutoff. Construct only prescribed length-prefixed catalog/rows/outcomes/allocation digest preimages with checked count and charged bounded backing; no duplicate typed serialization. Recompute exact state digest over StoreID/F/E/policy/Coverage/catalog/rows/outcomes/H/allocation hash, compare independent expected. Actual Native mixed fixture verifies two catalog members, two live rows, eight terminal outcomes, three allocations, F6/E2/H4 and state digest 4ef391dfde2f377219f259e40cf45a6362a20dc53ca6e58ab10f6a5889fca98c; independent Python SHA-256 preimage oracle and literal comparison. Stale original row, digest, omitted materialization, wrong expected H/digest, insufficient grant, and stale CURRENT refusal. No writable or installed restore authority, no H1 typed extension or source publication.

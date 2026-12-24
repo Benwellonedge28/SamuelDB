@@ -293,3 +293,10 @@ Controlling design references: [query.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev236 — exact selected fixture source
+
+**REQ-256F0D155CD9D245D04A-R236-01.** Model graph owner validates entire supplied identity/incidence via exact path helper; charged deterministic bounded FIFO distinct reachability and ascending identities, immutable admitted finite graph only. Existing actual provider, authorization and release scopes held independently.
+
+**TEST-256F0D155CD9D245D04A-R236-01 (NotRun in design; verifies REQ-256F0D155CD9D245D04A-R236-01).** Selected local graph and complete positive/negative fixture controls with native work/resource evidence separately recorded; no hosted or live runtime qualification.

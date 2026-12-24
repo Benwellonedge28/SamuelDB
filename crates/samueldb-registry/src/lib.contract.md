@@ -3,8 +3,8 @@ document_id: "SDB-DOC-07794CC7855B2879D2A2"
 title: "Rust contract: crates/samueldb-registry/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 11
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-registry/src/lib.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/registry.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-07794CC7855B2879D2A2-813FFB0E44","REQ-07794CC7855B2879D2A2-6D2BA34116","REQ-07794CC7855B2879D2A2-R149-01","REQ-07794CC7855B2879D2A2-R149-02","REQ-07794CC7855B2879D2A2-R196-01"]
-test_ids: ["TEST-07794CC7855B2879D2A2-A2E94225D0","TEST-07794CC7855B2879D2A2-55116AEEF9","TEST-07794CC7855B2879D2A2-3C46EDE415","TEST-07794CC7855B2879D2A2-R149-01","TEST-07794CC7855B2879D2A2-R149-02","TEST-07794CC7855B2879D2A2-R196-01"]
+requirement_ids: ["REQ-07794CC7855B2879D2A2-813FFB0E44","REQ-07794CC7855B2879D2A2-6D2BA34116","REQ-07794CC7855B2879D2A2-R149-01","REQ-07794CC7855B2879D2A2-R149-02","REQ-07794CC7855B2879D2A2-R196-01","REQ-07794CC7855B2879D2A2-R216-01","REQ-07794CC7855B2879D2A2-R219-01","REQ-07794CC7855B2879D2A2-R220-GROUP-01","REQ-07794CC7855B2879D2A2-R220-ORDER-01","REQ-07794CC7855B2879D2A2-R221-JOIN-01","REQ-07794CC7855B2879D2A2-R221-K1-01","REQ-07794CC7855B2879D2A2-R223-01"]
+test_ids: ["TEST-07794CC7855B2879D2A2-A2E94225D0","TEST-07794CC7855B2879D2A2-55116AEEF9","TEST-07794CC7855B2879D2A2-3C46EDE415","TEST-07794CC7855B2879D2A2-R149-01","TEST-07794CC7855B2879D2A2-R149-02","TEST-07794CC7855B2879D2A2-R196-01","TEST-07794CC7855B2879D2A2-R216-01","TEST-07794CC7855B2879D2A2-R219-01","TEST-07794CC7855B2879D2A2-R220-GROUP-01","TEST-07794CC7855B2879D2A2-R220-ORDER-01","TEST-07794CC7855B2879D2A2-R221-JOIN-01","TEST-07794CC7855B2879D2A2-R221-K1-01","TEST-07794CC7855B2879D2A2-R223-01"]
 referenced_requirement_ids: ["F01","F53"]
-prior_document_sha256: "09e762cfbd5d247b6fbc0cceeb99da0ab428bc0b34b1a43e3f8429a44b9f684d"
+prior_document_sha256: "7ec8c8ff47db0640af254476b7dc52fd4ba745d2c681a098c82cee6d77d1d895"
 source_revision: "Rev145"
-coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
+coverage_status: "R216 owner-approved Q0 static qualification; selected owner tests Pass; whole-runtime/host qualification separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "e23e8a5bc192f54fa1cee8494420fe1502eda543bb86ed0891f442b299804293"
-paired_requirement_tests: [{"requirement":"REQ-07794CC7855B2879D2A2-R149-01","test":"TEST-07794CC7855B2879D2A2-R149-01","status":"NotRun"},{"requirement":"REQ-07794CC7855B2879D2A2-R149-02","test":"TEST-07794CC7855B2879D2A2-R149-02","status":"NotRun"},{"requirement":"REQ-07794CC7855B2879D2A2-R196-01","test":"TEST-07794CC7855B2879D2A2-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-07794CC7855B2879D2A2-R149-01","test":"TEST-07794CC7855B2879D2A2-R149-01","status":"NotRun"},{"requirement":"REQ-07794CC7855B2879D2A2-R149-02","test":"TEST-07794CC7855B2879D2A2-R149-02","status":"NotRun"},{"requirement":"REQ-07794CC7855B2879D2A2-R196-01","test":"TEST-07794CC7855B2879D2A2-R196-01","status":"NotRun"},{"requirement":"REQ-07794CC7855B2879D2A2-R216-01","test":"TEST-07794CC7855B2879D2A2-R216-01","status":"Pass"},{"requirement":"REQ-07794CC7855B2879D2A2-R219-01","test":"TEST-07794CC7855B2879D2A2-R219-01","status":"Pass"},{"requirement":"REQ-07794CC7855B2879D2A2-R220-GROUP-01","test":"TEST-07794CC7855B2879D2A2-R220-GROUP-01","status":"Pass"},{"requirement":"REQ-07794CC7855B2879D2A2-R220-ORDER-01","test":"TEST-07794CC7855B2879D2A2-R220-ORDER-01","status":"Pass"},{"requirement":"REQ-07794CC7855B2879D2A2-R221-JOIN-01","test":"TEST-07794CC7855B2879D2A2-R221-JOIN-01","status":"Pass"},{"requirement":"REQ-07794CC7855B2879D2A2-R221-K1-01","test":"TEST-07794CC7855B2879D2A2-R221-K1-01","status":"Pass"},{"requirement":"REQ-07794CC7855B2879D2A2-R223-01","test":"TEST-07794CC7855B2879D2A2-R223-01","status":"NotRun"}]
 r196_review: {"disposition":"REG0-OBSERVATION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 ---
 
@@ -240,3 +240,107 @@ Controlling design references: [registry.md](../../../docs/implementation/crates
 **Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 216 — Registry facade and feature boundary
+
+Samuel approved the Rev215 static Q0 binding direction. This amendment records the selected native owner implementation and narrow evidence; all unqualified broader runtime/hosting/cryptographic claims and older NotRun evidence remain distinct.
+
+**REQ-07794CC7855B2879D2A2-R216-01.** The Registry facade exposes immutable StaticSpecialization, ReviewedQ0StaticRecord and Q0ConformanceEvidence only when its existing g1-v module is selected. Its specialized approval creates no Q0 API availability in a consumer that has not explicitly selected its Q0 extension; no new Registry role, edition, package or dependency is introduced. Baseline API remains available unmodified and rejects ordinary attempts to qualify Q0. All original root/borrowed lease authority boundaries remain.
+
+**TEST-07794CC7855B2879D2A2-R216-01.** Registry selected g1-v passed fourteen units and three compile-fail doctests, including private ApprovedStaticBinding external constructor refusal. Default-off build/test selected zero modules/tests and passed. No separate production/host qualification inferred.
+
+Prior document SHA-256 before this amendment: `233a08ebd83252c74ae80f9075b0bb13fda606c07f798df3df579e9575135814`.
+
+
+## Revision 219 — Aggregate review facade only
+
+Owner-approved narrow native AGG0 integration, not hosted or production qualification. Existing design text and historical NotRun scopes retained.
+
+**REQ-07794CC7855B2879D2A2-R219-01.** The existing g1-v Registry facade MUST expose the separate static aggregate descriptor label, Q0AggregateConformanceEvidence and ReviewedQ0AggregateStaticRecord as trusted-host-review inputs only. These do not expose runtime query, data, typed permission, or provider activation. Existing query projection and ordinary baseline review types remain separate, and no new graph edge, module path, role or serialized label is introduced.
+
+**TEST-07794CC7855B2879D2A2-R219-01 (Pass for the named local controls only; verifies REQ-07794CC7855B2879D2A2-R219-01).** Actual local Registry suites passed sixteen units and four compile-fail doctests under both g1-v and selected Q0 composition. Separate aggregate record cannot be obtained by returning projection review record in a compile-negative fixture. Full runtime and hosted qualification remain separate.
+
+Prior document SHA-256 before this amendment: `4f78bd1c571008a9f6213a98c26cf2b9cf126a473f7cbad42525701b5fde662a`.
+
+
+## Revision 220 — Separate GROUP0 inert review facade
+
+Owner-approved narrow native GROUP0 static qualification only. Original contract body and historical readiness/NotRun scopes retained.
+
+**REQ-07794CC7855B2879D2A2-R220-GROUP-01.** Existing g1-v Registry facade MUST expose Q0GroupedConformanceEvidence, ReviewedQ0GroupedStaticRecord and separate static descriptor label only as inputs to trusted host review. No query implementation or permission follows from these declarations or from compiling baseline g1-v. Existing review types remain disjoint and no new role, crate/dependency edge, source position or wire representation is introduced.
+
+**TEST-07794CC7855B2879D2A2-R220-GROUP-01 (Pass for named local controls only; verifies REQ-07794CC7855B2879D2A2-R220-GROUP-01).** Registry local ordinary and selected suites each passed 20 units and eight compile-fail doctests, including GROUP0 cross-specialization, exact original lease and disjoint record compile-negatives. No runtime result or hosted qualification inferred.
+
+
+## Revision 220 — Separate Q0-ORDER1 inert review facade
+
+Owner-approved narrow native Q0-ORDER1 static qualification only. Original contract body and historical readiness/NotRun scopes retained.
+
+**REQ-07794CC7855B2879D2A2-R220-ORDER-01.** Existing g1-v Registry facade MUST expose Q0OrderedConformanceEvidence, ReviewedQ0OrderedStaticRecord and separate static descriptor label only as inputs to trusted host review. No query implementation or permission follows from these declarations or from compiling baseline g1-v. Existing review types remain disjoint and no new role, crate/dependency edge, source position or wire representation is introduced.
+
+**TEST-07794CC7855B2879D2A2-R220-ORDER-01 (Pass for named local controls only; verifies REQ-07794CC7855B2879D2A2-R220-ORDER-01).** Registry local ordinary and selected suites each passed 20 units and eight compile-fail doctests, including Q0-ORDER1 cross-specialization, exact original lease and disjoint record compile-negatives. No runtime result or hosted qualification inferred.
+
+Prior document SHA-256 before both amendments: `29d86f37ed0c284cf987f5a541d3ed2c00e8421329fc7c0cb699b4b8c1bb9c97`.
+
+
+## Revision 221 — Inert separate SQL-J1 static review facade
+
+Owner-approved narrow local native scope. Existing contract body and historical NotRun/runtime status retained.
+
+**REQ-07794CC7855B2879D2A2-R221-JOIN-01.** Existing g1-v Registry facade MUST expose its independent Q0JoinConformanceEvidence, ReviewedQ0JoinStaticRecord and static label only as reviewed-host inputs. They create no new provider, public operation, dependency or source role or runtime feature availability. Prior ordinary and specialized classes remain disjoint.
+
+**TEST-07794CC7855B2879D2A2-R221-JOIN-01 (Pass for named local owner controls only; verifies REQ-07794CC7855B2879D2A2-R221-JOIN-01).** Local Registry ordinary/selected suites each passed twenty-four units and twelve compile-fail doctests, including SQL-J1 review, exact counted lease verification and private conversion controls. No actual query execution attestation follows.
+
+
+## Revision 221 — Inert separate SDL-K1 static review facade
+
+Owner-approved narrow local native scope. Existing contract body and historical NotRun/runtime status retained.
+
+**REQ-07794CC7855B2879D2A2-R221-K1-01.** Existing g1-v Registry facade MUST expose its independent K1PointConformanceEvidence, ReviewedK1PointStaticRecord and static label only as reviewed-host inputs. They create no new provider, public operation, dependency or source role or runtime feature availability. Prior ordinary and specialized classes remain disjoint.
+
+**TEST-07794CC7855B2879D2A2-R221-K1-01 (Pass for named local owner controls only; verifies REQ-07794CC7855B2879D2A2-R221-K1-01).** Local Registry ordinary/selected suites each passed twenty-four units and twelve compile-fail doctests, including SDL-K1 review, exact counted lease verification and private conversion controls. No actual query execution attestation follows.
+
+Prior document SHA-256 before this amendment: `7ec8c8ff47db0640af254476b7dc52fd4ba745d2c681a098c82cee6d77d1d895`.
+
+
+## Revision 223 — Scoped D1C-ID1 static Registry qualification
+
+**REQ-07794CC7855B2879D2A2-R223-01.** D1C-ID1 selects exactly compatibility, descriptor, lib, negotiation, provider, registration and registry; no discovery. Existing G1-V specialized Owner review functions and tests are cfg-excluded from mode3. Core receives the same opaque counted lease type with distinct edition, role and negotiation, not a physical provider execution permit.
+
+**TEST-07794CC7855B2879D2A2-R223-01 (verifies REQ-07794CC7855B2879D2A2-R223-01).** Compile only named cell, test Registry adapter/lease lifecycle and attempt mixed profile. Independent final evidence is recorded separately; real provider qualification, actual durable recovery, runtime and hosted activation remain NotRun.
+
+
+## Revision 235 — Local workspace integration
+
+The previously tested exact reg0-observation owner cell now has an explicit, default-off manifest selector and private module selection in the local workspace candidate. It provides passive observation normalization only; incompatible D1C/G1-V unions refuse (schema-draft1 explicitly inherits the approved G1-V base). Existing runtime/default scope and dependency edges unchanged; no public capability, runtime/provider activation, new dependency or production qualification. Exact graph and tests recorded in the separate verification register.
+
+## Rev252 selected inert relocation module
+Only explicit relocation-fixture selects public inert relocation record/candidate/codec types. Public candidate shapes do not confer physical writer authority; opaque structural transition is not an ordinary permit, and readback intent cannot mint it. Ordinary D1C registry local lease and G1-V/static provider interfaces unchanged.
+
+## Revision 258 — selected private settlement
+
+Selected exports opaque nonserving private handoff/reservation only. No ordinary QualifiedPort is minted for pending successor.
+
+Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately recorded, production and S5 NotRun.
+
+## Revision 259 — selected nonserving successor custody
+
+Exports only selected private successor selection from actual original S4 handoff; no diagnostic reconstruction or ordinary port.
+
+Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance. Scoped fixture custody evidence separately recorded; actual private write/StageNext, production and publication NotRun.
+
+## Revision 260 — selected exact private dispatch
+
+Selected genuine move-only exact qualified private claim and local disposition only. No ordinary QualifiedPort, writer or receipt from selected lookup or outcome.
+
+Traceability: Doc79 CONT-02/05/06/07. Selected fixture evidence separately recorded; production, serving Model adoption, subsequent stages and PublishImport NotRun.
+
+## Revision 261 — exact post-row recovery and owner retirement
+
+Selected PrivateRowPhase local postrow gate only. Actual prior qualified claim remains nonserving; no ordinary QualifiedPort or next owner from coordinates.
+
+Traceability: Doc79 CONT-06/07; actual selected local owner recovery/disposition evidence separately recorded, new next-operation owner and production/publication NotRun.
+
+### Rev263 actual next private owner admission (selected local fixture)
+
+**REQ-R263-PRIVATE-NEXT-OWNER-01.** Separate default-off `private-staging-next-owner-fixture` extends exact prior plan disposition only via existing Core → Registry dependency. Fresh static reviewed adapter binding MUST have strictly greater generation and distinct runtime owner/lease sequence, while same original StoreID and scope stay continuously held. Original S4/create and first-row disposition, immutable reviewed full plan and exact previously selected first unsubmitted operation record remain unchanged. Exact old PlanRemainingHeld one committed stage and nonempty suffix, exact original typed terminal and full record, genuine current separately reviewed active binding, distinct grant root, separately charged lease and child MUST be checked before one gate changes the existing counted nonserving slot to fresh pending-private owner. Prior lease identities are never reused; ordinary store claim remains unavailable. Actual static owner MUST independently retain and recheck exact physical current read custody, current independent authorization and original full semantic roster, exact new next-only intent; no append or writer capability. Typed actual custody is moved only after exact current permit and observed next identity validation; produced custody and exact new child/lease remain held when any later result is unknown. Stale, foreign, complete, duplicate, changed record or operation, revoked current proof cannot yield new positive qualification. No public receipt, ordinary open, second stage execution, or production authority. Separate future dispatch and subsequent-stage owner recovery/retirement require independently qualified owner interfaces. Tests cover actual linked remaining and hostile controls; source evidence only, not production validation.

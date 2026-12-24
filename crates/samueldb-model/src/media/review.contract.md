@@ -3,8 +3,8 @@ document_id: "SDB-DOC-767CFB09A411E270A914"
 title: "Contract: crates/samueldb-model/src/media/review.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 8
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/media/review.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-767CFB09A411E270A914-R153-01","REQ-767CFB09A411E270A914-R153-02","REQ-767CFB09A411E270A914-R165-01","REQ-767CFB09A411E270A914-R193-01","REQ-767CFB09A411E270A914-R196-01","REQ-767CFB09A411E270A914-R196-02","REQ-767CFB09A411E270A914-R197-01"]
-test_ids: ["TEST-767CFB09A411E270A914-6FF1BE9AF5","TEST-767CFB09A411E270A914-F9947EFA6D","TEST-767CFB09A411E270A914-R153-01","TEST-767CFB09A411E270A914-R153-02","TEST-767CFB09A411E270A914-R165-01","TEST-767CFB09A411E270A914-R193-01","TEST-767CFB09A411E270A914-R196-01","TEST-767CFB09A411E270A914-R196-02","TEST-767CFB09A411E270A914-R197-01"]
+requirement_ids: ["REQ-767CFB09A411E270A914-R153-01","REQ-767CFB09A411E270A914-R153-02","REQ-767CFB09A411E270A914-R165-01","REQ-767CFB09A411E270A914-R193-01","REQ-767CFB09A411E270A914-R196-01","REQ-767CFB09A411E270A914-R196-02","REQ-767CFB09A411E270A914-R197-01","REQ-767CFB09A411E270A914-R235-01"]
+test_ids: ["TEST-767CFB09A411E270A914-6FF1BE9AF5","TEST-767CFB09A411E270A914-F9947EFA6D","TEST-767CFB09A411E270A914-R153-01","TEST-767CFB09A411E270A914-R153-02","TEST-767CFB09A411E270A914-R165-01","TEST-767CFB09A411E270A914-R193-01","TEST-767CFB09A411E270A914-R196-01","TEST-767CFB09A411E270A914-R196-02","TEST-767CFB09A411E270A914-R197-01","TEST-767CFB09A411E270A914-R235-01"]
 referenced_requirement_ids: ["P094"]
 prior_document_sha256: "2b894d12e4ea2c12411871b12b2ef0f4033b70b6dd4d9a6b28579f089f15a24e"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "e422f57486ecb5b9bbbc8908adb87f4094c30ef7d5f885957108cfd51fd79327"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-767CFB09A411E270A914-F9947EFA6D"],"verification":["TEST-767CFB09A411E270A914-F9947EFA6D"]}}
-paired_requirement_tests: [{"requirement":"REQ-767CFB09A411E270A914-R153-01","test":"TEST-767CFB09A411E270A914-R153-01","status":"NotRun"},{"requirement":"REQ-767CFB09A411E270A914-R153-02","test":"TEST-767CFB09A411E270A914-R153-02","status":"NotRun"},{"requirement":"REQ-767CFB09A411E270A914-R165-01","test":"TEST-767CFB09A411E270A914-R165-01","status":"NotRun"},{"requirement":"REQ-767CFB09A411E270A914-R193-01","test":"TEST-767CFB09A411E270A914-R193-01","status":"NotRun"},{"requirement":"REQ-767CFB09A411E270A914-R196-01","test":"TEST-767CFB09A411E270A914-R196-01","status":"NotRun"},{"requirement":"REQ-767CFB09A411E270A914-R196-02","test":"TEST-767CFB09A411E270A914-R196-02","status":"NotRun"},{"requirement":"REQ-767CFB09A411E270A914-R197-01","test":"TEST-767CFB09A411E270A914-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-767CFB09A411E270A914-R153-01","test":"TEST-767CFB09A411E270A914-R153-01","status":"NotRun"},{"requirement":"REQ-767CFB09A411E270A914-R153-02","test":"TEST-767CFB09A411E270A914-R153-02","status":"NotRun"},{"requirement":"REQ-767CFB09A411E270A914-R165-01","test":"TEST-767CFB09A411E270A914-R165-01","status":"NotRun"},{"requirement":"REQ-767CFB09A411E270A914-R193-01","test":"TEST-767CFB09A411E270A914-R193-01","status":"NotRun"},{"requirement":"REQ-767CFB09A411E270A914-R196-01","test":"TEST-767CFB09A411E270A914-R196-01","status":"NotRun"},{"requirement":"REQ-767CFB09A411E270A914-R196-02","test":"TEST-767CFB09A411E270A914-R196-02","status":"NotRun"},{"requirement":"REQ-767CFB09A411E270A914-R197-01","test":"TEST-767CFB09A411E270A914-R197-01","status":"NotRun"},{"requirement":"REQ-767CFB09A411E270A914-R235-01","test":"TEST-767CFB09A411E270A914-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Review role and effective overlap/correction semantics"}
 r196_review: {"disposition":"Joint owner scope and private test attachment proposal","remaining_gate":"Actual source and test graph NotRun."}
 approved_design_scopes: ["MODEL-MEDIA-LINEAGE1-fixture: D4 scoped; runtime NotRun"]
@@ -300,3 +300,16 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R235 integrated isolated Model fixture candidate
+
+**REQ-767CFB09A411E270A914-R235-01.** Exact prior decision/source/derived/generation and allowed proposed transition, no CAS. Maintain original exact Model normal edges and no live provider authority, durable claim or source mutation. Original contract and prior scope remain controlling.
+
+**TEST-767CFB09A411E270A914-R235-01 (NotRun in documentary register; separate local evidence).** Actual Proposed→Accepted and Accepted→Retracted candidates; retarget refused. External owner supplies exact typed inputs and original Resource custody without Model dev/build edge. Unavailable source roles and private unit children remain separately held.
+
+
+## Revision 237 — approved fixture-only graph correction
+
+Attach exactly existing tests/integration/multimodal_qualification.rs only as private cfg(test) child under model-media-lineage1-fixture + explicit model-fixture-verification; ordinary graph and public exports unchanged.
+
+The explicit owner-approved verification graph is separate from ordinary and default selections. Local execution evidence remains separate from release qualification (NotRun). No live authority, unsupported scope or new production capability.

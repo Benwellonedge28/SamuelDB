@@ -308,3 +308,10 @@ Controlling design references: [distributed.md](../../../docs/implementation/cra
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered isolated synthetic reference source
+
+**REQ-1596115FF134B2593757-R235-01.** Strict interior split, exact same-object adjacent merge, per-source frontier complete independent drain/fence/placement and committed map marker progression; original unknown held and published cannot reverse. No live consensus, durable transaction, routing, network or production capability follows.
+
+**TEST-1596115FF134B2593757-R235-01 (NotRun in design; verifies REQ-1596115FF134B2593757-R235-01).** Exact selected graph and bounded independent local fixture outcomes and refusal controls; actual execution evidence retained separately.

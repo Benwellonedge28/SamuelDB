@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8F71E83917E2DB581A1F"
 title: "Rust contract: crates/samueldb-types/src/reference.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/reference.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8F71E83917E2DB581A1F-813FFB0E44","REQ-8F71E83917E2DB581A1F-6D2BA34116","REQ-8F71E83917E2DB581A1F-R148-01","REQ-8F71E83917E2DB581A1F-R148-02","REQ-8F71E83917E2DB581A1F-R165-01","REQ-8F71E83917E2DB581A1F-R193-01","REQ-8F71E83917E2DB581A1F-R196-01","REQ-8F71E83917E2DB581A1F-R197-01"]
-test_ids: ["TEST-8F71E83917E2DB581A1F-A2E94225D0","TEST-8F71E83917E2DB581A1F-1559B87472","TEST-8F71E83917E2DB581A1F-988B5DEC8E","TEST-8F71E83917E2DB581A1F-R148-01","TEST-8F71E83917E2DB581A1F-R148-02","TEST-8F71E83917E2DB581A1F-R165-01","TEST-8F71E83917E2DB581A1F-R193-01","TEST-8F71E83917E2DB581A1F-R196-01","TEST-8F71E83917E2DB581A1F-R197-01"]
+requirement_ids: ["REQ-8F71E83917E2DB581A1F-813FFB0E44","REQ-8F71E83917E2DB581A1F-6D2BA34116","REQ-8F71E83917E2DB581A1F-R148-01","REQ-8F71E83917E2DB581A1F-R148-02","REQ-8F71E83917E2DB581A1F-R165-01","REQ-8F71E83917E2DB581A1F-R193-01","REQ-8F71E83917E2DB581A1F-R196-01","REQ-8F71E83917E2DB581A1F-R197-01","REQ-8F71E83917E2DB581A1F-R235-01"]
+test_ids: ["TEST-8F71E83917E2DB581A1F-A2E94225D0","TEST-8F71E83917E2DB581A1F-1559B87472","TEST-8F71E83917E2DB581A1F-988B5DEC8E","TEST-8F71E83917E2DB581A1F-R148-01","TEST-8F71E83917E2DB581A1F-R148-02","TEST-8F71E83917E2DB581A1F-R165-01","TEST-8F71E83917E2DB581A1F-R193-01","TEST-8F71E83917E2DB581A1F-R196-01","TEST-8F71E83917E2DB581A1F-R197-01","TEST-8F71E83917E2DB581A1F-R235-01"]
 referenced_requirement_ids: ["F08","F43","F68","P099"]
 prior_document_sha256: "e9cc016abdbcfab6e2485e41fbd13859a4df17713643d49d2ceb6d89471b7380"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "3451d6c7faee0f48291cb2f9d8096a70d906b181d817fc40c60fdd6824ee94bf"
-paired_requirement_tests: [{"requirement":"REQ-8F71E83917E2DB581A1F-R148-01","test":"TEST-8F71E83917E2DB581A1F-R148-01","status":"NotRun"},{"requirement":"REQ-8F71E83917E2DB581A1F-R148-02","test":"TEST-8F71E83917E2DB581A1F-R148-02","status":"NotRun"},{"requirement":"REQ-8F71E83917E2DB581A1F-R165-01","test":"TEST-8F71E83917E2DB581A1F-R165-01","status":"NotRun"},{"requirement":"REQ-8F71E83917E2DB581A1F-R193-01","test":"TEST-8F71E83917E2DB581A1F-R193-01","status":"NotRun"},{"requirement":"REQ-8F71E83917E2DB581A1F-R196-01","test":"TEST-8F71E83917E2DB581A1F-R196-01","status":"NotRun"},{"requirement":"REQ-8F71E83917E2DB581A1F-R197-01","test":"TEST-8F71E83917E2DB581A1F-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8F71E83917E2DB581A1F-R148-01","test":"TEST-8F71E83917E2DB581A1F-R148-01","status":"NotRun"},{"requirement":"REQ-8F71E83917E2DB581A1F-R148-02","test":"TEST-8F71E83917E2DB581A1F-R148-02","status":"NotRun"},{"requirement":"REQ-8F71E83917E2DB581A1F-R165-01","test":"TEST-8F71E83917E2DB581A1F-R165-01","status":"NotRun"},{"requirement":"REQ-8F71E83917E2DB581A1F-R193-01","test":"TEST-8F71E83917E2DB581A1F-R193-01","status":"NotRun"},{"requirement":"REQ-8F71E83917E2DB581A1F-R196-01","test":"TEST-8F71E83917E2DB581A1F-R196-01","status":"NotRun"},{"requirement":"REQ-8F71E83917E2DB581A1F-R197-01","test":"TEST-8F71E83917E2DB581A1F-R197-01","status":"NotRun"},{"requirement":"REQ-8F71E83917E2DB581A1F-R235-01","test":"TEST-8F71E83917E2DB581A1F-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Select domain/identity representation and equality/owner-resolution interface; opaque display remains non-authorizing."}
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
 approved_design_scopes: ["REF-CARRIER1: D4 scoped; runtime NotRun"]
@@ -282,3 +282,10 @@ Controlling design references: [types.md](../../../docs/implementation/crates/ty
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R235 actual selected local owner integration
+
+Implement private LogicalReference with original caller-admitted registration borrowed and copied opaque nonzero exact scope/tenant/incarnation/origin+edition/class/purpose/target coordinates. Check current outer checkpoint and exact matching registration before access, copy or identity comparison; distinct target false, foreign origin/scope/tenant/incarnation refuses, no target existence/dereference, public codec or wire. Isolated RT01 verifies same/other target and foreign binding/missing origin refusal. Local synthetic registration remains caller-provided evidence, not installed live Registry or new authority.
+
+REQ-8F71E83917E2DB581A1F-R235-01 / TEST-8F71E83917E2DB581A1F-R235-01 — runtime observation remains separate from this contract.

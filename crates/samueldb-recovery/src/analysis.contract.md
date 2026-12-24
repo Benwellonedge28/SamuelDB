@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8C6E1FD553EDFFB3D34C"
 title: "Rust contract: crates/samueldb-recovery/src/analysis.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 163
+revision: 7
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-recovery/src/analysis.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/recovery.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8C6E1FD553EDFFB3D34C-813FFB0E44","REQ-8C6E1FD553EDFFB3D34C-6D2BA34116","REQ-8C6E1FD553EDFFB3D34C-R151-01","REQ-8C6E1FD553EDFFB3D34C-R151-02","REQ-8C6E1FD553EDFFB3D34C-R159-01","REQ-8C6E1FD553EDFFB3D34C-R160-01","REQ-8C6E1FD553EDFFB3D34C-R162-01","REQ-8C6E1FD553EDFFB3D34C-R163-01"]
-test_ids: ["TEST-8C6E1FD553EDFFB3D34C-A2E94225D0","TEST-8C6E1FD553EDFFB3D34C-53324E2052","TEST-8C6E1FD553EDFFB3D34C-F6E841C861","TEST-8C6E1FD553EDFFB3D34C-R151-01","TEST-8C6E1FD553EDFFB3D34C-R151-02","TEST-8C6E1FD553EDFFB3D34C-R159-01","TEST-8C6E1FD553EDFFB3D34C-R160-01","TEST-8C6E1FD553EDFFB3D34C-R162-01","TEST-8C6E1FD553EDFFB3D34C-R163-01"]
+requirement_ids: ["REQ-8C6E1FD553EDFFB3D34C-813FFB0E44","REQ-8C6E1FD553EDFFB3D34C-6D2BA34116","REQ-8C6E1FD553EDFFB3D34C-R151-01","REQ-8C6E1FD553EDFFB3D34C-R151-02","REQ-8C6E1FD553EDFFB3D34C-R159-01","REQ-8C6E1FD553EDFFB3D34C-R160-01","REQ-8C6E1FD553EDFFB3D34C-R162-01","REQ-8C6E1FD553EDFFB3D34C-R163-01","REQ-8C6E1FD553EDFFB3D34C-R224-01"]
+test_ids: ["TEST-8C6E1FD553EDFFB3D34C-A2E94225D0","TEST-8C6E1FD553EDFFB3D34C-53324E2052","TEST-8C6E1FD553EDFFB3D34C-F6E841C861","TEST-8C6E1FD553EDFFB3D34C-R151-01","TEST-8C6E1FD553EDFFB3D34C-R151-02","TEST-8C6E1FD553EDFFB3D34C-R159-01","TEST-8C6E1FD553EDFFB3D34C-R160-01","TEST-8C6E1FD553EDFFB3D34C-R162-01","TEST-8C6E1FD553EDFFB3D34C-R163-01","TEST-8C6E1FD553EDFFB3D34C-R224-01"]
 referenced_requirement_ids: ["F11","F19","F75"]
 prior_document_sha256: "40331a9c219ee092c3958753e514e0b9f9cdc379037071fff2f6529992079e8a"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "cfc1eb8f918bf46bb59d81917c90360e3c63a00cfa4bebba34244bd41caffe0f"
-paired_requirement_tests: [{"requirement":"REQ-8C6E1FD553EDFFB3D34C-R151-01","test":"TEST-8C6E1FD553EDFFB3D34C-R151-01","status":"NotRun"},{"requirement":"REQ-8C6E1FD553EDFFB3D34C-R151-02","test":"TEST-8C6E1FD553EDFFB3D34C-R151-02","status":"NotRun"},{"requirement":"REQ-8C6E1FD553EDFFB3D34C-R159-01","test":"TEST-8C6E1FD553EDFFB3D34C-R159-01","status":"NotRun"},{"requirement":"REQ-8C6E1FD553EDFFB3D34C-R160-01","test":"TEST-8C6E1FD553EDFFB3D34C-R160-01","status":"NotRun"},{"requirement":"REQ-8C6E1FD553EDFFB3D34C-R162-01","test":"TEST-8C6E1FD553EDFFB3D34C-R162-01","status":"NotRun"},{"requirement":"REQ-8C6E1FD553EDFFB3D34C-R163-01","test":"TEST-8C6E1FD553EDFFB3D34C-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8C6E1FD553EDFFB3D34C-R151-01","test":"TEST-8C6E1FD553EDFFB3D34C-R151-01","status":"NotRun"},{"requirement":"REQ-8C6E1FD553EDFFB3D34C-R151-02","test":"TEST-8C6E1FD553EDFFB3D34C-R151-02","status":"NotRun"},{"requirement":"REQ-8C6E1FD553EDFFB3D34C-R159-01","test":"TEST-8C6E1FD553EDFFB3D34C-R159-01","status":"NotRun"},{"requirement":"REQ-8C6E1FD553EDFFB3D34C-R160-01","test":"TEST-8C6E1FD553EDFFB3D34C-R160-01","status":"NotRun"},{"requirement":"REQ-8C6E1FD553EDFFB3D34C-R162-01","test":"TEST-8C6E1FD553EDFFB3D34C-R162-01","status":"NotRun"},{"requirement":"REQ-8C6E1FD553EDFFB3D34C-R163-01","test":"TEST-8C6E1FD553EDFFB3D34C-R163-01","status":"NotRun"},{"requirement":"REQ-8C6E1FD553EDFFB3D34C-R224-01","test":"TEST-8C6E1FD553EDFFB3D34C-R224-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-recovery/src/analysis.rs
@@ -256,3 +256,10 @@ Controlling design references: [protected_authority.contract.md](protected_autho
 **TEST-8C6E1FD553EDFFB3D34C-R163-01 (NotRun; verifies REQ-8C6E1FD553EDFFB3D34C-R163-01).** NotRun: A valid old root H=4 remains readable after new root H=5, while current proof is unavailable; refuse writer readiness, do not replay from H4.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Rev224 — D1C-ID1 checked recovery candidate
+
+**REQ-8C6E1FD553EDFFB3D34C-R224-01.** Separate logical F/E and allocation H from exact inclusive physical writer/file/ordinal. Current intact missing dependency fences incomplete; higher conflicting authority corrupt; only positively observed torn current permits older review, still exact required continuity. Independent fixture classifications do not establish authority.
+
+**TEST-8C6E1FD553EDFFB3D34C-R224-01 (verifies REQ-8C6E1FD553EDFFB3D34C-R224-01).** Current intact missing dependency and older torn candidate classification; exact required suffix comparison in replay. Actual integrated evidence is recorded in the separate register.

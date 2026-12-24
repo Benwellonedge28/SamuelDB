@@ -3,8 +3,8 @@ document_id: "SDB-DOC-34A110D4FC24D06DCB2F"
 title: "Rust contract: crates/samueldb-server/src/request.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 8
+package_revision: 236
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-server/src/request.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/server.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-34A110D4FC24D06DCB2F-9E73E878F3","REQ-34A110D4FC24D06DCB2F-53D0C7ED15","REQ-34A110D4FC24D06DCB2F-R154-01","REQ-34A110D4FC24D06DCB2F-R154-02","REQ-34A110D4FC24D06DCB2F-R193-01","REQ-34A110D4FC24D06DCB2F-R195-01","REQ-34A110D4FC24D06DCB2F-R196-01","REQ-34A110D4FC24D06DCB2F-R196-02"]
-test_ids: ["TEST-34A110D4FC24D06DCB2F-2B1D6194EB","TEST-34A110D4FC24D06DCB2F-48C4A42302","TEST-34A110D4FC24D06DCB2F-A6A0BF138A","TEST-34A110D4FC24D06DCB2F-R154-01","TEST-34A110D4FC24D06DCB2F-R154-02","TEST-34A110D4FC24D06DCB2F-R193-01","TEST-34A110D4FC24D06DCB2F-R195-01","TEST-34A110D4FC24D06DCB2F-R196-01","TEST-34A110D4FC24D06DCB2F-R196-02"]
+requirement_ids: ["REQ-34A110D4FC24D06DCB2F-9E73E878F3","REQ-34A110D4FC24D06DCB2F-53D0C7ED15","REQ-34A110D4FC24D06DCB2F-R154-01","REQ-34A110D4FC24D06DCB2F-R154-02","REQ-34A110D4FC24D06DCB2F-R193-01","REQ-34A110D4FC24D06DCB2F-R195-01","REQ-34A110D4FC24D06DCB2F-R196-01","REQ-34A110D4FC24D06DCB2F-R196-02","REQ-34A110D4FC24D06DCB2F-R235-01","REQ-34A110D4FC24D06DCB2F-R236-01"]
+test_ids: ["TEST-34A110D4FC24D06DCB2F-2B1D6194EB","TEST-34A110D4FC24D06DCB2F-48C4A42302","TEST-34A110D4FC24D06DCB2F-A6A0BF138A","TEST-34A110D4FC24D06DCB2F-R154-01","TEST-34A110D4FC24D06DCB2F-R154-02","TEST-34A110D4FC24D06DCB2F-R193-01","TEST-34A110D4FC24D06DCB2F-R195-01","TEST-34A110D4FC24D06DCB2F-R196-01","TEST-34A110D4FC24D06DCB2F-R196-02","TEST-34A110D4FC24D06DCB2F-R235-01","TEST-34A110D4FC24D06DCB2F-R236-01"]
 referenced_requirement_ids: ["F21","F24","F25","F26","P068","P099"]
 prior_document_sha256: "2400d2f533a0ef7a6326d82f140f1b5255c6b5f2ebb154fe8311d9659887a7d7"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "2c531e80060244bf8da9caa857112e09d8394961c0bdacb6f3c9ebcf0fa90331"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-34A110D4FC24D06DCB2F-9E73E878F3","REQ-34A110D4FC24D06DCB2F-53D0C7ED15"],"dependency":["TEST-34A110D4FC24D06DCB2F-A6A0BF138A"],"verification":["TEST-34A110D4FC24D06DCB2F-A6A0BF138A"]}}
-paired_requirement_tests: [{"requirement":"REQ-34A110D4FC24D06DCB2F-R154-01","test":"TEST-34A110D4FC24D06DCB2F-R154-01","status":"NotRun"},{"requirement":"REQ-34A110D4FC24D06DCB2F-R154-02","test":"TEST-34A110D4FC24D06DCB2F-R154-02","status":"NotRun"},{"requirement":"REQ-34A110D4FC24D06DCB2F-R193-01","test":"TEST-34A110D4FC24D06DCB2F-R193-01","status":"NotRun"},{"requirement":"REQ-34A110D4FC24D06DCB2F-R195-01","test":"TEST-34A110D4FC24D06DCB2F-R195-01","status":"NotRun"},{"requirement":"REQ-34A110D4FC24D06DCB2F-R196-01","test":"TEST-34A110D4FC24D06DCB2F-R196-01","status":"NotRun"},{"requirement":"REQ-34A110D4FC24D06DCB2F-R196-02","test":"TEST-34A110D4FC24D06DCB2F-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-34A110D4FC24D06DCB2F-R154-01","test":"TEST-34A110D4FC24D06DCB2F-R154-01","status":"NotRun"},{"requirement":"REQ-34A110D4FC24D06DCB2F-R154-02","test":"TEST-34A110D4FC24D06DCB2F-R154-02","status":"NotRun"},{"requirement":"REQ-34A110D4FC24D06DCB2F-R193-01","test":"TEST-34A110D4FC24D06DCB2F-R193-01","status":"NotRun"},{"requirement":"REQ-34A110D4FC24D06DCB2F-R195-01","test":"TEST-34A110D4FC24D06DCB2F-R195-01","status":"NotRun"},{"requirement":"REQ-34A110D4FC24D06DCB2F-R196-01","test":"TEST-34A110D4FC24D06DCB2F-R196-01","status":"NotRun"},{"requirement":"REQ-34A110D4FC24D06DCB2F-R196-02","test":"TEST-34A110D4FC24D06DCB2F-R196-02","status":"NotRun"},{"requirement":"REQ-34A110D4FC24D06DCB2F-R235-01","test":"TEST-34A110D4FC24D06DCB2F-R235-01","status":"NotRun"},{"requirement":"REQ-34A110D4FC24D06DCB2F-R236-01","test":"TEST-34A110D4FC24D06DCB2F-R236-01","status":"NotRun"}]
 r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact typed outcome envelope/result release gate and W1 registry remain open."}
 r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun."}
@@ -325,3 +325,19 @@ Controlling design references: [server.md](../../../docs/implementation/crates/s
 **Remaining gate:** Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 local fixture source and selected workspace candidate
+
+REQ-34A110D4FC24D06DCB2F-R235-01: Exact original exchange identity and phase, unknown after handoff and disconnect; known terminal unchanged if output withheld.
+
+TEST-34A110D4FC24D06DCB2F-R235-01: SL0-03 prepared revoke no dispatch; handed-off unknown, then exact terminal and denied output. Separate exact actual local build/graph/test register; no hosted CI, live network, public authority or deployment evidence.
+
+
+## Revision 236 — Selected local implementation
+
+Read uses exact P::ReadRequest/ReadResult in one mutable synchronous call through Core BeginRead, read, End. Only confirmed End returns success; failed End fences local admission and retains any owner result without disclosure. Denied/foreign grant remains owner error, never absent.
+
+**REQ-34A110D4FC24D06DCB2F-R236-01.** Preserve the original approved scoped owner path and fail closed outside its selected contract.
+
+**TEST-34A110D4FC24D06DCB2F-R236-01 (NotRun contractual register; verifies REQ-34A110D4FC24D06DCB2F-R236-01).** Reproduce the exact selected and negative observations above against actual owners. Local execution evidence is recorded separately; this amendment makes no production/hosted readiness assertion.

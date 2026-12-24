@@ -3,8 +3,8 @@ document_id: "SDB-DOC-282F3EF6900E08FF8772"
 title: "Rust contract: examples/backup_restore/src/main.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 195
+revision: 8
+package_revision: 238
 status: "draft"
 implementation_status: "not-started"
 component: "examples/backup_restore/src/main.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-282F3EF6900E08FF8772-813FFB0E44","REQ-282F3EF6900E08FF8772-6D2BA34116","REQ-282F3EF6900E08FF8772-R154-01","REQ-282F3EF6900E08FF8772-R154-02","REQ-282F3EF6900E08FF8772-R162-01","REQ-282F3EF6900E08FF8772-R193-01","REQ-282F3EF6900E08FF8772-R194-01","REQ-282F3EF6900E08FF8772-R195-01"]
-test_ids: ["TEST-282F3EF6900E08FF8772-A2E94225D0","TEST-282F3EF6900E08FF8772-E3641F06A0","TEST-282F3EF6900E08FF8772-83E15902D6","TEST-282F3EF6900E08FF8772-R154-01","TEST-282F3EF6900E08FF8772-R154-02","TEST-282F3EF6900E08FF8772-R162-01","TEST-282F3EF6900E08FF8772-R193-01","TEST-282F3EF6900E08FF8772-R194-01","TEST-282F3EF6900E08FF8772-R195-01"]
+requirement_ids: ["REQ-282F3EF6900E08FF8772-813FFB0E44","REQ-282F3EF6900E08FF8772-6D2BA34116","REQ-282F3EF6900E08FF8772-R154-01","REQ-282F3EF6900E08FF8772-R154-02","REQ-282F3EF6900E08FF8772-R162-01","REQ-282F3EF6900E08FF8772-R193-01","REQ-282F3EF6900E08FF8772-R194-01","REQ-282F3EF6900E08FF8772-R195-01","REQ-282F3EF6900E08FF8772-R238-01"]
+test_ids: ["TEST-282F3EF6900E08FF8772-A2E94225D0","TEST-282F3EF6900E08FF8772-E3641F06A0","TEST-282F3EF6900E08FF8772-83E15902D6","TEST-282F3EF6900E08FF8772-R154-01","TEST-282F3EF6900E08FF8772-R154-02","TEST-282F3EF6900E08FF8772-R162-01","TEST-282F3EF6900E08FF8772-R193-01","TEST-282F3EF6900E08FF8772-R194-01","TEST-282F3EF6900E08FF8772-R195-01","TEST-282F3EF6900E08FF8772-R238-01"]
 referenced_requirement_ids: ["F19","F64","F75"]
 prior_document_sha256: "df85e094c35d0d397bf64eeafa9ae592b3fb48a13922030f280bf056e3293e55"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "63ffd56be18ac401b5adad18891abc9ddd8fbea5615c91f24fd0b5b49b300acb"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-282F3EF6900E08FF8772-813FFB0E44","REQ-282F3EF6900E08FF8772-6D2BA34116"],"dependency":["TEST-282F3EF6900E08FF8772-83E15902D6"],"verification":["TEST-282F3EF6900E08FF8772-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-282F3EF6900E08FF8772-R154-01","test":"TEST-282F3EF6900E08FF8772-R154-01","status":"NotRun"},{"requirement":"REQ-282F3EF6900E08FF8772-R154-02","test":"TEST-282F3EF6900E08FF8772-R154-02","status":"NotRun"},{"requirement":"REQ-282F3EF6900E08FF8772-R162-01","test":"TEST-282F3EF6900E08FF8772-R162-01","status":"NotRun"},{"requirement":"REQ-282F3EF6900E08FF8772-R193-01","test":"TEST-282F3EF6900E08FF8772-R193-01","status":"NotRun"},{"requirement":"REQ-282F3EF6900E08FF8772-R194-01","test":"TEST-282F3EF6900E08FF8772-R194-01","status":"NotRun"},{"requirement":"REQ-282F3EF6900E08FF8772-R195-01","test":"TEST-282F3EF6900E08FF8772-R195-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-282F3EF6900E08FF8772-R154-01","test":"TEST-282F3EF6900E08FF8772-R154-01","status":"NotRun"},{"requirement":"REQ-282F3EF6900E08FF8772-R154-02","test":"TEST-282F3EF6900E08FF8772-R154-02","status":"NotRun"},{"requirement":"REQ-282F3EF6900E08FF8772-R162-01","test":"TEST-282F3EF6900E08FF8772-R162-01","status":"NotRun"},{"requirement":"REQ-282F3EF6900E08FF8772-R193-01","test":"TEST-282F3EF6900E08FF8772-R193-01","status":"NotRun"},{"requirement":"REQ-282F3EF6900E08FF8772-R194-01","test":"TEST-282F3EF6900E08FF8772-R194-01","status":"NotRun"},{"requirement":"REQ-282F3EF6900E08FF8772-R195-01","test":"TEST-282F3EF6900E08FF8772-R195-01","status":"NotRun"},{"requirement":"REQ-282F3EF6900E08FF8772-R238-01","test":"TEST-282F3EF6900E08FF8772-R238-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified backup format, restore authority and target writer; no archive-derived activation."}
 r194_review: {"disposition":"D4 scoped documentary handoff for inherited archive-id1 host only; runtime NotRun","remaining_gate":"Broader roles remain outside this scoped D4: Writer restoration, AP1, protected import and adoption require independently approved scope. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute."}
 approved_design_scopes: ["archive-id1 host: D4 scoped; runtime NotRun"]
@@ -289,3 +289,17 @@ Controlling design references: [core.md](../../../docs/implementation/crates/cor
 **Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 238 — synthetic archive fixture implementation candidate
+
+REQ-282F3EF6900E08FF8772-R238-01: The independently selected host fixture MUST invoke the existing named archive, WAL and transaction owners on synthetic bytes: the independent Doc67/80 B1 reserve-only cut (2,009 bytes; F0/E0/H2), then separate exact linked genesis B1 and H1 (909/1,308 bytes) under the same explicitly declared synthetic StoreID, original header and exact independently frozen digests. H1 physical selection MUST stop at the actual reservation ordinal4, preserve F1/E1/H3 and exclude later Abort from the selected result despite full sealed suffix verification. The example MUST reject missing allocation, wrong expected cut and corrupt required suffix; report structural inspection separately from destination materialization and writer readiness. No target provider open, actual publication, production source capture or restore/adoption is implied.
+
+TEST-282F3EF6900E08FF8772-R238-01 (NotRun documentary obligation): Run the actual selected synthetic binary and independently compare B1 raw digest, exact H1 header/prefix/footer/full extent and selected allocation locator; check replay state and full original source bytes unchanged; require omitted member, truncated suffix and wrong H refusal. Verify output distinctly reports HELD read-only target materialization and no writer authority. Actual evidence separate, not full host qualification.
+
+Earlier full host graph and destination evidence requirements remain controlling and separate.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.

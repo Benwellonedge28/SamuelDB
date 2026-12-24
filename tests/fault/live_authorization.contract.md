@@ -3,10 +3,10 @@ document_id: "SDB-DOC-1E58818086C9A37EE93F"
 title: "Contract: tests/fault/live_authorization.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 9
+package_revision: 217
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "tests/fault/live_authorization.rs"
 contract_level: 5
 design_path: "tests/fault/live_authorization.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1E58818086C9A37EE93F-R154-01","REQ-1E58818086C9A37EE93F-R154-02","REQ-1E58818086C9A37EE93F-R164-01","REQ-1E58818086C9A37EE93F-R193-01","REQ-1E58818086C9A37EE93F-R195-01","REQ-1E58818086C9A37EE93F-R196-01"]
-test_ids: ["TEST-1E58818086C9A37EE93F-6FF1BE9AF5","TEST-1E58818086C9A37EE93F-031101AF3E","TEST-1E58818086C9A37EE93F-R154-01","TEST-1E58818086C9A37EE93F-R154-02","TEST-1E58818086C9A37EE93F-R164-01","TEST-1E58818086C9A37EE93F-R193-01","TEST-1E58818086C9A37EE93F-R195-01","TEST-1E58818086C9A37EE93F-R196-01"]
+requirement_ids: ["REQ-1E58818086C9A37EE93F-R154-01","REQ-1E58818086C9A37EE93F-R154-02","REQ-1E58818086C9A37EE93F-R164-01","REQ-1E58818086C9A37EE93F-R193-01","REQ-1E58818086C9A37EE93F-R195-01","REQ-1E58818086C9A37EE93F-R196-01","REQ-1E58818086C9A37EE93F-R216-01","REQ-1E58818086C9A37EE93F-R217-01"]
+test_ids: ["TEST-1E58818086C9A37EE93F-6FF1BE9AF5","TEST-1E58818086C9A37EE93F-031101AF3E","TEST-1E58818086C9A37EE93F-R154-01","TEST-1E58818086C9A37EE93F-R154-02","TEST-1E58818086C9A37EE93F-R164-01","TEST-1E58818086C9A37EE93F-R193-01","TEST-1E58818086C9A37EE93F-R195-01","TEST-1E58818086C9A37EE93F-R196-01","TEST-1E58818086C9A37EE93F-R216-01","TEST-1E58818086C9A37EE93F-R217-01"]
 referenced_requirement_ids: ["P099"]
 prior_document_sha256: "f6cacc359147ca5648c64cc523a73c951deba363146726f89d5b228fcc576252"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "3092029af468c67b372d396d59bee30582f97b5444057f476b32796765f076d6"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-1E58818086C9A37EE93F-031101AF3E"],"verification":["TEST-1E58818086C9A37EE93F-031101AF3E"]}}
-paired_requirement_tests: [{"requirement":"REQ-1E58818086C9A37EE93F-R154-01","test":"TEST-1E58818086C9A37EE93F-R154-01","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R154-02","test":"TEST-1E58818086C9A37EE93F-R154-02","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R164-01","test":"TEST-1E58818086C9A37EE93F-R164-01","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R193-01","test":"TEST-1E58818086C9A37EE93F-R193-01","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R195-01","test":"TEST-1E58818086C9A37EE93F-R195-01","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R196-01","test":"TEST-1E58818086C9A37EE93F-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1E58818086C9A37EE93F-R154-01","test":"TEST-1E58818086C9A37EE93F-R154-01","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R154-02","test":"TEST-1E58818086C9A37EE93F-R154-02","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R164-01","test":"TEST-1E58818086C9A37EE93F-R164-01","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R193-01","test":"TEST-1E58818086C9A37EE93F-R193-01","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R195-01","test":"TEST-1E58818086C9A37EE93F-R195-01","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R196-01","test":"TEST-1E58818086C9A37EE93F-R196-01","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R216-01","test":"TEST-1E58818086C9A37EE93F-R216-01","status":"NotRun"},{"requirement":"REQ-1E58818086C9A37EE93F-R217-01","test":"TEST-1E58818086C9A37EE93F-R217-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Qualified live policy and effect/result gate; protected durable receipt profile separately."}
 r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Full AUTH1 policy mutation, hosted credentials and protected revocation consumers"}
 approved_design_scopes: ["VERIFY-EMBEDDED-q0-reference: D4 scoped; runtime NotRun"]
@@ -276,3 +276,39 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 216 — approved static local Q0 owner integration candidate
+
+This selected verification target owns independent synthetic interlocks at Core final publication boundary in the actual qualified Q0 host, with no arbitrary caller evaluator or raw row callback. A fixed owner-bound observer reports only inert original child/attempt/cut witness outside gate; bounded host wait is not semantic scope. Hold controlled pre-transfer after complete scan EOF/drain, order close or change exact original provider clock, then resume. No result or empty-success on refusal, same attempt cleanup. A post-transfer witness means known result owner transfer: close while caller worker waits, then release preserved exact Integer 42 result; recipient retains original charge beyond read end and DB close until disposal. No real AUTH1 credentials, mutable remote policy, persistent receipt or deployment authority; synthetic shared close/clock order only.
+
+**REQ-1E58818086C9A37EE93F-R216-01.** MUST Use authentic prepared/final release witnesses under static synthetic host and verify ordered close, original clock refusal and retained output custody.
+
+**TEST-1E58818086C9A37EE93F-R216-01 (NotRun; verifies REQ-1E58818086C9A37EE93F-R216-01).** Run exact 5 named local controls; no evidence promotion beyond synthetic local owner order.
+
+**Independent local execution evidence (Pass, scoped to actual named checks only):** Actual 5 named selected tests pass: actual_q0_close_first_refuses_new_query_without_result (close before entry); actual_q0_unavailable_original_clock_fences_query_and_refunds (unavailable before entry); actual_q0_close_wins_after_prepared_scan_drain_before_final_transfer (exact F2/E1 prepared witness, held refund); actual_q0_clock_unavailable_after_prepared_scan_drain_before_final_transfer (same exact original clock, refund and fence); actual_q0_released_value_retains_charge_after_close_and_original_read_end (post-transfer latch, close before caller return, result remains charged). Every case settles original adopted owner and exact ledger on full disposal. Broader real policy mutation and platform-clock qualification NotRun; no test claims concurrent consuming End while safe borrowed one-shot call is live.
+
+
+## Revision 217 — approved independent exact Q0 cancellation controls
+
+This selected verification-only target tests the actual original native Read and its statically qualified Q0 executor/Transaction/Core/Resource/Memory assembly; no alternate EnginePort, user-selected callback, raw data accessor or provider mock. Before dispatch, `ReadTxn::prepare_q0` emits exactly one move-only execution ticket and one independent move-only cancellation-only right for the same original gate, child, attempt and registered local scope. Consuming that right cannot target another Read, attempt or Registry, supply scan/cleanup authority, or change a known result. An unused dropped cancellation right has no effect. An abandoned unstarted execution settles its exact original private registration, but a stale right cannot retarget the successor. The same borrowed Read remains valid after independently attested canceled attempt cleanup; end/close retain their original owner semantics and recipient-owned charged output remains retained until the recipient disposes it.
+
+The already statically bound synthetic observer is extended with one bounded, metadata-only, nonempty intermediate page checkpoint, reached after the actual evaluator consumed that private page and original page/role charge settlement completed, while the exact original provider inventory borrow remains open and more physical members remain. It runs outside provider and final Core publication mutexes. It does not expose rows, counts, cancel authority, or a general consumer callback. Two committed actual members (42 and 43), page bound one, exhibit mid-scan cancellation before the second member: upon resume, the original current cancellation checkpoint refuses, the exact counted borrow is drained and private work/result backing is returned before completion. This does not claim interruption inside a physical memory-copy operation or arbitrary I/O preemption. The pre-release and post-transfer observer checks remain separately ordered; current clock unavailability before final release takes precedence over a concurrently recorded cancellation.
+
+**REQ-1E58818086C9A37EE93F-R217-01.** MUST independently verify exact move-only Q0 cancellation ownership, stale/foreign refusal, mid-scan/final-gate cancellation and known transfer-winning result custody against real owner paths, with exact original resource settlement and no broader active policy or production claim.
+
+**TEST-1E58818086C9A37EE93F-R217-01 (NotRun; verifies REQ-1E58818086C9A37EE93F-R217-01).** Run original and exact new scoped named host assertions under the selected default-off q0-reference graph and separately preserve G1-V regression. Wider hosted runtime, remote policy, real clock and production qualification remain NotRun.
+
+**Independent local execution evidence (Pass, scoped to actual named checks only):** 14 named live_authorization tests pass under locked offline native synthetic Q0 selection, including prior five unchanged scenarios and nine new:
+
+- `actual_q0_cancel_before_execution_releases_exact_private_registration`: cancel before dispatch; Cancelled, exact held restoration and same Read successor observes Integer 42.
+- `actual_q0_cancel_during_native_member_scan_drains_and_preserves_parent`: exact F3/E1 two-row relation, first private nonlast page fully consumed/settled, cancel before next real member, Cancelled, exact held restored, same Read independently returns [42,43].
+- `actual_q0_cancel_after_prepared_drain_wins_before_transfer`: actual F2/E1 complete private buffer, exact scan drain witness, cancellation before final transfer, no output and exact cleanup; same Read remains usable.
+- `actual_q0_transfer_wins_before_late_cancel_preserves_recipient_custody`: actual known final move witness before caller return, independent late cancel returns TransferAlreadyWon; result stays exact and charged after original End and DB close until recipient disposal.
+- `actual_q0_abandoned_ticket_and_unused_cancel_have_distinct_cleanup`: abandoned prepared execution refunds; stale right denies; dropping an independent unused cancel right does not prevent actual successful execution.
+- `actual_q0_stale_cancel_cannot_retarget_successor_same_read`: completed original unused right denied after same-child new registration; next request and former recipient-owned result unaffected.
+- `actual_q0_stale_cancel_cannot_retarget_after_parent_end`: old right denied after original Read End and successor Read's new preparation, successor result exact.
+- `actual_q0_foreign_same_label_cancel_does_not_retarget_bound_owner`: independent Registry/DB sharing inert labels and resource ledger, same native lease ordinal, original F2/E1 attempt paused fully prepared; foreign right cancels only foreign prepared ticket, original resumes and delivers 42. Both original counted owner closures and final ledger settle.
+- `actual_q0_cancel_and_unavailable_clock_preserve_clock_precedence`: actual prepared-drain witness, cancellation recorded, original provider clock made unavailable before final transfer; Unavailable wins, no result, exact refund and owner fence remain despite later restored nominal clock.
+
+The test target does not independently count each physical member call; intermediate observer evidence establishes that the actual first nonlast private page was consumed and settled and the original provider borrow remained. It does not claim general deadline scheduling, external user-policy mutation, physical I/O preemption or cancellation of already delivered results.

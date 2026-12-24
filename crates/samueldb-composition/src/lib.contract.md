@@ -3,10 +3,10 @@ document_id: "SDB-DOC-80312D0CA4C21BAB6A4E"
 title: "Contract: crates/samueldb-composition/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 161
+revision: 6
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-composition/src/lib.rs"
 contract_level: 4
 design_path: "crates/samueldb-composition/src/lib.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/composition.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-80312D0CA4C21BAB6A4E-R153-01","REQ-80312D0CA4C21BAB6A4E-R153-02","REQ-80312D0CA4C21BAB6A4E-R160-01","REQ-80312D0CA4C21BAB6A4E-R161-01"]
-test_ids: ["TEST-80312D0CA4C21BAB6A4E-DCD64EA3A6","TEST-80312D0CA4C21BAB6A4E-BDA2FF574D","TEST-80312D0CA4C21BAB6A4E-R153-01","TEST-80312D0CA4C21BAB6A4E-R153-02","TEST-80312D0CA4C21BAB6A4E-R160-01","TEST-80312D0CA4C21BAB6A4E-R161-01"]
+requirement_ids: ["REQ-80312D0CA4C21BAB6A4E-R153-01","REQ-80312D0CA4C21BAB6A4E-R153-02","REQ-80312D0CA4C21BAB6A4E-R160-01","REQ-80312D0CA4C21BAB6A4E-R161-01","REQ-80312D0CA4C21BAB6A4E-R235-01"]
+test_ids: ["TEST-80312D0CA4C21BAB6A4E-DCD64EA3A6","TEST-80312D0CA4C21BAB6A4E-BDA2FF574D","TEST-80312D0CA4C21BAB6A4E-R153-01","TEST-80312D0CA4C21BAB6A4E-R153-02","TEST-80312D0CA4C21BAB6A4E-R160-01","TEST-80312D0CA4C21BAB6A4E-R161-01","TEST-80312D0CA4C21BAB6A4E-R235-01"]
 referenced_requirement_ids: ["P099"]
 prior_document_sha256: "12b43bb27e072476125b81daf4fe6331c410174e346670ea73439d002ed5cf05"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "7e32f639154d001c3a0415313c51ec6ee17f7673a20b7b0ab8f99c618e29e876"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-80312D0CA4C21BAB6A4E-BDA2FF574D"],"verification":["TEST-80312D0CA4C21BAB6A4E-BDA2FF574D"]}}
-paired_requirement_tests: [{"requirement":"REQ-80312D0CA4C21BAB6A4E-R153-01","test":"TEST-80312D0CA4C21BAB6A4E-R153-01","status":"NotRun"},{"requirement":"REQ-80312D0CA4C21BAB6A4E-R153-02","test":"TEST-80312D0CA4C21BAB6A4E-R153-02","status":"NotRun"},{"requirement":"REQ-80312D0CA4C21BAB6A4E-R160-01","test":"TEST-80312D0CA4C21BAB6A4E-R160-01","status":"NotRun"},{"requirement":"REQ-80312D0CA4C21BAB6A4E-R161-01","test":"TEST-80312D0CA4C21BAB6A4E-R161-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-80312D0CA4C21BAB6A4E-R153-01","test":"TEST-80312D0CA4C21BAB6A4E-R153-01","status":"NotRun"},{"requirement":"REQ-80312D0CA4C21BAB6A4E-R153-02","test":"TEST-80312D0CA4C21BAB6A4E-R153-02","status":"NotRun"},{"requirement":"REQ-80312D0CA4C21BAB6A4E-R160-01","test":"TEST-80312D0CA4C21BAB6A4E-R160-01","status":"NotRun"},{"requirement":"REQ-80312D0CA4C21BAB6A4E-R161-01","test":"TEST-80312D0CA4C21BAB6A4E-R161-01","status":"NotRun"},{"requirement":"REQ-80312D0CA4C21BAB6A4E-R235-01","test":"TEST-80312D0CA4C21BAB6A4E-R235-01","status":"NotRun"}]
 ---
 
 # Contract: crates/samueldb-composition/src/lib.rs
@@ -244,3 +244,11 @@ Controlling design references: [Cargo.toml.contract.md](../../../Cargo.toml.cont
 **TEST-80312D0CA4C21BAB6A4E-R161-01 (NotRun; verifies REQ-80312D0CA4C21BAB6A4E-R161-01).** Proposed NotRun: attach old rustc1.89.0 build metadata to a mode3 composition record, or add a direct digest dependency to composition; refuse qualification. Preserve unchanged G1-V selection.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+## Revision 235 — D1C exact inert composition façade
+
+**REQ-80312D0CA4C21BAB6A4E-R235-01.** Select seven existing roles under d1c-id1 and approved exact seven normal owner edges only; typed preflight over fresh Registry/BootstrapAuthority and Core context, no provider handle, lease, factory, activation, ordinary readiness or crypto. Preserve actual owner scope.
+
+**TEST-80312D0CA4C21BAB6A4E-R235-01 (NotRun; verifies REQ-80312D0CA4C21BAB6A4E-R235-01).** Actual Registry and Core typed context fixture, foreign same-label root and stale bootstrap retirement refusal, zero pending/adopted counts.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

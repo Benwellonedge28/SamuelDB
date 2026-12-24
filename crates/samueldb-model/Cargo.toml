@@ -1,0 +1,46 @@
+[package]
+name = "samueldb-model"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+[lib]
+path = "src/lib.rs"
+[features]
+default = []
+g1-v = ["dep:samueldb-types", "samueldb-types/g1-v", "dep:samueldb-schema", "samueldb-schema/g1-v", "dep:samueldb-catalog", "samueldb-catalog/g1-v", "dep:samueldb-core", "samueldb-core/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
+d1c-id1 = ["dep:samueldb-types", "samueldb-types/d1c-id1", "dep:samueldb-schema", "samueldb-schema/d1c-id1", "dep:samueldb-catalog", "samueldb-catalog/d1c-id1", "dep:samueldb-core", "samueldb-core/d1c-id1", "dep:samueldb-error", "samueldb-error/d1c-id1"]
+private-staging-row-recovery-fixture = ["d1c-id1", "samueldb-core/private-staging-row-recovery-fixture", "samueldb-catalog/private-staging-row-recovery-fixture", "dep:samueldb-numeric", "samueldb-numeric/d1c-id1"]
+model-graph1-path-pure = ["g1-v"]
+model-tensor1-shape-pure = ["g1-v"]
+model-coo1-lookup-pure = ["g1-v"]
+model-sp1-box-pure = ["g1-v"]
+model-event1-candidate-pure = ["g1-v"]
+model-media1-range-pure = ["g1-v"]
+model-media-lineage1-fixture = ["g1-v"]
+model-temp1-overlap-pure = ["g1-v"]
+model-sp-node1-split-proposal-pure = ["g1-v"]
+model-sci1-observation-pure = ["g1-v","samueldb-types/model-exact-arithmetic"]
+model-qdata1-histogram-pure = ["g1-v","samueldb-types/model-exact-arithmetic"]
+model-doc1-path-pure = ["g1-v","samueldb-types/doc1-typed"]
+model-doc1-set-proposal = ["g1-v","samueldb-types/doc1-typed"]
+model-vec1-l2-pure = ["g1-v","samueldb-types/model-exact-arithmetic"]
+model-ts1-window-pure = ["g1-v","samueldb-types/model-exact-arithmetic"]
+query-view1-delta-fixture = ["g1-v"]
+model-fixture-verification = ["dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-registry", "samueldb-registry/g1-v", "dep:samueldb-numeric", "samueldb-numeric/g1-v"]
+[dependencies]
+samueldb-types = { path = "../samueldb-types", default-features = false, optional = true }
+samueldb-schema = { path = "../samueldb-schema", default-features = false, optional = true }
+samueldb-catalog = { path = "../samueldb-catalog", default-features = false, optional = true }
+samueldb-core = { path = "../samueldb-core", default-features = false, optional = true }
+samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }
+samueldb-resource = { path = "../samueldb-resource", default-features = false, optional = true }
+samueldb-registry = { path = "../samueldb-registry", default-features = false, optional = true }
+samueldb-numeric = { path = "../samueldb-numeric", default-features = false, optional = true }
+[lints]
+workspace = true

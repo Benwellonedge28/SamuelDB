@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D29964F1030ECCDAC596"
 title: "Rust contract: crates/samueldb-types/src/array.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 7
+package_revision: 236
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/array.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D29964F1030ECCDAC596-813FFB0E44","REQ-D29964F1030ECCDAC596-6D2BA34116","REQ-D29964F1030ECCDAC596-R148-01","REQ-D29964F1030ECCDAC596-R148-02","REQ-D29964F1030ECCDAC596-R193-01","REQ-D29964F1030ECCDAC596-R195-01","REQ-D29964F1030ECCDAC596-R196-01","REQ-D29964F1030ECCDAC596-R196-02"]
-test_ids: ["TEST-D29964F1030ECCDAC596-A2E94225D0","TEST-D29964F1030ECCDAC596-054E306228","TEST-D29964F1030ECCDAC596-988B5DEC8E","TEST-D29964F1030ECCDAC596-R148-01","TEST-D29964F1030ECCDAC596-R148-02","TEST-D29964F1030ECCDAC596-R193-01","TEST-D29964F1030ECCDAC596-R195-01","TEST-D29964F1030ECCDAC596-R196-01","TEST-D29964F1030ECCDAC596-R196-02"]
+requirement_ids: ["REQ-D29964F1030ECCDAC596-813FFB0E44","REQ-D29964F1030ECCDAC596-6D2BA34116","REQ-D29964F1030ECCDAC596-R148-01","REQ-D29964F1030ECCDAC596-R148-02","REQ-D29964F1030ECCDAC596-R193-01","REQ-D29964F1030ECCDAC596-R195-01","REQ-D29964F1030ECCDAC596-R196-01","REQ-D29964F1030ECCDAC596-R196-02","REQ-D29964F1030ECCDAC596-R235-01","REQ-D29964F1030ECCDAC596-R236-01"]
+test_ids: ["TEST-D29964F1030ECCDAC596-A2E94225D0","TEST-D29964F1030ECCDAC596-054E306228","TEST-D29964F1030ECCDAC596-988B5DEC8E","TEST-D29964F1030ECCDAC596-R148-01","TEST-D29964F1030ECCDAC596-R148-02","TEST-D29964F1030ECCDAC596-R193-01","TEST-D29964F1030ECCDAC596-R195-01","TEST-D29964F1030ECCDAC596-R196-01","TEST-D29964F1030ECCDAC596-R196-02","TEST-D29964F1030ECCDAC596-R235-01","TEST-D29964F1030ECCDAC596-R236-01"]
 referenced_requirement_ids: ["F08","F43","F68","P099"]
 prior_document_sha256: "29e717cb3809be332f8cee80eb1fc8729b114cf74fa51482c4501a723fd353fb"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "780fc73008c99dcf6f852904afca7e78febeb117d2ab5a96b766fc36deca431e"
-paired_requirement_tests: [{"requirement":"REQ-D29964F1030ECCDAC596-R148-01","test":"TEST-D29964F1030ECCDAC596-R148-01","status":"NotRun"},{"requirement":"REQ-D29964F1030ECCDAC596-R148-02","test":"TEST-D29964F1030ECCDAC596-R148-02","status":"NotRun"},{"requirement":"REQ-D29964F1030ECCDAC596-R193-01","test":"TEST-D29964F1030ECCDAC596-R193-01","status":"NotRun"},{"requirement":"REQ-D29964F1030ECCDAC596-R195-01","test":"TEST-D29964F1030ECCDAC596-R195-01","status":"NotRun"},{"requirement":"REQ-D29964F1030ECCDAC596-R196-01","test":"TEST-D29964F1030ECCDAC596-R196-01","status":"NotRun"},{"requirement":"REQ-D29964F1030ECCDAC596-R196-02","test":"TEST-D29964F1030ECCDAC596-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D29964F1030ECCDAC596-R148-01","test":"TEST-D29964F1030ECCDAC596-R148-01","status":"NotRun"},{"requirement":"REQ-D29964F1030ECCDAC596-R148-02","test":"TEST-D29964F1030ECCDAC596-R148-02","status":"NotRun"},{"requirement":"REQ-D29964F1030ECCDAC596-R193-01","test":"TEST-D29964F1030ECCDAC596-R193-01","status":"NotRun"},{"requirement":"REQ-D29964F1030ECCDAC596-R195-01","test":"TEST-D29964F1030ECCDAC596-R195-01","status":"NotRun"},{"requirement":"REQ-D29964F1030ECCDAC596-R196-01","test":"TEST-D29964F1030ECCDAC596-R196-01","status":"NotRun"},{"requirement":"REQ-D29964F1030ECCDAC596-R196-02","test":"TEST-D29964F1030ECCDAC596-R196-02","status":"NotRun"},{"requirement":"REQ-D29964F1030ECCDAC596-R235-01","test":"TEST-D29964F1030ECCDAC596-R235-01","status":"NotRun"},{"requirement":"REQ-D29964F1030ECCDAC596-R236-01","test":"TEST-D29964F1030ECCDAC596-R236-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Approve exact list/array versus tensor shape policy, descriptor and codec registry; zero/rank profile still qualified separately."}
 r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun."}
@@ -299,3 +299,17 @@ Controlling design references: [types.md](../../../docs/implementation/crates/ty
 **Remaining gate:** Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R235 actual selected local owner integration
+
+Implement private Array/List with scalar descriptor, charged exact ordered shape metadata and copied immutable Values. Validate all extent signs before detecting zero, then exact arbitrary-width product versus actual count where nonzero, and exact native ordinal conversion only after comparison. Full child validation precedes copied backing, and cancellation/late failure settles partial shape/value owners. Isolated CL01 fixture checks [2,3], count mismatch, zero extent [2^40,2^40,0], List and late-stop refusal under original owner grant. No public array type/codec. Scratch test fixture requires an independently approved Core factory before ordinary unit attachment; no delivered new edge.
+
+REQ-D29964F1030ECCDAC596-R235-01 / TEST-D29964F1030ECCDAC596-R235-01 — runtime observation remains separate from this contract.
+
+
+## R236 actual selected owner integration
+
+DOC1-TYPED shares this registered source but does not select flat COLLECTION-LOCAL1 implementation. Exact nonnegative Integer Index validation precedes borrowed sequence descriptor access; compare against measured actual sequence length using existing arbitrary precision Numeric comparator before native ordinal conversion. Out-of-range nonnegative yields Missing to the owner view, negative invalid, no truncated/wrapped native index. Descriptor-only validation is available even when value ancestry is absent. No array reshape, generic indexing or public raw ordinal. External fixture validates negative and 2^64 index plus first exact ordinal and complete missing/refusal behavior.
+
+REQ-D29964F1030ECCDAC596-R236-01 / TEST-D29964F1030ECCDAC596-R236-01 — runtime observation remains separate from this contract.

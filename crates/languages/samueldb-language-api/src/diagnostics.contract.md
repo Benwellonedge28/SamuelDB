@@ -3,8 +3,8 @@ document_id: "SDB-DOC-4EB88D3A9C45767E34D7"
 title: "Contract: crates/languages/samueldb-language-api/src/diagnostics.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 194
+revision: 8
+package_revision: 219
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-language-api/src/diagnostics.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/language-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-4EB88D3A9C45767E34D7-7F3E86DD5E","REQ-4EB88D3A9C45767E34D7-R153-01","REQ-4EB88D3A9C45767E34D7-R153-02","REQ-4EB88D3A9C45767E34D7-R165-01","REQ-4EB88D3A9C45767E34D7-R168-01","REQ-4EB88D3A9C45767E34D7-R169-01","REQ-4EB88D3A9C45767E34D7-R194-01"]
-test_ids: ["TEST-4EB88D3A9C45767E34D7-822A5B4516","TEST-4EB88D3A9C45767E34D7-E2D51FA9E8","TEST-4EB88D3A9C45767E34D7-9F9797D6C9","TEST-4EB88D3A9C45767E34D7-R153-01","TEST-4EB88D3A9C45767E34D7-R153-02","TEST-4EB88D3A9C45767E34D7-R165-01","TEST-4EB88D3A9C45767E34D7-R168-01","TEST-4EB88D3A9C45767E34D7-R169-01","TEST-4EB88D3A9C45767E34D7-R194-01"]
+requirement_ids: ["REQ-4EB88D3A9C45767E34D7-7F3E86DD5E","REQ-4EB88D3A9C45767E34D7-R153-01","REQ-4EB88D3A9C45767E34D7-R153-02","REQ-4EB88D3A9C45767E34D7-R165-01","REQ-4EB88D3A9C45767E34D7-R168-01","REQ-4EB88D3A9C45767E34D7-R169-01","REQ-4EB88D3A9C45767E34D7-R194-01","REQ-4EB88D3A9C45767E34D7-R219-01"]
+test_ids: ["TEST-4EB88D3A9C45767E34D7-822A5B4516","TEST-4EB88D3A9C45767E34D7-E2D51FA9E8","TEST-4EB88D3A9C45767E34D7-9F9797D6C9","TEST-4EB88D3A9C45767E34D7-R153-01","TEST-4EB88D3A9C45767E34D7-R153-02","TEST-4EB88D3A9C45767E34D7-R165-01","TEST-4EB88D3A9C45767E34D7-R168-01","TEST-4EB88D3A9C45767E34D7-R169-01","TEST-4EB88D3A9C45767E34D7-R194-01","TEST-4EB88D3A9C45767E34D7-R219-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "917a4403e8b2a775fb6282e9a8b848bec40b6ba23f9ec69f3fe6ec5454bbc6a5"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "579cdbac84b2ef98d9bcd231d3660090fe396d6ae30e73b3613f74a1070c711d"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-4EB88D3A9C45767E34D7-7F3E86DD5E","TEST-4EB88D3A9C45767E34D7-822A5B4516"],"dependency":["TEST-4EB88D3A9C45767E34D7-9F9797D6C9"],"verification":["TEST-4EB88D3A9C45767E34D7-9F9797D6C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-4EB88D3A9C45767E34D7-R153-01","test":"TEST-4EB88D3A9C45767E34D7-R153-01","status":"NotRun"},{"requirement":"REQ-4EB88D3A9C45767E34D7-R153-02","test":"TEST-4EB88D3A9C45767E34D7-R153-02","status":"NotRun"},{"requirement":"REQ-4EB88D3A9C45767E34D7-R165-01","test":"TEST-4EB88D3A9C45767E34D7-R165-01","status":"NotRun"},{"requirement":"REQ-4EB88D3A9C45767E34D7-R168-01","test":"TEST-4EB88D3A9C45767E34D7-R168-01","status":"NotRun"},{"requirement":"REQ-4EB88D3A9C45767E34D7-R169-01","test":"TEST-4EB88D3A9C45767E34D7-R169-01","status":"NotRun"},{"requirement":"REQ-4EB88D3A9C45767E34D7-R194-01","test":"TEST-4EB88D3A9C45767E34D7-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-4EB88D3A9C45767E34D7-R153-01","test":"TEST-4EB88D3A9C45767E34D7-R153-01","status":"NotRun"},{"requirement":"REQ-4EB88D3A9C45767E34D7-R153-02","test":"TEST-4EB88D3A9C45767E34D7-R153-02","status":"NotRun"},{"requirement":"REQ-4EB88D3A9C45767E34D7-R165-01","test":"TEST-4EB88D3A9C45767E34D7-R165-01","status":"NotRun"},{"requirement":"REQ-4EB88D3A9C45767E34D7-R168-01","test":"TEST-4EB88D3A9C45767E34D7-R168-01","status":"NotRun"},{"requirement":"REQ-4EB88D3A9C45767E34D7-R169-01","test":"TEST-4EB88D3A9C45767E34D7-R169-01","status":"NotRun"},{"requirement":"REQ-4EB88D3A9C45767E34D7-R194-01","test":"TEST-4EB88D3A9C45767E34D7-R194-01","status":"NotRun"},{"requirement":"REQ-4EB88D3A9C45767E34D7-R219-01","test":"TEST-4EB88D3A9C45767E34D7-R219-01","status":"Pass"}]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
 ---
 
@@ -276,3 +276,12 @@ Controlling design references: [language-api.md](../../../../docs/implementation
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 219 candidate — isolated SDL-neutral syntax lane
+
+**REQ-4EB88D3A9C45767E34D7-R219-01.** The local selected syntax module MUST preserve its owner boundary and the stated scoped behaviour. Private bound range returns only kind, code and offsets for exact authorized source view; no raw token bytes in Debug. sdl0_diagnostic_stale_and_mid_scalar_span_are_excluded passed.
+
+**TEST-4EB88D3A9C45767E34D7-R219-01 (Pass; verifies REQ-4EB88D3A9C45767E34D7-R219-01, isolated syntax/graph only).** Exact two-crate selected/off local x86_64-unknown-linux-gnu Rust 1.97.1 checks, six targeted unit tests and selected all-target Clippy passed. No host, Query, transaction, provider, authorization or runtime result qualification.
+
+Existing parent contracts and historical statuses remain unchanged. Public inert construction never creates parser provenance or permission; full SDL0-Q0 ingress remains held. No protected CI or repository publication.

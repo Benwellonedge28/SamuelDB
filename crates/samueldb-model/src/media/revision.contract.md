@@ -3,8 +3,8 @@ document_id: "SDB-DOC-6CCEEDD488FE721EFC92"
 title: "Contract: crates/samueldb-model/src/media/revision.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/media/revision.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-6CCEEDD488FE721EFC92-R153-01","REQ-6CCEEDD488FE721EFC92-R153-02","REQ-6CCEEDD488FE721EFC92-R193-01","REQ-6CCEEDD488FE721EFC92-R195-01","REQ-6CCEEDD488FE721EFC92-R196-01"]
-test_ids: ["TEST-6CCEEDD488FE721EFC92-91F18CA287","TEST-6CCEEDD488FE721EFC92-6E05B205D0","TEST-6CCEEDD488FE721EFC92-R153-01","TEST-6CCEEDD488FE721EFC92-R153-02","TEST-6CCEEDD488FE721EFC92-R193-01","TEST-6CCEEDD488FE721EFC92-R195-01","TEST-6CCEEDD488FE721EFC92-R196-01"]
+requirement_ids: ["REQ-6CCEEDD488FE721EFC92-R153-01","REQ-6CCEEDD488FE721EFC92-R153-02","REQ-6CCEEDD488FE721EFC92-R193-01","REQ-6CCEEDD488FE721EFC92-R195-01","REQ-6CCEEDD488FE721EFC92-R196-01","REQ-6CCEEDD488FE721EFC92-R235-01"]
+test_ids: ["TEST-6CCEEDD488FE721EFC92-91F18CA287","TEST-6CCEEDD488FE721EFC92-6E05B205D0","TEST-6CCEEDD488FE721EFC92-R153-01","TEST-6CCEEDD488FE721EFC92-R153-02","TEST-6CCEEDD488FE721EFC92-R193-01","TEST-6CCEEDD488FE721EFC92-R195-01","TEST-6CCEEDD488FE721EFC92-R196-01","TEST-6CCEEDD488FE721EFC92-R235-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "261ea168779d55472dcb37628d2eed2cadde08c96374e3541e52af74cce8a3c4"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "143f20d4aefa9047edc209f9c63879ecc8678211005b049cef9da461fe9ca233"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-6CCEEDD488FE721EFC92-6E05B205D0"],"verification":["TEST-6CCEEDD488FE721EFC92-6E05B205D0"]}}
-paired_requirement_tests: [{"requirement":"REQ-6CCEEDD488FE721EFC92-R153-01","test":"TEST-6CCEEDD488FE721EFC92-R153-01","status":"NotRun"},{"requirement":"REQ-6CCEEDD488FE721EFC92-R153-02","test":"TEST-6CCEEDD488FE721EFC92-R153-02","status":"NotRun"},{"requirement":"REQ-6CCEEDD488FE721EFC92-R193-01","test":"TEST-6CCEEDD488FE721EFC92-R193-01","status":"NotRun"},{"requirement":"REQ-6CCEEDD488FE721EFC92-R195-01","test":"TEST-6CCEEDD488FE721EFC92-R195-01","status":"NotRun"},{"requirement":"REQ-6CCEEDD488FE721EFC92-R196-01","test":"TEST-6CCEEDD488FE721EFC92-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-6CCEEDD488FE721EFC92-R153-01","test":"TEST-6CCEEDD488FE721EFC92-R153-01","status":"NotRun"},{"requirement":"REQ-6CCEEDD488FE721EFC92-R153-02","test":"TEST-6CCEEDD488FE721EFC92-R153-02","status":"NotRun"},{"requirement":"REQ-6CCEEDD488FE721EFC92-R193-01","test":"TEST-6CCEEDD488FE721EFC92-R193-01","status":"NotRun"},{"requirement":"REQ-6CCEEDD488FE721EFC92-R195-01","test":"TEST-6CCEEDD488FE721EFC92-R195-01","status":"NotRun"},{"requirement":"REQ-6CCEEDD488FE721EFC92-R196-01","test":"TEST-6CCEEDD488FE721EFC92-R196-01","status":"NotRun"},{"requirement":"REQ-6CCEEDD488FE721EFC92-R235-01","test":"TEST-6CCEEDD488FE721EFC92-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Immutable revision registration and byte assurance profile"}
 r195_review: {"disposition":"Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification","remaining_gate":"Explicit approval of exact MODEL-MEDIA1-range-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
 approved_design_scopes: ["MODEL-MEDIA1-range-pure: D4 scoped; runtime NotRun"]
@@ -268,3 +268,9 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R235 integrated isolated Model fixture candidate
+
+**REQ-6CCEEDD488FE721EFC92-R235-01.** Exact original revision scope/asset/coordinate/digest metadata, native signed nonnegative length before unsigned conversion, no byte verification. Maintain original exact Model normal edges and no live provider authority, durable claim or source mutation. Original contract and prior scope remain controlling.
+
+**TEST-6CCEEDD488FE721EFC92-R235-01 (NotRun in documentary register; separate local evidence).** Actual lengths5/6, negative refused. External owner supplies exact typed inputs and original Resource custody without Model dev/build edge. Unavailable source roles and private unit children remain separately held.

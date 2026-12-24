@@ -3,8 +3,8 @@ document_id: "SDB-DOC-9CBC0013500526BA9EDA"
 title: "Rust contract: crates/samueldb-model/src/spatial/mod.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 8
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/spatial/mod.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-9CBC0013500526BA9EDA-813FFB0E44","REQ-9CBC0013500526BA9EDA-6D2BA34116","REQ-9CBC0013500526BA9EDA-R153-01","REQ-9CBC0013500526BA9EDA-R153-02","REQ-9CBC0013500526BA9EDA-R193-01","REQ-9CBC0013500526BA9EDA-R195-01","REQ-9CBC0013500526BA9EDA-R196-01"]
-test_ids: ["TEST-9CBC0013500526BA9EDA-A2E94225D0","TEST-9CBC0013500526BA9EDA-55116AEEF9","TEST-9CBC0013500526BA9EDA-83E15902D6","TEST-9CBC0013500526BA9EDA-R153-01","TEST-9CBC0013500526BA9EDA-R153-02","TEST-9CBC0013500526BA9EDA-R193-01","TEST-9CBC0013500526BA9EDA-R195-01","TEST-9CBC0013500526BA9EDA-R196-01"]
+requirement_ids: ["REQ-9CBC0013500526BA9EDA-813FFB0E44","REQ-9CBC0013500526BA9EDA-6D2BA34116","REQ-9CBC0013500526BA9EDA-R153-01","REQ-9CBC0013500526BA9EDA-R153-02","REQ-9CBC0013500526BA9EDA-R193-01","REQ-9CBC0013500526BA9EDA-R195-01","REQ-9CBC0013500526BA9EDA-R196-01","REQ-9CBC0013500526BA9EDA-R234-01","REQ-9CBC0013500526BA9EDA-R235-01"]
+test_ids: ["TEST-9CBC0013500526BA9EDA-A2E94225D0","TEST-9CBC0013500526BA9EDA-55116AEEF9","TEST-9CBC0013500526BA9EDA-83E15902D6","TEST-9CBC0013500526BA9EDA-R153-01","TEST-9CBC0013500526BA9EDA-R153-02","TEST-9CBC0013500526BA9EDA-R193-01","TEST-9CBC0013500526BA9EDA-R195-01","TEST-9CBC0013500526BA9EDA-R196-01","TEST-9CBC0013500526BA9EDA-R234-01","TEST-9CBC0013500526BA9EDA-R235-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39"]
 prior_document_sha256: "99debe073e42a90cc5f05bc825038780567be63622e83fbdc34a48fcfd664368"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "24876820b7dd2a7b1c0245248a7eb4f37411825d682f815a10b3848a4f64666d"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-9CBC0013500526BA9EDA-813FFB0E44","REQ-9CBC0013500526BA9EDA-6D2BA34116"],"dependency":["TEST-9CBC0013500526BA9EDA-83E15902D6"],"verification":["TEST-9CBC0013500526BA9EDA-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-9CBC0013500526BA9EDA-R153-01","test":"TEST-9CBC0013500526BA9EDA-R153-01","status":"NotRun"},{"requirement":"REQ-9CBC0013500526BA9EDA-R153-02","test":"TEST-9CBC0013500526BA9EDA-R153-02","status":"NotRun"},{"requirement":"REQ-9CBC0013500526BA9EDA-R193-01","test":"TEST-9CBC0013500526BA9EDA-R193-01","status":"NotRun"},{"requirement":"REQ-9CBC0013500526BA9EDA-R195-01","test":"TEST-9CBC0013500526BA9EDA-R195-01","status":"NotRun"},{"requirement":"REQ-9CBC0013500526BA9EDA-R196-01","test":"TEST-9CBC0013500526BA9EDA-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-9CBC0013500526BA9EDA-R153-01","test":"TEST-9CBC0013500526BA9EDA-R153-01","status":"NotRun"},{"requirement":"REQ-9CBC0013500526BA9EDA-R153-02","test":"TEST-9CBC0013500526BA9EDA-R153-02","status":"NotRun"},{"requirement":"REQ-9CBC0013500526BA9EDA-R193-01","test":"TEST-9CBC0013500526BA9EDA-R193-01","status":"NotRun"},{"requirement":"REQ-9CBC0013500526BA9EDA-R195-01","test":"TEST-9CBC0013500526BA9EDA-R195-01","status":"NotRun"},{"requirement":"REQ-9CBC0013500526BA9EDA-R196-01","test":"TEST-9CBC0013500526BA9EDA-R196-01","status":"NotRun"},{"requirement":"REQ-9CBC0013500526BA9EDA-R234-01","test":"TEST-9CBC0013500526BA9EDA-R234-01","status":"NotRun"},{"requirement":"REQ-9CBC0013500526BA9EDA-R235-01","test":"TEST-9CBC0013500526BA9EDA-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Selected spatial roles and descriptor/topology profile"}
 r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature."}
 approved_design_scopes: ["MODEL-SP1-box-pure: D4 scoped; runtime NotRun"]
@@ -276,3 +276,24 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R234 isolated pure Model source candidate
+
+**REQ-9CBC0013500526BA9EDA-R234-01.** Only scoped exact planar point/rectangle fixture and inclusive predicates behind isolated selected profile; no provider, transforms or spatial joins. Resource custody stays original through existing Core reexports; no direct Numeric/Resource, live provider, public data release or new default feature. Candidate root/manifest changes are isolated verification evidence, not active source handoff. Earlier scope exclusions remain unchanged.
+
+**TEST-9CBC0013500526BA9EDA-R234-01 (NotRun in documentary register; separate actual external host fixture evidence).** Actual closed-boundary point, touching rectangles, containment, outside and invalid geometry. External host supplies exact owner Resource and typed value constructors without adding Model dev/normal dependency. Private unit child attachment remains separately held where its owner fixture cannot be supplied within the selected unchanged graph.
+
+## R235 integrated isolated Model fixture candidate
+
+**REQ-9CBC0013500526BA9EDA-R235-01.** Existing SP1 facade unchanged; separate SP-NODE1 adds topology module only. Maintain original exact Model normal edges and no live provider authority, durable claim or source mutation. Original contract and prior scope remain controlling.
+
+**TEST-9CBC0013500526BA9EDA-R235-01 (NotRun in documentary register; separate local evidence).** Independent SP1/SP-NODE1 builds and mixed refusal. External owner supplies exact typed inputs and original Resource custody without Model dev/build edge. Unavailable source roles and private unit children remain separately held.
+
+
+## Revision 237 — exact selected native implementation handoff
+
+Expose existing Model owner exact space/geometry validation and pair-intersection helpers to matching selected Query SP1 fixtures; no general spatial authority.
+
+**REQ-R237-CRATES-SAMUELDB-MODEL-SRC-SPATIAL-MOD-RS-01.** Preserve the scoped owner obligation above, fail closed on mismatched supplied identity or graph, and do not promote fixture evidence to live authority.
+
+**TEST-R237-CRATES-SAMUELDB-MODEL-SRC-SPATIAL-MOD-RS-01 (NotRun pending independent release qualification).** Validate exact selected graph and real local scoped fixture output; verify incompatible selection or input refuses without authoritative result. Actual selected native execution evidence is tracked separately from design status.

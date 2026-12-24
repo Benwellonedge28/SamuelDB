@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D98927E45CB2886F69B3"
 title: "Contract: tests/integration/sdl_bounded_procedure.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 198
+revision: 7
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/sdl_bounded_procedure.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D98927E45CB2886F69B3-R154-01","REQ-D98927E45CB2886F69B3-R154-02","REQ-D98927E45CB2886F69B3-R193-01","REQ-D98927E45CB2886F69B3-R197-01","REQ-D98927E45CB2886F69B3-R198-01"]
-test_ids: ["TEST-D98927E45CB2886F69B3-17CB705FB6","TEST-D98927E45CB2886F69B3-9A4EC0A2BE","TEST-D98927E45CB2886F69B3-E92D4DB7BD","TEST-D98927E45CB2886F69B3-R154-01","TEST-D98927E45CB2886F69B3-R154-02","TEST-D98927E45CB2886F69B3-R193-01","TEST-D98927E45CB2886F69B3-R197-01","TEST-D98927E45CB2886F69B3-R198-01"]
+requirement_ids: ["REQ-D98927E45CB2886F69B3-R154-01","REQ-D98927E45CB2886F69B3-R154-02","REQ-D98927E45CB2886F69B3-R193-01","REQ-D98927E45CB2886F69B3-R197-01","REQ-D98927E45CB2886F69B3-R198-01","REQ-D98927E45CB2886F69B3-R237-01"]
+test_ids: ["TEST-D98927E45CB2886F69B3-17CB705FB6","TEST-D98927E45CB2886F69B3-9A4EC0A2BE","TEST-D98927E45CB2886F69B3-E92D4DB7BD","TEST-D98927E45CB2886F69B3-R154-01","TEST-D98927E45CB2886F69B3-R154-02","TEST-D98927E45CB2886F69B3-R193-01","TEST-D98927E45CB2886F69B3-R197-01","TEST-D98927E45CB2886F69B3-R198-01","TEST-D98927E45CB2886F69B3-R237-01"]
 referenced_requirement_ids: ["P052"]
 prior_document_sha256: "46f2c8801aeab6632dd4761414e5d5c76cd0777ee53054c52ebf80b3d04ee8b5"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "73341b4746dd589d580cd99ce1458b0bc30dc0f227ccbe3c56db1e7315df942a"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-D98927E45CB2886F69B3-E92D4DB7BD"],"verification":["TEST-D98927E45CB2886F69B3-E92D4DB7BD"]}}
-paired_requirement_tests: [{"requirement":"REQ-D98927E45CB2886F69B3-R154-01","test":"TEST-D98927E45CB2886F69B3-R154-01","status":"NotRun"},{"requirement":"REQ-D98927E45CB2886F69B3-R154-02","test":"TEST-D98927E45CB2886F69B3-R154-02","status":"NotRun"},{"requirement":"REQ-D98927E45CB2886F69B3-R193-01","test":"TEST-D98927E45CB2886F69B3-R193-01","status":"NotRun"},{"requirement":"REQ-D98927E45CB2886F69B3-R197-01","test":"TEST-D98927E45CB2886F69B3-R197-01","status":"NotRun"},{"requirement":"REQ-D98927E45CB2886F69B3-R198-01","test":"TEST-D98927E45CB2886F69B3-R198-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D98927E45CB2886F69B3-R154-01","test":"TEST-D98927E45CB2886F69B3-R154-01","status":"NotRun"},{"requirement":"REQ-D98927E45CB2886F69B3-R154-02","test":"TEST-D98927E45CB2886F69B3-R154-02","status":"NotRun"},{"requirement":"REQ-D98927E45CB2886F69B3-R193-01","test":"TEST-D98927E45CB2886F69B3-R193-01","status":"NotRun"},{"requirement":"REQ-D98927E45CB2886F69B3-R197-01","test":"TEST-D98927E45CB2886F69B3-R197-01","status":"NotRun"},{"requirement":"REQ-D98927E45CB2886F69B3-R198-01","test":"TEST-D98927E45CB2886F69B3-R198-01","status":"NotRun"},{"requirement":"REQ-D98927E45CB2886F69B3-R237-01","test":"TEST-D98927E45CB2886F69B3-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P052 bounded pure procedure lowering, evaluator and budget/authority."}
 r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Actual SDL P052 lowering into PEX1, typed execution and procedure registration/dependency graph remain held; this is narrow inert procedure syntax only."}
 approved_design_scopes: ["SDL-PROC0-PRIVATE-SYNTAX: D4 scoped; runtime NotRun"]
@@ -255,3 +255,10 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — scoped native candidate
+
+REQ-D98927E45CB2886F69B3-R237-01: This role MUST preserve private PROC0 exact Boolean identity/literal syntax test under one selected library; no invocation or public callable value. It MUST remain within the exact approved syntax selector and preexisting owner obligations. The output is inert and cannot establish query, model, storage, transaction, security or provider authority. Keep checked, grant-backed custody and preserve original UTF-8 spans and explicit errors.
+
+TEST-D98927E45CB2886F69B3-R237-01: Run the exact independently selected native fixture for the role, including the governing complete-source positive and applicable malformed/trailing or unbound negative controls. Verify selected ordinary and test source membership, default-off isolation, original lexemes and settled resource custody; existing prior profiles must continue to pass. Actual evidence is collected separately; this documentary obligation remains NotRun.

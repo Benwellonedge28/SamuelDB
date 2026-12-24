@@ -283,3 +283,12 @@ Controlling design references: [query.md](../../../docs/implementation/crates/qu
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Selected native reference candidate
+
+Expose only complete exact fixture output after enumeration and ranking; suppress distance unless separately permitted, no approximate candidate completeness. Existing owner types, direct approved graph, immutable fixture scope and grant custody remain authoritative. No live provider, EnginePort route, deployment, durability, or production qualification.
+
+**REQ-F0BEC6887CB753D8E8CF-R237-01.** The role MUST preserve its Revision 196/197 selected fixture scope and reject inconsistent original inputs rather than publish partial output.
+
+**TEST-F0BEC6887CB753D8E8CF-R237-01 (NotRun in contract; actual local evidence separately retained).** Independently exercise the exact selected profile and its original positive and refusal controls, compare ordinary selected source graph and run strict Clippy.

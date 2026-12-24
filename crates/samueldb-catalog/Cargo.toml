@@ -1,0 +1,26 @@
+[package]
+name = "samueldb-catalog"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+[lib]
+path = "src/lib.rs"
+[features]
+private-staging-row-recovery-fixture = ["d1c-id1", "samueldb-core/private-staging-row-recovery-fixture"]
+default = []
+new-store-mapping-fixture = ["d1c-id1"]
+g1-v = ["dep:samueldb-core", "samueldb-core/g1-v", "dep:samueldb-schema", "samueldb-schema/g1-v", "dep:samueldb-types", "samueldb-types/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
+d1c-id1 = ["dep:samueldb-core", "samueldb-core/d1c-id1", "dep:samueldb-schema", "samueldb-schema/d1c-id1", "dep:samueldb-types", "samueldb-types/d1c-id1", "dep:samueldb-error", "samueldb-error/d1c-id1"]
+[dependencies]
+samueldb-core = { path = "../samueldb-core", default-features = false, optional = true }
+samueldb-schema = { path = "../samueldb-schema", default-features = false, optional = true }
+samueldb-types = { path = "../samueldb-types", default-features = false, optional = true }
+samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }
+[lints]
+workspace = true

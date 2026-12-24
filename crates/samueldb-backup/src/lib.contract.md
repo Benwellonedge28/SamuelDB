@@ -3,8 +3,8 @@ document_id: "SDB-DOC-86D194C3EC8FFE20E0AC"
 title: "Rust contract: crates/samueldb-backup/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-backup/src/lib.rs"
@@ -256,3 +256,29 @@ Controlling design references: [backup.md](../../../docs/implementation/crates/b
 **Remaining gate:** Pure admitted cut-plan fixture requires exact scope approval; real distributed coordinator, authenticated protected key custody, cold restore, archive layout and actual recoverability held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 — Exact selected inert fixture implementation
+
+**REQ-86D194C3EC8FFE20E0AC-R235-FIXTURE-01.** Separate default-off bkp-cut-v1 synthetic proof matching facade, Resource/Error only; no B1/H1, protected restore, writer or key. Prior broader runtime and protected cryptographic activation remain held.
+
+**TEST-86D194C3EC8FFE20E0AC-R235-FIXTURE-01 (NotRun in design; verifies REQ-86D194C3EC8FFE20E0AC-R235-FIXTURE-01).** Execute selected approved fixture positive and exact mismatch/coverage/scope controls, check charged cleanup and no partial result. Actual selected graph and runtime evidence recorded separately.
+
+
+## Revision 238 — Detached B1/H1 exact reference fixture
+
+Separate selected mode3 archive fixture facade exposes detached B1 byte assembly/inspection and bound expected snapshot, independently recomputed empty-state reserve-only ledger evidence, exact H1 sealed extent assembly/inspection and private physical-prefix cut comparison. No ordinary store read/restore, no live provider, no authorization, no source pin, no writer, no receipt or publication; prior pure BKP-CUT-V1 remains separate.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.
+
+
+## Revision 240 — Exact typed B1 state observation
+
+Rev240 additive separate typed B1 observation path selected only within existing archive-id1. Same existing Checkpoint/StorageApi normal graph; typed preparation requires exact private MaterializedCutProof and retained ReopenedMaterialization, independently supplied complete expected media/cut/H/physical coverage and state digest. No new production writer, publication, restore, receipt, current authorization or provider authority.
+
+## Rev262 — Selected whole retained roster comparison façade
+
+The existing restore façade exports `CopyRosterPlan`, `CopyRosterStatus`, `CopyRosterObservation` and selected whole-roster comparison only under default-off `private-staging-plan-disposition-fixture`. Complete and exact next are logical observed census dispositions only after complete independent actual current typed prefix comparison and full original source mapping/request validation. No prospective image input, writer, public receipt, current authorization, unknown terminal resolution or release capability. Static owner must authenticate actual retained plan/current provenance and independently scoped authority; ordinary/archive typed-only API unchanged.

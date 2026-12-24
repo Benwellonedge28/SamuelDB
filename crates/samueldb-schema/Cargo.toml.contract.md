@@ -3,8 +3,8 @@ document_id: "SDB-DOC-DC7CFC26633DC8BAC086"
 title: "Build contract: crates/samueldb-schema/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-schema/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/schema.md"
 parent_basis: "owner crate"
 dependencies: ["types","core","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-DC7CFC26633DC8BAC086-074848E0F6","REQ-DC7CFC26633DC8BAC086-2649C12C29","REQ-DC7CFC26633DC8BAC086-39988937F7","REQ-DC7CFC26633DC8BAC086-BBFC16FDE3","REQ-DC7CFC26633DC8BAC086-8BDBFFB283","REQ-DC7CFC26633DC8BAC086-5831A23246","REQ-DC7CFC26633DC8BAC086-FA19F47C71","REQ-DC7CFC26633DC8BAC086-R149-01","REQ-DC7CFC26633DC8BAC086-R149-02","REQ-DC7CFC26633DC8BAC086-R160-01","REQ-DC7CFC26633DC8BAC086-R196-01"]
-test_ids: ["TEST-DC7CFC26633DC8BAC086-9A8163E88B","TEST-DC7CFC26633DC8BAC086-R149-01","TEST-DC7CFC26633DC8BAC086-R149-02","TEST-DC7CFC26633DC8BAC086-R160-01","TEST-DC7CFC26633DC8BAC086-R196-01"]
+requirement_ids: ["REQ-DC7CFC26633DC8BAC086-074848E0F6","REQ-DC7CFC26633DC8BAC086-2649C12C29","REQ-DC7CFC26633DC8BAC086-39988937F7","REQ-DC7CFC26633DC8BAC086-BBFC16FDE3","REQ-DC7CFC26633DC8BAC086-8BDBFFB283","REQ-DC7CFC26633DC8BAC086-5831A23246","REQ-DC7CFC26633DC8BAC086-FA19F47C71","REQ-DC7CFC26633DC8BAC086-R149-01","REQ-DC7CFC26633DC8BAC086-R149-02","REQ-DC7CFC26633DC8BAC086-R160-01","REQ-DC7CFC26633DC8BAC086-R196-01","REQ-DC7CFC26633DC8BAC086-R223-01"]
+test_ids: ["TEST-DC7CFC26633DC8BAC086-9A8163E88B","TEST-DC7CFC26633DC8BAC086-R149-01","TEST-DC7CFC26633DC8BAC086-R149-02","TEST-DC7CFC26633DC8BAC086-R160-01","TEST-DC7CFC26633DC8BAC086-R196-01","TEST-DC7CFC26633DC8BAC086-R223-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "8df05a3307b6fe6a78c9cdb6fd286dd382117d91f11a963d13b9d3d89110a718"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "d3e5a7dad1002532a015b782fa6da04329ca38fe25d3fd3d4ff602a212d68be6"
-paired_requirement_tests: [{"requirement":"REQ-DC7CFC26633DC8BAC086-R149-01","test":"TEST-DC7CFC26633DC8BAC086-R149-01","status":"NotRun"},{"requirement":"REQ-DC7CFC26633DC8BAC086-R149-02","test":"TEST-DC7CFC26633DC8BAC086-R149-02","status":"NotRun"},{"requirement":"REQ-DC7CFC26633DC8BAC086-R160-01","test":"TEST-DC7CFC26633DC8BAC086-R160-01","status":"NotRun"},{"requirement":"REQ-DC7CFC26633DC8BAC086-R196-01","test":"TEST-DC7CFC26633DC8BAC086-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DC7CFC26633DC8BAC086-R149-01","test":"TEST-DC7CFC26633DC8BAC086-R149-01","status":"NotRun"},{"requirement":"REQ-DC7CFC26633DC8BAC086-R149-02","test":"TEST-DC7CFC26633DC8BAC086-R149-02","status":"NotRun"},{"requirement":"REQ-DC7CFC26633DC8BAC086-R160-01","test":"TEST-DC7CFC26633DC8BAC086-R160-01","status":"NotRun"},{"requirement":"REQ-DC7CFC26633DC8BAC086-R196-01","test":"TEST-DC7CFC26633DC8BAC086-R196-01","status":"NotRun"},{"requirement":"REQ-DC7CFC26633DC8BAC086-R223-01","test":"TEST-DC7CFC26633DC8BAC086-R223-01","status":"NotRun"}]
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
 ---
 
@@ -201,3 +201,15 @@ Controlling design references: [schema.md](../../docs/implementation/crates/sche
 **Remaining gate:** Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev223 — D1C-ID1 shared typed prerequisite
+
+**REQ-DC7CFC26633DC8BAC086-R223-01.** Select explicit default-off d1c-id1 using the existing R160 direct normal edge set, forwarding only d1c-id1 to each direct dependency. No new package edge, dev/build dependency, external/native linkage, or provider activation. G1-V selection unchanged.
+
+**TEST-DC7CFC26633DC8BAC086-R223-01 (verifies REQ-DC7CFC26633DC8BAC086-R223-01).** Locked offline graph, default-off and both independently selected crate test and strict Clippy checks. Actual whole durable storage/provider conformance remains held. Actual integrated evidence is recorded separately.
+
+
+## Revision 235 — Local workspace integration
+
+The previously tested exact schema-draft1 owner cell now has an explicit, default-off manifest selector and private module selection in the local workspace candidate. It provides private schema draft and recipe only; incompatible D1C/G1-V unions refuse (schema-draft1 explicitly inherits the approved G1-V base). Existing runtime/default scope and dependency edges unchanged; no public capability, runtime/provider activation, new dependency or production qualification. Exact graph and tests recorded in the separate verification register.

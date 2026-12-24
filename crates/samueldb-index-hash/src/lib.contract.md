@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EA082BE534D257F98B82"
 title: "Rust contract: crates/samueldb-index-hash/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 8
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-index-hash/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/index-hash.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-EA082BE534D257F98B82-813FFB0E44","REQ-EA082BE534D257F98B82-6D2BA34116","REQ-EA082BE534D257F98B82-R153-01","REQ-EA082BE534D257F98B82-R153-02","REQ-EA082BE534D257F98B82-R164-01","REQ-EA082BE534D257F98B82-R193-01","REQ-EA082BE534D257F98B82-R196-01","REQ-EA082BE534D257F98B82-R197-01"]
-test_ids: ["TEST-EA082BE534D257F98B82-A2E94225D0","TEST-EA082BE534D257F98B82-054E306228","TEST-EA082BE534D257F98B82-65BCA1FC25","TEST-EA082BE534D257F98B82-R153-01","TEST-EA082BE534D257F98B82-R153-02","TEST-EA082BE534D257F98B82-R164-01","TEST-EA082BE534D257F98B82-R193-01","TEST-EA082BE534D257F98B82-R196-01","TEST-EA082BE534D257F98B82-R197-01"]
+requirement_ids: ["REQ-EA082BE534D257F98B82-813FFB0E44","REQ-EA082BE534D257F98B82-6D2BA34116","REQ-EA082BE534D257F98B82-R153-01","REQ-EA082BE534D257F98B82-R153-02","REQ-EA082BE534D257F98B82-R164-01","REQ-EA082BE534D257F98B82-R193-01","REQ-EA082BE534D257F98B82-R196-01","REQ-EA082BE534D257F98B82-R197-01","REQ-EA082BE534D257F98B82-R234-01"]
+test_ids: ["TEST-EA082BE534D257F98B82-A2E94225D0","TEST-EA082BE534D257F98B82-054E306228","TEST-EA082BE534D257F98B82-65BCA1FC25","TEST-EA082BE534D257F98B82-R153-01","TEST-EA082BE534D257F98B82-R153-02","TEST-EA082BE534D257F98B82-R164-01","TEST-EA082BE534D257F98B82-R193-01","TEST-EA082BE534D257F98B82-R196-01","TEST-EA082BE534D257F98B82-R197-01","TEST-EA082BE534D257F98B82-R234-01"]
 referenced_requirement_ids: ["F18","P099"]
 prior_document_sha256: "a21d5a6ca19938c4d2d036b7e9fa2ec9c2fa2e14dec07680615f2448a48a5e74"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "7876ecf8faa44fe4474781cd16abcdfab6a3cefc60a900d9f24565b25864dbd8"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-EA082BE534D257F98B82-813FFB0E44","REQ-EA082BE534D257F98B82-6D2BA34116"],"dependency":["TEST-EA082BE534D257F98B82-65BCA1FC25"],"verification":["TEST-EA082BE534D257F98B82-65BCA1FC25"]}}
-paired_requirement_tests: [{"requirement":"REQ-EA082BE534D257F98B82-R153-01","test":"TEST-EA082BE534D257F98B82-R153-01","status":"NotRun"},{"requirement":"REQ-EA082BE534D257F98B82-R153-02","test":"TEST-EA082BE534D257F98B82-R153-02","status":"NotRun"},{"requirement":"REQ-EA082BE534D257F98B82-R164-01","test":"TEST-EA082BE534D257F98B82-R164-01","status":"NotRun"},{"requirement":"REQ-EA082BE534D257F98B82-R193-01","test":"TEST-EA082BE534D257F98B82-R193-01","status":"NotRun"},{"requirement":"REQ-EA082BE534D257F98B82-R196-01","test":"TEST-EA082BE534D257F98B82-R196-01","status":"NotRun"},{"requirement":"REQ-EA082BE534D257F98B82-R197-01","test":"TEST-EA082BE534D257F98B82-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-EA082BE534D257F98B82-R153-01","test":"TEST-EA082BE534D257F98B82-R153-01","status":"NotRun"},{"requirement":"REQ-EA082BE534D257F98B82-R153-02","test":"TEST-EA082BE534D257F98B82-R153-02","status":"NotRun"},{"requirement":"REQ-EA082BE534D257F98B82-R164-01","test":"TEST-EA082BE534D257F98B82-R164-01","status":"NotRun"},{"requirement":"REQ-EA082BE534D257F98B82-R193-01","test":"TEST-EA082BE534D257F98B82-R193-01","status":"NotRun"},{"requirement":"REQ-EA082BE534D257F98B82-R196-01","test":"TEST-EA082BE534D257F98B82-R196-01","status":"NotRun"},{"requirement":"REQ-EA082BE534D257F98B82-R197-01","test":"TEST-EA082BE534D257F98B82-R197-01","status":"NotRun"},{"requirement":"REQ-EA082BE534D257F98B82-R234-01","test":"TEST-EA082BE534D257F98B82-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Select hash/equality algorithms, seed/version and collision/chain format without arbitrary numeric truncation."}
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
 approved_design_scopes: ["IX-HASH-F1: D4 scoped; runtime NotRun"]
@@ -312,3 +312,10 @@ Controlling design references: [index-hash.md](../../../docs/implementation/crat
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 selected immutable fixture source candidate
+
+REQ-EA082BE534D257F98B82-R234-01: Immutable bucket ranges from charged canonical Encoding CV1 Text Sum64, explicit modulo routing, full Text comparison for collisions and all matched row identities in stable order. Only equality.
+
+TEST-EA082BE534D257F98B82-R234-01: IH01 actual host-linked ab/ba equal digest, ab-only complete results and wrong scope refusal. Local independently selected build evidence is separate. No live provider, public query result, new external dependency, workspace activation, persistence or cutover claim.

@@ -284,3 +284,10 @@ Controlling design references: [cluster.md](../../../docs/implementation/crates/
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev234 — isolated registered Cluster reference
+
+**REQ-BB6BEA57ECA192AFB5B4-R234-01.** Maintain exact original move identity including range, target, incarnation and epoch. Before handoff changed epoch obsoletes; possible handoff stays unresolved until exact original terminal fixture marker, no dispatch. Checked Resource work and stop before observations, no allocation or actual authority.
+
+**TEST-BB6BEA57ECA192AFB5B4-R234-01 (NotRun in design; verifies REQ-BB6BEA57ECA192AFB5B4-R234-01).** Selected isolated fixture positive and negative work/identity controls; actual local execution evidence separately recorded. No hosted/runtime/consensus qualification.

@@ -237,3 +237,15 @@ Controlling design references: [sync.md](../../docs/implementation/crates/sync.m
 **Remaining gate:** Owner approval of the independent OFF1-EXPIRY0 scalar reference and exact existing fault test target. Actual signed grant verification, persistent anti-rollback/spend and reconnect authority remain held, no real offline admission..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered isolated synthetic reference
+
+**REQ-E607B23DD6D138BCBD2C-R235-01.** Concrete default-off exact approved process-local synthetic profile manifest, Resource/Error only, no automatic integration target or external dependency; exact private registered child attachments. No actual transport, storage mutation, durable receipt or deployment authority.
+
+**TEST-E607B23DD6D138BCBD2C-R235-01 (NotRun in design; verifies REQ-E607B23DD6D138BCBD2C-R235-01).** Exact selected graph and independent local positive and negative fixture controls; actual local runtime evidence separately recorded.
+
+
+## Revision 237 — Selected local implementation evidence
+
+Actual independent off1-expiry0-reference selector, zero selected normal/dev/build/external edges, existing offline_grant_expiry explicit target only. No feature union with off1-settle0-reference; prior source set preserved. Selected test and strict Clippy pass, incompatible union refused, prior tests pass.

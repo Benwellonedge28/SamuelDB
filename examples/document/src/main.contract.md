@@ -276,3 +276,12 @@ Controlling design references: [core.md](../../../docs/implementation/crates/cor
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — exact selected native implementation handoff
+
+Build actual Types-owned DOC1 immutable postordered descriptor and value using qualified static host context. Explicit Null, optional Missing, exact wide sequence value, out-of-range and undeclared/required-shape refusal; release independent charges. No Model patch or live provider.
+
+**REQ-R237-EXAMPLES-DOCUMENT-SRC-MAIN-RS-01.** Preserve the scoped owner obligation above, fail closed on mismatched supplied identity or graph, and do not promote fixture evidence to live authority.
+
+**TEST-R237-EXAMPLES-DOCUMENT-SRC-MAIN-RS-01 (NotRun pending independent release qualification).** Validate exact selected graph and real local scoped fixture output; verify incompatible selection or input refuses without authoritative result. Actual selected native execution evidence is tracked separately from design status.

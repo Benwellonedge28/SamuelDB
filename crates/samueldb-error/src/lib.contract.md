@@ -3,8 +3,8 @@ document_id: "SDB-DOC-9273B00CB85AD68C5CF3"
 title: "Rust contract: crates/samueldb-error/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 182
+revision: 7
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-error/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/error.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-9273B00CB85AD68C5CF3-813FFB0E44","REQ-9273B00CB85AD68C5CF3-6D2BA34116","REQ-9273B00CB85AD68C5CF3-R147-01","REQ-9273B00CB85AD68C5CF3-R147-02","REQ-9273B00CB85AD68C5CF3-R180-01","REQ-9273B00CB85AD68C5CF3-R182-01"]
-test_ids: ["TEST-9273B00CB85AD68C5CF3-A2E94225D0","TEST-9273B00CB85AD68C5CF3-55116AEEF9","TEST-9273B00CB85AD68C5CF3-83E15902D6","TEST-9273B00CB85AD68C5CF3-R147-01","TEST-9273B00CB85AD68C5CF3-R147-02","TEST-9273B00CB85AD68C5CF3-R180-01","TEST-9273B00CB85AD68C5CF3-R182-01"]
+requirement_ids: ["REQ-9273B00CB85AD68C5CF3-813FFB0E44","REQ-9273B00CB85AD68C5CF3-6D2BA34116","REQ-9273B00CB85AD68C5CF3-R147-01","REQ-9273B00CB85AD68C5CF3-R147-02","REQ-9273B00CB85AD68C5CF3-R180-01","REQ-9273B00CB85AD68C5CF3-R182-01","REQ-9273B00CB85AD68C5CF3-R223-01"]
+test_ids: ["TEST-9273B00CB85AD68C5CF3-A2E94225D0","TEST-9273B00CB85AD68C5CF3-55116AEEF9","TEST-9273B00CB85AD68C5CF3-83E15902D6","TEST-9273B00CB85AD68C5CF3-R147-01","TEST-9273B00CB85AD68C5CF3-R147-02","TEST-9273B00CB85AD68C5CF3-R180-01","TEST-9273B00CB85AD68C5CF3-R182-01","TEST-9273B00CB85AD68C5CF3-R223-01"]
 referenced_requirement_ids: ["F04"]
 prior_document_sha256: "0c2bbe74f7d911286babbb91aed13540a807693ce502ba4f1f7e90eb5929257a"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "U1-F source owner handoff; proposed scope only, no activation"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "def3cc1ec8ced87742f22eb46d4bd36e80e97527a72993ff7b6ab2599f27539f"
-paired_requirement_tests: [{"requirement":"REQ-9273B00CB85AD68C5CF3-R147-01","test":"TEST-9273B00CB85AD68C5CF3-R147-01","status":"NotRun"},{"requirement":"REQ-9273B00CB85AD68C5CF3-R147-02","test":"TEST-9273B00CB85AD68C5CF3-R147-02","status":"NotRun"},{"requirement":"REQ-9273B00CB85AD68C5CF3-R180-01","test":"TEST-9273B00CB85AD68C5CF3-R180-01","status":"NotRun"},{"requirement":"REQ-9273B00CB85AD68C5CF3-R182-01","test":"TEST-9273B00CB85AD68C5CF3-R182-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-9273B00CB85AD68C5CF3-R147-01","test":"TEST-9273B00CB85AD68C5CF3-R147-01","status":"NotRun"},{"requirement":"REQ-9273B00CB85AD68C5CF3-R147-02","test":"TEST-9273B00CB85AD68C5CF3-R147-02","status":"NotRun"},{"requirement":"REQ-9273B00CB85AD68C5CF3-R180-01","test":"TEST-9273B00CB85AD68C5CF3-R180-01","status":"NotRun"},{"requirement":"REQ-9273B00CB85AD68C5CF3-R182-01","test":"TEST-9273B00CB85AD68C5CF3-R182-01","status":"NotRun"},{"requirement":"REQ-9273B00CB85AD68C5CF3-R223-01","test":"TEST-9273B00CB85AD68C5CF3-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-error/src/lib.rs
@@ -249,3 +249,10 @@ Controlling design references: [Cargo.toml.contract.md](../../../apps/samueldb-a
 **REQ-9273B00CB85AD68C5CF3-R182-01.** The Error facade MUST NOT open sources, call providers, allocate unauthorized diagnostics, settle owner verification, or expose unchecked proof constructors. Existing app verdict labels are not a new serialized Error interface.
 
 **TEST-9273B00CB85AD68C5CF3-R182-01 (NotRun; verifies REQ-9273B00CB85AD68C5CF3-R182-01).** Proposed compile-negative attempts obtain an executable archive capability from only a scoped Error value or attach a fake terminal proof; API prevents both. A synthetic permitted error constructs without any source, I/O or digest callbacks.
+
+
+## Revision 223 — Scoped D1C-ID1 foundation candidate
+
+**REQ-9273B00CB85AD68C5CF3-R223-01.** Both explicit native cells reuse inert native error, redacted diagnostic, phase/category/code and generic Result; D1C-only projection helper additionally preserves independently qualified original disposition and borrows original receipt. Shared helpers do not mint evidence.
+
+**TEST-9273B00CB85AD68C5CF3-R223-01 (verifies REQ-9273B00CB85AD68C5CF3-R223-01).** Build exact independent module closure and prior G1V; selected scoped projections must distinguish unknown and no admission. Runtime/host qualification and actual durable transaction acceptance remain NotRun.

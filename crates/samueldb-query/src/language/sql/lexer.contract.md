@@ -3,8 +3,8 @@ document_id: "SDB-DOC-CB5BF04B0C0D93C287EF"
 title: "Rust contract: crates/samueldb-query/src/language/sql/lexer.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 170
+revision: 7
+package_revision: 221
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/language/sql/lexer.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-CB5BF04B0C0D93C287EF-813FFB0E44","REQ-CB5BF04B0C0D93C287EF-6D2BA34116","REQ-CB5BF04B0C0D93C287EF-R153-01","REQ-CB5BF04B0C0D93C287EF-R153-02","REQ-CB5BF04B0C0D93C287EF-R168-01","REQ-CB5BF04B0C0D93C287EF-R170-01"]
-test_ids: ["TEST-CB5BF04B0C0D93C287EF-A2E94225D0","TEST-CB5BF04B0C0D93C287EF-55116AEEF9","TEST-CB5BF04B0C0D93C287EF-3C46EDE415","TEST-CB5BF04B0C0D93C287EF-R153-01","TEST-CB5BF04B0C0D93C287EF-R153-02","TEST-CB5BF04B0C0D93C287EF-R168-01","TEST-CB5BF04B0C0D93C287EF-R170-01"]
+requirement_ids: ["REQ-CB5BF04B0C0D93C287EF-813FFB0E44","REQ-CB5BF04B0C0D93C287EF-6D2BA34116","REQ-CB5BF04B0C0D93C287EF-R153-01","REQ-CB5BF04B0C0D93C287EF-R153-02","REQ-CB5BF04B0C0D93C287EF-R168-01","REQ-CB5BF04B0C0D93C287EF-R170-01","REQ-CB5BF04B0C0D93C287EF-R218-01","REQ-CB5BF04B0C0D93C287EF-R221-01"]
+test_ids: ["TEST-CB5BF04B0C0D93C287EF-A2E94225D0","TEST-CB5BF04B0C0D93C287EF-55116AEEF9","TEST-CB5BF04B0C0D93C287EF-3C46EDE415","TEST-CB5BF04B0C0D93C287EF-R153-01","TEST-CB5BF04B0C0D93C287EF-R153-02","TEST-CB5BF04B0C0D93C287EF-R168-01","TEST-CB5BF04B0C0D93C287EF-R170-01","TEST-CB5BF04B0C0D93C287EF-R218-01","TEST-CB5BF04B0C0D93C287EF-R221-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
 prior_document_sha256: "634ac3aafeadf0e554f147d2cdddc1e9dcc00dbe74444b80701ea4da227f2486"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "1464ebb8641d69d9d8a8de052c3d69889b16db3de0788324eec16764ca4b4f9a"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-CB5BF04B0C0D93C287EF-813FFB0E44","REQ-CB5BF04B0C0D93C287EF-6D2BA34116"],"dependency":["TEST-CB5BF04B0C0D93C287EF-3C46EDE415"],"verification":["TEST-CB5BF04B0C0D93C287EF-3C46EDE415"]}}
-paired_requirement_tests: [{"requirement":"REQ-CB5BF04B0C0D93C287EF-R153-01","test":"TEST-CB5BF04B0C0D93C287EF-R153-01","status":"NotRun"},{"requirement":"REQ-CB5BF04B0C0D93C287EF-R153-02","test":"TEST-CB5BF04B0C0D93C287EF-R153-02","status":"NotRun"},{"requirement":"REQ-CB5BF04B0C0D93C287EF-R168-01","test":"TEST-CB5BF04B0C0D93C287EF-R168-01","status":"NotRun"},{"requirement":"REQ-CB5BF04B0C0D93C287EF-R170-01","test":"TEST-CB5BF04B0C0D93C287EF-R170-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-CB5BF04B0C0D93C287EF-R153-01","test":"TEST-CB5BF04B0C0D93C287EF-R153-01","status":"NotRun"},{"requirement":"REQ-CB5BF04B0C0D93C287EF-R153-02","test":"TEST-CB5BF04B0C0D93C287EF-R153-02","status":"NotRun"},{"requirement":"REQ-CB5BF04B0C0D93C287EF-R168-01","test":"TEST-CB5BF04B0C0D93C287EF-R168-01","status":"NotRun"},{"requirement":"REQ-CB5BF04B0C0D93C287EF-R170-01","test":"TEST-CB5BF04B0C0D93C287EF-R170-01","status":"NotRun"},{"requirement":"REQ-CB5BF04B0C0D93C287EF-R218-01","test":"TEST-CB5BF04B0C0D93C287EF-R218-01","status":"Pass"},{"requirement":"REQ-CB5BF04B0C0D93C287EF-R221-01","test":"TEST-CB5BF04B0C0D93C287EF-R221-01","status":"Pass"}]
 ---
 
 # Rust contract: crates/samueldb-query/src/language/sql/lexer.rs
@@ -259,3 +259,19 @@ Controlling design references: [97-sql0-dialect-and-entry.md](../../../../../doc
 **TEST-CB5BF04B0C0D93C287EF-R170-01 (NotRun; verifies REQ-CB5BF04B0C0D93C287EF-R170-01).** NotRun: Lex l."é.β", r.k and 0.300 together; the quoted internal dot stays part of its identifier, the qualifier dots have separate spans and the decimal is exact. An incomplete quote never supplies EOF.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 218 — selected SQL0-Q0 syntax implementation
+
+**REQ-CB5BF04B0C0D93C287EF-R218-01.** Lexer MUST tokenize the original UTF-8 input in a pre-admitted traversal without token allocations; zero-based half-open spans cover exact byte spelling, only ASCII space/tab/CR/LF separate tokens, unquoted ASCII identifiers retain original spelling for downstream ASCII-folded matching, double/single quoted forms preserve doubled delimiters and reject prohibited NUL; longest supported comparison token wins. Exact adjacent signed digit and digit-dot-digit lexemes retain their source spelling, positional slots begin with a nonzero digit, no exponent or plus sign is accepted as a complete numeric operand. EOF has an empty span at exact input length. An invalid token cannot supply EOF or enable executable prefix.
+
+**TEST-CB5BF04B0C0D93C287EF-R218-01 (Pass; verifies REQ-CB5BF04B0C0D93C287EF-R218-01, selected local syntax only).** language::sql::lexer::tests::sql0_lexer_exact_utf8_and_longest_comparisons and sql0_lexer_refuses_bad_tokens passed; tested original quoted UTF-8, all comparison forms, escaped quote spelling and exact integer/decimal/slot lexical tokens, invalid empty/unclosed/NUL quoted forms, malformed decimal/slot, plus and non-ASCII separator. The same borrowed string is used for the entire input; segmented input protocol is unavailable.
+
+Historical broad design maturity and runtime statuses remain unchanged. No publication, durable/server execution, remote or SQL-J1 capability follows from this scoped implementation.
+
+
+## Revision 221 — local SQL-J1 syntax candidate
+
+**REQ-CB5BF04B0C0D93C287EF-R221-01.** One existing lexer MUST select the exact SQL-J1 AS/INNER/LEFT/JOIN/ON reserved token table only when explicitly selected. A qualification dot is separate from exact adjacent numeric decimal digits; quoted internal dots remain raw identifier content. All input is borrowed and pre-admitted; no second token array or source owner.
+
+**TEST-CB5BF04B0C0D93C287EF-R221-01 (Pass; verifies REQ-CB5BF04B0C0D93C287EF-R221-01; scoped isolated parser/helper source fixture).** sqlj1_lexes_role_table_qualifier_dots_and_decimal_exactly passed with Unicode quoted dot, distinct field dots, exact 0.300, EOF and unclosed quote rejection, and original SQL0 token roles. This is parser/helper-only evidence; actual role admission, execution and protected CI are not certified by this test. Historical broader design status is unchanged.

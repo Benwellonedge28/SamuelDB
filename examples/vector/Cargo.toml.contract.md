@@ -197,3 +197,10 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **Remaining gate:** Search/rank, approximate indexes, external embedding/processor and provider authority held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — approved fixture-only graph correction
+
+Owner-approved exact additional Core and Registry direct G1-V fixture-only context dependencies to existing Model, Types, Numeric, Resource and Error selected host manifest; independent default-off example selector only, no provider or live product reverse reachability.
+
+The explicit owner-approved verification graph is separate from ordinary and default selections. Local execution evidence remains separate from release qualification (NotRun). No live authority, unsupported scope or new production capability.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-BC76419B808E32A0E342"
 title: "Rust contract: crates/samueldb-encoding/src/encoder.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 196
+revision: 9
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/encoder.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-BC76419B808E32A0E342-813FFB0E44","REQ-BC76419B808E32A0E342-6D2BA34116","REQ-BC76419B808E32A0E342-R148-01","REQ-BC76419B808E32A0E342-R148-02","REQ-BC76419B808E32A0E342-R159-01","REQ-BC76419B808E32A0E342-R160-01","REQ-BC76419B808E32A0E342-R161-01","REQ-BC76419B808E32A0E342-R162-01","REQ-BC76419B808E32A0E342-R196-01"]
-test_ids: ["TEST-BC76419B808E32A0E342-A2E94225D0","TEST-BC76419B808E32A0E342-4F0E64211D","TEST-BC76419B808E32A0E342-3C46EDE415","TEST-BC76419B808E32A0E342-R148-01","TEST-BC76419B808E32A0E342-R148-02","TEST-BC76419B808E32A0E342-R159-01","TEST-BC76419B808E32A0E342-R160-01","TEST-BC76419B808E32A0E342-R161-01","TEST-BC76419B808E32A0E342-R162-01","TEST-BC76419B808E32A0E342-R196-01"]
+requirement_ids: ["REQ-BC76419B808E32A0E342-813FFB0E44","REQ-BC76419B808E32A0E342-6D2BA34116","REQ-BC76419B808E32A0E342-R148-01","REQ-BC76419B808E32A0E342-R148-02","REQ-BC76419B808E32A0E342-R159-01","REQ-BC76419B808E32A0E342-R160-01","REQ-BC76419B808E32A0E342-R161-01","REQ-BC76419B808E32A0E342-R162-01","REQ-BC76419B808E32A0E342-R196-01","REQ-BC76419B808E32A0E342-R235-01"]
+test_ids: ["TEST-BC76419B808E32A0E342-A2E94225D0","TEST-BC76419B808E32A0E342-4F0E64211D","TEST-BC76419B808E32A0E342-3C46EDE415","TEST-BC76419B808E32A0E342-R148-01","TEST-BC76419B808E32A0E342-R148-02","TEST-BC76419B808E32A0E342-R159-01","TEST-BC76419B808E32A0E342-R160-01","TEST-BC76419B808E32A0E342-R161-01","TEST-BC76419B808E32A0E342-R162-01","TEST-BC76419B808E32A0E342-R196-01","TEST-BC76419B808E32A0E342-R235-01"]
 referenced_requirement_ids: ["F08","F09","F61","F64"]
 prior_document_sha256: "957a95cba2e29253e72c397ea41f11d5859a023c48cdda5d81db852d9c873e9b"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "7cfb23195838751099d768bab88170e66b3f62ea7ab0376bdd21c74bc12d9129"
-paired_requirement_tests: [{"requirement":"REQ-BC76419B808E32A0E342-R148-01","test":"TEST-BC76419B808E32A0E342-R148-01","status":"NotRun"},{"requirement":"REQ-BC76419B808E32A0E342-R148-02","test":"TEST-BC76419B808E32A0E342-R148-02","status":"NotRun"},{"requirement":"REQ-BC76419B808E32A0E342-R159-01","test":"TEST-BC76419B808E32A0E342-R159-01","status":"NotRun"},{"requirement":"REQ-BC76419B808E32A0E342-R160-01","test":"TEST-BC76419B808E32A0E342-R160-01","status":"NotRun"},{"requirement":"REQ-BC76419B808E32A0E342-R161-01","test":"TEST-BC76419B808E32A0E342-R161-01","status":"NotRun"},{"requirement":"REQ-BC76419B808E32A0E342-R162-01","test":"TEST-BC76419B808E32A0E342-R162-01","status":"NotRun"},{"requirement":"REQ-BC76419B808E32A0E342-R196-01","test":"TEST-BC76419B808E32A0E342-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-BC76419B808E32A0E342-R148-01","test":"TEST-BC76419B808E32A0E342-R148-01","status":"NotRun"},{"requirement":"REQ-BC76419B808E32A0E342-R148-02","test":"TEST-BC76419B808E32A0E342-R148-02","status":"NotRun"},{"requirement":"REQ-BC76419B808E32A0E342-R159-01","test":"TEST-BC76419B808E32A0E342-R159-01","status":"NotRun"},{"requirement":"REQ-BC76419B808E32A0E342-R160-01","test":"TEST-BC76419B808E32A0E342-R160-01","status":"NotRun"},{"requirement":"REQ-BC76419B808E32A0E342-R161-01","test":"TEST-BC76419B808E32A0E342-R161-01","status":"NotRun"},{"requirement":"REQ-BC76419B808E32A0E342-R162-01","test":"TEST-BC76419B808E32A0E342-R162-01","status":"NotRun"},{"requirement":"REQ-BC76419B808E32A0E342-R196-01","test":"TEST-BC76419B808E32A0E342-R196-01","status":"NotRun"},{"requirement":"REQ-BC76419B808E32A0E342-R235-01","test":"TEST-BC76419B808E32A0E342-R235-01","status":"NotRun"}]
 r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 ---
 
@@ -292,3 +292,10 @@ Controlling design references: [encoding.md](../../../docs/implementation/crates
 **Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R235 actual selected local owner integration
+
+Selected prepared metadata map accepts immutable ordered Text-key field descriptors with UInt/Text or homogeneous UInt/Text sequences, sizes exact complete envelope before fill. Recheck input descriptor work and destination length/output grant and precharge complete write before mutation; fill has no allocation, callback or fallible resource operation after start. Exact immutable prechecked frame extents and bytes only, no protocol registry. HC0 independent byte fixture, repeat read, malformed/duplicate/trailing/overlong/mixed/UInt-width controls, unchanged destination on refused capacity or work; default typed encoders remain separately gated.
+
+REQ-BC76419B808E32A0E342-R235-01 / TEST-BC76419B808E32A0E342-R235-01 — runtime observation remains separate from this contract.

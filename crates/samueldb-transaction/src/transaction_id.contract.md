@@ -3,8 +3,8 @@ document_id: "SDB-DOC-621249C556A99A10C2F4"
 title: "Rust contract: crates/samueldb-transaction/src/transaction_id.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 160
+revision: 6
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-transaction/src/transaction_id.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-621249C556A99A10C2F4-813FFB0E44","REQ-621249C556A99A10C2F4-6D2BA34116","REQ-621249C556A99A10C2F4-R150-01","REQ-621249C556A99A10C2F4-R150-02","REQ-621249C556A99A10C2F4-R158-01","REQ-621249C556A99A10C2F4-R159-01","REQ-621249C556A99A10C2F4-R160-01"]
-test_ids: ["TEST-621249C556A99A10C2F4-A2E94225D0","TEST-621249C556A99A10C2F4-8B424E012D","TEST-621249C556A99A10C2F4-FCECD3959D","TEST-621249C556A99A10C2F4-R150-01","TEST-621249C556A99A10C2F4-R150-02","TEST-621249C556A99A10C2F4-R158-01","TEST-621249C556A99A10C2F4-R159-01","TEST-621249C556A99A10C2F4-R160-01"]
+requirement_ids: ["REQ-621249C556A99A10C2F4-813FFB0E44","REQ-621249C556A99A10C2F4-6D2BA34116","REQ-621249C556A99A10C2F4-R150-01","REQ-621249C556A99A10C2F4-R150-02","REQ-621249C556A99A10C2F4-R158-01","REQ-621249C556A99A10C2F4-R159-01","REQ-621249C556A99A10C2F4-R160-01","REQ-621249C556A99A10C2F4-R224-01"]
+test_ids: ["TEST-621249C556A99A10C2F4-A2E94225D0","TEST-621249C556A99A10C2F4-8B424E012D","TEST-621249C556A99A10C2F4-FCECD3959D","TEST-621249C556A99A10C2F4-R150-01","TEST-621249C556A99A10C2F4-R150-02","TEST-621249C556A99A10C2F4-R158-01","TEST-621249C556A99A10C2F4-R159-01","TEST-621249C556A99A10C2F4-R160-01","TEST-621249C556A99A10C2F4-R224-01"]
 referenced_requirement_ids: ["F04","F06","F11","F13","F67","P099"]
-prior_document_sha256: "3fd202178a2f917aff7d0e66b5ed11bd4e310d4b87285f08e3103e3d6df06f14"
+prior_document_sha256: "5696c28cfc22f52defe119e4c29f1f4e24db24ecd77aca61b2b70b2bed209649"
 source_revision: "Rev145"
 coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 external qualification held"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f6132744d7110e90c8df97fa244d5ebed8924e8602b0841f2bfeb009c521b16e"
-paired_requirement_tests: [{"requirement":"REQ-621249C556A99A10C2F4-R150-01","test":"TEST-621249C556A99A10C2F4-R150-01","status":"NotRun"},{"requirement":"REQ-621249C556A99A10C2F4-R150-02","test":"TEST-621249C556A99A10C2F4-R150-02","status":"NotRun"},{"requirement":"REQ-621249C556A99A10C2F4-R158-01","test":"TEST-621249C556A99A10C2F4-R158-01","status":"NotRun"},{"requirement":"REQ-621249C556A99A10C2F4-R159-01","test":"TEST-621249C556A99A10C2F4-R159-01","status":"NotRun"},{"requirement":"REQ-621249C556A99A10C2F4-R160-01","test":"TEST-621249C556A99A10C2F4-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-621249C556A99A10C2F4-R150-01","test":"TEST-621249C556A99A10C2F4-R150-01","status":"NotRun"},{"requirement":"REQ-621249C556A99A10C2F4-R150-02","test":"TEST-621249C556A99A10C2F4-R150-02","status":"NotRun"},{"requirement":"REQ-621249C556A99A10C2F4-R158-01","test":"TEST-621249C556A99A10C2F4-R158-01","status":"NotRun"},{"requirement":"REQ-621249C556A99A10C2F4-R159-01","test":"TEST-621249C556A99A10C2F4-R159-01","status":"NotRun"},{"requirement":"REQ-621249C556A99A10C2F4-R160-01","test":"TEST-621249C556A99A10C2F4-R160-01","status":"NotRun"},{"requirement":"REQ-621249C556A99A10C2F4-R224-01","test":"TEST-621249C556A99A10C2F4-R224-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-transaction/src/transaction_id.rs
@@ -245,3 +245,10 @@ Controlling design references: [56-terminal-outcome-and-wal-decision-format.md](
 **TEST-621249C556A99A10C2F4-R160-01 (NotRun; verifies REQ-621249C556A99A10C2F4-R160-01).** NotRun: After qualified ID2, restart with same displayed TxID number or another StoreID; reject use as recovery authority. At maximal H, no append or issue despite valid local TxID.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Rev224 — D1C-ID1 transaction replay and stage prerequisite
+
+**REQ-621249C556A99A10C2F4-R224-01.** Distinct inert ReplayTxId with nonzero validated opaque bytes, no current writer or allocation identity; original scoped key/digest and reservation locator remain independently checked.
+
+**TEST-621249C556A99A10C2F4-R224-01 (verifies REQ-621249C556A99A10C2F4-R224-01).** Exact replay binding duplicate TxID/target/key refused, next allocation via Catalog checked distinct H, no live handle issuance. Exact local scoped evidence recorded separately; whole-provider and production qualification remain NotRun.

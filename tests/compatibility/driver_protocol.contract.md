@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EDE211AF4B8A5F135F12"
 title: "Rust contract: tests/compatibility/driver_protocol.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "tests/compatibility/driver_protocol.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-EDE211AF4B8A5F135F12-813FFB0E44","REQ-EDE211AF4B8A5F135F12-6D2BA34116","REQ-EDE211AF4B8A5F135F12-R154-01","REQ-EDE211AF4B8A5F135F12-R154-02","REQ-EDE211AF4B8A5F135F12-R193-01","REQ-EDE211AF4B8A5F135F12-R195-01","REQ-EDE211AF4B8A5F135F12-R196-01"]
-test_ids: ["TEST-EDE211AF4B8A5F135F12-A2E94225D0","TEST-EDE211AF4B8A5F135F12-045C4D0ACB","TEST-EDE211AF4B8A5F135F12-988B5DEC8E","TEST-EDE211AF4B8A5F135F12-R154-01","TEST-EDE211AF4B8A5F135F12-R154-02","TEST-EDE211AF4B8A5F135F12-R193-01","TEST-EDE211AF4B8A5F135F12-R195-01","TEST-EDE211AF4B8A5F135F12-R196-01"]
+requirement_ids: ["REQ-EDE211AF4B8A5F135F12-813FFB0E44","REQ-EDE211AF4B8A5F135F12-6D2BA34116","REQ-EDE211AF4B8A5F135F12-R154-01","REQ-EDE211AF4B8A5F135F12-R154-02","REQ-EDE211AF4B8A5F135F12-R193-01","REQ-EDE211AF4B8A5F135F12-R195-01","REQ-EDE211AF4B8A5F135F12-R196-01","REQ-EDE211AF4B8A5F135F12-R237-01"]
+test_ids: ["TEST-EDE211AF4B8A5F135F12-A2E94225D0","TEST-EDE211AF4B8A5F135F12-045C4D0ACB","TEST-EDE211AF4B8A5F135F12-988B5DEC8E","TEST-EDE211AF4B8A5F135F12-R154-01","TEST-EDE211AF4B8A5F135F12-R154-02","TEST-EDE211AF4B8A5F135F12-R193-01","TEST-EDE211AF4B8A5F135F12-R195-01","TEST-EDE211AF4B8A5F135F12-R196-01","TEST-EDE211AF4B8A5F135F12-R237-01"]
 referenced_requirement_ids: ["F24","F25","F54","P099"]
 prior_document_sha256: "3ad32dbfe981f3e9d9f8cdcb5c77c8c9ecc740c9f03c952bf51f2c4fd7918d48"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "47306f367abaf1170e88dd72c8f139e2d19e74586c9ecba6a36526bdc2b16042"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-EDE211AF4B8A5F135F12-813FFB0E44","REQ-EDE211AF4B8A5F135F12-6D2BA34116"],"dependency":["TEST-EDE211AF4B8A5F135F12-988B5DEC8E"],"verification":["TEST-EDE211AF4B8A5F135F12-988B5DEC8E"]}}
-paired_requirement_tests: [{"requirement":"REQ-EDE211AF4B8A5F135F12-R154-01","test":"TEST-EDE211AF4B8A5F135F12-R154-01","status":"NotRun"},{"requirement":"REQ-EDE211AF4B8A5F135F12-R154-02","test":"TEST-EDE211AF4B8A5F135F12-R154-02","status":"NotRun"},{"requirement":"REQ-EDE211AF4B8A5F135F12-R193-01","test":"TEST-EDE211AF4B8A5F135F12-R193-01","status":"NotRun"},{"requirement":"REQ-EDE211AF4B8A5F135F12-R195-01","test":"TEST-EDE211AF4B8A5F135F12-R195-01","status":"NotRun"},{"requirement":"REQ-EDE211AF4B8A5F135F12-R196-01","test":"TEST-EDE211AF4B8A5F135F12-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-EDE211AF4B8A5F135F12-R154-01","test":"TEST-EDE211AF4B8A5F135F12-R154-01","status":"NotRun"},{"requirement":"REQ-EDE211AF4B8A5F135F12-R154-02","test":"TEST-EDE211AF4B8A5F135F12-R154-02","status":"NotRun"},{"requirement":"REQ-EDE211AF4B8A5F135F12-R193-01","test":"TEST-EDE211AF4B8A5F135F12-R193-01","status":"NotRun"},{"requirement":"REQ-EDE211AF4B8A5F135F12-R195-01","test":"TEST-EDE211AF4B8A5F135F12-R195-01","status":"NotRun"},{"requirement":"REQ-EDE211AF4B8A5F135F12-R196-01","test":"TEST-EDE211AF4B8A5F135F12-R196-01","status":"NotRun"},{"requirement":"REQ-EDE211AF4B8A5F135F12-R237-01","test":"TEST-EDE211AF4B8A5F135F12-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"W1 exact supported version registry and driver targets."}
 r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Live driver/version and session compatibility remain unapproved"}
 approved_design_scopes: ["W1-INERT0-VERIFY-DRIVER_PROTOCOL: D4 scoped; runtime NotRun"]
@@ -282,3 +282,10 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Selected inert verification attachment
+
+**REQ-EDE211AF4B8A5F135F12-R237-01.** Exercise actual public choose_fixture_bundle with the independently frozen WI-04 whole-row table (eligible rows 0 and 1; row 2 missing required key 8); greatest eligible version 1.1, index 1, cap40 and 68 work units; exact borrowed feature slice, work58 refusal, split eligibility and invalid row order. No driver session or transport authority.
+
+**TEST-EDE211AF4B8A5F135F12-R237-01 (NotRun in design; verifies REQ-EDE211AF4B8A5F135F12-R237-01).** Compile the exact approved native selected unit graph and execute the fixed positive/refusal fixtures with independent expected values and measured resource settlement. Actual selected local evidence is indexed separately; no production qualification.

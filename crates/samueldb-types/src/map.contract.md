@@ -3,8 +3,8 @@ document_id: "SDB-DOC-79A2CE89F50803313076"
 title: "Rust contract: crates/samueldb-types/src/map.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 7
+package_revision: 236
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-types/src/map.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/types.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-79A2CE89F50803313076-813FFB0E44","REQ-79A2CE89F50803313076-6D2BA34116","REQ-79A2CE89F50803313076-R148-01","REQ-79A2CE89F50803313076-R148-02","REQ-79A2CE89F50803313076-R193-01","REQ-79A2CE89F50803313076-R195-01","REQ-79A2CE89F50803313076-R196-01","REQ-79A2CE89F50803313076-R196-02"]
-test_ids: ["TEST-79A2CE89F50803313076-A2E94225D0","TEST-79A2CE89F50803313076-1559B87472","TEST-79A2CE89F50803313076-988B5DEC8E","TEST-79A2CE89F50803313076-R148-01","TEST-79A2CE89F50803313076-R148-02","TEST-79A2CE89F50803313076-R193-01","TEST-79A2CE89F50803313076-R195-01","TEST-79A2CE89F50803313076-R196-01","TEST-79A2CE89F50803313076-R196-02"]
+requirement_ids: ["REQ-79A2CE89F50803313076-813FFB0E44","REQ-79A2CE89F50803313076-6D2BA34116","REQ-79A2CE89F50803313076-R148-01","REQ-79A2CE89F50803313076-R148-02","REQ-79A2CE89F50803313076-R193-01","REQ-79A2CE89F50803313076-R195-01","REQ-79A2CE89F50803313076-R196-01","REQ-79A2CE89F50803313076-R196-02","REQ-79A2CE89F50803313076-R235-01","REQ-79A2CE89F50803313076-R236-01"]
+test_ids: ["TEST-79A2CE89F50803313076-A2E94225D0","TEST-79A2CE89F50803313076-1559B87472","TEST-79A2CE89F50803313076-988B5DEC8E","TEST-79A2CE89F50803313076-R148-01","TEST-79A2CE89F50803313076-R148-02","TEST-79A2CE89F50803313076-R193-01","TEST-79A2CE89F50803313076-R195-01","TEST-79A2CE89F50803313076-R196-01","TEST-79A2CE89F50803313076-R196-02","TEST-79A2CE89F50803313076-R235-01","TEST-79A2CE89F50803313076-R236-01"]
 referenced_requirement_ids: ["F08","F43","F68","P099"]
 prior_document_sha256: "c6a8e64473f463bcbe15c0e6ff0f9d7b244bdcecc1e7be1e9326087115c1e57a"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "754413ec091236e39f7bc65ef6daade7fcf2d716091694c49e36040508dda4ab"
-paired_requirement_tests: [{"requirement":"REQ-79A2CE89F50803313076-R148-01","test":"TEST-79A2CE89F50803313076-R148-01","status":"NotRun"},{"requirement":"REQ-79A2CE89F50803313076-R148-02","test":"TEST-79A2CE89F50803313076-R148-02","status":"NotRun"},{"requirement":"REQ-79A2CE89F50803313076-R193-01","test":"TEST-79A2CE89F50803313076-R193-01","status":"NotRun"},{"requirement":"REQ-79A2CE89F50803313076-R195-01","test":"TEST-79A2CE89F50803313076-R195-01","status":"NotRun"},{"requirement":"REQ-79A2CE89F50803313076-R196-01","test":"TEST-79A2CE89F50803313076-R196-01","status":"NotRun"},{"requirement":"REQ-79A2CE89F50803313076-R196-02","test":"TEST-79A2CE89F50803313076-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-79A2CE89F50803313076-R148-01","test":"TEST-79A2CE89F50803313076-R148-01","status":"NotRun"},{"requirement":"REQ-79A2CE89F50803313076-R148-02","test":"TEST-79A2CE89F50803313076-R148-02","status":"NotRun"},{"requirement":"REQ-79A2CE89F50803313076-R193-01","test":"TEST-79A2CE89F50803313076-R193-01","status":"NotRun"},{"requirement":"REQ-79A2CE89F50803313076-R195-01","test":"TEST-79A2CE89F50803313076-R195-01","status":"NotRun"},{"requirement":"REQ-79A2CE89F50803313076-R196-01","test":"TEST-79A2CE89F50803313076-R196-01","status":"NotRun"},{"requirement":"REQ-79A2CE89F50803313076-R196-02","test":"TEST-79A2CE89F50803313076-R196-02","status":"NotRun"},{"requirement":"REQ-79A2CE89F50803313076-R235-01","test":"TEST-79A2CE89F50803313076-R235-01","status":"NotRun"},{"requirement":"REQ-79A2CE89F50803313076-R236-01","test":"TEST-79A2CE89F50803313076-R236-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Select permitted map key domains/equality/hash/codec matrix and construction resource bound."}
 r195_review: {"disposition":"D4 candidate scoped as specified; owner approval pending","remaining_gate":"Owner approval of precise design scope; runtime/build/actual graph NotRun, wider descriptor/encoding not qualified."}
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun."}
@@ -298,3 +298,17 @@ Controlling design references: [types.md](../../../docs/implementation/crates/ty
 **Remaining gate:** Owner approval of exact DOC1-TYPED design selection. Model must separately qualify path authorization and profile; no public generic nested encoding, persistence or update authority; actual graph/runtime NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R235 actual selected local owner integration
+
+Implement private MapText exact raw UTF-8 identity, sorted charged entry backing, binary search, complete copied key/value only after comparison/precharged movement. Distinguish Missing from Present(Null), duplicate exact key refuses before new pair copy. Isolated CL03 verifies decomposed/composed UTF8 keys remain distinct and null vs absence/duplicate controls. No generic map encoding or public Value variant; scratch-only fixture evidence separate.
+
+REQ-79A2CE89F50803313076-R235-01 / TEST-79A2CE89F50803313076-R235-01 — runtime observation remains separate from this contract.
+
+
+## R236 actual selected owner integration
+
+DOC1-TYPED shares this source separately with exact checked raw UTF8 member search on immutable canonical declared/delivered member entries. Use charged binary search, no normalization, hashing, implicit duplicate overwrite or generic map wire semantics. Caller descriptor/value owners establish member identity, optional versus required presence, exact child descriptor linkage and current authorization. External fixture checks unsorted supplied object construction becomes canonical, optional missing and explicit null remain distinct; unknown member refuses.
+
+REQ-79A2CE89F50803313076-R236-01 / TEST-79A2CE89F50803313076-R236-01 — runtime observation remains separate from this contract.

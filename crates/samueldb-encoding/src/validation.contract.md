@@ -3,8 +3,8 @@ document_id: "SDB-DOC-7590E1C637533C73814B"
 title: "Rust contract: crates/samueldb-encoding/src/validation.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 10
-package_revision: 196
+revision: 11
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-encoding/src/validation.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/encoding.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-7590E1C637533C73814B-813FFB0E44","REQ-7590E1C637533C73814B-6D2BA34116","REQ-7590E1C637533C73814B-R148-01","REQ-7590E1C637533C73814B-R148-02","REQ-7590E1C637533C73814B-R158-01","REQ-7590E1C637533C73814B-R159-01","REQ-7590E1C637533C73814B-R160-01","REQ-7590E1C637533C73814B-R161-01","REQ-7590E1C637533C73814B-R162-01","REQ-7590E1C637533C73814B-R163-01","REQ-7590E1C637533C73814B-R196-01"]
-test_ids: ["TEST-7590E1C637533C73814B-A2E94225D0","TEST-7590E1C637533C73814B-4F0E64211D","TEST-7590E1C637533C73814B-3C46EDE415","TEST-7590E1C637533C73814B-R148-01","TEST-7590E1C637533C73814B-R148-02","TEST-7590E1C637533C73814B-R158-01","TEST-7590E1C637533C73814B-R159-01","TEST-7590E1C637533C73814B-R160-01","TEST-7590E1C637533C73814B-R161-01","TEST-7590E1C637533C73814B-R162-01","TEST-7590E1C637533C73814B-R163-01","TEST-7590E1C637533C73814B-R196-01"]
+requirement_ids: ["REQ-7590E1C637533C73814B-813FFB0E44","REQ-7590E1C637533C73814B-6D2BA34116","REQ-7590E1C637533C73814B-R148-01","REQ-7590E1C637533C73814B-R148-02","REQ-7590E1C637533C73814B-R158-01","REQ-7590E1C637533C73814B-R159-01","REQ-7590E1C637533C73814B-R160-01","REQ-7590E1C637533C73814B-R161-01","REQ-7590E1C637533C73814B-R162-01","REQ-7590E1C637533C73814B-R163-01","REQ-7590E1C637533C73814B-R196-01","REQ-7590E1C637533C73814B-R235-01"]
+test_ids: ["TEST-7590E1C637533C73814B-A2E94225D0","TEST-7590E1C637533C73814B-4F0E64211D","TEST-7590E1C637533C73814B-3C46EDE415","TEST-7590E1C637533C73814B-R148-01","TEST-7590E1C637533C73814B-R148-02","TEST-7590E1C637533C73814B-R158-01","TEST-7590E1C637533C73814B-R159-01","TEST-7590E1C637533C73814B-R160-01","TEST-7590E1C637533C73814B-R161-01","TEST-7590E1C637533C73814B-R162-01","TEST-7590E1C637533C73814B-R163-01","TEST-7590E1C637533C73814B-R196-01","TEST-7590E1C637533C73814B-R235-01"]
 referenced_requirement_ids: ["ERR-ORDER","F08","F09","F61","F64"]
 prior_document_sha256: "dc52e20b49e497d7c36e265f5f2c45530b9293808c11f15b16c1981477fc423d"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R196 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "c57f062c1311c7e93b7e7bd01aa29e59d68af8a589716214f464bb583e79d2ad"
-paired_requirement_tests: [{"requirement":"REQ-7590E1C637533C73814B-R148-01","test":"TEST-7590E1C637533C73814B-R148-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R148-02","test":"TEST-7590E1C637533C73814B-R148-02","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R158-01","test":"TEST-7590E1C637533C73814B-R158-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R159-01","test":"TEST-7590E1C637533C73814B-R159-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R160-01","test":"TEST-7590E1C637533C73814B-R160-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R161-01","test":"TEST-7590E1C637533C73814B-R161-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R162-01","test":"TEST-7590E1C637533C73814B-R162-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R163-01","test":"TEST-7590E1C637533C73814B-R163-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R196-01","test":"TEST-7590E1C637533C73814B-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-7590E1C637533C73814B-R148-01","test":"TEST-7590E1C637533C73814B-R148-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R148-02","test":"TEST-7590E1C637533C73814B-R148-02","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R158-01","test":"TEST-7590E1C637533C73814B-R158-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R159-01","test":"TEST-7590E1C637533C73814B-R159-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R160-01","test":"TEST-7590E1C637533C73814B-R160-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R161-01","test":"TEST-7590E1C637533C73814B-R161-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R162-01","test":"TEST-7590E1C637533C73814B-R162-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R163-01","test":"TEST-7590E1C637533C73814B-R163-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R196-01","test":"TEST-7590E1C637533C73814B-R196-01","status":"NotRun"},{"requirement":"REQ-7590E1C637533C73814B-R235-01","test":"TEST-7590E1C637533C73814B-R235-01","status":"NotRun"}]
 r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 ---
 
@@ -318,3 +318,10 @@ Controlling design references: [encoding.md](../../../docs/implementation/crates
 **Remaining gate:** Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## R235 actual selected local owner integration
+
+Selected metadata helper performs checked size conversion/addition, charged strict UTF-8 text validation and raw UTF8 strict ordered uniqueness with every inspected comparison charged. Caller-supplied typed writer descriptors and original bounded bytes are separately metered; incomplete work produces ResourceExhausted rather than a guessed semantic result. No Protocol state or general type validation.
+
+REQ-7590E1C637533C73814B-R235-01 / TEST-7590E1C637533C73814B-R235-01 — runtime observation remains separate from this contract.

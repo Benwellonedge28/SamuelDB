@@ -1,0 +1,26 @@
+[package]
+name = "samueldb-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+default = []
+server-life0-reference = []
+server-local1-reference = ["dep:samueldb-core", "samueldb-core/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
+
+[dependencies]
+samueldb-core = { path = "../samueldb-core", default-features = false, optional = true }
+samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }
+
+[lints]
+workspace = true

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-7FC8F2701208F3EE23A2"
 title: "Build contract: examples/transactions/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 195
+revision: 4
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "examples/transactions/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "Cargo.toml.contract.md"
 parent_basis: "workspace activation"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-7FC8F2701208F3EE23A2-074848E0F6","REQ-7FC8F2701208F3EE23A2-DEB313FDFD","REQ-7FC8F2701208F3EE23A2-5D5D127903","REQ-7FC8F2701208F3EE23A2-115803FCBB","REQ-7FC8F2701208F3EE23A2-BF4BC8F06B","REQ-7FC8F2701208F3EE23A2-8105E7E390","REQ-7FC8F2701208F3EE23A2-6B83857F5C","REQ-7FC8F2701208F3EE23A2-R150-01","REQ-7FC8F2701208F3EE23A2-R150-02","REQ-7FC8F2701208F3EE23A2-R195-01"]
-test_ids: ["TEST-7FC8F2701208F3EE23A2-DFAA566E25","TEST-7FC8F2701208F3EE23A2-R150-01","TEST-7FC8F2701208F3EE23A2-R150-02","TEST-7FC8F2701208F3EE23A2-R195-01"]
+requirement_ids: ["REQ-7FC8F2701208F3EE23A2-074848E0F6","REQ-7FC8F2701208F3EE23A2-DEB313FDFD","REQ-7FC8F2701208F3EE23A2-5D5D127903","REQ-7FC8F2701208F3EE23A2-115803FCBB","REQ-7FC8F2701208F3EE23A2-BF4BC8F06B","REQ-7FC8F2701208F3EE23A2-8105E7E390","REQ-7FC8F2701208F3EE23A2-6B83857F5C","REQ-7FC8F2701208F3EE23A2-R150-01","REQ-7FC8F2701208F3EE23A2-R150-02","REQ-7FC8F2701208F3EE23A2-R195-01","REQ-7FC8F2701208F3EE23A2-R237-01"]
+test_ids: ["TEST-7FC8F2701208F3EE23A2-DFAA566E25","TEST-7FC8F2701208F3EE23A2-R150-01","TEST-7FC8F2701208F3EE23A2-R150-02","TEST-7FC8F2701208F3EE23A2-R195-01","TEST-7FC8F2701208F3EE23A2-R237-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "a27d7f229a1523571dda4b36746876ec0c793bbcc453bdb912de6d28fe5de489"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R195 approved prior scope and/or candidate design closure; act
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "cdeda49fac87ac7a9178a20ffb4a97ee51f975f3e70cbc0742a3e27efbc35c82"
-paired_requirement_tests: [{"requirement":"REQ-7FC8F2701208F3EE23A2-R150-01","test":"TEST-7FC8F2701208F3EE23A2-R150-01","status":"NotRun"},{"requirement":"REQ-7FC8F2701208F3EE23A2-R150-02","test":"TEST-7FC8F2701208F3EE23A2-R150-02","status":"NotRun"},{"requirement":"REQ-7FC8F2701208F3EE23A2-R195-01","test":"TEST-7FC8F2701208F3EE23A2-R195-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-7FC8F2701208F3EE23A2-R150-01","test":"TEST-7FC8F2701208F3EE23A2-R150-01","status":"NotRun"},{"requirement":"REQ-7FC8F2701208F3EE23A2-R150-02","test":"TEST-7FC8F2701208F3EE23A2-R150-02","status":"NotRun"},{"requirement":"REQ-7FC8F2701208F3EE23A2-R195-01","test":"TEST-7FC8F2701208F3EE23A2-R195-01","status":"NotRun"},{"requirement":"REQ-7FC8F2701208F3EE23A2-R237-01","test":"TEST-7FC8F2701208F3EE23A2-R237-01","status":"NotRun"}]
 r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"Nested transactions, savepoints, durable/outcome receipts and distributed effects remain unapproved"}
 ---
 
@@ -175,3 +175,12 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **Remaining gate:** Nested transactions, savepoints, durable/outcome receipts and distributed effects remain unapproved.
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 237 — Approved minimal local fixture host graph and selected implementation
+
+Owner-approved Rev237 minimal fixture correction adds optional normal Platform/g1-v and StorageApi/g1-v direct first-party edges to existing G1-V host graph; already transitively inherited and needed for actual host qualification. Default-off explicit transactions binary, no external/dev/build dependency or new provider.
+
+**REQ-7FC8F2701208F3EE23A2-R237-01.** Preserve exact owner-approved local fixture scope, first-party host-only dependency correction, and fail-closed runtime boundary.
+
+**TEST-7FC8F2701208F3EE23A2-R237-01 (NotRun contract register; verifies REQ-7FC8F2701208F3EE23A2-R237-01).** Independently reproduce the exact native selected fixture and graph checks; local evidence is recorded separately. No production or hosted activation follows.

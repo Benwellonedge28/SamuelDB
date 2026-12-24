@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C130B088A16523C5D222"
 title: "Rust contract: crates/samueldb-model/src/temporal_relationship.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 8
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/temporal_relationship.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C130B088A16523C5D222-9E73E878F3","REQ-C130B088A16523C5D222-53D0C7ED15","REQ-C130B088A16523C5D222-R153-01","REQ-C130B088A16523C5D222-R153-02","REQ-C130B088A16523C5D222-R165-01","REQ-C130B088A16523C5D222-R193-01","REQ-C130B088A16523C5D222-R195-01","REQ-C130B088A16523C5D222-R196-01"]
-test_ids: ["TEST-C130B088A16523C5D222-2B1D6194EB","TEST-C130B088A16523C5D222-DCB9B47944","TEST-C130B088A16523C5D222-374CE85C3B","TEST-C130B088A16523C5D222-R153-01","TEST-C130B088A16523C5D222-R153-02","TEST-C130B088A16523C5D222-R165-01","TEST-C130B088A16523C5D222-R193-01","TEST-C130B088A16523C5D222-R195-01","TEST-C130B088A16523C5D222-R196-01"]
+requirement_ids: ["REQ-C130B088A16523C5D222-9E73E878F3","REQ-C130B088A16523C5D222-53D0C7ED15","REQ-C130B088A16523C5D222-R153-01","REQ-C130B088A16523C5D222-R153-02","REQ-C130B088A16523C5D222-R165-01","REQ-C130B088A16523C5D222-R193-01","REQ-C130B088A16523C5D222-R195-01","REQ-C130B088A16523C5D222-R196-01","REQ-C130B088A16523C5D222-R235-01"]
+test_ids: ["TEST-C130B088A16523C5D222-2B1D6194EB","TEST-C130B088A16523C5D222-DCB9B47944","TEST-C130B088A16523C5D222-374CE85C3B","TEST-C130B088A16523C5D222-R153-01","TEST-C130B088A16523C5D222-R153-02","TEST-C130B088A16523C5D222-R165-01","TEST-C130B088A16523C5D222-R193-01","TEST-C130B088A16523C5D222-R195-01","TEST-C130B088A16523C5D222-R196-01","TEST-C130B088A16523C5D222-R235-01"]
 referenced_requirement_ids: ["F73","P036","P099"]
 prior_document_sha256: "b91d88064dea2d9134fded162218db34623ae3a90d07e1e1e53baae4da549178"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "94f974e3ff56e33c8cdf23fafda304571ca4cf9075295348fe9ef5a3c6795c5c"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-C130B088A16523C5D222-9E73E878F3","REQ-C130B088A16523C5D222-53D0C7ED15"],"dependency":["TEST-C130B088A16523C5D222-374CE85C3B"],"verification":["TEST-C130B088A16523C5D222-374CE85C3B"]}}
-paired_requirement_tests: [{"requirement":"REQ-C130B088A16523C5D222-R153-01","test":"TEST-C130B088A16523C5D222-R153-01","status":"NotRun"},{"requirement":"REQ-C130B088A16523C5D222-R153-02","test":"TEST-C130B088A16523C5D222-R153-02","status":"NotRun"},{"requirement":"REQ-C130B088A16523C5D222-R165-01","test":"TEST-C130B088A16523C5D222-R165-01","status":"NotRun"},{"requirement":"REQ-C130B088A16523C5D222-R193-01","test":"TEST-C130B088A16523C5D222-R193-01","status":"NotRun"},{"requirement":"REQ-C130B088A16523C5D222-R195-01","test":"TEST-C130B088A16523C5D222-R195-01","status":"NotRun"},{"requirement":"REQ-C130B088A16523C5D222-R196-01","test":"TEST-C130B088A16523C5D222-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C130B088A16523C5D222-R153-01","test":"TEST-C130B088A16523C5D222-R153-01","status":"NotRun"},{"requirement":"REQ-C130B088A16523C5D222-R153-02","test":"TEST-C130B088A16523C5D222-R153-02","status":"NotRun"},{"requirement":"REQ-C130B088A16523C5D222-R165-01","test":"TEST-C130B088A16523C5D222-R165-01","status":"NotRun"},{"requirement":"REQ-C130B088A16523C5D222-R193-01","test":"TEST-C130B088A16523C5D222-R193-01","status":"NotRun"},{"requirement":"REQ-C130B088A16523C5D222-R195-01","test":"TEST-C130B088A16523C5D222-R195-01","status":"NotRun"},{"requirement":"REQ-C130B088A16523C5D222-R196-01","test":"TEST-C130B088A16523C5D222-R196-01","status":"NotRun"},{"requirement":"REQ-C130B088A16523C5D222-R235-01","test":"TEST-C130B088A16523C5D222-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Versioned interval and historical transaction evidence qualification"}
 r195_review: {"disposition":"Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification","remaining_gate":"Explicit approval of exact MODEL-TEMP1-overlap-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
 approved_design_scopes: ["MODEL-TEMP1-overlap-pure: D4 scoped; runtime NotRun"]
@@ -307,3 +307,9 @@ Controlling design references: [model.md](../../../docs/implementation/crates/mo
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R235 integrated isolated Model fixture candidate
+
+**REQ-C130B088A16523C5D222-R235-01.** Validate all intervals and recorded cut/axis before exact comparison; max starts/min ends, strict overlap only. Maintain original exact Model normal edges and no live provider authority, durable claim or source mutation. Original contract and prior scope remain controlling.
+
+**TEST-C130B088A16523C5D222-R235-01 (NotRun in documentary register; separate local evidence).** Actual [4,6), touching disjoint, missing/changed cut refusal. External owner supplies exact typed inputs and original Resource custody without Model dev/build edge. Unavailable source roles and private unit children remain separately held.

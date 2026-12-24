@@ -280,3 +280,10 @@ Controlling design references: [distributed.md](../../../docs/implementation/cra
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered isolated synthetic reference source
+
+**REQ-83B73FB2DDD42BEB200C-R235-01.** Exact original operation and current synthetic coordinator authority marker; Commit requires exact complete prepare and independent authorization/validation; conflicting terminal event fault, exact replay Existing. No live consensus, durable transaction, routing, network or production capability follows.
+
+**TEST-83B73FB2DDD42BEB200C-R235-01 (NotRun in design; verifies REQ-83B73FB2DDD42BEB200C-R235-01).** Exact selected graph and bounded independent local fixture outcomes and refusal controls; actual execution evidence retained separately.

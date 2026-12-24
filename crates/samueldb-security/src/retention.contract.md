@@ -3,10 +3,10 @@ document_id: "SDB-DOC-C177E5CEA9666177425F"
 title: "Rust contract: crates/samueldb-security/src/retention.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 234
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-security/src/retention.rs"
 contract_level: 4
 design_path: "crates/samueldb-security/src/retention.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/security.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C177E5CEA9666177425F-813FFB0E44","REQ-C177E5CEA9666177425F-6D2BA34116","REQ-C177E5CEA9666177425F-R153-01","REQ-C177E5CEA9666177425F-R153-02","REQ-C177E5CEA9666177425F-R193-01","REQ-C177E5CEA9666177425F-R196-01","REQ-C177E5CEA9666177425F-R197-01"]
-test_ids: ["TEST-C177E5CEA9666177425F-A2E94225D0","TEST-C177E5CEA9666177425F-275DA258E8","TEST-C177E5CEA9666177425F-73436B18C9","TEST-C177E5CEA9666177425F-R153-01","TEST-C177E5CEA9666177425F-R153-02","TEST-C177E5CEA9666177425F-R193-01","TEST-C177E5CEA9666177425F-R196-01","TEST-C177E5CEA9666177425F-R197-01"]
+requirement_ids: ["REQ-C177E5CEA9666177425F-813FFB0E44","REQ-C177E5CEA9666177425F-6D2BA34116","REQ-C177E5CEA9666177425F-R153-01","REQ-C177E5CEA9666177425F-R153-02","REQ-C177E5CEA9666177425F-R193-01","REQ-C177E5CEA9666177425F-R196-01","REQ-C177E5CEA9666177425F-R197-01","REQ-C177E5CEA9666177425F-R234-01"]
+test_ids: ["TEST-C177E5CEA9666177425F-A2E94225D0","TEST-C177E5CEA9666177425F-275DA258E8","TEST-C177E5CEA9666177425F-73436B18C9","TEST-C177E5CEA9666177425F-R153-01","TEST-C177E5CEA9666177425F-R153-02","TEST-C177E5CEA9666177425F-R193-01","TEST-C177E5CEA9666177425F-R196-01","TEST-C177E5CEA9666177425F-R197-01","TEST-C177E5CEA9666177425F-R234-01"]
 referenced_requirement_ids: ["F21","F22","F23","F70"]
 prior_document_sha256: "f95ef99ecd89ec4ed0fa7bdb8d6188b3a517014e7de13346d9f81cab37029774"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "1670e2a61607abb1f661e131e812779854b3a40daa864727bd60b8a70bd1d5dd"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-C177E5CEA9666177425F-813FFB0E44","REQ-C177E5CEA9666177425F-6D2BA34116"],"dependency":["TEST-C177E5CEA9666177425F-73436B18C9"],"verification":["TEST-C177E5CEA9666177425F-73436B18C9"]}}
-paired_requirement_tests: [{"requirement":"REQ-C177E5CEA9666177425F-R153-01","test":"TEST-C177E5CEA9666177425F-R153-01","status":"NotRun"},{"requirement":"REQ-C177E5CEA9666177425F-R153-02","test":"TEST-C177E5CEA9666177425F-R153-02","status":"NotRun"},{"requirement":"REQ-C177E5CEA9666177425F-R193-01","test":"TEST-C177E5CEA9666177425F-R193-01","status":"NotRun"},{"requirement":"REQ-C177E5CEA9666177425F-R196-01","test":"TEST-C177E5CEA9666177425F-R196-01","status":"NotRun"},{"requirement":"REQ-C177E5CEA9666177425F-R197-01","test":"TEST-C177E5CEA9666177425F-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C177E5CEA9666177425F-R153-01","test":"TEST-C177E5CEA9666177425F-R153-01","status":"NotRun"},{"requirement":"REQ-C177E5CEA9666177425F-R153-02","test":"TEST-C177E5CEA9666177425F-R153-02","status":"NotRun"},{"requirement":"REQ-C177E5CEA9666177425F-R193-01","test":"TEST-C177E5CEA9666177425F-R193-01","status":"NotRun"},{"requirement":"REQ-C177E5CEA9666177425F-R196-01","test":"TEST-C177E5CEA9666177425F-R196-01","status":"NotRun"},{"requirement":"REQ-C177E5CEA9666177425F-R197-01","test":"TEST-C177E5CEA9666177425F-R197-01","status":"NotRun"},{"requirement":"REQ-C177E5CEA9666177425F-R234-01","test":"TEST-C177E5CEA9666177425F-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact hold-provider/copy proof and security-to-disposal ticket representation."}
 r196_review: {"disposition":"SEC1-LOCAL-CUSTODY scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
 approved_design_scopes: ["SEC1-LOCAL-CUSTODY: D4 scoped; runtime NotRun"]
@@ -280,3 +280,11 @@ Controlling design references: [security.md](../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 234 — Distinct inspect and disposal observations
+
+**REQ-C177E5CEA9666177425F-R234-01.** Require separately action-tagged exact current fact; Inspect cannot authorize disposal. Positive hold/reference/pin blocked, unknown or incomplete unresolved; known closure yields non-destructive observed classification or immutable exact-basis disposal proposal. No erase/destruction.
+
+**TEST-C177E5CEA9666177425F-R234-01 (NotRun; verifies REQ-C177E5CEA9666177425F-R234-01).** Inspect known closure observation; reuse inspect authorization for dispose denied; missing hold unresolved, exact dispose candidate not deletion.
+
+Source candidate and selected local test evidence are distinct from production qualification. Prior body is preserved; no root Cargo/lock or existing Security selector activation in this overlay.

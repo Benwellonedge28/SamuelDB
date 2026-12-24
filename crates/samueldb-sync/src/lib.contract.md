@@ -317,3 +317,15 @@ Controlling design references: [sync.md](../../../docs/implementation/crates/syn
 **Remaining gate:** Owner approval of the independent OFF1-EXPIRY0 scalar reference and exact existing fault test target. Actual signed grant verification, persistent anti-rollback/spend and reconnect authority remain held, no real offline admission..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered isolated synthetic reference
+
+**REQ-9349C98D6381B9AB662E-R235-01.** Default-off exact OFF1-SETTLE0 facade and registered private tests, no actual sync destination. No actual transport, storage mutation, durable receipt or deployment authority.
+
+**TEST-9349C98D6381B9AB662E-R235-01 (NotRun in design; verifies REQ-9349C98D6381B9AB662E-R235-01).** Exact selected graph and independent local positive and negative fixture controls; actual local runtime evidence separately recorded.
+
+
+## Revision 237 — Selected local implementation evidence
+
+Select offline.rs for independent fixed-size OFF1-EXPIRY0 only; preserve original settle scope and reject union. Actual native selected tests/strict Clippy and prior settlement regression pass. No real signed grant or antirollback operation.

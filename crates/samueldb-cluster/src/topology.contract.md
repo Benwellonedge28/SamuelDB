@@ -288,3 +288,10 @@ Controlling design references: [cluster.md](../../../docs/implementation/crates/
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev234 — isolated registered Cluster reference
+
+**REQ-A5493B16DBE9264DAFD0-R234-01.** Complete exact group and epoch ordered unique NodeKey topology comparison; incomplete or different generation is NotComparable. Checked Resource work and stop before observations, no allocation or actual authority.
+
+**TEST-A5493B16DBE9264DAFD0-R234-01 (NotRun in design; verifies REQ-A5493B16DBE9264DAFD0-R234-01).** Selected isolated fixture positive and negative work/identity controls; actual local execution evidence separately recorded. No hosted/runtime/consensus qualification.

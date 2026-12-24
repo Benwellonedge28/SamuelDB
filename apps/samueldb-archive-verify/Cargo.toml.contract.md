@@ -371,3 +371,8 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 — Independent local U1-F implementation evidence
+
+Actual default-off application manifest establishes one explicitly selected u1-f fixture profile. Exact direct edges Resource/g1-v, Error/g1-v and compute-sha256 =0.0.4 defaults off; Resource→Error. No ArchiveFormat, Encoding, dev/build or external I/O edge. Ordinary target is refusal-only; private selected unit compiles reader and registered parity child. Separate normal and selected test build/Clippy executed locally, hosted CI and actual full host qualification not claimed.

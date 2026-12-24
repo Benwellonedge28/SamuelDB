@@ -1,0 +1,22 @@
+[package]
+name = "samueldb-observability"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+default = []
+obs0-scalar = []
+rec-slo-f1 = []
+
+[lints]
+workspace = true

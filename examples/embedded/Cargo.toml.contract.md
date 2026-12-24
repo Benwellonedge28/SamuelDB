@@ -3,10 +3,10 @@ document_id: "SDB-DOC-CF305B28221F4C82F4EE"
 title: "Build contract: examples/embedded/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 20
-package_revision: 197
+revision: 32
+package_revision: 238
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "examples/embedded/Cargo.toml"
 contract_level: 4
 design_path: "examples/embedded/Cargo.toml.contract.md"
@@ -15,19 +15,22 @@ parent_contract: "Cargo.toml.contract.md"
 parent_basis: "workspace activation"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-CF305B28221F4C82F4EE-074848E0F6","REQ-CF305B28221F4C82F4EE-DEB313FDFD","REQ-CF305B28221F4C82F4EE-5D5D127903","REQ-CF305B28221F4C82F4EE-115803FCBB","REQ-CF305B28221F4C82F4EE-BF4BC8F06B","REQ-CF305B28221F4C82F4EE-8105E7E390","REQ-CF305B28221F4C82F4EE-6B83857F5C","REQ-CF305B28221F4C82F4EE-R149-01","REQ-CF305B28221F4C82F4EE-R149-02","REQ-CF305B28221F4C82F4EE-R155-01","REQ-CF305B28221F4C82F4EE-R156-01","REQ-CF305B28221F4C82F4EE-R156-02","REQ-CF305B28221F4C82F4EE-R157-01","REQ-CF305B28221F4C82F4EE-R159-01","REQ-CF305B28221F4C82F4EE-R160-01","REQ-CF305B28221F4C82F4EE-R164-01","REQ-CF305B28221F4C82F4EE-R165-01","REQ-CF305B28221F4C82F4EE-R166-01","REQ-CF305B28221F4C82F4EE-R168-01","REQ-CF305B28221F4C82F4EE-R169-01","REQ-CF305B28221F4C82F4EE-R170-01","REQ-CF305B28221F4C82F4EE-R171-01","REQ-CF305B28221F4C82F4EE-R172-01","REQ-CF305B28221F4C82F4EE-R189-01","REQ-CF305B28221F4C82F4EE-R194-01","REQ-CF305B28221F4C82F4EE-R195-01","REQ-CF305B28221F4C82F4EE-R197-01","REQ-CF305B28221F4C82F4EE-R197-02"]
-test_ids: ["TEST-CF305B28221F4C82F4EE-DFAA566E25","TEST-CF305B28221F4C82F4EE-R149-01","TEST-CF305B28221F4C82F4EE-R149-02","TEST-CF305B28221F4C82F4EE-R155-01","TEST-CF305B28221F4C82F4EE-R156-01","TEST-CF305B28221F4C82F4EE-R156-02","TEST-CF305B28221F4C82F4EE-R157-01","TEST-CF305B28221F4C82F4EE-R159-01","TEST-CF305B28221F4C82F4EE-R160-01","TEST-CF305B28221F4C82F4EE-R164-01","TEST-CF305B28221F4C82F4EE-R165-01","TEST-CF305B28221F4C82F4EE-R166-01","TEST-CF305B28221F4C82F4EE-R168-01","TEST-CF305B28221F4C82F4EE-R169-01","TEST-CF305B28221F4C82F4EE-R170-01","TEST-CF305B28221F4C82F4EE-R171-01","TEST-CF305B28221F4C82F4EE-R172-01","TEST-CF305B28221F4C82F4EE-R189-01","TEST-CF305B28221F4C82F4EE-R194-01","TEST-CF305B28221F4C82F4EE-R195-01","TEST-CF305B28221F4C82F4EE-R197-01","TEST-CF305B28221F4C82F4EE-R197-02"]
+requirement_ids: ["REQ-CF305B28221F4C82F4EE-074848E0F6","REQ-CF305B28221F4C82F4EE-DEB313FDFD","REQ-CF305B28221F4C82F4EE-5D5D127903","REQ-CF305B28221F4C82F4EE-115803FCBB","REQ-CF305B28221F4C82F4EE-BF4BC8F06B","REQ-CF305B28221F4C82F4EE-8105E7E390","REQ-CF305B28221F4C82F4EE-6B83857F5C","REQ-CF305B28221F4C82F4EE-R149-01","REQ-CF305B28221F4C82F4EE-R149-02","REQ-CF305B28221F4C82F4EE-R155-01","REQ-CF305B28221F4C82F4EE-R156-01","REQ-CF305B28221F4C82F4EE-R156-02","REQ-CF305B28221F4C82F4EE-R157-01","REQ-CF305B28221F4C82F4EE-R159-01","REQ-CF305B28221F4C82F4EE-R160-01","REQ-CF305B28221F4C82F4EE-R164-01","REQ-CF305B28221F4C82F4EE-R165-01","REQ-CF305B28221F4C82F4EE-R166-01","REQ-CF305B28221F4C82F4EE-R168-01","REQ-CF305B28221F4C82F4EE-R169-01","REQ-CF305B28221F4C82F4EE-R170-01","REQ-CF305B28221F4C82F4EE-R171-01","REQ-CF305B28221F4C82F4EE-R172-01","REQ-CF305B28221F4C82F4EE-R189-01","REQ-CF305B28221F4C82F4EE-R194-01","REQ-CF305B28221F4C82F4EE-R195-01","REQ-CF305B28221F4C82F4EE-R197-01","REQ-CF305B28221F4C82F4EE-R197-02","REQ-CF305B28221F4C82F4EE-R213-01","REQ-CF305B28221F4C82F4EE-R216-01","REQ-CF305B28221F4C82F4EE-R218-01","REQ-CF305B28221F4C82F4EE-R219-01","REQ-CF305B28221F4C82F4EE-R219-AGG-01","REQ-CF305B28221F4C82F4EE-R220-GROUP-01","REQ-CF305B28221F4C82F4EE-R220-ORDER-01","REQ-CF305B28221F4C82F4EE-R221-01","REQ-CF305B28221F4C82F4EE-R221-K1-01","REQ-CF305B28221F4C82F4EE-R236-01","REQ-CF305B28221F4C82F4EE-R237-01","REQ-CF305B28221F4C82F4EE-R238-01"]
+test_ids: ["TEST-CF305B28221F4C82F4EE-DFAA566E25","TEST-CF305B28221F4C82F4EE-R149-01","TEST-CF305B28221F4C82F4EE-R149-02","TEST-CF305B28221F4C82F4EE-R155-01","TEST-CF305B28221F4C82F4EE-R156-01","TEST-CF305B28221F4C82F4EE-R156-02","TEST-CF305B28221F4C82F4EE-R157-01","TEST-CF305B28221F4C82F4EE-R159-01","TEST-CF305B28221F4C82F4EE-R160-01","TEST-CF305B28221F4C82F4EE-R164-01","TEST-CF305B28221F4C82F4EE-R165-01","TEST-CF305B28221F4C82F4EE-R166-01","TEST-CF305B28221F4C82F4EE-R168-01","TEST-CF305B28221F4C82F4EE-R169-01","TEST-CF305B28221F4C82F4EE-R170-01","TEST-CF305B28221F4C82F4EE-R171-01","TEST-CF305B28221F4C82F4EE-R172-01","TEST-CF305B28221F4C82F4EE-R189-01","TEST-CF305B28221F4C82F4EE-R194-01","TEST-CF305B28221F4C82F4EE-R195-01","TEST-CF305B28221F4C82F4EE-R197-01","TEST-CF305B28221F4C82F4EE-R197-02","TEST-CF305B28221F4C82F4EE-R213-01","TEST-CF305B28221F4C82F4EE-R216-01","TEST-CF305B28221F4C82F4EE-R218-01","TEST-CF305B28221F4C82F4EE-R219-01","TEST-CF305B28221F4C82F4EE-R219-AGG-01","TEST-CF305B28221F4C82F4EE-R220-GROUP-01","TEST-CF305B28221F4C82F4EE-R220-ORDER-01","TEST-CF305B28221F4C82F4EE-R221-01","TEST-CF305B28221F4C82F4EE-R221-K1-01","TEST-CF305B28221F4C82F4EE-R236-01","TEST-CF305B28221F4C82F4EE-R237-01","TEST-CF305B28221F4C82F4EE-R238-01"]
 referenced_requirement_ids: []
-prior_document_sha256: "06173defc36541f754c6777cbe94ecaff280bdb447701adeda5b516a10682dc2"
+prior_document_sha256: "5e32d1d4605b490be824d0152828d95f05bf1e7b3b5d1b149a0907596115161f"
 source_revision: "Rev145"
 coverage_status: "R197 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "b0e93c3585479a2c2da589deb2fe7b151cba3955e4e4832077c1fa3e42772973"
-paired_requirement_tests: [{"requirement":"REQ-CF305B28221F4C82F4EE-R149-01","test":"TEST-CF305B28221F4C82F4EE-R149-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R149-02","test":"TEST-CF305B28221F4C82F4EE-R149-02","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R155-01","test":"TEST-CF305B28221F4C82F4EE-R155-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R156-01","test":"TEST-CF305B28221F4C82F4EE-R156-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R156-02","test":"TEST-CF305B28221F4C82F4EE-R156-02","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R157-01","test":"TEST-CF305B28221F4C82F4EE-R157-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R159-01","test":"TEST-CF305B28221F4C82F4EE-R159-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R160-01","test":"TEST-CF305B28221F4C82F4EE-R160-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R164-01","test":"TEST-CF305B28221F4C82F4EE-R164-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R165-01","test":"TEST-CF305B28221F4C82F4EE-R165-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R166-01","test":"TEST-CF305B28221F4C82F4EE-R166-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R168-01","test":"TEST-CF305B28221F4C82F4EE-R168-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R169-01","test":"TEST-CF305B28221F4C82F4EE-R169-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R170-01","test":"TEST-CF305B28221F4C82F4EE-R170-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R171-01","test":"TEST-CF305B28221F4C82F4EE-R171-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R172-01","test":"TEST-CF305B28221F4C82F4EE-R172-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R189-01","test":"TEST-CF305B28221F4C82F4EE-R189-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R194-01","test":"TEST-CF305B28221F4C82F4EE-R194-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R195-01","test":"TEST-CF305B28221F4C82F4EE-R195-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R197-01","test":"TEST-CF305B28221F4C82F4EE-R197-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R197-02","test":"TEST-CF305B28221F4C82F4EE-R197-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-CF305B28221F4C82F4EE-R149-01","test":"TEST-CF305B28221F4C82F4EE-R149-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R149-02","test":"TEST-CF305B28221F4C82F4EE-R149-02","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R155-01","test":"TEST-CF305B28221F4C82F4EE-R155-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R156-01","test":"TEST-CF305B28221F4C82F4EE-R156-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R156-02","test":"TEST-CF305B28221F4C82F4EE-R156-02","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R157-01","test":"TEST-CF305B28221F4C82F4EE-R157-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R159-01","test":"TEST-CF305B28221F4C82F4EE-R159-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R160-01","test":"TEST-CF305B28221F4C82F4EE-R160-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R164-01","test":"TEST-CF305B28221F4C82F4EE-R164-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R165-01","test":"TEST-CF305B28221F4C82F4EE-R165-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R166-01","test":"TEST-CF305B28221F4C82F4EE-R166-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R168-01","test":"TEST-CF305B28221F4C82F4EE-R168-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R169-01","test":"TEST-CF305B28221F4C82F4EE-R169-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R170-01","test":"TEST-CF305B28221F4C82F4EE-R170-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R171-01","test":"TEST-CF305B28221F4C82F4EE-R171-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R172-01","test":"TEST-CF305B28221F4C82F4EE-R172-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R189-01","test":"TEST-CF305B28221F4C82F4EE-R189-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R194-01","test":"TEST-CF305B28221F4C82F4EE-R194-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R195-01","test":"TEST-CF305B28221F4C82F4EE-R195-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R197-01","test":"TEST-CF305B28221F4C82F4EE-R197-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R197-02","test":"TEST-CF305B28221F4C82F4EE-R197-02","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R213-01","test":"TEST-CF305B28221F4C82F4EE-R213-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R216-01","test":"TEST-CF305B28221F4C82F4EE-R216-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R218-01","test":"TEST-CF305B28221F4C82F4EE-R218-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R219-01","test":"TEST-CF305B28221F4C82F4EE-R219-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R219-AGG-01","test":"TEST-CF305B28221F4C82F4EE-R219-AGG-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R220-GROUP-01","test":"TEST-CF305B28221F4C82F4EE-R220-GROUP-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R220-ORDER-01","test":"TEST-CF305B28221F4C82F4EE-R220-ORDER-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R221-01","test":"TEST-CF305B28221F4C82F4EE-R221-01","status":"Pass"},{"requirement":"REQ-CF305B28221F4C82F4EE-R221-K1-01","test":"TEST-CF305B28221F4C82F4EE-R221-K1-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R236-01","test":"TEST-CF305B28221F4C82F4EE-R236-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R237-01","test":"TEST-CF305B28221F4C82F4EE-R237-01","status":"NotRun"},{"requirement":"REQ-CF305B28221F4C82F4EE-R238-01","test":"TEST-CF305B28221F4C82F4EE-R238-01","status":"NotRun"}]
 r194_review: {"disposition":"SDL-K1 local scoped design candidate; existing G1-V paths remain unchanged","remaining_gate":"Owner approval of complete separate SDL-K1-local design scope; actual implementation, resolved build graph and runtime remain NotRun."}
 r195_review: {"disposition":"Proposed design declaration only, existing owner scopes retained; exact new verification target authorization required","remaining_gate":"Owner review and approval of target matrix, implementation/actual selected unit evidence NotRun."}
 r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of the explicit external SQL0-Q0 read compatibility branch using already approved exact SQL0 owner path; P055 GraphQL, P056 SPARQL and P057 Cypher remaining actual frontends/graph providers and neutral lowering not selected or qualified."}
+r213_owner_approved_scope: "G1-V embedded host only; Platform and Storage API direct normal edges; runtime evidence separately recorded"
+r213_prior_document_sha256: "b3d54ae387bd6e1ff782a3c370fed902c2c455689d2d943ef851ce89b8cc042b"
+r221_integrated_host_review: {"join_document":"14b7c99bbb9f7e47182cea1c8e02503431810f4db58a770fffdae414b650e4ab","k1_document":"0f9a55d1414411d1e375cd7932d8fa1c65a6c92c9edd7ec14db80cbf732789f9","scope":"Prior body and both selected owner clauses preserved; reciprocal mixed host selection refused; local fixture evidence distinct from CI/production."}
 ---
 
 # Ownership
@@ -447,3 +450,139 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **Remaining gate:** Owner approval of the explicit external SQL0-Q0 read compatibility branch using already approved exact SQL0 owner path; P055 GraphQL, P056 SPARQL and P057 Cypher remaining actual frontends/graph providers and neutral lowering not selected or qualified..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 213 — Owner-approved embedded host edge clarification
+
+Owner-approved direct normal host-only addition to the R156 graph (no other edge expansion): `samueldb-platform` and `samueldb-storage-api`, both local optional path dependencies with defaults disabled and enabled only by `g1-v` plus the corresponding owner feature. Actual host must use Platform's qualified `VolatileMemoryProvider` and Storage API's `BoundG1vEncoder` directly as the typed Transaction adapter bootstrap requires; no undocumented re-export or direct storage mutation. The full normal list is core, registry, resource, error, transaction, storage-memory, types, numeric, model, schema, security, platform, storage-api. Keep dev-only Testkit and Encoding and zero build edges; no additional graph, Q0, SDL, SQL, durable, protected or network activation.
+
+Select the sole named binary `embedded` at `src/main.rs` only with required feature `g1-v`. Explicit test names and paths remain exactly numeric_roundtrip, database_lifecycle, isolation, transaction_atomicity, resource_isolation under `../../tests/integration/<name>.rs`, each required `g1-v`. Disable automatic binaries/examples/tests/benches and build script; no default feature or host default-member status. Source and candidate manifest are included in this local implementation scope; record actual run/lock evidence separately from this D0 documentary contract. The explicit LV5 and N10 blockers and independent hosted CI-1 activation are not lifted by graph approval.
+
+**REQ-CF305B28221F4C82F4EE-R213-01.** MUST enforce the exact reviewed host-only direct-edge/feature/target boundary and preserve all earlier independent designs.
+
+**TEST-CF305B28221F4C82F4EE-R213-01 (separate local evidence; documentary NotRun).** Check actual Cargo locked manifest/resolve and target inventory for 13 normal edges, two dev-only edges, one binary plus five explicitly named tests. Explicit selected `cargo run -p samueldb-example-embedded --bin embedded --no-default-features --features g1-v --offline --locked` must execute the real local typed host. Without `g1-v` the named binary is unavailable before execution. Verify no runtime Testkit or additional optional profile; actual observations are recorded in a separate local register.
+
+
+## Revision 216 — approved static local Q0 owner integration candidate
+
+Host manifest owns only selection of the existing embedded executable and explicitly named verification targets. On the owner-approved static Q0 branch, `q0-reference` enables `g1-v`, forwards existing Core and Transaction `q0-read-extension` selections, and enables the optional Query dependency with `q0-reference`. Baseline and default do not enable that edge. Exactly the planned `security_isolation` and `live_authorization` source paths are admitted as named tests with required feature q0-reference. Preserve the original five G1-V targets and dev-only Testkit/Encoding. No new package, normal edge beyond host→Query, build script, external dependency, parser, durable, network or remote runtime authority.
+
+**REQ-CF305B28221F4C82F4EE-R216-01.** MUST Keep new Q0 host selection separate and preserve exact normal and verification graph.
+
+**TEST-CF305B28221F4C82F4EE-R216-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R216-01).** Check named local graph and tests; runtime status retained separately.
+
+**Independent local execution evidence (Pass, scoped to actual named checks only):** Actual locked offline x86_64-unknown-linux-gnu Rust/Cargo 1.97.1 host graph and tests: normal depth-one cargo tree resolves 13 direct host owners for G1-V; q0-reference resolves exactly those 13 plus Query, no other direct owner. Both planned Q0 test targets compiled and 10 tests passed (5 security, 5 live); G1-V host 11 prior named tests passed. Selected Q0 all-targets Clippy with -D warnings passed. Existing broader mode unions and hosted CI remain NotRun.
+
+
+## Revision 218 — local SQL0-Q0 implementation candidate
+
+Host selection remains default-off. `sql0-q0 = ["q0-reference", "samueldb-query/sql0-q0"]` selects the existing host binary and existing seven integration/fault targets; the isolation target additionally compiles its SQL0 tests. No new dependency, target, package, provider, runtime mode or R197 external-read target is added.
+
+**REQ-CF305B28221F4C82F4EE-R218-01.** MUST preserve the exact R168 local bridge and original independent header scope.
+
+**TEST-CF305B28221F4C82F4EE-R218-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R218-01).** Use locked offline native x86_64 Cargo, inspect selected graph, and run the existing isolation target and embedded binary. Observe the exactly selected SQL0 fixture and unchanged prior G1-V/Q0 modes. No hosted CI or all-features qualification.
+
+**Independent local evidence (Pass, exact named checks only):** locked offline x86_64-unknown-linux-gnu direct normal depth-one tree has 13 edges for ordinary G1-V and identical 14 edges each for Q0 and SQL0-Q0. Existing isolation target returns 2 passed in each earlier mode and 5 passed in SQL0-Q0, including 3 new SQL tests. SQL0-Q0 all-target host Clippy -D warnings passed and existing embedded executable passed. These are local selected graph/source checks, not independent expanded compiler/link or hosted CI admission. R197 external-read remains NotRun.
+
+
+## Revision 219 — Owner-approved SDL0 integration
+
+**REQ-CF305B28221F4C82F4EE-R219-01.** The host opts in using sdl0-q0 only, forwards existing Q0 and Query selector and SDL optional edge. The originally declared sdl_conformance target is selected only in this profile; host never imports neutral directly. Mixed SQL0/SDL0 refuse compilation before opening provider or parser.
+
+**TEST-CF305B28221F4C82F4EE-R219-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R219-01).** Check exact declared/observed graph and dedicated real SDL host conformance runs; compile-negative mixed selector.
+
+Existing broad maturity and historical evidence remain unchanged.
+
+
+## Revision 219 — approved exact typed global aggregate local candidate
+
+Host selector `agg0-global = ["q0-reference", "samueldb-query/agg0-global"]` is default off, maps to the existing optional Query dependency, and preserves the seven existing integration/fault targets and binary. AGG0 uses the approved separate registered aggregate wrapper, not a SQL/SDL or ordinary projection frontend. A mixed SQL0-Q0/AGG0 host cell refuses compilation before any provider can open. No added dependency, package, target or data format.
+
+**REQ-CF305B28221F4C82F4EE-R219-AGG-01.** MUST preserve original independently approved owner boundaries and establish exact local R171 behavior only.
+
+**TEST-CF305B28221F4C82F4EE-R219-AGG-01 (NotRun; verifies REQ-CF305B28221F4C82F4EE-R219-AGG-01).** Actual locked offline aggregate selection, inspect direct edge and target inventory, reject mixed SQL0+AGG0, and run existing embedded and isolation gates. Broader hosted CI and unsupported profile claims remain NotRun.
+
+**Local observed evidence (Pass, exact scoped checks):** native locked offline explicit agg0-global existing isolation target compiled and all 11 tests passed (9 new AGG0 + 2 earlier G1-V). Selected embedded binary executed and selected all-target host Clippy -D warnings passed. Mixed agg0-global,sql0-q0 compilation explicitly refused with the documented host guard. The independent final integrated graph/other profile/hosted CI checks are separate; no new target or dependency.
+
+
+## Revision 220 — Separate native GROUP candidate
+
+**REQ-CF305B28221F4C82F4EE-R220-GROUP-01.** Explicit agg0-grouped selects the prior Q0 plus same existing aggregation source; no global aggregate, language, or other ordered cell union. Existing isolation target qualifies the grouped case, no added graph edge.
+
+**TEST-CF305B28221F4C82F4EE-R220-GROUP-01 (scoped executed evidence; full inherited acceptance remains NotRun; verifies REQ-CF305B28221F4C82F4EE-R220-GROUP-01).** Selected actual integration target and embedded main passed; final combined graph and mixed refusal independently verified in register.
+
+Prior design and broad maturity remain unchanged.
+
+
+## Revision 220 — Separate native ORDER candidate
+
+**REQ-CF305B28221F4C82F4EE-R220-ORDER-01.** Explicit q0-order1 selects prior Q0 plus existing sort role. The already registered composition_profiles test path selects this profile only; no package, dev or normal edge change. All mixed mode selections refuse before host open.
+
+**TEST-CF305B28221F4C82F4EE-R220-ORDER-01 (scoped executed evidence; full inherited acceptance remains NotRun; verifies REQ-CF305B28221F4C82F4EE-R220-ORDER-01).** Actual selected composition_profiles and embedded main passed; final combined exact compile graph independently captured.
+
+Prior design and broad maturity remain unchanged.
+
+
+## Revision 221 — actual local SQL-J1 selected host
+
+**REQ-CF305B28221F4C82F4EE-R221-01.** The existing default-off embedded manifest MUST select sqlj1-local using the reviewed Query and existing Transaction join-read-extension edges only, preserving ordinary G1-V/Q0 and the five independently selected optional profile targets. All mixed optional profile host selections MUST refuse at compile time. The existing isolation target carries actual host qualification; no duplicate test target, new edge, provider, feature selection by raw runtime input or hosted workflow change.
+
+**TEST-CF305B28221F4C82F4EE-R221-01 (Pass; verifies REQ-CF305B28221F4C82F4EE-R221-01; scoped synthetic local runtime only).** The selected embedded target compiled, ran, and passed the local isolation case group and Clippy. Prior source feature checks are separate; protected CI remains NotRun. Historical broader statuses remain unchanged.
+
+## R221-K1 exact selected host
+
+**REQ-CF305B28221F4C82F4EE-R221-K1-01.** The default-off sdl-k1-local selector may activate only existing selected edges, exact K1 Core/Transaction/Query/SDL features. Existing sdl_conformance target has inert shared sdl-conformance-fixture selector, activated by SDL0 or SDL-K1 without enabling either when selected alone. Mixed profile selections reject. No new package, dependency, target or production provider.
+
+**TEST-CF305B28221F4C82F4EE-R221-K1-01 (NotRun for full acceptance).** Selected local execution and existing regressions recorded independently, no broader qualification or hosted CI claimed.
+
+
+### Joint Rev221 host integration
+
+SQL-J1 and SDL-K1 are independently selected synthetic profiles. The existing embedded manifest and main explicitly reject mixing any two optional profiles, including this pair; neither profile activates the other. The existing isolation and SDL conformance targets exercise their respective actual owner paths without adding a new target. Prior fixture semantics and separate hosted or production qualification gates remain intact.
+
+
+## Revision 235 — Local workspace integration
+
+Existing explicit embedded G1-V verification targets now include registered malformed_inputs, path ../../tests/security/malformed_inputs.rs, required feature g1-v. No new dependencies or default scope; existing exact owner decoder and inert Registry/Core negotiation fixture. Other tests and feature graphs preserved. Actual selected evidence in separate register. Production release and hosted CI remain separately held.
+
+The same exact G1-V host manifest also selects schema_versions at ../../tests/compatibility/schema_versions.rs. The registered explicit test verifies actual multi-owner volatile relation layout/refusal; no additional dependency or default feature.
+
+
+## Revision 236 — Selected local implementation
+
+Added three exact previously approved independent G1-V test declarations: kv_cas_and_pinned_range, authorization, tenant_isolation. Existing owner and dev dependency graph unchanged. No default or mixed-feature admission added.
+
+**REQ-CF305B28221F4C82F4EE-R236-01.** Preserve the original approved scoped owner path and fail closed outside its selected contract.
+
+**TEST-CF305B28221F4C82F4EE-R236-01 (NotRun contractual register; verifies REQ-CF305B28221F4C82F4EE-R236-01).** Reproduce the exact selected and negative observations above against actual owners. Local execution evidence is recorded separately; this amendment makes no production/hosted readiness assertion.
+
+
+## Revision 237 — Selected owner-scoped implementation
+
+Two exact prior scoped G1V-Q0 existing-profile named tests: external_read_language_profiles required sql0-q0 and model_interoperability required sqlj1-local. No new dependency or unrelated profile feature, default remains off. Model interoperability source is separately contributed by Model verification owner, no duplicate registration.
+
+**REQ-CF305B28221F4C82F4EE-R237-01.** Preserve the exact approved scope, ownership and fail-closed selector.
+
+**TEST-CF305B28221F4C82F4EE-R237-01 (NotRun contract register; verifies REQ-CF305B28221F4C82F4EE-R237-01).** Reproduce the actual scoped positive and negative observations listed above; record separately collected local evidence without production or hosted readiness claims.
+
+
+## Revision 238 — Proposed private D1C verification fixture (pending grouped approval)
+
+Proposed pending grouped owner approval: exact approved R160 D1C host edges plus required first-party Catalog direct host-only correction (already transitive). D1C fixture marker and d1c-fixture-verify optional Testkit/d1c-recovery-fixture and Encoding/d1c-id1 selected only by explicit named private tests. No new D1C binary, existing embedded requires G1V. Replace Cargo unconditional dev edges with opt-in g1-v-verify adjunct for numeric_roundtrip, resource_isolation and malformed_inputs; ordinary g1-v and eight prior optional runtime graphs remain unchanged, those three test declarations explicitly require adjunct and regression invocation documented. Storage formats and failure test targets use the explicit D1C fixture adjunct and no separate public activation. Crash tests separately selected with d1c-crash-recovery-verify / d1c-process-crash-verify, shared private fixture source never runs twice under one selected cell. No new external dependency or whole-profile activation.
+
+**REQ-CF305B28221F4C82F4EE-R238-01.** Preserve the exact scoped independent fixture and withheld public authority; no approval follows from tested draft.
+
+**TEST-CF305B28221F4C82F4EE-R238-01 (NotRun contractual register; verifies REQ-CF305B28221F4C82F4EE-R238-01).** Reproduce the named selected actual owner/private observations and independent negative cases; separately record local draft tests. No production or hosted readiness follows.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.
+
+
+## Revision 239 — Exact selected process verification forwarding
+
+Existing d1c-process-crash-verify adjunct retains the exact R238 process-only target and private source attachment; forwards the fixture-only Native cut selector on the already declared Native dependency. No new normal, dev, build or member edge, no ordinary embedded executable eligibility. d1c-crash-recovery-verify remains separate and the previously rejected union remains refused.
+
+**REQ-CF305B28221F4C82F4EE-R239-01.** Preserve the stated isolated original process verification boundaries and refuse unqualified runtime or receipt promotion.
+
+**TEST-CF305B28221F4C82F4EE-R239-01 (NotRun in contract; actual local verification recorded separately).** Run each named target in exact independent selector, strict Clippy, normal D1C/off and volatile regression, and reject process/recovery union and unselected target.

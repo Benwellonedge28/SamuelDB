@@ -3,10 +3,10 @@ document_id: "SDB-DOC-DC702A958671CB70FB58"
 title: "Build contract: crates/samueldb-transaction/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 196
+revision: 13
+package_revision: 224
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-transaction/Cargo.toml"
 contract_level: 4
 design_path: "crates/samueldb-transaction/Cargo.toml.contract.md"
@@ -15,18 +15,23 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: ["wal","mvcc","catalog","schema","model","security","storage-api","index-api","core","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-DC702A958671CB70FB58-074848E0F6","REQ-DC702A958671CB70FB58-2649C12C29","REQ-DC702A958671CB70FB58-39988937F7","REQ-DC702A958671CB70FB58-BBFC16FDE3","REQ-DC702A958671CB70FB58-8BDBFFB283","REQ-DC702A958671CB70FB58-5831A23246","REQ-DC702A958671CB70FB58-FA19F47C71","REQ-DC702A958671CB70FB58-R150-01","REQ-DC702A958671CB70FB58-R150-02","REQ-DC702A958671CB70FB58-R160-01","REQ-DC702A958671CB70FB58-R166-01","REQ-DC702A958671CB70FB58-R170-01","REQ-DC702A958671CB70FB58-R194-01","REQ-DC702A958671CB70FB58-R196-01"]
-test_ids: ["TEST-DC702A958671CB70FB58-9A8163E88B","TEST-DC702A958671CB70FB58-R150-01","TEST-DC702A958671CB70FB58-R150-02","TEST-DC702A958671CB70FB58-R160-01","TEST-DC702A958671CB70FB58-R166-01","TEST-DC702A958671CB70FB58-R170-01","TEST-DC702A958671CB70FB58-R194-01","TEST-DC702A958671CB70FB58-R196-01"]
+requirement_ids: ["REQ-DC702A958671CB70FB58-074848E0F6","REQ-DC702A958671CB70FB58-2649C12C29","REQ-DC702A958671CB70FB58-39988937F7","REQ-DC702A958671CB70FB58-BBFC16FDE3","REQ-DC702A958671CB70FB58-8BDBFFB283","REQ-DC702A958671CB70FB58-5831A23246","REQ-DC702A958671CB70FB58-FA19F47C71","REQ-DC702A958671CB70FB58-R150-01","REQ-DC702A958671CB70FB58-R150-02","REQ-DC702A958671CB70FB58-R160-01","REQ-DC702A958671CB70FB58-R166-01","REQ-DC702A958671CB70FB58-R170-01","REQ-DC702A958671CB70FB58-R194-01","REQ-DC702A958671CB70FB58-R196-01","REQ-DC702A958671CB70FB58-R215-01","REQ-DC702A958671CB70FB58-R216-01","REQ-DC702A958671CB70FB58-R221-01","REQ-DC702A958671CB70FB58-R221-K1-01","REQ-DC702A958671CB70FB58-R222-01","REQ-DC702A958671CB70FB58-R224-01"]
+test_ids: ["TEST-DC702A958671CB70FB58-9A8163E88B","TEST-DC702A958671CB70FB58-R150-01","TEST-DC702A958671CB70FB58-R150-02","TEST-DC702A958671CB70FB58-R160-01","TEST-DC702A958671CB70FB58-R166-01","TEST-DC702A958671CB70FB58-R170-01","TEST-DC702A958671CB70FB58-R194-01","TEST-DC702A958671CB70FB58-R196-01","TEST-DC702A958671CB70FB58-R215-01","TEST-DC702A958671CB70FB58-R216-01","TEST-DC702A958671CB70FB58-R221-01","TEST-DC702A958671CB70FB58-R221-K1-01","TEST-DC702A958671CB70FB58-R222-01","TEST-DC702A958671CB70FB58-R224-01"]
 referenced_requirement_ids: []
-prior_document_sha256: "aa22fb2a94997923777136c78ba1456d7d88582da7a57c06f682433a3760b83c"
+prior_document_sha256: "b6e7d4e8815b4a4c1a4bc0c3fbb0cc917c4bb73bac4a9e2bbf280b06d581d577"
 source_revision: "Rev145"
 coverage_status: "R196 approved prior scope and/or scoped design candidate; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "88326f4a1ae4e25eddb0796065506232f2a65ea794821ba7be272b1f6c39d6ac"
-paired_requirement_tests: [{"requirement":"REQ-DC702A958671CB70FB58-R150-01","test":"TEST-DC702A958671CB70FB58-R150-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R150-02","test":"TEST-DC702A958671CB70FB58-R150-02","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R160-01","test":"TEST-DC702A958671CB70FB58-R160-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R166-01","test":"TEST-DC702A958671CB70FB58-R166-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R170-01","test":"TEST-DC702A958671CB70FB58-R170-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R194-01","test":"TEST-DC702A958671CB70FB58-R194-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R196-01","test":"TEST-DC702A958671CB70FB58-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DC702A958671CB70FB58-R150-01","test":"TEST-DC702A958671CB70FB58-R150-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R150-02","test":"TEST-DC702A958671CB70FB58-R150-02","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R160-01","test":"TEST-DC702A958671CB70FB58-R160-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R166-01","test":"TEST-DC702A958671CB70FB58-R166-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R170-01","test":"TEST-DC702A958671CB70FB58-R170-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R194-01","test":"TEST-DC702A958671CB70FB58-R194-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R196-01","test":"TEST-DC702A958671CB70FB58-R196-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R215-01","test":"TEST-DC702A958671CB70FB58-R215-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R216-01","test":"TEST-DC702A958671CB70FB58-R216-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R221-01","test":"TEST-DC702A958671CB70FB58-R221-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R221-K1-01","test":"TEST-DC702A958671CB70FB58-R221-K1-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R222-01","test":"TEST-DC702A958671CB70FB58-R222-01","status":"NotRun"},{"requirement":"REQ-DC702A958671CB70FB58-R224-01","test":"TEST-DC702A958671CB70FB58-R224-01","status":"NotRun"}]
 r194_review: {"disposition":"SDL-K1 local scoped design candidate; existing G1-V paths remain unchanged","remaining_gate":"Owner approval of complete separate SDL-K1-local design scope; actual implementation, resolved build graph and runtime remain NotRun."}
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure transaction decision-plan fixture pending scope approval. Real lock authority, durable receipts, root transaction/owner lease arbitration and actual resource release stay held."}
+r215_prior_document_sha256: "26ce523365befd1d5b9d50fd01292aa45538b857798a633bb39dcee38a8fc963"
+r216_prior_document_sha256: "d1a0b835f6f1549874f77a7f94f1d9474ae529ed98e6f3c6f03f435a5f7d3198"
+r221_prior_document_sha256: "8f40ceb0bed371035cc49982b3d5120b2765d169199737d29ad56352ee24ec81"
+r221_review: {"disposition":"local-build-pass","remaining_gate":"Exact selected host integration and release/hosted qualification tracked separately; prior paired statuses preserved."}
+r221_integrated_review: {"join_source":"23c61734f2a5fe4a80e3a7f3f17615f1c3a867223ce5b4aec2e5a863e03d8651","k1_source":"aa13e6d4b4c7d09181a400f058786b00fc4a0fa27bfd8e09a30ec7ab0e5f2231","scope":"Original base contract preserved; both separately scoped implementation candidate clauses, paired tests, and build features retained. Actual host and release evidence recorded separately."}
 ---
 
 # Ownership
@@ -246,3 +251,78 @@ Controlling design references: [transaction.md](../../docs/implementation/crates
 **Remaining gate:** Pure transaction decision-plan fixture pending scope approval. Real lock authority, durable receipts, root transaction/owner lease arbitration and actual resource release stay held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 215 — Private extension build candidate
+
+**REQ-DC702A958671CB70FB58-R215-01.** The local candidate MAY select q0-read-extension explicitly on this crate to compile the private physical inventory inspection; default remains empty and G1-V alone has unchanged read dispatch. Existing dependency edges only; no Query, new runtime facade, automatic selection or external package. This selector is preparatory and is not activated in the baseline host.
+
+**TEST-DC702A958671CB70FB58-R215-01 (NotRun for complete production contract).** Compile the explicitly selected scratch owner with existing approved dependency closure and strict Clippy; separately check G1-V without extension. Report source-only candidate separately from activated Q0.
+
+
+## Revision 216 — Explicit static Q0 feature
+
+**REQ-DC702A958671CB70FB58-R216-01.** The selected q0-read-extension MUST enable G1-V and forward only existing Core and Security Q0 selectors on their existing direct edges. No Transaction-to-Query dependency, no new owner dependency, external package or default activation. Authorized Query selects this extension on the existing Query-to-Transaction edge; existing ordinary G1-V remains independent.
+
+**TEST-DC702A958671CB70FB58-R216-01 (NotRun for complete production contract).** Build the reviewed Q0 extension and baseline G1-V separately, verify resolved dependency/feature graph and strict safe build; default-off control remains unchanged.
+
+
+## Revision 221 — SQL-J1 local reference owner implementation
+
+**REQ-DC702A958671CB70FB58-R221-01.** Add default-off join-read-extension forwarding the existing q0-read-extension on this package; no new dependency, package, provider or build script. Existing q0-read-extension and g1-v do not activate the JoinAdapter. Query SQL-J1 profile selects this named feature only; exact registered class still required at runtime.
+
+**TEST-DC702A958671CB70FB58-R221-01.** Native locked offline selected join-read-extension build and Clippy, plus prior g1-v and q0-read-extension Clippy, checked separately; no hosted CI or remote provider qualification inferred.
+
+
+## Rev221 — SDL-K1 transaction implementation
+
+**REQ-DC702A958671CB70FB58-R221-K1-01.** The independently selected, default-off k1-read-extension forwards the existing q0-read-extension and Core point-class feature; it adds no package or normal dependency edge. No mixed host specialization, provider feature, durability, storage format or default-profile widening.
+
+**TEST-DC702A958671CB70FB58-R221-K1-01 (verifies REQ-DC702A958671CB70FB58-R221-K1-01).** Compile locked/no-default baseline and K1 independently; compare direct dependency names and reject any unselected host route. Independent final integration evidence is recorded in the separate verification register; hosted CI and production qualification remain NotRun.
+
+
+### Joint Rev221 integration note
+
+SQL-J1 and SDL-K1 remain separate, default-off statically reviewed roles on the same original Core transfer/cancellation gate. Join requires its exact same-pin left/right replay closure and may not substitute point evidence; K1 requires its exact single point child and may not substitute scan evidence. Both manifest feature selections can compile together without cross-admitting a request. No additional provider, publication gate, or dependency edge is introduced.
+
+
+## Rev222 — selected TX-PLAN-V1 implementation
+
+**REQ-DC702A958671CB70FB58-R222-01.** The default-off tx-plan-v1 enables only existing optional Resource/Error normal edges with their g1-v owner surfaces; no dependency, lock, target or default selection is added. Mixed tx-plan-v1 and operational g1-v selection is refused at the facade.
+
+**TEST-DC702A958671CB70FB58-R222-01 (verifies REQ-DC702A958671CB70FB58-R222-01).** Selected cargo test and strict Clippy under locked offline native scope; prior g1-v, Q0, JOIN, K1 are separately selected; mixed and default-off checks. Actual local execution evidence is tracked separately; whole-program and production acceptance remain NotRun.
+
+
+## Rev224 — D1C-ID1 transaction replay and stage prerequisite
+
+**REQ-DC702A958671CB70FB58-R224-01.** Default-off d1c-id1 selects exact prior planned WAL/MVCC/Catalog/Schema/Model/Security/Storage-API/Core/Resource/Error normal owner edges, no dev/build/recovery/index-api edge. No new package or role outside declared transaction paths; simultaneous g1-v and tx-plan-v1 refused. G1V still excludes WAL.
+
+**TEST-DC702A958671CB70FB58-R224-01 (verifies REQ-DC702A958671CB70FB58-R224-01).** Actual scoped compilation plus exact graph/manifest edge selection, previous independently selected profile regressions and mixed selector refusals. Exact local scoped evidence recorded separately; whole-provider and production qualification remain NotRun.
+
+## Rev255 — selected private retirement build profile
+
+**REQ-DC702A958671CB70FB58-R255-01.** Add default-off private-staging-retirement-fixture forwarding d1c-id1 and the existing Core dependency's same-name selected feature. No new dependency edge, provider selection, default activation, lockfile modification, normal write admission or production authority. Retain all prior feature exclusions.
+
+## Rev258 — independent default-off settlement-only selected profile
+
+**REQ-DC702A958671CB70FB58-R258-01.** New private-staging-settlement-fixture forwards existing private-staging-retirement-fixture plus the existing Core dependency's separate same-name selected feature. No new direct dependency, lockfile change or default activation. Ordinary d1c-id1, prior retirement and volatile/synthetic feature exclusions remain unchanged.
+
+## Rev259 — separate selected private successor feature
+
+**REQ-DC702A958671CB70FB58-R259-01.** New default-off private-staging-successor-fixture forwards existing private-staging-settlement-fixture plus existing Core dependency's separate same-name selector. No new direct dependency, lockfile change, default activation, ordinary serving or physical write qualification.
+
+## Rev260 — separate selected private dispatch feature
+
+**REQ-DC702A958671CB70FB58-R260-01.** New default-off private-staging-dispatch-fixture forwards existing private-staging-successor-fixture and existing Core dependency's separate same-name feature only. No new direct dependency, lockfile change, ordinary serving/default activation or general Model installation.
+
+## R261 — selected owner recovery forwarding
+**REQ-DC702A958671CB70FB58-R261-01.** Default-off private-staging-row-recovery-fixture forwards existing dispatch prerequisite and same-name features on existing Core, Catalog and Model normal dependency edges only. No new direct dependency, lock change, ordinary attempt, writer activation or receipt.
+
+## R262 — whole-roster post-retirement disposition
+**REQ-DC702A958671CB70FB58-R262-01.** Default-off private-staging-plan-disposition-fixture forwards existing row recovery and same-name existing Core selector only. No new dependency edge, lockfile change, ordinary serving default, new writer or next submission.
+
+## R263 — fresh private next-owner intent
+**REQ-DC702A958671CB70FB58-R263-01.** Default-off private-staging-next-owner-fixture forwards existing plan disposition and the same named selector on the existing Core edge only. No new package dependency, lockfile change, ordinary writer, provider activation, or subsequent append API.
+
+## R264 — separate selected second private dispatch
+**REQ-DC702A958671CB70FB58-R264-01.** Default-off private-staging-next-dispatch-fixture forwards only existing next-owner selection and same-name existing Core edge. No direct dependency, lock change, ordinary writer/receipt or production activation.

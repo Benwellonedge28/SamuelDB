@@ -3,8 +3,8 @@ document_id: "SDB-DOC-CACDCBCE5E10ACA8AA32"
 title: "Rust contract: crates/samueldb-mvcc/src/version.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 160
+revision: 6
+package_revision: 225
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-mvcc/src/version.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/mvcc.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-CACDCBCE5E10ACA8AA32-813FFB0E44","REQ-CACDCBCE5E10ACA8AA32-6D2BA34116","REQ-CACDCBCE5E10ACA8AA32-R150-01","REQ-CACDCBCE5E10ACA8AA32-R150-02","REQ-CACDCBCE5E10ACA8AA32-R158-01","REQ-CACDCBCE5E10ACA8AA32-R159-01","REQ-CACDCBCE5E10ACA8AA32-R160-01"]
-test_ids: ["TEST-CACDCBCE5E10ACA8AA32-A2E94225D0","TEST-CACDCBCE5E10ACA8AA32-DCB9B47944","TEST-CACDCBCE5E10ACA8AA32-D1764D4AC7","TEST-CACDCBCE5E10ACA8AA32-R150-01","TEST-CACDCBCE5E10ACA8AA32-R150-02","TEST-CACDCBCE5E10ACA8AA32-R158-01","TEST-CACDCBCE5E10ACA8AA32-R159-01","TEST-CACDCBCE5E10ACA8AA32-R160-01"]
+requirement_ids: ["REQ-CACDCBCE5E10ACA8AA32-813FFB0E44","REQ-CACDCBCE5E10ACA8AA32-6D2BA34116","REQ-CACDCBCE5E10ACA8AA32-R150-01","REQ-CACDCBCE5E10ACA8AA32-R150-02","REQ-CACDCBCE5E10ACA8AA32-R158-01","REQ-CACDCBCE5E10ACA8AA32-R159-01","REQ-CACDCBCE5E10ACA8AA32-R160-01","REQ-CACDCBCE5E10ACA8AA32-R225-01"]
+test_ids: ["TEST-CACDCBCE5E10ACA8AA32-A2E94225D0","TEST-CACDCBCE5E10ACA8AA32-DCB9B47944","TEST-CACDCBCE5E10ACA8AA32-D1764D4AC7","TEST-CACDCBCE5E10ACA8AA32-R150-01","TEST-CACDCBCE5E10ACA8AA32-R150-02","TEST-CACDCBCE5E10ACA8AA32-R158-01","TEST-CACDCBCE5E10ACA8AA32-R159-01","TEST-CACDCBCE5E10ACA8AA32-R160-01","TEST-CACDCBCE5E10ACA8AA32-R225-01"]
 referenced_requirement_ids: ["F12","F13","F65","P099"]
 prior_document_sha256: "c01f34d14820488dafff0e9de1bb62e24fb17f81aae8db168547ef79913c329f"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 externa
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "30440958ac6a35d868653ce6ddc36c3613d1afd49ce31a6f23b882126d830630"
-paired_requirement_tests: [{"requirement":"REQ-CACDCBCE5E10ACA8AA32-R150-01","test":"TEST-CACDCBCE5E10ACA8AA32-R150-01","status":"NotRun"},{"requirement":"REQ-CACDCBCE5E10ACA8AA32-R150-02","test":"TEST-CACDCBCE5E10ACA8AA32-R150-02","status":"NotRun"},{"requirement":"REQ-CACDCBCE5E10ACA8AA32-R158-01","test":"TEST-CACDCBCE5E10ACA8AA32-R158-01","status":"NotRun"},{"requirement":"REQ-CACDCBCE5E10ACA8AA32-R159-01","test":"TEST-CACDCBCE5E10ACA8AA32-R159-01","status":"NotRun"},{"requirement":"REQ-CACDCBCE5E10ACA8AA32-R160-01","test":"TEST-CACDCBCE5E10ACA8AA32-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-CACDCBCE5E10ACA8AA32-R150-01","test":"TEST-CACDCBCE5E10ACA8AA32-R150-01","status":"NotRun"},{"requirement":"REQ-CACDCBCE5E10ACA8AA32-R150-02","test":"TEST-CACDCBCE5E10ACA8AA32-R150-02","status":"NotRun"},{"requirement":"REQ-CACDCBCE5E10ACA8AA32-R158-01","test":"TEST-CACDCBCE5E10ACA8AA32-R158-01","status":"NotRun"},{"requirement":"REQ-CACDCBCE5E10ACA8AA32-R159-01","test":"TEST-CACDCBCE5E10ACA8AA32-R159-01","status":"NotRun"},{"requirement":"REQ-CACDCBCE5E10ACA8AA32-R160-01","test":"TEST-CACDCBCE5E10ACA8AA32-R160-01","status":"NotRun"},{"requirement":"REQ-CACDCBCE5E10ACA8AA32-R225-01","test":"TEST-CACDCBCE5E10ACA8AA32-R225-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-mvcc/src/version.rs
@@ -251,3 +251,10 @@ Controlling design references: [90-d1c-genesis-rotation-and-ack.md](../../../doc
 **TEST-CACDCBCE5E10ACA8AA32-R160-01 (NotRun; verifies REQ-CACDCBCE5E10ACA8AA32-R160-01).** Reservation 02 has a barrier without a terminal record; no visible version. Qualified later matching Create commit creates exactly one.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Rev225 selected D1C-ID1 authority prerequisite
+
+REQ-CACDCBCE5E10ACA8AA32-R225-01: A pure successor plan MUST distinguish create reservation (H+1 only), abort (unchanged), create commit (F+1 and E+1, H unchanged) and row commit (F+1 only). Invalid E>F or H=0, counter overflow and wrap are refused. Plan coordinates do not establish actual durable reservation, terminal, visible membership, or coherent root installation.
+
+TEST-CACDCBCE5E10ACA8AA32-R225-01: Exercise selected profile and prior independent profiles, including scope mismatch and incomplete/invalid observation controls applicable to this owner. Exact local run evidence is retained separately; full durable integration and physical recovery acceptance remain NotRun.

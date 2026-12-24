@@ -1,0 +1,45 @@
+[package]
+name = "samueldb-example-backup-restore"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+
+[[bin]]
+name = "backup_restore"
+path = "src/main.rs"
+required-features = ["archive-id1-fixture"]
+
+[[test]]
+name = "backup_restore"
+path = "../../tests/integration/backup_restore.rs"
+required-features = ["archive-id1-fixture"]
+
+[features]
+default=[]
+archive-id1-fixture=[
+  "dep:samueldb-backup","samueldb-backup/d1c-id1",
+  "dep:samueldb-wal","samueldb-wal/d1c-id1",
+  "dep:samueldb-transaction","samueldb-transaction/d1c-id1",
+  "dep:samueldb-storage-api","samueldb-storage-api/d1c-id1",
+  "dep:samueldb-resource","samueldb-resource/d1c-id1",
+  "dep:samueldb-error","samueldb-error/d1c-id1",
+  "samueldb-backup/archive-id1",
+  "samueldb-storage-api/archive-id1",
+  "samueldb-wal/archive-id1",
+]
+[dependencies]
+samueldb-backup={path="../../crates/samueldb-backup",default-features=false,optional=true}
+samueldb-wal={path="../../crates/samueldb-wal",default-features=false,optional=true}
+samueldb-transaction={path="../../crates/samueldb-transaction",default-features=false,optional=true}
+samueldb-storage-api={path="../../crates/samueldb-storage-api",default-features=false,optional=true}
+samueldb-resource={path="../../crates/samueldb-resource",default-features=false,optional=true}
+samueldb-error={path="../../crates/samueldb-error",default-features=false,optional=true}
+
+[lints]
+workspace = true

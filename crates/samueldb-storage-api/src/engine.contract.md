@@ -3,8 +3,8 @@ document_id: "SDB-DOC-9165EB6D26EDC7365BB3"
 title: "Rust contract: crates/samueldb-storage-api/src/engine.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 9
-package_revision: 167
+revision: 22
+package_revision: 252
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-api/src/engine.rs"
@@ -15,16 +15,17 @@ parent_contract: "docs/implementation/crates/storage-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-9165EB6D26EDC7365BB3-813FFB0E44","REQ-9165EB6D26EDC7365BB3-6D2BA34116","REQ-9165EB6D26EDC7365BB3-R150-01","REQ-9165EB6D26EDC7365BB3-R150-02","REQ-9165EB6D26EDC7365BB3-R156-01","REQ-9165EB6D26EDC7365BB3-R156-02","REQ-9165EB6D26EDC7365BB3-R156-03","REQ-9165EB6D26EDC7365BB3-R157-01","REQ-9165EB6D26EDC7365BB3-R157-02","REQ-9165EB6D26EDC7365BB3-R160-01","REQ-9165EB6D26EDC7365BB3-R161-01","REQ-9165EB6D26EDC7365BB3-R162-01","REQ-9165EB6D26EDC7365BB3-R163-01","REQ-9165EB6D26EDC7365BB3-R167-01"]
-test_ids: ["TEST-9165EB6D26EDC7365BB3-A2E94225D0","TEST-9165EB6D26EDC7365BB3-E3641F06A0","TEST-9165EB6D26EDC7365BB3-3C46EDE415","TEST-9165EB6D26EDC7365BB3-R150-01","TEST-9165EB6D26EDC7365BB3-R150-02","TEST-9165EB6D26EDC7365BB3-R156-01","TEST-9165EB6D26EDC7365BB3-R156-02","TEST-9165EB6D26EDC7365BB3-R156-03","TEST-9165EB6D26EDC7365BB3-R157-01","TEST-9165EB6D26EDC7365BB3-R157-02","TEST-9165EB6D26EDC7365BB3-R160-01","TEST-9165EB6D26EDC7365BB3-R161-01","TEST-9165EB6D26EDC7365BB3-R162-01","TEST-9165EB6D26EDC7365BB3-R163-01","TEST-9165EB6D26EDC7365BB3-R167-01"]
+requirement_ids: ["REQ-9165EB6D26EDC7365BB3-813FFB0E44","REQ-9165EB6D26EDC7365BB3-6D2BA34116","REQ-9165EB6D26EDC7365BB3-R150-01","REQ-9165EB6D26EDC7365BB3-R150-02","REQ-9165EB6D26EDC7365BB3-R156-01","REQ-9165EB6D26EDC7365BB3-R156-02","REQ-9165EB6D26EDC7365BB3-R156-03","REQ-9165EB6D26EDC7365BB3-R157-01","REQ-9165EB6D26EDC7365BB3-R157-02","REQ-9165EB6D26EDC7365BB3-R160-01","REQ-9165EB6D26EDC7365BB3-R161-01","REQ-9165EB6D26EDC7365BB3-R162-01","REQ-9165EB6D26EDC7365BB3-R163-01","REQ-9165EB6D26EDC7365BB3-R167-01","REQ-9165EB6D26EDC7365BB3-R209-01","REQ-9165EB6D26EDC7365BB3-R214-01","REQ-9165EB6D26EDC7365BB3-R216-01","REQ-9165EB6D26EDC7365BB3-R223-01","REQ-9165EB6D26EDC7365BB3-R224-01","REQ-9165EB6D26EDC7365BB3-R225-01","REQ-9165EB6D26EDC7365BB3-R227-01","REQ-9165EB6D26EDC7365BB3-R228-01","REQ-9165EB6D26EDC7365BB3-R229-01","REQ-9165EB6D26EDC7365BB3-R241-01","REQ-9165EB6D26EDC7365BB3-R243-HISTORY-01","REQ-9165EB6D26EDC7365BB3-R244-ORIGIN-01","REQ-9165EB6D26EDC7365BB3-R252-01"]
+test_ids: ["TEST-9165EB6D26EDC7365BB3-A2E94225D0","TEST-9165EB6D26EDC7365BB3-E3641F06A0","TEST-9165EB6D26EDC7365BB3-3C46EDE415","TEST-9165EB6D26EDC7365BB3-R150-01","TEST-9165EB6D26EDC7365BB3-R150-02","TEST-9165EB6D26EDC7365BB3-R156-01","TEST-9165EB6D26EDC7365BB3-R156-02","TEST-9165EB6D26EDC7365BB3-R156-03","TEST-9165EB6D26EDC7365BB3-R157-01","TEST-9165EB6D26EDC7365BB3-R157-02","TEST-9165EB6D26EDC7365BB3-R160-01","TEST-9165EB6D26EDC7365BB3-R161-01","TEST-9165EB6D26EDC7365BB3-R162-01","TEST-9165EB6D26EDC7365BB3-R163-01","TEST-9165EB6D26EDC7365BB3-R167-01","TEST-9165EB6D26EDC7365BB3-R209-01","TEST-9165EB6D26EDC7365BB3-R214-01","TEST-9165EB6D26EDC7365BB3-R216-01","TEST-9165EB6D26EDC7365BB3-R223-01","TEST-9165EB6D26EDC7365BB3-R224-01","TEST-9165EB6D26EDC7365BB3-R225-01","TEST-9165EB6D26EDC7365BB3-R227-01","TEST-9165EB6D26EDC7365BB3-R228-01","TEST-9165EB6D26EDC7365BB3-R229-01","TEST-9165EB6D26EDC7365BB3-R241-01","TEST-9165EB6D26EDC7365BB3-R243-HISTORY-01","TEST-9165EB6D26EDC7365BB3-R244-ORIGIN-01","TEST-9165EB6D26EDC7365BB3-R252-01"]
 referenced_requirement_ids: ["F03","F09","F49","F79"]
 prior_document_sha256: "47dd07ce011ff3be835f78bf9bd795d1a7a373f55cdd11d74304f58cb1517c38"
 source_revision: "Rev145"
-coverage_status: "R167 Q0 scoped D4 handoff and adjacent design boundaries; actual runtime NotRun"
+coverage_status: "R209 local owner liveness refinement; scoped runtime evidence separately recorded"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
-prior_msds_document_sha256: "cfb5afd336893a69b476b8d623adfbdd34de193534861c74f9ed1b14479744cb"
-paired_requirement_tests: [{"requirement":"REQ-9165EB6D26EDC7365BB3-R150-01","test":"TEST-9165EB6D26EDC7365BB3-R150-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R150-02","test":"TEST-9165EB6D26EDC7365BB3-R150-02","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R156-01","test":"TEST-9165EB6D26EDC7365BB3-R156-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R156-02","test":"TEST-9165EB6D26EDC7365BB3-R156-02","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R156-03","test":"TEST-9165EB6D26EDC7365BB3-R156-03","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R157-01","test":"TEST-9165EB6D26EDC7365BB3-R157-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R157-02","test":"TEST-9165EB6D26EDC7365BB3-R157-02","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R160-01","test":"TEST-9165EB6D26EDC7365BB3-R160-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R161-01","test":"TEST-9165EB6D26EDC7365BB3-R161-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R162-01","test":"TEST-9165EB6D26EDC7365BB3-R162-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R163-01","test":"TEST-9165EB6D26EDC7365BB3-R163-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R167-01","test":"TEST-9165EB6D26EDC7365BB3-R167-01","status":"NotRun"}]
+prior_msds_document_sha256: "fb55b060c46589936f2b6fd1a5165e51ab696612520aa191d92c366e588b90d0"
+paired_requirement_tests: [{"requirement":"REQ-9165EB6D26EDC7365BB3-R150-01","test":"TEST-9165EB6D26EDC7365BB3-R150-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R150-02","test":"TEST-9165EB6D26EDC7365BB3-R150-02","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R156-01","test":"TEST-9165EB6D26EDC7365BB3-R156-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R156-02","test":"TEST-9165EB6D26EDC7365BB3-R156-02","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R156-03","test":"TEST-9165EB6D26EDC7365BB3-R156-03","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R157-01","test":"TEST-9165EB6D26EDC7365BB3-R157-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R157-02","test":"TEST-9165EB6D26EDC7365BB3-R157-02","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R160-01","test":"TEST-9165EB6D26EDC7365BB3-R160-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R161-01","test":"TEST-9165EB6D26EDC7365BB3-R161-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R162-01","test":"TEST-9165EB6D26EDC7365BB3-R162-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R163-01","test":"TEST-9165EB6D26EDC7365BB3-R163-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R167-01","test":"TEST-9165EB6D26EDC7365BB3-R167-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R209-01","test":"TEST-9165EB6D26EDC7365BB3-R209-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R214-01","test":"TEST-9165EB6D26EDC7365BB3-R214-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R216-01","test":"TEST-9165EB6D26EDC7365BB3-R216-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R223-01","test":"TEST-9165EB6D26EDC7365BB3-R223-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R224-01","test":"TEST-9165EB6D26EDC7365BB3-R224-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R225-01","test":"TEST-9165EB6D26EDC7365BB3-R225-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R227-01","test":"TEST-9165EB6D26EDC7365BB3-R227-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R228-01","test":"TEST-9165EB6D26EDC7365BB3-R228-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R229-01","test":"TEST-9165EB6D26EDC7365BB3-R229-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R241-01","test":"TEST-9165EB6D26EDC7365BB3-R241-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R243-HISTORY-01","test":"TEST-9165EB6D26EDC7365BB3-R243-HISTORY-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R244-ORIGIN-01","test":"TEST-9165EB6D26EDC7365BB3-R244-ORIGIN-01","status":"NotRun"},{"requirement":"REQ-9165EB6D26EDC7365BB3-R252-01","test":"TEST-9165EB6D26EDC7365BB3-R252-01","status":"NotRun"}]
+r216_prior_document_sha256: "8a7e39d13db032186c2f38c5e68e06e653fc0c35772cf2efee96f22dd726ce79"
 ---
 
 # Rust contract: crates/samueldb-storage-api/src/engine.rs
@@ -356,3 +357,111 @@ Controlling design references: [database.contract.md](../../samueldb-core/src/da
 **TEST-9165EB6D26EDC7365BB3-R167-01 (NotRun; verifies REQ-9165EB6D26EDC7365BB3-R167-01).** NotRun: Scoped count 4, child successfully copies 3 extents then stops on the fourth; successful physical drain alone grants no logical terminal proof. Substitute an unrelated pin and receive typed refusal before any tracked copy.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+## Revision 209 — exact non-disclosing liveness check for existing pins
+
+This clarifies the existing R156/R157 volatile physical port only. A typed adapter can derive a missing-object result or an empty range without reading physical member bytes; absence of a member traversal MUST NOT bypass current physical pin validation. The implementation seam is `validate_read_pin(&OperationPermit, &ReadPin) -> Result<()>`. It borrows the original counted read pin (or exact writer-owned base pin), applies the existing provider-private instance, owner, child, phase, scope revision, root identity and fresh monotonic deadline checks, and returns no contents, root metadata, policy decision, data permission or durable evidence. It does not open a new pin, allocate, add a borrow, select another snapshot, inspect any member or introduce another authoritative release gate. The transaction owner still validates authorization, input and actual result; the Core current operation and cleanup boundaries still apply. Providers MUST refuse a foreign/closed/revoked/expired original pin, even when the logical result would be empty. No new package, dependency or external wire ABI is activated.
+
+**REQ-9165EB6D26EDC7365BB3-R209-01.** Existing provider-owned liveness proof MUST precede an otherwise authorized successful no-content result; neither metadata-derived absence nor equal bounds establish a current pin.
+
+**TEST-9165EB6D26EDC7365BB3-R209-01.** The local synthetic fixture must observe healthy empty results, exact expiry and foreign/revoked refusals, no new physical view, and the original pin's exact cleanup. Result release and production provider qualification remain separate evidence. Refer to the matching verified-file register for executed subsets; no hosted, durable or production claim.
+
+
+## Revision 214 — original writer LV5 cancellation and synthetic observation
+
+### Exact original writer cancel port
+The approved LV5-only refinement adds `VolatileStorePort::cancel_writer(&CancelPermit, &Instance) -> Result<CancellationObservation>`, forwarding the original Core-issued permit. Its exact instance, scope and child sequence/generation identify the original counted writer, not a raw writer ID, a replacement attempt or an independent cleanup authorization. The actual provider publication gate arbitrates the observation `AppliedBeforePublication` versus `PublicationAlreadyWon`; the latter is an inert statement that the original physical publication won, never a logical receipt, durability, historical resolver or undo right. A same live writer already marked cancelled or published may yield the same physical observation if the original Core right is still valid; no stale or foreign child gains access. A caller must not infer a successful cancellation from merely asking or from an unsupported adapter.
+
+**REQ-9165EB6D26EDC7365BB3-R214-01.** The port MUST forward exact original writer cancellation into the same actual provider gate as publication and MUST NOT create a new instance, grant, root selection, cleanup right or logical outcome.
+
+**TEST-9165EB6D26EDC7365BB3-R214-01.** Execute actual LV5 before/after gate controls over the original writer, exact prior/new cut, pre-check cancellation refusal and post-install known success, and reject stale/foreign controls; runtime evidence is retained in the corresponding verified-file register, not inferred from this declaration.
+
+
+## Revision 216 — Exact Q0 provider observation
+
+**REQ-9165EB6D26EDC7365BB3-R216-01.** The VolatileStorePort MUST default-refuse the optional original-pin clock binding and provide no unproved failed-borrow drain. A qualified provider returns its actual borrowed SyntheticClock, original checked pin lifetime and operation deadline, and sampled monotonic floor while holding only its physical gate, with no independent disclosure grant. A subsequent floor observation cannot extend the initial deadline. Failed admission may be treated as drained only by positive owner observation of exact original pin and absence of retained member borrows.
+
+**TEST-9165EB6D26EDC7365BB3-R216-01 (NotRun for complete production contract).** Observe actual Memory pin binding in the registered native Q0 host; expiry or unavailable/regressing clock refuses and does not renew the original deadline. Try another provider without qualified Q0 methods; it refuses before query staging. Do not count this as durable clock/provider qualification.
+
+
+## Rev223 — exact D1C physical interface prerequisite
+
+**REQ-9165EB6D26EDC7365BB3-R223-01.** DurableStorePort owns opaque instance/object/fence/observation types; non-overridable checked entry verifies original attempt, exact retained grant and actual provider check_binding before submit/barrier. inspect_observation verifies provider origin separately; recheck current physical binding for positive evidence. Possible submission errors never establish pre-submission refusal; native adapter qualification remains held.
+
+**TEST-9165EB6D26EDC7365BB3-R223-01 (NotRun in documentary design; verifies REQ-9165EB6D26EDC7365BB3-R223-01).** Actual external synthetic Core owner fixture uses submit_checked, partial [64,80) plus unknown, exact file barrier, stale fence loses positive proof, and refuses new dispatch; selected build uses no added dev edge.
+
+Actual selected local evidence in separate register. No operational StorageNative provider, actual durable transaction or power-loss qualification is asserted.
+
+
+## Rev224 — exact physical file-pair owner check
+
+**REQ-9165EB6D26EDC7365BB3-R224-01.** Generic provider check_object_coordinate independently checks exact writer16/object-number coordinate against the actual bound reachable file and original attempt/current fence; no WAL tags parsed and no conversion from opaque physical ID. Unknown provider coordinate support refuses. WAL calls before possible submission and around separate barrier; stale current proof cannot promote old confirmed prefix.
+
+**TEST-9165EB6D26EDC7365BB3-R224-01 (NotRun in design; verifies REQ-9165EB6D26EDC7365BB3-R224-01).** Actual selected native synthetic fixture wrong writer and object-number both refuse before any append, followed by correct original bound append and exact independent readback. No effect or production proof from raw identity.
+
+
+### Rev225 — independent actual-prefix comparison
+
+**REQ-9165EB6D26EDC7365BB3-R225-01.** Before a complete WAL batch or segment seal can reach possible submission, the provider MUST compare every byte in the original prefix `[0, binding.extent().offset())` against that exact reachable file under the same current instance, original binding, object and fence; the observed file extent MUST be exactly the binding offset. Prefix comparison cannot promote a caller's candidate scan or equal digest to physical evidence. The provider MUST charge read and verification work to the originating grant, refuse an unsupported role before submission, and recheck live identity and current append position. No proof may be transferred to another extent, scope, object or operation. Storage API specifies this boundary, not WAL semantics, native identity policy or logical commit.
+
+**TEST-9165EB6D26EDC7365BB3-R225-01.** A provider without independent prefix support refuses; qualified private fixture tests compare exact prefix and reject changed content, offset, stale fence and foreign object before possible submission. A later unknown submission remains unknown rather than retrying from caller evidence. Verify existing volatile and durable profiles independently.
+
+
+## Rev227 — original durable host identity and post-barrier reinspection
+
+**REQ-9165EB6D26EDC7365BB3-R227-01.** Exact written prefix comparison is a distinct default-refusing provider method requiring current original dispatch, sole original successful file barrier and exact full current reachable byte extent ending at binding.extent().end(). A caller digest, prefix length alone, successful submission without barrier or prior/later dispatch MUST NOT qualify. No logical authorization or receipt follows.
+
+**TEST-9165EB6D26EDC7365BB3-R227-01 (NotRun in design; verifies REQ-9165EB6D26EDC7365BB3-R227-01).** Actual Native fixture checks pre-barrier refusal, exact positive after separate file barrier, same-size changed byte/short prefix/wrong original sequence refusal. Prior exact prefix-before-append behavior unchanged. Actual execution evidence is recorded separately.
+
+
+## Rev228 — actual genesis anchor and first physical reserve
+
+**REQ-9165EB6D26EDC7365BB3-R228-01.** check_clean_genesis default refuses. Positive provider observation requires same current original Reserve attempt, exact initial empty prefix extent 64, no prior append authority consumed, actual originally published clean manifest and current slot, exact original Store.meta, current file/parent evidence and active WAL header. This qualifies only the private physical first-reserve prerequisite, not recovered logical Ready or receipt; subsequent actual operations need independent live bindings and owner checks.
+
+**TEST-9165EB6D26EDC7365BB3-R228-01 (NotRun in design; verifies REQ-9165EB6D26EDC7365BB3-R228-01).** Actual original Reserve fixture before first append checks positive, tampered same-size Store.meta and unexpected CURRENT.B refusal; post-append clean qualification must refuse. Original exact written-prefix controls still pass. Actual execution evidence is separate.
+
+
+## Rev229 — exact original uncertainty fencing
+
+**REQ-9165EB6D26EDC7365BB3-R229-01.** When original append may have submitted and separate barrier, complete written-prefix reinspection, cancellation or original cleanup cannot conclude, a selected provider must accept only exact original possible-submission disposal via fence_original_uncertain. Default refuses unsupported. This hook MUST NOT imply terminal result, safe retry, rollback or authority to fence any successor; caller must preserve Unknown even if provider refuses. Current live attempt admission is not required for disposal, but exact original provider/instance/object/fence and scope/dispatch/sequence/grant evidence are mandatory.
+
+**TEST-9165EB6D26EDC7365BB3-R229-01 (NotRun in design; verifies REQ-9165EB6D26EDC7365BB3-R229-01).** Actual Native cross-linked fixture verifies loss of original genesis anchor before barrier and failed written-prefix check after actual barrier; exact original poison idempotent, another operation sequence refuses, retained original bytes not erased, no recovery admission. Actual execution evidence is separate.
+
+
+## Rev231 — exact live read-side confirmed prefix
+
+**REQ-9165EB6D26EDC7365BB3-R231-01.** A distinct check_confirmed_read_prefix provider seam defaults to Unsupported. A selected owner MUST verify the fresh live Read permit with no original write operation, exact instance/scope/current retained native root/media/object pair, previous actual successful write sequence and complete previously confirmed prefix, rechecking resource attempt provenance and liveness both before and after actual full-byte observation. Caller bytes, expected length, remembered permission and barrier fact alone MUST NOT qualify; this observation is only a physical source recheck, not read authorization or logical release.
+
+**TEST-9165EB6D26EDC7365BB3-R231-01 (NotRun in design; verifies REQ-9165EB6D26EDC7365BB3-R231-01).** Cross-dispatch actual native fixture: exact previous confirmed bytes qualify, wrong sequence/pair/grant, tampered same-length bytes, extra suffix and absent genesis parity refuse. No logical completion is inferred. Actual execution evidence is recorded separately.
+
+
+## Revision 241 — Exact local typed historical point fixture comparison
+
+**REQ-9165EB6D26EDC7365BB3-R241-01.** A caller supplies inert independent source/base/extent/cut labels and original immutable object identity plus canonical key and actual descriptor observation. begin MUST require exact fixture labels, after-base commit scope, valid non-bootstrap object, nonzero descriptor creation no later than selected F, descriptor epoch not above selected E or creation, actual complete canonical relation (not KV), and canonical primary key through existing Encoding. Retain borrowed descriptor bytes and creation coordinate, original key and exact opaque resource attempt lineage. observe consumes original descriptor/key fixture, verifies same source/cut/object/descriptor creation, complete exact descriptor and key bytes, aggregate input extent, and exact historical version greater than creation and no later than F. Actual live row validates complete canonical field order/domain and primary key equality. ReportedAbsent remains a report, distinct from Tombstone and Live; Unavailable refuses, never absence. Every checked access and comparison, including cancel/mismatch and chunk loops, is metered to the exact original lineage. No allocation by the fixture state; underlying Encoding checked temporary value allocations settle explicitly. Fact exposes inert original bytes to its fixture consumer; check_original revalidates original lineage and cancellation before materializing any consumer candidate. finish consumes the fact, rechecks lineage and cancellation and returns only private local typestate completion, no provider callback, no real drain witness, source lease, auth or release. Directly borrowed fact views cannot be used after consumption; callers independently retaining original raw fixture bytes are not claimed drained. Neither equal raw labels nor local completion proves source origin or complete retained verified history. Actual typed source adapter and shared Core release/policy/pin gate remain separate owner approval.
+
+**TEST-9165EB6D26EDC7365BB3-R241-01 (NotRun in design; verifies REQ-9165EB6D26EDC7365BB3-R241-01).** Actual selected wide Integer key 9007199254740993 and Decimal row, exact reported absence/tombstone/live distinctions, changed extent/descriptor/key/creation, future or precreation row, malformed/trailing/primary mismatch, unavailable, sibling grant, cancellation, checked cleanup. Private constructors and stale borrowed fact compile-refuse. Detached actual typed source fixture tests remain separately recorded, without source enrollment/drain/auth/public transfer.
+
+Actual selected local evidence is maintained separately; production historical qualification and CI admission remain held.
+
+
+## Revision 243 — Original detached completion association
+
+**REQ-9165EB6D26EDC7365BB3-R243-HISTORY-01.** An optional noncopyable nonzero-sized borrowed marker can attach to one historical fixture fact only once under exact original attempt lineage. The private concrete owner retains its own marker and requires exact pointer identity in returned completion; same-valued foreign marker, raw unbound neutral fact, rebind and wrong lineage refuse. No caller label alone qualifies original source, no real Core/Security witness, no provider drain or production permission. Fact and completion borrow marker through their own lifetime; origin check is metered and cancellation-aware; no additional owned allocation or resource custody.
+
+**TEST-9165EB6D26EDC7365BB3-R243-HISTORY-01 (NotRun as full design evidence; verifies REQ-9165EB6D26EDC7365BB3-R243-HISTORY-01).** Selected unit exercises exact original marker, same-valued foreign marker, unbound completion, refused rebind and known settlement; existing three fixture tests and compile-negative tests remain. Clippy and prior graph.
+
+Actual selected diagnostic evidence is separate; production source, policy and release qualification remain held.
+
+
+## Revision 244 — single original neutral fixture marker
+
+**REQ-9165EB6D26EDC7365BB3-R244-ORIGIN-01.** The original nonzero-sized borrowed marker is not reusable: exactly one association and at most one exact matching completion observation. Internally atomic Fresh → Bound → CompletionObserved using checked compare-exchange, never reset even if original fact abandoned. Fact rebind and a second fact attempting same original marker refuse, including an independent nonempty base/cut and independent attempt lineage. Successful completion observation must compare original borrowed marker pointer and exact original grant lineage, then consume the marker's Bound state atomically. Failed foreign identity, wrong lineage or cancellation checks before compare-exchange do not consume genuine original marker. A successful marker observation is local diagnostic completion only, not synchronization of actual revocation/cancellation against a provider or Core final transfer. No allocations, external callback, new dependencies, new public methods, or real source/permission/physical-drain authority. The concrete owner holds marker private and must still verify original slot, current policy, actual retained source and known local completion separately. Preserve old unbound diagnostic facts; unchanged pre-base row versions remain valid at an after-base selected cut when actual owner supplies them.
+
+**TEST-9165EB6D26EDC7365BB3-R244-ORIGIN-01 (NotRun in design; verifies REQ-9165EB6D26EDC7365BB3-R244-ORIGIN-01).** Reproduce same marker duplicate association across exact independently admitted nonempty fixture attempts on preceding code. After correction, accept exact immutable pre-base row version F4 at base F6/selected F9 and original marker; reject another source/base/cut under same marker, foreign original and cancelled completion, later valid original completion succeeds once, retry/rebind refuses. Use actual simultaneous scoped-thread attach requests and same-original independent descendant grants competing for exact completion, observe one winner each, zero retained grant custody afterwards. Existing selected fixture and profile tests independently preserved. Actual scoped local evidence is recorded separately, not production assurance.
+
+
+## Revision 252 — Explicit B1 checkpoint-only historical fixture shape
+
+**REQ-9165EB6D26EDC7365BB3-R252-01.** Existing history-point-fixture H1 begin requires independently expected nonzero source/extent identity and commit strictly later than base. Separate begin_b1 requires nonzero source B1 footer, no H1 extent marker, exact positive base==commit and valid exact catalog epoch. Never infer earlier historical range or permit B1 through H1 constructor. Both accept only exact same observed descriptor/binding/object/typed key and existing checked row observation grammar. Result remains inert borrowed diagnostic evidence, no actual source or policy proof.
+
+**TEST-9165EB6D26EDC7365BB3-R252-01 (NotRun in design; verifies REQ-9165EB6D26EDC7365BB3-R252-01).** Exact selected B1 point with canonical descriptor and live row at checkpoint, wrong/nonzero extent, mismatching base cut, zero footer, invalid catalog epoch and H1 constructor reject ambiguous/substituted shapes. Existing H1 suite remains unchanged. Scoped evidence separate.

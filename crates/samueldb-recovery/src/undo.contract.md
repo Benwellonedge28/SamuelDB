@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1BC318E0383337818FFC"
 title: "Rust contract: crates/samueldb-recovery/src/undo.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 160
+revision: 5
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-recovery/src/undo.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/recovery.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1BC318E0383337818FFC-813FFB0E44","REQ-1BC318E0383337818FFC-6D2BA34116","REQ-1BC318E0383337818FFC-R151-01","REQ-1BC318E0383337818FFC-R151-02","REQ-1BC318E0383337818FFC-R159-01","REQ-1BC318E0383337818FFC-R160-01"]
-test_ids: ["TEST-1BC318E0383337818FFC-A2E94225D0","TEST-1BC318E0383337818FFC-BD8C88C062","TEST-1BC318E0383337818FFC-765BC025D7","TEST-1BC318E0383337818FFC-R151-01","TEST-1BC318E0383337818FFC-R151-02","TEST-1BC318E0383337818FFC-R159-01","TEST-1BC318E0383337818FFC-R160-01"]
+requirement_ids: ["REQ-1BC318E0383337818FFC-813FFB0E44","REQ-1BC318E0383337818FFC-6D2BA34116","REQ-1BC318E0383337818FFC-R151-01","REQ-1BC318E0383337818FFC-R151-02","REQ-1BC318E0383337818FFC-R159-01","REQ-1BC318E0383337818FFC-R160-01","REQ-1BC318E0383337818FFC-R224-01"]
+test_ids: ["TEST-1BC318E0383337818FFC-A2E94225D0","TEST-1BC318E0383337818FFC-BD8C88C062","TEST-1BC318E0383337818FFC-765BC025D7","TEST-1BC318E0383337818FFC-R151-01","TEST-1BC318E0383337818FFC-R151-02","TEST-1BC318E0383337818FFC-R159-01","TEST-1BC318E0383337818FFC-R160-01","TEST-1BC318E0383337818FFC-R224-01"]
 referenced_requirement_ids: ["F11","F19","F75"]
 prior_document_sha256: "9cbf0324ebeae5157bbf30c49cff40ea9bfcc6bd55e02b2b1dfd913f375c4a0e"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 externa
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f449a46f9328d183f7a65a4cc329c2b6386613b7a1232b534347d71f0331c5b8"
-paired_requirement_tests: [{"requirement":"REQ-1BC318E0383337818FFC-R151-01","test":"TEST-1BC318E0383337818FFC-R151-01","status":"NotRun"},{"requirement":"REQ-1BC318E0383337818FFC-R151-02","test":"TEST-1BC318E0383337818FFC-R151-02","status":"NotRun"},{"requirement":"REQ-1BC318E0383337818FFC-R159-01","test":"TEST-1BC318E0383337818FFC-R159-01","status":"NotRun"},{"requirement":"REQ-1BC318E0383337818FFC-R160-01","test":"TEST-1BC318E0383337818FFC-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1BC318E0383337818FFC-R151-01","test":"TEST-1BC318E0383337818FFC-R151-01","status":"NotRun"},{"requirement":"REQ-1BC318E0383337818FFC-R151-02","test":"TEST-1BC318E0383337818FFC-R151-02","status":"NotRun"},{"requirement":"REQ-1BC318E0383337818FFC-R159-01","test":"TEST-1BC318E0383337818FFC-R159-01","status":"NotRun"},{"requirement":"REQ-1BC318E0383337818FFC-R160-01","test":"TEST-1BC318E0383337818FFC-R160-01","status":"NotRun"},{"requirement":"REQ-1BC318E0383337818FFC-R224-01","test":"TEST-1BC318E0383337818FFC-R224-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-recovery/src/undo.rs
@@ -226,3 +226,10 @@ Controlling design references: [91-d1c-crash-evidence-matrix.md](../../../docs/i
 **TEST-1BC318E0383337818FFC-R160-01 (NotRun; verifies REQ-1BC318E0383337818FFC-R160-01).** Recover verified reserve 02 followed by no TxBegin; leave 02 burned, same scoped key unresolved, no durable abort.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Rev224 — D1C-ID1 checked recovery candidate
+
+**REQ-1BC318E0383337818FFC-R224-01.** Unresolved terminal is UnknownOutcome, never a synthesized abort, decrement H or destructive rollback. Reserve-only remains a candidate with terminal completeness false.
+
+**TEST-1BC318E0383337818FFC-R224-01 (verifies REQ-1BC318E0383337818FFC-R224-01).** Unknown terminal classification; no durable abort/repair through this module. Actual integrated evidence is recorded in the separate register.

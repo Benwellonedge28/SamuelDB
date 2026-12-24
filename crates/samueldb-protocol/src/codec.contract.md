@@ -3,8 +3,8 @@ document_id: "SDB-DOC-124B099F7A4F6C13225A"
 title: "Rust contract: crates/samueldb-protocol/src/codec.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-protocol/src/codec.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/protocol.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-124B099F7A4F6C13225A-813FFB0E44","REQ-124B099F7A4F6C13225A-6D2BA34116","REQ-124B099F7A4F6C13225A-R154-01","REQ-124B099F7A4F6C13225A-R154-02","REQ-124B099F7A4F6C13225A-R193-01","REQ-124B099F7A4F6C13225A-R196-01","REQ-124B099F7A4F6C13225A-R197-01"]
-test_ids: ["TEST-124B099F7A4F6C13225A-A2E94225D0","TEST-124B099F7A4F6C13225A-4F0E64211D","TEST-124B099F7A4F6C13225A-8FD252933C","TEST-124B099F7A4F6C13225A-R154-01","TEST-124B099F7A4F6C13225A-R154-02","TEST-124B099F7A4F6C13225A-R193-01","TEST-124B099F7A4F6C13225A-R196-01","TEST-124B099F7A4F6C13225A-R197-01"]
+requirement_ids: ["REQ-124B099F7A4F6C13225A-813FFB0E44","REQ-124B099F7A4F6C13225A-6D2BA34116","REQ-124B099F7A4F6C13225A-R154-01","REQ-124B099F7A4F6C13225A-R154-02","REQ-124B099F7A4F6C13225A-R193-01","REQ-124B099F7A4F6C13225A-R196-01","REQ-124B099F7A4F6C13225A-R197-01","REQ-124B099F7A4F6C13225A-R235-01"]
+test_ids: ["TEST-124B099F7A4F6C13225A-A2E94225D0","TEST-124B099F7A4F6C13225A-4F0E64211D","TEST-124B099F7A4F6C13225A-8FD252933C","TEST-124B099F7A4F6C13225A-R154-01","TEST-124B099F7A4F6C13225A-R154-02","TEST-124B099F7A4F6C13225A-R193-01","TEST-124B099F7A4F6C13225A-R196-01","TEST-124B099F7A4F6C13225A-R197-01","TEST-124B099F7A4F6C13225A-R235-01"]
 referenced_requirement_ids: ["F24","F25","F54"]
 prior_document_sha256: "d1c62d75ea2b5653959e2a3b9807974ef3e01fa7c062c39709daf60002263200"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a55d342e9b9530f962033453dff88e3932554e15efd98a1a34c3ae819b09d903"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-124B099F7A4F6C13225A-813FFB0E44","REQ-124B099F7A4F6C13225A-6D2BA34116"],"dependency":["TEST-124B099F7A4F6C13225A-8FD252933C"],"verification":["TEST-124B099F7A4F6C13225A-8FD252933C"]}}
-paired_requirement_tests: [{"requirement":"REQ-124B099F7A4F6C13225A-R154-01","test":"TEST-124B099F7A4F6C13225A-R154-01","status":"NotRun"},{"requirement":"REQ-124B099F7A4F6C13225A-R154-02","test":"TEST-124B099F7A4F6C13225A-R154-02","status":"NotRun"},{"requirement":"REQ-124B099F7A4F6C13225A-R193-01","test":"TEST-124B099F7A4F6C13225A-R193-01","status":"NotRun"},{"requirement":"REQ-124B099F7A4F6C13225A-R196-01","test":"TEST-124B099F7A4F6C13225A-R196-01","status":"NotRun"},{"requirement":"REQ-124B099F7A4F6C13225A-R197-01","test":"TEST-124B099F7A4F6C13225A-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-124B099F7A4F6C13225A-R154-01","test":"TEST-124B099F7A4F6C13225A-R154-01","status":"NotRun"},{"requirement":"REQ-124B099F7A4F6C13225A-R154-02","test":"TEST-124B099F7A4F6C13225A-R154-02","status":"NotRun"},{"requirement":"REQ-124B099F7A4F6C13225A-R193-01","test":"TEST-124B099F7A4F6C13225A-R193-01","status":"NotRun"},{"requirement":"REQ-124B099F7A4F6C13225A-R196-01","test":"TEST-124B099F7A4F6C13225A-R196-01","status":"NotRun"},{"requirement":"REQ-124B099F7A4F6C13225A-R197-01","test":"TEST-124B099F7A4F6C13225A-R197-01","status":"NotRun"},{"requirement":"REQ-124B099F7A4F6C13225A-R235-01","test":"TEST-124B099F7A4F6C13225A-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact W1 per-kind field registry and qualified encoder/decoder closure remain open."}
 r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of proposed Hello field encoding choices and separate selected helper graph; other message registry/actual W1 negotiation, credentials, transport and all runtime/build remain unqualified."}
 approved_design_scopes: ["W1-HELLO-CODEC0: D4 scoped; runtime NotRun"]
@@ -289,3 +289,10 @@ Controlling design references: [protocol.md](../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 local fixture source and selected workspace candidate
+
+REQ-124B099F7A4F6C13225A-R235-01: Exact W1 typed Hello frame with borrowed values validated by selected Encoding structural owner; Protocol owns literal fields, required mask, version intervals, sorted unique disjoint feature strings and name cap. Preflight complete destination and work before Encoding payload fill and fixed header copy. No actual session/negotiation.
+
+TEST-124B099F7A4F6C13225A-R235-01: HC0 positive independent 162-byte literal golden and reencoding, empty/absent name, semantic malformed map, undergrant and output canary. Separate exact actual local build/graph/test register; no hosted CI, live network, public authority or deployment evidence.

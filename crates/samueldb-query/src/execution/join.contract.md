@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F39F30A21F2C4880235B"
 title: "Rust contract: crates/samueldb-query/src/execution/join.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 170
+revision: 6
+package_revision: 221
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/execution/join.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F39F30A21F2C4880235B-9E73E878F3","REQ-F39F30A21F2C4880235B-53D0C7ED15","REQ-F39F30A21F2C4880235B-R153-01","REQ-F39F30A21F2C4880235B-R153-02","REQ-F39F30A21F2C4880235B-R169-01","REQ-F39F30A21F2C4880235B-R170-01"]
-test_ids: ["TEST-F39F30A21F2C4880235B-2B1D6194EB","TEST-F39F30A21F2C4880235B-48C4A42302","TEST-F39F30A21F2C4880235B-A6A0BF138A","TEST-F39F30A21F2C4880235B-R153-01","TEST-F39F30A21F2C4880235B-R153-02","TEST-F39F30A21F2C4880235B-R169-01","TEST-F39F30A21F2C4880235B-R170-01"]
+requirement_ids: ["REQ-F39F30A21F2C4880235B-9E73E878F3","REQ-F39F30A21F2C4880235B-53D0C7ED15","REQ-F39F30A21F2C4880235B-R153-01","REQ-F39F30A21F2C4880235B-R153-02","REQ-F39F30A21F2C4880235B-R169-01","REQ-F39F30A21F2C4880235B-R170-01","REQ-F39F30A21F2C4880235B-R221-JOIN-01"]
+test_ids: ["TEST-F39F30A21F2C4880235B-2B1D6194EB","TEST-F39F30A21F2C4880235B-48C4A42302","TEST-F39F30A21F2C4880235B-A6A0BF138A","TEST-F39F30A21F2C4880235B-R153-01","TEST-F39F30A21F2C4880235B-R153-02","TEST-F39F30A21F2C4880235B-R169-01","TEST-F39F30A21F2C4880235B-R170-01","TEST-F39F30A21F2C4880235B-R221-JOIN-01"]
 referenced_requirement_ids: ["F17","F59","P099"]
 prior_document_sha256: "97d9c4b2151626e5715348949247a9e4edbdd65351430c3bde3d24b1bb08d4ae"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "0a2a5e14a01f9557a76258af9f5aaf128bf97dd3e64111f08bd5ad39ca586b2b"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-F39F30A21F2C4880235B-9E73E878F3","REQ-F39F30A21F2C4880235B-53D0C7ED15"],"dependency":["TEST-F39F30A21F2C4880235B-A6A0BF138A"],"verification":["TEST-F39F30A21F2C4880235B-A6A0BF138A"]}}
-paired_requirement_tests: [{"requirement":"REQ-F39F30A21F2C4880235B-R153-01","test":"TEST-F39F30A21F2C4880235B-R153-01","status":"NotRun"},{"requirement":"REQ-F39F30A21F2C4880235B-R153-02","test":"TEST-F39F30A21F2C4880235B-R153-02","status":"NotRun"},{"requirement":"REQ-F39F30A21F2C4880235B-R169-01","test":"TEST-F39F30A21F2C4880235B-R169-01","status":"NotRun"},{"requirement":"REQ-F39F30A21F2C4880235B-R170-01","test":"TEST-F39F30A21F2C4880235B-R170-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F39F30A21F2C4880235B-R153-01","test":"TEST-F39F30A21F2C4880235B-R153-01","status":"NotRun"},{"requirement":"REQ-F39F30A21F2C4880235B-R153-02","test":"TEST-F39F30A21F2C4880235B-R153-02","status":"NotRun"},{"requirement":"REQ-F39F30A21F2C4880235B-R169-01","test":"TEST-F39F30A21F2C4880235B-R169-01","status":"NotRun"},{"requirement":"REQ-F39F30A21F2C4880235B-R170-01","test":"TEST-F39F30A21F2C4880235B-R170-01","status":"NotRun"},{"requirement":"REQ-F39F30A21F2C4880235B-R221-JOIN-01","test":"TEST-F39F30A21F2C4880235B-R221-JOIN-01","status":"Pass"}]
 ---
 
 # Rust contract: crates/samueldb-query/src/execution/join.rs
@@ -275,3 +275,14 @@ Controlling design references: [102-sqlj1-join-execution-and-order.md](../../../
 **TEST-F39F30A21F2C4880235B-R170-01 (NotRun; verifies REQ-F39F30A21F2C4880235B-R170-01).** NotRun: Across two right pages, one real ON match rejected by WHERE then only nonmatches: no synthetic row. Repeat with zero real ON and complete right scan: exactly one virtual extension. Fail right drain on second left after staging multiple pairs: no public output.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 221 — exact local SQL-J1 owner integration
+
+**REQ-F39F30A21F2C4880235B-R221-JOIN-01.** Retain separate role/field/purpose identity for equality and all residual/WHERE/projection references, canonical SQL role names and expected relation IDs, resolve only owner-lent immutable selected descriptors. Validate both exact declared join domains and every predicate node/contiguous typed parameter slot globally across ON and WHERE, including unreachable branches. One nested left-PK/right-PK walk over original Transaction replay scanner: equality True then residual True sets had_on before WHERE, UNKNOWN never matches; synthetic right NULL extension only after right EOF and checked finish_outer drain when no ON True; apply WHERE once to synthetic. No right traversal for actual empty left, with both-role owner admission already required. Stage every matching occurrence as distinct charged row; grow by actual demand with checked preallocation and moves only, no Cartesian product or semantic cap. Output schema retains exact qualified alias/field labels, stable field IDs and right result nullable for LEFT; one metadata envelope even zero rows, separate from Q0/aggregate. Original read, clock, authorization, drain and final transfer remain Transaction/Core-owned. Every error discards existing prefix/values with checked cleanup; no public result prefix, fallback, reordering or deduplication.
+
+**TEST-F39F30A21F2C4880235B-R221-JOIN-01 (Pass; verifies REQ-F39F30A21F2C4880235B-R221-JOIN-01; local scope).** Four selected local kernel/structural cases pass: exact shared parameter inventory and incompatible/unused argument refusal, same raw field ID distinct qualified role and LEFT schema nullability, exact-demand charged duplicate-preserving row movement with refused budget clearing prefix. Preauthorization role-use deduplication compares public normalized field spelling only, including missing sentinel names, so distinct absent fields retain distinct inventory slots and the same charged work as distinct discovered IDs. Regression join_pre_authorization_name_inventory_is_spelling_based_not_discovered_ids passed exact slots/work equality. The selected Query suite has 25 units and 1 clone compile-negative doctest; all-target -D warnings pass. Actual scoped host evidence is recorded below; the broader historical design vectors remain distinct.
+
+Actual registered selected native cases actual_sqlj1_lj1_to_lj6_exact_order_null_extension_and_same_cut, actual_sqlj1_self_join_different_roles_and_replay_refusal, actual_sqlj1_role_denials_even_empty_left_and_broader_refusal, actual_sqlj1_cancellation_keeps_one_original_transfer_and_restores_backing, actual_sqlj1_typed_slot_projection_and_budget_refusals and actual_sqlj1_distinct_hidden_absent_pairs_keep_equal_budget_and_custody all pass against the genuine original Transaction scanner. Exact matched-before-WHERE/Null-extension/order, same-cut, two independent role uses, typed refusal, budget/hidden-absent nondisclosure and cancellation/transfer custody are observed. Do not infer every broader historical LJ or hosted test from these six named scoped tests; no wider provider/release credit.
+
+Broader SQL-J1 ORDER/LIMIT, cross model, remote/durable, optimizer, partial outputs and hosted publication/CI remain separately gated.

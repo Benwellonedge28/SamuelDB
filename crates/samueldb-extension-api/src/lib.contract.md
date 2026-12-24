@@ -3,10 +3,10 @@ document_id: "SDB-DOC-63BCAEFB8ADC0AAEAF5E"
 title: "Rust contract: crates/samueldb-extension-api/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 233
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-extension-api/src/lib.rs"
 contract_level: 4
 design_path: "crates/samueldb-extension-api/src/lib.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/extension-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-63BCAEFB8ADC0AAEAF5E-813FFB0E44","REQ-63BCAEFB8ADC0AAEAF5E-6D2BA34116","REQ-63BCAEFB8ADC0AAEAF5E-R153-01","REQ-63BCAEFB8ADC0AAEAF5E-R153-02","REQ-63BCAEFB8ADC0AAEAF5E-R193-01","REQ-63BCAEFB8ADC0AAEAF5E-R195-01","REQ-63BCAEFB8ADC0AAEAF5E-R196-01","REQ-63BCAEFB8ADC0AAEAF5E-R196-02","REQ-63BCAEFB8ADC0AAEAF5E-R196-03"]
-test_ids: ["TEST-63BCAEFB8ADC0AAEAF5E-A2E94225D0","TEST-63BCAEFB8ADC0AAEAF5E-E3641F06A0","TEST-63BCAEFB8ADC0AAEAF5E-83E15902D6","TEST-63BCAEFB8ADC0AAEAF5E-R153-01","TEST-63BCAEFB8ADC0AAEAF5E-R153-02","TEST-63BCAEFB8ADC0AAEAF5E-R193-01","TEST-63BCAEFB8ADC0AAEAF5E-R195-01","TEST-63BCAEFB8ADC0AAEAF5E-R196-01","TEST-63BCAEFB8ADC0AAEAF5E-R196-02","TEST-63BCAEFB8ADC0AAEAF5E-R196-03"]
+requirement_ids: ["REQ-63BCAEFB8ADC0AAEAF5E-813FFB0E44","REQ-63BCAEFB8ADC0AAEAF5E-6D2BA34116","REQ-63BCAEFB8ADC0AAEAF5E-R153-01","REQ-63BCAEFB8ADC0AAEAF5E-R153-02","REQ-63BCAEFB8ADC0AAEAF5E-R193-01","REQ-63BCAEFB8ADC0AAEAF5E-R195-01","REQ-63BCAEFB8ADC0AAEAF5E-R196-01","REQ-63BCAEFB8ADC0AAEAF5E-R196-02","REQ-63BCAEFB8ADC0AAEAF5E-R196-03","REQ-63BCAEFB8ADC0AAEAF5E-R233-01"]
+test_ids: ["TEST-63BCAEFB8ADC0AAEAF5E-A2E94225D0","TEST-63BCAEFB8ADC0AAEAF5E-E3641F06A0","TEST-63BCAEFB8ADC0AAEAF5E-83E15902D6","TEST-63BCAEFB8ADC0AAEAF5E-R153-01","TEST-63BCAEFB8ADC0AAEAF5E-R153-02","TEST-63BCAEFB8ADC0AAEAF5E-R193-01","TEST-63BCAEFB8ADC0AAEAF5E-R195-01","TEST-63BCAEFB8ADC0AAEAF5E-R196-01","TEST-63BCAEFB8ADC0AAEAF5E-R196-02","TEST-63BCAEFB8ADC0AAEAF5E-R196-03","TEST-63BCAEFB8ADC0AAEAF5E-R233-01"]
 referenced_requirement_ids: ["F53","F63"]
 prior_document_sha256: "b784cdb65da6b36721e6663001e43b839ec7e59676be283085bd19c5d9a6c918"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "847a7d4a59b8b4f8d76ecc29cf59ec04e26b7f794bd024d520ba85722f5c4061"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-63BCAEFB8ADC0AAEAF5E-813FFB0E44","REQ-63BCAEFB8ADC0AAEAF5E-6D2BA34116"],"dependency":["TEST-63BCAEFB8ADC0AAEAF5E-83E15902D6"],"verification":["TEST-63BCAEFB8ADC0AAEAF5E-83E15902D6"]}}
-paired_requirement_tests: [{"requirement":"REQ-63BCAEFB8ADC0AAEAF5E-R153-01","test":"TEST-63BCAEFB8ADC0AAEAF5E-R153-01","status":"NotRun"},{"requirement":"REQ-63BCAEFB8ADC0AAEAF5E-R153-02","test":"TEST-63BCAEFB8ADC0AAEAF5E-R153-02","status":"NotRun"},{"requirement":"REQ-63BCAEFB8ADC0AAEAF5E-R193-01","test":"TEST-63BCAEFB8ADC0AAEAF5E-R193-01","status":"NotRun"},{"requirement":"REQ-63BCAEFB8ADC0AAEAF5E-R195-01","test":"TEST-63BCAEFB8ADC0AAEAF5E-R195-01","status":"NotRun"},{"requirement":"REQ-63BCAEFB8ADC0AAEAF5E-R196-01","test":"TEST-63BCAEFB8ADC0AAEAF5E-R196-01","status":"NotRun"},{"requirement":"REQ-63BCAEFB8ADC0AAEAF5E-R196-02","test":"TEST-63BCAEFB8ADC0AAEAF5E-R196-02","status":"NotRun"},{"requirement":"REQ-63BCAEFB8ADC0AAEAF5E-R196-03","test":"TEST-63BCAEFB8ADC0AAEAF5E-R196-03","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-63BCAEFB8ADC0AAEAF5E-R153-01","test":"TEST-63BCAEFB8ADC0AAEAF5E-R153-01","status":"NotRun"},{"requirement":"REQ-63BCAEFB8ADC0AAEAF5E-R153-02","test":"TEST-63BCAEFB8ADC0AAEAF5E-R153-02","status":"NotRun"},{"requirement":"REQ-63BCAEFB8ADC0AAEAF5E-R193-01","test":"TEST-63BCAEFB8ADC0AAEAF5E-R193-01","status":"NotRun"},{"requirement":"REQ-63BCAEFB8ADC0AAEAF5E-R195-01","test":"TEST-63BCAEFB8ADC0AAEAF5E-R195-01","status":"NotRun"},{"requirement":"REQ-63BCAEFB8ADC0AAEAF5E-R196-01","test":"TEST-63BCAEFB8ADC0AAEAF5E-R196-01","status":"NotRun"},{"requirement":"REQ-63BCAEFB8ADC0AAEAF5E-R196-02","test":"TEST-63BCAEFB8ADC0AAEAF5E-R196-02","status":"NotRun"},{"requirement":"REQ-63BCAEFB8ADC0AAEAF5E-R196-03","test":"TEST-63BCAEFB8ADC0AAEAF5E-R196-03","status":"NotRun"},{"requirement":"REQ-63BCAEFB8ADC0AAEAF5E-R233-01","test":"TEST-63BCAEFB8ADC0AAEAF5E-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact public descriptor versus handle API inventory and feature selection."}
 r195_review: {"disposition":"EXT0-BOOL-DESC scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
@@ -313,3 +313,11 @@ Controlling design references: [extension-api.md](../../../docs/implementation/c
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 233 — Independent EXT0 and EXT1 selected local façades
+
+**REQ-63BCAEFB8ADC0AAEAF5E-R233-01.** Default off; exact ext0-bool-desc and ext1-metadata-plan mutually exclusive. EXT0 normal nine roles, EXT1 normal three roles, no external/normal/dev/build dependency, no runtime artifact or effect authority. Named four approved EXT0 private test children only under cfg(test); preserve actual module paths, no public proof constructor or combined union. Scratch-only Cargo harness verifies this selected graph while repository Cargo root/lock remain unchanged and unactivated.
+
+**TEST-63BCAEFB8ADC0AAEAF5E-R233-01 (NotRun; verifies REQ-63BCAEFB8ADC0AAEAF5E-R233-01).** Inspect normal versus test dep-info and metadata for exact role sets, zero deps, default-off compilation, combined-selector refusal; both independent tests and strict Clippy. No production runtime or workspace release claim.
+
+Prior approved design body preserved. Local selected test evidence is tracked separately from design traceability; no production profile, registry, deployment or repository build activation follows.

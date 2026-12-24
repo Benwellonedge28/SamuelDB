@@ -3,8 +3,8 @@ document_id: "SDB-DOC-941E20C557ED0111EE36"
 title: "Rust contract: crates/samueldb-model/src/tensor/tensor.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 8
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/tensor/tensor.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-941E20C557ED0111EE36-813FFB0E44","REQ-941E20C557ED0111EE36-6D2BA34116","REQ-941E20C557ED0111EE36-R153-01","REQ-941E20C557ED0111EE36-R153-02","REQ-941E20C557ED0111EE36-R165-01","REQ-941E20C557ED0111EE36-R193-01","REQ-941E20C557ED0111EE36-R195-01","REQ-941E20C557ED0111EE36-R196-01"]
-test_ids: ["TEST-941E20C557ED0111EE36-A2E94225D0","TEST-941E20C557ED0111EE36-E3C1872F0A","TEST-941E20C557ED0111EE36-26A923AB66","TEST-941E20C557ED0111EE36-R153-01","TEST-941E20C557ED0111EE36-R153-02","TEST-941E20C557ED0111EE36-R165-01","TEST-941E20C557ED0111EE36-R193-01","TEST-941E20C557ED0111EE36-R195-01","TEST-941E20C557ED0111EE36-R196-01"]
+requirement_ids: ["REQ-941E20C557ED0111EE36-813FFB0E44","REQ-941E20C557ED0111EE36-6D2BA34116","REQ-941E20C557ED0111EE36-R153-01","REQ-941E20C557ED0111EE36-R153-02","REQ-941E20C557ED0111EE36-R165-01","REQ-941E20C557ED0111EE36-R193-01","REQ-941E20C557ED0111EE36-R195-01","REQ-941E20C557ED0111EE36-R196-01","REQ-941E20C557ED0111EE36-R234-01"]
+test_ids: ["TEST-941E20C557ED0111EE36-A2E94225D0","TEST-941E20C557ED0111EE36-E3C1872F0A","TEST-941E20C557ED0111EE36-26A923AB66","TEST-941E20C557ED0111EE36-R153-01","TEST-941E20C557ED0111EE36-R153-02","TEST-941E20C557ED0111EE36-R165-01","TEST-941E20C557ED0111EE36-R193-01","TEST-941E20C557ED0111EE36-R195-01","TEST-941E20C557ED0111EE36-R196-01","TEST-941E20C557ED0111EE36-R234-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P099"]
 prior_document_sha256: "efbd2b4a45d157d8b4e601d52cc8b6d90541a9dc5a6dbc836317ffde36c03a49"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "5f6a5e600856654f4b6c52e48fc12a103457d7e6eb280ec6e5ffaa46f4947cdc"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-941E20C557ED0111EE36-813FFB0E44","REQ-941E20C557ED0111EE36-6D2BA34116"],"dependency":["TEST-941E20C557ED0111EE36-26A923AB66"],"verification":["TEST-941E20C557ED0111EE36-26A923AB66"]}}
-paired_requirement_tests: [{"requirement":"REQ-941E20C557ED0111EE36-R153-01","test":"TEST-941E20C557ED0111EE36-R153-01","status":"NotRun"},{"requirement":"REQ-941E20C557ED0111EE36-R153-02","test":"TEST-941E20C557ED0111EE36-R153-02","status":"NotRun"},{"requirement":"REQ-941E20C557ED0111EE36-R165-01","test":"TEST-941E20C557ED0111EE36-R165-01","status":"NotRun"},{"requirement":"REQ-941E20C557ED0111EE36-R193-01","test":"TEST-941E20C557ED0111EE36-R193-01","status":"NotRun"},{"requirement":"REQ-941E20C557ED0111EE36-R195-01","test":"TEST-941E20C557ED0111EE36-R195-01","status":"NotRun"},{"requirement":"REQ-941E20C557ED0111EE36-R196-01","test":"TEST-941E20C557ED0111EE36-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-941E20C557ED0111EE36-R153-01","test":"TEST-941E20C557ED0111EE36-R153-01","status":"NotRun"},{"requirement":"REQ-941E20C557ED0111EE36-R153-02","test":"TEST-941E20C557ED0111EE36-R153-02","status":"NotRun"},{"requirement":"REQ-941E20C557ED0111EE36-R165-01","test":"TEST-941E20C557ED0111EE36-R165-01","status":"NotRun"},{"requirement":"REQ-941E20C557ED0111EE36-R193-01","test":"TEST-941E20C557ED0111EE36-R193-01","status":"NotRun"},{"requirement":"REQ-941E20C557ED0111EE36-R195-01","test":"TEST-941E20C557ED0111EE36-R195-01","status":"NotRun"},{"requirement":"REQ-941E20C557ED0111EE36-R196-01","test":"TEST-941E20C557ED0111EE36-R196-01","status":"NotRun"},{"requirement":"REQ-941E20C557ED0111EE36-R234-01","test":"TEST-941E20C557ED0111EE36-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Qualified dense layout/source evidence and reducer semantics"}
 r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Explicit approval of isolated pure model helper scope and selected same-owner library graph; no new provider/engine/transaction feature. Explicit approval of exact MODEL-COO1-lookup-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
 approved_design_scopes: ["MODEL-COO1-lookup-pure: D4 scoped; runtime NotRun","MODEL-TENSOR1-shape-pure: D4 scoped; runtime NotRun"]
@@ -307,3 +307,9 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R234 isolated pure Model source candidate
+
+**REQ-941E20C557ED0111EE36-R234-01.** Validate exact complete row-major dense typed value count and each owner Integer, last-axis-fastest checked odometer, charged immutable copied output and checked cleanup; separate borrowed sparse lookup delegates without dense materialization. Resource custody stays original through existing Core reexports; no direct Numeric/Resource, live provider, public data release or new default feature. Candidate root/manifest changes are isolated verification evidence, not active source handoff. Earlier scope exclusions remain unchanged.
+
+**TEST-941E20C557ED0111EE36-R234-01 (NotRun in documentary register; separate actual external host fixture evidence).** Actual dense 0,2,3,5; missing value refuses; arbitrary exact sparse huge shape lookup returns declared fill. External host supplies exact owner Resource and typed value constructors without adding Model dev/normal dependency. Private unit child attachment remains separately held where its owner fixture cannot be supplied within the selected unchanged graph.

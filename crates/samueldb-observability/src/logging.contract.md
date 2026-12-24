@@ -284,3 +284,10 @@ Controlling design references: [observability.md](../../../docs/implementation/c
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev233 — isolated registered synthetic source roles
+
+**REQ-634E1D018547F20B82ED-R233-01.** Fixed LogFact validates known outcome only at Terminal phase; delivery failure never rewrites committed outcome. No sink, timestamps or raw fallback. Source selected only in independent scratch graph; ordinary workspace activation is held.
+
+**TEST-634E1D018547F20B82ED-R233-01 (NotRun in design; verifies REQ-634E1D018547F20B82ED-R233-01).** Exercise matching selected local fixture and negative feature/custody controls; retain actual separate execution evidence. No hosted or production qualification.

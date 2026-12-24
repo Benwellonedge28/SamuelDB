@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8CE9FB991CBA3EC811B6"
 title: "Rust contract: crates/samueldb-numeric/src/bigint.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 194
+revision: 10
+package_revision: 232
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/bigint.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8CE9FB991CBA3EC811B6-813FFB0E44","REQ-8CE9FB991CBA3EC811B6-6D2BA34116","REQ-8CE9FB991CBA3EC811B6-R148-01","REQ-8CE9FB991CBA3EC811B6-R148-02","REQ-8CE9FB991CBA3EC811B6-R158-01","REQ-8CE9FB991CBA3EC811B6-R171-01","REQ-8CE9FB991CBA3EC811B6-R172-01","REQ-8CE9FB991CBA3EC811B6-R190-01","REQ-8CE9FB991CBA3EC811B6-R194-01"]
-test_ids: ["TEST-8CE9FB991CBA3EC811B6-A2E94225D0","TEST-8CE9FB991CBA3EC811B6-1865E8E7DD","TEST-8CE9FB991CBA3EC811B6-7D0995E982","TEST-8CE9FB991CBA3EC811B6-R148-01","TEST-8CE9FB991CBA3EC811B6-R148-02","TEST-8CE9FB991CBA3EC811B6-R158-01","TEST-8CE9FB991CBA3EC811B6-R171-01","TEST-8CE9FB991CBA3EC811B6-R172-01","TEST-8CE9FB991CBA3EC811B6-R190-01","TEST-8CE9FB991CBA3EC811B6-R194-01"]
+requirement_ids: ["REQ-8CE9FB991CBA3EC811B6-813FFB0E44","REQ-8CE9FB991CBA3EC811B6-6D2BA34116","REQ-8CE9FB991CBA3EC811B6-R148-01","REQ-8CE9FB991CBA3EC811B6-R148-02","REQ-8CE9FB991CBA3EC811B6-R158-01","REQ-8CE9FB991CBA3EC811B6-R171-01","REQ-8CE9FB991CBA3EC811B6-R172-01","REQ-8CE9FB991CBA3EC811B6-R190-01","REQ-8CE9FB991CBA3EC811B6-R194-01","REQ-8CE9FB991CBA3EC811B6-R216-01","REQ-8CE9FB991CBA3EC811B6-R229-01","REQ-8CE9FB991CBA3EC811B6-R232-01"]
+test_ids: ["TEST-8CE9FB991CBA3EC811B6-A2E94225D0","TEST-8CE9FB991CBA3EC811B6-1865E8E7DD","TEST-8CE9FB991CBA3EC811B6-7D0995E982","TEST-8CE9FB991CBA3EC811B6-R148-01","TEST-8CE9FB991CBA3EC811B6-R148-02","TEST-8CE9FB991CBA3EC811B6-R158-01","TEST-8CE9FB991CBA3EC811B6-R171-01","TEST-8CE9FB991CBA3EC811B6-R172-01","TEST-8CE9FB991CBA3EC811B6-R190-01","TEST-8CE9FB991CBA3EC811B6-R194-01","TEST-8CE9FB991CBA3EC811B6-R216-01","TEST-8CE9FB991CBA3EC811B6-R229-01","TEST-8CE9FB991CBA3EC811B6-R232-01"]
 referenced_requirement_ids: ["F05","P099"]
 prior_document_sha256: "745b5ffa5d02ab549ace606baa24afa183510c7a454befae2e2b20b8dc272ef1"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R194 bounded design closure candidate; approval and runtime se
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "75580fa256894a8c7e11e7368cb990e5c58b12f37a9de12d51d2f2cdf656d0d2"
-paired_requirement_tests: [{"requirement":"REQ-8CE9FB991CBA3EC811B6-R148-01","test":"TEST-8CE9FB991CBA3EC811B6-R148-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R148-02","test":"TEST-8CE9FB991CBA3EC811B6-R148-02","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R158-01","test":"TEST-8CE9FB991CBA3EC811B6-R158-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R171-01","test":"TEST-8CE9FB991CBA3EC811B6-R171-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R172-01","test":"TEST-8CE9FB991CBA3EC811B6-R172-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R190-01","test":"TEST-8CE9FB991CBA3EC811B6-R190-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R194-01","test":"TEST-8CE9FB991CBA3EC811B6-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8CE9FB991CBA3EC811B6-R148-01","test":"TEST-8CE9FB991CBA3EC811B6-R148-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R148-02","test":"TEST-8CE9FB991CBA3EC811B6-R148-02","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R158-01","test":"TEST-8CE9FB991CBA3EC811B6-R158-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R171-01","test":"TEST-8CE9FB991CBA3EC811B6-R171-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R172-01","test":"TEST-8CE9FB991CBA3EC811B6-R172-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R190-01","test":"TEST-8CE9FB991CBA3EC811B6-R190-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R194-01","test":"TEST-8CE9FB991CBA3EC811B6-R194-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R216-01","test":"TEST-8CE9FB991CBA3EC811B6-R216-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R229-01","test":"TEST-8CE9FB991CBA3EC811B6-R229-01","status":"NotRun"},{"requirement":"REQ-8CE9FB991CBA3EC811B6-R232-01","test":"TEST-8CE9FB991CBA3EC811B6-R232-01","status":"NotRun"}]
 r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 ---
 
@@ -311,3 +311,26 @@ Controlling design references: [numeric.md](../../../docs/implementation/crates/
 **Remaining gate:** Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## Revision 216 — Exact attempt lineage for retained integer limbs
+
+**REQ-8CE9FB991CBA3EC811B6-R216-01.** `matches_attempt` MUST compare the original retained magnitude buffer against Resource-owned AttemptLineage without taking a lock, allocating, copying, inspecting limbs or refunding. Only canonical zero carries no backing and matches vacuously; the containing row/result must independently prove its own exact custody. No same-ledger equivalence or raw-label substitution. Existing `same_ledger` and canonical constructors preserve their independent roles.
+
+**TEST-8CE9FB991CBA3EC811B6-R216-01.** Actual `tests::exact_attempt_lineage_rejects_same_ledger_mixed_numeric_members` verifies descendant grant magnitude accepted against its owner lineage, same-ledger sibling and foreign magnitude denied, canonical zero neutral, and unchanged ledger during comparison. Checked cleanup refunds original exact charges.
+
+The specific scoped local checks do not assert overall production qualification or mutate existing profile activation; broad runtime evidence remains NotRun.
+
+
+## Rev229 — atomic private typed batch and original custody
+
+**REQ-8CE9FB991CBA3EC811B6-R229-01.** MUST mark exact original charged magnitude backing unresolved without refund. Zero has no backing; no authority or new value created.
+
+**TEST-8CE9FB991CBA3EC811B6-R229-01 (NotRun in design; verifies REQ-8CE9FB991CBA3EC811B6-R229-01).** Standalone actual scalar custody fixture: nonzero Integer retained charge then release/admission/snapshot refused. Prior numeric regression. Actual scoped local evidence separately registered.
+
+
+## R232 exact bounded factorization and custody
+
+A moved limb-buffer strict admission or private normalization MUST settle the exact buffer owner's retained charge on rejected scope, work, sign, noncanonical high limb or normalized zero. It must never claim successful cleanup after failed resource settlement. Successful nonzero construction moves original backing unchanged. Borrowed-input arithmetic and public interfaces remain unchanged. Acceptance: moved foreign buffer and malformed high-zero limb refuse and immediately settle original charge; zero consumes/retires its empty original buffer, with no retained backing.
+
+REQ-8CE9FB991CBA3EC811B6-R232-01 / TEST-8CE9FB991CBA3EC811B6-R232-01 — runtime observation remains separate from this contract.

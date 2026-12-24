@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D8BB895817AD7F4AF1D1"
 title: "Rust contract: crates/samueldb-server/src/session.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-server/src/session.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/server.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D8BB895817AD7F4AF1D1-9E73E878F3","REQ-D8BB895817AD7F4AF1D1-53D0C7ED15","REQ-D8BB895817AD7F4AF1D1-R154-01","REQ-D8BB895817AD7F4AF1D1-R154-02","REQ-D8BB895817AD7F4AF1D1-R193-01","REQ-D8BB895817AD7F4AF1D1-R195-01","REQ-D8BB895817AD7F4AF1D1-R196-01"]
-test_ids: ["TEST-D8BB895817AD7F4AF1D1-2B1D6194EB","TEST-D8BB895817AD7F4AF1D1-AACBDF48C5","TEST-D8BB895817AD7F4AF1D1-B42D054B72","TEST-D8BB895817AD7F4AF1D1-R154-01","TEST-D8BB895817AD7F4AF1D1-R154-02","TEST-D8BB895817AD7F4AF1D1-R193-01","TEST-D8BB895817AD7F4AF1D1-R195-01","TEST-D8BB895817AD7F4AF1D1-R196-01"]
+requirement_ids: ["REQ-D8BB895817AD7F4AF1D1-9E73E878F3","REQ-D8BB895817AD7F4AF1D1-53D0C7ED15","REQ-D8BB895817AD7F4AF1D1-R154-01","REQ-D8BB895817AD7F4AF1D1-R154-02","REQ-D8BB895817AD7F4AF1D1-R193-01","REQ-D8BB895817AD7F4AF1D1-R195-01","REQ-D8BB895817AD7F4AF1D1-R196-01","REQ-D8BB895817AD7F4AF1D1-R235-01"]
+test_ids: ["TEST-D8BB895817AD7F4AF1D1-2B1D6194EB","TEST-D8BB895817AD7F4AF1D1-AACBDF48C5","TEST-D8BB895817AD7F4AF1D1-B42D054B72","TEST-D8BB895817AD7F4AF1D1-R154-01","TEST-D8BB895817AD7F4AF1D1-R154-02","TEST-D8BB895817AD7F4AF1D1-R193-01","TEST-D8BB895817AD7F4AF1D1-R195-01","TEST-D8BB895817AD7F4AF1D1-R196-01","TEST-D8BB895817AD7F4AF1D1-R235-01"]
 referenced_requirement_ids: ["F21","F24","F25","F26","P099"]
 prior_document_sha256: "089e16b8e1185375c086e452351ed313a67f14ba1dd7b2c52182709ad005a87e"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "79a8241d402f655151788f19fe8f94b2be5104d6eba44b302be45a32088fd353"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-D8BB895817AD7F4AF1D1-9E73E878F3","REQ-D8BB895817AD7F4AF1D1-53D0C7ED15"],"dependency":["TEST-D8BB895817AD7F4AF1D1-B42D054B72"],"verification":["TEST-D8BB895817AD7F4AF1D1-B42D054B72"]}}
-paired_requirement_tests: [{"requirement":"REQ-D8BB895817AD7F4AF1D1-R154-01","test":"TEST-D8BB895817AD7F4AF1D1-R154-01","status":"NotRun"},{"requirement":"REQ-D8BB895817AD7F4AF1D1-R154-02","test":"TEST-D8BB895817AD7F4AF1D1-R154-02","status":"NotRun"},{"requirement":"REQ-D8BB895817AD7F4AF1D1-R193-01","test":"TEST-D8BB895817AD7F4AF1D1-R193-01","status":"NotRun"},{"requirement":"REQ-D8BB895817AD7F4AF1D1-R195-01","test":"TEST-D8BB895817AD7F4AF1D1-R195-01","status":"NotRun"},{"requirement":"REQ-D8BB895817AD7F4AF1D1-R196-01","test":"TEST-D8BB895817AD7F4AF1D1-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D8BB895817AD7F4AF1D1-R154-01","test":"TEST-D8BB895817AD7F4AF1D1-R154-01","status":"NotRun"},{"requirement":"REQ-D8BB895817AD7F4AF1D1-R154-02","test":"TEST-D8BB895817AD7F4AF1D1-R154-02","status":"NotRun"},{"requirement":"REQ-D8BB895817AD7F4AF1D1-R193-01","test":"TEST-D8BB895817AD7F4AF1D1-R193-01","status":"NotRun"},{"requirement":"REQ-D8BB895817AD7F4AF1D1-R195-01","test":"TEST-D8BB895817AD7F4AF1D1-R195-01","status":"NotRun"},{"requirement":"REQ-D8BB895817AD7F4AF1D1-R196-01","test":"TEST-D8BB895817AD7F4AF1D1-R196-01","status":"NotRun"},{"requirement":"REQ-D8BB895817AD7F4AF1D1-R235-01","test":"TEST-D8BB895817AD7F4AF1D1-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact typed parent/child session capability and policy epoch invalidation interface remain open."}
 r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 approved_design_scopes: ["SERVER-LIFE0: D4 scoped; runtime NotRun"]
@@ -296,3 +296,10 @@ Controlling design references: [server.md](../../../docs/implementation/crates/s
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 local fixture source and selected workspace candidate
+
+REQ-D8BB895817AD7F4AF1D1-R235-01: Finite fixture Read/Write bits and exact session identity, intersection only; no credentials or authorization minting.
+
+TEST-D8BB895817AD7F4AF1D1-R235-01: SL0-02 read-only narrowed refuses write. Separate exact actual local build/graph/test register; no hosted CI, live network, public authority or deployment evidence.

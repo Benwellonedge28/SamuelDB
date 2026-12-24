@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C75A420009CE5F73D140"
 title: "Rust contract: crates/samueldb-schema/src/migration.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-schema/src/migration.rs"
@@ -269,3 +269,10 @@ Controlling design references: [schema.md](../../../docs/implementation/crates/s
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Selected isolated implementation candidate
+
+SCHEMA-DRAFT1 private migration recipe borrows exact classified candidate, rechecks expected epoch/scope/grant and class, emits charged complete target order CopyExact(original FieldID/ordinal) or ExplicitReadNull(new nullable FieldID). Stronger class/missing/invalid/stale/cancel refuses; no field allocation or backfill/publication. Independent host actual [ReadNull(F2),CopyExact(F1,0)] and stale/stronger/no-admitted-work refusal, both explicit release and zero ledger hold verified. No active selector or manifest change.
+
+Actual candidate evidence is recorded separately. All earlier approved roles and full production NotRun status are preserved. The scratch selector and build evidence remain separately recorded, not active workspace or runtime admission.

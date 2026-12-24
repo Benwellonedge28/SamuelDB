@@ -268,3 +268,10 @@ Controlling design references: [query.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev236 — exact selected fixture source
+
+**REQ-B3E3BC267C74348191C9-R236-01.** Model dense shape/slice owner validates complete source and copies exact selected integer cells, Query scoped COUNT/SUM/MIN/MAX typed scalar reductions; empty SUM/MIN/MAX Null and additive SUM gate. Existing actual provider, authorization and release scopes held independently.
+
+**TEST-B3E3BC267C74348191C9-R236-01 (NotRun in design; verifies REQ-B3E3BC267C74348191C9-R236-01).** Selected local graph and complete positive/negative fixture controls with native work/resource evidence separately recorded; no hosted or live runtime qualification.

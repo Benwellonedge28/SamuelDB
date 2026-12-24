@@ -255,3 +255,8 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — Selected local implementation evidence
+
+Three actual selected verification tests strict_interval_all_or_none_and_existing_after_expiry, unknown_and_limits_never_create_second_spend, continuity_and_scope_precede_new_candidate pass. Tested original matching fixture resolution, exact [112,119], upper expiry refusal [112,120], preserved state on cap/overflow/continuity/incarnation failures, replay and divergent digest, precise completion marker. No real durable or signed grant.

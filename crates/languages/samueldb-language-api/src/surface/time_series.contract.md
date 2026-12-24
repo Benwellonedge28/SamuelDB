@@ -3,8 +3,8 @@ document_id: "SDB-DOC-C1EB5732EF6548F1A3D7"
 title: "Contract: crates/languages/samueldb-language-api/src/surface/time_series.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 236
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-language-api/src/surface/time_series.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/language-api.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C1EB5732EF6548F1A3D7-R153-01","REQ-C1EB5732EF6548F1A3D7-R153-02","REQ-C1EB5732EF6548F1A3D7-R193-01","REQ-C1EB5732EF6548F1A3D7-R195-01","REQ-C1EB5732EF6548F1A3D7-R196-01"]
-test_ids: ["TEST-C1EB5732EF6548F1A3D7-8280448FF8","TEST-C1EB5732EF6548F1A3D7-3A3E996287","TEST-C1EB5732EF6548F1A3D7-R153-01","TEST-C1EB5732EF6548F1A3D7-R153-02","TEST-C1EB5732EF6548F1A3D7-R193-01","TEST-C1EB5732EF6548F1A3D7-R195-01","TEST-C1EB5732EF6548F1A3D7-R196-01"]
+requirement_ids: ["REQ-C1EB5732EF6548F1A3D7-R153-01","REQ-C1EB5732EF6548F1A3D7-R153-02","REQ-C1EB5732EF6548F1A3D7-R193-01","REQ-C1EB5732EF6548F1A3D7-R195-01","REQ-C1EB5732EF6548F1A3D7-R196-01","REQ-C1EB5732EF6548F1A3D7-R236-01"]
+test_ids: ["TEST-C1EB5732EF6548F1A3D7-8280448FF8","TEST-C1EB5732EF6548F1A3D7-3A3E996287","TEST-C1EB5732EF6548F1A3D7-R153-01","TEST-C1EB5732EF6548F1A3D7-R153-02","TEST-C1EB5732EF6548F1A3D7-R193-01","TEST-C1EB5732EF6548F1A3D7-R195-01","TEST-C1EB5732EF6548F1A3D7-R196-01","TEST-C1EB5732EF6548F1A3D7-R236-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "feb953754f38fe09758367aab6dd715a10c606e6c473457bf0b48b9b9d62ddc6"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "880f3ce250f56bb21a700c12328c6e3d7bd41bf1b609592f51b590833089e0b0"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-C1EB5732EF6548F1A3D7-3A3E996287"],"verification":["TEST-C1EB5732EF6548F1A3D7-3A3E996287"]}}
-paired_requirement_tests: [{"requirement":"REQ-C1EB5732EF6548F1A3D7-R153-01","test":"TEST-C1EB5732EF6548F1A3D7-R153-01","status":"NotRun"},{"requirement":"REQ-C1EB5732EF6548F1A3D7-R153-02","test":"TEST-C1EB5732EF6548F1A3D7-R153-02","status":"NotRun"},{"requirement":"REQ-C1EB5732EF6548F1A3D7-R193-01","test":"TEST-C1EB5732EF6548F1A3D7-R193-01","status":"NotRun"},{"requirement":"REQ-C1EB5732EF6548F1A3D7-R195-01","test":"TEST-C1EB5732EF6548F1A3D7-R195-01","status":"NotRun"},{"requirement":"REQ-C1EB5732EF6548F1A3D7-R196-01","test":"TEST-C1EB5732EF6548F1A3D7-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C1EB5732EF6548F1A3D7-R153-01","test":"TEST-C1EB5732EF6548F1A3D7-R153-01","status":"NotRun"},{"requirement":"REQ-C1EB5732EF6548F1A3D7-R153-02","test":"TEST-C1EB5732EF6548F1A3D7-R153-02","status":"NotRun"},{"requirement":"REQ-C1EB5732EF6548F1A3D7-R193-01","test":"TEST-C1EB5732EF6548F1A3D7-R193-01","status":"NotRun"},{"requirement":"REQ-C1EB5732EF6548F1A3D7-R195-01","test":"TEST-C1EB5732EF6548F1A3D7-R195-01","status":"NotRun"},{"requirement":"REQ-C1EB5732EF6548F1A3D7-R196-01","test":"TEST-C1EB5732EF6548F1A3D7-R196-01","status":"NotRun"},{"requirement":"REQ-C1EB5732EF6548F1A3D7-R236-01","test":"TEST-C1EB5732EF6548F1A3D7-R236-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"TS1 tick descriptor, completeness and exact reducer"}
 r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
 approved_design_scopes: ["SDL-TS1-syntax: D4 scoped; runtime NotRun"]
@@ -263,3 +263,10 @@ Controlling design references: [language-api.md](../../../../../docs/implementat
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 independently selected syntax-only candidate
+
+REQ-C1EB5732EF6548F1A3D7-R236-01: This role MUST preserve explicit time-series range, bucket, reducers and grouping AST; duplicate reducer/field pairs refuse; no aggregation execution or calendar semantics. It MUST use the approved syntax-only selector, exact source identity and existing owner boundaries; no semantic model resolution, execution, provider, persistence or host authority follows from this candidate. Resource and error obligations remain unchanged.
+
+TEST-C1EB5732EF6548F1A3D7-R236-01: Independently select the relevant syntax cell and verify the exact registered source graph, native positive/negative syntax fixture, original-source spans, foreign-grant refusal, resource-exhaustion refusal and settled custody. Prior SDL0 and K1 must remain isolated and unchanged in observable behaviour; mixed new selectors must refuse at compile time. Actual run results belong in the external evidence register; contract evidence remains NotRun until independently reconciled.

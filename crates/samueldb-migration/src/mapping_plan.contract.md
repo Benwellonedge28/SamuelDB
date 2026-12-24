@@ -3,8 +3,8 @@ document_id: "SDB-DOC-974BA5E00FC828FDB1ED"
 title: "Rust contract: crates/samueldb-migration/src/mapping_plan.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 196
+revision: 8
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-migration/src/mapping_plan.rs"
@@ -297,3 +297,10 @@ Controlling design references: [migration.md](../../../docs/implementation/crate
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Scoped synthetic implementation
+
+**REQ-974BA5E00FC828FDB1ED-R234-FIXTURE-01.** Total unique stable source/target mapping, independent target-order index derivation, fixed moved preheld buffer; scrub unfinished output on failure. Existing broader roles remain held; no repository Cargo/lock activation, actual effect, graph expansion, or release.
+
+**TEST-974BA5E00FC828FDB1ED-R234-FIXTURE-01 (NotRun in design; verifies REQ-974BA5E00FC828FDB1ED-R234-FIXTURE-01).** Execute the exact previously approved private owner fixture acceptance in isolated selected graph, exercising positive complete scope, mismatch, cancellation/resource and cleanup where applicable. Measured compiler and runtime evidence is archived separately, not inferred from this design.

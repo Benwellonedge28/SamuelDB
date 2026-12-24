@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1F0AA16C12CF48F4A0A2"
 title: "Rust contract: crates/samueldb-protocol/src/version.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 195
+revision: 7
+package_revision: 233
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-protocol/src/version.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/protocol.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1F0AA16C12CF48F4A0A2-813FFB0E44","REQ-1F0AA16C12CF48F4A0A2-6D2BA34116","REQ-1F0AA16C12CF48F4A0A2-R154-01","REQ-1F0AA16C12CF48F4A0A2-R154-02","REQ-1F0AA16C12CF48F4A0A2-R193-01","REQ-1F0AA16C12CF48F4A0A2-R194-01","REQ-1F0AA16C12CF48F4A0A2-R195-01"]
-test_ids: ["TEST-1F0AA16C12CF48F4A0A2-A2E94225D0","TEST-1F0AA16C12CF48F4A0A2-E56B962EE5","TEST-1F0AA16C12CF48F4A0A2-F6E841C861","TEST-1F0AA16C12CF48F4A0A2-R154-01","TEST-1F0AA16C12CF48F4A0A2-R154-02","TEST-1F0AA16C12CF48F4A0A2-R193-01","TEST-1F0AA16C12CF48F4A0A2-R194-01","TEST-1F0AA16C12CF48F4A0A2-R195-01"]
+requirement_ids: ["REQ-1F0AA16C12CF48F4A0A2-813FFB0E44","REQ-1F0AA16C12CF48F4A0A2-6D2BA34116","REQ-1F0AA16C12CF48F4A0A2-R154-01","REQ-1F0AA16C12CF48F4A0A2-R154-02","REQ-1F0AA16C12CF48F4A0A2-R193-01","REQ-1F0AA16C12CF48F4A0A2-R194-01","REQ-1F0AA16C12CF48F4A0A2-R195-01","REQ-1F0AA16C12CF48F4A0A2-R233-01"]
+test_ids: ["TEST-1F0AA16C12CF48F4A0A2-A2E94225D0","TEST-1F0AA16C12CF48F4A0A2-E56B962EE5","TEST-1F0AA16C12CF48F4A0A2-F6E841C861","TEST-1F0AA16C12CF48F4A0A2-R154-01","TEST-1F0AA16C12CF48F4A0A2-R154-02","TEST-1F0AA16C12CF48F4A0A2-R193-01","TEST-1F0AA16C12CF48F4A0A2-R194-01","TEST-1F0AA16C12CF48F4A0A2-R195-01","TEST-1F0AA16C12CF48F4A0A2-R233-01"]
 referenced_requirement_ids: ["F24","F25","F54"]
 prior_document_sha256: "ced095cf4150fb20242173a58211a8153392f833a2ae44f767d506bfe16636ea"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f7879598b8e239b0665366ca5cdf34d2240b610101438053e6823f1bf5baf902"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-1F0AA16C12CF48F4A0A2-813FFB0E44","REQ-1F0AA16C12CF48F4A0A2-6D2BA34116"],"dependency":["TEST-1F0AA16C12CF48F4A0A2-F6E841C861"],"verification":["TEST-1F0AA16C12CF48F4A0A2-F6E841C861"]}}
-paired_requirement_tests: [{"requirement":"REQ-1F0AA16C12CF48F4A0A2-R154-01","test":"TEST-1F0AA16C12CF48F4A0A2-R154-01","status":"NotRun"},{"requirement":"REQ-1F0AA16C12CF48F4A0A2-R154-02","test":"TEST-1F0AA16C12CF48F4A0A2-R154-02","status":"NotRun"},{"requirement":"REQ-1F0AA16C12CF48F4A0A2-R193-01","test":"TEST-1F0AA16C12CF48F4A0A2-R193-01","status":"NotRun"},{"requirement":"REQ-1F0AA16C12CF48F4A0A2-R194-01","test":"TEST-1F0AA16C12CF48F4A0A2-R194-01","status":"NotRun"},{"requirement":"REQ-1F0AA16C12CF48F4A0A2-R195-01","test":"TEST-1F0AA16C12CF48F4A0A2-R195-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1F0AA16C12CF48F4A0A2-R154-01","test":"TEST-1F0AA16C12CF48F4A0A2-R154-01","status":"NotRun"},{"requirement":"REQ-1F0AA16C12CF48F4A0A2-R154-02","test":"TEST-1F0AA16C12CF48F4A0A2-R154-02","status":"NotRun"},{"requirement":"REQ-1F0AA16C12CF48F4A0A2-R193-01","test":"TEST-1F0AA16C12CF48F4A0A2-R193-01","status":"NotRun"},{"requirement":"REQ-1F0AA16C12CF48F4A0A2-R194-01","test":"TEST-1F0AA16C12CF48F4A0A2-R194-01","status":"NotRun"},{"requirement":"REQ-1F0AA16C12CF48F4A0A2-R195-01","test":"TEST-1F0AA16C12CF48F4A0A2-R195-01","status":"NotRun"},{"requirement":"REQ-1F0AA16C12CF48F4A0A2-R233-01","test":"TEST-1F0AA16C12CF48F4A0A2-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact registered version/codec/feature qualification tuples remain open."}
 r194_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no runtime or broader readiness credit","remaining_gate":"Owner approval of this narrow design cell; separate actual selected-unit graph, build, grant and synthetic fixture qualification remain NotRun"}
 approved_design_scopes: ["W1-INERT0: D4 scoped; runtime NotRun"]
@@ -293,3 +293,10 @@ Controlling design references: [protocol.md](../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 233 selected local implementation candidate
+
+REQ-1F0AA16C12CF48F4A0A2-R233-01: Lexicographic native major u8 and minor u32 pair, no numeric wire registration. Reject reversed/duplicate version intervals/rows through negotiation owner.
+
+TEST-1F0AA16C12CF48F4A0A2-R233-01: WI-04/05 exact highest eligible row and reversed/unsorted row refusal. Exact local native test and graph outputs are recorded separately; no hosted, real network or broader protocol capability claimed. W1-HELLO-CODEC0 remains held pending its own exact Encoding helper graph.

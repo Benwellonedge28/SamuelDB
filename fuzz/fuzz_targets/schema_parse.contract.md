@@ -3,8 +3,8 @@ document_id: "SDB-DOC-04A166B9876C1B3636DA"
 title: "Rust contract: fuzz/fuzz_targets/schema_parse.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 198
+revision: 6
+package_revision: 226
 status: "draft"
 implementation_status: "not-started"
 component: "fuzz/fuzz_targets/schema_parse.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-04A166B9876C1B3636DA-813FFB0E44","REQ-04A166B9876C1B3636DA-6D2BA34116","REQ-04A166B9876C1B3636DA-R149-01","REQ-04A166B9876C1B3636DA-R149-02","REQ-04A166B9876C1B3636DA-R193-01","REQ-04A166B9876C1B3636DA-R197-01","REQ-04A166B9876C1B3636DA-R198-01"]
-test_ids: ["TEST-04A166B9876C1B3636DA-A2E94225D0","TEST-04A166B9876C1B3636DA-054E306228","TEST-04A166B9876C1B3636DA-65BCA1FC25","TEST-04A166B9876C1B3636DA-R149-01","TEST-04A166B9876C1B3636DA-R149-02","TEST-04A166B9876C1B3636DA-R193-01","TEST-04A166B9876C1B3636DA-R197-01","TEST-04A166B9876C1B3636DA-R198-01"]
+requirement_ids: ["REQ-04A166B9876C1B3636DA-813FFB0E44","REQ-04A166B9876C1B3636DA-6D2BA34116","REQ-04A166B9876C1B3636DA-R149-01","REQ-04A166B9876C1B3636DA-R149-02","REQ-04A166B9876C1B3636DA-R193-01","REQ-04A166B9876C1B3636DA-R197-01","REQ-04A166B9876C1B3636DA-R198-01","REQ-04A166B9876C1B3636DA-R226-01"]
+test_ids: ["TEST-04A166B9876C1B3636DA-A2E94225D0","TEST-04A166B9876C1B3636DA-054E306228","TEST-04A166B9876C1B3636DA-65BCA1FC25","TEST-04A166B9876C1B3636DA-R149-01","TEST-04A166B9876C1B3636DA-R149-02","TEST-04A166B9876C1B3636DA-R193-01","TEST-04A166B9876C1B3636DA-R197-01","TEST-04A166B9876C1B3636DA-R198-01","TEST-04A166B9876C1B3636DA-R226-01"]
 referenced_requirement_ids: ["F02","F14","P099"]
 prior_document_sha256: "0afd776cc0b0e7a2fea2c1be20b7c27c2769960eb004389384a208e876f793d6"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "Rev197 owner-approved scoped design; actual implementation and
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "278af7277de085c1f34c5f5f77824ac3436a5324b326ba9957e51c8f838e554c"
-paired_requirement_tests: [{"requirement":"REQ-04A166B9876C1B3636DA-R149-01","test":"TEST-04A166B9876C1B3636DA-R149-01","status":"NotRun"},{"requirement":"REQ-04A166B9876C1B3636DA-R149-02","test":"TEST-04A166B9876C1B3636DA-R149-02","status":"NotRun"},{"requirement":"REQ-04A166B9876C1B3636DA-R193-01","test":"TEST-04A166B9876C1B3636DA-R193-01","status":"NotRun"},{"requirement":"REQ-04A166B9876C1B3636DA-R197-01","test":"TEST-04A166B9876C1B3636DA-R197-01","status":"NotRun"},{"requirement":"REQ-04A166B9876C1B3636DA-R198-01","test":"TEST-04A166B9876C1B3636DA-R198-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-04A166B9876C1B3636DA-R149-01","test":"TEST-04A166B9876C1B3636DA-R149-01","status":"NotRun"},{"requirement":"REQ-04A166B9876C1B3636DA-R149-02","test":"TEST-04A166B9876C1B3636DA-R149-02","status":"NotRun"},{"requirement":"REQ-04A166B9876C1B3636DA-R193-01","test":"TEST-04A166B9876C1B3636DA-R193-01","status":"NotRun"},{"requirement":"REQ-04A166B9876C1B3636DA-R197-01","test":"TEST-04A166B9876C1B3636DA-R197-01","status":"NotRun"},{"requirement":"REQ-04A166B9876C1B3636DA-R198-01","test":"TEST-04A166B9876C1B3636DA-R198-01","status":"NotRun"},{"requirement":"REQ-04A166B9876C1B3636DA-R226-01","test":"TEST-04A166B9876C1B3636DA-R226-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Exact schema descriptor codec and isolated parser harness."}
 r197_review: {"disposition":"Narrow positive design candidate under exact named selector; explicit owner design approval pending; NotRun","remaining_gate":"Generic raw schema grammar parser, schema DDL and SCHEMA-DRAFT1 migration authority remain distinct; typed descriptor validation beyond selected codec belongs to owner."}
 approved_design_scopes: ["FUZZ-SCHEMA-ID1-FRAME: D4 scoped; runtime NotRun"]
@@ -260,3 +260,10 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev226 — canonical durable create bytes
+
+**REQ-04A166B9876C1B3636DA-R226-01.** Implement only approved FUZZ-SCHEMA-ID1-FRAME as private selected Encoding decoder unit child. Deterministic independent literal ID1-B 106-byte fixture with expected raw SHA256, every strict prefix 0..105, appended byte, outer length nonminimal, invalid version tag, cancellation and original resource settlement. The verifier is inert selected descriptor shape, not owner-qualified schema, provider, recovery or publication.
+
+**TEST-04A166B9876C1B3636DA-R226-01 (NotRun in design; verifies REQ-04A166B9876C1B3636DA-R226-01).** Run exact synthetic corpus and selected compiler test-only dependency proof; no standalone fuzz target, no ordinary dependency, no external fuzz package changes. Actual selected local evidence in separate register. No production qualification.

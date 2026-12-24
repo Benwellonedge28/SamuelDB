@@ -3,8 +3,8 @@ document_id: "SDB-DOC-FD2B0A7961B508C617F4"
 title: "Rust contract: crates/samueldb-cdc/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-cdc/src/lib.rs"
@@ -284,3 +284,10 @@ Controlling design references: [cdc.md](../../../docs/implementation/crates/cdc.
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Exact scoped inert reference source
+
+**REQ-FD2B0A7961B508C617F4-R234-CDC-01.** Separate default-off cdc-frontier0-reference and c1-struct0-reference; exact registered source graph, Resource/Error g1-v only, combined selector refused. Pure fixed inert candidate output no live subscriber, durable progress or authorization. Existing broader operational profiles and source ownership remain held. No active workspace/lock or provider activation.
+
+**TEST-FD2B0A7961B508C617F4-R234-CDC-01 (NotRun in design; verifies REQ-FD2B0A7961B508C617F4-R234-CDC-01).** Independently execute named CF0 or C1S fixture obligations under exact isolated selected graph, positive and malformed scope/bytes/coverage/grant controls. Compiler, selected graph and actual runtime evidence recorded separately from the design.

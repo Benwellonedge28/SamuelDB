@@ -3,8 +3,8 @@ document_id: "SDB-DOC-39C03278EEB67C11EAB8"
 title: "Rust contract: crates/samueldb-storage-memory/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 157
+revision: 4
+package_revision: 214
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-memory/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-memory.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-39C03278EEB67C11EAB8-813FFB0E44","REQ-39C03278EEB67C11EAB8-6D2BA34116","REQ-39C03278EEB67C11EAB8-R150-01","REQ-39C03278EEB67C11EAB8-R150-02"]
-test_ids: ["TEST-39C03278EEB67C11EAB8-A2E94225D0","TEST-39C03278EEB67C11EAB8-E3641F06A0","TEST-39C03278EEB67C11EAB8-765BC025D7","TEST-39C03278EEB67C11EAB8-R150-01","TEST-39C03278EEB67C11EAB8-R150-02"]
+requirement_ids: ["REQ-39C03278EEB67C11EAB8-813FFB0E44","REQ-39C03278EEB67C11EAB8-6D2BA34116","REQ-39C03278EEB67C11EAB8-R150-01","REQ-39C03278EEB67C11EAB8-R150-02","REQ-39C03278EEB67C11EAB8-R214-01"]
+test_ids: ["TEST-39C03278EEB67C11EAB8-A2E94225D0","TEST-39C03278EEB67C11EAB8-E3641F06A0","TEST-39C03278EEB67C11EAB8-765BC025D7","TEST-39C03278EEB67C11EAB8-R150-01","TEST-39C03278EEB67C11EAB8-R150-02","TEST-39C03278EEB67C11EAB8-R214-01"]
 referenced_requirement_ids: ["F03"]
 prior_document_sha256: "d4dbe3ad061a2aeab11f26475e5b3018540759b6eca424f1a0688025f4c717b8"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R157 G1-V scoped semantic reconciliation; D4 disposition separ
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "829e81e5f6a82f8af14d2b49bbef00c10330e8182c92ceb4d412f6551e9c59e3"
-paired_requirement_tests: [{"requirement":"REQ-39C03278EEB67C11EAB8-R150-01","test":"TEST-39C03278EEB67C11EAB8-R150-01","status":"NotRun"},{"requirement":"REQ-39C03278EEB67C11EAB8-R150-02","test":"TEST-39C03278EEB67C11EAB8-R150-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-39C03278EEB67C11EAB8-R150-01","test":"TEST-39C03278EEB67C11EAB8-R150-01","status":"NotRun"},{"requirement":"REQ-39C03278EEB67C11EAB8-R150-02","test":"TEST-39C03278EEB67C11EAB8-R150-02","status":"NotRun"},{"requirement":"REQ-39C03278EEB67C11EAB8-R214-01","test":"TEST-39C03278EEB67C11EAB8-R214-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-storage-memory/src/lib.rs
@@ -211,3 +211,13 @@ For the explicit first G1-V library cell, the eligible planned source module set
 Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [storage-memory.md](../../../docs/implementation/crates/storage-memory.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [85-g1v-embedded-api-and-snapshots.md](../../../docs/implementation/85-g1v-embedded-api-and-snapshots.md) · [engine.contract.md](engine.contract.md) · [snapshot.contract.md](snapshot.contract.md) · [store.contract.md](store.contract.md).
 
 This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Revision 214 — original writer LV5 cancellation and synthetic observation
+
+### Synthetic LV5 observer boundary
+The selected G1-V owner exports `SyntheticPublicationObserver` and inert `PublicationWitness` only through its explicit host-selected synthetic Memory constructor. Ordinary Memory construction remains unchanged. Witnesses expose only actual reached prepared/installed writer-child/root coordinates/stamp observations through the one-shot bounded latches, not a root-access token, policy, public data API, wire ABI or persistence. No external phase hook or provider dependency is selected.
+
+**REQ-39C03278EEB67C11EAB8-R214-01.** The synthetic observer MUST be opt-in host-owned, exactly bound to one provider and preserve no-observer ordinary operation; it MUST NOT qualify an internal pause as durability or public data authority.
+
+**TEST-39C03278EEB67C11EAB8-R214-01.** Verify default and explicit observer constructors and actual LV5 before/after evidence under the real owner; separate latch plumbing controls cannot substitute for publication evidence. See verified-file register for executed subset.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-24A65AF340AF5F9DD51E"
 title: "Rust contract: crates/samueldb-checkpoint/src/metadata.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 160
+revision: 5
+package_revision: 226
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-checkpoint/src/metadata.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/checkpoint.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-24A65AF340AF5F9DD51E-813FFB0E44","REQ-24A65AF340AF5F9DD51E-6D2BA34116","REQ-24A65AF340AF5F9DD51E-R151-01","REQ-24A65AF340AF5F9DD51E-R151-02","REQ-24A65AF340AF5F9DD51E-R159-01","REQ-24A65AF340AF5F9DD51E-R160-01"]
-test_ids: ["TEST-24A65AF340AF5F9DD51E-A2E94225D0","TEST-24A65AF340AF5F9DD51E-8B424E012D","TEST-24A65AF340AF5F9DD51E-FCECD3959D","TEST-24A65AF340AF5F9DD51E-R151-01","TEST-24A65AF340AF5F9DD51E-R151-02","TEST-24A65AF340AF5F9DD51E-R159-01","TEST-24A65AF340AF5F9DD51E-R160-01"]
+requirement_ids: ["REQ-24A65AF340AF5F9DD51E-813FFB0E44","REQ-24A65AF340AF5F9DD51E-6D2BA34116","REQ-24A65AF340AF5F9DD51E-R151-01","REQ-24A65AF340AF5F9DD51E-R151-02","REQ-24A65AF340AF5F9DD51E-R159-01","REQ-24A65AF340AF5F9DD51E-R160-01","REQ-24A65AF340AF5F9DD51E-R224-CKP-01","REQ-24A65AF340AF5F9DD51E-R225-CKP-01","REQ-24A65AF340AF5F9DD51E-R226-01"]
+test_ids: ["TEST-24A65AF340AF5F9DD51E-A2E94225D0","TEST-24A65AF340AF5F9DD51E-8B424E012D","TEST-24A65AF340AF5F9DD51E-FCECD3959D","TEST-24A65AF340AF5F9DD51E-R151-01","TEST-24A65AF340AF5F9DD51E-R151-02","TEST-24A65AF340AF5F9DD51E-R159-01","TEST-24A65AF340AF5F9DD51E-R160-01","TEST-24A65AF340AF5F9DD51E-R224-CKP-01","TEST-24A65AF340AF5F9DD51E-R225-CKP-01","TEST-24A65AF340AF5F9DD51E-R226-01"]
 referenced_requirement_ids: ["F11","F19","P099"]
 prior_document_sha256: "eb764fc53ddc89ff14a5e121c4df99ef097b275a9ea7da71d78ebf467522171e"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 externa
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "99503c440fde2eaaf3934c8c0a9f550fb113dfeb0ebeb57c8928da3717669eb1"
-paired_requirement_tests: [{"requirement":"REQ-24A65AF340AF5F9DD51E-R151-01","test":"TEST-24A65AF340AF5F9DD51E-R151-01","status":"NotRun"},{"requirement":"REQ-24A65AF340AF5F9DD51E-R151-02","test":"TEST-24A65AF340AF5F9DD51E-R151-02","status":"NotRun"},{"requirement":"REQ-24A65AF340AF5F9DD51E-R159-01","test":"TEST-24A65AF340AF5F9DD51E-R159-01","status":"NotRun"},{"requirement":"REQ-24A65AF340AF5F9DD51E-R160-01","test":"TEST-24A65AF340AF5F9DD51E-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-24A65AF340AF5F9DD51E-R151-01","test":"TEST-24A65AF340AF5F9DD51E-R151-01","status":"NotRun"},{"requirement":"REQ-24A65AF340AF5F9DD51E-R151-02","test":"TEST-24A65AF340AF5F9DD51E-R151-02","status":"NotRun"},{"requirement":"REQ-24A65AF340AF5F9DD51E-R159-01","test":"TEST-24A65AF340AF5F9DD51E-R159-01","status":"NotRun"},{"requirement":"REQ-24A65AF340AF5F9DD51E-R160-01","test":"TEST-24A65AF340AF5F9DD51E-R160-01","status":"NotRun"},{"requirement":"REQ-24A65AF340AF5F9DD51E-R224-CKP-01","test":"TEST-24A65AF340AF5F9DD51E-R224-CKP-01","status":"NotRun"},{"requirement":"REQ-24A65AF340AF5F9DD51E-R225-CKP-01","test":"TEST-24A65AF340AF5F9DD51E-R225-CKP-01","status":"NotRun"},{"requirement":"REQ-24A65AF340AF5F9DD51E-R226-01","test":"TEST-24A65AF340AF5F9DD51E-R226-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-checkpoint/src/metadata.rs
@@ -232,3 +232,26 @@ Controlling design references: [66-manifest-and-checkpoint-payloads.md](../../..
 **TEST-24A65AF340AF5F9DD51E-R160-01 (NotRun; verifies REQ-24A65AF340AF5F9DD51E-R160-01).** Submit a non-genesis position-zero manifest with missing OutcomeRef and intact reserves in the old chain; reject it as a qualifying successor.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Revision 224 — Scoped D1C-ID1 checkpoint implementation
+
+**REQ-24A65AF340AF5F9DD51E-R224-CKP-01.** Read exact F1 Manifest single frame ordinal0 through Storage API, exact scope/generation/parent/position/catalog/policy and binary descriptor lists. Ordered unique object kind/pair entries; unique sealed descriptors exactly match kind5 table entries and predecessor links; active distinct pair ordinal0 outside immutable object table. Only clean generation0/position0 absent OutcomeRef eligible when entire verified genesis chain is empty; a reserve-only non-genesis at F0 requires exact OutcomeRef. Exact manifest payload hash, no implicit provider qualification. Candidate rejects malformed count before allocation; each list preheld and all bytes checked.
+
+**TEST-24A65AF340AF5F9DD51E-R224-CKP-01 (verifies REQ-24A65AF340AF5F9DD51E-R224-CKP-01).** Doc67 J/O parse and exact emit; mismatched identity, missing refs, descriptor or frame mismatch prevents positive preparation. Actual local structural evidence is recorded separately; runtime NotRun is retained in D0 metadata.
+
+
+## Revision 225 — Terminal checkpoint and coherent materialization candidate
+
+**REQ-24A65AF340AF5F9DD51E-R225-CKP-01.** Encode ordered exact mode3 Manifest input from fixed selected identity, original predecessor digest and independent object/sealed/active descriptor data, checked u32 counts and exact 153+optional24+66*object_count+114*sealed_count payload extent. Preheld candidate, Storage API F1 encoder, exact reparse before full output. No provider authority.
+
+**TEST-24A65AF340AF5F9DD51E-R225-CKP-01 (verifies REQ-24A65AF340AF5F9DD51E-R225-CKP-01).** Terminal create/abort fixture emits new non-genesis manifest F1 and reparses; descriptor of intact rehashed substituted segment alone cannot justify coherent root. Local scoped verification evidence is recorded separately; D0 runtime NotRun preserved.
+
+Selected create-only reconciliation requires every terminal (including an abort without Begin) to match an exact original previously observed allocation under the same transaction, tenant/client/kind/key/window/digest; unknown reservations stay burned. Structurally well-formed unallocated outcome-only abort syntax does not enter PreparedCheckpoint. Paired fixture independently rebuilds sealed WAL, active chain, OutcomeRoot, terminal and manifest CRC/digest without ID3 reservation: structural bytes parse but checkpoint preparation refuses; positive allocated ID2 commit plus ID3 abort yields H3/F1/E1.
+
+
+## Rev226 — borrowed materialization and recovery proof
+
+**REQ-24A65AF340AF5F9DD51E-R226-01.** Provide crate-private same-ledger check for both object and sealed inventories used by the qualified materialization comparison.
+
+**TEST-24A65AF340AF5F9DD51E-R226-01 (NotRun in design; verifies REQ-24A65AF340AF5F9DD51E-R226-01).** Reject foreign-ledger revalidation before proof construction; existing exact manifest roundtrip and complete inventories retained. Actual local scoped execution recorded separately.

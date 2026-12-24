@@ -3,10 +3,10 @@ document_id: "SDB-DOC-1A30D7D2A672A1AEDF65"
 title: "Build contract: Cargo.lock"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 10
-package_revision: 181
+revision: 17
+package_revision: 241
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "Cargo.lock"
 contract_level: 4
 design_path: "Cargo.lock.contract.md"
@@ -15,17 +15,17 @@ parent_contract: "docs/ARCHITECTURE.md"
 parent_basis: "workspace authority"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1A30D7D2A672A1AEDF65-074848E0F6","REQ-1A30D7D2A672A1AEDF65-DEB313FDFD","REQ-1A30D7D2A672A1AEDF65-5D5D127903","REQ-1A30D7D2A672A1AEDF65-115803FCBB","REQ-1A30D7D2A672A1AEDF65-BF4BC8F06B","REQ-1A30D7D2A672A1AEDF65-8105E7E390","REQ-1A30D7D2A672A1AEDF65-6B83857F5C","REQ-1A30D7D2A672A1AEDF65-R153-01","REQ-1A30D7D2A672A1AEDF65-R153-02","REQ-1A30D7D2A672A1AEDF65-R161-01","REQ-1A30D7D2A672A1AEDF65-R162-01","REQ-1A30D7D2A672A1AEDF65-R177-01","REQ-1A30D7D2A672A1AEDF65-R178-01","REQ-1A30D7D2A672A1AEDF65-R179-01","REQ-1A30D7D2A672A1AEDF65-R180-01","REQ-1A30D7D2A672A1AEDF65-R181-01"]
-test_ids: ["TEST-1A30D7D2A672A1AEDF65-DFAA566E25","TEST-1A30D7D2A672A1AEDF65-R153-01","TEST-1A30D7D2A672A1AEDF65-R153-02","TEST-1A30D7D2A672A1AEDF65-R161-01","TEST-1A30D7D2A672A1AEDF65-R162-01","TEST-1A30D7D2A672A1AEDF65-R177-01","TEST-1A30D7D2A672A1AEDF65-R178-01","TEST-1A30D7D2A672A1AEDF65-R179-01","TEST-1A30D7D2A672A1AEDF65-R180-01","TEST-1A30D7D2A672A1AEDF65-R181-01"]
+requirement_ids: ["REQ-1A30D7D2A672A1AEDF65-074848E0F6","REQ-1A30D7D2A672A1AEDF65-DEB313FDFD","REQ-1A30D7D2A672A1AEDF65-5D5D127903","REQ-1A30D7D2A672A1AEDF65-115803FCBB","REQ-1A30D7D2A672A1AEDF65-BF4BC8F06B","REQ-1A30D7D2A672A1AEDF65-8105E7E390","REQ-1A30D7D2A672A1AEDF65-6B83857F5C","REQ-1A30D7D2A672A1AEDF65-R153-01","REQ-1A30D7D2A672A1AEDF65-R153-02","REQ-1A30D7D2A672A1AEDF65-R161-01","REQ-1A30D7D2A672A1AEDF65-R162-01","REQ-1A30D7D2A672A1AEDF65-R177-01","REQ-1A30D7D2A672A1AEDF65-R178-01","REQ-1A30D7D2A672A1AEDF65-R179-01","REQ-1A30D7D2A672A1AEDF65-R180-01","REQ-1A30D7D2A672A1AEDF65-R181-01","REQ-1A30D7D2A672A1AEDF65-R216-01","REQ-1A30D7D2A672A1AEDF65-R219-01","REQ-1A30D7D2A672A1AEDF65-R222-01","REQ-1A30D7D2A672A1AEDF65-R223-01","REQ-1A30D7D2A672A1AEDF65-R224-01","REQ-1A30D7D2A672A1AEDF65-R241-01"]
+test_ids: ["TEST-1A30D7D2A672A1AEDF65-DFAA566E25","TEST-1A30D7D2A672A1AEDF65-R153-01","TEST-1A30D7D2A672A1AEDF65-R153-02","TEST-1A30D7D2A672A1AEDF65-R161-01","TEST-1A30D7D2A672A1AEDF65-R162-01","TEST-1A30D7D2A672A1AEDF65-R177-01","TEST-1A30D7D2A672A1AEDF65-R178-01","TEST-1A30D7D2A672A1AEDF65-R179-01","TEST-1A30D7D2A672A1AEDF65-R180-01","TEST-1A30D7D2A672A1AEDF65-R181-01","TEST-1A30D7D2A672A1AEDF65-R216-01","TEST-1A30D7D2A672A1AEDF65-R219-01","TEST-1A30D7D2A672A1AEDF65-R222-01","TEST-1A30D7D2A672A1AEDF65-R223-01","TEST-1A30D7D2A672A1AEDF65-R224-01","TEST-1A30D7D2A672A1AEDF65-R241-01"]
 referenced_requirement_ids: ["BLD-007"]
-prior_document_sha256: "279dc30ff6e54ac896bb34293936abb523c32139d05777136f1f19c52965103f"
+prior_document_sha256: "e91320b782925b68103bb01584cd6b48e9ba4bc7cde3485e44c4d8d1b123c86f"
 source_revision: "Rev145"
 coverage_status: "U1-F qualification review record only; no activation"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "0b9bfada5be45bd349a401f9a1c746bdb4b5311cd36f4252fe72c251079007bf"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-1A30D7D2A672A1AEDF65-074848E0F6","REQ-1A30D7D2A672A1AEDF65-DEB313FDFD"],"requirements":["REQ-1A30D7D2A672A1AEDF65-5D5D127903","REQ-1A30D7D2A672A1AEDF65-115803FCBB"],"dependency":["REQ-1A30D7D2A672A1AEDF65-074848E0F6","REQ-1A30D7D2A672A1AEDF65-DEB313FDFD"],"failure":["REQ-1A30D7D2A672A1AEDF65-8105E7E390","REQ-1A30D7D2A672A1AEDF65-6B83857F5C"],"verification":["TEST-1A30D7D2A672A1AEDF65-DFAA566E25"]}}
-paired_requirement_tests: [{"requirement":"REQ-1A30D7D2A672A1AEDF65-R153-01","test":"TEST-1A30D7D2A672A1AEDF65-R153-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R153-02","test":"TEST-1A30D7D2A672A1AEDF65-R153-02","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R161-01","test":"TEST-1A30D7D2A672A1AEDF65-R161-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R162-01","test":"TEST-1A30D7D2A672A1AEDF65-R162-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R177-01","test":"TEST-1A30D7D2A672A1AEDF65-R177-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R178-01","test":"TEST-1A30D7D2A672A1AEDF65-R178-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R179-01","test":"TEST-1A30D7D2A672A1AEDF65-R179-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R180-01","test":"TEST-1A30D7D2A672A1AEDF65-R180-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R181-01","test":"TEST-1A30D7D2A672A1AEDF65-R181-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1A30D7D2A672A1AEDF65-R153-01","test":"TEST-1A30D7D2A672A1AEDF65-R153-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R153-02","test":"TEST-1A30D7D2A672A1AEDF65-R153-02","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R161-01","test":"TEST-1A30D7D2A672A1AEDF65-R161-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R162-01","test":"TEST-1A30D7D2A672A1AEDF65-R162-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R177-01","test":"TEST-1A30D7D2A672A1AEDF65-R177-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R178-01","test":"TEST-1A30D7D2A672A1AEDF65-R178-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R179-01","test":"TEST-1A30D7D2A672A1AEDF65-R179-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R180-01","test":"TEST-1A30D7D2A672A1AEDF65-R180-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R181-01","test":"TEST-1A30D7D2A672A1AEDF65-R181-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R216-01","test":"TEST-1A30D7D2A672A1AEDF65-R216-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R219-01","test":"TEST-1A30D7D2A672A1AEDF65-R219-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R222-01","test":"TEST-1A30D7D2A672A1AEDF65-R222-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R223-01","test":"TEST-1A30D7D2A672A1AEDF65-R223-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R224-01","test":"TEST-1A30D7D2A672A1AEDF65-R224-01","status":"NotRun"},{"requirement":"REQ-1A30D7D2A672A1AEDF65-R241-01","test":"TEST-1A30D7D2A672A1AEDF65-R241-01","status":"NotRun"}]
 ---
 
 # Ownership
@@ -270,3 +270,79 @@ Controlling design references: [Cargo.toml.contract.md](apps/samueldb-archive-ve
 **REQ-1A30D7D2A672A1AEDF65-R181-01.** Lock evidence MUST bind exact actual bytes and locked source identity to the reviewed tuple, and must not overwrite an earlier approved baseline on a mismatch.
 
 **TEST-1A30D7D2A672A1AEDF65-R181-01 (NotRun; verifies REQ-1A30D7D2A672A1AEDF65-R181-01).** QA-02: package name and release agree but registry source hash differs. Preserve baseline and block subsequent test interpretation.
+
+## Revision 216 — approved static Q0 binding and exact graph
+
+Regenerate offline using pinned Cargo 1.97.1. The lock adds only the first-party Query package and the host optional Query edge; Query lists exactly Catalog, Error, Model, Numeric, Resource, Security, Transaction and Types. All packages remain workspace-local and no external source, checksum, build or proc-macro dependency is allowed. Lock membership is not runtime activation or a CI admission.
+
+**REQ-1A30D7D2A672A1AEDF65-R216-01.** The exact approved Q0 cell MUST preserve the earlier baseline and default-off closure; only the named new library and existing host opt-in edge become eligible.
+
+**TEST-1A30D7D2A672A1AEDF65-R216-01 (NotRun; verifies REQ-1A30D7D2A672A1AEDF65-R216-01).** Compare locked metadata and actual builds for default-off, ordinary G1-V and explicit Q0; prove exact direct edges, features, source roles and host test paths. Reject an unapproved edge or normal Testkit dependency. Local selected evidence is independently recorded, not a hosted qualification.
+
+
+## Revision 219 — Owner-approved SDL0 integration
+
+**REQ-1A30D7D2A672A1AEDF65-R219-01.** The exact locked native graph adds only the previously approved neutral API and SDL package identities, Query optional neutral edge and host optional SDL edge, all workspace-local. No external source/checksum or code admission to protected D0.
+
+**TEST-1A30D7D2A672A1AEDF65-R219-01 (NotRun; verifies REQ-1A30D7D2A672A1AEDF65-R219-01).** Recreate lock offline with exact pinned Cargo and compare bytes; inspect the resolved profile graphs and reject unexpected edges.
+
+Existing broad maturity and historical evidence remain unchanged.
+
+
+## Rev222 — independently selected durable prerequisites
+
+**REQ-1A30D7D2A672A1AEDF65-R222-01.** Regenerate the lock using the pinned native Cargo 1.97.1 offline. The only new package identities are the exact three existing planned default-off workspace members; no external registry/git dependency or dependency version change. Preserve all former package/dependency tuples. No hosted admission change.
+
+**TEST-1A30D7D2A672A1AEDF65-R222-01 (NotRun in the design; verifies REQ-1A30D7D2A672A1AEDF65-R222-01).** Compare parsed old and new lock package records; verify exactly the three internal entries and no altered prior records, source or checksum. Run locked offline selected tests. Actual local evidence is in the separate verification register. No hosted/operational profile is qualified.
+
+
+## Rev223 — pinned dependency approved for local D1C testing only
+
+**REQ-1A30D7D2A672A1AEDF65-R223-01.** Exact sole added external package compute-sha256 =0.0.4, default features disabled, no extra features, normal optional edge exclusively from Encoding d1c-id1. Verified registry archive SHA-256 b61a6ec7f387e73e3960874e627d5fdd75ad60427c3216a6d044bab717751775. No other package/dependency record changes apart from Encoding direct lock entry. No activation in G1-V, CV1-map, protected mode, AP1, production, hosted CI, or deployment. Owner approved exact local D1C testing on 2026-12-23.
+
+**TEST-1A30D7D2A672A1AEDF65-R223-01 (NotRun in documentary design; verifies REQ-1A30D7D2A672A1AEDF65-R223-01).** Independently compare lock package records, registry archive/source and actual selected compiler features; check 16 golden raw hashes, request digest and known SHA-256 vectors, strict Safe Rust closure; reject any external package, feature, or selected graph drift. Actual local evidence separate.
+
+
+## Rev224 — D1C WAL and native recovery prerequisites
+
+**REQ-1A30D7D2A672A1AEDF65-R224-01.** Offline lock regeneration adds only planned internal Checkpoint record and new R160 internal optional edges in WAL, Recovery, Transaction and StorageNative. Existing approved compute-sha256 0.0.4 exact checksum and all other lock records unchanged. No hosted CI admission change.
+
+**TEST-1A30D7D2A672A1AEDF65-R224-01 (NotRun in design; verifies REQ-1A30D7D2A672A1AEDF65-R224-01).** Compare parsed lock before/after, exact package/dependency differences only; no changed version/source/external package. Selected locked offline tests. Actual local verification separate; full production durability remains unqualified.
+
+
+## Revision 235 — Consolidated local workspace integration
+
+Offline regenerate the single consolidated root lock from exact local candidate manifests. Every prior package remains; the external package records are exactly unchanged (compute-sha256=0.0.4 and original checksum). Only selected internal package membership/dependency records are reconciled. No hidden dependency resolution or hosted approval. Internal additions: samueldb-adaptive, samueldb-admin, samueldb-archive-format, samueldb-backup, samueldb-cdc, samueldb-cli, samueldb-client, samueldb-cluster, samueldb-composition, samueldb-config, samueldb-distributed, samueldb-example-arbitrary-precision, samueldb-extension-api, samueldb-governance, samueldb-index-api, samueldb-index-btree, samueldb-index-hash, samueldb-index-inverted, samueldb-index-spatial, samueldb-index-vector, samueldb-ingestion, samueldb-migration, samueldb-observability, samueldb-protocol, samueldb-replication, samueldb-server, samueldb-storage-btree, samueldb-storage-columnar, samueldb-storage-lsm, samueldb-stream, samueldb-sync.
+
+This is explicit default-off local implementation candidate admission only; no hosted CI qualification, release, deployment, public provider or encryption activation. Actual execution and graph evidence are separately recorded.
+
+
+## Revision 236 — Integrated local selected workspace
+
+Local offline lock reconciliation adds internal package entries only for the actual new workspace members; no new external package or pin. Existing compute-sha256 0.0.4 artifact identity remains unchanged; narrow structural digest use in the separate P1R1 fixture is not encryption or authority. This candidate lock remains unadmitted by the trusted D0 policy; local evidence does not satisfy hosted CI admission.
+
+
+## Revision 237 — Integrated local workspace and approved fixture graphs
+
+Offline lock reconciliation preserves the single exact approved external compute-sha256 0.0.4 version and SHA checksum; changes are internal workspace memberships and owner-approved optional fixture/host direct edges. No new external package, encryption or hosted D0/CI-1 admission. Trusted D0 intentionally remains blocked on unadmitted Cargo.lock.
+
+
+## Revision 238 — Proposed isolated durable reference and verification candidate
+
+Proposed isolated fixture-only candidate pending owner scope decision; offline lock internal owner graphs and one new local verification-only example package only. Sole pinned compute-sha256 0.0.4 source/checksum unchanged, no new external dependency. D0 candidate remains blocked on unadmitted implementation/control file Cargo.lock; no remote change.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.
+
+
+## Revision 241 — Private historical typed point projection candidate
+
+**REQ-1A30D7D2A672A1AEDF65-R241-01.** Approved existing optional Query→StorageApi internal direct edge for exact mode3 test-only projection feature; regenerate pinned lock offline so only existing samueldb-query package gains samueldb-storage-api; no external additions/version changes or Core direct edge. Separate old graph and selected graph verification. This lock amendment does not activate a deployed profile.
+
+**TEST-1A30D7D2A672A1AEDF65-R241-01 (NotRun; verifies REQ-1A30D7D2A672A1AEDF65-R241-01).** Exact selected native isolated graph, independent typed value oracles, refusal and measured original lineage/candidate settlement. Local actual evidence separately registered; ordinary G1V BASE and default-off regressions. No historical execution/publication/production qualification.
+
+### Rev241 owner decision and restored local candidate
+
+On 23 December 2026 the owner approved isolated historical query candidate and internal edges. Only the necessary optional Query-to-StorageAPI internal edge is introduced; no direct Core dependency or external package. The lock has exactly a single existing StorageAPI name added to Query. No production authorization, public result release, writable recovery, deployment, hosted CI or encryption activated. Earlier proposed-edge statements remain historical and are superseded only for the test-private local projection scope. Restored from the exact Rev240 baseline after interrupted working-disk reset, independently reverified before handoff.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-32D25D9B0B2379DA8F30"
 title: "Rust contract: crates/samueldb-core/src/database_builder.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 157
+revision: 5
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-core/src/database_builder.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-32D25D9B0B2379DA8F30-813FFB0E44","REQ-32D25D9B0B2379DA8F30-6D2BA34116","REQ-32D25D9B0B2379DA8F30-R149-01","REQ-32D25D9B0B2379DA8F30-R149-02","REQ-32D25D9B0B2379DA8F30-R156-01","REQ-32D25D9B0B2379DA8F30-R157-01"]
-test_ids: ["TEST-32D25D9B0B2379DA8F30-A2E94225D0","TEST-32D25D9B0B2379DA8F30-FCECD3959D","TEST-32D25D9B0B2379DA8F30-R149-01","TEST-32D25D9B0B2379DA8F30-R149-02","TEST-32D25D9B0B2379DA8F30-R156-01","TEST-32D25D9B0B2379DA8F30-R157-01"]
+requirement_ids: ["REQ-32D25D9B0B2379DA8F30-813FFB0E44","REQ-32D25D9B0B2379DA8F30-6D2BA34116","REQ-32D25D9B0B2379DA8F30-R149-01","REQ-32D25D9B0B2379DA8F30-R149-02","REQ-32D25D9B0B2379DA8F30-R156-01","REQ-32D25D9B0B2379DA8F30-R157-01","REQ-32D25D9B0B2379DA8F30-R223-01"]
+test_ids: ["TEST-32D25D9B0B2379DA8F30-A2E94225D0","TEST-32D25D9B0B2379DA8F30-FCECD3959D","TEST-32D25D9B0B2379DA8F30-R149-01","TEST-32D25D9B0B2379DA8F30-R149-02","TEST-32D25D9B0B2379DA8F30-R156-01","TEST-32D25D9B0B2379DA8F30-R157-01","TEST-32D25D9B0B2379DA8F30-R223-01"]
 referenced_requirement_ids: ["F01","F04","F20","P099"]
-prior_document_sha256: "49d8555564f4954466afb59c07b253b3b1574c28acb79240a16da97b8b172326"
+prior_document_sha256: "ee12ad6546389a4501190fe3cee0b79ab44fe2f91641fd68dc480af1803f248c"
 source_revision: "Rev145"
 coverage_status: "R157 G1-V scoped semantic reconciliation; D4 disposition separately recorded"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "2de4df67b6b55cd314094038bbdfe40652f35e9e0db1233591a0f4fae18c4994"
-paired_requirement_tests: [{"requirement":"REQ-32D25D9B0B2379DA8F30-R149-01","test":"TEST-32D25D9B0B2379DA8F30-R149-01","status":"NotRun"},{"requirement":"REQ-32D25D9B0B2379DA8F30-R149-02","test":"TEST-32D25D9B0B2379DA8F30-R149-02","status":"NotRun"},{"requirement":"REQ-32D25D9B0B2379DA8F30-R156-01","test":"TEST-32D25D9B0B2379DA8F30-R156-01","status":"NotRun"},{"requirement":"REQ-32D25D9B0B2379DA8F30-R157-01","test":"TEST-32D25D9B0B2379DA8F30-R157-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-32D25D9B0B2379DA8F30-R149-01","test":"TEST-32D25D9B0B2379DA8F30-R149-01","status":"NotRun"},{"requirement":"REQ-32D25D9B0B2379DA8F30-R149-02","test":"TEST-32D25D9B0B2379DA8F30-R149-02","status":"NotRun"},{"requirement":"REQ-32D25D9B0B2379DA8F30-R156-01","test":"TEST-32D25D9B0B2379DA8F30-R156-01","status":"NotRun"},{"requirement":"REQ-32D25D9B0B2379DA8F30-R157-01","test":"TEST-32D25D9B0B2379DA8F30-R157-01","status":"NotRun"},{"requirement":"REQ-32D25D9B0B2379DA8F30-R223-01","test":"TEST-32D25D9B0B2379DA8F30-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-core/src/database_builder.rs
@@ -231,3 +231,10 @@ Controlling design references: [database.contract.md](database.contract.md) · [
 **TEST-32D25D9B0B2379DA8F30-R157-01 (NotRun; verifies REQ-32D25D9B0B2379DA8F30-R157-01).** NotRun: build valid inert context against registry generation 4; retire binding during provisional initialization so adoption loses. Assert no public Ready, exact cleanup of original adapter, no initialize call on same-label replacement binding.
 
 This amendment is limited to the stated first-build candidate. It neither authorizes later profiles nor asserts runtime conformance.
+
+
+## Rev223 — selected D1C-ID1 Core owner seam
+
+**REQ-32D25D9B0B2379DA8F30-R223-01.** DurableOpenContext verifies exact mode3 descriptor, capability declaration, expected StoreID/current scope selection and same local registry offer before opening; no Ready or provider action from builder.
+
+**TEST-32D25D9B0B2379DA8F30-R223-01 (verifies REQ-32D25D9B0B2379DA8F30-R223-01).** Mode2 descriptor, absent effective owner readiness and foreign descriptor refused before adoption; success requires same exact pending port and recovered instance. Exact local execution evidence separate; full provider, release and production qualification remain NotRun.

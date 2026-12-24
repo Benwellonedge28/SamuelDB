@@ -3,8 +3,8 @@ document_id: "SDB-DOC-A2426556C42F5D98880C"
 title: "Rust contract: crates/samueldb-migration/src/rollback.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 8
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-migration/src/rollback.rs"
@@ -289,3 +289,10 @@ Controlling design references: [migration.md](../../../docs/implementation/crate
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Scoped synthetic implementation
+
+**REQ-A2426556C42F5D98880C-R234-FIXTURE-01.** Reconcile exact ordered original post-cut receipt inventory and prior/current observed fence scope, checked before/after private row-state changes incl insertion/deletion, reverse map by stable field IDs, scrub scratch and failed outputs; no writer reactivation. Existing broader roles remain held; no repository Cargo/lock activation, actual effect, graph expansion, or release.
+
+**TEST-A2426556C42F5D98880C-R234-FIXTURE-01 (NotRun in design; verifies REQ-A2426556C42F5D98880C-R234-FIXTURE-01).** Execute the exact previously approved private owner fixture acceptance in isolated selected graph, exercising positive complete scope, mismatch, cancellation/resource and cleanup where applicable. Measured compiler and runtime evidence is archived separately, not inferred from this design.

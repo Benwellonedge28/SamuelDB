@@ -197,3 +197,12 @@ Controlling design references: [Cargo.toml.contract.md](../../Cargo.toml.contrac
 **Remaining gate:** Actual graph storage/query, endpoint authorization, and reachable-set mode remain held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — exact selected native implementation handoff
+
+Exact approved graph example manifest: direct Model selected graph, Resource G1-V and Error G1-V only; default-off, one named binary, no dev/build edges.
+
+**REQ-R237-EXAMPLES-GRAPH-CARGO-TOML-01.** Preserve the scoped owner obligation above, fail closed on mismatched supplied identity or graph, and do not promote fixture evidence to live authority.
+
+**TEST-R237-EXAMPLES-GRAPH-CARGO-TOML-01 (NotRun pending independent release qualification).** Validate exact selected graph and real local scoped fixture output; verify incompatible selection or input refuses without authoritative result. Actual selected native execution evidence is tracked separately from design status.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E94544997F6201371E54"
 title: "Rust contract: crates/samueldb-mvcc/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 10
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-mvcc/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/mvcc.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E94544997F6201371E54-813FFB0E44","REQ-E94544997F6201371E54-6D2BA34116","REQ-E94544997F6201371E54-R150-01","REQ-E94544997F6201371E54-R150-02","REQ-E94544997F6201371E54-R159-01","REQ-E94544997F6201371E54-R196-01","REQ-E94544997F6201371E54-R197-01"]
-test_ids: ["TEST-E94544997F6201371E54-A2E94225D0","TEST-E94544997F6201371E54-9FC8F8A341","TEST-E94544997F6201371E54-A565AFE1CA","TEST-E94544997F6201371E54-R150-01","TEST-E94544997F6201371E54-R150-02","TEST-E94544997F6201371E54-R159-01","TEST-E94544997F6201371E54-R196-01","TEST-E94544997F6201371E54-R197-01"]
+requirement_ids: ["REQ-E94544997F6201371E54-813FFB0E44","REQ-E94544997F6201371E54-6D2BA34116","REQ-E94544997F6201371E54-R150-01","REQ-E94544997F6201371E54-R150-02","REQ-E94544997F6201371E54-R159-01","REQ-E94544997F6201371E54-R196-01","REQ-E94544997F6201371E54-R197-01","REQ-E94544997F6201371E54-R222-01","REQ-E94544997F6201371E54-R223-01","REQ-E94544997F6201371E54-R225-01","REQ-E94544997F6201371E54-R237-01"]
+test_ids: ["TEST-E94544997F6201371E54-A2E94225D0","TEST-E94544997F6201371E54-9FC8F8A341","TEST-E94544997F6201371E54-A565AFE1CA","TEST-E94544997F6201371E54-R150-01","TEST-E94544997F6201371E54-R150-02","TEST-E94544997F6201371E54-R159-01","TEST-E94544997F6201371E54-R196-01","TEST-E94544997F6201371E54-R197-01","TEST-E94544997F6201371E54-R222-01","TEST-E94544997F6201371E54-R223-01","TEST-E94544997F6201371E54-R225-01","TEST-E94544997F6201371E54-R237-01"]
 referenced_requirement_ids: ["F12","F13","F65","P099"]
 prior_document_sha256: "e9f2b767c62217b804149d5beede929fbd02006996e452ef28d7d86c21f4d796"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "20203ed2bbe36ad013ea720af54ea09c68b04aca24c95a064658331fe62c68e8"
-paired_requirement_tests: [{"requirement":"REQ-E94544997F6201371E54-R150-01","test":"TEST-E94544997F6201371E54-R150-01","status":"NotRun"},{"requirement":"REQ-E94544997F6201371E54-R150-02","test":"TEST-E94544997F6201371E54-R150-02","status":"NotRun"},{"requirement":"REQ-E94544997F6201371E54-R159-01","test":"TEST-E94544997F6201371E54-R159-01","status":"NotRun"},{"requirement":"REQ-E94544997F6201371E54-R196-01","test":"TEST-E94544997F6201371E54-R196-01","status":"NotRun"},{"requirement":"REQ-E94544997F6201371E54-R197-01","test":"TEST-E94544997F6201371E54-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E94544997F6201371E54-R150-01","test":"TEST-E94544997F6201371E54-R150-01","status":"NotRun"},{"requirement":"REQ-E94544997F6201371E54-R150-02","test":"TEST-E94544997F6201371E54-R150-02","status":"NotRun"},{"requirement":"REQ-E94544997F6201371E54-R159-01","test":"TEST-E94544997F6201371E54-R159-01","status":"NotRun"},{"requirement":"REQ-E94544997F6201371E54-R196-01","test":"TEST-E94544997F6201371E54-R196-01","status":"NotRun"},{"requirement":"REQ-E94544997F6201371E54-R197-01","test":"TEST-E94544997F6201371E54-R197-01","status":"NotRun"},{"requirement":"REQ-E94544997F6201371E54-R222-01","test":"TEST-E94544997F6201371E54-R222-01","status":"NotRun"},{"requirement":"REQ-E94544997F6201371E54-R223-01","test":"TEST-E94544997F6201371E54-R223-01","status":"NotRun"},{"requirement":"REQ-E94544997F6201371E54-R225-01","test":"TEST-E94544997F6201371E54-R225-01","status":"NotRun"},{"requirement":"REQ-E94544997F6201371E54-R237-01","test":"TEST-E94544997F6201371E54-R237-01","status":"NotRun"}]
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure branch-base and retention plan approval pending; actual branch isolated authority, native conditional removal, physical erasure and distributed/tenant handling remain separate."}
 r197_review: {"disposition":"Candidate scoped D4 design pending owner approval; no wider readiness; NotRun","remaining_gate":"Owner approval of the independent P021 exact fixture conflict evaluator/verification selector. Actual LOCAL-OCC1 multiwriter reservation, retained real journal, serialized decision, WAL/recovery and typed comparator activation remain unqualified."}
 ---
@@ -278,3 +278,33 @@ Controlling design references: [mvcc.md](../../../docs/implementation/crates/mvc
 **Remaining gate:** Owner approval of the independent P021 exact fixture conflict evaluator/verification selector. Actual LOCAL-OCC1 multiwriter reservation, retained real journal, serialized decision, WAL/recovery and typed comparator activation remain unqualified..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 222 — MVCC-PLAN-V1 scoped local implementation
+
+**REQ-E94544997F6201371E54-R222-01.** Expose only synthetic BasePlan, checked fixture admission, and VacuumPlan checked keep/eligible-only result under mvcc-plan-v1. No actual pin, branch writer, removal or provider transaction API. Private backing prevents caller-minted plans; all checked input and output remain synthetic fixture data.
+
+**TEST-E94544997F6201371E54-R222-01 (verifies REQ-E94544997F6201371E54-R222-01).** Selected native tests and compile-fail doctests verify inaccessible plan backing and unavailable writer/deletion methods; G1-V retains its original facade. Local selected-source evidence lives in the separate revision register; D0 metadata retains runtime NotRun, and production activation remains excluded.
+
+
+## Rev223 — D1C-ID1 shared typed prerequisite
+
+**REQ-E94544997F6201371E54-R223-01.** Expose only the exact existing R160 source role set through the new distinct selector. Shared native structural algorithms reuse existing source; volatile-specific methods require original volatile owner permits which must not be issued by the mode3 cell, and neither the compiled module set nor those methods establish mode3 durable authority. The new mode3-only owner interfaces are scoped structural/proposal roles, not recovered root admission.
+
+**TEST-E94544997F6201371E54-R223-01 (verifies REQ-E94544997F6201371E54-R223-01).** Independent d1c-id1 and original G1-V build/test, exact compiled role audit; real mode3 logical mutation, provider and recovery remain NotRun. Actual integrated evidence is recorded separately.
+
+
+## Rev225 selected D1C-ID1 authority prerequisite
+
+REQ-E94544997F6201371E54-R225-01: Expose durable logical coordinate arithmetic under the independent d1c-id1 selector. It is not an independent provider or publication route.
+
+TEST-E94544997F6201371E54-R225-01: Exercise selected profile and prior independent profiles, including scope mismatch and incomplete/invalid observation controls applicable to this owner. Exact local run evidence is retained separately; full durable integration and physical recovery acceptance remain NotRun.
+
+
+## Revision 237 — Selected owner-scoped implementation
+
+Independent predicate-fixture reexports only under selected predicate-fence0-reference. Existing predecessor comparison and other owner profiles unchanged; incompatible features explicitly refuse.
+
+**REQ-E94544997F6201371E54-R237-01.** Preserve the exact approved scope, ownership and fail-closed selector.
+
+**TEST-E94544997F6201371E54-R237-01 (NotRun contract register; verifies REQ-E94544997F6201371E54-R237-01).** Reproduce the actual scoped positive and negative observations listed above; record separately collected local evidence without production or hosted readiness claims.

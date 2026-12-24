@@ -3,8 +3,8 @@ document_id: "SDB-DOC-632F826B173B0EFA7F05"
 title: "Rust contract: tests/integration/advanced_feature_contracts.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/advanced_feature_contracts.rs"
@@ -288,3 +288,8 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Exact private branch-merge fixture
+
+The implemented child uses the registered MIG-PLAN-V1 branch-merge interface and five literal independent expected row proposals (branch change, parent change, mutual deletion, conflict, null-vs-zero); missing parent row refuses. Included only as private cfg(test) child of branch_merge.rs, not a separate Cargo target. Actual selected unit graph and runtime evidence recorded separately. No branch publication.

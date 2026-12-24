@@ -3,8 +3,8 @@ document_id: "SDB-DOC-5B2F117C795697EFE619"
 title: "Rust contract: crates/samueldb-query/src/language/sql/parser.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 170
+revision: 7
+package_revision: 221
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/language/sql/parser.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-5B2F117C795697EFE619-9E73E878F3","REQ-5B2F117C795697EFE619-53D0C7ED15","REQ-5B2F117C795697EFE619-R153-01","REQ-5B2F117C795697EFE619-R153-02","REQ-5B2F117C795697EFE619-R168-01","REQ-5B2F117C795697EFE619-R170-01"]
-test_ids: ["TEST-5B2F117C795697EFE619-2B1D6194EB","TEST-5B2F117C795697EFE619-9FC8F8A341","TEST-5B2F117C795697EFE619-FCECD3959D","TEST-5B2F117C795697EFE619-R153-01","TEST-5B2F117C795697EFE619-R153-02","TEST-5B2F117C795697EFE619-R168-01","TEST-5B2F117C795697EFE619-R170-01"]
+requirement_ids: ["REQ-5B2F117C795697EFE619-9E73E878F3","REQ-5B2F117C795697EFE619-53D0C7ED15","REQ-5B2F117C795697EFE619-R153-01","REQ-5B2F117C795697EFE619-R153-02","REQ-5B2F117C795697EFE619-R168-01","REQ-5B2F117C795697EFE619-R170-01","REQ-5B2F117C795697EFE619-R218-01","REQ-5B2F117C795697EFE619-R221-01"]
+test_ids: ["TEST-5B2F117C795697EFE619-2B1D6194EB","TEST-5B2F117C795697EFE619-9FC8F8A341","TEST-5B2F117C795697EFE619-FCECD3959D","TEST-5B2F117C795697EFE619-R153-01","TEST-5B2F117C795697EFE619-R153-02","TEST-5B2F117C795697EFE619-R168-01","TEST-5B2F117C795697EFE619-R170-01","TEST-5B2F117C795697EFE619-R218-01","TEST-5B2F117C795697EFE619-R221-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
 prior_document_sha256: "748083054f88f87157d7b73a483d2b9d9aa0c9c29f88cea81d0195c86ebb79e2"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "32fb244007d8985d569ce4d09a2eea5dcb25fc0278c2899d514651009a9ee4e0"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-5B2F117C795697EFE619-9E73E878F3","REQ-5B2F117C795697EFE619-53D0C7ED15"],"dependency":["TEST-5B2F117C795697EFE619-FCECD3959D"],"verification":["TEST-5B2F117C795697EFE619-FCECD3959D"]}}
-paired_requirement_tests: [{"requirement":"REQ-5B2F117C795697EFE619-R153-01","test":"TEST-5B2F117C795697EFE619-R153-01","status":"NotRun"},{"requirement":"REQ-5B2F117C795697EFE619-R153-02","test":"TEST-5B2F117C795697EFE619-R153-02","status":"NotRun"},{"requirement":"REQ-5B2F117C795697EFE619-R168-01","test":"TEST-5B2F117C795697EFE619-R168-01","status":"NotRun"},{"requirement":"REQ-5B2F117C795697EFE619-R170-01","test":"TEST-5B2F117C795697EFE619-R170-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-5B2F117C795697EFE619-R153-01","test":"TEST-5B2F117C795697EFE619-R153-01","status":"NotRun"},{"requirement":"REQ-5B2F117C795697EFE619-R153-02","test":"TEST-5B2F117C795697EFE619-R153-02","status":"NotRun"},{"requirement":"REQ-5B2F117C795697EFE619-R168-01","test":"TEST-5B2F117C795697EFE619-R168-01","status":"NotRun"},{"requirement":"REQ-5B2F117C795697EFE619-R170-01","test":"TEST-5B2F117C795697EFE619-R170-01","status":"NotRun"},{"requirement":"REQ-5B2F117C795697EFE619-R218-01","test":"TEST-5B2F117C795697EFE619-R218-01","status":"Pass"},{"requirement":"REQ-5B2F117C795697EFE619-R221-01","test":"TEST-5B2F117C795697EFE619-R221-01","status":"Pass"}]
 ---
 
 # Rust contract: crates/samueldb-query/src/language/sql/parser.rs
@@ -265,3 +265,19 @@ Controlling design references: [101-sqlj1-dialect-and-binding.md](../../../../..
 **TEST-5B2F117C795697EFE619-R170-01 (NotRun; verifies REQ-5B2F117C795697EFE619-R170-01).** NotRun: Parse LEFT JOIN followed by ON l.k=r.k AND (r.ok) WHERE l.id>0. Then remove residual closing parenthesis or append a second statement; refuse both malformed whole inputs without a plan.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 218 — selected SQL0-Q0 syntax implementation
+
+**REQ-5B2F117C795697EFE619-R218-01.** Whole-input parse MUST use deterministic iterative operator and node stacks with checked upper bounds derived from inspected token count, charge work before lexical passes and reductions, and enforce host resource NestingDepth for syntactic/operator nesting and actual expression depth. Consume optional single terminator and exact EOF; first trailing token after a terminator is SyntaxError, even if later input is malformed. Complete broader syntax is retained and only then classified unsupported by eligibility. Precedence NOT > AND > OR with left-associated binary chains; no scalar parentheses, chained comparisons, recovery or fallback.
+
+**TEST-5B2F117C795697EFE619-R218-01 (Pass; verifies REQ-5B2F117C795697EFE619-R218-01, selected local syntax only).** language::sql::parser::tests::sql0_parser_exact_precedence_utf8_and_whole_statement, sql0_parser_distinct_broader_shapes_and_incomplete_clauses, sql0_parser_deep_nesting_has_no_semantic_limit, sql0_parser_tracks_depth_and_first_trailing_token and sql0_parser_budget_refusals_are_not_eof_or_syntax passed: 10,000 nested parentheses accepted with admitted depth/resources; lower policy depth rejects nested, unary and left-deep binary expressions; exact first trailing SELECT span preserved ahead of later invalid token; missing operands, chained comparisons, malformed suffix, and multiple statements refuse, no partial AST publication. Tested in isolated selected source with unchanged typed Rev217 siblings. Full local host and broader SQL/SDL/join support are not established by these tests.
+
+Historical broad design maturity and runtime statuses remain unchanged. No publication, durable/server execution, remote or SQL-J1 capability follows from this scoped implementation.
+
+
+## Revision 221 — local SQL-J1 syntax candidate
+
+**REQ-5B2F117C795697EFE619-R221-01.** The selected SQL-J1 grammar MUST use exactly two AS roles, INNER or LEFT and qualified projections/equality/Boolean predicates, distinct normalized aliases and equality between role spellings, complete separate guarded ON and WHERE postorders. The original common iterative parser and pre-admitted lexical traversal MUST preserve work, memory, nesting, source spans, EOF and refusal behavior. Broad two-key ORDER BY and unsigned LIMIT parse inertly then eligible_local rejects; unqualified inputs/extra sources/other joins and incomplete statements refuse, never execute prefix.
+
+**TEST-5B2F117C795697EFE619-R221-01 (Pass; verifies REQ-5B2F117C795697EFE619-R221-01; scoped isolated parser/helper source fixture).** sqlj1_qualified_roles_residual_and_where_keep_separate_postorders, sqlj1_complete_broader_order_and_limit_refusal, sqlj1_rejects_omitted_role_and_join_extensions_and_keeps_sql0_spelling, sqlj1_budget_refusal_does_not_return_partial_tree passed; tested exact postorder, equality reversal, quoted labels, broader refusal, incomplete forms and retained grant release. This is parser/helper-only evidence; actual role admission, execution and protected CI are not certified by this test. Historical broader design status is unchanged.

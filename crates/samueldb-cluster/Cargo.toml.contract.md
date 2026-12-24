@@ -221,3 +221,10 @@ Controlling design references: [cluster.md](../../docs/implementation/crates/clu
 **Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered default-off package manifest
+
+**REQ-BB052957C3A7D7B38F30-R235-01.** Concrete manifest selects only independently approved synthetic reference profiles (joint-count0-reference, place-fix0-reference), default-off, inherited exact workspace package/lints, no auto-discovered executable, external integration target or build script; only approved Resource/Error optional normal edges with g1-v defaults off. Existing gated source role and private unit attachments preserved. No native provider, live runtime or production authority.
+
+**TEST-BB052957C3A7D7B38F30-R235-01 (NotRun in design; verifies REQ-BB052957C3A7D7B38F30-R235-01).** Check exact selected compiler role graph and dependency closure, neutral inert package and strict profile execution; separate actual local evidence.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-60FC1A0042B09450F170"
 title: "Rust contract: crates/samueldb-migration/src/branch_merge.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-migration/src/branch_merge.rs"
@@ -296,3 +296,10 @@ Controlling design references: [migration.md](../../../docs/implementation/crate
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 234 — Scoped synthetic implementation
+
+**REQ-60FC1A0042B09450F170-R234-FIXTURE-01.** Explicit complete three-way ordered nullable i128/deleted state proposal with conflict only scoped row identity, no branch publication; approved private test child only under selected test build. Existing broader roles remain held; no repository Cargo/lock activation, actual effect, graph expansion, or release.
+
+**TEST-60FC1A0042B09450F170-R234-FIXTURE-01 (NotRun in design; verifies REQ-60FC1A0042B09450F170-R234-FIXTURE-01).** Execute the exact previously approved private owner fixture acceptance in isolated selected graph, exercising positive complete scope, mismatch, cancellation/resource and cleanup where applicable. Measured compiler and runtime evidence is archived separately, not inferred from this design.

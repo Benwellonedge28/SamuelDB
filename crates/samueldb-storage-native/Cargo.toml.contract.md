@@ -3,8 +3,8 @@ document_id: "SDB-DOC-518C3ABE7706A62CABEC"
 title: "Build contract: crates/samueldb-storage-native/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 12
+package_revision: 252
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: ["storage-api","encoding","platform","security","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-518C3ABE7706A62CABEC-074848E0F6","REQ-518C3ABE7706A62CABEC-2649C12C29","REQ-518C3ABE7706A62CABEC-39988937F7","REQ-518C3ABE7706A62CABEC-BBFC16FDE3","REQ-518C3ABE7706A62CABEC-8BDBFFB283","REQ-518C3ABE7706A62CABEC-5831A23246","REQ-518C3ABE7706A62CABEC-FA19F47C71","REQ-518C3ABE7706A62CABEC-R151-01","REQ-518C3ABE7706A62CABEC-R151-02","REQ-518C3ABE7706A62CABEC-R160-01","REQ-518C3ABE7706A62CABEC-R162-01","REQ-518C3ABE7706A62CABEC-R195-01","REQ-518C3ABE7706A62CABEC-R196-01","REQ-518C3ABE7706A62CABEC-R197-01","REQ-518C3ABE7706A62CABEC-R197-02"]
-test_ids: ["TEST-518C3ABE7706A62CABEC-9A8163E88B","TEST-518C3ABE7706A62CABEC-R151-01","TEST-518C3ABE7706A62CABEC-R151-02","TEST-518C3ABE7706A62CABEC-R160-01","TEST-518C3ABE7706A62CABEC-R162-01","TEST-518C3ABE7706A62CABEC-R195-01","TEST-518C3ABE7706A62CABEC-R196-01","TEST-518C3ABE7706A62CABEC-R197-01","TEST-518C3ABE7706A62CABEC-R197-02"]
+requirement_ids: ["REQ-518C3ABE7706A62CABEC-074848E0F6","REQ-518C3ABE7706A62CABEC-2649C12C29","REQ-518C3ABE7706A62CABEC-39988937F7","REQ-518C3ABE7706A62CABEC-BBFC16FDE3","REQ-518C3ABE7706A62CABEC-8BDBFFB283","REQ-518C3ABE7706A62CABEC-5831A23246","REQ-518C3ABE7706A62CABEC-FA19F47C71","REQ-518C3ABE7706A62CABEC-R151-01","REQ-518C3ABE7706A62CABEC-R151-02","REQ-518C3ABE7706A62CABEC-R160-01","REQ-518C3ABE7706A62CABEC-R162-01","REQ-518C3ABE7706A62CABEC-R195-01","REQ-518C3ABE7706A62CABEC-R196-01","REQ-518C3ABE7706A62CABEC-R197-01","REQ-518C3ABE7706A62CABEC-R197-02","REQ-518C3ABE7706A62CABEC-R222-01","REQ-518C3ABE7706A62CABEC-R224-01","REQ-518C3ABE7706A62CABEC-R245-01","REQ-518C3ABE7706A62CABEC-R246-01"]
+test_ids: ["TEST-518C3ABE7706A62CABEC-9A8163E88B","TEST-518C3ABE7706A62CABEC-R151-01","TEST-518C3ABE7706A62CABEC-R151-02","TEST-518C3ABE7706A62CABEC-R160-01","TEST-518C3ABE7706A62CABEC-R162-01","TEST-518C3ABE7706A62CABEC-R195-01","TEST-518C3ABE7706A62CABEC-R196-01","TEST-518C3ABE7706A62CABEC-R197-01","TEST-518C3ABE7706A62CABEC-R197-02","TEST-518C3ABE7706A62CABEC-R222-01","TEST-518C3ABE7706A62CABEC-R224-01","TEST-518C3ABE7706A62CABEC-R245-01","TEST-518C3ABE7706A62CABEC-R246-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "eba816dc905b0ae2f5abec84b3de2b5c543faba86535919cf14e8ecbcf13cb31"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "266195ba512376bb4f7147b6d0025d1c68c4056e60e3e3f823f25e8fe57ff337"
-paired_requirement_tests: [{"requirement":"REQ-518C3ABE7706A62CABEC-R151-01","test":"TEST-518C3ABE7706A62CABEC-R151-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R151-02","test":"TEST-518C3ABE7706A62CABEC-R151-02","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R160-01","test":"TEST-518C3ABE7706A62CABEC-R160-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R162-01","test":"TEST-518C3ABE7706A62CABEC-R162-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R195-01","test":"TEST-518C3ABE7706A62CABEC-R195-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R196-01","test":"TEST-518C3ABE7706A62CABEC-R196-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R197-01","test":"TEST-518C3ABE7706A62CABEC-R197-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R197-02","test":"TEST-518C3ABE7706A62CABEC-R197-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-518C3ABE7706A62CABEC-R151-01","test":"TEST-518C3ABE7706A62CABEC-R151-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R151-02","test":"TEST-518C3ABE7706A62CABEC-R151-02","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R160-01","test":"TEST-518C3ABE7706A62CABEC-R160-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R162-01","test":"TEST-518C3ABE7706A62CABEC-R162-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R195-01","test":"TEST-518C3ABE7706A62CABEC-R195-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R196-01","test":"TEST-518C3ABE7706A62CABEC-R196-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R197-01","test":"TEST-518C3ABE7706A62CABEC-R197-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R197-02","test":"TEST-518C3ABE7706A62CABEC-R197-02","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R222-01","test":"TEST-518C3ABE7706A62CABEC-R222-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R224-01","test":"TEST-518C3ABE7706A62CABEC-R224-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R245-01","test":"TEST-518C3ABE7706A62CABEC-R245-01","status":"NotRun"},{"requirement":"REQ-518C3ABE7706A62CABEC-R246-01","test":"TEST-518C3ABE7706A62CABEC-R246-01","status":"NotRun"}]
 r195_review: {"disposition":"Scoped pure graph proposal","remaining_gate":"Pure synthetic extent/identity inventory candidate pending owner review; no host removal, real native page/format, file allocator, durable ID issuance or storage activation."}
 r196_review: {"disposition":"Exact scoped design candidate; owner review pending, runtime NotRun","remaining_gate":"Pure opaque native page view fixture pending scope approval; actual native page registry/checksum/host/provider/protected frame format remained held, prior native extent/D1C unchanged."}
 r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"JOINT owner approval of P1R1-FRAME0 isolated structural owner scope and this exact private test attachment. Actual protected AEAD/tag authentication, key custody, freshness/root, manifest barrier, protected writer/repair and real provider selection remain held. Rust NotRun."}
@@ -258,3 +258,70 @@ Controlling design references: [storage-native.md](../../docs/implementation/cra
 **Remaining gate:** JOINT owner approval of P1R1-FRAME0 isolated structural owner scope and this exact private test attachment. Actual protected AEAD/tag authentication, key custody, freshness/root, manifest barrier, protected writer/repair and real provider selection remain held. Rust NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 222 — Scoped synthetic native implementation
+
+**REQ-518C3ABE7706A62CABEC-R222-01.** The exact independently selected default-off NATIVE-EXTENT-V1 and NATIVE-PAGE-V1 build cells use only existing Resource/Error g1-v foundational interfaces, no provider, build/dev dependency or host target. Combined selector refuses.
+
+**TEST-518C3ABE7706A62CABEC-R222-01 (verifies REQ-518C3ABE7706A62CABEC-R222-01).** Run selected locked native tests and strict Clippy; default-off builds inert, combined selector fails. Local verification evidence is recorded separately; actual host, durable and production qualification remain NotRun.
+
+
+## Revision 224 — Exact plain native physical fixture implementation
+
+**REQ-518C3ABE7706A62CABEC-R224-01.** D1C-ID1 selects exact StorageApi, Encoding, Platform, Resource and Error direct normal edges with explicit d1c-id1 only; both previously approved isolated native-page and native-extent feature scopes remain separate and union refuses. No new target/dependency package, no protected/native runtime qualification follows.
+
+**TEST-518C3ABE7706A62CABEC-R224-01 (verifies REQ-518C3ABE7706A62CABEC-R224-01).** Actual locked offline selected graph and strict native tests; prior pure cells regression, default-off and mixed refusal. Observed scoped local evidence is separately recorded. Production/host qualification, generic reopen/rotation and hosted CI remain NotRun.
+
+
+## Revision 236 — Isolated P1R1 structural fixture implementation
+
+Actual p1r1-frame0 default-off isolated selector adds only Encoding/p1r1-frame-digest0 and Resource/Error g1-v. No I/O, storage API, Platform, Security/provider, AEAD or extra build/dev dependency. Mutually exclusive with D1C and native pure selectors; real selected graph and seven union refusal controls exercised locally.
+
+
+## Revision 239 — Selected real process interruption hooks
+
+The default-off d1c-process-crash-verify adjunct selects only already admitted d1c-id1 Native owner and forwards the exact separately selected Platform adjunct across the existing dependency. No new manifest dependency, source unit or production profile. Normal D1C-ID1 alone cannot name the fixture-only selector constructor/type.
+
+**REQ-518C3ABE7706A62CABEC-R239-01.** Preserve the stated isolated original process verification boundaries and refuse unqualified runtime or receipt promotion.
+
+**TEST-518C3ABE7706A62CABEC-R239-01 (NotRun in contract; actual local verification recorded separately).** Compile and lint default-off, ordinary d1c-id1 and explicit process fixture independently, compare same-package graph and reject an unselected ordinary API attempt.
+
+
+## Revision 245 — Local diagnostic marker selector
+
+**REQ-518C3ABE7706A62CABEC-R245-01.** The default-off historical-diagnostic-drain-fixture selector MUST imply existing d1c-id1 and forward only samueldb-resource/historical-diagnostic-drain-fixture. No new direct dependency, package, feature union, OS close guarantee or production admission. Ordinary D1C retains concrete read-disposal checks, marker method is separate local diagnostic accounting only.
+
+**TEST-518C3ABE7706A62CABEC-R245-01 (NotRun in design; verifies REQ-518C3ABE7706A62CABEC-R245-01).** Build selected historical-diagnostic-drain-fixture and prior D1C independently; run actual Native checked drain and same-lineage Resource marker controls, foreign lineage unresolved; strict Clippy. Separate scoped actual evidence archived.
+
+
+## Revision 246 — Retained local diagnostic selector
+
+**REQ-518C3ABE7706A62CABEC-R246-01.** Under existing default-off historical-diagnostic-drain-fixture, forward StorageAPI historical-diagnostic-drain-fixture in addition to existing Resource feature. The direct dependency set is unchanged. The permit reexport uses existing StorageAPI→Core edge; no direct Native→Core dependency or production admission.
+
+**TEST-518C3ABE7706A62CABEC-R246-01 (NotRun in design; verifies REQ-518C3ABE7706A62CABEC-R246-01).** Selected Native fixture and ordinary D1C profiles compile independently with strict Clippy; no permit or retained-drain fixture selector silently enabled in ordinary build. Scoped local actual evidence recorded separately.
+
+
+## Revision 252 — Selected local authority mediation
+
+The independent default-off relocation-authority-fixture implies d1c-id1 and forwards only the existing Platform and StorageAPI relocation-authority-fixture selectors. No new dependency, default feature, executable, production writer qualification or restore activation. Ordinary D1C does not admit these distinct selected provider types. Actual locked/offline scoped graph and strict Clippy evidence separate.
+
+## Rev260 selected exact private dispatch profile
+
+Default remains empty. New private-staging-dispatch-fixture explicitly selects existing d1c-process-crash-verify plus the separately selected private-staging-dispatch-fixture in existing StorageAPI and Platform dependencies only. No new dependency, default feature or ordinary provider expansion. Prior process-only, historical and relocation observation profiles do not enable selected writable adoption/append. Doc79 CONT-02–07; exact dependency closures and negative disabled-feature visibility verified separately.
+
+## Rev261 selected private post-row recovery and retirement profile
+
+Default remains empty. `private-staging-row-recovery-fixture` selects existing private dispatch and forwards only the separately selected row-recovery capability along the existing StorageAPI and Platform dependencies. No new dependency, ordinary writer, retry or publication interface. Prior dispatch-only mode cannot retain a new post-stage witness. Exact independent feature graph and strict Clippy evidence separate.
+
+## Rev262 selected exact nonserving successor read profile
+
+Defaults unchanged. `private-staging-plan-disposition-fixture` selects the existing row-recovery fixture and forwards only matching Platform and StorageAPI selected features. No new dependency. Earlier ordinary, process, relocation, history, private dispatch and row profiles cannot expose this new retained independent read path. No writable conversion or publication.
+
+## Rev263 separately selected nonserving next owner
+
+Defaults unchanged; `private-staging-next-owner-fixture` selects the prior plan-disposition scope and forwards only matching Platform and StorageAPI selectors along the existing approved edges. Ordinary, process/read-only, relocation, history, private dispatch, row recovery and plan review scopes do not gain this capability. No new dependency, write or publication interface.
+
+## Rev264 separately selected physical second same-WAL continuation
+
+Defaults unchanged. Explicit `private-staging-next-dispatch-fixture` implies prior next-owner fixture and forwards only matching Platform and StorageAPI selectors along existing edges. Existing ordinary, process, relocation, historical, first private dispatch, row recovery, plan disposition and next-owner nonserving selectors do not gain this provider-only append API. No new dependency or production activation.

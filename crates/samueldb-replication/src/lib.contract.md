@@ -304,3 +304,10 @@ Controlling design references: [replication.md](../../../docs/implementation/cra
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered isolated synthetic reference source
+
+**REQ-91C38352459630946B8B-R235-01.** Default-off exact scalar reference facade and registered private fault verification child; no dependencies or live providers. No live consensus, durable transaction, routing, network or production capability follows.
+
+**TEST-91C38352459630946B8B-R235-01 (NotRun in design; verifies REQ-91C38352459630946B8B-R235-01).** Exact selected graph and bounded independent local fixture outcomes and refusal controls; actual execution evidence retained separately.

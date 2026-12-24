@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F718AB88F11026F6F158"
 title: "Rust contract: crates/samueldb-numeric/src/interval.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 195
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-numeric/src/interval.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/numeric.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F718AB88F11026F6F158-F7DBDA700C","REQ-F718AB88F11026F6F158-DBDCF8E3CB","REQ-F718AB88F11026F6F158-R148-01","REQ-F718AB88F11026F6F158-R148-02","REQ-F718AB88F11026F6F158-R193-01","REQ-F718AB88F11026F6F158-R194-01","REQ-F718AB88F11026F6F158-R195-01"]
-test_ids: ["TEST-F718AB88F11026F6F158-14F7D18269","TEST-F718AB88F11026F6F158-880BE89DB8","TEST-F718AB88F11026F6F158-A6A0BF138A","TEST-F718AB88F11026F6F158-R148-01","TEST-F718AB88F11026F6F158-R148-02","TEST-F718AB88F11026F6F158-R193-01","TEST-F718AB88F11026F6F158-R194-01","TEST-F718AB88F11026F6F158-R195-01"]
+requirement_ids: ["REQ-F718AB88F11026F6F158-F7DBDA700C","REQ-F718AB88F11026F6F158-DBDCF8E3CB","REQ-F718AB88F11026F6F158-R148-01","REQ-F718AB88F11026F6F158-R148-02","REQ-F718AB88F11026F6F158-R193-01","REQ-F718AB88F11026F6F158-R194-01","REQ-F718AB88F11026F6F158-R195-01","REQ-F718AB88F11026F6F158-R233-01","REQ-F718AB88F11026F6F158-R235-01"]
+test_ids: ["TEST-F718AB88F11026F6F158-14F7D18269","TEST-F718AB88F11026F6F158-880BE89DB8","TEST-F718AB88F11026F6F158-A6A0BF138A","TEST-F718AB88F11026F6F158-R148-01","TEST-F718AB88F11026F6F158-R148-02","TEST-F718AB88F11026F6F158-R193-01","TEST-F718AB88F11026F6F158-R194-01","TEST-F718AB88F11026F6F158-R195-01","TEST-F718AB88F11026F6F158-R233-01","TEST-F718AB88F11026F6F158-R235-01"]
 referenced_requirement_ids: ["F44","P001","P002","P099"]
 prior_document_sha256: "20b3dfab0e19e69e87210afffb1f82b47977c768a313996439eb52c72cb5b711"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R195 approved prior scope and/or candidate design closure; act
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f9ab863ea7b07dd48c9a28fa66ade8dec3923e886b483e03a71f0fa7a3cf247a"
-paired_requirement_tests: [{"requirement":"REQ-F718AB88F11026F6F158-R148-01","test":"TEST-F718AB88F11026F6F158-R148-01","status":"NotRun"},{"requirement":"REQ-F718AB88F11026F6F158-R148-02","test":"TEST-F718AB88F11026F6F158-R148-02","status":"NotRun"},{"requirement":"REQ-F718AB88F11026F6F158-R193-01","test":"TEST-F718AB88F11026F6F158-R193-01","status":"NotRun"},{"requirement":"REQ-F718AB88F11026F6F158-R194-01","test":"TEST-F718AB88F11026F6F158-R194-01","status":"NotRun"},{"requirement":"REQ-F718AB88F11026F6F158-R195-01","test":"TEST-F718AB88F11026F6F158-R195-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F718AB88F11026F6F158-R148-01","test":"TEST-F718AB88F11026F6F158-R148-01","status":"NotRun"},{"requirement":"REQ-F718AB88F11026F6F158-R148-02","test":"TEST-F718AB88F11026F6F158-R148-02","status":"NotRun"},{"requirement":"REQ-F718AB88F11026F6F158-R193-01","test":"TEST-F718AB88F11026F6F158-R193-01","status":"NotRun"},{"requirement":"REQ-F718AB88F11026F6F158-R194-01","test":"TEST-F718AB88F11026F6F158-R194-01","status":"NotRun"},{"requirement":"REQ-F718AB88F11026F6F158-R195-01","test":"TEST-F718AB88F11026F6F158-R195-01","status":"NotRun"},{"requirement":"REQ-F718AB88F11026F6F158-R233-01","test":"TEST-F718AB88F11026F6F158-R233-01","status":"NotRun"},{"requirement":"REQ-F718AB88F11026F6F158-R235-01","test":"TEST-F718AB88F11026F6F158-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Select finite/unbounded/split profiles and separate exact endpoint representation/codec, not implicitly enabled."}
 r194_review: {"disposition":"D4 candidate within exact named Numeric-local scope; owner approval pending","remaining_gate":"Owner approval of these exact default-off native design cells, then separately authorized build/unit graph and runtime verification; no broader type/codec activation."}
 approved_design_scopes: ["IRAT-LOCAL1: D4 scoped; runtime NotRun"]
@@ -290,3 +290,17 @@ Controlling design references: [numeric.md](../../../docs/implementation/crates/
 **Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## R233 actual private candidate implementation boundary
+
+An implemented IRAT-LOCAL1 private finite interval leaf retains exact canonical endpoints, inclusion flags, Empty and distinct DisjointResult. Exact comparator determines min/max and tied inclusions (AND for intersection, OR for hull/union), detects touching topology, and compares all four products; zero-member attainment is independent of open corner inclusion. Reciprocal division preserves the approved zero-member / Empty / excluded-zero precedence. Bounded whole output only, with explicit retirement of four product owners and reciprocal scratch. Caller supplies admitted checkpoint; before/result and intermediate product boundaries check cancellation, with no claim of interruption inside existing atomic Numeric kernels. Fixed inline closed enum envelopes deliberately avoid uncharged heap indirection; variable-width backing is Resource-owned and charged. Acceptance: all IR01–06 independent endpoint fixtures, mid-products cancellation and one work unit short of measured complete retained bound output; verify immediate or terminal owner conservation. No unbounded/split interval, rounding, public ordering, profile activation or codec.
+
+REQ-F718AB88F11026F6F158-R233-01 / TEST-F718AB88F11026F6F158-R233-01 — runtime observation remains separate from this contract.
+
+
+## R235 actual selected local owner integration
+
+Private existing finite interval owner permits only immediate Numeric sibling access to Bounds/FiniteInterval, exact bound fields and make/contains/release for the approved UNIT-MEAS-LOCAL1 shared leaf route. No public reexport, no unconstrained or split interval, no caller-facing ABI. IRAT original behavior and graph preserved.
+
+REQ-F718AB88F11026F6F158-R235-01 / TEST-F718AB88F11026F6F158-R235-01 — runtime observation remains separate from this contract.

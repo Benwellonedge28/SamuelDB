@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E10A3AA942722D0D8870"
 title: "Rust contract: crates/samueldb-catalog/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 160
+revision: 9
+package_revision: 251
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-catalog/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/catalog.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-E10A3AA942722D0D8870-813FFB0E44","REQ-E10A3AA942722D0D8870-6D2BA34116","REQ-E10A3AA942722D0D8870-R149-01","REQ-E10A3AA942722D0D8870-R149-02"]
-test_ids: ["TEST-E10A3AA942722D0D8870-A2E94225D0","TEST-E10A3AA942722D0D8870-E3641F06A0","TEST-E10A3AA942722D0D8870-765BC025D7","TEST-E10A3AA942722D0D8870-R149-01","TEST-E10A3AA942722D0D8870-R149-02"]
+requirement_ids: ["REQ-E10A3AA942722D0D8870-813FFB0E44","REQ-E10A3AA942722D0D8870-6D2BA34116","REQ-E10A3AA942722D0D8870-R149-01","REQ-E10A3AA942722D0D8870-R149-02","REQ-E10A3AA942722D0D8870-R223-01","REQ-E10A3AA942722D0D8870-R225-01","REQ-E10A3AA942722D0D8870-R226-01","REQ-E10A3AA942722D0D8870-R227-01","REQ-E10A3AA942722D0D8870-R251-01"]
+test_ids: ["TEST-E10A3AA942722D0D8870-A2E94225D0","TEST-E10A3AA942722D0D8870-E3641F06A0","TEST-E10A3AA942722D0D8870-765BC025D7","TEST-E10A3AA942722D0D8870-R149-01","TEST-E10A3AA942722D0D8870-R149-02","TEST-E10A3AA942722D0D8870-R223-01","TEST-E10A3AA942722D0D8870-R225-01","TEST-E10A3AA942722D0D8870-R226-01","TEST-E10A3AA942722D0D8870-R227-01","TEST-E10A3AA942722D0D8870-R251-01"]
 referenced_requirement_ids: ["F14","F73"]
 prior_document_sha256: "ec2051f654498ad33b8057b0cebf0e119e301f04ce9b5cf84ae8138f4df53f24"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R160 D1C-ID1 separately versioned candidate design; D4 externa
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "7290d275e5d1514fb7e2a20bdf0f9448c131b51d605ba882debc0f342d45786b"
-paired_requirement_tests: [{"requirement":"REQ-E10A3AA942722D0D8870-R149-01","test":"TEST-E10A3AA942722D0D8870-R149-01","status":"NotRun"},{"requirement":"REQ-E10A3AA942722D0D8870-R149-02","test":"TEST-E10A3AA942722D0D8870-R149-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-E10A3AA942722D0D8870-R149-01","test":"TEST-E10A3AA942722D0D8870-R149-01","status":"NotRun"},{"requirement":"REQ-E10A3AA942722D0D8870-R149-02","test":"TEST-E10A3AA942722D0D8870-R149-02","status":"NotRun"},{"requirement":"REQ-E10A3AA942722D0D8870-R223-01","test":"TEST-E10A3AA942722D0D8870-R223-01","status":"NotRun"},{"requirement":"REQ-E10A3AA942722D0D8870-R225-01","test":"TEST-E10A3AA942722D0D8870-R225-01","status":"NotRun"},{"requirement":"REQ-E10A3AA942722D0D8870-R226-01","test":"TEST-E10A3AA942722D0D8870-R226-01","status":"NotRun"},{"requirement":"REQ-E10A3AA942722D0D8870-R227-01","test":"TEST-E10A3AA942722D0D8870-R227-01","status":"NotRun"},{"requirement":"REQ-E10A3AA942722D0D8870-R251-01","test":"TEST-E10A3AA942722D0D8870-R251-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-catalog/src/lib.rs
@@ -222,3 +222,41 @@ The exact scoped mode3 library source module set (relative to src, all existing 
 Controlling design references: [Cargo.toml.contract.md](../Cargo.toml.contract.md) · [Cargo.toml.contract.md](../../../Cargo.toml.contract.md) · [catalog.contract.md](catalog.contract.md) · [dependency.contract.md](dependency.contract.md) · [metadata.contract.md](metadata.contract.md) · [namespace.contract.md](namespace.contract.md) · [object.contract.md](object.contract.md) · [object_id.contract.md](object_id.contract.md) · [transaction.contract.md](transaction.contract.md) · [validation.contract.md](validation.contract.md) · [version.contract.md](version.contract.md).
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Rev223 — D1C-ID1 shared typed prerequisite
+
+**REQ-E10A3AA942722D0D8870-R223-01.** Expose only the exact existing R160 source role set through the new distinct selector. Shared native structural algorithms reuse existing source; volatile-specific methods require original volatile owner permits which must not be issued by the mode3 cell, and neither the compiled module set nor those methods establish mode3 durable authority. The new mode3-only owner interfaces are scoped structural/proposal roles, not recovered root admission.
+
+**TEST-E10A3AA942722D0D8870-R223-01 (verifies REQ-E10A3AA942722D0D8870-R223-01).** Independent d1c-id1 and original G1-V build/test, exact compiled role audit; real mode3 logical mutation, provider and recovery remain NotRun. Actual integrated evidence is recorded separately.
+
+
+## Rev225 selected D1C-ID1 authority prerequisite
+
+REQ-E10A3AA942722D0D8870-R225-01: Expose only selected durable catalog preflight and immutable private shape. No public committed descriptor, positive membership, reservation or installation proof is manufactured by this crate.
+
+TEST-E10A3AA942722D0D8870-R225-01: Exercise selected profile and prior independent profiles, including scope mismatch and incomplete/invalid observation controls applicable to this owner. Exact local run evidence is retained separately; full durable integration and physical recovery acceptance remain NotRun.
+
+
+## Rev226 — private typed descriptor projection
+
+**REQ-E10A3AA942722D0D8870-R226-01.** Export only selected mode3 private descriptor projection; no Encoding dependency or installed descriptor capability.
+
+**TEST-E10A3AA942722D0D8870-R226-01 (NotRun in design; verifies REQ-E10A3AA942722D0D8870-R226-01).** Confirm selected and volatile profiles compile separately and projection is absent from volatile-only export. Actual local verification separately registered.
+
+
+## Rev227 — private original custody and historical candidate inventory
+
+**REQ-E10A3AA942722D0D8870-R227-01.** Export separately selected mode3 privately staged append, historical candidate, and candidate inventory types only; no public durable committed descriptor or root proof. No dependency additions.
+
+**TEST-E10A3AA942722D0D8870-R227-01 (NotRun in design; verifies REQ-E10A3AA942722D0D8870-R227-01).** Check default-off and previous G1-V independent profiles remain unchanged; use actual private owner linked fixture for historical cut. Actual scoped local verification separately registered.
+
+
+## R251 Inert Catalog mapping interface
+
+**REQ-E10A3AA942722D0D8870-R251-01.** Export only selected inert mapping inputs, completed validated charged object and field outputs and `validate_import_mapping` when explicitly selected. A completed map says only that independently supplied selected inventories and exact labels form a total typed bijection; it does not prove actual archive/source completeness, target fresh identity allocation, authority, current security/governance, a committed row or receipt. Opaque private result construction and explicit charge release; no ordinary import method.
+
+**TEST-E10A3AA942722D0D8870-R251-01 (NotRun; verifies REQ-E10A3AA942722D0D8870-R251-01).** Compile-fail direct construction of ValidatedImportMapping, owner-linked selected validation, canonical ordering and rejection controls. Actual selected local source evidence recorded separately.
+
+## R261 — recovered private owner surface
+**REQ-E10A3AA942722D0D8870-R261-01.** Export the selected recovered fixed Catalog and neutral descriptor/field input projections. The neutral constructor is exclusively a trusted static replay owner seam; caller metadata alone is not physical proof. No ordinary DurableAttempt, writer, public receipt, read authorization or subsequent stage.

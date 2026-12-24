@@ -3,10 +3,10 @@ document_id: "SDB-DOC-BF1B4AE721AA7B359656"
 title: "Rust contract: crates/samueldb-governance/src/classification.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 234
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-governance/src/classification.rs"
 contract_level: 4
 design_path: "crates/samueldb-governance/src/classification.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/governance.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-BF1B4AE721AA7B359656-9E73E878F3","REQ-BF1B4AE721AA7B359656-53D0C7ED15","REQ-BF1B4AE721AA7B359656-R153-01","REQ-BF1B4AE721AA7B359656-R153-02","REQ-BF1B4AE721AA7B359656-R193-01","REQ-BF1B4AE721AA7B359656-R195-01","REQ-BF1B4AE721AA7B359656-R196-01"]
-test_ids: ["TEST-BF1B4AE721AA7B359656-2B1D6194EB","TEST-BF1B4AE721AA7B359656-82B97136A0","TEST-BF1B4AE721AA7B359656-D4C24235AF","TEST-BF1B4AE721AA7B359656-R153-01","TEST-BF1B4AE721AA7B359656-R153-02","TEST-BF1B4AE721AA7B359656-R193-01","TEST-BF1B4AE721AA7B359656-R195-01","TEST-BF1B4AE721AA7B359656-R196-01"]
+requirement_ids: ["REQ-BF1B4AE721AA7B359656-9E73E878F3","REQ-BF1B4AE721AA7B359656-53D0C7ED15","REQ-BF1B4AE721AA7B359656-R153-01","REQ-BF1B4AE721AA7B359656-R153-02","REQ-BF1B4AE721AA7B359656-R193-01","REQ-BF1B4AE721AA7B359656-R195-01","REQ-BF1B4AE721AA7B359656-R196-01","REQ-BF1B4AE721AA7B359656-R234-01"]
+test_ids: ["TEST-BF1B4AE721AA7B359656-2B1D6194EB","TEST-BF1B4AE721AA7B359656-82B97136A0","TEST-BF1B4AE721AA7B359656-D4C24235AF","TEST-BF1B4AE721AA7B359656-R153-01","TEST-BF1B4AE721AA7B359656-R153-02","TEST-BF1B4AE721AA7B359656-R193-01","TEST-BF1B4AE721AA7B359656-R195-01","TEST-BF1B4AE721AA7B359656-R196-01","TEST-BF1B4AE721AA7B359656-R234-01"]
 referenced_requirement_ids: ["F28","F51","F70","F71","P043","P099"]
 prior_document_sha256: "29178fced41acabaf546501ee9c8cf78432968a3f153064991c882ae17485ea5"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "14e005b00654f1df83bcd7302825b5d9c98777981a2093a57c834393001a92f9"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-BF1B4AE721AA7B359656-9E73E878F3","REQ-BF1B4AE721AA7B359656-53D0C7ED15"],"dependency":["TEST-BF1B4AE721AA7B359656-D4C24235AF"],"verification":["TEST-BF1B4AE721AA7B359656-D4C24235AF"]}}
-paired_requirement_tests: [{"requirement":"REQ-BF1B4AE721AA7B359656-R153-01","test":"TEST-BF1B4AE721AA7B359656-R153-01","status":"NotRun"},{"requirement":"REQ-BF1B4AE721AA7B359656-R153-02","test":"TEST-BF1B4AE721AA7B359656-R153-02","status":"NotRun"},{"requirement":"REQ-BF1B4AE721AA7B359656-R193-01","test":"TEST-BF1B4AE721AA7B359656-R193-01","status":"NotRun"},{"requirement":"REQ-BF1B4AE721AA7B359656-R195-01","test":"TEST-BF1B4AE721AA7B359656-R195-01","status":"NotRun"},{"requirement":"REQ-BF1B4AE721AA7B359656-R196-01","test":"TEST-BF1B4AE721AA7B359656-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-BF1B4AE721AA7B359656-R153-01","test":"TEST-BF1B4AE721AA7B359656-R153-01","status":"NotRun"},{"requirement":"REQ-BF1B4AE721AA7B359656-R153-02","test":"TEST-BF1B4AE721AA7B359656-R153-02","status":"NotRun"},{"requirement":"REQ-BF1B4AE721AA7B359656-R193-01","test":"TEST-BF1B4AE721AA7B359656-R193-01","status":"NotRun"},{"requirement":"REQ-BF1B4AE721AA7B359656-R195-01","test":"TEST-BF1B4AE721AA7B359656-R195-01","status":"NotRun"},{"requirement":"REQ-BF1B4AE721AA7B359656-R196-01","test":"TEST-BF1B4AE721AA7B359656-R196-01","status":"NotRun"},{"requirement":"REQ-BF1B4AE721AA7B359656-R234-01","test":"TEST-BF1B4AE721AA7B359656-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact taxonomy and inheritance ordering/authority representation."}
 r195_review: {"disposition":"GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 approved_design_scopes: ["GOV0-EVIDENCE: D4 scoped; runtime NotRun"]
@@ -292,3 +292,11 @@ Controlling design references: [governance.md](../../../docs/implementation/crat
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 234 — Restrictive effective label and distinct completeness
+
+**REQ-BF1B4AE721AA7B359656-R234-01.** Precharge complete fact extent; match every exact basis; retain maximum fixture label, empty/all unknown yields no established label, any missing required fact leaves incomplete. No actual taxonomy or declassification.
+
+**TEST-BF1B4AE721AA7B359656-R234-01 (NotRun; verifies REQ-BF1B4AE721AA7B359656-R234-01).** Public+Restricted+Unknown yields Restricted incomplete, wrong basis refuses.
+
+Source candidate and selected local test evidence are distinct from production qualification. Prior body is preserved; no root Cargo/lock or existing Security selector activation in this overlay.

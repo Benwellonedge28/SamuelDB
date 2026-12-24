@@ -3,8 +3,8 @@ document_id: "SDB-DOC-072A5DC4B8A7992343B1"
 title: "Contract: crates/samueldb-query/src/execution/policy_barrier.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 11
-package_revision: 194
+revision: 13
+package_revision: 240
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/execution/policy_barrier.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-072A5DC4B8A7992343B1-R152-01","REQ-072A5DC4B8A7992343B1-R152-02","REQ-072A5DC4B8A7992343B1-R164-01","REQ-072A5DC4B8A7992343B1-R165-01","REQ-072A5DC4B8A7992343B1-R167-01","REQ-072A5DC4B8A7992343B1-R170-01","REQ-072A5DC4B8A7992343B1-R171-01","REQ-072A5DC4B8A7992343B1-R172-01","REQ-072A5DC4B8A7992343B1-R189-01","REQ-072A5DC4B8A7992343B1-R192-01","REQ-072A5DC4B8A7992343B1-R194-01"]
-test_ids: ["TEST-072A5DC4B8A7992343B1-94D5D9F4B6","TEST-072A5DC4B8A7992343B1-F64E85B391","TEST-072A5DC4B8A7992343B1-R152-01","TEST-072A5DC4B8A7992343B1-R152-02","TEST-072A5DC4B8A7992343B1-R164-01","TEST-072A5DC4B8A7992343B1-R165-01","TEST-072A5DC4B8A7992343B1-R167-01","TEST-072A5DC4B8A7992343B1-R170-01","TEST-072A5DC4B8A7992343B1-R171-01","TEST-072A5DC4B8A7992343B1-R172-01","TEST-072A5DC4B8A7992343B1-R189-01","TEST-072A5DC4B8A7992343B1-R192-01","TEST-072A5DC4B8A7992343B1-R194-01"]
+requirement_ids: ["REQ-072A5DC4B8A7992343B1-R152-01","REQ-072A5DC4B8A7992343B1-R152-02","REQ-072A5DC4B8A7992343B1-R164-01","REQ-072A5DC4B8A7992343B1-R165-01","REQ-072A5DC4B8A7992343B1-R167-01","REQ-072A5DC4B8A7992343B1-R170-01","REQ-072A5DC4B8A7992343B1-R171-01","REQ-072A5DC4B8A7992343B1-R172-01","REQ-072A5DC4B8A7992343B1-R189-01","REQ-072A5DC4B8A7992343B1-R192-01","REQ-072A5DC4B8A7992343B1-R194-01","REQ-072A5DC4B8A7992343B1-R216-01","REQ-072A5DC4B8A7992343B1-R240-01"]
+test_ids: ["TEST-072A5DC4B8A7992343B1-94D5D9F4B6","TEST-072A5DC4B8A7992343B1-F64E85B391","TEST-072A5DC4B8A7992343B1-R152-01","TEST-072A5DC4B8A7992343B1-R152-02","TEST-072A5DC4B8A7992343B1-R164-01","TEST-072A5DC4B8A7992343B1-R165-01","TEST-072A5DC4B8A7992343B1-R167-01","TEST-072A5DC4B8A7992343B1-R170-01","TEST-072A5DC4B8A7992343B1-R171-01","TEST-072A5DC4B8A7992343B1-R172-01","TEST-072A5DC4B8A7992343B1-R189-01","TEST-072A5DC4B8A7992343B1-R192-01","TEST-072A5DC4B8A7992343B1-R194-01","TEST-072A5DC4B8A7992343B1-R216-01","TEST-072A5DC4B8A7992343B1-R240-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "6925fe18bfc1455be5a32b58f3e0c04a05ebbb9595369d54c8e8ebcd46c46967"
 source_revision: "Rev145"
@@ -25,9 +25,10 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "35ca5bef8a06d71c5757c78b69a49f6aef7d0b7e47b61c91597b9ed766a3c38d"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-072A5DC4B8A7992343B1-F64E85B391"],"verification":["TEST-072A5DC4B8A7992343B1-F64E85B391"]}}
-paired_requirement_tests: [{"requirement":"REQ-072A5DC4B8A7992343B1-R152-01","test":"TEST-072A5DC4B8A7992343B1-R152-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R152-02","test":"TEST-072A5DC4B8A7992343B1-R152-02","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R164-01","test":"TEST-072A5DC4B8A7992343B1-R164-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R165-01","test":"TEST-072A5DC4B8A7992343B1-R165-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R167-01","test":"TEST-072A5DC4B8A7992343B1-R167-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R170-01","test":"TEST-072A5DC4B8A7992343B1-R170-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R171-01","test":"TEST-072A5DC4B8A7992343B1-R171-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R172-01","test":"TEST-072A5DC4B8A7992343B1-R172-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R189-01","test":"TEST-072A5DC4B8A7992343B1-R189-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R192-01","test":"TEST-072A5DC4B8A7992343B1-R192-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R194-01","test":"TEST-072A5DC4B8A7992343B1-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-072A5DC4B8A7992343B1-R152-01","test":"TEST-072A5DC4B8A7992343B1-R152-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R152-02","test":"TEST-072A5DC4B8A7992343B1-R152-02","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R164-01","test":"TEST-072A5DC4B8A7992343B1-R164-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R165-01","test":"TEST-072A5DC4B8A7992343B1-R165-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R167-01","test":"TEST-072A5DC4B8A7992343B1-R167-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R170-01","test":"TEST-072A5DC4B8A7992343B1-R170-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R171-01","test":"TEST-072A5DC4B8A7992343B1-R171-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R172-01","test":"TEST-072A5DC4B8A7992343B1-R172-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R189-01","test":"TEST-072A5DC4B8A7992343B1-R189-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R192-01","test":"TEST-072A5DC4B8A7992343B1-R192-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R194-01","test":"TEST-072A5DC4B8A7992343B1-R194-01","status":"NotRun"},{"requirement":"REQ-072A5DC4B8A7992343B1-R216-01","test":"TEST-072A5DC4B8A7992343B1-R216-01","status":"Pass"},{"requirement":"REQ-072A5DC4B8A7992343B1-R240-01","test":"TEST-072A5DC4B8A7992343B1-R240-01","status":"NotRun"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r216_evidence: {"scope":"explicit local q0-reference selected source","status":"Pass","broader_maturity":"unchanged"}
 ---
 
 # Contract: crates/samueldb-query/src/execution/policy_barrier.rs
@@ -312,3 +313,21 @@ Controlling design references: [query.md](../../../../docs/implementation/crates
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## R216 — Owner-approved immutable local Q0 static binding
+
+**REQ-072A5DC4B8A7992343B1-R216-01.** Do not substitute structural layout, primary declaration or caller intent for policy. This stage runs after actual Transaction/Security barrier. It checks original structural layout and primary role, never reruns a detached authorization as final release or invokes a callback under Core gate.
+
+**TEST-072A5DC4B8A7992343B1-R216-01 (Pass; verifies REQ-072A5DC4B8A7992343B1-R216-01).** Observed q0_scan_and_all_main_without_q0_policy_are_denied, q0_projection_does_not_imply_predicate_authority, q0_predicate_does_not_imply_primary_order_authority, plus post-drain close/clock controls. Query retains structural plan only; actual authorization and final invalidation checks are external owner gates.
+
+The exact static evaluator design was owner approved; document-level historical statuses and unsupported optional profiles remain unchanged. No release, hosted CI or global runtime qualification follows merely from selected local build.
+
+
+## Revision 240 — Narrow historical point design boundary
+
+**REQ-072A5DC4B8A7992343B1-R240-01.** Proposed historical point path uses original Security HistoricalPointPermit prelookup and postdescriptor exact ID/type check, revalidate before private preparation, final Core shared gate policy/source/cancel state. No old synthetic Boolean/BASE fixture or current-only check-before-return race. Query cannot mint release witness or publicly move ordinary result. Core typed revoke and transfer serialized; original source drain/pin retained.
+
+**TEST-072A5DC4B8A7992343B1-R240-01 (NotRun; verifies REQ-072A5DC4B8A7992343B1-R240-01).** Deterministic revoke/cancel/invalidate/close winner prevents transfer, result-first winner moves original ticket once; foreign/stale witness cannot release; known cleanup measurable, uncertain fences.
+
+Controlling proposal: [Temporal master](../../../samueldb-temporal/SAMUELDB-TEMPORAL.md). No actual source/feature/API approval, no runtime qualification or D4; earlier contracts preserved.

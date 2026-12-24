@@ -3,8 +3,8 @@ document_id: "SDB-DOC-74AF4292F2586DC13E6D"
 title: "Rust contract: crates/samueldb-storage-native/src/checksum.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 197
+revision: 4
+package_revision: 224
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-storage-native/src/checksum.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/storage-native.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-74AF4292F2586DC13E6D-813FFB0E44","REQ-74AF4292F2586DC13E6D-6D2BA34116","REQ-74AF4292F2586DC13E6D-R151-01","REQ-74AF4292F2586DC13E6D-R151-02","REQ-74AF4292F2586DC13E6D-R197-01"]
-test_ids: ["TEST-74AF4292F2586DC13E6D-A2E94225D0","TEST-74AF4292F2586DC13E6D-8B424E012D","TEST-74AF4292F2586DC13E6D-FCECD3959D","TEST-74AF4292F2586DC13E6D-R151-01","TEST-74AF4292F2586DC13E6D-R151-02","TEST-74AF4292F2586DC13E6D-R197-01"]
+requirement_ids: ["REQ-74AF4292F2586DC13E6D-813FFB0E44","REQ-74AF4292F2586DC13E6D-6D2BA34116","REQ-74AF4292F2586DC13E6D-R151-01","REQ-74AF4292F2586DC13E6D-R151-02","REQ-74AF4292F2586DC13E6D-R197-01","REQ-74AF4292F2586DC13E6D-R224-01"]
+test_ids: ["TEST-74AF4292F2586DC13E6D-A2E94225D0","TEST-74AF4292F2586DC13E6D-8B424E012D","TEST-74AF4292F2586DC13E6D-FCECD3959D","TEST-74AF4292F2586DC13E6D-R151-01","TEST-74AF4292F2586DC13E6D-R151-02","TEST-74AF4292F2586DC13E6D-R197-01","TEST-74AF4292F2586DC13E6D-R224-01"]
 referenced_requirement_ids: ["F09","F10","F22","P099"]
 prior_document_sha256: "40ee40aa5747e95acd10f86dd2e0a68771f41ae3c5ef14bce0c1058c4b07aa63"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R197 approved prior scope and/or scoped design candidate; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "89bd27ee096120e9c2b7898bc86261c974419f5c34e1a1309d9f275f74ce6849"
-paired_requirement_tests: [{"requirement":"REQ-74AF4292F2586DC13E6D-R151-01","test":"TEST-74AF4292F2586DC13E6D-R151-01","status":"NotRun"},{"requirement":"REQ-74AF4292F2586DC13E6D-R151-02","test":"TEST-74AF4292F2586DC13E6D-R151-02","status":"NotRun"},{"requirement":"REQ-74AF4292F2586DC13E6D-R197-01","test":"TEST-74AF4292F2586DC13E6D-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-74AF4292F2586DC13E6D-R151-01","test":"TEST-74AF4292F2586DC13E6D-R151-01","status":"NotRun"},{"requirement":"REQ-74AF4292F2586DC13E6D-R151-02","test":"TEST-74AF4292F2586DC13E6D-R151-02","status":"NotRun"},{"requirement":"REQ-74AF4292F2586DC13E6D-R197-01","test":"TEST-74AF4292F2586DC13E6D-R197-01","status":"NotRun"},{"requirement":"REQ-74AF4292F2586DC13E6D-R224-01","test":"TEST-74AF4292F2586DC13E6D-R224-01","status":"NotRun"}]
 r197_review: {"disposition":"Scoped positive P1R1-FRAME0 structural design candidate; approval pending, actual provider/runtime NotRun","remaining_gate":"P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed."}
 ---
 
@@ -224,3 +224,15 @@ Controlling design references: [storage-native.md](../../../docs/implementation/
 **Remaining gate:** P1R1-FRAME0 positive private structural framing and AAD/nonce scope candidate pending exact owner approval. Actual Security-owned ChaCha20-Poly1305 provider full P-SAFE closure, authenticated payload/seal/write qualification, live key/randomness/freshness and full P1R1 activation remain held and NotRun; no positive authenticated result claimed..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 224 — Exact plain native physical fixture implementation
+
+**REQ-74AF4292F2586DC13E6D-R224-01.** Native exact bootstrap descriptor CRC and manifest/member structural digests delegate to approved Encoding CRC32C/F1/SHA-256 domain owners with measured grants. No crypto/authentication or semantic record validity follows.
+
+**TEST-74AF4292F2586DC13E6D-R224-01 (verifies REQ-74AF4292F2586DC13E6D-R224-01).** Alter exact bootstrap CRC and original digest, require refusal; structural frame scope remains distinct. Observed scoped local evidence is separately recorded. Production/host qualification, generic reopen/rotation and hosted CI remain NotRun.
+
+
+## Revision 236 — Isolated P1R1 structural fixture implementation
+
+Local mutually exclusive p1r1-frame0 forwards exact original header/frame CRC and raw original header SHA to Encoding isolated checksum owner. No domain rewrite, ciphertext inspection beyond structural checksum, tag authentication or provider capability.

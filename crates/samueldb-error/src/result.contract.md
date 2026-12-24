@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1660330634294A6AB7E1"
 title: "Rust contract: crates/samueldb-error/src/result.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 182
+revision: 7
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-error/src/result.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/error.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1660330634294A6AB7E1-813FFB0E44","REQ-1660330634294A6AB7E1-6D2BA34116","REQ-1660330634294A6AB7E1-R147-01","REQ-1660330634294A6AB7E1-R147-02","REQ-1660330634294A6AB7E1-R156-01","REQ-1660330634294A6AB7E1-R157-01","REQ-1660330634294A6AB7E1-R157-02","REQ-1660330634294A6AB7E1-R160-01","REQ-1660330634294A6AB7E1-R182-01"]
-test_ids: ["TEST-1660330634294A6AB7E1-A2E94225D0","TEST-1660330634294A6AB7E1-1559B87472","TEST-1660330634294A6AB7E1-FCECD3959D","TEST-1660330634294A6AB7E1-R147-01","TEST-1660330634294A6AB7E1-R147-02","TEST-1660330634294A6AB7E1-R156-01","TEST-1660330634294A6AB7E1-R157-01","TEST-1660330634294A6AB7E1-R157-02","TEST-1660330634294A6AB7E1-R160-01","TEST-1660330634294A6AB7E1-R182-01"]
+requirement_ids: ["REQ-1660330634294A6AB7E1-813FFB0E44","REQ-1660330634294A6AB7E1-6D2BA34116","REQ-1660330634294A6AB7E1-R147-01","REQ-1660330634294A6AB7E1-R147-02","REQ-1660330634294A6AB7E1-R156-01","REQ-1660330634294A6AB7E1-R157-01","REQ-1660330634294A6AB7E1-R157-02","REQ-1660330634294A6AB7E1-R160-01","REQ-1660330634294A6AB7E1-R182-01","REQ-1660330634294A6AB7E1-R223-01"]
+test_ids: ["TEST-1660330634294A6AB7E1-A2E94225D0","TEST-1660330634294A6AB7E1-1559B87472","TEST-1660330634294A6AB7E1-FCECD3959D","TEST-1660330634294A6AB7E1-R147-01","TEST-1660330634294A6AB7E1-R147-02","TEST-1660330634294A6AB7E1-R156-01","TEST-1660330634294A6AB7E1-R157-01","TEST-1660330634294A6AB7E1-R157-02","TEST-1660330634294A6AB7E1-R160-01","TEST-1660330634294A6AB7E1-R182-01","TEST-1660330634294A6AB7E1-R223-01"]
 referenced_requirement_ids: ["F04"]
 prior_document_sha256: "cb9bb647257c06d4082b8fcc5d8d6600ac9bdad988da9d9b2fb055bf8aa889c5"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "U1-F source owner handoff; proposed scope only, no activation"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "fae3893c65f7740d51ff27aacdc5a1b78e7d5126b413d6adc2a4c4941a7ad6d8"
-paired_requirement_tests: [{"requirement":"REQ-1660330634294A6AB7E1-R147-01","test":"TEST-1660330634294A6AB7E1-R147-01","status":"NotRun"},{"requirement":"REQ-1660330634294A6AB7E1-R147-02","test":"TEST-1660330634294A6AB7E1-R147-02","status":"NotRun"},{"requirement":"REQ-1660330634294A6AB7E1-R156-01","test":"TEST-1660330634294A6AB7E1-R156-01","status":"NotRun"},{"requirement":"REQ-1660330634294A6AB7E1-R157-01","test":"TEST-1660330634294A6AB7E1-R157-01","status":"NotRun"},{"requirement":"REQ-1660330634294A6AB7E1-R157-02","test":"TEST-1660330634294A6AB7E1-R157-02","status":"NotRun"},{"requirement":"REQ-1660330634294A6AB7E1-R160-01","test":"TEST-1660330634294A6AB7E1-R160-01","status":"NotRun"},{"requirement":"REQ-1660330634294A6AB7E1-R182-01","test":"TEST-1660330634294A6AB7E1-R182-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1660330634294A6AB7E1-R147-01","test":"TEST-1660330634294A6AB7E1-R147-01","status":"NotRun"},{"requirement":"REQ-1660330634294A6AB7E1-R147-02","test":"TEST-1660330634294A6AB7E1-R147-02","status":"NotRun"},{"requirement":"REQ-1660330634294A6AB7E1-R156-01","test":"TEST-1660330634294A6AB7E1-R156-01","status":"NotRun"},{"requirement":"REQ-1660330634294A6AB7E1-R157-01","test":"TEST-1660330634294A6AB7E1-R157-01","status":"NotRun"},{"requirement":"REQ-1660330634294A6AB7E1-R157-02","test":"TEST-1660330634294A6AB7E1-R157-02","status":"NotRun"},{"requirement":"REQ-1660330634294A6AB7E1-R160-01","test":"TEST-1660330634294A6AB7E1-R160-01","status":"NotRun"},{"requirement":"REQ-1660330634294A6AB7E1-R182-01","test":"TEST-1660330634294A6AB7E1-R182-01","status":"NotRun"},{"requirement":"REQ-1660330634294A6AB7E1-R223-01","test":"TEST-1660330634294A6AB7E1-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-error/src/result.rs
@@ -277,3 +277,10 @@ Controlling design references: [main.contract.md](../../../apps/samueldb-archive
 **REQ-1660330634294A6AB7E1-R182-01.** The result boundary MUST expose a positive structural result only from settled full verification; refused, interrupted or still-owned incomplete work MUST NOT become a success or authorize another source. After settlement sink failure changes only delivery.
 
 **TEST-1660330634294A6AB7E1-R182-01 (NotRun; verifies REQ-1660330634294A6AB7E1-R182-01).** Cancel one exact synthetic fixture before final proof: no structural output. Settle a second fixture, then lose local sink delivery: keep underlying unauthenticated fact and record delivery failure separately.
+
+
+## Revision 223 — Scoped D1C-ID1 foundation candidate
+
+**REQ-1660330634294A6AB7E1-R223-01.** D1C-only durable owner observation and projection distinguish first call not admitted, unknown (including possible submitted and reserve-only), qualified abort, committed unapplied/fenced, and matching original committed+applied receipt. Scope denial precedes digest/original conflict, both use no retry. Receipt is always borrowed from transaction owner; no parser, provenance verifier, transport, receipt allocator or serving authorization here. Shared generic Result unchanged.
+
+**TEST-1660330634294A6AB7E1-R223-01 (verifies REQ-1660330634294A6AB7E1-R223-01).** Use independent synthetic observation branches, assert same original receipt reference, scope/digest rejection and redacted error display; no inferred abort or known success from unknown or unapplied observation. Runtime/host qualification and actual durable transaction acceptance remain NotRun.

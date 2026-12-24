@@ -3,8 +3,8 @@ document_id: "SDB-DOC-26CD83150D5BD1FF1178"
 title: "Rust contract: crates/samueldb-transaction/src/commit.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 9
-package_revision: 163
+revision: 13
+package_revision: 228
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-transaction/src/commit.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/transaction.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-26CD83150D5BD1FF1178-C6867AC191","REQ-26CD83150D5BD1FF1178-7DB322AFFE","REQ-26CD83150D5BD1FF1178-R150-01","REQ-26CD83150D5BD1FF1178-R150-02","REQ-26CD83150D5BD1FF1178-R155-01","REQ-26CD83150D5BD1FF1178-R156-01","REQ-26CD83150D5BD1FF1178-R156-02","REQ-26CD83150D5BD1FF1178-R157-01","REQ-26CD83150D5BD1FF1178-R159-01","REQ-26CD83150D5BD1FF1178-R160-01","REQ-26CD83150D5BD1FF1178-R161-01","REQ-26CD83150D5BD1FF1178-R163-01"]
-test_ids: ["TEST-26CD83150D5BD1FF1178-1190F25CA0","TEST-26CD83150D5BD1FF1178-C534F4D201","TEST-26CD83150D5BD1FF1178-R150-01","TEST-26CD83150D5BD1FF1178-R150-02","TEST-26CD83150D5BD1FF1178-R155-01","TEST-26CD83150D5BD1FF1178-R156-01","TEST-26CD83150D5BD1FF1178-R156-02","TEST-26CD83150D5BD1FF1178-R157-01","TEST-26CD83150D5BD1FF1178-R159-01","TEST-26CD83150D5BD1FF1178-R160-01","TEST-26CD83150D5BD1FF1178-R161-01","TEST-26CD83150D5BD1FF1178-R163-01"]
+requirement_ids: ["REQ-26CD83150D5BD1FF1178-C6867AC191","REQ-26CD83150D5BD1FF1178-7DB322AFFE","REQ-26CD83150D5BD1FF1178-R150-01","REQ-26CD83150D5BD1FF1178-R150-02","REQ-26CD83150D5BD1FF1178-R155-01","REQ-26CD83150D5BD1FF1178-R156-01","REQ-26CD83150D5BD1FF1178-R156-02","REQ-26CD83150D5BD1FF1178-R157-01","REQ-26CD83150D5BD1FF1178-R159-01","REQ-26CD83150D5BD1FF1178-R160-01","REQ-26CD83150D5BD1FF1178-R161-01","REQ-26CD83150D5BD1FF1178-R163-01","REQ-26CD83150D5BD1FF1178-R224-01","REQ-26CD83150D5BD1FF1178-R225-01","REQ-26CD83150D5BD1FF1178-R226-01","REQ-26CD83150D5BD1FF1178-R228-01"]
+test_ids: ["TEST-26CD83150D5BD1FF1178-1190F25CA0","TEST-26CD83150D5BD1FF1178-C534F4D201","TEST-26CD83150D5BD1FF1178-R150-01","TEST-26CD83150D5BD1FF1178-R150-02","TEST-26CD83150D5BD1FF1178-R155-01","TEST-26CD83150D5BD1FF1178-R156-01","TEST-26CD83150D5BD1FF1178-R156-02","TEST-26CD83150D5BD1FF1178-R157-01","TEST-26CD83150D5BD1FF1178-R159-01","TEST-26CD83150D5BD1FF1178-R160-01","TEST-26CD83150D5BD1FF1178-R161-01","TEST-26CD83150D5BD1FF1178-R163-01","TEST-26CD83150D5BD1FF1178-R224-01","TEST-26CD83150D5BD1FF1178-R225-01","TEST-26CD83150D5BD1FF1178-R226-01","TEST-26CD83150D5BD1FF1178-R228-01"]
 referenced_requirement_ids: ["F11","F13","P099"]
-prior_document_sha256: "2a93d7df4b518b391cae412b11f1dcd200d1775d95a32ce91ff9c6499799f72f"
+prior_document_sha256: "d7b6f46df1318a0dc9f2f5192a1efa00f2b36a91e1aa428e59cbf6bc5384baa7"
 source_revision: "Rev145"
 coverage_status: "R163 protected security/authority candidate reconciliation; exact composition and provider gate pending"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "a081fc0a13018b0399acfbd766170458249552afcc0fc703d37f202e2b10095a"
-paired_requirement_tests: [{"requirement":"REQ-26CD83150D5BD1FF1178-R150-01","test":"TEST-26CD83150D5BD1FF1178-R150-01","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R150-02","test":"TEST-26CD83150D5BD1FF1178-R150-02","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R155-01","test":"TEST-26CD83150D5BD1FF1178-R155-01","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R156-01","test":"TEST-26CD83150D5BD1FF1178-R156-01","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R156-02","test":"TEST-26CD83150D5BD1FF1178-R156-02","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R157-01","test":"TEST-26CD83150D5BD1FF1178-R157-01","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R159-01","test":"TEST-26CD83150D5BD1FF1178-R159-01","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R160-01","test":"TEST-26CD83150D5BD1FF1178-R160-01","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R161-01","test":"TEST-26CD83150D5BD1FF1178-R161-01","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R163-01","test":"TEST-26CD83150D5BD1FF1178-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-26CD83150D5BD1FF1178-R150-01","test":"TEST-26CD83150D5BD1FF1178-R150-01","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R150-02","test":"TEST-26CD83150D5BD1FF1178-R150-02","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R155-01","test":"TEST-26CD83150D5BD1FF1178-R155-01","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R156-01","test":"TEST-26CD83150D5BD1FF1178-R156-01","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R156-02","test":"TEST-26CD83150D5BD1FF1178-R156-02","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R157-01","test":"TEST-26CD83150D5BD1FF1178-R157-01","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R159-01","test":"TEST-26CD83150D5BD1FF1178-R159-01","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R160-01","test":"TEST-26CD83150D5BD1FF1178-R160-01","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R161-01","test":"TEST-26CD83150D5BD1FF1178-R161-01","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R163-01","test":"TEST-26CD83150D5BD1FF1178-R163-01","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R224-01","test":"TEST-26CD83150D5BD1FF1178-R224-01","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R226-01","test":"TEST-26CD83150D5BD1FF1178-R226-01","status":"NotRun"},{"requirement":"REQ-26CD83150D5BD1FF1178-R228-01","test":"TEST-26CD83150D5BD1FF1178-R228-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-transaction/src/commit.rs
@@ -351,3 +351,31 @@ Controlling design references: [170-p1r1-authority-backup-and-restore.md](../../
 **TEST-26CD83150D5BD1FF1178-R163-01 (NotRun; verifies REQ-26CD83150D5BD1FF1178-R163-01).** NotRun: reserve H3/G8 confirmed; terminal encrypted write is durable but G8→G9 CAS reply lost; no successful receipt from reserve or fsync; resolve G9 and original intent only.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Rev224 — D1C-ID1 transaction replay and stage prerequisite
+
+**REQ-26CD83150D5BD1FF1178-R224-01.** Candidate d1c.create decision position must equal checked next frontier; catalog epoch <= frontier, checked +1. This numerical candidate never establishes applied logical visibility, actual terminal barrier or application commit.
+
+**TEST-26CD83150D5BD1FF1178-R224-01 (verifies REQ-26CD83150D5BD1FF1178-R224-01).** Actual WAL checked batch and exact candidate advancement; repeated/conflicting reservation refuses, reserve-only preserves decision cut. Exact local scoped evidence recorded separately; whole-provider and production qualification remain NotRun.
+
+
+## Rev225 — selected D1C-ID1 candidate custody
+
+**REQ-26CD83150D5BD1FF1178-R225-01.** A structural candidate commit MUST have exactly one Begin, one Put to reserved catalog ObjectID 1 with absent old version and inline payload, one matching terminal Commit, correct prior F/E and consecutive cut; exact CV1 Bytes object key matches candidate ID via WAL/Encoding. Standalone Abort requires matching retained reservation, exact original scope/digest/TxID and supported reason; no mixed mutations or external intent. Descriptor bytes passed here are candidate exact comparison only, not proof of typed owner encoding or D1C.1 digest recomputation.
+
+**TEST-26CD83150D5BD1FF1178-R225-01.** Pass: actual structurally scanned WAL batch with exact key and descriptor, wrong descriptor, wrong first ordinal, cancellation; prepare leaves candidate F/E unchanged. Typed descriptor recomputation/terminal apply NotRun.
+
+
+## Rev226 — canonical D1C create request and mutation binding
+
+**REQ-26CD83150D5BD1FF1178-R226-01.** Selected allocated Create terminal preflight MUST reconstruct complete D1C.1 canonical request from verified descriptor bytes, reserved catalog target and allocated object key, previous catalog epoch and exact StoreID/tenant. Verify complete nested descriptor semantics through existing Storage API codec. Compare full recomputed digest with original allocation identity independently of structural frame/batch digest. No ID issuance or publication.
+
+**TEST-26CD83150D5BD1FF1178-R226-01 (NotRun documentary status; actual local evidence separately tracked).** Actual reservation/Begin/catalog Put/Commit candidate with canonical descriptor and recomputed request digest accepted only as structural plan; altered descriptor, ordinal, cancellation or inconsistent request digest refuses.
+
+
+## Rev228 — successive exact creates and selected historical verification
+
+**REQ-26CD83150D5BD1FF1178-R228-01.** Use one exact canonical logical Create range verifier for live terminal preparation and a selected historical range, including sealed scanned segments. Live preparation rejects sealed/earlier terminal targets. Historical typed verification must bind inclusive first and explicit terminal index to one Begin+catalog Mutation+Commit, policy0, exact original key and digest, previous F/E, exact allocated object key, complete descriptor plus independently recomputed D1C.1 digest. Do not infer coherent materialization or actual recovered authority.
+
+**TEST-26CD83150D5BD1FF1178-R228-01 (NotRun documentary status; actual local execution separately registered).** Selected actual batch test accepts exact typed canonical bytes and refuses a separately re-CRC/rehashed alternate descriptor carrying original logical digest; selected historical replay checks exact range separately from structural diagnostic fixture.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D49E386905BE4B5497CD"
 title: "Rust contract: crates/samueldb-adaptive/src/prediction.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 233
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-adaptive/src/prediction.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/adaptive.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D49E386905BE4B5497CD-9E73E878F3","REQ-D49E386905BE4B5497CD-53D0C7ED15","REQ-D49E386905BE4B5497CD-R154-01","REQ-D49E386905BE4B5497CD-R154-02","REQ-D49E386905BE4B5497CD-R193-01","REQ-D49E386905BE4B5497CD-R195-01","REQ-D49E386905BE4B5497CD-R196-01","REQ-D49E386905BE4B5497CD-R196-02"]
-test_ids: ["TEST-D49E386905BE4B5497CD-2B1D6194EB","TEST-D49E386905BE4B5497CD-722E1AEF94","TEST-D49E386905BE4B5497CD-EB5F2AB0C0","TEST-D49E386905BE4B5497CD-R154-01","TEST-D49E386905BE4B5497CD-R154-02","TEST-D49E386905BE4B5497CD-R193-01","TEST-D49E386905BE4B5497CD-R195-01","TEST-D49E386905BE4B5497CD-R196-01","TEST-D49E386905BE4B5497CD-R196-02"]
+requirement_ids: ["REQ-D49E386905BE4B5497CD-9E73E878F3","REQ-D49E386905BE4B5497CD-53D0C7ED15","REQ-D49E386905BE4B5497CD-R154-01","REQ-D49E386905BE4B5497CD-R154-02","REQ-D49E386905BE4B5497CD-R193-01","REQ-D49E386905BE4B5497CD-R195-01","REQ-D49E386905BE4B5497CD-R196-01","REQ-D49E386905BE4B5497CD-R196-02","REQ-D49E386905BE4B5497CD-R233-01"]
+test_ids: ["TEST-D49E386905BE4B5497CD-2B1D6194EB","TEST-D49E386905BE4B5497CD-722E1AEF94","TEST-D49E386905BE4B5497CD-EB5F2AB0C0","TEST-D49E386905BE4B5497CD-R154-01","TEST-D49E386905BE4B5497CD-R154-02","TEST-D49E386905BE4B5497CD-R193-01","TEST-D49E386905BE4B5497CD-R195-01","TEST-D49E386905BE4B5497CD-R196-01","TEST-D49E386905BE4B5497CD-R196-02","TEST-D49E386905BE4B5497CD-R233-01"]
 referenced_requirement_ids: ["F52","F74","P078"]
 prior_document_sha256: "6455d7bf8a8983f50f221fc508d03a394e28f06695815d450183c93f8d8c3dae"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "7654412abf3de266428950995f514e061d8c9a3ec2f4588d58ac4120cdb409f1"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-D49E386905BE4B5497CD-9E73E878F3","REQ-D49E386905BE4B5497CD-53D0C7ED15"],"dependency":["TEST-D49E386905BE4B5497CD-EB5F2AB0C0"],"verification":["TEST-D49E386905BE4B5497CD-EB5F2AB0C0"]}}
-paired_requirement_tests: [{"requirement":"REQ-D49E386905BE4B5497CD-R154-01","test":"TEST-D49E386905BE4B5497CD-R154-01","status":"NotRun"},{"requirement":"REQ-D49E386905BE4B5497CD-R154-02","test":"TEST-D49E386905BE4B5497CD-R154-02","status":"NotRun"},{"requirement":"REQ-D49E386905BE4B5497CD-R193-01","test":"TEST-D49E386905BE4B5497CD-R193-01","status":"NotRun"},{"requirement":"REQ-D49E386905BE4B5497CD-R195-01","test":"TEST-D49E386905BE4B5497CD-R195-01","status":"NotRun"},{"requirement":"REQ-D49E386905BE4B5497CD-R196-01","test":"TEST-D49E386905BE4B5497CD-R196-01","status":"NotRun"},{"requirement":"REQ-D49E386905BE4B5497CD-R196-02","test":"TEST-D49E386905BE4B5497CD-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D49E386905BE4B5497CD-R154-01","test":"TEST-D49E386905BE4B5497CD-R154-01","status":"NotRun"},{"requirement":"REQ-D49E386905BE4B5497CD-R154-02","test":"TEST-D49E386905BE4B5497CD-R154-02","status":"NotRun"},{"requirement":"REQ-D49E386905BE4B5497CD-R193-01","test":"TEST-D49E386905BE4B5497CD-R193-01","status":"NotRun"},{"requirement":"REQ-D49E386905BE4B5497CD-R195-01","test":"TEST-D49E386905BE4B5497CD-R195-01","status":"NotRun"},{"requirement":"REQ-D49E386905BE4B5497CD-R196-01","test":"TEST-D49E386905BE4B5497CD-R196-01","status":"NotRun"},{"requirement":"REQ-D49E386905BE4B5497CD-R196-02","test":"TEST-D49E386905BE4B5497CD-R196-02","status":"NotRun"},{"requirement":"REQ-D49E386905BE4B5497CD-R233-01","test":"TEST-D49E386905BE4B5497CD-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive design amendment; scoped D4 pending","remaining_gate":"Need selected forecast method, uncertainty definition, coverage and admitted horizon domain."}
 r195_review: {"disposition":"D4 candidate bounded read-only advisory-local scope; owner approval pending","remaining_gate":"Owner approval of ADVISORY-LOCAL1 exact local synthetic scope. Actual providers, durable telemetry, auth and action/rollback execution require independent owner qualifications; actual graph and Rust acceptance NotRun."}
 r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
@@ -300,3 +300,9 @@ Controlling design references: [adaptive.md](../../../docs/implementation/crates
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R233 exact private ADVISORY-LOCAL1 implementation candidate
+
+**REQ-D49E386905BE4B5497CD-R233-01.** Exact contiguous admitted closed-bucket history through selected cut, last value estimate, checked signed preceding residuals sorted under charge, positive exact nearest-rank interval, post-cut metric ignored and insufficient residual count produces unavailable interval. All applicable operations remain original-scope synthetic evidence only, with admitted resource work/backing and cancellation/refusal, no live provider authority or physical outcome. Earlier design text and profile exclusions are preserved.
+
+**TEST-D49E386905BE4B5497CD-R233-01 (NotRun in this documentary register; separate local execution evidence).** AL03 [10,8,7,11,20] intervals [18,24], future 30 ignored, missing unknown, larger horizon unsupported. Verify selected actual source and default-off graph separately, no production qualification.

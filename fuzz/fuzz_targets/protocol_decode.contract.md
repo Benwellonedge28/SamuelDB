@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D1E177684D7014516510"
 title: "Rust contract: fuzz/fuzz_targets/protocol_decode.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "fuzz/fuzz_targets/protocol_decode.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D1E177684D7014516510-813FFB0E44","REQ-D1E177684D7014516510-6D2BA34116","REQ-D1E177684D7014516510-R154-01","REQ-D1E177684D7014516510-R154-02","REQ-D1E177684D7014516510-R193-01","REQ-D1E177684D7014516510-R195-01","REQ-D1E177684D7014516510-R196-01"]
-test_ids: ["TEST-D1E177684D7014516510-A2E94225D0","TEST-D1E177684D7014516510-054E306228","TEST-D1E177684D7014516510-65BCA1FC25","TEST-D1E177684D7014516510-R154-01","TEST-D1E177684D7014516510-R154-02","TEST-D1E177684D7014516510-R193-01","TEST-D1E177684D7014516510-R195-01","TEST-D1E177684D7014516510-R196-01"]
+requirement_ids: ["REQ-D1E177684D7014516510-813FFB0E44","REQ-D1E177684D7014516510-6D2BA34116","REQ-D1E177684D7014516510-R154-01","REQ-D1E177684D7014516510-R154-02","REQ-D1E177684D7014516510-R193-01","REQ-D1E177684D7014516510-R195-01","REQ-D1E177684D7014516510-R196-01","REQ-D1E177684D7014516510-R237-01"]
+test_ids: ["TEST-D1E177684D7014516510-A2E94225D0","TEST-D1E177684D7014516510-054E306228","TEST-D1E177684D7014516510-65BCA1FC25","TEST-D1E177684D7014516510-R154-01","TEST-D1E177684D7014516510-R154-02","TEST-D1E177684D7014516510-R193-01","TEST-D1E177684D7014516510-R195-01","TEST-D1E177684D7014516510-R196-01","TEST-D1E177684D7014516510-R237-01"]
 referenced_requirement_ids: ["F02","F24","P099"]
 prior_document_sha256: "cfe9d27499e3c3f1c32ac3f92d3a9a6cbe223c40039df59f0de2205fb9286097"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "e28a71edee2822ff490dcd3db0ae5ee2744258c94aad318e226ef6a470db22a1"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-D1E177684D7014516510-813FFB0E44","REQ-D1E177684D7014516510-6D2BA34116"],"dependency":["TEST-D1E177684D7014516510-65BCA1FC25"],"verification":["TEST-D1E177684D7014516510-65BCA1FC25"]}}
-paired_requirement_tests: [{"requirement":"REQ-D1E177684D7014516510-R154-01","test":"TEST-D1E177684D7014516510-R154-01","status":"NotRun"},{"requirement":"REQ-D1E177684D7014516510-R154-02","test":"TEST-D1E177684D7014516510-R154-02","status":"NotRun"},{"requirement":"REQ-D1E177684D7014516510-R193-01","test":"TEST-D1E177684D7014516510-R193-01","status":"NotRun"},{"requirement":"REQ-D1E177684D7014516510-R195-01","test":"TEST-D1E177684D7014516510-R195-01","status":"NotRun"},{"requirement":"REQ-D1E177684D7014516510-R196-01","test":"TEST-D1E177684D7014516510-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D1E177684D7014516510-R154-01","test":"TEST-D1E177684D7014516510-R154-01","status":"NotRun"},{"requirement":"REQ-D1E177684D7014516510-R154-02","test":"TEST-D1E177684D7014516510-R154-02","status":"NotRun"},{"requirement":"REQ-D1E177684D7014516510-R193-01","test":"TEST-D1E177684D7014516510-R193-01","status":"NotRun"},{"requirement":"REQ-D1E177684D7014516510-R195-01","test":"TEST-D1E177684D7014516510-R195-01","status":"NotRun"},{"requirement":"REQ-D1E177684D7014516510-R196-01","test":"TEST-D1E177684D7014516510-R196-01","status":"NotRun"},{"requirement":"REQ-D1E177684D7014516510-R237-01","test":"TEST-D1E177684D7014516510-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Exact W1 registry, frame negotiation and scoped fuzz target host."}
 r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"actual W1 codec/negotiation/session and transport remain excluded"}
 approved_design_scopes: ["FUZZ-PROTOCOL_DECODE: D4 scoped; runtime NotRun"]
@@ -282,3 +282,15 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 — Local selected verification source
+
+Two local native tests now invoke inspect_exact_frame directly under W1-INERT0. complete_extent_and_mutations compares independently computed structural result, correlation, borrowed bytes, exact 1/21 work and zero retained resources for original, cap refusal, all strict prefixes, trailing byte, single-bit flips, Chosen empty, widened u32 length, and version-before-flags. work_refusal_is_not_malformed proves insufficient header work cannot yield malformed-data certainty. The oracle uses independent big-endian checked bounded arithmetic, with fixture work separate from measured owner invocation. Both tests and strict Clippy passed. No payload decoding, live session, network or negotiation claim.
+
+
+## Revision 237 — Exact CV1 verification graph
+
+**REQ-D1E177684D7014516510-R237-01.** Extend existing selected-test compile refusal to reject activation together with the newly approved fuzz-g1v-cv1 selector. Existing inert exact frame campaign unchanged.
+
+**TEST-D1E177684D7014516510-R237-01 (NotRun in design; verifies REQ-D1E177684D7014516510-R237-01).** Selected native compiler graph, independent fixtures and budgets, negative feature composition, no runtime authority. Actual local evidence indexed separately.

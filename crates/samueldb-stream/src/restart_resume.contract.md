@@ -296,3 +296,10 @@ Controlling design references: [stream.md](../../../docs/implementation/crates/s
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered isolated synthetic reference
+
+**REQ-032433858AE35E8AB2DE-R235-01.** Explicit fresh strictly newer same-process lease only after prior terminal and retained exact coverage/known history; reset credits/outstanding/last ACK; preserve frontier, never changed incarnation fallback. No actual transport, storage mutation, durable receipt or deployment authority.
+
+**TEST-032433858AE35E8AB2DE-R235-01 (NotRun in design; verifies REQ-032433858AE35E8AB2DE-R235-01).** Exact selected graph and independent local positive and negative fixture controls; actual local runtime evidence separately recorded.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-63A38A7DF9F9E8CA960C"
 title: "Rust contract: crates/samueldb-server/src/lib.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 8
+package_revision: 236
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-server/src/lib.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/server.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-63A38A7DF9F9E8CA960C-813FFB0E44","REQ-63A38A7DF9F9E8CA960C-6D2BA34116","REQ-63A38A7DF9F9E8CA960C-R154-01","REQ-63A38A7DF9F9E8CA960C-R154-02","REQ-63A38A7DF9F9E8CA960C-R193-01","REQ-63A38A7DF9F9E8CA960C-R195-01","REQ-63A38A7DF9F9E8CA960C-R196-01","REQ-63A38A7DF9F9E8CA960C-R196-02"]
-test_ids: ["TEST-63A38A7DF9F9E8CA960C-A2E94225D0","TEST-63A38A7DF9F9E8CA960C-55116AEEF9","TEST-63A38A7DF9F9E8CA960C-66BC268FF8","TEST-63A38A7DF9F9E8CA960C-R154-01","TEST-63A38A7DF9F9E8CA960C-R154-02","TEST-63A38A7DF9F9E8CA960C-R193-01","TEST-63A38A7DF9F9E8CA960C-R195-01","TEST-63A38A7DF9F9E8CA960C-R196-01","TEST-63A38A7DF9F9E8CA960C-R196-02"]
+requirement_ids: ["REQ-63A38A7DF9F9E8CA960C-813FFB0E44","REQ-63A38A7DF9F9E8CA960C-6D2BA34116","REQ-63A38A7DF9F9E8CA960C-R154-01","REQ-63A38A7DF9F9E8CA960C-R154-02","REQ-63A38A7DF9F9E8CA960C-R193-01","REQ-63A38A7DF9F9E8CA960C-R195-01","REQ-63A38A7DF9F9E8CA960C-R196-01","REQ-63A38A7DF9F9E8CA960C-R196-02","REQ-63A38A7DF9F9E8CA960C-R235-01","REQ-63A38A7DF9F9E8CA960C-R236-01"]
+test_ids: ["TEST-63A38A7DF9F9E8CA960C-A2E94225D0","TEST-63A38A7DF9F9E8CA960C-55116AEEF9","TEST-63A38A7DF9F9E8CA960C-66BC268FF8","TEST-63A38A7DF9F9E8CA960C-R154-01","TEST-63A38A7DF9F9E8CA960C-R154-02","TEST-63A38A7DF9F9E8CA960C-R193-01","TEST-63A38A7DF9F9E8CA960C-R195-01","TEST-63A38A7DF9F9E8CA960C-R196-01","TEST-63A38A7DF9F9E8CA960C-R196-02","TEST-63A38A7DF9F9E8CA960C-R235-01","TEST-63A38A7DF9F9E8CA960C-R236-01"]
 referenced_requirement_ids: ["F21","F24","F25","F26"]
 prior_document_sha256: "10b00733e1d0e03edef2a4a1e9ae26e56e83148f45ae64f03e1a9e23f0f8c46c"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "340cfcbae84dcb25371b99f00f36f7799490b0e23098324b161025bbf3ecb963"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-63A38A7DF9F9E8CA960C-813FFB0E44","REQ-63A38A7DF9F9E8CA960C-6D2BA34116"],"dependency":["TEST-63A38A7DF9F9E8CA960C-66BC268FF8"],"verification":["TEST-63A38A7DF9F9E8CA960C-66BC268FF8"]}}
-paired_requirement_tests: [{"requirement":"REQ-63A38A7DF9F9E8CA960C-R154-01","test":"TEST-63A38A7DF9F9E8CA960C-R154-01","status":"NotRun"},{"requirement":"REQ-63A38A7DF9F9E8CA960C-R154-02","test":"TEST-63A38A7DF9F9E8CA960C-R154-02","status":"NotRun"},{"requirement":"REQ-63A38A7DF9F9E8CA960C-R193-01","test":"TEST-63A38A7DF9F9E8CA960C-R193-01","status":"NotRun"},{"requirement":"REQ-63A38A7DF9F9E8CA960C-R195-01","test":"TEST-63A38A7DF9F9E8CA960C-R195-01","status":"NotRun"},{"requirement":"REQ-63A38A7DF9F9E8CA960C-R196-01","test":"TEST-63A38A7DF9F9E8CA960C-R196-01","status":"NotRun"},{"requirement":"REQ-63A38A7DF9F9E8CA960C-R196-02","test":"TEST-63A38A7DF9F9E8CA960C-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-63A38A7DF9F9E8CA960C-R154-01","test":"TEST-63A38A7DF9F9E8CA960C-R154-01","status":"NotRun"},{"requirement":"REQ-63A38A7DF9F9E8CA960C-R154-02","test":"TEST-63A38A7DF9F9E8CA960C-R154-02","status":"NotRun"},{"requirement":"REQ-63A38A7DF9F9E8CA960C-R193-01","test":"TEST-63A38A7DF9F9E8CA960C-R193-01","status":"NotRun"},{"requirement":"REQ-63A38A7DF9F9E8CA960C-R195-01","test":"TEST-63A38A7DF9F9E8CA960C-R195-01","status":"NotRun"},{"requirement":"REQ-63A38A7DF9F9E8CA960C-R196-01","test":"TEST-63A38A7DF9F9E8CA960C-R196-01","status":"NotRun"},{"requirement":"REQ-63A38A7DF9F9E8CA960C-R196-02","test":"TEST-63A38A7DF9F9E8CA960C-R196-02","status":"NotRun"},{"requirement":"REQ-63A38A7DF9F9E8CA960C-R235-01","test":"TEST-63A38A7DF9F9E8CA960C-R235-01","status":"NotRun"},{"requirement":"REQ-63A38A7DF9F9E8CA960C-R236-01","test":"TEST-63A38A7DF9F9E8CA960C-R236-01","status":"NotRun"}]
 r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact feature-selected source graph and qualified host factory capabilities remain open."}
 r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 r196_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader scope or activation","remaining_gate":"Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun."}
@@ -298,3 +298,19 @@ Controlling design references: [server.md](../../../docs/implementation/crates/s
 **Remaining gate:** Owner approval of isolated actual local service composition design and app package/feature/direct-edge choices; actual W1 standalone network/provider/credential deployment remains unqualified, all source/build/host acceptance NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 local fixture source and selected workspace candidate
+
+REQ-63A38A7DF9F9E8CA960C-R235-01: Only nine exact local SERVER-LIFE0 roles, zero edges and no server runtime.
+
+TEST-63A38A7DF9F9E8CA960C-R235-01: Three native fixed-scalar lifecycle tests and private state fabrication compile-negative. Separate exact actual local build/graph/test register; no hosted CI, live network, public authority or deployment evidence.
+
+
+## Revision 236 — Selected local implementation
+
+Exact five-role local service facet: library, server, request, admission, shutdown. Original fixture retains all nine roles only under its original selector. Local service exported independently; mixed selectors refuse.
+
+**REQ-63A38A7DF9F9E8CA960C-R236-01.** Preserve the original approved scoped owner path and fail closed outside its selected contract.
+
+**TEST-63A38A7DF9F9E8CA960C-R236-01 (NotRun contractual register; verifies REQ-63A38A7DF9F9E8CA960C-R236-01).** Reproduce the exact selected and negative observations above against actual owners. Local execution evidence is recorded separately; this amendment makes no production/hosted readiness assertion.

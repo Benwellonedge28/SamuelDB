@@ -3,10 +3,10 @@ document_id: "SDB-DOC-C44728A2C4B1D22B1E0D"
 title: "Rust contract: crates/samueldb-cli/src/output.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-cli/src/output.rs"
 contract_level: 4
 design_path: "crates/samueldb-cli/src/output.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/cli.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-C44728A2C4B1D22B1E0D-C6867AC191","REQ-C44728A2C4B1D22B1E0D-7DB322AFFE","REQ-C44728A2C4B1D22B1E0D-R152-01","REQ-C44728A2C4B1D22B1E0D-R152-02","REQ-C44728A2C4B1D22B1E0D-R165-01","REQ-C44728A2C4B1D22B1E0D-R193-01","REQ-C44728A2C4B1D22B1E0D-R195-01","REQ-C44728A2C4B1D22B1E0D-R196-01","REQ-C44728A2C4B1D22B1E0D-R196-02"]
-test_ids: ["TEST-C44728A2C4B1D22B1E0D-1190F25CA0","TEST-C44728A2C4B1D22B1E0D-A430D5F66D","TEST-C44728A2C4B1D22B1E0D-96E7C47316","TEST-C44728A2C4B1D22B1E0D-R152-01","TEST-C44728A2C4B1D22B1E0D-R152-02","TEST-C44728A2C4B1D22B1E0D-R165-01","TEST-C44728A2C4B1D22B1E0D-R193-01","TEST-C44728A2C4B1D22B1E0D-R195-01","TEST-C44728A2C4B1D22B1E0D-R196-01","TEST-C44728A2C4B1D22B1E0D-R196-02"]
+requirement_ids: ["REQ-C44728A2C4B1D22B1E0D-C6867AC191","REQ-C44728A2C4B1D22B1E0D-7DB322AFFE","REQ-C44728A2C4B1D22B1E0D-R152-01","REQ-C44728A2C4B1D22B1E0D-R152-02","REQ-C44728A2C4B1D22B1E0D-R165-01","REQ-C44728A2C4B1D22B1E0D-R193-01","REQ-C44728A2C4B1D22B1E0D-R195-01","REQ-C44728A2C4B1D22B1E0D-R196-01","REQ-C44728A2C4B1D22B1E0D-R196-02","REQ-C44728A2C4B1D22B1E0D-R235-01"]
+test_ids: ["TEST-C44728A2C4B1D22B1E0D-1190F25CA0","TEST-C44728A2C4B1D22B1E0D-A430D5F66D","TEST-C44728A2C4B1D22B1E0D-96E7C47316","TEST-C44728A2C4B1D22B1E0D-R152-01","TEST-C44728A2C4B1D22B1E0D-R152-02","TEST-C44728A2C4B1D22B1E0D-R165-01","TEST-C44728A2C4B1D22B1E0D-R193-01","TEST-C44728A2C4B1D22B1E0D-R195-01","TEST-C44728A2C4B1D22B1E0D-R196-01","TEST-C44728A2C4B1D22B1E0D-R196-02","TEST-C44728A2C4B1D22B1E0D-R235-01"]
 referenced_requirement_ids: ["F20","F26","F55","F58","P067"]
 prior_document_sha256: "b5009040a7ec0d3811b0319f0dbf43c8c70bea458d33560a597643e55b8f3a47"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "cd54b451d19eef48b3216226c0d2c3907bb337d2713941985694b2f862618ac8"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-C44728A2C4B1D22B1E0D-C6867AC191","REQ-C44728A2C4B1D22B1E0D-7DB322AFFE"],"dependency":["TEST-C44728A2C4B1D22B1E0D-96E7C47316"],"verification":["TEST-C44728A2C4B1D22B1E0D-96E7C47316"]}}
-paired_requirement_tests: [{"requirement":"REQ-C44728A2C4B1D22B1E0D-R152-01","test":"TEST-C44728A2C4B1D22B1E0D-R152-01","status":"NotRun"},{"requirement":"REQ-C44728A2C4B1D22B1E0D-R152-02","test":"TEST-C44728A2C4B1D22B1E0D-R152-02","status":"NotRun"},{"requirement":"REQ-C44728A2C4B1D22B1E0D-R165-01","test":"TEST-C44728A2C4B1D22B1E0D-R165-01","status":"NotRun"},{"requirement":"REQ-C44728A2C4B1D22B1E0D-R193-01","test":"TEST-C44728A2C4B1D22B1E0D-R193-01","status":"NotRun"},{"requirement":"REQ-C44728A2C4B1D22B1E0D-R195-01","test":"TEST-C44728A2C4B1D22B1E0D-R195-01","status":"NotRun"},{"requirement":"REQ-C44728A2C4B1D22B1E0D-R196-01","test":"TEST-C44728A2C4B1D22B1E0D-R196-01","status":"NotRun"},{"requirement":"REQ-C44728A2C4B1D22B1E0D-R196-02","test":"TEST-C44728A2C4B1D22B1E0D-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-C44728A2C4B1D22B1E0D-R152-01","test":"TEST-C44728A2C4B1D22B1E0D-R152-01","status":"NotRun"},{"requirement":"REQ-C44728A2C4B1D22B1E0D-R152-02","test":"TEST-C44728A2C4B1D22B1E0D-R152-02","status":"NotRun"},{"requirement":"REQ-C44728A2C4B1D22B1E0D-R165-01","test":"TEST-C44728A2C4B1D22B1E0D-R165-01","status":"NotRun"},{"requirement":"REQ-C44728A2C4B1D22B1E0D-R193-01","test":"TEST-C44728A2C4B1D22B1E0D-R193-01","status":"NotRun"},{"requirement":"REQ-C44728A2C4B1D22B1E0D-R195-01","test":"TEST-C44728A2C4B1D22B1E0D-R195-01","status":"NotRun"},{"requirement":"REQ-C44728A2C4B1D22B1E0D-R196-01","test":"TEST-C44728A2C4B1D22B1E0D-R196-01","status":"NotRun"},{"requirement":"REQ-C44728A2C4B1D22B1E0D-R196-02","test":"TEST-C44728A2C4B1D22B1E0D-R196-02","status":"NotRun"},{"requirement":"REQ-C44728A2C4B1D22B1E0D-R235-01","test":"TEST-C44728A2C4B1D22B1E0D-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact selected output formats, buffer accounting, exit mappings and host sink adapter."}
 r195_review: {"disposition":"CLI0-CATALOG scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 r196_review: {"disposition":"CLI1-CATALOG-BIN scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun."}
@@ -318,3 +318,11 @@ Controlling design references: [cli.md](../../../docs/implementation/crates/cli.
 **Remaining gate:** Owner approval of exact selected design-only scope; separate actual source, toolchain/graph/Safe Rust and acceptance evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 235 — Typed catalogue metadata only
+
+**REQ-C44728A2C4B1D22B1E0D-R235-01.** Describe returns private-field immutable CommandShape group, category, static mode slice and executable=false by construction. Refusal exact typed local enum no raw token echo, DB status or receipt.
+
+**TEST-C44728A2C4B1D22B1E0D-R235-01 (NotRun; verifies REQ-C44728A2C4B1D22B1E0D-R235-01).** Restore descriptor exact ordered modes and invalid token bounded refusal.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

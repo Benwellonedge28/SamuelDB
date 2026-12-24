@@ -3,10 +3,10 @@ document_id: "SDB-DOC-8D0D085EE09A5F675161"
 title: "Contract: tests/integration/sdl_conformance.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 195
+revision: 9
+package_revision: 221
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "tests/integration/sdl_conformance.rs"
 contract_level: 5
 design_path: "tests/integration/sdl_conformance.contract.md"
@@ -15,17 +15,17 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8D0D085EE09A5F675161-A710393741","REQ-8D0D085EE09A5F675161-R153-01","REQ-8D0D085EE09A5F675161-R153-02","REQ-8D0D085EE09A5F675161-R169-01","REQ-8D0D085EE09A5F675161-R193-01","REQ-8D0D085EE09A5F675161-R194-01","REQ-8D0D085EE09A5F675161-R195-01"]
-test_ids: ["TEST-8D0D085EE09A5F675161-554CA2A2D8","TEST-8D0D085EE09A5F675161-35DECB6ADF","TEST-8D0D085EE09A5F675161-B2BBFF997C","TEST-8D0D085EE09A5F675161-R153-01","TEST-8D0D085EE09A5F675161-R153-02","TEST-8D0D085EE09A5F675161-R169-01","TEST-8D0D085EE09A5F675161-R193-01","TEST-8D0D085EE09A5F675161-R194-01","TEST-8D0D085EE09A5F675161-R195-01"]
+requirement_ids: ["REQ-8D0D085EE09A5F675161-A710393741","REQ-8D0D085EE09A5F675161-R153-01","REQ-8D0D085EE09A5F675161-R153-02","REQ-8D0D085EE09A5F675161-R169-01","REQ-8D0D085EE09A5F675161-R193-01","REQ-8D0D085EE09A5F675161-R194-01","REQ-8D0D085EE09A5F675161-R195-01","REQ-8D0D085EE09A5F675161-R219-01","REQ-8D0D085EE09A5F675161-R221-K1-01"]
+test_ids: ["TEST-8D0D085EE09A5F675161-554CA2A2D8","TEST-8D0D085EE09A5F675161-35DECB6ADF","TEST-8D0D085EE09A5F675161-B2BBFF997C","TEST-8D0D085EE09A5F675161-R153-01","TEST-8D0D085EE09A5F675161-R153-02","TEST-8D0D085EE09A5F675161-R169-01","TEST-8D0D085EE09A5F675161-R193-01","TEST-8D0D085EE09A5F675161-R194-01","TEST-8D0D085EE09A5F675161-R195-01","TEST-8D0D085EE09A5F675161-R219-01","TEST-8D0D085EE09A5F675161-R221-K1-01"]
 referenced_requirement_ids: []
-prior_document_sha256: "783c7c7f5ff388a3617a9e2258d92fa24468bf565371fda65b8e6a49028da374"
+prior_document_sha256: "8f09acad63993741f661e680958acaaedd5218ee727d59f42c4dad7aa2663c78"
 source_revision: "Rev145"
 coverage_status: "R195 approved prior scope and/or candidate design closure; actual evidence separate"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "3239badd50fc73d9e946e36bfa3c7e3038fc62fca34915e4c31046dfe381a614"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-8D0D085EE09A5F675161-A710393741","TEST-8D0D085EE09A5F675161-554CA2A2D8"],"dependency":["TEST-8D0D085EE09A5F675161-B2BBFF997C"],"verification":["TEST-8D0D085EE09A5F675161-B2BBFF997C"]}}
-paired_requirement_tests: [{"requirement":"REQ-8D0D085EE09A5F675161-R153-01","test":"TEST-8D0D085EE09A5F675161-R153-01","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R153-02","test":"TEST-8D0D085EE09A5F675161-R153-02","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R169-01","test":"TEST-8D0D085EE09A5F675161-R169-01","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R193-01","test":"TEST-8D0D085EE09A5F675161-R193-01","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R194-01","test":"TEST-8D0D085EE09A5F675161-R194-01","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R195-01","test":"TEST-8D0D085EE09A5F675161-R195-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8D0D085EE09A5F675161-R153-01","test":"TEST-8D0D085EE09A5F675161-R153-01","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R153-02","test":"TEST-8D0D085EE09A5F675161-R153-02","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R169-01","test":"TEST-8D0D085EE09A5F675161-R169-01","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R193-01","test":"TEST-8D0D085EE09A5F675161-R193-01","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R194-01","test":"TEST-8D0D085EE09A5F675161-R194-01","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R195-01","test":"TEST-8D0D085EE09A5F675161-R195-01","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R219-01","test":"TEST-8D0D085EE09A5F675161-R219-01","status":"NotRun"},{"requirement":"REQ-8D0D085EE09A5F675161-R221-K1-01","test":"TEST-8D0D085EE09A5F675161-R221-K1-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"SDL0 reference scoped design, other listed tensor/spatial/time-series seams require distinct qualification."}
 r194_review: {"disposition":"D4 scoped documentary handoff for inherited SDL0 typed narrow bridge verification only; runtime NotRun","remaining_gate":"Broader roles remain outside this scoped D4: Other SDL seams and new SDL-K1 design proposal are outside this scope. Actual source, selected Cargo unit and runtime/provider evidence NotRun, not an approval to build or execute."}
 approved_design_scopes: ["SDL-K1-local: D4 scoped; runtime NotRun","SDL0 typed narrow bridge verification: D4 scoped; runtime NotRun"]
@@ -308,3 +308,18 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected unit graph, P-SAFE, qualification and runtime remain NotRun; independent broader design profiles remain held..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 219 — Owner-approved SDL0 integration
+
+**REQ-8D0D085EE09A5F675161-R219-01.** Actual local selected SDL fixtures MUST use the registered immutable Q0 adapter, pinned owner and existing cancellation/final-transfer gate; named exact arguments and typed literal cases, hidden/absent refusal and cleanup are verified without mocked data or authority.
+
+**TEST-8D0D085EE09A5F675161-R219-01 (NotRun; verifies REQ-8D0D085EE09A5F675161-R219-01).** Execute the dedicated local integration test target. New scoped evidence is reported in the verified register; the broader inherited SDL contract remains unqualified.
+
+Existing broad maturity and historical evidence remain unchanged.
+
+## R221-K1 exact selected host
+
+**REQ-8D0D085EE09A5F675161-R221-K1-01.** Existing selected test target isolates SDL0 from K1 without changing SDL0 test names. K1 tests use real native KV creation/write and scoped point reads, old pin absence, exact integer >2^53, separate UTF-8 spellings, bytes empty/live, rational output, missing lookup/key/disclose rights, same hidden/absent refusal, original cancellation before dispatch and after drain, and receiver-owned transfer-won result. Exact grant restoration, checked output release and Close must hold; no substitute metadata or result port.
+
+**TEST-8D0D085EE09A5F675161-R221-K1-01 (NotRun for full acceptance).** Selected local execution and existing regressions recorded independently, no broader qualification or hosted CI claimed.

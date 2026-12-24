@@ -3,8 +3,8 @@ document_id: "SDB-DOC-8863A7AF98DBD50BA987"
 title: "Rust contract: crates/samueldb-core/src/database_descriptor.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 3
-package_revision: 161
+revision: 4
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-core/src/database_descriptor.rs"
@@ -15,16 +15,16 @@ parent_contract: "docs/implementation/crates/core.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-8863A7AF98DBD50BA987-813FFB0E44","REQ-8863A7AF98DBD50BA987-6D2BA34116","REQ-8863A7AF98DBD50BA987-R149-01","REQ-8863A7AF98DBD50BA987-R149-02","REQ-8863A7AF98DBD50BA987-R161-01"]
-test_ids: ["TEST-8863A7AF98DBD50BA987-A2E94225D0","TEST-8863A7AF98DBD50BA987-045C4D0ACB","TEST-8863A7AF98DBD50BA987-FCECD3959D","TEST-8863A7AF98DBD50BA987-R149-01","TEST-8863A7AF98DBD50BA987-R149-02","TEST-8863A7AF98DBD50BA987-R161-01"]
+requirement_ids: ["REQ-8863A7AF98DBD50BA987-813FFB0E44","REQ-8863A7AF98DBD50BA987-6D2BA34116","REQ-8863A7AF98DBD50BA987-R149-01","REQ-8863A7AF98DBD50BA987-R149-02","REQ-8863A7AF98DBD50BA987-R161-01","REQ-8863A7AF98DBD50BA987-R223-01"]
+test_ids: ["TEST-8863A7AF98DBD50BA987-A2E94225D0","TEST-8863A7AF98DBD50BA987-045C4D0ACB","TEST-8863A7AF98DBD50BA987-FCECD3959D","TEST-8863A7AF98DBD50BA987-R149-01","TEST-8863A7AF98DBD50BA987-R149-02","TEST-8863A7AF98DBD50BA987-R161-01","TEST-8863A7AF98DBD50BA987-R223-01"]
 referenced_requirement_ids: ["F01","F02","F04","F20","P099"]
-prior_document_sha256: "0cead96703ae7fa49a9bd0d6249a726d1a9f04fa76ef1449b6320417111327db"
+prior_document_sha256: "c56ffc4ab310e550251780705fc19164544e8c85f50a2396e2e48c8ff4f28305"
 source_revision: "Rev145"
 coverage_status: "R161 D1C-ID1 scoped module reconciliation; D4 design disposition separately recorded"
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "79fd9087c63aaddef82184c15b1e0181510699cf86f452b6dd567bf11ef2c878"
-paired_requirement_tests: [{"requirement":"REQ-8863A7AF98DBD50BA987-R149-01","test":"TEST-8863A7AF98DBD50BA987-R149-01","status":"NotRun"},{"requirement":"REQ-8863A7AF98DBD50BA987-R149-02","test":"TEST-8863A7AF98DBD50BA987-R149-02","status":"NotRun"},{"requirement":"REQ-8863A7AF98DBD50BA987-R161-01","test":"TEST-8863A7AF98DBD50BA987-R161-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-8863A7AF98DBD50BA987-R149-01","test":"TEST-8863A7AF98DBD50BA987-R149-01","status":"NotRun"},{"requirement":"REQ-8863A7AF98DBD50BA987-R149-02","test":"TEST-8863A7AF98DBD50BA987-R149-02","status":"NotRun"},{"requirement":"REQ-8863A7AF98DBD50BA987-R161-01","test":"TEST-8863A7AF98DBD50BA987-R161-01","status":"NotRun"},{"requirement":"REQ-8863A7AF98DBD50BA987-R223-01","test":"TEST-8863A7AF98DBD50BA987-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-core/src/database_descriptor.rs
@@ -219,3 +219,10 @@ Controlling design references: [database.contract.md](database.contract.md) · [
 **TEST-8863A7AF98DBD50BA987-R161-01 (NotRun; verifies REQ-8863A7AF98DBD50BA987-R161-01).** Proposed NotRun: copy a descriptor displaying a valid frontier and high-water; attempt open from copied fields without a live admitted owner binding, expect refusal and no Ready.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+
+## Rev223 — selected D1C-ID1 Core owner seam
+
+**REQ-8863A7AF98DBD50BA987-R223-01.** DurableDescriptor is inert diagnostic projection of owner-recovered frontier/catalog and allocation-proof availability. Missing current admission/registry state clears effective capability and allocation-proof flag; copied value cannot construct live scope or recover ownership.
+
+**TEST-8863A7AF98DBD50BA987-R223-01 (verifies REQ-8863A7AF98DBD50BA987-R223-01).** Independent fixture Ready then unresolved/closed displays unavailable effective capability and no allocation-proof flag. Exact local execution evidence separate; full provider, release and production qualification remain NotRun.

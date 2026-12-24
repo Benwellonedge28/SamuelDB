@@ -3,8 +3,8 @@ document_id: "SDB-DOC-545BDFD8601F56A167EC"
 title: "Build contract: fuzz/Cargo.toml"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 195
+revision: 6
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "fuzz/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: ["core","platform","resource","storage-memory","types","numeric","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-545BDFD8601F56A167EC-074848E0F6","REQ-545BDFD8601F56A167EC-DEB313FDFD","REQ-545BDFD8601F56A167EC-5D5D127903","REQ-545BDFD8601F56A167EC-115803FCBB","REQ-545BDFD8601F56A167EC-BF4BC8F06B","REQ-545BDFD8601F56A167EC-8105E7E390","REQ-545BDFD8601F56A167EC-6B83857F5C","REQ-545BDFD8601F56A167EC-R154-01","REQ-545BDFD8601F56A167EC-R154-02","REQ-545BDFD8601F56A167EC-R166-01","REQ-545BDFD8601F56A167EC-R195-01"]
-test_ids: ["TEST-545BDFD8601F56A167EC-DFAA566E25","TEST-545BDFD8601F56A167EC-R154-01","TEST-545BDFD8601F56A167EC-R154-02","TEST-545BDFD8601F56A167EC-R166-01","TEST-545BDFD8601F56A167EC-R195-01"]
+requirement_ids: ["REQ-545BDFD8601F56A167EC-074848E0F6","REQ-545BDFD8601F56A167EC-DEB313FDFD","REQ-545BDFD8601F56A167EC-5D5D127903","REQ-545BDFD8601F56A167EC-115803FCBB","REQ-545BDFD8601F56A167EC-BF4BC8F06B","REQ-545BDFD8601F56A167EC-8105E7E390","REQ-545BDFD8601F56A167EC-6B83857F5C","REQ-545BDFD8601F56A167EC-R154-01","REQ-545BDFD8601F56A167EC-R154-02","REQ-545BDFD8601F56A167EC-R166-01","REQ-545BDFD8601F56A167EC-R195-01","REQ-545BDFD8601F56A167EC-R237-01"]
+test_ids: ["TEST-545BDFD8601F56A167EC-DFAA566E25","TEST-545BDFD8601F56A167EC-R154-01","TEST-545BDFD8601F56A167EC-R154-02","TEST-545BDFD8601F56A167EC-R166-01","TEST-545BDFD8601F56A167EC-R195-01","TEST-545BDFD8601F56A167EC-R237-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "abc09a7b176de1abd75b002c4e3aaac8b079ed7d619f3f815f6929976355b3bd"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "187444cd40b9ded5af631e1f136b2920d0a246be0190975ba47622ea2384d81c"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-545BDFD8601F56A167EC-074848E0F6","REQ-545BDFD8601F56A167EC-DEB313FDFD"],"requirements":["REQ-545BDFD8601F56A167EC-5D5D127903","REQ-545BDFD8601F56A167EC-115803FCBB"],"dependency":["REQ-545BDFD8601F56A167EC-074848E0F6","REQ-545BDFD8601F56A167EC-DEB313FDFD"],"failure":["REQ-545BDFD8601F56A167EC-8105E7E390","REQ-545BDFD8601F56A167EC-6B83857F5C"],"verification":["TEST-545BDFD8601F56A167EC-DFAA566E25"]}}
-paired_requirement_tests: [{"requirement":"REQ-545BDFD8601F56A167EC-R154-01","test":"TEST-545BDFD8601F56A167EC-R154-01","status":"NotRun"},{"requirement":"REQ-545BDFD8601F56A167EC-R154-02","test":"TEST-545BDFD8601F56A167EC-R154-02","status":"NotRun"},{"requirement":"REQ-545BDFD8601F56A167EC-R166-01","test":"TEST-545BDFD8601F56A167EC-R166-01","status":"NotRun"},{"requirement":"REQ-545BDFD8601F56A167EC-R195-01","test":"TEST-545BDFD8601F56A167EC-R195-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-545BDFD8601F56A167EC-R154-01","test":"TEST-545BDFD8601F56A167EC-R154-01","status":"NotRun"},{"requirement":"REQ-545BDFD8601F56A167EC-R154-02","test":"TEST-545BDFD8601F56A167EC-R154-02","status":"NotRun"},{"requirement":"REQ-545BDFD8601F56A167EC-R166-01","test":"TEST-545BDFD8601F56A167EC-R166-01","status":"NotRun"},{"requirement":"REQ-545BDFD8601F56A167EC-R195-01","test":"TEST-545BDFD8601F56A167EC-R195-01","status":"NotRun"},{"requirement":"REQ-545BDFD8601F56A167EC-R237-01","test":"TEST-545BDFD8601F56A167EC-R237-01","status":"NotRun"}]
 r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"New target and optional-edge matrix require explicit approval; schema_parse and wal_replay remain excluded until pure parser/reader boundary qualified"}
 ---
 
@@ -212,3 +212,15 @@ Controlling design references: [testkit.md](../docs/implementation/crates/testki
 **Remaining gate:** New target and optional-edge matrix require explicit approval; schema_parse and wal_replay remain excluded until pure parser/reader boundary qualified.
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+
+## Revision 236 — Local selected verification source
+
+Three approved verification-only source targets are now explicitly selected; no library, binary, default target, dev/build or external dependency. The optional normal edges exactly follow each implemented cell. Local native test and strict Clippy passed for each. Pairwise selector unions refused by compiler guards. The fourth CV1 scalar cell is not activated: TypeDescriptor::bind requires TypeContext from Core's actual effective owner capability, and its approved direct fuzz graph lacks Core/Registry. Existing embedded malformed-inputs acceptance remains independent evidence, not a substitute for this absent role. No invented fixture authority or graph expansion. Full four-cell manifest acceptance remains incomplete; the three tested cells are recorded in the separate verification register. No coverage-guided fuzzer or runtime activation.
+
+
+## Revision 237 — Exact CV1 verification graph
+
+**REQ-545BDFD8601F56A167EC-R237-01.** Owner-approved minimal exact standalone CV1 fixture correction: add optional internal Encoding, Types, Core and Registry g1-v normal dependencies exclusively to fuzz-g1v-cv1, reusing numeric/resource/error. Core and Registry are necessary to negotiate real inert TypeContext, not fabricate one. Explicit encoding_decode target only, all four selectors mutually refused in native test harnesses, no external/dev/build or product reachability.
+
+**TEST-545BDFD8601F56A167EC-R237-01 (NotRun in design; verifies REQ-545BDFD8601F56A167EC-R237-01).** Selected native compiler graph, independent fixtures and budgets, negative feature composition, no runtime authority. Actual local evidence indexed separately.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-E62B6451D5634835B481"
 title: "Build contract: crates/samueldb-migration/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 196
+revision: 6
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-migration/Cargo.toml"
@@ -237,3 +237,10 @@ Controlling design references: [migration.md](../../docs/implementation/crates/m
 **Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 — Exact default-off package declaration
+
+**REQ-E62B6451D5634835B481-R235-MANIFEST-01.** Local default-off package manifest binds only the previously selected exact fixture profiles mig-plan-v1, mig-moveplan-v1 and declared normal dependency edges error; g1-v selectors only and dependency defaults disabled. Root workspace membership and lock are separately reconciled, not release or live capability authority. No build/dev/native/external edge or extra Cargo target. Preserve private selected test children only.
+
+**TEST-E62B6451D5634835B481-R235-MANIFEST-01 (NotRun in design; verifies REQ-E62B6451D5634835B481-R235-MANIFEST-01).** Verify actual member metadata, separate selected graphs, resource and error feature closure, default-off build, strict Clippy and scoped tests; rejection of forbidden union where applicable. Actual measured evidence archived separately.

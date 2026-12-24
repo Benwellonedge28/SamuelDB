@@ -3,8 +3,8 @@ document_id: "SDB-DOC-7F3588BFE953239E9FCA"
 title: "Rust contract: crates/samueldb-recovery/src/recovery_state.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 163
+revision: 9
+package_revision: 225
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-recovery/src/recovery_state.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/recovery.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-7F3588BFE953239E9FCA-813FFB0E44","REQ-7F3588BFE953239E9FCA-6D2BA34116","REQ-7F3588BFE953239E9FCA-R151-01","REQ-7F3588BFE953239E9FCA-R151-02","REQ-7F3588BFE953239E9FCA-R159-01","REQ-7F3588BFE953239E9FCA-R160-01","REQ-7F3588BFE953239E9FCA-R161-01","REQ-7F3588BFE953239E9FCA-R162-01","REQ-7F3588BFE953239E9FCA-R163-01"]
-test_ids: ["TEST-7F3588BFE953239E9FCA-A2E94225D0","TEST-7F3588BFE953239E9FCA-53324E2052","TEST-7F3588BFE953239E9FCA-F6E841C861","TEST-7F3588BFE953239E9FCA-R151-01","TEST-7F3588BFE953239E9FCA-R151-02","TEST-7F3588BFE953239E9FCA-R159-01","TEST-7F3588BFE953239E9FCA-R160-01","TEST-7F3588BFE953239E9FCA-R161-01","TEST-7F3588BFE953239E9FCA-R162-01","TEST-7F3588BFE953239E9FCA-R163-01"]
+requirement_ids: ["REQ-7F3588BFE953239E9FCA-813FFB0E44","REQ-7F3588BFE953239E9FCA-6D2BA34116","REQ-7F3588BFE953239E9FCA-R151-01","REQ-7F3588BFE953239E9FCA-R151-02","REQ-7F3588BFE953239E9FCA-R159-01","REQ-7F3588BFE953239E9FCA-R160-01","REQ-7F3588BFE953239E9FCA-R161-01","REQ-7F3588BFE953239E9FCA-R162-01","REQ-7F3588BFE953239E9FCA-R163-01","REQ-7F3588BFE953239E9FCA-R224-01","REQ-7F3588BFE953239E9FCA-R225-01"]
+test_ids: ["TEST-7F3588BFE953239E9FCA-A2E94225D0","TEST-7F3588BFE953239E9FCA-53324E2052","TEST-7F3588BFE953239E9FCA-F6E841C861","TEST-7F3588BFE953239E9FCA-R151-01","TEST-7F3588BFE953239E9FCA-R151-02","TEST-7F3588BFE953239E9FCA-R159-01","TEST-7F3588BFE953239E9FCA-R160-01","TEST-7F3588BFE953239E9FCA-R161-01","TEST-7F3588BFE953239E9FCA-R162-01","TEST-7F3588BFE953239E9FCA-R163-01","TEST-7F3588BFE953239E9FCA-R224-01","TEST-7F3588BFE953239E9FCA-R225-01"]
 referenced_requirement_ids: ["F11","F19","F75"]
 prior_document_sha256: "721136968d608c7d5c0280a571ac5ddfec46860697b80625636984c8904e4eca"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R163 protected security/authority candidate reconciliation; ex
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "dc08c5e9cd9b1eda5a1b6789522097b3de7fa37704ca485a9bb66dd09483a3d8"
-paired_requirement_tests: [{"requirement":"REQ-7F3588BFE953239E9FCA-R151-01","test":"TEST-7F3588BFE953239E9FCA-R151-01","status":"NotRun"},{"requirement":"REQ-7F3588BFE953239E9FCA-R151-02","test":"TEST-7F3588BFE953239E9FCA-R151-02","status":"NotRun"},{"requirement":"REQ-7F3588BFE953239E9FCA-R159-01","test":"TEST-7F3588BFE953239E9FCA-R159-01","status":"NotRun"},{"requirement":"REQ-7F3588BFE953239E9FCA-R160-01","test":"TEST-7F3588BFE953239E9FCA-R160-01","status":"NotRun"},{"requirement":"REQ-7F3588BFE953239E9FCA-R161-01","test":"TEST-7F3588BFE953239E9FCA-R161-01","status":"NotRun"},{"requirement":"REQ-7F3588BFE953239E9FCA-R162-01","test":"TEST-7F3588BFE953239E9FCA-R162-01","status":"NotRun"},{"requirement":"REQ-7F3588BFE953239E9FCA-R163-01","test":"TEST-7F3588BFE953239E9FCA-R163-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-7F3588BFE953239E9FCA-R151-01","test":"TEST-7F3588BFE953239E9FCA-R151-01","status":"NotRun"},{"requirement":"REQ-7F3588BFE953239E9FCA-R151-02","test":"TEST-7F3588BFE953239E9FCA-R151-02","status":"NotRun"},{"requirement":"REQ-7F3588BFE953239E9FCA-R159-01","test":"TEST-7F3588BFE953239E9FCA-R159-01","status":"NotRun"},{"requirement":"REQ-7F3588BFE953239E9FCA-R160-01","test":"TEST-7F3588BFE953239E9FCA-R160-01","status":"NotRun"},{"requirement":"REQ-7F3588BFE953239E9FCA-R161-01","test":"TEST-7F3588BFE953239E9FCA-R161-01","status":"NotRun"},{"requirement":"REQ-7F3588BFE953239E9FCA-R162-01","test":"TEST-7F3588BFE953239E9FCA-R162-01","status":"NotRun"},{"requirement":"REQ-7F3588BFE953239E9FCA-R163-01","test":"TEST-7F3588BFE953239E9FCA-R163-01","status":"NotRun"},{"requirement":"REQ-7F3588BFE953239E9FCA-R224-01","test":"TEST-7F3588BFE953239E9FCA-R224-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-recovery/src/recovery_state.rs
@@ -271,3 +271,17 @@ Controlling design references: [protected_authority.contract.md](protected_autho
 **TEST-7F3588BFE953239E9FCA-R163-01 (NotRun; verifies REQ-7F3588BFE953239E9FCA-R163-01).** NotRun: Supply durable staged reserve but no CAS result; then exact current root inclusion but no terminal. Only second establishes burn, neither supplies a terminal receipt.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Rev224 — D1C-ID1 checked recovery candidate
+
+**REQ-7F3588BFE953239E9FCA-R224-01.** Inert private Transaction replay is never usable writer, receipt or live provider state. Prefix/ledger verified and terminal completeness reported separately; every unresolved reservation prevents all-terminal-known. Torn, incomplete and uncertain state remains fenced. Recovery does not implement actual RecoveredStateSource until exact transferred provider-instance/fence/owned retention qualified; writer_ready always false.
+
+**TEST-7F3588BFE953239E9FCA-R224-01 (verifies REQ-7F3588BFE953239E9FCA-R224-01).** Compile-negative nonexistent writer promotion; no real recovered-state adoption or provider proof. Actual integrated evidence is recorded in the separate register.
+
+
+## Rev225 — Exact inert terminal and physical evidence controls
+
+**REQ-7F3588BFE953239E9FCA-R225-01.** A verified complete structural prefix exposes only cached counts of original committed, aborted and unresolved reservations. Counts remain absent for fenced/incomplete/torn candidates; sum must equal H-1 for the untrimmed admitted mode3 profile. These counts do not validate typed logical application or qualify provider authority, and cannot disclose individual operation bindings.
+
+**TEST-7F3588BFE953239E9FCA-R225-01 (verifies REQ-7F3588BFE953239E9FCA-R225-01).** Exact terminal batch plus standalone abort returns 1 committed, 1 aborted, 0 unknown and writer_ready false; removing abort preserves 1 unknown and never fabricates abort; original grant custody fully released.

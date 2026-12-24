@@ -3,8 +3,8 @@ document_id: "SDB-DOC-9075955AC44371670951"
 title: "Rust contract: crates/samueldb-query/src/language/mod.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 4
-package_revision: 168
+revision: 6
+package_revision: 221
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/language/mod.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-9075955AC44371670951-813FFB0E44","REQ-9075955AC44371670951-6D2BA34116","REQ-9075955AC44371670951-R153-01","REQ-9075955AC44371670951-R153-02","REQ-9075955AC44371670951-R168-01"]
-test_ids: ["TEST-9075955AC44371670951-A2E94225D0","TEST-9075955AC44371670951-55116AEEF9","TEST-9075955AC44371670951-765BC025D7","TEST-9075955AC44371670951-R153-01","TEST-9075955AC44371670951-R153-02","TEST-9075955AC44371670951-R168-01"]
+requirement_ids: ["REQ-9075955AC44371670951-813FFB0E44","REQ-9075955AC44371670951-6D2BA34116","REQ-9075955AC44371670951-R153-01","REQ-9075955AC44371670951-R153-02","REQ-9075955AC44371670951-R168-01","REQ-9075955AC44371670951-R218-01","REQ-9075955AC44371670951-R221-01"]
+test_ids: ["TEST-9075955AC44371670951-A2E94225D0","TEST-9075955AC44371670951-55116AEEF9","TEST-9075955AC44371670951-765BC025D7","TEST-9075955AC44371670951-R153-01","TEST-9075955AC44371670951-R153-02","TEST-9075955AC44371670951-R168-01","TEST-9075955AC44371670951-R218-01","TEST-9075955AC44371670951-R221-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
 prior_document_sha256: "286d096fd8f2e10ba65a44b8da5596a730b9d1ded882bcd89800eab44aff730c"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "14fdeb4fff39885bb30ce8933de18ed5ddb0037e20dfc97ba684b13fe7490f35"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-9075955AC44371670951-813FFB0E44","REQ-9075955AC44371670951-6D2BA34116"],"dependency":["TEST-9075955AC44371670951-765BC025D7"],"verification":["TEST-9075955AC44371670951-765BC025D7"]}}
-paired_requirement_tests: [{"requirement":"REQ-9075955AC44371670951-R153-01","test":"TEST-9075955AC44371670951-R153-01","status":"NotRun"},{"requirement":"REQ-9075955AC44371670951-R153-02","test":"TEST-9075955AC44371670951-R153-02","status":"NotRun"},{"requirement":"REQ-9075955AC44371670951-R168-01","test":"TEST-9075955AC44371670951-R168-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-9075955AC44371670951-R153-01","test":"TEST-9075955AC44371670951-R153-01","status":"NotRun"},{"requirement":"REQ-9075955AC44371670951-R153-02","test":"TEST-9075955AC44371670951-R153-02","status":"NotRun"},{"requirement":"REQ-9075955AC44371670951-R168-01","test":"TEST-9075955AC44371670951-R168-01","status":"NotRun"},{"requirement":"REQ-9075955AC44371670951-R218-01","test":"TEST-9075955AC44371670951-R218-01","status":"Pass"},{"requirement":"REQ-9075955AC44371670951-R221-01","test":"TEST-9075955AC44371670951-R221-01","status":"Pass"}]
 ---
 
 # Rust contract: crates/samueldb-query/src/language/mod.rs
@@ -235,3 +235,19 @@ Controlling design references: [mod.contract.md](sql/mod.contract.md) · [Cargo.
 **TEST-9075955AC44371670951-R168-01 (NotRun; verifies REQ-9075955AC44371670951-R168-01).** NotRun: inspect selected module tree in q0-reference and sql0-q0 builds; only latter has SQL parent and private implementation modules; no language-api/SDL or index paths exist.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 218 — selected SQL0-Q0 syntax implementation
+
+**REQ-9075955AC44371670951-R218-01.** The default-off sql0-q0 module MUST expose the selected SQL syntax and binding facade only through Query language::sql. No language-api dependency, SDL or unrelated frontend namespace, alternate parser, or result authority is supplied. The language facade remains absent from ordinary q0-reference.
+
+**TEST-9075955AC44371670951-R218-01 (Pass; verifies REQ-9075955AC44371670951-R218-01, selected local syntax only).** The isolated selected parser build invoked language::sql::parser::tests::sql0_parser_exact_precedence_utf8_and_whole_statement through the implemented module. Default-off/ordinary feature exclusion and full host binding remain separately assessed.
+
+Historical broad design maturity and runtime statuses remain unchanged. No publication, durable/server execution, remote or SQL-J1 capability follows from this scoped implementation.
+
+
+## Revision 221 — local SQL-J1 syntax candidate
+
+**REQ-9075955AC44371670951-R221-01.** Language facade MUST expose only its selected inert syntax profile; sqlj1-local does not expose SQL0 parser or one-relation binder, or activate SDL.
+
+**TEST-9075955AC44371670951-R221-01 (Pass; verifies REQ-9075955AC44371670951-R221-01; scoped isolated parser/helper source fixture).** Selected syntax and mixed compile-only verification: separate SQL0 and SQL-J1 parser suite passed in isolated local source test; mixed compiler test includes both parsers but grants no execution. This is parser/helper-only evidence; actual role admission, execution and protected CI are not certified by this test. Historical broader design status is unchanged.

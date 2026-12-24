@@ -315,3 +315,19 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 — selected native fixture implementation
+
+Validate complete supplied count, strictly increasing sequence, distinct observation IDs, exact supplied source inventory and quantity/provenance; charged returned collection; no source reads.
+
+**REQ-R236-SRC-SCIENTIFIC-DATASET-RS-01.** Preserve the exact selected private fixture obligation above using approved owner interfaces and explicit checked grant custody; no live authority follows.
+
+**TEST-R236-SRC-SCIENTIFIC-DATASET-RS-01 (NotRun pending independent release qualification).** Compare exact selected native graph, strict Clippy and direct fixture outcomes; verify refused scope, shape or malformed input retains no partial authoritative result. Local independent execution evidence is tracked separately; prior design and qualification states are preserved.
+
+
+## Revision 237 — approved fixture-only graph correction
+
+Attach exactly existing tests/integration/scientific_descriptors.rs only as private cfg(test) child under model-sci1-observation-pure + explicit model-fixture-verification; ordinary graph and public exports unchanged.
+
+The explicit owner-approved verification graph is separate from ordinary and default selections. Local execution evidence remains separate from release qualification (NotRun). No live authority, unsupported scope or new production capability.

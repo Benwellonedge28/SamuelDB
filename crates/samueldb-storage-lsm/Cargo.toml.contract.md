@@ -220,3 +220,10 @@ Controlling design references: [storage-lsm.md](../../docs/implementation/crates
 **Remaining gate:** Actual selector and selected source inventories, path resolution, compiler and runtime evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Rev235 — registered default-off package manifest
+
+**REQ-A8C2C10832115DF0A079-R235-01.** Concrete manifest selects only independently approved synthetic reference profiles (lsm-v1), default-off, inherited exact workspace package/lints, no auto-discovered executable, external integration target or build script; only approved Resource/Error optional normal edges with g1-v defaults off. Existing gated source role and private unit attachments preserved. No native provider, live runtime or production authority.
+
+**TEST-A8C2C10832115DF0A079-R235-01 (NotRun in design; verifies REQ-A8C2C10832115DF0A079-R235-01).** Check exact selected compiler role graph and dependency closure, neutral inert package and strict profile execution; separate actual local evidence.

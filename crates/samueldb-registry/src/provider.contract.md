@@ -3,8 +3,8 @@ document_id: "SDB-DOC-17CDE9451D30A8003868"
 title: "Rust contract: crates/samueldb-registry/src/provider.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 167
+revision: 7
+package_revision: 223
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-registry/src/provider.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/registry.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-17CDE9451D30A8003868-813FFB0E44","REQ-17CDE9451D30A8003868-6D2BA34116","REQ-17CDE9451D30A8003868-R149-01","REQ-17CDE9451D30A8003868-R149-02","REQ-17CDE9451D30A8003868-R156-01","REQ-17CDE9451D30A8003868-R157-01","REQ-17CDE9451D30A8003868-R161-01","REQ-17CDE9451D30A8003868-R167-01"]
-test_ids: ["TEST-17CDE9451D30A8003868-A2E94225D0","TEST-17CDE9451D30A8003868-E3641F06A0","TEST-17CDE9451D30A8003868-3C46EDE415","TEST-17CDE9451D30A8003868-R149-01","TEST-17CDE9451D30A8003868-R149-02","TEST-17CDE9451D30A8003868-R156-01","TEST-17CDE9451D30A8003868-R157-01","TEST-17CDE9451D30A8003868-R161-01","TEST-17CDE9451D30A8003868-R167-01"]
+requirement_ids: ["REQ-17CDE9451D30A8003868-813FFB0E44","REQ-17CDE9451D30A8003868-6D2BA34116","REQ-17CDE9451D30A8003868-R149-01","REQ-17CDE9451D30A8003868-R149-02","REQ-17CDE9451D30A8003868-R156-01","REQ-17CDE9451D30A8003868-R157-01","REQ-17CDE9451D30A8003868-R161-01","REQ-17CDE9451D30A8003868-R167-01","REQ-17CDE9451D30A8003868-R223-01"]
+test_ids: ["TEST-17CDE9451D30A8003868-A2E94225D0","TEST-17CDE9451D30A8003868-E3641F06A0","TEST-17CDE9451D30A8003868-3C46EDE415","TEST-17CDE9451D30A8003868-R149-01","TEST-17CDE9451D30A8003868-R149-02","TEST-17CDE9451D30A8003868-R156-01","TEST-17CDE9451D30A8003868-R157-01","TEST-17CDE9451D30A8003868-R161-01","TEST-17CDE9451D30A8003868-R167-01","TEST-17CDE9451D30A8003868-R223-01"]
 referenced_requirement_ids: ["F01","F53"]
 prior_document_sha256: "bc772fd952a7d6bcfbf8aa42372ef6ef0cd8facc584c1c3a38174c91010fffec"
 source_revision: "Rev145"
@@ -24,7 +24,7 @@ coverage_status: "R167 Q0 scoped D4 handoff and adjacent design boundaries; actu
 maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "2dc220d45764ebfd8fa94f38eae43357884c9d12d2cdc8c5abb1fac699cffe2f"
-paired_requirement_tests: [{"requirement":"REQ-17CDE9451D30A8003868-R149-01","test":"TEST-17CDE9451D30A8003868-R149-01","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R149-02","test":"TEST-17CDE9451D30A8003868-R149-02","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R156-01","test":"TEST-17CDE9451D30A8003868-R156-01","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R157-01","test":"TEST-17CDE9451D30A8003868-R157-01","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R161-01","test":"TEST-17CDE9451D30A8003868-R161-01","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R167-01","test":"TEST-17CDE9451D30A8003868-R167-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-17CDE9451D30A8003868-R149-01","test":"TEST-17CDE9451D30A8003868-R149-01","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R149-02","test":"TEST-17CDE9451D30A8003868-R149-02","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R156-01","test":"TEST-17CDE9451D30A8003868-R156-01","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R157-01","test":"TEST-17CDE9451D30A8003868-R157-01","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R161-01","test":"TEST-17CDE9451D30A8003868-R161-01","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R167-01","test":"TEST-17CDE9451D30A8003868-R167-01","status":"NotRun"},{"requirement":"REQ-17CDE9451D30A8003868-R223-01","test":"TEST-17CDE9451D30A8003868-R223-01","status":"NotRun"}]
 ---
 
 # Rust contract: crates/samueldb-registry/src/provider.rs
@@ -258,3 +258,36 @@ Controlling design references: [registry.contract.md](registry.contract.md) · [
 **TEST-17CDE9451D30A8003868-R167-01 (NotRun; verifies REQ-17CDE9451D30A8003868-R167-01).** NotRun: Install two synthetic adapter instances with equal labels and differing exact registrations; only adopted one may be used. Retire it after admission; no substitution, nested registry gate, or claim that retirement authorizes a result.
 
 This refinement is limited to the named owner and stated proposed scope. No feature activation, runtime qualification, protected provider selection or existing format change.
+
+
+## Revision 223 — Scoped D1C-ID1 static Registry qualification
+
+**REQ-17CDE9451D30A8003868-R223-01.** Existing borrowed ActiveBinding and non-clone QualifiedPort lifecycle is reused without introducing provider callbacks. Pending validation and single adoption depend on exact original root, mode3 descriptor, scope and counted record; retirement blocks pending live use and adoption but cleanup retains exact original adapter reference. Only trusted Core owner after actual drain may release exact reservation once; no live token serialization or physical writer authority.
+
+**TEST-17CDE9451D30A8003868-R223-01 (verifies REQ-17CDE9451D30A8003868-R223-01).** retirement_cancellation_counts_original_obligation_and_reuse_refuses: foreign registry/ledger, scope, retirement-before-adoption, duplicate adoption, exact cleanup/release, old offer and slot reuse refuse. Independent final evidence is recorded separately; real provider qualification, actual durable recovery, runtime and hosted activation remain NotRun.
+
+## Rev250 exact local pending StoreID claim
+**REQ-17CDE9451D30A8003868-R250-01.** QualifiedPort forwards selected mode3 local claim on original pending record only; exact root/current view and Resource ledger checked, one-shot nonzero logical StoreID, Registry serializes against counted records including prior retired generations. Claim neither creates a writer nor changes the meaning of existing static lease or cleanup. Core MUST claim before actual adapter initialize. Public inert Registry metadata cannot prove external durable authority; trusted owner remains independently responsible for actual checked drain.
+**TEST-17CDE9451D30A8003868-R250-01 (Pass, local selected fixture).** Original pending lease claim, duplicate/foreign/stale refusal and higher nonreused successor after exact original disposal, with actual simultaneous local claims. External authority and writable restore NotRun.
+
+The selected D1C adopt_pending path requires the original preexisting Registry StoreID claim. Direct adoption without that claim refuses, leaves the original pending record counted, and cannot grant writer authority; G1-V adoption unchanged.
+
+## Rev253 selected local original-source retirement
+**REQ-17CDE9451D30A8003868-R253-01.** The selected default-off relocation-fixture adds original adopted QualifiedPort local-source fencing and exact selected marker observation. It uses only the existing typed inert FrozenSource→NoWriter transition and the original counted lease; no serialized identity, generic external authority or physical-cut witness is created. Trusted Core must invoke after taking admission-close ownership and never release unknown custody. Cleanup remains available to the actual original owner, while ordinary live validation is refused.
+**TEST-17CDE9451D30A8003868-R253-01 (Pass, local selected fixture).** selected_old_source_retirement_keeps_counted_local_exclusion: wrong StoreID refuses without closing; actual adopted original lease fences live effects; unequal operation refuses after selection; incomplete provider retirement prevents close; known owner drain permits close but duplicate ordinary open refuses before initialization; unknown original reservation remains counted and ordinary close cannot bypass it. Existing unmarked close and same-root reopening regressions pass. External rollback-resistant authority, physical recapture and target assignment remain NotRun.
+
+## Rev257 approved private-only settlement/handoff responsibility (design only)
+**REQ-17CDE9451D30A8003868-R257-SETTLE-01.** Doc79 SETTLE-03 separate selected claim-handoff provider roles design only: original adopted QualifiedPort is private-quarantined and may only participate in exact original selected cleanup/settlement, never ordinary live validation or release. Successor reservation is separately precharged, fresh nonreused lease/binding and reviewed exact private target owner; it is pending non-serving, not a QualifiedPort projection for ordinary open. Atomic Registry transition invalidates old token while continuously retaining private StoreID claim, with original old grant exact once-only checked disposal independently verified before transfer. A selected private successor token is created only after independent actual current physical owner and target policy checks for that precise pending record; it cannot be converted to ordinary D1C writer or source authority. No caller-minted token, raw label, copied bytes, ordinary release, unsafe bypass or inferred cleanup. Lost response resolution only exact original settlement ID and full predecessor/successor; never fabricate second claim.
+**TEST-17CDE9451D30A8003868-R257-SETTLE-01 (NotRun; proposed runtime acceptance).** Applicable Doc79 TEST-2D0056164B90146D16DB-R257-SETTLE-01 through -05 controls; verify exact positive owner evidence, foreign/stale/conflicting/incomplete and unknown refusal, uninterrupted ordinary exclusion and no public receipt, with every claimed cleanup and local handoff checked independently. Existing Rev257 runtime remains unchanged; no production or successor writer qualification inferred.
+
+## Revision 258 — selected private settlement
+
+Original exact adopted private selected child mark prevents ordinary release/live use. Only separately reviewed fresh active same-root binding can reserve successor. Exact original child and old lease escrow expectations bind narrow selected trusted-Core transitions. Original stale token can only resolve exact transfer record, never serve successor.
+
+Traceability: Doc79 SETTLE-01–06; selected local execution evidence separately recorded, production and S5 NotRun.
+
+## Revision 259 — selected nonserving successor custody
+
+Preflight selected qualification authenticates original stale rooted token, actual move-only completed handoff and distinct independently reviewed current successor adapter before work charge. Exact separate fresh Resource attempt root and descendant child are mandatory; no release or serving adoption.
+
+Traceability: Doc79 SETTLE-02/04/05/06 and SETTLE-04 future admission acceptance. Scoped fixture custody evidence separately recorded; actual private write/StageNext, production and publication NotRun.

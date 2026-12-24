@@ -3,8 +3,8 @@ document_id: "SDB-DOC-EC51D4ED5CD4753993AA"
 title: "Build contract: crates/samueldb-index-btree/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 197
+revision: 6
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-index-btree/Cargo.toml"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/index-btree.md"
 parent_basis: "owner crate"
 dependencies: ["index-api","types","encoding","resource","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-EC51D4ED5CD4753993AA-074848E0F6","REQ-EC51D4ED5CD4753993AA-2649C12C29","REQ-EC51D4ED5CD4753993AA-39988937F7","REQ-EC51D4ED5CD4753993AA-BBFC16FDE3","REQ-EC51D4ED5CD4753993AA-8BDBFFB283","REQ-EC51D4ED5CD4753993AA-5831A23246","REQ-EC51D4ED5CD4753993AA-FA19F47C71","REQ-EC51D4ED5CD4753993AA-R153-01","REQ-EC51D4ED5CD4753993AA-R153-02","REQ-EC51D4ED5CD4753993AA-R196-01","REQ-EC51D4ED5CD4753993AA-R197-01"]
-test_ids: ["TEST-EC51D4ED5CD4753993AA-9A8163E88B","TEST-EC51D4ED5CD4753993AA-R153-01","TEST-EC51D4ED5CD4753993AA-R153-02","TEST-EC51D4ED5CD4753993AA-R196-01","TEST-EC51D4ED5CD4753993AA-R197-01"]
+requirement_ids: ["REQ-EC51D4ED5CD4753993AA-074848E0F6","REQ-EC51D4ED5CD4753993AA-2649C12C29","REQ-EC51D4ED5CD4753993AA-39988937F7","REQ-EC51D4ED5CD4753993AA-BBFC16FDE3","REQ-EC51D4ED5CD4753993AA-8BDBFFB283","REQ-EC51D4ED5CD4753993AA-5831A23246","REQ-EC51D4ED5CD4753993AA-FA19F47C71","REQ-EC51D4ED5CD4753993AA-R153-01","REQ-EC51D4ED5CD4753993AA-R153-02","REQ-EC51D4ED5CD4753993AA-R196-01","REQ-EC51D4ED5CD4753993AA-R197-01","REQ-EC51D4ED5CD4753993AA-R235-01"]
+test_ids: ["TEST-EC51D4ED5CD4753993AA-9A8163E88B","TEST-EC51D4ED5CD4753993AA-R153-01","TEST-EC51D4ED5CD4753993AA-R153-02","TEST-EC51D4ED5CD4753993AA-R196-01","TEST-EC51D4ED5CD4753993AA-R197-01","TEST-EC51D4ED5CD4753993AA-R235-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "9abbcf36a9187a8ff93b578acce08c81f0c6135ad52636fdc00bd1fc124993b2"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "9a447635d28028cc44dd75e4afaf11ab7fcd6b0b60861bf11f3bd8d10ce0370b"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-EC51D4ED5CD4753993AA-074848E0F6","REQ-EC51D4ED5CD4753993AA-2649C12C29"],"requirements":["REQ-EC51D4ED5CD4753993AA-39988937F7","REQ-EC51D4ED5CD4753993AA-BBFC16FDE3"],"dependency":["REQ-EC51D4ED5CD4753993AA-074848E0F6","REQ-EC51D4ED5CD4753993AA-2649C12C29"],"failure":["REQ-EC51D4ED5CD4753993AA-5831A23246","REQ-EC51D4ED5CD4753993AA-FA19F47C71"],"verification":["TEST-EC51D4ED5CD4753993AA-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-EC51D4ED5CD4753993AA-R153-01","test":"TEST-EC51D4ED5CD4753993AA-R153-01","status":"NotRun"},{"requirement":"REQ-EC51D4ED5CD4753993AA-R153-02","test":"TEST-EC51D4ED5CD4753993AA-R153-02","status":"NotRun"},{"requirement":"REQ-EC51D4ED5CD4753993AA-R196-01","test":"TEST-EC51D4ED5CD4753993AA-R196-01","status":"NotRun"},{"requirement":"REQ-EC51D4ED5CD4753993AA-R197-01","test":"TEST-EC51D4ED5CD4753993AA-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-EC51D4ED5CD4753993AA-R153-01","test":"TEST-EC51D4ED5CD4753993AA-R153-01","status":"NotRun"},{"requirement":"REQ-EC51D4ED5CD4753993AA-R153-02","test":"TEST-EC51D4ED5CD4753993AA-R153-02","status":"NotRun"},{"requirement":"REQ-EC51D4ED5CD4753993AA-R196-01","test":"TEST-EC51D4ED5CD4753993AA-R196-01","status":"NotRun"},{"requirement":"REQ-EC51D4ED5CD4753993AA-R197-01","test":"TEST-EC51D4ED5CD4753993AA-R197-01","status":"NotRun"},{"requirement":"REQ-EC51D4ED5CD4753993AA-R235-01","test":"TEST-EC51D4ED5CD4753993AA-R235-01","status":"NotRun"}]
 r196_review: {"disposition":"D4 candidate private exact fixture scope; owner approval pending","remaining_gate":"Owner approval of exact private original-fixture candidate. Live provider, persistence, maintenance/cutover and public query release separately gated; actual graph and Rust acceptance NotRun."}
 r197_review: {"disposition":"Exact scoped design candidate; owner approval pending; runtime NotRun","remaining_gate":"Owner approval exact private test attachment to approved IX-BTREE-F1. Real commit-aligned P071 capture, physical page update/CAS, root authority, generation pins and quarantine remain independently held. Rust NotRun."}
 ---
@@ -223,3 +223,15 @@ Controlling design references: [index-btree.md](../../docs/implementation/crates
 **Remaining gate:** Owner approval exact private test attachment to approved IX-BTREE-F1. Real commit-aligned P071 capture, physical page update/CAS, root authority, generation pins and quarantine remain independently held. Rust NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 local fixture source and selected workspace candidate
+
+REQ-EC51D4ED5CD4753993AA-R235-01: Materialize the exact approved existing local fixture package candidate as non-default workspace member under its selected default-off feature and explicit single library root. Root admission separately reconciles all internal lock identities; no automatic targets, external/dev/build/proc-macro additions or runtime profile activation. Preserve the exact earlier named role and dependency ceilings.
+
+TEST-EC51D4ED5CD4753993AA-R235-01: Independently inspect selected package Cargo tree, source dep-info, default-off and exact feature test/Clippy. For multi-cell Protocol reject mixed selectors; index family evidence retains prior external host fixtures where direct Platform/Registry edges excluded. Separate exact actual local build/graph/test register; no hosted CI, live network, public authority or deployment evidence.
+
+
+## Revision 237 — Owner-approved actual Btree fixture verification
+
+User-approved minimal fixture dependency correction: separate default-off verify-online-index-fixture-cuts forwards exact ix-btree-f1 and adds direct existing Core/Registry/Platform g1-v only for genuine negotiated TypeContext, qualified volatile memory provider and BoundG1vEncoder construction inside the named private unit. No global dev dependency or extra source/target, prior ix-btree-f1 ordinary graph unchanged. Selected normal feature graph has three added optional edges, only test child uses them; no added production exports or activation.

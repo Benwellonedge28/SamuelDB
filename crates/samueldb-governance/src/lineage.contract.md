@@ -3,10 +3,10 @@ document_id: "SDB-DOC-036AE82D7A28EC582175"
 title: "Rust contract: crates/samueldb-governance/src/lineage.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 196
+revision: 9
+package_revision: 234
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-governance/src/lineage.rs"
 contract_level: 4
 design_path: "crates/samueldb-governance/src/lineage.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/governance.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-036AE82D7A28EC582175-9E73E878F3","REQ-036AE82D7A28EC582175-53D0C7ED15","REQ-036AE82D7A28EC582175-R153-01","REQ-036AE82D7A28EC582175-R153-02","REQ-036AE82D7A28EC582175-R162-01","REQ-036AE82D7A28EC582175-R173-01","REQ-036AE82D7A28EC582175-R193-01","REQ-036AE82D7A28EC582175-R195-01","REQ-036AE82D7A28EC582175-R196-01"]
-test_ids: ["TEST-036AE82D7A28EC582175-2B1D6194EB","TEST-036AE82D7A28EC582175-DC9504B2F7","TEST-036AE82D7A28EC582175-E7C1DD2897","TEST-036AE82D7A28EC582175-R153-01","TEST-036AE82D7A28EC582175-R153-02","TEST-036AE82D7A28EC582175-R162-01","TEST-036AE82D7A28EC582175-R173-01","TEST-036AE82D7A28EC582175-R193-01","TEST-036AE82D7A28EC582175-R195-01","TEST-036AE82D7A28EC582175-R196-01"]
+requirement_ids: ["REQ-036AE82D7A28EC582175-9E73E878F3","REQ-036AE82D7A28EC582175-53D0C7ED15","REQ-036AE82D7A28EC582175-R153-01","REQ-036AE82D7A28EC582175-R153-02","REQ-036AE82D7A28EC582175-R162-01","REQ-036AE82D7A28EC582175-R173-01","REQ-036AE82D7A28EC582175-R193-01","REQ-036AE82D7A28EC582175-R195-01","REQ-036AE82D7A28EC582175-R196-01","REQ-036AE82D7A28EC582175-R234-01"]
+test_ids: ["TEST-036AE82D7A28EC582175-2B1D6194EB","TEST-036AE82D7A28EC582175-DC9504B2F7","TEST-036AE82D7A28EC582175-E7C1DD2897","TEST-036AE82D7A28EC582175-R153-01","TEST-036AE82D7A28EC582175-R153-02","TEST-036AE82D7A28EC582175-R162-01","TEST-036AE82D7A28EC582175-R173-01","TEST-036AE82D7A28EC582175-R193-01","TEST-036AE82D7A28EC582175-R195-01","TEST-036AE82D7A28EC582175-R196-01","TEST-036AE82D7A28EC582175-R234-01"]
 referenced_requirement_ids: ["F28","F51","F70","F71","P047","P099"]
 prior_document_sha256: "54c4fc0b91e16952d4733c9d9e27209a745541a306ce7f81847305201d15fb2e"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "62b239708602d9ca112fe5ff6acc852af4f21a8f52a8d00e1309c2d88261dd62"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-036AE82D7A28EC582175-9E73E878F3","REQ-036AE82D7A28EC582175-53D0C7ED15"],"dependency":["TEST-036AE82D7A28EC582175-E7C1DD2897"],"verification":["TEST-036AE82D7A28EC582175-E7C1DD2897"]}}
-paired_requirement_tests: [{"requirement":"REQ-036AE82D7A28EC582175-R153-01","test":"TEST-036AE82D7A28EC582175-R153-01","status":"NotRun"},{"requirement":"REQ-036AE82D7A28EC582175-R153-02","test":"TEST-036AE82D7A28EC582175-R153-02","status":"NotRun"},{"requirement":"REQ-036AE82D7A28EC582175-R162-01","test":"TEST-036AE82D7A28EC582175-R162-01","status":"NotRun"},{"requirement":"REQ-036AE82D7A28EC582175-R173-01","test":"TEST-036AE82D7A28EC582175-R173-01","status":"NotRun"},{"requirement":"REQ-036AE82D7A28EC582175-R193-01","test":"TEST-036AE82D7A28EC582175-R193-01","status":"NotRun"},{"requirement":"REQ-036AE82D7A28EC582175-R195-01","test":"TEST-036AE82D7A28EC582175-R195-01","status":"NotRun"},{"requirement":"REQ-036AE82D7A28EC582175-R196-01","test":"TEST-036AE82D7A28EC582175-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-036AE82D7A28EC582175-R153-01","test":"TEST-036AE82D7A28EC582175-R153-01","status":"NotRun"},{"requirement":"REQ-036AE82D7A28EC582175-R153-02","test":"TEST-036AE82D7A28EC582175-R153-02","status":"NotRun"},{"requirement":"REQ-036AE82D7A28EC582175-R162-01","test":"TEST-036AE82D7A28EC582175-R162-01","status":"NotRun"},{"requirement":"REQ-036AE82D7A28EC582175-R173-01","test":"TEST-036AE82D7A28EC582175-R173-01","status":"NotRun"},{"requirement":"REQ-036AE82D7A28EC582175-R193-01","test":"TEST-036AE82D7A28EC582175-R193-01","status":"NotRun"},{"requirement":"REQ-036AE82D7A28EC582175-R195-01","test":"TEST-036AE82D7A28EC582175-R195-01","status":"NotRun"},{"requirement":"REQ-036AE82D7A28EC582175-R196-01","test":"TEST-036AE82D7A28EC582175-R196-01","status":"NotRun"},{"requirement":"REQ-036AE82D7A28EC582175-R234-01","test":"TEST-036AE82D7A28EC582175-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Owner-specific design refinement; D4 held; NotRun","remaining_gate":"Exact occurrence/edge and authenticated pagination representations, source-cut proof."}
 r195_review: {"disposition":"GOV0-EVIDENCE scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 approved_design_scopes: ["GOV0-EVIDENCE: D4 scoped; runtime NotRun"]
@@ -326,3 +326,11 @@ Controlling design references: [governance.md](../../../docs/implementation/crat
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## Revision 234 — Direct distinct occurrence counting
+
+**REQ-036AE82D7A28EC582175-R234-01.** Precharge checked n plus all unordered pair comparisons before reading edges; validate all bases before duplicate occurrence check. Return observed count and external completeness separately. No dedup by transform or graph traversal.
+
+**TEST-036AE82D7A28EC582175-R234-01 (NotRun; verifies REQ-036AE82D7A28EC582175-R234-01).** Two distinct same-transform occurrences count2, duplicate rejects, insufficient work refuses unchanged before scan.
+
+Source candidate and selected local test evidence are distinct from production qualification. Prior body is preserved; no root Cargo/lock or existing Security selector activation in this overlay.

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F4A287E7343F356EB3D1"
 title: "Rust contract: crates/samueldb-query/src/physical_plan.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 8
-package_revision: 194
+revision: 10
+package_revision: 216
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-query/src/physical_plan.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/query.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F4A287E7343F356EB3D1-813FFB0E44","REQ-F4A287E7343F356EB3D1-6D2BA34116","REQ-F4A287E7343F356EB3D1-R153-01","REQ-F4A287E7343F356EB3D1-R153-02","REQ-F4A287E7343F356EB3D1-R164-01","REQ-F4A287E7343F356EB3D1-R186-01","REQ-F4A287E7343F356EB3D1-R188-01","REQ-F4A287E7343F356EB3D1-R192-01","REQ-F4A287E7343F356EB3D1-R194-01"]
-test_ids: ["TEST-F4A287E7343F356EB3D1-A2E94225D0","TEST-F4A287E7343F356EB3D1-82B97136A0","TEST-F4A287E7343F356EB3D1-F61641013B","TEST-F4A287E7343F356EB3D1-R153-01","TEST-F4A287E7343F356EB3D1-R153-02","TEST-F4A287E7343F356EB3D1-R164-01","TEST-F4A287E7343F356EB3D1-R186-01","TEST-F4A287E7343F356EB3D1-R188-01","TEST-F4A287E7343F356EB3D1-R192-01","TEST-F4A287E7343F356EB3D1-R194-01"]
+requirement_ids: ["REQ-F4A287E7343F356EB3D1-813FFB0E44","REQ-F4A287E7343F356EB3D1-6D2BA34116","REQ-F4A287E7343F356EB3D1-R153-01","REQ-F4A287E7343F356EB3D1-R153-02","REQ-F4A287E7343F356EB3D1-R164-01","REQ-F4A287E7343F356EB3D1-R186-01","REQ-F4A287E7343F356EB3D1-R188-01","REQ-F4A287E7343F356EB3D1-R192-01","REQ-F4A287E7343F356EB3D1-R194-01","REQ-F4A287E7343F356EB3D1-R215-01","REQ-F4A287E7343F356EB3D1-R216-01"]
+test_ids: ["TEST-F4A287E7343F356EB3D1-A2E94225D0","TEST-F4A287E7343F356EB3D1-82B97136A0","TEST-F4A287E7343F356EB3D1-F61641013B","TEST-F4A287E7343F356EB3D1-R153-01","TEST-F4A287E7343F356EB3D1-R153-02","TEST-F4A287E7343F356EB3D1-R164-01","TEST-F4A287E7343F356EB3D1-R186-01","TEST-F4A287E7343F356EB3D1-R188-01","TEST-F4A287E7343F356EB3D1-R192-01","TEST-F4A287E7343F356EB3D1-R194-01","TEST-F4A287E7343F356EB3D1-R215-01","TEST-F4A287E7343F356EB3D1-R216-01"]
 referenced_requirement_ids: ["F17","F59","F62","F66"]
 prior_document_sha256: "5663006c1b0fb152aee432ffe83403be3b514cffb0a4d572c727d73b48b27868"
 source_revision: "Rev145"
@@ -25,9 +25,11 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "90ea5a2e38a87dc61c3cc06be696b936a7f0fad4b6dc1c0cff95349fec03a6ae"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-F4A287E7343F356EB3D1-813FFB0E44","REQ-F4A287E7343F356EB3D1-6D2BA34116"],"dependency":["TEST-F4A287E7343F356EB3D1-F61641013B"],"verification":["TEST-F4A287E7343F356EB3D1-F61641013B"]}}
-paired_requirement_tests: [{"requirement":"REQ-F4A287E7343F356EB3D1-R153-01","test":"TEST-F4A287E7343F356EB3D1-R153-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R153-02","test":"TEST-F4A287E7343F356EB3D1-R153-02","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R164-01","test":"TEST-F4A287E7343F356EB3D1-R164-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R186-01","test":"TEST-F4A287E7343F356EB3D1-R186-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R188-01","test":"TEST-F4A287E7343F356EB3D1-R188-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R192-01","test":"TEST-F4A287E7343F356EB3D1-R192-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R194-01","test":"TEST-F4A287E7343F356EB3D1-R194-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F4A287E7343F356EB3D1-R153-01","test":"TEST-F4A287E7343F356EB3D1-R153-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R153-02","test":"TEST-F4A287E7343F356EB3D1-R153-02","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R164-01","test":"TEST-F4A287E7343F356EB3D1-R164-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R186-01","test":"TEST-F4A287E7343F356EB3D1-R186-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R188-01","test":"TEST-F4A287E7343F356EB3D1-R188-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R192-01","test":"TEST-F4A287E7343F356EB3D1-R192-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R194-01","test":"TEST-F4A287E7343F356EB3D1-R194-01","status":"NotRun"},{"requirement":"REQ-F4A287E7343F356EB3D1-R215-01","test":"TEST-F4A287E7343F356EB3D1-R215-01","status":"Pass"},{"requirement":"REQ-F4A287E7343F356EB3D1-R216-01","test":"TEST-F4A287E7343F356EB3D1-R216-01","status":"Pass"}]
 approved_design_scopes: ["Q0-ORDER1: D4 scoped; runtime NotRun"]
 r194_review: {"disposition":"SDL-K1-local D4 candidate pending owner scope approval and cross-owner closure","remaining_gate":"Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence."}
+r215_evidence: {"scope":"independent private Q0 structural source fixture; no active Query package","status":"Pass","live_Q0_runtime":"NotRun","broader_maturity":"unchanged"}
+r216_evidence: {"scope":"explicit local q0-reference selected source","status":"Pass","broader_maturity":"unchanged"}
 ---
 
 # Rust contract: crates/samueldb-query/src/physical_plan.rs
@@ -295,3 +297,21 @@ Controlling design references: [query.md](../../../docs/implementation/crates/qu
 **Remaining gate:** Owner approval of exact proposed SDL-K1-local scope and matched Core/Transaction point-attempt, host graph and final native Get release. No actual compiled graph or runtime evidence..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved profile scopes and precedence.
+
+
+## R215 — Independent private Q0 source candidate
+
+**REQ-F4A287E7343F356EB3D1-R215-01.** Select only a structural reference plan containing the original logical plan, with no index selection/fallback, source access or current authorization. Selection must not alter primary field, predicate or projection order.
+
+**TEST-F4A287E7343F356EB3D1-R215-01 (Pass; verifies REQ-F4A287E7343F356EB3D1-R215-01).** Observed in the independent Rust test harness against the exact Rev214 owner libraries: original_layout_frozen_roles_reference_filter_then_projection. Wrapped reference plan retains exact layout identity and ordered projection before private filter/project; no provider call performed.
+
+This is evidence for the stated local structural/evaluation helper only, not a live Q0 read, policy or attempt admission, complete result publication, runtime qualification, provider readiness, or a new build/profile selection. Existing document-level NotRun, historical requirements and outstanding gates remain unchanged. The private candidate source and its associated contract are colocated; the separate scratch test harness is not part of the repository source graph.
+
+
+## R216 — Owner-approved immutable local Q0 static binding
+
+**REQ-F4A287E7343F356EB3D1-R216-01.** The selected owner-static evaluator uses reference-only logical plan lowering. No optional index or fallback after current read start; original owner scanner controls ordered exact input coverage.
+
+**TEST-F4A287E7343F356EB3D1-R216-01 (Pass; verifies REQ-F4A287E7343F356EB3D1-R216-01).** Observed host q0_real_owner_exact_order_pinned_cut_and_independent_charged_attempts and fault actual_q0_close_wins_after_prepared_scan_drain_before_final_transfer / actual_q0_clock_unavailable_after_prepared_scan_drain_before_final_transfer. The selected reference scan retains original ordering; when close or clock denial wins after drain there is no staged-prefix result published. No indexed fallback enabled.
+
+The exact static evaluator design was owner approved; document-level historical statuses and unsupported optional profiles remain unchanged. No release, hosted CI or global runtime qualification follows merely from selected local build.

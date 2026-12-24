@@ -3,8 +3,8 @@ document_id: "SDB-DOC-6D1C31BB676897C7B9DE"
 title: "Contract: crates/languages/samueldb-sdl/src/parser/graph.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "crates/languages/samueldb-sdl/src/parser/graph.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/sdl.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-6D1C31BB676897C7B9DE-R153-01","REQ-6D1C31BB676897C7B9DE-R153-02","REQ-6D1C31BB676897C7B9DE-R193-01","REQ-6D1C31BB676897C7B9DE-R195-01","REQ-6D1C31BB676897C7B9DE-R196-01"]
-test_ids: ["TEST-6D1C31BB676897C7B9DE-BED7DE933A","TEST-6D1C31BB676897C7B9DE-0DE88809FB","TEST-6D1C31BB676897C7B9DE-R153-01","TEST-6D1C31BB676897C7B9DE-R153-02","TEST-6D1C31BB676897C7B9DE-R193-01","TEST-6D1C31BB676897C7B9DE-R195-01","TEST-6D1C31BB676897C7B9DE-R196-01"]
+requirement_ids: ["REQ-6D1C31BB676897C7B9DE-R153-01","REQ-6D1C31BB676897C7B9DE-R153-02","REQ-6D1C31BB676897C7B9DE-R193-01","REQ-6D1C31BB676897C7B9DE-R195-01","REQ-6D1C31BB676897C7B9DE-R196-01","REQ-6D1C31BB676897C7B9DE-R237-01"]
+test_ids: ["TEST-6D1C31BB676897C7B9DE-BED7DE933A","TEST-6D1C31BB676897C7B9DE-0DE88809FB","TEST-6D1C31BB676897C7B9DE-R153-01","TEST-6D1C31BB676897C7B9DE-R153-02","TEST-6D1C31BB676897C7B9DE-R193-01","TEST-6D1C31BB676897C7B9DE-R195-01","TEST-6D1C31BB676897C7B9DE-R196-01","TEST-6D1C31BB676897C7B9DE-R237-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "28f3f9f062390abe4351bf30d0048eaf044ed18dba02ec5ccaac5ec242f26b0c"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "f8c287a42b121a133dee4e10796c9a983d9a522ccf6f6c0e43aebf3146043552"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-6D1C31BB676897C7B9DE-0DE88809FB"],"verification":["TEST-6D1C31BB676897C7B9DE-0DE88809FB"]}}
-paired_requirement_tests: [{"requirement":"REQ-6D1C31BB676897C7B9DE-R153-01","test":"TEST-6D1C31BB676897C7B9DE-R153-01","status":"NotRun"},{"requirement":"REQ-6D1C31BB676897C7B9DE-R153-02","test":"TEST-6D1C31BB676897C7B9DE-R153-02","status":"NotRun"},{"requirement":"REQ-6D1C31BB676897C7B9DE-R193-01","test":"TEST-6D1C31BB676897C7B9DE-R193-01","status":"NotRun"},{"requirement":"REQ-6D1C31BB676897C7B9DE-R195-01","test":"TEST-6D1C31BB676897C7B9DE-R195-01","status":"NotRun"},{"requirement":"REQ-6D1C31BB676897C7B9DE-R196-01","test":"TEST-6D1C31BB676897C7B9DE-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-6D1C31BB676897C7B9DE-R153-01","test":"TEST-6D1C31BB676897C7B9DE-R153-01","status":"NotRun"},{"requirement":"REQ-6D1C31BB676897C7B9DE-R153-02","test":"TEST-6D1C31BB676897C7B9DE-R153-02","status":"NotRun"},{"requirement":"REQ-6D1C31BB676897C7B9DE-R193-01","test":"TEST-6D1C31BB676897C7B9DE-R193-01","status":"NotRun"},{"requirement":"REQ-6D1C31BB676897C7B9DE-R195-01","test":"TEST-6D1C31BB676897C7B9DE-R195-01","status":"NotRun"},{"requirement":"REQ-6D1C31BB676897C7B9DE-R196-01","test":"TEST-6D1C31BB676897C7B9DE-R196-01","status":"NotRun"},{"requirement":"REQ-6D1C31BB676897C7B9DE-R237-01","test":"TEST-6D1C31BB676897C7B9DE-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"G1 one-edge grammar and coherent graph-view activation"}
 r195_review: {"disposition":"Narrow positive design candidate pending explicit scope approval; no runtime activation","remaining_gate":"Owner approval of exact syntax-only library cell, no provider or query execution. Actual build/test NotRun."}
 approved_design_scopes: ["SDL-G1-syntax: D4 scoped; runtime NotRun"]
@@ -259,3 +259,10 @@ Controlling design references: [sdl.md](../../../../../docs/implementation/crate
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 237 — scoped native candidate
+
+REQ-6D1C31BB676897C7B9DE-R237-01: This role MUST preserve explicit graph identity and distinct qualified from/edge/to role aliases and labels, one directed edge and ordered graph field projection and predicate, including MISSING. It MUST remain within the exact approved syntax selector and preexisting owner obligations. The output is inert and cannot establish query, model, storage, transaction, security or provider authority. Keep checked, grant-backed custody and preserve original UTF-8 spans and explicit errors.
+
+TEST-6D1C31BB676897C7B9DE-R237-01: Run the exact independently selected native fixture for the role, including the governing complete-source positive and applicable malformed/trailing or unbound negative controls. Verify selected ordinary and test source membership, default-off isolation, original lexemes and settled resource custody; existing prior profiles must continue to pass. Actual evidence is collected separately; this documentary obligation remains NotRun.

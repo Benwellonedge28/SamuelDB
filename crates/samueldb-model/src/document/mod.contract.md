@@ -311,3 +311,19 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 — selected native fixture implementation
+
+Expose typed Model fixture route and Set-only selected helper independently.
+
+**REQ-R236-SRC-DOCUMENT-MOD-RS-01.** Preserve the exact selected private fixture obligation above using approved owner interfaces and explicit checked grant custody; no live authority follows.
+
+**TEST-R236-SRC-DOCUMENT-MOD-RS-01 (NotRun pending independent release qualification).** Compare exact selected native graph, strict Clippy and direct fixture outcomes; verify refused scope, shape or malformed input retains no partial authoritative result. Local independent execution evidence is tracked separately; prior design and qualification states are preserved.
+
+
+## Revision 237 — shared exact fixture owner admission
+
+Expose declared path qualification under exact selected DOC1 fixture, independent of actual data presence.
+
+The selected Query cell may call this same owner gate under original checked grant; refusal or absent fixture evidence is not a qualified result. Actual release qualification remains independent (NotRun).

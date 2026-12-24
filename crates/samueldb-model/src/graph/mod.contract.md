@@ -3,8 +3,8 @@ document_id: "SDB-DOC-1FFFD8D7EEBE6C6BF402"
 title: "Rust contract: crates/samueldb-model/src/graph/mod.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 234
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-model/src/graph/mod.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/model.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-1FFFD8D7EEBE6C6BF402-813FFB0E44","REQ-1FFFD8D7EEBE6C6BF402-6D2BA34116","REQ-1FFFD8D7EEBE6C6BF402-R153-01","REQ-1FFFD8D7EEBE6C6BF402-R153-02","REQ-1FFFD8D7EEBE6C6BF402-R193-01","REQ-1FFFD8D7EEBE6C6BF402-R195-01","REQ-1FFFD8D7EEBE6C6BF402-R196-01"]
-test_ids: ["TEST-1FFFD8D7EEBE6C6BF402-A2E94225D0","TEST-1FFFD8D7EEBE6C6BF402-9FC8F8A341","TEST-1FFFD8D7EEBE6C6BF402-462CB555EF","TEST-1FFFD8D7EEBE6C6BF402-R153-01","TEST-1FFFD8D7EEBE6C6BF402-R153-02","TEST-1FFFD8D7EEBE6C6BF402-R193-01","TEST-1FFFD8D7EEBE6C6BF402-R195-01","TEST-1FFFD8D7EEBE6C6BF402-R196-01"]
+requirement_ids: ["REQ-1FFFD8D7EEBE6C6BF402-813FFB0E44","REQ-1FFFD8D7EEBE6C6BF402-6D2BA34116","REQ-1FFFD8D7EEBE6C6BF402-R153-01","REQ-1FFFD8D7EEBE6C6BF402-R153-02","REQ-1FFFD8D7EEBE6C6BF402-R193-01","REQ-1FFFD8D7EEBE6C6BF402-R195-01","REQ-1FFFD8D7EEBE6C6BF402-R196-01","REQ-1FFFD8D7EEBE6C6BF402-R234-01"]
+test_ids: ["TEST-1FFFD8D7EEBE6C6BF402-A2E94225D0","TEST-1FFFD8D7EEBE6C6BF402-9FC8F8A341","TEST-1FFFD8D7EEBE6C6BF402-462CB555EF","TEST-1FFFD8D7EEBE6C6BF402-R153-01","TEST-1FFFD8D7EEBE6C6BF402-R153-02","TEST-1FFFD8D7EEBE6C6BF402-R193-01","TEST-1FFFD8D7EEBE6C6BF402-R195-01","TEST-1FFFD8D7EEBE6C6BF402-R196-01","TEST-1FFFD8D7EEBE6C6BF402-R234-01"]
 referenced_requirement_ids: ["F15","F16","F38","F39","P099"]
 prior_document_sha256: "f29bb06fdee5a65bb082b5fc41853eb6a14533f0641fb1479c21b3b5479353e3"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "bc80667aca48d10b0c1c3931ead68c40991f8cb5b55a06709a795038bef5424a"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-1FFFD8D7EEBE6C6BF402-813FFB0E44","REQ-1FFFD8D7EEBE6C6BF402-6D2BA34116"],"dependency":["TEST-1FFFD8D7EEBE6C6BF402-462CB555EF"],"verification":["TEST-1FFFD8D7EEBE6C6BF402-462CB555EF"]}}
-paired_requirement_tests: [{"requirement":"REQ-1FFFD8D7EEBE6C6BF402-R153-01","test":"TEST-1FFFD8D7EEBE6C6BF402-R153-01","status":"NotRun"},{"requirement":"REQ-1FFFD8D7EEBE6C6BF402-R153-02","test":"TEST-1FFFD8D7EEBE6C6BF402-R153-02","status":"NotRun"},{"requirement":"REQ-1FFFD8D7EEBE6C6BF402-R193-01","test":"TEST-1FFFD8D7EEBE6C6BF402-R193-01","status":"NotRun"},{"requirement":"REQ-1FFFD8D7EEBE6C6BF402-R195-01","test":"TEST-1FFFD8D7EEBE6C6BF402-R195-01","status":"NotRun"},{"requirement":"REQ-1FFFD8D7EEBE6C6BF402-R196-01","test":"TEST-1FFFD8D7EEBE6C6BF402-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-1FFFD8D7EEBE6C6BF402-R153-01","test":"TEST-1FFFD8D7EEBE6C6BF402-R153-01","status":"NotRun"},{"requirement":"REQ-1FFFD8D7EEBE6C6BF402-R153-02","test":"TEST-1FFFD8D7EEBE6C6BF402-R153-02","status":"NotRun"},{"requirement":"REQ-1FFFD8D7EEBE6C6BF402-R193-01","test":"TEST-1FFFD8D7EEBE6C6BF402-R193-01","status":"NotRun"},{"requirement":"REQ-1FFFD8D7EEBE6C6BF402-R195-01","test":"TEST-1FFFD8D7EEBE6C6BF402-R195-01","status":"NotRun"},{"requirement":"REQ-1FFFD8D7EEBE6C6BF402-R196-01","test":"TEST-1FFFD8D7EEBE6C6BF402-R196-01","status":"NotRun"},{"requirement":"REQ-1FFFD8D7EEBE6C6BF402-R234-01","test":"TEST-1FFFD8D7EEBE6C6BF402-R234-01","status":"NotRun"}]
 r193_review: {"disposition":"Substantive role-level reconciliation; D4 scoped closure pending","remaining_gate":"Qualified graph feature graph and public export list"}
 r195_review: {"disposition":"Positive narrowly scoped pure logical design candidate, subject to approval; no runtime qualification","remaining_gate":"Explicit approval of exact MODEL-GRAPH1-path-pure pure logical fixture scope and closed native Model graph; no actual database feature activation. Broader owner/provider authority remains separately held."}
 approved_design_scopes: ["MODEL-GRAPH1-path-pure: D4 scoped; runtime NotRun"]
@@ -282,3 +282,16 @@ Controlling design references: [model.md](../../../../docs/implementation/crates
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R234 isolated pure Model source candidate
+
+**REQ-1FFFD8D7EEBE6C6BF402-R234-01.** Exact complete synthetic directed fixture scope; validate typed node and edge descriptors before path use, no graph provider or authorization. Resource custody stays original through existing Core reexports; no direct Numeric/Resource, live provider, public data release or new default feature. Candidate root/manifest changes are isolated verification evidence, not active source handoff. Earlier scope exclusions remain unchanged.
+
+**TEST-1FFFD8D7EEBE6C6BF402-R234-01 (NotRun in documentary register; separate actual external host fixture evidence).** External selected Model fixture diamond graph and directed zero-hop path; no provider dispatch. External host supplies exact owner Resource and typed value constructors without adding Model dev/normal dependency. Private unit child attachment remains separately held where its owner fixture cannot be supplied within the selected unchanged graph.
+
+
+## Revision 237 — shared exact fixture owner admission
+
+Expose the already-existing immutable complete graph shape validator for selected Query graph fixtures, including empty input; no new validation semantics or graph execution authority.
+
+The selected Query cell may call this same owner gate under original checked grant; refusal or absent fixture evidence is not a qualified result. Actual release qualification remains independent (NotRun).

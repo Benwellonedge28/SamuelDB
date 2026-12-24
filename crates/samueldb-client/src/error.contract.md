@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D8FDE1932A0022286EBC"
 title: "Rust contract: crates/samueldb-client/src/error.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-client/src/error.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/client.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D8FDE1932A0022286EBC-813FFB0E44","REQ-D8FDE1932A0022286EBC-6D2BA34116","REQ-D8FDE1932A0022286EBC-R154-01","REQ-D8FDE1932A0022286EBC-R154-02","REQ-D8FDE1932A0022286EBC-R193-01","REQ-D8FDE1932A0022286EBC-R195-01","REQ-D8FDE1932A0022286EBC-R196-01"]
-test_ids: ["TEST-D8FDE1932A0022286EBC-A2E94225D0","TEST-D8FDE1932A0022286EBC-E3C1872F0A","TEST-D8FDE1932A0022286EBC-7D0995E982","TEST-D8FDE1932A0022286EBC-R154-01","TEST-D8FDE1932A0022286EBC-R154-02","TEST-D8FDE1932A0022286EBC-R193-01","TEST-D8FDE1932A0022286EBC-R195-01","TEST-D8FDE1932A0022286EBC-R196-01"]
+requirement_ids: ["REQ-D8FDE1932A0022286EBC-813FFB0E44","REQ-D8FDE1932A0022286EBC-6D2BA34116","REQ-D8FDE1932A0022286EBC-R154-01","REQ-D8FDE1932A0022286EBC-R154-02","REQ-D8FDE1932A0022286EBC-R193-01","REQ-D8FDE1932A0022286EBC-R195-01","REQ-D8FDE1932A0022286EBC-R196-01","REQ-D8FDE1932A0022286EBC-R235-01"]
+test_ids: ["TEST-D8FDE1932A0022286EBC-A2E94225D0","TEST-D8FDE1932A0022286EBC-E3C1872F0A","TEST-D8FDE1932A0022286EBC-7D0995E982","TEST-D8FDE1932A0022286EBC-R154-01","TEST-D8FDE1932A0022286EBC-R154-02","TEST-D8FDE1932A0022286EBC-R193-01","TEST-D8FDE1932A0022286EBC-R195-01","TEST-D8FDE1932A0022286EBC-R196-01","TEST-D8FDE1932A0022286EBC-R235-01"]
 referenced_requirement_ids: ["F24","F25","F54"]
 prior_document_sha256: "f7cf07edd767a74a7b0446cb81f36b9b7a8f7da814796dc012edf14bc679f9a7"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "76c7f5514c196c3c75eb916351c65e44cf68ab5a9eac6b5cd649820aacdf9572"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-D8FDE1932A0022286EBC-813FFB0E44","REQ-D8FDE1932A0022286EBC-6D2BA34116"],"dependency":["TEST-D8FDE1932A0022286EBC-7D0995E982"],"verification":["TEST-D8FDE1932A0022286EBC-7D0995E982"]}}
-paired_requirement_tests: [{"requirement":"REQ-D8FDE1932A0022286EBC-R154-01","test":"TEST-D8FDE1932A0022286EBC-R154-01","status":"NotRun"},{"requirement":"REQ-D8FDE1932A0022286EBC-R154-02","test":"TEST-D8FDE1932A0022286EBC-R154-02","status":"NotRun"},{"requirement":"REQ-D8FDE1932A0022286EBC-R193-01","test":"TEST-D8FDE1932A0022286EBC-R193-01","status":"NotRun"},{"requirement":"REQ-D8FDE1932A0022286EBC-R195-01","test":"TEST-D8FDE1932A0022286EBC-R195-01","status":"NotRun"},{"requirement":"REQ-D8FDE1932A0022286EBC-R196-01","test":"TEST-D8FDE1932A0022286EBC-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D8FDE1932A0022286EBC-R154-01","test":"TEST-D8FDE1932A0022286EBC-R154-01","status":"NotRun"},{"requirement":"REQ-D8FDE1932A0022286EBC-R154-02","test":"TEST-D8FDE1932A0022286EBC-R154-02","status":"NotRun"},{"requirement":"REQ-D8FDE1932A0022286EBC-R193-01","test":"TEST-D8FDE1932A0022286EBC-R193-01","status":"NotRun"},{"requirement":"REQ-D8FDE1932A0022286EBC-R195-01","test":"TEST-D8FDE1932A0022286EBC-R195-01","status":"NotRun"},{"requirement":"REQ-D8FDE1932A0022286EBC-R196-01","test":"TEST-D8FDE1932A0022286EBC-R196-01","status":"NotRun"},{"requirement":"REQ-D8FDE1932A0022286EBC-R235-01","test":"TEST-D8FDE1932A0022286EBC-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Exact public error registry mapping and versioned projection rules remain open."}
 r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 approved_design_scopes: ["CLIENT-EXCHANGE0: D4 scoped; runtime NotRun"]
@@ -301,3 +301,10 @@ Controlling design references: [client.md](../../../docs/implementation/crates/c
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 local fixture source and selected workspace candidate
+
+REQ-D8FDE1932A0022286EBC-R235-01: Reuse Resource and Error native checked work; domain-local fixture dispositions not wire errors. Charge before comparisons/output.
+
+TEST-D8FDE1932A0022286EBC-R235-01: CE0 budget refusal and no partial state. Separate exact actual local build/graph/test register; no hosted CI, live network, public authority or deployment evidence.

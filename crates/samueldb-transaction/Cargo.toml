@@ -1,0 +1,42 @@
+[package]
+name = "samueldb-transaction"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+[lib]
+path = "src/lib.rs"
+[features]
+private-staging-next-dispatch-fixture = ["private-staging-next-owner-fixture", "samueldb-core/private-staging-next-dispatch-fixture"]
+private-staging-next-owner-fixture = ["private-staging-plan-disposition-fixture", "samueldb-core/private-staging-next-owner-fixture"]
+private-staging-plan-disposition-fixture = ["private-staging-row-recovery-fixture", "samueldb-core/private-staging-plan-disposition-fixture"]
+private-staging-row-recovery-fixture = ["private-staging-dispatch-fixture", "samueldb-core/private-staging-row-recovery-fixture", "samueldb-catalog/private-staging-row-recovery-fixture", "samueldb-model/private-staging-row-recovery-fixture"]
+default = []
+private-staging-dispatch-fixture = ["private-staging-successor-fixture", "samueldb-core/private-staging-dispatch-fixture"]
+private-staging-successor-fixture = ["private-staging-settlement-fixture", "samueldb-core/private-staging-successor-fixture"]
+private-staging-settlement-fixture = ["private-staging-retirement-fixture", "samueldb-core/private-staging-settlement-fixture"]
+private-staging-retirement-fixture = ["d1c-id1", "samueldb-core/private-staging-retirement-fixture"]
+d1c-id1 = ["dep:samueldb-wal", "samueldb-wal/d1c-id1", "dep:samueldb-mvcc", "samueldb-mvcc/d1c-id1", "dep:samueldb-catalog", "samueldb-catalog/d1c-id1", "dep:samueldb-schema", "samueldb-schema/d1c-id1", "dep:samueldb-model", "samueldb-model/d1c-id1", "dep:samueldb-security", "samueldb-security/d1c-id1", "dep:samueldb-storage-api", "samueldb-storage-api/d1c-id1", "dep:samueldb-core", "samueldb-core/d1c-id1", "dep:samueldb-resource", "samueldb-resource/d1c-id1", "dep:samueldb-error", "samueldb-error/d1c-id1"]
+tx-plan-v1 = ["dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
+join-read-extension = ["q0-read-extension"]
+k1-read-extension = ["q0-read-extension", "samueldb-core/k1-read-extension"]
+q0-read-extension = ["g1-v", "samueldb-core/q0-read-extension", "samueldb-security/q0-read-extension"]
+g1-v = ["dep:samueldb-mvcc", "samueldb-mvcc/g1-v", "dep:samueldb-catalog", "samueldb-catalog/g1-v", "dep:samueldb-schema", "samueldb-schema/g1-v", "dep:samueldb-model", "samueldb-model/g1-v", "dep:samueldb-security", "samueldb-security/g1-v", "dep:samueldb-storage-api", "samueldb-storage-api/g1-v", "dep:samueldb-core", "samueldb-core/g1-v", "dep:samueldb-resource", "samueldb-resource/g1-v", "dep:samueldb-error", "samueldb-error/g1-v"]
+[dependencies]
+samueldb-wal = { path = "../samueldb-wal", default-features = false, optional = true }
+samueldb-mvcc = { path = "../samueldb-mvcc", default-features = false, optional = true }
+samueldb-catalog = { path = "../samueldb-catalog", default-features = false, optional = true }
+samueldb-schema = { path = "../samueldb-schema", default-features = false, optional = true }
+samueldb-model = { path = "../samueldb-model", default-features = false, optional = true }
+samueldb-security = { path = "../samueldb-security", default-features = false, optional = true }
+samueldb-storage-api = { path = "../samueldb-storage-api", default-features = false, optional = true }
+samueldb-core = { path = "../samueldb-core", default-features = false, optional = true }
+samueldb-resource = { path = "../samueldb-resource", default-features = false, optional = true }
+samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }
+[lints]
+workspace = true

@@ -3,8 +3,8 @@ document_id: "SDB-DOC-D0B0C56F4D79CD89FF57"
 title: "Rust contract: fuzz/fuzz_targets/query_parse.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 237
 status: "draft"
 implementation_status: "not-started"
 component: "fuzz/fuzz_targets/query_parse.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "declared owner reference"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-D0B0C56F4D79CD89FF57-813FFB0E44","REQ-D0B0C56F4D79CD89FF57-6D2BA34116","REQ-D0B0C56F4D79CD89FF57-R153-01","REQ-D0B0C56F4D79CD89FF57-R153-02","REQ-D0B0C56F4D79CD89FF57-R193-01","REQ-D0B0C56F4D79CD89FF57-R195-01","REQ-D0B0C56F4D79CD89FF57-R196-01"]
-test_ids: ["TEST-D0B0C56F4D79CD89FF57-A2E94225D0","TEST-D0B0C56F4D79CD89FF57-DCB9B47944","TEST-D0B0C56F4D79CD89FF57-C887F60636","TEST-D0B0C56F4D79CD89FF57-R153-01","TEST-D0B0C56F4D79CD89FF57-R153-02","TEST-D0B0C56F4D79CD89FF57-R193-01","TEST-D0B0C56F4D79CD89FF57-R195-01","TEST-D0B0C56F4D79CD89FF57-R196-01"]
+requirement_ids: ["REQ-D0B0C56F4D79CD89FF57-813FFB0E44","REQ-D0B0C56F4D79CD89FF57-6D2BA34116","REQ-D0B0C56F4D79CD89FF57-R153-01","REQ-D0B0C56F4D79CD89FF57-R153-02","REQ-D0B0C56F4D79CD89FF57-R193-01","REQ-D0B0C56F4D79CD89FF57-R195-01","REQ-D0B0C56F4D79CD89FF57-R196-01","REQ-D0B0C56F4D79CD89FF57-R237-01"]
+test_ids: ["TEST-D0B0C56F4D79CD89FF57-A2E94225D0","TEST-D0B0C56F4D79CD89FF57-DCB9B47944","TEST-D0B0C56F4D79CD89FF57-C887F60636","TEST-D0B0C56F4D79CD89FF57-R153-01","TEST-D0B0C56F4D79CD89FF57-R153-02","TEST-D0B0C56F4D79CD89FF57-R193-01","TEST-D0B0C56F4D79CD89FF57-R195-01","TEST-D0B0C56F4D79CD89FF57-R196-01","TEST-D0B0C56F4D79CD89FF57-R237-01"]
 referenced_requirement_ids: ["F02","F17","P099"]
 prior_document_sha256: "8697e8bbd22c2812ba9d35bad1b0286cbd78551655eee69175b3227acb6ff07f"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "cbbafb6d2839359bc40e435720286027f2c3e688fe7ae7c07f0d91b92fb71b61"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-D0B0C56F4D79CD89FF57-813FFB0E44","REQ-D0B0C56F4D79CD89FF57-6D2BA34116"],"dependency":["TEST-D0B0C56F4D79CD89FF57-C887F60636"],"verification":["TEST-D0B0C56F4D79CD89FF57-C887F60636"]}}
-paired_requirement_tests: [{"requirement":"REQ-D0B0C56F4D79CD89FF57-R153-01","test":"TEST-D0B0C56F4D79CD89FF57-R153-01","status":"NotRun"},{"requirement":"REQ-D0B0C56F4D79CD89FF57-R153-02","test":"TEST-D0B0C56F4D79CD89FF57-R153-02","status":"NotRun"},{"requirement":"REQ-D0B0C56F4D79CD89FF57-R193-01","test":"TEST-D0B0C56F4D79CD89FF57-R193-01","status":"NotRun"},{"requirement":"REQ-D0B0C56F4D79CD89FF57-R195-01","test":"TEST-D0B0C56F4D79CD89FF57-R195-01","status":"NotRun"},{"requirement":"REQ-D0B0C56F4D79CD89FF57-R196-01","test":"TEST-D0B0C56F4D79CD89FF57-R196-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-D0B0C56F4D79CD89FF57-R153-01","test":"TEST-D0B0C56F4D79CD89FF57-R153-01","status":"NotRun"},{"requirement":"REQ-D0B0C56F4D79CD89FF57-R153-02","test":"TEST-D0B0C56F4D79CD89FF57-R153-02","status":"NotRun"},{"requirement":"REQ-D0B0C56F4D79CD89FF57-R193-01","test":"TEST-D0B0C56F4D79CD89FF57-R193-01","status":"NotRun"},{"requirement":"REQ-D0B0C56F4D79CD89FF57-R195-01","test":"TEST-D0B0C56F4D79CD89FF57-R195-01","status":"NotRun"},{"requirement":"REQ-D0B0C56F4D79CD89FF57-R196-01","test":"TEST-D0B0C56F4D79CD89FF57-R196-01","status":"NotRun"},{"requirement":"REQ-D0B0C56F4D79CD89FF57-R237-01","test":"TEST-D0B0C56F4D79CD89FF57-R237-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"Selected SDL parser grammar and fuzz profile per R127; SQL and execution separately qualified."}
 r195_review: {"disposition":"Proposed exact verification-only design closure; existing semantic scope approved, newly proposed target admission and documentary scope approval needed; NotRun","remaining_gate":"other SQL/SDL grammar branches and runtime execution stay excluded"}
 approved_design_scopes: ["FUZZ-QUERY_PARSE: D4 scoped; runtime NotRun"]
@@ -288,3 +288,15 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 236 — Local selected verification source
+
+Three native tests invoke public parse_sdl0 and neutral lowering only. exact_case_sensitive_references observes FROM items, projection id, exact three source spans [22,26),[35,39),[48,52), names Key/key/Key; an independent first-occurrence oracle yields [1,2,1], without pretending that the syntax owner binds typed Query slots. malformed_and_unobserved_tail verifies explicit suffix rejection and under-grant nondiagnostic refusal; deterministic_mutations_without_unjustified_grammar_oracle sweeps strict prefixes and seven single bit flips of each bounded ASCII position with weaker source identity and custody checks. All three tests and strict Clippy passed. Supplied typed argument binding remains separately qualified in real Query tests, not in this syntax-only package. No Query/provider dependency or typed execution.
+
+
+## Revision 237 — Exact CV1 verification graph
+
+**REQ-D0B0C56F4D79CD89FF57-R237-01.** Extend existing selected-test compile refusal to reject activation together with the newly approved fuzz-g1v-cv1 selector. Existing inert SDL0 oracle unchanged.
+
+**TEST-D0B0C56F4D79CD89FF57-R237-01 (NotRun in design; verifies REQ-D0B0C56F4D79CD89FF57-R237-01).** Selected native compiler graph, independent fixtures and budgets, negative feature composition, no runtime authority. Actual local evidence indexed separately.

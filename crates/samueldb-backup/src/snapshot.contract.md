@@ -249,3 +249,34 @@ Controlling design references: [170-p1r1-authority-backup-and-restore.md](../../
 **TEST-903842C51B14339ADA5E-R163-01 (NotRun; verifies REQ-903842C51B14339ADA5E-R163-01).** Synthetic scope has one reserve-only allocation and zero new rows; omitted allocation witness cannot pass completeness, regardless of equal row counts.
 
 This amendment is limited to a protected design review and conditional future strong-ID compatibility; it does not assign or activate a combined profile. Rev158 G1-V, D1C-ID1, archive-id1 and existing P1R1 and mode1/2 assignments and bytes remain unchanged. No runtime qualification or stable public format approval.
+
+
+## Revision 238 — Detached B1/H1 exact reference fixture
+
+Compare exact separately supplied expected B1 cut and complete ordered original member bytes with retained archive owner. Parse immutable current/meta/manifest/outcome and original member identities, compute exact F0/E0 empty catalog/rows/terminal state plus all original reserve-only WAL allocation evidence and H. BoundSnapshot is private-constructed detached structural binding, never provider pin or source authorization. For other state profiles explicitly report empty_state_checked=false; no claim typed logical state. Actual Doc80 reserve-only H2/F0/E0 positive, missing expected member refuses.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.
+
+
+## Revision 239 — Exact retained-source archive observation
+
+Rev239 exact reopened source observation compares independently supplied media/cut and current immutable native view before and after. Manifest-selected objects mapped to B1 kinds, complete canonical roster with original Store.meta and selected CURRENT bytes and exact header-only active WAL; absent bootstrap, omitted/foreign/corrupt bytes, later active suffix, wrong media/cut or recheck failure refuses. Charged finite roster; exact source borrow retained in ReopenedSnapshot; recheck compares full original archive again. Require fully recomputed F0/E0 empty/allocated-only state; typed nonempty state held. No positive native authority created by trait, source publication, independent writer or provider qualification.
+
+
+## Revision 240 — Exact typed B1 state observation
+
+Rev240 verify_reopened_typed_b1 binds the same exact retained source, archive, Checkpoint MaterializedCutProof, independently expected media/cut/H/physical coverage; checks source before/after, complete canonical B1 member bytes and exact checked mixed history with all original terminals known. TypedReopenedSnapshot stores private facts and original borrowed proof/source/archive; recheck repeats matching, including typed state digest. Nonempty typed result not available from structural-only facade or raw caller claims. Wrong expectation, stale actual same-path CURRENT mutation, inadequate work and unqualified owner history refuse. Local separately composed actual native fixture only, no live read/pin/receipt authority.
+
+## Rev242 — typed B1 retention for H1 continuation
+
+The original privately constructed `TypedReopenedSnapshot` retains its exact reopened source, materialized Checkpoint proof, B1 archive and independently expected media/cut/H/coverage. The crate-private `archive` reference allows the Backup H1 structural owner to bind the original independently verified B1 footer, raw manifest and header-only active bytes; no new public authority or raw grant. Consumers cannot create or substitute a typed snapshot merely by supplying a digest or a detached nonempty B1 metadata comparison. Recheck must reproduce the entire verified typed state facts against actual source before and after structural H1 observation. Changed source, stale CURRENT/manifest, different member, missing original physical bytes, insufficient work, cancellation or foreign ledger refuses. The API neither acquires a live source pin nor grants restore/write/read authorization. Existing B1 format and previous standalone empty/reserve-only paths unchanged.
+
+## Rev243 — exact original proof borrow for typed continuation
+Only within the existing `archive-typed-fixture` selector, the typed snapshot owner exposes its exact retained Checkpoint proof to the crate-private H1 continuation owner. No public raw proof replacement or detached seed. The original snapshot remains borrowed, so a continuation cannot substitute a separately reconstructed, byte-equal proof. Physical source recheck remains mandatory; this accessor is not a live pin, grant or independent authority.
+
+## Revision 248 — original proof borrow for archive-ID1 staged readback
+
+The existing crate-private original proof accessor is available to the ordinary archive-id1 fixture as well as the archive-typed-fixture continuation. It binds destination readback to the exact original independently verified typed snapshot. Backup obtains fresh sealed and active scans from staged report bytes and asks Checkpoint to repeat exact materialized comparison and full mixed replay. It does not reinterpret original cached typed facts as destination evidence, expose a public proof replacement or expand production authority. Other source recheck requirements remain.

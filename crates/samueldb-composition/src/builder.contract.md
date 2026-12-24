@@ -3,10 +3,10 @@ document_id: "SDB-DOC-DDF2E69DC4996998190B"
 title: "Contract: crates/samueldb-composition/src/builder.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 160
+revision: 6
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-composition/src/builder.rs"
 contract_level: 4
 design_path: "crates/samueldb-composition/src/builder.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/composition.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-DDF2E69DC4996998190B-R153-01","REQ-DDF2E69DC4996998190B-R153-02","REQ-DDF2E69DC4996998190B-R159-01","REQ-DDF2E69DC4996998190B-R160-01"]
-test_ids: ["TEST-DDF2E69DC4996998190B-F8230098A7","TEST-DDF2E69DC4996998190B-BDA2FF574D","TEST-DDF2E69DC4996998190B-R153-01","TEST-DDF2E69DC4996998190B-R153-02","TEST-DDF2E69DC4996998190B-R159-01","TEST-DDF2E69DC4996998190B-R160-01"]
+requirement_ids: ["REQ-DDF2E69DC4996998190B-R153-01","REQ-DDF2E69DC4996998190B-R153-02","REQ-DDF2E69DC4996998190B-R159-01","REQ-DDF2E69DC4996998190B-R160-01","REQ-DDF2E69DC4996998190B-R235-01"]
+test_ids: ["TEST-DDF2E69DC4996998190B-F8230098A7","TEST-DDF2E69DC4996998190B-BDA2FF574D","TEST-DDF2E69DC4996998190B-R153-01","TEST-DDF2E69DC4996998190B-R153-02","TEST-DDF2E69DC4996998190B-R159-01","TEST-DDF2E69DC4996998190B-R160-01","TEST-DDF2E69DC4996998190B-R235-01"]
 referenced_requirement_ids: ["P099"]
 prior_document_sha256: "11b1a5a001b82ba75c96b083feca857b8d586c3d12561cff9e392bccff9a93f9"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "8848f5f58f7f5949aca105706a5bdd899cea59469ee25f777aaeb8247b7c1af7"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-DDF2E69DC4996998190B-BDA2FF574D"],"verification":["TEST-DDF2E69DC4996998190B-BDA2FF574D"]}}
-paired_requirement_tests: [{"requirement":"REQ-DDF2E69DC4996998190B-R153-01","test":"TEST-DDF2E69DC4996998190B-R153-01","status":"NotRun"},{"requirement":"REQ-DDF2E69DC4996998190B-R153-02","test":"TEST-DDF2E69DC4996998190B-R153-02","status":"NotRun"},{"requirement":"REQ-DDF2E69DC4996998190B-R159-01","test":"TEST-DDF2E69DC4996998190B-R159-01","status":"NotRun"},{"requirement":"REQ-DDF2E69DC4996998190B-R160-01","test":"TEST-DDF2E69DC4996998190B-R160-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-DDF2E69DC4996998190B-R153-01","test":"TEST-DDF2E69DC4996998190B-R153-01","status":"NotRun"},{"requirement":"REQ-DDF2E69DC4996998190B-R153-02","test":"TEST-DDF2E69DC4996998190B-R153-02","status":"NotRun"},{"requirement":"REQ-DDF2E69DC4996998190B-R159-01","test":"TEST-DDF2E69DC4996998190B-R159-01","status":"NotRun"},{"requirement":"REQ-DDF2E69DC4996998190B-R160-01","test":"TEST-DDF2E69DC4996998190B-R160-01","status":"NotRun"},{"requirement":"REQ-DDF2E69DC4996998190B-R235-01","test":"TEST-DDF2E69DC4996998190B-R235-01","status":"NotRun"}]
 ---
 
 # Contract: crates/samueldb-composition/src/builder.rs
@@ -238,3 +238,11 @@ Controlling design references: [provider_set.contract.md](ports/provider_set.con
 **TEST-DDF2E69DC4996998190B-R160-01 (NotRun; verifies REQ-DDF2E69DC4996998190B-R160-01).** Proposed NotRun: a current mode-3 plan receives inert factory metadata describing mode 2; refuse publication and preserve original mode.
 
 This amendment is limited to the proposed synthetic mode3 D1C-ID1 design. Rev158 G1-V and all existing mode1/2 assignments and bytes remain unchanged. It neither activates a profile nor asserts runtime conformance or stable public format approval.
+
+## Revision 235 — Single consumed exact composition preflight
+
+**REQ-DDF2E69DC4996998190B-R235-01.** PreparedAssembly retains exact Core context, ProfileRequest and provider correspondence. Consume once against fresh same Registry root or BootstrapAuthority view; compare request/config generation, exact current offer and media scope before yielding Core validated context. No actual factory, recovery, adoption or ordinary serving.
+
+**TEST-DDF2E69DC4996998190B-R235-01 (NotRun; verifies REQ-DDF2E69DC4996998190B-R235-01).** Changed config revision, same-label foreign root, retired bootstrap generation and wrong media refusal; valid consumed context has exact descriptor; no registry lease acquired.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

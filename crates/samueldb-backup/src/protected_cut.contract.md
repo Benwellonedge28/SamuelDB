@@ -3,8 +3,8 @@ document_id: "SDB-DOC-17CAF46997079C652612"
 title: "Contract: crates/samueldb-backup/src/protected_cut.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 7
-package_revision: 197
+revision: 8
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-backup/src/protected_cut.rs"
@@ -290,3 +290,10 @@ Controlling design references: [backup.md](../../../docs/implementation/crates/b
 **Remaining gate:** Owner approval exact verification-only attachment to approved BKP-CUT-V1. Actual protected restore, physical replica repair, media extraction, cryptographic digest/tag/key custody and real reader adoption remain unqualified. Rust NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 — Exact selected inert fixture implementation
+
+**REQ-17CAF46997079C652612-R235-FIXTURE-01.** Exact independent admitted cold isolated read-only destination evidence, complete wrapper/member tuple and resolved original outcome, no keys, crypto or recoverability. Prior broader runtime and protected cryptographic activation remain held.
+
+**TEST-17CAF46997079C652612-R235-FIXTURE-01 (NotRun in design; verifies REQ-17CAF46997079C652612-R235-FIXTURE-01).** Execute selected approved fixture positive and exact mismatch/coverage/scope controls, check charged cleanup and no partial result. Actual selected graph and runtime evidence recorded separately.

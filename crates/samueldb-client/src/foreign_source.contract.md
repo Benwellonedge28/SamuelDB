@@ -3,8 +3,8 @@ document_id: "SDB-DOC-F00A273CB2AC4CB48502"
 title: "Rust contract: crates/samueldb-client/src/foreign_source.rs"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 196
+revision: 7
+package_revision: 235
 status: "draft"
 implementation_status: "not-started"
 component: "crates/samueldb-client/src/foreign_source.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/client.md"
 parent_basis: "owner crate"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-F00A273CB2AC4CB48502-813FFB0E44","REQ-F00A273CB2AC4CB48502-6D2BA34116","REQ-F00A273CB2AC4CB48502-R154-01","REQ-F00A273CB2AC4CB48502-R154-02","REQ-F00A273CB2AC4CB48502-R193-01","REQ-F00A273CB2AC4CB48502-R195-01","REQ-F00A273CB2AC4CB48502-R196-01","REQ-F00A273CB2AC4CB48502-R196-02"]
-test_ids: ["TEST-F00A273CB2AC4CB48502-A2E94225D0","TEST-F00A273CB2AC4CB48502-937C5C40E8","TEST-F00A273CB2AC4CB48502-5A1D7819C5","TEST-F00A273CB2AC4CB48502-R154-01","TEST-F00A273CB2AC4CB48502-R154-02","TEST-F00A273CB2AC4CB48502-R193-01","TEST-F00A273CB2AC4CB48502-R195-01","TEST-F00A273CB2AC4CB48502-R196-01","TEST-F00A273CB2AC4CB48502-R196-02"]
+requirement_ids: ["REQ-F00A273CB2AC4CB48502-813FFB0E44","REQ-F00A273CB2AC4CB48502-6D2BA34116","REQ-F00A273CB2AC4CB48502-R154-01","REQ-F00A273CB2AC4CB48502-R154-02","REQ-F00A273CB2AC4CB48502-R193-01","REQ-F00A273CB2AC4CB48502-R195-01","REQ-F00A273CB2AC4CB48502-R196-01","REQ-F00A273CB2AC4CB48502-R196-02","REQ-F00A273CB2AC4CB48502-R235-01"]
+test_ids: ["TEST-F00A273CB2AC4CB48502-A2E94225D0","TEST-F00A273CB2AC4CB48502-937C5C40E8","TEST-F00A273CB2AC4CB48502-5A1D7819C5","TEST-F00A273CB2AC4CB48502-R154-01","TEST-F00A273CB2AC4CB48502-R154-02","TEST-F00A273CB2AC4CB48502-R193-01","TEST-F00A273CB2AC4CB48502-R195-01","TEST-F00A273CB2AC4CB48502-R196-01","TEST-F00A273CB2AC4CB48502-R196-02","TEST-F00A273CB2AC4CB48502-R235-01"]
 referenced_requirement_ids: ["F62"]
 prior_document_sha256: "a8a458020cd5c409d9760c385c88874524bf2a1ca5ae52e0abd3b7a1fb99e98b"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "fcf9846758f93c6a3779e40f24162223f962fdb45db8a5f69b7fea035d5d3ef1"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"requirements":["REQ-F00A273CB2AC4CB48502-813FFB0E44","REQ-F00A273CB2AC4CB48502-6D2BA34116"],"dependency":["TEST-F00A273CB2AC4CB48502-5A1D7819C5"],"verification":["TEST-F00A273CB2AC4CB48502-5A1D7819C5"]}}
-paired_requirement_tests: [{"requirement":"REQ-F00A273CB2AC4CB48502-R154-01","test":"TEST-F00A273CB2AC4CB48502-R154-01","status":"NotRun"},{"requirement":"REQ-F00A273CB2AC4CB48502-R154-02","test":"TEST-F00A273CB2AC4CB48502-R154-02","status":"NotRun"},{"requirement":"REQ-F00A273CB2AC4CB48502-R193-01","test":"TEST-F00A273CB2AC4CB48502-R193-01","status":"NotRun"},{"requirement":"REQ-F00A273CB2AC4CB48502-R195-01","test":"TEST-F00A273CB2AC4CB48502-R195-01","status":"NotRun"},{"requirement":"REQ-F00A273CB2AC4CB48502-R196-01","test":"TEST-F00A273CB2AC4CB48502-R196-01","status":"NotRun"},{"requirement":"REQ-F00A273CB2AC4CB48502-R196-02","test":"TEST-F00A273CB2AC4CB48502-R196-02","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-F00A273CB2AC4CB48502-R154-01","test":"TEST-F00A273CB2AC4CB48502-R154-01","status":"NotRun"},{"requirement":"REQ-F00A273CB2AC4CB48502-R154-02","test":"TEST-F00A273CB2AC4CB48502-R154-02","status":"NotRun"},{"requirement":"REQ-F00A273CB2AC4CB48502-R193-01","test":"TEST-F00A273CB2AC4CB48502-R193-01","status":"NotRun"},{"requirement":"REQ-F00A273CB2AC4CB48502-R195-01","test":"TEST-F00A273CB2AC4CB48502-R195-01","status":"NotRun"},{"requirement":"REQ-F00A273CB2AC4CB48502-R196-01","test":"TEST-F00A273CB2AC4CB48502-R196-01","status":"NotRun"},{"requirement":"REQ-F00A273CB2AC4CB48502-R196-02","test":"TEST-F00A273CB2AC4CB48502-R196-02","status":"NotRun"},{"requirement":"REQ-F00A273CB2AC4CB48502-R235-01","test":"TEST-F00A273CB2AC4CB48502-R235-01","status":"NotRun"}]
 r193_review: {"disposition":"Refined; outside approved D4 scopes; NotRun","remaining_gate":"Qualified provider read-only cut/continuation interface and federated exact semantics remain open."}
 r195_review: {"disposition":"Candidate scoped D4 design pending owner approval; NotRun; no broader readiness credit","remaining_gate":"Owner approval of this exact inert reference design scope only; all broader live owner authority, runtime interfaces, provider/signature/transport/consensus/durable proof and actual operation remain excluded. Actual selected unit graph, Safe Rust build and fixtures NotRun."}
 r196_review: {"disposition":"New verification-only source attachment proposal; separate approval pending","remaining_gate":"Explicit test source attachment approval; actual graph and test evidence NotRun."}
@@ -313,3 +313,15 @@ Controlling design references: [client.md](../../../docs/implementation/crates/c
 **Remaining gate:** Explicit test source attachment approval; actual graph and test evidence NotRun..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 235 local fixture source and selected workspace candidate
+
+REQ-F00A273CB2AC4CB48502-R235-01: Exact immutable source incarnation/cut/projection and checked page ordinal, complete matching terminal only, gap/incomplete close candidate.
+
+TEST-F00A273CB2AC4CB48502-R235-01: CE0-05 changed cut, exact final continuation, no later callback and exhausted grant. Separate exact actual local build/graph/test register; no hosted CI, live network, public authority or deployment evidence.
+
+
+## Revision 237 — Selected local implementation evidence
+
+Attach the two exact registered private source-continuity verification children federation.rs and outbox_interchange_and_federation.rs in client-exchange0-reference only. Actual local selected tests and strict Clippy pass; no external provider, payload, outbox, durable effect or authority.

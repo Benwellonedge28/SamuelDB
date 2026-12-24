@@ -3,10 +3,10 @@ document_id: "SDB-DOC-131A74F939C4741E1C9A"
 title: "Build contract: crates/samueldb-config/Cargo.toml"
 document_type: "implementation-contract"
 schema_version: "1.0.0"
-revision: 5
-package_revision: 195
+revision: 6
+package_revision: 235
 status: "draft"
-implementation_status: "not-started"
+implementation_status: "local-scoped-candidate"
 component: "crates/samueldb-config/Cargo.toml"
 contract_level: 4
 design_path: "crates/samueldb-config/Cargo.toml.contract.md"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/config.md"
 parent_basis: "owner crate"
 dependencies: ["core","resource","registry","error"]
 dependency_status: "candidate ceiling; exact activated edges, kinds and features require review"
-requirement_ids: ["REQ-131A74F939C4741E1C9A-074848E0F6","REQ-131A74F939C4741E1C9A-2649C12C29","REQ-131A74F939C4741E1C9A-39988937F7","REQ-131A74F939C4741E1C9A-BBFC16FDE3","REQ-131A74F939C4741E1C9A-8BDBFFB283","REQ-131A74F939C4741E1C9A-5831A23246","REQ-131A74F939C4741E1C9A-FA19F47C71","REQ-131A74F939C4741E1C9A-R153-01","REQ-131A74F939C4741E1C9A-R153-02","REQ-131A74F939C4741E1C9A-R194-01","REQ-131A74F939C4741E1C9A-R195-01"]
-test_ids: ["TEST-131A74F939C4741E1C9A-9A8163E88B","TEST-131A74F939C4741E1C9A-R153-01","TEST-131A74F939C4741E1C9A-R153-02","TEST-131A74F939C4741E1C9A-R194-01","TEST-131A74F939C4741E1C9A-R195-01"]
+requirement_ids: ["REQ-131A74F939C4741E1C9A-074848E0F6","REQ-131A74F939C4741E1C9A-2649C12C29","REQ-131A74F939C4741E1C9A-39988937F7","REQ-131A74F939C4741E1C9A-BBFC16FDE3","REQ-131A74F939C4741E1C9A-8BDBFFB283","REQ-131A74F939C4741E1C9A-5831A23246","REQ-131A74F939C4741E1C9A-FA19F47C71","REQ-131A74F939C4741E1C9A-R153-01","REQ-131A74F939C4741E1C9A-R153-02","REQ-131A74F939C4741E1C9A-R194-01","REQ-131A74F939C4741E1C9A-R195-01","REQ-131A74F939C4741E1C9A-R235-01"]
+test_ids: ["TEST-131A74F939C4741E1C9A-9A8163E88B","TEST-131A74F939C4741E1C9A-R153-01","TEST-131A74F939C4741E1C9A-R153-02","TEST-131A74F939C4741E1C9A-R194-01","TEST-131A74F939C4741E1C9A-R195-01","TEST-131A74F939C4741E1C9A-R235-01"]
 referenced_requirement_ids: []
 prior_document_sha256: "67be2197cb33fd44bf3db866a378c9f2cda5dacea132f3d99711d74200c09167"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "e0134cabf5a7be48b13177255881bc5a7f8515a0d69c49eaa8d07fc55a48e3fc"
 coverage_review: {"role":"implementation-contract","source":"Rev151 exact body","disposition":"local-evidence-indexed-owner-review-pending","evidence_locator_gaps":[],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"interface":["REQ-131A74F939C4741E1C9A-074848E0F6","REQ-131A74F939C4741E1C9A-2649C12C29"],"requirements":["REQ-131A74F939C4741E1C9A-39988937F7","REQ-131A74F939C4741E1C9A-BBFC16FDE3"],"dependency":["REQ-131A74F939C4741E1C9A-074848E0F6","REQ-131A74F939C4741E1C9A-2649C12C29"],"failure":["REQ-131A74F939C4741E1C9A-5831A23246","REQ-131A74F939C4741E1C9A-FA19F47C71"],"verification":["TEST-131A74F939C4741E1C9A-9A8163E88B"]}}
-paired_requirement_tests: [{"requirement":"REQ-131A74F939C4741E1C9A-R153-01","test":"TEST-131A74F939C4741E1C9A-R153-01","status":"NotRun"},{"requirement":"REQ-131A74F939C4741E1C9A-R153-02","test":"TEST-131A74F939C4741E1C9A-R153-02","status":"NotRun"},{"requirement":"REQ-131A74F939C4741E1C9A-R194-01","test":"TEST-131A74F939C4741E1C9A-R194-01","status":"NotRun"},{"requirement":"REQ-131A74F939C4741E1C9A-R195-01","test":"TEST-131A74F939C4741E1C9A-R195-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-131A74F939C4741E1C9A-R153-01","test":"TEST-131A74F939C4741E1C9A-R153-01","status":"NotRun"},{"requirement":"REQ-131A74F939C4741E1C9A-R153-02","test":"TEST-131A74F939C4741E1C9A-R153-02","status":"NotRun"},{"requirement":"REQ-131A74F939C4741E1C9A-R194-01","test":"TEST-131A74F939C4741E1C9A-R194-01","status":"NotRun"},{"requirement":"REQ-131A74F939C4741E1C9A-R195-01","test":"TEST-131A74F939C4741E1C9A-R195-01","status":"NotRun"},{"requirement":"REQ-131A74F939C4741E1C9A-R235-01","test":"TEST-131A74F939C4741E1C9A-R235-01","status":"NotRun"}]
 r194_review: {"disposition":"CFG0-BUDGET-INSPECT D4 design candidate, owner approval pending; NotRun","remaining_gate":"Owner approval of CFG0-BUDGET-INSPECT design-only scope; actual source/build/runtime evidence NotRun."}
 r195_review: {"disposition":"CFG1-FIXTURE-TRANSITION scoped D4 design candidate; approval pending; NotRun","remaining_gate":"Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun."}
 ---
@@ -221,3 +221,11 @@ Controlling design references: [config.md](../../docs/implementation/crates/conf
 **Remaining gate:** Approve this exact design-only candidate; actual source, graph, runtime and tests remain NotRun..
 
 No runtime, build, actual source, manifest or deployment authorization follows from this design-only amendment. Preserve earlier approved scope and precedence.
+
+## Revision 235 — Actual default-off config crate manifest
+
+**REQ-131A74F939C4741E1C9A-R235-01.** Integrate the exact prior selected source and approved feature/edge graph into the repository manifest, default features empty, no implicit all-features union or new activation. Select cfg0-budget-inspect and cfg1-fixture-transition (the latter requires the former); preserve root governance, exact edition/toolchain, no extra dev/build dependency or automatic target.
+
+**TEST-131A74F939C4741E1C9A-R235-01 (NotRun; verifies REQ-131A74F939C4741E1C9A-R235-01).** Build/test selected actual crate from workspace with locked offline graph and strict Clippy; default-off remains inactive, no production release.
+
+Historical design body is preserved. Actual scoped local compilation/tests and repository integration evidence are separate from live readiness and production qualification.

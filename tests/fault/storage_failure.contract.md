@@ -296,3 +296,17 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+
+## Revision 238 — exact local verification implementation
+
+Actual private Platform Fence native write receipt and original complete append, pre-submit zero-grant refusal unchanged, readable original reserve with exhausted barrier refuses and fences writer; proof is missing, not a known abort. Repeat independent full reserve and terminal Abort actual file barrier, lose in-memory observation, independent readback and exact WAL replay candidate H2/F0/E0 equals same original operation K and candidate terminal, not a public durable receipt. Wrong digest cannot become retry permission. Public guarded Resolve/reopen requires unimplemented owner qualification and remains held. No OS power-loss, device failure, or production media claim.
+
+**REQ-R238-STORAGE_FAILURE-01.** Preserve exact original fixture owner, checked byte and resource observations, and separate physical barrier evidence, replay candidate and live authority.
+
+**TEST-R238-STORAGE_FAILURE-01 (NotRun pending independent release qualification).** Run each named actual selected native test using fresh disposable closed fixture scope; compare independent literal bytes, candidate cut and refusal. Local execution evidence is separate from released qualification status.
+
+
+### Owner decision — 23 December 2026
+
+The owner explicitly approved the isolated durable verification scope after review of the proposed first-party fixture/host graph correction. Any preceding pending-approval statement regarding this exact local reference/verification selection is superseded. This approval covers the implemented narrow fixture-only behavior and measured selected evidence, not the wider unqualified contract: no public writable recovery or restore, production provider or authority, live backup publication, public durable receipt, encryption, plaintext fallback, deployment, or hosted CI admission. Earlier ordinary profiles, identities, excluded cases and unqualified runtime obligations remain in force.

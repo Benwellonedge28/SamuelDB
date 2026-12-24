@@ -3,8 +3,8 @@ document_id: "SDB-DOC-72DD20EB5411321A52B8"
 title: "Contract: tests/integration/physical_adaptation.rs"
 document_type: "verification-contract"
 schema_version: "1.0.0"
-revision: 6
-package_revision: 197
+revision: 7
+package_revision: 233
 status: "draft"
 implementation_status: "not-started"
 component: "tests/integration/physical_adaptation.rs"
@@ -15,8 +15,8 @@ parent_contract: "docs/implementation/crates/testkit.md"
 parent_basis: "verification owner"
 dependencies: []
 dependency_status: "no independently approved direct dependency list asserted"
-requirement_ids: ["REQ-72DD20EB5411321A52B8-R154-01","REQ-72DD20EB5411321A52B8-R154-02","REQ-72DD20EB5411321A52B8-R193-01","REQ-72DD20EB5411321A52B8-R196-01","REQ-72DD20EB5411321A52B8-R197-01"]
-test_ids: ["TEST-72DD20EB5411321A52B8-440AC05233","TEST-72DD20EB5411321A52B8-9A4EC0A2BE","TEST-72DD20EB5411321A52B8-E92D4DB7BD","TEST-72DD20EB5411321A52B8-R154-01","TEST-72DD20EB5411321A52B8-R154-02","TEST-72DD20EB5411321A52B8-R193-01","TEST-72DD20EB5411321A52B8-R196-01","TEST-72DD20EB5411321A52B8-R197-01"]
+requirement_ids: ["REQ-72DD20EB5411321A52B8-R154-01","REQ-72DD20EB5411321A52B8-R154-02","REQ-72DD20EB5411321A52B8-R193-01","REQ-72DD20EB5411321A52B8-R196-01","REQ-72DD20EB5411321A52B8-R197-01","REQ-72DD20EB5411321A52B8-R233-01"]
+test_ids: ["TEST-72DD20EB5411321A52B8-440AC05233","TEST-72DD20EB5411321A52B8-9A4EC0A2BE","TEST-72DD20EB5411321A52B8-E92D4DB7BD","TEST-72DD20EB5411321A52B8-R154-01","TEST-72DD20EB5411321A52B8-R154-02","TEST-72DD20EB5411321A52B8-R193-01","TEST-72DD20EB5411321A52B8-R196-01","TEST-72DD20EB5411321A52B8-R197-01","TEST-72DD20EB5411321A52B8-R233-01"]
 referenced_requirement_ids: ["P072","P073","P074"]
 prior_document_sha256: "a73641f7c7155eaae742eaaf0ca019722cf4c8246892b31042ad0a8d03c1a7bc"
 source_revision: "Rev145"
@@ -25,7 +25,7 @@ maturity: "unassessed"
 runtime_evidence: "NotRun"
 prior_msds_document_sha256: "10b77f335a8b80aaa555546607ae505f64ebc0807c1fbb28244a3829df84e8ab"
 coverage_review: {"role":"verification-contract","source":"Rev151 exact body","disposition":"specific-evidence-gaps-owner-review-pending","evidence_locator_gaps":["requirements"],"unresolved_local_document_links":[],"semantic_certification":"pending","existing_id_locations":{"dependency":["TEST-72DD20EB5411321A52B8-E92D4DB7BD"],"verification":["TEST-72DD20EB5411321A52B8-E92D4DB7BD"]}}
-paired_requirement_tests: [{"requirement":"REQ-72DD20EB5411321A52B8-R154-01","test":"TEST-72DD20EB5411321A52B8-R154-01","status":"NotRun"},{"requirement":"REQ-72DD20EB5411321A52B8-R154-02","test":"TEST-72DD20EB5411321A52B8-R154-02","status":"NotRun"},{"requirement":"REQ-72DD20EB5411321A52B8-R193-01","test":"TEST-72DD20EB5411321A52B8-R193-01","status":"NotRun"},{"requirement":"REQ-72DD20EB5411321A52B8-R196-01","test":"TEST-72DD20EB5411321A52B8-R196-01","status":"NotRun"},{"requirement":"REQ-72DD20EB5411321A52B8-R197-01","test":"TEST-72DD20EB5411321A52B8-R197-01","status":"NotRun"}]
+paired_requirement_tests: [{"requirement":"REQ-72DD20EB5411321A52B8-R154-01","test":"TEST-72DD20EB5411321A52B8-R154-01","status":"NotRun"},{"requirement":"REQ-72DD20EB5411321A52B8-R154-02","test":"TEST-72DD20EB5411321A52B8-R154-02","status":"NotRun"},{"requirement":"REQ-72DD20EB5411321A52B8-R193-01","test":"TEST-72DD20EB5411321A52B8-R193-01","status":"NotRun"},{"requirement":"REQ-72DD20EB5411321A52B8-R196-01","test":"TEST-72DD20EB5411321A52B8-R196-01","status":"NotRun"},{"requirement":"REQ-72DD20EB5411321A52B8-R197-01","test":"TEST-72DD20EB5411321A52B8-R197-01","status":"NotRun"},{"requirement":"REQ-72DD20EB5411321A52B8-R233-01","test":"TEST-72DD20EB5411321A52B8-R233-01","status":"NotRun"}]
 r193_review: {"disposition":"Specific fixture and independent acceptance design added; scope/provider qualification remains held; NotRun","remaining_gate":"P072–P074 storage migration, qualified lossless compression and scoped cache."}
 r196_review: {"disposition":"Scoped positive verification design candidate over already approved semantic fixture cell; explicit new test inclusion/target design approval pending; NotRun","remaining_gate":"actual codec, lossless migration, cache owner activation held."}
 approved_design_scopes: ["VERIFY-PHYSICAL_ADAPTATION: D4 scoped; runtime NotRun"]
@@ -255,3 +255,9 @@ Controlling design references: [testkit.md](../../docs/implementation/crates/tes
 **Remaining gate:** Actual source, selected build units, P-SAFE and runtime verification remain NotRun; wider scopes independently held..
 
 Design only: no source, build, deployment or runtime authority. Preserve previous approved scopes and precedence.
+
+## R233 exact private ADVISORY-LOCAL1 implementation candidate
+
+**REQ-72DD20EB5411321A52B8-R233-01.** Private lib child invokes actual cache and compression advisory owner transforms. All applicable operations remain original-scope synthetic evidence only, with admitted resource work/backing and cancellation/refusal, no live provider authority or physical outcome. Earlier design text and profile exclusions are preserved.
+
+**TEST-72DD20EB5411321A52B8-R233-01 (NotRun in this documentary register; separate local execution evidence).** AL08 independent recency count and cross-tenant/pinned veto; AL09 exact measured totals, missing/invalid evidence. Verify selected actual source and default-off graph separately, no production qualification.
