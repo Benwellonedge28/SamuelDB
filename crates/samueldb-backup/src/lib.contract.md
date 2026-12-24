@@ -278,3 +278,7 @@ The owner explicitly approved the isolated durable verification scope after revi
 ## Revision 240 — Exact typed B1 state observation
 
 Rev240 additive separate typed B1 observation path selected only within existing archive-id1. Same existing Checkpoint/StorageApi normal graph; typed preparation requires exact private MaterializedCutProof and retained ReopenedMaterialization, independently supplied complete expected media/cut/H/physical coverage and state digest. No new production writer, publication, restore, receipt, current authorization or provider authority.
+
+## Rev262 — Selected whole retained roster comparison façade
+
+The existing restore façade exports `CopyRosterPlan`, `CopyRosterStatus`, `CopyRosterObservation` and selected whole-roster comparison only under default-off `private-staging-plan-disposition-fixture`. Complete and exact next are logical observed census dispositions only after complete independent actual current typed prefix comparison and full original source mapping/request validation. No prospective image input, writer, public receipt, current authorization, unknown terminal resolution or release capability. Static owner must authenticate actual retained plan/current provenance and independently scoped authority; ordinary/archive typed-only API unchanged.

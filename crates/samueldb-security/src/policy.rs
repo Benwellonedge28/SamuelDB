@@ -1971,6 +1971,173 @@ mod private_execution_policy_tests {
         g.release_checked().unwrap();
         assert_eq!(l.snapshot().unwrap().held(), Quantities::ZERO);
     }
+
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    #[test]
+    fn exact_independent_complete_and_remaining_rights_and_scope() {
+        let ledger = ResourceLedger::new(budget(200000));
+        let mut g = ledger.admit(Estimate::known(budget(200000))).unwrap();
+        let prior = PrivatePostterminalScope {
+            stage: scope(),
+            committed: samueldb_core::PrivateDispatchCommitCoordinates {
+                transaction: [21; 16],
+                position: 2,
+                wal_writer: [23; 16],
+                wal_object: 1,
+                wal_ordinal: 6,
+                effect_count: 1,
+            },
+            recovered_basis: b"exact independently reviewed committed bytes",
+            recovery_principal: [24; 16],
+            recovery_policy_revision: 4,
+        };
+        let complete = PrivatePlanReviewScope {
+            prior,
+            committed: 1,
+            total: 1,
+            next: None,
+            review_principal: [25; 16],
+            review_policy_revision: 5,
+        };
+        let next = PrivatePlannedReview {
+            operation: OriginalOperation::new(
+                prior.stage.handoff.successor.store_id(),
+                prior.stage.handoff.successor.scope(),
+                3,
+                "d1c.write",
+                b"later exact op",
+                [26; 32],
+            )
+            .unwrap(),
+            transaction: [27; 16],
+            request: b"canonical next request",
+            position: 3,
+            first_ordinal: 7,
+            terminal_ordinal: 9,
+        };
+        let remaining = PrivatePlanReviewScope {
+            total: 2,
+            next: Some(next),
+            ..complete
+        };
+        for (a, b) in [(false, false), (true, false), (false, true), (true, true)] {
+            for (s, allowed) in [(complete, a), (remaining, b)] {
+                let p = PrivatePlanReviewPolicy::new(
+                    s,
+                    crate::PrivatePlanReviewRights::new(a, b),
+                    &mut g,
+                )
+                .unwrap();
+                assert_eq!(p.check_scope(s, &mut g).is_ok(), allowed);
+                assert_eq!(p.bind_once().is_ok(), allowed);
+                assert!(p.bind_once().is_err());
+                p.revoke();
+                assert!(p.check_scope(s, &mut g).is_err());
+            }
+        }
+        let rights = crate::PrivatePlanReviewRights::new(true, true);
+        let p = PrivatePlanReviewPolicy::new(remaining, rights, &mut g).unwrap();
+        for changed in [
+            complete,
+            PrivatePlanReviewScope {
+                review_policy_revision: 9,
+                ..remaining
+            },
+            PrivatePlanReviewScope {
+                review_principal: [29; 16],
+                ..remaining
+            },
+            PrivatePlanReviewScope {
+                total: 3,
+                ..remaining
+            },
+            PrivatePlanReviewScope {
+                prior: PrivatePostterminalScope {
+                    recovered_basis: b"changed postimage",
+                    ..prior
+                },
+                ..remaining
+            },
+            PrivatePlanReviewScope {
+                next: Some(PrivatePlannedReview {
+                    request: b"changed future canonical request",
+                    ..next
+                }),
+                ..remaining
+            },
+            PrivatePlanReviewScope {
+                next: Some(PrivatePlannedReview {
+                    transaction: [28; 16],
+                    ..next
+                }),
+                ..remaining
+            },
+            PrivatePlanReviewScope {
+                next: Some(PrivatePlannedReview {
+                    terminal_ordinal: 10,
+                    ..next
+                }),
+                ..remaining
+            },
+        ] {
+            assert!(p.check_scope(changed, &mut g).is_err());
+        }
+        for bad in [
+            PrivatePlanReviewScope {
+                committed: 0,
+                ..complete
+            },
+            PrivatePlanReviewScope {
+                committed: 2,
+                ..complete
+            },
+            PrivatePlanReviewScope {
+                next: None,
+                ..remaining
+            },
+            PrivatePlanReviewScope {
+                next: Some(next),
+                ..complete
+            },
+            PrivatePlanReviewScope {
+                next: Some(PrivatePlannedReview {
+                    position: 4,
+                    ..next
+                }),
+                ..remaining
+            },
+            PrivatePlanReviewScope {
+                next: Some(PrivatePlannedReview {
+                    first_ordinal: 8,
+                    ..next
+                }),
+                ..remaining
+            },
+            PrivatePlanReviewScope {
+                next: Some(PrivatePlannedReview {
+                    operation: prior.stage.handoff.successor,
+                    ..next
+                }),
+                ..remaining
+            },
+            PrivatePlanReviewScope {
+                next: Some(PrivatePlannedReview {
+                    transaction: prior.committed.transaction,
+                    ..next
+                }),
+                ..remaining
+            },
+        ] {
+            assert!(PrivatePlanReviewPolicy::new(bad, rights, &mut g).is_err());
+        }
+        let small = ResourceLedger::new(budget(1));
+        let mut sg = small.admit(Estimate::known(budget(1))).unwrap();
+        assert!(p.check_scope(remaining, &mut sg).is_err());
+        sg.release_checked().unwrap();
+        assert_eq!(small.snapshot().unwrap().held(), Quantities::ZERO);
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
 }
 
 /// Independently reviewed postterminal target scope. Prior execution metadata
@@ -2100,5 +2267,145 @@ impl<'s> PrivatePostterminalPolicy<'s> {
             return Err(denied());
         }
         self.current(retiring)
+    }
+}
+
+/// Inert independently reviewed first remaining operation. The actual
+/// retained Transaction roster supplies an independently observed comparison;
+/// Security does not generate canonical requests, attest completeness, or
+/// authorize this prospective operation's execution.
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub struct PrivatePlannedReview<'s> {
+    pub operation: samueldb_core::context::OriginalOperation<'s>,
+    pub transaction: [u8; 16],
+    pub request: &'s [u8],
+    pub position: u64,
+    pub first_ordinal: u64,
+    pub terminal_ordinal: u64,
+}
+/// Exact independently reviewed whole-plan classification scope. Retired
+/// prior status and prior policies are inert provenance, never current rights.
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub struct PrivatePlanReviewScope<'s> {
+    pub prior: PrivatePostterminalScope<'s>,
+    pub committed: u64,
+    pub total: u64,
+    pub next: Option<PrivatePlannedReview<'s>>,
+    pub review_principal: [u8; 16],
+    pub review_policy_revision: u64,
+}
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+impl PrivatePlanReviewScope<'_> {
+    fn validate(&self, grant: &mut samueldb_resource::RequestGrant<'_>) -> Result<()> {
+        self.prior.validate(grant)?;
+        grant.consume_work(1)?;
+        if self.committed == 0
+            || self.committed > self.total
+            || self.next.is_some() != (self.committed < self.total)
+            || self.review_principal == [0; 16]
+        {
+            return Err(denied());
+        }
+        if let Some(next) = self.next {
+            let op = next.operation;
+            let prev = self.prior.stage.handoff.successor;
+            let create = self.prior.stage.handoff.original;
+            let c = self.prior.committed;
+            let n = crate::units(op.key().len())?
+                .checked_add(crate::units(op.kind().len())?)
+                .and_then(|v| v.checked_add(u64::try_from(next.request.len()).ok()?))
+                .ok_or_else(denied)?;
+            grant.check_input_bytes(n)?;
+            grant.consume_work(n)?;
+            let same_key = |a: samueldb_core::context::OriginalOperation<'_>| {
+                a.window() == op.window() && a.kind() == op.kind() && a.key() == op.key()
+            };
+            if op.store_id() != prev.store_id()
+                || op.scope() != prev.scope()
+                || same_key(prev)
+                || same_key(create)
+                || op.digest() == [0; 32]
+                || next.transaction == [0; 16]
+                || next.transaction == c.transaction
+                || next.request.is_empty()
+                || c.position.checked_add(1) != Some(next.position)
+                || c.wal_ordinal.checked_add(1) != Some(next.first_ordinal)
+                || next
+                    .first_ordinal
+                    .checked_add(2)
+                    .is_none_or(|v| next.terminal_ordinal < v)
+            {
+                return Err(denied());
+            }
+        }
+        Ok(())
+    }
+}
+/// Current independent whole-plan classification policy. Exact scope and
+/// right are inert until bound to the actual genuine post-retirement permit.
+/// Revocation/refusal never overwrites already known earlier commit.
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+pub struct PrivatePlanReviewPolicy<'s> {
+    scope: PrivatePlanReviewScope<'s>,
+    rights: crate::PrivatePlanReviewRights,
+    revoked: std::sync::atomic::AtomicBool,
+    bound: std::sync::atomic::AtomicBool,
+}
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+impl<'s> PrivatePlanReviewPolicy<'s> {
+    pub fn new(
+        scope: PrivatePlanReviewScope<'s>,
+        rights: crate::PrivatePlanReviewRights,
+        grant: &mut samueldb_resource::RequestGrant<'_>,
+    ) -> Result<Self> {
+        scope.validate(grant)?;
+        Ok(Self {
+            scope,
+            rights,
+            revoked: std::sync::atomic::AtomicBool::new(false),
+            bound: std::sync::atomic::AtomicBool::new(false),
+        })
+    }
+    pub fn revoke(&self) {
+        self.revoked
+            .store(true, std::sync::atomic::Ordering::Release)
+    }
+    pub(crate) fn current(&self) -> Result<()> {
+        if self.revoked.load(std::sync::atomic::Ordering::Acquire)
+            || !self.rights.permits(self.scope.next.is_some())
+        {
+            Err(denied())
+        } else {
+            Ok(())
+        }
+    }
+    pub(crate) fn bind_once(&self) -> Result<()> {
+        self.current()?;
+        self.bound
+            .compare_exchange(
+                false,
+                true,
+                std::sync::atomic::Ordering::AcqRel,
+                std::sync::atomic::Ordering::Acquire,
+            )
+            .map_err(|_| denied())?;
+        self.current()
+    }
+    pub(crate) fn check_scope(
+        &self,
+        observed: PrivatePlanReviewScope<'_>,
+        grant: &mut samueldb_resource::RequestGrant<'_>,
+    ) -> Result<()> {
+        self.current()?;
+        // Bound actual byte-comparison work for both complete expectations
+        // and independent owner observations; no arbitrary roster cap.
+        self.scope.validate(grant)?;
+        observed.validate(grant)?;
+        if self.scope != observed {
+            return Err(denied());
+        }
+        self.current()
     }
 }

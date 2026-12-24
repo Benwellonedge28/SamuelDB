@@ -1854,6 +1854,57 @@ impl<'c, 'r, 'p, 'a> FixturePrivatePostAppendWitness<'c, 'r, 'p, 'a> {
         }
         result
     }
+    /// Consume an actual independently acquired exclusive observation and the
+    /// original retired witness, retaining both across independent typed replay.
+    /// Refusal returns both owners with the actual lock still held.
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    #[allow(clippy::result_large_err)] // exact two original owners on refusal; no uncharged heap
+    pub fn into_fresh_exclusive(
+        self,
+        inspection: FixtureReadInspection<'c, 'r, 'p>,
+        g: &mut RequestGrant<'a>,
+    ) -> core::result::Result<
+        FixturePrivateSuccessorObservation<'c, 'r, 'p, 'a>,
+        (Self, FixtureReadInspection<'c, 'r, 'p>, G1vError),
+    > {
+        if let Err(e) = self.recheck_fresh_exclusive_original(&inspection, g) {
+            return Err((self, inspection, e));
+        }
+        let Some(entry) = self.entries.as_slice().get(self.wal_index) else {
+            self.failed.store(true, Ordering::Release);
+            return Err((self, inspection, denied()));
+        };
+        let actual = match inspection.read_captured(&entry.target, g) {
+            Ok(Some(member)) => member,
+            Ok(None) => {
+                self.failed.store(true, Ordering::Release);
+                return Err((self, inspection, denied()));
+            }
+            Err(e) => {
+                self.failed.store(true, Ordering::Release);
+                return Err((self, inspection, e));
+            }
+        };
+        let result = (|| {
+            g.consume_work(self.extent)?;
+            if actual.bytes() != self.bytes() {
+                return Err(denied());
+            }
+            inspection.recheck(&actual, g)?;
+            self.recheck_fresh_exclusive_original(&inspection, g)
+        })();
+        if let Err(e) = result {
+            self.failed.store(true, Ordering::Release);
+            let cleanup = actual.release_checked();
+            return Err((self, inspection, cleanup.err().unwrap_or(e)));
+        }
+        Ok(FixturePrivateSuccessorObservation {
+            witness: self,
+            inspection,
+            actual,
+        })
+    }
+
     pub fn release_checked(self, g: &RequestGrant<'a>) -> Result<()> {
         let Self {
             mut entries,
@@ -1878,6 +1929,78 @@ impl<'c, 'r, 'p, 'a> FixturePrivatePostAppendWitness<'c, 'r, 'p, 'a> {
             return Err(denied());
         }
         settle_post_append_entries(entries).and(postimage.into_charged().release_checked())
+    }
+}
+
+/// Exact original physical continuation across checked old-owner retirement,
+/// independent fresh actual read-back and continuously retained exclusive
+/// read-only custody. No semantic claim or writable conversion.
+///
+/// ```compile_fail
+/// use samueldb_platform::{FixturePrivateSuccessorObservation, FixturePrivateWritableCustody};
+/// fn no_writer<'c,'r,'p,'a>(s: FixturePrivateSuccessorObservation<'c,'r,'p,'a>) -> FixturePrivateWritableCustody<'c,'r,'p,'a> { s }
+/// ```
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+pub struct FixturePrivateSuccessorObservation<'c, 'r, 'p, 'a> {
+    witness: FixturePrivatePostAppendWitness<'c, 'r, 'p, 'a>,
+    actual: FixtureReadMember<'c, 'r, 'p, 'a>,
+    inspection: FixtureReadInspection<'c, 'r, 'p>,
+}
+
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+impl<'c, 'r, 'p, 'a> FixturePrivateSuccessorObservation<'c, 'r, 'p, 'a> {
+    /// The independently freshly read actual WAL bytes, not the old witness.
+    pub fn bytes(&self) -> &[u8] {
+        self.actual.bytes()
+    }
+    pub fn extent(&self) -> u64 {
+        self.witness.extent()
+    }
+    pub fn selection(&self) -> FixturePrivateAppendSelection {
+        self.witness.selection()
+    }
+    pub fn prior_wal(&self) -> WalWitness {
+        self.witness.prior_wal()
+    }
+    /// Recheck held fresh member plus original complete roster and image
+    /// without releasing the same exclusive lock used for fresh observation.
+    pub fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
+        self.witness
+            .recheck_fresh_exclusive_original(&self.inspection, g)?;
+        let result = (|| {
+            g.consume_work(self.witness.extent)?;
+            if self.actual.bytes() != self.witness.bytes() {
+                return Err(denied());
+            }
+            self.inspection.recheck(&self.actual, g)?;
+            self.witness
+                .recheck_fresh_exclusive_original(&self.inspection, g)
+        })();
+        if result.is_err() {
+            self.witness.failed.store(true, Ordering::Release);
+        }
+        result
+    }
+    /// Settle dependent physical observations before actual checked unlock.
+    /// A failed final verification/cleanup cannot report successful disposition.
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        let checked = self.recheck(g);
+        let Self {
+            witness,
+            inspection,
+            actual,
+        } = self;
+        let own = if actual.bytes.same_ledger(g) && actual.name.same_ledger(g) {
+            actual.release_checked()
+        } else {
+            actual.bytes.into_charged().retain_unresolved();
+            actual.name.into_charged().retain_unresolved();
+            drop(actual.file);
+            Err(denied())
+        };
+        let original = witness.release_checked(g);
+        let unlock = inspection.release_read_checked(g);
+        checked.and(own).and(original).and(unlock)
     }
 }
 
@@ -9255,6 +9378,63 @@ mod tests {
         }
         let fresh = captured.acquire_exclusive_observation(&mut g).unwrap();
         assert!(root.acquire(&mut g).is_err());
+        #[cfg(feature = "private-staging-plan-disposition-fixture")]
+        if mode == 0 || mode == 4 || mode == 7 || mode == 8 {
+            let observed = match witness.into_fresh_exclusive(fresh, &mut g) {
+                Ok(value) => value,
+                Err(_) => panic!("fresh actual successor observation"),
+            };
+            assert_eq!(observed.bytes(), b"prior wal suffix");
+            assert!(!observed
+                .actual
+                .bytes
+                .matches_original_custody(observed.witness.postimage.original_custody()));
+            assert_eq!(observed.extent(), 16);
+            assert_eq!(observed.selection(), selection);
+            assert!(observed.prior_wal() == prior);
+            assert!(captured.acquire_read(&mut g).is_err());
+            assert!(captured.acquire_exclusive_observation(&mut g).is_err());
+            if mode == 4 {
+                let code = std::process::Command::new(std::env::current_exe().unwrap())
+                    .args([
+                        "--ignored",
+                        "--exact",
+                        "filesystem::tests::selected_read_only_exclusive_child",
+                    ])
+                    .env("SDB_EXCLUSIVE_TEST_ROOT", &path)
+                    .env("SDB_EXCLUSIVE_TEST_MODE", "busy")
+                    .status()
+                    .unwrap()
+                    .code();
+                assert_eq!(code, Some(79));
+            }
+            observed.recheck(&mut g).unwrap();
+            if mode == 7 {
+                fs::write(path.join("Store.meta"), b"evil").unwrap();
+                assert!(observed.recheck(&mut g).is_err());
+                fs::write(path.join("Store.meta"), b"meta").unwrap();
+                assert!(observed.recheck(&mut g).is_err());
+                assert!(observed.release_checked(&mut g).is_err());
+            } else if mode == 8 {
+                let member = path.join("wal/wal0");
+                let exact = fs::read(&member).unwrap();
+                fs::remove_file(&member).unwrap();
+                fs::write(&member, exact).unwrap();
+                fs::set_permissions(&member, fs::Permissions::from_mode(0o600)).unwrap();
+                assert!(observed.recheck(&mut g).is_err());
+                assert!(observed.release_checked(&mut g).is_err());
+            } else {
+                observed.release_checked(&mut g).unwrap();
+            }
+            captured
+                .acquire_read(&mut g)
+                .unwrap()
+                .release_read_checked(&mut g)
+                .unwrap();
+            g.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+            return;
+        }
         if mode == 0 || mode == 4 {
             witness
                 .recheck_fresh_exclusive_original(&fresh, &mut g)
@@ -9273,6 +9453,20 @@ mod tests {
                 .recheck_fresh_exclusive_original(&fresh, &mut g)
                 .is_err());
         } else {
+            #[cfg(feature = "private-staging-plan-disposition-fixture")]
+            {
+                let (w, f, _) = match witness.into_fresh_exclusive(fresh, &mut g) {
+                    Ok(_) => panic!("unretired or replaced witness unexpectedly qualified"),
+                    Err(owners) => owners,
+                };
+                assert!(captured.acquire_read(&mut g).is_err());
+                w.release_checked(&g).unwrap();
+                f.release_read_checked(&mut g).unwrap();
+                g.release_checked().unwrap();
+                assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+                return;
+            }
+            #[cfg(not(feature = "private-staging-plan-disposition-fixture"))]
             assert!(witness
                 .recheck_fresh_exclusive_original(&fresh, &mut g)
                 .is_err());
@@ -9289,6 +9483,12 @@ mod tests {
             actual_retired_witness_case(mode);
         }
         actual_retired_witness_case(6);
+    }
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    #[test]
+    fn selected_fresh_successor_observation_retains_lock_and_refuses_physical_change() {
+        actual_retired_witness_case(7);
+        actual_retired_witness_case(8);
     }
     #[cfg(feature = "private-staging-row-recovery-fixture")]
     #[test]

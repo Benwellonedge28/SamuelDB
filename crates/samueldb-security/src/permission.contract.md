@@ -395,3 +395,7 @@ Private successor-admission and future-dispatch purposes are independently provi
 ## Rev261 private recovery and retirement purposes
 
 Selected independently supplied recovery and retirement rights remain distinct from original dispatch, source/archive, settlement and ordinary rights. Retirement requires both current recovery and retirement rights; retirement alone cannot grant recovery. The prior dispatch authorization is not converted or reissued. Only the exact current policy bound to the actual selected Core permit is authority.
+
+## Rev262 complete and remaining plan classification
+
+Complete review and remaining-operation review are distinct current purposes, never conversions from dispatch, recovery, retirement, ordinary or source policy. Each right only authorizes the independently and exactly scoped classification, never actual future admission, submission, disclosure, publication or a receipt.

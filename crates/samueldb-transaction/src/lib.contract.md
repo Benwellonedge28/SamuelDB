@@ -414,3 +414,6 @@ This append-only design adds owner-private candidate scope only. Runtime evidenc
 ## Rev260 — selected private first extent and typed post-effect evidence exports
 
 **REQ-089B5A02FD931DE60462-R260-01.** Separate default-off private-staging-dispatch-fixture exports PreparedPrivateNextExtent and PrivateStageReplayCandidate, exact first prospective extent and independent actual typed replay evidence only. Neither contains a write permit, positive Native barrier proof, Model installation, public result or next-stage authority. See [state.contract.md](state.contract.md).
+
+## R262 — selected retained plan and disposition interface
+**REQ-089B5A02FD931DE60462-R262-01.** Export only move-only RetainedPrivateImportPlan and borrowed PrivateImportDisposition under the separate default-off selector. Exact row-owner Retirement transfers existing immutable plan and independently observed actual postimage into separate retained diagnostic custody, not new retirement authority. Borrow results from original plan, live selected post-retirement permit and independently read scan; no receipt, writer or subsequent dispatch surface.

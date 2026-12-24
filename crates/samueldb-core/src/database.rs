@@ -3598,6 +3598,12 @@ enum PrivateDispatchState {
     RowRetired(PrivateDispatchCommitCoordinates),
     #[cfg(feature = "private-staging-row-recovery-fixture")]
     RowPostStageUnresolved(PrivateDispatchCommitCoordinates),
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    PlanDispositionPending(PrivateDispatchCommitCoordinates),
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    PlanDispositionHeld(PrivateDispatchCommitCoordinates, u64, u64),
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    PlanDispositionUnresolved(PrivateDispatchCommitCoordinates),
 }
 
 /// Exact selected first private row mutation coordinates. Row batches may
@@ -4558,6 +4564,321 @@ impl<'h, 'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, '
         }
         settled?;
         Ok(PrivateRowRetirementResult { terminal })
+    }
+}
+
+/// Genuine selected current review after known exact checked row retirement,
+/// distinct from recovery, retirement, writer admission and publication.
+/// ```compile_fail
+/// fn forge<'p,'a>()->samueldb_core::PrivatePlanDispositionPermit<'p,'a>{
+///  samueldb_core::PrivatePlanDispositionPermit{identity:todo!(),original_identity:todo!(),original:todo!(),next:todo!(),terminal:todo!(),prior_terminal:todo!(),settlement:todo!(),basis:todo!(),record:todo!(),lineage:todo!(),claim:todo!()}
+/// }
+/// ```
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+pub struct PrivatePlanDispositionPermit<'p, 'a> {
+    identity: DurableIdentity<'p, 'a>,
+    original_identity: DurableIdentity<'p, 'a>,
+    original: OriginalOperation<'p>,
+    next: OriginalOperation<'p>,
+    terminal: PrivateDispatchCommitCoordinates,
+    prior_terminal: PrivateStageCommitCoordinates,
+    settlement: [u8; 16],
+    basis: &'p [u8],
+    record: &'p [u8],
+    lineage: samueldb_resource::AttemptLineage<'a>,
+    claim: &'p samueldb_registry::PrivateQualifiedClaim<'p, 'a>,
+}
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+impl<'p, 'a> PrivatePlanDispositionPermit<'p, 'a> {
+    pub const fn identity(&self) -> &DurableIdentity<'p, 'a> {
+        &self.identity
+    }
+    pub const fn original_identity(&self) -> &DurableIdentity<'p, 'a> {
+        &self.original_identity
+    }
+    pub const fn original(&self) -> OriginalOperation<'p> {
+        self.original
+    }
+    pub const fn next(&self) -> OriginalOperation<'p> {
+        self.next
+    }
+    pub const fn terminal(&self) -> PrivateDispatchCommitCoordinates {
+        self.terminal
+    }
+    pub const fn prior_terminal(&self) -> PrivateStageCommitCoordinates {
+        self.prior_terminal
+    }
+    pub const fn settlement_id(&self) -> [u8; 16] {
+        self.settlement
+    }
+    pub const fn basis(&self) -> &[u8] {
+        self.basis
+    }
+    pub const fn record(&self) -> &[u8] {
+        self.record
+    }
+    pub const fn child_sequence(&self) -> u64 {
+        1
+    }
+    pub const fn lineage(&self) -> samueldb_resource::AttemptLineage<'a> {
+        self.lineage
+    }
+    pub fn same_ledger(&self, grant: &RequestGrant<'a>) -> bool {
+        self.lineage.matches_grant(grant)
+    }
+    pub fn validate_current(&self) -> Result<()> {
+        self.claim.validate_plan_disposition()
+    }
+}
+
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+#[must_use]
+pub struct PrivatePlanDispositionObservation<'p, 'a> {
+    permit: &'p PrivatePlanDispositionPermit<'p, 'a>,
+    committed: u64,
+    total: u64,
+    next_record: Option<samueldb_resource::ChargedBuffer<'a, Vec<u8>>>,
+}
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+impl<'p, 'a> PrivatePlanDispositionObservation<'p, 'a> {
+    pub fn from_owner(
+        p: &'p PrivatePlanDispositionPermit<'p, 'a>,
+        observed_row: OriginalOperation<'_>,
+        coords: PrivateDispatchCommitCoordinates,
+        committed: u64,
+        total: u64,
+        next: Option<OriginalOperation<'_>>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Self> {
+        if observed_row != p.next
+            || coords != p.terminal
+            || committed != 1
+            || committed > total
+            || (committed == total) != next.is_none()
+            || !p.same_ledger(g)
+        {
+            return Err(denied());
+        }
+        if let Some(next) = next {
+            if next.store_id() != p.next.store_id()
+                || next.scope() != p.next.scope()
+                || [p.next, p.original].iter().any(|old| {
+                    next.window() == old.window()
+                        && next.kind() == old.kind()
+                        && next.key() == old.key()
+                })
+            {
+                return Err(denied());
+            }
+        }
+        p.validate_current()?;
+        let next_record = next
+            .map(|o| private_dispatch_operation_record(o, g))
+            .transpose()?;
+        Ok(Self {
+            permit: p,
+            committed,
+            total,
+            next_record,
+        })
+    }
+    pub const fn committed_count(&self) -> u64 {
+        self.committed
+    }
+    pub const fn total_count(&self) -> u64 {
+        self.total
+    }
+    pub fn next_operation_record(&self) -> Option<&[u8]> {
+        self.next_record.as_ref().map(|v| v.as_slice())
+    }
+}
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+pub trait PrivatePlanDispositionPort<'a, E> {
+    fn review_private_plan<'p>(
+        &self,
+        p: &'p PrivatePlanDispositionPermit<'p, 'a>,
+        e: &mut E,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<PrivatePlanDispositionObservation<'p, 'a>>;
+    fn recheck_private_plan(
+        &self,
+        p: &PrivatePlanDispositionPermit<'_, 'a>,
+        observed: &PrivatePlanDispositionObservation<'_, 'a>,
+        e: &mut E,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()>;
+}
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+#[must_use]
+pub struct PrivatePlanDispositionResult {
+    committed: u64,
+    total: u64,
+}
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+impl PrivatePlanDispositionResult {
+    pub const fn committed_count(&self) -> u64 {
+        self.committed
+    }
+    pub const fn total_count(&self) -> u64 {
+        self.total
+    }
+    pub const fn complete(&self) -> bool {
+        self.committed == self.total
+    }
+    pub const fn claim_held(&self) -> bool {
+        true
+    }
+}
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+impl<'h, 'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, 'h, 'a, '_, P> {
+    #[allow(clippy::too_many_arguments)]
+    pub fn review_private_plan<C, R, E, Q>(
+        &self,
+        retired: &mut RecoveredPrivateSuccessor<'h, 'a, C, R>,
+        successor: &samueldb_registry::ActiveBinding<'h, 'a, Q>,
+        prior_terminal: PrivateStageCommitCoordinates,
+        row: OriginalOperation<'_>,
+        basis: &[u8],
+        record: &[u8],
+        evidence: &mut E,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivatePlanDispositionResult>
+    where
+        Q: PrivatePlanDispositionPort<'a, E>,
+    {
+        let db = self.database;
+        let PrivateDispatchState::RowRetired(terminal) = retired.state.get() else {
+            return Err(denied());
+        };
+        if retired.custody.is_some()
+            || retired.recovered.is_some()
+            || retired.child.grant().is_ok()
+            || !terminal.follows(prior_terminal)
+            || row.store_id() != self.original.store_id()
+            || row.scope() != self.original.scope()
+            || !grant.held().fits(db.context.ceiling)
+            || retired
+                .identity
+                .instance()
+                .project_for_host(&db.context.view)
+                .is_err()
+            || retired.identity.store_id() != self.original.store_id()
+        {
+            return Err(denied());
+        }
+        let owner = retired.claim.preflight_plan_owner(successor, grant)?;
+        let expected = self.private_settlement_record(successor, prior_terminal, basis, grant)?;
+        let checked = (|| {
+            if expected.as_slice() != record {
+                return Err(denied());
+            }
+            grant.consume_work(u64::try_from(record.len()).map_err(|_| denied())?)?;
+            db.gate
+                .verify_settled_record(self.child, self.private_settlement_id(), record)
+        })();
+        expected.release_checked()?;
+        checked?;
+        let operation = private_dispatch_operation_record(row, grant)?;
+        let (mut owned, lineage) = match grant.split_attempt(grant.held()) {
+            Ok(v) => v,
+            Err(e) => {
+                operation.release_checked()?;
+                return Err(e);
+            }
+        };
+        if let Err(e) =
+            retired
+                .claim
+                .begin_plan_disposition(record, operation.as_slice(), lineage, &mut owned)
+        {
+            owned.release_checked()?;
+            operation.release_checked()?;
+            return Err(e);
+        }
+        retired
+            .state
+            .set(PrivateDispatchState::PlanDispositionPending(terminal));
+        let p = PrivatePlanDispositionPermit {
+            identity: retired.identity.project_same_instance(),
+            original_identity: db.identity.project_same_instance(),
+            original: self.original,
+            next: row,
+            terminal,
+            prior_terminal,
+            settlement: self.private_settlement_id(),
+            basis,
+            record,
+            lineage,
+            claim: &retired.claim,
+        };
+        let mut observed = None;
+        let checked = (|| {
+            p.validate_current()?;
+            let o = owner.review_private_plan(&p, evidence, &mut owned)?;
+            let matches = core::ptr::eq(o.permit, &p);
+            observed = Some(o);
+            if !matches {
+                return Err(denied());
+            }
+            owner.recheck_private_plan(
+                &p,
+                observed.as_ref().ok_or_else(denied)?,
+                evidence,
+                &mut owned,
+            )?;
+            if !retired.claim.matches_plan_attempt(&owned)? {
+                return Err(denied());
+            }
+            p.validate_current()
+        })();
+        if let Err(e) = checked {
+            if let Some(mut o) = observed {
+                if let Some(mut v) = o.next_record.take() {
+                    v.retain_unresolved();
+                }
+            }
+            owned.retain_unresolved();
+            retired
+                .state
+                .set(PrivateDispatchState::PlanDispositionUnresolved(terminal));
+            let _ = retired.claim.fence_plan_disposition();
+            return Err(e);
+        }
+        let Some(mut o) = observed else {
+            owned.retain_unresolved();
+            retired
+                .state
+                .set(PrivateDispatchState::PlanDispositionUnresolved(terminal));
+            let _ = retired.claim.fence_plan_disposition();
+            return Err(denied());
+        };
+        let finalized = owned
+            .release_checked()
+            .and_then(|()| operation.release_checked())
+            .and_then(|()| {
+                retired
+                    .claim
+                    .finish_plan_disposition(o.committed, o.total, &mut o.next_record)
+            });
+        if let Err(e) = finalized {
+            if let Some(mut v) = o.next_record.take() {
+                v.retain_unresolved();
+            }
+            retired
+                .state
+                .set(PrivateDispatchState::PlanDispositionUnresolved(terminal));
+            let _ = retired.claim.fence_plan_disposition();
+            return Err(e);
+        }
+        retired.state.set(PrivateDispatchState::PlanDispositionHeld(
+            terminal,
+            o.committed,
+            o.total,
+        ));
+        Ok(PrivatePlanDispositionResult {
+            committed: o.committed,
+            total: o.total,
+        })
     }
 }
 

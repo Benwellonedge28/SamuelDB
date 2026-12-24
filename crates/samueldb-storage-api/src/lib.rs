@@ -119,3 +119,6 @@ pub use samueldb_core::{
 pub use samueldb_core::{
     PrivateDispatchCommitCoordinates, PrivatePostStagePermit, PrivatePostStagePhase,
 };
+
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+pub use samueldb_core::PrivatePlanDispositionPermit;

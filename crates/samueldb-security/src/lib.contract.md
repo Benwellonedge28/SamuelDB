@@ -450,3 +450,7 @@ Only explicit dispatch fixture exports opaque `PrivateDispatchAuthorization`; it
 ## Rev261 independent postterminal policy
 
 Selected `PrivatePostterminalRights`, `PrivatePostterminalScope`, `PrivatePostterminalPolicy` and opaque `BoundPrivatePostterminalPolicy` expose only current exact authorization prerequisites for the genuine local recovered row owner and its separately selected private retirement. They do not expose data, establish physical or semantic replay, settle Resource, admit the next operation, or publish an ordinary Model root. Prior execution rights are not interchangeable. Unknown and denial never rewrite a known original commit, infer cleanup or authorize replacement/retry.
+
+## Rev262 independent whole-plan review
+
+Selected `PrivatePlanReviewRights`, `PrivatePlanReviewScope`, `PrivatePlannedReview`, `PrivatePlanReviewPolicy` and opaque `BoundPrivatePlanReviewPolicy` distinguish exact current complete-vs-remaining classification from prior recovery, retirement or future dispatch. Actual independently compared full source-map plan, exact retired claim/root, native current complete bytes and full typed roster observation must match independently reviewed scope. This is not an authority to continue writing, release, publish or infer an unknown outcome.

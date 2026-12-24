@@ -22,6 +22,7 @@ historical-diagnostic-drain-fixture = ["d1c-id1", "samueldb-resource/historical-
 relocation-authority-fixture = ["d1c-id1", "samueldb-storage-api/relocation-authority-fixture", "samueldb-platform/relocation-authority-fixture"]
 private-staging-dispatch-fixture = ["d1c-process-crash-verify", "samueldb-storage-api/private-staging-dispatch-fixture", "samueldb-platform/private-staging-dispatch-fixture"]
 private-staging-row-recovery-fixture = ["private-staging-dispatch-fixture", "samueldb-storage-api/private-staging-row-recovery-fixture", "samueldb-platform/private-staging-row-recovery-fixture"]
+private-staging-plan-disposition-fixture = ["private-staging-row-recovery-fixture", "samueldb-storage-api/private-staging-plan-disposition-fixture", "samueldb-platform/private-staging-plan-disposition-fixture"]
 [dependencies]
 samueldb-resource = { path = "../samueldb-resource", default-features = false, optional = true }
 samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }

@@ -265,3 +265,9 @@ The default-off d1c-process-crash-verify selector inherits only the exact alread
 **REQ-085C3F70C6928651452C-R261-POSTAPPEND-WITNESS-01.** Explicit default-off private-staging-row-recovery-fixture = ["private-staging-dispatch-fixture"] gates independent actual confirmed postappend physical witness/retirement and fresh exclusive verification only. Forward via existing approved Native feature edge. Previous private dispatch and all earlier profiles retain their existing behavior. No external dependency, Cargo.lock or default activation.
 
 **TEST-085C3F70C6928651452C-R261-POSTAPPEND-WITNESS-01 (NotRun in contract; execution evidence separately).** Earlier selected original profiles plus selected new row recovery and explicit authority intersection tests/strict Clippy, genuine independent process post-retirement original observation and same-byte replacement refusal, no new writer or production authority.
+
+## Revision 262 — separate selected private plan disposition observation
+
+**REQ-085C3F70C6928651452C-R262-HELD-SUCCESSOR-01.** Explicit default-off private-staging-plan-disposition-fixture = ["private-staging-row-recovery-fixture"] gates only consuming held fresh read-only successor observation after exact prior checked physical retirement. Inherit existing qualified physical fixture graph and forward via existing Native edge. No dependency or Cargo.lock change, old row-recovery one-shot API and earlier profiles unchanged, no new effect/writer or ordinary activation.
+
+**TEST-085C3F70C6928651452C-R262-HELD-SUCCESSOR-01 (NotRun in contract; actual evidence separately).** Preserve all previous ten selected scopes, two new selected plan profiles with explicit authority intersection, actual old/fresh lock/process/physical replacement controls, compile-negative conversion and strict Clippy.

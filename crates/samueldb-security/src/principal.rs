@@ -839,3 +839,114 @@ impl<'h, 'a, 's> BoundPrivatePostterminalPolicy<'h, 'a, 's> {
         self.check(permit, observed, true, grant)
     }
 }
+
+/// Opaque exact local whole-plan review policy binding. The original retired
+/// root/claim, previous known row, canonical plan and actual independent
+/// owner observations are required. No ordinary/public writer or receipt.
+/// ```compile_fail
+/// fn forge<'h,'a,'s>() -> samueldb_security::BoundPrivatePlanReviewPolicy<'h,'a,'s> {
+///     samueldb_security::BoundPrivatePlanReviewPolicy { current:todo!(),original:todo!(),policy:todo!() }
+/// }
+/// ```
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+pub struct BoundPrivatePlanReviewPolicy<'h, 'a, 's> {
+    current: InstanceIdentity<'h, 'a>,
+    original: InstanceIdentity<'h, 'a>,
+    policy: &'s crate::PrivatePlanReviewPolicy<'s>,
+}
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+impl<'h, 'a, 's> BoundPrivatePlanReviewPolicy<'h, 'a, 's> {
+    /// Bind once to genuine exact post-retirement disposition. Both roots
+    /// and complete independently observed owner scope must match.
+    pub fn bind(
+        policy: &'s crate::PrivatePlanReviewPolicy<'s>,
+        permit: &samueldb_core::PrivatePlanDispositionPermit<'_, 'a>,
+        host: &HostRootIdentity<'h, 'a>,
+        observed: crate::PrivatePlanReviewScope<'_>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<Self> {
+        policy.current()?;
+        permit.validate_current()?;
+        if !permit.same_ledger(grant) {
+            return Err(denied());
+        }
+        let current = permit.identity().instance().project_to_host(host)?;
+        let original = permit
+            .original_identity()
+            .instance()
+            .project_to_host(host)?;
+        if current.same_instance(&original) {
+            return Err(denied());
+        }
+        let b = Self {
+            current,
+            original,
+            policy,
+        };
+        b.recheck(permit, observed, grant)?;
+        policy.bind_once()?;
+        permit.validate_current()?;
+        policy.current()?;
+        Ok(b)
+    }
+    /// Current exact review including after independent physical and
+    /// semantic owner recheck; never authorize actual next dispatch.
+    pub fn recheck(
+        &self,
+        permit: &samueldb_core::PrivatePlanDispositionPermit<'_, 'a>,
+        observed: crate::PrivatePlanReviewScope<'_>,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.policy.current()?;
+        permit.validate_current()?;
+        let id = permit.identity();
+        let old = permit.original_identity();
+        let stage = observed.prior.stage;
+        let h = stage.handoff;
+        let c = observed.prior.committed;
+        let prior = permit.prior_terminal();
+        if !permit.same_ledger(grant)
+            || !self.current.same_instance(id.instance())
+            || !self.original.same_instance(old.instance())
+            || self.current.same_instance(&self.original)
+            || id.store_id() != h.original.store_id()
+            || id.store_id() != old.store_id()
+            || id.incarnation() != stage.successor_incarnation
+            || old.incarnation() >= id.incarnation()
+            || old.provider() != stage.original_provider
+            || old.generation() != stage.original_generation
+            || id.provider() != h.successor_owner
+            || id.generation() != h.successor_generation
+            || permit.original() != h.original
+            || permit.next() != h.successor
+            || permit.settlement_id() != h.settlement_id
+            || permit.terminal() != c
+            || c.transaction == prior.transaction
+            || c.wal_writer != prior.wal_writer
+            || c.wal_object != prior.wal_object
+            || prior.position.checked_add(1) != Some(c.position)
+            || prior
+                .wal_ordinal
+                .checked_add(c.effect_count)
+                .and_then(|v| v.checked_add(2))
+                != Some(c.wal_ordinal)
+            || observed
+                .next
+                .is_some_and(|v| v.transaction == prior.transaction)
+            || permit.child_sequence() == 0
+        {
+            return Err(denied());
+        }
+        let n = crate::units(permit.basis().len())?
+            .checked_add(crate::units(permit.record().len())?)
+            .ok_or_else(denied)?;
+        grant.check_input_bytes(n)?;
+        grant.consume_work(n)?;
+        if permit.basis() != h.plan || permit.record() != stage.record {
+            return Err(denied());
+        }
+        self.policy.check_scope(observed, grant)?;
+        permit.validate_current()?;
+        self.policy.current()
+    }
+}

@@ -272,3 +272,7 @@ Actual scoped fixture evidence is recorded separately. No historical publication
 **TEST-FD5AE0EE334129353763-R243-HISTORY-01 (NotRun as full design evidence; verifies REQ-FD5AE0EE334129353763-R243-HISTORY-01).** Selected archive-history-source-fixture actual owner-host integration, strict Clippy, separate prior archive fixture and default-off checks. No new edges or root lock changes in this overlay.
 
 Actual selected diagnostic evidence is separate; production source, policy and release qualification remain held.
+
+## Rev262 — Selected whole-plan disposition comparison
+
+Default-off `private-staging-plan-disposition-fixture` selects existing `archive-typed-fixture` only. No new direct dependency, no new security, dispatch, transaction, native or ordinary execution authority edge; old archive typed profiles do not expose the new full-roster observation APIs. Actual current scoped authority remains independently required of static host. No default activation.

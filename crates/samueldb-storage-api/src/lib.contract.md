@@ -339,3 +339,7 @@ Reexport exact existing Core PrivateDispatchPermit, PrivateDispatchPhase and Pri
 ## Rev261 selected Core post-stage identity reexports
 
 Under `private-staging-row-recovery-fixture` only, forward the actual opaque Core `PrivatePostStagePermit`, its phase and inert typed row commit coordinates. The original dispatch permit is not current after its callback; this separate Recovery or Retirement permit, including its current owner/Registry state, is never reconstructed by StorageAPI. No authority or effect is inferred from raw commit coordinates.
+
+## Rev262 exact selected private plan disposition permit
+
+Under `private-staging-plan-disposition-fixture` only, forward actual opaque `PrivatePlanDispositionPermit` from Core. The permit binds the current retired row owner and exact reviewed original basis, not a new writer or another operation. StorageAPI does not mint a permit or transfer old authorization.

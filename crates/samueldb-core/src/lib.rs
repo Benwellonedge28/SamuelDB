@@ -116,3 +116,9 @@ pub use database::{
     PrivateRowRetirementObservation, PrivateRowRetirementPermit, PrivateRowRetirementPort,
     PrivateRowRetirementResult, RecoveredPrivateSuccessor,
 };
+
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+pub use database::{
+    PrivatePlanDispositionObservation, PrivatePlanDispositionPermit, PrivatePlanDispositionPort,
+    PrivatePlanDispositionResult,
+};

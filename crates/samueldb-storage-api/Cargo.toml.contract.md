@@ -246,3 +246,7 @@ The separate default-off private-staging-dispatch-fixture forwards only existing
 ## Rev261 private post-row permit forwarding
 
 The separately selected `private-staging-row-recovery-fixture` forwards the existing Core dependency's exact same feature over the existing selected private dispatch contract. Defaults and earlier profiles are unchanged; no actual owner authority is issued by this crate. Exact graph and disabled-feature checks are separate.
+
+## Rev262 selected exact plan-disposition forwarding
+
+`private-staging-plan-disposition-fixture` selects existing private row recovery and forwards only the same selected Core feature along the existing dependency. No new dependency, ordinary default capability, or writable successor authority.

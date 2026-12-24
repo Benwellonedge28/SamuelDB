@@ -398,3 +398,7 @@ Export inert NativePriorAppendProvenance only under existing process diagnostic 
 ## Rev261 exact private row retirement export
 
 Export `NativePrivateRowRetired` and distinct unresolved `NativePrivateRowRetirementHeld` only under the selected private row-recovery profile. An actual private stage must successfully pass the exact distinct postoutcome retirement permit, consume its owned checked actual Platform witness and release physical exclusive custody before this move-only inert provenance is returned. Neither its coordinates nor digest grant an ordinary or further private write. Compile-negative construction and exact linked host tests are distinct evidence.
+
+## Rev262 actual retained next-cut read export
+
+Export `NativePrivateNextRead` only within the separately selected plan-disposition fixture. Exact rooted prior retirement with separately precharged retained plan scope, actual independent fresh full bytes and actual exclusive original lock are required. Forward no ordinary Fence or next write API. Raw construction refuses, no proof solely from ordinal, digest or copied byte equality.

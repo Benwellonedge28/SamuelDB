@@ -518,3 +518,6 @@ fn replay_exhausted() -> samueldb_error::G1vError {
 }
 #[cfg(feature = "d1c-id1")]
 pub use durability::{assess_reservation_stage, assess_terminal_stage, DurableStageAssessment};
+
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+pub use state::{PrivateImportDisposition, RetainedPrivateImportPlan};

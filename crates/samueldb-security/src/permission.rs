@@ -2040,3 +2040,32 @@ impl PrivatePostterminalRights {
         self.recover && self.retire
     }
 }
+
+/// Independently provisioned classification rights for the exact retired
+/// private plan. Neither review authorizes admission, effect or publication.
+/// ```compile_fail
+/// use samueldb_security::{PrivatePostterminalRights, PrivatePlanReviewRights};
+/// let review: PrivatePlanReviewRights=PrivatePostterminalRights::new(true,true).into();
+/// ```
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct PrivatePlanReviewRights {
+    complete: bool,
+    remaining: bool,
+}
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+impl PrivatePlanReviewRights {
+    pub const fn new(complete: bool, remaining: bool) -> Self {
+        Self {
+            complete,
+            remaining,
+        }
+    }
+    pub(crate) const fn permits(self, remaining: bool) -> bool {
+        if remaining {
+            self.remaining
+        } else {
+            self.complete
+        }
+    }
+}

@@ -791,6 +791,83 @@ impl<'h, 'a> NativePrivateDispatchBinding<'h, 'a> {
         )?;
         permit.validate_current()
     }
+    /// Independently retained identity-only plan preimage. The old selected
+    /// binding is still explicitly settled at its actual retirement.
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    fn retain_plan_binding<'c>(
+        &self,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<NativePrivateDispatchBinding<'c, 'a>>
+    where
+        'h: 'c,
+    {
+        if !self.bytes.same_ledger(g) {
+            return Err(crate::refused());
+        }
+        let count = u64::try_from(self.bytes.as_slice().len()).map_err(|_| crate::overflow())?;
+        g.check_input_bytes(count)?;
+        g.consume_work(count)?;
+        let mut bytes = g.try_retained_vector(count)?;
+        for &byte in self.bytes.as_slice() {
+            if let Err(e) = bytes.try_push(byte) {
+                bytes.release_checked()?;
+                return Err(e);
+            }
+        }
+        Ok(NativePrivateDispatchBinding {
+            old: self.old.project_same_instance(),
+            fresh: self.fresh.project_same_instance(),
+            old_provider: self.old_provider,
+            old_generation: self.old_generation,
+            fresh_provider: self.fresh_provider,
+            fresh_generation: self.fresh_generation,
+            original: self.original,
+            next: self.next,
+            terminal: self.terminal,
+            settlement: self.settlement,
+            child: self.child,
+            lengths: self.lengths,
+            bytes,
+        })
+    }
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    fn recheck_plan_disposition(
+        &self,
+        permit: &samueldb_storage_api::PrivatePlanDispositionPermit<'_, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        permit.validate_current()?;
+        if !permit.same_ledger(g)
+            || !self.bytes.same_ledger(g)
+            || !self
+                .old
+                .same_instance(permit.original_identity().instance())
+            || !self.fresh.same_instance(permit.identity().instance())
+            || self.old_provider != permit.original_identity().provider()
+            || self.old_generation != permit.original_identity().generation()
+            || self.fresh_provider != permit.identity().provider()
+            || self.fresh_generation != permit.identity().generation()
+            || self.original != PrivateOperationCoordinates::new(permit.original())
+            || self.next != PrivateOperationCoordinates::new(permit.next())
+            || self.terminal != permit.prior_terminal()
+            || self.settlement != permit.settlement_id()
+            || self.child != permit.child_sequence()
+        {
+            return Err(crate::refused());
+        }
+        self.check_parts(
+            [
+                permit.basis(),
+                permit.record(),
+                permit.original().kind().as_bytes(),
+                permit.original().key(),
+                permit.next().kind().as_bytes(),
+                permit.next().key(),
+            ],
+            g,
+        )?;
+        permit.validate_current()
+    }
     fn release_checked(self) -> Result<()> {
         self.bytes.release_checked()
     }
@@ -955,6 +1032,8 @@ pub struct NativePrivateRowRetired<'c, 'r, 'p, 'a> {
     length: u64,
     digest: [u8; 32],
     failed: core::cell::Cell<bool>,
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    plan_binding: Option<NativePrivateDispatchBinding<'c, 'a>>,
 }
 #[cfg(feature = "private-staging-row-recovery-fixture")]
 impl<'c, 'r, 'p, 'a> NativePrivateRowRetired<'c, 'r, 'p, 'a> {
@@ -1022,13 +1101,214 @@ impl<'c, 'r, 'p, 'a> NativePrivateRowRetired<'c, 'r, 'p, 'a> {
         }
         result
     }
+    /// Move the exact previously retired receipt into a separately selected
+    /// fresh, actual nonserving read owner. No lock-release gap after current
+    /// verification. A failed conversion preserves one exact owner slot.
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    pub fn capture_next_fixture(
+        slot: &mut Option<Self>,
+        out: &mut Option<NativePrivateNextRead<'c, 'r, 'p, 'a>>,
+        permit: &samueldb_storage_api::PrivatePlanDispositionPermit<'_, 'a>,
+        source: &'c samueldb_platform::CapturedFixtureRead<'r, 'p>,
+        expected_full: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if out.is_some() {
+            return Err(crate::refused());
+        }
+        let receipt = slot.as_ref().ok_or_else(crate::refused)?;
+        let binding = receipt.plan_binding.as_ref().ok_or_else(crate::refused)?;
+        binding.recheck_plan_disposition(permit, g)?;
+        if receipt.failed.get() || receipt.terminal != permit.terminal() {
+            return Err(crate::refused());
+        }
+        verify_retired_row_prefix(
+            receipt.witness.bytes(),
+            expected_full,
+            receipt.pair,
+            receipt.length,
+            receipt.digest,
+            receipt.terminal,
+            g,
+        )?;
+        let inspection = source.acquire_exclusive_observation(g)?;
+        let Self {
+            witness,
+            selection,
+            terminal,
+            pair,
+            length,
+            digest,
+            failed,
+            plan_binding,
+        } = slot.take().ok_or_else(crate::indeterminate)?;
+        let observation = match witness.into_fresh_exclusive(inspection, g) {
+            Ok(observation) => observation,
+            Err((witness, inspection, e)) => {
+                failed.set(true);
+                *slot = Some(Self {
+                    witness,
+                    selection,
+                    terminal,
+                    pair,
+                    length,
+                    digest,
+                    failed,
+                    plan_binding,
+                });
+                inspection.release_read_checked(g)?;
+                return Err(e);
+            }
+        };
+        *out = Some(NativePrivateNextRead {
+            observation,
+            selection,
+            terminal,
+            pair,
+            length,
+            digest,
+            failed,
+            plan_binding,
+        });
+        out.as_ref()
+            .ok_or_else(crate::indeterminate)?
+            .recheck(permit, expected_full, g)?;
+        Ok(())
+    }
     pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        #[cfg(feature = "private-staging-plan-disposition-fixture")]
+        let cleanup = self
+            .plan_binding
+            .map_or(Ok(()), NativePrivateDispatchBinding::release_checked);
+        #[cfg(feature = "private-staging-plan-disposition-fixture")]
+        cleanup.and(self.witness.release_checked(g))?;
+        #[cfg(not(feature = "private-staging-plan-disposition-fixture"))]
         self.witness.release_checked(g)?;
         if self.failed.get() {
             return Err(crate::indeterminate());
         }
         Ok(())
     }
+}
+
+/// Actual complete post-row bytes independently read under fresh exclusive
+/// original-root observation, while the prior physical witness and exact
+/// rooted current plan binding remain held. No writer conversion or dispatch.
+/// ```compile_fail
+/// use samueldb_storage_native::NativePrivateNextRead;
+/// fn fabricate<'a>() -> NativePrivateNextRead<'a,'a,'a,'a> {
+///     NativePrivateNextRead { observation: todo!(), selection: todo!(), terminal: todo!(),
+///         pair: todo!(), length:0, digest:[0;32], failed:todo!(), plan_binding:None }
+/// }
+/// ```
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+pub struct NativePrivateNextRead<'c, 'r, 'p, 'a> {
+    observation: samueldb_platform::FixturePrivateSuccessorObservation<'c, 'r, 'p, 'a>,
+    selection: samueldb_platform::FixturePrivateAppendSelection,
+    terminal: samueldb_storage_api::PrivateDispatchCommitCoordinates,
+    pair: crate::FilePair,
+    length: u64,
+    digest: [u8; 32],
+    failed: core::cell::Cell<bool>,
+    plan_binding: Option<NativePrivateDispatchBinding<'c, 'a>>,
+}
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+impl<'a> NativePrivateNextRead<'_, '_, '_, 'a> {
+    pub const fn terminal(&self) -> samueldb_storage_api::PrivateDispatchCommitCoordinates {
+        self.terminal
+    }
+    pub const fn selection(&self) -> samueldb_platform::FixturePrivateAppendSelection {
+        self.selection
+    }
+    pub const fn pair(&self) -> crate::FilePair {
+        self.pair
+    }
+    pub const fn length(&self) -> u64 {
+        self.length
+    }
+    pub const fn digest(&self) -> [u8; 32] {
+        self.digest
+    }
+    pub fn bytes(&self) -> &[u8] {
+        self.observation.bytes()
+    }
+    pub fn recheck(
+        &self,
+        permit: &samueldb_storage_api::PrivatePlanDispositionPermit<'_, 'a>,
+        expected_full: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<&[u8]> {
+        if self.failed.get() {
+            return Err(crate::refused());
+        }
+        let result = (|| {
+            let binding = self.plan_binding.as_ref().ok_or_else(crate::refused)?;
+            binding.recheck_plan_disposition(permit, g)?;
+            if self.terminal != permit.terminal()
+                || self.selection != self.observation.selection()
+                || self.length != self.observation.extent()
+            {
+                return Err(crate::refused());
+            }
+            verify_retired_row_prefix(
+                self.observation.bytes(),
+                expected_full,
+                self.pair,
+                self.length,
+                self.digest,
+                self.terminal,
+                g,
+            )?;
+            self.observation.recheck(g)?;
+            binding.recheck_plan_disposition(permit, g)
+        })();
+        if let Err(e) = result {
+            self.failed.set(true);
+            return Err(e);
+        }
+        Ok(self.observation.bytes())
+    }
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        let cleanup = self
+            .plan_binding
+            .map_or(Ok(()), NativePrivateDispatchBinding::release_checked);
+        cleanup.and(self.observation.release_checked(g))?;
+        if self.failed.get() {
+            return Err(crate::indeterminate());
+        }
+        Ok(())
+    }
+}
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+fn verify_retired_row_prefix(
+    bytes: &[u8],
+    expected: &[u8],
+    pair: crate::FilePair,
+    length: u64,
+    digest: [u8; 32],
+    terminal: samueldb_storage_api::PrivateDispatchCommitCoordinates,
+    g: &mut RequestGrant<'_>,
+) -> Result<()> {
+    g.consume_work(u64::try_from(expected.len()).map_err(|_| crate::overflow())?)?;
+    if bytes != expected
+        || u64::try_from(bytes.len()).map_err(|_| crate::overflow())? != length
+        || terminal.wal_writer != pair.writer
+        || terminal.wal_object != pair.object
+        || crate::checksum::digest(samueldb_encoding::DigestPurpose::WalObject, bytes, g)? != digest
+        || !matches!(scan_physical_details(FileKind::Wal,bytes,g)?,(PhysicalScan::Complete{bytes,frames},Some(0x0013)) if bytes==length && frames.checked_sub(1)==Some(terminal.wal_ordinal))
+    {
+        return Err(crate::refused());
+    }
+    let header = samueldb_encoding::verify_f1_header(
+        FileKind::Wal,
+        bytes.get(..64).ok_or_else(crate::refused)?,
+        g,
+        &AtomicBool::new(false),
+    )?;
+    if header.writer != pair.writer || header.object != pair.object {
+        return Err(crate::refused());
+    }
+    Ok(())
 }
 
 #[cfg(feature = "private-staging-dispatch-fixture")]
@@ -1442,6 +1722,48 @@ impl<'c, 'r, 'p, 'h, 'a> NativePrivateWalAppend<'c, 'r, 'p, 'h, 'a> {
         expected_full: &[u8],
         g: &mut RequestGrant<'a>,
     ) -> Result<NativePrivateRowRetired<'c, 'r, 'p, 'a>> {
+        #[cfg(feature = "private-staging-plan-disposition-fixture")]
+        {
+            Self::retire_confirmed_inner(slot, held, permit, expected_full, g, |_, _| Ok(None))
+        }
+        #[cfg(not(feature = "private-staging-plan-disposition-fixture"))]
+        {
+            Self::retire_confirmed_inner(slot, held, permit, expected_full, g)
+        }
+    }
+    /// Separately selected exact retirement retaining an independent inert
+    /// plan binding before the original owner and its dependent backing are
+    /// disposed. Old row retirement alone never qualifies this new path.
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    pub fn retire_confirmed_for_plan(
+        slot: &mut Option<Self>,
+        held: &mut Option<NativePrivateRowRetirementHeld<'c, 'r, 'p, 'a>>,
+        permit: &samueldb_storage_api::PrivatePostStagePermit<'_, 'a>,
+        expected_full: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<NativePrivateRowRetired<'c, 'r, 'p, 'a>>
+    where
+        'h: 'c,
+    {
+        Self::retire_confirmed_inner(slot, held, permit, expected_full, g, |stage, g| {
+            stage.binding.retain_plan_binding(g).map(Some)
+        })
+    }
+    #[cfg(feature = "private-staging-row-recovery-fixture")]
+    fn retire_confirmed_inner(
+        slot: &mut Option<Self>,
+        held: &mut Option<NativePrivateRowRetirementHeld<'c, 'r, 'p, 'a>>,
+        permit: &samueldb_storage_api::PrivatePostStagePermit<'_, 'a>,
+        expected_full: &[u8],
+        g: &mut RequestGrant<'a>,
+        #[cfg(feature = "private-staging-plan-disposition-fixture")] prepare_plan: impl FnOnce(
+            &Self,
+            &mut RequestGrant<'a>,
+        )
+            -> Result<
+            Option<NativePrivateDispatchBinding<'c, 'a>>,
+        >,
+    ) -> Result<NativePrivateRowRetired<'c, 'r, 'p, 'a>> {
         if held.is_some()
             || permit.phase() != samueldb_storage_api::PrivatePostStagePhase::Retirement
         {
@@ -1451,6 +1773,8 @@ impl<'c, 'r, 'p, 'h, 'a> NativePrivateWalAppend<'c, 'r, 'p, 'h, 'a> {
         let bytes = stage.recheck_post_stage(permit, expected_full, g)?;
         let digest =
             crate::checksum::digest(samueldb_encoding::DigestPurpose::WalObject, bytes, g)?;
+        #[cfg(feature = "private-staging-plan-disposition-fixture")]
+        let plan_binding = prepare_plan(stage, g)?;
         let targets = stage.captured.targets.each_ref();
         let observed = stage.members.each_ref();
         let evidence = samueldb_platform::FixtureAppendEvidence {
@@ -1471,6 +1795,10 @@ impl<'c, 'r, 'p, 'h, 'a> NativePrivateWalAppend<'c, 'r, 'p, 'h, 'a> {
                 Err((read, e)) => {
                     stage.readback = Some(read);
                     stage.failed = true;
+                    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+                    if let Some(binding) = plan_binding {
+                        binding.release_checked()?;
+                    }
                     return Err(e);
                 }
             };
@@ -1502,6 +1830,12 @@ impl<'c, 'r, 'p, 'h, 'a> NativePrivateWalAppend<'c, 'r, 'p, 'h, 'a> {
                 terminal,
                 digest,
             });
+            #[cfg(feature = "private-staging-plan-disposition-fixture")]
+            let plan_cleanup =
+                plan_binding.map_or(Ok(()), NativePrivateDispatchBinding::release_checked);
+            #[cfg(feature = "private-staging-plan-disposition-fixture")]
+            plan_cleanup.and(platform.release_unresolved_checked(g))?;
+            #[cfg(not(feature = "private-staging-plan-disposition-fixture"))]
             platform.release_unresolved_checked(g)?;
             return Err(e);
         }
@@ -1514,6 +1848,10 @@ impl<'c, 'r, 'p, 'h, 'a> NativePrivateWalAppend<'c, 'r, 'p, 'h, 'a> {
                 terminal,
                 digest,
             });
+            #[cfg(feature = "private-staging-plan-disposition-fixture")]
+            if let Some(binding) = plan_binding {
+                binding.release_checked()?;
+            }
             return Err(e);
         }
         Ok(NativePrivateRowRetired {
@@ -1524,6 +1862,8 @@ impl<'c, 'r, 'p, 'h, 'a> NativePrivateWalAppend<'c, 'r, 'p, 'h, 'a> {
             length: end,
             digest,
             failed: core::cell::Cell::new(false),
+            #[cfg(feature = "private-staging-plan-disposition-fixture")]
+            plan_binding,
         })
     }
 
@@ -6520,6 +6860,82 @@ mod reopen_tests {
         let mut empty = begin;
         empty.extend_from_slice(&make(0x0013, 8, &mut g));
         assert!(verify_private_suffix(&empty, 7, 8, &mut g).is_err());
+        g.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    #[test]
+    fn next_read_requires_complete_original_pair_digest_and_terminal_ordinal() {
+        let ledger = ResourceLedger::new(q());
+        let mut g = ledger.admit(Estimate::known(q())).unwrap();
+        let original = pair(4, 9);
+        let c = AtomicBool::new(false);
+        let mut full = f1(FileKind::Wal, original, 0x0010, b"begin", &mut g);
+        for (kind, ordinal, payload) in [
+            (0x0011, 1, b"mutation".as_slice()),
+            (0x0013, 2, b"commit".as_slice()),
+        ] {
+            let frame = encode_f1_frame(FileKind::Wal, kind, ordinal, payload, &mut g, &c).unwrap();
+            full.extend_from_slice(frame.as_slice());
+            frame.release_checked().unwrap();
+        }
+        let length = u64::try_from(full.len()).unwrap();
+        let digest =
+            crate::checksum::digest(samueldb_encoding::DigestPurpose::WalObject, &full, &mut g)
+                .unwrap();
+        let terminal = samueldb_storage_api::PrivateDispatchCommitCoordinates {
+            transaction: [2; 16],
+            position: 2,
+            wal_writer: original.writer,
+            wal_object: original.object,
+            wal_ordinal: 2,
+            effect_count: 1,
+        };
+        verify_retired_row_prefix(&full, &full, original, length, digest, terminal, &mut g)
+            .unwrap();
+        assert!(verify_retired_row_prefix(
+            &full,
+            &full,
+            original,
+            length,
+            digest,
+            samueldb_storage_api::PrivateDispatchCommitCoordinates {
+                wal_ordinal: 1,
+                ..terminal
+            },
+            &mut g
+        )
+        .is_err());
+        assert!(verify_retired_row_prefix(
+            &full,
+            &full,
+            pair(5, 9),
+            length,
+            digest,
+            terminal,
+            &mut g
+        )
+        .is_err());
+        assert!(verify_retired_row_prefix(
+            &full, &full, original, length, [0; 32], terminal, &mut g
+        )
+        .is_err());
+        let mut changed = full.clone();
+        changed[64] ^= 1;
+        assert!(verify_retired_row_prefix(
+            &full, &changed, original, length, digest, terminal, &mut g
+        )
+        .is_err());
+        assert!(verify_retired_row_prefix(
+            &full[..full.len() - 1],
+            &full[..full.len() - 1],
+            original,
+            length,
+            digest,
+            terminal,
+            &mut g
+        )
+        .is_err());
         g.release_checked().unwrap();
         assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
     }

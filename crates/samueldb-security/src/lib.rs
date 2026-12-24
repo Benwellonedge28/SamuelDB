@@ -239,14 +239,20 @@ pub use principal::BoundPrivateSettlementPolicy;
 
 #[cfg(feature = "private-staging-successor-fixture")]
 pub use permission::PrivateExecutionRights;
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+pub use permission::PrivatePlanReviewRights;
 #[cfg(feature = "private-staging-row-recovery-fixture")]
 pub use permission::PrivatePostterminalRights;
 #[cfg(feature = "private-staging-successor-fixture")]
 pub use policy::{PrivateExecutionPolicy, PrivateExecutionScope};
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+pub use policy::{PrivatePlanReviewPolicy, PrivatePlanReviewScope, PrivatePlannedReview};
 #[cfg(feature = "private-staging-row-recovery-fixture")]
 pub use policy::{PrivatePostterminalPolicy, PrivatePostterminalScope};
 #[cfg(feature = "private-staging-successor-fixture")]
 pub use principal::BoundPrivateExecutionPolicy;
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+pub use principal::BoundPrivatePlanReviewPolicy;
 #[cfg(feature = "private-staging-row-recovery-fixture")]
 pub use principal::BoundPrivatePostterminalPolicy;
 #[cfg(feature = "private-staging-dispatch-fixture")]

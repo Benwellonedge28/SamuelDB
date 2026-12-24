@@ -624,6 +624,14 @@ enum PrivateHandoffState {
     RowRetiredClaimHeld,
     #[cfg(feature = "private-staging-row-recovery-fixture")]
     RowPostStageUnresolved,
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    PlanDispositionPending,
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    PlanCompleteHeld(u64),
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    PlanRemainingHeld(u64, u64),
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    PlanDispositionUnresolved,
 }
 
 #[cfg(feature = "private-staging-settlement-fixture")]
@@ -652,6 +660,10 @@ struct PrivateHandoffRecord<'a> {
     row_child_disposal: Option<PrivateDisposalExpectation<'a>>,
     #[cfg(feature = "private-staging-row-recovery-fixture")]
     row_lease_disposal: Option<PrivateDisposalExpectation<'a>>,
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    disposition_lineage: Option<samueldb_resource::AttemptLineage<'a>>,
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    next_operation: Option<ChargedBuffer<'a, Vec<u8>>>,
 }
 
 #[cfg(feature = "private-staging-settlement-fixture")]
@@ -687,6 +699,16 @@ impl PrivateHandoffRecord<'_> {
                 | PrivateHandoffState::RowLeaseDisposalPending
                 | PrivateHandoffState::RowRetiredClaimHeld
                 | PrivateHandoffState::RowPostStageUnresolved
+        ) {
+            return true;
+        }
+        #[cfg(feature = "private-staging-plan-disposition-fixture")]
+        if matches!(
+            self.state,
+            PrivateHandoffState::PlanDispositionPending
+                | PrivateHandoffState::PlanCompleteHeld(_)
+                | PrivateHandoffState::PlanRemainingHeld(_, _)
+                | PrivateHandoffState::PlanDispositionUnresolved
         ) {
             return true;
         }
@@ -888,6 +910,10 @@ impl<'a> Registry<'a> {
             row_child_disposal: None,
             #[cfg(feature = "private-staging-row-recovery-fixture")]
             row_lease_disposal: None,
+            #[cfg(feature = "private-staging-plan-disposition-fixture")]
+            disposition_lineage: None,
+            #[cfg(feature = "private-staging-plan-disposition-fixture")]
+            next_operation: None,
         });
         s.next_lease = next;
         Ok(PrivateHandoff {
@@ -1730,6 +1756,149 @@ impl<'r, 'a> PrivateQualifiedClaim<'r, 'a> {
     }
 }
 
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+impl<'r, 'a> PrivateQualifiedClaim<'r, 'a> {
+    pub fn preflight_plan_owner<Q>(
+        &self,
+        binding: &ActiveBinding<'r, 'a, Q>,
+        grant: &RequestGrant<'a>,
+    ) -> Result<&'r Q> {
+        if !core::ptr::eq(self.root, binding.root) || binding.key != self.key {
+            return Err(unavailable());
+        }
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key) || !s.book.same_ledger(grant) {
+            return Err(unavailable());
+        }
+        let r = self.post_record(&mut s)?;
+        let h = r.handoff.as_ref().ok_or_else(unavailable)?;
+        if r.grant.is_some()
+            || h.state != PrivateHandoffState::RowRetiredClaimHeld
+            || h.disposition_lineage.is_some()
+            || h.next_operation.is_some()
+        {
+            return Err(unavailable());
+        }
+        Ok(binding.adapter)
+    }
+    pub fn begin_plan_disposition(
+        &self,
+        exact: &[u8],
+        operation: &[u8],
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if !lineage.matches_root_grant(g) || self.child.matches_grant(g) {
+            return Err(unavailable());
+        }
+        let n = u64::try_from(exact.len())
+            .map_err(|_| overflow())?
+            .checked_add(u64::try_from(operation.len()).map_err(|_| overflow())?)
+            .ok_or_else(overflow)?;
+        g.check_input_bytes(n)?;
+        g.consume_work(n)?;
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key) || !s.book.same_ledger(g) {
+            return Err(unavailable());
+        }
+        let r = self.post_record(&mut s)?;
+        let h = r.handoff.as_mut().ok_or_else(unavailable)?;
+        if r.grant.is_some()
+            || h.state != PrivateHandoffState::RowRetiredClaimHeld
+            || h.basis.as_slice() != exact
+            || h.qualified_operation
+                .as_ref()
+                .is_none_or(|v| v.as_slice() != operation)
+            || h.disposition_lineage.is_some()
+            || h.next_operation.is_some()
+            || h.dispatch_lineage.is_none_or(|v| v.matches_grant(g))
+            || h.recovery_lineage.is_none_or(|v| v.matches_grant(g))
+            || h.retirement_lineage.is_none_or(|v| v.matches_grant(g))
+        {
+            return Err(unavailable());
+        }
+        h.disposition_lineage = Some(lineage);
+        h.state = PrivateHandoffState::PlanDispositionPending;
+        Ok(())
+    }
+    pub fn validate_plan_disposition(&self) -> Result<()> {
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key) {
+            return Err(unavailable());
+        }
+        let r = self.post_record(&mut s)?;
+        let h = r.handoff.as_ref().ok_or_else(unavailable)?;
+        if r.grant.is_some()
+            || h.state != PrivateHandoffState::PlanDispositionPending
+            || h.disposition_lineage.is_none()
+        {
+            return Err(unavailable());
+        }
+        Ok(())
+    }
+    pub fn matches_plan_attempt(&self, g: &RequestGrant<'a>) -> Result<bool> {
+        self.validate_plan_disposition()?;
+        let mut s = self.root.lock()?;
+        let h = self
+            .post_record(&mut s)?
+            .handoff
+            .as_ref()
+            .ok_or_else(unavailable)?;
+        Ok(h.state == PrivateHandoffState::PlanDispositionPending
+            && h.disposition_lineage
+                .is_some_and(|v| v.matches_root_grant(g)))
+    }
+    pub fn finish_plan_disposition(
+        &self,
+        committed: u64,
+        total: u64,
+        next: &mut Option<ChargedBuffer<'a, Vec<u8>>>,
+    ) -> Result<()> {
+        if committed != 1 || committed > total || (committed == total) != next.is_none() {
+            return Err(unavailable());
+        }
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key) {
+            return Err(unavailable());
+        }
+        let r = self.post_record(&mut s)?;
+        let h = r.handoff.as_mut().ok_or_else(unavailable)?;
+        if r.grant.is_some()
+            || h.state != PrivateHandoffState::PlanDispositionPending
+            || h.next_operation.is_some()
+            || h.disposition_lineage.is_none()
+            || next.as_ref().is_some_and(|v| {
+                v.as_slice().is_empty()
+                    || !h.disposition_lineage.is_some_and(|l| l.matches_buffer(v))
+                    || h.qualified_operation
+                        .as_ref()
+                        .is_some_and(|prior| prior.as_slice() == v.as_slice())
+            })
+        {
+            return Err(unavailable());
+        }
+        h.next_operation = next.take();
+        h.state = if committed == total {
+            PrivateHandoffState::PlanCompleteHeld(total)
+        } else {
+            PrivateHandoffState::PlanRemainingHeld(committed, total)
+        };
+        Ok(())
+    }
+    pub fn fence_plan_disposition(&self) -> Result<()> {
+        let mut s = self.root.lock()?;
+        let h = self
+            .post_record(&mut s)?
+            .handoff
+            .as_mut()
+            .ok_or_else(unavailable)?;
+        if h.state != PrivateHandoffState::PlanDispositionPending {
+            return Err(unavailable());
+        }
+        h.state = PrivateHandoffState::PlanDispositionUnresolved;
+        Ok(())
+    }
+}
 impl Drop for Registry<'_> {
     fn drop(&mut self) {
         // Host destroys root with unresolved records: no provider drain proof.
@@ -1748,6 +1917,10 @@ impl Drop for Registry<'_> {
                     operation.retain_unresolved();
                 }
 
+                #[cfg(feature = "private-staging-plan-disposition-fixture")]
+                if let Some(next) = handoff.next_operation.as_mut() {
+                    next.retain_unresolved();
+                }
                 if let Some(grant) = handoff.successor_grant.as_mut() {
                     grant.retain_unresolved();
                 }

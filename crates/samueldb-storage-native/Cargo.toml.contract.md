@@ -313,3 +313,7 @@ Default remains empty. New private-staging-dispatch-fixture explicitly selects e
 ## Rev261 selected private post-row recovery and retirement profile
 
 Default remains empty. `private-staging-row-recovery-fixture` selects existing private dispatch and forwards only the separately selected row-recovery capability along the existing StorageAPI and Platform dependencies. No new dependency, ordinary writer, retry or publication interface. Prior dispatch-only mode cannot retain a new post-stage witness. Exact independent feature graph and strict Clippy evidence separate.
+
+## Rev262 selected exact nonserving successor read profile
+
+Defaults unchanged. `private-staging-plan-disposition-fixture` selects the existing row-recovery fixture and forwards only matching Platform and StorageAPI selected features. No new dependency. Earlier ordinary, process, relocation, history, private dispatch and row profiles cannot expose this new retained independent read path. No writable conversion or publication.

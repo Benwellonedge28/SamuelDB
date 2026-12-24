@@ -317,3 +317,6 @@ SQL-J1 and SDL-K1 remain separate, default-off statically reviewed roles on the 
 
 ## R261 — selected owner recovery forwarding
 **REQ-DC702A958671CB70FB58-R261-01.** Default-off private-staging-row-recovery-fixture forwards existing dispatch prerequisite and same-name features on existing Core, Catalog and Model normal dependency edges only. No new direct dependency, lock change, ordinary attempt, writer activation or receipt.
+
+## R262 — whole-roster post-retirement disposition
+**REQ-DC702A958671CB70FB58-R262-01.** Default-off private-staging-plan-disposition-fixture forwards existing row recovery and same-name existing Core selector only. No new dependency edge, lockfile change, ordinary serving default, new writer or next submission.

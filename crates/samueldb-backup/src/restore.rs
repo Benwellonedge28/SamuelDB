@@ -2444,6 +2444,60 @@ pub struct CopyTargetExpectation<'e> {
     pub objects: &'e [CopyTargetObject<'e>],
     pub operations: &'e [CopyTargetOperation<'e>],
 }
+/// Exact complete retained Transaction roster projection, including every
+/// future canonical row request and its source member mapping. No future
+/// digest or prospective physical image can prove actual current completion.
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+pub struct CopyRosterPlan<'e> {
+    pub context: samueldb_wal::WalContext,
+    pub high_water: u128,
+    pub epoch: u64,
+    pub objects: &'e [CopyTargetObject<'e>],
+    pub operations: &'e [CopyTargetOperation<'e>],
+    /// One canonical write request per row operation, in retained roster order.
+    pub requests: &'e [&'e [u8]],
+}
+/// Logical progress only after exact independently observed closed replay.
+/// Next does not authorize submission; a malformed/torn/unknown observation
+/// returns refusal instead of incorrectly classifying it as missing.
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+#[derive(Debug, Eq, PartialEq)]
+pub enum CopyRosterStatus {
+    Complete,
+    Next {
+        index: u64,
+        position: u64,
+        origin: samueldb_checkpoint::WalCoordinate,
+        terminal: samueldb_checkpoint::WalCoordinate,
+    },
+}
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+#[derive(Debug, Eq, PartialEq)]
+pub struct CopyRosterObservation {
+    status: CopyRosterStatus,
+    completed: u64,
+    total: u64,
+    rows: u64,
+    digest: [u8; 32],
+}
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+impl CopyRosterObservation {
+    pub fn status(&self) -> &CopyRosterStatus {
+        &self.status
+    }
+    pub fn completed_rows_stages(&self) -> u64 {
+        self.completed
+    }
+    pub fn total_row_stages(&self) -> u64 {
+        self.total
+    }
+    pub fn row_count(&self) -> u64 {
+        self.rows
+    }
+    pub fn digest(&self) -> [u8; 32] {
+        self.digest
+    }
+}
 /// No write/disclosure capability; only the matched independent scoped
 /// observation. Host retains original physical source and target identities.
 #[cfg(feature = "archive-typed-fixture")]
@@ -2628,7 +2682,7 @@ impl<'a> DetachedImportSelection<'_, '_, '_, '_, 'a> {
             g,
             c,
         )?;
-        let result = self.compare_target_history(&history, expected, g, c);
+        let result = self.compare_target_history(&history, expected, false, g, c);
         history.release_checked()?;
         let matched = result?;
         self.recheck(g, c)?;
@@ -2953,10 +3007,128 @@ impl<'a> DetachedImportSelection<'_, '_, '_, '_, 'a> {
         })
     }
 
+    /// Compare the entire retained plan/source mapping against the actual
+    /// independent complete current target prefix. Every committed operation
+    /// is an exact original roster prefix member; future typed requests are
+    /// validated but never supplied as physical proof. Static owner still
+    /// independently establishes exact plan, native custody, current source
+    /// permission and known terminal disposition before this diagnostic use.
+    #[cfg(feature = "private-staging-plan-disposition-fixture")]
+    pub fn compare_private_copy_roster(
+        &self,
+        first: &samueldb_wal::SegmentScan<'_, 'a>,
+        second: &samueldb_wal::SegmentScan<'_, 'a>,
+        expected_digest: [u8; 32],
+        plan: &CopyRosterPlan<'_>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<CopyRosterObservation> {
+        if !self.lineage.matches_grant(g)
+            || plan.context.store == self.source_cut().store
+            || plan.objects.len() != self.objects.len()
+            || !first.same_ledger(g)
+            || !second.same_ledger(g)
+            || core::ptr::eq(first.bytes(), second.bytes())
+        {
+            return Err(error(ErrorCode::Denied));
+        }
+        self.recheck(g, c)?;
+        compare_import_bytes(first.bytes(), second.bytes(), g, c)?;
+        let epoch = usize::try_from(plan.epoch).map_err(|_| shortage())?;
+        if epoch == 0
+            || epoch != plan.objects.len()
+            || u128::from(plan.epoch).checked_add(1) != Some(plan.high_water)
+            || epoch.checked_add(plan.requests.len()) != Some(plan.operations.len())
+        {
+            return Err(invalid());
+        }
+        validate_copy_roster_plan(self.objects, plan, g, c)?;
+        let check = |scan: &samueldb_wal::SegmentScan<'_, 'a>,
+                     g: &mut RequestGrant<'a>,
+                     c: &AtomicBool|
+         -> Result<(usize, u64)> {
+            let history = samueldb_checkpoint::verify_genesis_active_fixture(
+                scan,
+                plan.context,
+                expected_digest,
+                g,
+                c,
+            )?;
+            let result = (|| {
+                let count = history.operations().len();
+                if count < epoch || count > plan.operations.len() {
+                    return Err(invalid());
+                }
+                let operation = plan
+                    .operations
+                    .get(count.checked_sub(1).ok_or_else(invalid)?)
+                    .ok_or_else(invalid)?;
+                let expected = CopyTargetExpectation {
+                    context: plan.context,
+                    digest: expected_digest,
+                    high_water: plan.high_water,
+                    frontier: operation.position,
+                    epoch: plan.epoch,
+                    coverage: Some(operation.terminal),
+                    stage: CopyTargetStage::LiveRowsCompared,
+                    objects: plan.objects,
+                    operations: &plan.operations[..count],
+                };
+                let compared = self.compare_target_history(&history, &expected, true, g, c)?;
+                // Match every actual committed row's original canonical
+                // request order as well as the complete filtered live census.
+                for index in epoch..count {
+                    step(g, c, 1)?;
+                    let rows = history.rows_for_operation(index).ok_or_else(invalid)?;
+                    if rows.is_empty() {
+                        return Err(invalid());
+                    }
+                    compare_next_request_rows(
+                        rows,
+                        &expected,
+                        &plan.operations[index],
+                        plan.requests[index - epoch],
+                        g,
+                        c,
+                    )?;
+                }
+                Ok((count, compared.row_count()))
+            })();
+            history.release_checked()?;
+            result
+        };
+        let (count, rows) = check(first, g, c)?;
+        if check(second, g, c)? != (count, rows) {
+            return Err(invalid());
+        }
+        let completed = n(count.checked_sub(epoch).ok_or_else(invalid)?)?;
+        let total = n(plan.requests.len())?;
+        let status = match plan.operations.get(count) {
+            None if completed == total => CopyRosterStatus::Complete,
+            Some(next) if completed < total => CopyRosterStatus::Next {
+                index: completed,
+                position: next.position,
+                origin: next.origin,
+                terminal: next.terminal,
+            },
+            _ => return Err(invalid()),
+        };
+        self.recheck(g, c)?;
+        step(g, c, 0)?;
+        Ok(CopyRosterObservation {
+            status,
+            completed,
+            total,
+            rows,
+            digest: expected_digest,
+        })
+    }
+
     fn compare_target_history(
         &self,
         history: &samueldb_checkpoint::SelectedMixedHistory<'_, 'a>,
         e: &CopyTargetExpectation<'_>,
+        full_roster: bool,
         g: &mut RequestGrant<'a>,
         c: &AtomicBool,
     ) -> Result<CopyTargetComparison> {
@@ -3008,10 +3180,12 @@ impl<'a> DetachedImportSelection<'_, '_, '_, '_, 'a> {
             {
                 return Err(invalid());
             }
-            for prior in &e.objects[..index] {
-                step(g, c, 1)?;
-                if prior.target_object == target.target_object {
-                    return Err(invalid());
+            if !full_roster {
+                for prior in &e.objects[..index] {
+                    step(g, c, 1)?;
+                    if prior.target_object == target.target_object {
+                        return Err(invalid());
+                    }
                 }
             }
             let inventory = history
@@ -3022,29 +3196,35 @@ impl<'a> DetachedImportSelection<'_, '_, '_, '_, 'a> {
                 if desc.created_at != target.created_at
                     || desc.epoch != target.epoch
                     || desc.object != target.target_object
-                    || inventory.members().len() != target.rows.len()
                 {
                     return Err(invalid());
                 }
                 compare_import_bytes(desc.bytes, target.descriptor, g, c)?;
-                if e.stage == CopyTargetStage::LiveRowsCompared {
+                if e.stage == CopyTargetStage::LiveRowsCompared && !full_roster {
                     compare_source_member_mapping(source.rows, target.rows, g, c)?;
                 }
-                for (row, want) in inventory.members().iter().zip(target.rows) {
+                let mut actual = inventory.members().iter();
+                let mut count = 0u64;
+                for want in target.rows {
                     step(g, c, 1)?;
+                    if full_roster && want.target_version > e.frontier {
+                        continue;
+                    }
+                    let row = actual.next().ok_or_else(invalid)?;
                     if row.position != want.target_version || row.object != target.target_object {
                         return Err(invalid());
                     }
                     compare_import_bytes(row.key, want.key, g, c)?;
                     compare_import_bytes(row.value.ok_or_else(invalid)?, want.value, g, c)?;
+                    count = count.checked_add(1).ok_or_else(shortage)?;
                 }
-                Ok(())
+                if actual.next().is_some() {
+                    return Err(invalid());
+                }
+                Ok(count)
             })();
             inventory.release_checked()?;
-            check?;
-            rows = rows
-                .checked_add(n(target.rows.len())?)
-                .ok_or_else(shortage)?;
+            rows = rows.checked_add(check?).ok_or_else(shortage)?;
         }
         // Reject unselected earlier writes, overwritten duplicates and
         // tombstones: every effect is one of the final live members.
@@ -3059,6 +3239,229 @@ impl<'a> DetachedImportSelection<'_, '_, '_, '_, 'a> {
             rows,
         })
     }
+}
+
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+fn validate_copy_roster_plan<'a>(
+    source: &[B1ImportObjectExpectation<'_>],
+    plan: &CopyRosterPlan<'_>,
+    g: &mut RequestGrant<'a>,
+    c: &AtomicBool,
+) -> Result<()> {
+    use samueldb_storage_api::{
+        decode_d1c_descriptor, decode_d1c_write_request, D1cObjectDescriptor, D1cRowEffect,
+    };
+    let epoch = plan.objects.len();
+    let mut slots = g.try_retained_vector(n(epoch)?)?;
+    let setup = (|| {
+        for _ in plan.objects {
+            step(g, c, 1)?;
+            push(&mut slots, None)?;
+        }
+        let mut total = 0usize;
+        for (s, o) in source.iter().zip(plan.objects) {
+            step(g, c, 1)?;
+            if s.source_object != o.source_object {
+                return Err(invalid());
+            }
+            let slot = usize::try_from(
+                u128::from_be_bytes(o.target_object)
+                    .checked_sub(2)
+                    .ok_or_else(invalid)?,
+            )
+            .map_err(|_| invalid())?;
+            let entry = slots.as_mut_slice().get_mut(slot).ok_or_else(invalid)?;
+            if entry.is_some() {
+                return Err(invalid());
+            }
+            *entry = Some((o, total));
+            total = total.checked_add(o.rows.len()).ok_or_else(shortage)?;
+            compare_source_member_mapping(s.rows, o.rows, g, c)?;
+            for r in o.rows {
+                step(g, c, 1)?;
+                if r.target_version <= plan.epoch || r.target_version > n(plan.operations.len())? {
+                    return Err(invalid());
+                }
+            }
+            for pair in o.rows.windows(2) {
+                if import_key_cmp(pair[0].key, pair[1].key, g, c)? != core::cmp::Ordering::Less {
+                    return Err(invalid());
+                }
+            }
+        }
+        let mut previous = None;
+        for (i, operation) in plan.operations.iter().enumerate() {
+            step(g, c, 1)?;
+            let position = n(i)?.checked_add(1).ok_or_else(shortage)?;
+            let origin = previous.unwrap_or(0);
+            if operation.position != position
+                || operation.tx == [0; 16]
+                || operation.origin.ordinal != origin
+                || operation.terminal.ordinal < origin
+                || [operation.origin.pair, operation.terminal.pair]
+                    .iter()
+                    .any(|p| p.writer != plan.context.writer || p.object != plan.context.object)
+            {
+                return Err(invalid());
+            }
+            previous = Some(
+                operation
+                    .terminal
+                    .ordinal
+                    .checked_add(1)
+                    .ok_or_else(shortage)?,
+            );
+            if i < epoch {
+                let (o, _) = slots
+                    .as_slice()
+                    .get(i)
+                    .and_then(Option::as_ref)
+                    .ok_or_else(invalid)?;
+                if operation.object != Some(o.target_object)
+                    || operation.key.kind != "d1c.create"
+                    || o.created_at != position
+                    || o.epoch != position
+                    || operation.origin.ordinal.checked_add(3) != Some(operation.terminal.ordinal)
+                {
+                    return Err(invalid());
+                }
+            } else if operation.object.is_some() || operation.key.kind != "d1c.write" {
+                return Err(invalid());
+            }
+        }
+        Ok(total)
+    })();
+    let total = match setup {
+        Ok(v) => v,
+        Err(e) => {
+            slots.release_checked()?;
+            return Err(e);
+        }
+    };
+    let result = (|| {
+        let mut views = g.try_retained_vector(n(epoch)?)?;
+        let decoded = (|| {
+            for object in plan.objects {
+                step(g, c, 1)?;
+                push(&mut views, decode_d1c_descriptor(object.descriptor, g, c)?)?;
+            }
+            Ok(())
+        })();
+        if let Err(e) = decoded {
+            views.release_checked()?;
+            return Err(e);
+        }
+        let result = (|| {
+            let mut bindings = g.try_retained_vector(n(epoch)?)?;
+            let checked = (|| {
+                for (o, v) in plan.objects.iter().zip(views.as_slice()) {
+                    step(g, c, 1)?;
+                    push(
+                        &mut bindings,
+                        D1cObjectDescriptor {
+                            object_id: o.target_object,
+                            descriptor: v,
+                        },
+                    )?;
+                }
+                let mut seen = g.try_retained_vector::<u8>(n(total)?)?;
+                let result = (|| {
+                    for _ in 0..total {
+                        step(g, c, 1)?;
+                        push(&mut seen, 0)?;
+                    }
+                    for (op, request) in plan.operations[epoch..].iter().zip(plan.requests) {
+                        step(g, c, 1)?;
+                        let decoded = decode_d1c_write_request(request, bindings.as_slice(), g, c)?;
+                        if decoded.store() != plan.context.store
+                            || decoded.tenant() != op.key.tenant
+                            || decoded.epoch() != plan.epoch
+                            || decoded.digest(g, c)? != op.digest
+                        {
+                            return Err(invalid());
+                        }
+                        let mut cursor = decoded.mutations();
+                        let mut count = 0u64;
+                        while let Some(m) = cursor.next(g, c)? {
+                            step(g, c, 1)?;
+                            let slot = usize::try_from(
+                                u128::from_be_bytes(m.object_id)
+                                    .checked_sub(2)
+                                    .ok_or_else(invalid)?,
+                            )
+                            .map_err(|_| invalid())?;
+                            let (o, base) = slots
+                                .as_slice()
+                                .get(slot)
+                                .and_then(Option::as_ref)
+                                .ok_or_else(invalid)?;
+                            let mut lo = 0;
+                            let mut hi = o.rows.len();
+                            let mut found = None;
+                            while lo < hi {
+                                step(g, c, 1)?;
+                                let mid = lo + (hi - lo) / 2;
+                                match import_key_cmp(o.rows[mid].key, m.key, g, c)? {
+                                    core::cmp::Ordering::Less => {
+                                        lo = mid.checked_add(1).ok_or_else(shortage)?
+                                    }
+                                    core::cmp::Ordering::Greater => hi = mid,
+                                    core::cmp::Ordering::Equal => {
+                                        found = Some(mid);
+                                        break;
+                                    }
+                                }
+                            }
+                            let index = found.ok_or_else(invalid)?;
+                            let row = &o.rows[index];
+                            let seen_slot = seen
+                                .as_mut_slice()
+                                .get_mut(base.checked_add(index).ok_or_else(shortage)?)
+                                .ok_or_else(invalid)?;
+                            if *seen_slot != 0
+                                || m.old_position.is_some()
+                                || row.target_version != op.position
+                            {
+                                return Err(invalid());
+                            }
+                            let D1cRowEffect::Put(value) = m.effect else {
+                                return Err(invalid());
+                            };
+                            compare_import_bytes(value, row.value, g, c)?;
+                            *seen_slot = 1;
+                            count = count.checked_add(1).ok_or_else(shortage)?;
+                        }
+                        cursor.finish()?;
+                        if count == 0
+                            || op
+                                .origin
+                                .ordinal
+                                .checked_add(count)
+                                .and_then(|v| v.checked_add(1))
+                                != Some(op.terminal.ordinal)
+                        {
+                            return Err(invalid());
+                        }
+                    }
+                    for v in seen.as_slice() {
+                        step(g, c, 1)?;
+                        if *v != 1 {
+                            return Err(invalid());
+                        }
+                    }
+                    step(g, c, 0)
+                })();
+                seen.release_checked()?;
+                result
+            })();
+            bindings.release_checked()?;
+            checked
+        })();
+        views.release_checked()?;
+        result
+    })();
+    slots.release_checked()?;
+    result
 }
 
 #[cfg(feature = "archive-typed-fixture")]

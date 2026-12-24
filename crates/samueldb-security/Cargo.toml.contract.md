@@ -316,3 +316,7 @@ The default-off `private-staging-dispatch-fixture` forwards only the existing se
 ## Rev261 selected private post-row recovery authorization
 
 The default-off `private-staging-row-recovery-fixture` selector enables only the existing dispatch fixture and forwards the exact corresponding Core feature on the existing edge. No previous selector, default, dependency, ordinary runtime right, production recovery, public receipt, or new writer is introduced.
+
+## Rev262 selected whole-plan classification authorization
+
+The default-off `private-staging-plan-disposition-fixture` forwards only the corresponding existing Core selector and retains the row-recovery fixture. No existing feature, default, dependency, ordinary action or publication authority changes.

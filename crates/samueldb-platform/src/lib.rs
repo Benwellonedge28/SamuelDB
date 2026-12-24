@@ -76,6 +76,9 @@ pub use filesystem::{
 #[cfg(feature = "private-staging-row-recovery-fixture")]
 pub use filesystem::FixturePrivatePostAppendWitness;
 
+#[cfg(feature = "private-staging-plan-disposition-fixture")]
+pub use filesystem::FixturePrivateSuccessorObservation;
+
 #[cfg(feature = "d1c-id1")]
 pub use capabilities::Mode3Requirements;
 

@@ -13,6 +13,7 @@ build = false
 path = "src/lib.rs"
 [features]
 default = []
+private-staging-plan-disposition-fixture = ["private-staging-row-recovery-fixture", "samueldb-core/private-staging-plan-disposition-fixture"]
 private-staging-row-recovery-fixture = ["private-staging-dispatch-fixture", "samueldb-core/private-staging-row-recovery-fixture"]
 private-staging-dispatch-fixture = ["private-staging-successor-fixture", "samueldb-core/private-staging-dispatch-fixture"]
 private-staging-successor-fixture = ["private-staging-settlement-fixture", "samueldb-core/private-staging-successor-fixture"]
