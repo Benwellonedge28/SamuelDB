@@ -4513,8 +4513,20 @@ impl<'v, 'p, 'a> LocalAuthorityGuard<'v, 'p, 'a> {
         g: &mut RequestGrant<'a>,
     ) -> Result<()> {
         witness.check_binding(self, g)?;
-        self.recheck(g)?;
-        let source_lock = self.journal.source.lock_endpoint(g)?;
+        if let Err(e) = self.recheck(g) {
+            witness.failed.store(true, Ordering::Release);
+            return Err(e);
+        }
+        let source_lock = match self.journal.source.lock_endpoint(g) {
+            Ok(file) => file,
+            Err(e) => {
+                if e.code() != ErrorCode::Busy {
+                    witness.failed.store(true, Ordering::Release);
+                    self.failed.store(true, Ordering::Release);
+                }
+                return Err(e);
+            }
+        };
         let check = self.recheck_source_cut_locked(witness, &source_lock, g);
         let unlock = source_lock.unlock().map_err(io);
         let result = check.and(unlock);
@@ -4706,10 +4718,16 @@ impl<'q, 'v, 'p, 'a> LocalAuthorityQuiescence<'q, 'v, 'p, 'a> {
         g: &mut RequestGrant<'a>,
     ) -> Result<()> {
         witness.check_binding(self.guard, g)?;
-        self.recheck(g)?;
-        self.guard
-            .recheck_source_cut_locked(witness, &self.source_lock, g)?;
-        self.recheck(g)
+        let result = (|| {
+            self.recheck(g)?;
+            self.guard
+                .recheck_source_cut_locked(witness, &self.source_lock, g)?;
+            self.recheck(g)
+        })();
+        if result.is_err() {
+            witness.failed.store(true, Ordering::Release);
+        }
+        result
     }
     /// Retain an exact complete source and target physical cut under all
     /// three original cooperative locks. Owner supplies semantic roster.
@@ -4788,6 +4806,92 @@ struct AuthorityCutMember {
     id: FileId,
     mode: u32,
 }
+// Checked temporary name index for exact closed-roster uniqueness. Use an
+// explicit fallible heapsort: no implicit allocator and no unaccounted
+// comparator work or fallible comparator hidden inside std sorting.
+#[cfg(feature = "relocation-authority-fixture")]
+fn authority_name_order(
+    left: Name<'_>,
+    right: Name<'_>,
+    g: &mut RequestGrant<'_>,
+) -> Result<core::cmp::Ordering> {
+    g.consume_work(1)?;
+    let role = left.parent().index().cmp(&right.parent().index());
+    if role != core::cmp::Ordering::Equal {
+        return Ok(role);
+    }
+    g.consume_work(units(left.as_str().len().min(right.as_str().len()))?)?;
+    Ok(left.as_str().as_bytes().cmp(right.as_str().as_bytes()))
+}
+#[cfg(feature = "relocation-authority-fixture")]
+fn authority_sift_names(
+    keys: &mut [Name<'_>],
+    mut root: usize,
+    end: usize,
+    g: &mut RequestGrant<'_>,
+) -> Result<()> {
+    while root < end / 2 {
+        let mut child = root
+            .checked_mul(2)
+            .and_then(|v| v.checked_add(1))
+            .ok_or_else(overflow)?;
+        let right = child.checked_add(1).ok_or_else(overflow)?;
+        if right < end
+            && authority_name_order(keys[child], keys[right], g)? == core::cmp::Ordering::Less
+        {
+            child = right;
+        }
+        if authority_name_order(keys[root], keys[child], g)? != core::cmp::Ordering::Less {
+            break;
+        }
+        g.consume_work(1)?;
+        keys.swap(root, child);
+        root = child;
+    }
+    Ok(())
+}
+#[cfg(feature = "relocation-authority-fixture")]
+fn authority_sort_names(keys: &mut [Name<'_>], g: &mut RequestGrant<'_>) -> Result<()> {
+    let length = keys.len();
+    for root in (0..length / 2).rev() {
+        authority_sift_names(keys, root, length, g)?;
+    }
+    for end in (1..length).rev() {
+        g.consume_work(1)?;
+        keys.swap(0, end);
+        authority_sift_names(keys, 0, end, g)?;
+    }
+    Ok(())
+}
+#[cfg(feature = "relocation-authority-fixture")]
+fn authority_roster_counts<'a>(
+    roster: &[RestoreLayoutMember<'_>],
+    g: &mut RequestGrant<'a>,
+) -> Result<[u64; 4]> {
+    let mut keys = g.try_retained_vector(units(roster.len())?)?;
+    let result = (|| {
+        let mut counts = [4u64, 0, 0, 0];
+        for entry in roster {
+            g.consume_work(1)?;
+            let name = entry.name.name()?;
+            g.check_input_bytes(units(entry.bytes.len())?)?;
+            counts[name.parent().index()] = counts[name.parent().index()]
+                .checked_add(1)
+                .ok_or_else(overflow)?;
+            keys.try_push_owned(name).map_err(|_| overflow())?;
+        }
+        authority_sort_names(keys.as_mut_slice(), g)?;
+        for adjacent in keys.as_slice().windows(2) {
+            if authority_name_order(adjacent[0], adjacent[1], g)? != core::cmp::Ordering::Less {
+                return Err(denied());
+            }
+        }
+        Ok(counts)
+    })();
+    keys.release_checked()?;
+    result
+}
+
 #[cfg(feature = "relocation-authority-fixture")]
 struct AuthorityEndpointCut<'c, 'a> {
     roster: &'c [RestoreLayoutMember<'c>],
@@ -4802,20 +4906,7 @@ impl<'c, 'a> AuthorityEndpointCut<'c, 'a> {
         g: &mut RequestGrant<'a>,
     ) -> Result<Self> {
         endpoint.recheck(g)?;
-        let mut counts = [4u64, 0, 0, 0];
-        for (index, entry) in roster.iter().enumerate() {
-            let name = entry.name.name()?;
-            g.check_input_bytes(units(entry.bytes.len())?)?;
-            for old in &roster[..index] {
-                g.consume_work(1)?;
-                if old.name.name()? == name {
-                    return Err(denied());
-                }
-            }
-            counts[name.parent().index()] = counts[name.parent().index()]
-                .checked_add(1)
-                .ok_or_else(overflow)?;
-        }
+        let counts = authority_roster_counts(roster, g)?;
         let mut members = g.try_retained_vector(units(roster.len())?)?;
         let result = (|| {
             for entry in roster {
@@ -7762,6 +7853,151 @@ mod tests {
 
     #[cfg(feature = "relocation-authority-fixture")]
     #[test]
+    fn authority_roster_index_scales_with_checked_work_and_exact_roles() {
+        let keys: Vec<_> = (0..8192).map(|i| format!("m{i:05}")).collect();
+        let roster: Vec<_> = keys
+            .iter()
+            .rev()
+            .map(|key| RestoreLayoutMember {
+                name: RestoreLayoutName::Member(Name::immutable(Parent::Data, key).unwrap()),
+                bytes: b"payload",
+            })
+            .collect();
+        for mode in 0..4 {
+            let bound = authority_test_bound()
+                .with(Dimension::WorkUnits, if mode == 3 { 20 } else { 2_000_000 });
+            let ledger = ResourceLedger::new(bound);
+            let mut g = ledger.admit(Estimate::known(bound)).unwrap();
+            match mode {
+                0 => {
+                    // Old pairwise comparison alone requires 33,550,336
+                    // WorkUnits for these inputs; actual admitted 2,000,000.
+                    assert_eq!(
+                        authority_roster_counts(&roster, &mut g).unwrap(),
+                        [4, 0, 8192, 0]
+                    );
+                }
+                1 => {
+                    let duplicate = [
+                        RestoreLayoutMember {
+                            name: roster[0].name,
+                            bytes: b"one",
+                        },
+                        RestoreLayoutMember {
+                            name: roster[100].name,
+                            bytes: b"two",
+                        },
+                        RestoreLayoutMember {
+                            name: roster[0].name,
+                            bytes: b"different payload",
+                        },
+                    ];
+                    assert!(authority_roster_counts(&duplicate, &mut g).is_err());
+                }
+                2 => {
+                    let roles = [
+                        RestoreLayoutMember {
+                            name: RestoreLayoutName::Current(Slot::B),
+                            bytes: b"b",
+                        },
+                        RestoreLayoutMember {
+                            name: RestoreLayoutName::Member(
+                                Name::immutable(Parent::Wal, "same").unwrap(),
+                            ),
+                            bytes: b"wal",
+                        },
+                        RestoreLayoutMember {
+                            name: RestoreLayoutName::Member(
+                                Name::immutable(Parent::Data, "same").unwrap(),
+                            ),
+                            bytes: b"data",
+                        },
+                        RestoreLayoutMember {
+                            name: RestoreLayoutName::Current(Slot::A),
+                            bytes: b"a",
+                        },
+                    ];
+                    assert_eq!(
+                        authority_roster_counts(&roles, &mut g).unwrap(),
+                        [6, 0, 1, 1]
+                    );
+                    assert_eq!(authority_roster_counts(&[], &mut g).unwrap(), [4, 0, 0, 0]);
+                }
+                _ => assert!(authority_roster_counts(&roster, &mut g).is_err()),
+            }
+            g.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
+    #[cfg(feature = "relocation-authority-fixture")]
+    #[test]
+    fn actual_large_original_source_roster_preserves_input_order_and_refuses_extra_member() {
+        let src = TestPath::new();
+        let dst = TestPath::new();
+        let authority = TestPath::new();
+        let bound = authority_test_bound();
+        let ledger = ResourceLedger::new(bound);
+        let mut owner = ledger.admit(Estimate::known(bound)).unwrap();
+        let mut source = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+        let target = FixtureRoot::provision(&dst.0, scope(), &mut owner).unwrap();
+        let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+        let names: Vec<_> = (0..128).map(|i| format!("m{i:05}")).collect();
+        let values: Vec<_> = (0..128).map(|i| format!("bytes-{i}")).collect();
+        let roster: Vec<_> = names
+            .iter()
+            .zip(&values)
+            .rev()
+            .map(|(name, bytes)| RestoreLayoutMember {
+                name: RestoreLayoutName::Member(Name::immutable(Parent::Data, name).unwrap()),
+                bytes: bytes.as_bytes(),
+            })
+            .collect();
+        let mut fence = source.acquire(&mut g).unwrap();
+        for entry in &roster {
+            fence
+                .create_immutable(entry.name.name().unwrap(), entry.bytes, &mut g)
+                .unwrap();
+        }
+        let prior = fence.capture_original_cut(&roster, &mut g).unwrap();
+        // Sorting only the temporary name index preserves exact caller order
+        // and the corresponding actual original retained member identities.
+        assert_eq!(prior.cut.members.as_slice().len(), roster.len());
+        for (entry, member) in roster.iter().zip(prior.cut.members.as_slice()) {
+            let actual = src.0.join("data").join(entry.name.name().unwrap().as_str());
+            assert_eq!(member.id, FileId::from(&fs::metadata(actual).unwrap()));
+        }
+        let original = fence.root_witness();
+        fence.release_read_checked(original, &mut g).unwrap();
+        let journal = LocalAuthorityJournal::provision(
+            &authority.0,
+            source.authority_endpoint(&mut g).unwrap(),
+            target.authority_endpoint(&mut g).unwrap(),
+            1,
+            b"no writer",
+            lineage,
+            &mut g,
+        )
+        .unwrap();
+        let guard = journal.acquire(1, b"no writer", &mut g).unwrap();
+        guard.recheck_source_cut(&prior, &mut g).unwrap();
+        let extra = src.0.join("data/extra-member");
+        fs::write(&extra, b"extra").unwrap();
+        assert!(guard.recheck_source_cut(&prior, &mut g).is_err());
+        assert!(guard.release_checked(&mut g).is_err());
+        fs::remove_file(extra).unwrap();
+        let guard = journal.acquire(1, b"no writer", &mut g).unwrap();
+        assert!(guard.recheck_source_cut(&prior, &mut g).is_err());
+        guard.release_checked(&mut g).unwrap();
+        prior.release_checked(&g).unwrap();
+        journal.release_checked(&mut g).unwrap();
+        g.release_checked().unwrap();
+        owner.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[cfg(feature = "relocation-authority-fixture")]
+    #[test]
     fn actual_original_source_cut_reopens_under_current_journal_after_drain() {
         for tamper in [false, true] {
             let src = TestPath::new();
@@ -8497,16 +8733,16 @@ mod tests {
                 let mut quiet = prepared.acquire_quiescence(&mut g).unwrap();
                 quiet.recheck_source_cut(&original_cut, &mut g).unwrap();
                 assert_eq!(child(8), Some(79));
-                let cut = quiet
+                let physical_cut = quiet
                     .capture_closed_cut(&source_roster, &target_roster, &mut g)
                     .unwrap();
-                cut.recheck(&mut g).unwrap();
+                physical_cut.recheck(&mut g).unwrap();
                 assert_eq!(
-                    cut.source.as_ref().unwrap().members.as_slice()[0].id,
+                    physical_cut.source.as_ref().unwrap().members.as_slice()[0].id,
                     original_source_id
                 );
                 assert_eq!(
-                    cut.target.as_ref().unwrap().members.as_slice()[0].id,
+                    physical_cut.target.as_ref().unwrap().members.as_slice()[0].id,
                     original_target_id
                 );
                 assert_eq!(
@@ -8517,9 +8753,27 @@ mod tests {
                     FileId::from(&original_target.metadata().unwrap()),
                     original_target_id
                 );
-                cut.release_checked(&mut g).unwrap();
+                physical_cut.release_checked(&mut g).unwrap();
                 quiet.release_checked(&mut g).unwrap();
                 prepared.release_checked(&mut g).unwrap();
+                let guard = journal.acquire(5, b"target prepared", &mut g).unwrap();
+                let original_path = src.0.join("wal/process-cut");
+                if cut == 4 {
+                    let alias = src.0.join("wal/process-cut-alias");
+                    fs::hard_link(&original_path, &alias).unwrap();
+                    assert!(guard.recheck_source_cut(&original_cut, &mut g).is_err());
+                    fs::remove_file(alias).unwrap();
+                } else {
+                    let old = fs::read(&original_path).unwrap();
+                    fs::remove_file(&original_path).unwrap();
+                    fs::write(&original_path, old).unwrap();
+                    fs::set_permissions(&original_path, fs::Permissions::from_mode(0o600)).unwrap();
+                    assert!(guard.recheck_source_cut(&original_cut, &mut g).is_err());
+                }
+                assert!(guard.release_checked(&mut g).is_err());
+                let guard = journal.acquire(5, b"target prepared", &mut g).unwrap();
+                assert!(guard.recheck_source_cut(&original_cut, &mut g).is_err());
+                guard.release_checked(&mut g).unwrap();
                 predecessor.release_checked(&g).unwrap();
                 witness.release_checked(&g).unwrap();
             }

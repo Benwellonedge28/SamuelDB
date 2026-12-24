@@ -1297,3 +1297,428 @@ impl<'a> PreparedPrivateImportPlan<'a> {
             .and(self.creates.into_replay().release_checked())
     }
 }
+
+/// Exact original private create terminal, tied to the retained plan's
+/// independently verified replay. It is not a public result or receipt.
+#[cfg(feature = "d1c-id1")]
+pub struct PrivateCreateTerminal<'p> {
+    binding: crate::ReplayBinding<'p>,
+    position: u64,
+    location: crate::ReservationLocation,
+    coordinates: (u64, u64, u128),
+}
+#[cfg(feature = "d1c-id1")]
+impl PrivateCreateTerminal<'_> {
+    pub fn binding(&self) -> crate::ReplayBinding<'_> {
+        self.binding
+    }
+    pub fn position(&self) -> u64 {
+        self.position
+    }
+    pub fn location(&self) -> crate::ReservationLocation {
+        self.location
+    }
+    pub fn coordinates(&self) -> (u64, u64, u128) {
+        self.coordinates
+    }
+}
+
+/// Full prospective active WAL byte image; exact verified append frames are
+/// hypothetical until an independently qualified physical owner submits them.
+/// No conversion to PreparedWalWrite or a durable terminal is exposed.
+#[cfg(feature = "d1c-id1")]
+pub struct ProspectivePrivateImportImage<'a> {
+    bytes: samueldb_resource::ChargedBuffer<'a, Vec<u8>>,
+    digest: [u8; 32],
+    coordinates: (u64, u64, u128),
+}
+#[cfg(feature = "d1c-id1")]
+impl ProspectivePrivateImportImage<'_> {
+    pub fn bytes(&self) -> &[u8] {
+        self.bytes.as_slice()
+    }
+    pub fn digest(&self) -> [u8; 32] {
+        self.digest
+    }
+    pub fn coordinates(&self) -> (u64, u64, u128) {
+        self.coordinates
+    }
+    pub fn release_checked(self) -> samueldb_error::Result<()> {
+        self.bytes.release_checked()
+    }
+}
+
+#[cfg(feature = "d1c-id1")]
+type ImportFrames<'a> =
+    samueldb_resource::ChargedBuffer<'a, Vec<samueldb_resource::ChargedBuffer<'a, Vec<u8>>>>;
+#[cfg(feature = "d1c-id1")]
+fn push_import_frame<'a>(
+    frames: &mut ImportFrames<'a>,
+    frame: samueldb_resource::ChargedBuffer<'a, Vec<u8>>,
+) -> samueldb_error::Result<()> {
+    if let Err(frame) = frames.try_push_owned(frame) {
+        frame.release_checked()?;
+        return Err(crate::replay_exhausted());
+    }
+    Ok(())
+}
+#[cfg(feature = "d1c-id1")]
+fn release_import_frames(mut frames: ImportFrames<'_>) -> samueldb_error::Result<()> {
+    let mut status = Ok(());
+    while let Some(frame) = frames.swap_remove_owned(0) {
+        status = status.and(frame.release_checked());
+    }
+    status.and(frames.release_checked())
+}
+
+#[cfg(feature = "d1c-id1")]
+impl<'a> PreparedPrivateImportPlan<'a> {
+    /// Re-read complete current exact prefix and match only the actual final
+    /// retained create original; earlier creates cannot resolve the held child.
+    pub fn verify_original_terminal(
+        &self,
+        original: samueldb_core::context::OriginalOperation<'_>,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<PrivateCreateTerminal<'_>> {
+        use samueldb_wal::Record;
+        self.recheck_target(current, g, c)?;
+        let replay = self.creates.replay();
+        let entry = replay.entries().last().ok_or_else(crate::replay_corrupt)?;
+        let binding = entry.binding();
+        if original.store_id().bytes() != binding.key.store
+            || original.scope().tenant() != binding.key.tenant
+            || original.scope().client() != binding.key.client
+            || original.window() != binding.key.window
+            || original.kind() != binding.key.kind
+            || original.digest() != binding.digest
+            || !import_bytes_equal(original.key(), binding.key.key, g, c)?
+        {
+            return Err(crate::replay_denied());
+        }
+        let Some(crate::TerminalCandidate::Committed { position, location }) = entry.terminal()
+        else {
+            return Err(crate::replay_denied());
+        };
+        let last = current.records().last().ok_or_else(crate::replay_corrupt)?;
+        if replay.coverage() != Some(location)
+            || position != self.base_coordinates().0
+            || location.writer != self.context.writer
+            || location.object != self.context.object
+            || last.ordinal() != location.ordinal
+            || !matches!(last.record(),Record::Commit(t) if t.tx==binding.tx && t.digest==binding.digest && t.position==position)
+        {
+            return Err(crate::replay_denied());
+        }
+        self.recheck_target(current, g, c)?;
+        Ok(PrivateCreateTerminal {
+            binding,
+            position,
+            location,
+            coordinates: self.base_coordinates(),
+        })
+    }
+
+    /// Encode exact prospective row frames using the existing WAL owner codec,
+    /// then independently parse/replay the full generated image against the
+    /// original create prefix and complete immutable planned operation census.
+    /// No physical writer, policy permit, visibility or original resolution
+    /// authority is conferred by these bytes.
+    pub fn materialize_candidate(
+        &self,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<ProspectivePrivateImportImage<'a>> {
+        use samueldb_storage_api::{D1cObjectDescriptor, D1cRowEffect};
+        use samueldb_wal::{Begin, Commit, Mutation, OperationKey, Record};
+        self.recheck_target(current, g, c)?;
+        let base = self.base_coordinates();
+        let mut parsed = g.try_retained_vector(base.1)?;
+        let materialized = (|| {
+            for (index, record) in current
+                .records()
+                .iter()
+                .filter(|r| matches!(r.record(), Record::Mutation(_)))
+                .enumerate()
+            {
+                import_cancel(c)?;
+                g.consume_work(1)?;
+                let Record::Mutation(m) = record.record() else {
+                    return Err(crate::replay_corrupt());
+                };
+                let entry = self
+                    .creates
+                    .replay()
+                    .entries()
+                    .get(index)
+                    .ok_or_else(crate::replay_corrupt)?;
+                parsed
+                    .try_push_owned((
+                        entry.binding().object,
+                        samueldb_storage_api::decode_d1c_descriptor(m.value, g, c)?,
+                    ))
+                    .map_err(|_| crate::replay_exhausted())?;
+            }
+            if parsed.as_slice().len() != self.creates.replay().entries().len() {
+                return Err(crate::replay_corrupt());
+            }
+            let mut descriptors = g.try_retained_vector(base.1)?;
+            let result = (|| {
+                for (object_id, descriptor) in parsed.as_slice() {
+                    descriptors
+                        .try_push_owned(D1cObjectDescriptor {
+                            object_id: *object_id,
+                            descriptor,
+                        })
+                        .map_err(|_| crate::replay_exhausted())?;
+                }
+                let count = self.operations().iter().try_fold(0u64, |count, op| {
+                    op.terminal
+                        .checked_sub(op.first)
+                        .and_then(|n| n.checked_add(1))
+                        .and_then(|n| count.checked_add(n))
+                        .ok_or_else(crate::replay_exhausted)
+                })?;
+                let mut frames = g.try_retained_vector(count)?;
+                let result = (|| {
+                    let header: &[u8; 64] = self
+                        .prefix
+                        .as_slice()
+                        .get(..64)
+                        .ok_or_else(crate::replay_corrupt)?
+                        .try_into()
+                        .map_err(|_| crate::replay_corrupt())?;
+                    for op in self.operations() {
+                        import_cancel(c)?;
+                        let b = op.binding();
+                        let decoded = samueldb_storage_api::decode_d1c_write_request(
+                            op.request(),
+                            descriptors.as_slice(),
+                            g,
+                            c,
+                        )?;
+                        if decoded.store() != self.context.store
+                            || decoded.tenant() != self.context.store
+                            || decoded.epoch() != base.1
+                            || decoded.digest(g, c)? != b.digest
+                        {
+                            return Err(crate::replay_denied());
+                        }
+                        let start = frames.as_slice().len();
+                        let begin = Begin {
+                            tx: b.tx,
+                            snapshot: op
+                                .position
+                                .checked_sub(1)
+                                .ok_or_else(crate::replay_corrupt)?,
+                            catalog_epoch: base.1,
+                            policy_epoch: 0,
+                            window: b.key.window,
+                            digest: b.digest,
+                            key: Some(OperationKey {
+                                tenant: b.key.tenant,
+                                client: b.key.client,
+                                kind: b.key.kind,
+                                key: b.key.key,
+                            }),
+                        };
+                        push_import_frame(
+                            &mut frames,
+                            samueldb_wal::encode_begin(&begin, op.first, g, c)?,
+                        )?;
+                        let mut ordinal = op
+                            .first
+                            .checked_add(1)
+                            .ok_or_else(crate::replay_exhausted)?;
+                        let mut cursor = decoded.mutations();
+                        while let Some(m) = cursor.next(g, c)? {
+                            let D1cRowEffect::Put(value) = m.effect else {
+                                return Err(crate::replay_denied());
+                            };
+                            if m.old_position.is_some() {
+                                return Err(crate::replay_denied());
+                            }
+                            let mutation = Mutation {
+                                tx: b.tx,
+                                object: m.object_id,
+                                kind: 1,
+                                key: m.key,
+                                old_position: None,
+                                value_kind: 1,
+                                value,
+                            };
+                            push_import_frame(
+                                &mut frames,
+                                samueldb_wal::encode_mutation(&mutation, ordinal, g, c)?,
+                            )?;
+                            ordinal = ordinal.checked_add(1).ok_or_else(crate::replay_exhausted)?;
+                        }
+                        cursor.finish()?;
+                        if ordinal != op.terminal {
+                            return Err(crate::replay_corrupt());
+                        }
+                        let batch = frames
+                            .as_slice()
+                            .get(start..)
+                            .ok_or_else(crate::replay_corrupt)?;
+                        let count =
+                            u64::try_from(batch.len()).map_err(|_| crate::replay_exhausted())?;
+                        let mut refs = g.try_retained_vector(count)?;
+                        let digest_result = (|| {
+                            for frame in batch {
+                                refs.try_push(frame.as_slice())?;
+                            }
+                            samueldb_wal::batch_digest(header, refs.as_slice(), op.first, g, c)
+                        })();
+                        refs.release_checked()?;
+                        let batch_digest = digest_result?;
+                        let commit = Commit {
+                            tx: b.tx,
+                            position: op.position,
+                            first: op.first,
+                            last: op
+                                .terminal
+                                .checked_sub(1)
+                                .ok_or_else(crate::replay_corrupt)?,
+                            count: u32::try_from(count).map_err(|_| crate::replay_exhausted())?,
+                            digest: b.digest,
+                            batch_digest,
+                        };
+                        push_import_frame(
+                            &mut frames,
+                            samueldb_wal::encode_commit(&commit, op.terminal, g, c)?,
+                        )?;
+                    }
+                    if u64::try_from(frames.as_slice().len())
+                        .map_err(|_| crate::replay_exhausted())?
+                        != count
+                    {
+                        return Err(crate::replay_corrupt());
+                    }
+                    let length = frames.as_slice().iter().try_fold(
+                        u64::try_from(self.prefix.as_slice().len())
+                            .map_err(|_| crate::replay_exhausted())?,
+                        |n, v| {
+                            n.checked_add(
+                                u64::try_from(v.as_slice().len())
+                                    .map_err(|_| crate::replay_exhausted())?,
+                            )
+                            .ok_or_else(crate::replay_exhausted)
+                        },
+                    )?;
+                    let mut bytes = g.try_retained_vector(length)?;
+                    let result = (|| {
+                        for part in core::iter::once(self.prefix.as_slice())
+                            .chain(frames.as_slice().iter().map(|f| f.as_slice()))
+                        {
+                            for chunk in part.chunks(64) {
+                                import_cancel(c)?;
+                                g.consume_work(
+                                    u64::try_from(chunk.len())
+                                        .map_err(|_| crate::replay_exhausted())?,
+                                )?;
+                                for &b in chunk {
+                                    bytes.try_push(b)?;
+                                }
+                            }
+                        }
+                        Ok(())
+                    })();
+                    match result {
+                        Ok(()) => Ok(bytes),
+                        Err(e) => {
+                            bytes.release_checked()?;
+                            Err(e)
+                        }
+                    }
+                })();
+                if let Err(e) = release_import_frames(frames) {
+                    if let Ok(bytes) = result {
+                        bytes.release_checked()?;
+                    }
+                    return Err(e);
+                }
+                result
+            })();
+            if let Err(e) = descriptors.release_checked() {
+                if let Ok(bytes) = result {
+                    bytes.release_checked()?;
+                }
+                return Err(e);
+            }
+            result
+        })();
+        if let Err(e) = parsed.release_checked() {
+            if let Ok(bytes) = materialized {
+                bytes.release_checked()?;
+            }
+            return Err(e);
+        }
+        let bytes = materialized?;
+        let verified = (|| {
+            let staged = samueldb_wal::scan_segment(bytes.as_slice(), self.context, g, c)?;
+            let digest = staged.observed_digest();
+            let checked = (|| {
+                let mut creates = g.try_retained_vector(base.1)?;
+                let checked = (|| {
+                    for entry in self.creates.replay().entries() {
+                        creates
+                            .try_push_owned(entry.binding())
+                            .map_err(|_| crate::replay_exhausted())?;
+                    }
+                    let mut rows = g.try_retained_vector(
+                        u64::try_from(self.operations().len())
+                            .map_err(|_| crate::replay_exhausted())?,
+                    )?;
+                    let result = (|| {
+                        for op in self.operations() {
+                            rows.try_push_owned(PrivateImportStage {
+                                binding: op.binding(),
+                                request: op.request(),
+                            })
+                            .map_err(|_| crate::replay_exhausted())?;
+                        }
+                        let replay = RecoveredImportStageCandidate::verify(
+                            current,
+                            &staged,
+                            self.context,
+                            self.digest,
+                            digest,
+                            creates.as_slice(),
+                            rows.as_slice(),
+                            g,
+                            c,
+                        )?;
+                        let matches = replay.coordinates() == self.coordinates;
+                        replay.release_checked()?;
+                        if !matches {
+                            return Err(crate::replay_corrupt());
+                        }
+                        Ok(())
+                    })();
+                    rows.release_checked()?;
+                    result
+                })();
+                creates.release_checked()?;
+                checked
+            })();
+            staged.release_checked()?;
+            checked?;
+            self.recheck_target(current, g, c)?;
+            Ok(digest)
+        })();
+        match verified {
+            Ok(digest) => Ok(ProspectivePrivateImportImage {
+                bytes,
+                digest,
+                coordinates: self.coordinates,
+            }),
+            Err(e) => {
+                bytes.release_checked()?;
+                Err(e)
+            }
+        }
+    }
+}

@@ -95,7 +95,9 @@ pub use recovery::{
     NativeRetainedRead, NativeSealedTail, NativeSealedTailExpected,
 };
 #[cfg(feature = "d1c-process-crash-verify")]
-pub use recovery::{ReadOnlyGenesisCapture, ReadOnlyGenesisInspection};
+pub use recovery::{
+    NativeDrainedRead, NativeDrainedReadView, ReadOnlyGenesisCapture, ReadOnlyGenesisInspection,
+};
 #[cfg(feature = "d1c-id1")]
 pub use segment::verify_immutable;
 

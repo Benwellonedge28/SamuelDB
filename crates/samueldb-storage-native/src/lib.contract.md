@@ -378,3 +378,7 @@ Export NativeAuthorityFence/NativeAuthorityPort only under relocation-authority-
 ## Rev255 scoped physical drain result
 
 Expose NativeSourceDrained only as the opaque result of original Native owner checked disposal in the existing D1C fixture scope. It exposes inert comparison fields, not a writable object, platform fence, original cleanup permit or semantic authority. No new dependency or default profile is introduced. The selected journal-mediated method remains separately feature-gated through the existing relocation authority fixture. Direct external construction is compile-fail verified.
+
+## Rev257 selected original-bound read custody
+
+Re-export NativeDrainedRead and NativeDrainedReadView only under the existing process-verification feature. The proof borrows the exact original read owner, prior Native checked drain and independently expected bytes, and enables only rechecked access to actual retained four-member byte slices. The view is inert data and non-authoritative; no additional feature, dependency, writer provider, logical replay or claim-settlement entry point is introduced.

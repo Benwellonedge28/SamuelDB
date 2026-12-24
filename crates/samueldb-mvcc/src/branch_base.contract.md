@@ -267,3 +267,57 @@ Design only: no source, build, deployment or runtime authority. Preserve previou
 **REQ-D1D4FDFF2AC458B6DB97-R222-01.** Retained branch fixture checks complete immutable independently supplied sorted stable row IDs/value observations, exact parent scope/identity/generation/cut/catalog epoch and explicit separate branch isolation. Retained result borrows the exact original fixture/observation. Copy preholds the exact row vector through Resource, copies complete original rows, independently compares every copied row with original, and allows a detached CopiedBase without original lifetime. Valid zero-row fixture is permitted; checked cancellation, resource refusal, stale identity, missing evidence and duplicate/unsorted rows return no partial result. No live pin or writer authority.
 
 **TEST-D1D4FDFF2AC458B6DB97-R222-01 (verifies REQ-D1D4FDFF2AC458B6DB97-R222-01).** mv02_exact_retained_and_detached_copy, mv02_refuses_stale_duplicate_incomplete_and_cancel and mv02_copy_one_short_work_and_memory_no_partial exercise exact no-fallback, independent comparator, pointer separation, copy lifetime, stale/denied/cancel and one-short budget; checked resource settlement. Local selected-source evidence lives in the separate revision register; D0 metadata retains runtime NotRun, and production activation remains excluded.
+
+## Rev257 — Original retained branch and detached copied-base revalidation
+
+**REQ-D1D4FDFF2AC458B6DB97-R257-01.** The existing selected MVCC-PLAN-V1
+retained branch-base fixture MUST explicitly revalidate the exact original
+borrowed BaseFixture and original cut/branch against a separately supplied
+current complete authorized immutable observation, not substitute a newly
+constructed fixture with copied equal labels or rows, reuse the same old
+observation reference as current proof, or select a later parent head.
+Both retained original and current observation must keep the exact parent
+scope/identity/generation/cut/catalog epoch and branch isolation; complete,
+ordered IDs and original Option<i128> values must match. Unavailable retained
+proof, denied branch isolation, changed parent or content, cancellation
+or work shortage refuses; successful logical review owns no actual pin,
+current authority, branch writer or disclosure. The retained case
+continues to own no Resource backing, and meters the caller's admitted
+comparison effort without minting a new retention identity.
+
+**REQ-D1D4FDFF2AC458B6DB97-R257-02.** The detached copied-base fixture MUST
+verify two separately supplied complete immutable ordered logical
+observations against its exact owned original copy/parent metadata/branch,
+even after the original fixture borrow ends. Verify original Resource
+ledger before consuming work; nonempty observations cannot alias their
+peer's backing or the plan's own backing. Distinct observation object
+required even for valid empty copies. Compare every stable row identity
+and exact field including None, Some(0), minimum and maximum i128; reject
+missing, extra, altered, reordered or substituted values/branch/cut.
+Bounded linear paid iteration, no new allocation or arbitrary semantic
+count cap; on cancellation/exhaustion only the existing original copy
+remains accounted until checked disposal. Logical match is not physical
+provenance or proof of independent source acquisition; the actual owner
+must separately qualify both observations at its gate. No branch, merge,
+publication, erasure, rollback, writer or cross-tenant authority.
+
+**TEST-D1D4FDFF2AC458B6DB97-R257-01 (Pass, scoped local selected fixture).**
+`mv02_retained_current_must_be_original_borrow_and_exact_cut` checks
+original retained exact positive, equal-label substituted fixture,
+old observation reuse, changed parent generation/cut, changed branch,
+incomplete or denied isolation, changed None to Some(0), cancellation,
+then exact original retry and zero final accounted charge.
+
+**TEST-D1D4FDFF2AC458B6DB97-R257-02 (Pass, scoped local selected fixture).**
+`mv02_detached_copy_exact_independent_inventory_and_ledger`,
+`mv02_detached_copy_many_rows_checked_exactly` and
+`mv02_detached_copy_work_refusal_retains_custody` exercise detached
+lifetime after original fixture is gone, copied independent readbacks,
+alias rejection, wrong parent/branch metadata, incomplete proof,
+changed absent/zero/min/max values, missing/reordered rows, foreign
+ledger with unchanged allowance, valid empty inventory, 2,048 exact
+ordered rows including sparse None/zero/positive values and altered final
+row, cancellation/work shortage and exact charge settlement. All scoped
+owner tests and strict Clippy pass. Document frontmatter runtime evidence
+remains NotRun for comprehensive implementation; no production branch
+activation or D4 claim.

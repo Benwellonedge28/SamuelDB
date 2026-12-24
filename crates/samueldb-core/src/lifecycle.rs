@@ -60,6 +60,9 @@ enum PrivateStaging {
     ReviewActive(ChildId),
     Reviewed(ChildId),
     ReviewUnresolved(ChildId),
+    ResolutionActive(ChildId),
+    PrivateCommitObserved(ChildId),
+    ResolutionUnresolved(ChildId),
 }
 
 #[cfg(feature = "private-staging-retirement-fixture")]
@@ -501,6 +504,65 @@ impl<'a> Gate<'a> {
             PrivateStaging::Reviewed(id)
         } else {
             PrivateStaging::ReviewUnresolved(id)
+        });
+        Ok(())
+    }
+
+    /// Observe one exact private terminal after an original one-use review.
+    /// This diagnostic never changes the counted original child or its lease.
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    pub(crate) fn begin_private_stage_resolution(&self, id: ChildId) -> Result<()> {
+        let mut s = self.lock()?;
+        if s.state != LifecycleState::Unavailable
+            || s.closing
+            || s.private_staging != Some(PrivateStaging::Reviewed(id))
+            || Self::child(&s, id)?.state != ChildState::Unresolved
+            || s.book
+                .as_slice()
+                .iter()
+                .flatten()
+                .any(|child| child.id != id)
+        {
+            return Err(denied());
+        }
+        s.closing = true;
+        s.private_staging = Some(PrivateStaging::ResolutionActive(id));
+        Ok(())
+    }
+
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    pub(crate) fn validate_private_stage_resolution(&self, id: ChildId) -> Result<()> {
+        let s = self.lock()?;
+        if s.state != LifecycleState::Unavailable
+            || !s.closing
+            || s.private_staging != Some(PrivateStaging::ResolutionActive(id))
+            || Self::child(&s, id)?.state != ChildState::Unresolved
+            || s.book
+                .as_slice()
+                .iter()
+                .flatten()
+                .any(|child| child.id != id)
+        {
+            return Err(denied());
+        }
+        Ok(())
+    }
+
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    pub(crate) fn end_private_stage_resolution(&self, id: ChildId, committed: bool) -> Result<()> {
+        let mut s = self.lock()?;
+        if s.state != LifecycleState::Unavailable
+            || !s.closing
+            || s.private_staging != Some(PrivateStaging::ResolutionActive(id))
+            || Self::child(&s, id)?.state != ChildState::Unresolved
+        {
+            return Err(denied());
+        }
+        s.closing = false;
+        s.private_staging = Some(if committed {
+            PrivateStaging::PrivateCommitObserved(id)
+        } else {
+            PrivateStaging::ResolutionUnresolved(id)
         });
         Ok(())
     }

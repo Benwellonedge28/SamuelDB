@@ -2647,6 +2647,220 @@ impl<'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, '_, '
     }
 }
 
+/// Inert physical coordinates supplied by the exact typed replay owner.
+/// Raw coordinates are never evidence of an original operation by themselves.
+#[cfg(feature = "private-staging-retirement-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct PrivateStageCommitCoordinates {
+    pub transaction: [u8; 16],
+    pub object: [u8; 16],
+    pub position: u64,
+    pub wal_writer: [u8; 16],
+    pub wal_object: u64,
+    pub wal_ordinal: u64,
+}
+#[cfg(feature = "private-staging-retirement-fixture")]
+impl PrivateStageCommitCoordinates {
+    fn valid(self) -> bool {
+        self.transaction != [0; 16]
+            && self.object != [0; 16]
+            && self.position != 0
+            && self.wal_writer != [0; 16]
+            && self.wal_object != 0
+            && self.wal_ordinal != 0
+    }
+}
+
+/// Explicit non-positive diagnostic. Absent requires independently complete
+/// coverage; incomplete cannot masquerade as absence. None clears custody.
+#[cfg(feature = "private-staging-retirement-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum PrivateStageResolutionRefusal {
+    Absent,
+    Incomplete,
+    Conflicting,
+    Unknown,
+}
+
+/// Selected diagnostic result from one exact original private replay.
+/// A known private physical decision is not ordinary Completed, a receipt,
+/// an operation resolution of the original Core child, or writer authority.
+///
+/// ```compile_fail
+/// use samueldb_core::PrivateStageResolution;
+/// fn forge() -> PrivateStageResolution { PrivateStageResolution { outcome: todo!() } }
+/// ```
+#[cfg(feature = "private-staging-retirement-fixture")]
+pub struct PrivateStageResolution {
+    outcome: core::result::Result<PrivateStageCommitCoordinates, PrivateStageResolutionRefusal>,
+}
+#[cfg(feature = "private-staging-retirement-fixture")]
+impl PrivateStageResolution {
+    pub fn private_commit_coordinates(&self) -> Option<PrivateStageCommitCoordinates> {
+        self.outcome.ok()
+    }
+    pub fn refusal(&self) -> Option<PrivateStageResolutionRefusal> {
+        self.outcome.err()
+    }
+}
+
+/// Exact original selected read-only resolution observation admission. No
+/// ordinary operation or cleanup permit, no authority to execute or settle.
+///
+/// ```compile_fail
+/// use samueldb_core::PrivateStageResolutionPermit;
+/// fn forge<'p,'a>() -> PrivateStageResolutionPermit<'p,'a> {
+///     PrivateStageResolutionPermit { identity: todo!(), original: todo!(), child: todo!(), lineage: todo!(), gate: todo!() }
+/// }
+/// ```
+#[cfg(feature = "private-staging-retirement-fixture")]
+pub struct PrivateStageResolutionPermit<'p, 'a> {
+    identity: DurableIdentity<'p, 'a>,
+    original: OriginalOperation<'p>,
+    child: ChildId,
+    lineage: samueldb_resource::AttemptLineage<'a>,
+    gate: &'p Gate<'a>,
+}
+#[cfg(feature = "private-staging-retirement-fixture")]
+impl<'p, 'a> PrivateStageResolutionPermit<'p, 'a> {
+    pub const fn identity(&self) -> &DurableIdentity<'p, 'a> {
+        &self.identity
+    }
+    pub const fn original(&self) -> OriginalOperation<'p> {
+        self.original
+    }
+    pub const fn child_sequence(&self) -> u64 {
+        self.child.sequence
+    }
+    pub fn validate_current(&self) -> Result<()> {
+        self.gate.validate_private_stage_resolution(self.child)
+    }
+    pub fn same_ledger(&self, grant: &RequestGrant<'a>) -> bool {
+        self.lineage.matches_grant(grant)
+    }
+}
+
+/// Exact selected owner's independent typed replay classification. Owner
+/// must derive the observed original and physical coordinates from real
+/// retained current proof, never only from the expected request or a plan.
+#[cfg(feature = "private-staging-retirement-fixture")]
+pub struct PrivateStageResolutionObservation<'p, 'a> {
+    permit: &'p PrivateStageResolutionPermit<'p, 'a>,
+    original: OriginalOperation<'p>,
+    outcome: core::result::Result<PrivateStageCommitCoordinates, PrivateStageResolutionRefusal>,
+}
+#[cfg(feature = "private-staging-retirement-fixture")]
+impl<'p, 'a> PrivateStageResolutionObservation<'p, 'a> {
+    pub fn from_owner_commit(
+        permit: &'p PrivateStageResolutionPermit<'p, 'a>,
+        observed_original: OriginalOperation<'_>,
+        coordinates: PrivateStageCommitCoordinates,
+    ) -> Result<Self> {
+        if observed_original != permit.original || !coordinates.valid() {
+            return Err(denied());
+        }
+        Ok(Self {
+            permit,
+            original: permit.original,
+            outcome: Ok(coordinates),
+        })
+    }
+    pub fn from_owner_unresolved(
+        permit: &'p PrivateStageResolutionPermit<'p, 'a>,
+        original: OriginalOperation<'_>,
+        refusal: PrivateStageResolutionRefusal,
+    ) -> Result<Self> {
+        if original != permit.original {
+            return Err(denied());
+        }
+        Ok(Self {
+            permit,
+            original: permit.original,
+            outcome: Err(refusal),
+        })
+    }
+}
+
+/// Distinct exact owner operation, not an ordinary resolve or proof of a
+/// fresh private writer. Only the concrete static owner interprets E.
+#[cfg(feature = "private-staging-retirement-fixture")]
+pub trait PrivateStageResolutionPort<'a, E>: PrivateStagingRetirementPort<'a> {
+    fn resolve_private_stage<'p>(
+        &self,
+        permit: &'p PrivateStageResolutionPermit<'p, 'a>,
+        instance: &Self::InstanceToken,
+        evidence: E,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivateStageResolutionObservation<'p, 'a>>;
+}
+
+#[cfg(feature = "private-staging-retirement-fixture")]
+impl<'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, '_, 'a, '_, P> {
+    /// Diagnostic observation of one exact original private terminal against
+    /// independent complete current typed replay. Original operation and lease
+    /// stay counted unresolved even after positive private commit evidence.
+    pub fn observe_private_stage_resolution<E>(
+        &self,
+        evidence: E,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivateStageResolution>
+    where
+        P: PrivateStageResolutionPort<'a, E>,
+    {
+        let db = self.database;
+        if !db.same_ledger(grant)? || !grant.held().fits(db.context.ceiling) {
+            return Err(denied());
+        }
+        let identity_bytes = u64::try_from(self.original.kind().len())
+            .map_err(|_| denied())?
+            .checked_add(u64::try_from(self.original.key().len()).map_err(|_| denied())?)
+            .ok_or_else(denied)?;
+        grant.check_input_bytes(identity_bytes)?;
+        grant.consume_work(
+            identity_bytes
+                .checked_add(db.context.child_capacity)
+                .ok_or_else(denied)?,
+        )?;
+        let (mut owned, lineage) = grant.split_attempt(grant.held())?;
+        if let Err(e) = db.gate.begin_private_stage_resolution(self.child) {
+            owned.release_checked()?;
+            return Err(e);
+        }
+        let permit = PrivateStageResolutionPermit {
+            identity: db.identity.project_same_instance(),
+            original: self.original,
+            child: self.child,
+            lineage,
+            gate: &db.gate,
+        };
+        let result = (|| {
+            let owner = db.adapter_cleanup()?;
+            permit.validate_current()?;
+            let observed =
+                owner.resolve_private_stage(&permit, &db.instance, evidence, &mut owned)?;
+            if !core::ptr::eq(observed.permit, &permit)
+                || observed.original != self.original
+                || observed
+                    .outcome
+                    .is_ok_and(|coordinates| !coordinates.valid())
+            {
+                return Err(denied());
+            }
+            permit.validate_current()?;
+            Ok(PrivateStageResolution {
+                outcome: observed.outcome,
+            })
+        })();
+        let settled = owned.release_checked();
+        db.gate.end_private_stage_resolution(
+            self.child,
+            result.as_ref().is_ok_and(|v| v.outcome.is_ok()) && settled.is_ok(),
+        )?;
+        settled?;
+        result
+    }
+}
+
 /// Pending → Adopted only after exact opening observation and same live
 /// instance recovery proof verification. Failure without drain retains lease.
 #[cfg(feature = "d1c-id1")]
@@ -3323,7 +3537,7 @@ mod durable_tests {
             g: RequestGrant<'a>,
         ) -> Result<DurableObservation<'p, 'a, ()>> {
             #[cfg(feature = "private-staging-retirement-fixture")]
-            if matches!(self.session_fault.get(), 8..=12) {
+            if matches!(self.session_fault.get(), 8..=19) {
                 p.validate_current()?;
                 assert_eq!(p.identity().incarnation(), *i);
                 assert!(p.original().is_some());
@@ -3455,6 +3669,61 @@ mod durable_tests {
                 return Err(denied());
             }
             Ok(PrivateContinuationReviewObservation::from_owner(p))
+        }
+    }
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    impl<'a> PrivateStageResolutionPort<'a, u8> for Owner {
+        fn resolve_private_stage<'p>(
+            &self,
+            p: &'p PrivateStageResolutionPermit<'p, 'a>,
+            i: &u64,
+            evidence: u8,
+            g: &mut RequestGrant<'a>,
+        ) -> Result<PrivateStageResolutionObservation<'p, 'a>> {
+            p.validate_current()?;
+            assert_eq!(p.identity().incarnation(), *i);
+            assert_eq!(p.original().key(), b"exact");
+            assert!(p.same_ledger(g));
+            assert!(!self.writer_active.get());
+            self.resolves.set(self.resolves.get() + 1);
+            let refusal = match evidence {
+                13 => Some(PrivateStageResolutionRefusal::Absent),
+                14 => Some(PrivateStageResolutionRefusal::Incomplete),
+                15 => Some(PrivateStageResolutionRefusal::Conflicting),
+                16 => Some(PrivateStageResolutionRefusal::Unknown),
+                _ => None,
+            };
+            if let Some(kind) = refusal {
+                return PrivateStageResolutionObservation::from_owner_unresolved(
+                    p,
+                    p.original(),
+                    kind,
+                );
+            }
+            let original = if evidence == 17 {
+                OriginalOperation::new(
+                    p.original().store_id(),
+                    p.original().scope(),
+                    p.original().window(),
+                    p.original().kind(),
+                    b"wrong",
+                    p.original().digest(),
+                )?
+            } else {
+                p.original()
+            };
+            PrivateStageResolutionObservation::from_owner_commit(
+                p,
+                original,
+                PrivateStageCommitCoordinates {
+                    transaction: [1; 16],
+                    object: [2; 16],
+                    position: if evidence == 18 { 0 } else { 1 },
+                    wal_writer: [3; 16],
+                    wal_object: 17,
+                    wal_ordinal: if evidence == 19 { 0 } else { 3 },
+                },
+            )
         }
     }
     struct SessionToken {
@@ -3812,7 +4081,7 @@ mod durable_tests {
     #[cfg(feature = "private-staging-retirement-fixture")]
     #[test]
     fn selected_private_staging_owner_drain_retains_original_child_and_claim() {
-        for fault in [8, 9, 10, 11, 12, 0] {
+        for fault in [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 0] {
             let ledger = ResourceLedger::new(budget(1_000_000));
             let foreign_ledger = ResourceLedger::new(budget(1_000_000));
             let mut registry = Registry::new(grant(&ledger), 4).unwrap();
@@ -3890,7 +4159,7 @@ mod durable_tests {
             assert_eq!(db.lifecycle(), LifecycleState::Ready);
             {
                 let result = db.write_private_staging_fixture((), operation, grant(&ledger));
-                if matches!(fault, 8 | 11 | 12) {
+                if !matches!(fault, 0 | 9 | 10) {
                     let witness = result.unwrap();
                     assert!(witness.original() == operation);
                     let mut foreign_grant = grant(&foreign_ledger);
@@ -3898,6 +4167,14 @@ mod durable_tests {
                         .retire_owner_for_inspection(&mut foreign_grant)
                         .is_err());
                     foreign_grant.release_checked().unwrap();
+                    assert_eq!(owner.resolves.get(), 0);
+                    let resolve_private = |evidence| {
+                        let mut g = grant(&ledger);
+                        let result = witness.observe_private_stage_resolution(evidence, &mut g);
+                        g.release_checked().unwrap();
+                        result
+                    };
+                    assert!(resolve_private(8).is_err());
                     assert_eq!(owner.resolves.get(), 0);
                     let review = |evidence| {
                         let mut g = grant(&ledger);
@@ -3927,6 +4204,8 @@ mod durable_tests {
                         assert_eq!(owner.resolves.get(), 1);
                         assert!(review(true).is_err());
                         assert_eq!(owner.commits.get(), 0);
+                        assert!(resolve_private(8).is_err());
+                        assert_eq!(owner.resolves.get(), 1);
                     } else {
                         assert_eq!(cleanup().unwrap(), PrivateStagingDrain::DrainIncomplete);
                         assert!(owner.writer_active.get());
@@ -3961,6 +4240,42 @@ mod durable_tests {
                         assert_eq!(owner.commits.get(), 1);
                         assert!(review(true).is_err());
                         assert_eq!(owner.commits.get(), 1);
+                        if fault == 12 {
+                            assert!(resolve_private(8).is_err());
+                            assert_eq!(owner.resolves.get(), 2);
+                        } else {
+                            let mut foreign_grant = grant(&foreign_ledger);
+                            assert!(witness
+                                .observe_private_stage_resolution(8, &mut foreign_grant)
+                                .is_err());
+                            foreign_grant.release_checked().unwrap();
+                            assert_eq!(owner.resolves.get(), 2);
+                            let outcome = resolve_private(fault);
+                            match fault {
+                                8 => {
+                                    let v = outcome.unwrap();
+                                    assert_eq!(v.private_commit_coordinates().unwrap().position, 1);
+                                    assert!(v.refusal().is_none());
+                                }
+                                13..=16 => {
+                                    let v = outcome.unwrap();
+                                    assert!(v.private_commit_coordinates().is_none());
+                                    assert_eq!(
+                                        v.refusal(),
+                                        Some(match fault {
+                                            13 => PrivateStageResolutionRefusal::Absent,
+                                            14 => PrivateStageResolutionRefusal::Incomplete,
+                                            15 => PrivateStageResolutionRefusal::Conflicting,
+                                            _ => PrivateStageResolutionRefusal::Unknown,
+                                        })
+                                    );
+                                }
+                                _ => assert!(outcome.is_err()),
+                            }
+                            assert_eq!(owner.resolves.get(), 3);
+                            assert!(resolve_private(8).is_err());
+                            assert_eq!(owner.resolves.get(), 3);
+                        }
                     }
                 } else {
                     assert!(result.is_err());
@@ -3989,7 +4304,7 @@ mod durable_tests {
             }
             assert_eq!(authority.usage().unwrap().adopted, 1);
             assert_eq!(owner.initialized.get(), 1);
-            if !matches!(fault, 8 | 12) {
+            if matches!(fault, 0 | 9 | 10 | 11) {
                 assert!(owner.writer_active.get());
             }
         }

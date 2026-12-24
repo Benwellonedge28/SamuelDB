@@ -398,3 +398,7 @@ This append-only design adds owner-private candidate scope only. Runtime evidenc
 ## Rev256 — prospective private import plan export
 
 **REQ-089B5A02FD931DE60462-R256-01.** Existing default-off d1c-id1 MAY export PreparedPrivateImportPlan and PlannedPrivateImportOperation as inert move-only original-prefix/typed exact planned request custody with checked disposal. This is not a public write, receipt, grant or native owner admission. No feature/dependency or default activation changes. See [state.contract.md](state.contract.md) for exact constraints, owner boundaries and tests.
+
+## Rev257 — private original terminal and inert prospective image exports
+
+**REQ-089B5A02FD931DE60462-R257-01.** Existing default-off d1c-id1 MAY export PrivateCreateTerminal and ProspectivePrivateImportImage as inert exact original replay observation and owned prospective bytes. Neither issues a receipt, grant, writer, resolved public child or authority. Existing selected feature edges remain unchanged; companion [state.contract.md](state.contract.md) defines validation and ownership.

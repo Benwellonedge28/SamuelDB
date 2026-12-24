@@ -71,7 +71,7 @@ pub struct CopiedBase<'a> {
     branch: [u8; 16],
     rows: ChargedBuffer<'a, Vec<BaseRow>>,
 }
-impl CopiedBase<'_> {
+impl<'a> CopiedBase<'a> {
     pub fn parent(&self) -> ParentCut {
         self.parent
     }
@@ -80,6 +80,37 @@ impl CopiedBase<'_> {
     }
     pub fn rows(&self) -> &[BaseRow] {
         self.rows.as_slice()
+    }
+    /// Compare two independently supplied complete logical observations of
+    /// this detached original copy after the parent borrow is gone. Exact
+    /// copied parent and branch identities remain immutable; no replacement
+    /// parent or copied roster can qualify. Nonempty observations cannot
+    /// alias one another or the plan itself. This is not physical proof.
+    pub fn verify_detached_inventory(
+        &self,
+        first: &BaseObservation<'_>,
+        independent: &BaseObservation<'_>,
+        grant: &mut RequestGrant<'a>,
+        cancelled: &AtomicBool,
+    ) -> Result<()> {
+        if !self.rows.same_ledger(grant) {
+            return Err(plan_error(ErrorCode::Denied));
+        }
+        plan_step(grant, cancelled)?;
+        let rows = self.rows.as_slice();
+        if core::ptr::eq(first, independent)
+            || (!rows.is_empty()
+                && (core::ptr::eq(first.rows, independent.rows)
+                    || core::ptr::eq(rows, first.rows)
+                    || core::ptr::eq(rows, independent.rows)))
+        {
+            return Err(plan_error(ErrorCode::Denied));
+        }
+        qualify_observation(self.parent, self.branch, first)?;
+        qualify_observation(self.parent, self.branch, independent)?;
+        compare_rows(rows, first.rows, grant, cancelled)?;
+        compare_rows(rows, independent.rows, grant, cancelled)?;
+        check_plan_cancel(cancelled)
     }
     pub fn release_checked(self) -> Result<()> {
         self.rows.release_checked()
@@ -116,12 +147,75 @@ impl<'f, 'a> BasePlan<'f, 'a> {
             Backing::Copied(rows) => rows.as_slice(),
         }
     }
+    /// Revalidate only the exact original retained fixture borrow and a
+    /// separate current observation at the original parent cut. Equal
+    /// labels/rows on a separately constructed fixture cannot substitute.
+    /// This does not renew or own the actual provider pin or grant access.
+    pub fn revalidate_retained(
+        &self,
+        current: &BaseFixture<'_>,
+        independent: &BaseObservation<'_>,
+        grant: &mut RequestGrant<'a>,
+        cancelled: &AtomicBool,
+    ) -> Result<()> {
+        let Backing::Retained(original) = &self.backing else {
+            return Err(plan_error(ErrorCode::Unsupported));
+        };
+        plan_step(grant, cancelled)?;
+        if !core::ptr::eq(*original, current)
+            || core::ptr::eq(original.observation, independent)
+            || current.parent != self.parent
+        {
+            return Err(plan_error(ErrorCode::Denied));
+        }
+        qualify_observation(self.parent, self.branch, original.observation)?;
+        qualify_observation(self.parent, self.branch, independent)?;
+        compare_rows(original.rows, independent.rows, grant, cancelled)?;
+        check_plan_cancel(cancelled)
+    }
     pub fn release_checked(self) -> Result<()> {
         match self.backing {
             Backing::Retained(_) => Ok(()),
             Backing::Copied(rows) => rows.release_checked(),
         }
     }
+}
+
+fn qualify_observation(
+    parent: ParentCut,
+    branch: [u8; 16],
+    observation: &BaseObservation<'_>,
+) -> Result<()> {
+    if parent != observation.parent
+        || branch != observation.branch
+        || !observation.authorized_isolation
+    {
+        return Err(plan_error(ErrorCode::Denied));
+    }
+    if !observation.complete_retained_immutable {
+        return Err(plan_error(ErrorCode::Unavailable));
+    }
+    Ok(())
+}
+
+fn compare_rows(
+    original: &[BaseRow],
+    other: &[BaseRow],
+    grant: &mut RequestGrant<'_>,
+    cancelled: &AtomicBool,
+) -> Result<()> {
+    if original.len() != other.len() {
+        return Err(plan_error(ErrorCode::InvalidValue));
+    }
+    let mut previous = None;
+    for (row, independent) in original.iter().zip(other) {
+        plan_step(grant, cancelled)?;
+        if row != independent || previous.is_some_and(|n| n >= row.stable_id) {
+            return Err(plan_error(ErrorCode::InvalidValue));
+        }
+        previous = Some(row.stable_id);
+    }
+    Ok(())
 }
 
 /// Validate exact original identity and an independently ordered inventory;
@@ -139,26 +233,11 @@ pub fn admit_branch_base<'f, 'a>(
         || request.branch == [0; 16]
         || request.branch == request.parent.parent
         || request.parent != fixture.parent
-        || request.parent != obs.parent
-        || request.branch != obs.branch
-        || !obs.authorized_isolation
     {
         return Err(plan_error(ErrorCode::Denied));
     }
-    if !obs.complete_retained_immutable {
-        return Err(plan_error(ErrorCode::Unavailable));
-    }
-    if fixture.rows.len() != obs.rows.len() {
-        return Err(plan_error(ErrorCode::InvalidValue));
-    }
-    let mut previous = None;
-    for (row, independent) in fixture.rows.iter().zip(obs.rows) {
-        plan_step(grant, cancelled)?;
-        if row != independent || previous.is_some_and(|n| n >= row.stable_id) {
-            return Err(plan_error(ErrorCode::InvalidValue));
-        }
-        previous = Some(row.stable_id);
-    }
+    qualify_observation(request.parent, request.branch, obs)?;
+    compare_rows(fixture.rows, obs.rows, grant, cancelled)?;
     let backing = match request.mode {
         BaseMode::Retained => Backing::Retained(fixture),
         BaseMode::Copy => {
@@ -172,12 +251,7 @@ pub fn admit_branch_base<'f, 'a>(
                     .map_err(|_| plan_error(ErrorCode::ResourceExhausted))?;
             }
             // Separate complete comparison after copying.
-            for (row, original) in copied.as_slice().iter().zip(fixture.rows) {
-                plan_step(grant, cancelled)?;
-                if row != original {
-                    return Err(plan_error(ErrorCode::InvalidValue));
-                }
-            }
+            compare_rows(fixture.rows, copied.as_slice(), grant, cancelled)?;
             Backing::Copied(copied)
         }
     };
@@ -338,6 +412,352 @@ mod tests {
         grant.release_checked().unwrap();
         assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);
     }
+    #[test]
+    fn mv02_retained_current_must_be_original_borrow_and_exact_cut() {
+        let q = budget(200, 1024);
+        let owner = ResourceLedger::new(q);
+        let mut g = owner.admit(Estimate::known(q)).unwrap();
+        let c = AtomicBool::new(false);
+        let source = R;
+        let initial_rows = R;
+        let o = obs(&initial_rows);
+        let original = BaseFixture {
+            parent: P,
+            rows: &source,
+            observation: &o,
+        };
+        let plan = admit_branch_base(request(BaseMode::Retained), &original, &mut g, &c).unwrap();
+        let current_rows = R;
+        let current = obs(&current_rows);
+        plan.revalidate_retained(&original, &current, &mut g, &c)
+            .unwrap();
+        let substitution = BaseFixture {
+            parent: P,
+            rows: &source,
+            observation: &o,
+        };
+        assert_eq!(
+            plan.revalidate_retained(&substitution, &current, &mut g, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::Denied
+        );
+        assert_eq!(
+            plan.revalidate_retained(&original, &o, &mut g, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::Denied
+        );
+        let mut changed = obs(&current_rows);
+        changed.parent.generation += 1;
+        changed.parent.cut += 1;
+        assert_eq!(
+            plan.revalidate_retained(&original, &changed, &mut g, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::Denied
+        );
+        changed.parent = P;
+        changed.branch = [4; 16];
+        assert!(plan
+            .revalidate_retained(&original, &changed, &mut g, &c)
+            .is_err());
+        changed.branch = request(BaseMode::Retained).branch;
+        changed.complete_retained_immutable = false;
+        assert_eq!(
+            plan.revalidate_retained(&original, &changed, &mut g, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::Unavailable
+        );
+        changed.complete_retained_immutable = true;
+        changed.authorized_isolation = false;
+        assert_eq!(
+            plan.revalidate_retained(&original, &changed, &mut g, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::Denied
+        );
+        let replaced = [
+            R[0],
+            BaseRow {
+                stable_id: 2,
+                value: Some(0),
+            },
+        ];
+        let replacement = obs(&replaced);
+        assert_eq!(
+            plan.revalidate_retained(&original, &replacement, &mut g, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::InvalidValue
+        );
+        c.store(true, std::sync::atomic::Ordering::Release);
+        assert_eq!(
+            plan.revalidate_retained(&original, &current, &mut g, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::Cancelled
+        );
+        c.store(false, std::sync::atomic::Ordering::Release);
+        plan.revalidate_retained(&original, &current, &mut g, &c)
+            .unwrap();
+        plan.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn mv02_detached_copy_exact_independent_inventory_and_ledger() {
+        let q = budget(200, 4096);
+        let owner = ResourceLedger::new(q);
+        let foreign = ResourceLedger::new(q);
+        let mut g = owner.admit(Estimate::known(q)).unwrap();
+        let mut fg = foreign.admit(Estimate::known(q)).unwrap();
+        let c = AtomicBool::new(false);
+        let rows = [
+            R[0],
+            R[1],
+            BaseRow {
+                stable_id: 3,
+                value: Some(0),
+            },
+            BaseRow {
+                stable_id: 4,
+                value: Some(i128::MAX),
+            },
+        ];
+        // Parent fixture lifetime ends before any detached verification.
+        let copy = {
+            let original = rows;
+            let initial = rows;
+            let o = obs(&initial);
+            let f = BaseFixture {
+                parent: P,
+                rows: &original,
+                observation: &o,
+            };
+            admit_branch_base(request(BaseMode::Copy), &f, &mut g, &c)
+                .unwrap()
+                .into_copied()
+                .unwrap()
+        };
+        let first_rows = rows;
+        let second_rows = rows;
+        let a = obs(&first_rows);
+        let b = obs(&second_rows);
+        copy.verify_detached_inventory(&a, &b, &mut g, &c).unwrap();
+        let aliased = obs(&first_rows);
+        let self_alias = obs(copy.rows());
+        for (first, second) in [(&a, &a), (&a, &aliased), (&self_alias, &b)] {
+            assert_eq!(
+                copy.verify_detached_inventory(first, second, &mut g, &c)
+                    .unwrap_err()
+                    .code(),
+                ErrorCode::Denied
+            );
+        }
+        let mut stale = obs(&second_rows);
+        stale.parent.cut += 1;
+        assert!(copy
+            .verify_detached_inventory(&a, &stale, &mut g, &c)
+            .is_err());
+        stale.parent = P;
+        stale.branch = [9; 16];
+        assert_eq!(
+            copy.verify_detached_inventory(&a, &stale, &mut g, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::Denied
+        );
+        stale.branch = request(BaseMode::Copy).branch;
+        stale.authorized_isolation = false;
+        assert_eq!(
+            copy.verify_detached_inventory(&a, &stale, &mut g, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::Denied
+        );
+        stale.authorized_isolation = true;
+        stale.complete_retained_immutable = false;
+        assert_eq!(
+            copy.verify_detached_inventory(&a, &stale, &mut g, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::Unavailable
+        );
+        let mut changed = rows;
+        changed[1].value = Some(0);
+        let mut changed2 = changed;
+        let first = obs(&changed);
+        let second = obs(&changed2);
+        assert_eq!(
+            copy.verify_detached_inventory(&first, &second, &mut g, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::InvalidValue
+        );
+        changed2.swap(1, 2);
+        let reordered = obs(&changed2);
+        assert!(copy
+            .verify_detached_inventory(&a, &reordered, &mut g, &c)
+            .is_err());
+        let added = [
+            rows[0],
+            rows[1],
+            rows[2],
+            rows[3],
+            BaseRow {
+                stable_id: 5,
+                value: None,
+            },
+        ];
+        assert!(copy
+            .verify_detached_inventory(&a, &obs(&added), &mut g, &c)
+            .is_err());
+        let missing = obs(&second_rows[..3]);
+        assert!(copy
+            .verify_detached_inventory(&a, &missing, &mut g, &c)
+            .is_err());
+        let foreign_hold = fg.held();
+        assert_eq!(
+            copy.verify_detached_inventory(&a, &b, &mut fg, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::Denied
+        );
+        assert_eq!(fg.held(), foreign_hold);
+        c.store(true, std::sync::atomic::Ordering::Release);
+        assert_eq!(
+            copy.verify_detached_inventory(&a, &b, &mut g, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::Cancelled
+        );
+        c.store(false, std::sync::atomic::Ordering::Release);
+        copy.verify_detached_inventory(&a, &b, &mut g, &c).unwrap();
+        copy.release_checked().unwrap();
+        let empty = {
+            let o = obs(&[]);
+            let f = BaseFixture {
+                parent: P,
+                rows: &[],
+                observation: &o,
+            };
+            admit_branch_base(request(BaseMode::Copy), &f, &mut g, &c)
+                .unwrap()
+                .into_copied()
+                .unwrap()
+        };
+        let a = obs(&[]);
+        let b = obs(&[]);
+        empty.verify_detached_inventory(&a, &b, &mut g, &c).unwrap();
+        empty.release_checked().unwrap();
+        fg.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);
+        assert_eq!(foreign.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn mv02_detached_copy_many_rows_checked_exactly() {
+        let q = budget(30_000, 500_000).with(Dimension::BufferedRows, 2048);
+        let owner = ResourceLedger::new(q);
+        let mut g = owner.admit(Estimate::known(q)).unwrap();
+        let c = AtomicBool::new(false);
+        let expected: Vec<_> = (1..=2048)
+            .map(|stable_id| BaseRow {
+                stable_id,
+                value: match stable_id % 3 {
+                    0 => None,
+                    1 => Some(0),
+                    _ => Some(i128::from(stable_id)),
+                },
+            })
+            .collect();
+        let copy = {
+            let source = expected.clone();
+            let observed = expected.clone();
+            let o = obs(&observed);
+            let f = BaseFixture {
+                parent: P,
+                rows: &source,
+                observation: &o,
+            };
+            admit_branch_base(request(BaseMode::Copy), &f, &mut g, &c)
+                .unwrap()
+                .into_copied()
+                .unwrap()
+        };
+        let first = expected.clone();
+        let second = expected.clone();
+        copy.verify_detached_inventory(&obs(&first), &obs(&second), &mut g, &c)
+            .unwrap();
+        let mut substituted = second;
+        substituted[2047].value = Some(i128::MIN);
+        assert_eq!(
+            copy.verify_detached_inventory(&obs(&first), &obs(&substituted), &mut g, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::InvalidValue
+        );
+        assert_eq!(copy.rows(), expected.as_slice());
+        copy.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn mv02_detached_copy_work_refusal_retains_custody() {
+        // Admission performs 7 work. Exact detached checking needs five
+        // more, so work=10 fails during the second observed roster.
+        let q = budget(10, 4096);
+        let owner = ResourceLedger::new(q);
+        let mut g = owner.admit(Estimate::known(q)).unwrap();
+        let c = AtomicBool::new(false);
+        let copy = {
+            let original = R;
+            let independent = R;
+            let o = obs(&independent);
+            let f = BaseFixture {
+                parent: P,
+                rows: &original,
+                observation: &o,
+            };
+            admit_branch_base(request(BaseMode::Copy), &f, &mut g, &c)
+                .unwrap()
+                .into_copied()
+                .unwrap()
+        };
+        let a_rows = R;
+        let b_rows = R;
+        let a = obs(&a_rows);
+        let b = obs(&b_rows);
+        let held = owner
+            .snapshot()
+            .unwrap()
+            .held()
+            .get(Dimension::RetainedBytes);
+        assert_eq!(
+            copy.verify_detached_inventory(&a, &b, &mut g, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::ResourceExhausted
+        );
+        assert_eq!(
+            owner
+                .snapshot()
+                .unwrap()
+                .held()
+                .get(Dimension::RetainedBytes),
+            held
+        );
+        assert_eq!(copy.rows(), &R);
+        copy.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
     #[test]
     fn mv02_copy_one_short_work_and_memory_no_partial() {
         for (work, memory) in [(6, 1024), (100, 0)] {

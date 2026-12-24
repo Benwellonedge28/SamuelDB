@@ -132,6 +132,7 @@ pub struct ReadOnlyGenesisInspection<'c, 'r, 'p, 'a> {
     captured: ReadOnlyGenesisCapture<'c, 'r, 'p, 'a>,
     members: [samueldb_platform::FixtureReadMember<'c, 'r, 'p, 'a>; 4],
     active_scan: PhysicalScan,
+    drained_failed: core::cell::Cell<bool>,
 }
 #[cfg(feature = "d1c-process-crash-verify")]
 impl<'c, 'r, 'p, 'a> ReadOnlyGenesisInspection<'c, 'r, 'p, 'a> {
@@ -222,6 +223,7 @@ impl<'c, 'r, 'p, 'a> ReadOnlyGenesisInspection<'c, 'r, 'p, 'a> {
             captured,
             members: [meta, current, manifest, active],
             active_scan,
+            drained_failed: core::cell::Cell::new(false),
         })
     }
     pub fn store_meta_bytes(&self) -> &[u8] {
@@ -254,6 +256,9 @@ impl<'c, 'r, 'p, 'a> ReadOnlyGenesisInspection<'c, 'r, 'p, 'a> {
         exact: &[u8],
         g: &mut RequestGrant<'a>,
     ) -> Result<()> {
+        if self.drained_failed.get() {
+            return Err(crate::refused());
+        }
         self.recheck(g)?;
         self.platform
             .matches_prior_wal(&self.captured.targets[4], drained.prior_wal, g)?;
@@ -285,6 +290,22 @@ impl<'c, 'r, 'p, 'a> ReadOnlyGenesisInspection<'c, 'r, 'p, 'a> {
         self.platform
             .matches_prior_wal(&self.captured.targets[4], drained.prior_wal, g)
     }
+    /// Bind the complete actual retained read owner to the exact original
+    /// drained receipt and independently expected prefix for subsequent
+    /// semantic replay. This does not execute replay or release any claim.
+    pub fn capture_drained_fixture<'s>(
+        &'s self,
+        drained: &'s crate::NativeSourceDrained,
+        exact: &'s [u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<NativeDrainedRead<'s, 'c, 'r, 'p, 'a>> {
+        self.verify_drained_fixture(drained, exact, g)?;
+        Ok(NativeDrainedRead {
+            source: self,
+            drained,
+            exact,
+        })
+    }
     pub fn release_checked(self) -> Result<()> {
         let mut cleanup = Ok(());
         for member in self.members {
@@ -295,6 +316,96 @@ impl<'c, 'r, 'p, 'a> ReadOnlyGenesisInspection<'c, 'r, 'p, 'a> {
         let cleanup = cleanup.and(self.captured.release_checked());
         drop(self.platform);
         cleanup
+    }
+}
+
+/// Move-only original-bound shared-read evidence. The exact inspection
+/// cannot be consumed while this evidence is borrowed by a replay owner.
+/// No public construction or semantic result.
+/// ```compile_fail
+/// fn forge<'s,'c,'r,'p,'a>() -> samueldb_storage_native::NativeDrainedRead<'s,'c,'r,'p,'a> {
+///     samueldb_storage_native::NativeDrainedRead { source: todo!(), drained: todo!(), exact: todo!() }
+/// }
+/// ```
+/// ```compile_fail
+/// fn no_early_release<'c,'r,'p,'a>(
+///     source: samueldb_storage_native::ReadOnlyGenesisInspection<'c,'r,'p,'a>,
+///     drained: &samueldb_storage_native::NativeSourceDrained,
+///     expected: &[u8], g: &mut samueldb_resource::RequestGrant<'a>,
+/// ) {
+///     let proof = source.capture_drained_fixture(drained, expected, g).unwrap();
+///     source.release_checked().unwrap();
+///     proof.recheck(g).unwrap();
+/// }
+/// ```
+#[cfg(feature = "d1c-process-crash-verify")]
+pub struct NativeDrainedRead<'s, 'c, 'r, 'p, 'a> {
+    source: &'s ReadOnlyGenesisInspection<'c, 'r, 'p, 'a>,
+    drained: &'s crate::NativeSourceDrained,
+    exact: &'s [u8],
+}
+/// Borrowed bytes only; not authority or a replay/terminal proof. Each field
+/// is an actual retained observation, never the independently expected input.
+#[cfg(feature = "d1c-process-crash-verify")]
+pub struct NativeDrainedReadView<'s> {
+    meta: &'s [u8],
+    current: &'s [u8],
+    manifest: &'s [u8],
+    active: &'s [u8],
+}
+#[cfg(feature = "d1c-process-crash-verify")]
+impl NativeDrainedReadView<'_> {
+    pub fn store_meta_bytes(&self) -> &[u8] {
+        self.meta
+    }
+    pub fn current_descriptor_bytes(&self) -> &[u8] {
+        self.current
+    }
+    pub fn manifest_bytes(&self) -> &[u8] {
+        self.manifest
+    }
+    pub fn active_bytes(&self) -> &[u8] {
+        self.active
+    }
+}
+#[cfg(feature = "d1c-process-crash-verify")]
+impl<'a> NativeDrainedRead<'_, '_, '_, '_, 'a> {
+    /// Recheck before and after independent semantic replay; any failure
+    /// latches the original inspection, including future captures over it.
+    pub fn recheck(&self, g: &mut RequestGrant<'a>) -> Result<()> {
+        let checked = self
+            .source
+            .verify_drained_fixture(self.drained, self.exact, g);
+        if checked.is_err() {
+            self.source.drained_failed.set(true);
+        }
+        checked
+    }
+    /// An independently observed equal physical copy or another receipt
+    /// cannot stand in for the exact borrowed inspection/receipt pair.
+    pub fn check_exact_source(
+        &self,
+        source: &ReadOnlyGenesisInspection<'_, '_, '_, 'a>,
+        drained: &crate::NativeSourceDrained,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if !core::ptr::eq(
+            core::ptr::from_ref(self.source).cast::<()>(),
+            core::ptr::from_ref(source).cast::<()>(),
+        ) || !core::ptr::eq(self.drained, drained)
+        {
+            return Err(crate::refused());
+        }
+        self.recheck(g)
+    }
+    pub fn read(&self, g: &mut RequestGrant<'a>) -> Result<NativeDrainedReadView<'_>> {
+        self.recheck(g)?;
+        Ok(NativeDrainedReadView {
+            meta: self.source.store_meta_bytes(),
+            current: self.source.current_descriptor_bytes(),
+            manifest: self.source.manifest_bytes(),
+            active: self.source.active_bytes(),
+        })
     }
 }
 
@@ -4782,10 +4893,34 @@ mod reopen_tests {
         assert!(inspected
             .verify_drained_fixture(&drained, &wrong, &mut g)
             .is_err());
+        let proof = inspected
+            .capture_drained_fixture(&drained, &header, &mut g)
+            .unwrap();
+        proof
+            .check_exact_source(&inspected, &drained, &mut g)
+            .unwrap();
+        let bytes = proof.read(&mut g).unwrap();
+        assert_eq!(bytes.store_meta_bytes(), meta().encode(&mut g).unwrap());
+        assert_eq!(
+            bytes.current_descriptor_bytes(),
+            descriptor.encode(&mut g).unwrap()
+        );
+        assert_eq!(bytes.manifest_bytes(), manifest);
+        assert_eq!(bytes.active_bytes(), header);
+        assert!(proof
+            .check_exact_source(&other_inspected, &other_drained, &mut g)
+            .is_err());
+        assert!(proof
+            .check_exact_source(&inspected, &other_drained, &mut g)
+            .is_err());
+        proof.recheck(&mut g).unwrap();
         let file = path.join("wal").join(physical.text());
         std::fs::write(&file, wrong).unwrap();
+        assert!(proof.recheck(&mut g).is_err());
+        std::fs::write(&file, header).unwrap();
+        assert!(proof.read(&mut g).is_err());
         assert!(inspected
-            .verify_drained_fixture(&drained, &header, &mut g)
+            .capture_drained_fixture(&drained, &header, &mut g)
             .is_err());
         inspected.release_checked().unwrap();
         // Original held capture prevents inode reuse; a byte-identical newly
@@ -4808,6 +4943,16 @@ mod reopen_tests {
             &mut g
         )
         .is_err());
+        let other_proof = other_inspected
+            .capture_drained_fixture(&other_drained, &header, &mut g)
+            .unwrap();
+        other_proof.recheck(&mut g).unwrap();
+        let foreign_ledger = ResourceLedger::new(bound);
+        let mut wrong_grant = foreign_ledger.admit(Estimate::known(bound)).unwrap();
+        assert!(other_proof.read(&mut wrong_grant).is_err());
+        wrong_grant.release_checked().unwrap();
+        assert_eq!(foreign_ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        assert!(other_proof.read(&mut g).is_err());
         other_inspected.release_checked().unwrap();
         g.release_checked().unwrap();
         assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);

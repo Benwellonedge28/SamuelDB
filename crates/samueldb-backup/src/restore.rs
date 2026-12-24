@@ -2496,6 +2496,40 @@ impl CopyContinuationComparison {
         self.prospective
     }
 }
+/// Inert report tied to the exact borrowed prospective image input.
+/// It is not Transaction plan provenance, approval, a writer, or a receipt.
+/// No ordinary consumer can upgrade this comparison to a release token.
+#[cfg(feature = "archive-typed-fixture")]
+pub struct PlannedCopyComparison<'p> {
+    planned: &'p [u8],
+    comparison: CopyContinuationComparison,
+    source_cut: crate::B1Cut,
+    source_footer: [u8; 32],
+    target: samueldb_wal::WalContext,
+    target_digest: [u8; 32],
+}
+#[cfg(feature = "archive-typed-fixture")]
+impl PlannedCopyComparison<'_> {
+    pub fn comparison(&self) -> CopyContinuationComparison {
+        self.comparison
+    }
+    /// Exact original input identity, not merely a separately equal copy.
+    pub fn matches_planned_input(&self, image: &[u8]) -> bool {
+        core::ptr::eq(self.planned, image)
+    }
+    pub fn source_cut(&self) -> crate::B1Cut {
+        self.source_cut
+    }
+    pub fn source_footer(&self) -> [u8; 32] {
+        self.source_footer
+    }
+    pub fn target_context(&self) -> samueldb_wal::WalContext {
+        self.target
+    }
+    pub fn target_digest(&self) -> [u8; 32] {
+        self.target_digest
+    }
+}
 #[cfg(feature = "archive-typed-fixture")]
 impl<'a> DetachedImportSelection<'_, '_, '_, '_, 'a> {
     /// Compare complete target history from a fresh independent active
@@ -2634,6 +2668,44 @@ impl<'a> DetachedImportSelection<'_, '_, '_, '_, 'a> {
         Ok(CopyContinuationComparison {
             catalog,
             prospective,
+        })
+    }
+
+    /// Compare the owner-supplied exact prospective bytes with *each*
+    /// independent retained scratch-target readback and couple the unchanged
+    /// independently inspected catalog-only original to both. Bytes here
+    /// are neutral input: the static integrated host must independently
+    /// retain and authenticate the actual Transaction plan/image owner.
+    /// Never accepts the plan itself as a physical readback.
+    pub fn compare_private_copy_planned_image<'p>(
+        &self,
+        base: IndependentCopyPrefix<'_, '_, 'a, '_>,
+        prospective: IndependentCopyPrefix<'_, '_, 'a, '_>,
+        planned: &'p [u8],
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<PlannedCopyComparison<'p>> {
+        if !self.lineage.matches_grant(g) || planned.is_empty() {
+            return Err(error(ErrorCode::Denied));
+        }
+        for readback in [prospective.first.bytes(), prospective.second.bytes()] {
+            step(g, c, 1)?;
+            if core::ptr::eq(planned, readback) {
+                return Err(error(ErrorCode::Denied));
+            }
+            compare_import_bytes(planned, readback, g, c)?;
+        }
+        let expected = prospective.expected;
+        let comparison = self.compare_private_copy_continuation(base, prospective, g, c)?;
+        self.recheck(g, c)?;
+        step(g, c, 0)?;
+        Ok(PlannedCopyComparison {
+            planned,
+            comparison,
+            source_cut: self.source_cut(),
+            source_footer: self.source_footer(),
+            target: expected.context,
+            target_digest: expected.digest,
         })
     }
 
