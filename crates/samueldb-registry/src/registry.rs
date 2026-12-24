@@ -664,6 +664,8 @@ struct PrivateHandoffRecord<'a> {
     disposition_lineage: Option<samueldb_resource::AttemptLineage<'a>>,
     #[cfg(feature = "private-staging-plan-disposition-fixture")]
     next_operation: Option<ChargedBuffer<'a, Vec<u8>>>,
+    #[cfg(feature = "private-staging-next-owner-fixture")]
+    next_owner: Option<NextPrivateOwnerRecord<'a>>,
 }
 
 #[cfg(feature = "private-staging-settlement-fixture")]
@@ -914,6 +916,8 @@ impl<'a> Registry<'a> {
             disposition_lineage: None,
             #[cfg(feature = "private-staging-plan-disposition-fixture")]
             next_operation: None,
+            #[cfg(feature = "private-staging-next-owner-fixture")]
+            next_owner: None,
         });
         s.next_lease = next;
         Ok(PrivateHandoff {
@@ -1896,6 +1900,243 @@ impl<'r, 'a> PrivateQualifiedClaim<'r, 'a> {
             return Err(unavailable());
         }
         h.state = PrivateHandoffState::PlanDispositionUnresolved;
+        Ok(())
+    }
+}
+
+/// Selected nonserving fresh owner state, distinct from prior row claim and
+/// private dispatch. No ordinary adapter/port is minted.
+#[cfg(feature = "private-staging-next-owner-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+enum NextPrivateOwnerState {
+    Pending,
+    Qualified,
+    Unresolved,
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+struct NextPrivateOwnerRecord<'a> {
+    lease_id: u64,
+    key: BindingKey,
+    child: PrivateDisposalIdentity<'a>,
+    lease: PrivateDisposalIdentity<'a>,
+    lineage: samueldb_resource::AttemptLineage<'a>,
+    state: NextPrivateOwnerState,
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+#[must_use]
+pub struct PrivateNextOwnerClaim<'r, 'a> {
+    root: &'r Registry<'a>,
+    slot: usize,
+    prior_id: u64,
+    prior_key: BindingKey,
+    settlement: [u8; 16],
+    lease_id: u64,
+    key: BindingKey,
+    child: PrivateDisposalIdentity<'a>,
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+impl<'r, 'a> PrivateQualifiedClaim<'r, 'a> {
+    pub fn preflight_next_owner<P, Q>(
+        &self,
+        prior: &ActiveBinding<'r, 'a, P>,
+        fresh: &ActiveBinding<'r, 'a, Q>,
+        grant: &RequestGrant<'a>,
+    ) -> Result<(&'r Q, u64, u64)> {
+        if !core::ptr::eq(self.root, prior.root)
+            || !core::ptr::eq(self.root, fresh.root)
+            || prior.key != self.key
+            || fresh.key.generation <= prior.key.generation
+            || fresh.key.scope != prior.key.scope
+            || core::ptr::from_ref(prior.adapter).cast::<()>()
+                == core::ptr::from_ref(fresh.adapter).cast::<()>()
+        {
+            return Err(unavailable());
+        }
+        let mut s = self.root.lock()?;
+        if s.active != Some(fresh.key) || !s.book.same_ledger(grant) {
+            return Err(unavailable());
+        }
+        let r = self.post_record(&mut s)?;
+        let h = r.handoff.as_ref().ok_or_else(unavailable)?;
+        let PrivateHandoffState::PlanRemainingHeld(committed, total) = h.state else {
+            return Err(unavailable());
+        };
+        if r.grant.is_some()
+            || committed != 1
+            || total <= committed
+            || h.next_owner.is_some()
+            || h.next_operation.is_none()
+        {
+            return Err(unavailable());
+        }
+        Ok((fresh.adapter, committed, total))
+    }
+    #[allow(clippy::too_many_arguments)]
+    pub fn select_next_owner<P, Q>(
+        &self,
+        prior: &ActiveBinding<'r, 'a, P>,
+        fresh: &ActiveBinding<'r, 'a, Q>,
+        exact: &[u8],
+        previous: &[u8],
+        next: &[u8],
+        lease: &mut Option<RequestGrant<'a>>,
+        child: &RequestGrant<'a>,
+        lineage: samueldb_resource::AttemptLineage<'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<PrivateNextOwnerClaim<'r, 'a>> {
+        self.preflight_next_owner(prior, fresh, g)?;
+        let lease_view = lease.as_ref().ok_or_else(unavailable)?;
+        let child_id = child.private_disposal_identity();
+        let lease_id = lease_view.private_disposal_identity();
+        if !lineage.matches_root_grant(g)
+            || !lineage.matches_grant(child)
+            || lineage.matches_root_grant(child)
+            || !lineage.matches_grant(lease_view)
+            || lineage.matches_root_grant(lease_view)
+            || child_id.matches_grant(lease_view)
+            || self.child.matches_grant(child)
+            || self.child.matches_grant(lease_view)
+            || child.held().get(Dimension::RetainedBytes) == 0
+            || lease_view.held().get(Dimension::RetainedBytes)
+                < Registry::required_lease_retained_bytes()?
+        {
+            return Err(unavailable());
+        }
+        let n = u64::try_from(exact.len())
+            .map_err(|_| overflow())?
+            .checked_add(u64::try_from(previous.len()).map_err(|_| overflow())?)
+            .and_then(|v| v.checked_add(u64::try_from(next.len()).ok()?))
+            .ok_or_else(overflow)?;
+        g.check_input_bytes(n)?;
+        g.consume_work(n)?;
+        let mut s = self.root.lock()?;
+        if s.active != Some(fresh.key)
+            || !s.book.same_ledger(g)
+            || !s.book.same_ledger(child)
+            || !s.book.same_ledger(lease_view)
+        {
+            return Err(unavailable());
+        }
+        let new_id = s.next_lease.checked_add(1).ok_or_else(overflow)?;
+        let r = self.post_record(&mut s)?;
+        let h = r.handoff.as_mut().ok_or_else(unavailable)?;
+        if r.grant.is_some()
+            || !matches!(h.state,PrivateHandoffState::PlanRemainingHeld(1,total) if total>1)
+            || h.next_owner.is_some()
+            || h.basis.as_slice() != exact
+            || h.qualified_operation
+                .as_ref()
+                .is_none_or(|v| v.as_slice() != previous)
+            || h.next_operation
+                .as_ref()
+                .is_none_or(|v| v.as_slice() != next)
+            || h.disposition_lineage.is_none_or(|v| v.matches_grant(g))
+            || h.dispatch_lineage.is_none_or(|v| v.matches_grant(g))
+            || h.recovery_lineage.is_none_or(|v| v.matches_grant(g))
+            || h.retirement_lineage.is_none_or(|v| v.matches_grant(g))
+        {
+            return Err(unavailable());
+        }
+        let new_lease = lease.take().ok_or_else(unavailable)?;
+        // One gate, same slot/StoreID/PendingPrivateSuccessor, no vacancy.
+        h.next_owner = Some(NextPrivateOwnerRecord {
+            lease_id: new_id,
+            key: fresh.key,
+            child: child_id,
+            lease: lease_id,
+            lineage,
+            state: NextPrivateOwnerState::Pending,
+        });
+        r.id = new_id;
+        r.key = fresh.key;
+        r.grant = Some(new_lease);
+        s.next_lease = new_id;
+        Ok(PrivateNextOwnerClaim {
+            root: self.root,
+            slot: self.slot,
+            prior_id: self.successor_id,
+            prior_key: self.key,
+            settlement: self.settlement,
+            lease_id: new_id,
+            key: fresh.key,
+            child: child_id,
+        })
+    }
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+impl<'r, 'a> PrivateNextOwnerClaim<'r, 'a> {
+    pub const fn ordinal(&self) -> u64 {
+        self.lease_id
+    }
+    fn record<'s>(&self, s: &'s mut State<'a>) -> Result<&'s mut NextPrivateOwnerRecord<'a>> {
+        let r = s
+            .book
+            .as_mut_slice()
+            .get_mut(self.slot)
+            .and_then(Option::as_mut)
+            .ok_or_else(unavailable)?;
+        if r.id != self.lease_id
+            || r.key != self.key
+            || r.phase != LeaseState::PendingPrivateSuccessor
+        {
+            return Err(unavailable());
+        }
+        let lease = r.grant.as_ref().ok_or_else(unavailable)?;
+        let h = r.handoff.as_mut().ok_or_else(unavailable)?;
+        if h.successor_id != self.prior_id
+            || h.successor_key != self.prior_key
+            || h.settlement != self.settlement
+            || !matches!(h.state,PrivateHandoffState::PlanRemainingHeld(1,total) if total>1)
+            || h.next_operation.is_none()
+        {
+            return Err(unavailable());
+        }
+        let n = h.next_owner.as_mut().ok_or_else(unavailable)?;
+        if n.lease_id != self.lease_id
+            || n.key != self.key
+            || n.child != self.child
+            || !n.lease.matches_grant(lease)
+        {
+            return Err(unavailable());
+        }
+        Ok(n)
+    }
+    pub fn validate_current(&self) -> Result<()> {
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key)
+            || self.record(&mut s)?.state != NextPrivateOwnerState::Pending
+        {
+            return Err(unavailable());
+        }
+        Ok(())
+    }
+    pub fn matches_attempt(&self, g: &RequestGrant<'a>) -> Result<bool> {
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key) {
+            return Err(unavailable());
+        }
+        let n = self.record(&mut s)?;
+        Ok(n.state == NextPrivateOwnerState::Pending && n.lineage.matches_root_grant(g))
+    }
+    pub fn finish_qualified(&self, child: &RequestGrant<'a>) -> Result<()> {
+        let mut s = self.root.lock()?;
+        if s.active != Some(self.key) || !self.child.matches_grant(child) {
+            return Err(unavailable());
+        }
+        let n = self.record(&mut s)?;
+        if n.state != NextPrivateOwnerState::Pending {
+            return Err(unavailable());
+        }
+        n.state = NextPrivateOwnerState::Qualified;
+        Ok(())
+    }
+    pub fn fence_unresolved(&self) -> Result<()> {
+        let mut s = self.root.lock()?;
+        let n = self.record(&mut s)?;
+        if n.state != NextPrivateOwnerState::Pending {
+            return Err(unavailable());
+        }
+        n.state = NextPrivateOwnerState::Unresolved;
         Ok(())
     }
 }

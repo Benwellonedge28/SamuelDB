@@ -2069,3 +2069,22 @@ impl PrivatePlanReviewRights {
         }
     }
 }
+
+/// Independently provisioned selected next-owner qualification right. No
+/// conversion from review, retirement, prior execution or ordinary rights.
+/// ```compile_fail
+/// use samueldb_security::{PrivatePlanReviewRights,PrivateNextOwnerRights};
+/// let right:PrivateNextOwnerRights=PrivatePlanReviewRights::new(true,true).into();
+/// ```
+#[cfg(feature = "private-staging-next-owner-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct PrivateNextOwnerRights(bool);
+#[cfg(feature = "private-staging-next-owner-fixture")]
+impl PrivateNextOwnerRights {
+    pub const fn new(qualify: bool) -> Self {
+        Self(qualify)
+    }
+    pub(crate) const fn permits(self) -> bool {
+        self.0
+    }
+}

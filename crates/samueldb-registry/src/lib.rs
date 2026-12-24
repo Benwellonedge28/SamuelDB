@@ -124,3 +124,6 @@ pub use registry::{PrivateClaimDisposition, PrivateQualifiedClaim};
 
 #[cfg(feature = "private-staging-row-recovery-fixture")]
 pub use registry::PrivateRowPhase;
+
+#[cfg(feature = "private-staging-next-owner-fixture")]
+pub use registry::PrivateNextOwnerClaim;

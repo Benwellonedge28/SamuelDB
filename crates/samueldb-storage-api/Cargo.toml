@@ -22,6 +22,7 @@ relocation-authority-fixture = ["d1c-id1", "samueldb-core/relocation-authority-f
 private-staging-dispatch-fixture = ["d1c-id1", "samueldb-core/private-staging-dispatch-fixture"]
 private-staging-row-recovery-fixture = ["private-staging-dispatch-fixture", "samueldb-core/private-staging-row-recovery-fixture"]
 private-staging-plan-disposition-fixture = ["private-staging-row-recovery-fixture", "samueldb-core/private-staging-plan-disposition-fixture"]
+private-staging-next-owner-fixture = ["private-staging-plan-disposition-fixture", "samueldb-core/private-staging-next-owner-fixture"]
 [dependencies]
 samueldb-core = { path = "../samueldb-core", default-features = false, optional = true }
 samueldb-encoding = { path = "../samueldb-encoding", default-features = false, optional = true }

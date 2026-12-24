@@ -402,3 +402,7 @@ Export `NativePrivateRowRetired` and distinct unresolved `NativePrivateRowRetire
 ## Rev262 actual retained next-cut read export
 
 Export `NativePrivateNextRead` only within the separately selected plan-disposition fixture. Exact rooted prior retirement with separately precharged retained plan scope, actual independent fresh full bytes and actual exclusive original lock are required. Forward no ordinary Fence or next write API. Raw construction refuses, no proof solely from ordinal, digest or copied byte equality.
+
+## Rev263 selected actual retained nonserving next custody
+
+Export `NativePrivateNextCustody` solely under the new selected next-owner fixture. Construct only by consuming the existing exact actual fresh physical read owner under the distinct current new Core owner permit; retain unchanged original physical pair, same actual exclusive lock, new independent runtime qualification, and exact next operation. Raw construction and conversion to writable owner refuse; no ordinary dispatch or second append.

@@ -3604,6 +3604,8 @@ enum PrivateDispatchState {
     PlanDispositionHeld(PrivateDispatchCommitCoordinates, u64, u64),
     #[cfg(feature = "private-staging-plan-disposition-fixture")]
     PlanDispositionUnresolved(PrivateDispatchCommitCoordinates),
+    #[cfg(feature = "private-staging-next-owner-fixture")]
+    NextOwnerSelected(PrivateDispatchCommitCoordinates),
 }
 
 /// Exact selected first private row mutation coordinates. Row batches may
@@ -4879,6 +4881,387 @@ impl<'h, 'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, '
             committed: o.committed,
             total: o.total,
         })
+    }
+}
+
+/// Genuine exact fresh separately selected owner after prior row retirement
+/// and complete immutable remaining-plan disposition. This is not a writer,
+/// ordinary open, new dispatch, or public outcome.
+/// ```compile_fail
+/// fn forge<'p,'a>()->samueldb_core::PrivateNextOwnerPermit<'p,'a>{
+/// samueldb_core::PrivateNextOwnerPermit{identity:todo!(),predecessor_identity:todo!(),original_identity:todo!(),original:todo!(),previous:todo!(),next:todo!(),terminal:todo!(),prior_terminal:todo!(),settlement:todo!(),basis:todo!(),record:todo!(),next_record:todo!(),committed:1,total:2,lineage:todo!(),claim:todo!()}
+/// }
+/// ```
+#[cfg(feature = "private-staging-next-owner-fixture")]
+pub struct PrivateNextOwnerPermit<'p, 'a> {
+    identity: DurableIdentity<'p, 'a>,
+    predecessor_identity: DurableIdentity<'p, 'a>,
+    original_identity: DurableIdentity<'p, 'a>,
+    original: OriginalOperation<'p>,
+    previous: OriginalOperation<'p>,
+    next: OriginalOperation<'p>,
+    terminal: PrivateDispatchCommitCoordinates,
+    prior_terminal: PrivateStageCommitCoordinates,
+    settlement: [u8; 16],
+    basis: &'p [u8],
+    record: &'p [u8],
+    next_record: &'p [u8],
+    committed: u64,
+    total: u64,
+    lineage: samueldb_resource::AttemptLineage<'a>,
+    claim: &'p samueldb_registry::PrivateNextOwnerClaim<'p, 'a>,
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+impl<'p, 'a> PrivateNextOwnerPermit<'p, 'a> {
+    pub const fn identity(&self) -> &DurableIdentity<'p, 'a> {
+        &self.identity
+    }
+    pub const fn predecessor_identity(&self) -> &DurableIdentity<'p, 'a> {
+        &self.predecessor_identity
+    }
+    pub const fn original_identity(&self) -> &DurableIdentity<'p, 'a> {
+        &self.original_identity
+    }
+    pub const fn original(&self) -> OriginalOperation<'p> {
+        self.original
+    }
+    pub const fn previous(&self) -> OriginalOperation<'p> {
+        self.previous
+    }
+    pub const fn next(&self) -> OriginalOperation<'p> {
+        self.next
+    }
+    pub const fn terminal(&self) -> PrivateDispatchCommitCoordinates {
+        self.terminal
+    }
+    pub const fn prior_terminal(&self) -> PrivateStageCommitCoordinates {
+        self.prior_terminal
+    }
+    pub const fn settlement_id(&self) -> [u8; 16] {
+        self.settlement
+    }
+    pub const fn basis(&self) -> &[u8] {
+        self.basis
+    }
+    pub const fn record(&self) -> &[u8] {
+        self.record
+    }
+    pub const fn next_record(&self) -> &[u8] {
+        self.next_record
+    }
+    pub const fn committed_count(&self) -> u64 {
+        self.committed
+    }
+    pub const fn total_count(&self) -> u64 {
+        self.total
+    }
+    pub const fn child_sequence(&self) -> u64 {
+        1
+    }
+    pub const fn lineage(&self) -> samueldb_resource::AttemptLineage<'a> {
+        self.lineage
+    }
+    pub fn same_ledger(&self, g: &RequestGrant<'a>) -> bool {
+        self.lineage.matches_grant(g)
+    }
+    pub fn validate_current(&self) -> Result<()> {
+        self.claim.validate_current()
+    }
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+pub struct PrivateNextOwnerObservation<'p, 'a, C> {
+    permit: &'p PrivateNextOwnerPermit<'p, 'a>,
+    custody: C,
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+impl<'p, 'a, C> PrivateNextOwnerObservation<'p, 'a, C> {
+    pub fn from_owner(
+        p: &'p PrivateNextOwnerPermit<'p, 'a>,
+        observed_next: OriginalOperation<'_>,
+        custody: &mut Option<C>,
+    ) -> Result<Self> {
+        if observed_next != p.next {
+            return Err(denied());
+        }
+        p.validate_current()?;
+        Ok(Self {
+            permit: p,
+            custody: custody.take().ok_or_else(denied)?,
+        })
+    }
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+pub trait PrivateNextOwnerPort<'a, E> {
+    type Custody;
+    fn qualify_next_private_owner<'p>(
+        &self,
+        p: &'p PrivateNextOwnerPermit<'p, 'a>,
+        e: &mut E,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<PrivateNextOwnerObservation<'p, 'a, Self::Custody>>;
+    fn recheck_next_private_owner(
+        &self,
+        p: &PrivateNextOwnerPermit<'_, 'a>,
+        custody: &mut Self::Custody,
+        e: &mut E,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()>;
+}
+/// Holds fresh selected nonserving lease and child and any real returned
+/// custody, even on final recheck failure. Drop is never checked drain.
+#[cfg(feature = "private-staging-next-owner-fixture")]
+#[must_use]
+pub struct QualifiedNextPrivateOwner<'h, 'a, C> {
+    identity: DurableIdentity<'h, 'a>,
+    claim: samueldb_registry::PrivateNextOwnerClaim<'h, 'a>,
+    custody: Option<C>,
+    child: PrivateSuccessorChild<'a>,
+    qualified: bool,
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+impl<'h, 'a, C> QualifiedNextPrivateOwner<'h, 'a, C> {
+    pub const fn identity(&self) -> &DurableIdentity<'h, 'a> {
+        &self.identity
+    }
+    pub const fn qualified(&self) -> bool {
+        self.qualified
+    }
+    pub const fn child_sequence(&self) -> u64 {
+        1
+    }
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+#[must_use]
+pub struct PrivateNextOwnerResult {
+    ordinal: u64,
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+impl PrivateNextOwnerResult {
+    pub const fn successor_ordinal(&self) -> u64 {
+        self.ordinal
+    }
+    pub const fn claim_held(&self) -> bool {
+        true
+    }
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+impl<'h, 'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, 'h, 'a, '_, P> {
+    /// Atomic same-slot fresh private owner transfer from exact known
+    /// remaining-plan claim, no ordinary-free window or reused old lease.
+    /// Refusal before selection leaves old claim unchanged; after selection
+    /// unknown remains fresh counted claim and child, never retried.
+    #[allow(clippy::too_many_arguments)]
+    pub fn qualify_next_private_owner<C, R, E, Q, B>(
+        &self,
+        retired: &mut RecoveredPrivateSuccessor<'h, 'a, C, R>,
+        output: &mut Option<QualifiedNextPrivateOwner<'h, 'a, Q::Custody>>,
+        prior: &samueldb_registry::ActiveBinding<'h, 'a, B>,
+        fresh: &samueldb_registry::ActiveBinding<'h, 'a, Q>,
+        prior_terminal: PrivateStageCommitCoordinates,
+        previous: OriginalOperation<'_>,
+        next: OriginalOperation<'_>,
+        basis: &[u8],
+        record: &[u8],
+        evidence: &mut E,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivateNextOwnerResult>
+    where
+        Q: PrivateNextOwnerPort<'a, E>,
+    {
+        use samueldb_resource::{Dimension, Quantities};
+        let db = self.database;
+        let PrivateDispatchState::PlanDispositionHeld(terminal, committed, total) =
+            retired.state.get()
+        else {
+            return Err(denied());
+        };
+        if output.is_some()
+            || committed != 1
+            || total <= committed
+            || retired.custody.is_some()
+            || retired.recovered.is_some()
+            || retired.child.grant().is_ok()
+            || !terminal.follows(prior_terminal)
+            || previous.store_id() != self.original.store_id()
+            || previous.scope() != self.original.scope()
+            || next.store_id() != previous.store_id()
+            || next.scope() != previous.scope()
+            || [previous, self.original].iter().any(|old| {
+                next.window() == old.window()
+                    && next.kind() == old.kind()
+                    && next.key() == old.key()
+            })
+            || !grant.held().fits(db.context.ceiling)
+            || retired
+                .identity
+                .instance()
+                .project_for_host(&db.context.view)
+                .is_err()
+            || retired.identity.store_id() != self.original.store_id()
+            || retired.identity.generation() != prior.generation()
+            || retired.identity.provider() != prior.descriptor().provider_qualification()
+        {
+            return Err(denied());
+        }
+        let (owner, actual_committed, actual_total) =
+            retired.claim.preflight_next_owner(prior, fresh, grant)?;
+        if (actual_committed, actual_total) != (committed, total) {
+            return Err(denied());
+        }
+        let expected = self.private_settlement_record(prior, prior_terminal, basis, grant)?;
+        let checked = (|| {
+            if expected.as_slice() != record {
+                return Err(denied());
+            }
+            grant.consume_work(u64::try_from(record.len()).map_err(|_| denied())?)?;
+            db.gate
+                .verify_settled_record(self.child, self.private_settlement_id(), record)
+        })();
+        expected.release_checked()?;
+        checked?;
+        let previous_record = private_dispatch_operation_record(previous, grant)?;
+        let next_record = match private_dispatch_operation_record(next, grant) {
+            Ok(v) => v,
+            Err(e) => {
+                previous_record.release_checked()?;
+                return Err(e);
+            }
+        };
+        let (mut owned, lineage) = match grant.split_attempt(grant.held()) {
+            Ok(v) => v,
+            Err(e) => {
+                previous_record.release_checked()?;
+                next_record.release_checked()?;
+                return Err(e);
+            }
+        };
+        let child_size = crate::lifecycle::required_child_retained_bytes();
+        let lease_size = samueldb_registry::Registry::required_lease_retained_bytes();
+        let child = match child_size
+            .and_then(|n| owned.split(Quantities::ZERO.with(Dimension::RetainedBytes, n)))
+        {
+            Ok(v) => v,
+            Err(e) => {
+                owned.release_checked()?;
+                previous_record.release_checked()?;
+                next_record.release_checked()?;
+                return Err(e);
+            }
+        };
+        let mut lease = match lease_size
+            .and_then(|n| owned.split(Quantities::ZERO.with(Dimension::RetainedBytes, n)))
+        {
+            Ok(v) => Some(v),
+            Err(e) => {
+                child.release_checked()?;
+                owned.release_checked()?;
+                previous_record.release_checked()?;
+                next_record.release_checked()?;
+                return Err(e);
+            }
+        };
+        let claim = match retired.claim.select_next_owner(
+            prior,
+            fresh,
+            record,
+            previous_record.as_slice(),
+            next_record.as_slice(),
+            &mut lease,
+            &child,
+            lineage,
+            &mut owned,
+        ) {
+            Ok(v) => v,
+            Err(e) => {
+                if let Some(lease) = lease {
+                    lease.release_checked()?;
+                }
+                child.release_checked()?;
+                owned.release_checked()?;
+                previous_record.release_checked()?;
+                next_record.release_checked()?;
+                return Err(e);
+            }
+        };
+        let ordinal = claim.ordinal();
+        retired
+            .state
+            .set(PrivateDispatchState::NextOwnerSelected(terminal));
+        let identity = DurableIdentity::new(
+            crate::database_id::InstanceIdentity::new(
+                &db.context.view,
+                DatabaseId::from_lease_sequence(ordinal),
+                db.identity.scope(),
+            ),
+            self.original.store_id(),
+            fresh.descriptor().provider_qualification(),
+            fresh.generation(),
+        );
+        *output = Some(QualifiedNextPrivateOwner {
+            identity,
+            claim,
+            custody: None,
+            child: PrivateSuccessorChild { grant: Some(child) },
+            qualified: false,
+        });
+        let fresh_owner = output.as_mut().ok_or_else(unavailable)?;
+        let p = PrivateNextOwnerPermit {
+            identity: fresh_owner.identity.project_same_instance(),
+            predecessor_identity: retired.identity.project_same_instance(),
+            original_identity: db.identity.project_same_instance(),
+            original: self.original,
+            previous,
+            next,
+            terminal,
+            prior_terminal,
+            settlement: self.private_settlement_id(),
+            basis,
+            record,
+            next_record: next_record.as_slice(),
+            committed,
+            total,
+            lineage,
+            claim: &fresh_owner.claim,
+        };
+        let checked = (|| {
+            p.validate_current()?;
+            let observed = owner.qualify_next_private_owner(&p, evidence, &mut owned)?;
+            let matches = core::ptr::eq(observed.permit, &p);
+            fresh_owner.custody = Some(observed.custody);
+            if !matches {
+                return Err(denied());
+            }
+            owner.recheck_next_private_owner(
+                &p,
+                fresh_owner.custody.as_mut().ok_or_else(denied)?,
+                evidence,
+                &mut owned,
+            )?;
+            if !fresh_owner.claim.matches_attempt(&owned)? {
+                return Err(denied());
+            }
+            p.validate_current()
+        })();
+        if let Err(e) = checked {
+            owned.retain_unresolved();
+            let _ = fresh_owner.claim.fence_unresolved();
+            return Err(e);
+        }
+        let finalized = owned
+            .release_checked()
+            .and_then(|()| previous_record.release_checked())
+            .and_then(|()| next_record.release_checked())
+            .and_then(|()| {
+                fresh_owner
+                    .claim
+                    .finish_qualified(fresh_owner.child.grant()?)
+            });
+        if let Err(e) = finalized {
+            let _ = fresh_owner.claim.fence_unresolved();
+            return Err(e);
+        }
+        fresh_owner.qualified = true;
+        Ok(PrivateNextOwnerResult { ordinal })
     }
 }
 

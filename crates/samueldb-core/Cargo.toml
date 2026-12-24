@@ -12,6 +12,7 @@ build = false
 [lib]
 path = "src/lib.rs"
 [features]
+private-staging-next-owner-fixture = ["private-staging-plan-disposition-fixture", "samueldb-registry/private-staging-next-owner-fixture"]
 private-staging-plan-disposition-fixture = ["private-staging-row-recovery-fixture", "samueldb-registry/private-staging-plan-disposition-fixture"]
 private-staging-retirement-fixture = ["d1c-id1"]
 private-staging-row-recovery-fixture = ["private-staging-dispatch-fixture", "samueldb-registry/private-staging-row-recovery-fixture"]

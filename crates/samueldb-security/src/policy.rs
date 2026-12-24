@@ -2138,6 +2138,163 @@ mod private_execution_policy_tests {
         g.release_checked().unwrap();
         assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
     }
+
+    #[cfg(feature = "private-staging-next-owner-fixture")]
+    #[test]
+    fn exact_independent_fresh_next_qualification_no_review_conversion() {
+        let l = ResourceLedger::new(budget(200000));
+        let mut g = l.admit(Estimate::known(budget(200000))).unwrap();
+        let stage = scope();
+        let prior = PrivatePostterminalScope {
+            stage,
+            committed: samueldb_core::PrivateDispatchCommitCoordinates {
+                transaction: [21; 16],
+                position: 2,
+                wal_writer: [23; 16],
+                wal_object: 1,
+                wal_ordinal: 6,
+                effect_count: 1,
+            },
+            recovered_basis: b"exact previous physically observed full postimage",
+            recovery_principal: [24; 16],
+            recovery_policy_revision: 4,
+        };
+        let next = PrivatePlannedReview {
+            operation: OriginalOperation::new(
+                stage.handoff.successor.store_id(),
+                stage.handoff.successor.scope(),
+                3,
+                "d1c.write",
+                b"later exact op",
+                [26; 32],
+            )
+            .unwrap(),
+            transaction: [27; 16],
+            request: b"canonical retained next request",
+            position: 3,
+            first_ordinal: 7,
+            terminal_ordinal: 9,
+        };
+        let reviewed = PrivatePlanReviewScope {
+            prior,
+            committed: 1,
+            total: 2,
+            next: Some(next),
+            review_principal: [25; 16],
+            review_policy_revision: 5,
+        };
+        let s = PrivateNextOwnerScope {
+            prior: reviewed,
+            next_record: b"exact previously reviewed Core next record",
+            owner_provider: stage.handoff.successor_owner,
+            owner_generation: stage.handoff.successor_generation + 1,
+            owner_incarnation: stage.successor_incarnation + 1,
+            admission_principal: [28; 16],
+            admission_policy_revision: 6,
+        };
+        for allowed in [false, true] {
+            let p =
+                PrivateNextOwnerPolicy::new(s, crate::PrivateNextOwnerRights::new(allowed), &mut g)
+                    .unwrap();
+            assert_eq!(p.check_scope(s, &mut g).is_ok(), allowed);
+            assert_eq!(p.bind_once().is_ok(), allowed);
+            assert!(p.bind_once().is_err());
+            p.revoke();
+            assert!(p.check_scope(s, &mut g).is_err());
+        }
+        let rights = crate::PrivateNextOwnerRights::new(true);
+        let p = PrivateNextOwnerPolicy::new(s, rights, &mut g).unwrap();
+        for changed in [
+            PrivateNextOwnerScope {
+                admission_principal: [29; 16],
+                ..s
+            },
+            PrivateNextOwnerScope {
+                admission_policy_revision: 7,
+                ..s
+            },
+            PrivateNextOwnerScope {
+                owner_generation: s.owner_generation + 1,
+                ..s
+            },
+            PrivateNextOwnerScope {
+                owner_incarnation: s.owner_incarnation + 1,
+                ..s
+            },
+            PrivateNextOwnerScope {
+                owner_provider: [29; 32],
+                ..s
+            },
+            PrivateNextOwnerScope {
+                next_record: b"changed record",
+                ..s
+            },
+            PrivateNextOwnerScope {
+                prior: PrivatePlanReviewScope {
+                    total: 3,
+                    ..reviewed
+                },
+                ..s
+            },
+            PrivateNextOwnerScope {
+                prior: PrivatePlanReviewScope {
+                    next: Some(PrivatePlannedReview {
+                        request: b"changed canonical request",
+                        ..next
+                    }),
+                    ..reviewed
+                },
+                ..s
+            },
+            PrivateNextOwnerScope {
+                prior: PrivatePlanReviewScope {
+                    prior: PrivatePostterminalScope {
+                        recovered_basis: b"wrong physical postimage",
+                        ..prior
+                    },
+                    ..reviewed
+                },
+                ..s
+            },
+        ] {
+            assert!(p.check_scope(changed, &mut g).is_err());
+        }
+        for invalid in [
+            PrivateNextOwnerScope {
+                owner_generation: stage.handoff.successor_generation,
+                ..s
+            },
+            PrivateNextOwnerScope {
+                owner_incarnation: stage.successor_incarnation,
+                ..s
+            },
+            PrivateNextOwnerScope {
+                prior: PrivatePlanReviewScope {
+                    next: None,
+                    total: 1,
+                    ..reviewed
+                },
+                ..s
+            },
+            PrivateNextOwnerScope {
+                next_record: b"",
+                ..s
+            },
+            PrivateNextOwnerScope {
+                admission_principal: [0; 16],
+                ..s
+            },
+        ] {
+            assert!(PrivateNextOwnerPolicy::new(invalid, rights, &mut g).is_err());
+        }
+        let small = ResourceLedger::new(budget(1));
+        let mut sg = small.admit(Estimate::known(budget(1))).unwrap();
+        assert!(p.check_scope(s, &mut sg).is_err());
+        sg.release_checked().unwrap();
+        assert_eq!(small.snapshot().unwrap().held(), Quantities::ZERO);
+        g.release_checked().unwrap();
+        assert_eq!(l.snapshot().unwrap().held(), Quantities::ZERO);
+    }
 }
 
 /// Independently reviewed postterminal target scope. Prior execution metadata
@@ -2403,6 +2560,106 @@ impl<'s> PrivatePlanReviewPolicy<'s> {
         // and independent owner observations; no arbitrary roster cap.
         self.scope.validate(grant)?;
         observed.validate(grant)?;
+        if self.scope != observed {
+            return Err(denied());
+        }
+        self.current()
+    }
+}
+
+/// Exact independently reviewed next nonserving owner scope. The previous
+/// Remaining classification is required as inert whole-plan provenance,
+/// not a transferable policy. Complete cannot mint a next owner.
+#[cfg(feature = "private-staging-next-owner-fixture")]
+#[derive(Clone, Copy, Eq, PartialEq)]
+pub struct PrivateNextOwnerScope<'s> {
+    pub prior: PrivatePlanReviewScope<'s>,
+    pub next_record: &'s [u8],
+    pub owner_provider: [u8; 32],
+    pub owner_generation: u64,
+    pub owner_incarnation: u64,
+    pub admission_principal: [u8; 16],
+    pub admission_policy_revision: u64,
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+impl PrivateNextOwnerScope<'_> {
+    fn validate(&self, g: &mut samueldb_resource::RequestGrant<'_>) -> Result<()> {
+        self.prior.validate(g)?;
+        let n = crate::units(self.next_record.len())?;
+        g.check_input_bytes(n)?;
+        g.consume_work(n.checked_add(1).ok_or_else(denied)?)?;
+        let previous = self.prior.prior.stage;
+        if self.prior.next.is_none()
+            || self.prior.committed >= self.prior.total
+            || self.next_record.is_empty()
+            || self.owner_provider == [0; 32]
+            || self.owner_generation <= previous.handoff.successor_generation
+            || self.owner_incarnation <= previous.successor_incarnation
+            || self.admission_principal == [0; 16]
+        {
+            return Err(denied());
+        }
+        Ok(())
+    }
+}
+/// Current independent selected next-owner qualification policy. Even an
+/// exact policy is inert before genuine actual current Core owner binding;
+/// no effect, dispatch, writer conversion, receipt or publication.
+#[cfg(feature = "private-staging-next-owner-fixture")]
+pub struct PrivateNextOwnerPolicy<'s> {
+    scope: PrivateNextOwnerScope<'s>,
+    rights: crate::PrivateNextOwnerRights,
+    revoked: std::sync::atomic::AtomicBool,
+    bound: std::sync::atomic::AtomicBool,
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+impl<'s> PrivateNextOwnerPolicy<'s> {
+    pub fn new(
+        scope: PrivateNextOwnerScope<'s>,
+        rights: crate::PrivateNextOwnerRights,
+        g: &mut samueldb_resource::RequestGrant<'_>,
+    ) -> Result<Self> {
+        scope.validate(g)?;
+        Ok(Self {
+            scope,
+            rights,
+            revoked: std::sync::atomic::AtomicBool::new(false),
+            bound: std::sync::atomic::AtomicBool::new(false),
+        })
+    }
+    pub fn revoke(&self) {
+        self.revoked
+            .store(true, std::sync::atomic::Ordering::Release);
+    }
+    pub(crate) fn current(&self) -> Result<()> {
+        if self.revoked.load(std::sync::atomic::Ordering::Acquire) || !self.rights.permits() {
+            Err(denied())
+        } else {
+            Ok(())
+        }
+    }
+    pub(crate) fn bind_once(&self) -> Result<()> {
+        self.current()?;
+        self.bound
+            .compare_exchange(
+                false,
+                true,
+                std::sync::atomic::Ordering::AcqRel,
+                std::sync::atomic::Ordering::Acquire,
+            )
+            .map_err(|_| denied())?;
+        self.current()
+    }
+    pub(crate) fn check_scope(
+        &self,
+        observed: PrivateNextOwnerScope<'_>,
+        g: &mut samueldb_resource::RequestGrant<'_>,
+    ) -> Result<()> {
+        self.current()?;
+        // Full comparison costs are charged for both exact immutable
+        // expectation and independently observed physical and typed basis.
+        self.scope.validate(g)?;
+        observed.validate(g)?;
         if self.scope != observed {
             return Err(denied());
         }

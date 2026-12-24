@@ -122,3 +122,9 @@ pub use database::{
     PrivatePlanDispositionObservation, PrivatePlanDispositionPermit, PrivatePlanDispositionPort,
     PrivatePlanDispositionResult,
 };
+
+#[cfg(feature = "private-staging-next-owner-fixture")]
+pub use database::{
+    PrivateNextOwnerObservation, PrivateNextOwnerPermit, PrivateNextOwnerPort,
+    PrivateNextOwnerResult, QualifiedNextPrivateOwner,
+};

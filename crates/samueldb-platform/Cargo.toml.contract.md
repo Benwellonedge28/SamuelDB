@@ -271,3 +271,9 @@ The default-off d1c-process-crash-verify selector inherits only the exact alread
 **REQ-085C3F70C6928651452C-R262-HELD-SUCCESSOR-01.** Explicit default-off private-staging-plan-disposition-fixture = ["private-staging-row-recovery-fixture"] gates only consuming held fresh read-only successor observation after exact prior checked physical retirement. Inherit existing qualified physical fixture graph and forward via existing Native edge. No dependency or Cargo.lock change, old row-recovery one-shot API and earlier profiles unchanged, no new effect/writer or ordinary activation.
 
 **TEST-085C3F70C6928651452C-R262-HELD-SUCCESSOR-01 (NotRun in contract; actual evidence separately).** Preserve all previous ten selected scopes, two new selected plan profiles with explicit authority intersection, actual old/fresh lock/process/physical replacement controls, compile-negative conversion and strict Clippy.
+
+## Revision 263 — separate selected next owner fixture
+
+**REQ-085C3F70C6928651452C-R263-NEXT-OWNER-01.** Explicit default-off private-staging-next-owner-fixture = ["private-staging-plan-disposition-fixture"] selects only move-only exact physical nonserving next-owner binding over prior held exclusive read-only postimage. Native forwards via its existing first-party owner edge. No dependency/lock change, previous twelve scopes retain old ownership and no ordinary provider activation or new effect.
+
+**TEST-085C3F70C6928651452C-R263-NEXT-OWNER-01 (NotRun in contract; actual evidence separately).** Previous selected profiles and two new next-owner profiles including explicit authority intersection, strict Clippy, actual transferred lock contender and physical mutation/replacement controls, no ordinary writer conversion.

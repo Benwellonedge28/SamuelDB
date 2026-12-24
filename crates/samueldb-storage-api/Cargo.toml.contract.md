@@ -250,3 +250,7 @@ The separately selected `private-staging-row-recovery-fixture` forwards the exis
 ## Rev262 selected exact plan-disposition forwarding
 
 `private-staging-plan-disposition-fixture` selects existing private row recovery and forwards only the same selected Core feature along the existing dependency. No new dependency, ordinary default capability, or writable successor authority.
+
+## Rev263 selected fresh private next-owner forwarding
+
+`private-staging-next-owner-fixture` selects existing private plan disposition and forwards only the same selected Core feature on the existing dependency. No new edge/default or effect permission. Ordinary and previous selected scopes unchanged.

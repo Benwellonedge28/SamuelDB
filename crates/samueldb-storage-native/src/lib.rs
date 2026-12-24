@@ -126,3 +126,6 @@ pub use recovery::{NativePrivateRowRetired, NativePrivateRowRetirementHeld};
 
 #[cfg(feature = "private-staging-plan-disposition-fixture")]
 pub use recovery::NativePrivateNextRead;
+
+#[cfg(feature = "private-staging-next-owner-fixture")]
+pub use recovery::NativePrivateNextCustody;

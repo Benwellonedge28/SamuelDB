@@ -399,3 +399,7 @@ Selected independently supplied recovery and retirement rights remain distinct f
 ## Rev262 complete and remaining plan classification
 
 Complete review and remaining-operation review are distinct current purposes, never conversions from dispatch, recovery, retirement, ordinary or source policy. Each right only authorizes the independently and exactly scoped classification, never actual future admission, submission, disclosure, publication or a receipt.
+
+## Rev263 next-owner qualification purpose
+
+The new private selected qualification right independently authorizes only the exact reviewed first remaining stage's fresh current nonserving owner. Earlier plan review, retirement, execution/dispatch and ordinary rights cannot convert to this right, and it is not an actual effect or future dispatch right.

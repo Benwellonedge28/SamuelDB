@@ -320,3 +320,7 @@ The default-off `private-staging-row-recovery-fixture` selector enables only the
 ## Rev262 selected whole-plan classification authorization
 
 The default-off `private-staging-plan-disposition-fixture` forwards only the corresponding existing Core selector and retains the row-recovery fixture. No existing feature, default, dependency, ordinary action or publication authority changes.
+
+## Rev263 selected fresh next private owner qualification
+
+The default-off `private-staging-next-owner-fixture` enables the existing plan-disposition selector and forwards only the corresponding Core selector on the existing dependency. No previous selected feature, default, ordinary action, provider, writer or dependency changes.

@@ -521,3 +521,6 @@ pub use durability::{assess_reservation_stage, assess_terminal_stage, DurableSta
 
 #[cfg(feature = "private-staging-plan-disposition-fixture")]
 pub use state::{PrivateImportDisposition, RetainedPrivateImportPlan};
+
+#[cfg(feature = "private-staging-next-owner-fixture")]
+pub use state::RetargetedPrivateImportIntent;

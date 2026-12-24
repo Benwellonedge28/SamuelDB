@@ -1441,11 +1441,57 @@ impl<'a> PreparedPrivateImportPlan<'a> {
         g: &mut samueldb_resource::RequestGrant<'a>,
         c: &core::sync::atomic::AtomicBool,
     ) -> samueldb_error::Result<ProspectivePrivateImportImage<'a>> {
+        self.materialize_range(0, selected, current, current, g, c)
+    }
+
+    // The selected range is encoded with the same owner codecs. The
+    // independent original create observation supplies descriptors and the
+    // independently verified actual current observation supplies prefix.
+    #[allow(clippy::too_many_arguments)]
+    fn materialize_range(
+        &self,
+        committed: usize,
+        selected: usize,
+        create: &samueldb_wal::SegmentScan<'_, 'a>,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<ProspectivePrivateImportImage<'a>> {
         use samueldb_storage_api::{D1cObjectDescriptor, D1cRowEffect};
         use samueldb_wal::{Begin, Commit, Mutation, OperationKey, Record};
-        self.recheck_target(current, g, c)?;
+        self.recheck_target(create, g, c)?;
         let base = self.base_coordinates();
+        let prior = base
+            .0
+            .checked_add(u64::try_from(committed).map_err(|_| crate::replay_exhausted())?)
+            .ok_or_else(crate::replay_exhausted)?;
+        if !current.same_ledger(g)
+            || current.context() != self.context
+            || !current.complete()
+            || current.sealed()
+            || current.has_open_batch()
+            || current.last_commit() != prior
+        {
+            return Err(crate::replay_denied());
+        }
+        if committed != 0
+            && !import_bytes_equal(
+                current
+                    .bytes()
+                    .get(..create.bytes().len())
+                    .ok_or_else(crate::replay_denied)?,
+                create.bytes(),
+                g,
+                c,
+            )?
+        {
+            return Err(crate::replay_denied());
+        }
         let operations = self
+            .operations()
+            .get(committed..selected)
+            .ok_or_else(crate::replay_denied)?;
+        let complete_operations = self
             .operations()
             .get(..selected)
             .ok_or_else(crate::replay_denied)?;
@@ -1453,7 +1499,7 @@ impl<'a> PreparedPrivateImportPlan<'a> {
         let coordinates = (last.proposed_position(), base.1, base.2);
         let mut parsed = g.try_retained_vector(base.1)?;
         let materialized = (|| {
-            for (index, record) in current
+            for (index, record) in create
                 .records()
                 .iter()
                 .filter(|r| matches!(r.record(), Record::Mutation(_)))
@@ -1499,9 +1545,8 @@ impl<'a> PreparedPrivateImportPlan<'a> {
                 })?;
                 let mut frames = g.try_retained_vector(count)?;
                 let result = (|| {
-                    let header: &[u8; 64] = self
-                        .prefix
-                        .as_slice()
+                    let header: &[u8; 64] = current
+                        .bytes()
                         .get(..64)
                         .ok_or_else(crate::replay_corrupt)?
                         .try_into()
@@ -1614,7 +1659,7 @@ impl<'a> PreparedPrivateImportPlan<'a> {
                         return Err(crate::replay_corrupt());
                     }
                     let length = frames.as_slice().iter().try_fold(
-                        u64::try_from(self.prefix.as_slice().len())
+                        u64::try_from(current.bytes().len())
                             .map_err(|_| crate::replay_exhausted())?,
                         |n, v| {
                             n.checked_add(
@@ -1626,7 +1671,7 @@ impl<'a> PreparedPrivateImportPlan<'a> {
                     )?;
                     let mut bytes = g.try_retained_vector(length)?;
                     let result = (|| {
-                        for part in core::iter::once(self.prefix.as_slice())
+                        for part in core::iter::once(current.bytes())
                             .chain(frames.as_slice().iter().map(|f| f.as_slice()))
                         {
                             for chunk in part.chunks(64) {
@@ -1685,10 +1730,11 @@ impl<'a> PreparedPrivateImportPlan<'a> {
                             .map_err(|_| crate::replay_exhausted())?;
                     }
                     let mut rows = g.try_retained_vector(
-                        u64::try_from(operations.len()).map_err(|_| crate::replay_exhausted())?,
+                        u64::try_from(complete_operations.len())
+                            .map_err(|_| crate::replay_exhausted())?,
                     )?;
                     let result = (|| {
-                        for op in operations {
+                        for op in complete_operations {
                             rows.try_push_owned(PrivateImportStage {
                                 binding: op.binding(),
                                 request: op.request(),
@@ -1696,7 +1742,7 @@ impl<'a> PreparedPrivateImportPlan<'a> {
                             .map_err(|_| crate::replay_exhausted())?;
                         }
                         let replay = RecoveredImportStageCandidate::verify(
-                            current,
+                            create,
                             &staged,
                             self.context,
                             self.digest,
@@ -1721,7 +1767,7 @@ impl<'a> PreparedPrivateImportPlan<'a> {
             })();
             staged.release_checked()?;
             checked?;
-            self.recheck_target(current, g, c)?;
+            self.recheck_target(create, g, c)?;
             Ok(digest)
         })();
         match verified {
@@ -3871,6 +3917,27 @@ mod roster_disposition_tests {
             2
         );
         assert_eq!(plan.operations()[1].binding().tx, b2.tx);
+        // Pure hypothetical encoder regression: encode only the second
+        // planned range onto the first image, preserving its exact prefix
+        // and producing precisely the same independently checked complete
+        // hypothetical bytes. This is not a native observation or permit.
+        #[cfg(feature = "private-staging-next-owner-fixture")]
+        {
+            let following = plan
+                .materialize_range(1, 2, &base, &partial, &mut g, &c)
+                .unwrap();
+            assert_eq!(following.coordinates(), (3, 1, 2));
+            assert_eq!(following.bytes(), all.bytes());
+            assert_eq!(following.digest(), all.digest());
+            assert_eq!(&following.bytes()[..one.bytes().len()], one.bytes());
+            following.release_checked().unwrap();
+            assert!(plan
+                .materialize_range(1, 2, &base, &complete, &mut g, &c)
+                .is_err());
+            assert!(plan
+                .materialize_range(1, 1, &base, &partial, &mut g, &c)
+                .is_err());
+        }
         assert!(plan
             .verify_actual_roster_prefix(&complete, first_terminal, &mut g, &c)
             .is_err());
@@ -3932,5 +3999,352 @@ mod roster_disposition_tests {
         desc.release_checked().unwrap();
         g.release_checked().unwrap();
         assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+}
+
+/// The same complete retained original roster, retargeted only to the
+/// genuinely fresh selected next private runtime owner and exact first
+/// remaining operation. Prospective suffix is inert, never actual append,
+/// terminal, normal writer capability, public Model state or receipt.
+#[cfg(feature = "private-staging-next-owner-fixture")]
+#[must_use]
+pub struct RetargetedPrivateImportIntent<'h, 'a> {
+    retained: Option<RetainedPrivateImportPlan<'h, 'a>>,
+    image: Option<ProspectivePrivateImportImage<'a>>,
+    record: Option<samueldb_resource::ChargedBuffer<'a, Vec<u8>>>,
+    fresh: samueldb_core::database_id::InstanceIdentity<'h, 'a>,
+    provider: [u8; 32],
+    generation: u64,
+    scope: samueldb_core::context::DurableScope,
+    child: u64,
+    prefix_len: usize,
+    index: usize,
+    unresolved: bool,
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+impl<'h, 'a> RetainedPrivateImportPlan<'h, 'a> {
+    /// Independently derive the exact first remaining planned operation
+    /// from the original retained immutable roster under a genuine fresh
+    /// selected next-owner permit, not from caller-supplied replacement.
+    fn validate_next_owner(
+        &self,
+        p: &samueldb_core::PrivateNextOwnerPermit<'_, 'a>,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<usize> {
+        p.validate_current()?;
+        import_cancel(c)?;
+        let i = self.intent.as_ref().ok_or_else(crate::replay_denied)?;
+        let actual = self.actual.as_ref().ok_or_else(crate::replay_denied)?;
+        let fresh = p.identity();
+        let previous = p.predecessor_identity();
+        let old = p.original_identity();
+        let prev = p.previous();
+        let b = i.operation().binding();
+        let original = p.original();
+        let create = i
+            .plan
+            .creates
+            .replay()
+            .entries()
+            .last()
+            .ok_or_else(crate::replay_corrupt)?
+            .binding();
+        if self.unresolved
+            || !p.same_ledger(g)
+            || !actual.same_ledger(g)
+            || !i.basis.same_ledger(g)
+            || !i.record.same_ledger(g)
+            || !i.successor.same_instance(previous.instance())
+            || !i.original.same_instance(old.instance())
+            || fresh.instance().same_instance(previous.instance())
+            || fresh.instance().same_instance(old.instance())
+            || fresh.generation() <= previous.generation()
+            || fresh.store_id() != i.store
+            || previous.store_id() != i.store
+            || old.store_id() != i.store
+            || previous.provider() != i.successor_provider
+            || previous.generation() != i.successor_generation
+            || old.provider() != i.original_provider
+            || old.generation() != i.original_generation
+            || p.child_sequence() != 1
+            || p.settlement_id() != i.settlement
+            || p.prior_terminal() != i.terminal
+            || p.terminal() != self.terminal
+            || original.scope() != i.original_scope
+            || original.store_id().bytes() != create.key.store
+            || original.scope().tenant() != create.key.tenant
+            || original.scope().client() != create.key.client
+            || original.window() != create.key.window
+            || original.kind() != create.key.kind
+            || original.digest() != create.digest
+            || !import_bytes_equal(original.key(), create.key.key, g, c)?
+            || prev.scope() != i.next_scope
+            || prev.store_id().bytes() != b.key.store
+            || prev.scope().tenant() != b.key.tenant
+            || prev.scope().client() != b.key.client
+            || prev.window() != b.key.window
+            || prev.kind() != b.key.kind
+            || prev.digest() != b.digest
+            || !import_bytes_equal(prev.key(), b.key.key, g, c)?
+            || !import_bytes_equal(i.basis.as_slice(), p.basis(), g, c)?
+            || !import_bytes_equal(i.record.as_slice(), p.record(), g, c)?
+            || core::ptr::eq(current.bytes(), actual.as_slice())
+            || current.observed_digest() != self.observed_digest
+            || !import_bytes_equal(current.bytes(), actual.as_slice(), g, c)?
+            || p.next_record().is_empty()
+        {
+            return Err(crate::replay_denied());
+        }
+        // Compare complete original owner basis including the never-submitted
+        // suffix, not simply the selected next request digest.
+        let basis = i.basis.as_slice();
+        let n = u64::from_le_bytes(
+            basis
+                .get(..8)
+                .ok_or_else(crate::replay_denied)?
+                .try_into()
+                .map_err(|_| crate::replay_denied())?,
+        );
+        let end = usize::try_from(n)
+            .map_err(|_| crate::replay_exhausted())?
+            .checked_add(8)
+            .ok_or_else(crate::replay_exhausted)?;
+        if end >= basis.len() {
+            return Err(crate::replay_denied());
+        }
+        i.plan
+            .match_settlement_basis(basis.get(8..end).ok_or_else(crate::replay_denied)?, g, c)?;
+        let committed = i
+            .plan
+            .verify_actual_roster_prefix(current, self.terminal, g, c)?;
+        if committed != 1
+            || u64::try_from(committed).map_err(|_| crate::replay_exhausted())?
+                != p.committed_count()
+            || u64::try_from(i.plan.operations().len()).map_err(|_| crate::replay_exhausted())?
+                != p.total_count()
+            || p.total_count() <= p.committed_count()
+        {
+            return Err(crate::replay_denied());
+        }
+        let op = i
+            .plan
+            .operations()
+            .get(committed)
+            .ok_or_else(crate::replay_denied)?;
+        let b2 = op.binding();
+        let next = p.next();
+        if !op.key.same_ledger(g)
+            || !op.request.same_ledger(g)
+            || next.store_id().bytes() != b2.key.store
+            || next.scope().tenant() != b2.key.tenant
+            || next.scope().client() != b2.key.client
+            || next.window() != b2.key.window
+            || next.kind() != b2.key.kind
+            || next.digest() != b2.digest
+            || !import_bytes_equal(next.key(), b2.key.key, g, c)?
+            || b2.tx == b.tx
+            || b2.tx == create.tx
+            || self.terminal.position.checked_add(1) != Some(op.position)
+            || self.terminal.wal_ordinal.checked_add(1) != Some(op.first)
+            || op.first >= op.terminal
+        {
+            return Err(crate::replay_denied());
+        }
+        // The Core owner owns canonical next_record serialization and compares
+        // its exact bytes with the retained Registry Remaining record before
+        // minting this permit. This lane compares the actual typed operation
+        // above and retains the complete owner record, without recoding it.
+        p.validate_current()?;
+        import_cancel(c)?;
+        Ok(committed)
+    }
+    /// Prepare next-only inert canonical bytes from independently observed
+    /// actual prior postimage. All preflight and prospective checks precede
+    /// consumption of the exact retained plan slot.
+    pub fn prepare_next_owner(
+        slot: &mut Option<Self>,
+        p: &samueldb_core::PrivateNextOwnerPermit<'_, 'a>,
+        host: &samueldb_core::database_id::HostRootIdentity<'h, 'a>,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<RetargetedPrivateImportIntent<'h, 'a>> {
+        let retained = slot.as_ref().ok_or_else(crate::replay_denied)?;
+        let index = retained.validate_next_owner(p, current, g, c)?;
+        let i = retained.intent.as_ref().ok_or_else(crate::replay_denied)?;
+        let fresh = p.identity().instance().project_to_host(host)?;
+        if !i
+            .original
+            .same_instance(&p.original_identity().instance().project_to_host(host)?)
+            || !i
+                .successor
+                .same_instance(&p.predecessor_identity().instance().project_to_host(host)?)
+        {
+            return Err(crate::replay_denied());
+        }
+        let selected = index.checked_add(1).ok_or_else(crate::replay_exhausted)?;
+        let create = samueldb_wal::scan_segment(i.plan.prefix.as_slice(), i.plan.context, g, c)?;
+        let prepared = i
+            .plan
+            .materialize_range(index, selected, &create, current, g, c);
+        if let Err(e) = create.release_checked() {
+            if let Ok(image) = prepared {
+                image.release_checked()?
+            }
+            return Err(e);
+        }
+        let image = prepared?;
+        let record = match copy_import_bytes(p.next_record(), g, c) {
+            Ok(v) => v,
+            Err(e) => {
+                image.release_checked()?;
+                return Err(e);
+            }
+        };
+        let validated = (|| {
+            let op = i
+                .plan
+                .operations()
+                .get(index)
+                .ok_or_else(crate::replay_denied)?;
+            if image.coordinates() != (op.position, i.base_coordinates().1, i.base_coordinates().2)
+                || image.bytes().len() <= current.bytes().len()
+                || !import_bytes_equal(
+                    image
+                        .bytes()
+                        .get(..current.bytes().len())
+                        .ok_or_else(crate::replay_corrupt)?,
+                    current.bytes(),
+                    g,
+                    c,
+                )?
+            {
+                return Err(crate::replay_corrupt());
+            }
+            if retained.validate_next_owner(p, current, g, c)? != index {
+                return Err(crate::replay_denied());
+            }
+            import_cancel(c)
+        })();
+        if let Err(e) = validated {
+            image.release_checked().and(record.release_checked())?;
+            return Err(e);
+        }
+        Ok(RetargetedPrivateImportIntent {
+            retained: slot.take(),
+            image: Some(image),
+            record: Some(record),
+            fresh,
+            provider: p.identity().provider(),
+            generation: p.identity().generation(),
+            scope: p.next().scope(),
+            child: p.child_sequence(),
+            prefix_len: current.bytes().len(),
+            index,
+            unresolved: false,
+        })
+    }
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+impl<'a> RetargetedPrivateImportIntent<'_, 'a> {
+    pub fn operation(&self) -> Option<&PlannedPrivateImportOperation<'a>> {
+        self.retained
+            .as_ref()?
+            .intent
+            .as_ref()?
+            .plan
+            .operations()
+            .get(self.index)
+    }
+    pub fn operations(&self) -> Option<&[PlannedPrivateImportOperation<'a>]> {
+        Some(self.retained.as_ref()?.intent.as_ref()?.plan.operations())
+    }
+    pub fn prefix(&self) -> Option<&[u8]> {
+        self.image.as_ref()?.bytes().get(..self.prefix_len)
+    }
+    pub fn suffix(&self) -> Option<&[u8]> {
+        self.image.as_ref()?.bytes().get(self.prefix_len..)
+    }
+    pub fn bytes(&self) -> Option<&[u8]> {
+        Some(self.image.as_ref()?.bytes())
+    }
+    pub fn expected_digest(&self) -> Option<[u8; 32]> {
+        Some(self.image.as_ref()?.digest())
+    }
+    pub fn coordinates(&self) -> Option<(u64, u64, u128)> {
+        Some(self.image.as_ref()?.coordinates())
+    }
+    pub fn next_record(&self) -> Option<&[u8]> {
+        Some(self.record.as_ref()?.as_slice())
+    }
+    pub fn recheck(
+        &self,
+        p: &samueldb_core::PrivateNextOwnerPermit<'_, 'a>,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<()> {
+        p.validate_current()?;
+        import_cancel(c)?;
+        let retained = self.retained.as_ref().ok_or_else(crate::replay_denied)?;
+        let image = self.image.as_ref().ok_or_else(crate::replay_denied)?;
+        let record = self.record.as_ref().ok_or_else(crate::replay_denied)?;
+        if self.unresolved
+            || !self.fresh.same_instance(p.identity().instance())
+            || self.provider != p.identity().provider()
+            || self.generation != p.identity().generation()
+            || self.scope != p.next().scope()
+            || self.child != p.child_sequence()
+            || !record.same_ledger(g)
+            || !image.bytes.same_ledger(g)
+            || !import_bytes_equal(record.as_slice(), p.next_record(), g, c)?
+            || retained.validate_next_owner(p, current, g, c)? != self.index
+            || self.prefix_len != current.bytes().len()
+            || self.suffix().ok_or_else(crate::replay_denied)?.is_empty()
+            || !import_bytes_equal(
+                self.prefix().ok_or_else(crate::replay_denied)?,
+                current.bytes(),
+                g,
+                c,
+            )?
+        {
+            return Err(crate::replay_denied());
+        }
+        p.validate_current()?;
+        import_cancel(c)
+    }
+    pub fn retain_unresolved(&mut self) {
+        self.unresolved = true;
+        if let Some(v) = self.retained.as_mut() {
+            v.retain_unresolved()
+        }
+        if let Some(v) = self.image.as_mut() {
+            v.bytes.retain_unresolved()
+        }
+        if let Some(v) = self.record.as_mut() {
+            v.retain_unresolved()
+        }
+    }
+    pub fn release_checked(mut self) -> samueldb_error::Result<()> {
+        if self.unresolved {
+            return Err(crate::replay_denied());
+        }
+        let retained = self.retained.take().ok_or_else(crate::replay_denied)?;
+        let image = self.image.take().ok_or_else(crate::replay_denied)?;
+        let record = self.record.take().ok_or_else(crate::replay_denied)?;
+        retained
+            .release_checked()
+            .and(image.release_checked())
+            .and(record.release_checked())
+    }
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+impl Drop for RetargetedPrivateImportIntent<'_, '_> {
+    fn drop(&mut self) {
+        if self.retained.is_some() || self.image.is_some() || self.record.is_some() {
+            self.retain_unresolved()
+        }
     }
 }

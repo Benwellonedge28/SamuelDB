@@ -407,3 +407,11 @@ Only d1c-process-crash-verify exports DisposableReadParent, CapturedFixtureRead,
 **REQ-327FCE96BFB73EF300DF-R262-HELD-SUCCESSOR-01.** Export FixturePrivateSuccessorObservation only under separate default-off private-staging-plan-disposition-fixture. Consuming exact original retired witness and independently acquired exclusive observation retains current actual separately read WAL bytes, complete original physical roster and actual exclusive anchor through typed owner verification; selected current check/checked dependent disposal before unlock. No new writable API, effect, ordinary Fence, semantic authority, old-writer permanent exclusion or public outcome.
 
 **TEST-327FCE96BFB73EF300DF-R262-HELD-SUCCESSOR-01 (NotRun in contract; actual evidence separately).** Actual separate fresh WAL backing, concurrent reader/writer and child process contention, hostile same-byte original member replacement/sticky mutation, checked disposal, compile-negative writable conversion, unchanged previous profile and strict Clippy.
+
+## Revision 263 — selected exact next private physical owner transfer
+
+**REQ-327FCE96BFB73EF300DF-R263-NEXT-OWNER-01.** Export opaque FixturePrivateNextCustody only under separate default-off private-staging-next-owner-fixture. Consume held original fresh physical observation, verify exact actual full original same-inode postimage and intact immutable roster, bind exact independently qualified next owner coordinates while retaining same exclusive read-only lock. No ordinary writable FD, second append, effect, semantic permit or production authority.
+
+**TEST-327FCE96BFB73EF300DF-R263-NEXT-OWNER-01 (NotRun in contract; actual evidence separately).** Actual next-owner transfer with same lock/nonoverlap, old/foreign/overlap coordinates refusal, physical changes sticky, real independent process contender after transfer, checked disposal, prior profiles and compile-negative writer conversion.
+
+**REQ-327FCE96BFB73EF300DF-R263-NEXT-OWNER-02.** Explicit selected unresolved physical disposal after dependent typed-owner failure cannot qualify successful retirement even when all physical resources and lock dispose successfully. No resubmission or new ordinary authority.

@@ -317,3 +317,7 @@ Default remains empty. `private-staging-row-recovery-fixture` selects existing p
 ## Rev262 selected exact nonserving successor read profile
 
 Defaults unchanged. `private-staging-plan-disposition-fixture` selects the existing row-recovery fixture and forwards only matching Platform and StorageAPI selected features. No new dependency. Earlier ordinary, process, relocation, history, private dispatch and row profiles cannot expose this new retained independent read path. No writable conversion or publication.
+
+## Rev263 separately selected nonserving next owner
+
+Defaults unchanged; `private-staging-next-owner-fixture` selects the prior plan-disposition scope and forwards only matching Platform and StorageAPI selectors along the existing approved edges. Ordinary, process/read-only, relocation, history, private dispatch, row recovery and plan review scopes do not gain this capability. No new dependency, write or publication interface.

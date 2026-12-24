@@ -20,6 +20,7 @@ d1c-process-crash-verify = ["d1c-id1"]
 private-staging-dispatch-fixture = ["d1c-process-crash-verify"]
 private-staging-row-recovery-fixture = ["private-staging-dispatch-fixture"]
 private-staging-plan-disposition-fixture = ["private-staging-row-recovery-fixture"]
+private-staging-next-owner-fixture = ["private-staging-plan-disposition-fixture"]
 relocation-authority-fixture = ["d1c-id1"]
 [dependencies]
 samueldb-error = { path = "../samueldb-error", default-features = false, optional = true }

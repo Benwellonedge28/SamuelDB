@@ -950,3 +950,139 @@ impl<'h, 'a, 's> BoundPrivatePlanReviewPolicy<'h, 'a, 's> {
         self.policy.current()
     }
 }
+
+/// Opaque independently current next-owner qualification binding. Exact
+/// same-root original create, retired prior row and genuinely fresh runtime
+/// owner identities are required; no ordinary/dispatch conversion.
+/// ```compile_fail
+/// fn forge<'h,'a,'s>()->samueldb_security::BoundPrivateNextOwnerPolicy<'h,'a,'s>{
+///   samueldb_security::BoundPrivateNextOwnerPolicy{current:todo!(),predecessor:todo!(),original:todo!(),policy:todo!()}
+/// }
+/// ```
+#[cfg(feature = "private-staging-next-owner-fixture")]
+pub struct BoundPrivateNextOwnerPolicy<'h, 'a, 's> {
+    current: InstanceIdentity<'h, 'a>,
+    predecessor: InstanceIdentity<'h, 'a>,
+    original: InstanceIdentity<'h, 'a>,
+    policy: &'s crate::PrivateNextOwnerPolicy<'s>,
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+impl<'h, 'a, 's> BoundPrivateNextOwnerPolicy<'h, 'a, 's> {
+    /// Bind the independently provisioned policy once to genuine separately
+    /// qualified fresh nonserving owner and exact actual independent evidence.
+    pub fn bind(
+        policy: &'s crate::PrivateNextOwnerPolicy<'s>,
+        permit: &samueldb_core::PrivateNextOwnerPermit<'_, 'a>,
+        host: &HostRootIdentity<'h, 'a>,
+        observed: crate::PrivateNextOwnerScope<'_>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Self> {
+        policy.current()?;
+        permit.validate_current()?;
+        if !permit.same_ledger(g) {
+            return Err(denied());
+        }
+        let current = permit.identity().instance().project_to_host(host)?;
+        let predecessor = permit
+            .predecessor_identity()
+            .instance()
+            .project_to_host(host)?;
+        let original = permit
+            .original_identity()
+            .instance()
+            .project_to_host(host)?;
+        if current.same_instance(&predecessor)
+            || current.same_instance(&original)
+            || predecessor.same_instance(&original)
+        {
+            return Err(denied());
+        }
+        let b = Self {
+            current,
+            predecessor,
+            original,
+            policy,
+        };
+        b.recheck(permit, observed, g)?;
+        policy.bind_once()?;
+        permit.validate_current()?;
+        policy.current()?;
+        Ok(b)
+    }
+    /// Recheck independently current exact owner, whole mapped plan and
+    /// retained physical proof before positive private qualification only.
+    /// Physical and typed owner evidence remain separately authoritative.
+    pub fn recheck(
+        &self,
+        permit: &samueldb_core::PrivateNextOwnerPermit<'_, 'a>,
+        observed: crate::PrivateNextOwnerScope<'_>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.policy.current()?;
+        permit.validate_current()?;
+        let fresh = permit.identity();
+        let previous = permit.predecessor_identity();
+        let original = permit.original_identity();
+        let stage = observed.prior.prior.stage;
+        let h = stage.handoff;
+        let c = observed.prior.prior.committed;
+        let prior = permit.prior_terminal();
+        let next = observed.prior.next.ok_or_else(denied)?;
+        if !permit.same_ledger(g)
+            || !self.current.same_instance(fresh.instance())
+            || !self.predecessor.same_instance(previous.instance())
+            || !self.original.same_instance(original.instance())
+            || self.current.same_instance(&self.predecessor)
+            || self.current.same_instance(&self.original)
+            || self.predecessor.same_instance(&self.original)
+            || fresh.store_id() != h.original.store_id()
+            || fresh.store_id() != previous.store_id()
+            || fresh.store_id() != original.store_id()
+            || original.incarnation() >= previous.incarnation()
+            || previous.incarnation() != stage.successor_incarnation
+            || previous.incarnation() >= fresh.incarnation()
+            || fresh.incarnation() != observed.owner_incarnation
+            || original.provider() != stage.original_provider
+            || original.generation() != stage.original_generation
+            || previous.provider() != h.successor_owner
+            || previous.generation() != h.successor_generation
+            || fresh.provider() != observed.owner_provider
+            || fresh.generation() != observed.owner_generation
+            || permit.original() != h.original
+            || permit.previous() != h.successor
+            || permit.next() != next.operation
+            || permit.settlement_id() != h.settlement_id
+            || permit.terminal() != c
+            || permit.committed_count() != observed.prior.committed
+            || permit.total_count() != observed.prior.total
+            || c.transaction == prior.transaction
+            || c.wal_writer != prior.wal_writer
+            || c.wal_object != prior.wal_object
+            || prior.position.checked_add(1) != Some(c.position)
+            || prior
+                .wal_ordinal
+                .checked_add(c.effect_count)
+                .and_then(|v| v.checked_add(2))
+                != Some(c.wal_ordinal)
+            || next.transaction == prior.transaction
+            || permit.child_sequence() != 1
+        {
+            return Err(denied());
+        }
+        let n = crate::units(permit.basis().len())?
+            .checked_add(crate::units(permit.record().len())?)
+            .and_then(|v| v.checked_add(u64::try_from(permit.next_record().len()).ok()?))
+            .ok_or_else(denied)?;
+        g.check_input_bytes(n)?;
+        g.consume_work(n)?;
+        if permit.basis() != h.plan
+            || permit.record() != stage.record
+            || permit.next_record() != observed.next_record
+        {
+            return Err(denied());
+        }
+        self.policy.check_scope(observed, g)?;
+        permit.validate_current()?;
+        self.policy.current()
+    }
+}

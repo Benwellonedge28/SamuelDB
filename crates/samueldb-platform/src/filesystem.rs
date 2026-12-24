@@ -1981,10 +1981,41 @@ impl<'c, 'r, 'p, 'a> FixturePrivateSuccessorObservation<'c, 'r, 'p, 'a> {
         }
         result
     }
+    /// Bind the actual continuously retained exclusive observation to one
+    /// separately qualified next private runtime selection. No new file open,
+    /// writable descriptor, semantic authority or possible submission.
+    #[cfg(feature = "private-staging-next-owner-fixture")]
+    #[allow(clippy::result_large_err)] // exact original observation on refusal, no hidden allocation
+    pub fn into_next_custody(
+        self,
+        next: FixturePrivateAppendSelection,
+        g: &mut RequestGrant<'a>,
+    ) -> core::result::Result<FixturePrivateNextCustody<'c, 'r, 'p, 'a>, (Self, G1vError)> {
+        let prior = self.selection();
+        if !next.valid()
+            || next.store != prior.store
+            || next.runtime_incarnation <= prior.runtime_incarnation
+            || next.runtime_fence <= prior.runtime_fence
+            || next.expected_offset != self.extent()
+        {
+            return Err((self, denied()));
+        }
+        if let Err(e) = self.recheck(g) {
+            return Err((self, e));
+        }
+        Ok(FixturePrivateNextCustody {
+            observation: self,
+            next,
+        })
+    }
+
     /// Settle dependent physical observations before actual checked unlock.
     /// A failed final verification/cleanup cannot report successful disposition.
     pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
         let checked = self.recheck(g);
+        self.dispose_checked(g, checked)
+    }
+    fn dispose_checked(self, g: &mut RequestGrant<'a>, checked: Result<()>) -> Result<()> {
         let Self {
             witness,
             inspection,
@@ -2001,6 +2032,64 @@ impl<'c, 'r, 'p, 'a> FixturePrivateSuccessorObservation<'c, 'r, 'p, 'a> {
         let original = witness.release_checked(g);
         let unlock = inspection.release_read_checked(g);
         checked.and(own).and(original).and(unlock)
+    }
+}
+
+/// Move-only provider-local, read-only ownership of the exact independently
+/// retained physical postimage under the same fresh exclusive lock. The next
+/// projected coordinates bind but do not authorize a semantic transaction.
+///
+/// ```compile_fail
+/// use samueldb_platform::{FixturePrivateNextCustody, FixturePrivateWritableCustody};
+/// fn no_writer<'c,'r,'p,'a>(s: FixturePrivateNextCustody<'c,'r,'p,'a>) -> FixturePrivateWritableCustody<'c,'r,'p,'a> { s }
+/// ```
+#[cfg(feature = "private-staging-next-owner-fixture")]
+pub struct FixturePrivateNextCustody<'c, 'r, 'p, 'a> {
+    observation: FixturePrivateSuccessorObservation<'c, 'r, 'p, 'a>,
+    next: FixturePrivateAppendSelection,
+}
+
+#[cfg(feature = "private-staging-next-owner-fixture")]
+impl<'a> FixturePrivateNextCustody<'_, '_, '_, 'a> {
+    pub fn bytes(&self) -> &[u8] {
+        self.observation.bytes()
+    }
+    pub fn extent(&self) -> u64 {
+        self.observation.extent()
+    }
+    pub fn prior_selection(&self) -> FixturePrivateAppendSelection {
+        self.observation.selection()
+    }
+    pub fn selection(&self) -> FixturePrivateAppendSelection {
+        self.next
+    }
+    pub fn prior_wal(&self) -> WalWitness {
+        self.observation.prior_wal()
+    }
+    pub fn recheck(
+        &self,
+        next: FixturePrivateAppendSelection,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if next != self.next {
+            return Err(denied());
+        }
+        self.observation.recheck(g)
+    }
+    /// Owner-local exact physical settlement and unlock, only after its own
+    /// typed dependent obligations were disposed. No effect or terminal row.
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        self.observation.release_checked(g)
+    }
+    /// A dependent typed-owner failure is never an affirmative physical
+    /// disposition. Keep original proof unresolved and independently settle
+    /// owned physical backing and checked actual unlock.
+    pub fn release_unresolved_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        self.observation
+            .witness
+            .failed
+            .store(true, Ordering::Release);
+        self.observation.dispose_checked(g, Err(unresolved()))
     }
 }
 
@@ -9379,7 +9468,7 @@ mod tests {
         let fresh = captured.acquire_exclusive_observation(&mut g).unwrap();
         assert!(root.acquire(&mut g).is_err());
         #[cfg(feature = "private-staging-plan-disposition-fixture")]
-        if mode == 0 || mode == 4 || mode == 7 || mode == 8 {
+        if mode == 0 || mode == 4 || mode == 7 || mode == 8 || mode >= 9 {
             let observed = match witness.into_fresh_exclusive(fresh, &mut g) {
                 Ok(value) => value,
                 Err(_) => panic!("fresh actual successor observation"),
@@ -9407,6 +9496,99 @@ mod tests {
                     .unwrap()
                     .code();
                 assert_eq!(code, Some(79));
+            }
+            #[cfg(feature = "private-staging-next-owner-fixture")]
+            if mode == 4 || mode >= 9 {
+                let next = FixturePrivateAppendSelection {
+                    runtime_incarnation: selection.runtime_incarnation.checked_add(1).unwrap(),
+                    runtime_fence: selection.runtime_fence.checked_add(1).unwrap(),
+                    qualification_generation: selection
+                        .qualification_generation
+                        .checked_add(1)
+                        .unwrap(),
+                    expected_offset: observed.extent(),
+                    ..selection
+                };
+                let mut wrong = next;
+                wrong.expected_offset -= 1;
+                let observed = match observed.into_next_custody(wrong, &mut g) {
+                    Err((owner, _)) => owner,
+                    Ok(_) => panic!("overlapping old extent bound next custody"),
+                };
+                wrong = next;
+                wrong.runtime_incarnation = selection.runtime_incarnation;
+                let observed = match observed.into_next_custody(wrong, &mut g) {
+                    Err((owner, _)) => owner,
+                    Ok(_) => panic!("reused old incarnation bound next custody"),
+                };
+                wrong = next;
+                wrong.store = [9; 16];
+                let observed = match observed.into_next_custody(wrong, &mut g) {
+                    Err((owner, _)) => owner,
+                    Ok(_) => panic!("foreign StoreID bound next custody"),
+                };
+                let custody = match observed.into_next_custody(next, &mut g) {
+                    Ok(value) => value,
+                    Err(_) => panic!("exact next physical custody"),
+                };
+                assert_eq!(custody.selection(), next);
+                assert_eq!(custody.prior_selection(), selection);
+                assert_eq!(custody.extent(), 16);
+                assert_eq!(custody.bytes(), b"prior wal suffix");
+                assert!(custody.prior_wal() == prior);
+                assert!(captured.acquire_read(&mut g).is_err());
+                assert!(captured.acquire_exclusive_observation(&mut g).is_err());
+                assert!(root.acquire(&mut g).is_err());
+                assert!(custody.recheck(wrong, &mut g).is_err());
+                custody.recheck(next, &mut g).unwrap();
+                if mode == 4 {
+                    let code = std::process::Command::new(std::env::current_exe().unwrap())
+                        .args([
+                            "--ignored",
+                            "--exact",
+                            "filesystem::tests::selected_read_only_exclusive_child",
+                        ])
+                        .env("SDB_EXCLUSIVE_TEST_ROOT", &path)
+                        .env("SDB_EXCLUSIVE_TEST_MODE", "busy")
+                        .status()
+                        .unwrap()
+                        .code();
+                    assert_eq!(code, Some(79));
+                }
+                if mode == 10 {
+                    fs::write(path.join("Store.meta"), b"evil").unwrap();
+                    assert!(custody.recheck(next, &mut g).is_err());
+                    fs::write(path.join("Store.meta"), b"meta").unwrap();
+                    assert!(custody.recheck(next, &mut g).is_err());
+                    assert!(custody.release_checked(&mut g).is_err());
+                } else if mode == 11 {
+                    let member = path.join("wal/wal0");
+                    let exact = fs::read(&member).unwrap();
+                    fs::remove_file(&member).unwrap();
+                    fs::write(&member, exact).unwrap();
+                    fs::set_permissions(&member, fs::Permissions::from_mode(0o600)).unwrap();
+                    assert!(custody.recheck(next, &mut g).is_err());
+                    assert!(custody.release_checked(&mut g).is_err());
+                } else if mode == 12 {
+                    assert_eq!(
+                        custody.release_unresolved_checked(&mut g),
+                        Err(unresolved())
+                    );
+                } else {
+                    custody.release_checked(&mut g).unwrap();
+                }
+                assert_eq!(
+                    fs::read(path.join("wal/wal0")).unwrap(),
+                    b"prior wal suffix"
+                );
+                captured
+                    .acquire_read(&mut g)
+                    .unwrap()
+                    .release_read_checked(&mut g)
+                    .unwrap();
+                g.release_checked().unwrap();
+                assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+                return;
             }
             observed.recheck(&mut g).unwrap();
             if mode == 7 {
@@ -9489,6 +9671,13 @@ mod tests {
     fn selected_fresh_successor_observation_retains_lock_and_refuses_physical_change() {
         actual_retired_witness_case(7);
         actual_retired_witness_case(8);
+    }
+    #[cfg(feature = "private-staging-next-owner-fixture")]
+    #[test]
+    fn selected_next_private_owner_custody_exact_nonserving_transfer() {
+        for mode in 9..=12 {
+            actual_retired_witness_case(mode);
+        }
     }
     #[cfg(feature = "private-staging-row-recovery-fixture")]
     #[test]

@@ -343,3 +343,7 @@ Under `private-staging-row-recovery-fixture` only, forward the actual opaque Cor
 ## Rev262 exact selected private plan disposition permit
 
 Under `private-staging-plan-disposition-fixture` only, forward actual opaque `PrivatePlanDispositionPermit` from Core. The permit binds the current retired row owner and exact reviewed original basis, not a new writer or another operation. StorageAPI does not mint a permit or transfer old authorization.
+
+## Rev263 actual new owner permit identity reexport
+
+Under the distinct selected next-owner fixture only, forward the actual opaque Core `PrivateNextOwnerPermit`. It binds new independently qualified runtime lease and exact unsubmitted typed operation against the original create and preceding committed row; raw identity/ordinal or record alone conveys no authority. StorageAPI neither invents the new permit nor transfers prior rights.

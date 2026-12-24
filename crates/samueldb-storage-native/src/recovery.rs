@@ -868,6 +868,48 @@ impl<'h, 'a> NativePrivateDispatchBinding<'h, 'a> {
         )?;
         permit.validate_current()
     }
+    /// The next newly qualified owner must match the complete retained exact
+    /// original-create and immediately preceding committed-row binding. It
+    /// cannot reuse the expired disposition permit or substitute raw labels.
+    #[cfg(feature = "private-staging-next-owner-fixture")]
+    fn recheck_next_predecessor(
+        &self,
+        permit: &samueldb_storage_api::PrivateNextOwnerPermit<'_, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        permit.validate_current()?;
+        if !permit.same_ledger(g)
+            || !self.bytes.same_ledger(g)
+            || !self
+                .old
+                .same_instance(permit.original_identity().instance())
+            || !self
+                .fresh
+                .same_instance(permit.predecessor_identity().instance())
+            || self.old_provider != permit.original_identity().provider()
+            || self.old_generation != permit.original_identity().generation()
+            || self.fresh_provider != permit.predecessor_identity().provider()
+            || self.fresh_generation != permit.predecessor_identity().generation()
+            || self.original != PrivateOperationCoordinates::new(permit.original())
+            || self.next != PrivateOperationCoordinates::new(permit.previous())
+            || self.terminal != permit.prior_terminal()
+            || self.settlement != permit.settlement_id()
+        {
+            return Err(crate::refused());
+        }
+        self.check_parts(
+            [
+                permit.basis(),
+                permit.record(),
+                permit.original().kind().as_bytes(),
+                permit.original().key(),
+                permit.previous().kind().as_bytes(),
+                permit.previous().key(),
+            ],
+            g,
+        )?;
+        permit.validate_current()
+    }
     fn release_checked(self) -> Result<()> {
         self.bytes.release_checked()
     }
@@ -1213,7 +1255,7 @@ pub struct NativePrivateNextRead<'c, 'r, 'p, 'a> {
     plan_binding: Option<NativePrivateDispatchBinding<'c, 'a>>,
 }
 #[cfg(feature = "private-staging-plan-disposition-fixture")]
-impl<'a> NativePrivateNextRead<'_, '_, '_, 'a> {
+impl<'c, 'r, 'p, 'a> NativePrivateNextRead<'c, 'r, 'p, 'a> {
     pub const fn terminal(&self) -> samueldb_storage_api::PrivateDispatchCommitCoordinates {
         self.terminal
     }
@@ -1268,6 +1310,93 @@ impl<'a> NativePrivateNextRead<'_, '_, '_, 'a> {
         }
         Ok(self.observation.bytes())
     }
+    /// Consume the retained genuine previous-cut observation only while the
+    /// distinct new exact Core owner is current. No unlock, writable FD or
+    /// effect; preflight failure keeps the original physical owner slot.
+    #[cfg(feature = "private-staging-next-owner-fixture")]
+    pub fn qualify_next_custody<'h>(
+        slot: &mut Option<Self>,
+        out: &mut Option<NativePrivateNextCustody<'c, 'r, 'p, 'h, 'a>>,
+        permit: &samueldb_storage_api::PrivateNextOwnerPermit<'_, 'a>,
+        host: &samueldb_storage_api::HostRootIdentity<'h, 'a>,
+        expected_full: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        if out.is_some() {
+            return Err(crate::refused());
+        }
+        let stage = slot.as_ref().ok_or_else(crate::refused)?;
+        let prior = stage.plan_binding.as_ref().ok_or_else(crate::refused)?;
+        prior.recheck_next_predecessor(permit, g)?;
+        if stage.failed.get()
+            || stage.terminal != permit.terminal()
+            || stage.selection != stage.observation.selection()
+            || stage.length != stage.observation.extent()
+            || stage.selection.dispatch_sequence != prior.child
+            || !matches_prior_next_selection(stage.selection, permit)
+        {
+            return Err(crate::refused());
+        }
+        let verified = verify_retired_row_prefix(
+            stage.observation.bytes(),
+            expected_full,
+            stage.pair,
+            stage.length,
+            stage.digest,
+            stage.terminal,
+            g,
+        )
+        .and_then(|()| stage.observation.recheck(g));
+        if let Err(e) = verified {
+            stage.failed.set(true);
+            return Err(e);
+        }
+        let fresh = NativePrivateNextOwnerBinding::new(permit, host, stage.length, g)?;
+        let next = fresh.selection;
+        let Self {
+            observation,
+            selection,
+            terminal,
+            pair,
+            length,
+            digest,
+            failed,
+            plan_binding,
+        } = slot.take().ok_or_else(crate::indeterminate)?;
+        let custody = match observation.into_next_custody(next, g) {
+            Ok(custody) => custody,
+            Err((observation, e)) => {
+                failed.set(true);
+                *slot = Some(Self {
+                    observation,
+                    selection,
+                    terminal,
+                    pair,
+                    length,
+                    digest,
+                    failed,
+                    plan_binding,
+                });
+                fresh.release_checked()?;
+                return Err(e);
+            }
+        };
+        *out = Some(NativePrivateNextCustody {
+            custody,
+            prior_selection: selection,
+            terminal,
+            pair,
+            length,
+            digest,
+            failed,
+            plan_binding,
+            fresh,
+        });
+        out.as_ref()
+            .ok_or_else(crate::indeterminate)?
+            .recheck(permit, expected_full, g)?;
+        Ok(())
+    }
     pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
         let cleanup = self
             .plan_binding
@@ -1279,6 +1408,282 @@ impl<'a> NativePrivateNextRead<'_, '_, '_, 'a> {
         Ok(())
     }
 }
+#[cfg(feature = "private-staging-next-owner-fixture")]
+fn matches_prior_next_selection(
+    selection: samueldb_platform::FixturePrivateAppendSelection,
+    permit: &samueldb_storage_api::PrivateNextOwnerPermit<'_, '_>,
+) -> bool {
+    let prior = permit.predecessor_identity();
+    selection.store == prior.store_id().bytes()
+        && selection.provider == prior.provider()
+        && selection.qualification_generation == prior.generation()
+        && selection.runtime_incarnation == prior.incarnation()
+        && selection.runtime_fence == prior.incarnation()
+        && selection.dispatch_sequence != 0
+        && selection.request_digest == permit.previous().digest()
+}
+
+/// Inert rooted new owner projection and complete exact new operation
+/// preimage. Separate from preceding retained identity and physical pair.
+#[cfg(feature = "private-staging-next-owner-fixture")]
+struct NativePrivateNextOwnerBinding<'h, 'a> {
+    fresh: samueldb_storage_api::InstanceIdentity<'h, 'a>,
+    selection: samueldb_platform::FixturePrivateAppendSelection,
+    operation: PrivateOperationCoordinates,
+    committed: u64,
+    total: u64,
+    first_ordinal: u64,
+    lengths: [usize; 3],
+    bytes: samueldb_resource::ChargedBuffer<'a, Vec<u8>>,
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+fn next_owner_parts<'p>(
+    permit: &'p samueldb_storage_api::PrivateNextOwnerPermit<'_, '_>,
+) -> [&'p [u8]; 3] {
+    [
+        permit.next_record(),
+        permit.next().kind().as_bytes(),
+        permit.next().key(),
+    ]
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+impl<'h, 'a> NativePrivateNextOwnerBinding<'h, 'a> {
+    fn new(
+        permit: &samueldb_storage_api::PrivateNextOwnerPermit<'_, 'a>,
+        host: &samueldb_storage_api::HostRootIdentity<'h, 'a>,
+        offset: u64,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<Self> {
+        permit.validate_current()?;
+        let identity = permit.identity();
+        let previous = permit.predecessor_identity();
+        let next = permit.next();
+        if !permit.same_ledger(g)
+            || identity.store_id() != previous.store_id()
+            || identity.scope() != previous.scope()
+            || identity.store_id() != next.store_id()
+            || identity.provider() != previous.provider()
+            || identity.generation() <= previous.generation()
+            || identity.incarnation() <= previous.incarnation()
+            || identity.instance().same_instance(previous.instance())
+            || identity
+                .instance()
+                .same_instance(permit.original_identity().instance())
+            || permit.child_sequence() == 0
+            || permit.committed_count() == 0
+            || permit.committed_count() >= permit.total_count()
+            || next.scope() != permit.previous().scope()
+            || [permit.previous(), permit.original()].iter().any(|old| {
+                next.window() == old.window()
+                    && next.kind() == old.kind()
+                    && next.key() == old.key()
+            })
+        {
+            return Err(crate::refused());
+        }
+        let fresh = identity.instance().project_to_host(host)?;
+        let first_ordinal = permit
+            .terminal()
+            .wal_ordinal
+            .checked_add(1)
+            .ok_or_else(crate::overflow)?;
+        let parts = next_owner_parts(permit);
+        let lengths = parts.map(<[u8]>::len);
+        let count = lengths
+            .iter()
+            .try_fold(0_usize, |n, &v| n.checked_add(v))
+            .ok_or_else(crate::overflow)?;
+        let count = u64::try_from(count).map_err(|_| crate::overflow())?;
+        g.check_input_bytes(count)?;
+        g.consume_work(count)?;
+        let mut bytes = g.try_retained_vector(count)?;
+        for part in parts {
+            for &byte in part {
+                if let Err(e) = bytes.try_push(byte) {
+                    bytes.release_checked()?;
+                    return Err(e);
+                }
+            }
+        }
+        if let Err(e) = permit.validate_current() {
+            bytes.release_checked()?;
+            return Err(e);
+        }
+        Ok(Self {
+            fresh,
+            selection: samueldb_platform::FixturePrivateAppendSelection {
+                store: identity.store_id().bytes(),
+                runtime_incarnation: identity.incarnation(),
+                provider: identity.provider(),
+                qualification_generation: identity.generation(),
+                runtime_fence: identity.incarnation(),
+                dispatch_sequence: permit.child_sequence(),
+                request_digest: next.digest(),
+                expected_offset: offset,
+            },
+            operation: PrivateOperationCoordinates::new(next),
+            committed: permit.committed_count(),
+            total: permit.total_count(),
+            first_ordinal,
+            lengths,
+            bytes,
+        })
+    }
+    fn recheck(
+        &self,
+        permit: &samueldb_storage_api::PrivateNextOwnerPermit<'_, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        permit.validate_current()?;
+        let identity = permit.identity();
+        if !permit.same_ledger(g)
+            || !self.bytes.same_ledger(g)
+            || !self.fresh.same_instance(identity.instance())
+            || self.selection.store != identity.store_id().bytes()
+            || self.selection.provider != identity.provider()
+            || self.selection.qualification_generation != identity.generation()
+            || self.selection.runtime_incarnation != identity.incarnation()
+            || self.selection.runtime_fence != identity.incarnation()
+            || self.selection.dispatch_sequence != permit.child_sequence()
+            || self.selection.request_digest != permit.next().digest()
+            || self.operation != PrivateOperationCoordinates::new(permit.next())
+            || self.committed != permit.committed_count()
+            || self.total != permit.total_count()
+            || permit.terminal().wal_ordinal.checked_add(1) != Some(self.first_ordinal)
+        {
+            return Err(crate::refused());
+        }
+        let mut offset = 0_usize;
+        for (part, length) in next_owner_parts(permit).into_iter().zip(self.lengths) {
+            let end = offset.checked_add(length).ok_or_else(crate::overflow)?;
+            g.consume_work(u64::try_from(length).map_err(|_| crate::overflow())?)?;
+            if self.bytes.as_slice().get(offset..end) != Some(part) {
+                return Err(crate::refused());
+            }
+            offset = end;
+        }
+        if offset != self.bytes.as_slice().len() {
+            return Err(crate::refused());
+        }
+        permit.validate_current()
+    }
+    fn release_checked(self) -> Result<()> {
+        self.bytes.release_checked()
+    }
+}
+
+/// Exact retained same-inode physical next owner: fresh independently
+/// qualified runtime lease and next operation, existing exclusive read-only
+/// lock and complete prior actual committed prefix, never a write capability.
+/// ```compile_fail
+/// use samueldb_storage_native::NativePrivateNextCustody;
+/// fn fabricate<'a>() -> NativePrivateNextCustody<'a,'a,'a,'a,'a> {
+///     NativePrivateNextCustody { custody:todo!(),prior_selection:todo!(),terminal:todo!(),pair:todo!(),length:0,digest:[0;32],failed:todo!(),plan_binding:None,fresh:todo!() }
+/// }
+/// ```
+/// ```compile_fail
+/// use samueldb_storage_native::{NativePrivateNextCustody,NativePrivateWritableCustody};
+/// fn no_writer<'c,'r,'p,'h,'a>(custody: NativePrivateNextCustody<'c,'r,'p,'h,'a>) -> NativePrivateWritableCustody<'c,'r,'p,'h,'a> { custody }
+/// ```
+#[cfg(feature = "private-staging-next-owner-fixture")]
+pub struct NativePrivateNextCustody<'c, 'r, 'p, 'h, 'a> {
+    custody: samueldb_platform::FixturePrivateNextCustody<'c, 'r, 'p, 'a>,
+    prior_selection: samueldb_platform::FixturePrivateAppendSelection,
+    terminal: samueldb_storage_api::PrivateDispatchCommitCoordinates,
+    pair: crate::FilePair,
+    length: u64,
+    digest: [u8; 32],
+    failed: core::cell::Cell<bool>,
+    plan_binding: Option<NativePrivateDispatchBinding<'c, 'a>>,
+    fresh: NativePrivateNextOwnerBinding<'h, 'a>,
+}
+#[cfg(feature = "private-staging-next-owner-fixture")]
+impl<'a> NativePrivateNextCustody<'_, '_, '_, '_, 'a> {
+    pub const fn terminal(&self) -> samueldb_storage_api::PrivateDispatchCommitCoordinates {
+        self.terminal
+    }
+    pub const fn prior_selection(&self) -> samueldb_platform::FixturePrivateAppendSelection {
+        self.prior_selection
+    }
+    pub const fn selection(&self) -> samueldb_platform::FixturePrivateAppendSelection {
+        self.fresh.selection
+    }
+    pub const fn pair(&self) -> crate::FilePair {
+        self.pair
+    }
+    pub const fn length(&self) -> u64 {
+        self.length
+    }
+    pub const fn digest(&self) -> [u8; 32] {
+        self.digest
+    }
+    pub const fn first_ordinal(&self) -> u64 {
+        self.fresh.first_ordinal
+    }
+    pub fn bytes(&self) -> &[u8] {
+        self.custody.bytes()
+    }
+    pub fn recheck(
+        &self,
+        permit: &samueldb_storage_api::PrivateNextOwnerPermit<'_, 'a>,
+        expected_full: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<&[u8]> {
+        if self.failed.get() {
+            return Err(crate::refused());
+        }
+        let result = (|| {
+            let prior = self.plan_binding.as_ref().ok_or_else(crate::refused)?;
+            prior.recheck_next_predecessor(permit, g)?;
+            self.fresh.recheck(permit, g)?;
+            if self.terminal != permit.terminal()
+                || !matches_prior_next_selection(self.prior_selection, permit)
+                || self.prior_selection.dispatch_sequence != prior.child
+                || self.prior_selection != self.custody.prior_selection()
+                || self.fresh.selection != self.custody.selection()
+                || self.length != self.custody.extent()
+                || self.fresh.selection.expected_offset != self.length
+            {
+                return Err(crate::refused());
+            }
+            verify_retired_row_prefix(
+                self.custody.bytes(),
+                expected_full,
+                self.pair,
+                self.length,
+                self.digest,
+                self.terminal,
+                g,
+            )?;
+            self.custody.recheck(self.fresh.selection, g)?;
+            prior.recheck_next_predecessor(permit, g)?;
+            self.fresh.recheck(permit, g)
+        })();
+        if let Err(e) = result {
+            self.failed.set(true);
+            return Err(e);
+        }
+        Ok(self.custody.bytes())
+    }
+    pub fn release_checked(self, g: &mut RequestGrant<'a>) -> Result<()> {
+        let cleanup = self
+            .plan_binding
+            .map_or(Ok(()), NativePrivateDispatchBinding::release_checked)
+            .and(self.fresh.release_checked());
+        if let Err(e) = cleanup {
+            // No affirmative physical disposition on failed dependent owner
+            // settlement. The exact Core claim remains unresolved.
+            self.custody.release_unresolved_checked(g)?;
+            return Err(e);
+        }
+        if self.failed.get() {
+            self.custody.release_unresolved_checked(g)?;
+            return Err(crate::indeterminate());
+        }
+        self.custody.release_checked(g)
+    }
+}
+
 #[cfg(feature = "private-staging-plan-disposition-fixture")]
 fn verify_retired_row_prefix(
     bytes: &[u8],

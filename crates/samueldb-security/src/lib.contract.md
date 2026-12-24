@@ -454,3 +454,7 @@ Selected `PrivatePostterminalRights`, `PrivatePostterminalScope`, `PrivatePostte
 ## Rev262 independent whole-plan review
 
 Selected `PrivatePlanReviewRights`, `PrivatePlanReviewScope`, `PrivatePlannedReview`, `PrivatePlanReviewPolicy` and opaque `BoundPrivatePlanReviewPolicy` distinguish exact current complete-vs-remaining classification from prior recovery, retirement or future dispatch. Actual independently compared full source-map plan, exact retired claim/root, native current complete bytes and full typed roster observation must match independently reviewed scope. This is not an authority to continue writing, release, publish or infer an unknown outcome.
+
+## Rev263 independent next-owner qualification
+
+Selected `PrivateNextOwnerRights`, `PrivateNextOwnerScope`, `PrivateNextOwnerPolicy` and opaque `BoundPrivateNextOwnerPolicy` verify separately current exact nonserving successor qualification of the first remaining immutable original plan stage. Prior complete/remaining review, settlement, recovery, retirement and dispatch rights cannot convert. Full actual current physical observation and typed Transaction plan are independently required. No actual dispatch, ordinary writer, receipt, release, publication or production admission.
