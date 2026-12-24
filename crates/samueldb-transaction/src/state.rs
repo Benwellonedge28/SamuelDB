@@ -851,3 +851,449 @@ mod import_key_tests {
         assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
     }
 }
+
+/// Exact owned proposal, not a submitted operation or a terminal receipt.
+#[cfg(feature = "d1c-id1")]
+pub struct PlannedPrivateImportOperation<'a> {
+    store: [u8; 16],
+    client: [u8; 16],
+    key: samueldb_resource::ChargedBuffer<'a, Vec<u8>>,
+    tx: [u8; 16],
+    digest: [u8; 32],
+    request: samueldb_resource::ChargedBuffer<'a, Vec<u8>>,
+    position: u64,
+    first: u64,
+    terminal: u64,
+}
+#[cfg(feature = "d1c-id1")]
+impl<'a> PlannedPrivateImportOperation<'a> {
+    pub fn binding(&self) -> crate::RowReplayBinding<'_> {
+        crate::RowReplayBinding {
+            key: crate::ReplayKey {
+                store: self.store,
+                tenant: self.store,
+                client: self.client,
+                window: 1,
+                kind: "d1c.write",
+                key: self.key.as_slice(),
+            },
+            tx: self.tx,
+            digest: self.digest,
+        }
+    }
+    pub fn request(&self) -> &[u8] {
+        self.request.as_slice()
+    }
+    pub fn proposed_position(&self) -> u64 {
+        self.position
+    }
+    pub fn proposed_ordinals(&self) -> (u64, u64) {
+        (self.first, self.terminal)
+    }
+    fn release_checked(self) -> samueldb_error::Result<()> {
+        self.key
+            .release_checked()
+            .and(self.request.release_checked())
+    }
+}
+
+/// Move-only private plan built from two independently retained observations
+/// of an actual create-only target. No native object, grant, authority,
+/// admitted operation, frame, receipt or publication token is retained.
+#[cfg(feature = "d1c-id1")]
+pub struct PreparedPrivateImportPlan<'a> {
+    context: samueldb_wal::WalContext,
+    digest: [u8; 32],
+    prefix: samueldb_resource::ChargedBuffer<'a, Vec<u8>>,
+    creates: RecoveredStateCandidate<'a>,
+    operations: samueldb_resource::ChargedBuffer<'a, Vec<PlannedPrivateImportOperation<'a>>>,
+    coordinates: (u64, u64, u128),
+}
+#[cfg(feature = "d1c-id1")]
+fn import_cancel(c: &core::sync::atomic::AtomicBool) -> samueldb_error::Result<()> {
+    if c.load(core::sync::atomic::Ordering::Acquire) {
+        Err(crate::replay_error(samueldb_error::ErrorCode::Cancelled))
+    } else {
+        Ok(())
+    }
+}
+#[cfg(feature = "d1c-id1")]
+fn import_bytes_equal(
+    a: &[u8],
+    b: &[u8],
+    g: &mut samueldb_resource::RequestGrant<'_>,
+    c: &core::sync::atomic::AtomicBool,
+) -> samueldb_error::Result<bool> {
+    import_cancel(c)?;
+    if a.len() != b.len() {
+        return Ok(false);
+    }
+    let n = u64::try_from(a.len()).map_err(|_| crate::replay_exhausted())?;
+    g.check_input_bytes(n)?;
+    for (a, b) in a.chunks(64).zip(b.chunks(64)) {
+        import_cancel(c)?;
+        g.consume_work(u64::try_from(a.len()).map_err(|_| crate::replay_exhausted())?)?;
+        if a != b {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+#[cfg(feature = "d1c-id1")]
+fn copy_import_bytes<'a>(
+    bytes: &[u8],
+    g: &mut samueldb_resource::RequestGrant<'a>,
+    c: &core::sync::atomic::AtomicBool,
+) -> samueldb_error::Result<samueldb_resource::ChargedBuffer<'a, Vec<u8>>> {
+    let n = u64::try_from(bytes.len()).map_err(|_| crate::replay_exhausted())?;
+    g.check_input_bytes(n)?;
+    let mut owned = g.try_retained_vector(n)?;
+    let copied = (|| {
+        for chunk in bytes.chunks(64) {
+            import_cancel(c)?;
+            g.consume_work(u64::try_from(chunk.len()).map_err(|_| crate::replay_exhausted())?)?;
+            for &byte in chunk {
+                owned.try_push(byte)?;
+            }
+        }
+        Ok(())
+    })();
+    match copied {
+        Ok(()) => Ok(owned),
+        Err(e) => {
+            owned.release_checked()?;
+            Err(e)
+        }
+    }
+}
+#[cfg(feature = "d1c-id1")]
+fn release_import_operations(
+    mut operations: samueldb_resource::ChargedBuffer<'_, Vec<PlannedPrivateImportOperation<'_>>>,
+) -> samueldb_error::Result<()> {
+    let mut status = Ok(());
+    while let Some(op) = operations.swap_remove_owned(0) {
+        status = status.and(op.release_checked());
+    }
+    status.and(operations.release_checked())
+}
+
+#[cfg(feature = "d1c-id1")]
+impl<'a> PreparedPrivateImportPlan<'a> {
+    /// Positive proof sources remain the actual Native retired member and
+    /// independent current read-only reopen owner; caller-supplied scans are
+    /// inert observations and do not themselves establish either authority.
+    #[allow(clippy::too_many_arguments)]
+    pub fn prepare(
+        retired: &samueldb_wal::SegmentScan<'_, 'a>,
+        reopened: &samueldb_wal::SegmentScan<'_, 'a>,
+        context: samueldb_wal::WalContext,
+        digest: [u8; 32],
+        planned_creates: &[crate::ReplayBinding<'_>],
+        planned_rows: &[PrivateImportStage<'_>],
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<Self> {
+        use samueldb_storage_api::{D1cObjectDescriptor, D1cRowEffect};
+        use samueldb_wal::Record;
+        import_cancel(c)?;
+        let n = u64::try_from(planned_rows.len()).map_err(|_| crate::replay_exhausted())?;
+        let nc = u64::try_from(planned_creates.len()).map_err(|_| crate::replay_exhausted())?;
+        let end = nc.checked_add(n).ok_or_else(crate::replay_exhausted)?;
+        if n == 0
+            || !retired.same_ledger(g)
+            || !reopened.same_ledger(g)
+            || retired.context() != context
+            || reopened.context() != context
+            || !reopened.complete()
+            || reopened.sealed()
+            || reopened.has_open_batch()
+            || retired.observed_digest() != digest
+            || reopened.observed_digest() != digest
+            || reopened.last_commit() != nc
+            || core::ptr::eq(retired.bytes(), reopened.bytes())
+            || !import_bytes_equal(retired.bytes(), reopened.bytes(), g, c)?
+        {
+            return Err(crate::replay_denied());
+        }
+        let creates = RecoveredStateCandidate::from_private_import_prefix(
+            retired,
+            context,
+            digest,
+            planned_creates,
+            g,
+            c,
+        )?;
+        let prefix = match copy_import_bytes(reopened.bytes(), g, c) {
+            Ok(v) => v,
+            Err(e) => {
+                creates.into_replay().release_checked()?;
+                return Err(e);
+            }
+        };
+        let make = (|| {
+            let mut parsed = g.try_retained_vector(nc)?;
+            let result = (|| {
+                for (index, record) in retired
+                    .records()
+                    .iter()
+                    .filter(|r| matches!(r.record(), Record::Mutation(_)))
+                    .enumerate()
+                {
+                    import_cancel(c)?;
+                    g.consume_work(1)?;
+                    let Record::Mutation(m) = record.record() else {
+                        return Err(crate::replay_corrupt());
+                    };
+                    let expected = planned_creates
+                        .get(index)
+                        .ok_or_else(crate::replay_corrupt)?;
+                    if expected.key.tenant != context.store {
+                        return Err(crate::replay_denied());
+                    }
+                    parsed
+                        .try_push_owned((
+                            expected.object,
+                            samueldb_storage_api::decode_d1c_descriptor(m.value, g, c)?,
+                        ))
+                        .map_err(|_| crate::replay_exhausted())?;
+                }
+                if parsed.as_slice().len() != planned_creates.len() {
+                    return Err(crate::replay_corrupt());
+                }
+                let mut descriptors = g.try_retained_vector(nc)?;
+                let result = (|| {
+                    for (object_id, descriptor) in parsed.as_slice() {
+                        descriptors
+                            .try_push_owned(D1cObjectDescriptor {
+                                object_id: *object_id,
+                                descriptor,
+                            })
+                            .map_err(|_| crate::replay_exhausted())?;
+                    }
+                    // First validate identities and exact request semantics;
+                    // count only actual decoded selected mutations for charges.
+                    let mut total = 0u64;
+                    for (index, plan) in planned_rows.iter().enumerate() {
+                        import_cancel(c)?;
+                        let b = plan.binding;
+                        if b.key.store != context.store
+                            || b.key.tenant != context.store
+                            || b.key.client == [0; 16]
+                            || b.key.window != 1
+                            || b.key.kind != "d1c.write"
+                            || b.key.key.is_empty()
+                            || b.tx == [0; 16]
+                        {
+                            return Err(crate::replay_denied());
+                        }
+                        for prior in planned_creates {
+                            import_cancel(c)?;
+                            g.consume_work(1)?;
+                            if prior.tx == b.tx
+                                || (prior.key.client == b.key.client
+                                    && import_bytes_equal(prior.key.key, b.key.key, g, c)?)
+                            {
+                                return Err(crate::replay_denied());
+                            }
+                        }
+                        for prior in &planned_rows[..index] {
+                            import_cancel(c)?;
+                            g.consume_work(1)?;
+                            if prior.binding.tx == b.tx
+                                || (prior.binding.key.client == b.key.client
+                                    && import_bytes_equal(prior.binding.key.key, b.key.key, g, c)?)
+                            {
+                                return Err(crate::replay_denied());
+                            }
+                        }
+                        let decoded = samueldb_storage_api::decode_d1c_write_request(
+                            plan.request,
+                            descriptors.as_slice(),
+                            g,
+                            c,
+                        )?;
+                        if decoded.store() != context.store
+                            || decoded.tenant() != context.store
+                            || decoded.epoch() != nc
+                            || decoded.digest(g, c)? != b.digest
+                        {
+                            return Err(crate::replay_denied());
+                        }
+                        let mut cursor = decoded.mutations();
+                        let mut count = 0u64;
+                        while let Some(m) = cursor.next(g, c)? {
+                            if m.old_position.is_some() || !matches!(m.effect, D1cRowEffect::Put(_))
+                            {
+                                return Err(crate::replay_denied());
+                            }
+                            count = count.checked_add(1).ok_or_else(crate::replay_exhausted)?;
+                        }
+                        cursor.finish()?;
+                        if count == 0 {
+                            return Err(crate::replay_denied());
+                        }
+                        total = total
+                            .checked_add(count)
+                            .ok_or_else(crate::replay_exhausted)?;
+                    }
+                    let mut keys = g.try_retained_vector(total)?;
+                    let plan_result = (|| {
+                        let mut operations = g.try_retained_vector(n)?;
+                        let fill = (|| {
+                            let mut first = retired
+                                .records()
+                                .last()
+                                .ok_or_else(crate::replay_corrupt)?
+                                .ordinal()
+                                .checked_add(1)
+                                .ok_or_else(crate::replay_exhausted)?;
+                            let mut position = nc;
+                            for plan in planned_rows {
+                                import_cancel(c)?;
+                                let decoded = samueldb_storage_api::decode_d1c_write_request(
+                                    plan.request,
+                                    descriptors.as_slice(),
+                                    g,
+                                    c,
+                                )?;
+                                let mut cursor = decoded.mutations();
+                                let mut count = 0u64;
+                                while let Some(m) = cursor.next(g, c)? {
+                                    keys.try_push_owned((m.object_id, m.key))
+                                        .map_err(|_| crate::replay_exhausted())?;
+                                    count =
+                                        count.checked_add(1).ok_or_else(crate::replay_exhausted)?;
+                                }
+                                cursor.finish()?;
+                                let terminal = first
+                                    .checked_add(count)
+                                    .and_then(|v| v.checked_add(1))
+                                    .ok_or_else(crate::replay_exhausted)?;
+                                position = position
+                                    .checked_add(1)
+                                    .ok_or_else(crate::replay_exhausted)?;
+                                let b = plan.binding;
+                                let key = copy_import_bytes(b.key.key, g, c)?;
+                                let request = match copy_import_bytes(plan.request, g, c) {
+                                    Ok(v) => v,
+                                    Err(e) => {
+                                        key.release_checked()?;
+                                        return Err(e);
+                                    }
+                                };
+                                let op = PlannedPrivateImportOperation {
+                                    store: context.store,
+                                    client: b.key.client,
+                                    key,
+                                    tx: b.tx,
+                                    digest: b.digest,
+                                    request,
+                                    position,
+                                    first,
+                                    terminal,
+                                };
+                                if let Err(op) = operations.try_push_owned(op) {
+                                    op.release_checked()?;
+                                    return Err(crate::replay_exhausted());
+                                }
+                                first = terminal
+                                    .checked_add(1)
+                                    .ok_or_else(crate::replay_exhausted)?;
+                            }
+                            if position != end || operations.as_slice().len() != planned_rows.len()
+                            {
+                                return Err(crate::replay_corrupt());
+                            }
+                            validate_sorted_import_keys(keys.as_mut_slice(), g, c)?;
+                            import_cancel(c)
+                        })();
+                        match fill {
+                            Ok(()) => Ok(operations),
+                            Err(e) => {
+                                release_import_operations(operations)?;
+                                Err(e)
+                            }
+                        }
+                    })();
+                    if let Err(e) = keys.release_checked() {
+                        if let Ok(v) = plan_result {
+                            release_import_operations(v)?;
+                        }
+                        return Err(e);
+                    }
+                    plan_result
+                })();
+                if let Err(e) = descriptors.release_checked() {
+                    if let Ok(v) = result {
+                        release_import_operations(v)?;
+                    }
+                    return Err(e);
+                }
+                result
+            })();
+            if let Err(e) = parsed.release_checked() {
+                if let Ok(v) = result {
+                    release_import_operations(v)?;
+                }
+                return Err(e);
+            }
+            result
+        })();
+        match make {
+            Ok(operations) => Ok(Self {
+                context,
+                digest,
+                prefix,
+                creates,
+                operations,
+                coordinates: (end, nc, u128::from(nc) + 1),
+            }),
+            Err(e) => {
+                prefix
+                    .release_checked()
+                    .and(creates.into_replay().release_checked())?;
+                Err(e)
+            }
+        }
+    }
+    pub fn operations(&self) -> &[PlannedPrivateImportOperation<'a>] {
+        self.operations.as_slice()
+    }
+    pub fn proposed_coordinates(&self) -> (u64, u64, u128) {
+        self.coordinates
+    }
+    pub fn base_coordinates(&self) -> (u64, u64, u128) {
+        (
+            self.creates.replay().frontier(),
+            self.creates.replay().catalog_epoch(),
+            self.creates.replay().high_water(),
+        )
+    }
+    /// Verify current immutable byte observation before the plan is used.
+    /// No owner freshness, permission or admission is inferred from equality.
+    pub fn recheck_target(
+        &self,
+        current: &samueldb_wal::SegmentScan<'_, 'a>,
+        g: &mut samueldb_resource::RequestGrant<'a>,
+        c: &core::sync::atomic::AtomicBool,
+    ) -> samueldb_error::Result<()> {
+        if !self.prefix.same_ledger(g)
+            || !current.same_ledger(g)
+            || current.context() != self.context
+            || current.observed_digest() != self.digest
+            || !current.complete()
+            || current.sealed()
+            || current.has_open_batch()
+            || current.last_commit() != self.base_coordinates().0
+            || !import_bytes_equal(self.prefix.as_slice(), current.bytes(), g, c)?
+        {
+            return Err(crate::replay_denied());
+        }
+        import_cancel(c)
+    }
+    pub fn release_checked(self) -> samueldb_error::Result<()> {
+        release_import_operations(self.operations)
+            .and(self.prefix.release_checked())
+            .and(self.creates.into_replay().release_checked())
+    }
+}

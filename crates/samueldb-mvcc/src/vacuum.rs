@@ -49,7 +49,7 @@ pub struct VacuumPlan<'a> {
     kept: ChargedBuffer<'a, Vec<RecordIdentity>>,
     eligible_only: ChargedBuffer<'a, Vec<RecordIdentity>>,
 }
-impl VacuumPlan<'_> {
+impl<'a> VacuumPlan<'a> {
     pub fn kept(&self) -> &[RecordIdentity] {
         self.kept.as_slice()
     }
@@ -78,9 +78,12 @@ impl VacuumPlan<'_> {
         independent: RetentionObservation,
         records: &[FixtureRecord],
         independent_records: &[FixtureRecord],
-        grant: &mut RequestGrant<'_>,
+        grant: &mut RequestGrant<'a>,
         cancelled: &AtomicBool,
     ) -> Result<()> {
+        if !self.original.same_ledger(grant) {
+            return Err(plan_error(ErrorCode::Denied));
+        }
         plan_step(grant, cancelled)?;
         self.revalidate(current, independent)?;
         let original = self.original.as_slice();
@@ -97,6 +100,53 @@ impl VacuumPlan<'_> {
         }
         check_plan_cancel(cancelled)
     }
+    /// Verify the proposed exact compacted logical successor against the
+    /// original retained roster and the planned retained identities. Both
+    /// independently supplied original observations must still match, and
+    /// both successor observations must contain every kept value/tombstone
+    /// in the same order, with no extra record. This is an inert comparison
+    /// under the original plan's Resource ledger; no physical source or pin
+    /// authority, detachment, reclamation, erasure or disclosure is returned.
+    pub fn verify_retained_successor(
+        &self,
+        current: (RetentionObservation, &[FixtureRecord]),
+        independent: (RetentionObservation, &[FixtureRecord]),
+        successor: (&[FixtureRecord], &[FixtureRecord]),
+        grant: &mut RequestGrant<'a>,
+        cancelled: &AtomicBool,
+    ) -> Result<()> {
+        self.revalidate_inventory(
+            current.0,
+            independent.0,
+            current.1,
+            independent.1,
+            grant,
+            cancelled,
+        )?;
+        let kept = self.kept.as_slice();
+        if successor.0.len() != kept.len() || successor.1.len() != kept.len() {
+            return Err(plan_error(ErrorCode::Serialization));
+        }
+        // Stable linear subsequence comparison; do not depend on a caller's
+        // reconstruction of the plan or reinterpret a tombstone as absence.
+        let mut at = 0usize;
+        for expected in self.original.as_slice() {
+            plan_step(grant, cancelled)?;
+            if kept.get(at) == Some(&expected.identity) {
+                if successor.0.get(at) != Some(expected) || successor.1.get(at) != Some(expected) {
+                    return Err(plan_error(ErrorCode::Serialization));
+                }
+                at = at
+                    .checked_add(1)
+                    .ok_or_else(|| plan_error(ErrorCode::ResourceExhausted))?;
+            }
+        }
+        if at != kept.len() {
+            return Err(plan_error(ErrorCode::Serialization));
+        }
+        check_plan_cancel(cancelled)
+    }
+
     pub fn release_checked(self) -> Result<()> {
         let first = self.kept.release_checked();
         let second = self.eligible_only.release_checked();
@@ -438,6 +488,154 @@ mod tests {
     }
 
     #[test]
+    fn mv03_exact_retained_successor_preserves_horizon_and_effect() {
+        let q = budget(2000, 4096);
+        let owner = ResourceLedger::new(q);
+        let foreign = ResourceLedger::new(q);
+        let mut g = owner.admit(Estimate::known(q)).unwrap();
+        let mut fg = foreign.admit(Estimate::known(q)).unwrap();
+        let c = AtomicBool::new(false);
+        let o = obs(5);
+        let plan = plan_vacuum(&R, o, o, &mut g, &c).unwrap();
+        let kept = [R[0], R[1], R[2], R[4]];
+        let independent = kept;
+        plan.verify_retained_successor((o, &R), (o, &R), (&kept, &independent), &mut g, &c)
+            .unwrap();
+        for key in [0, 1, 2, 3] {
+            for horizon in [5, 7, 8, 9, 10, u64::MAX] {
+                assert_eq!(
+                    visible(R.into_iter(), key, horizon),
+                    visible(kept.into_iter(), key, horizon),
+                );
+            }
+        }
+        let mut changed = kept;
+        changed[1].effect = RecordEffect::Put(0); // tombstone may not be replaced
+        let mut reordered = kept;
+        reordered.swap(1, 2);
+        let mut changed_predecessor = kept;
+        changed_predecessor[2].effect = RecordEffect::Put(99);
+        let extra = [kept[0], kept[1], kept[2], R[3], kept[3]];
+        let missing = [kept[0], kept[1], kept[3]];
+        for (a, b) in [
+            (&changed[..], &changed[..]),
+            (&kept[..], &changed[..]),
+            (&reordered[..], &reordered[..]),
+            (&changed_predecessor[..], &changed_predecessor[..]),
+            (&extra[..], &extra[..]),
+            (&missing[..], &missing[..]),
+        ] {
+            assert_eq!(
+                plan.verify_retained_successor((o, &R), (o, &R), (a, b), &mut g, &c)
+                    .unwrap_err()
+                    .code(),
+                ErrorCode::Serialization
+            );
+        }
+        let mut substituted_original = R;
+        substituted_original[3].effect = RecordEffect::Put(88);
+        assert_eq!(
+            plan.verify_retained_successor(
+                (o, &substituted_original),
+                (o, &substituted_original),
+                (&kept, &independent),
+                &mut g,
+                &c,
+            )
+            .unwrap_err()
+            .code(),
+            ErrorCode::Serialization
+        );
+        let original_foreign_hold = fg.held();
+        assert_eq!(
+            plan.revalidate_inventory(o, o, &R, &R, &mut fg, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::Denied
+        );
+        assert_eq!(
+            plan.verify_retained_successor((o, &R), (o, &R), (&kept, &independent), &mut fg, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::Denied
+        );
+        assert_eq!(fg.held(), original_foreign_hold);
+        c.store(true, std::sync::atomic::Ordering::Release);
+        assert_eq!(
+            plan.verify_retained_successor((o, &R), (o, &R), (&kept, &independent), &mut g, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::Cancelled
+        );
+        c.store(false, std::sync::atomic::Ordering::Release);
+        plan.verify_retained_successor((o, &R), (o, &R), (&kept, &independent), &mut g, &c)
+            .unwrap();
+        plan.release_checked().unwrap();
+        // Explicit zero Put is a live retained effect, not a tombstone.
+        let mut zero_original = R;
+        zero_original[0].effect = RecordEffect::Put(0);
+        let z = plan_vacuum(&zero_original, o, o, &mut g, &c).unwrap();
+        let zero_kept = [zero_original[0], R[1], R[2], R[4]];
+        z.verify_retained_successor(
+            (o, &zero_original),
+            (o, &zero_original),
+            (&zero_kept, &zero_kept),
+            &mut g,
+            &c,
+        )
+        .unwrap();
+        assert_eq!(visible(zero_kept.into_iter(), 1, 10), Some(0));
+        z.release_checked().unwrap();
+        let empty = plan_vacuum(&[], o, o, &mut g, &c).unwrap();
+        empty
+            .verify_retained_successor((o, &[]), (o, &[]), (&[], &[]), &mut g, &c)
+            .unwrap();
+        assert!(empty
+            .verify_retained_successor((o, &[]), (o, &[]), (&kept, &kept), &mut g, &c)
+            .is_err());
+        empty.release_checked().unwrap();
+        fg.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);
+        assert_eq!(foreign.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
+    fn mv03_successor_midpass_work_refusal_keeps_exact_plan_and_charges() {
+        // Initial plan consumes 13 work; current inventory recheck 7;
+        // successor scan starts with a budget too small to complete.
+        let q = budget(22, 4096);
+        let owner = ResourceLedger::new(q);
+        let mut g = owner.admit(Estimate::known(q)).unwrap();
+        let c = AtomicBool::new(false);
+        let o = obs(5);
+        let p = plan_vacuum(&R, o, o, &mut g, &c).unwrap();
+        let kept = [R[0], R[1], R[2], R[4]];
+        let held = owner.snapshot().unwrap().held();
+        assert_eq!(
+            p.verify_retained_successor((o, &R), (o, &R), (&kept, &kept), &mut g, &c)
+                .unwrap_err()
+                .code(),
+            ErrorCode::ResourceExhausted
+        );
+        assert_eq!(
+            owner
+                .snapshot()
+                .unwrap()
+                .held()
+                .get(Dimension::RetainedBytes),
+            held.get(Dimension::RetainedBytes)
+        );
+        assert_eq!(
+            p.kept(),
+            &[R[0].identity, R[1].identity, R[2].identity, R[4].identity]
+        );
+        p.release_checked().unwrap();
+        g.release_checked().unwrap();
+        assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[test]
     fn mv03_exact_revalidation_work_refusal_preserves_plan_and_charges() {
         let q = budget(15, 4096);
         let owner = ResourceLedger::new(q);
@@ -502,6 +700,19 @@ mod tests {
         }
         p.revalidate_inventory(o, o, &original, &independently_read, &mut grant, &c)
             .unwrap();
+        let successor: Vec<_> = original
+            .chunks_exact(4)
+            .flat_map(|group| group[..3].iter().copied())
+            .collect();
+        let independent_successor = successor.clone();
+        p.verify_retained_successor(
+            (o, &original),
+            (o, &independently_read),
+            (&successor, &independent_successor),
+            &mut grant,
+            &c,
+        )
+        .unwrap();
         p.release_checked().unwrap();
         grant.release_checked().unwrap();
         assert_eq!(owner.snapshot().unwrap().held(), Quantities::ZERO);

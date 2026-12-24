@@ -279,3 +279,54 @@ The pre-existing metadata-only revalidation does not establish that original val
 Before an owner can use this as an inert review candidate, `revalidate_inventory` compares the independently provided current observation and complete independent current roster with the entire retained original roster. A mismatched length, reorder, identity, value, tombstone, generation or independently observed disagreement refuses, even if both current inputs agree with each other. The legacy `revalidate` is explicitly metadata-only and cannot substitute for this check. The owner must separately qualify the real pin/record observations and actual conditional removal gate. A synthetic comparison produces no deletion, erase, durability or refund authority.
 
 Capture charges the exact original count before publication; revalidation uses one checked linear comparison pass and per-record work plus cancellation checks, independent of record count semantics. Budget refusal or cancellation returns no successful validation and retains original plan/custody until its owner releases all three charged buffers. No arbitrary semantic count limit. Scoped acceptance: keep the original six-record fixture and alter even omitted values, surviving predecessor/tombstone, identities, order, or roster count under unchanged generation; actual and independent observations may agree falsely but original mismatch still refuses. Change generation, cancel or exhaust work and require refusal and exact retained resource release. Actual scoped local tests and strict Clippy recorded separately; D0 runtime status and production GC remain unchanged.
+
+## Rev256 — Exact retained successor logical coverage
+
+**REQ-B66F6172965E5987A90A-R256-01.** The existing selected MVCC-PLAN-V1
+retained synthetic plan MUST verify the exact logical successor roster,
+not only retained identities or unchanged original pin metadata. Revalidate
+both complete original current observations against the independently held
+immutable original roster at the exact original retention generation.
+Require both proposed successor observations to contain exactly every
+ordered kept record and its original full effect (including predecessor,
+tombstone, and zero Put), without extra, missing, substituted, reordered,
+or omitted old-record contents. A same-generation correlated replacement
+or equal copied successor labels cannot establish original coverage.
+The selected check returns an inert logical success/error only, not a
+physical source, actual actor/read lease, erasure/deletion, current
+authorization, retention authority or visibility/publication witness.
+The actual source owner independently qualifies both physical observations
+and conditional removal; below-floor historical availability is not
+inferred. No new feature, dependency, source role or Temporal package.
+
+**REQ-B66F6172965E5987A90A-R256-02.** Both inventory revalidation and
+successor verification MUST reject a foreign Resource ledger before
+charging work. After complete original revalidation, scan the stored
+original roster and ordered kept identity subsequence once; one checked
+work unit per visited record, constant cursor space, checked cursor
+advance, no allocation or arbitrary semantic cardinality limit.
+Cancellation and budget failure return no success and preserve the
+original plan and exact retained charges until checked release.
+Metadata-only revalidation remains explicitly non-authoritative.
+
+**TEST-B66F6172965E5987A90A-R256-01 (Pass, scoped local selected fixture).**
+`mv03_exact_retained_successor_preserves_horizon_and_effect` compares
+exact logical winners at independent retained horizons (including max
+u64, missing keys and tombstones), refuses changed tombstone, predecessor
+effect, added/removed/reordered record, independently disagreeing
+successor and both current observations falsely agreeing with a changed
+original omitted record. Foreign ledger refusal leaves its allowance
+unchanged; cancellation refuses, exact original remains reusable and
+checked settlement returns both ledgers to zero. Explicit retained zero
+Put and an exactly empty qualified inventory also pass without conflating
+absence or permitting extra records. Existing 2,048-key/8,192-record
+sparse horizon test verifies all 6,144 exact retained effects and independent
+roster without arbitrary count caps.
+
+**TEST-B66F6172965E5987A90A-R256-02 (Pass, scoped local selected fixture).**
+`mv03_successor_midpass_work_refusal_keeps_exact_plan_and_charges` proves
+the original plan and all retained charges remain accounted after a
+budget failure mid-successor scan; exact checked release settles to
+zero. Existing selected owner tests and strict Clippy pass. Document
+frontmatter runtime evidence is unchanged (NotRun for comprehensive
+implementation); no physical-GC admission or D4 completeness asserted.

@@ -2469,6 +2469,33 @@ impl CopyTargetComparison {
         self.rows
     }
 }
+/// One expected privately inspected target prefix and two independently
+/// acquired readbacks. Equal-byte observations alone attest no provider.
+#[cfg(feature = "archive-typed-fixture")]
+pub struct IndependentCopyPrefix<'s, 'b, 'a, 'e> {
+    pub first: &'s samueldb_wal::SegmentScan<'b, 'a>,
+    pub second: &'s samueldb_wal::SegmentScan<'b, 'a>,
+    pub expected: &'s CopyTargetExpectation<'e>,
+}
+
+/// Exact logical relationship of the unchanged catalog-only base to a
+/// separate prospective complete-row inspection. Never a writer permit,
+/// physical drain proof, installed state, or original operation receipt.
+#[cfg(feature = "archive-typed-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct CopyContinuationComparison {
+    catalog: CopyTargetComparison,
+    prospective: CopyTargetComparison,
+}
+#[cfg(feature = "archive-typed-fixture")]
+impl CopyContinuationComparison {
+    pub fn catalog(&self) -> CopyTargetComparison {
+        self.catalog
+    }
+    pub fn prospective(&self) -> CopyTargetComparison {
+        self.prospective
+    }
+}
 #[cfg(feature = "archive-typed-fixture")]
 impl<'a> DetachedImportSelection<'_, '_, '_, '_, 'a> {
     /// Compare complete target history from a fresh independent active
@@ -2533,6 +2560,81 @@ impl<'a> DetachedImportSelection<'_, '_, '_, '_, 'a> {
         self.recheck(g, c)?;
         step(g, c, 0)?;
         Ok(a)
+    }
+
+    /// Compare the complete independently re-read original catalog target
+    /// and prospective full row prefix in one original selection/attempt.
+    /// The added bytes are inspected only; never call this an authorized
+    /// continuation, submission, recovery installation, or promotion.
+    pub fn compare_private_copy_continuation(
+        &self,
+        base: IndependentCopyPrefix<'_, '_, 'a, '_>,
+        prospective: IndependentCopyPrefix<'_, '_, 'a, '_>,
+        g: &mut RequestGrant<'a>,
+        c: &AtomicBool,
+    ) -> Result<CopyContinuationComparison> {
+        let b = base.expected;
+        let p = prospective.expected;
+        if !self.lineage.matches_grant(g)
+            || b.stage != CopyTargetStage::CatalogOnly
+            || p.stage != CopyTargetStage::LiveRowsCompared
+            || b.context != p.context
+            || b.context.store == self.source_cut().store
+            || b.epoch != p.epoch
+            || b.high_water != p.high_water
+            || b.frontier >= p.frontier
+            || b.objects.len() != p.objects.len()
+            || b.operations.len() >= p.operations.len()
+            || !base.first.same_ledger(g)
+            || !base.second.same_ledger(g)
+            || !prospective.first.same_ledger(g)
+            || !prospective.second.same_ledger(g)
+        {
+            return Err(error(ErrorCode::Denied));
+        }
+        // Refuse caller-constructed base observations borrowed directly
+        // from either staged prefix. Independent physical provenance
+        // remains a concrete host obligation.
+        for original in [base.first.bytes(), base.second.bytes()] {
+            for staged in [prospective.first.bytes(), prospective.second.bytes()] {
+                step(g, c, 1)?;
+                if staged.len() <= original.len() {
+                    return Err(invalid());
+                }
+                let prefix = &staged[..original.len()];
+                if core::ptr::eq(original, prefix) {
+                    return Err(error(ErrorCode::Denied));
+                }
+                compare_import_bytes(original, prefix, g, c)?;
+            }
+        }
+        // Same source identity maps to the same original target descriptor.
+        // The independent replays verify their exact operation census against
+        // these same bytes, not a second caller-proposed create history.
+        for (original, staged) in b.objects.iter().zip(p.objects) {
+            step(g, c, 1)?;
+            if original.source_object != staged.source_object
+                || original.target_object != staged.target_object
+                || original.created_at != staged.created_at
+                || original.epoch != staged.epoch
+            {
+                return Err(invalid());
+            }
+            compare_import_bytes(original.descriptor, staged.descriptor, g, c)?;
+        }
+        self.recheck(g, c)?;
+        let catalog = self.compare_independent_copy_target(base.first, base.second, b, g, c)?;
+        let prospective =
+            self.compare_independent_copy_target(prospective.first, prospective.second, p, g, c)?;
+        if catalog.row_count() != 0 || prospective.row_count() == 0 {
+            return Err(invalid());
+        }
+        self.recheck(g, c)?;
+        step(g, c, 0)?;
+        Ok(CopyContinuationComparison {
+            catalog,
+            prospective,
+        })
     }
 
     fn compare_target_history(

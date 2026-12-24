@@ -2526,6 +2526,127 @@ impl<'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, '_, '
     }
 }
 
+/// Inert one-use diagnostic review status. No new attempt, receipt, claim
+/// release or writer admission can be derived from this observation.
+#[cfg(feature = "private-staging-retirement-fixture")]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum PrivateContinuationReview {
+    ReviewedClaimHeld,
+}
+
+/// Private original read-only review admission, not a DurableAttempt or
+/// CleanupPermit. The original unresolved operation and lease remain held.
+///
+/// ```compile_fail
+/// use samueldb_core::PrivateContinuationReviewPermit;
+/// fn forge<'p,'a>() -> PrivateContinuationReviewPermit<'p,'a> {
+///     PrivateContinuationReviewPermit { identity: todo!(), original: todo!(),
+///         child: todo!(), lineage: todo!(), gate: todo!() }
+/// }
+/// ```
+#[cfg(feature = "private-staging-retirement-fixture")]
+pub struct PrivateContinuationReviewPermit<'p, 'a> {
+    identity: DurableIdentity<'p, 'a>,
+    original: OriginalOperation<'p>,
+    child: ChildId,
+    lineage: samueldb_resource::AttemptLineage<'a>,
+    gate: &'p Gate<'a>,
+}
+#[cfg(feature = "private-staging-retirement-fixture")]
+impl<'p, 'a> PrivateContinuationReviewPermit<'p, 'a> {
+    pub const fn identity(&self) -> &DurableIdentity<'p, 'a> {
+        &self.identity
+    }
+    pub const fn original(&self) -> OriginalOperation<'p> {
+        self.original
+    }
+    pub const fn child_sequence(&self) -> u64 {
+        self.child.sequence
+    }
+    pub fn validate_current(&self) -> Result<()> {
+        self.gate.validate_private_continuation_review(self.child)
+    }
+    pub fn same_ledger(&self, grant: &RequestGrant<'a>) -> bool {
+        self.lineage.matches_grant(grant)
+    }
+}
+
+/// Exact selected static owner's observation while the independently checked
+/// current target evidence is retained. No provider or operation result escapes.
+#[cfg(feature = "private-staging-retirement-fixture")]
+pub struct PrivateContinuationReviewObservation<'p, 'a> {
+    permit: &'p PrivateContinuationReviewPermit<'p, 'a>,
+}
+#[cfg(feature = "private-staging-retirement-fixture")]
+impl<'p, 'a> PrivateContinuationReviewObservation<'p, 'a> {
+    pub fn from_owner(permit: &'p PrivateContinuationReviewPermit<'p, 'a>) -> Self {
+        Self { permit }
+    }
+}
+
+/// Separate typed readonly proof-owner interface. Evidence E is independently
+/// reviewed by the concrete bound owner; raw caller claims never qualify by
+/// Core comparison alone. The callback may not open a writer or resolve debt.
+#[cfg(feature = "private-staging-retirement-fixture")]
+pub trait PrivateContinuationReviewPort<'a, E>: PrivateStagingRetirementPort<'a> {
+    fn review_private_continuation<'p>(
+        &self,
+        permit: &'p PrivateContinuationReviewPermit<'p, 'a>,
+        instance: &Self::InstanceToken,
+        evidence: E,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivateContinuationReviewObservation<'p, 'a>>;
+}
+
+#[cfg(feature = "private-staging-retirement-fixture")]
+impl<'a, P: PrivateStagingRetirementPort<'a>> PrivateStagingInspection<'_, '_, 'a, '_, P> {
+    /// One exact selected read-only review while original lease/child remain
+    /// held. Positive is an inert past observation, not permission to write.
+    /// Any failure after one-shot entry prevents another owner callback.
+    pub fn review_private_continuation<E>(
+        &self,
+        evidence: E,
+        grant: &mut RequestGrant<'a>,
+    ) -> Result<PrivateContinuationReview>
+    where
+        P: PrivateContinuationReviewPort<'a, E>,
+    {
+        let db = self.database;
+        if !db.same_ledger(grant)? || !grant.held().fits(db.context.ceiling) {
+            return Err(denied());
+        }
+        grant.consume_work(db.context.child_capacity)?;
+        let (mut owned, lineage) = grant.split_attempt(grant.held())?;
+        if let Err(e) = db.gate.begin_private_continuation_review(self.child) {
+            owned.release_checked()?;
+            return Err(e);
+        }
+        let permit = PrivateContinuationReviewPermit {
+            identity: db.identity.project_same_instance(),
+            original: self.original,
+            child: self.child,
+            lineage,
+            gate: &db.gate,
+        };
+        let result = (|| {
+            let owner = db.adapter_cleanup()?;
+            permit.validate_current()?;
+            let observed =
+                owner.review_private_continuation(&permit, &db.instance, evidence, &mut owned)?;
+            if !core::ptr::eq(observed.permit, &permit) {
+                return Err(denied());
+            }
+            permit.validate_current()
+        })();
+        let settled = owned.release_checked();
+        db.gate
+            .end_private_continuation_review(self.child, result.is_ok() && settled.is_ok())?;
+        result?;
+        settled?;
+        Ok(PrivateContinuationReview::ReviewedClaimHeld)
+    }
+}
+
 /// Pending → Adopted only after exact opening observation and same live
 /// instance recovery proof verification. Failure without drain retains lease.
 #[cfg(feature = "d1c-id1")]
@@ -3202,7 +3323,7 @@ mod durable_tests {
             g: RequestGrant<'a>,
         ) -> Result<DurableObservation<'p, 'a, ()>> {
             #[cfg(feature = "private-staging-retirement-fixture")]
-            if matches!(self.session_fault.get(), 8..=11) {
+            if matches!(self.session_fault.get(), 8..=12) {
                 p.validate_current()?;
                 assert_eq!(p.identity().incarnation(), *i);
                 assert!(p.original().is_some());
@@ -3313,6 +3434,27 @@ mod durable_tests {
                 p,
                 self.drain.get(),
             ))
+        }
+    }
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    impl<'a> PrivateContinuationReviewPort<'a, bool> for Owner {
+        fn review_private_continuation<'p>(
+            &self,
+            p: &'p PrivateContinuationReviewPermit<'p, 'a>,
+            i: &u64,
+            evidence: bool,
+            g: &mut RequestGrant<'a>,
+        ) -> Result<PrivateContinuationReviewObservation<'p, 'a>> {
+            p.validate_current()?;
+            assert_eq!(p.identity().incarnation(), *i);
+            assert_eq!(p.original().key(), b"exact");
+            assert!(p.same_ledger(g));
+            assert!(!self.writer_active.get());
+            self.commits.set(self.commits.get() + 1);
+            if !evidence {
+                return Err(denied());
+            }
+            Ok(PrivateContinuationReviewObservation::from_owner(p))
         }
     }
     struct SessionToken {
@@ -3670,7 +3812,7 @@ mod durable_tests {
     #[cfg(feature = "private-staging-retirement-fixture")]
     #[test]
     fn selected_private_staging_owner_drain_retains_original_child_and_claim() {
-        for fault in [8, 9, 10, 11, 0] {
+        for fault in [8, 9, 10, 11, 12, 0] {
             let ledger = ResourceLedger::new(budget(1_000_000));
             let foreign_ledger = ResourceLedger::new(budget(1_000_000));
             let mut registry = Registry::new(grant(&ledger), 4).unwrap();
@@ -3748,7 +3890,7 @@ mod durable_tests {
             assert_eq!(db.lifecycle(), LifecycleState::Ready);
             {
                 let result = db.write_private_staging_fixture((), operation, grant(&ledger));
-                if matches!(fault, 8 | 11) {
+                if matches!(fault, 8 | 11 | 12) {
                     let witness = result.unwrap();
                     assert!(witness.original() == operation);
                     let mut foreign_grant = grant(&foreign_ledger);
@@ -3757,6 +3899,16 @@ mod durable_tests {
                         .is_err());
                     foreign_grant.release_checked().unwrap();
                     assert_eq!(owner.resolves.get(), 0);
+                    let review = |evidence| {
+                        let mut g = grant(&ledger);
+                        let result = witness.review_private_continuation(evidence, &mut g);
+                        g.release_checked().unwrap();
+                        result
+                    };
+                    // A current review cannot precede the actual selected
+                    // original provider's positive drain.
+                    assert!(review(true).is_err());
+                    assert_eq!(owner.commits.get(), 0);
                     let cleanup = || {
                         let mut g = grant(&ledger);
                         let result = witness.retire_owner_for_inspection(&mut g);
@@ -3773,6 +3925,8 @@ mod durable_tests {
                         owner.drain.set(true);
                         assert!(cleanup().is_err());
                         assert_eq!(owner.resolves.get(), 1);
+                        assert!(review(true).is_err());
+                        assert_eq!(owner.commits.get(), 0);
                     } else {
                         assert_eq!(cleanup().unwrap(), PrivateStagingDrain::DrainIncomplete);
                         assert!(owner.writer_active.get());
@@ -3788,6 +3942,25 @@ mod durable_tests {
                         );
                         assert_eq!(owner.resolves.get(), 2);
                         assert!(!owner.writer_active.get());
+                        let mut foreign_grant = grant(&foreign_ledger);
+                        assert!(witness
+                            .review_private_continuation(true, &mut foreign_grant)
+                            .is_err());
+                        foreign_grant.release_checked().unwrap();
+                        assert_eq!(owner.commits.get(), 0);
+                        if fault == 12 {
+                            assert!(review(false).is_err());
+                        } else {
+                            assert_eq!(
+                                review(true).unwrap(),
+                                PrivateContinuationReview::ReviewedClaimHeld
+                            );
+                        }
+                        // Both the verified and uncertain review states are
+                        // terminal diagnostics. No retry or output authority.
+                        assert_eq!(owner.commits.get(), 1);
+                        assert!(review(true).is_err());
+                        assert_eq!(owner.commits.get(), 1);
                     }
                 } else {
                     assert!(result.is_err());
@@ -3816,7 +3989,7 @@ mod durable_tests {
             }
             assert_eq!(authority.usage().unwrap().adopted, 1);
             assert_eq!(owner.initialized.get(), 1);
-            if fault != 8 {
+            if !matches!(fault, 8 | 12) {
                 assert!(owner.writer_active.get());
             }
         }

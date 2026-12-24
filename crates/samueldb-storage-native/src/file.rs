@@ -181,6 +181,12 @@ impl<'a> RetiredNativeWal<'a> {
 /// }
 /// ```
 pub struct NativeSourceDrained {
+    #[cfg(feature = "d1c-process-crash-verify")]
+    pub(crate) prior_wal: samueldb_platform::WalWitness,
+    #[cfg(feature = "d1c-process-crash-verify")]
+    pub(crate) prior_meta: StoreMeta,
+    #[cfg(feature = "d1c-process-crash-verify")]
+    pub(crate) prior_descriptor: CurrentDescriptor,
     media: MediaTuple,
     pair: FilePair,
     length: u64,
@@ -435,6 +441,14 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
             self.poison_platform();
             return Err(e);
         }
+        #[cfg(feature = "d1c-process-crash-verify")]
+        let prior_wal = object.wal.witness();
+        #[cfg(feature = "d1c-process-crash-verify")]
+        let prior_descriptor = self
+            .genesis
+            .as_ref()
+            .ok_or_else(crate::indeterminate)?
+            .descriptor;
         let retired = match self.retire_active_wal(object, exact, g) {
             Ok(retired) => retired,
             Err(e) => {
@@ -467,6 +481,12 @@ impl<'r, 'p, 'a> NativeFence<'r, 'p, 'a> {
         let witness = platform.root_witness();
         platform.release_read_checked(witness, g)?;
         Ok(NativeSourceDrained {
+            #[cfg(feature = "d1c-process-crash-verify")]
+            prior_wal,
+            #[cfg(feature = "d1c-process-crash-verify")]
+            prior_meta: self.meta,
+            #[cfg(feature = "d1c-process-crash-verify")]
+            prior_descriptor,
             media: self.media,
             pair,
             length,

@@ -245,6 +245,46 @@ impl<'c, 'r, 'p, 'a> ReadOnlyGenesisInspection<'c, 'r, 'p, 'a> {
         }
         self.platform.recheck_target(&self.captured.targets[2], g)
     }
+    /// Independent captured shared-read observation of the exact previously
+    /// consumed local append owner. Physical equality only, never recovery,
+    /// settlement, writable admission, or permanent exclusion.
+    pub fn verify_drained_fixture(
+        &self,
+        drained: &crate::NativeSourceDrained,
+        exact: &[u8],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        self.recheck(g)?;
+        self.platform
+            .matches_prior_wal(&self.captured.targets[4], drained.prior_wal, g)?;
+        crate::StoreMeta::verify(drained.prior_meta, self.store_meta_bytes(), g)?;
+        let selected = crate::CurrentDescriptor::verify(
+            drained.prior_meta.store,
+            samueldb_platform::Slot::A,
+            self.current_descriptor_bytes(),
+            g,
+        )?;
+        let length = u64::try_from(exact.len()).map_err(|_| crate::overflow())?;
+        g.check_input_bytes(length)?;
+        g.consume_work(length)?;
+        if selected != drained.prior_descriptor
+            || self.captured.expected_active != drained.pair()
+            || drained.media().store != drained.prior_meta.store
+            || length != drained.length()
+            || exact != self.active_bytes()
+            || !matches!(self.active_scan, PhysicalScan::Complete { bytes, .. } if bytes == length)
+            || crate::checksum::digest(
+                samueldb_encoding::DigestPurpose::WalObject,
+                self.active_bytes(),
+                g,
+            )? != drained.digest()
+        {
+            return Err(crate::refused());
+        }
+        self.recheck(g)?;
+        self.platform
+            .matches_prior_wal(&self.captured.targets[4], drained.prior_wal, g)
+    }
     pub fn release_checked(self) -> Result<()> {
         let mut cleanup = Ok(());
         for member in self.members {
@@ -4637,6 +4677,139 @@ mod reopen_tests {
         journal.release_checked(&mut g).unwrap();
         g.release_checked().unwrap();
         owner.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+    #[cfg(feature = "d1c-process-crash-verify")]
+    #[test]
+    fn actual_reacquired_drained_owner_rejects_equal_foreign_root_and_changed_prefix() {
+        use samueldb_platform::DisposableReadParent;
+        let p = Temp::new();
+        let foreign = Temp::new();
+        let bound = q()
+            .with(Dimension::WorkUnits, 10_000_000)
+            .with(Dimension::InputBytes, 1_000_000)
+            .with(Dimension::MemoryBytes, 1_000_000)
+            .with(Dimension::RetainedBytes, 1_000_000);
+        let ledger = ResourceLedger::new(bound);
+        let mut g = ledger.admit(Estimate::known(bound)).unwrap();
+        let parent = DisposableReadParent::create(&p.0, scope(), &mut g).unwrap();
+        let other_parent = DisposableReadParent::create(&foreign.0, scope(), &mut g).unwrap();
+        let path = p.0.join("store");
+        let other_path = foreign.0.join("store");
+        let mut root = FixtureRoot::provision(&path, scope(), &mut g).unwrap();
+        let mut other = FixtureRoot::provision(&other_path, scope(), &mut g).unwrap();
+        let active = pair(3, 1);
+        let physical = PhysicalName::wal(active).unwrap();
+        let (descriptor, manifest) = genesis(active, &mut g);
+        let header = encode_f1_header(
+            F1Header {
+                kind: FileKind::Wal,
+                writer: active.writer,
+                object: active.object,
+            },
+            &mut g,
+            &AtomicBool::new(false),
+        )
+        .unwrap();
+        let mut native =
+            NativeFence::fresh(root.acquire(&mut g).unwrap(), media(1), meta(), &mut g).unwrap();
+        let mut other_native =
+            NativeFence::fresh(other.acquire(&mut g).unwrap(), media(1), meta(), &mut g).unwrap();
+        let object = native
+            .create_active_wal([8; 16], active, &physical, &mut g)
+            .unwrap();
+        let other_object = other_native
+            .create_active_wal([8; 16], active, &physical, &mut g)
+            .unwrap();
+        native
+            .publish_clean_genesis(
+                &object,
+                &manifest,
+                descriptor,
+                Name::immutable(Parent::Root, "drain-stage").unwrap(),
+                &mut g,
+            )
+            .unwrap();
+        other_native
+            .publish_clean_genesis(
+                &other_object,
+                &manifest,
+                descriptor,
+                Name::immutable(Parent::Root, "drain-stage").unwrap(),
+                &mut g,
+            )
+            .unwrap();
+        let captured = parent.capture_live(&mut g).unwrap();
+        let other_captured = other_parent.capture_live(&mut g).unwrap();
+        let names = ReadOnlyGenesisCapture::capture(&captured, active, &mut g).unwrap();
+        let replacement_names = ReadOnlyGenesisCapture::capture(&captured, active, &mut g).unwrap();
+        let other_names = ReadOnlyGenesisCapture::capture(&other_captured, active, &mut g).unwrap();
+        assert!(captured.acquire_read(&mut g).is_err());
+        let drained = native
+            .drain_private_staging_fixture(object, &header, &mut g)
+            .unwrap();
+        let other_drained = other_native
+            .drain_private_staging_fixture(other_object, &header, &mut g)
+            .unwrap();
+        let inspected = ReadOnlyGenesisInspection::inspect(
+            captured.acquire_read(&mut g).unwrap(),
+            names,
+            meta(),
+            &mut g,
+        )
+        .unwrap();
+        let other_inspected = ReadOnlyGenesisInspection::inspect(
+            other_captured.acquire_read(&mut g).unwrap(),
+            other_names,
+            meta(),
+            &mut g,
+        )
+        .unwrap();
+        inspected
+            .verify_drained_fixture(&drained, &header, &mut g)
+            .unwrap();
+        other_inspected
+            .verify_drained_fixture(&other_drained, &header, &mut g)
+            .unwrap();
+        assert!(other_inspected
+            .verify_drained_fixture(&drained, &header, &mut g)
+            .is_err());
+        assert!(inspected
+            .verify_drained_fixture(&other_drained, &header, &mut g)
+            .is_err());
+        let mut wrong = header;
+        wrong[0] ^= 1;
+        assert!(inspected
+            .verify_drained_fixture(&drained, &wrong, &mut g)
+            .is_err());
+        let file = path.join("wal").join(physical.text());
+        std::fs::write(&file, wrong).unwrap();
+        assert!(inspected
+            .verify_drained_fixture(&drained, &header, &mut g)
+            .is_err());
+        inspected.release_checked().unwrap();
+        // Original held capture prevents inode reuse; a byte-identical newly
+        // created physical file under the original name cannot replace it.
+        std::fs::rename(&file, path.join("old-wal-fixture")).unwrap();
+        use std::io::Write;
+        use std::os::unix::fs::OpenOptionsExt;
+        let mut replacement = std::fs::OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .mode(0o600)
+            .open(&file)
+            .unwrap();
+        replacement.write_all(&header).unwrap();
+        drop(replacement);
+        assert!(ReadOnlyGenesisInspection::inspect(
+            captured.acquire_read(&mut g).unwrap(),
+            replacement_names,
+            meta(),
+            &mut g
+        )
+        .is_err());
+        other_inspected.release_checked().unwrap();
+        g.release_checked().unwrap();
         assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
     }
 }

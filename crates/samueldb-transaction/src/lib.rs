@@ -481,8 +481,8 @@ pub use retry::{
 };
 #[cfg(feature = "d1c-id1")]
 pub use state::{
-    PrivateImportStage, RecoveredImportStageCandidate, RecoveredStateCandidate,
-    RecoveredStateSource,
+    PlannedPrivateImportOperation, PreparedPrivateImportPlan, PrivateImportStage,
+    RecoveredImportStageCandidate, RecoveredStateCandidate, RecoveredStateSource,
 };
 #[cfg(feature = "d1c-id1")]
 pub use transaction::{

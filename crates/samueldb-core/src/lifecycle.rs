@@ -57,6 +57,9 @@ enum PrivateStaging {
     Decided(ChildId),
     ProviderDrained(ChildId),
     RetirementUnresolved(ChildId),
+    ReviewActive(ChildId),
+    Reviewed(ChildId),
+    ReviewUnresolved(ChildId),
 }
 
 #[cfg(feature = "private-staging-retirement-fixture")]
@@ -435,6 +438,69 @@ impl<'a> Gate<'a> {
             PrivateRetirementOutcome::KnownIncomplete => PrivateStaging::Decided(id),
             PrivateRetirementOutcome::Drained => PrivateStaging::ProviderDrained(id),
             PrivateRetirementOutcome::Unknown => PrivateStaging::RetirementUnresolved(id),
+        });
+        Ok(())
+    }
+
+    /// Exactly one selected read-only review of the original drained but
+    /// still unresolved child. It cannot become any operation admission.
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    pub(crate) fn begin_private_continuation_review(&self, id: ChildId) -> Result<()> {
+        let mut s = self.lock()?;
+        if s.state != LifecycleState::Unavailable
+            || s.closing
+            || s.private_staging != Some(PrivateStaging::ProviderDrained(id))
+            || Self::child(&s, id)?.state != ChildState::Unresolved
+            || s.book
+                .as_slice()
+                .iter()
+                .flatten()
+                .any(|child| child.id != id)
+        {
+            return Err(denied());
+        }
+        s.closing = true;
+        s.private_staging = Some(PrivateStaging::ReviewActive(id));
+        Ok(())
+    }
+
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    pub(crate) fn validate_private_continuation_review(&self, id: ChildId) -> Result<()> {
+        let s = self.lock()?;
+        if s.state != LifecycleState::Unavailable
+            || !s.closing
+            || s.private_staging != Some(PrivateStaging::ReviewActive(id))
+            || Self::child(&s, id)?.state != ChildState::Unresolved
+            || s.book
+                .as_slice()
+                .iter()
+                .flatten()
+                .any(|child| child.id != id)
+        {
+            return Err(denied());
+        }
+        Ok(())
+    }
+
+    #[cfg(feature = "private-staging-retirement-fixture")]
+    pub(crate) fn end_private_continuation_review(
+        &self,
+        id: ChildId,
+        reviewed: bool,
+    ) -> Result<()> {
+        let mut s = self.lock()?;
+        if s.state != LifecycleState::Unavailable
+            || !s.closing
+            || s.private_staging != Some(PrivateStaging::ReviewActive(id))
+            || Self::child(&s, id)?.state != ChildState::Unresolved
+        {
+            return Err(denied());
+        }
+        s.closing = false;
+        s.private_staging = Some(if reviewed {
+            PrivateStaging::Reviewed(id)
+        } else {
+            PrivateStaging::ReviewUnresolved(id)
         });
         Ok(())
     }

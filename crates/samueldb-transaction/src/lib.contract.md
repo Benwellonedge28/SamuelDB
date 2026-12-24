@@ -394,3 +394,7 @@ This append-only design adds owner-private candidate scope only. Runtime evidenc
 ## Rev254 — selected private staged import inspection export
 
 **REQ-089B5A02FD931DE60462-R254-01.** Existing default-off d1c-id1 MAY export PrivateImportStage and RecoveredImportStageCandidate as exact checked private create+insert-only staged census. Neither carries writer, receipt, model or owner-publication authority. No feature or dependency is added; full owner authority remains separately held. Companion [state.contract.md](state.contract.md) owns exact checks, scope and testing.
+
+## Rev256 — prospective private import plan export
+
+**REQ-089B5A02FD931DE60462-R256-01.** Existing default-off d1c-id1 MAY export PreparedPrivateImportPlan and PlannedPrivateImportOperation as inert move-only original-prefix/typed exact planned request custody with checked disposal. This is not a public write, receipt, grant or native owner admission. No feature/dependency or default activation changes. See [state.contract.md](state.contract.md) for exact constraints, owner boundaries and tests.

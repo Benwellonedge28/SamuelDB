@@ -84,6 +84,8 @@ pub use samueldb_registry::relocation::{
 
 #[cfg(feature = "private-staging-retirement-fixture")]
 pub use database::{
-    PrivateStagingCleanupPermit, PrivateStagingDrain, PrivateStagingDrainObservation,
-    PrivateStagingInspection, PrivateStagingRetirementPort,
+    PrivateContinuationReview, PrivateContinuationReviewObservation,
+    PrivateContinuationReviewPermit, PrivateContinuationReviewPort, PrivateStagingCleanupPermit,
+    PrivateStagingDrain, PrivateStagingDrainObservation, PrivateStagingInspection,
+    PrivateStagingRetirementPort,
 };

@@ -909,6 +909,29 @@ impl<'c, 'r, 'p> FixtureReadInspection<'c, 'r, 'p> {
             self.recheck_absent(name, g)
         }
     }
+    /// Compare the exact originally captured WAL object against the old
+    /// writer's inert witness. New read-only custody does not share its
+    /// historical fence generation or confer a writer/receipt.
+    pub fn matches_prior_wal<'a>(
+        &self,
+        target: &FixtureReadTarget<'c, 'r, 'p, 'a>,
+        expected: WalWitness,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        let scope = self.captured.parent.scope;
+        if expected.root.root != self.captured.ids[0]
+            || expected.root.provider != scope.provider
+            || expected.root.qualification != scope.qualification_generation
+            || target.parent != Parent::Wal
+            || !target
+                .original
+                .as_ref()
+                .is_some_and(|(_, id)| *id == expected.file)
+        {
+            return Err(denied());
+        }
+        self.recheck_target(target, g)
+    }
     fn recheck_absent(&self, name: Name<'_>, g: &mut RequestGrant<'_>) -> Result<()> {
         self.validate(g)?;
         self.member_path(name, g, |p, _| match fs::symlink_metadata(p) {
@@ -3900,6 +3923,14 @@ impl AuthorityEndpoint<'_> {
             Ok(())
         })
     }
+    fn same_original(&self, other: &Self) -> bool {
+        self.path == other.path
+            && self.parent_id == other.parent_id
+            && self.id == other.id
+            && self.parents == other.parents
+            && self.anchor == other.anchor
+            && self.scope == other.scope
+    }
     fn lock_endpoint(&self, g: &mut RequestGrant<'_>) -> Result<File> {
         self.recheck(g)?;
         path_call(self.path, Parent::Root, Some("lock"), g, |p, _| {
@@ -3943,6 +3974,29 @@ impl<'r, 'p> Fence<'r, 'p> {
     pub fn authority_endpoint(&self, g: &mut RequestGrant<'_>) -> Result<AuthorityEndpoint<'p>> {
         self.live(g)?;
         self.root.authority_endpoint(g)
+    }
+    /// Capture independently retained complete original source physical cut
+    /// while exact original live fence has no pending effect. The retained
+    /// object does not borrow or unlock the fence; semantic drain is separate.
+    pub fn capture_original_cut<'e, 'a>(
+        &self,
+        roster: &'e [RestoreLayoutMember<'e>],
+        g: &mut RequestGrant<'a>,
+    ) -> Result<LocalAuthoritySourceWitness<'e, 'p, 'a>> {
+        let original = self.root_witness();
+        self.recheck_read_retained(original, g)?;
+        let endpoint = self.authority_endpoint(g)?;
+        let cut = AuthorityEndpointCut::capture(&endpoint, roster, g)?;
+        if let Err(e) = self.recheck_read_retained(original, g) {
+            cut.members.release_checked()?;
+            return Err(e);
+        }
+        Ok(LocalAuthoritySourceWitness {
+            endpoint,
+            original,
+            cut,
+            failed: AtomicBool::new(false),
+        })
     }
 }
 
@@ -4451,6 +4505,48 @@ impl<'v, 'p, 'a> LocalAuthorityGuard<'v, 'p, 'a> {
         }
         result
     }
+    /// Reacquire transient original source-only read custody under this
+    /// current actual authority lock. No fresh FixtureRoot or writer Fence.
+    pub fn recheck_source_cut(
+        &self,
+        witness: &LocalAuthoritySourceWitness<'_, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        witness.check_binding(self, g)?;
+        self.recheck(g)?;
+        let source_lock = self.journal.source.lock_endpoint(g)?;
+        let check = self.recheck_source_cut_locked(witness, &source_lock, g);
+        let unlock = source_lock.unlock().map_err(io);
+        let result = check.and(unlock);
+        if result.is_err() {
+            witness.failed.store(true, Ordering::Release);
+            self.failed.store(true, Ordering::Release);
+        }
+        result
+    }
+    fn recheck_source_cut_locked(
+        &self,
+        witness: &LocalAuthoritySourceWitness<'_, 'p, 'a>,
+        source_lock: &File,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        witness.check_binding(self, g)?;
+        let result = (|| {
+            self.recheck(g)?;
+            let meta = source_lock.metadata().map_err(io)?;
+            if FileId::from(&meta) != self.journal.source.anchor || meta.nlink() != 1 {
+                return Err(denied());
+            }
+            witness.cut.recheck(&witness.endpoint, g)?;
+            self.journal.source.recheck(g)?;
+            self.recheck(g)
+        })();
+        if result.is_err() {
+            witness.failed.store(true, Ordering::Release);
+            self.failed.store(true, Ordering::Release);
+        }
+        result
+    }
     /// Acquire both exact original cooperative endpoint locks while retaining
     /// the third-root journal guard. This cannot attest historical writer drain.
     pub fn acquire_quiescence<'q>(
@@ -4601,6 +4697,19 @@ impl<'q, 'v, 'p, 'a> LocalAuthorityQuiescence<'q, 'v, 'p, 'a> {
             self.guard.failed.store(true, Ordering::Release);
         }
         result
+    }
+    /// Observe independently retained original source cut while both exact
+    /// endpoint locks already remain held; no nested lock attempt.
+    pub fn recheck_source_cut(
+        &self,
+        witness: &LocalAuthoritySourceWitness<'_, 'p, 'a>,
+        g: &mut RequestGrant<'a>,
+    ) -> Result<()> {
+        witness.check_binding(self.guard, g)?;
+        self.recheck(g)?;
+        self.guard
+            .recheck_source_cut_locked(witness, &self.source_lock, g)?;
+        self.recheck(g)
     }
     /// Retain an exact complete source and target physical cut under all
     /// three original cooperative locks. Owner supplies semantic roster.
@@ -4815,6 +4924,45 @@ impl<'c, 'a> AuthorityEndpointCut<'c, 'a> {
             )?;
         }
         endpoint.recheck(g)
+    }
+}
+
+/// Original independent complete source physical cut witness. Does not
+/// borrow the original fence, hold a writer lock or prove semantic drain.
+/// ```compile_fail
+/// use samueldb_platform::{LocalAuthoritySourceWitness, Fence};
+/// fn no_reopen<'e,'p,'a>(w: LocalAuthoritySourceWitness<'e,'p,'a>) -> Fence<'e,'p> {w}
+/// ```
+#[cfg(feature = "relocation-authority-fixture")]
+pub struct LocalAuthoritySourceWitness<'e, 'p, 'a> {
+    endpoint: AuthorityEndpoint<'p>,
+    original: RootWitness,
+    cut: AuthorityEndpointCut<'e, 'a>,
+    failed: AtomicBool,
+}
+#[cfg(feature = "relocation-authority-fixture")]
+impl<'a> LocalAuthoritySourceWitness<'_, '_, 'a> {
+    fn check_binding(
+        &self,
+        guard: &LocalAuthorityGuard<'_, '_, 'a>,
+        g: &RequestGrant<'a>,
+    ) -> Result<()> {
+        if self.failed.load(Ordering::Acquire)
+            || !self.cut.members.same_ledger(g)
+            || !guard.same_ledger(g)
+            || !guard.journal.source.same_original(&self.endpoint)
+            || !guard.journal.source.matches(self.original)
+        {
+            return Err(denied());
+        }
+        Ok(())
+    }
+    pub fn release_checked(mut self, g: &RequestGrant<'a>) -> Result<()> {
+        if !self.cut.members.same_ledger(g) {
+            self.cut.members.retain_unresolved();
+            return Err(denied());
+        }
+        self.cut.members.release_checked()
     }
 }
 
@@ -7553,6 +7701,144 @@ mod tests {
         }
     }
 
+    #[cfg(feature = "d1c-process-crash-verify")]
+    #[test]
+    fn selected_read_only_reopen_matches_exact_prior_wal_object() {
+        let parent = TestPath::new();
+        let bound = bounds()
+            .with(Dimension::MemoryBytes, 1_000_000)
+            .with(Dimension::RetainedBytes, 1_000_000)
+            .with(Dimension::WorkUnits, 2_000_000);
+        let ledger = ResourceLedger::new(bound);
+        let mut owner = ledger.admit(Estimate::known(bound)).unwrap();
+        let read_parent = DisposableReadParent::create(&parent.0, scope(), &mut owner).unwrap();
+        let store_path = parent.0.join("store");
+        let mut root = FixtureRoot::provision(&store_path, scope(), &mut owner).unwrap();
+        let mut fence = root.acquire(&mut owner).unwrap();
+        let name = Name::immutable(Parent::Wal, "original-wal").unwrap();
+        let other = Name::immutable(Parent::Wal, "other-wal").unwrap();
+        let active = fence
+            .create_active_wal(name, b"exact wal", &mut owner)
+            .unwrap();
+        let witness = active.witness();
+        let different = fence
+            .create_active_wal(other, b"exact wal", &mut owner)
+            .unwrap();
+        let captured = read_parent.capture_live(&mut owner).unwrap();
+        let target = captured.capture_target(name, &mut owner).unwrap();
+        let other_target = captured.capture_target(other, &mut owner).unwrap();
+        let absent = captured.capture_slot(Slot::A, &mut owner).unwrap();
+        assert!(captured.acquire_read(&mut owner).is_err());
+        drop(active);
+        drop(different);
+        let prior = fence.root_witness();
+        fence.release_read_checked(prior, &mut owner).unwrap();
+        let read = captured.acquire_read(&mut owner).unwrap();
+        read.matches_prior_wal(&target, witness, &mut owner)
+            .unwrap();
+        assert!(read
+            .matches_prior_wal(&other_target, witness, &mut owner)
+            .is_err());
+        assert!(read
+            .matches_prior_wal(&absent, witness, &mut owner)
+            .is_err());
+        let reopened = read.read_captured(&target, &mut owner).unwrap().unwrap();
+        assert_eq!(reopened.bytes(), b"exact wal");
+        reopened.release_checked().unwrap();
+        let original = store_path.join("wal/original-wal");
+        fs::remove_file(&original).unwrap();
+        fs::write(&original, b"exact wal").unwrap();
+        fs::set_permissions(&original, fs::Permissions::from_mode(0o600)).unwrap();
+        assert!(read
+            .matches_prior_wal(&target, witness, &mut owner)
+            .is_err());
+        target.release_checked().unwrap();
+        other_target.release_checked().unwrap();
+        absent.release_checked().unwrap();
+        drop(read);
+        owner.release_checked().unwrap();
+        assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+    }
+
+    #[cfg(feature = "relocation-authority-fixture")]
+    #[test]
+    fn actual_original_source_cut_reopens_under_current_journal_after_drain() {
+        for tamper in [false, true] {
+            let src = TestPath::new();
+            let dst = TestPath::new();
+            let authority = TestPath::new();
+            let bound = authority_test_bound();
+            let ledger = ResourceLedger::new(bound);
+            let foreign_ledger = ResourceLedger::new(bound);
+            let mut foreign = foreign_ledger.admit(Estimate::known(bound)).unwrap();
+            let mut owner = ledger.admit(Estimate::known(bound)).unwrap();
+            let mut source = FixtureRoot::provision(&src.0, scope(), &mut owner).unwrap();
+            let mut target = FixtureRoot::provision(&dst.0, scope(), &mut owner).unwrap();
+            let (mut g, lineage) = owner.split_attempt(owner.held()).unwrap();
+            let name = Name::immutable(Parent::Wal, "original-cut").unwrap();
+            let roster = [RestoreLayoutMember {
+                name: RestoreLayoutName::Member(name),
+                bytes: b"closed original wal",
+            }];
+            let mut fence = source.acquire(&mut g).unwrap();
+            fence
+                .create_immutable(name, b"closed original wal", &mut g)
+                .unwrap();
+            let original = fence.capture_original_cut(&roster, &mut g).unwrap();
+            let target_fence = target.acquire(&mut g).unwrap();
+            let unrelated = target_fence.capture_original_cut(&[], &mut g).unwrap();
+            let journal = LocalAuthorityJournal::provision(
+                &authority.0,
+                fence.authority_endpoint(&mut g).unwrap(),
+                target_fence.authority_endpoint(&mut g).unwrap(),
+                1,
+                b"source assigned",
+                lineage,
+                &mut g,
+            )
+            .unwrap();
+            let mut guard = journal.acquire(1, b"source assigned", &mut g).unwrap();
+            assert!(guard.recheck_source_cut(&original, &mut g).is_err()); // old live lock
+            assert!(guard.recheck_source_cut(&unrelated, &mut g).is_err()); // wrong endpoint
+            assert!(guard.recheck_source_cut(&original, &mut foreign).is_err());
+            let old = fence.root_witness();
+            fence.release_read_checked(old, &mut g).unwrap();
+            let target_old = target_fence.root_witness();
+            target_fence
+                .release_read_checked(target_old, &mut g)
+                .unwrap();
+            guard.recheck_source_cut(&original, &mut g).unwrap();
+            let mut quiet = guard.acquire_quiescence(&mut g).unwrap();
+            quiet.recheck_source_cut(&original, &mut g).unwrap();
+            quiet
+                .compare_append(1, b"source assigned", 2, b"no writer", &mut g)
+                .unwrap();
+            quiet.release_checked(&mut g).unwrap();
+            guard.release_checked(&mut g).unwrap();
+            let guard = journal.acquire(2, b"no writer", &mut g).unwrap();
+            guard.recheck_source_cut(&original, &mut g).unwrap();
+            if tamper {
+                let path = src.0.join("wal/original-cut");
+                fs::remove_file(&path).unwrap();
+                fs::write(&path, b"closed original wal").unwrap();
+                fs::set_permissions(&path, fs::Permissions::from_mode(0o600)).unwrap();
+                assert!(guard.recheck_source_cut(&original, &mut g).is_err());
+                assert!(original.failed.load(Ordering::Acquire));
+                assert!(guard.release_checked(&mut g).is_err());
+            } else {
+                guard.release_checked(&mut g).unwrap();
+            }
+            original.release_checked(&g).unwrap();
+            unrelated.release_checked(&g).unwrap();
+            journal.release_checked(&mut g).unwrap();
+            g.release_checked().unwrap();
+            owner.release_checked().unwrap();
+            foreign.release_checked().unwrap();
+            assert_eq!(ledger.snapshot().unwrap().held(), Quantities::ZERO);
+            assert_eq!(foreign_ledger.snapshot().unwrap().held(), Quantities::ZERO);
+        }
+    }
+
     #[cfg(feature = "relocation-authority-fixture")]
     #[test]
     fn actual_authority_closed_cut_requires_exact_bytes_roster_and_original_member_identity() {
@@ -8104,6 +8390,12 @@ mod tests {
                 name: RestoreLayoutName::Member(target_name),
                 bytes: b"target stage cut",
             }];
+            let source_fence = source.acquire(&mut g).unwrap();
+            let original_cut = source_fence
+                .capture_original_cut(&source_roster, &mut g)
+                .unwrap();
+            let prior = source_fence.root_witness();
+            source_fence.release_read_checked(prior, &mut g).unwrap();
             let journal = LocalAuthorityJournal::provision(
                 &authority.0,
                 source.authority_endpoint(&mut g).unwrap(),
@@ -8201,7 +8493,9 @@ mod tests {
                     .resolve_historical(&witness, 2, b"next", &mut g)
                     .unwrap();
                 let mut prepared = journal.resolve(5, b"target prepared", &mut g).unwrap();
+                prepared.recheck_source_cut(&original_cut, &mut g).unwrap();
                 let mut quiet = prepared.acquire_quiescence(&mut g).unwrap();
+                quiet.recheck_source_cut(&original_cut, &mut g).unwrap();
                 assert_eq!(child(8), Some(79));
                 let cut = quiet
                     .capture_closed_cut(&source_roster, &target_roster, &mut g)
@@ -8229,6 +8523,7 @@ mod tests {
                 predecessor.release_checked(&g).unwrap();
                 witness.release_checked(&g).unwrap();
             }
+            original_cut.release_checked(&g).unwrap();
             journal.release_checked(&mut g).unwrap();
             g.release_checked().unwrap();
             owner.release_checked().unwrap();

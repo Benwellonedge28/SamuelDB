@@ -60,7 +60,7 @@ pub use filesystem::{
 #[cfg(feature = "relocation-authority-fixture")]
 pub use filesystem::{
     AuthorityEndpoint, LocalAuthorityClosedCut, LocalAuthorityGuard, LocalAuthorityJournal,
-    LocalAuthorityQuiescence, LocalAuthorityWitness,
+    LocalAuthorityQuiescence, LocalAuthoritySourceWitness, LocalAuthorityWitness,
 };
 
 #[cfg(feature = "d1c-process-crash-verify")]
